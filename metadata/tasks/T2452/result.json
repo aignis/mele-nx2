@@ -1,0 +1,578 @@
+{
+  "task": "T2452",
+  "status": "PAIRED_THOR2_MEASURED",
+  "source_base": "dd0e39a8318fdc32f616cc73d64162e169448ec5",
+  "candidate_sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2",
+  "control_sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3",
+  "protocol": "same save/configuration/MapNOR01 transform; 30s+3x60s; ring witnesses absent; CPU sampling identical",
+  "delta_submitflip_percent": 14.77281717917014,
+  "cpu_ms_frame_delta_percent": {
+    "main": -12.513217391032105,
+    "draw-submit": -13.921630522406659,
+    "other": -19.251636994904764
+  },
+  "paired_windows": [
+    {
+      "window": 1,
+      "submitflip_delta_percent": 15.747890599945524,
+      "cpu_ms_frame_delta_percent": {
+        "main": -11.734121821639487,
+        "draw-submit": -13.318045962032754,
+        "other": -22.008558833613733
+      }
+    },
+    {
+      "window": 2,
+      "submitflip_delta_percent": 16.45943596946782,
+      "cpu_ms_frame_delta_percent": {
+        "main": -12.055527241383812,
+        "draw-submit": -14.137469912909605,
+        "other": -21.687694446992232
+      }
+    },
+    {
+      "window": 3,
+      "submitflip_delta_percent": 12.17955004551654,
+      "cpu_ms_frame_delta_percent": {
+        "main": -13.732963303358748,
+        "draw-submit": -14.308497237727547,
+        "other": -13.600442282136594
+      }
+    }
+  ],
+  "historical_reference_note": "Historical F0/F1a/F1/F3 and F3-AF are preserved with their own source hashes; regenerated corpus/runtime and sequential windows differ. Only fresh control/candidate are the paired final comparison. Delta_previous is contextual, not a causal optimization estimate.",
+  "limits": [
+    "Stationary CPU measurement only; active stress T2450 is a separate gate; no Switch performance claim",
+    "Thor CPU bank is not physical Switch performance or rendered FPS",
+    "Historical rows are context; primary paired comparison uses fresh identical protocol",
+    "HLE/fast-HLE/lookup counters retired TLS unavailable/null, not zero",
+    "30s stabilization + 3x60s; same save/Normandy transform; boundary reads sequential"
+  ],
+  "thor_release": {
+    "utc": "2026-12-03T10:59:08.826172+00:00",
+    "pids": [
+      "24720",
+      "25239"
+    ],
+    "status": "RELEASED_NO_GAME_OR_MEASUREMENT_PROCESS",
+    "ps": "  PID NAME                        ARGS                       \n    1 init                        init second_stage\n    2 [kthreadd]                  [kthreadd]\n    3 [rcu_gp]                    [rcu_gp]\n    4 [slub_flushwq]              [slub_flushwq]\n    5 [netns]                     [netns]\n    9 [mm_percpu_wq]              [mm_percpu_wq]\n   11 [rcu_tasks_kthread]         [rcu_tasks_kthread]\n   12 [rcu_tasks_trace_kthread]   [rcu_tasks_trace_kthread]\n   13 [ksoftirqd/0]               [ksoftirqd/0]\n   14 [rcu_preempt]               [rcu_preempt]\n   15 [rcuog/0]                   [rcuog/0]\n   16 [rcuop/0]                   [rcuop/0]\n   17 [rcub/0]                    [rcub/0]\n   18 [rcuc/0]                    [rcuc/0]\n   19 [rcu_exp_gp_kthread_worker] [rcu_exp_gp_kthread_worker]\n   20 [rcu_exp_par_gp_kthread_worker] [rcu_exp_par_gp_kthread_worker]\n   21 [migration/0]               [migration/0]\n   22 [cpuhp/0]                   [cpuhp/0]\n   23 [cpuhp/1]                   [cpuhp/1]\n   24 [migration/1]               [migration/1]\n   25 [rcuc/1]                    [rcuc/1]\n   26 [ksoftirqd/1]               [ksoftirqd/1]\n   29 [rcuop/1]                   [rcuop/1]\n   30 [cpuhp/2]                   [cpuhp/2]\n   31 [migration/2]               [migration/2]\n   32 [rcuc/2]                    [rcuc/2]\n   33 [ksoftirqd/2]               [ksoftirqd/2]\n   36 [rcuop/2]                   [rcuop/2]\n   37 [cpuhp/3]                   [cpuhp/3]\n   38 [migration/3]               [migration/3]\n   39 [rcuc/3]                    [rcuc/3]\n   40 [ksoftirqd/3]               [ksoftirqd/3]\n   43 [rcuop/3]                   [rcuop/3]\n   44 [cpuhp/4]                   [cpuhp/4]\n   45 [migration/4]               [migration/4]\n   46 [rcuc/4]                    [rcuc/4]\n   47 [ksoftirqd/4]               [ksoftirqd/4]\n   50 [rcuog/4]                   [rcuog/4]\n   51 [rcuop/4]                   [rcuop/4]\n   52 [cpuhp/5]                   [cpuhp/5]\n   53 [migration/5]               [migration/5]\n   54 [rcuc/5]                    [rcuc/5]\n   55 [ksoftirqd/5]               [ksoftirqd/5]\n   58 [rcuop/5]                   [rcuop/5]\n   59 [cpuhp/6]                   [cpuhp/6]\n   60 [migration/6]               [migration/6]\n   61 [rcuc/6]                    [rcuc/6]\n   62 [ksoftirqd/6]               [ksoftirqd/6]\n   65 [rcuop/6]                   [rcuop/6]\n   66 [cpuhp/7]                   [cpuhp/7]\n   67 [migration/7]               [migration/7]\n   68 [rcuc/7]                    [rcuc/7]\n   69 [ksoftirqd/7]               [ksoftirqd/7]\n   72 [rcuop/7]                   [rcuop/7]\n   73 [inet_frag_wq]              [inet_frag_wq]\n   82 [kauditd]                   [kauditd]\n   83 [khungtaskd]                [khungtaskd]\n   84 [oom_reaper]                [oom_reaper]\n   85 [writeback]                 [writeback]\n   86 [kcompactd0]                [kcompactd0]\n   88 [kblockd]                   [kblockd]\n   89 [blkcg_punt_bio]            [blkcg_punt_bio]\n   90 [edac-poller]               [edac-poller]\n   91 [devfreq_wq]                [devfreq_wq]\n   92 [watchdogd]                 [watchdogd]\n   95 [kswapd0]                   [kswapd0]\n   97 [erofs_worker/0]            [erofs_worker/0]\n   98 [erofs_worker/1]            [erofs_worker/1]\n   99 [erofs_worker/2]            [erofs_worker/2]\n  100 [erofs_worker/3]            [erofs_worker/3]\n  101 [erofs_worker/4]            [erofs_worker/4]\n  102 [erofs_worker/5]            [erofs_worker/5]\n  103 [erofs_worker/6]            [erofs_worker/6]\n  104 [erofs_worker/7]            [erofs_worker/7]\n  105 [dmabuf-deferred-free-worker] [dmabuf-deferred-free-worker]\n  106 [uas]                       [uas]\n  107 [dm_bufio_cache]            [dm_bufio_cache]\n  108 [mld]                       [mld]\n  109 [ipv6_addrconf]             [ipv6_addrconf]\n  110 [krfcommd]                  [krfcommd]\n  112 [irq/15-qcom-scm]           [irq/15-qcom-scm]\n  113 [gh-watchdog]               [gh-watchdog]\n  116 [irq/199-c271000.tsens0]    [irq/199-c271000.tsens0]\n  117 [irq/200-c271000.tsens0]    [irq/200-c271000.tsens0]\n  118 [irq/201-c272000.tsens1]    [irq/201-c272000.tsens1]\n  119 [irq/202-c272000.tsens1]    [irq/202-c272000.tsens1]\n  120 [irq/203-c273000.tsens2]    [irq/203-c273000.tsens2]\n  121 [irq/204-c273000.tsens2]    [irq/204-c273000.tsens2]\n  123 [irq/30-dcvsh-irq-0]        [irq/30-dcvsh-irq-0]\n  124 [irq/31-dcvsh-irq-3]        [irq/31-dcvsh-irq-3]\n  125 [irq/32-dcvsh-irq-7]        [irq/32-dcvsh-irq-7]\n  133 [halt_drain_rqs]            [halt_drain_rqs]\n  134 [core_ctl]                  [core_ctl]\n  141 [gh_rm_recv_task]           [gh_rm_recv_task]\n  142 [qcom,system-pool-refill-thread] [qcom,system-pool-refill-thread]\n  143 [mem_buf_trusted_vm_rcvr]   [mem_buf_trusted_vm_rcvr]\n  144 [bwmon_wq]                  [bwmon_wq]\n  145 [irq/39-240b6400.qcom,bwmon-llcc] [irq/39-240b6400.qcom,bwmon-llcc]\n  146 [irq/40-24091000.qcom,bwmon-ddr] [irq/40-24091000.qcom,bwmon-ddr]\n  148 [qrtr_ns]                   [qrtr_ns]\n  149 [irq/273-qcom,qmp-tme]      [irq/273-qcom,qmp-tme]\n  150 [irq/69-arm-smmu global fault] [irq/69-arm-smmu global fault]\n  151 [irq/70-arm-smmu-context-fault] [irq/70-arm-smmu-context-fault]\n  153 [irq/71-arm-smmu-context-fault] [irq/71-arm-smmu-context-fault]\n  154 [scsi_eh_0]                 [scsi_eh_0]\n  155 [scsi_tmf_0]                [scsi_tmf_0]\n  156 [qc_ufs_qos_swq]            [qc_ufs_qos_swq]\n  157 [ufs_eh_wq_0]               [ufs_eh_wq_0]\n  158 [ufs_clk_gating_]           [ufs_clk_gating_]\n  159 [ufs_clkscaling_]           [ufs_clkscaling_]\n  162 [irq/72-arm-smmu-context-fault] [irq/72-arm-smmu-context-fault]\n  172 [kworker/7:7-mm_percpu_wq]  [kworker/7:7-mm_percpu_wq]\n  179 [irq/251-bcl-lvl0]          [irq/251-bcl-lvl0]\n  180 [irq/252-bcl-lvl1]          [irq/252-bcl-lvl1]\n  181 [irq/253-bcl-lvl2]          [irq/253-bcl-lvl2]\n  182 [irq/260-bcl-lvl0]          [irq/260-bcl-lvl0]\n  183 [irq/261-bcl-lvl1]          [irq/261-bcl-lvl1]\n  184 [irq/262-bcl-lvl2]          [irq/262-bcl-lvl2]\n  185 [nvme-wq]                   [nvme-wq]\n  186 [nvme-reset-wq]             [nvme-reset-wq]\n  187 [nvme-delete-wq]            [nvme-delete-wq]\n  189 [f2fs_ckpt-8:13]            [f2fs_ckpt-8:13]\n  190 [f2fs_flush-8:13]           [f2fs_flush-8:13]\n  191 [f2fs_discard-8:13]         [f2fs_discard-8:13]\n  192 [f2fs_gc-8:13]              [f2fs_gc-8:13]\n  193 [kdmflush]                  [kdmflush]\n  194 [kdmflush]                  [kdmflush]\n  195 [kdmflush]                  [kdmflush]\n  196 [kdmflush]                  [kdmflush]\n  197 [kdmflush]                  [kdmflush]\n  198 [kdmflush]                  [kdmflush]\n  199 [kdmflush]                  [kdmflush]\n  200 [kdmflush]                  [kdmflush]\n  201 [kverityd]                  [kverityd]\n  202 [ext4-rsv-conver]           [ext4-rsv-conver]\n  234 [kdmflush]                  [kdmflush]\n  235 [kverityd]                  [kverityd]\n  236 [ext4-rsv-conver]           [ext4-rsv-conver]\n  237 [kdmflush]                  [kdmflush]\n  238 [kverityd]                  [kverityd]\n  239 [ext4-rsv-conver]           [ext4-rsv-conver]\n  240 [kdmflush]                  [kdmflush]\n  241 [kverityd]                  [kverityd]\n  242 [ext4-rsv-conver]           [ext4-rsv-conver]\n  243 [kdmflush]                  [kdmflush]\n  244 [kverityd]                  [kverityd]\n  245 [ext4-rsv-conver]           [ext4-rsv-conver]\n  246 [kdmflush]                  [kdmflush]\n  247 [kverityd]                  [kverityd]\n  248 [ext4-rsv-conver]           [ext4-rsv-conver]\n  249 [kdmflush]                  [kdmflush]\n  250 [kverityd]                  [kverityd]\n  251 [ext4-rsv-conver]           [ext4-rsv-conver]\n  253 init                        init subcontext u:r:vendor_init:s0 14\n  255 ueventd                     ueventd\n  275 prng_seeder                 prng_seeder\n  456 [pmic_glink_rx]             [pmic_glink_rx]\n  458 [pdr_notifier_wq]           [pdr_notifier_wq]\n  472 [pmic_glink_rx]             [pmic_glink_rx]\n  532 [mpcie_wq]                  [mpcie_wq]\n  549 [irq/256-flash_all_ramp_up] [irq/256-flash_all_ramp_up]\n  550 [irq/28-generic-irq]        [irq/28-generic-irq]\n  551 [irq/259-fifo-empty]        [irq/259-fifo-empty]\n  560 [irq/255-flash_all_ramp_down] [irq/255-flash_all_ramp_down]\n  561 [memlat_wq]                 [memlat_wq]\n  563 [irq/282-regulator-ocp]     [irq/282-regulator-ocp]\n  565 [irq/254-flash_fault]       [irq/254-flash_fault]\n  584 [irq/74-arm-smmu-context-fault] [irq/74-arm-smmu-context-fault]\n  585 [irq/194-int_global_int]    [irq/194-int_global_int]\n  586 [irq/287-gpio5-pwm]         [irq/287-gpio5-pwm]\n  587 [irq/75-arm-smmu-context-fault] [irq/75-arm-smmu-context-fault]\n  588 [irq/34-8804000.sdhci]      [irq/34-8804000.sdhci]\n  589 [irq/263-pm8550ve-f-temp-alarm] [irq/263-pm8550ve-f-temp-alarm]\n  590 [irq/288-pmic_pwrkey]       [irq/288-pmic_pwrkey]\n  591 [pdr_notifier_wq]           [pdr_notifier_wq]\n  592 [pdr_notifier_wq]           [pdr_notifier_wq]\n  593 [irq/76-arm-smmu-context-fault] [irq/76-arm-smmu-context-fault]\n  594 [irq/77-arm-smmu-context-fault] [irq/77-arm-smmu-context-fault]\n  595 [sdhci_msm_gener]           [sdhci_msm_gener]\n  597 [irq/78-arm-smmu-context-fault] [irq/78-arm-smmu-context-fault]\n  598 [irq/264-pm8550vs-c-temp-alarm] [irq/264-pm8550vs-c-temp-alarm]\n  600 [sdhci]                     [sdhci]\n  602 [irq/79-arm-smmu-context-fault] [irq/79-arm-smmu-context-fault]\n  603 [irq/265-pm8550vs-d-temp-alarm] [irq/265-pm8550vs-d-temp-alarm]\n  604 [irq/33-mmc1]               [irq/33-mmc1]\n  606 [rimps_wq]                  [rimps_wq]\n  615 [irq/80-arm-smmu-context-fault] [irq/80-arm-smmu-context-fault]\n  616 [irq/81-arm-smmu-context-fault] [irq/81-arm-smmu-context-fault]\n  618 [irq/289-pmic_resin]        [irq/289-pmic_resin]\n  660 [irq/266-pm8550vs-e-temp-alarm] [irq/266-pm8550vs-e-temp-alarm]\n  665 [adspsleepmon-worker]       [adspsleepmon-worker]\n  666 [irq/82-arm-smmu-context-fault] [irq/82-arm-smmu-context-fault]\n  667 [uaudio_svc]                [uaudio_svc]\n  672 [smcinvoke_shmbridge_postprocess] [smcinvoke_shmbridge_postprocess]\n  673 [smcinvoke_object_postprocess] [smcinvoke_object_postprocess]\n  674 [irq/83-arm-smmu-context-fault] [irq/83-arm-smmu-context-fault]\n  680 [cdsprm-wq]                 [cdsprm-wq]\n  682 [khvcd]                     [khvcd]\n  683 [cdsprm-wq-delay]           [cdsprm-wq-delay]\n  684 [irq/291-smp2p_2]           [irq/291-smp2p_2]\n  685 [irq/292-smp2p_5]           [irq/292-smp2p_5]\n  686 [irq/267-pm8550vs-g-temp-alarm] [irq/267-pm8550vs-g-temp-alarm]\n  687 [irq/293-smp2p_1]           [irq/293-smp2p_1]\n  688 [irq/84-arm-smmu-context-fault] [irq/84-arm-smmu-context-fault]\n  689 [cfg80211]                  [cfg80211]\n  690 [irq/294-aw883xx]           [irq/294-aw883xx]\n  691 [irq/85-arm-smmu-context-fault] [irq/85-arm-smmu-context-fault]\n  692 [hall_switch_wq]            [hall_switch_wq]\n  693 [irq/43-arm-smmu global fault] [irq/43-arm-smmu global fault]\n  695 [irq/290-hall-switch]       [irq/290-hall-switch]\n  696 audioadsprpcd               audioadsprpcd audiopd\n  697 [irq/250-pm8550-temp-alarm] [irq/250-pm8550-temp-alarm]\n  698 [irq/295-aw883xx]           [irq/295-aw883xx]\n  711 [irq/86-arm-smmu-context-fault] [irq/86-arm-smmu-context-fault]\n  722 [irq/257-pm8550b-temp-alarm] [irq/257-pm8550b-temp-alarm]\n  725 [irq/87-arm-smmu-context-fault] [irq/87-arm-smmu-context-fault]\n  726 [irq/88-arm-smmu-context-fault] [irq/88-arm-smmu-context-fault]\n  727 [irq/258-pm8550b-temp-alarm-lite] [irq/258-pm8550b-temp-alarm-lite]\n  728 [irq/298-q6v5 wdog]         [irq/298-q6v5 wdog]\n  731 [irq/38-q6v5 wdog]          [irq/38-q6v5 wdog]\n  733 [irq/89-arm-smmu-context-fault] [irq/89-arm-smmu-context-fault]\n  741 [irq/90-arm-smmu-context-fault] [irq/90-arm-smmu-context-fault]\n  743 [irq/91-arm-smmu-context-fault] [irq/91-arm-smmu-context-fault]\n  745 [irq/92-arm-smmu-context-fault] [irq/92-arm-smmu-context-fault]\n  749 [irq/93-arm-smmu-context-fault] [irq/93-arm-smmu-context-fault]\n  750 logd                        logd\n  757 [irq/94-arm-smmu-context-fault] [irq/94-arm-smmu-context-fault]\n  759 [irq/95-arm-smmu-context-fault] [irq/95-arm-smmu-context-fault]\n  760 [rq_stats]                  [rq_stats]\n  761 [gpio detect]               [gpio detect]\n  762 [hwrng]                     [hwrng]\n  764 lmkd                        lmkd\n  766 servicemanager              servicemanager\n  767 [msm_perf:events_notify]    [msm_perf:events_notify]\n  769 [qcrypto_seq_res]           [qcrypto_seq_res]\n  770 [irq/192-pwr_event_irq]     [irq/192-pwr_event_irq]\n  771 hwservicemanager            hwservicemanager\n  775 vndservicemanager           vndservicemanager /dev/vndbinder\n  776 [irq/312-dp_hs_phy_irq]     [irq/312-dp_hs_phy_irq]\n  779 [irq/313-dm_hs_phy_irq]     [irq/313-dm_hs_phy_irq]\n  780 [irq/314-ss_phy_irq]        [irq/314-ss_phy_irq]\n  781 [irq/96-arm-smmu-context-fault] [irq/96-arm-smmu-context-fault]\n  782 [irq/97-arm-smmu-context-fault] [irq/97-arm-smmu-context-fault]\n  783 [irq/98-arm-smmu-context-fault] [irq/98-arm-smmu-context-fault]\n  784 [irq/99-arm-smmu-context-fault] [irq/99-arm-smmu-context-fault]\n  785 [cam-cpas]                  [cam-cpas]\n  786 [qcom,cam_virtua]           [qcom,cam_virtua]\n  787 [rt-cdm0_0]                 [rt-cdm0_0]\n  788 [rt-cdm0_1]                 [rt-cdm0_1]\n  789 [rt-cdm0_2]                 [rt-cdm0_2]\n  790 [rt-cdm0_3]                 [rt-cdm0_3]\n  791 [rt-cdm1_0]                 [rt-cdm1_0]\n  792 [rt-cdm1_1]                 [rt-cdm1_1]\n  793 [rt-cdm1_2]                 [rt-cdm1_2]\n  794 [rt-cdm1_3]                 [rt-cdm1_3]\n  795 [rt-cdm2_0]                 [rt-cdm2_0]\n  796 [rt-cdm2_1]                 [rt-cdm2_1]\n  797 [rt-cdm2_2]                 [rt-cdm2_2]\n  798 [rt-cdm2_3]                 [rt-cdm2_3]\n  799 [rt-cdm3_0]                 [rt-cdm3_0]\n  800 [rt-cdm3_1]                 [rt-cdm3_1]\n  801 [rt-cdm3_2]                 [rt-cdm3_2]\n  802 [rt-cdm3_3]                 [rt-cdm3_3]\n  805 [rt-cdm4_0]                 [rt-cdm4_0]\n  807 [rt-cdm4_1]                 [rt-cdm4_1]\n  808 [rt-cdm4_2]                 [rt-cdm4_2]\n  809 [rt-cdm4_3]                 [rt-cdm4_3]\n  831 [psimon]                    [psimon]\n  836 [cam_cci_wq]                [cam_cci_wq]\n  837 [cam_cci_wq]                [cam_cci_wq]\n  838 [cam_cci_wq]                [cam_cci_wq]\n  839 [cam_cci_wq]                [cam_cci_wq]\n  840 [cam_cci_wq]                [cam_cci_wq]\n  841 [cam_cci_wq]                [cam_cci_wq]\n  842 [irq/100-arm-smmu-context-fault] [irq/100-arm-smmu-context-fault]\n  847 android.hardware.keymaster@4.0-strongbox-service-qti android.hardware.keymaster@4.0-strongbox-service-qti\n  848 android.hardware.security.keymint-service-qti android.hardware.security.keymint-service-qti\n  849 qseecomd                    qseecomd\n  850 vendor.qti.hardware.qseecom@1.0-service vendor.qti.hardware.qseecom@1.0-service\n  851 vold                        vold --blkid_context=u:r:blkid:s0 --blkid_untrusted_context=u:r:blkid_untrusted:s0 --fsck_context=u:r:fsck:s0 --fsck_untrusted_context=u:r:fsck_untrusted:s0\n  854 [jbd2/sda5-8]               [jbd2/sda5-8]\n  855 [ext4-rsv-conver]           [ext4-rsv-conver]\n  857 [jbd2/sde13-8]              [jbd2/sde13-8]\n  858 [ext4-rsv-conver]           [ext4-rsv-conver]\n  859 [jbd2/sde22-8]              [jbd2/sde22-8]\n  860 [ext4-rsv-conver]           [ext4-rsv-conver]\n  861 [jbd2/sde60-8]              [jbd2/sde60-8]\n  862 [ext4-rsv-conver]           [ext4-rsv-conver]\n  864 [kdmflush]                  [kdmflush]\n  869 qvirtmgr                    qvirtmgr\n  872 qcrosvm                     qcrosvm --vm=cpusys_vm\n  873 [irq/348-8804000.sdhci cd]  [irq/348-8804000.sdhci cd]\n  874 [pdr_notifier_wq]           [pdr_notifier_wq]\n  875 [irq/101-arm-smmu-context-fault] [irq/101-arm-smmu-context-fault]\n  876 [ngd_master]                [ngd_master]\n  877 [pm_workq]                  [pm_workq]\n  878 [batch_workq]               [batch_workq]\n  879 [irq/205-msm-vidc]          [irq/205-msm-vidc]\n  880 [irq/102-arm-smmu-context-fault] [irq/102-arm-smmu-context-fault]\n  881 [irq/104-arm-smmu-context-fault] [irq/104-arm-smmu-context-fault]\n  882 [irq/103-arm-smmu-context-fault] [irq/103-arm-smmu-context-fault]\n  883 [irq/105-arm-smmu-context-fault] [irq/105-arm-smmu-context-fault]\n  884 [irq/106-arm-smmu-context-fault] [irq/106-arm-smmu-context-fault]\n  885 [irq/107-arm-smmu-context-fault] [irq/107-arm-smmu-context-fault]\n  886 [ipa_usb_wq]                [ipa_usb_wq]\n  887 [k_ipa_usb]                 [k_ipa_usb]\n  888 [irq/193-msm_cvp]           [irq/193-msm_cvp]\n  889 [msm_cvp_workerq]           [msm_cvp_workerq]\n  890 [pm_workerq_iris]           [pm_workerq_iris]\n  891 [irq/108-arm-smmu-context-fault] [irq/108-arm-smmu-context-fault]\n  893 [irq/109-arm-smmu-context-fault] [irq/109-arm-smmu-context-fault]\n  894 [irq/110-arm-smmu-context-fault] [irq/110-arm-smmu-context-fault]\n  895 [byte-cntr]                 [byte-cntr]\n  896 [irq/111-arm-smmu-context-fault] [irq/111-arm-smmu-context-fault]\n  897 [cvp-dsp-thread]            [cvp-dsp-thread]\n  898 [kgsl-workqueue]            [kgsl-workqueue]\n  899 [kgsl-lockless-w]           [kgsl-lockless-w]\n  900 [irq/112-arm-smmu-context-fault] [irq/112-arm-smmu-context-fault]\n  906 [cds_recovery_wo]           [cds_recovery_wo]\n  907 [wlan_logging_thread]       [wlan_logging_thread]\n  959 [mmc_complete]              [mmc_complete]\n  973 [irq/73-arm-smmu-context-fault] [irq/73-arm-smmu-context-fault]\n  974 [irq/113-arm-smmu-context-fault] [irq/113-arm-smmu-context-fault]\n  975 [irq/44-arm-smmu-context-fault] [irq/44-arm-smmu-context-fault]\n  976 [irq/45-arm-smmu-context-fault] [irq/45-arm-smmu-context-fault]\n  977 [irq/46-arm-smmu-context-fault] [irq/46-arm-smmu-context-fault]\n  978 [irq/47-arm-smmu-context-fault] [irq/47-arm-smmu-context-fault]\n  979 [kgsl-events]               [kgsl-events]\n  980 [kgsl_devfreq_wq]           [kgsl_devfreq_wq]\n  982 [kgsl_hwsched]              [kgsl_hwsched]\n  983 [dsi_post_cmd_tx]           [dsi_post_cmd_tx]\n  984 [dsi_post_cmd_tx]           [dsi_post_cmd_tx]\n  985 [fts_wq]                    [fts_wq]\n  986 [drm_dp]                    [drm_dp]\n  987 [sdm_dp_audio_no]           [sdm_dp_audio_no]\n  988 [hdcp_1x_1]                 [hdcp_1x_1]\n  989 [hdcp_2x]                   [hdcp_2x]\n  990 [dp_hdcp2p2]                [dp_hdcp2p2]\n  991 [crtc_commit:181]           [crtc_commit:181]\n  992 [crtc_event:181]            [crtc_event:181]\n  993 [crtc_commit:243]           [crtc_commit:243]\n  994 [crtc_event:243]            [crtc_event:243]\n  995 [crtc_commit:252]           [crtc_commit:252]\n  996 [crtc_event:252]            [crtc_event:252]\n  997 [crtc_commit:261]           [crtc_commit:261]\n  998 [crtc_event:261]            [crtc_event:261]\n  999 [crtc_commit:270]           [crtc_commit:270]\n 1000 [crtc_event:270]            [crtc_event:270]\n 1001 [crtc_commit:279]           [crtc_commit:279]\n 1002 [crtc_event:279]            [crtc_event:279]\n 1003 [pp_event]                  [pp_event]\n 1004 [card0-crtc0]               [card0-crtc0]\n 1005 [card0-crtc1]               [card0-crtc1]\n 1006 [card0-crtc2]               [card0-crtc2]\n 1007 [card0-crtc3]               [card0-crtc3]\n 1008 [card0-crtc4]               [card0-crtc4]\n 1009 [card0-crtc5]               [card0-crtc5]\n 1013 spdaemon                    spdaemon\n 1014 sec_nvm                     sec_nvm\n 1017 android.system.suspend@1.0-service android.system.suspend@1.0-service\n 1018 keystore2                   keystore2 /data/misc/keystore\n 1025 android.hardware.atrace@1.0-service android.hardware.atrace@1.0-service\n 1026 android.hardware.boot@1.2-service android.hardware.boot@1.2-service\n 1028 sscrpcd                     sscrpcd sensorspd\n 1051 [irq/310-fts_ts_3]          [irq/310-fts_ts_3]\n 1052 [fts_wq]                    [fts_wq]\n 1053 [irq/311-fts_ts]            [irq/311-fts_ts]\n 1057 [f2fs_ckpt-254:14]          [f2fs_ckpt-254:14]\n 1058 [f2fs_flush-254:14]         [f2fs_flush-254:14]\n 1059 [f2fs_discard-254:14]       [f2fs_discard-254:14]\n 1060 [f2fs_gc-254:14]            [f2fs_gc-254:14]\n 1064 tombstoned                  tombstoned\n 1082 [at_usb0]                   [at_usb0]\n 1083 [at_usb1]                   [at_usb1]\n 1084 [at_usb2]                   [at_usb2]\n 1085 [qdss]                      [qdss]\n 1086 [qdss_mdm]                  [qdss_mdm]\n 1087 [qdss_sw]                   [qdss_sw]\n 1100 [glink_spss]                [glink_spss]\n 1101 [irq/351-glink-native-spss] [irq/351-glink-native-spss]\n 1114 time_daemon                 time_daemon\n 1154 statsd                      statsd\n 1206 [glink_adsp]                [glink_adsp]\n 1211 ssgtzd                      ssgtzd\n 1215 android.hidl.allocator@1.0-service android.hidl.allocator@1.0-service\n 1216 qccsyshal@1.2-service       qccsyshal@1.2-service\n 1219 android.hardware.bluetooth@1.1-service-qti android.hardware.bluetooth@1.1-service-qti\n 1221 android.hardware.cas@1.2-service android.hardware.cas@1.2-service\n 1223 android.hardware.drm-service.clearkey android.hardware.drm-service.clearkey\n 1224 android.hardware.drm-service.widevine android.hardware.drm-service.widevine\n 1225 android.hardware.gnss-aidl-service-qti android.hardware.gnss-aidl-service-qti\n 1226 android.hardware.health-service.qti android.hardware.health-service.qti\n 1231 android.hardware.identity-service-qti android.hardware.identity-service-qti\n 1236 android.hardware.power-service android.hardware.power-service\n 1238 android.hardware.sensors-service.multihal android.hardware.sensors-service.multihal\n 1239 android.hardware.thermal@2.0-service.qti-v2 android.hardware.thermal@2.0-service.qti-v2\n 1241 android.hardware.usb.gadget@1.1-service-qti android.hardware.usb.gadget@1.1-service-qti\n 1244 android.hardware.usb@1.2-service-qti android.hardware.usb@1.2-service-qti\n 1248 android.hardware.wifi@1.0-service android.hardware.wifi@1.0-service\n 1252 vendor.qti.spu@2.0-service  vendor.qti.spu@2.0-service\n 1262 vendor.qti.spu@1.1-service  vendor.qti.spu@1.1-service\n 1276 vendor.qti.hardware.memtrack-service vendor.qti.hardware.memtrack-service\n 1288 poweropt-service            poweropt-service\n 1294 qconfigservice              qconfigservice\n 1295 qesdk-manager               qesdk-manager\n 1296 vendor.qti.esepowermanager@1.1-service vendor.qti.esepowermanager@1.1-service\n 1297 vendor.qti.hardware.capabilityconfigstore@1.0-service vendor.qti.hardware.capabilityconfigstore@1.0-service\n 1299 vendor.qti.hardware.display.allocator-service vendor.qti.hardware.display.allocator-service\n 1301 vendor.qti.hardware.display.composer-service vendor.qti.hardware.display.composer-service\n 1308 dspservice                  dspservice\n 1314 vendor.qti.hardware.iop@2.0-service vendor.qti.hardware.iop@2.0-service\n 1315 vendor.qti.hardware.lights.service vendor.qti.hardware.lights.service\n 1320 vendor.qti.hardware.limits@1.2-service vendor.qti.hardware.limits@1.2-service\n 1323 vendor.qti.hardware.perf-hal-service vendor.qti.hardware.perf-hal-service\n 1324 vendor.qti.hardware.secureprocessor@1.0 vendor.qti.hardware.secureprocessor@1.0\n 1326 vendor.qti.hardware.sensorscalibrate@1.0-service vendor.qti.hardware.sensorscalibrate@1.0-service\n 1329 vendor.qti.hardware.servicetracker@1.2-service vendor.qti.hardware.servicetracker@1.2-service\n 1330 vendor.qti.hardware.soter@1.0-service vendor.qti.hardware.soter@1.0-service\n 1331 vendor.qti.hardware.trustedui@1.0-service-qti vendor.qti.hardware.trustedui@1.0-service-qti\n 1333 vendor.qti.hardware.vibrator.service vendor.qti.hardware.vibrator.service\n 1335 media.hwcodec               media.hwcodec /vendor.qti.media.c2@1.0-service\n 1336 media.audio.qc.codec        media.audio.qc.codec .qti.media.c2audio@1.0-service\n 1339 vendor.qti.memory.pasrmanager@1.0-service vendor.qti.memory.pasrmanager@1.0-service\n 1342 vendor.qti.qspa-service     vendor.qti.qspa-service\n 1346 vendor.qti.qspmhal@1.0-service vendor.qti.qspmhal@1.0-service\n 1351 vendor.qti.secure_element@1.2-service vendor.qti.secure_element@1.2-service\n 1352 vppservice                  vppservice\n 1369 pd-mapper                   pd-mapper\n 1372 pm-service                  pm-service\n 1376 [gmu_f2h]                   [gmu_f2h]\n 1378 credstore                   credstore /data/misc/credstore\n 1386 gpuservice                  gpuservice\n 1390 qsap_sensors                qsap_sensors\n 1397 rmt_storage                 rmt_storage\n 1399 tftp_server                 tftp_server\n 1400 sensors.qti                 sensors.qti\n 1424 pservice                    pservice\n 1670 qwesd                       qwesd\n 1760 pm-proxy                    pm-proxy\n 1764 drmserver                   drmserver\n 1771 traced_probes               traced_probes\n 1772 traced                      traced\n 1781 tcmd                        tcmd\n 1782 android.hardware.gatekeeper@1.0-service-qti android.hardware.gatekeeper@1.0-service-qti\n 1784 dpmQmiMgr                   dpmQmiMgr\n 1785 feature_enabler_client      feature_enabler_client\n 1787 vendor.dpmd                 vendor.dpmd\n 1797 cnss_diag                   cnss_diag -q -f -t HELIUM\n 1803 incidentd                   incidentd\n 1805 installd                    installd\n 1806 media.extractor             media.extractor aextractor\n 1807 media.metrics               media.metrics diametrics\n 1813 storaged                    storaged\n 1823 perfservice                 perfservice\n 1825 wfdhdcphalservice           wfdhdcphalservice\n 1827 media.codec                 media.codec hw/android.hardware.media.omx@1.0-service\n 1831 cnd                         cnd\n 1833 wifidisplayhalservice       wifidisplayhalservice\n 1834 qsap_dcfd                   qsap_dcfd\n 1835 dlsc                        dlsc\n 1836 ims-dataservice-daemon      ims-dataservice-daemon\n 1837 ims_rtp_daemon              ims_rtp_daemon\n 1838 imsdaemon                   imsdaemon\n 1839 ipacm-diag                  ipacm-diag\n 1843 ipacm                       ipacm\n 1844 modemManager                modemManager\n 1845 qms                         qms\n 1846 tlpd                        tlpd boot\n 1847 qsap_location               qsap_location\n 1848 qsap_qapeservice            qsap_qapeservice\n 1849 adsprpcd                    adsprpcd\n 1852 wfdvndservice               wfdvndservice\n 1853 media.swcodec               media.swcodec oid.media.swcodec/bin/mediaswcodec\n 1978 [irq/352-glink-native-adsp] [irq/352-glink-native-adsp]\n 1979 [qrtr_rx]                   [qrtr_rx]\n 1989 [pdr_notifier_wq]           [pdr_notifier_wq]\n 1990 cnss-daemon                 cnss-daemon -n -l\n 1991 ssgqmigd                    ssgqmigd\n 1992 mlid                        mlid\n 1993 loc_launcher                loc_launcher\n 1995 gatekeeperd                 gatekeeperd /data/misc/gatekeeper\n 1997 update_engine               update_engine --logtostderr --logtofile --foreground\n 2000 qcc-vendor                  qcc-vendor\n 2003 qcc-trd                     qcc-trd\n 2009 lowi-server                 lowi-server\n 2010 qvrservice                  qvrservice\n 2012 sxrservice                  sxrservice\n 2016 trusteduilistener           trusteduilistener\n 2079 [irq/114-arm-smmu-context-fault] [irq/114-arm-smmu-context-fault]\n 2092 port-bridge                 port-bridge\n 2095 [irq/353-swr_master_irq]    [irq/353-swr_master_irq]\n 2096 [irq/354-swr_master_irq]    [irq/354-swr_master_irq]\n 2104 [aw883xx]                   [aw883xx]\n 2107 [irq/115-arm-smmu-context-fault] [irq/115-arm-smmu-context-fault]\n 2109 [usb_bam_wq]                [usb_bam_wq]\n 2113 [aw883xx]                   [aw883xx]\n 2119 [irq/367-swr_wake_irq]      [irq/367-swr_wake_irq]\n 2185 netd                        netd\n 2186 zygote64                    zygote64\n 2187 zygote                      zygote\n 2188 iptables-restore            iptables-restore --noflush -w -v\n 2189 ip6tables-restore           ip6tables-restore --noflush -w -v\n 2216 android.hardware.audio.service_64 android.hardware.audio.service_64\n 2229 audioserver                 audioserver\n 2230 surfaceflinger              surfaceflinger\n 2319 system_server               system_server\n 2334 cameraserver                cameraserver\n 2335 mediaserver                 mediaserver\n 2336 wificond                    wificond\n 2456 [irq/316-bhi]               [irq/316-bhi]\n 2567 com.android.systemui        com.android.systemui\n 2617 [qrtr_rx]                   [qrtr_rx]\n 2676 com.android.networkstack.process com.android.networkstack.process\n 2733 [scheduler_thread]          [scheduler_thread]\n 2737 [dp_refill_thread]          [dp_refill_thread]\n 2738 [dp_rx_thread_0]            [dp_rx_thread_0]\n 2739 [dp_rx_thread_1]            [dp_rx_thread_1]\n 2740 [dp_rx_thread_2]            [dp_rx_thread_2]\n 2741 [dp_rx_thread_3]            [dp_rx_thread_3]\n 2742 [dp_rx_thread_4]            [dp_rx_thread_4]\n 2743 [dp_rx_thread_5]            [dp_rx_thread_5]\n 2756 webview_zygote              webview_zygote\n 2776 com.android.bluetooth       com.android.bluetooth\n 2793 com.odin.gameassistant      com.odin.gameassistant\n 2819 .qtidataservices            .qtidataservices\n 2820 wpa_supplicant              wpa_supplicant -O/data/vendor/wifi/wpa/sockets -puse_p2p_group_interface=1 -dd -g@android:wpa_wlan0\n 2825 .qms                        .qms\n 2846 com.android.se              com.android.se\n 2878 com.odin.settings           com.odin.settings\n 2893 com.odin.dualscreen.assistant com.odin.dualscreen.assistant\n 2899 com.odin.mapping            com.odin.mapping\n 2928 com.android.settings        com.android.settings\n 3439 qcrosvm                     qcrosvm --disk=/vendor/vm-system/trustedvm/system.img,label=10,rw=false --disk=/mnt/product/vm-persist/trustedvm/persist.img,label=11,rw=true --vm=trustedvm\n 3459 msm_irqbalance              msm_irqbalance -f /system/vendor/etc/msm_irqbalance.conf\n 3460 qspmsvc                     qspmsvc\n 3486 vendor.qti.psiclient@1.0-service vendor.qti.psiclient@1.0-service\n 3559 [qrtr_rx]                   [qrtr_rx]\n 3560 [irq/372-gh_dbl_rx_4]       [irq/372-gh_dbl_rx_4]\n 3561 [irq/385-gh_dbl_rx_3]       [irq/385-gh_dbl_rx_3]\n 3562 [irq/386-gh_dbl_rx_7]       [irq/386-gh_dbl_rx_7]\n 3563 [vm45_vcpu_wq]              [vm45_vcpu_wq]\n 3609 com.qualcomm.location       com.qualcomm.location\n 4151 com.android.providers.media.module com.android.providers.media.module\n 4192 com.qualcomm.qti.services.secureui:sui_service com.qualcomm.qti.services.secureui:sui_service\n 4217 com.odin.factorytest        com.odin.factorytest\n 4265 rip.moth.cocoonshell        rip.moth.cocoonshell\n 5192 [kworker/6:3-mm_percpu_wq]  [kworker/6:3-mm_percpu_wq]\n 5468 com.odin.fota               com.odin.fota\n 6220 [kworker/1:0H-kblockd]      [kworker/1:0H-kblockd]\n 6464 com.android.vending:background com.android.vending:background\n 6698 [kworker/4:0-mm_percpu_wq]  [kworker/4:0-mm_percpu_wq]\n 6982 com.google.android.youtube  com.google.android.youtube\n 7173 [kworker/1:2H]              [kworker/1:2H]\n 7921 adbd                        adbd --root_seclabel=u:r:su:s0\n 8794 com.google.android.partnersetup com.google.android.partnersetup\n10807 [kworker/5:6H-kverityd]     [kworker/5:6H-kverityd]\n10808 [kworker/5:7H-kblockd]      [kworker/5:7H-kblockd]\n10824 [kworker/7:7H-kverityd]     [kworker/7:7H-kverityd]\n10825 [kworker/7:8H-kblockd]      [kworker/7:8H-kblockd]\n10831 [kworker/6:0-events]        [kworker/6:0-events]\n10980 [kworker/0:8H-kverityd]     [kworker/0:8H-kverityd]\n11013 com.android.chrome          com.android.chrome\n11081 [kworker/2:0-events]        [kworker/2:0-events]\n11246 com.google.process.gservices com.google.process.gservices\n11356 [kworker/5:2-mm_percpu_wq]  [kworker/5:2-mm_percpu_wq]\n11541 [kworker/3:19H-kverityd]    [kworker/3:19H-kverityd]\n11548 [kworker/3:26H-kblockd]     [kworker/3:26H-kblockd]\n12327 [kworker/0:0H-kblockd]      [kworker/0:0H-kblockd]\n12557 [kworker/4:2-sock_diag_events] [kworker/4:2-sock_diag_events]\n12560 com.android.vending         com.android.vending\n12629 [kworker/6:7H-kblockd]      [kworker/6:7H-kblockd]\n12630 [kworker/6:8H-kverityd]     [kworker/6:8H-kverityd]\n12660 [kworker/2:5H-kblockd]      [kworker/2:5H-kblockd]\n12665 [kworker/2:9H-kverityd]     [kworker/2:9H-kverityd]\n12678 [kworker/4:4H-kverityd]     [kworker/4:4H-kverityd]\n12896 [irq/315-dwc3]              [irq/315-dwc3]\n13489 com.google.android.gms:snet com.google.android.gms:snet\n13509 com.google.android.apps.restore com.google.android.apps.restore\n13635 com.google.android.gms      com.google.android.gms\n13680 com.google.process.gapps    com.google.process.gapps\n13770 [kworker/5:3]               [kworker/5:3]\n13828 com.android.providers.calendar com.android.providers.calendar\n13861 com.android.statementservice com.android.statementservice\n14322 [kworker/1:0-mm_percpu_wq]  [kworker/1:0-mm_percpu_wq]\n14601 [kworker/4:0H-kblockd]      [kworker/4:0H-kblockd]\n15010 com.android.localtransport  com.android.localtransport\n15056 com.android.documentsui     com.android.documentsui\n15089 android.process.acore       android.process.acore\n15108 com.android.permissioncontroller com.android.permissioncontroller\n15142 com.android.calendar        com.android.calendar\n16514 com.qualcomm.qtil.aptxacu   com.qualcomm.qtil.aptxacu\n16559 com.android.launcher3       com.android.launcher3\n16721 com.qualcomm.qti.services.systemhelper:systemhelper_service com.qualcomm.qti.services.systemhelper:systemhelper_service\n16737 .pasr                       .pasr\n16756 com.qualcomm.qtil.aptxals   com.qualcomm.qtil.aptxals\n16833 android.ext.services        android.ext.services\n18391 [kworker/u16:2-adb]         [kworker/u16:2-adb]\n19262 [kworker/u16:1-memlat_wq]   [kworker/u16:1-memlat_wq]\n20001 com.google.android.inputmethod.latin com.google.android.inputmethod.latin\n23270 [kworker/u16:4-adb]         [kworker/u16:4-adb]\n23524 [kworker/u17:3-mhi_offload_wq] [kworker/u17:3-mhi_offload_wq]\n23807 [kworker/0:0-pm]            [kworker/0:0-pm]\n24480 [kworker/u17:0-hal_register_write_wq] [kworker/u17:0-hal_register_write_wq]\n24481 [kworker/u17:1-ufs_clk_gating_0] [kworker/u17:1-ufs_clk_gating_0]\n24542 [kworker/u16:0-memlat_wq]   [kworker/u16:0-memlat_wq]\n24673 [kworker/0:2-events]        [kworker/0:2-events]\n24721 sh                          sh /data/local/tmp/me1-t1943-0c7b5108e8554d5d87c699666d09aa00/run.sh\n24722 sleep                       sleep 900\n25031 [kworker/2:1-events]        [kworker/2:1-events]\n25107 [kworker/1:2-sock_diag_events] [kworker/1:2-sock_diag_events]\n25240 sh                          sh /data/local/tmp/me1-t1943-d70d66a67db14b9ab6a4b500a3b1e1d3/run.sh\n25241 sleep                       sleep 900\n25372 [kworker/0:1-events]        [kworker/0:1-events]\n25627 [kworker/u17:2-hal_register_write_wq] [kworker/u17:2-hal_register_write_wq]\n25678 [kworker/u16:3-events_unbound] [kworker/u16:3-events_unbound]\n25702 [kworker/2:2-events]        [kworker/2:2-events]\n25740 ps                          ps -A -o PID,NAME,ARGS\n26363 [kworker/3:2-events]        [kworker/3:2-events]\n26508 [kworker/7:0-events]        [kworker/7:0-events]\n30464 [kworker/3:0]               [kworker/3:0]\n32703 com.google.android.apps.wellbeing com.google.android.apps.wellbeing\n"
+  },
+  "evidence": {
+    "audio-slot.json": {
+      "bytes": 440,
+      "sha256": "4bf7917cc9e79d951b60cde17f39727d3e22cb9d144a299a3cef7f296fa43dd2"
+    },
+    "preparation.json": {
+      "bytes": 5275,
+      "sha256": "4117d435c54f4581339889781e6285d730e5c2e4f5093a5b4bcab7b295984118"
+    },
+    "comparison.json": {
+      "bytes": 1225398,
+      "sha256": "f1640a4f6100531be20646b6d34232fd43c56181d8f8d454c935d1a494125cca"
+    },
+    "table.csv": {
+      "bytes": 1853,
+      "sha256": "1b0d5e5584cee0e488cd8a41a76e6d7fa97205c1700a63cd4692e9e288bcd6d6"
+    },
+    "threads.csv": {
+      "bytes": 6325,
+      "sha256": "d0f1e823193b26e78451ec5b6aba2598c37808a461c40a36032eeed8268b00c9"
+    },
+    "thor-release.json": {
+      "bytes": 35839,
+      "sha256": "edcd83bca65bce2b66df5ef87ef8dc342c4b537a4ea9f3f38263a44e5d43cbfe"
+    },
+    "control\\thor-manifest.json": {
+      "bytes": 429913,
+      "sha256": "0e114c876fcd6e896ee95561576a0f73381e4cd1c617c73b1c5cad500ac3a731"
+    },
+    "control\\save-inventory.json": {
+      "bytes": 7324,
+      "sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234"
+    },
+    "control\\heap-test.json": {
+      "bytes": 5995,
+      "sha256": "e7cfae77b096176179f4608307c68713cfe43d76b9fda308cce7b02898d7e16b"
+    },
+    "control\\task-test.json": {
+      "bytes": 4760,
+      "sha256": "c329ad353a218d177a05bc56b9da5928d78aba8c8944cd7ff5af1ae0af841dc3"
+    },
+    "control\\symbols.json": {
+      "bytes": 58,
+      "sha256": "edfea49dffd579986610901b4282960e03bc56e2e1c64650b03297e556775f7c"
+    },
+    "control\\launch.py": {
+      "bytes": 5754,
+      "sha256": "4a2056cba5e671fcf333dd42146ccf687927ccfcaf6bb2508157189ff6971c0a"
+    },
+    "control\\run.py": {
+      "bytes": 5292,
+      "sha256": "6613acee7e3d8720259dee5de65ff7f986f945cb8f25172bd6e6354067c9e6ec"
+    },
+    "control\\collect.py": {
+      "bytes": 5742,
+      "sha256": "c4cd6efca60137dd1f8b33900fe02d3706b91d4d26905e3bc7b7cbda111f7320"
+    },
+    "control\\measure.py": {
+      "bytes": 3603,
+      "sha256": "9aeccf573b122466aac2dc6861d326111283c10b3958ebc6746144b45932da77"
+    },
+    "control\\analyze.py": {
+      "bytes": 3894,
+      "sha256": "2b4cb3cabf92881aeb012fc1217f4e64c83b6f661d3a4a5e64128887570e51f4"
+    },
+    "control\\tops.py": {
+      "bytes": 1124,
+      "sha256": "c08a101d7cda42dd5a8f40d155ae9b8d5a1bcf3a6f384c5231eacaf928952abb"
+    },
+    "control\\semantic-adb.jsonl": {
+      "bytes": 440567,
+      "sha256": "b385f8cb2e6f3cf60e7820b0132bad3e5988976933d833808bbfe499685731d1"
+    },
+    "control\\monitor.started": {
+      "bytes": 32,
+      "sha256": "9ed4a3c79680cae67466c2e2033ee30b1f4d1cd8fc598d49c327ee3298c46737"
+    },
+    "control\\launch.stdout": {
+      "bytes": 53,
+      "sha256": "725730927b324f54cf9d7c966c1b0b3a83cd138a9c3dd24438a92db94be46a5a"
+    },
+    "control\\launch.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control\\adb.jsonl": {
+      "bytes": 14709,
+      "sha256": "6629d4ba9a533ee9997f4d1191a1b5f868850478037ee0c2d7e10b3f838b2ac2"
+    },
+    "control\\seed-proof.json": {
+      "bytes": 3118,
+      "sha256": "4092ed51d5cb34f01a383425ad5bf9daccf81de08f3763b03c51ae24f275b12f"
+    },
+    "control\\run.sh": {
+      "bytes": 3617,
+      "sha256": "4589a303725f222f75f4b47919fe2f8c6b9b798fcbf0ff62c46529d393d2ed37"
+    },
+    "control\\launch-manifest.json": {
+      "bytes": 429913,
+      "sha256": "0e114c876fcd6e896ee95561576a0f73381e4cd1c617c73b1c5cad500ac3a731"
+    },
+    "control\\game-attempt.launched": {
+      "bytes": 60,
+      "sha256": "4f2c0942e94ddb000c7dceb23119e9b426677a967feb87e396d7e4eac48ca189"
+    },
+    "control\\readings.jsonl": {
+      "bytes": 998,
+      "sha256": "7070b34bddd794d118b3cfb927b0b0cba1994f959e60131bd73da4a69f5b8c6e"
+    },
+    "control\\snapshots.jsonl": {
+      "bytes": 526176,
+      "sha256": "7776656cff5420843068badafca1e8de816ac1d425709ed95bf08f28dfceed12"
+    },
+    "control\\perf.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control\\perf.stderr": {
+      "bytes": 163,
+      "sha256": "7f6881cb8ec0b46a2b5165ff84729595f560a5712295fce3be8fa9842749fef0"
+    },
+    "control\\cpu.perf": {
+      "bytes": 2245358,
+      "sha256": "3bdf1339dd5bf75c4fb0032b2bae002f241c0a9404294f1ab0369017d66578f8"
+    },
+    "control\\perf-report.txt": {
+      "bytes": 335687,
+      "sha256": "77ca6afe4f4333b298d710eeb75d974eb2b5e5235e1c75b4e39f018a8e144c5b"
+    },
+    "control\\results.json": {
+      "bytes": 39099,
+      "sha256": "53588c7e67e99ed05e824599f5aa0285bb24a46761b1597b0da60598056bbd79"
+    },
+    "control\\perf-raw.txt": {
+      "bytes": 425377,
+      "sha256": "5f6e5d0f24df71aeee40b09280e59b577ca7eafd31441073a3892b34f7dd7fd2"
+    },
+    "control\\top20.json": {
+      "bytes": 7643,
+      "sha256": "2bbbb19000210629aed757d00ab4598b6de07d4f1ed743ae992eb43d98cabe95"
+    },
+    "control\\collect.stdout": {
+      "bytes": 86,
+      "sha256": "51b4cac3e3bfb67b54a4acf09c7cb466278f55c908862230f3b9b5593001de9c"
+    },
+    "control\\collect.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control\\startup-proof.json": {
+      "bytes": 668912,
+      "sha256": "6e9e2324bb608064aad39bab25e6bfa81decb1c993174053e6e53a135fa38e91"
+    },
+    "control\\result.json": {
+      "bytes": 1401,
+      "sha256": "837f0927e19e56e10308d292c2a9ec2026653b6580fa62afe367c9b720e9f05f"
+    },
+    "candidate\\thor-manifest.json": {
+      "bytes": 425064,
+      "sha256": "c339b8ce6c2d6cc5177990e3c7dbb262530dfb2b19a13ed009fabf261e94a554"
+    },
+    "candidate\\save-inventory.json": {
+      "bytes": 7324,
+      "sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234"
+    },
+    "candidate\\heap-test.json": {
+      "bytes": 5995,
+      "sha256": "e7cfae77b096176179f4608307c68713cfe43d76b9fda308cce7b02898d7e16b"
+    },
+    "candidate\\task-test.json": {
+      "bytes": 4760,
+      "sha256": "c329ad353a218d177a05bc56b9da5928d78aba8c8944cd7ff5af1ae0af841dc3"
+    },
+    "candidate\\symbols.json": {
+      "bytes": 58,
+      "sha256": "e4a6547e5d5f2ec31642ba12c5077241bc22a2342117089c87e986858f167ca8"
+    },
+    "candidate\\launch.py": {
+      "bytes": 5756,
+      "sha256": "745557f1faf5d9377645abf56f7c0f8919f74842e2ed07e822c8305e6a3318da"
+    },
+    "candidate\\run.py": {
+      "bytes": 5296,
+      "sha256": "92256a639d158e5707392f51a4bfcbc9e303c261e58cbb4bb3b1f58fa4e6f13d"
+    },
+    "candidate\\collect.py": {
+      "bytes": 5744,
+      "sha256": "fa2dca8668da964cb7267b46dc9aef18808e3119f0a0584ecc6d21d89034a158"
+    },
+    "candidate\\measure.py": {
+      "bytes": 3603,
+      "sha256": "9aeccf573b122466aac2dc6861d326111283c10b3958ebc6746144b45932da77"
+    },
+    "candidate\\analyze.py": {
+      "bytes": 3894,
+      "sha256": "2b4cb3cabf92881aeb012fc1217f4e64c83b6f661d3a4a5e64128887570e51f4"
+    },
+    "candidate\\tops.py": {
+      "bytes": 1124,
+      "sha256": "c08a101d7cda42dd5a8f40d155ae9b8d5a1bcf3a6f384c5231eacaf928952abb"
+    },
+    "candidate\\semantic-adb.jsonl": {
+      "bytes": 334827,
+      "sha256": "2a5d79a568353cc42872f12507c876ed69d98f80669bd95affc808ca95bfa883"
+    },
+    "candidate\\monitor.started": {
+      "bytes": 32,
+      "sha256": "9c5c05630c0ef3aa3e85ab2bae574d63bf979c8822bd37b73b913335ea889aa7"
+    },
+    "candidate\\launch.stdout": {
+      "bytes": 53,
+      "sha256": "725730927b324f54cf9d7c966c1b0b3a83cd138a9c3dd24438a92db94be46a5a"
+    },
+    "candidate\\launch.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate\\adb.jsonl": {
+      "bytes": 14647,
+      "sha256": "00d370daf592d295edd49fefa8c35a1ad368d3627fbd672ef3c68a65f5d3e584"
+    },
+    "candidate\\seed-proof.json": {
+      "bytes": 3118,
+      "sha256": "7773e089039c53620d6e1c27340b711445cb8796ba2ca2602ec4bd20cd88c8b2"
+    },
+    "candidate\\run.sh": {
+      "bytes": 3602,
+      "sha256": "171323364ba727f820bd8b5fc5692dc668da0faaa8024bc9d3e20aea95cd573f"
+    },
+    "candidate\\launch-manifest.json": {
+      "bytes": 425064,
+      "sha256": "c339b8ce6c2d6cc5177990e3c7dbb262530dfb2b19a13ed009fabf261e94a554"
+    },
+    "candidate\\game-attempt.launched": {
+      "bytes": 60,
+      "sha256": "6ab1b7776b4d2721152677b690c0a65b0a9979b30e0cecf21cff0c7fb57f4306"
+    },
+    "candidate\\readings.jsonl": {
+      "bytes": 1000,
+      "sha256": "2fbc9f54cc03926983a6ec2db61e756718ba86fa3bb7e07d946dd2c08397b1cd"
+    },
+    "candidate\\snapshots.jsonl": {
+      "bytes": 524498,
+      "sha256": "5b0703da6fd67cffbcb41cbb24e0dd678cd51b503ac13383aad8c948b5700281"
+    },
+    "candidate\\perf.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate\\perf.stderr": {
+      "bytes": 163,
+      "sha256": "dcbc142e283a3f20449f3e34efeba3dfe075a3f099d43c2915f20beb0febaee8"
+    },
+    "candidate\\cpu.perf": {
+      "bytes": 2068585,
+      "sha256": "2ebc53d402bf5a9c40904f6e26abe3b2f023dc187f447a8c330e173f0fa643e5"
+    },
+    "candidate\\perf-report.txt": {
+      "bytes": 259677,
+      "sha256": "59c7fadd10c103c9e2bddd17de9f8c0bd9606702db3e69af2cf98935ec5c900e"
+    },
+    "candidate\\results.json": {
+      "bytes": 38638,
+      "sha256": "9994c13659cb01aa6e353f8eb5727aa8fd1213c59f1b865053b2dafa26592d1b"
+    },
+    "candidate\\perf-raw.txt": {
+      "bytes": 319637,
+      "sha256": "af0ee2cf0b1ffbee815ffbaf7d0eb0ce7f36eb76c3b73f7e72107ed8653dc971"
+    },
+    "candidate\\top20.json": {
+      "bytes": 7701,
+      "sha256": "4b7c3b0044876ecc1b6a1c020b542bd32475a1e3a3db22c3ccf07355a576fbba"
+    },
+    "candidate\\collect.stdout": {
+      "bytes": 86,
+      "sha256": "51b4cac3e3bfb67b54a4acf09c7cb466278f55c908862230f3b9b5593001de9c"
+    },
+    "candidate\\collect.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate\\startup-proof.json": {
+      "bytes": 435569,
+      "sha256": "a93e0561b409bb98ea44bdfbeeafb7ba5f12cfb398a8a467d7188a64df78fd86"
+    },
+    "candidate\\result.json": {
+      "bytes": 1383,
+      "sha256": "8d858280c4bb4b8f2e2ba903babbe5b05e3cbc30f3b19c7a50ec9a242da26b5c"
+    },
+    "candidate\\device\\runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate\\device\\runner.pid": {
+      "bytes": 6,
+      "sha256": "5574ab88843d904b6920a4b218af61713037393320dda59298ce40110b67a789"
+    },
+    "candidate\\device\\guest.pid": {
+      "bytes": 6,
+      "sha256": "c3941fa0b73eb91481c1d5dbcc7dab407b27be8609ea67dfeceeb95a5e3b89b1"
+    },
+    "candidate\\device\\returncode": {
+      "bytes": 4,
+      "sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff"
+    },
+    "candidate\\device\\stop-reason": {
+      "bytes": 28,
+      "sha256": "dfcccc0c106f151bb36d2cf5ac3157eb6cd1abb9d08ba4dafd059a7bc9ff3697"
+    },
+    "candidate\\device\\runner.complete": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate\\device\\start-utc": {
+      "bytes": 29,
+      "sha256": "b09b5937b4ddf45bb6daa23d67acb94a43e692c3a1c28d1e62b81014b9291815"
+    },
+    "candidate\\device\\end-utc": {
+      "bytes": 29,
+      "sha256": "3c69e3df99524c76a9323f0570f4e7b9bad3d140e7a5f03fb13ee8fdd5a63eaa"
+    },
+    "candidate\\device\\startup.log.gz": {
+      "bytes": 15689101,
+      "sha256": "6b1dc1c59486505d4e80eb132cf3341f340c7ab3c9245be067cfbd537b9c36ab"
+    },
+    "candidate\\device\\application-witness.jsonl": {
+      "bytes": 185785,
+      "sha256": "be93c4de5fd100a3d541a6cd717437cb18fb61747b3d67ffcef33ce3140312a7"
+    },
+    "candidate\\device\\trap-guard.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate\\device\\t1984-state.jsonl": {
+      "bytes": 1686360,
+      "sha256": "23de31d92dc8dd07fd5dba831f25584e4c287bcccc52184fb133c0ccf0557dd5"
+    },
+    "candidate\\device\\world-witness.jsonl": {
+      "bytes": 651,
+      "sha256": "88289c2e721221a0c6ab2f57698fddbac30975d8bb5c3f463f35ab5548da8d2c"
+    },
+    "candidate\\device\\savedata-after\\268435457\\M1.John00@01\\John00_01.ps4sav": {
+      "bytes": 1054,
+      "sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+    },
+    "candidate\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\Launcher_Profile": {
+      "bytes": 122,
+      "sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b"
+    },
+    "candidate\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\John00_AutoSave.ps4sav": {
+      "bytes": 1051,
+      "sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81"
+    },
+    "candidate\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\TrilogyGamerProfile": {
+      "bytes": 129,
+      "sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6"
+    },
+    "candidate\\device\\savedata-after\\268435457\\M1.GamerProfile\\GamerProfile.ps4sav": {
+      "bytes": 2629,
+      "sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e"
+    },
+    "candidate\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162"
+    },
+    "candidate\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "candidate\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6"
+    },
+    "candidate\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "candidate\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6"
+    },
+    "candidate\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "candidate\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d"
+    },
+    "candidate\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "candidate\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd"
+    },
+    "candidate\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "control\\device\\runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control\\device\\runner.pid": {
+      "bytes": 6,
+      "sha256": "f1283048cbf47b7be056ccd9490771536070abb5ea3e77c3b42bc07bc446c728"
+    },
+    "control\\device\\guest.pid": {
+      "bytes": 6,
+      "sha256": "d61885d66901ebf6e10a2b56070c5230f172d40cec4dc7f5f9ff46572e0c4ea0"
+    },
+    "control\\device\\returncode": {
+      "bytes": 4,
+      "sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff"
+    },
+    "control\\device\\stop-reason": {
+      "bytes": 28,
+      "sha256": "dfcccc0c106f151bb36d2cf5ac3157eb6cd1abb9d08ba4dafd059a7bc9ff3697"
+    },
+    "control\\device\\runner.complete": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control\\device\\start-utc": {
+      "bytes": 29,
+      "sha256": "152d99d47319d10ffb0d192cfdc9a75a03dd4a82a0916b8d4a45171e9fb93273"
+    },
+    "control\\device\\end-utc": {
+      "bytes": 29,
+      "sha256": "9b017bf7faef5ee2c290fc2d1a0e74e8f924c73f7c92d697fa0bd2eb172a8a92"
+    },
+    "control\\device\\startup.log.gz": {
+      "bytes": 15570560,
+      "sha256": "3c487a6bc9a62c5dd335371b4677f59eba1b550e3591b1353f7b046d762c3a29"
+    },
+    "control\\device\\application-witness.jsonl": {
+      "bytes": 184290,
+      "sha256": "7d97376c4d6df8cadb6cd5ef49eae4f944bc0a7e0a24e4312d52d954f8c9dd2a"
+    },
+    "control\\device\\trap-guard.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control\\device\\t1984-state.jsonl": {
+      "bytes": 1683944,
+      "sha256": "34b00e3d41462c1a12ccb3c36f504706adc1197d3d2786679ae899f679aebe68"
+    },
+    "control\\device\\world-witness.jsonl": {
+      "bytes": 651,
+      "sha256": "722b7603f3fb4e029bb42a4e59985527f735d66cd0c073e8a834248e2c612ec8"
+    },
+    "control\\device\\savedata-after\\268435457\\M1.John00@01\\John00_01.ps4sav": {
+      "bytes": 1054,
+      "sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+    },
+    "control\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\Launcher_Profile": {
+      "bytes": 122,
+      "sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b"
+    },
+    "control\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\John00_AutoSave.ps4sav": {
+      "bytes": 1051,
+      "sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81"
+    },
+    "control\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\TrilogyGamerProfile": {
+      "bytes": 129,
+      "sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6"
+    },
+    "control\\device\\savedata-after\\268435457\\M1.GamerProfile\\GamerProfile.ps4sav": {
+      "bytes": 2629,
+      "sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e"
+    },
+    "control\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162"
+    },
+    "control\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "control\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6"
+    },
+    "control\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "control\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6"
+    },
+    "control\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "control\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d"
+    },
+    "control\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "control\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd"
+    },
+    "control\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    }
+  },
+  "disk_free_bytes": {
+    "C": 273056104448,
+    "V": 207326543872
+  }
+}
