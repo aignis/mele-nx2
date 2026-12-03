@@ -3,7 +3,7 @@ import subprocess,json,hashlib,tarfile,io,sys,os,shlex,shutil
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2745';O.mkdir(exist_ok=True)
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 read=lambda p:json.loads(Path(p).read_text())
-G=['git','-C',str(W)];C=subprocess.check_output(G+['rev-parse','HEAD'],text=True).strip();S=O/'source';S.mkdir(exist_ok=True)
+G=['git','--git-dir='+str(R/'.git/worktrees/t2432-collector'),'--work-tree='+str(W)];C=subprocess.check_output(G+['rev-parse','HEAD'],text=True).strip();S=O/'source';S.mkdir(exist_ok=True)
 with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(G+['archive',C,'runtime','scripts/t1987'])))as t:t.extractall(S,filter='data')
 sys.path.insert(0,str(S/'scripts/t1987'));from compile_with_receipt import compile_with_receipt
 T=Path('/tmp/me1-build/t2745');T.mkdir(parents=True,exist_ok=True)
@@ -40,3 +40,4 @@ else:
  for task in ['t2715','t2731']:
   D=O/task;B=read(R/'out/132-cpu-memory-probe-prepared/link-command.json');cmd=B['command'];cmd=[str(R/('out/'+task+'/main.o'))if x.endswith('/main132.o')else str(R/('out/'+task+'/drv0.o'))if x.endswith('/probe132.o')else str(R/'out/t2602/driver/lib/libouncevk.a')if x=='-lvulkan'else x for x in cmd]
   selected={x:sha(x)for x in cmd if Path(x).is_file()};finish(D,cmd,selected,'T2745-'+task)
+
