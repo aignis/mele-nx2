@@ -1,0 +1,101 @@
+{
+  "task": "T2491",
+  "status": "COLLECTED_VERIFIED_END_NOT_ESTABLISHED",
+  "utc": "2026-12-03T11:59:16.163731+00:00",
+  "build": "c40e5a6bf457e7acb465ffb51cdfe460",
+  "run": "fc212126d7c87adfcdf54e3643670989",
+  "remote": "/me1/runs/c40e5a6bf457e7acb465ffb51cdfe460/fc212126d7c87adfcdf54e3643670989",
+  "local": "V:\\masseffect\\me1-sw2\\out\\t2491\\collection\\c40e5a6bf457e7acb465ffb51cdfe460\\fc212126d7c87adfcdf54e3643670989",
+  "manifest": "V:\\masseffect\\me1-sw2\\out\\t2491\\collection\\manifest.sha256.json",
+  "manifest_sha256": "4a77a58254ad9517d4ca185715195ccb42351040f499267a36e853f8f26a943d",
+  "file_count": 16,
+  "bytes": 2399075,
+  "verification": "16/16 local sizes and SHA256 rechecked against FTP collection manifest; remote LIST sizes verified by tools/sw2_ftp get",
+  "nro_build_id_source": "First 16 bytes at NRO offset 0x40, lift_nro_io.c:39-52; RUN_BEGIN exact match. Only one session listed for exact F4 build.",
+  "nro_sha256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3",
+  "upload_receipt": "metadata/tasks/T2471/ftp.json",
+  "upload_end_utc": "2026-12-03T11:34:29.964774+00:00",
+  "upstream_first_local": "2026-12-03 12:37:03.514",
+  "upstream_last_local": "2026-12-03 12:41:19.850",
+  "upstream_elapsed_seconds": 256.336,
+  "chronology_limit": "Upstream local console wall timestamps start 12:37:03 after 12:35 upload window; no photo frame/time association. Persisted interval is not proof of reported ten-minute duration.",
+  "config": [
+    {
+      "line": 25,
+      "text": "OVERLAY CONFIG_IO stage=load_primary errno=22 rc=0x00000000"
+    },
+    {
+      "line": 26,
+      "text": "OVERLAY CONFIG_IO stage=load_backup errno=22 rc=0x00000000"
+    },
+    {
+      "line": 27,
+      "text": "OVERLAY CONFIG_LOAD path=sdmc:/me1/overlay.cfg ok=0 errno=22 resolution=0"
+    },
+    {
+      "line": 31,
+      "text": "LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200"
+    },
+    {
+      "line": 32,
+      "text": "LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200"
+    },
+    {
+      "line": 33,
+      "text": "LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200"
+    },
+    {
+      "line": 35,
+      "text": "LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200"
+    },
+    {
+      "line": 36,
+      "text": "LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200"
+    },
+    {
+      "line": 2,
+      "text": "T1357 phase=cfg_frozen frozen=1 requested=0 cfg_valid=1 supported=0 enabled=0 rc=-2147483647 created=0 buffer=0x0 size=0xf8000000 queried_va=0x0 va_valid=0 reserved_candidate=[0x0,0x0) sparse_space=0x0 max_buffer=0x0 backing=NONE bind=NONE covers_window=0 import_seen=0 import_ge4g=0 guard_accredited=0"
+    },
+    {
+      "line": 4,
+      "text": "T1357 phase=OFF_UNACCREDITED frozen=1 requested=0 cfg_valid=1 supported=1 enabled=0 rc=-2147483647 created=0 buffer=0x0 size=0xf8000000 queried_va=0x0 va_valid=0 reserved_candidate=[0x0,0x0) sparse_space=0x8000000000 max_buffer=0x100000000 backing=NONE bind=NONE covers_window=0 import_seen=0 import_ge4g=0 guard_accredited=0"
+    }
+  ],
+  "renderarea": [
+    {
+      "line": 34,
+      "text": "T633 sample=0 timestamp_ns=158513449252192 draw=1 selected_boot=Original render_area=0,0,1920,1080 layers=1 colors=1 views=1"
+    }
+  ],
+  "sampler_count": 49,
+  "last_sampler": {
+    "line": 2999,
+    "text": "build=c40e5a6bf457e7acb465ffb51cdfe460 run=fc212126d7c87adfcdf54e3643670989 tick=158765934 SAMPLER seq=49 errno=0 snapshot_busy=0 snapshot_error=0 final=0 PROFILE valid=1 frames=3200 F_ns=252147913824 R_ns=88177278848 scan_ns=19042298112 upload_ns=0 drain_ns=309984 finish_ns=1235296 api_fail=38 api_wait_ns=20185216 bytes_hashed=33689604096 invalidations=340160 gen_skips=240092433 scan_unmapped=0 never_gpu_modified=5577 upload_unscanned=0 error_valid=0 error_count=0 operation= message= bridge_try_fail=0 bridge_wait_ns=0 bridge_errors=0 shutdown_valid=0 apply_attempted=0 apply_failed=0 drain_attempted=0 drain_completed=0 drain_failed=0 abandoned=0 apply_error= drain_error= affinity_generation=8 guest_valid=1 guest_updates=1 guest_process=3f guest_chosen=1 guest_before=1 guest_after=3f guest_core=0 guest_ideal=0 guest_priority=44 guest_rc=0,0,0,0,0 cp_valid=1 cp_updates=1 cp_process=3f cp_chosen=10 cp_before=3f cp_after=3f cp_core=0 cp_ideal=4 cp_priority=43 cp_rc=0,0,0,0,0 pending_ops_valid=1 pending_ops_updates=1 pending_ops_process=3f pending_ops_chosen=10 pending_ops_before=3f pending_ops_after=3f pending_ops_core=0 pending_ops_ideal=4 pending_ops_priority=59 pending_ops_rc=0,0,0,0,0 audio_valid=1 audio_updates=1 audio_process=3f audio_chosen=20 audio_before=1 audio_after=3f audio_core=0 audio_ideal=5 audio_priority=44 audio_rc=0,0,0,0,0 input_valid=1 input_updates=1 input_process=3f input_chosen=20 input_before=1 input_after=3f input_core=0 input_ideal=5 input_priority=44 input_rc=0,0,0,0,0 aux_valid=1 aux_updates=3 aux_process=3f aux_chosen=20 aux_before=3f aux_after=3f aux_core=0 aux_ideal=5 aux_priority=59 aux_rc=0,0,0,0,0 gpu_ns=82934901536 gpu_ts_submits=25657 unmap_bumps=0 pages_never=266318 pages_known_rehash=7958683 submits=25660 fin_eop=0 fin_relmem=0 fin_buf=0 fin_img=0 fin_present=0 fin_other=3 img_upload_bytes=89590523136 rt_reuploads=0 t450_gpu_dirty_marks=24518 stencil_refreshes=11408 cp_pm4_ns=81702520768 cp_t351_flush_ns=10718806944 cp_upload_ns=4736159968 cp_detile_ns=4814746912 cp_stencil_ns=283266080 cp_submit_ns=8365623104 cp_ms=27.555400 game_ms=51.240341 gpu_ms=25.917157 vma_mb=2600.031250 cpu_main_ms=2472 cpu_cp_ms=2375 cpu_pend_ms=142 cpu_top=t21:2699ms,t18:522ms,t1:215ms,t19:155ms gpu_wait_ms=0 spin_wait_ms=0 sleep_wait_ms=146 game_cpu_ms=2472 clk_cpu_mhz=998 clk_gpu_mhz=1007 clk_emc_mhz=3200 clk_rc=0x0 vkpc_saves=4 vkpc_save_ms=1334.481 vkpc_bytes=8153462 vkpc_first_skip=busy vkpc_skip=busy vkpc_profile=ready vkpc_errno=0 vkpc_skip_empty=0 vkpc_skip_clean=172 vkpc_skip_interval=1218 vkpc_write_errors=0 T63 scope=global req=0 bink_active=0 effective=0 default=0 transitions=0 open=2 close=2 submit=25660 eligible=25660 wait=0 returned=0 attempts=0 ok=0 timeout=0 error=0 result=0 tick=25660 wait_tick=0 duplicate=0 dcb_begin=0 dcb_end=0 dcb_live=0 dcb_submit=0 dcb_wait=0 row_tick=25660 row_dcb=0 row_live=0 row_wait=0 row_attempts=0 row_result=0"
+  },
+  "exit_evidence": {
+    "run_end": [],
+    "upstream_tail": "[2026-12-03 12:41:19.850] [t8] [info ] [Render] <Info> (T8Main) cache_storage.cpp:166 Close: Cache dumped",
+    "terminal_tail": "TERMINAL schema=1 build=c40e5a6bf457e7acb465ffb51cdfe460 run=fc212126d7c87adfcdf54e3643670989 anchor=0x000000000e50b620 seq=274 ns=158767538853568 tid=3524 slot=-1 generation=0 event=stderr_critical io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=none site=0x0000000000000000 caller=0x0000000000000000 arg0=0x0000000000000000 result=0x0000000000000000 returned=0 payload_length=10 truncated=0 payload= io_error=",
+    "limit": "Cache dumped is recorded, but RUN_END and a final sampler are absent. User test completion does not explicitly establish process termination; do not infer clean exit."
+  },
+  "archive": {
+    "remote_performed": false,
+    "reason": "No RUN_END/final sampler or explicit process-stopped confirmation. Preserve pending run; archive only after termination is established.",
+    "local_zip": "V:\\masseffect\\me1-sw2\\out\\t2491\\session-evidence.zip",
+    "sha256": "11b2675d3dd0c5734323dc0012209e8d62c5ffc08d04f6a4a9511a6dc47828cf"
+  },
+  "investigator_inputs": [
+    "t8-telemetry.log: 49 SAMPLER records including cp/game/gpu timing and synchronization counters",
+    "t8-upstream.log: renderer chronology/shader/pipeline messages",
+    "terminal.log: thread lifecycle/heartbeats; not all entries indicate terminal failure",
+    "t8-buffer.log: buffer upload/invalidation diagnostics",
+    "overlay.log and emergency.log: configuration/clock evidence"
+  ],
+  "limitations": [
+    "No new physical test",
+    "No renderer changes",
+    "No new FTP client",
+    "Blackbox binary/status and candidate115-final.log are empty; preserved as downloaded",
+    "No GPU OOM/DeviceLost attribution from file names or last log entry"
+  ]
+}
