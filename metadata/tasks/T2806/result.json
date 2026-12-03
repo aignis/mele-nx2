@@ -1,0 +1,273 @@
+{
+  "task": "T2806",
+  "status": "COMPLETE_8_PAIRS",
+  "source_commit": "c9a6b8f097e9208f171d79f2685d7c56bba38491",
+  "source_base": "be534629f915d8913af469c56ee72c2ab6414f63",
+  "utc": "2026-12-03T23:59:57.479315+00:00",
+  "metrics": {
+    "principal": {
+      "modes": {
+        "off": {
+          "n": 8,
+          "mean": 24.338534215346392,
+          "sd": 0.3112864430755624,
+          "min": 23.9433233222945,
+          "max": 24.963114376687116,
+          "cv_percent": 1.2789859911912207,
+          "median": 24.31542285776284,
+          "mad": 0.13600359340788515,
+          "values": [
+            24.345898262094305,
+            24.963114376687116,
+            24.043127540223136,
+            24.355671053497943,
+            24.284947453431375,
+            23.9433233222945,
+            24.522099450679267,
+            24.250092263863497
+          ]
+        },
+        "on": {
+          "n": 8,
+          "mean": 24.34139676836597,
+          "sd": 0.2510156127263064,
+          "min": 23.94054432668622,
+          "max": 24.654968722929937,
+          "cv_percent": 1.0312292885859606,
+          "median": 24.449870562211007,
+          "mad": 0.1422819935823192,
+          "values": [
+            23.94054432668622,
+            24.654968722929937,
+            24.091217635135138,
+            24.13692686627566,
+            24.529336388656716,
+            24.452972967980298,
+            24.47843908282209,
+            24.446768156441717
+          ]
+        }
+      },
+      "median_delta_percent": 0.5529317965582647,
+      "paired_percent": [
+        -1.6649783509496086,
+        -1.2344038852978856,
+        0.20001597059928766,
+        -0.8981242468819817,
+        1.006339155948277,
+        2.128566861105896,
+        -0.17804498324048845,
+        0.8110315228420761
+      ],
+      "paired_mean_percent": 0.021300255515696587,
+      "paired_sd_points": 1.2745810141552267,
+      "paired_95CI_percent": [
+        -1.04427613863334,
+        1.0868766496647329
+      ],
+      "interpretation": "No automatic optimization acceptance; compare effect with variation; DVFS applies"
+    },
+    "thor_submission_thread": {
+      "modes": {
+        "off": {
+          "n": 8,
+          "mean": 28.332085714409054,
+          "sd": 0.36993348816650096,
+          "min": 27.895469639623748,
+          "max": 28.97771703251534,
+          "cv_percent": 1.3057051002015048,
+          "median": 28.249026824824476,
+          "mad": 0.3030199021370432,
+          "values": [
+            28.62009595162278,
+            28.97771703251534,
+            28.128295356429827,
+            27.895469639623748,
+            28.57154694485294,
+            28.147827498521586,
+            27.965507140578854,
+            28.350226151127362
+          ]
+        },
+        "on": {
+          "n": 8,
+          "mean": 28.481003271295116,
+          "sd": 0.4393003124581904,
+          "min": 27.945506743695013,
+          "max": 29.17114529745223,
+          "cv_percent": 1.5424327165502063,
+          "median": 28.54526502776394,
+          "mad": 0.3782060736314161,
+          "values": [
+            27.945506743695013,
+            29.17114529745223,
+            28.039798914806113,
+            28.054346187096776,
+            28.424532588656714,
+            28.81075833435961,
+            28.665997466871165,
+            28.73594063742331
+          ]
+        }
+      },
+      "median_delta_percent": 1.048666932055653,
+      "paired_percent": [
+        -2.3570473315953966,
+        0.6675069147781709,
+        -0.31461715152776293,
+        0.5695424723997311,
+        -0.5145481148780107,
+        2.355175851041591,
+        2.5048368433693735,
+        1.3605340720733938
+      ],
+      "paired_mean_percent": 0.5339229444576363,
+      "paired_sd_points": 1.607166278384814,
+      "paired_95CI_percent": [
+        -0.809701688813929,
+        1.8775475777292017
+      ],
+      "interpretation": "No automatic optimization acceptance; compare effect with variation; DVFS applies"
+    }
+  },
+  "optimization_accepted": false,
+  "interpretation": "No automatic integration; assess paired CI and within-mode variation; no FPS or physical GPU/CP claim",
+  "limits": [
+    "CPU ms per SubmitFlip request, not rendered frame",
+    "Thor renderer and GPU/physical CP not linked; slot15 is submission thread CPU",
+    "DVFS; paired CI is descriptive and cannot remove thermal or frequency confounding",
+    "T2809: Thor mathematical calls still resolve by name, unlike accepted Switch direct-ID math dispatch. This bank does not reproduce that Switch route; Thor CPU results cannot establish a Switch improvement or its magnitude. Bank correction remains a separate validation change.",
+    "No simpleperf; GFX_DIAG=0; typed state and exact transform invariant"
+  ],
+  "evidence": {
+    "evaluation.json": "98b4d8537d56f6e57c35f86668d0225b9fd22789af532cf273f342d8d80dbb39",
+    "correctness.json": "053cb8c56b264e41103ea4189e63e5b984d6b847bd40b3017d851f321b5f8178",
+    "approval.json": "088fe02266773f189934ab397b74ba9eaea320dd8b83513d6d5262dcf7b3cbd8",
+    "baseline-equivalence.json": "91dafd486a8c8abdc501952bc540271244c0daab8f52856f916cbb989981a3d7",
+    "baseline-native.receipt.json": "e1adcbc94a5e819b070945f27b35ce0f1800d8e7cfdf20b964d1f51f5b6b0f01",
+    "baseline-switch.receipt.json": "cbd2da9fba3f3d36e79faa100dd7a2c4488ac26cd128c8488076315a9fdcee75",
+    "candidate-native.receipt.json": "2f086464d8c01cd19de71389df5ca4b92b8ae94b305d090f11a6ee71da098db4",
+    "candidate-switch.receipt.json": "ab69170b844ef390c1618476d74b01d38072c7d9e8ed73d36b00654600de18a1",
+    "on/receipt.json": "a4f8121ba75f901d42e700ee1427f45953b4cad088fdad73b96460ffbae3d734",
+    "on/thor-manifest.json": "78d45fabf8d82964c9a111712ecda97cd7eb07f8d1457fa29cc9f04a7647f659",
+    "off/thor-manifest.json": "8f922ff525e8001e5388a9b1fd25e816ea32794aaabf8b16d7cf59730cf384cc"
+  },
+  "runs": {
+    "0": {
+      "result.json": "37306ca9b41955429613e8df917f9ac359f98c8928d44603e0d6d7170ce9c8fa",
+      "startup-proof.json": "6cd46de9ee9a9ef3817757d5065a3aae4918adba93de6b9e12d16b7b7c5849c2",
+      "snapshots.jsonl": "631c1085ee584278b13fa9c11d8ee8684e84cf67f2f54616fdaa2862256c9bf4",
+      "clocks.jsonl": "435b5de94cda56917aa3c396c09ab9c23ee290d886a7705955070ca34c01103f",
+      "thor-manifest.json": "8f922ff525e8001e5388a9b1fd25e816ea32794aaabf8b16d7cf59730cf384cc"
+    },
+    "1": {
+      "result.json": "7753709d667166be8c44d0a0480208023d58dd64f9d4338f49b3a0d26ee275e7",
+      "startup-proof.json": "53425e2b2b600fdb447df34f5248484411ea67c0332350ee1720dc3b2bed05d1",
+      "snapshots.jsonl": "c3303d2f1a82a7eb3c85df02af28c5fd6f243b45f4ae7bb2d9257c48eead7f5d",
+      "clocks.jsonl": "aac51a807f0c975aa5442c7e409d35cacd08dc5837c5fe0dc4a40e1a33de97c1",
+      "thor-manifest.json": "78d45fabf8d82964c9a111712ecda97cd7eb07f8d1457fa29cc9f04a7647f659"
+    },
+    "2": {
+      "result.json": "943240cc0d06269ca8557ebcb59cb90d3858f612bd3757d4bd306de4730a3c8f",
+      "startup-proof.json": "7ffa9065a031b8b2b3c7ffdcdeb5b0f9f0119612f296903d49972979a629a460",
+      "snapshots.jsonl": "9c1e9281597f3cb23592a479496179224a69cbe9257aa50346d71f127061551e",
+      "clocks.jsonl": "bb688c0697079c1ccf8355eb1d9ad024c16241e8706044a3ad2f68bccafe12de",
+      "thor-manifest.json": "8f922ff525e8001e5388a9b1fd25e816ea32794aaabf8b16d7cf59730cf384cc"
+    },
+    "3": {
+      "result.json": "e9339a6109376e14f6dd6fa3907a836d4e17472128563dc4f6948ac37c052ed5",
+      "startup-proof.json": "9eb197d0c6627bd04a26c1287324c8a5d543e078c4f33ac1537d5370badeb83f",
+      "snapshots.jsonl": "0766ae9ef8212b5e821010f798e9c90e9216a348619e8a9e7b5547a508886ca8",
+      "clocks.jsonl": "c5610fe6f6ec80a99733994100373963e9db656d5774736d6c43f875b5bb176f",
+      "thor-manifest.json": "78d45fabf8d82964c9a111712ecda97cd7eb07f8d1457fa29cc9f04a7647f659"
+    },
+    "4": {
+      "result.json": "3821147c5632b0fec0ee96f4687929bf668e06cdd92026b11c73efc648890b7f",
+      "startup-proof.json": "dbaabbbc453cb10ac8b8d9dcad25761192147f4ee97a1ea8d2836227cce103f3",
+      "snapshots.jsonl": "5d87e27daa98e0a728eb697d4874cc73d26a642fcc8925f21ffc7dbb94719c43",
+      "clocks.jsonl": "d77a8788daefd90c96a51f9150a5590e83cb4f6cf908a24766e5a0770a9c4680",
+      "thor-manifest.json": "8f922ff525e8001e5388a9b1fd25e816ea32794aaabf8b16d7cf59730cf384cc"
+    },
+    "5": {
+      "result.json": "1b2bd36c2ef28fdede60691250aa01942a366561f98b48eb8bbdc44be30a19c9",
+      "startup-proof.json": "4ff75336a1a8d1b0b3808d84f933eab2b5bc7098c56fd3867deb71a798b1ec8f",
+      "snapshots.jsonl": "5dac942553c89c8e2b4e76c63f2826dabc4b74051788f0e9dd83efe8b7d47127",
+      "clocks.jsonl": "01edac6537357573d5870b82ff0f388ec7f97939eab176d13425a5ab24ae4ead",
+      "thor-manifest.json": "78d45fabf8d82964c9a111712ecda97cd7eb07f8d1457fa29cc9f04a7647f659"
+    },
+    "6": {
+      "result.json": "a68b74fe47a3969255ed493a1b531f3064f73630b1113241a95d16e187697bb4",
+      "startup-proof.json": "32d520e3c1701a5435ba0f9b283ed9be01dd5bb349b8416b766b40c7d003874a",
+      "snapshots.jsonl": "fb82d09a9f6c5fcc366b386dfaec529136fb3cf33f8d7d40d476a4cefe0bb419",
+      "clocks.jsonl": "88f12ae12e36e971083695acb459d11ab31af90ad6d00a635934d94ba6f82ce4",
+      "thor-manifest.json": "8f922ff525e8001e5388a9b1fd25e816ea32794aaabf8b16d7cf59730cf384cc"
+    },
+    "7": {
+      "result.json": "f0da5bc0909c31aaad6a9ab5afe86ce6c95f033bd27293926c072c3666d60689",
+      "startup-proof.json": "b555ba1ad7e62c7e6770eca398ace06feeb4a234e79d3dcba94f619f5aa7101f",
+      "snapshots.jsonl": "05fa225ffe5e794dd3238021e6d41ee849cee0d7ee9b28b492766159a266ff05",
+      "clocks.jsonl": "3524cb4279af7c55b17df1b2d95a539189b5f9409e87c652e64afc40fad78783",
+      "thor-manifest.json": "78d45fabf8d82964c9a111712ecda97cd7eb07f8d1457fa29cc9f04a7647f659"
+    },
+    "8": {
+      "result.json": "24a71436c69a7f42b59f9acb0d70488a0e5a32ed56508b4f4f7f3cbf1cd39494",
+      "startup-proof.json": "2b5d8e0f205f2ba4c1e02f0563caae79d6347dfab6ea508a7751bbbdd761cac2",
+      "snapshots.jsonl": "d8517f0d1b406567f20d9c990c0cdbdbc81f681eb8439532df3fb4873031c54d",
+      "clocks.jsonl": "13a502ff7ec3da8fb8fb0970b4ca53805544effd26540db0e640a4d5f881bf39",
+      "thor-manifest.json": "8f922ff525e8001e5388a9b1fd25e816ea32794aaabf8b16d7cf59730cf384cc"
+    },
+    "9": {
+      "result.json": "00c670e69811f88f18fa52f2172e6c608c7f6759a2937c1178315d98e7f73f87",
+      "startup-proof.json": "e71df31cb1e6d33e63143db93532d605aeba0f2f2959b49f081711ec9cce3fc3",
+      "snapshots.jsonl": "2a822eb0dac5aaa97aa9099b3c1d6a7fed622e1252bed9f8d33810f0c2f45ba7",
+      "clocks.jsonl": "29318785a4798d22efcc295a503c8b7c18e8734682edb1f7d274900379736021",
+      "thor-manifest.json": "78d45fabf8d82964c9a111712ecda97cd7eb07f8d1457fa29cc9f04a7647f659"
+    },
+    "10": {
+      "result.json": "402722a6f66c8c8c5b5524e3d7c004bbae50a12b4a9cf4c6159c743a04feae55",
+      "startup-proof.json": "0c5a37b0ee18dc0092616b645e951a5976c97191083c29a326672e0f1483c6d1",
+      "snapshots.jsonl": "2d378dc028cd3d8423783353aca142286bcf7b240099b6dd82a1e0339aec9c2a",
+      "clocks.jsonl": "80c1abb8dfd582bb922d73586f4c124ddc245ef7218973a69cf9c77159361b11",
+      "thor-manifest.json": "8f922ff525e8001e5388a9b1fd25e816ea32794aaabf8b16d7cf59730cf384cc"
+    },
+    "11": {
+      "result.json": "21b8c33d0860364a37a979cc31f0f4963b067e34e22904e27a2dccf5468d0901",
+      "startup-proof.json": "60d8bf0b19b619a013a8fdd37528321a1ff4f04e4ebabc8d556e7b524c3be6b5",
+      "snapshots.jsonl": "f34f72243390bad47010f52bb0a465acd35346ad816243e914f6d55981367d32",
+      "clocks.jsonl": "475a355d6743edb976e13eacd6896d3235fd994315ca927ed2815c81d01c74ba",
+      "thor-manifest.json": "78d45fabf8d82964c9a111712ecda97cd7eb07f8d1457fa29cc9f04a7647f659"
+    },
+    "12": {
+      "result.json": "a6c7ad56390db953304064d8df2251311247ed00f17dfad4367ec820c030b304",
+      "startup-proof.json": "53ce9b340b247467f6c5564370fabfdbf1b52881b8535e03c0cfac49b0248227",
+      "snapshots.jsonl": "7622edbd8042d7a5114f69eff6afbb73acd6a6f8c0e05b536101375891f71dad",
+      "clocks.jsonl": "6375ac71f582724dd54ced9ba66ac00c95cba766bb9184a5b1bc9979cab9856e",
+      "thor-manifest.json": "8f922ff525e8001e5388a9b1fd25e816ea32794aaabf8b16d7cf59730cf384cc"
+    },
+    "13": {
+      "result.json": "246867c5ec131e0008018e8f5929c63e316578d219d43df9ec6c758611477b19",
+      "startup-proof.json": "30a42ced957e44ea15542740debc51346849bfea3b64c8fe1ce1a6dbba424351",
+      "snapshots.jsonl": "bcf8282722215860071289e9c9ffe3fc0899e599d9d0f241a10b2b264b9a6c93",
+      "clocks.jsonl": "11575689eb3368f7fdca3bc8faf35ba5bd6e590014150499ff7342ee7aa19e68",
+      "thor-manifest.json": "78d45fabf8d82964c9a111712ecda97cd7eb07f8d1457fa29cc9f04a7647f659"
+    },
+    "14": {
+      "result.json": "293ca0100fa4eed24b9f32bb87ddfbd74bad192a60a46d0e171444c51f3e4ef0",
+      "startup-proof.json": "ad897b97b6695e8fdaffeaff6b8f6de7b5b5ce4a24f17ce844ad70beb2557948",
+      "snapshots.jsonl": "1a6d525cd1313d6ad4b1671496c3edee547025a550a4abb4d9f9d8a7098b2aeb",
+      "clocks.jsonl": "4d98becdfd6d7e54f88156ded29f279fda6cafa78d27dc3643b2092e37e5ef2b",
+      "thor-manifest.json": "8f922ff525e8001e5388a9b1fd25e816ea32794aaabf8b16d7cf59730cf384cc"
+    },
+    "15": {
+      "result.json": "3130c8130c72970ac051625e7f016ba7efd00e617e4ebad81e53777ea5d1db45",
+      "startup-proof.json": "a19633a643ba4778d9b8e3f80307cbe9b04b6e143f2d2be7536403e1f5297b7b",
+      "snapshots.jsonl": "e271f64d3fd0982ce2a60f312251d626438faf4f0b3f8cc5e1fca9a44baaba0f",
+      "clocks.jsonl": "0ce0cce4c998f562c2aa9f836de3bfada3f76078ccb498cff694e85b7e7be1f7",
+      "thor-manifest.json": "78d45fabf8d82964c9a111712ecda97cd7eb07f8d1457fa29cc9f04a7647f659"
+    }
+  },
+  "disk": {
+    "C": 255318265856,
+    "V": 168119238656
+  }
+}
