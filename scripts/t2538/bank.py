@@ -9,7 +9,7 @@ prefix=prefix.replace("'/tmp/me1-build/t2512-candidate'","'/tmp/me1-build/t2538-
 sys.argv=[sys.argv[0],str(R),str(O)]
 ns={};exec(prefix,ns);cpp=ns['cpp']
 cpp='#include "t2538_indirect_owner.h"\n'+cpp
-cpp=cpp.replace('bool range(u64 a,u64 n){return a>=0x400000 && n<=0x1000000 && a+n<=0x2000000;}', 'bool range(u64 a,u64 n){return a>=0x400000 && n<=0x1000000;}\nbool indirect_producer_seen=false;')
+cpp=cpp.replace('bool range(u64 a,u64 n){return a>=0x400000 && n<=0x1000000 && a+n<=0x2000000;}', 'bool range(u64 a,u64 n){return a>=0x400000 && n<=0x1000000;}')
 cpp=cpp.replace('std::atomic<bool> allowed[4]{};', 'std::atomic<bool> allowed[4]{};std::atomic<bool> gate{};std::vector<u32> consumed;')
 a=cpp.index(' Task Leaf(');z=cpp.index(' Task ProcessSubmitDone();',a)
 cpp=cpp[:a]+r'''
@@ -35,7 +35,7 @@ cpp=cpp[:a]+r'''
 cpp+=r'''
 using namespace std::chrono_literals;
 void until(auto p){auto end=std::chrono::steady_clock::now()+3s;while(!p()){assert(std::chrono::steady_clock::now()<end);std::this_thread::yield();}}
-void reset(){T8::Profile::snapshots.errors=0;context=std::make_unique<Context>();gate=false;consumed.clear();indirect_producer_seen=false;invalidations.Open(0x400000,~u64{});context->gpu->Start();}
+void reset(){T8::Profile::snapshots.errors=0;context=std::make_unique<Context>();gate=false;consumed.clear();T2538::producer_seen=false;invalidations.Open(0x400000,~u64{});context->gpu->Start();}
 std::vector<u32> ib(u32* child,size_t n,u32 op=0x3f){auto p=reinterpret_cast<uintptr_t>(child);assert(p>>48==0);return {0xc0020000|(op<<8),u32(p),u32(p>>32),u32(n)};}
 int send(std::vector<u32>& d){LiftVcSpan span{0x500000,d.data(),u32(d.size())};return lift_vc_submit_gfx(&span,1,nullptr,0);}
 void drain(){context->work->Run([]{context->wait_pending();});}
@@ -58,6 +58,10 @@ int main(){
  LiftVcSpan de_span{0x500000,root.data(),4},ce_span{0x600000,ce.data(),4};
  auto ce_submit=std::async(std::launch::async,[&]{return lift_vc_submit_gfx(&de_span,1,&ce_span,1);});until([]{return probes.load()>0;});assert(ce_submit.wait_for(40ms)==std::future_status::timeout);gate=true;assert(ce_submit.get()==0);drain();assert((consumed==std::vector<u32>{66}));context.reset();
  puts("PASS nested CE producer generates initially invalid DE commands; live dependency preserved");
+ reset();leaf={0xc0001000,11};root=ib(leaf.data(),leaf.size());T2538::ObserveExternal(producer);
+ auto external=std::async(std::launch::async,[&]{return send(root);});until([]{return probes.load()>0;});assert(external.wait_for(40ms)==std::future_status::timeout);leaf[1]=88;gate=true;assert(external.get()==0);drain();assert((consumed==std::vector<u32>{88}));context.reset();
+ puts("PASS prior external producer forces live command reads across submits");
+
  reset();root=ib(leaf.data(),2);auto self=reinterpret_cast<uintptr_t>(root.data());root[1]=u32(self);root[2]=u32(self>>32);root[3]=4;assert(send(root)==-EIO);assert(T2538::registry.edges.empty());context.reset();
  puts("PASS cyclic graph rejected at bounded depth without publication or registry leak");
 

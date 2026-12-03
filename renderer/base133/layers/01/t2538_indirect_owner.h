@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include <cstdint>
+#include <atomic>
 #include <span>
 #include <vector>
 #include <deque>
@@ -16,6 +17,8 @@ struct Registry {
  std::map<const uint32_t*, std::span<const uint32_t>> edges;
 };
 inline Registry registry;
+// Shared with unowned GFX/ASC submissions; no Liverpool/Task layout changes.
+inline std::atomic<bool> producer_seen{};
 inline std::span<const uint32_t> Resolve(const uint32_t* packet, std::span<const uint32_t> live) {
  std::lock_guard lock(registry.mutex);
  auto it=registry.edges.find(packet);
@@ -89,4 +92,11 @@ struct Commands {
   catch(...){for(auto& [key,value]:edges)registry.edges.erase(key);throw;}
  }
 };
+inline void ObserveExternal(std::span<const uint32_t> d,std::span<const uint32_t> c={}) noexcept {
+ try {
+  Commands audit;audit.Audit(d);audit.Audit(c);
+  // Unowned indirect command graphs have no immutable version to audit here.
+  if(audit.live || audit.has_indirect)producer_seen.store(true,std::memory_order_release);
+ }catch(...){producer_seen.store(true,std::memory_order_release);}
+}
 } // namespace T2538

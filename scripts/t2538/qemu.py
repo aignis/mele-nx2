@@ -4,6 +4,11 @@ Cross C++ headers are extracted under /tmp, without installing system packages.
 from pathlib import Path
 import subprocess,json,hashlib
 W=Path('/tmp/me1-build/t2538-bank');O=Path('/mnt/v/masseffect/me1-sw2/out/t2538/bank');R=W/'source';H=Path('/tmp/me1-build/t2538-cross/extracted/usr/aarch64-linux-gnu/include/c++/13')
+if not H.exists():
+ cross=Path('/tmp/me1-build/t2538-cross');cross.mkdir(parents=True,exist_ok=True)
+ subprocess.run(['apt-get','download','libstdc++-13-dev-arm64-cross'],cwd=cross,check=True,capture_output=True)
+ packages=list(cross.glob('libstdc++-13-dev-arm64-cross*.deb'));assert len(packages)==1
+ subprocess.run(['dpkg-deb','-x',str(packages[0]),str(cross/'extracted')],check=True)
 W.mkdir(parents=True,exist_ok=True);(W/'bank.cpp').write_bytes((O/'bank.cpp').read_bytes())
 include=R/'renderer/base133/layers/01';include.mkdir(parents=True,exist_ok=True)
 commit=json.loads((O.parent/'objects.json').read_text())['source_commit']

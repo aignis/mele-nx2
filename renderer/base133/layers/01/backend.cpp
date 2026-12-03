@@ -206,8 +206,7 @@ static vk::Format videoout_format(Libraries::VideoOut::PixelFormat f){
 }
 std::atomic<uint64_t> wait_gpu_idle_ns{}, finish_ns{}, wait_idle_ns{};
 bool range(u64,u64);
-// Sticky until Context replacement: prior GPU work may still produce command data.
-bool indirect_producer_seen=false;
+
 
 // One FIFO for API operations, distinct from Liverpool's priority command queue.
 // API admission never holds execution_mutex while CP processes an older frame.
@@ -306,7 +305,7 @@ struct CapturedSubmit {
   for(size_t i=0;i<nc;++i)require(same(out.c[i],cs[i]),"capture changed CCB metadata");
   auto commands=std::make_shared<T2538::Commands>();
   commands->root_owner=out.owner;commands->bytes=out.bytes;
-  commands->live=indirect_producer_seen;
+  commands->live=T2538::producer_seen.load(std::memory_order_acquire);
   auto read=[](uint64_t address,size_t count)->std::span<const uint32_t>{
    require(range(address,count*4),"indirect commands outside guest arena");
 #ifdef __SWITCH__
@@ -320,7 +319,7 @@ struct CapturedSubmit {
   // CE may produce a DE indirect; classify its nested stream first.
   for(auto& c:out.c)commands->Scan({c.words,c.dwords},read);
   for(auto& d:out.d)commands->Scan({d.words,d.dwords},read);
-  indirect_producer_seen|=commands->live;
+  if(commands->live)T2538::producer_seen.store(true,std::memory_order_release);
   out.live_indirect=commands->has_indirect && commands->live;
   commands->Install();out.bytes=commands->bytes;out.owner=std::move(commands);
   return out;
@@ -600,10 +599,10 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
 #ifdef __SWITCH__
   Common::PSFAttributes attributes{};attributes.raw=545259552;
   Common::ElfInfo::Instance().InitializeForReplay(0x08008011,0x08008000,attributes,"CUSA19500","Mass Effect","01.00");
-  indirect_producer_seen=false;
+  T2538::producer_seen.store(false,std::memory_order_release);
   auto next=std::make_unique<Context>();next->window.width=width;next->window.height=height;next->window.nwindow=static_cast<NWindow*>(native_window);
 #else
-  indirect_producer_seen=false;
+  T2538::producer_seen.store(false,std::memory_order_release);
   auto next=std::make_unique<Context>(*static_cast<Frontend::WindowSDL*>(native_window));
 #endif
   T1285::Freeze("sdmc:/switch/me1-imported-snapshot.cfg");
