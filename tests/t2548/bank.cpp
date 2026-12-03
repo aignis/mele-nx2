@@ -25,7 +25,7 @@ int main(int argc,char**argv){
   const unsigned slots[]={8,9,10,11,12,13,14,15,16,19,20,21,22,23,24,25,26,27,29,31};
   for(unsigned k:slots)if(a[k]!=b[k]){fprintf(stderr,"FAIL case=%u target=%u near=%u flags=%u aux=%u rcx=%u slot=%u a=%llx b=%llx\n",cases,target,near,flags,aux,rcx,k,(unsigned long long)a[k],(unsigned long long)b[k]);return 1;}
   if(memcmp(a+32,b+32,64*8)||memcmp(ca,cb,sizeof ca)||memcmp(ma,mb,sizeof ma)){fprintf(stderr,"FAIL SIMD/context/memory case=%u\n",cases);return 1;}
-  if(a[19]<=63)outputs[a[19]]++;else if(a[19]==UINT64_MAX)outputs[64]++;else return 2;
+  if(a[19]<=63)outputs[a[19]]++;else if(a[19]==UINT32_MAX)outputs[64]++;else return 2;
   digest=(digest*0x100000001b3ULL)^a[19]^a[31]^ca[0x9c]^ca[0x9d];cases++;
  }
  unsigned covered=0;for(auto v:coverage)covered+=v!=0;
