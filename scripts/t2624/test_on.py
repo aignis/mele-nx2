@@ -11,9 +11,16 @@ P=S/'runtime/switch/source';inc=['-I'+str(P),'-I'+str(S/'runtime/bare')];flags=[
 test=subprocess.check_output(['git','--git-dir='+str(R/'.git'),'show','fcffee02:scripts/t2230/test.cpp']);(O/'mpsc.cpp').write_bytes(test)
 run('mpsc-build',['clang++-19','-std=c++23','-O1','-pthread','-fsanitize=address,undefined','-DT2217_TRACE=1','-I'+str(P/'t2624_private'),O/'mpsc.cpp','-o',O/'mpsc'])
 run('mpsc',[O/'mpsc'])
-cross=O/'cross';cross.mkdir();run('download-headers',['apt-get','download','libstdc++-13-dev-arm64-cross'])
-# apt download uses the frozen source directory as cwd; retain the package persistently.
-deb=next(S.glob('libstdc++-13-dev-arm64-cross*.deb'));run('extract-headers',['dpkg-deb','-x',deb,cross])
+cross=O/'cross';cross.mkdir()
+if len(sys.argv)>3:deb=Path(sys.argv[3])
+else:
+ run('download-headers',['apt-get','download','libstdc++-13-dev-arm64-cross']);deb=next(S.glob('libstdc++-13-dev-arm64-cross*.deb'))
+# Only real header files: Windows backing does not permit Debian symlinks.
+package=subprocess.check_output(['dpkg-deb','--fsys-tarfile',str(deb)])
+with tarfile.open(fileobj=io.BytesIO(package))as t:
+ for member in t:
+  if member.isfile() and member.name.startswith('./usr/aarch64-linux-gnu/include/'):
+   q=cross/member.name;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(t.extractfile(member).read())
 headers=cross/'usr/aarch64-linux-gnu/include/c++/13'
 sources=['lift_trace_capture.c','lift_trace_capture_switch.c','lift_overlay.c']
 for mode,cc,cxx in [('native','gcc',['clang++-19','-fsanitize=address,undefined']),('arm','aarch64-linux-gnu-gcc',['clang++-19','--target=aarch64-linux-gnu','-nostdinc++','-isystem',str(headers),'-isystem',str(headers/'aarch64-linux-gnu'),'-isystem','/usr/aarch64-linux-gnu/include'])]:
