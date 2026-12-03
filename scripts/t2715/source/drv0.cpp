@@ -28,7 +28,8 @@ extern "C" int drv0_probe(VkPhysicalDevice pd,VkDevice dev,uint32_t family,const
  auto cleanup=[&](){
   // Never free resources referenced by an uncompleted submission. Main watchdog bounds device destruction.
   if(submitted&&!complete)return;
-  if(fence)d.vkDestroyFence(dev,fence,nullptr);if(pool)d.vkDestroyCommandPool(dev,pool,nullptr);
+  if(fence)d.vkDestroyFence(dev,fence,nullptr);
+  if(pool)d.vkDestroyCommandPool(dev,pool,nullptr);
   for(int i=1;i>=0;--i){if(mapped[i])d.vkUnmapMemory(dev,mem[i]);if(buffers[i])d.vkDestroyBuffer(dev,buffers[i],nullptr);if(mem[i])d.vkFreeMemory(dev,mem[i],nullptr);}free(host);
  };
  int status=[&]()->int{
@@ -76,8 +77,10 @@ extern "C" int drv0_probe(VkPhysicalDevice pd,VkDevice dev,uint32_t family,const
   if(!record("end",d.vkEndCommandBuffer(cmd)))return 1;
   VkFenceCreateInfo fc{VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};if(!record("fence",d.vkCreateFence(dev,&fc,nullptr,&fence)))return 1;
   VkQueue queue{};d.vkGetDeviceQueue(dev,family,0,&queue);VkSubmitInfo si{VK_STRUCTURE_TYPE_SUBMIT_INFO};si.commandBufferCount=1;si.pCommandBuffers=&cmd;
-  if(!record("submit",d.vkQueueSubmit(queue,1,&si,fence)))return 1;submitted=true;
-  if(!record("wait_5s",d.vkWaitForFences(dev,1,&fence,VK_TRUE,5000000000ull)))return 1;complete=true;
+  if(!record("submit",d.vkQueueSubmit(queue,1,&si,fence)))return 1;
+  submitted=true;
+  if(!record("wait_5s",d.vkWaitForFences(dev,1,&fence,VK_TRUE,5000000000ull)))return 1;
+  complete=true;
   if(!record("invalidate_GPU_writes",d.vkInvalidateMappedMemoryRanges(dev,1,&ranges[1])))return 1;
   for(size_t n=0;n<bytes;++n){unsigned char expected=(unsigned char)((n*37u)^(n>>8)^0xa5u);if(dst[n]!=expected){char line[160];snprintf(line,sizeof line,"ERROR GPU content offset=%zu expected=%u actual=%u",n,expected,dst[n]);return error(line);}}
   log.Put("PASS GPU copy all bytes verified; sampled BDA/host/map ranges exclude [fe000000,100000000). Global allocator reservation and full arena remain UNPROVEN.");return log.good?0:2;

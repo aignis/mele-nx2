@@ -1,5 +1,5 @@
 """WSL: python3 <checkout>/scripts/t2715/build.py <source-commit>. No linking/FTP."""
-import hashlib,json,subprocess,sys,shutil
+import hashlib,json,subprocess,sys,shutil,tempfile
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 repo=Path('/mnt/v/masseffect/me1-sw2')
@@ -27,7 +27,9 @@ for src in ['main.cpp','drv0.cpp']:
 for name in ['test_va','test_workflow']:
  exe=build/name
  subprocess.run(['g++','-std=c++17','-Wall','-Wextra',str(root/'scripts/t2715/source'/f'{name}.cpp'),'-o',str(exe)],check=True)
- subprocess.run([str(exe)],cwd=build,check=True)
+ args=[str(exe)]
+ if name=="test_workflow":args.append(tempfile.mkdtemp(prefix="workflow-",dir=build))
+ subprocess.run(args,cwd=build,check=True)
 base=repo/'out/t2602/driver/lib/libouncevk.a'
 recipe=dict(task='T2715',source_commit=commit,objects=objects,tests=['VA boundaries/overflow PASS','inherited sonda132 journal/marker/display injected failures PASS'],entry='main (standalone only; replace main and probe132 objects, never add both mains)',control=dict(path=str(base),sha256=sha(base),driver_commit='68c926c2a31b6cf05e7c10df814d878ef84247cf'),link='E2 composes standalone NRO using full archive path and existing sonda132 inherited harness dependencies; preserve link map; no R0 or T2712 modification',marker='sdmc:/switch/me1-drv0.cfg exact bytes 31 0a; absent/invalid => OFF',output='sdmc:/switch/drv0-start-<tick>.log; sdmc:/switch/drv0/run-<tick>.log; watchdog: sdmc:/switch/drv0-timeout-<tick>.log',deadline='50s watchdog exits process on stalled driver/cleanup; 5s fence; successful/error result screen held for new + after release',limits=['No physical execution; compatibility NOT_DECLARED','Small 1MiB aligned import only; full 3758096384-byte arena NOT tested','Sampled VA/BDA/map ranges only, global reservation MUST be inspected in each linked driver','Inherited NRO objects conserved by hash only: E2 must enumerate; no global provenance PASS','Watchdog process exit on driver stall cannot guarantee visible result; durable SD timeout attempted'],candidate_sdk='NOT_LOCATED; see package-origin.json; compose V1 control now, same objects for candidate when supplied')
 (out/'composition.json').write_text(json.dumps(recipe,indent=2)+'\n')
