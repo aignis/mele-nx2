@@ -1,0 +1,825 @@
+{
+  "task": "T2775",
+  "sources": [
+    {
+      "original_path": "renderer/base133/layers/01/backend.cpp",
+      "integration_path": "diagnostics/t2760/source/renderer/base133/layers/01/backend.cpp",
+      "sha256": "5563b8ac2238a00317c60816acf27cec038e5217670d094807bd41b663f35550"
+    },
+    {
+      "original_path": "renderer/base133/layers/01/t2004_owned_submit.h",
+      "integration_path": "diagnostics/t2760/source/renderer/base133/layers/01/t2004_owned_submit.h",
+      "sha256": "6362120083ee35a68ece3e03688f7489904ce35a29ae93a3a60d1b377f31bb12"
+    },
+    {
+      "original_path": "renderer/base133/layers/01/t2736_hooks.h",
+      "integration_path": "diagnostics/t2760/source/renderer/base133/layers/01/t2736_hooks.h",
+      "sha256": "16716ae515fed55cf40ab1fd81e0f89316d9096aa3e97e1e31e3376db2b752a5"
+    },
+    {
+      "original_path": "renderer/base133/layers/09/liverpool.cpp",
+      "integration_path": "diagnostics/t2760/source/renderer/base133/layers/09/liverpool.cpp",
+      "sha256": "93244304f8253c3c273d3a35c0aeda4d48f0b77e0f034fefa9af8a17f31b4663"
+    },
+    {
+      "original_path": "runtime/switch/source/lift_overlay.c",
+      "integration_path": "diagnostics/t2760/source/runtime/switch/source/lift_overlay.c",
+      "sha256": "c4faeeea2d380781ddff10c4ecc8b347d1514842c5fa9e2e2391372f670c6d2b"
+    },
+    {
+      "original_path": "runtime/switch/source/t2736/capture.cpp",
+      "integration_path": "diagnostics/t2760/source/runtime/switch/source/t2736/capture.cpp",
+      "sha256": "b25f2dbf325380406d57b0701f3cb694be1357e4ee6a5a73943b2d02bcd66049"
+    }
+  ],
+  "compiled_source_header_checks": [
+    {
+      "compiled_path": "runtime/switch/source/lift_overlay.c",
+      "integration_path": "diagnostics/t2760/source/runtime/switch/source/lift_overlay.c",
+      "sha256": "c4faeeea2d380781ddff10c4ecc8b347d1514842c5fa9e2e2391372f670c6d2b"
+    },
+    {
+      "compiled_path": "runtime/switch/source/lift_overlay.h",
+      "integration_path": "runtime/switch/source/lift_overlay.h",
+      "sha256": "05a0d4f3fafad3d1d831ade5dbbe4170ba086b0e24e54928597f0a4cc1cb0c3b"
+    },
+    {
+      "compiled_path": "runtime/switch/source/lift_session.h",
+      "integration_path": "runtime/switch/source/lift_session.h",
+      "sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+    },
+    {
+      "compiled_path": "runtime/switch/source/t2736/capture.cpp",
+      "integration_path": "diagnostics/t2760/source/runtime/switch/source/t2736/capture.cpp",
+      "sha256": "b25f2dbf325380406d57b0701f3cb694be1357e4ee6a5a73943b2d02bcd66049"
+    },
+    {
+      "compiled_path": "runtime/switch/source/t2736/v2_primitives.h",
+      "integration_path": "runtime/switch/source/t2736/v2_primitives.h",
+      "sha256": "4593b9f3820c1c1b8007d60b7657ef511a82326b3431d024a157fae44eb498d3"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/backend.cpp",
+      "integration_path": "diagnostics/t2760/source/renderer/base133/layers/01/backend.cpp",
+      "sha256": "5563b8ac2238a00317c60816acf27cec038e5217670d094807bd41b663f35550"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/02/t8_guest_memory.h",
+      "integration_path": "renderer/base133/layers/02/t8_guest_memory.h",
+      "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t2736_hooks.h",
+      "integration_path": "diagnostics/t2760/source/renderer/base133/layers/01/t2736_hooks.h",
+      "sha256": "16716ae515fed55cf40ab1fd81e0f89316d9096aa3e97e1e31e3376db2b752a5"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t2004_owned_submit.h",
+      "integration_path": "diagnostics/t2760/source/renderer/base133/layers/01/t2004_owned_submit.h",
+      "sha256": "6362120083ee35a68ece3e03688f7489904ce35a29ae93a3a60d1b377f31bb12"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/lift_videocore_abi.h",
+      "integration_path": "renderer/base133/layers/01/lift_videocore_abi.h",
+      "sha256": "9ee55aaa8d6cafc2cf35535cf3be53395ac77a243fc36a6a7d7d61ef462baf59"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/blackbox116.h",
+      "integration_path": "renderer/base133/layers/01/blackbox116.h",
+      "sha256": "4b173bd81690f4e520d30025b57a7f32e22aa8fc5f3a1bb9eedd871f86e79a74"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/va1354.h",
+      "integration_path": "renderer/base133/layers/01/va1354.h",
+      "sha256": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/sparse1357.h",
+      "integration_path": "renderer/base133/layers/01/sparse1357.h",
+      "sha256": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/journal115.h",
+      "integration_path": "renderer/base133/layers/01/journal115.h",
+      "sha256": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/candidate115.h",
+      "integration_path": "renderer/base133/layers/01/candidate115.h",
+      "sha256": "d1abc01a7b0df4cc6ff90200ebdef38aba86817061199ffee239ee506f973d0e"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/lift_session.h",
+      "integration_path": "renderer/base133/layers/01/lift_session.h",
+      "sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t1285_snapshot.h",
+      "integration_path": "renderer/base133/layers/01/t1285_snapshot.h",
+      "sha256": "0240ff5c82b6fee584f5091a548b4711bacba1978fe059f0cbb218a2aa891b52"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t8_diag_switches.h",
+      "integration_path": "renderer/base133/layers/01/t8_diag_switches.h",
+      "sha256": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t633_resolution_measure.h",
+      "integration_path": "renderer/base133/layers/01/t633_resolution_measure.h",
+      "sha256": "5de61450f1d81472f8f7a0c2b1d1908c3ed6f07b354352eff4faaea6972725d8"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t8_frame_profile.h",
+      "integration_path": "renderer/base133/layers/01/t8_frame_profile.h",
+      "sha256": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/lift_vc_profile.h",
+      "integration_path": "renderer/base133/layers/01/lift_vc_profile.h",
+      "sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/lift_2c0.h",
+      "integration_path": "renderer/base133/layers/01/lift_2c0.h",
+      "sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t8_hud_measurements.h",
+      "integration_path": "renderer/base133/layers/01/t8_hud_measurements.h",
+      "sha256": "b2eea73a4a489ccdb75d3a28ce4c1ffeed9a332a1733a55798b7d3a7b7d6b379"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t521_vkpc_save.h",
+      "integration_path": "renderer/base133/layers/01/t521_vkpc_save.h",
+      "sha256": "5564d406801d3a62dfba2dd03e67bf7ca1dad71bda7b91c734ac85facf7a6194"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/elf_info.h",
+      "integration_path": "renderer/base133/base/common/elf_info.h",
+      "sha256": "954c4e495f9e9ec7c0c7c5840ac6481f9b9b4ca1b59c9ca8dae492775e9fa9e9"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/assert.h",
+      "integration_path": "renderer/base133/base/common/assert.h",
+      "sha256": "5c2572bc096333d47dbee49cf8fe42a29d0bf791e4e48414d5500713fbdc3b81"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/logging/log.h",
+      "integration_path": "renderer/base133/base/common/logging/log.h",
+      "sha256": "50e42407d4a39a7b176f98155aba462ad01e48eb0a68bb9921c19782506b28c8"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/logging/classes.h",
+      "integration_path": "renderer/base133/base/common/logging/classes.h",
+      "sha256": "546aa094541d2285c6c3d6531013a7cff535a8e7f462caf080c1258443142dbc"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/path_util.h",
+      "integration_path": "renderer/base133/base/common/path_util.h",
+      "sha256": "9495652b0f967b7d9ca5a7c96d91972ef858079c793fd7d74012d20a6a05e538"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/thread.h",
+      "integration_path": "renderer/base133/base/common/thread.h",
+      "sha256": "7679d4d3d21ef2eaafc55677d3af1148d9320ab86ec7e68596f10f328e45c29b"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/types.h",
+      "integration_path": "renderer/base133/base/common/types.h",
+      "sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/bit_field.h",
+      "integration_path": "renderer/base133/base/common/bit_field.h",
+      "sha256": "71661c7f40a8439733a42b8a6a1621afb537c7f50e658a5dd1033e71ea35308b"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/singleton.h",
+      "integration_path": "renderer/base133/base/common/singleton.h",
+      "sha256": "b59ba7c4ac6e4ab3442affd6d49c5c8ea5da8a8ff2f00f745732cc4b9e23dc7c"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t8_cache_io.h",
+      "integration_path": "renderer/base133/layers/01/t8_cache_io.h",
+      "sha256": "b114e14239b11a89e3a83397bcd53d9e5c81bb40b7e80a73de362c2d9015b4cc"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t8_cache_identity.h",
+      "integration_path": "renderer/base133/layers/01/t8_cache_identity.h",
+      "sha256": "96bbf3a060a47677a69308b0d5fbe32b4cb5ce3c4cbe65759a940081e960f605"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t8_build_cache.h",
+      "integration_path": "renderer/base133/layers/01/t8_build_cache.h",
+      "sha256": "b4693c614d8a428a76702ecf497d1f31c124645b43efc5f01a8d8601f8e7ca90"
+    },
+    {
+      "compiled_path": "renderer/base133/base/core/memory.h",
+      "integration_path": "renderer/base133/base/core/memory.h",
+      "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+    },
+    {
+      "compiled_path": "renderer/base133/base/core/libraries/gnmdriver/gnmdriver_init.h",
+      "integration_path": "renderer/base133/base/core/libraries/gnmdriver/gnmdriver_init.h",
+      "sha256": "72f32223c07163ea7120843f4553a21e50d1ccd3175a3b7dccdbd38b7b8925b6"
+    },
+    {
+      "compiled_path": "renderer/base133/base/core/libraries/videoout/driver.h",
+      "integration_path": "renderer/base133/base/core/libraries/videoout/driver.h",
+      "sha256": "66b2689558d40013104a81281d3ca7047855aeb1c1932aa80be9c1d91578609f"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/debug.h",
+      "integration_path": "renderer/base133/base/common/debug.h",
+      "sha256": "74ce8daf286f5e5cc55bffccc6f51ca3a8f3ea2c8db958867560395c3db1623c"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/polyfill_thread.h",
+      "integration_path": "renderer/base133/base/common/polyfill_thread.h",
+      "sha256": "3d56b11dee8505dc30ab1f9024c68686f6ef76d1cc193f85bcfc875aa6fcae06"
+    },
+    {
+      "compiled_path": "renderer/base133/base/core/libraries/videoout/video_out.h",
+      "integration_path": "renderer/base133/base/core/libraries/videoout/video_out.h",
+      "sha256": "408f5e63b87dfbd170a8bc47ec192c15f6e719e85c3a7c1233991856ef21cdd5"
+    },
+    {
+      "compiled_path": "renderer/base133/base/core/libraries/system/userservice.h",
+      "integration_path": "renderer/base133/base/core/libraries/system/userservice.h",
+      "sha256": "eec8f98d35c6fb4ac409f0543b97f7243fae957083c82a2cbaeed15e379c7005"
+    },
+    {
+      "compiled_path": "renderer/base133/base/core/libraries/kernel/equeue.h",
+      "integration_path": "renderer/base133/base/core/libraries/kernel/equeue.h",
+      "sha256": "52daf84771f521878dd67a6587c46de6585562fd083355ac37eb005daa3b8523"
+    },
+    {
+      "compiled_path": "renderer/base133/base/core/libraries/videoout/buffer.h",
+      "integration_path": "renderer/base133/base/core/libraries/videoout/buffer.h",
+      "sha256": "e3911443aeffe2a1d3addfb7328ef638ae2f0a713a3dc61d0ebef423ab48f6e2"
+    },
+    {
+      "compiled_path": "renderer/base133/base/sdl_window.h",
+      "integration_path": "renderer/base133/base/sdl_window.h",
+      "sha256": "1e0709a8aa2d1e2b64cd8054b2bc60e6f7bc15c26d355fe4fadc4ca23cd61b01"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+      "integration_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+      "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/slot_vector.h",
+      "integration_path": "renderer/base133/base/common/slot_vector.h",
+      "sha256": "42f48c2061a1be895173b742876a2bdcf1a40a86c00a329e48079dc7f60a3553"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/unique_function.h",
+      "integration_path": "renderer/base133/base/common/unique_function.h",
+      "sha256": "09ced869d94edf9d87309570c9934c789e3c600072251cb443993eced6f8486c"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/amdgpu/cb_db_extent.h",
+      "integration_path": "renderer/base133/base/video_core/amdgpu/cb_db_extent.h",
+      "sha256": "74f2c0a89918d2748b0fe6a883ef681ac8d609a62b184d64c8ccca599dc019d6"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/amdgpu/regs.h",
+      "integration_path": "renderer/base133/base/video_core/amdgpu/regs.h",
+      "sha256": "6f134765303521fe9a1c8dbf5629d9bdd79e2ae976643e58a5da00347fd77e21"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/amdgpu/regs_color.h",
+      "integration_path": "renderer/base133/base/video_core/amdgpu/regs_color.h",
+      "sha256": "70b2e26e8af48eabc01061b34272aa7ef20338c11d4143f1823c31c269162c0f"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/amdgpu/pixel_format.h",
+      "integration_path": "renderer/base133/base/video_core/amdgpu/pixel_format.h",
+      "sha256": "3a0947318c2a1cad23dc39a5499691ea2af869b00ecbe4d097e45d4c33ce1cba"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/amdgpu/tiling.h",
+      "integration_path": "renderer/base133/base/video_core/amdgpu/tiling.h",
+      "sha256": "2785d81f9ea5dcb83dc70c3c895b3ae644ebf3cdd0fbab7536bb54b9ca277d07"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/amdgpu/regs_depth.h",
+      "integration_path": "renderer/base133/base/video_core/amdgpu/regs_depth.h",
+      "sha256": "1fb24d6c4e6187c649913580e8c6e55bdeb6920a32ff154d669b4783f4fcf4cc"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/amdgpu/regs_primitive.h",
+      "integration_path": "renderer/base133/base/video_core/amdgpu/regs_primitive.h",
+      "sha256": "41dbb300ada85890e69c9b4a2a4dafbc499e7a409ee72af644effa64774abef7"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/amdgpu/regs_shader.h",
+      "integration_path": "renderer/base133/base/video_core/amdgpu/regs_shader.h",
+      "sha256": "cb32f40e438895b7887d425f7623494e4159236dd463d6f32fe9242817127195"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/params.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/params.h",
+      "sha256": "982872912f6539af751946cb239639702bf0628433fabf1c46e531f64ca12147"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/amdgpu/regs_texture.h",
+      "integration_path": "renderer/base133/base/video_core/amdgpu/regs_texture.h",
+      "sha256": "d39c297e9bd48cce113a4045cd48228dd455599af4734c66c7cfd8994cedcb90"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/amdgpu/regs_vertex.h",
+      "integration_path": "renderer/base133/base/video_core/amdgpu/regs_vertex.h",
+      "sha256": "85f13f9c4920f339093bf27feb2bcde88160fd25e0db24d3ba25f4d4d7687791"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/cache_storage.h",
+      "integration_path": "renderer/base133/base/video_core/cache_storage.h",
+      "sha256": "ccd2852331cee087c392a9c9dc469fdac9d249ab3562682beef4dcb2489a238a"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/renderer_vulkan/vk_instance.h",
+      "integration_path": "renderer/base133/base/video_core/renderer_vulkan/vk_instance.h",
+      "sha256": "cd2de3122387db5acec8db6bccc4abef7060b5800d2b273a4dc87d3b64a77b2b"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/renderer_vulkan/vk_platform.h",
+      "integration_path": "renderer/base133/base/video_core/renderer_vulkan/vk_platform.h",
+      "sha256": "806c0c6fe051560b2fae77de7a8f75f3dc81caf878c416856f09ed09ce325fd5"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/string_literal.h",
+      "integration_path": "renderer/base133/base/common/string_literal.h",
+      "sha256": "cdfd5035a3f18f7fe4d2e9b9783d1a3fa6bac30e96ec3c27eb62d389df94d62a"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/renderer_vulkan/vk_common.h",
+      "integration_path": "renderer/base133/base/video_core/renderer_vulkan/vk_common.h",
+      "sha256": "dde74266de65a08a04e7a96cab37c965afcfd5055420ec74b8a44ac1fb7b938d"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+      "integration_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+      "sha256": "dab7433555d725b6cc8268739a03f006692441cff2f9c07031ef59f2dd3221f5"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/recursive_lock.h",
+      "integration_path": "renderer/base133/base/common/recursive_lock.h",
+      "sha256": "775fa8527491228f02a03274375ad27d5207e496682701aea130d2ec9486576c"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/shared_first_mutex.h",
+      "integration_path": "renderer/base133/base/common/shared_first_mutex.h",
+      "sha256": "475bb548174622949f59b1b9a3af334e44261799b49e718d8b51a00e48190be0"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+      "integration_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+      "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t400_metrics.h",
+      "integration_path": "renderer/base133/layers/01/t400_metrics.h",
+      "sha256": "23e442f08524811a329d3203a7d348c7bcfe1a2a9f21132e701a8014366f9325"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/buffer_cache/range_set.h",
+      "integration_path": "renderer/base133/base/video_core/buffer_cache/range_set.h",
+      "sha256": "d5b3f83a6cf4e33004559dce036253b17d1b65b9a1c06de79d2a8d915be46bcf"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/buffer_cache/buffer_cache.h",
+      "integration_path": "renderer/base133/base/video_core/buffer_cache/buffer_cache.h",
+      "sha256": "a7cb690f945dbc4dbcdb135314abab64cea5b6d4b4aa4f39baff6143929e753d"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/lru_cache.h",
+      "integration_path": "renderer/base133/base/common/lru_cache.h",
+      "sha256": "487e9f8f4c6708e346f2393023382ddb19d75219b87fdd56c9c9170b33e19a57"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/03/video_core/buffer_cache/buffer.h",
+      "integration_path": "renderer/base133/layers/03/video_core/buffer_cache/buffer.h",
+      "sha256": "a8872a127688f5d40866dd12973d35be02e0e045394ca40ea1f3c249cbefcb91"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/amdgpu/resource.h",
+      "integration_path": "renderer/base133/base/video_core/amdgpu/resource.h",
+      "sha256": "d07b5daf3efe0ddc5b7694a9bc8bb5a2a296b947ad677492bf5a07592b2207a0"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/alignment.h",
+      "integration_path": "renderer/base133/base/common/alignment.h",
+      "sha256": "f5822c8e3df7f6a7ca987b31141083a6ae6a4c0c8e9d813bd80d0678ff38f318"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/buffer_cache/fault_manager.h",
+      "integration_path": "renderer/base133/base/video_core/buffer_cache/fault_manager.h",
+      "sha256": "d361ff4c7854d895e100253126df5bdc39fe21829276a2736890ec80dd5b43a1"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/multi_level_page_table.h",
+      "integration_path": "renderer/base133/base/video_core/multi_level_page_table.h",
+      "sha256": "54d15ad28a181df0f309c8cfb2e724d0ebcd82cee8b5cc2fac1d3f92fd28dc48"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/object_pool.h",
+      "integration_path": "renderer/base133/base/common/object_pool.h",
+      "sha256": "6455ad53fc22b1fbaa9091df0af1374739c65388c40be69348331a6cc75b0734"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/page_manager.h",
+      "integration_path": "renderer/base133/base/video_core/page_manager.h",
+      "sha256": "74647985c0a4e7ae93ad0bafb179e42d0a2dddd2cb4f5ec592e39f85d76dd04d"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/buffer_cache/region_definitions.h",
+      "integration_path": "renderer/base133/base/video_core/buffer_cache/region_definitions.h",
+      "sha256": "6284afa858aa13702ee54c818cc52eaf79aed1f7246fb117c5e2e300c6233266"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/bit_array.h",
+      "integration_path": "renderer/base133/base/common/bit_array.h",
+      "sha256": "cc5a488045758339d05a6e6496cca9ec7e2b3261cf2afa613c2b9e8da67245ca"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.h",
+      "integration_path": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.h",
+      "sha256": "3a880451417f1b18ef6f006e0e41c62cd16972d493458d4e47fe63ae5f74e8cc"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/profile.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/profile.h",
+      "sha256": "0e9ea41285c2f9e289494acc65f737cb5ca6f9eeaef89bddd6bc611aaa10eafe"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/recompiler.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/recompiler.h",
+      "sha256": "c0c06ba83078ee6f59cffb248a5981c2f13a266406209e87f2d5fc6a525588b8"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/ir/basic_block.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/ir/basic_block.h",
+      "sha256": "f6b00170f42a540fd97b34b6e0c97bfcf0c9683c24763fecd4cfa72dff242823"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/ir/reg.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/ir/reg.h",
+      "sha256": "320e8b10dfa8239957823d4f1b7ba47dcf162cc1bb3c038d0c13c82433bf20e3"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/enum.h",
+      "integration_path": "renderer/base133/base/common/enum.h",
+      "sha256": "2e2c6a568e49c02769b9ad55dde408000458cc8f3fddbc9910d5efb4404f61d2"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/ir/type.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/ir/type.h",
+      "sha256": "f52374528e7ab9d5eff5f503b162583b65796a0b7d4812b1835dfc59120d5fa6"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/ir/value.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/ir/value.h",
+      "sha256": "56103cfec513eb2bb20e573c0407c78ab05e6e72545cce1b659e4cf66d201d3d"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/ir/attribute.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/ir/attribute.h",
+      "sha256": "1f16190f3b183c979b23febab558cbeaeea3cc0ebfb7288f1aea5713867a312e"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/ir/opcodes.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/ir/opcodes.h",
+      "sha256": "8719158933e4cb9a086de0c89ade863dc08f76936ebb0eed35b4200f6251751a"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/ir/opcodes.inc",
+      "integration_path": "renderer/base133/base/shader_recompiler/ir/opcodes.inc",
+      "sha256": "e47a0b6b3d75872dd39f783ee893e022fa1bf199847a4b8b2ea7ffe60f00f182"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/ir/patch.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/ir/patch.h",
+      "sha256": "9d402c7603e5f95996608ac754e28e3e9d33a4e1859dedf0aad8ca1510dba0b9"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/ir/program.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/ir/program.h",
+      "sha256": "b47298f2189d9ced3024d5d507f3bf37fd7ad9b7b01117501a548df838a031aa"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/frontend/instruction.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/frontend/instruction.h",
+      "sha256": "100b23f8de90de010a3ff33f1b5f10d1febe9e61f040dc1cbe91f9b28999645c"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/frontend/opcodes.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/frontend/opcodes.h",
+      "sha256": "060f4459c1f6882dc81e5b66c568befc1fe5ccea33fc1532747ca11f87f3bb8c"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/info.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/info.h",
+      "sha256": "bf626f5a4f8412ffc9d1c574ab1fb159a1e2d9aacddc7e693cd60b22495fe71e"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/ir/passes/srt_runtime.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/ir/passes/srt_runtime.h",
+      "sha256": "e934c9b2dc6709c8afe7185f1954b59360626069643896340a818243f77c76dd"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/ir/passes/srt.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/ir/passes/srt.h",
+      "sha256": "9b48b3f3ebeb4f09e79e1e49f87209d07ea392fe91b744d985f340e46e002650"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/backend/bindings.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/backend/bindings.h",
+      "sha256": "2edf69ff61f5fd87928080306cab8b63309997716ac772ea5355f54b3e875fe0"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/frontend/copy_shader.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/frontend/copy_shader.h",
+      "sha256": "c596809d0097e0794299619f85fb8b26556c1e585b20c770e29168e3f3b4086c"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/frontend/tessellation.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/frontend/tessellation.h",
+      "sha256": "d4fbfb3646db5dea3d29f4788c310aaac64df996bae78395d70380991133caa1"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/resource.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/resource.h",
+      "sha256": "1fe6d00e5e6837faa58119964892ba12c474ac84b243e77bb8fe4cb9e02c0819"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/runtime_info.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/runtime_info.h",
+      "sha256": "7bd26b9aa2a156ddad428887b6695d5867dd95202477047758b1d7139bd62078"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/ir/abstract_syntax_list.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/ir/abstract_syntax_list.h",
+      "sha256": "6543ada90b699565dd42dc853bc52de6353b4039ab26a67cfe47606b68294de1"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/specialization.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/specialization.h",
+      "sha256": "8071ca5c8f754342596eae48848362e0a086e334700bc182519c92ffd7984ccf"
+    },
+    {
+      "compiled_path": "renderer/base133/base/shader_recompiler/frontend/fetch_shader.h",
+      "integration_path": "renderer/base133/base/shader_recompiler/frontend/fetch_shader.h",
+      "sha256": "0e180d02bb42abd222e65ffe165647664a8aee61b66e6450f4179546fd79ae0c"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/renderer_vulkan/vk_compute_pipeline.h",
+      "integration_path": "renderer/base133/base/video_core/renderer_vulkan/vk_compute_pipeline.h",
+      "sha256": "86550c3dfb701bde40be87c21945070d20fcf3bcc772e6ed2e74d2dc5deec058"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_common.h",
+      "integration_path": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_common.h",
+      "sha256": "3ae6e6b62ae01c12a9c31e32c75b83e431b14a2d03df1172ea28907f6072675f"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.h",
+      "integration_path": "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.h",
+      "sha256": "743c8fa406d12aa37e96ee51e30cdb7d8d122da21e13ecf098ac7da6d6c2ad54"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/renderer_vulkan/vk_resource_pool.h",
+      "integration_path": "renderer/base133/base/video_core/renderer_vulkan/vk_resource_pool.h",
+      "sha256": "ec5a9ed2f4f7baa6fe65dd10cc979fb76e6af5f588bf31d25a46d85c20f53e30"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+      "integration_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+      "sha256": "2cb4ec2510792a6f79b1d0a15854724e98087f279eaf5e335394028a57c1208d"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/texture_cache/blit_helper.h",
+      "integration_path": "renderer/base133/base/video_core/texture_cache/blit_helper.h",
+      "sha256": "0d052f2f147763cdb4f944a17939bed5c42d27b4cb6eee6ea04d0d8002c2299c"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/texture_cache/image.h",
+      "integration_path": "renderer/base133/base/video_core/texture_cache/image.h",
+      "sha256": "13cb484e7dd6e1c6e9c3ba2a0cc4370ae2f1e3d55607841441b1f6bb44c219b5"
+    },
+    {
+      "compiled_path": "renderer/base133/base/common/incremental_id.h",
+      "integration_path": "renderer/base133/base/common/incremental_id.h",
+      "sha256": "e01446a9ea4b6f5b2f2b2cd5b52e32c27e1b4301ed632e30ca170a3919ce8612"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/texture_cache/image_info.h",
+      "integration_path": "renderer/base133/base/video_core/texture_cache/image_info.h",
+      "sha256": "ae2a3a3f8d2b8f1eb891be7f480c13aae5edf420162de02a3d1a73352542e883"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/texture_cache/types.h",
+      "integration_path": "renderer/base133/base/video_core/texture_cache/types.h",
+      "sha256": "34fcf9fa1811e552e9154366483eed0ebcf7b748865f87652449eea98bc7f113"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/texture_cache/image_view.h",
+      "integration_path": "renderer/base133/base/video_core/texture_cache/image_view.h",
+      "sha256": "5c5ee17f417d603112db77cdef8ce5973147a6c1f6cce94ddf5ddf16bd34b54c"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/texture_cache/sampler.h",
+      "integration_path": "renderer/base133/base/video_core/texture_cache/sampler.h",
+      "sha256": "ad54d94e9f7f10c60ba69fdb6cc366fb10298de0afbc7f26d9d2b611e34dadb0"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/video_core/texture_cache/tile_manager.h",
+      "integration_path": "renderer/base133/layers/01/video_core/texture_cache/tile_manager.h",
+      "sha256": "1ebcb499cfe60c3cde2157ff4cab7f98dd1911794361b4fb1123db2562bc360e"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+      "integration_path": "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+      "sha256": "a90723b0dcc1866452adc4e0851b151f4c80810e9591b305ea34b4d39fb5de9b"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/renderer_vulkan/vk_master_semaphore.h",
+      "integration_path": "renderer/base133/base/video_core/renderer_vulkan/vk_master_semaphore.h",
+      "sha256": "fd6bc9445b938050205768f27830a1903dc89fc78e31aa5cb6cfddd02464ae1d"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/renderer_vulkan/vk_swapchain.h",
+      "integration_path": "renderer/base133/base/video_core/renderer_vulkan/vk_swapchain.h",
+      "sha256": "cabb0538a9c618daa3b9317976cd5b88f1a657514d0b3b5e3c21f775a35b7980"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/commands116.h",
+      "integration_path": "renderer/base133/layers/01/commands116.h",
+      "sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t8_fps_hud.h",
+      "integration_path": "renderer/base133/layers/01/t8_fps_hud.h",
+      "sha256": "d27e4e49b95560385e34285ed1df0352db727f7d7d53e6ed2547fd695af5a710"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t961_progress.h",
+      "integration_path": "renderer/base133/layers/01/t961_progress.h",
+      "sha256": "6b83e2790e3c4e9592ffda3189a08abb10a7ba73df544f4885845738b4e35f31"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t791_prepare.h",
+      "integration_path": "renderer/base133/layers/01/t791_prepare.h",
+      "sha256": "311d94b56b848be40a14be6a8489aa3321cd09db59db1f14c17cf038e27dd96e"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t488_present_slots.h",
+      "integration_path": "renderer/base133/layers/01/t488_present_slots.h",
+      "sha256": "3693e0a6631eaab30905f837d3f2ba6ded532573f2f0d2c406c90048a963131f"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t8_invalidation_queue.h",
+      "integration_path": "renderer/base133/layers/01/t8_invalidation_queue.h",
+      "sha256": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t487_gpu_passes.h",
+      "integration_path": "renderer/base133/layers/01/t487_gpu_passes.h",
+      "sha256": "9ce2b92a66e0931fe07719928094cee27eb3652d77db19c91213cf5131c99b30"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t8_shutdown_guard.h",
+      "integration_path": "renderer/base133/layers/01/t8_shutdown_guard.h",
+      "sha256": "a1ce8696cafb6b0789a98a47b32c76c50e62a48e711f7a49e6b6978153a6b4bd"
+    },
+    {
+      "compiled_path": "renderer/base133/base/t8_overlay_bridge.inc",
+      "integration_path": "renderer/base133/base/t8_overlay_bridge.inc",
+      "sha256": "fb605c9d20abe936df1212f8724bef7811c1227b733639db06b5958da08fc00f"
+    },
+    {
+      "compiled_path": "renderer/base133/base/t662_eos.h",
+      "integration_path": "renderer/base133/base/t662_eos.h",
+      "sha256": "bf6488d7acb210f25f3eeeb974de9fbdb6dffd48f7ccc10b6d1e7348d6d516cd"
+    },
+    {
+      "compiled_path": "renderer/base133/base/t577_progress.h",
+      "integration_path": "renderer/base133/base/t577_progress.h",
+      "sha256": "74213cc68fe988399a220fd324e3df3c77671c33dba0b49b5c26475c42d3356f"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/09/liverpool.cpp",
+      "integration_path": "diagnostics/t2760/source/renderer/base133/layers/09/liverpool.cpp",
+      "sha256": "93244304f8253c3c273d3a35c0aeda4d48f0b77e0f034fefa9af8a17f31b4663"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t2736_hooks.h",
+      "integration_path": "diagnostics/t2760/source/renderer/base133/layers/01/t2736_hooks.h",
+      "sha256": "16716ae515fed55cf40ab1fd81e0f89316d9096aa3e97e1e31e3376db2b752a5"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/09/candidate115.h",
+      "integration_path": "renderer/base133/layers/09/candidate115.h",
+      "sha256": "d1abc01a7b0df4cc6ff90200ebdef38aba86817061199ffee239ee506f973d0e"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/09/journal115.h",
+      "integration_path": "renderer/base133/layers/09/journal115.h",
+      "sha256": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/lift_session.h",
+      "integration_path": "renderer/base133/layers/01/lift_session.h",
+      "sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t351_host_import.h",
+      "integration_path": "renderer/base133/layers/01/t351_host_import.h",
+      "sha256": "c4e7ec243afe7a6b7ae4cb99d83931e70c87b400c50cf68155131cae72fda6bd"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/va1354.h",
+      "integration_path": "renderer/base133/layers/01/va1354.h",
+      "sha256": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/sparse1357.h",
+      "integration_path": "renderer/base133/layers/01/sparse1357.h",
+      "sha256": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t351_host_import_plan.h",
+      "integration_path": "renderer/base133/layers/01/t351_host_import_plan.h",
+      "sha256": "e1378a957f7485076b6cf0c8765343885a05dcb4eadfce4684968ac6d229de00"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t376_metrics.h",
+      "integration_path": "renderer/base133/layers/01/t376_metrics.h",
+      "sha256": "46c7b7697e37a3ab553077844014ce51fab0bdfed890d29a23fa2ab318b66f0a"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t8_frame_profile.h",
+      "integration_path": "renderer/base133/layers/01/t8_frame_profile.h",
+      "sha256": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/lift_vc_profile.h",
+      "integration_path": "renderer/base133/layers/01/lift_vc_profile.h",
+      "sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/lift_2c0.h",
+      "integration_path": "renderer/base133/layers/01/lift_2c0.h",
+      "sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/ouncevk_channel_tap.h",
+      "integration_path": "renderer/base133/layers/01/ouncevk_channel_tap.h",
+      "sha256": "5188d6e9cc149a27a9cf696b60b72cb94b95604f141906f1d578a48bcc8e8fca"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t8_diag_switches.h",
+      "integration_path": "renderer/base133/layers/01/t8_diag_switches.h",
+      "sha256": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+      "integration_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+      "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+      "integration_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+      "sha256": "dab7433555d725b6cc8268739a03f006692441cff2f9c07031ef59f2dd3221f5"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+      "integration_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+      "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/t400_metrics.h",
+      "integration_path": "renderer/base133/layers/01/t400_metrics.h",
+      "sha256": "23e442f08524811a329d3203a7d348c7bcfe1a2a9f21132e701a8014366f9325"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/09/video_core/buffer_cache/buffer.h",
+      "integration_path": "renderer/base133/layers/09/video_core/buffer_cache/buffer.h",
+      "sha256": "a8872a127688f5d40866dd12973d35be02e0e045394ca40ea1f3c249cbefcb91"
+    },
+    {
+      "compiled_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+      "integration_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+      "sha256": "2cb4ec2510792a6f79b1d0a15854724e98087f279eaf5e335394028a57c1208d"
+    },
+    {
+      "compiled_path": "renderer/base133/layers/01/video_core/texture_cache/tile_manager.h",
+      "integration_path": "renderer/base133/layers/01/video_core/texture_cache/tile_manager.h",
+      "sha256": "1ebcb499cfe60c3cde2157ff4cab7f98dd1911794361b4fb1123db2562bc360e"
+    }
+  ],
+  "performance_runtime_renderer_unchanged": true,
+  "source_to_object": "Existing pinned compilation receipts only; no new recompilation or inherited global claim",
+  "integration_commit": "628b1997bced6e2d0ad0bdd72f69c93c98c31001"
+}
