@@ -1,6 +1,6 @@
 {
   "task": "T2647",
-  "status": "LINK_QEMU_CHECK_NRO_PASS_ISA_PENDING_REVIEW_PENDING",
+  "status": "LINK_QEMU_CHECK_NRO_ISA_PASS_REVIEW_PENDING_NO_FTP",
   "candidate": {
     "sha256": "88c2fc8116fdf8ddf70c261da3d16faf0be95a5fa55a3c27c0a11b198c919f9c",
     "bytes": 122683448
@@ -37,5 +37,11 @@
     "source_sha256": "f2d1f30e9c05c2bdd2ded736233c431990c276e55a0c91deda3dd240fcc36582",
     "limits": "Exact R1 pool/LRU headers and assertion overlay; no Vulkan/PM4 acceptance"
   },
-  "hold": "NO_FTP_UNTIL_EXPLICIT_APPROVAL"
+  "hold": "NO_FTP_UNTIL_EXPLICIT_APPROVAL",
+  "isa": {
+    "receipt": "out/t2647/isa/receipt.json",
+    "sha256": "fc5c773320dec9a8d7f7e148016cb4a32800fcf0e43fac1c5d5eba30306c4f39",
+    "words": 37993,
+    "spans": 68
+  }
 }
