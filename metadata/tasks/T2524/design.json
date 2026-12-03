@@ -1,0 +1,67 @@
+{
+  "task": "T2524",
+  "status": "DESIGN_ONLY",
+  "baseline": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "scope": "R3 after R1; every renderer upload requires R0. No implementation, build, NRO or performance acceptance in this task.",
+  "object_definition": "One executed draw/draw-indexed/indirect subdraw/dispatch; guest object IDs are unavailable and guest pointer identity is insufficient. Report direct/indirect/compute separately.",
+  "evidence": {
+    "renderer/base133/layers/01/vk_rasterizer.cpp": "bce8f72fc7f476a7c9a88d329ba3695e5dec6a43585d271c0831f4240478a2b5",
+    "renderer/base133/layers/01/texture_cache.cpp": "306e8095f202388cd121bfba48231fd0c19ccba926704baceb89889f2ced89fe",
+    "renderer/base133/layers/01/buffer_cache.cpp": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7",
+    "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.cpp": "6513571bcb4e7dc973d76f40b7254d9f4b3bb8d4814500bb4eca7ff073890d91",
+    "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.cpp": "b8fb0b4055fd52a7d65ae1577af345ac6dbb9c3318a156fee4e1fbfe57cca4f6",
+    "renderer/base133/base/video_core/renderer_vulkan/vk_compute_pipeline.cpp": "69d9fb60865b960cf579b70665003b94f46320f75fee12749574a0e626c1f83e",
+    "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h": "dab7433555d725b6cc8268739a03f006692441cff2f9c07031ef59f2dd3221f5",
+    "renderer/base133/base/video_core/texture_cache/texture_cache.h": "2cb4ec2510792a6f79b1d0a15854724e98087f279eaf5e335394028a57c1208d"
+  },
+  "already_cached": [
+    "PipelineCache GetGraphicsPipeline/GetComputePipeline maps full graphics/compute keys to pipelines; program_cache maps shader hashes then StageSpecialization selects modules. Do not duplicate these caches or claim pipeline compilation is repeated per object.",
+    "TextureCache FindImage/page table and Image::FindView already cache images/views; GetSampler and sampler_lru_cache cache samplers. BufferCache FindBuffer already resolves backing storage; synchronization remains required on a hit.",
+    "GraphicsPipeline/ComputePipeline already construct descriptor layouts once. Their immutable stage resource metadata can own a preparation plan without a second global pointer-keyed cache.",
+    "F4 BindResources resolves textures across ALL stages before buffers; BindBuffers has a second pass after FindBuffer because merging may replace earlier storage. ResetBindings clears per-draw flags. These are correctness work, not redundant state to skip."
+  ],
+  "new_delta": {
+    "first_increment": "Attach an immutable ResourceBindingPlan to each existing GraphicsPipeline/ComputePipeline (or shared pipeline base if R1 introduces it). Precompute stage sequence, starting unified/buffer indices, descriptor capacities and static resource classifications currently walked/allocated in BindResources. Replace its temporary vector of stage/binding pairs with plan iteration. Keep PushUd, MakeUserData, GetSharp and all resource resolution/synchronization per draw. This is the first implementable candidate, not an assumed gain.",
+    "key": "Existing full pipeline key + stage specialization + binding schema version, represented by pipeline ownership; no hash-only equality. Destroy/rebuild plan with pipeline replacement/shader reload. Do not key by guest address or pipeline pointer surviving deletion.",
+    "optional_second_increment": "Only after R1 and measurement, cache pure decoded descriptor templates by exact T#/V#/S# bytes plus complete shader resource interpretation (format, storage/read-write, mip fallback mode/index, stage specialization). Compare full values on hash collisions. Read GetSharp each draw, including flattened user-data memory. Never cache resolved handles in this increment.",
+    "excluded": "No full-draw cache, persistent descriptor set reuse, image ID shortcut, skipping UpdateImage/SynchronizeBuffer/Transit/barriers, or dirty-scan replacement. Do not skip command-buffer state emission across rendering/scheduler boundaries.",
+    "bounds": "First increment memory proportional to already live pipelines; account bytes per pipeline and total. Optional template cache capped by explicit byte budget and LRU, disabled until profile predicts benefit. Cold paths and misses use original logic."
+  },
+  "invalidation_and_lifetime": [
+    "CPU writes to descriptor memory: reread sharp values on every invocation; unchanged address with changed bytes must miss decoded-template cache. Raw data writes still follow existing dirty scanner/InvalidateMemory and buffer memory tracker. No reliance on Horizon protection traps; T2523 only establishes conditional feasibility for eligible private pages.",
+    "CPU unmap/remap or imported alias: normal mapping validation and ClampRangeSize execute each time. Mapping changes cannot be inferred from descriptor equality. No persistent mapped pointer or imported handle.",
+    "GPU writes via storage/RT/depth, copy, DMA or metadata: preserve InvalidateMemoryFromGPU, synchronization, UpdateImage, layout/access transitions, metadata touches and writable flags. If GPU can write descriptor sources, use existing visibility/order contract before rereading; unprovable paths bypass optional cache.",
+    "Resource merge, overlapping image recreation, GC, sampler eviction and reused slot IDs: plans contain resource metadata, never resolved IDs/handles. No new resource pinning or retirement protocol needed. Current draw resolves and touches owners using existing scheduler retirement.",
+    "If later caching resolved resources is proposed, require generation-bearing IDs and reverse dependencies on all merge/delete/unregister/remap/reload paths, including sampler eviction; an integer slot or command ticket alone is insufficient. Not authorized as part of this design.",
+    "Mutable descriptor arrays, push_data, buffer/image infos and barriers remain invocation-owned. No retained spans/pointers into temporary vectors, stream buffer offsets or descriptor pools. CP worker owns execution; submission completion does not prove GPU completion."
+  ],
+  "R1_contract": {
+    "baseline": "PLAN-RENDIMIENTO and decision803: #5219 partial, bindings pending, no Picked/BucketEntry. T2149 partial.json documents traversal-only bank with fake images; it does not prove bindings/lifetime or full upstream package.",
+    "upstream_reference": "shadPS4 #5219 / 8e23388af as recorded by plan; reuse current upstream-derived pipeline, specialization, image/view/sampler and buffer ownership mechanisms. No claim that proposed ResourceBindingPlan is an existing upstream implementation.",
+    "integration_order": "Complete R1 coherent F4 port of pending coupled bindings/packages first. Regenerate plan from final stage metadata/layout; do not transplant later integration headers into F4 archive (T2511: incompatible Rasterizer layout).",
+    "required_review": "R1 must supply final binding numbering, image array cardinality/mip fallback, storage and format interpretation, Picked reset/ownership, BucketEntry registration/unregister/merge semantics and lifetime contract. R3 plan must consume this interface rather than own bucket iterators or persist Picked.",
+    "deliverable_without_wait": "Design and baseline anchors now; first increment can be implemented only after R1 API stabilizes. Any later resolved-resource cache is separate scope and must rerun R1 overlap/merge/ID-reuse tests."
+  },
+  "files_to_change_later": {
+    "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.h/.cpp": "Own/build immutable plan from final R1 stage metadata.",
+    "renderer/base133/base/video_core/renderer_vulkan/vk_compute_pipeline.h/.cpp": "Same compute contract; avoid duplicated numbering logic.",
+    "renderer/base133/layers/01/vk_rasterizer.cpp": "Consume plan in BindResources only, preserving textures-before-buffers and all side effects.",
+    "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h": "Only if final R1 interface needs declarations; rebuild coherent dependents if layout changes.",
+    "scripts/t2524 (future implementation task)": "Differential bank executing real baseline/candidate resource preparation through R0 replay, not an independent model of the algorithm."
+  },
+  "tests_required": [
+    "Differential emitted descriptor order/type/count, push data and barriers for baseline vs candidate: direct/indexed/indirect/compute, null resources and all mip fallback modes; stage permutations and graphics/compute alternation.",
+    "Same address changed T#/V#/S# bytes; flattened UD change with unchanged register pointer; CPU data write with unchanged descriptor; page-crossing and imported alias writes; unmap/remap at same address.",
+    "GPU storage write then texture read; RT/depth alias then sample; copy/DMA then buffer read; metadata clear then read; preserve baseline ordering and image feedback-loop behavior.",
+    "Texture upload merging buffers across stages; later FindBuffer invalidating earlier selection; image overlap/recreation; delete/GC then reused slot; sampler eviction; shader reload/pipeline replacement; repeat across command buffer rollover and submission boundaries.",
+    "ASan/UBSan for temporary pointer lifetime and teardown; R0 real PM4 replay/readback differential for functional paths; coherent ARM build, QEMU/check_nro/ISA and single review before upload. Functional graphics acceptance on Switch2, not a fake-resource bank."
+  ],
+  "measurement_protocol": {
+    "state": "NOT_MEASURED: design only. No numerical saving asserted.",
+    "baseline_and_candidate": "Exact F4 50623881 reference archive preserved by hash, then R1-only control vs R1+R3 so R1 gains are not attributed to R3. Same scene, save, camera, settings Original1920x1080 and 998/1007/3200 clocks, equal warmup; 3x60s steady windows, alternate A/B order.",
+    "timers": "Use bounded existing recorder/R0 instrumentation, no fprintf/driver query/lock per object. Aggregate CPU monotonic ticks on CP around BindResources, its static preparation subset, and total draw/dispatch; frame boundaries from existing flip sequence. Calibrate empty timer overhead and include instrumentation-disabled control.",
+    "report": "For each class: call count; total and mean microseconds/object = measured CP ticks/frequency/calls*1e6; histogram p50/p95 if recorder supports bounded sampling; plan/template hits/misses and invalidation/bypass reasons. CP active CPU ms/frame separate from CP wall duration and waits, SubmitFlip/s, dispersion across windows, memory bytes/pipeline and total. No fabricated zero for unsupported counters.",
+    "acceptance": "Correctness equality first; demonstrate lower comparable CPU or memory under decision805. CP/frame uses active time attributed to same frame/ticket, including residual/unattributed time explicitly; microseconds/object alone can hide a changed object count. Thor currently excludes renderer; mark not applicable. QEMU functional gates are not performance evidence.",
+    "stop_rule": "If static preparation is below measurement resolution or misses/overhead erase savings, stop after first increment; do not expand into resolved-resource caching without a new measured hypothesis."
+  }
+}
