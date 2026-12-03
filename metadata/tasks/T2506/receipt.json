@@ -1,0 +1,89 @@
+{
+  "task": "T2506",
+  "status": "COLLECTED_VERIFIED",
+  "build": "c6fabc0b5784184492e4b07f51324d4f",
+  "candidate_sha256": "7a1529cbb48c30c2fea246261535bc8381ebc709623e4dd157b4ee966d41ddc8",
+  "upload_end_utc": "2026-12-03T12:25:55.955121+00:00",
+  "run_error_console_times": [
+    "2026-12-03 13:26:50.474",
+    "2026-12-03 13:27:13.013"
+  ],
+  "time_limit": "Console timestamps interpreted as local Europe/Madrid; build identity and RUN_BEGIN match exact uploaded NRO header.",
+  "manifest": "V:\\masseffect\\me1-sw2\\out\\t2506-runs\\manifest.sha256.json",
+  "manifest_sha256": "1bed64a933a8954785b5203b173526ae4607c281ee928021e4d25e7e7c1729d9",
+  "files": 32,
+  "bytes": 2125777,
+  "runs": [
+    {
+      "run": "4b8c06d908e3d34c2b9b0757a8504760",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2506-runs\\c6fabc0b5784184492e4b07f51324d4f\\4b8c06d908e3d34c2b9b0757a8504760",
+      "run_begin": "RUN_BEGIN build=c6fabc0b5784184492e4b07f51324d4f run=4b8c06d908e3d34c2b9b0757a8504760",
+      "last_upstream": [
+        "[2026-12-03 13:26:50.474] [t8] [crit ] [Debug] <Critical> (shadPS4:GpuCommandProcessor) liverpool.cpp:308 ProcessGraphics: Unreachable code!",
+        "Unimplemented PM4 type 0, base reg: 1, size: 1"
+      ],
+      "last_terminal": [
+        "TERMINAL schema=1 build=c6fabc0b5784184492e4b07f51324d4f run=4b8c06d908e3d34c2b9b0757a8504760 anchor=0x000000000e50b740 seq=20 ns=161502900721696 tid=3745 slot=-1 generation=0 event=_exit io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=none site=0x0000000000000000 caller=0x0000000000000000 arg0=0x0000000000000000 result=0x0000000000000000 returned=0 payload_length=84 truncated=0 payload= a=0x0000000000000001 b=0x000000000ece9738 c=0x0000000000000000 d=0x0000000000000000",
+        "TERMINAL schema=1 build=c6fabc0b5784184492e4b07f51324d4f run=4b8c06d908e3d34c2b9b0757a8504760 anchor=0x000000000e50b740 seq=21 ns=161502910049216 tid=3745 slot=-1 generation=0 event=stderr_critical io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=none site=0x0000000000000000 caller=0x0000000000000000 arg0=0x0000000000000000 result=0x0000000000000000 returned=0 payload_length=91 truncated=0 payload=MESA: error: host memory: release failed: 0xd401; the program's memory may stay registered ",
+        "TERMINAL schema=1 build=c6fabc0b5784184492e4b07f51324d4f run=4b8c06d908e3d34c2b9b0757a8504760 anchor=0x000000000e50b740 seq=22 ns=161503017817344 tid=3742 slot=-1 generation=0 event=heartbeat io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=none site=0x0000000000000000 caller=0x0000000000000000 arg0=0x0000000000000000 result=0x0000000000000000 returned=0 payload_length=859 truncated=0 payload= process_total_rc=0 process_used_rc=0 process_total_bytes=9596567552 process_used_bytes=9592549376 heap_region_address_rc=0 heap_region_size_rc=0 heap_region_address=0x000000365fc00000 heap_region_size_bytes=12884901888 process_available_interpretation=not_free_memory heap_region_size_interpretation=virtual_region_not_allocator_free gpu=gpu_valid=1 scope=VMA_admission_including_inflight total=511705088 host_visible=301989888 total_limit=3355443200 host_visible_limit=2411724800 rejected=0 accounting_errors=0 driver_live=511705088 driver_peak=511705088 returned_to_driver=0 tracking_errors=0 reserve_failures=0 vma_failures=0 image_failures=0 first_valid=0 first_result=0 first_ns=0 first_origin=unavailable gc_mode=0 gc_total=2726297600/2936012800/3145728000 gc_host=1782579200/1992294400/2202009600 gc_legacy=1992294400/2149580800/2306867200 truncated=0"
+      ],
+      "last_emergency": "FAILURE schema=1 build=c6fabc0b5784184492e4b07f51324d4f run=4b8c06d908e3d34c2b9b0757a8504760 phase=abort operation=abort result_available=0 result=-9223372036854775808 size=0 memory_type=-1 memory_type_bits=0",
+      "gpu_fatal": [
+        "RUN_BEGIN build=c6fabc0b5784184492e4b07f51324d4f run=4b8c06d908e3d34c2b9b0757a8504760",
+        "T351_HOST_IMPORT success=1 step=complete VkResult=0 ptr=0x3670600000 size=3758096384 host_alignment=4096 maxBufferSize=4294967296 maxMemoryAllocationSize=2147483648 req.size=3758096384 req.memoryTypeBits=0x7 hostPointerMemoryTypeBits=0x4 type_index=2",
+        "T661_CHANNEL schema=1 source=channel_boundary_capture build=c6fabc0b5784184492e4b07f51324d4f run=4b8c06d908e3d34c2b9b0757a8504760 captured=0 class_available=0 address_available=0 address_reason=raw_layout_unverified raw_schema=1 raw_bytes=128 raw_source=nvIoctl_0x80804816 raw_driver_version=unknown reason=no_completed_driver_error_query",
+        "T661_MAP scope=T351_imported_arena_only address_space=host_cpu gpu_va_available=0 provenance=T351_Create_success map_losses=0 snapshot=1",
+        "T661_RANGE host_begin=233813573632 bytes=3758096384 vk_buffer=233796535056",
+        "T537_DUMP snapshot=1 order=newest_first submit_kept=22 allocation_kept=8 submit_omitted=0 allocation_omitted=0",
+        "T662_EOS mode=Immediate cs_done=0 ps_done=0 other=0 signal=0 gds=0 gds_sync=0 null_gds=0 queued=0 published=0 pending=0 tick=0",
+        "T33_FATAL operation=upstream_assert result=-2147483648 bink=/app0/BioGame/Movies/GLO_Relay_LOAD.bik submit_total=22 allocation_total=8 allocation_overwritten=0"
+      ],
+      "run_end": false,
+      "remote_archived": false
+    },
+    {
+      "run": "60fac176283af95c2ea5765227183965",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2506-runs\\c6fabc0b5784184492e4b07f51324d4f\\60fac176283af95c2ea5765227183965",
+      "run_begin": "RUN_BEGIN build=c6fabc0b5784184492e4b07f51324d4f run=60fac176283af95c2ea5765227183965",
+      "last_upstream": [
+        "[2026-12-03 13:27:13.013] [t8] [crit ] [Debug] <Critical> (shadPS4:GpuCommandProcessor) liverpool.cpp:308 ProcessGraphics: Unreachable code!",
+        "Unimplemented PM4 type 0, base reg: 1, size: 1"
+      ],
+      "last_terminal": [
+        "TERMINAL schema=1 build=c6fabc0b5784184492e4b07f51324d4f run=60fac176283af95c2ea5765227183965 anchor=0x000000000e50b740 seq=20 ns=161528474395328 tid=3796 slot=-1 generation=0 event=heartbeat io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=none site=0x0000000000000000 caller=0x0000000000000000 arg0=0x0000000000000000 result=0x0000000000000000 returned=0 payload_length=859 truncated=0 payload= process_total_rc=0 process_used_rc=0 process_total_bytes=9596567552 process_used_bytes=9592549376 heap_region_address_rc=0 heap_region_size_rc=0 heap_region_address=0x000000316b000000 heap_region_size_bytes=12884901888 process_available_interpretation=not_free_memory heap_region_size_interpretation=virtual_region_not_allocator_free gpu=gpu_valid=1 scope=VMA_admission_including_inflight total=511705088 host_visible=301989888 total_limit=3355443200 host_visible_limit=2411724800 rejected=0 accounting_errors=0 driver_live=511705088 driver_peak=511705088 returned_to_driver=0 tracking_errors=0 reserve_failures=0 vma_failures=0 image_failures=0 first_valid=0 first_result=0 first_ns=0 first_origin=unavailable gc_mode=0 gc_total=2726297600/2936012800/3145728000 gc_host=1782579200/1992294400/2202009600 gc_legacy=1992294400/2149580800/2306867200 truncated=0",
+        "TERMINAL schema=1 build=c6fabc0b5784184492e4b07f51324d4f run=60fac176283af95c2ea5765227183965 anchor=0x000000000e50b740 seq=21 ns=161528552490592 tid=3799 slot=-1 generation=0 event=_exit io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=none site=0x0000000000000000 caller=0x0000000000000000 arg0=0x0000000000000000 result=0x0000000000000000 returned=0 payload_length=84 truncated=0 payload= a=0x0000000000000001 b=0x000000000ece9738 c=0x0000000000000000 d=0x0000000000000000",
+        "TERMINAL schema=1 build=c6fabc0b5784184492e4b07f51324d4f run=60fac176283af95c2ea5765227183965 anchor=0x000000000e50b740 seq=22 ns=161528560428288 tid=3799 slot=-1 generation=0 event=stderr_critical io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=none site=0x0000000000000000 caller=0x0000000000000000 arg0=0x0000000000000000 result=0x0000000000000000 returned=0 payload_length=91 truncated=0 payload=MESA: error: host memory: release failed: 0xd401; the program's memory may stay registered "
+      ],
+      "last_emergency": "FAILURE schema=1 build=c6fabc0b5784184492e4b07f51324d4f run=60fac176283af95c2ea5765227183965 phase=abort operation=abort result_available=0 result=-9223372036854775808 size=0 memory_type=-1 memory_type_bits=0",
+      "gpu_fatal": [
+        "RUN_BEGIN build=c6fabc0b5784184492e4b07f51324d4f run=60fac176283af95c2ea5765227183965",
+        "T351_HOST_IMPORT success=1 step=complete VkResult=0 ptr=0x317ba00000 size=3758096384 host_alignment=4096 maxBufferSize=4294967296 maxMemoryAllocationSize=2147483648 req.size=3758096384 req.memoryTypeBits=0x7 hostPointerMemoryTypeBits=0x4 type_index=2",
+        "T661_CHANNEL schema=1 source=channel_boundary_capture build=c6fabc0b5784184492e4b07f51324d4f run=60fac176283af95c2ea5765227183965 captured=0 class_available=0 address_available=0 address_reason=raw_layout_unverified raw_schema=1 raw_bytes=128 raw_source=nvIoctl_0x80804816 raw_driver_version=unknown reason=no_completed_driver_error_query",
+        "T661_MAP scope=T351_imported_arena_only address_space=host_cpu gpu_va_available=0 provenance=T351_Create_success map_losses=0 snapshot=1",
+        "T661_RANGE host_begin=212527480832 bytes=3758096384 vk_buffer=212510442256",
+        "T537_DUMP snapshot=1 order=newest_first submit_kept=24 allocation_kept=8 submit_omitted=0 allocation_omitted=0",
+        "T662_EOS mode=Immediate cs_done=0 ps_done=0 other=0 signal=0 gds=0 gds_sync=0 null_gds=0 queued=0 published=0 pending=0 tick=0",
+        "T33_FATAL operation=upstream_assert result=-2147483648 bink=/app0/BioGame/Movies/GLO_Relay_LOAD.bik submit_total=24 allocation_total=8 allocation_overwritten=0"
+      ],
+      "run_end": false,
+      "remote_archived": false
+    }
+  ],
+  "remote_preserved": true,
+  "reason": "No RUN_END; session.partial retained. No archive, config write, or NRO upload.",
+  "ftp_closed": true,
+  "missing_optional": [
+    "/atmosphere: 550 Directory unavailable",
+    "/switch/logs: 550 Directory unavailable",
+    "/switch/crash.log: 550 File unavailable",
+    "/me1/crash.log: 550 File unavailable"
+  ],
+  "discovery_receipts": [
+    "out/t2506-discovery-retry.json",
+    "out/t2506-initial/receipt.json"
+  ],
+  "disk_free_bytes": {
+    "C": 278088200192,
+    "V": 204264701952
+  }
+}
