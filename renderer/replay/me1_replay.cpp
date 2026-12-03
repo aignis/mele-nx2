@@ -5651,6 +5651,38 @@ extern "C" int me1_replay_main(int argc, char** argv) {
 #else
 int main(int argc, char** argv) {
 #endif
+    // Coverage diagnostics use the same file parser and memory consumer as replay,
+    // before Vulkan initialization. They do not execute or validate graphics.
+    if(argc==5 && (std::string(argv[1])=="--check-capture-range" ||
+                   std::string(argv[1])=="--check-memory-range" ||
+                   std::string(argv[1])=="--check-capture-ib")) {
+        try {
+            Capture file(argv[2]);
+            uint64_t address=std::stoull(argv[3],nullptr,0), size=std::stoull(argv[4],nullptr,0);
+            std::vector<uint8_t> backing;
+            std::unique_ptr<Capture> memory;
+            const Capture* cap=&file;
+            if(std::string(argv[1])=="--check-memory-range") {
+                uint64_t end=0;
+                for(const auto& r:file.ranges)end=std::max(end,r.guest+r.size);
+                if(end>64*1024*1024)throw std::runtime_error("coverage diagnostic memory limit exceeded");
+                backing.resize(static_cast<size_t>(end));
+                for(const auto& r:file.ranges) {
+                    auto bytes=file.read(r.guest,r.size);
+                    if(!bytes.empty())std::memcpy(backing.data()+r.guest,bytes.data(),bytes.size());
+                }
+                memory.reset(new Capture(backing.data(),backing.size(),file.submits,file.ranges));
+                cap=memory.get();
+            }
+            if(std::string(argv[1])=="--check-capture-ib")cap->reject_indirect(address,size);
+            if(!cap->contains(address,size))throw std::runtime_error("requested range has no captured coverage");
+            auto bytes=cap->read(address,size);
+            cap->require_no_missing_memory();
+            std::cout<<"CAPTURE_RANGE_OK bytes="<<bytes.size()<<" zero_bytes="
+                     <<std::count(bytes.begin(),bytes.end(),uint8_t(0))<<" graphics_executed=0\n";
+            return 0;
+        }catch(const std::exception& e){std::cerr<<"CAPTURE_REJECT "<<e.what()<<"\n";return 1;}
+    }
     bool headless = false;
     bool live = false;
     bool no_compute = false;
