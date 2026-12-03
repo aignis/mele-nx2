@@ -1,0 +1,22 @@
+{
+  "task": "T2531",
+  "status": "PASS_TARGETED_BANKS_AND_COHERENT_ARCHIVE",
+  "source_commit": "5f93d751a5548d442888a4e0dec30c6690304bef",
+  "baseline": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "renderer_delta": [
+    "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+    "renderer/base133/layers/01/vk_rasterizer.cpp"
+  ],
+  "archive_sha256": "b24d1e0d578793b1cfafdd4bbe7823415c864a13b265a621e9a17acb372fd48a",
+  "member_count": 187,
+  "rebuilt_consumers": 4,
+  "archive_receipt_sha256": "f2ee28039f88512e240239d2cb728a23251f652269edf229a078e8167cd28bed",
+  "banks": {
+    "quick-test.log": "e8a8994aaeaa0a48414c67e82c386988b31d23ea1d8e7c59c6a8411eb985f60c",
+    "qemu-test.log": "e8a8994aaeaa0a48414c67e82c386988b31d23ea1d8e7c59c6a8411eb985f60c"
+  },
+  "limits": [
+    "Four consumers rebuilt with generated receipts; inherited members preserved by hash, not newly accredited.",
+    "No R0/readback, final NRO/check_nro/ISA or physical validation; no upload."
+  ]
+}
