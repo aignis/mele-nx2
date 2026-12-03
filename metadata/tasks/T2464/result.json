@@ -1,0 +1,92 @@
+{
+  "task": "T2464",
+  "status": "PASS_MOVEMENT_ONLY",
+  "utc": "2026-12-03T11:23:57.511585+00:00",
+  "elf_sha256": "7dcd9c6a096dcbebb98b2ce6669204ad8941caff03d10ea7040b4e6216bf161d",
+  "pid": 29227,
+  "remote": "/data/local/tmp/me1-t1943-04bc8ffb2db6430f85eebb6b3f913544",
+  "pre_arm_boundary": {
+    "boundary": "before-arm",
+    "sampler_armed": false,
+    "host_monotonic": 13621.1140117,
+    "capture_end": 13621.2934356,
+    "witness": {
+      "status": "PASS_TYPED_RESTORATION",
+      "pid": 29227,
+      "monotonic": 285209,
+      "world": "0x2e9d43d0",
+      "base_package": "BIOA_PRO00",
+      "source": "0x17749850",
+      "map_field": 1088,
+      "logical_map": "MapNOR01",
+      "controller": "0x2c552e80",
+      "pawn": "0x175605c0",
+      "controller_pawn_offset": 1000,
+      "pawn_controller_offset": 1056,
+      "location_offset": 272,
+      "rotation_offset": 284,
+      "source_transform_offset": 1280,
+      "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+      "property_metadata_checked": true
+    },
+    "counters": {
+      "vo_flips": 1849
+    },
+    "arm_request": 13621.2934379
+  },
+  "distances": {
+    "left": 389.31228463765126,
+    "neutral-after-left": 0.0,
+    "right": 722.5576776502472,
+    "neutral-after-right": 0.0
+  },
+  "consumed_reads": {
+    "left": 201,
+    "neutral-after-left": 42,
+    "right": 191,
+    "neutral-after-right": 49
+  },
+  "snapshot_count": 28,
+  "frame_delta": 720,
+  "ring_callbacks_delta": 6887456,
+  "aborts": 0,
+  "ring_enabled": true,
+  "stop_reason": "active_route_complete",
+  "controlled_SIGINT_not_clean_exit": true,
+  "audio": {
+    "concurrent_accredited": false,
+    "count_delta": 0,
+    "hits_delta": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lost_before": 52034,
+    "lost_after": 52034
+  },
+  "coverage": "Single Normandy restored pawn; left/neutral/right/neutral; HLE consumed input, typed reciprocal identity, displacement >=1 each direction, frames and active ring witness. No audio concurrency, performance, lifecycle or clean-exit claim.",
+  "artifacts": {
+    "out\\t2463-anchored-monitor\\game\\movement-boundary.json": "474775fea8323a4d466b524fb9a428cc430aeab7abd04e5eec3a704050cb171c",
+    "out\\t2463-anchored-monitor\\game\\active-snapshots.jsonl": "a4da6b08be63be454b2dc0e2a99089150de0956b97a0f5d407711f76f2398b09",
+    "out\\t2463-anchored-monitor\\game\\active-result.json": "d9ab56b23a51ad601d8aa6db26a929c70efc0f5f04d3bc41a5c4a90aa1b8207b",
+    "out\\t2463-anchored-monitor\\game\\result.json": "16787d9d38a09f132d7a3483a38c8bbef462a548e90cf1afc669379058f30527",
+    "out\\t2463-anchored-monitor\\game\\startup-proof.json": "fa5c2f443bb61ea0d0f5b1c9d0c1c366a6374341d2777b0508d738cebac3e168",
+    "out\\t2463-anchored-monitor\\game\\audio-totals.jsonl": "d9c2fed35d2c1e4751334baca40b2917eaf75dc6e94badb99e83281ea3d54f62",
+    "out\\t2463-anchored-monitor\\game\\device\\startup.log.gz": "5e60b4d37eae0ba105e291d207431e39e66d78190c83743cba19d84d99085b89",
+    "out\\t2463-anchored-monitor\\game\\device\\active-pad.jsonl": "8feab4db9682ca98958e5fa4cfcc2e91ac468c53dea3168e02ed6f97d07b97db",
+    "out\\t2463-anchored-monitor\\game\\launch-manifest.json": "6b46364f9963b73c8d3feca548abe2fdd769ef4595fabc6b5e29291dc909c28d",
+    "out\\t2463-anchored-monitor\\game\\run.py": "82f0ef0f0ff08ccada03782f632828868dbd1a9693761a1a641b46c06e33dae3",
+    "out\\t2463-anchored-monitor\\game\\launch.py": "d7544a03f80558e656702f3ce56152ef149aaf1ccf6de0cc606a38d439b555cc",
+    "out\\t2463-anchored-monitor\\tools\\t2462\\monitor.py": "ab5194d8355b0fde1a8c8250e870f53b6e87cef0fe289724f80b76dffc2d0ab7",
+    "out\\t2463-anchored-monitor\\tools\\t2453\\monitor.py": "fdc92022397165b2acf8681b2a93b2f1b7eb36852d7af4e44e15c07c2ecab123",
+    "out\\t2463-anchored-monitor\\capture.py": "b5881856b4609bbb312b5729230ec756f07a14c044d8ce527d3da35fa6e97621"
+  }
+}
