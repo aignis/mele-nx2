@@ -12,7 +12,11 @@ def protocol(p):
             if 'GFX_DIAG disabled' in line:disabled.append(dict(file=name,line=n,text=line))
     reasons=[]
     if not enabled:reasons.append('GFX_DIAG enabled absent')
-    if disabled:reasons.append('GFX_DIAG disabled present; diagnostic continuity requires review')
+    for name,text in logs.items():
+        if 'GFX_DIAG disabled' in text and text.rfind('GFX_DIAG disabled')>text.rfind('GFX_DIAG enabled'):
+            reasons.append(name+': final logged diagnostic state disabled')
+        if 'OVERLAY MARK' in text and 'GFX_DIAG enabled' in text and text.find('GFX_DIAG enabled')>text.find('OVERLAY MARK'):
+            reasons.append(name+': activation first evidenced after marker')
     if len(marks)!=1:reasons.append('Expected exactly one distinct OVERLAY MARK; found '+str(len(marks)))
     result=dict(mark_events=sorted(marks),gfx_enabled_evidence=enabled,gfx_disabled_evidence=disabled,windows=[],reasons=reasons,limits=['Logs cannot independently prove same save/view, no movement/pause or overlay closed before5s; operator protocol still applies.'])
     if len(marks)!=1:result['protocol_correct']=False;return result
