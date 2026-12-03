@@ -1,10 +1,10 @@
 {
   "task": "T2715",
-  "source_commit": "c6103897311beb9b768d5301bbd0eef199ffb99f",
+  "source_commit": "5d4604b86cdb1c81194c55086522cc2598538254",
   "objects": [
     {
       "path": "out/t2715/main.o",
-      "sha256": "4f60071611656b87bb65f78f7a55da18aefebaa90ff7a8ca84bb6343d0bd7e99",
+      "sha256": "b9d033cd75173ba49e97aa9e2ca4362a72ab43aed570c21288d7e43b9334dfa8",
       "receipt": "main-compile-receipt.json"
     },
     {
@@ -35,7 +35,7 @@
     "Watchdog process exit on driver stall cannot guarantee visible result; durable SD timeout attempted"
   ],
   "candidate_sdk": "NOT_LOCATED; see package-origin.json; compose V1 control now, same objects for candidate when supplied",
-  "reproduce": "wsl -d Ubuntu -- python3 <checkout-linux>/scripts/t2715/build.py c6103897311beb9b768d5301bbd0eef199ffb99f",
+  "reproduce": "wsl -d Ubuntu -- python3 <checkout-linux>/scripts/t2715/build.py 5d4604b86cdb1c81194c55086522cc2598538254",
   "base_recipe": "out/132-cpu-memory-probe-prepared/receipt.json or out/cpu132-selfcheck-fix/compose-recipe.json; E2 owns standalone NRO composition",
   "provenance_coverage": "New .o receipts bind source and local headers to commit. Toolchain/Vulkan external headers and inherited libraries require E2 inventory; PARTIAL_DIAGNOSTIC only.",
   "findings": {
