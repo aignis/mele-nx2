@@ -20,12 +20,18 @@ def main():
    if re.search(r'morado|lila|purple|glitch',line,re.I):visual.append(e)
    if re.search(r'GFX_DIAG (enabled|disabled)',line):diag.append(e)
    if re.search(r'Vulkan.*(?:error|fail)|VK_ERROR|assertion|fatal|device.?lost|pipeline.*fail',line,re.I):errors.append(e)
-   if re.search(r'load.?2|carga.?2|load.*(?:begin|end)|LOAD_BEGIN|LOAD_END',line,re.I):load.append(e)
+   if re.search(r'(?:load2|carga2|LOAD_BEGIN|LOAD_END)|load.*(?:begin|end)',line,re.I):load.append(e)
  assert not any('GFX_DIAG enabled' in e['text'] for e in diag)
  receipt=dict(task='T2707',transfer_verified=True,build=b['build'],run=run,nro_sha256=b['sha256'],run_dir=str(p),files=files,total_bytes=sum(f['bytes'] for f in files),collection_receipt=str(cpath),collection_sha256=sha(cpath),archive=c['archives'][0],startup=dict(run_begin=True,sampler_seq=[min(seqs),max(seqs)],journal_boot=True),diagnostic=dict(mode='off',basis='T2705 active protocol, static OFF startup retained from T2592; no enabled event',events=diag,operator='P26 completed as reported by orchestrator; detailed no-chord compliance not independently recorded'),comparator=dict(path=str(R/'out/t2706/compare.py'),sha256=sha(R/'out/t2706/compare.py')))
  (O/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
  # Search log evidence before running the performance comparison.
  visual_report=dict(task='T2707',scope='All collected P26 *.log files; bounded existing T2698/T2703/T2706 evidence and decision817',direct_visual_matches=visual,error_matches=errors,load_matches=load,decision817='2026-12-03 11:46: glitch lila separado, prioridad media; predates T2698 candidate',operator_evidence='T2707 assignment reports purple glitch at carga2; no screenshot or precise event timestamp provided',coincidence='Similar color symptom reported earlier per817; equivalence of fault is not demonstrated',cause='Not accredited by text logs or timing coincidence',limits=['No image/frame capture in collected logs; no complete visual correctness claim.','No exact carga2 event/time is inferred from arbitrary load/pipeline text.','No absence of visual defect is inferred from absence of purple/glitch messages.'])
+ prior=[]
+ for task in ('t2701','t2688','t2690'):
+  old=json.loads((R/'out'/task/'receipt.json').read_text());log=Path(old['run_dir'])/'t8-upstream.log'
+  prior.extend(dict(task=task,file=str(log),line=n+1,text=l) for n,l in enumerate(log.read_text(errors='replace').splitlines()) if 'GetInstanceLayers' in l)
+ visual_report['prior_same_startup_warning']=prior
+ visual_report['error_classification']='Two reserve.fatal boot lines are file reservations; GetInstanceLayers warning also occurs in T2701/T2688/T2690. No causal link to carga2 established.'
  (O/'visual-evidence.json').write_text(json.dumps(visual_report,indent=2)+'\n')
  (O/'compare-t2706.py').write_bytes((R/'out/t2706/compare.py').read_bytes())
  subprocess.run(['python',str(O/'compare-t2706.py'),str(R),'--candidate-receipt',str(O/'receipt.json'),'--candidate-build',b['build'],'--output',str(O/'comparison.json')],check=True)
