@@ -36,6 +36,13 @@ if mode=='calibration':
  for n in ['lift_calibration','lift_calibration_switch']:
   p=R/('out/t2734/'+n+'.o');cmd.insert(cmd.index('-o'),str(p));selected[str(p)]=sha(p)
  finish(O/'calibration',cmd,selected,'T2745-calibration')
+elif mode=='temporal':
+ B=read(R/'out/t2643/identity.json');selected=B['selected']['switch'].copy();old=next(p for p in selected if p.endswith('/libvideocore-f2.a'));D=O/'t2736';D.mkdir(exist_ok=True);lib=D/'libvideocore-t2736.a';shutil.copy2(old,lib)
+ rows=read(R/'out/t2736/objects.json')['objects']
+ for row in rows:
+  assert sha(row['path'])==row['sha256'];assert sha(row['receipt'])==row['receipt_sha256']
+ run(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar','r',lib,*[r['path'] for r in rows]],D/'archive.log');del selected[old];selected[str(lib)]=sha(lib)
+ cmd=[str(lib)if x==old else x for x in B['commands']['switch']];finish(D,cmd,selected,'T2745-temporal')
 else:
  for task in ['t2715','t2731']:
   D=O/task;B=read(R/'out/132-cpu-memory-probe-prepared/link-command.json');cmd=B['command'];cmd=[str(R/('out/'+task+'/main.o'))if x.endswith('/main132.o')else str(R/('out/'+task+'/drv0.o'))if x.endswith('/probe132.o')else str(R/'out/t2602/driver/lib/libouncevk.a')if x=='-lvulkan'else x for x in cmd]
