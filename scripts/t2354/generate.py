@@ -7,19 +7,21 @@ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(n,x):(O/n).write_text(json.dumps(x,indent=2)+'\n',encoding='utf-8',newline='\n')
 def git(*args):return subprocess.check_output(['git','-C',str(G),*args])
 assert min(shutil.disk_usage(p).free for p in ['C:/','V:/'])>40*1024**3
-O.mkdir(exist_ok=False)
+O.mkdir(exist_ok=True)
+assert not (O/'generation.json').exists(),'Generation already registered; refuse duplicate'
 assert git('rev-parse',GC).decode().strip()==GC
 provenance=json.loads((R/'out/t2348-memory-order/go-provenance.json').read_text())
 assert provenance['generator_commit']==GC
-sources={}
-with tarfile.open(fileobj=io.BytesIO(git('archive','--format=tar',GC))) as tf:
- for member in tf.getmembers():
-  if member.isfile():sources[member.name]=hashlib.sha256(tf.extractfile(member).read()).hexdigest()
+requests=''.join(GC+':'+row['path']+'\n' for row in provenance['sources']).encode()
+raw=subprocess.check_output(['git','-C',str(G),'cat-file','--batch'],input=requests);pos=0
 for row in provenance['sources']:
- assert sources[row['path']]==row['git_blob_sha256']==row['used_bytes_sha256']
+ end=raw.index(b'\n',pos);header=raw[pos:end].split();assert header[1]==b'blob';size=int(header[2]);pos=end+1
+ data=raw[pos:pos+size];pos+=size+1
+ assert hashlib.sha256(data).hexdigest()==row['git_blob_sha256']==row['used_bytes_sha256'],row['path']
+assert pos==len(raw)
 delivery=json.loads((R/'out/t2348-memory-order/delivery.json').read_text())
 exe=R/'out/t2348-memory-order/relift.exe';assert sha(exe)==delivery['artifacts']['relift.exe']
-save('generator-sources.json',dict(repository=str(G),commit=GC,files=provenance['sources'],source_snapshot=provenance['source_snapshot'],verification='Raw git archive bytes match every Go receipt source; reused tested executable by SHA',executable=dict(path=str(exe),sha256=sha(exe)),publication='PENDING; no authentication attempted'))
+save('generator-sources.json',dict(repository=str(G),commit=GC,files=provenance['sources'],source_snapshot=provenance['source_snapshot'],verification='Raw git cat-file blob bytes match every Go receipt source; reused tested executable by SHA',executable=dict(path=str(exe),sha256=sha(exe)),publication='PENDING; no authentication attempted'))
 m=json.loads((R/'out/t2213-f3-corpus/input-manifest.json').read_text());assert len(m['inputs'])==466
 for row in m['inputs']:assert sha(row['path'].replace('/mnt/v/','V:/'))==row['sha256']
 image=Path(m['image']['path'].replace('/mnt/v/','V:/'));assert sha(image)==m['image']['sha256']
