@@ -1,0 +1,60 @@
+{
+  "task": "T2449",
+  "target_elf": "out/t2328-af-variant/lift-host-thor-af-t2328",
+  "target_sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3",
+  "binary": "out/t2449/capture",
+  "binary_sha256": "25d5cc0fd04c6d53b1e97bbc4e34f172cccd0c40c62b9e826edef422093f4152",
+  "layout": {
+    "elf_sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3",
+    "map_sha256": "a1d3ac0979879ad44c55b9e4b6ada74a9973e646aa9ca6620d2118dbd11eeda4",
+    "libc_archive": "/usr/aarch64-linux-gnu/lib/libc.a",
+    "archive_sha256": "84d7ae225e8eafaee13344c74ff19bc42189f68a6c704a979ccb0924902fc996",
+    "member_sha256": "fb9a949a86158aba9cef8c5a798919f8fc624d87c491fc440755bec810e16691",
+    "tid_offset": 208,
+    "tid_size": 4,
+    "descriptor": {
+      "address": "0x91810f0",
+      "words": [
+        32,
+        1,
+        208
+      ]
+    },
+    "self": {
+      "address": "0x4a2700",
+      "tp_subtract": 1856,
+      "sha256": "f84e3d08670ab1ac340da549a2bdbf1e1cf19fb0d032553382f3cd158957c4e4"
+    },
+    "kill": {
+      "address": "0x49f8f4",
+      "instruction": "ldrsw x19, [x19, #208]",
+      "opcode": "b980d273"
+    },
+    "scope": "Only exact ELF hash; libc private layout, not a portable ABI"
+  },
+  "tests": [
+    "T2432 ARM64 decoder regression PASS",
+    "T2449 association fixtures PASS",
+    "ARM64 snapshot reader +208 vs decoy PASS"
+  ],
+  "sources": [
+    "scripts/t2432/capture.c",
+    "scripts/t2432/collect.py",
+    "scripts/t2449/prove.py",
+    "scripts/t2449/test.py"
+  ],
+  "recipe_for_e1": {
+    "build": "aarch64-linux-gnu-gcc -Wall -Wextra -Werror -O2 -static scripts/t2432/capture.c -o out/t2449/capture",
+    "collect_on_linux_arm64": "python3 scripts/t2432/collect.py --pid PID --binary out/t2449/capture --output NEW.jsonl",
+    "associate": "python3 scripts/t2432/collect.py --associate NEW.jsonl > ASSOCIATIONS.jsonl",
+    "precondition": "Exact F3-AF /proc/PID/exe SHA256 checked by collect.py before opening output; matching code PCs and slot addresses; /proc/PID/mem and perf permissions required"
+  },
+  "limits": [
+    "No Thor or live perf run; no F4 changes",
+    "Private libc layout valid only for exact ELF SHA256",
+    "No heuristic scan used for accepted identity",
+    "Double reads and before/after start_ticks reject observed changes; not atomic and cannot exclude undetectable ABA or TID reuse within one kernel tick",
+    "Association is bounded snapshot evidence, not proof of uninterrupted execution",
+    "inherit=0 covers initial TIDs only; 5s/1000 hits per point; loss and pending-byte counters remain required; absence of hits is not negative evidence"
+  ]
+}
