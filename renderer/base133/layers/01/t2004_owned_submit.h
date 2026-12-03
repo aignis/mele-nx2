@@ -1,4 +1,3 @@
-#include "t2736_hooks.h"
 #pragma once
 #include <deque>
 #include <memory>
@@ -82,8 +81,6 @@ public:
             batch.dcb.assign(d,d+nd);
             if(nc)batch.ccb.assign(c,c+nc);
             batch.pairs.resize(nd);
-            for(unsigned i=0;i<nd+nc;++i){const auto& r=i<nd?d[i]:c[i-nd];
-                T2736::Emit(RV_SEND,nullptr,nullptr,&batch,0,r.words,r.dwords,r.guest_addr,i<nd?0:1,i,r.words,size_t(r.dwords)*4);}
             void* owner=nullptr;
             const int result=capture(opaque,batch.dcb.data(),nd,batch.ccb.data(),nc,&owner);
             batch.owner=std::shared_ptr<void>(owner,release);
@@ -96,8 +93,6 @@ public:
                    (nc && (cs.dwords!=c[i].dwords || cs.guest_addr!=c[i].guest_addr)) ||
                    (cs.dwords && (!cs.words || (reinterpret_cast<uintptr_t>(cs.words)&3))))
                     throw std::invalid_argument("Capture changed span metadata");
-                T2736::Emit(RV_OWN,nullptr,nullptr,&batch,0,ds.words,ds.dwords,ds.guest_addr,0,i);
-                if(cs.dwords)T2736::Emit(RV_OWN,nullptr,nullptr,&batch,0,cs.words,cs.dwords,cs.guest_addr,1,nd+i);
                 batch.pairs[i]={{ds.words,ds.dwords},{cs.words,cs.dwords}};
             }
             batch.ticket=gpu.SubmitOwnedGfx(batch.pairs,published);

@@ -1,4 +1,3 @@
-#include "t2736_hooks.h"
 #include "t2004_owned_submit.h"
 #include "blackbox116.h"
 #include "candidate115.h"
@@ -361,7 +360,6 @@ template<class F> int invoke(const char* operation,F&& function){
  {ApiLock lock(api_mutex);
   try {function();return 0;}catch(const std::exception& error){std::snprintf(message,sizeof(message),"%s",error.what());}
  }
- T2736::Emit(RV_ERROR,nullptr,nullptr,nullptr,0,nullptr,0,0,0,8,message,std::strlen(message));T2736::Fail(8);
  T8::Profile::snapshots.Error(operation,message);return -EIO;
 }
 void clear_arena(){
@@ -515,7 +513,6 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
 #endif
   next->gpu->SubmitGfx(Libraries::GnmDriver::InitSequence350,{});next->drain();
   context=std::move(next);
-  T2736::Arm();
   try{start_cache_writer(*context);}catch(const std::exception& error){log_error("vkpc_worker",error.what());}
 #ifdef __SWITCH__
   invalidations.Open(Core::MemoryManager::ManagedMinimum,guest_size);
@@ -559,7 +556,6 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();c.gpu->WaitGpuIdle();
   output_buffer(c,index,"present",true);
-  T2736::Emit(RV_FRAME);
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
    PublishHudPass();
@@ -693,7 +689,6 @@ extern "C" void lift_vc_shutdown(){
  }
  if(!shutdown.resources_abandoned) clear_arena();
  } // release API before persistence/fatal exit
- T2736::Stop();
  if(shutdown.resources_abandoned){
   try{T8::Profile::snapshots.PersistFatal(shutdown);}catch(...){/* persistence failure cannot cancel fatal exit */}
   std::abort(); // process exit, no C++ teardown; OS reclaims abandoned resources

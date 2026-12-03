@@ -1,5 +1,3 @@
-#include <stdint.h>
-extern void lift_r0v3_ack_status(void) __attribute__((weak));
 // SPDX-License-Identifier: MIT
 #include "lift_overlay.h"
 #include <stdio.h>
@@ -267,7 +265,7 @@ uint32_t lift_overlay_runtime_input(uint32_t b,uint64_t now) {
  }
  if(was_open && was_submenu && (selected<4 || selected==8 || selected==9) && (down&(OVERLAY_LEFT|OVERLAY_RIGHT)) && lift_overlay_diagnostic_line) {char newdiag[128]={0};lift_overlay_diagnostic_line(selected,newdiag,sizeof newdiag);lift_overlay_log("OVERLAY CHANGE ts=%llu option=Avanzado_%u old=%s new=%s",(unsigned long long)now,selected,olddiag,newdiag);}
  if(was_open && !was_submenu && selected==5 && (down&OVERLAY_A)) {lift_overlay_log("OVERLAY RESET_DEFAULTS ts=%llu",(unsigned long long)now); runtime_save();}
- if(marker!=g_ui.marker) { char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); if(lift_r0v3_ack_status)lift_r0v3_ack_status(); }
+ if(marker!=g_ui.marker) { char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); }
  return out;
 }
 void lift_overlay_note_disk_read(size_t bytes) { if(bytes) __atomic_fetch_add(&g_io_bytes,bytes,__ATOMIC_RELAXED); }
@@ -290,7 +288,7 @@ void lift_overlay_present(uint64_t now) {
  }
     __atomic_store_n(&g_present_lock,0,__ATOMIC_RELEASE);
 }
-static void overlay_hud_lines_impl(char *dst,size_t n) {
+void lift_overlay_get_hud_lines(char *dst,size_t n) {
  if(!dst||!n)return;
  static uint64_t last_sample, low, frame, gpu_clock;
  static unsigned shaders, cpu, gpu, emc, clkrc;
@@ -330,15 +328,6 @@ static void overlay_hud_lines_impl(char *dst,size_t n) {
   if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR config no guardada; reintente cambio");}
   if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR perfil rechazado; ver log");}
  }
-}
-/* T2763 HUD prefix boundary, reused independently for the CP candidate. */
-extern const char *lift_r0v3_status_text(void) __attribute__((weak));
-void lift_overlay_get_hud_lines(char *dst,size_t n) {
- if(!dst||!n)return;
- const char *status=lift_r0v3_status_text?lift_r0v3_status_text():"";
- size_t used=0;
- if(*status){int count=snprintf(dst,n,"%s\n",status);if(count<0)return;used=(size_t)count;if(used>=n)return;}
- overlay_hud_lines_impl(dst+used,n-used);
 }
 void lift_overlay_sample_system(void) {
  static uint64_t last; uint64_t now=runtime_now(); if(last && now-last<1000000000ull)return;last=now;

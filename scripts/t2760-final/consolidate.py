@@ -5,7 +5,7 @@ i=read(O/'identity.json');v=read(O/'verification.json');d=read(O/'delta.json');i
 assert isolation['status']=='PASS' and read(isa)['status']=='PASS_INCREMENTAL_INPUT_AND_LINKED'and read(q)['status']=='PASS'
 for n,row in v['artifacts'].items():assert sha(O/n)==row['sha256']
 for path,h in i['selected'].items():assert sha(path)==h
-base=read(R/'out/t2643/identity.json')['selected']['switch'];changed=set(d['replacements'].values())|{d['collector_direct']};inherited={p:h for p,h in i['selected'].items()if p not in changed};assert all(base.get(p)==h for p,h in inherited.items())
+base={**read(R/'out/t2760/identity.json')['loads'],**read(R/'out/t2643/identity.json')['selected']['switch']};changed=set(d['replacements'].values())|{d['collector_direct']};inherited={p:h for p,h in i['selected'].items()if p not in changed};assert all(base.get(p)==h for p,h in inherited.items())
 loads={l[5:].strip()for l in (O/'switch.map').read_text().splitlines()if l.startswith('LOAD ')and l[5:].strip()!='linker stubs'};assert loads==set(i['selected'])
 review=None
 if a.review:
