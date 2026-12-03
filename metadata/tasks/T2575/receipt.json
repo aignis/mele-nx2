@@ -1,0 +1,474 @@
+{
+  "status": "PASS",
+  "identity": {
+    "commit": "0124a620f8636166428cde1648fd43c5c0766d93",
+    "sources": [
+      {
+        "path": "tests/t2548/bank.cpp",
+        "sha256": "3ec2f22e449728d09fc2735b6bb09db1fa5388d887bad8d6e164ab9e5ce5e92a"
+      },
+      {
+        "path": "tests/t2548/build.py",
+        "sha256": "f0aeedb16357de648cac64bdaf214bbfbe4dc9ade30f9414d670dfbd10c37ea3"
+      },
+      {
+        "path": "tests/t2548/generate.py",
+        "sha256": "dc5136b3b22d22599ec220bf6ba21fbd2e0074c2078d29791f611fbd95bef43f"
+      },
+      {
+        "path": "tests/t2548/historical/LICENSE",
+        "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+      },
+      {
+        "path": "tests/t2548/historical/cmd/selected/main.go",
+        "sha256": "5faa07565f7d17f9a0ea65e50a6d946af3a3a24b4261b87d894fb22e1661ca8e"
+      },
+      {
+        "path": "tests/t2548/historical/go.mod",
+        "sha256": "f33551c80cdfb8305ddddbead07695dbfe0ba1762b6ff77af96f413b0fc2c18d"
+      },
+      {
+        "path": "tests/t2548/historical/go.sum",
+        "sha256": "0a14022484330caaa3b237c7e93dfd58ef6e8a04cb4f56f2caced589b8772791"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/disasm/cfg.go",
+        "sha256": "7d34ce15594a72a31e0542bdc4dd690a5bbe18fb4aa2ee8af96c229cf947cee2"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/disasm/jumptable.go",
+        "sha256": "2d55d93a31fd3218def5e7d14aa101f82b49e0d785064ffa968e7a997405ad49"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/disasm/seed.go",
+        "sha256": "6781d1273b4a0d0147239a1b470c031e6d6ae170862ccea0f63fc60503e5d4a8"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/elfloader/ehframe.go",
+        "sha256": "ade096afcd69d03cb576baee3124802417708e92c87c52e11476b5bee186fcd9"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/elfloader/known_names.txt.gz",
+        "sha256": "eca7604c93aa067fe3029591f98eb2d78d1366d2c9756cbc648582a2b7ab67a1"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/elfloader/loader.go",
+        "sha256": "db34b979bb12d914a0322d340bf36885f9b4ccbb98f5e3ccd0dcc3469b583469"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/elfloader/modules.go",
+        "sha256": "3b457c727ead2020a03fd19ea713ae74fa239f89bc1623fd0a5060953f9f1a08"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/elfloader/nid.go",
+        "sha256": "273b8a797090e7dc13eb8f6cbedc786858864ac0c0ae05e9bc2b9e1697c20c9c"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/elfloader/self.go",
+        "sha256": "c25e89744798dd7db10a64fac7b668eb396815d453f89f39bfa4b2b63d93fe5d"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/emitter/c_emitter.go",
+        "sha256": "23ef60e7c8202d673146c65eb84a8a480fc3890f4b46b94f8dd4e277f9e51a98"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/emitter/hle.go",
+        "sha256": "7d15da1da06d46bf467071af60f69d53aadd2e1f3cfdf20d34417db98a4c34c5"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/emitter/selected.go",
+        "sha256": "78b2040a25efdb613356d78f8d0e06b5bb4bd00fea98926c2045d89102c26674"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/lifter/alu.go",
+        "sha256": "348fca67dbde52054cdf15b99b039f177fb0dd4953f001e55a67b85893d71749"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/lifter/bmi.go",
+        "sha256": "f34f88856c805cc23f6dab72c9fe83e8778d73312e005e0997b3b680e3f849ab"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/lifter/call_t2575_test.go",
+        "sha256": "dd3c3f64a18f1da2b520d472a37077be9c6575d23b322b3c233d8d56fec07d2a"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/lifter/control_flow.go",
+        "sha256": "174ebd94bcbe582d98f8905dbec7678c3923d971e97a3346dc130df75ba90b56"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/lifter/flags.go",
+        "sha256": "0de34eeb65fd9f58464fb0c35a6a6d31801d15ad8837107b83d488bcdc1badeb"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/lifter/fpu.go",
+        "sha256": "636129f2d645a08bbcbf33e4982917194ad5ca40f1ffecbab84c147c1a491036"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/lifter/lifter.go",
+        "sha256": "1c4d22e55bb59fe2fa35e7a025d0b2579fd341ffbefc1eadffbc14769cf81504"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/lifter/memory.go",
+        "sha256": "c8513746e0aea62953de074f70e9e28582a5a271a5401c0e95478348c67cc9c8"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/lifter/registers.go",
+        "sha256": "d19d8fff1348dc66f8efa27c7bed7a91a123e03f80e53b1f34fde86c1c6995ee"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/lifter/simd.go",
+        "sha256": "f3830a654bdf7c663ea42f86c8d1acfa230278bda63618f29dbcb54539800055"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/lifter/simd_avx.go",
+        "sha256": "636b4f76e7fac3b36c9596c3a5b5aa55087e2cd1a4e501cf493a15750458ac2d"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/lifter/simd_avx_ext.go",
+        "sha256": "aa8a585003265b877eced773007bd3e4a777c733de9be0ebed2ee34b3335aee0"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/runtime/core/recomp_context.h",
+        "sha256": "362b4ac7d920cb27f4970075115d22def7443ff31341b1313a40874f80e00b2d"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/runtime/core/recomp_runtime.c",
+        "sha256": "a840961d0de3f8ef8cb274e140dd331080e46b9687f0b2e36b84e1d7e5691e9a"
+      },
+      {
+        "path": "tests/t2548/historical/pkg/runtime/core/recomp_runtime.h",
+        "sha256": "f42d589d339478ab2b8932f78465c2af76f8f17489f69a89d369df6382eb1861"
+      },
+      {
+        "path": "tests/t2548/historical/vendor/golang.org/x/arch/LICENSE",
+        "sha256": "8cda009bd927676a95ee7ce2dae921442ac4d9584d041b56ecfcba6839032f0b"
+      },
+      {
+        "path": "tests/t2548/historical/vendor/golang.org/x/arch/PATENTS",
+        "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+      },
+      {
+        "path": "tests/t2548/historical/vendor/golang.org/x/arch/x86/x86asm/Makefile",
+        "sha256": "442fe07037a146e3037107473a8793629abba3397e39d14ca13fcf0ed36244d9"
+      },
+      {
+        "path": "tests/t2548/historical/vendor/golang.org/x/arch/x86/x86asm/avx.go",
+        "sha256": "99d4a541db4538418a45eee986ca50a3008ba1e356c699095e42472da95efc37"
+      },
+      {
+        "path": "tests/t2548/historical/vendor/golang.org/x/arch/x86/x86asm/avx_tables.go",
+        "sha256": "fb5c4092f1edaf4f92325772e1f24dc857c4ba1e76ecbaacf1feb3cc059d3ed7"
+      },
+      {
+        "path": "tests/t2548/historical/vendor/golang.org/x/arch/x86/x86asm/bmi.go",
+        "sha256": "1726a53c6c88cbc862f61ba293720cc462166decc9c3a4080f7ae527a19557a0"
+      },
+      {
+        "path": "tests/t2548/historical/vendor/golang.org/x/arch/x86/x86asm/decode.go",
+        "sha256": "a0b4ae700bb8cc985eb4aec1ae974347bafda48bfa14bfe0289d55345562aadc"
+      },
+      {
+        "path": "tests/t2548/historical/vendor/golang.org/x/arch/x86/x86asm/gnu.go",
+        "sha256": "0d486e1032658a31522e9667879840af8e2cb7b78eeeb1e708ddcdadc7a7be21"
+      },
+      {
+        "path": "tests/t2548/historical/vendor/golang.org/x/arch/x86/x86asm/inst.go",
+        "sha256": "87e33bf2c4cd3c5be22ceac3c1280f101e417a032294122bbf3398c915cbea58"
+      },
+      {
+        "path": "tests/t2548/historical/vendor/golang.org/x/arch/x86/x86asm/intel.go",
+        "sha256": "ec3895f604e354417437cf3308425674d025f2b11ffa66f8bb16f8df23aae6fd"
+      },
+      {
+        "path": "tests/t2548/historical/vendor/golang.org/x/arch/x86/x86asm/plan9x.go",
+        "sha256": "15c4cc99f40a6173d5ca391410a30bf8025f0a91c2e813e3f219b6aa4027b789"
+      },
+      {
+        "path": "tests/t2548/historical/vendor/golang.org/x/arch/x86/x86asm/tables.go",
+        "sha256": "6a6f3ad292f7c89952071a67c202c18a343070ad62b715ac63f5131c7f9195dc"
+      },
+      {
+        "path": "tests/t2548/historical/vendor/modules.txt",
+        "sha256": "c88ed264768843e9a74bce48e29051f44a434aa053eabe0fe92f14b0ec9026c8"
+      },
+      {
+        "path": "tests/t2548/prepare.py",
+        "sha256": "555dc1def351e73898f385ae926d85dcc4dc277ecb08e235477b8da6d43bfbb4"
+      },
+      {
+        "path": "tests/t2548/recovery.json",
+        "sha256": "2a4d16ba99906e009bb112fe9995cf66e887020702ad67fc15da34436eed3603"
+      },
+      {
+        "path": "tests/t2548/t1190/emit.py",
+        "sha256": "d89cd39a774f7cfd662a061c1e01c3f8f51445a9dfa613e67f2e33cf3f6b6d6a"
+      },
+      {
+        "path": "tests/t2548/t1190/lift_cpp_core_model.h",
+        "sha256": "014b62af274a9215ba85cdf302882cad602e39c8502e44ff9ed23db1cc6fb503"
+      },
+      {
+        "path": "tests/t2548/t1190/lift_cpp_decode_adapter.S",
+        "sha256": "d743f84e8f44167f6b1bf59683938c37f45e8678866c6bef059bf3a0b80d2f28"
+      },
+      {
+        "path": "tests/t2548/t1190/lift_cpp_decode_select.c",
+        "sha256": "93158686793df69fcaf409c7a05c061796d3ee18bd9d20dd5dc16240a60987ae"
+      },
+      {
+        "path": "tests/t2548/t1190/lift_cpp_ordered_access.h",
+        "sha256": "97aa876bd0af1da56786813f889ad564690481eef96b4c779ee0c35aefe8ea95"
+      },
+      {
+        "path": "tests/t2548/t1190/region.py",
+        "sha256": "b021d409a92e3265ea14eccdced217c4726968f6e93d93ded23eded0e36008cf"
+      },
+      {
+        "path": "tests/t2548/test_contracts.py",
+        "sha256": "a625862a92705e1deec9a546833e700ea7f2d7de067a8ee94f4eb19ed4d4f744"
+      },
+      {
+        "path": "tests/t2575/assembly.py",
+        "sha256": "817b62c75a7331ee0735a49f837661734f47fb12515e073c9362c05f43096da2"
+      },
+      {
+        "path": "tests/t2575/bank.cpp",
+        "sha256": "827aa318dd7dddb72e32a8d947c4a63195afd8df4c3b3064798fc98bcadf2e1f"
+      },
+      {
+        "path": "tests/t2575/build.py",
+        "sha256": "7c8f4d83ba206422f36b4ac61f56d2abc851ba74979af159a30fa42b6121fd3c"
+      },
+      {
+        "path": "tests/t2575/fixture.json",
+        "sha256": "e6808add59ddecbec08a3e92ea09822060be3fc47587b9153e78ef2ca85683a0"
+      },
+      {
+        "path": "tests/t2575/generate.py",
+        "sha256": "69c9a924b779d55210d82aeaffab21115800e77eaeb5db3cea233c6bc5be2e42"
+      },
+      {
+        "path": "tests/t2575/prepare.py",
+        "sha256": "479eaa85b17a71089626fd2730ec66117818598f947e77484ad0c866ab77698e"
+      }
+    ]
+  },
+  "commands": [
+    [
+      "/usr/lib/llvm-19/bin/clang++",
+      "--target=aarch64-linux-gnu",
+      "--gcc-toolchain=/usr",
+      "-nostdinc++",
+      "-nostdlib++",
+      "-static",
+      "-O2",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-Werror",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-label",
+      "-Wno-unused-function",
+      "-march=armv8.4-a",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2575-calls-04",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/adapter.S",
+      "-o",
+      "/tmp/me1-build/t2575/adapter.S.o"
+    ],
+    [
+      "/usr/lib/llvm-19/bin/clang++",
+      "--target=aarch64-linux-gnu",
+      "--gcc-toolchain=/usr",
+      "-nostdinc++",
+      "-nostdlib++",
+      "-static",
+      "-O2",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-Werror",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-label",
+      "-Wno-unused-function",
+      "-march=armv8.4-a",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2575-calls-04",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/bridge.S",
+      "-o",
+      "/tmp/me1-build/t2575/bridge.S.o"
+    ],
+    [
+      "/usr/lib/llvm-19/bin/clang++",
+      "--target=aarch64-linux-gnu",
+      "--gcc-toolchain=/usr",
+      "-nostdinc++",
+      "-nostdlib++",
+      "-static",
+      "-O2",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-Werror",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-label",
+      "-Wno-unused-function",
+      "-march=armv8.4-a",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2575-calls-04",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/dispatch_guest.S",
+      "-o",
+      "/tmp/me1-build/t2575/dispatch_guest.S.o"
+    ],
+    [
+      "/usr/lib/llvm-19/bin/clang++",
+      "--target=aarch64-linux-gnu",
+      "--gcc-toolchain=/usr",
+      "-nostdinc++",
+      "-nostdlib++",
+      "-static",
+      "-O2",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-Werror",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-label",
+      "-Wno-unused-function",
+      "-march=armv8.4-a",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2575-calls-04",
+      "-DT2575_COVERAGE",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/core.cpp",
+      "-o",
+      "/tmp/me1-build/t2575/coverage.o"
+    ],
+    [
+      "/usr/lib/llvm-19/bin/clang++",
+      "--target=aarch64-linux-gnu",
+      "--gcc-toolchain=/usr",
+      "-nostdinc++",
+      "-nostdlib++",
+      "-static",
+      "-O2",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-Werror",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-label",
+      "-Wno-unused-function",
+      "-march=armv8.4-a",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2575-calls-04",
+      "/mnt/v/masseffect/wt-e1-plan-runtime/tests/t2575/bank.cpp",
+      "/tmp/me1-build/t2575/coverage.o",
+      "/tmp/me1-build/t2575/adapter.S.o",
+      "/tmp/me1-build/t2575/bridge.S.o",
+      "/tmp/me1-build/t2575/dispatch_guest.S.o",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/coverage.elf"
+    ],
+    [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/coverage.elf"
+    ],
+    [
+      "/usr/lib/llvm-19/bin/clang++",
+      "--target=aarch64-linux-gnu",
+      "--gcc-toolchain=/usr",
+      "-nostdinc++",
+      "-nostdlib++",
+      "-static",
+      "-O2",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-Werror",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-label",
+      "-Wno-unused-function",
+      "-march=armv8.4-a",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2575-calls-04",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/core.cpp",
+      "-o",
+      "/tmp/me1-build/t2575/production.o"
+    ],
+    [
+      "/usr/lib/llvm-19/bin/clang++",
+      "--target=aarch64-linux-gnu",
+      "--gcc-toolchain=/usr",
+      "-nostdinc++",
+      "-nostdlib++",
+      "-static",
+      "-O2",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-Werror",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-label",
+      "-Wno-unused-function",
+      "-march=armv8.4-a",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2575-calls-04",
+      "/mnt/v/masseffect/wt-e1-plan-runtime/tests/t2575/bank.cpp",
+      "/tmp/me1-build/t2575/production.o",
+      "/tmp/me1-build/t2575/adapter.S.o",
+      "/tmp/me1-build/t2575/bridge.S.o",
+      "/tmp/me1-build/t2575/dispatch_guest.S.o",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/production.elf"
+    ],
+    [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/production.elf"
+    ]
+  ],
+  "inputs_before": {
+    "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/core.cpp": "84ae613af0f0deaf586afdb7f1c9ce82f99111eec64182b39e6f212c4be9ee9f",
+    "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/adapter.S": "e4a88d429d332607c138f0777beefe703aab6f74389e0951522680c0b651caf3",
+    "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/bridge.S": "3e4d14700598483f8f95eeea5e347774b0c922217d1334cdee94674490d5d69f",
+    "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/dispatch_guest.S": "7d4b2f8ece852dc34f64fe0c7494b651023ffd7cb90ea6090e64cf3e974edaf3",
+    "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/guest_context_asm.h": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+    "/mnt/v/masseffect/wt-e1-plan-runtime/tests/t2575/bank.cpp": "827aa318dd7dddb72e32a8d947c4a63195afd8df4c3b3064798fc98bcadf2e1f"
+  },
+  "inputs_after": {
+    "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/core.cpp": "84ae613af0f0deaf586afdb7f1c9ce82f99111eec64182b39e6f212c4be9ee9f",
+    "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/adapter.S": "e4a88d429d332607c138f0777beefe703aab6f74389e0951522680c0b651caf3",
+    "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/bridge.S": "3e4d14700598483f8f95eeea5e347774b0c922217d1334cdee94674490d5d69f",
+    "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/dispatch_guest.S": "7d4b2f8ece852dc34f64fe0c7494b651023ffd7cb90ea6090e64cf3e974edaf3",
+    "/mnt/v/masseffect/me1-sw2/out/t2575-calls-04/guest_context_asm.h": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+    "/mnt/v/masseffect/wt-e1-plan-runtime/tests/t2575/bank.cpp": "827aa318dd7dddb72e32a8d947c4a63195afd8df4c3b3064798fc98bcadf2e1f"
+  },
+  "artifacts": {
+    "selected.exe": "40ff4b5a97f8db18a3da32cec63856075be19bc09a8c592a5c65589295c710b5",
+    "known.json": "1f4c7e8b42059e1d9578066551ef5bdc3f095b253fccd9d5535ca90b6904f9c5",
+    "core.cpp": "84ae613af0f0deaf586afdb7f1c9ce82f99111eec64182b39e6f212c4be9ee9f",
+    "contracts.json": "73bf58f62a04d361de67077567dfe9da631ae95a2e0f735770d3809d03baa7c0",
+    "adapter.S": "e4a88d429d332607c138f0777beefe703aab6f74389e0951522680c0b651caf3",
+    "bridge.S": "3e4d14700598483f8f95eeea5e347774b0c922217d1334cdee94674490d5d69f",
+    "dispatch_guest.S": "7d4b2f8ece852dc34f64fe0c7494b651023ffd7cb90ea6090e64cf3e974edaf3",
+    "guest_context_asm.h": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+    "source.json": "317c606078d1cfaec1405287c6016fdf6680b0df49eb0cc50e97939f4467b68f",
+    "adapter.S.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "adapter.S.o": "63ab87b4c59f97703875c222d2cd14655df9a486635adffa65e91ce85b6b3725",
+    "bridge.S.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bridge.S.o": "d07da2ed80010d3844ab54ddb5b46d3b70f3adc8792d3c05a139354730fb0e7f",
+    "dispatch_guest.S.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dispatch_guest.S.o": "64b1da230805b380ca00b42799a895d18c8c2c1be85975b441d36b2f51852b1e",
+    "coverage.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage.o": "7b516da0ad6be4d9246c6093c3719187b35521f0f6a65da071bb5631381cfc41",
+    "coverage-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage.elf": "202415b4f5a8e1985286148f833149882e0c8d9717a0b698302893121406df57",
+    "coverage-qemu.log": "4e979c379ff7003ab3b7ab6818f9cb5adf98aa42bca82cd3a992550b09966653",
+    "production.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "production.o": "e8a85c4fdc05f907006dd889014cc9bc6765498a297cb24e0e70c01da14efc55",
+    "production-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "production.elf": "420c876b63a3b23dd23f57288ca097b2d5fdbc2ddc74380c0d8259feb3ab05ec",
+    "production-qemu.log": "4b78105f21b73887451031c10780ff1ef4e814d205360e8a4a53df8fe1e7766e"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "task": "T2575",
+  "continues": "T2572",
+  "source_commit": "0124a620f8636166428cde1648fd43c5c0766d93",
+  "base": "8f987b1f986d17960365e46cc3f877477b68ee23",
+  "artifacts": "out/t2575-calls-04",
+  "status": "PASS_BOUNDED_QEMU",
+  "tests": [
+    "Go CALL RSP, CALL [RSP+8], direct known target: capture once before guest push; go test and go vet PASS",
+    "QEMU clang19 -O2 instrumented: 320 cases, 31/34 emitted instructions reached",
+    "QEMU clang19 -O2 production: same 320 cases, zero coverage instrumentation",
+    "Reference callback reentry invokes original ARM function, candidate invokes C",
+    "Whole CTX832, guest GPR/RIP/RSP, all 32 SIMD registers, NZCV/PF/AF, FPCR/FPSR, all 40MiB guest bytes equal (normalize only TCB host-context pointer)",
+    "nm -u production.o: only t2575_dispatch and t2575_fallback; no _recomp_call_shim"
+  ],
+  "lowering": {
+    "caller": "1753e10 complete, 26 instructions",
+    "callee": "e90700 guarded 8-instruction closed path when uint32[RDI+8]!=0; otherwise original F4 ARM before mutation",
+    "abi": "F4 live ARM guest register slots; CTX832 pointer from guest TCB; 800-byte state per adapter activation",
+    "indirect": "existing out/t2000-thor-f1a/dispatch_guest.S byte-for-byte; controlled lookup targets and missing-target sink in bank",
+    "return_policy": "normal guest return checked; nonlocal/changed return address traps as unsupported"
+  },
+  "limits": [
+    "Three caller instructions on the retry loop were not reached by this fixture",
+    "No D2c tree expansion or general historical GuestContext ABI; only pinned opcode/contracts accepted",
+    "No external HLE/host-address dispatch target or longjmp/unwind acceptance",
+    "Sequential same-thread reentry covered; concurrent thread execution and fault paths not covered",
+    "No NRO link, check_nro, ISA/review gate, Thor measurement, console execution, or performance acceptance in this task"
+  ],
+  "recipe": [
+    "python tests/t2575/prepare.py --out V:/masseffect/me1-sw2/out/<fresh-task-dir>",
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-plan-runtime/tests/t2575/build.py --out /mnt/v/masseffect/me1-sw2/out/<fresh-task-dir>"
+  ]
+}
