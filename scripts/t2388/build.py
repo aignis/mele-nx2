@@ -1,11 +1,12 @@
 """Isolated T2388 transform, exact authorized delta gate and Switch compilation."""
 from pathlib import Path
-import subprocess,json,hashlib,concurrent.futures,shutil,sys,re,datetime
+import os,subprocess,json,hashlib,concurrent.futures,shutil,sys,re,datetime
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2382-t2388-fp-candidate';A=R/'out/t2328-af-variant';B=Path('/tmp/me1-build/t2388-switch')
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(n,d):(O/n).write_text(json.dumps(d,indent=2)+'\n')
 def run(c):subprocess.run(c,check=True,stdout=subprocess.DEVNULL)
 def win(s):return Path(s.replace('V:\\','/mnt/v/').replace('V:/','/mnt/v/').replace('\\','/'))
+os.environ.update(GIT_DIR=str(R/'.git/worktrees/me1-sw2-da9869'),GIT_COMMON_DIR=str(R/'.git'),GIT_WORK_TREE=str(W))
 assert (O/'generation-receipt.json').is_file()
 # Bind all transformation and build tools to committed blobs (CRLF checkout allowed).
 identity={};commit=subprocess.check_output(['git','-C',str(W),'rev-parse','HEAD'],text=True).strip()
