@@ -28,6 +28,7 @@ for probe in m['application_probes']+m['task_probes']+[ret]:
  assert word(base,pc)==word(exe,dest)==int(probe['original'],16)
  proof.append(dict(symbol=k,offset=pc-v,old_pc=hex(pc),host_pc=hex(dest),original=probe['original']));probe['host_pc']=hex(dest)
 m['ret_probe']['host_pc']=ret['host_pc'];m['ret_probe']['success_host_pc']=hex(b[m['ret_probe']['success_symbol']])
+m['link_command']=ident['commands']['thor'];m['composition_identity_sha256']=sha(identity)
 m.update(task='T2475',binary=dict(path=str(exe),sha256=sha(exe),bytes=exe.stat().st_size),retained_inputs=[dict(path=p,sha256=h) for p,h in ident['selected']['thor'].items()])
 output.mkdir(exist_ok=True,parents=True)
 for name,data in [('thor-manifest.json',m),('symbols.json',{k:b[k] for k in ['g_threads','vo_flips']}),('probe-proof.json',dict(method='unchanged corpus hash plus retained label offset and exact instruction word',probes=proof))]:

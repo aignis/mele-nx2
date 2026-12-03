@@ -1,0 +1,77 @@
+{
+  "task": "T2478",
+  "status": "LINK_CHECK_NRO_PASS_THOR_NOT_RUN",
+  "source_commit": "14389c66fce5e9b6892b283df04b7d328e40d6f8",
+  "E1_object": {
+    "label": "candidate",
+    "commit": "8915d169e3c0c77e798979df79713625822e80a1",
+    "object": "/mnt/v/masseffect/me1-sw2/out/t2472/candidate-lift_threads.o",
+    "sha256": "e47f19a5af9f0f4b8a78eedd7a86409eb5019247d3f78f5c8c67de6636f2a759",
+    "receipt": "/mnt/v/masseffect/me1-sw2/out/t2472/candidate.o.receipt.json",
+    "receipt_sha256": "769ae45d56b764e5eadf651e81a9dead3ae6f206fe7eac789d2b2bd33da9281d",
+    "headers": 19
+  },
+  "thor_compile_receipt_sha256": "e0165e685d97f88849d21cab8bf64aa7d3d192bc4df163cbf45b9e6fb941327e",
+  "tests_E1_repeated": false,
+  "full_F5": false,
+  "limits": [
+    "Only semaphore wake targeting; global lock remains",
+    "Historical Thor adapter retained with exact seven E1 hunks; inherited header provenance gaps remain",
+    "No QEMU/ISA/review claim, no upload or performance acceptance"
+  ],
+  "artifacts": {
+    "thor/thor.map": "6ea55d760ef965b5773b2c6530eda226e33a5539f59888da106c120bb6bbf22d",
+    "thor/thor.elf": "f7b7e86350dfb2b410076d7e30bce7230ed6f9873bff35a36ddb9b5200c8067d",
+    "switch/switch.map": "d665fc65dd5b57d007a1d49c8c43362eda84dbafeb77df495faf749fb520d3e8",
+    "switch/switch.elf": "8784150c58feb63daa68a59c8ad87d817ce44e5938583350d73ae9c35d7f4e7b",
+    "switch/switch-nx2.elf": "803cddaf575aeb7d574de00b3f44178735bb69a24d9caba7327bf3dfd227ce0b",
+    "switch/semaphore-ID-substep-ME1.nro": "7ec76af1e912e80a07921014168e28774b84b36435598a905413cc6ba45b75d4"
+  },
+  "effective_delta": {
+    "thor": {
+      "replaced": "/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/lift_threads.o",
+      "old_sha256": "a89edcb7577bb7741879fb51cf924e11f9864d1145db76f73c6ded48bc317388",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/thor-lift_threads.o",
+      "new_sha256": "1c7631659b7e8bc6c4bc675dcabdd392d9f78a0e79914382d88068a912ba039a",
+      "preserved": 512
+    },
+    "switch": {
+      "replaced": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_threads.o",
+      "old_sha256": "045ae5d26de0607a3e6fa25c38e3b1e7f77751531fcec146b9585292872ac55f",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t2472/candidate-lift_threads.o",
+      "new_sha256": "e47f19a5af9f0f4b8a78eedd7a86409eb5019247d3f78f5c8c67de6636f2a759",
+      "preserved": 536
+    }
+  },
+  "native_depfiles": {
+    "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/scripts/t2039/lift_threads.c": "332acfd3574077807421637dfc01cb58d7df456c86844e9fc6c99d637faa46ff",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.h": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_affinity_policy.h": "b88c601f75cde0028847cab7694ae5ab8be4b3af55cc0d1974d2c74d8c3fbb97",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_thread_cpu_fmt.h": "7dca8da127898539a7a9fcd98666b72f2c93469b795677b268c8ac2f4a767136",
+    "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/runtime/bare/guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+    "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/runtime/bare/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_thread_state.h": "0e4cada7173da416ac96958dfbbbe04a2cb52ce6a5d2c4afb4acf29749b90a2c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_service_owner.h": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_graph.h": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_diag.h": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_profile.h": "d4c7111cb3a8c58e6b3dca65b7dfe28eacdba8d1ece551e9f0750295e25f2faa",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_audio_timing.h": "acb211d63c0ba0b0d865521261e5c0fb1337c55401889df5ec2ab87d7945c987",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_hle_observer.h": "0e164bbc40d99f41e0092f3a6d1e5e3f6d63eeac7d6902cea9f6b04ac3e2e56e",
+    "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/scripts/t2039/lift_guest_arena.h": "130194f1d238213b30349cd6f1adb9bf50dfc572a257e8befdc5ca76c0661b7a"
+  },
+  "reference_preserved": {
+    "t2438-f4-thor/thor.elf": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2",
+    "t2438-f4-switch/F4-ME1.nro": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3"
+  },
+  "received_source_object_receipt": {
+    "path": "out/t2472/candidate.o.receipt.json",
+    "sha256": "769ae45d56b764e5eadf651e81a9dead3ae6f206fe7eac789d2b2bd33da9281d",
+    "effective_object": "/mnt/v/masseffect/me1-sw2/out/t2472/candidate-lift_threads.o"
+  },
+  "recipe_commands": [
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/scripts/t2478/compose.py",
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/scripts/t2478/finalize.py",
+    "python scripts/t2475/prepare.py --candidate-elf V:/masseffect/me1-sw2/out/t2478-semaphore-substep/thor/thor.elf --candidate-identity V:/masseffect/me1-sw2/out/t2478-semaphore-substep/thor/identity.json --output t2478-thor2"
+  ]
+}
