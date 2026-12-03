@@ -1,7 +1,7 @@
 {
   "task": "T2760",
-  "status": "WAITING_INVESTIGATOR_LIMITED_REVIEW",
-  "eligible_for_upload": false,
+  "status": "ELIGIBLE_DIAGNOSTIC_DELIVERY",
+  "eligible_for_upload": true,
   "nro": "/mnt/v/masseffect/me1-sw2/out/t2760-final/T2760-CP-visible.nro",
   "artifacts": {
     "switch.elf": {
@@ -71,7 +71,14 @@
       "path": "/mnt/v/masseffect/me1-sw2/out/t2760-final/isa/receipt.json",
       "sha256": "3b91a72a0a2e60e293566f8abba6ccc6da294710aa3d38107b1a123e33487fc5"
     },
-    "limited_review": "Assigned external Investigador; indicator/isolation/final composition only; no duplicate local review"
+    "limited_review": {
+      "path": "out/t2760-final/review-T2774.json",
+      "sha256": "3f0a3561cb3b9b3517d893e6b6362afe27b541792a18ec2c8ed7b2cf1a12cc1b",
+      "author": "Investigador",
+      "scope": "Limited indicator/isolation and final CP composition; no repeated complete review, no new banks or physical correctness claim",
+      "status": "APPROVED_LIMITED_REVIEW",
+      "received_via": "Relevo Orquestador T2777"
+    }
   },
   "inherited_accepted_inputs": {
     "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crti.o": "e9d32b155bcf5eaec12ffbe438f473652dc735b59b74253b9b0507f8707d4403",
@@ -1212,5 +1219,33 @@
   ],
   "delivery_task": "T2775",
   "integration_commit": "628b1997bced6e2d0ad0bdd72f69c93c98c31001",
-  "source_provenance": "out/t2760-final/source-provenance.json"
+  "source_provenance": "out/t2760-final/source-provenance.json",
+  "approval_task": "T2777",
+  "final_artifact_identity_confirmation": {
+    "artifacts": {
+      "switch.elf": {
+        "sha256": "117c1b51bdc08c574dcbc57f57a356f60315716715550b385a34dcf2548796f7",
+        "bytes": 231379608
+      },
+      "switch-nx2.elf": {
+        "sha256": "5a4247205a2b9cb3640ad5bf7c773cc5ad6b510272d3a0dbd53b90cbb7c3ca65",
+        "bytes": 231379608
+      },
+      "T2760-CP-visible.nro": {
+        "sha256": "b9bfef7e0ce0d30be037f290450b5911a5b5fc0d1b57e7b7de0dea6f0a5dd277",
+        "bytes": 122699832
+      }
+    },
+    "map": {
+      "path": "out/t2760-final/switch.map",
+      "sha256": "2d3894a8d64fc8b9fb2f90dc804ae7236a1167cdf38d870a6c2f5faba735307b",
+      "bytes": 27039098
+    },
+    "check_nro": {
+      "status": "PASS",
+      "path": "out/t2760-final/check_nro.log",
+      "sha256": "6679ef94842c5aaf7da77c6af98656df481455fd976fe6ee123ddc378b3d3a93"
+    }
+  },
+  "handoff": "E4/T2776: eligible for authorized upload, preserve activation/restoration recipe; E2 performed no FTP."
 }

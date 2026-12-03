@@ -1,0 +1,37 @@
+{
+  "task": "T2774",
+  "status": "APPROVED_LIMITED_REVIEW",
+  "author": "Investigador",
+  "scope": "Limited indicator/isolation and final CP composition; no repeated complete review, no new banks or physical correctness claim",
+  "receipt_channel": "Relevo; Orquestador task T2777 message confirms received approval for exact NRO SHA and SIZE",
+  "approved_nro_sha256": "b9bfef7e0ce0d30be037f290450b5911a5b5fc0d1b57e7b7de0dea6f0a5dd277",
+  "approved_nro_bytes": 122699832,
+  "recorded_utc": "2026-12-03T22:16:32.813007+00:00",
+  "local_identity_confirmation": {
+    "artifacts": {
+      "switch.elf": {
+        "sha256": "117c1b51bdc08c574dcbc57f57a356f60315716715550b385a34dcf2548796f7",
+        "bytes": 231379608
+      },
+      "switch-nx2.elf": {
+        "sha256": "5a4247205a2b9cb3640ad5bf7c773cc5ad6b510272d3a0dbd53b90cbb7c3ca65",
+        "bytes": 231379608
+      },
+      "T2760-CP-visible.nro": {
+        "sha256": "b9bfef7e0ce0d30be037f290450b5911a5b5fc0d1b57e7b7de0dea6f0a5dd277",
+        "bytes": 122699832
+      }
+    },
+    "map": {
+      "path": "out/t2760-final/switch.map",
+      "sha256": "2d3894a8d64fc8b9fb2f90dc804ae7236a1167cdf38d870a6c2f5faba735307b",
+      "bytes": 27039098
+    },
+    "check_nro": {
+      "status": "PASS",
+      "path": "out/t2760-final/check_nro.log",
+      "sha256": "6679ef94842c5aaf7da77c6af98656df481455fd976fe6ee123ddc378b3d3a93"
+    }
+  },
+  "note": "Artifact hashes locally confirmed against conserved link receipt; external approval supplied via Relevo, not a new local review."
+}
