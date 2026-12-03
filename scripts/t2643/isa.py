@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import sys,json,hashlib,subprocess,re
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2643';I=O/'isa';I.mkdir(exist_ok=True);sys.path.insert(0,str(W/'scripts/t2041'));from elf import read
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -20,10 +20,18 @@ for n in ['sw_libc_shims','sw_libm_shims']:
   out=I/(n+'-'+label+'.json');p=subprocess.run(['python3',str(audit),str(file),str(out)],capture_output=True,text=True);(I/(n+'-'+label+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0;result=json.loads(out.read_text());assert not result['prohibited']and not result['observed_sme_sve']
  rows.append(dict(object=str(obj),sha256=sha(obj),linked_sha256=sha(linked),spans=spans))
 # Full exact retained input census is the incremental boundary against accepted F4-V1.
-identity=json.loads((O/'identity.json').read_text());selected=identity['selected']['switch'];loads={l[5:].strip()for l in lines if l.startswith('LOAD ')and l[5:].strip()!='linker stubs'};assert loads==set(selected),(loads-set(selected),set(selected)-loads)
+identity=json.loads((O/'identity.json').read_text());selected=identity['selected']['switch'];loads={l[5:].strip()for l in lines if l.startswith('LOAD ')and l[5:].strip()!='linker stubs'};baseline_lines=(R/'out/t2610-v1/switch.map').read_text().splitlines();expected={l[5:].strip()for l in baseline_lines if l.startswith('LOAD ')and l[5:].strip()!='linker stubs'}
+for old,new in identity['replacements'].items():expected.remove(old);expected.add(new)
+assert loads==expected,(loads-expected,expected-loads)
+accepted={x['path']:x['sha256']for x in json.loads((R/'out/t2440-f4-final-isa/input-delta.json').read_text())['inputs']}
+implicit={p:sha(p)for p in loads-set(selected)}
+for p,h in implicit.items():assert accepted[p]==h,p
+(I/'implicit-inputs.json').write_text(json.dumps(implicit,indent=2))
 for p,h in selected.items():assert sha(p)==h
 nm=subprocess.check_output(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm',str(O/'switch-nx2.elf')],text=True)
-for symbol in ['me1_math_resolve','me1_math_dispatch_op','me1_math_dispatch_frame','hle_resolve_route','hle_dispatch_route']:assert sum(l.endswith(' '+symbol)for l in nm.splitlines())==1,symbol
+for symbol in ['me1_math_resolve','me1_math_dispatch_op','hle_resolve_route','hle_dispatch_route']:assert sum(l.endswith(' '+symbol)for l in nm.splitlines())==1,symbol
+object_nm=subprocess.check_output(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm',str(O/'sw_libm_shims.o')],text=True);assert ' me1_math_dispatch_frame' in object_nm
+assert [l.strip()for l in lines if 'linker stubs' in l or 'veneer' in l.lower()]==['LOAD linker stubs']
 artifacts={n:dict(sha256=sha(O/n),bytes=(O/n).stat().st_size)for n in ['F4-V1-T2592-ME1.nro','switch.elf','switch-nx2.elf','switch.map']}
 r=dict(task='T2643',status='LOCAL_GATES_PASS_REVIEW_PENDING',commit=identity['commit'],artifacts=artifacts,isa=dict(status='PASS_INCREMENTAL_TWO_OBJECTS_INPUT_AND_LINKED',objects=rows,retained_inputs=len(selected)-2),gates=['Switch two-object compiler receipts','Switch platform normalization exact after reverting only two T2592 hunks','QEMU libm and cache OFF/ON banks','check_nro','incremental ISA inputs and relocated executable bytes; exact LOAD census'],identity_sha256=sha(O/'identity.json'),limitations=['Review pending; no FTP or physical measurement.','Inherited F4-V1 inputs conserved by hash, not newly accredited.','Physical comparison must use F4-V1 in the same light view and comparable clocks.'])
 (O/'receipt.json').write_text(json.dumps(r,indent=2));print(json.dumps(dict(status=r['status'],artifacts=artifacts),indent=2))
