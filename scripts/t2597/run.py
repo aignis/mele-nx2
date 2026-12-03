@@ -4,7 +4,7 @@ import subprocess,sys,json,statistics
 R=Path('V:/masseffect/me1-sw2/out/t2597-thor-tree');A=Path('V:/masseffect/me1-sw2/out/t2438-thor2/candidate/analyze.py');scope={};exec(compile(A.read_text().split("if __name__")[0],str(A),'exec'),scope)
 results=[]
 for i in range(16):
- mode='on' if i%2 else 'off';d=R/('run-'+str(i)+'-'+mode)
+ mode='on' if i%2 else 'off';d=R/('pair-run-'+str(i)+'-'+mode)
  print('START',i,mode,flush=True)
  if not (d/'result.json').exists():
   with (d/'run.stdout').open('w')as out,(d/'run.stderr').open('w')as err:p=subprocess.run([sys.executable,str(d/'run.py')],stdout=out,stderr=err)
