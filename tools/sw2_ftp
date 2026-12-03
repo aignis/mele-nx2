@@ -177,6 +177,9 @@ def cmd_put(args: argparse.Namespace) -> int:
     if not local.is_file():
         print(f"ERROR: local file not found: {local}", file=sys.stderr)
         return 2
+    preserved = set(getattr(args, 'keep_nro', []))
+    if any('/' in name or '\\' in name or not name.endswith('-ME1.nro') for name in preserved):
+        raise ValueError('--keep-nro requires a plain *-ME1.nro basename')
     remote = norm_remote(args.remote)
     local_bytes, local_sha = local.stat().st_size, sha256_file(local)
     start = datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -194,7 +197,7 @@ def cmd_put(args: argparse.Namespace) -> int:
         if getattr(args, 'archive_obsolete_me1', False):
             if remote_size != local_bytes:
                 raise ValueError('SIZE mismatch: archive refused')
-            keep = {name, '133-savedata-names-ME1.nro', 'F3-AF-ME1.nro'}
+            keep = {name, '133-savedata-names-ME1.nro'} | preserved
             names = list_entries(ftp, '/switch')
             mkdir_components(ftp, '/switch/old')
             old = set(list_entries(ftp, '/switch/old'))
@@ -1013,7 +1016,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_put.add_argument("local")
     p_put.add_argument("remote")
     p_put.add_argument("--receipt", default=None, help="Optional JSON receipt output path")
-    p_put.add_argument('--archive-obsolete-me1', action='store_true', help='After SIZE verification archive other *-ME1.nro, retaining 133, F3-AF control and uploaded candidate; record inventory in same connection')
+    p_put.add_argument('--archive-obsolete-me1', action='store_true', help='After SIZE verification archive other *-ME1.nro, retaining 133, explicit --keep-nro controls and uploaded candidate; record inventory in same connection')
+    p_put.add_argument('--keep-nro', action='append', default=[], help='Active comparison NRO basename to preserve during archive (repeatable)')
     p_put.set_defaults(func=cmd_put)
 
     p_batch = sub.add_parser("put-batch", help="Upload binary batch, SIZE then atomic rename; stop on first failure",

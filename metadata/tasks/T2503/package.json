@@ -1,0 +1,296 @@
+{
+  "task": "T2503",
+  "status": "PREPARED_AWAITING_FINAL_REVIEW_NO_FTP",
+  "utc": "2026-12-03T12:24:13.885590+00:00",
+  "candidate": {
+    "path": "out\\t2495-compose22\\switch\\F4-22-ME1.nro",
+    "bytes": 122691640,
+    "sha256": "7a1529cbb48c30c2fea246261535bc8381ebc709623e4dd157b4ee966d41ddc8"
+  },
+  "remote": "/switch/F4-22-ME1.nro",
+  "reference": {
+    "local": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\F4-ME1.nro",
+    "remote": "/switch/F4-ME1.nro",
+    "bytes": 122675256,
+    "sha256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3"
+  },
+  "gates": {
+    "isa_commit": "e4a7eae4838f7facaac4e88207a3352d350b4e3c",
+    "thor_commit": "c806cdf72020ca372e3cc9b66d24ff170b798721",
+    "qemu_commit": "717e82b4e03d6dd9e9194c1afef0a7112f93c408",
+    "qemu_receipt": "metadata/tasks/T2495/qemu-gate.json",
+    "qemu_receipt_sha256": "7805c6caaef414840d23feefd7046fc7a7f06511d89f26aff9476f7903fb55b7",
+    "check_nro_receipt": "metadata/tasks/T2495/verification.json",
+    "final_review": "PENDING"
+  },
+  "verified": [
+    {
+      "path": "out\\t2495-compose22\\switch\\switch.map",
+      "bytes": 27937588,
+      "sha256": "326808e5df602529a17f60e07aefd808b814704f4e0f6b8164ce151731dae48f"
+    },
+    {
+      "path": "out\\t2495-compose22\\switch\\switch.elf",
+      "bytes": 231183768,
+      "sha256": "b1adf20212087bc6ba968ebc7554d2cfd7aa92346550ad282ad8c6f0e2f88dda"
+    },
+    {
+      "path": "out\\t2495-compose22\\switch\\switch-nx2.elf",
+      "bytes": 231183768,
+      "sha256": "36ba9be10d4babed792bb0fc67ddbea952b98fe30c6ed7aef07e6ca85fba7875"
+    },
+    {
+      "path": "out\\t2495-compose22\\switch\\F4-22-ME1.nro",
+      "bytes": 122691640,
+      "sha256": "7a1529cbb48c30c2fea246261535bc8381ebc709623e4dd157b4ee966d41ddc8"
+    },
+    {
+      "path": "out\\t2499-22-isa\\object-structure.json",
+      "bytes": 43745,
+      "sha256": "53219593c709b2f310bec463a77e4b31d7bd86aac77d8c4b1f42fc2a1c687f94"
+    },
+    {
+      "path": "out\\t2499-22-isa\\backend-isa.json",
+      "bytes": 33052,
+      "sha256": "d29faea1b152fd476291c2cfb90b9a96fd60a2aec800fa0992da47ad325524cf"
+    },
+    {
+      "path": "out\\t2499-22-isa\\archive-members.json",
+      "bytes": 46832,
+      "sha256": "d85f9830d586da66951e2fbcc921d73ee1818fd55680712f1e87a6f4dd129547"
+    },
+    {
+      "path": "out\\t2499-22-isa\\inherited-inputs.json",
+      "bytes": 92041,
+      "sha256": "c312f57a14626d06d050ac109803906d016a67c86108bf2b993ffe8e167f87e8"
+    },
+    {
+      "path": "out\\t2499-22-isa\\backend-linked-isa.json",
+      "bytes": 33068,
+      "sha256": "9a16928b01dac3930d8db93d4304b6fb3e4be64af081937bc6eb9d35bf560243"
+    },
+    {
+      "path": "out\\t2499-22-isa\\backend-final-binding.json",
+      "bytes": 46064,
+      "sha256": "0313b97d5e9a6d9ca06725c433300adc2a36af2c9608141dd61fc54f25053d4e"
+    },
+    {
+      "path": "out\\t2499-22-isa\\verification-adapter.json",
+      "bytes": 671,
+      "sha256": "e14a5a2a33113beeac005ffe1f74e1a28a0362db4e8a13cb0ef6e6d54a405a24"
+    },
+    {
+      "path": "out\\t2499-22-isa\\config.json",
+      "bytes": 505,
+      "sha256": "ecad010573d745b07fda531581de823135ca08001febb8b937fafc16703712b7"
+    },
+    {
+      "path": "out\\t2499-22-isa\\dispatch-tls.json",
+      "bytes": 1187,
+      "sha256": "42b4f68e4038f01b9a371af1d3849b10dbdc6708f5a2259a785b2864356b328c"
+    },
+    {
+      "path": "out\\t2499-22-isa\\guards.json",
+      "bytes": 368,
+      "sha256": "83cf28a250a4ae62e042c28ecfff9f12e29ba4ec266cec6e7e414784b5f1b844"
+    },
+    {
+      "path": "out\\t2499-22-isa\\nro-elf-binding.json",
+      "bytes": 808,
+      "sha256": "211269363876c4c6ccad8a18fd903f3425acdaae72e7f0869e9983fb0fadb8a1"
+    },
+    {
+      "path": "out\\t2499-22-isa\\segment-coverage.json",
+      "bytes": 298,
+      "sha256": "cd674a608722850920f234f5169f2fec83c402a2af3cb293c07450847be1a038"
+    },
+    {
+      "path": "out\\t2499-22-isa\\libgcc-final.json",
+      "bytes": 242,
+      "sha256": "d04571b6fcd01919b74b48e70eba1859cf4a8d0788284027392c86abd2cf60b3"
+    },
+    {
+      "path": "out\\t2438-f4-thor\\thor.elf",
+      "bytes": 168340712,
+      "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2"
+    },
+    {
+      "path": "out\\t2495-compose22\\thor\\thor.elf",
+      "bytes": 168340712,
+      "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2"
+    },
+    {
+      "path": "out\\t2256-f3-complete\\thor-manifest.json",
+      "bytes": 431302,
+      "sha256": "325e93b6f44412c7b7b8ac15f43e5e16a188e5521ed48301d780c1bb9cb9a87b"
+    },
+    {
+      "path": "out\\t2273-jump-metadata\\thor-manifest.json",
+      "bytes": 432934,
+      "sha256": "0e3d42c29726fee4bc82461e209ce2f4fc0b06f96d118db453555ea40191b562"
+    },
+    {
+      "path": "out\\t2305-f3-semantic\\thor-manifest.json",
+      "bytes": 432934,
+      "sha256": "0e3d42c29726fee4bc82461e209ce2f4fc0b06f96d118db453555ea40191b562"
+    },
+    {
+      "path": "out\\t2310-f3-thor2\\thor-manifest.json",
+      "bytes": 432934,
+      "sha256": "0e3d42c29726fee4bc82461e209ce2f4fc0b06f96d118db453555ea40191b562"
+    },
+    {
+      "path": "out\\t2328-af-variant\\thor-manifest.json",
+      "bytes": 429913,
+      "sha256": "0e114c876fcd6e896ee95561576a0f73381e4cd1c617c73b1c5cad500ac3a731"
+    },
+    {
+      "path": "out\\t2352-f4-ready\\identity.json",
+      "bytes": 343338,
+      "sha256": "184da0b9c5509634e4a7e25edcfde3867fba9264a8b0834dff076946af5639ba"
+    },
+    {
+      "path": "out\\t2352-f4-recipe-wsl\\identity.json",
+      "bytes": 343363,
+      "sha256": "7b991b535ddc664c9da1f5e6b5393e585962a3865c99b9f4c813162a44ebc244"
+    },
+    {
+      "path": "out\\t2354-link-ready\\identity.json",
+      "bytes": 458977,
+      "sha256": "7ed20591ab498c70461de27bb2523f007e628f6f0c18d1d992af8c1b81f268cb"
+    },
+    {
+      "path": "out\\t2385-f4-thor\\identity.json",
+      "bytes": 458962,
+      "sha256": "a9a679864b14203c16269a793ed27af6e00596c05e7f15962110e2f2e89c91d7"
+    },
+    {
+      "path": "out\\t2385-f4-thor\\thor-manifest.json",
+      "bytes": 423373,
+      "sha256": "363636fb2d4bc74410a23694aabe773a04fb6bec94d8f6b075a659c0f566b8d4"
+    },
+    {
+      "path": "out\\t2385-recipe-test\\identity.json",
+      "bytes": 459030,
+      "sha256": "6995acd3c2c34a148dd90cbe8ea12e382d7d62ce5797c66c9342d07e5865d49f"
+    },
+    {
+      "path": "out\\t2396-linux42\\identity.json",
+      "bytes": 324587,
+      "sha256": "8a79853b45f043b734a156d815811cd45aea300ae9d4808e636a61182666e201"
+    },
+    {
+      "path": "out\\t2396-linux42\\thor-manifest.json",
+      "bytes": 425090,
+      "sha256": "aa84a11afa504b896f933c8c8890ba7721203a90d5a0dc917ca4bcd3fe50e987"
+    },
+    {
+      "path": "out\\t2406\\thor-manifest.json",
+      "bytes": 422430,
+      "sha256": "a39ae073430fee63bd7901e41de61eed4dfb81f1f0d6a7ea0a7dd8db30bc7bf6"
+    },
+    {
+      "path": "out\\t2409-fp\\thor-manifest.json",
+      "bytes": 420559,
+      "sha256": "b06c59575bde401927cfbd922cc0138fdccafb9d49306fe1c08ca1cf5f7c150d"
+    },
+    {
+      "path": "out\\t2414-f4-thor\\identity.json",
+      "bytes": 303145,
+      "sha256": "14b4a02c0719af8eb05fd682fa12641181796ad70a40d15aba6af7ddadf01ed8"
+    },
+    {
+      "path": "out\\t2414-f4-thor\\thor-manifest.json",
+      "bytes": 425042,
+      "sha256": "9dffe94dd6b547b55785e432a316597c1448791e00f5336bbcfdcb06b197cbca"
+    },
+    {
+      "path": "out\\t2425-f4-thor\\identity.json",
+      "bytes": 302803,
+      "sha256": "8ecdcb2a474481ad0daebe3f88521655bb2794647a050d5e06e9d21274bc53d6"
+    },
+    {
+      "path": "out\\t2425-f4-thor\\thor-manifest.json",
+      "bytes": 425058,
+      "sha256": "89676d4d97ddb410149673d4fa9a669c9915e968e0cc5f9675e9ed57dc64c4d0"
+    },
+    {
+      "path": "out\\t2434\\thor-manifest.json",
+      "bytes": 422430,
+      "sha256": "962509d3ff4de11c56ed5d928b735cb16c88f89cedb4a1087b0c7ee45854385c"
+    },
+    {
+      "path": "out\\t2438-f4-thor\\identity.json",
+      "bytes": 302808,
+      "sha256": "b4fddfcc8647e7acb9f40638cc23d34bdc36d5f0e4ed529692ef87b75747a375"
+    },
+    {
+      "path": "out\\t2438-f4-thor\\thor-manifest.json",
+      "bytes": 425064,
+      "sha256": "c339b8ce6c2d6cc5177990e3c7dbb262530dfb2b19a13ed009fabf261e94a554"
+    },
+    {
+      "path": "out\\t2453\\thor-manifest.json",
+      "bytes": 423642,
+      "sha256": "8c216e18e2f79149b4f7a1ccf139087f75337816e31613c3887275dc9773d2d8"
+    },
+    {
+      "path": "out\\t2457-combined-stress\\thor-manifest.json",
+      "bytes": 423975,
+      "sha256": "e47bcfc4a3ec1a0ba92f6d2919639360d5d149e8719bca087ce384db26b1fd59"
+    },
+    {
+      "path": "out\\t2473-f5-preparation\\thor\\identity.json",
+      "bytes": 106367,
+      "sha256": "e79e1face0ec8cef08d3cdc2f50b11e93c1d50b432f46eeaf45272c424ac2b12"
+    },
+    {
+      "path": "out\\t2478-semaphore-substep\\thor\\identity.json",
+      "bytes": 106508,
+      "sha256": "29feb5fb3fd176f89f71b76d053c7bc6d3fdf3cb58317bfd3e4a03513c2c4e5b"
+    },
+    {
+      "path": "out\\t2494-compose22\\thor\\identity.json",
+      "bytes": 106432,
+      "sha256": "adc936ffdec0fcbbdbc85043fa5371e91d521f3d3b2c6135c79a761ae3adc460"
+    },
+    {
+      "path": "out\\t2495-compose22\\thor\\identity.json",
+      "bytes": 106370,
+      "sha256": "015dcb6b70dfb53a7d0e5cc2005b7dba46fdb8c8f3bf7d55b4b70e00c37f4b8c"
+    },
+    {
+      "path": "out\\t2438-f4-switch\\F4-ME1.nro",
+      "bytes": 122675256,
+      "sha256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3"
+    }
+  ],
+  "production_changed": false,
+  "binaries_changed": false,
+  "physical_overlap_accredited": false,
+  "optional_T2501_excluded": true,
+  "instructions": [
+    "Conservar 133 y F4-ME1.nro; abrir F4-22-ME1.nro como candidata. No cambiar configuraciones entre referencias.",
+    "Usar Original 1920x1080 y relojes 998/1007/3200 MHz; comprobar overlay primario/respaldo ok=0 errno22 como F4; no comparar con fixed720.",
+    "Restaurar el mismo guardado y la misma vista cargada; estabilizar 30 s y recoger 3 ventanas de 60 s por NRO.",
+    "Comparar correccion visual, estabilidad, CPU/memoria y SubmitFlip/s con dispersion; conservar runs separados por build.",
+    "Este objeto tiene trazas TID/ticket OFF: no acredita solape fisico ni aceptacion de 2.2. Thor no aplica al renderer; T2501 ira separada si cambia objeto."
+  ],
+  "disk_free_bytes": {
+    "C": 278158282752,
+    "V": 204321849344
+  },
+  "upload_argv": [
+    "python",
+    "tools/sw2_ftp",
+    "put",
+    "V:/masseffect/me1-sw2/out/t2495-compose22/switch/F4-22-ME1.nro",
+    "/switch/F4-22-ME1.nro",
+    "--receipt",
+    "metadata/tasks/T2503/ftp.json",
+    "--archive-obsolete-me1",
+    "--keep-nro",
+    "F4-ME1.nro"
+  ],
+  "upload_requires": "Final Investigador T2498 verdict explicitly received and PASS; no upload yet"
+}
