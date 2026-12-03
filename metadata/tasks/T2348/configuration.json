@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "task": "T2348",
+  "phase": "4.1",
+  "generator_commit": "f16cea2429738dcdc204a7b12e4a70030491676d",
+  "generator_base_F3_AF": "59d35b1ab73177231cc789ef0fd2f7902054fdcc",
+  "project_integration_base": "78bccea1a44dcc4dace7dab085b6bc7b8483690f",
+  "default_tso": true,
+  "candidate_tso": false,
+  "selector": "cmd/t2213 -tso=false -> Arm64Lifter.SetTSO(false)",
+  "atomic_lowerings_modified": false,
+  "PF_AF_solver_changes": false,
+  "corpus_regenerated": false,
+  "regeneration_status": "WAIT_T2349_REUSE_RECOMMENDATION_BEFORE_CORPUS_REGENERATION",
+  "regeneration_command": [
+    "V:\\masseffect\\me1-sw2\\out\\t2348-memory-order\\relift.exe",
+    "-tso=false",
+    "V:/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin",
+    "V:/masseffect/me1-sw2/out/t2213-f3-corpus/inputs",
+    "V:/masseffect/me1-sw2/out/t2348-memory-order/emitted"
+  ],
+  "future_pipeline_scope": {
+    "code_chunks": 465,
+    "guest_modules_synth": 1,
+    "dispatch": 1,
+    "saved_CFG": true,
+    "AF_liveness": true,
+    "PF_liveness": true,
+    "CF_OF_conservative": true,
+    "profiler": false,
+    "stress_and_THOR2": "Joint 4.1/4.2/4.3 vs F3-AF; no Thor while E4 measures reference; no SD in T2348"
+  },
+  "controls_preserved": [
+    "T2347 generator 254ae703 and project 19ccc855",
+    "F3-AF T2328",
+    "F1"
+  ],
+  "validation_commands": [
+    "python scripts/t2348/run.py"
+  ],
+  "evidence_directory": "V:\\masseffect\\me1-sw2\\out\\t2348-memory-order",
+  "publication": "Local branches only; authentication pending; no push attempted"
+}

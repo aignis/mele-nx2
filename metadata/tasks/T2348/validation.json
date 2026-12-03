@@ -1,0 +1,52 @@
+{
+  "task": "T2348",
+  "status": "PASS_LOCAL_SELECTOR_AND_QEMU",
+  "generator_commit": "f16cea2429738dcdc204a7b12e4a70030491676d",
+  "tested_project_scripts_commit": "8ab597b38200fe0981f69eaf5ca3d8112a61ca08",
+  "cases": 98,
+  "states_per_mode": 12544,
+  "ordinary_cases": 50,
+  "atomic_cases": 45,
+  "explicit_fence_cases": 3,
+  "atomic_and_fence_emission_identical": true,
+  "raw_NZCV_identical": true,
+  "CLI_default_equals_on": true,
+  "CLI_receipt_records_tso": true,
+  "scripts": [
+    {
+      "path": "scripts/t2348/bank.py",
+      "used_sha256": "878ad935aa6f426b9eb8f94519cab3a6dc3a37c9053169e6d09841c7f5c46591",
+      "git_blob_sha256": "79ec4966175d01c5f350d911baa5fdee4b434008fba33d3a76554d7030908dc1",
+      "transformation": "LF_to_CRLF"
+    },
+    {
+      "path": "scripts/t2348/run.py",
+      "used_sha256": "1a00867091b6c91d82cc8999879c01555eff5829fe8bca67480acd3676f12f54",
+      "git_blob_sha256": "9cfa2adb2cd4f6a23b4a23c3a02ad6efb6d367ce1efd7d0ebe8980e76df64dcf",
+      "transformation": "LF_to_CRLF"
+    },
+    {
+      "path": "scripts/t2348/selector.py",
+      "used_sha256": "3850c3687f0562ba7de934c9e0eef410059ab879219b1da0ab60b89316c893a0",
+      "git_blob_sha256": "65da23ce4d2a3d6dbbf11e4c98df7c1ec9034c07e49eeee7668a9cb622aa57dc",
+      "transformation": "LF_to_CRLF"
+    }
+  ],
+  "evidence": {
+    "result.json": "e4d1139764c0623c6a905a191ac1d7bb034e8aa95736ca65dbb46d60fad06c3d",
+    "selector.json": "50060e8848468221f4380cf37058e507769ad9a94ec03a31aacd0ae1b93bd50f",
+    "provenance.json": "234e72904bbd925d92560cfbf7ecfa471eef495b0e37267bb15ea50d7ee72bf1",
+    "go-provenance.json": "5abce5a0d676a9d50fd4d9b081f9e0b91d9b2af1a68b2832dc71fabaf8526fe9",
+    "go.log": "100f18fa9fec2c218f571158a5110f8e702fcfac89a50613ce2546bf1333162e",
+    "bank.log": "cb8ee9f917947ee42660f0da9a44b28014c4b37525d5cf02528c4dbcafa209a9",
+    "cases.json": "7092baf0d66d1a569ff0e3f479745a21d73833799d824acf29ff3837b8b3a2d9"
+  },
+  "scope": "Single-thread native x86 vs QEMU: ordinary accesses at offsets 0/1/15/63/4095; LOCK, implicit XCHG, compare-exchange success/failure, explicit fences. 16 GPRs, 8192 memory bytes, defined flags via PUSHFQ and raw NZCV on/off. Atomic/fence emitted text identical for both modes. Does not prove weak-memory ordering or whole-game correctness; relaxed ordinary accesses intentionally remove x86 ordering. No Thor/SD.",
+  "limits": [
+    "Single-thread bank: no concurrency or weak-memory proof",
+    "BTS/BTC register indices bounded to valid mapped memory",
+    "Compared flags include incidental equality of undefined flags; no semantic claim for undefined values",
+    "No performance acceptance, corpus generation, Thor or SD",
+    "T2349 recommendation required before regeneration; 4.2/4.3 joint stress and THOR-2 pending"
+  ]
+}
