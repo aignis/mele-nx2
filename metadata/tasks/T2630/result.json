@@ -1,0 +1,20 @@
+{
+  "task": "T2630",
+  "review": "T2627 PASS exact hash; explicit orchestrator authorization",
+  "status": "UPLOADED_SIZE_PASS",
+  "remote": "/switch/F4-R1-ME1.nro",
+  "sha256": "2c450e4e66fbb70e74878c3a1f0c313a7cdc5e2fc74f1f5323f944556789f769",
+  "bytes": 122683448,
+  "preserved": [
+    "F4-ME1.nro",
+    "133-savedata-names-ME1.nro",
+    "F4-22-flip-ME1.nro",
+    "F4-V1-ME1.nro",
+    "F4-R1-ME1.nro"
+  ],
+  "physical_protocol": "R1/F4/V1 same light viewpoint, 30s each, constant clocks",
+  "space_free": {
+    "C": 272939859968,
+    "V": 190165811200
+  }
+}
