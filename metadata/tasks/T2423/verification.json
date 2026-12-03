@@ -1,0 +1,48 @@
+{
+  "task": "T2423",
+  "status": "PASS_EXACT_DELTA_BANK_COMPILED_OBJECT_INCREMENTAL_ISA",
+  "recipe_commit": "0b6fc035a34dfa6f5640a2d925a490217e937657",
+  "recipes_blob_sha256": {
+    "bank.py": "bba5047ad943c59c2b9c36a67032b392f4775543ed27781519387289c6747002",
+    "build.py": "c19d8d62670823a7adecc546f31d77cc6b741ebaea635834a1dbc1af2d10584d",
+    "elf.py": "ca84b431fe0dcf0e7fc8ef17b4ba2283837d53e0bdcee4306ff02dc7194aa21e",
+    "isa.py": "95ad521bebf781ff73d2f08d0e4e5577edf14f52855ad7276f07c3447451c453",
+    "prepare.py": "367b4e00e2a6e2d8a416f2f126b28d7f1b0ad66ad0c0d94850a966c83eab8d59",
+    "verify.py": "0a7833bfd376944c1f59de354ab05ecbd5c14e902944981693e187b44916c809"
+  },
+  "evidence": "out/t2423-audio-order",
+  "pcs": [
+    "0x5eb741",
+    "0x5eb7c7",
+    "0x5eb8f2",
+    "0x5eba9e",
+    "0x5ebb05",
+    "0x5ebb56",
+    "0x5eb948",
+    "0x5ebae6",
+    "0x5eb890",
+    "0x5eb8de",
+    "0x5ebb1a"
+  ],
+  "source_sha256": "69a80642dd9c4902784fb1f24e8c1305705989e4152a1894880255d8ef422de3",
+  "object_sha256": "49c3571d3ef09a4c0fca419e7c5efc52c460204179b32a78db2219951df9b825",
+  "compile_receipt_sha256": "12bd3ea37798d0e08f59e761b3a8b41904d576c3f6d8ccd457d6c3a39b5ed076",
+  "replacement_recipe_sha256": "f4d01b7f09ee90cb29ea8e13a2713966233c07946e8ad1c5707c80d9fc7bc16d",
+  "bank_sha256": "4e76769cba44cad63cac7d963256d886269e7657b41e4a3b5184d2fdce597f1c",
+  "isa_sha256": "47227be8612e3877ef1c16fa42999426b4f9fb65bca6c171d1f1ac2caeebfbc1",
+  "decoded_words": 53650,
+  "relocations": 1563,
+  "bank": "PASS sites=11 states=1408 stop_control_sample_cycles=12000",
+  "other_corpus_objects_preserved": 465,
+  "limits": "Exact F3 ARM memory-access templates versus equivalent native x86 MOV accesses. 32 byte offsets including crossing16, all 11 sites, 4 values; full-block equality separately preserves original CMP/ADD flag effects. 9 stop pairs, 1 control pair, 2 sample publication pairs; acknowledge gates reuse. Functional QEMU only, not physical weak-memory proof or complete audio subsystem execution.",
+  "pending": [
+    "Only new code_124 audited; remaining inputs reuse T2422 only by exact hash",
+    "Final ELF/NRO input selection, resolved relocations/veneers/LOAD and guards pending",
+    "No physical weak-memory proof or performance acceptance"
+  ],
+  "space_free_bytes": {
+    "C": 278089330688,
+    "V": 209768677376
+  },
+  "utc": "2026-12-03T10:30:38.177146+00:00"
+}

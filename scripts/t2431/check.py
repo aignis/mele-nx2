@@ -1,7 +1,7 @@
 """Check resolved dispatch TLS pair in an exact linked ELF; no global ISA approval."""
 from pathlib import Path
-import struct,json,hashlib,argparse
-p=argparse.ArgumentParser();p.add_argument('--elf',required=True,type=Path);p.add_argument('--map',required=True,type=Path);p.add_argument('--harness',action='store_true');p.add_argument('--output',required=True,type=Path);a=p.parse_args()
+import struct,json,hashlib,argparse,subprocess
+p=argparse.ArgumentParser();p.add_argument('--elf',required=True,type=Path);p.add_argument('--map',required=True,type=Path);p.add_argument('--harness',action='store_true');p.add_argument('--helper-archive',type=Path);p.add_argument('--output',required=True,type=Path);a=p.parse_args()
 R=Path('/mnt/v/masseffect/me1-sw2');recipe=json.loads((R/'out/t2431-dispatch/recipe.json').read_text())
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 b=a.elf.read_bytes();assert b[:7]==b'\x7fELF\x02\x01\x01';assert struct.unpack_from('<H',b,18)[0]==183
@@ -33,12 +33,18 @@ imm=call&0x3ffffff;imm=imm-(1<<26) if imm&(1<<25) else imm;assert lookup+0x18+im
 assert raw(tp,12)==struct.pack('<III',0xd53bd060,0xf940fc00,0xd65f03c0),'actual libnx soft TP helper bytes differ'
 mp=a.map.read_text();obj=R/'out/t2354-f41/dispatch/switch-dispatch_gen.o';assert sha(obj)==recipe['dispatch_sha256'];assert str(obj) in mp
 lib=Path('/opt/devkitpro/libnx/lib/libnx.a');assert sha(lib)==recipe['libnx_sha256']
-assert ('/tmp/me1-build/t2431/readtp.o' if a.harness else 'libnx.a(readtp.o)') in mp
+helper_archive=a.helper_archive or lib
+assert ('/tmp/me1-build/t2431/readtp.o' if a.harness else str(helper_archive)+'(readtp.o)') in mp
+member=subprocess.check_output(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar','p',str(helper_archive),'readtp.o'])
+mo=struct.unpack_from('<Q',member,40)[0];me,mn,mi=struct.unpack_from('<HHH',member,58);sections=[struct.unpack_from('<IIQQQQIIQQ',member,mo+i*me) for i in range(mn)]
+strings=member[sections[mi][4]:sections[mi][4]+sections[mi][5]]
+texts=[member[s[4]:s[4]+s[5]] for s in sections if string(strings,s[0])=='.text.__aarch64_read_tp'];assert texts==[raw(tp,12)]
+helper_provenance=dict(archive=str(helper_archive),archive_sha256=sha(helper_archive),member='readtp.o',member_sha256=hashlib.sha256(member).hexdigest(),executable_bytes_identical_to_libnx=True)
 # No dynamic TLS relocation may remain for either code site.
 for s in ss:
  if s[1]!=4:continue
  for i in range(s[4],s[4]+s[5],24):
   addr,info,addend=struct.unpack_from('<QQq',b,i)
   if addr in [lookup+0x1c,lookup+0x20]:assert not (ss[s[7]][2]&2 and string(names,s[0]) in ['.rela.dyn','.rela.plt'])
-r=dict(task='T2431',status='PASS_ISOLATED_LINKER_COMPATIBILITY' if a.harness else 'PASS_DISPATCH_TLS_FINAL_RESOLUTION_ONLY',elf_sha256=sha(a.elf),map_sha256=sha(a.map),dispatch_sha256=sha(obj),lookup=hex(lookup),tls_symbol=tls,tls_alignment=alignment,tcb_bias=bias,expected_tprel=expected,resolved_tprel=resolved,instructions=[hex(hi),hex(lo)],helper=hex(tp),helper_bytes=raw(tp,12).hex(),global_approval=False,limits=['Only dispatch TLS pair and helper resolution','Map/member and exact bytes checked; no game execution or runtime TLS allocation proof','Remaining final ISA/NRO/provenance gates not replaced'])
+r=dict(task='T2431',status='PASS_ISOLATED_LINKER_COMPATIBILITY' if a.harness else 'PASS_DISPATCH_TLS_FINAL_RESOLUTION_ONLY',elf_sha256=sha(a.elf),map_sha256=sha(a.map),dispatch_sha256=sha(obj),lookup=hex(lookup),tls_symbol=tls,tls_alignment=alignment,tcb_bias=bias,expected_tprel=expected,resolved_tprel=resolved,instructions=[hex(hi),hex(lo)],helper=hex(tp),helper_provenance=helper_provenance,helper_bytes=raw(tp,12).hex(),global_approval=False,limits=['Only dispatch TLS pair and helper resolution','Map/member and exact bytes checked; no game execution or runtime TLS allocation proof','Remaining final ISA/NRO/provenance gates not replaced'])
 a.output.write_text(json.dumps(r,indent=2)+'\n');print(r['status'], 'TPREL',resolved)
