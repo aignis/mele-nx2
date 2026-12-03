@@ -1,0 +1,18 @@
+{
+  "task": "T2401",
+  "status": "PREPARED_QEMU_PASS_NATIVE_WAIT_E2",
+  "base": "0fb2a032a78156a8f973c90466e3c77e1012e927",
+  "prior_limits": "T2395 directed collisions and callback-pressure watchdog shared with F3, excluded from acceptance",
+  "cost": "Witness per transaction: gettid syscall, relaxed CAS, relaxed load at publish, relaxed exchange at leave; error-only stderr/exit. Adds cache contention and timing perturbation, no acquire/release edge on guest payload. Native off/on timing not yet measured.",
+  "sync": "Two producer threads hand off via real lift_sync mutex and condition across entire projected reserve/publish/complete interval; adds pthread mutex/condition synchronization. Consumer completion runs inline, not guest draw thread. This is a valid serialized synthetic protocol, not game exclusion evidence.",
+  "pending": [
+    "E2 T2398 release before any Thor connection",
+    "Native run and paired witness cost summary",
+    "Connect witnesses to real guest producer reserve/publish and consumer return sites with ABI-preserving instrumentation; currently hooks validated only in bank",
+    "Real Thor coverage and cost; no game safety or F4 acceptance claimed"
+  ],
+  "artifacts": {
+    "build.json": "e9aa24b1f057464e11a845ca1f344d3b94a97e3b2730ccdd87b01aa779fecfab",
+    "qemu.json": "af5a6b12ae101058e6ec80e55f17f29513acae368ddfbb25766e1ddb39a222f3"
+  }
+}
