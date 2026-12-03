@@ -8,6 +8,8 @@
 // Observations of allocated ranges do not prove the allocator reserves the hole globally.
 #include "va_range.h"
 #include "sample.h"
+static bool pending_ticket=false;
+extern "C" bool timestamp_pending_ticket(){return pending_ticket;}
 extern "C" int timestamp_probe(VkPhysicalDevice pd,VkDevice dev,uint32_t family,const char* path){
  using Selfcheck132::Journal;Journal log(path);if(!log.good)return 2;
  auto& d=VULKAN_HPP_DEFAULT_DISPATCHER;
@@ -102,14 +104,14 @@ extern "C" int timestamp_probe(VkPhysicalDevice pd,VkDevice dev,uint32_t family,
    if(!record("end",d.vkEndCommandBuffer(cmd)))return 1;
    VkSubmitInfo si{VK_STRUCTURE_TYPE_SUBMIT_INFO};si.commandBufferCount=1;si.pCommandBuffers=&cmd;
    if(!record("submit",d.vkQueueSubmit(queue,1,&si,fence)))return 1;
-   submitted=true;
+   submitted=true;pending_ticket=true;
    uint64_t early[4]{};auto early_rc=d.vkGetQueryPoolResults(dev,queries,0,2,sizeof early,early,2*sizeof(uint64_t),VK_QUERY_RESULT_64_BIT|VK_QUERY_RESULT_WITH_AVAILABILITY_BIT);
    auto early_ticket=d.vkGetFenceStatus(dev,fence);
    {char line[256];snprintf(line,sizeof line,"T2731 EARLY epoch=%llu generation=%llu ticket=%llu query_rc=%d available=%llu,%llu fence_rc=%d publication=withheld",(unsigned long long)epoch,(unsigned long long)slots.slots[0].generation,(unsigned long long)epoch,int(early_rc),(unsigned long long)early[1],(unsigned long long)early[3],int(early_ticket));log.Put(line);}
    if(early_rc!=VK_SUCCESS&&early_rc!=VK_NOT_READY)return error("ERROR early query result");
    if(early_ticket!=VK_SUCCESS&&early_ticket!=VK_NOT_READY)return error("ERROR early ticket result");
    if(!record("wait_ticket_5s",d.vkWaitForFences(dev,1,&fence,VK_TRUE,5000000000ull)))return 1;
-   complete=true;
+   complete=true;pending_ticket=false;
    if(d.vkGetFenceStatus(dev,fence)!=VK_SUCCESS)return error("ERROR ticket status after successful wait");
    uint64_t values[4]{};bool ready=false;
    for(unsigned attempt=0;attempt<500;++attempt){
@@ -127,6 +129,7 @@ extern "C" int timestamp_probe(VkPhysicalDevice pd,VkDevice dev,uint32_t family,
    TimestampProbe::Samples first{values[0],values[1],values[2],values[3]},second{delayed[0],delayed[1],delayed[2],delayed[3]};
    TimestampProbe::Interval interval{};
    if(!TimestampProbe::Ready(complete,true,first)||!TimestampProbe::CompareAndAdvance(clock,first,second,valid_bits,period,interval))return error("ERROR delta changed with CPU publication delay");
+   if(!interval.delta)return error("ERROR zero elapsed GPU timestamp for nonempty copy");
    if(!record("invalidate_GPU_writes",d.vkInvalidateMappedMemoryRanges(dev,1,&ranges[1])))return 1;
    for(size_t n=0;n<bytes;++n){const auto expected=(unsigned char)((n*37u)^(n>>8)^0xa5u^epoch);if(dst[n]!=expected||src[n]!=expected)return error("ERROR GPU content mismatch");}
    char line[512];snprintf(line,sizeof line,"T2731 PUBLISH epoch=%llu generation=%llu slots=0,1 destinations=probe_local_0,8 ticket=%llu completed=1 availability=1,1 raw=%llu,%llu guest800=%llu,%llu delta=%llu delayed_delta=%llu delay_cpu_ns=100000000 bytes_verified=%zu",(unsigned long long)epoch,(unsigned long long)slots.slots[0].generation,(unsigned long long)epoch,(unsigned long long)values[0],(unsigned long long)values[2],(unsigned long long)interval.start,(unsigned long long)interval.end,(unsigned long long)interval.delta,(unsigned long long)interval.delayed_delta,bytes);

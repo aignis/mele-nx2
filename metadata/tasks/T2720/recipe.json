@@ -2,7 +2,7 @@
   "task": "T2720",
   "source_repo": "/mnt/v/masseffect/me1-sw2",
   "source_commit": "69e935d0d93984186bb4320de89690ce27ff0392",
-  "baseline": "1322890a",
+  "baseline": "1322890a6d28708e1c55879b2825b3227c39711c",
   "changed": [
     "renderer/base133/base/video_core/renderer_vulkan/t2720_eop_clock.h",
     "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",

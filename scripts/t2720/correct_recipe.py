@@ -5,6 +5,7 @@ repo=Path(sys.argv[1]);out=repo/'out/t2720';recipe=json.loads((out/'recipe.json'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 changed=subprocess.check_output(G+['diff','--name-only',base,C,'--','renderer/base133'],text=True).splitlines()
 assert len(changed)==4 and not any('backend' in p or 't2538' in p for p in changed)
+recipe['baseline']=subprocess.check_output(G+['rev-parse',base],text=True).strip()
 recipe['changed']=changed;recipe['changed_identity']=[dict(git_path=p,sha256=hashlib.sha256(subprocess.check_output(G+['show',C+':'+p])).hexdigest())for p in changed]
 objects=json.loads((out/'objects.json').read_text())['objects']
 for u in recipe['units']:

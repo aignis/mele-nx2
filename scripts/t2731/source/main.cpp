@@ -12,6 +12,7 @@ static void watchdog(void*){
  if(!measured.load()){Selfcheck132::Journal timeout(watchdog_path);timeout.Put("T2731 GPU timestamps ERROR watchdog 50s driver call or cleanup blocked; process exit; no compatibility verdict");svcOutputDebugString("T2731 GPU timestamps watchdog TIMEOUT",21);svcExitProcess();}
 }
 VULKAN_HPP_DEFAULT_DISPATCH_LOADER_DYNAMIC_STORAGE
+extern "C" bool timestamp_pending_ticket();
 extern "C" int timestamp_probe(VkPhysicalDevice,VkDevice,uint32_t,const char*);
 using namespace Selfcheck132;
 struct SwitchBackend final:Backend {
@@ -50,6 +51,7 @@ struct SwitchBackend final:Backend {
  }
  void Debug(const char* line) override {svcOutputDebugString(line,strlen(line));svcOutputDebugString("\n",1);}
  void Cleanup(Journal& j) override {
+  if(timestamp_pending_ticket()){j.Put("T2731 unresolved GPU ticket: retain resources/device; process exit after persisted error and display");return;}
   auto& d=VULKAN_HPP_DEFAULT_DISPATCHER;
   if(device){Record(j,*this,"BEFORE",{0,"destroy device","destroy_device"},false);errno=0;d.vkDestroyDevice(device,nullptr);int error=errno;device={};Record(j,*this,"AFTER",{0,"vkDestroyDevice returned (void)","destroy_device",0,error},false);}
   if(instance){Record(j,*this,"BEFORE",{0,"destroy instance","destroy_instance"},false);errno=0;d.vkDestroyInstance(instance,nullptr);int error=errno;instance={};Record(j,*this,"AFTER",{0,"vkDestroyInstance returned (void)","destroy_instance",0,error},false);}
@@ -79,5 +81,5 @@ int main(){
  if(R_SUCCEEDED(tr))tr=threadStart(&timer);
  SwitchBackend backend;
  if(R_FAILED(tr)){journal.Put("ERROR watchdog unavailable; probe refused");backend.Show({5,"watchdog unavailable; probe refused","watchdog",long(tr),errno},journal,path);return 5;}
- int result=Execute(journal,backend,path).code;measured.store(true);threadWaitForExit(&timer);threadClose(&timer);return result;
+ int result=Execute(journal,backend,path).code;measured.store(true);threadWaitForExit(&timer);threadClose(&timer);if(timestamp_pending_ticket())svcExitProcess();return result;
 }
