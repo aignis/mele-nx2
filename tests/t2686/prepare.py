@@ -1,6 +1,8 @@
 from pathlib import Path
 import sys,json,re,subprocess,hashlib,argparse
 D=Path(__file__).resolve().parent;W=D.parents[1];R=Path('V:/masseffect/me1-sw2') if sys.platform=='win32' else Path('/mnt/v/masseffect/me1-sw2')
+PINNED={'out/t2354-f41/sources/code_149.s': '65eaac892c5c555f3cf0ae2a37a2d821339fc7f902502970eb55987579be4c97', 'out/t2581-calls-02/selected.exe': 'ff5a14a4c6acce7c4fe1a5aaa050bc57827a49669885d136b77f76028463a129', 'out/wt-yield/out/lift/guest_image.bin': 'f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a', 'out/t2581-calls-02/core.cpp': '592b983c81021f0dc90160f634b116cc6fc5d2e84593905c53dd132c52231520', 'out/t2581-calls-02/adapter.S': '63ffb235256ff86cd71066c5332481c79ae81a7d455677c387baa60800281e11'}
+for name,expected in PINNED.items():assert hashlib.sha256((R/name).read_bytes()).hexdigest()==expected,name
 p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args();O=a.out;O.mkdir(exist_ok=True,parents=True)
 sys.path.insert(0,str(D.parent/'t2581'));from generate import emit_function
 sys.path.insert(0,str(D.parent/'t2581'));from assembly import host_save,host_restore,load,save
@@ -32,3 +34,5 @@ for j,row in enumerate(x for x in rows if x['Op']=='SHR'):
  asm += [f'shr_original{j}:','str x30,[sp,#-16]!',isolated]
 (O/'bridge.S').write_text('\n'.join(asm)+'\n')
 print('generated 103 instructions; contracts',len(contracts))
+
+(O/'generation.json').write_text(json.dumps(dict(pinned_inputs=PINNED,generator_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=W).decode().strip(),artifacts={n:hashlib.sha256((O/n).read_bytes()).hexdigest()for n in ['core.cpp','adapter.S','bridge.S','historical.c','instructions.json','contracts.json']}),indent=2))
