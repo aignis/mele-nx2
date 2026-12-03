@@ -17,7 +17,7 @@ del selected[old];selected[new]=sha(new);cmd=[new if x==old else x for x in cmd]
 # Preserve transient inherited inputs in persistent task storage before linking.
 relocated={}
 for p in list(selected):
- if p.startswith('/tmp/'):
+ if not p.startswith('/mnt/v/'):
   dest=O/'inputs'/selected[p]/Path(p).name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dest)
   assert sha(dest)==selected[p];relocated[p]=str(dest);selected[str(dest)]=selected.pop(p)
 cmd=[relocated.get(x,x)for x in cmd];cmd[cmd.index('-o')+1]=str(O/'switch.elf');cmd=[('-Wl,-Map,'+str(O/'switch.map')if x.startswith('-Wl,-Map,')else x)for x in cmd]
