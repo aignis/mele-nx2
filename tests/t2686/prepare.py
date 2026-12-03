@@ -19,5 +19,16 @@ asm=['.text','.arch armv8.4-a']
 for name,target in [('run_original','_fn_0x771910'),('run_candidate','t2686_entry')]:
  asm+=['.global '+name,name+':']+host_save()+['mov x17,x0']+load('x17')+['bl '+target,'ldr x17,[sp,#176]']+save('x17')+host_restore()
 asm+=['.global _recomp_guest_context_v2','_recomp_guest_context_v2:','add x16,x27,#0x70','ldr x16,[x28,x16]','ret',raw]
+# Isolate each original SHR plus the original RET to expose otherwise overwritten flags.
+from generate import segments
+ss=segments(raw,rows[0]['PC'],rows[-1]['End'])
+for j,row in enumerate(x for x in rows if x['Op']=='SHR'):
+ tail=rows[-1]; isolated='// '+hex(row['PC'])+': '+row['Text']+'\n'+ss[row['PC']][1]+'\n// '+hex(tail['PC'])+': RET\n'+ss[tail['PC']][1]
+ fn,_=emit_function([row,tail],isolated,0x900000+j,set())
+ with (O/'core.cpp').open('a')as f:f.write(fn+'\n')
+ with (O/'adapter.S').open('a')as f:f.write(adapter.replace('t2686_entry',f't2686_shr_{j}').replace('c_771910',f'c_{0x900000+j:x}'))
+ for name,target in [(f'run_shr_original{j}',f'shr_original{j}'),(f'run_shr_candidate{j}',f't2686_shr_{j}')]:
+  asm+=['.global '+name,name+':']+host_save()+['mov x17,x0']+load('x17')+['bl '+target,'ldr x17,[sp,#176]']+save('x17')+host_restore()
+ asm += [f'shr_original{j}:',isolated]
 (O/'bridge.S').write_text('\n'.join(asm)+'\n')
 print('generated 103 instructions; contracts',len(contracts))
