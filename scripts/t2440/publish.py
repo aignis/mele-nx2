@@ -6,6 +6,10 @@ def read(p):return json.loads(Path(p).read_text())
 def win(p):return Path(p.replace('/mnt/v/','V:/'))
 r=read(O/'receipt.json');assert r['status']=='PASS_FINAL_ISA_BINDING' and r['task']=='T2440'
 c=read(Path(__file__).with_name('config.json'))
+dr=read(O/'resolved-data-relocations.json');assert dr['status']=='PASS' and dr['error_count']==0
+r['evidence']['resolved-data-relocations.json']=sha(O/'resolved-data-relocations.json')
+r['data_relocations']=dr['relocations']
+(O/'receipt.json').write_text(json.dumps(r,indent=2)+'\n')
 for k,h in r['artifacts'].items():assert sha(win(c[k]))==h
 assert sha(win(c['nro']))==r['NRO_sha256']
 for n,h in r['evidence'].items():assert sha(O/n)==h
@@ -22,5 +26,5 @@ for folder in ['t2437','t2440']:
  for p in (W/'scripts'/folder).iterdir():
   if p.is_file():
    blob=subprocess.check_output(['git','show',commit+':'+p.relative_to(W).as_posix()]);assert blob==p.read_bytes().replace(b'\r\n',b'\n');tools[p.relative_to(W).as_posix()]=hashlib.sha256(blob).hexdigest()
-d=dict(task='T2440',status='PASS_ISA_ONLY_INCREMENTAL_FINAL_BINDING',NRO='out/t2438-f4-switch/F4-ME1.nro',NRO_sha256=r['NRO_sha256'],recipe_commit=commit,recipes_blob_sha256=tools,evidence='out/t2440-f4-final-isa',receipt_sha256=sha(O/'receipt.json'),inputs=r['inputs'],changed_inputs=r['changed_inputs'],relocations=rr['relocations'],relocation_types=rr['types'],resolved_veneers=rr['resolved_veneers'],dispatch_tls=r['dispatch_tls'],T2431_commit='dcfad71e177f64a55b2804869c522dcfbef0d42a',T2431_receipt_sha256=sha(W/'metadata/tasks/T2431/receipt.json'),limits=['ISA binding only; inherited source-to-object provenance gaps unchanged','No game execution, physical weak-memory proof or performance acceptance','Single-review and Thor gates remain separate'],space_free_bytes={x:shutil.disk_usage(x+':/').free for x in ['C','V']},utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+d=dict(task='T2440',status='PASS_ISA_ONLY_INCREMENTAL_FINAL_BINDING',NRO='out/t2438-f4-switch/F4-ME1.nro',NRO_sha256=r['NRO_sha256'],recipe_commit=commit,recipes_blob_sha256=tools,evidence='out/t2440-f4-final-isa',receipt_sha256=sha(O/'receipt.json'),inputs=r['inputs'],changed_inputs=r['changed_inputs'],relocations=rr['relocations']+dr['relocations'],executable_relocations=rr['relocations'],data_relocations=dr['relocations'],relocation_types={**rr['types'],**dr['types']},resolved_veneers=rr['resolved_veneers'],dispatch_tls=r['dispatch_tls'],T2431_commit='dcfad71e177f64a55b2804869c522dcfbef0d42a',T2431_receipt_sha256=sha(W/'metadata/tasks/T2431/receipt.json'),limits=['ISA binding only; inherited source-to-object provenance gaps unchanged','No game execution, physical weak-memory proof or performance acceptance','Single-review and Thor gates remain separate'],space_free_bytes={x:shutil.disk_usage(x+':/').free for x in ['C','V']},utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
 p=W/'metadata/tasks/T2440/receipt.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d,indent=2)+'\n');print(json.dumps(d,indent=2))
