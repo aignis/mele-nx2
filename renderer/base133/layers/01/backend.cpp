@@ -693,12 +693,14 @@ extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,con
   [[maybe_unused]] const auto trace_context=lift_flip_probe_submission_context();
   c->work->Post([c,batch=std::move(batch) LIFT_FLIP_CAPTURE(trace_context)]() mutable {
    LIFT_FLIP_BIND(trace_bind,trace_context);
+   T2624::Scope submit_work{LIFT_FLIP_SUBMIT_WORK_BEGIN,LIFT_FLIP_SUBMIT_WORK_END,(uintptr_t)c,batch.bytes};
    try{
     require(!c->faulted,"backend faulted");
 #ifndef T8B_SUBMIT_TEST
     apply_invalidations(*c);
 #endif
     c->cache_boundary=false;
+    lift_flip_probe_pair(LIFT_FLIP_PENDING_STATE,(uintptr_t)c->gpu.get(),c->pending.LastTicket(),c->pending.Size());
     c->pending.Enqueue(*c->gpu,c->faulted,batch.d.data(),batch.d.size(),batch.c.data(),batch.c.size(),
                        CapturedSubmit::Share,CapturedSubmit::Release,&batch.owner,range);
 #ifdef T413_REPLAY_TEST
@@ -735,7 +737,9 @@ extern "C" int lift_vc_present_flip(uint32_t index,uint64_t flip_arg,const LiftV
   require(blank || (index<c.buffers.size() && c.buffers[index].has_value()),"unregistered present index");
   // Read after preceding FIFO Enqueue calls assigned their tickets. This waits
   // only on vc-api; CP/priority GPU callbacks remain free to make progress.
-  completion->ticket=c.pending.LastTicket();const auto wait_begin=T8::Profile::Now();
+  completion->ticket=c.pending.LastTicket();
+  lift_flip_probe_pair(LIFT_FLIP_PENDING_STATE,(uintptr_t)c.gpu.get(),completion->ticket,c.pending.Size());
+  const auto wait_begin=T8::Profile::Now();
   {T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)c.gpu.get(),LIFT_FLIP_CP_PENDING};c.wait_pending();}
   {T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)c.gpu.get(),LIFT_FLIP_CP_IDLE};c.gpu->WaitGpuIdle();}
   if(!blank)output_buffer(c,index,"present",true);

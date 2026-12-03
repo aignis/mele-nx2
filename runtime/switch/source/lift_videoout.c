@@ -345,6 +345,7 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
         node->flip=(LiftVcFlip){port_generation,++flip_sequence,vo_now_ns(),handle,index,arg};
         node->submit_tsc=vo_tsc();
         const LiftVcFlip descriptor=node->flip;
+        lift_flip_probe_pair(LIFT_FLIP_DESCRIPTOR,descriptor.generation,descriptor.sequence,(uint32_t)descriptor.index);
         if(flip_tail)flip_tail->next=node;else flip_head=node;flip_tail=node;
         ++queued_flips;vo.flip_pending_num=(int32_t)queued_flips;vo.gc_queue_num=(int32_t)queued_flips;
         /* GPU WRITE_DATA/EOP owns label arming in command order. Arming here
