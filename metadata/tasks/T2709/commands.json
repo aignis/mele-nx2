@@ -1,0 +1,13 @@
+{
+  "command": "wsl -d Ubuntu -- python3 /mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2709/analyze.py /mnt/v/masseffect/me1-sw2 --bank",
+  "pending": "R0 real frame3 replay and measured overlap; no renderer candidate implemented or accepted",
+  "temporary_paths": [
+    "/tmp/me1-build/t2709/bank",
+    "/tmp/me1-build/t2709/repro"
+  ],
+  "temporary_cleanup": "retained; no deletion attempted",
+  "disk": {
+    "C_free": 271326601216,
+    "V_free": 178177179648
+  }
+}

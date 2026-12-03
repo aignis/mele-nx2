@@ -1,0 +1,462 @@
+{
+  "task": "T2709",
+  "status": "MAP_AND_CHANGE_PLAN_ONLY_PENDING_R0",
+  "base_commit": "1322890a6d28708e1c55879b2825b3227c39711c",
+  "sources": {
+    "renderer/base133/layers/01/backend.cpp": {
+      "sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe",
+      "anchors": [
+        {
+          "line": 230,
+          "text": "void wait_pending(){pending.Wait(*gpu);}"
+        },
+        {
+          "line": 231,
+          "text": "void drain(){"
+        },
+        {
+          "line": 358,
+          "text": "template<class F> int invoke(const char* operation,F&& function){"
+        },
+        {
+          "line": 389,
+          "text": "static void run_on_gpu(Context& c,auto&& fn){"
+        },
+        {
+          "line": 394,
+          "text": "static void apply_invalidations(Context& c,bool close=false){"
+        },
+        {
+          "line": 412,
+          "text": "c.presents.Acquire([&](u64 tick){run_on_gpu(c,[&]{c.scheduler->Wait(tick);});});"
+        },
+        {
+          "line": 546,
+          "text": "c.pending.Enqueue(*c.gpu,c.faulted,dcbs,nd,ccbs,nc,capture,release,opaque,range);"
+        },
+        {
+          "line": 556,
+          "text": "extern \"C\" int lift_vc_present(uint32_t index,uint64_t flip_arg){"
+        }
+      ]
+    },
+    "renderer/base133/layers/01/t2004_owned_submit.h": {
+      "sha256": "7ef1d9e0bcdfb3ae41f1d8b1f85cb03b63bfa83f22617cffa55b8d74789a2782",
+      "anchors": [
+        {
+          "line": 32,
+          "text": "void Retire(Gpu& gpu) {"
+        },
+        {
+          "line": 39,
+          "text": "void Wait(Gpu& gpu) {"
+        },
+        {
+          "line": 70,
+          "text": "while (batches.size()>=MaxBatches || total>MaxQueuedBytes-bytes) {"
+        },
+        {
+          "line": 85,
+          "text": "const int result=capture(opaque,batch.dcb.data(),nd,batch.ccb.data(),nc,&owner);"
+        },
+        {
+          "line": 98,
+          "text": "batch.ticket=gpu.SubmitOwnedGfx(batch.pairs,published);"
+        },
+        {
+          "line": 100,
+          "text": "if(published)faulted=true; // Ticketless partial publication: never release live spans."
+        },
+        {
+          "line": 115,
+          "text": "auto& copy=owner->words[i];copy.assign(span.words,span.words+span.dwords);"
+        }
+      ]
+    },
+    "renderer/base133/base/video_core/amdgpu/liverpool.h": {
+      "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+      "anchors": [
+        {
+          "line": 85,
+          "text": "bool WaitSubmitTicket(u64 ticket) noexcept {"
+        },
+        {
+          "line": 127,
+          "text": "void SendCommand(auto&& func) {"
+        },
+        {
+          "line": 142,
+          "text": "sem.acquire();"
+        }
+      ]
+    },
+    "renderer/base133/layers/09/liverpool.cpp": {
+      "sha256": "a356fbb97fb16f5926adb4f29df77f124b0f02658d4019421e38a54b042c5dbb",
+      "anchors": [
+        {
+          "line": 121,
+          "text": "void Liverpool::ProcessCommands() {"
+        },
+        {
+          "line": 305,
+          "text": "UNREACHABLE_MSG(\"Wrong PM4 type {}\", type);"
+        },
+        {
+          "line": 1376,
+          "text": "u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& published) {"
+        },
+        {
+          "line": 1389,
+          "text": "queue.submits.emplace(handle); // Can fail after earlier handles were published."
+        },
+        {
+          "line": 1544,
+          "text": "void Liverpool::ProcessCommands() {"
+        },
+        {
+          "line": 1728,
+          "text": "UNREACHABLE_MSG(\"Wrong PM4 type {}\", type);"
+        },
+        {
+          "line": 2715,
+          "text": "u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& published) {"
+        },
+        {
+          "line": 2728,
+          "text": "queue.submits.emplace(handle); // Can fail after earlier handles were published."
+        }
+      ]
+    },
+    "runtime/switch/source/lift_videocore_bridge.c": {
+      "sha256": "9d213a2e388418f3218858dd9d6dd941f80d462ed291049a016ca98b9171c873",
+      "anchors": [
+        {
+          "line": 24,
+          "text": "static void bridge_acquire(void) {"
+        },
+        {
+          "line": 76,
+          "text": "static int capture_pairs(const uint8_t *guest, size_t size, uint64_t da, uint64_t ds,"
+        },
+        {
+          "line": 109,
+          "text": "static int bridge_capture_words(void *opaque,LiftVcSpan *d,uint32_t nd,LiftVcSpan *c,uint32_t nc,void **owner) {"
+        },
+        {
+          "line": 133,
+          "text": "int result=lift_vc_submit_gfx_capture(stage.d,stage.nd,stage.c,stage.nc,bridge_capture_words,free,&stage.bytes);"
+        },
+        {
+          "line": 138,
+          "text": "static void bridge_sink(const LiftRenderJob *job,void *unused) {"
+        },
+        {
+          "line": 142,
+          "text": "(job->buffer_index<0 || lift_vc_present((uint32_t)job->buffer_index,(uint64_t)job->flip_arg));"
+        }
+      ]
+    },
+    "runtime/switch/source/lift_render_job.c": {
+      "sha256": "67b2cc45e5154f8619b18710794c4ca46372e062ba793a2f2077d3cdb18e858f",
+      "anchors": [
+        {
+          "line": 263,
+          "text": "if (sink && job.guest) sink(&job,user);"
+        }
+      ]
+    },
+    "runtime/switch/source/lift_videoout.c": {
+      "sha256": "9d699e570f330aa92abe53ba3f763773e5cdb46aa1c667c54c0f554bee4394d3",
+      "anchors": [
+        {
+          "line": 263,
+          "text": "/* Synchronous flip (driver.cpp SubmitFlip + Flip): status, then release the previous label. */"
+        },
+        {
+          "line": 299,
+          "text": "lift_mutex_lock(&g_vo_lock); label_set(index, 0); lift_mutex_unlock(&g_vo_lock);"
+        },
+        {
+          "line": 302,
+          "text": "lift_equeue_trigger_flip(handle, (uint64_t)arg);   /* driver.cpp Flip: flip events of the port */"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "metadata/tasks/T2538/reproduction.json": {
+      "sha256": "5fcafbe310393774c1675fd81f3755a3be166879ca29ca5f760389cb486f403c",
+      "status": "REPRODUCED_INDIRECT_REUSE"
+    },
+    "metadata/tasks/T2538/bank.json": {
+      "sha256": "7612be67f4ea164d6c92937f3bfdb808a11b0c241c7d6b6e8d8121783016caae",
+      "status": "PASS"
+    },
+    "out/t2675/analysis.json": {
+      "sha256": "a5f061b8b033d0cdc6c94638fdfdac54ea51c2c4df5485636263c31f512bdbdd",
+      "status": "ANALYZED_WITH_EXPLICIT_LOSS",
+      "base": {
+        "build": "5a35d22be33194233968ed698cbffcd5",
+        "run": "25805392516864fe1faef54792d09073",
+        "scope": "flip diagnostic with OLD driver as requested; not F4-V1 or a new-driver reference; no base or binary modified"
+      },
+      "loss": 41,
+      "groups": [
+        {
+          "tid": 5318,
+          "type": "wait",
+          "reason": "api_completion",
+          "duration_ms": {
+            "n": 16577,
+            "median": 0.087424,
+            "mad": 0.007008,
+            "min": 0.072992,
+            "max": 0.39344,
+            "sum": 1553.18192
+          },
+          "coverage": "complete endpoint pairs only; sum within group may include nested scopes"
+        },
+        {
+          "tid": 5289,
+          "type": "wait",
+          "reason": "cp_pending",
+          "duration_ms": {
+            "n": 120,
+            "median": 57.755632,
+            "mad": 0.8564319999999981,
+            "min": 56.270272,
+            "max": 79.165472,
+            "sum": 7360.628672
+          },
+          "coverage": "complete endpoint pairs only; sum within group may include nested scopes"
+        },
+        {
+          "tid": 5318,
+          "type": "wait",
+          "reason": "equeue",
+          "duration_ms": {
+            "n": 120,
+            "median": 59.307856,
+            "mad": 2.009952000000002,
+            "min": 56.360704,
+            "max": 79.85504,
+            "sum": 7444.072512
+          },
+          "coverage": "complete endpoint pairs only; sum within group may include nested scopes"
+        }
+      ],
+      "limits": [
+        "119 complete inter-submit intervals from120 roots; this is not guest frame-start timing or displayed FPS",
+        "Capture completed120 jobs logically; only109 present-job spans have both recorded endpoints. No durations imputed for missing jobs/waits/tickets.",
+        "Global41 losses cannot be located exactly; orphan anchors identify observed missing mates, not exact dropped event slots or types for all losses.",
+        "All finite spans here have two matching observed endpoints. This does not certify their interior event stream complete.",
+        "Wait wrapper elapsed may include lock/queue scheduling; only explicit WAIT_CPU samples measure that scope CPU. No general active-CPU inference.",
+        "No isolated GPU execution, output-buffer CPU/driver internals, display scanout or driver queue timing is available; API call length is not GPU/driver total.",
+        "Time unions avoid nested double counting and intersections show overlap only, not causality.",
+        "No new instrumentation, compilation or physical request. Prioritized proposals are hypotheses with acceptance criteria, not implemented optimizations.",
+        "Single trace ON, no matched OFF: recorder/consumer observer overhead is unmeasured; do not treat these latencies as uninstrumented performance."
+      ]
+    }
+  },
+  "waits": [
+    {
+      "path": "submit_gfx -> apply_invalidations -> run_on_gpu -> SendCommand<true>",
+      "thread": "principal on accepted synchronous base",
+      "condition": "nonempty invalidation queue",
+      "lifetime": "batch ranges and lambda references live until binary semaphore returns",
+      "meaning": "synchronous callback to CP; ProcessCommands is serviced during PM4, so not necessarily previous-ticket completion"
+    },
+    {
+      "path": "Queue::Enqueue admission",
+      "thread": "caller",
+      "condition": "four batches or 64MiB aggregate capacity reached",
+      "meaning": "wait oldest CP ticket; already no previous-batch wait while capacity available"
+    },
+    {
+      "path": "lift_videoout -> lift_render_flip_at -> bridge_sink -> lift_vc_present",
+      "thread": "principal on accepted synchronous base",
+      "condition": "every visible flip",
+      "meaning": "apply invalidations, wait all pending CP tickets, WaitGpuIdle, acquire GPU present slot and output; event and label release happen only after synchronous sink returns"
+    },
+    {
+      "path": "shutdown/drain",
+      "thread": "shutdown caller",
+      "condition": "close/error",
+      "meaning": "CP tickets, SubmitDone and idle precede resource destruction; preserve"
+    },
+    {
+      "path": "api_mutex and bridge_lock",
+      "thread": "caller",
+      "condition": "contention",
+      "meaning": "serialized ABI admission; removing locks alone introduces races"
+    }
+  ],
+  "ownership": [
+    {
+      "object": "guest DCB/CCB",
+      "owner": "bridge staging borrows guest words during call; bridge_capture_words mallocs/copies once before ABI return",
+      "reuse": "caller may overwrite original roots after capture",
+      "retire": "shared owner retained in Queue Batch until CP FIFO completion"
+    },
+    {
+      "object": "indirect PM4/CE nested command data",
+      "owner": "guest arena, not transitively owned by current CopyOwner",
+      "reuse": "unsafe if guest overwrites before CP decode; T2538 controlled reproduction demonstrates",
+      "retire": "root ticket retention alone does not freeze these bytes"
+    },
+    {
+      "object": "partially published batch",
+      "owner": "Queue retains ticketless owner and faults context",
+      "reuse": "never release on enqueue error after first published handle",
+      "retire": "join consumers before release"
+    },
+    {
+      "object": "shaders/textures/buffers",
+      "owner": "existing guest and GPU resource machinery",
+      "reuse": "not protected by copying command roots",
+      "retire": "existing scheduler/resource timelines; CP ticket is not GPU completion"
+    }
+  ],
+  "minimal_change_plan": [
+    "Reuse existing ApiFifo/CapturedSubmit from coherent22 and completion callback from T2595; port only required behavior to exact accepted base, preserving V1 driver and layouts. Do not merge old renderer archives or T2693.",
+    "Capture and validate root DCB/CCB on caller before returning, once; transfer owner and complete indexed pairs into bounded FIFO with original budget. API worker owns pending queue, Vulkan calls and invalidation ordering; callbacks execute outside admission locks.",
+    "R0 must decide indirect policy: version immutable command descendants before caller reuse; retain live reads for PM4-generated command buffers and cross-submit producer dependencies. Reuse T2538 machinery only if actual frame3 replay demonstrates validity. Blind recursive snapshots can freeze pre-producer garbage.",
+    "Make present enqueue-only on caller; enqueue after prior submissions, associate flip completion with CP ticket; release labels/status/equeue events after valid corresponding present, including blank flips, failure and shutdown. Early signal would break lifetime.",
+    "Keep queue capacity backpressure, sticky worker failures, partial-publication retention, invalidations order and shutdown drain. Do not convert synchronous lambda captures by reference into dangling asynchronous captures.",
+    "No need to remove a per-batch wait from current Enqueue: it already overlaps when capacity exists. The minimum effective change spans ABI scheduling, indirect ownership and flip completion, not a deletion of wait_pending."
+  ],
+  "r0_required": {
+    "base": "F4-V1+T2592 with V1 libouncevk identity",
+    "input": "persistent real PM4 frame3 plus resource/capture provenance and hashes",
+    "replay": "same input must pass base and reproduce historical F4-22 abort before evaluating fix",
+    "checks": [
+      "decoded PM4 header/address at failure and owning root/indirect edge",
+      "per-ticket order and descendant versions",
+      "PM4 producer writes, nested CE/DE dependencies and cross-submit generated buffers",
+      "two in-flight root reuses, close/error, partial publication, allocation failure",
+      "measure principal/CP overlap using real production path; synthetic bank is insufficient"
+    ],
+    "gate": "R0 reproduction then correction; QEMU/check_nro/ISA/unique review before any NRO upload"
+  },
+  "limits": [
+    "No implementation or physical performance acceptance in this map. Historical flip trace uses OLD driver and has 41 dropped records; cannot transfer wait magnitudes or claim measured overlap for current base.",
+    "Owners banks model PM4 producers/decoder and GPU tail; sanitizer PASS is not production renderer correctness.",
+    "T2693 untouched. No console access or upload."
+  ],
+  "base_bank": {
+    "status": "PASS",
+    "commands": [
+      {
+        "command": [
+          "clang-19",
+          "-O1",
+          "-g",
+          "-pthread",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2004",
+          "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+          "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+          "-Dmalloc=bridge_test_malloc",
+          "-Dfree=bridge_test_free",
+          "-Dmemcpy=bridge_test_memcpy",
+          "-c",
+          "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source/lift_videocore_bridge.c",
+          "-o",
+          "/tmp/me1-build/t2709/bank/bridge.o"
+        ],
+        "returncode": 0
+      },
+      {
+        "command": [
+          "clang++-19",
+          "-O1",
+          "-g",
+          "-pthread",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2004",
+          "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+          "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+          "-std=c++23",
+          "-DT8B_SUBMIT_TEST",
+          "/tmp/me1-build/t2709/bank/backend.cpp",
+          "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2004/test_backend.cpp",
+          "/tmp/me1-build/t2709/bank/bridge.o",
+          "-o",
+          "/tmp/me1-build/t2709/bank/test_backend"
+        ],
+        "returncode": 0
+      },
+      {
+        "command": [
+          "/tmp/me1-build/t2709/bank/test_backend"
+        ],
+        "returncode": 0
+      }
+    ],
+    "real_bridge": true,
+    "real_backend_submit": true,
+    "real_bounded_queue": true,
+    "sanitizers": "ASan/UBSan",
+    "gpu": "fake CP, deterministic stopped-work stepping; no Vulkan/physical claim"
+  },
+  "current_base_indirect_reproduction": {
+    "task": "T2709",
+    "base_commit": "1322890a6d28708e1c55879b2825b3227c39711c",
+    "status": "REPRODUCED_INDIRECT_REUSE",
+    "commands": [
+      {
+        "sanitizer": "plain",
+        "phase": "compile",
+        "returncode": 0,
+        "command": [
+          "clang++-19",
+          "-std=c++23",
+          "-O1",
+          "-g",
+          "/tmp/me1-build/t2709/repro/repro.cpp",
+          "-o",
+          "/tmp/me1-build/t2709/repro/plain"
+        ]
+      },
+      {
+        "sanitizer": "plain",
+        "phase": "run",
+        "returncode": 0,
+        "command": [
+          "/tmp/me1-build/t2709/repro/plain"
+        ]
+      },
+      {
+        "sanitizer": "asan-ubsan",
+        "phase": "compile",
+        "returncode": 0,
+        "command": [
+          "clang++-19",
+          "-std=c++23",
+          "-O1",
+          "-g",
+          "-fsanitize=address,undefined",
+          "/tmp/me1-build/t2709/repro/repro.cpp",
+          "-o",
+          "/tmp/me1-build/t2709/repro/asan-ubsan"
+        ]
+      },
+      {
+        "sanitizer": "asan-ubsan",
+        "phase": "run",
+        "returncode": 0,
+        "command": [
+          "/tmp/me1-build/t2709/repro/asan-ubsan"
+        ]
+      }
+    ],
+    "source_sha256": "324279649d095d470cc087f81ee472a8966ade3b3a52e35e79632228997dfd25",
+    "limits": [
+      "Controlled CP consumer; actual F4 copy owner and queue only",
+      "Not a completed fix, not a production renderer execution",
+      "Does not exclude additional guest resource lifetime hazards"
+    ]
+  }
+}
