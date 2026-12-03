@@ -46,6 +46,10 @@
       "/mnt/v/masseffect/me1-sw2/out/t2431-dispatch/harness.elf"
     ],
     "linker_sha256": "e56d18b96bc538f585054e6c8fad1b21b3b6e03d8ee3205019080465929fec67",
+    "driver_linker": {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/bin/ld",
+      "sha256": "e56d18b96bc538f585054e6c8fad1b21b3b6e03d8ee3205019080465929fec67"
+    },
     "linker_version": "GNU ld (GNU Binutils) 2.45.1",
     "script_sha256": "253e3ea34d4d5df97a4a26c9e8f35f598060095365ce078c219e17cb28a95f7f",
     "libnx_sha256": "12a59cdfdceab83e39ee129b0275dd803e393e83f19de3922a3b6cc95c767edd",
@@ -97,17 +101,17 @@
   "evidence": {
     "dispatch-relocations.txt": "5a012f330881e77e1ca90aeea8080afd8ce2d84a0f3fb894b419b7b5c6b0ee90",
     "harness.map": "ad991716eaa7b1fab766e8cd63e4db667e39dd42f48ee45f8b78e92dcdf11801",
-    "harness.elf": "433737f38db2fcde12ec7b6f78475b8252d6b8d8bdbee9d67b90436b5a19f5dd",
     "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "readtp.dis": "fa51f9e172fe52d4ca4349071250ca6b663669a9fc93f1fba924db8b98ca910d",
     "resolved.dis": "508eaa3c07b879e3082c4d0fe416366e6f97fd6985a0fb6c3fc597ddd95edf19",
     "tls.txt": "75f05fa5ffa49e0f3e9cc38c97d438ee716d225827d62f17cc1e130a8e9754dc",
-    "recipe.json": "797bf4b90ab93e9c516d12d51047c6352078c7675de184be59d32f70fd481ad0",
+    "recipe.json": "b97e1fe33c35884331b721da83a0af52595a7c6b5e42e333f2393b93c896dbcc",
     "check.json": "0f4bcc3ad878693e5483d7b9dbd25c65eac7dc13b85c1a5fda44b7b9adfd6596",
-    "negative-test.json": "b82d9f3cc0dc00a32b68f083513f3f5c264fe6a0c088cfff9b5c8e077e2124de"
+    "negative-test.json": "b82d9f3cc0dc00a32b68f083513f3f5c264fe6a0c088cfff9b5c8e077e2124de",
+    "harness.elf": "433737f38db2fcde12ec7b6f78475b8252d6b8d8bdbee9d67b90436b5a19f5dd"
   },
   "tools": {
-    "harness.py": "2ed812ec0f6dd244cca6251437116a79f3c6861c4ca4d25f86e8c109d53d382a",
+    "harness.py": "52b234dc479f9ec9c96b9ac26ec60451321af38ce6c362c2c9152dcb8832d75a",
     "check.py": "1a314a9634e936fed5d6ca21fe2c1163894fc04ff134b49838bddd286fefd61e",
     "negative.py": "c29081cbf61ab90b5bd819443a8456945a6100d771e6ec411fc44bdf7ddab242"
   },
