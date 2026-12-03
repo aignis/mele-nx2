@@ -1,0 +1,17 @@
+{
+  "task": "T2586",
+  "status": "BLOCKED_FIXED_CLOCK_GATE",
+  "base": "b2f9dbf707c47ebe70bd22ddaaf34007f4e1710b",
+  "prepared_branch": "e1/t2586-thor-complete-tree",
+  "evidence": "metadata/tasks/T2586/clock-preflight.json",
+  "clock_gate": "shell uid2000; no su in PATH; CPU governor same-value writes denied; min controls unreadable/nonwritable",
+  "composition": "not started after clock gate failed",
+  "execution": "not validated in real Thor path; indirect/HLE compatibility remains unproven",
+  "performance": "no measurements; no acceptance or extrapolation",
+  "next": "Provide a Thor environment with verifiable fixed clocks before composition/functional validation and OFF/ON 3x60s.",
+  "unchanged": [
+    "active 2.2/V1/G files",
+    "NRO/FTP",
+    "foreign scripts/t1958/replay_objects.py"
+  ]
+}

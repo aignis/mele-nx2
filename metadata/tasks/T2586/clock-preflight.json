@@ -1,0 +1,60 @@
+{
+  "utc": "2026-12-03T15:07:46.846814+00:00",
+  "script_sha256": "95a2f9f1f82fb8b219f98e1f496d2e1bd3aa2bd277e4bf9b083438434c59b0f9",
+  "commands": [
+    {
+      "command": [
+        "C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "ff1a3e43",
+        "shell",
+        "id; getprop ro.product.model; uname -a; command -v su"
+      ],
+      "returncode": 1,
+      "stdout": "uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0\nAYN Thor\nLinux localhost 5.15.123-android13-8-gafd857749d1f #1 SMP PREEMPT Thu Feb 5 07:59:03 UTC 2026 aarch64 Toybox\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "ff1a3e43",
+        "shell",
+        "for p in /sys/devices/system/cpu/cpufreq/policy*; do echo POLICY:$p; for n in scaling_min_freq scaling_max_freq scaling_cur_freq scaling_governor; do echo CONTROL:$n; ls -l $p/$n; cat $p/$n; if test -w $p/$n; then echo WRITABLE; else echo NOT_WRITABLE; fi; done; done"
+      ],
+      "returncode": 0,
+      "stdout": "POLICY:/sys/devices/system/cpu/cpufreq/policy0\nCONTROL:scaling_min_freq\n-rw-rw---- 1 system system 4096 2026-12-03 08:35 /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq\nNOT_WRITABLE\nCONTROL:scaling_max_freq\n-rw-rw---- 1 system system 4096 2026-12-03 08:35 /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq\nNOT_WRITABLE\nCONTROL:scaling_cur_freq\n-r--r--r-- 1 root root 4096 2026-12-02 12:36 /sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq\n2016000\nNOT_WRITABLE\nCONTROL:scaling_governor\n-rw-r--r-- 1 root root 4096 2026-04-15 09:28 /sys/devices/system/cpu/cpufreq/policy0/scaling_governor\nwalt\nNOT_WRITABLE\nPOLICY:/sys/devices/system/cpu/cpufreq/policy3\nCONTROL:scaling_min_freq\n-rw-rw---- 1 system system 4096 2026-12-03 08:35 /sys/devices/system/cpu/cpufreq/policy3/scaling_min_freq\nNOT_WRITABLE\nCONTROL:scaling_max_freq\n-rw-rw-r-- 1 system system 4096 2026-12-03 08:35 /sys/devices/system/cpu/cpufreq/policy3/scaling_max_freq\n2803200\nNOT_WRITABLE\nCONTROL:scaling_cur_freq\n-r--r--r-- 1 root root 4096 2026-12-02 12:36 /sys/devices/system/cpu/cpufreq/policy3/scaling_cur_freq\n1651200\nNOT_WRITABLE\nCONTROL:scaling_governor\n-rw-r--r-- 1 root root 4096 2026-04-15 09:28 /sys/devices/system/cpu/cpufreq/policy3/scaling_governor\nwalt\nNOT_WRITABLE\nPOLICY:/sys/devices/system/cpu/cpufreq/policy7\nCONTROL:scaling_min_freq\n-rw-rw---- 1 system system 4096 2026-12-03 08:35 /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq\nNOT_WRITABLE\nCONTROL:scaling_max_freq\n-rw-rw-r-- 1 system system 4096 2026-12-03 08:35 /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq\n3187200\nNOT_WRITABLE\nCONTROL:scaling_cur_freq\n-r--r--r-- 1 root root 4096 2026-12-02 12:36 /sys/devices/system/cpu/cpufreq/policy7/scaling_cur_freq\n1843200\nNOT_WRITABLE\nCONTROL:scaling_governor\n-rw-r--r-- 1 root root 4096 2026-04-15 09:28 /sys/devices/system/cpu/cpufreq/policy7/scaling_governor\nwalt\nNOT_WRITABLE\n",
+      "stderr": "cat: /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq: Permission denied\ncat: /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq: Permission denied\ncat: /sys/devices/system/cpu/cpufreq/policy3/scaling_min_freq: Permission denied\ncat: /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq: Permission denied\n"
+    },
+    {
+      "command": [
+        "C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "ff1a3e43",
+        "shell",
+        "for p in /sys/devices/system/cpu/cpufreq/policy*; do echo SAME_GOVERNOR_WRITE:$p; g=$(cat $p/scaling_governor) || exit 1; printf \"%s\" \"$g\" > $p/scaling_governor; done"
+      ],
+      "returncode": 1,
+      "stdout": "SAME_GOVERNOR_WRITE:/sys/devices/system/cpu/cpufreq/policy0\nSAME_GOVERNOR_WRITE:/sys/devices/system/cpu/cpufreq/policy3\nSAME_GOVERNOR_WRITE:/sys/devices/system/cpu/cpufreq/policy7\n",
+      "stderr": "/system/bin/sh: can't create /sys/devices/system/cpu/cpufreq/policy0/scaling_governor: Permission denied\n/system/bin/sh: can't create /sys/devices/system/cpu/cpufreq/policy3/scaling_governor: Permission denied\n/system/bin/sh: can't create /sys/devices/system/cpu/cpufreq/policy7/scaling_governor: Permission denied\n"
+    },
+    {
+      "command": [
+        "C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "ff1a3e43",
+        "shell",
+        "for p in /sys/class/devfreq/*; do echo DEVFREQ:$p; for n in min_freq max_freq cur_freq governor; do echo CONTROL:$n; ls -l $p/$n; cat $p/$n; done; done"
+      ],
+      "returncode": 0,
+      "stdout": "DEVFREQ:/sys/class/devfreq/1d84000.ufshc\nCONTROL:min_freq\n-rw-r--r-- 1 root root 4096 2026-12-03 16:07 /sys/class/devfreq/1d84000.ufshc/min_freq\n75000000\nCONTROL:max_freq\n-rw-r--r-- 1 root root 4096 2026-12-03 16:07 /sys/class/devfreq/1d84000.ufshc/max_freq\n300000000\nCONTROL:cur_freq\n-r--r--r-- 1 root root 4096 2026-12-03 16:07 /sys/class/devfreq/1d84000.ufshc/cur_freq\n75000000\nCONTROL:governor\n-rw-r--r-- 1 root root 4096 2026-12-03 16:07 /sys/class/devfreq/1d84000.ufshc/governor\nsimple_ondemand\nDEVFREQ:/sys/class/devfreq/3d00000.qcom,kgsl-3d0\nCONTROL:min_freq\n-rw-rw---- 1 root root 4096 1970-01-01 01:11 /sys/class/devfreq/3d00000.qcom,kgsl-3d0/min_freq\nCONTROL:max_freq\n-r--r--r-- 1 root root 4096 1970-01-01 01:11 /sys/class/devfreq/3d00000.qcom,kgsl-3d0/max_freq\n680000000\nCONTROL:cur_freq\n-r--r--r-- 1 root root 4096 1970-01-01 01:11 /sys/class/devfreq/3d00000.qcom,kgsl-3d0/cur_freq\n401000000\nCONTROL:governor\n-rw-r--r-- 1 root root 4096 1970-01-01 01:11 /sys/class/devfreq/3d00000.qcom,kgsl-3d0/governor\nmsm-adreno-tz\nDEVFREQ:/sys/class/devfreq/kgsl-busmon\nCONTROL:min_freq\n-rw-r--r-- 1 root root 4096 2026-12-03 16:07 /sys/class/devfreq/kgsl-busmon/min_freq\n124800000\nCONTROL:max_freq\n-rw-r--r-- 1 root root 4096 2026-12-03 16:07 /sys/class/devfreq/kgsl-busmon/max_freq\n680000000\nCONTROL:cur_freq\n-r--r--r-- 1 root root 4096 2026-12-03 16:07 /sys/class/devfreq/kgsl-busmon/cur_freq\n0\nCONTROL:governor\n-rw-r--r-- 1 root root 4096 2026-12-03 16:07 /sys/class/devfreq/kgsl-busmon/governor\ngpubw_mon\n",
+      "stderr": "cat: /sys/class/devfreq/3d00000.qcom,kgsl-3d0/min_freq: Permission denied\n"
+    }
+  ],
+  "status": "UNVERIFIED_CLOCKS_NO_BENCHMARK",
+  "limits": [
+    "No root/install attempts; no performance-mode assumption.",
+    "No workload or OFF/ON measurements launched.",
+    "Access evidence only; fixed clocks require a separate verified gate."
+  ]
+}
