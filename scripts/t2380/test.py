@@ -102,7 +102,6 @@ def bank(root,out):
     result=checks();results=[]
     for protected in (False,True):
         tag='protected' if protected else 'relaxed'
-        dmb='    dmb ish\n' if protected else ''
         asm='''.text
 .global give_back
 give_back:
@@ -112,21 +111,37 @@ give_back:
     mov x19, x1
     movz x12, #0x77a8
     movk x12, #0x274, lsl #16
-'''+dmb+DRAW_CURSOR_ADD+'''    ldr x30, [sp, #16]
+    // 0x8fd777: ADD [R12+Reg(0)+0x10], RAX
+'''+DRAW_CURSOR_ADD+'''    // 0x8fd77c: bank return epilogue
+    ldr x30, [sp, #16]
     ldp x19, x28, [sp], #32
     ret
 .global observe
 observe:
     stp x19, x28, [sp, #-16]!
     mov x28, x0
+    // 0x8fddb1: MOV RAX, [RIP+0x1e49a00]
     movz x16, #0x77b8, lsl #0
     movk x16, #0x274, lsl #16
     ldr x19, [x28, x16]
-'''+dmb+'''    mov x0, x19
+    // 0x8fddb8: bank observe epilogue
+    mov x0, x19
     ldp x19, x28, [sp], #16
     ret
 .section .note.GNU-stack,"",%progbits
 '''
+        if protected:
+            from compose import body
+            image=bytearray(0x8fddc0)
+            image[0x8fd777:0x8fd77c]=bytes.fromhex('4901442410')
+            image[0x8fddb1:0x8fddb8]=bytes.fromhex('488b05009ae401')
+            c=json.loads(fixture()[3]);c['pairs']=['return','reuse'];cb=json.dumps(c).encode()
+            sites=[]
+            for id,role,pc,raw in [('return','publish',0x8fd777,'4901442410'),('reuse','observe',0x8fddb1,'488b05009ae401')]:
+                sites.append(dict(id=id,role=role,pc=hex(pc),guest_hex=raw,non_crossing_16byte=True,lowering=body(asm,pc),**({'kind':'draw_cursor_add'} if role=='publish' else {})))
+            plan=dict(version=2,tso=False,sites=sites,assembly_sha256=digest(asm.encode()),image_sha256=digest(image),contract_sha256=digest(cb))
+            transformed,receipt=apply(asm.encode(),image,plan,cb);asm=transformed.decode()
+            (out/'bank-transform.json').write_text(json.dumps(receipt,indent=2)+'\n')
         (b/(tag+'.S')).write_text(asm);(b/'bank.c').write_text(C)
         inputs=[b/'bank.c',b/(tag+'.S'),root/'runtime/bare/guest_context.S',root/'runtime/bare/guest_context_abi.h']
         hashes={str(p):digest(p.read_bytes()) for p in inputs}

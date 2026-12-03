@@ -33,6 +33,8 @@ def apply(source, image, plan, evidence):
             'missing path/ownership/control/coverage contract')
     if plan['version'] == 2:
         require(all(x['role'] in ('publish', 'observe') for x in plan['sites']), 'invalid role')
+    if plan['version'] == 1:
+        require(all('publish' in x and 'observe' in x for x in plan['pairs']), 'incomplete pair')
     pairs = plan['pairs'] if plan['version'] == 1 else [dict(id=x['id'], **{x['role']: x}) for x in plan['sites']]
     require(bool(pairs), 'empty coverage')
     text = source.decode('utf-8')
