@@ -1,0 +1,54 @@
+{
+  "task": "T2736",
+  "base_commit": "1322890a6d28708e1c55879b2825b3227c39711c",
+  "source_commit": "4f24f9fb271aae7539153882e0a60f7cb537c613",
+  "reused": {
+    "T2559": "bc1ab11c1b94b0f026f34d3a9c42e7f7efca44bc",
+    "T2733": "Read-only recommendation summarized in .relevo/tablero.md, verified 2026-12-03 22:10"
+  },
+  "scope": "CP diagnostic temporal observations only; never full Vulkan replay",
+  "entry": {
+    "marker": "sdmc:/switch/me1-r0v3.cfg exact 31 0a; OFF by default",
+    "arm": "After renderer initialization; session r0v3-<tick>.bin.partial, sdmc:/switch fallback",
+    "stop": "First capture error, three successful output_buffer presents, or backend shutdown; stop/join outside CP"
+  },
+  "objects": [
+    "backend.cpp.o",
+    "src__video_core__amdgpu__liverpool.cpp.o",
+    "r0v3_capture.o"
+  ],
+  "link": "E2 replaces the two renderer members and links r0v3_capture.o explicitly (weak hook references do not pull it from an archive); do not link T2559 adapter simultaneously. No change to E2 in-progress link or reader. Preserve existing base driver and corpus.",
+  "observation": {
+    "send": "Snapshot validated root before existing CaptureCopy; OWN pairs original guest range with the existing owned pointer, never substitutes observation bytes",
+    "consume": "Current packet immediately before CP decoder validation, including invalid type and truncated data; STREAM metadata has no speculative descendant snapshot",
+    "descendants": "IB/CE edges carry raw encoded PM4 address, effective host child pointer and count; recursive stream identities build paths per source/task and epoch",
+    "external": "SubmitGfx/SubmitAsc roots observed separately after existing copy policy; no OwnedGfx ticket or guest VA invented. Reader uses null for both when absent.",
+    "binding": "BIND before queue unlock; ENTER carries actual mapped queue id. Ticket is actual SubmitOwnedGfx ticket or null for APIs that do not issue one.",
+    "producer": "CPU CE/WRITE_DATA bytes sampled after memcpy; destination/length are the same evaluated scalars used by memcpy. GPU Fill/Copy scalar arguments captured once at the real API call, after it returns; GPU_RECORD means recorded command, NOT GPU completion.",
+    "done": "CP_DONE follows task destruction and rasterizer tail before ticket completion publication; never GPU_DONE"
+  },
+  "bounds": {
+    "queue_cells": 256,
+    "payload_per_cell": 65536,
+    "payload_queue_bytes": 16777216,
+    "one_observation_bytes_max": 16777216,
+    "sd_per_file_bytes": 268435456,
+    "cp_policy": "Preallocated bounded MPSC queue; at most 4 CAS attempts per chunk; no mutex, waiting, allocation, SD or backend calls in sink callback. First queue/contention/source limit failure is sticky; no overwrite/drop-and-continue.",
+    "worker": "SD/hashing/drain on dedicated thread; .partial exclusive creation before enabling, END includes reason, enqueued/written/discarded committed chunks, attempted observation IDs and frames"
+  },
+  "limits": [
+    "Concurrent guest writers may race the observational snapshot; it is not an atomic word-by-word trace of every subsequent decoder load. Game reads are neither frozen nor substituted.",
+    "Abrupt process abort can prevent draining the volatile tail or writing END/reason. Header is durably OPEN_INCOMPLETE before enable; reader rejects absent/torn END or incomplete fragments. Last invalid packet is queued before original abort but durable delivery is not guaranteed.",
+    "Irrecoverable SD I/O may prevent durable error text/footer; .partial and reader integrity/closure errors remain explicit; stderr reports sink close status.",
+    "GPU producer records attest CPU API recording only. Initial checkpoint, registers/CE state, resource/shader/image versions, invalidations and GPU completion are NOT captured comprehensively.",
+    "No complete Vulkan replay, physical capture, performance or behavioral-equivalence acceptance; tests use controlled decoder/producer fixtures based on T2559.",
+    "External ASC ring fragments are observed before assembly; assembled packet is separately marked route3, with no fabricated guest address for tmp_packet."
+  ],
+  "unchanged": [
+    "E2 link and V2 reader",
+    "E4 calibration",
+    "Guest corpus",
+    "Driver",
+    "EOP timestamp candidate"
+  ]
+}

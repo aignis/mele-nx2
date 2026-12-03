@@ -1,0 +1,54 @@
+{
+  "task": "T2736",
+  "source_commit": "4f24f9fb271aae7539153882e0a60f7cb537c613",
+  "base_commit": "1322890a6d28708e1c55879b2825b3227c39711c",
+  "kind": "PARTIAL_DIAGNOSTIC_CP_CAPTURE_NOT_VULKAN_REPLAY",
+  "replace_renderer_members": [
+    {
+      "member": "backend.cpp.o",
+      "path": "out/t2736/backend.cpp.o",
+      "sha256": "defd9ab3e77fcc172248be2b2d1960bc123198b72a4203de04a168b72bf4404e",
+      "receipt": "backend.cpp.o.receipt.json",
+      "receipt_sha256": "46362faa4f0670bb7675d7002ee0f41cf6bf78f31133fc48b91e63d1d69690d6",
+      "source_header_entries": 130,
+      "elf_machine": 183,
+      "compiler_log_empty": true
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "out/t2736/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "7a5fb3080c14461b6a257b5a5a8a884c01e39c60467f98cda2a40a8455bff001",
+      "receipt": "src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "f196e2068a97e6f113bce684ca7feb81eb3a4c050c79a7ebcd6f63376242b583",
+      "source_header_entries": 22,
+      "elf_machine": 183,
+      "compiler_log_empty": true
+    }
+  ],
+  "extra_direct_link_objects": [
+    {
+      "member": "r0v3_capture.o",
+      "path": "out/t2736/r0v3_capture.o",
+      "sha256": "9c29c4cefdf1bd0d1d0fea7fb447e90c0fb7b1e3007b93e042d972a023e25d6b",
+      "receipt": "r0v3_capture.o.receipt.json",
+      "receipt_sha256": "9d35ad0ee2667a211a79f8c09ec36cf380f080035bfb098f87a6e63d1412a889",
+      "source_header_entries": 3,
+      "elf_machine": 183,
+      "compiler_log_empty": true
+    }
+  ],
+  "driver_and_runtime": "Retain exact accepted-base driver/corpus/harness; no changes or control variant supplied",
+  "composition_steps": [
+    "E2 hashes its accepted input archives, removes/replaces exactly backend.cpp.o and src__video_core__amdgpu__liverpool.cpp.o using the two supplied objects",
+    "Link r0v3_capture.o directly; weak references alone do not extract it from a static archive",
+    "Keep current link and existing V2 reader independent; V3 reader is scripts/t2736/read.py",
+    "Record inherited members conserved by hash, not globally source-to-object accredited; run normal diagnostic check_nro/ISA gates before any future console upload"
+  ],
+  "config": "me1-r0v3.cfg exact 31 0a; absent/invalid OFF",
+  "output": "session/r0v3-<tick>.bin.partial (fallback sdmc:/switch); wire/schema and capture errors always CP-only",
+  "reader_command": "python scripts/t2736/read.py <capture.partial> [output.json]",
+  "tested": "Controlled fixtures based on T2559 with actual T2004 owner, A/B live IB/CE changes, copied roots, effective producer arguments, missing external ticket/VA, bad header, queue/source/SD caps, interruption/corruption and OFF",
+  "physical_run": false,
+  "link_executed": false,
+  "ftp": false
+}

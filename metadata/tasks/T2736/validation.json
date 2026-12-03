@@ -1,0 +1,269 @@
+{
+  "task": "T2736",
+  "status": "PASS_TARGETED_SWITCH_AND_HOST_FIXTURES",
+  "utc": "2026-12-03T21:41:39.848985+00:00",
+  "source_commit": "4f24f9fb271aae7539153882e0a60f7cb537c613",
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "out/t2736/backend.cpp.o",
+      "sha256": "defd9ab3e77fcc172248be2b2d1960bc123198b72a4203de04a168b72bf4404e",
+      "receipt": "backend.cpp.o.receipt.json",
+      "receipt_sha256": "46362faa4f0670bb7675d7002ee0f41cf6bf78f31133fc48b91e63d1d69690d6",
+      "source_header_entries": 130,
+      "elf_machine": 183,
+      "compiler_log_empty": true
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "out/t2736/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "7a5fb3080c14461b6a257b5a5a8a884c01e39c60467f98cda2a40a8455bff001",
+      "receipt": "src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "f196e2068a97e6f113bce684ca7feb81eb3a4c050c79a7ebcd6f63376242b583",
+      "source_header_entries": 22,
+      "elf_machine": 183,
+      "compiler_log_empty": true
+    },
+    {
+      "member": "r0v3_capture.o",
+      "path": "out/t2736/r0v3_capture.o",
+      "sha256": "9c29c4cefdf1bd0d1d0fea7fb447e90c0fb7b1e3007b93e042d972a023e25d6b",
+      "receipt": "r0v3_capture.o.receipt.json",
+      "receipt_sha256": "9d35ad0ee2667a211a79f8c09ec36cf380f080035bfb098f87a6e63d1412a889",
+      "source_header_entries": 3,
+      "elf_machine": 183,
+      "compiler_log_empty": true
+    }
+  ],
+  "tests": [
+    {
+      "mode": "plain",
+      "fixture": "normal",
+      "status": "PASS",
+      "end": {
+        "reason": 0,
+        "name": "frame3_CP_prefix_only",
+        "enqueued": 49,
+        "written": 49,
+        "dropped": 0,
+        "event_ids": 49,
+        "frames": 3
+      },
+      "errors": [],
+      "events": 49
+    },
+    {
+      "mode": "plain",
+      "fixture": "external",
+      "status": "PASS",
+      "end": {
+        "reason": 0,
+        "name": "frame3_CP_prefix_only",
+        "enqueued": 9,
+        "written": 9,
+        "dropped": 0,
+        "event_ids": 9,
+        "frames": 3
+      },
+      "errors": [],
+      "events": 9
+    },
+    {
+      "mode": "plain",
+      "fixture": "invalid",
+      "status": "PASS",
+      "end": {
+        "reason": 6,
+        "name": "invalid_PM4_header",
+        "enqueued": 4,
+        "written": 4,
+        "dropped": 0,
+        "event_ids": 4,
+        "frames": 0
+      },
+      "errors": [
+        "CAPTURE_FAILED:invalid_PM4_header",
+        "UNRESOLVED_STREAM:3"
+      ],
+      "events": 4
+    },
+    {
+      "mode": "plain",
+      "fixture": "budget",
+      "status": "PASS",
+      "end": {
+        "reason": 3,
+        "name": "SD_budget",
+        "enqueued": 4,
+        "written": 2,
+        "dropped": 2,
+        "event_ids": 4,
+        "frames": 3
+      },
+      "errors": [
+        "SEQUENCE_GAP",
+        "SEQUENCE_GAP",
+        "MISSING_OR_DISCARDED_CHUNKS",
+        "CAPTURE_FAILED:SD_budget"
+      ],
+      "events": 2
+    },
+    {
+      "mode": "plain",
+      "fixture": "source_bound",
+      "status": "PASS",
+      "end": {
+        "reason": 5,
+        "name": "source_bound",
+        "enqueued": 0,
+        "written": 0,
+        "dropped": 0,
+        "event_ids": 0,
+        "frames": 0
+      },
+      "errors": [
+        "CAPTURE_FAILED:source_bound"
+      ],
+      "events": 0
+    },
+    {
+      "mode": "plain",
+      "fixture": "overflow",
+      "status": "PASS",
+      "end": {
+        "reason": 1,
+        "name": "queue_capacity",
+        "enqueued": 256,
+        "written": 127,
+        "dropped": 129,
+        "event_ids": 2,
+        "frames": 0
+      },
+      "errors": [
+        "SEQUENCE_GAP",
+        "MISSING_OR_DISCARDED_CHUNKS",
+        "CAPTURE_FAILED:queue_capacity",
+        "INCOMPLETE_EVENT_GROUPS"
+      ],
+      "events": 0
+    },
+    {
+      "mode": "asan-ubsan",
+      "fixture": "normal",
+      "status": "PASS",
+      "end": {
+        "reason": 0,
+        "name": "frame3_CP_prefix_only",
+        "enqueued": 49,
+        "written": 49,
+        "dropped": 0,
+        "event_ids": 49,
+        "frames": 3
+      },
+      "errors": [],
+      "events": 49
+    },
+    {
+      "mode": "asan-ubsan",
+      "fixture": "external",
+      "status": "PASS",
+      "end": {
+        "reason": 0,
+        "name": "frame3_CP_prefix_only",
+        "enqueued": 9,
+        "written": 9,
+        "dropped": 0,
+        "event_ids": 9,
+        "frames": 3
+      },
+      "errors": [],
+      "events": 9
+    },
+    {
+      "mode": "asan-ubsan",
+      "fixture": "invalid",
+      "status": "PASS",
+      "end": {
+        "reason": 6,
+        "name": "invalid_PM4_header",
+        "enqueued": 4,
+        "written": 4,
+        "dropped": 0,
+        "event_ids": 4,
+        "frames": 0
+      },
+      "errors": [
+        "CAPTURE_FAILED:invalid_PM4_header",
+        "UNRESOLVED_STREAM:3"
+      ],
+      "events": 4
+    },
+    {
+      "mode": "asan-ubsan",
+      "fixture": "budget",
+      "status": "PASS",
+      "end": {
+        "reason": 3,
+        "name": "SD_budget",
+        "enqueued": 4,
+        "written": 2,
+        "dropped": 2,
+        "event_ids": 4,
+        "frames": 3
+      },
+      "errors": [
+        "SEQUENCE_GAP",
+        "SEQUENCE_GAP",
+        "MISSING_OR_DISCARDED_CHUNKS",
+        "CAPTURE_FAILED:SD_budget"
+      ],
+      "events": 2
+    },
+    {
+      "mode": "asan-ubsan",
+      "fixture": "source_bound",
+      "status": "PASS",
+      "end": {
+        "reason": 5,
+        "name": "source_bound",
+        "enqueued": 0,
+        "written": 0,
+        "dropped": 0,
+        "event_ids": 0,
+        "frames": 0
+      },
+      "errors": [
+        "CAPTURE_FAILED:source_bound"
+      ],
+      "events": 0
+    },
+    {
+      "mode": "asan-ubsan",
+      "fixture": "overflow",
+      "status": "PASS",
+      "end": {
+        "reason": 1,
+        "name": "queue_capacity",
+        "enqueued": 256,
+        "written": 127,
+        "dropped": 129,
+        "event_ids": 2,
+        "frames": 0
+      },
+      "errors": [
+        "SEQUENCE_GAP",
+        "MISSING_OR_DISCARDED_CHUNKS",
+        "CAPTURE_FAILED:queue_capacity",
+        "INCOMPLETE_EVENT_GROUPS"
+      ],
+      "events": 0
+    }
+  ],
+  "invariants": [
+    "Accepted base 1322890a; no T2698 ancestry",
+    "EOP block byte-identical to base",
+    "E2 renderer/replay paths and lift_videocore_bridge.c unchanged",
+    "Only renderer observer hooks and isolated V3 sink/reader touched; no calibration/corpus/driver"
+  ],
+  "scope": "No full Vulkan replay; no physical NRO; abrupt abort may lose volatile tail and is rejected as OPEN_INCOMPLETE"
+}

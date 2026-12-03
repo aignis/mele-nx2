@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-03T21:39:25.397007Z",
+  "finished_utc": "2026-12-03T21:39:28.009053Z",
+  "duration_s": 2.612167,
+  "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+    "compiler_sha256": "dfa6c965b63844addd83733c44100f677438c05fb286eb2c250535bcdec7402a",
+    "compiler_version": "aarch64-none-elf-g++ (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+    "-std=gnu++23",
+    "-O2",
+    "-g",
+    "-D__SWITCH__",
+    "-DR0V3_SOURCE_COMMIT=\"4f24f9fb271aae7539153882e0a60f7cb537c613\"",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-fPIE",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-I/tmp/me1-build/t2736/source/renderer/base133/layers/01",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t2736/objects/r0v3_capture.o.d",
+    "-c",
+    "/tmp/me1-build/t2736/source/runtime/switch/source/t2736/capture.cpp",
+    "-o",
+    "/tmp/me1-build/t2736/objects/r0v3_capture.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "4f24f9fb271aae7539153882e0a60f7cb537c613",
+      "git_path": "runtime/switch/source/t2736/capture.cpp",
+      "git_blob_oid": "d527bb3a2555999481b60ea5caca04fa5de3db27",
+      "git_blob_sha256": "05508cd734ac27b43da75e3f64e92f908561c161cd000b870ddadf9687bf4db0",
+      "local_path": "/tmp/me1-build/t2736/source/runtime/switch/source/t2736/capture.cpp",
+      "sha256_before": "05508cd734ac27b43da75e3f64e92f908561c161cd000b870ddadf9687bf4db0",
+      "sha256_after": "05508cd734ac27b43da75e3f64e92f908561c161cd000b870ddadf9687bf4db0"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "4f24f9fb271aae7539153882e0a60f7cb537c613",
+      "git_path": "renderer/base133/layers/01/t2736_hooks.h",
+      "git_blob_oid": "494147e130645b20dcfafaec3118fae77f119f89",
+      "git_blob_sha256": "16716ae515fed55cf40ab1fd81e0f89316d9096aa3e97e1e31e3376db2b752a5",
+      "local_path": "/tmp/me1-build/t2736/source/renderer/base133/layers/01/t2736_hooks.h",
+      "sha256_before": "16716ae515fed55cf40ab1fd81e0f89316d9096aa3e97e1e31e3376db2b752a5",
+      "sha256_after": "16716ae515fed55cf40ab1fd81e0f89316d9096aa3e97e1e31e3376db2b752a5"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "4f24f9fb271aae7539153882e0a60f7cb537c613",
+      "git_path": "runtime/switch/source/t2736/v2_primitives.h",
+      "git_blob_oid": "fab5fe575a5b0c611db28c4ce9329a274251f749",
+      "git_blob_sha256": "4593b9f3820c1c1b8007d60b7657ef511a82326b3431d024a157fae44eb498d3",
+      "local_path": "/tmp/me1-build/t2736/source/runtime/switch/source/t2736/v2_primitives.h",
+      "sha256_before": "4593b9f3820c1c1b8007d60b7657ef511a82326b3431d024a157fae44eb498d3",
+      "sha256_after": "4593b9f3820c1c1b8007d60b7657ef511a82326b3431d024a157fae44eb498d3"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t2736/objects/r0v3_capture.o.d",
+    "sha256": "06d46607798e7473b9e9915b3c3e0481f255b7099c85f4925913bca13ded7562",
+    "headers_discovered": [
+      "/tmp/me1-build/t2736/source/renderer/base133/layers/01/t2736_hooks.h",
+      "/tmp/me1-build/t2736/source/runtime/switch/source/t2736/v2_primitives.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "r0v3_capture.o",
+    "path": "/tmp/me1-build/t2736/objects/r0v3_capture.o",
+    "sha256": "9c29c4cefdf1bd0d1d0fea7fb447e90c0fb7b1e3007b93e042d972a023e25d6b",
+    "size_bytes": 404720
+  },
+  "receipt_digest_sha256": "a1c21d78b5a52ae3b6298fdd7fdb170ad719b2523cddebe82aab5fca79791d71"
+}

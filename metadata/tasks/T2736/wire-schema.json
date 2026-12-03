@@ -1,0 +1,40 @@
+{
+  "magic": "ME1CPv3",
+  "version": 3,
+  "file_header_bytes": 128,
+  "record_header_bytes": 160,
+  "integer_endian": "little",
+  "file_header_fields": {
+    "epoch": 24,
+    "SD_budget": 32,
+    "queue_cells": 40,
+    "source_commit_ASCII40": 48,
+    "initial_status": 88
+  },
+  "record_fields": {
+    "kind_u32": 0,
+    "route_u32": 4,
+    "sequence_u64": 8,
+    "observation_id": 16,
+    "epoch": 24,
+    "Liverpool_source": 32,
+    "task_identity": 40,
+    "stream_identity": 48,
+    "actual_ticket_if_present": 56,
+    "effective_host_address": 64,
+    "guest_or_raw_PM4_address_if_kind_defines_it": 72,
+    "count": 80,
+    "aux_or_operation": 88,
+    "fragment_offset": 96,
+    "observation_payload_total": 104,
+    "fragment_payload_bytes": 112,
+    "non_atomic_observation_flag": 120,
+    "payload_sha256": 128
+  },
+  "address_presence": "VA meaningful only SEND/OWN (admission guest) or EDGE (raw PM4). All other VA slots reserved/ignored, represented null. Host pointer never silently treated as guest VA. Zero guest offset remains valid.",
+  "tickets": "BIND/CP_DONE actual nonzero OwnedGfx ticket; per-consumption reader joins BIND. Missing external ticket is null, task_version remains capture sequence.",
+  "routes": "STREAM/PACKET/EDGE:0 GFX,1 CE,2 ASC ring,3 assembled ASC. ENTER route is the actual mapped queue index, including valid index0.",
+  "units": "SEND/OWN/BIND/STREAM/PACKET/EDGE: dwords; CPU_WRITE:bytes; GPU_RECORD:argument count (aux1 Fill,2 Copy,4 release-mem GDS callback with [dst,index,num_dwords]); payload scalar args uint64 LE.",
+  "end": "128-byte payload: reason,enqueued,written,discarded_committed_chunks,observation_ids,frames at offsets0..40; reason text48..95; SHA256 of entire prefix96..127. Missing END is OPEN_INCOMPLETE. No final/full-replay publication.",
+  "companion_reader": "scripts/t2736/read.py; reconstructs root send/ownership and consumption versions, nested paths and producer packet anchors independently of E2 reader"
+}
