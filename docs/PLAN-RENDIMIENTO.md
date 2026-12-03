@@ -1,3 +1,5 @@
+> T2678 corrige el ancla de T2677: Marcar tramo una vez, cerrar overlay antes de5s, esperar hasta35s y medir35-95s desde la marca. Extractor automatico; ningun tick solicitado al usuario. [Guia activa](../metadata/tasks/T2677/guide.json).
+
 > Protocolo activo decision833/T2677: [guia unica F4-V1 ? T2592 ? R3](../metadata/tasks/T2677/guide.json). Misma partida desde menu inicial, sin mover camara; controles anteriores invalidados. Slot Normandy pendiente de identificar; no se infiere. Espera30s + tres ventanas20s; decision CPU principal/CP por frame frente a variacion interna, foto solo comprobacion.
 
 > Enmienda vigente T2668 / decisiones830-832 (3-dic-2026). Prevalece sobre las referencias y estados historicos siguientes.

@@ -1,8 +1,18 @@
-"""Predeclared #833 windows. Input anchors.json: labels -> {run_dir, loaded_tick_ms}.
-loaded_tick_ms must be recorded at completion of the selected save load, never inferred from cost.
+"""Predeclared #833 windows. Input runs.json: labels -> {run_dir}.
+Automatic persisted OVERLAY MARK anchor; 5s closing margin +30s wait +3x20s.
 """
 import argparse,hashlib,json,re,statistics
 from pathlib import Path
+
+def marker_anchor(run_dir):
+ events=set()
+ for name in ('overlay.log','t8-telemetry.log','emergency.log'):
+  f=Path(run_dir)/name
+  if f.exists():
+   events.update((int(n),int(ts)) for n,ts in re.findall(r'OVERLAY MARK tramo=(\d+) ts=(\d+)',f.read_text(errors='replace')))
+ assert len(events)==1,'Expected one Marcar tramo event per run; absent/multiple markers invalidate automatic anchor'
+ tramo,ns=events.pop()
+ return dict(tramo=tramo,timestamp_ns=ns,tick_ms=ns//1000000,closing_margin_ms=5000)
 
 def analyze(spec):
  p=Path(spec['run_dir']);file=p/'t8-telemetry.log';data=file.read_bytes();rows={};ids=set()
@@ -12,7 +22,7 @@ def analyze(spec):
   if seq in rows:assert rows[seq]==f,'Conflicting duplicate'
   rows[seq]=f
  assert len(ids)==1,'Mixed runs'
- rows=sorted(rows.values(),key=lambda x:x['sample_tick']);windows=[];t0=int(spec['loaded_tick_ms']);reasons=[]
+ rows=sorted(rows.values(),key=lambda x:x['sample_tick']);windows=[];anchor=marker_anchor(p);t0=anchor['tick_ms']+5000;reasons=[]
  for w in range(3):
   lo=t0+30000+w*20000;hi=lo+20000;intervals=[]
   for a,b in zip(rows,rows[1:]):
@@ -35,7 +45,7 @@ def analyze(spec):
  logs='\n'.join(f.read_text(errors='replace') for f in p.glob('*.log'))
  enabled='GFX_DIAG enabled' in logs and logs.rfind('GFX_DIAG enabled')>logs.rfind('GFX_DIAG disabled')
  if not enabled:reasons.append('Diagnostic activation not evidenced')
- return dict(identity=list(ids)[0],sha256=hashlib.sha256(data).hexdigest(),windows=windows,metrics=metrics,eligible=not reasons,reasons=reasons,r3_counters=logs.count('R3_COUNTERS'),r3_objects=logs.count('R3_OBJECT'))
+ return dict(anchor=anchor,identity=list(ids)[0],sha256=hashlib.sha256(data).hexdigest(),windows=windows,metrics=metrics,eligible=not reasons,reasons=reasons,r3_counters=logs.count('R3_COUNTERS'),r3_objects=logs.count('R3_OBJECT'))
 
 def compare(sessions):
  out={};base=sessions['v1']

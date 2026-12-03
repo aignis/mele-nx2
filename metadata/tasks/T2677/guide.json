@@ -1,5 +1,5 @@
 {
-  "task": "T2677",
+  "task": "T2678",
   "decision": 833,
   "status": "ACTIVE_NEXT_SESSION_PROTOCOL",
   "order": [
@@ -19,12 +19,12 @@
     "evidence": "out/t2659/result.json: protocol typed Normandy; no acredita slot fisico. Controles previos invalidados por833"
   },
   "steps": [
-    "En una misma sesion, lanzar cada NRO desde cero hasta menu inicial; no reanudar estado del proceso anterior.",
-    "Antes de cargar, pulsar L3+R3 una sola vez (clics sin desplazar sticks); mantener diagnostico ON hasta cerrar. Codigo existente: runtime_lift.c llama lift_diag_toggle; lift_nro_io.c emite GFX_DIAG enabled/disabled. No es Volcar informe ni captura flip.",
-    "No cambiar ajustes. Comprobar mismos Original1920x1080 y relojes998/1007/3200; si difieren, invalidar comparacion.",
-    "Cargar manualmente la misma partida Normandy desde menu inicial en los tres. No mover personaje/camara ni tocar ajustes. Anotar instante de fin de carga y su tick SAMPLER en loaded_tick_ms; nunca deducirlo de una bajada de CPU.",
-    "Cerrar menus antes del fin de carga; desde ese instante esperar30s sin entrada, medir60s adicionales, cerrar normalmente despues del final. Foto al final solo verifica vista/ajustes; no mide rendimiento.",
-    "Recoger runs completos y verificados con sw2_ftp; archivar solo tras cierre y verificacion. Conservar run/build, manifest y ancla por candidato."
+    "En una misma sesion, probar F4-V1, T2592 y R3, cada uno arrancado desde menu inicial. Mantener ajustes; cargar la misma partida Normandy (slot aun pendiente de identificar).",
+    "Antes de cargar, pulsar L3+R3 una vez sin inclinar sticks; dejar diagnostico ON en los tres. Comprobar despues GFX_DIAG enabled y, en R3, R3_COUNTERS/R3_OBJECT.",
+    "Tras terminar la carga visualmente, no mover personaje ni camara. Abrir overlay con ZL+ZR+Minus1s; en Opciones seleccionar Marcar tramo y pulsar A exactamente una vez. Arrancar cronometro al pulsar A.",
+    "Cerrar overlay con B antes de5s. No tocar controles despues. De0 a5s margen de cierre; de5 a35s espera30s; ventanas medidas35-55,55-75,75-95s.",
+    "Esperar hasta100s en el cronometro y cerrar normalmente. Foto opcional solo comprueba vista/ajustes. Si no se cerro overlay antes de5s o hubo carga/pausa/movimiento durante la espera/medicion, declarar run invalido. No volver a marcar para escoger otra ventana.",
+    "Repetir exactamente con el siguiente NRO. Recoger/verificar runs al terminar; extractor obtiene el ancla automaticamente de los logs. No se piden ticks al usuario."
   ],
   "diagnostic": {
     "access": "L3+R3; flanco unico; fuera del IME",
@@ -38,26 +38,35 @@
     "duration_seconds": 60,
     "windows_seconds": [
       [
-        30,
-        50
+        35,
+        55
       ],
       [
-        50,
-        70
+        55,
+        75
       ],
       [
-        70,
-        90
+        75,
+        95
       ]
     ],
-    "selection": "Tres ventanas fijas respecto a fin de carga, sin elegir por coste. Intervalos SAMPLER completos dentro de cada ventana; excluir intervalos que crucen limites. Nunca mezclar runs.",
+    "selection": "Un unico OVERLAY MARK por run; deduplicar copias identicas entre overlay.log, t8-telemetry.log y emergency.log. Convertir ts ns a tick ms mediante division entera por1000000. Margen5s+espera30s; ventanas fijas. Si falta o hay varios eventos distintos, no decidir.",
     "stability": "Cada ventana: >=13s cubiertos (muestreo ~5s y descarte de bordes), secuencias consecutivas, intervalo<=7s, frames positivos, relojes exactos en ambos extremos, errno/snapshot_busy/snapshot_error/final cero, CV de frames/s<=10%. Si falla, no mover ventana: comparacion no elegible.",
-    "load_exclusion": "Todo hasta fin de carga+30s excluido; nueva carga, pausa, menu o entrada durante medicion invalida run y se documenta."
+    "load_exclusion": "La carga termina por observacion visual antes de abrir overlay. Todo hasta marca+35s excluido; no inferir fin de carga desde costes. Entrada, menu o nueva carga durante medicion invalidan run segun declaracion del operador.",
+    "closing_margin_seconds": 5
   },
   "calculation": {
     "weighting": "Principal=sum(cpu_main_ms de extremos finales)/sum(delta frames); CP=sum(cpu_cp_ms)/sum(delta frames). Son CPU de intervalo: nunca restar cpu_*_ms ni promediar cocientes sin ponderar. Principal es hilo main medido; no suma de todos los hilos guest.",
     "variation": "Publicar cada ventana, rango max-min y SD; reduccion vs V1 debe superar max(rango V1,rango candidata) y conservar signo positivo al omitir cualquiera de las tres ventanas. Reportar principal y CP por separado aunque FPS no cambie; ventanas correlacionadas no son replicas independientes.",
     "acceptance": "Solo ventanas de esta sesion/#833; condiciones/vista acreditadas y correccion preservada. Carga/pausa/entrada se verifican por protocolo del operador; el extractor no las puede inferir. Sin R3_COUNTERS/R3_OBJECT no aceptar atribucion por objeto."
   },
-  "extractor": "python scripts/t2677/extract.py anchors.json result.json; anchors.json contiene v1,t2592,r3, cada uno con run_dir y loaded_tick_ms documentado. Sin ancla no ejecutar decision. Resultados no acreditan GPU ni FPS renderizados."
+  "extractor": "python scripts/t2677/extract.py runs.json result.json; runs.json contiene v1,t2592,r3, cada uno con run_dir. No loaded_tick_ms. Ancla automatica; ausencia/ambiguedad es error.",
+  "anchor_evidence": {
+    "file": "out/physical-results-20261201/profile/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/overlay.log",
+    "line": 9,
+    "event": "OVERLAY MARK tramo=1 ts=1358595158816",
+    "clock": "runtime_lift.c:437 armTicksToNs(system tick); lift_nro_io.c:868 SAMPLER armTicksToNs(system tick)/1000000",
+    "persistence": "lift_overlay.c:268 -> lift_overlay_log -> lift_session_log_line; escribe telemetry/emergency y overlay con fflush/fsync",
+    "limits": "Marca acredita pulsacion, no fin de carga ni cierre de overlay; estos se verifican por instrucciones y cronometro."
+  }
 }
