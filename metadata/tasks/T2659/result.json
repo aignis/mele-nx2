@@ -1,0 +1,2126 @@
+{
+  "task": "T2659",
+  "status": "ANALYZED_PHYSICAL_COMPARISON_NOT_ESTABLISHED",
+  "utc": "2026-12-03T18:13:14.223424+00:00",
+  "candidate_nro_sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+  "verification": {
+    "receipt": "V:\\masseffect\\me1-sw2\\out\\t2657\\receipt.json",
+    "receipt_sha256": "203ec8b1e765a3787ea552116ac2dc814947c52db64a8defe7ea20d02676f638",
+    "manifest": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\manifest.sha256.json",
+    "manifest_sha256": "3a758135613e8b565910c9a7bae17b8c0ff88b676a016683068ee969f08c049f",
+    "files": [
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\emergency.log",
+        "sha256": "ce3fa1cbd940009bb092934b002d72cb7f80ce0063f6fae61b9a72fb24bb1fc9",
+        "bytes": 9489
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\t8-fatal.log",
+        "sha256": "b306bbece6261a7bce79d429cbef291a307665685003bd935754086eb71adca4",
+        "bytes": 336
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\session.partial",
+        "sha256": "7e11e5e6fb69822c788cfff5211826494d23066243957061d3c55dd271123809",
+        "bytes": 744
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\t8-telemetry.log",
+        "sha256": "02c36576638060192909ee41e8ce5b081c5fb2323bdcef970e134f538e8390ac",
+        "bytes": 319176
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\terminal.log",
+        "sha256": "4d79061e37f73815071f95472cbbe74684ac728f105bb50739bcc6701704df59",
+        "bytes": 162261
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\t272-stages.log",
+        "sha256": "d157bfe1a5558dfb0b53c20b32be6d53ff5c908a9ad204c8242d4ef4947f49a4",
+        "bytes": 186
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\t8-buffer.log",
+        "sha256": "970661161efcd7e439c4ba6d7539808163264a327e58077fd23f34fca79107ad",
+        "bytes": 420300
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\t8-upstream.log",
+        "sha256": "6de05fcdd085b09fa86ebdcf8b2b6f22729da1727282142448d106f7f08f2003",
+        "bytes": 146593
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\candidate116-blackbox.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\candidate116-blackbox.bin.status",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\candidate1354-va.log",
+        "sha256": "0c94bef050419b9f36b14baefb56c9c78284044710de3f48f67ed4e0c9a1660b",
+        "bytes": 124101
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\candidate115.log",
+        "sha256": "9de7a1a3e1305a9dd4057e01bb84e702da1709efdada75d6dd8ef04ccc8ca756",
+        "bytes": 514
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\candidate115-journal.log",
+        "sha256": "bd2f0e1cd24bddf93836a667e66ab5a852ba00edbbfcb801a1af03bd7adcc544",
+        "bytes": 18206
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\candidate115-final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\t8-oom.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\overlay.log",
+        "sha256": "cd0d482210bcf054dc435f12be2552a41df4b21baadd6dcd1ea4c70ed2bb5d6e",
+        "bytes": 4993
+      }
+    ]
+  },
+  "candidate": [
+    {
+      "zero_frame_windows": [
+        {
+          "start_seq": 14,
+          "end_seq": 15,
+          "seconds": 5.841,
+          "frames": 0,
+          "main_interval_cpu_ms": 1
+        }
+      ],
+      "full_span_descriptive_only": {
+        "seconds": 112.953,
+        "frames": 2438,
+        "sampler_frames_s": 21.584198737528,
+        "main_cpu_ms_frame": 23.037735849056602
+      },
+      "build": "6d00ead4a844989a73ea90b9cd00a6d9",
+      "run": "d7b310c37c09dc173d6f82fa10951351",
+      "settings": [
+        "RESOLUTION BOOT profile=Original targets_unverified=1",
+        "RESOLUTION BOOT profile=Original targets_unverified=1",
+        "RESOLUTION BOOT profile=Original targets_unverified=1"
+      ],
+      "telemetry": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\t8-telemetry.log",
+      "telemetry_sha256": "02c36576638060192909ee41e8ce5b081c5fb2323bdcef970e134f538e8390ac",
+      "windows": [
+        {
+          "start_seq": 2,
+          "end_seq": 3,
+          "start_tick": 181138716,
+          "end_tick": 181143960,
+          "seconds": 5.244,
+          "frames": 149,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 28.413424866514113,
+          "profile_elapsed_ms_frame": 35.31874362416107,
+          "main_cpu_ms_frame": 19.651006711409394,
+          "cp_cpu_ms_frame": 1.4093959731543624,
+          "main_interval_cpu_ms": 2928
+        },
+        {
+          "start_seq": 3,
+          "end_seq": 4,
+          "start_tick": 181143960,
+          "end_tick": 181149187,
+          "seconds": 5.227,
+          "frames": 151,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 28.88846374593457,
+          "profile_elapsed_ms_frame": 34.54618553642384,
+          "main_cpu_ms_frame": 30.205298013245034,
+          "cp_cpu_ms_frame": 1.403973509933775,
+          "main_interval_cpu_ms": 4561
+        },
+        {
+          "start_seq": 4,
+          "end_seq": 5,
+          "start_tick": 181149187,
+          "end_tick": 181154404,
+          "seconds": 5.217,
+          "frames": 146,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 27.985432240751393,
+          "profile_elapsed_ms_frame": 35.8147544109589,
+          "main_cpu_ms_frame": 27.773972602739725,
+          "cp_cpu_ms_frame": 1.404109589041096,
+          "main_interval_cpu_ms": 4055
+        },
+        {
+          "start_seq": 5,
+          "end_seq": 6,
+          "start_tick": 181154404,
+          "end_tick": 181159640,
+          "seconds": 5.236,
+          "frames": 150,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 28.647822765469826,
+          "profile_elapsed_ms_frame": 34.89832746666667,
+          "main_cpu_ms_frame": 28.52,
+          "cp_cpu_ms_frame": 1.4866666666666666,
+          "main_interval_cpu_ms": 4278
+        },
+        {
+          "start_seq": 6,
+          "end_seq": 7,
+          "start_tick": 181159640,
+          "end_tick": 181165285,
+          "seconds": 5.645,
+          "frames": 63,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 11.160318866253322,
+          "profile_elapsed_ms_frame": 89.65515936507936,
+          "main_cpu_ms_frame": 7.365079365079365,
+          "cp_cpu_ms_frame": 8.428571428571429,
+          "main_interval_cpu_ms": 464
+        },
+        {
+          "start_seq": 7,
+          "end_seq": 8,
+          "start_tick": 181165285,
+          "end_tick": 181170694,
+          "seconds": 5.409,
+          "frames": 133,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 24.588648548715106,
+          "profile_elapsed_ms_frame": 40.55756679699248,
+          "main_cpu_ms_frame": 10.699248120300751,
+          "cp_cpu_ms_frame": 8.263157894736842,
+          "main_interval_cpu_ms": 1423
+        },
+        {
+          "start_seq": 8,
+          "end_seq": 9,
+          "start_tick": 181170694,
+          "end_tick": 181175957,
+          "seconds": 5.263,
+          "frames": 130,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 24.700741022230666,
+          "profile_elapsed_ms_frame": 40.456412307692304,
+          "main_cpu_ms_frame": 10.676923076923076,
+          "cp_cpu_ms_frame": 7.969230769230769,
+          "main_interval_cpu_ms": 1388
+        },
+        {
+          "start_seq": 9,
+          "end_seq": 10,
+          "start_tick": 181175957,
+          "end_tick": 181181303,
+          "seconds": 5.346,
+          "frames": 159,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 29.74186307519641,
+          "profile_elapsed_ms_frame": 33.71095124528302,
+          "main_cpu_ms_frame": 14.276729559748428,
+          "cp_cpu_ms_frame": 7.037735849056604,
+          "main_interval_cpu_ms": 2270
+        },
+        {
+          "start_seq": 10,
+          "end_seq": 11,
+          "start_tick": 181181303,
+          "end_tick": 181186567,
+          "seconds": 5.264,
+          "frames": 177,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 33.62462006079027,
+          "profile_elapsed_ms_frame": 29.73155615819209,
+          "main_cpu_ms_frame": 12.40677966101695,
+          "cp_cpu_ms_frame": 6.19774011299435,
+          "main_interval_cpu_ms": 2196
+        },
+        {
+          "start_seq": 11,
+          "end_seq": 12,
+          "start_tick": 181186567,
+          "end_tick": 181191887,
+          "seconds": 5.32,
+          "frames": 157,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 29.51127819548872,
+          "profile_elapsed_ms_frame": 33.86676402547771,
+          "main_cpu_ms_frame": 28.1656050955414,
+          "cp_cpu_ms_frame": 1.7070063694267517,
+          "main_interval_cpu_ms": 4422
+        },
+        {
+          "start_seq": 12,
+          "end_seq": 13,
+          "start_tick": 181191887,
+          "end_tick": 181197155,
+          "seconds": 5.268,
+          "frames": 144,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 27.33485193621868,
+          "profile_elapsed_ms_frame": 36.41220488888889,
+          "main_cpu_ms_frame": 8.3125,
+          "cp_cpu_ms_frame": 1.9236111111111112,
+          "main_interval_cpu_ms": 1197
+        },
+        {
+          "start_seq": 13,
+          "end_seq": 14,
+          "start_tick": 181197155,
+          "end_tick": 181202573,
+          "seconds": 5.418,
+          "frames": 129,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 23.80952380952381,
+          "profile_elapsed_ms_frame": 33.37251770542636,
+          "main_cpu_ms_frame": 2.387596899224806,
+          "cp_cpu_ms_frame": 2.612403100775194,
+          "main_interval_cpu_ms": 308
+        },
+        {
+          "start_seq": 15,
+          "end_seq": 16,
+          "start_tick": 181208414,
+          "end_tick": 181214277,
+          "seconds": 5.863,
+          "frames": 11,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 1.8761726078799248,
+          "profile_elapsed_ms_frame": 1166.8956247272727,
+          "main_cpu_ms_frame": 99.0,
+          "cp_cpu_ms_frame": 102.9090909090909,
+          "main_interval_cpu_ms": 1089
+        },
+        {
+          "start_seq": 16,
+          "end_seq": 17,
+          "start_tick": 181214277,
+          "end_tick": 181219963,
+          "seconds": 5.686,
+          "frames": 34,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 5.979599015124868,
+          "profile_elapsed_ms_frame": 163.79766964705883,
+          "main_cpu_ms_frame": 72.91176470588235,
+          "cp_cpu_ms_frame": 78.70588235294117,
+          "main_interval_cpu_ms": 2479
+        },
+        {
+          "start_seq": 17,
+          "end_seq": 18,
+          "start_tick": 181219963,
+          "end_tick": 181225298,
+          "seconds": 5.335,
+          "frames": 32,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 5.998125585754452,
+          "profile_elapsed_ms_frame": 166.721045,
+          "main_cpu_ms_frame": 70.75,
+          "cp_cpu_ms_frame": 79.09375,
+          "main_interval_cpu_ms": 2264
+        },
+        {
+          "start_seq": 18,
+          "end_seq": 19,
+          "start_tick": 181225298,
+          "end_tick": 181230662,
+          "seconds": 5.364,
+          "frames": 92,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 17.151379567486952,
+          "profile_elapsed_ms_frame": 59.364676521739135,
+          "main_cpu_ms_frame": 44.83695652173913,
+          "cp_cpu_ms_frame": 25.543478260869566,
+          "main_interval_cpu_ms": 4125
+        },
+        {
+          "start_seq": 19,
+          "end_seq": 20,
+          "start_tick": 181230662,
+          "end_tick": 181235900,
+          "seconds": 5.238,
+          "frames": 145,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 27.682321496754483,
+          "profile_elapsed_ms_frame": 36.334983724137935,
+          "main_cpu_ms_frame": 30.648275862068967,
+          "cp_cpu_ms_frame": 17.572413793103447,
+          "main_interval_cpu_ms": 4444
+        },
+        {
+          "start_seq": 20,
+          "end_seq": 21,
+          "start_tick": 181235900,
+          "end_tick": 181241150,
+          "seconds": 5.25,
+          "frames": 150,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 28.571428571428573,
+          "profile_elapsed_ms_frame": 34.932090880000004,
+          "main_cpu_ms_frame": 28.993333333333332,
+          "cp_cpu_ms_frame": 17.9,
+          "main_interval_cpu_ms": 4349
+        },
+        {
+          "start_seq": 21,
+          "end_seq": 22,
+          "start_tick": 181241150,
+          "end_tick": 181246412,
+          "seconds": 5.262,
+          "frames": 151,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 28.69631318890156,
+          "profile_elapsed_ms_frame": 34.91503978807947,
+          "main_cpu_ms_frame": 28.774834437086092,
+          "cp_cpu_ms_frame": 17.95364238410596,
+          "main_interval_cpu_ms": 4345
+        },
+        {
+          "start_seq": 22,
+          "end_seq": 23,
+          "start_tick": 181246412,
+          "end_tick": 181251669,
+          "seconds": 5.257,
+          "frames": 135,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 25.680045653414496,
+          "profile_elapsed_ms_frame": 38.8841216,
+          "main_cpu_ms_frame": 26.51851851851852,
+          "cp_cpu_ms_frame": 9.007407407407408,
+          "main_interval_cpu_ms": 3580
+        }
+      ],
+      "aggregate_descriptive_only": {
+        "windows": 20,
+        "frames": 2438,
+        "seconds": 107.112,
+        "first_tick": 181138716,
+        "last_tick": 181251669,
+        "sampler_frames_s": 22.761221898573456,
+        "main_cpu_ms_frame": 23.03732567678425,
+        "profile_elapsed_ms_frame": 46.33468664807219
+      },
+      "window_dispersion": {
+        "sampler_frames_s": {
+          "n": 20,
+          "median": 27.508586716486583,
+          "mad": 2.117983918855982,
+          "min": 1.8761726078799248,
+          "max": 33.62462006079027
+        },
+        "main_cpu_ms_frame": {
+          "n": 20,
+          "median": 27.969788849140564,
+          "mad": 14.628034238757873,
+          "min": 2.387596899224806,
+          "max": 99.0
+        },
+        "cp_cpu_ms_frame": {
+          "n": 20,
+          "median": 8.116194331983806,
+          "mad": 6.6681630120732915,
+          "min": 1.403973509933775,
+          "max": 102.9090909090909
+        },
+        "profile_elapsed_ms_frame": {
+          "n": 20,
+          "median": 36.07486906754842,
+          "mad": 2.533134592193729,
+          "min": 29.73155615819209,
+          "max": 1166.8956247272727
+        }
+      }
+    }
+  ],
+  "controls": [
+    {
+      "zero_frame_windows": [],
+      "full_span_descriptive_only": {
+        "seconds": 99.819,
+        "frames": 2389,
+        "sampler_frames_s": 23.933319307947386,
+        "main_cpu_ms_frame": 25.5203013813311
+      },
+      "build": "ad8f917d5999bc43bfd22eb2858227cc",
+      "run": "24c7c81a51c656bc6263fb2571d5c976",
+      "settings": [
+        "RESOLUTION BOOT profile=Original targets_unverified=1",
+        "RESOLUTION BOOT profile=Original targets_unverified=1",
+        "RESOLUTION BOOT profile=Original targets_unverified=1"
+      ],
+      "telemetry": "V:\\masseffect\\me1-sw2\\out\\t2634\\collection\\v1\\ad8f917d5999bc43bfd22eb2858227cc\\24c7c81a51c656bc6263fb2571d5c976\\t8-telemetry.log",
+      "telemetry_sha256": "e7fb67ca1d5a2d35c85f1f171e08ee9323171a0a5ec1679016a297fa21b54482",
+      "windows": [
+        {
+          "start_seq": 5,
+          "end_seq": 6,
+          "start_tick": 177131633,
+          "end_tick": 177136857,
+          "seconds": 5.224,
+          "frames": 146,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 27.947932618683,
+          "profile_elapsed_ms_frame": 35.79651024657534,
+          "main_cpu_ms_frame": 24.931506849315067,
+          "cp_cpu_ms_frame": 1.4246575342465753,
+          "main_interval_cpu_ms": 3640
+        },
+        {
+          "start_seq": 6,
+          "end_seq": 7,
+          "start_tick": 177136857,
+          "end_tick": 177142058,
+          "seconds": 5.201,
+          "frames": 152,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 29.225149009805808,
+          "profile_elapsed_ms_frame": 34.1043987368421,
+          "main_cpu_ms_frame": 27.11842105263158,
+          "cp_cpu_ms_frame": 1.3486842105263157,
+          "main_interval_cpu_ms": 4122
+        },
+        {
+          "start_seq": 7,
+          "end_seq": 8,
+          "start_tick": 177142058,
+          "end_tick": 177147270,
+          "seconds": 5.212,
+          "frames": 143,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 27.436684574059864,
+          "profile_elapsed_ms_frame": 36.611369622377616,
+          "main_cpu_ms_frame": 34.3986013986014,
+          "cp_cpu_ms_frame": 1.4195804195804196,
+          "main_interval_cpu_ms": 4919
+        },
+        {
+          "start_seq": 8,
+          "end_seq": 9,
+          "start_tick": 177147270,
+          "end_tick": 177152537,
+          "seconds": 5.267,
+          "frames": 144,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 27.340041769508257,
+          "profile_elapsed_ms_frame": 33.89241555555555,
+          "main_cpu_ms_frame": 19.770833333333332,
+          "cp_cpu_ms_frame": 1.6736111111111112,
+          "main_interval_cpu_ms": 2847
+        },
+        {
+          "start_seq": 9,
+          "end_seq": 10,
+          "start_tick": 177152537,
+          "end_tick": 177157822,
+          "seconds": 5.285,
+          "frames": 113,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 21.381267738883633,
+          "profile_elapsed_ms_frame": 50.204357946902654,
+          "main_cpu_ms_frame": 11.300884955752212,
+          "cp_cpu_ms_frame": 10.123893805309734,
+          "main_interval_cpu_ms": 1277
+        },
+        {
+          "start_seq": 10,
+          "end_seq": 11,
+          "start_tick": 177157822,
+          "end_tick": 177163075,
+          "seconds": 5.253,
+          "frames": 137,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 26.080335046640016,
+          "profile_elapsed_ms_frame": 38.26541454014598,
+          "main_cpu_ms_frame": 11.138686131386862,
+          "cp_cpu_ms_frame": 7.693430656934306,
+          "main_interval_cpu_ms": 1526
+        },
+        {
+          "start_seq": 11,
+          "end_seq": 12,
+          "start_tick": 177163075,
+          "end_tick": 177168364,
+          "seconds": 5.289,
+          "frames": 181,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 34.221970126678016,
+          "profile_elapsed_ms_frame": 29.23612853038674,
+          "main_cpu_ms_frame": 14.07182320441989,
+          "cp_cpu_ms_frame": 6.359116022099448,
+          "main_interval_cpu_ms": 2547
+        },
+        {
+          "start_seq": 12,
+          "end_seq": 13,
+          "start_tick": 177168364,
+          "end_tick": 177173628,
+          "seconds": 5.264,
+          "frames": 147,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 27.925531914893615,
+          "profile_elapsed_ms_frame": 35.7423438367347,
+          "main_cpu_ms_frame": 29.73469387755102,
+          "cp_cpu_ms_frame": 1.748299319727891,
+          "main_interval_cpu_ms": 4371
+        },
+        {
+          "start_seq": 13,
+          "end_seq": 14,
+          "start_tick": 177173628,
+          "end_tick": 177178887,
+          "seconds": 5.259,
+          "frames": 148,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 28.142232363567217,
+          "profile_elapsed_ms_frame": 35.5998947027027,
+          "main_cpu_ms_frame": 14.087837837837839,
+          "cp_cpu_ms_frame": 1.8581081081081081,
+          "main_interval_cpu_ms": 2085
+        },
+        {
+          "start_seq": 14,
+          "end_seq": 15,
+          "start_tick": 177178887,
+          "end_tick": 177184208,
+          "seconds": 5.321,
+          "frames": 155,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 29.129862807742906,
+          "profile_elapsed_ms_frame": 34.09109553548387,
+          "main_cpu_ms_frame": 1.0903225806451613,
+          "cp_cpu_ms_frame": 1.8451612903225807,
+          "main_interval_cpu_ms": 169
+        },
+        {
+          "start_seq": 15,
+          "end_seq": 16,
+          "start_tick": 177184208,
+          "end_tick": 177189494,
+          "seconds": 5.286,
+          "frames": 30,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 5.675368898978434,
+          "profile_elapsed_ms_frame": 170.5067424,
+          "main_cpu_ms_frame": 60.7,
+          "cp_cpu_ms_frame": 49.666666666666664,
+          "main_interval_cpu_ms": 1821
+        },
+        {
+          "start_seq": 16,
+          "end_seq": 17,
+          "start_tick": 177189494,
+          "end_tick": 177194744,
+          "seconds": 5.25,
+          "frames": 31,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 5.904761904761905,
+          "profile_elapsed_ms_frame": 172.10471019354839,
+          "main_cpu_ms_frame": 75.0,
+          "cp_cpu_ms_frame": 76.12903225806451,
+          "main_interval_cpu_ms": 2325
+        },
+        {
+          "start_seq": 17,
+          "end_seq": 18,
+          "start_tick": 177194744,
+          "end_tick": 177199978,
+          "seconds": 5.234,
+          "frames": 31,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 5.92281238058846,
+          "profile_elapsed_ms_frame": 168.95563767741936,
+          "main_cpu_ms_frame": 75.25806451612904,
+          "cp_cpu_ms_frame": 76.38709677419355,
+          "main_interval_cpu_ms": 2333
+        },
+        {
+          "start_seq": 18,
+          "end_seq": 19,
+          "start_tick": 177199978,
+          "end_tick": 177205211,
+          "seconds": 5.233,
+          "frames": 64,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 12.230078348939424,
+          "profile_elapsed_ms_frame": 83.398988,
+          "main_cpu_ms_frame": 54.09375,
+          "cp_cpu_ms_frame": 36.28125,
+          "main_interval_cpu_ms": 3462
+        },
+        {
+          "start_seq": 19,
+          "end_seq": 20,
+          "start_tick": 177205211,
+          "end_tick": 177210460,
+          "seconds": 5.249,
+          "frames": 135,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 25.719184606591732,
+          "profile_elapsed_ms_frame": 39.02624711111111,
+          "main_cpu_ms_frame": 35.45925925925926,
+          "cp_cpu_ms_frame": 14.548148148148147,
+          "main_interval_cpu_ms": 4787
+        },
+        {
+          "start_seq": 20,
+          "end_seq": 21,
+          "start_tick": 177210460,
+          "end_tick": 177215703,
+          "seconds": 5.243,
+          "frames": 156,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 29.753957657829485,
+          "profile_elapsed_ms_frame": 33.46460020512821,
+          "main_cpu_ms_frame": 30.006410256410255,
+          "cp_cpu_ms_frame": 14.48076923076923,
+          "main_interval_cpu_ms": 4681
+        },
+        {
+          "start_seq": 21,
+          "end_seq": 22,
+          "start_tick": 177215703,
+          "end_tick": 177220968,
+          "seconds": 5.265,
+          "frames": 158,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 30.009496676163344,
+          "profile_elapsed_ms_frame": 33.35183837974684,
+          "main_cpu_ms_frame": 29.727848101265824,
+          "cp_cpu_ms_frame": 14.455696202531646,
+          "main_interval_cpu_ms": 4697
+        },
+        {
+          "start_seq": 22,
+          "end_seq": 23,
+          "start_tick": 177220968,
+          "end_tick": 177226209,
+          "seconds": 5.241,
+          "frames": 159,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 30.337721808815115,
+          "profile_elapsed_ms_frame": 33.09398440251572,
+          "main_cpu_ms_frame": 29.39622641509434,
+          "cp_cpu_ms_frame": 14.433962264150944,
+          "main_interval_cpu_ms": 4674
+        },
+        {
+          "start_seq": 23,
+          "end_seq": 24,
+          "start_tick": 177226209,
+          "end_tick": 177231452,
+          "seconds": 5.243,
+          "frames": 159,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 30.326149151249282,
+          "profile_elapsed_ms_frame": 32.89465036477988,
+          "main_cpu_ms_frame": 29.465408805031448,
+          "cp_cpu_ms_frame": 14.433962264150944,
+          "main_interval_cpu_ms": 4685
+        }
+      ],
+      "aggregate_descriptive_only": {
+        "windows": 19,
+        "frames": 2389,
+        "seconds": 99.819,
+        "first_tick": 177131633,
+        "last_tick": 177231452,
+        "sampler_frames_s": 23.933319307947386,
+        "main_cpu_ms_frame": 25.5203013813311,
+        "profile_elapsed_ms_frame": 41.781803157806614
+      },
+      "window_dispersion": {
+        "sampler_frames_s": {
+          "n": 19,
+          "median": 27.925531914893615,
+          "mad": 2.08396476126973,
+          "min": 5.675368898978434,
+          "max": 34.221970126678016
+        },
+        "main_cpu_ms_frame": {
+          "n": 19,
+          "median": 29.465408805031448,
+          "mad": 9.694575471698116,
+          "min": 1.0903225806451613,
+          "max": 75.25806451612904
+        },
+        "cp_cpu_ms_frame": {
+          "n": 19,
+          "median": 10.123893805309734,
+          "mad": 8.278732514987153,
+          "min": 1.3486842105263157,
+          "max": 76.38709677419355
+        },
+        "profile_elapsed_ms_frame": {
+          "n": 19,
+          "median": 35.7423438367347,
+          "mad": 2.5230707034112854,
+          "min": 29.23612853038674,
+          "max": 172.10471019354839
+        }
+      }
+    },
+    {
+      "zero_frame_windows": [],
+      "full_span_descriptive_only": {
+        "seconds": 94.679,
+        "frames": 1815,
+        "sampler_frames_s": 19.170037706355156,
+        "main_cpu_ms_frame": 27.869972451790634
+      },
+      "build": "ad8f917d5999bc43bfd22eb2858227cc",
+      "run": "709285ed5ce74cf05ad1cd799d2fdc11",
+      "settings": [
+        "RESOLUTION BOOT profile=Original targets_unverified=1",
+        "RESOLUTION BOOT profile=Original targets_unverified=1",
+        "RESOLUTION BOOT profile=Original targets_unverified=1"
+      ],
+      "telemetry": "V:\\masseffect\\me1-sw2\\out\\t2634\\collection\\v1\\ad8f917d5999bc43bfd22eb2858227cc\\709285ed5ce74cf05ad1cd799d2fdc11\\t8-telemetry.log",
+      "telemetry_sha256": "3ac245e5adaf30e11feaf1366ff867f54dbee67fad40ed9d662ccdfd4abbda1b",
+      "windows": [
+        {
+          "start_seq": 5,
+          "end_seq": 6,
+          "start_tick": 177869507,
+          "end_tick": 177874751,
+          "seconds": 5.244,
+          "frames": 148,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 28.222730739893212,
+          "profile_elapsed_ms_frame": 35.4084547027027,
+          "main_cpu_ms_frame": 24.33783783783784,
+          "cp_cpu_ms_frame": 1.385135135135135,
+          "main_interval_cpu_ms": 3602
+        },
+        {
+          "start_seq": 6,
+          "end_seq": 7,
+          "start_tick": 177874751,
+          "end_tick": 177879948,
+          "seconds": 5.197,
+          "frames": 154,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 29.632480277082934,
+          "profile_elapsed_ms_frame": 33.80876862337662,
+          "main_cpu_ms_frame": 27.266233766233768,
+          "cp_cpu_ms_frame": 1.3116883116883118,
+          "main_interval_cpu_ms": 4199
+        },
+        {
+          "start_seq": 7,
+          "end_seq": 8,
+          "start_tick": 177879948,
+          "end_tick": 177885160,
+          "seconds": 5.212,
+          "frames": 143,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 27.436684574059864,
+          "profile_elapsed_ms_frame": 36.373043916083915,
+          "main_cpu_ms_frame": 33.81818181818182,
+          "cp_cpu_ms_frame": 1.3986013986013985,
+          "main_interval_cpu_ms": 4836
+        },
+        {
+          "start_seq": 8,
+          "end_seq": 9,
+          "start_tick": 177885160,
+          "end_tick": 177890379,
+          "seconds": 5.219,
+          "frames": 148,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 28.35792297374976,
+          "profile_elapsed_ms_frame": 33.58286075675676,
+          "main_cpu_ms_frame": 19.68918918918919,
+          "cp_cpu_ms_frame": 1.5337837837837838,
+          "main_interval_cpu_ms": 2914
+        },
+        {
+          "start_seq": 9,
+          "end_seq": 10,
+          "start_tick": 177890379,
+          "end_tick": 177895657,
+          "seconds": 5.278,
+          "frames": 111,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 21.03069344448655,
+          "profile_elapsed_ms_frame": 49.81427027027027,
+          "main_cpu_ms_frame": 11.45045045045045,
+          "cp_cpu_ms_frame": 10.297297297297296,
+          "main_interval_cpu_ms": 1271
+        },
+        {
+          "start_seq": 10,
+          "end_seq": 11,
+          "start_tick": 177895657,
+          "end_tick": 177900916,
+          "seconds": 5.259,
+          "frames": 137,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 26.05057995816695,
+          "profile_elapsed_ms_frame": 38.33612613138686,
+          "main_cpu_ms_frame": 10.97080291970803,
+          "cp_cpu_ms_frame": 7.737226277372263,
+          "main_interval_cpu_ms": 1503
+        },
+        {
+          "start_seq": 11,
+          "end_seq": 12,
+          "start_tick": 177900916,
+          "end_tick": 177906204,
+          "seconds": 5.288,
+          "frames": 151,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 28.55521936459909,
+          "profile_elapsed_ms_frame": 35.02140249006622,
+          "main_cpu_ms_frame": 23.072847682119207,
+          "cp_cpu_ms_frame": 4.324503311258278,
+          "main_interval_cpu_ms": 3484
+        },
+        {
+          "start_seq": 12,
+          "end_seq": 13,
+          "start_tick": 177906204,
+          "end_tick": 177911479,
+          "seconds": 5.275,
+          "frames": 158,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 29.95260663507109,
+          "profile_elapsed_ms_frame": 33.47404820253165,
+          "main_cpu_ms_frame": 26.68354430379747,
+          "cp_cpu_ms_frame": 1.6582278481012658,
+          "main_interval_cpu_ms": 4216
+        },
+        {
+          "start_seq": 13,
+          "end_seq": 14,
+          "start_tick": 177911479,
+          "end_tick": 177916730,
+          "seconds": 5.251,
+          "frames": 148,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 28.185107598552655,
+          "profile_elapsed_ms_frame": 35.52388605405405,
+          "main_cpu_ms_frame": 3.7162162162162162,
+          "cp_cpu_ms_frame": 1.9797297297297298,
+          "main_interval_cpu_ms": 550
+        },
+        {
+          "start_seq": 14,
+          "end_seq": 15,
+          "start_tick": 177916730,
+          "end_tick": 177922070,
+          "seconds": 5.34,
+          "frames": 117,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 21.910112359550563,
+          "profile_elapsed_ms_frame": 33.25460266666667,
+          "main_cpu_ms_frame": 2.051282051282051,
+          "cp_cpu_ms_frame": 5.170940170940171,
+          "main_interval_cpu_ms": 240
+        },
+        {
+          "start_seq": 15,
+          "end_seq": 16,
+          "start_tick": 177922070,
+          "end_tick": 177927330,
+          "seconds": 5.26,
+          "frames": 24,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 4.562737642585551,
+          "profile_elapsed_ms_frame": 276.5029133333333,
+          "main_cpu_ms_frame": 106.83333333333333,
+          "cp_cpu_ms_frame": 79.5,
+          "main_interval_cpu_ms": 2564
+        },
+        {
+          "start_seq": 16,
+          "end_seq": 17,
+          "start_tick": 177927330,
+          "end_tick": 177932576,
+          "seconds": 5.246,
+          "frames": 31,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 5.909264201296225,
+          "profile_elapsed_ms_frame": 169.33003251612905,
+          "main_cpu_ms_frame": 75.45161290322581,
+          "cp_cpu_ms_frame": 75.93548387096774,
+          "main_interval_cpu_ms": 2339
+        },
+        {
+          "start_seq": 17,
+          "end_seq": 18,
+          "start_tick": 177932576,
+          "end_tick": 177937817,
+          "seconds": 5.241,
+          "frames": 31,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 5.914901736309865,
+          "profile_elapsed_ms_frame": 166.56248877419355,
+          "main_cpu_ms_frame": 74.3225806451613,
+          "cp_cpu_ms_frame": 76.70967741935483,
+          "main_interval_cpu_ms": 2304
+        },
+        {
+          "start_seq": 18,
+          "end_seq": 19,
+          "start_tick": 177937817,
+          "end_tick": 177943080,
+          "seconds": 5.263,
+          "frames": 32,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 6.080182405472164,
+          "profile_elapsed_ms_frame": 165.284772,
+          "main_cpu_ms_frame": 73.71875,
+          "cp_cpu_ms_frame": 75.8125,
+          "main_interval_cpu_ms": 2359
+        },
+        {
+          "start_seq": 19,
+          "end_seq": 20,
+          "start_tick": 177943080,
+          "end_tick": 177948340,
+          "seconds": 5.26,
+          "frames": 35,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 6.653992395437263,
+          "profile_elapsed_ms_frame": 153.0724470857143,
+          "main_cpu_ms_frame": 70.05714285714286,
+          "cp_cpu_ms_frame": 69.91428571428571,
+          "main_interval_cpu_ms": 2452
+        },
+        {
+          "start_seq": 20,
+          "end_seq": 21,
+          "start_tick": 177948340,
+          "end_tick": 177953578,
+          "seconds": 5.238,
+          "frames": 59,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 11.263841160748376,
+          "profile_elapsed_ms_frame": 88.5771286779661,
+          "main_cpu_ms_frame": 59.88135593220339,
+          "cp_cpu_ms_frame": 39.728813559322035,
+          "main_interval_cpu_ms": 3533
+        },
+        {
+          "start_seq": 21,
+          "end_seq": 22,
+          "start_tick": 177953578,
+          "end_tick": 177958949,
+          "seconds": 5.371,
+          "frames": 60,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 11.171104077452988,
+          "profile_elapsed_ms_frame": 87.90817546666666,
+          "main_cpu_ms_frame": 61.333333333333336,
+          "cp_cpu_ms_frame": 33.766666666666666,
+          "main_interval_cpu_ms": 3680
+        },
+        {
+          "start_seq": 22,
+          "end_seq": 23,
+          "start_tick": 177958949,
+          "end_tick": 177964186,
+          "seconds": 5.237,
+          "frames": 128,
+          "clock_valid": true,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "view_accredited": false,
+          "sampler_frames_s": 24.44147412640825,
+          "profile_elapsed_ms_frame": 41.967941,
+          "main_cpu_ms_frame": 35.453125,
+          "cp_cpu_ms_frame": 8.015625,
+          "main_interval_cpu_ms": 4538
+        }
+      ],
+      "aggregate_descriptive_only": {
+        "windows": 18,
+        "frames": 1815,
+        "seconds": 94.679,
+        "first_tick": 177869507,
+        "last_tick": 177964186,
+        "sampler_frames_s": 19.170037706355156,
+        "main_cpu_ms_frame": 27.869972451790634,
+        "profile_elapsed_ms_frame": 52.17262956253444
+      },
+      "window_dispersion": {
+        "sampler_frames_s": {
+          "n": 18,
+          "median": 23.175793242979406,
+          "mad": 5.918056577861606,
+          "min": 4.562737642585551,
+          "max": 29.95260663507109
+        },
+        "main_cpu_ms_frame": {
+          "n": 18,
+          "median": 30.542207792207794,
+          "mad": 23.198698224245668,
+          "min": 2.051282051282051,
+          "max": 106.83333333333333
+        },
+        "cp_cpu_ms_frame": {
+          "n": 18,
+          "median": 7.876425638686131,
+          "mad": 6.484557371817864,
+          "min": 1.3116883116883118,
+          "max": 79.5
+        },
+        "profile_elapsed_ms_frame": {
+          "n": 18,
+          "median": 40.15203356569343,
+          "mad": 6.78770813109427,
+          "min": 33.25460266666667,
+          "max": 276.5029133333333
+        }
+      }
+    }
+  ],
+  "comparison": {
+    "equivalent_view_windows": [],
+    "physical_cpu_delta_percent": null,
+    "physical_fps_delta_percent": null,
+    "reason": "All views explicitly unaccredited. Same clocks and Original configuration establish settings similarity, not same view/workload. No physical OFF/ON gain estimated."
+  },
+  "thor": {
+    "commit": "c94f8734",
+    "protocol": "Eight alternating OFF/ON pairs; typed Normandy same transform, 30s stabilization +60s measured; simpleperf 99Hz both modes",
+    "summary": {
+      "off": {
+        "submitflip_s": {
+          "n": 8,
+          "mean": 26.222960145798435,
+          "sd": 0.528919512793052,
+          "min": 25.54732510288066,
+          "max": 26.95360094839938,
+          "cv_percent": 2.017009177653035,
+          "median": 26.04915951575259,
+          "mad": 0.37497995571671083
+        },
+        "main_cpu_ms_frame": {
+          "n": 8,
+          "mean": 25.42008486675195,
+          "sd": 0.3197443971802652,
+          "min": 24.867893110568115,
+          "max": 25.871053093427836,
+          "cv_percent": 1.2578415802162526,
+          "median": 25.397085878778213,
+          "mad": 0.22071543641643565
+        }
+      },
+      "on": {
+        "submitflip_s": {
+          "n": 8,
+          "mean": 28.81247183439592,
+          "sd": 0.8169297743053792,
+          "min": 28.00520567352458,
+          "max": 29.850254517897962,
+          "cv_percent": 2.8353338755550297,
+          "median": 28.471929781823555,
+          "mad": 0.44655435785188047
+        },
+        "main_cpu_ms_frame": {
+          "n": 8,
+          "mean": 22.557181050421327,
+          "sd": 0.41339107250948504,
+          "min": 21.93046943598234,
+          "max": 23.116543897647055,
+          "cv_percent": 1.832636230499926,
+          "median": 22.509786622563738,
+          "mad": 0.36826523071267303
+        }
+      },
+      "paired_flip_delta_percent": [
+        8.463019866266253,
+        11.829874601391888,
+        10.33020370772375,
+        7.651656112755156,
+        9.976305486394278,
+        10.019144862795159,
+        11.151381540294715,
+        9.485313298476573
+      ],
+      "delta_submitflip_percent": 9.874978546281277
+    },
+    "paired": {
+      "submitflip_s": {
+        "values": [
+          8.463019866266253,
+          11.829874601391888,
+          10.33020370772375,
+          7.651656112755156,
+          9.976305486394278,
+          10.019144862795159,
+          11.151381540294715,
+          9.485313298476573
+        ],
+        "mean": 9.863362434512222,
+        "median": 9.997725174594718,
+        "sd": 1.3510130433466583,
+        "mad": 0.8330341209090708,
+        "min": 7.651656112755156,
+        "max": 11.829874601391888
+      },
+      "main_cpu_ms_frame": {
+        "values": [
+          -9.949956326039644,
+          -13.157815590354083,
+          -11.336536016617737,
+          -8.356180419687076,
+          -10.738992766726707,
+          -11.970275616076586,
+          -11.864236862857158,
+          -12.685398830390781
+        ],
+        "mean": -11.257424053593722,
+        "median": -11.600386439737449,
+        "sd": 1.5551157639754591,
+        "mad": 0.9732030318320373,
+        "min": -13.157815590354083,
+        "max": -8.356180419687076
+      }
+    },
+    "coverage": {
+      "operations": {
+        "463": "sin",
+        "464": "sinf",
+        "465": "cos",
+        "466": "cosf",
+        "467": "tan",
+        "468": "tanf",
+        "469": "asin",
+        "470": "asinf",
+        "471": "acos",
+        "472": "acosf",
+        "473": "atan",
+        "474": "atanf",
+        "475": "exp",
+        "476": "expf",
+        "477": "log",
+        "478": "logf",
+        "479": "log10",
+        "480": "log10f",
+        "481": "sqrt",
+        "482": "sqrtf",
+        "483": "floor",
+        "484": "floorf",
+        "485": "round",
+        "486": "roundf",
+        "487": "trunc",
+        "488": "truncf",
+        "489": "atan2",
+        "490": "atan2f",
+        "491": "pow",
+        "492": "powf",
+        "493": "fmod",
+        "494": "fmodf",
+        "495": "exp2f",
+        "496": "exp2",
+        "497": "ceil",
+        "498": "ceilf",
+        "499": "fabs",
+        "500": "fabsf",
+        "501": "ldexp",
+        "502": "ldexpf",
+        "503": "frexp",
+        "504": "frexpf",
+        "505": "modf",
+        "506": "modff",
+        "507": "sincos",
+        "508": "sincosf",
+        "509": "__isnanf",
+        "510": "__isfinitef",
+        "511": "__isnan",
+        "512": "__isfinite",
+        "513": "atof",
+        "514": "strtod",
+        "515": "wcstod",
+        "516": "strtof",
+        "517": "abs",
+        "518": "labs",
+        "519": "llabs"
+      },
+      "per_id_counts": null,
+      "executed_aggregate": "me1_math_dispatch_op sampled",
+      "unexecuted_ids": null,
+      "limitation": "No per-ID counters in immutable candidate; sampled common dispatcher cannot identify its operation argument. Absence of samples is not zero execution; 57/57 coverage not established."
+    }
+  },
+  "limits": [
+    "Switch metric is PROFILE frame-counter deltas per SAMPLER header wall seconds; rendered FPS scope not independently accredited",
+    "Main CPU is interval end row cpu_main_ms divided by frame delta, NOT difference of CPU rows; integer ms quantization and nonidentical read boundaries",
+    "No choosing favorable steady-looking windows as proof of same scene; all20 positive-frame candidate windows retained; zero-frame5.841s gap also included in full_span_descriptive_only",
+    "Candidate run alone cannot isolate T2592 from scene changes, warm-up, V1 and platform effects",
+    "Thor eight OFF/ON DVFS pairs show median paired +9.998% SubmitFlip/s (MAD0.833pp) and -11.600% main CPU/frame (MAD0.973pp), limited to its CPU bank",
+    "Thor is F4 CPU bank, Switch is F4-V1 renderer. No numerical cross-platform gain or FPS equivalence",
+    "57-operation physical coverage absent; immutable candidate has no per-ID counters. Thor dispatcher samples only prove aggregate execution",
+    "Collection complete/verified describes transferred files; session.partial is not proof of normal runtime shutdown",
+    "No code/runtime changes, NRO, new physical test or optimization acceptance; decision831 permits individual gains but comparable physical evidence remains absent"
+  ],
+  "reproduction": {
+    "script": "V:\\masseffect\\me1-sw2\\out\\t2659\\analyze.py",
+    "sha256": "46a75bf7ada1f9e27226199fa9a9df0b5d024d5f740316fe4545ceb1b43156e0",
+    "command": "python V:/masseffect/me1-sw2/out/t2659/analyze.py",
+    "clock_parser": "SAMPLER header tick only, excludes later T63 tick field"
+  }
+}
