@@ -1,0 +1,33 @@
+{
+  "task": "T2354",
+  "status": "INDEPENDENT_PREFLIGHT_PASS_RECEPTION_PENDING",
+  "base_commit": "153621a4d5319269d6cefb3e43692915859f03b9",
+  "selector_project_delivery": "f3873e5028b26cf1858c814a2864c35a837e45b8",
+  "selector_integrated": false,
+  "evidence_directory": "out/t2354-preflight",
+  "evidence": {
+    "space.json": "f594e732254a842a031fe06b8076892ec9ccfaf156bd7e5d820af28a2746d01f",
+    "configuration.json": "4140ac95a8f0c4463688955fc97d1f42bc0cb0aa181bcd39bf795f3960bf4c74",
+    "af-control/switch.rsp": "3228dd7db5780b2439d9cd022de629f8de86ff67336481c11339117caf7d8fe8",
+    "af-control/run-switch.sh": "c371931f471b339b334c56b955d1de9e6ad34fe08c9c036424a566b025c55f64",
+    "af-control/run-thor.sh": "808317255bb2c1a43046612a32d096e27892d45b2a7d03ea92499f1980f2f6f3",
+    "af-control/identity.json": "358450ab8b24c02be68f8d0a584251926d6cc30d977cbf6f9e20b5481c821dee"
+  },
+  "checks": [
+    "C/V/WSL space >40 GiB PASS",
+    "Exact F3-AF controls and frozen 537 Switch/513 Thor inputs PASS",
+    "cfg0 exact bytes/hash PASS",
+    "All T2348 delivery artifact hashes PASS; QEMU not repeated",
+    "Python AST and git diff --check PASS"
+  ],
+  "pending": [
+    "T2349 recommendation not yet received",
+    "Orchestrator confirmation of single regeneration owner, E1 proposed",
+    "466+dispatch relaxed corpus generation and object receipts",
+    "Actual corpus access counts (98-case bank counts are separate)",
+    "4.2 incorporation and joint stress before relaxed Thor"
+  ],
+  "no_device": true,
+  "no_FTP": true,
+  "publication": "Not attempted per instruction; T2346 preserved"
+}

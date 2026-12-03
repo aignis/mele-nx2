@@ -1,0 +1,28 @@
+{
+  "task": "T2354",
+  "utc": "2026-12-03T08:29:41.795493+00:00",
+  "windows_free_bytes": {
+    "C": 239279267840,
+    "V": 234353065984
+  },
+  "wsl": {
+    "/": {
+      "total": 1081101176832,
+      "used": 218871214080,
+      "free": 807237607424
+    },
+    "/tmp": {
+      "total": 1081101176832,
+      "used": 218871214080,
+      "free": 807237607424
+    }
+  },
+  "vhdx": {
+    "path": "C:\\Users\\halco\\AppData\\Local\\Packages\\CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc\\LocalState\\ext4.vhdx",
+    "bytes": 233270411264
+  },
+  "output": "V:\\masseffect\\me1-sw2\\out\\t2354-preflight",
+  "temporary_objects": "/tmp/me1-build/t2354",
+  "finals": "/mnt/v/masseffect/build/t2354-f4",
+  "no_cleanup": true
+}
