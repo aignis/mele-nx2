@@ -1,7 +1,7 @@
 from pathlib import Path
 import runpy,subprocess,json,struct,time,hashlib
-R=Path('V:/masseffect/me1-sw2');O=R/'out/t2458';G=O/'game2'
-runpy.run_path(str(O/'tools/t2453/monitor.py'),run_name='__main__')
+R=Path('V:/masseffect/me1-sw2');O=R/'out/t2458/repeat';G=R/'out/t2458/game3'
+runpy.run_path(str(R/'out/t2458/tools/t2453/monitor.py'),run_name='__main__')
 remote=(G/'game-attempt.launched').read_text().strip();adb='C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe'
 def shell(s):
  p=subprocess.run([adb,'-s','ff1a3e43','shell',s],capture_output=True,text=True,timeout=60);assert p.returncode==0,(s,p.stderr,p.stdout);return p.stdout

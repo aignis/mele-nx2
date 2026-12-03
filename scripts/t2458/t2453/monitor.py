@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'t2450'))
 import importlib.util
 _spec=importlib.util.spec_from_file_location('t2450_monitor',Path(__file__).resolve().parents[1]/'t2450/monitor.py')
 _module=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_module);validate=_module.validate
-R=Path('V:/masseffect/me1-sw2');O=R/'out/t2458/game2'
+R=Path('V:/masseffect/me1-sw2');O=R/'out/t2458/game3'
 def main():
  remote=(O/'game-attempt.launched').read_text().strip();adb='C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe'
  def call(args):
@@ -21,6 +21,13 @@ def main():
   call(['push',str(src),remote+'/'+name]);assert shell('sha256sum '+remote+'/'+name).split()[0]==hashlib.sha256(src.read_bytes()).hexdigest()
   shell('chmod 755 '+remote+'/'+name)
  shell('test ! -e '+remote+'/t2453.arm')
+ def audio_totals(label):
+  text=shell(remote+'/read '+pid+' 10c96aa0:112')
+  raw=bytes.fromhex(text.split()[1]);assert len(raw)==112
+  result=dict(label=label,host_monotonic=time.monotonic(),lost=struct.unpack_from('<Q',raw,0)[0],hits=list(struct.unpack_from('<11Q',raw,16)),count=struct.unpack_from('<Q',raw,104)[0])
+  with (O/'audio-totals.jsonl').open('a') as f:f.write(json.dumps(result)+'\n')
+  return result
+ audio_totals('before-arm')
  shell('touch '+remote+'/t2453.arm')
  symbols=json.loads((O/'symbols.json').read_text());rows=[];seen={};deadline=time.monotonic()+70
  def pad():
@@ -39,6 +46,7 @@ def main():
     w['status']='PASS_TYPED_RESTORATION' # same metadata/reciprocity, initial equality separately proven above
     r=dict(phase=phase,host_monotonic=time.monotonic(),witness=w,counters=dict(vo_flips=mem[symbols['vo_flips']]),ring_calls=mem[symbols['calls']],pad=dict(lx=a['lx'],buttons=a['buttons'],returned_buffer_verified=a['returned_buffer_verified'],successful_reads=a['reads']-seen.get(a['phase'],0)))
     seen[a['phase']]=a['reads']
+    r['audio_totals']=audio_totals('active-'+phase)
     rows.append(r)
     with (O/'active-snapshots.jsonl').open('a') as f:f.write(json.dumps(r)+'\n')
     if phase=='neutral-after-right' and len([r for r in rows if r['phase']==phase])>=3:break
@@ -50,6 +58,7 @@ def main():
  for phase in ['left','neutral-after-left','right','neutral-after-right']:
   group=[r for r in rows if r['phase']==phase]
   measured+=group[-2:] if phase.startswith('neutral') else group
+ audio_totals('after-active')
  result=validate(measured)
  assert 'RING_INVARIANT_FAIL' not in shell('cat '+remote+'/startup.log')
  result.update(initial_typed_proof=initial,ring_calls_start=rows[0]['ring_calls'],ring_calls_end=rows[-1]['ring_calls'],displacement_observed=True)
