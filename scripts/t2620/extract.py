@@ -42,7 +42,7 @@ for (build,run),files in sessions.items():
     flips[key]=r
    if 'T2567 submit_window ' in line:submit.append(kv(line))
    if 'frame_ns=' in line and 'AUDIO' not in line:raw_frames.append(kv(line))
-   if re.search(r'(?:PM4|WAIT_REG_MEM|RELEASE_MEM|EOP).*?(?:error|failed|timeout|abort)|(?:error|failed|timeout|abort).*?PM4',line,re.I):
+   if re.search(r'\b(?:PM4|WAIT_REG_MEM|RELEASE_MEM|EOP)\b.*?\b(?:error|failed|timeout|abort)\b|\b(?:error|failed|timeout|abort)\b.*?\bPM4\b',line,re.I):
     errors.append(dict(file=file.name,line=lineno,text=line[:1000]))
    if 'RESOLUTION BOOT' in line:settings.append(line)
    if re.search(r'(?:recorder|T633).*(?:drop|lost|fail)',line,re.I):recorder.append(line[:1000])
