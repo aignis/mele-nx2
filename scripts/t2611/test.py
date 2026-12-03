@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,sys,json,hashlib
 r=Path(sys.argv[1]).resolve();o=Path(sys.argv[2]).resolve();o.mkdir(parents=True,exist_ok=True)
-w=Path('/tmp/me1-build/t2607-tests');(w/'common').mkdir(parents=True,exist_ok=True)
+w=o/'tests';(w/'common').mkdir(parents=True,exist_ok=True)
 (w/'common/assert.h').write_text('#pragma once\n#include <cstdlib>\n#define ASSERT_MSG(x,...) do { if(!(x)) std::abort(); } while(0)\n#define DEBUG_ASSERT(x) ASSERT_MSG(x)\n')
 source=r'''
 #include <functional>

@@ -8,11 +8,12 @@ def run(c,n):
  with (O/n).open('w')as f:subprocess.run(list(map(str,c)),cwd=O,check=True,stdout=f,stderr=subprocess.STDOUT)
 base=R/'out/t2438-f4-switch';b=read(base/'identity.json');selected=b['selected']['switch'].copy()
 cmd=[v for t in b['commands']['switch'] for v in (shlex.split(Path(t[1:]).read_text())if t.startswith('@')else [t])]
-old=str(R/'out/121-memory-recovery-prepared/driver/lib/libouncevk.a');selected[old]=sha(old);new=str(R/'out/t2602/driver/lib/libouncevk.a')
-assert selected[old]=='0860cb732797d06236708c195934a1a0a601d0e3468bffd5e245eb79727cfa1f'
-assert sha(new)=='64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568'
+driver=str(R/'out/121-memory-recovery-prepared/driver/lib/libouncevk.a');assert sha(driver)=='0860cb732797d06236708c195934a1a0a601d0e3468bffd5e245eb79727cfa1f'
+selected[driver]=sha(driver);cmd=[driver if x=='-lvulkan' else x for x in cmd];cmd[cmd.index(driver)+1:cmd.index(driver)+1]=['-lstdc++','-lm']
+old=str(R/'out/t2181-f2/libvideocore-f2.a');new=str(R/'out/t2611/libvideocore-t2611.a')
+assert old in selected
 for p,h in selected.items():assert sha(p)==h,(p,h)
-del selected[old];selected[new]=sha(new);cmd=[new if x=='-lvulkan' else x for x in cmd];cmd[cmd.index(new)+1:cmd.index(new)+1]=['-lstdc++','-lm']
+del selected[old];selected[new]=sha(new);cmd=[new if x==old else x for x in cmd]
 # Preserve transient inherited inputs in persistent task storage before linking.
 relocated={}
 for p in list(selected):
@@ -23,7 +24,7 @@ cmd=[relocated.get(x,x)for x in cmd];cmd[cmd.index('-o')+1]=str(O/'switch.elf');
 assert {x for x in cmd if x.endswith(('.o','.a'))}==set(selected)
 os.environ.update(read(base/'link-command.json')['env'])
 (O/'run-link.sh').write_text('#!/bin/sh\nset -eu\n'+shlex.join(cmd)+'\n')
-save('identity.json',dict(task='T2611',base='506238816c9fae32768354fa0b1a5591f562cff0',base_identity_sha256=sha(base/'identity.json'),selected={'switch':selected},commands={'switch':cmd},replaced={old:sha(old)},replacement={new:sha(new)},relocated=relocated,only_semantic_delta='T2602 libouncevk.a; F4 runtime/renderer/corpus unchanged'))
+save('identity.json',dict(task='T2611',base='506238816c9fae32768354fa0b1a5591f562cff0',base_identity_sha256=sha(base/'identity.json'),selected={'switch':selected},commands={'switch':cmd},replaced={old:sha(old)},replacement={new:sha(new)},relocated=relocated,only_semantic_delta='R1 bindings/BucketEntry/intrusive image-sampler LRU with bounded lazy pools and occupancy counters; exact F4 runtime/driver/corpus unchanged'))
 assert not (O/'switch.elf').exists()
 run(cmd,'link.log')
 loads={x[5:].strip()for x in (O/'switch.map').read_text().splitlines()if x.startswith('LOAD ')};assert set(selected)<=loads and old not in loads
