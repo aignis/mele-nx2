@@ -1,0 +1,19 @@
+{
+  "task": "T2663",
+  "status": "PASS_INCREMENTAL_RENDERER_ISA",
+  "library_sha256": "08e3441f0dead16defd3b4dbf5b51ce31094355217d48b60a2bba1efa805ea45",
+  "input_words": 2954989,
+  "linked_words": 2954989,
+  "members": 196,
+  "linked_spans": 5850,
+  "new_veneers": [],
+  "forbidden": 0,
+  "observed_sme_sve": 0,
+  "artifacts": {
+    "switch.elf": "9cb67d14f31c6aedc006ef8ce6abc3e2256b7fb5e7a56fe9e25917808eb2409b",
+    "switch-nx2.elf": "a3bcb650ce4c6290de2968ec2fb305f906d9506e3a09e15f8cccee39fc406337",
+    "switch.map": "2f64f6b96e9b8fe287f15596f4c7bca59709591e67620e2af4478e8275d442ba",
+    "F4-22-flip-trace-ME1.nro": "fab53a0b27cd66377e5b4bf77c31e2bc074d96fdcc6d63aa5fb297e6d5b11100"
+  },
+  "inherited": "Functional flip1fb432c7 unchanged LOAD inputs inherited; changed capture runtime units and two renderer members final-byte audited. Original driver0860cb73, no V1/R1/R3/T2592. Physical behavior unmeasured"
+}

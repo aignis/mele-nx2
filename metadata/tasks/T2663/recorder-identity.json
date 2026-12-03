@@ -1,0 +1,20 @@
+{
+  "t2624_trace_arm": [
+    "0000000006cd8f60 T t2624_trace_arm"
+  ],
+  "t2624_trace_status": [
+    "0000000006cd8e80 T t2624_trace_status"
+  ],
+  "t2624_trace_read": [
+    "0000000006cd9080 T t2624_trace_read"
+  ],
+  "lift_trace_capture_init": [
+    "00000000065173a0 T lift_trace_capture_init"
+  ],
+  "lift_trace_capture_shutdown": [
+    "0000000006517480 T lift_trace_capture_shutdown"
+  ],
+  "lift_trace_capture_step": [
+    "0000000006516d20 T lift_trace_capture_step"
+  ]
+}

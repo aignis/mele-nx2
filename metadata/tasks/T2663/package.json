@@ -1,7 +1,7 @@
 {
   "task": "T2663",
   "composition": "T2656",
-  "status": "LINK_QEMU_CHECK_NRO_PASS_ISA_PENDING_REVIEW_REQUESTED",
+  "status": "LINK_QEMU_CHECK_NRO_ISA_PASS_REVIEW_PENDING",
   "candidate": {
     "sha256": "fab53a0b27cd66377e5b4bf77c31e2bc074d96fdcc6d63aa5fb297e6d5b11100",
     "bytes": 122720312
@@ -101,5 +101,12 @@
   "runtime_init_shutdown": "Selected runtime_lift.o has undefined references to lift_trace_capture_init/shutdown, resolved by replaced consumers",
   "global_trace": 0,
   "local_ring": true,
-  "ftp": false
+  "ftp": false,
+  "isa": {
+    "receipt": "out/t2656/isa/receipt.json",
+    "sha256": "04874669fae9cb1adc1e4495b3870b576fdbb6ed560f14828f74a7d5bda8d6ea",
+    "words": 2954989,
+    "spans": 5850
+  },
+  "recorder_identity_sha256": "66db3f831632fee6b452b507987e62455cfa284baccfe272570f506981c103c7"
 }

@@ -58,5 +58,5 @@ loads={l[5:].strip()for l in lines if l.startswith('LOAD ')and l[5:].strip()!='l
 assert loads==set(expected),(loads-set(expected),set(expected)-loads)
 for p,h in expected.items():assert sha(p)==h,p
 save('loads.json',expected)
-save('receipt.json',dict(task='T2663',status='PASS_INCREMENTAL_RENDERER_ISA',library_sha256=sha(lib),input_words=a['decoded_words'],linked_words=la['decoded_words'],members=len(rows),linked_spans=sum(len(x['spans'])for x in rows),new_veneers=stubs,forbidden=0,observed_sme_sve=0,artifacts={n:sha(S/n)for n in ['switch.elf','switch-nx2.elf','switch.map','F4-22-flip-trace-ME1.nro']},inherited='T2440 F4 exact LOAD inputs except R3 renderer and accepted V1 driver; no physical validation'))
+save('receipt.json',dict(task='T2663',status='PASS_INCREMENTAL_RENDERER_ISA',library_sha256=sha(lib),input_words=a['decoded_words'],linked_words=la['decoded_words'],members=len(rows),linked_spans=sum(len(x['spans'])for x in rows),new_veneers=stubs,forbidden=0,observed_sme_sve=0,artifacts={n:sha(S/n)for n in ['switch.elf','switch-nx2.elf','switch.map','F4-22-flip-trace-ME1.nro']},inherited='Functional flip1fb432c7 unchanged LOAD inputs inherited; changed capture runtime units and two renderer members final-byte audited. Original driver0860cb73, no V1/R1/R3/T2592. Physical behavior unmeasured'))
 print('PASS_INCREMENTAL_RENDERER_ISA',flush=True)
