@@ -1,0 +1,55 @@
+{
+  "task": "T2416",
+  "status": "PASS_SINGLE_OBJECT_DELTA_AND_DIRECTED_BANK",
+  "commit": "38ff956b66c6cd0f3c92d070f45a4a811d876385",
+  "remote_hash": "38ff956b66c6cd0f3c92d070f45a4a811d876385",
+  "source": "75c0cdb446fef24ab95baf5dd4699b325d62451f6db7fb083c23922cf5a10d3f",
+  "object": "d8da680c52ceed0984e21963529af03975a4c2ce6db2a8a2eed142e90484dd81",
+  "sites": 14,
+  "instruction_count_delta": {
+    "add": 26,
+    "eor": 13,
+    "b": 13,
+    "tbz": 13,
+    "dmb": 13,
+    "ldapr": 13
+  },
+  "compile_receipt_sha256": "23b3678fa086eee66b18b9254feb6902532c88d23ba4875b068c939855b2c53f",
+  "replacement_recipe_sha256": "0aa880e98c07c49d63307df4540c75e818140212eb3f40e5ae622e5af7a3a0a2",
+  "bank_sha256": "228fd65780039c7b138565353eaccc1b1b10050161f89e9eeb3c39634d306357",
+  "space_free": {
+    "/mnt/c": 278390587392,
+    "/mnt/v": 213352185856,
+    "/": 807232274432
+  },
+  "artifacts": "out/t2416-io-counter-acquire",
+  "pcs": [
+    "0x6da0f7",
+    "0x6da100",
+    "0x6da247",
+    "0x6da250",
+    "0x6da3f6",
+    "0x6da407",
+    "0x6da4e7",
+    "0x6da581",
+    "0x6da587",
+    "0x6daa97",
+    "0x6daaa0",
+    "0x6daba7",
+    "0x6dabb0",
+    "0x6dc1e0"
+  ],
+  "bank_summary": [
+    "PASS sites=14 states=1792 publication_cycles=14000 zero_before_later_cleanup=14000",
+    "PASS sites=14 states=1792 publication_cycles=14000 zero_before_later_cleanup=14000"
+  ],
+  "limits": [
+    "No changes to measured F4 or E1 ring witnesses",
+    "No Thor or SD run",
+    "F3 crossing behavior restored exactly, not a new global TSO policy",
+    "Inherited source-to-object gaps unchanged; final composition ISA/ELF/NRO binding pending",
+    "Observing zero does not establish completion of later releases; bank witnesses this ordering explicitly."
+  ],
+  "previous_T2412_object_sha256": "34425dda46f86704d9a6401cf19fd2a32c60b7c1e52f942d2a7ab5531e616a6d",
+  "previous_object_unchanged": true
+}
