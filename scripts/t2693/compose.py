@@ -1,9 +1,15 @@
 """Full T2581 C tree composed over immutable F4; original body selectable OFF."""
 from pathlib import Path
 import json,subprocess,hashlib,shutil,re,sys
-R=Path('/mnt/v/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2];O=R/'out/t2693-wave';O.mkdir(exist_ok=True)
+R=Path('/mnt/v/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2];O=R/'out/t2693-accepted';O.mkdir(exist_ok=True)
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 b=R/'out/t2438-f4-thor';p=R/'out/t2581-calls-02';identity=json.loads((b/'identity.json').read_text());assert sha(b/'thor.elf')=='260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2'
+# Accepted T2592 CPU runtime adapted for Linux/Thor, independently verified.
+accepted=json.loads((O/'accepted-base.json').read_text());assert accepted['source_object_link_verified']
+for old,new in accepted['thor_replacements'].items():
+ assert old in identity['selected']['thor']
+ identity['commands']['thor']=[new if x==old else x for x in identity['commands']['thor']]
+ del identity['selected']['thor'][old];identity['selected']['thor'][new]=sha(new)
 assert sha(p/'production.elf')=='6c08c94f71fcdc7418e1c2f79f3ccf3e81859f860b94cf02b49a845236c0e4e0'
 T=Path('/tmp/me1-build/t2693');T.mkdir(parents=True,exist_ok=True)
 commands=[]
