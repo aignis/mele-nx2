@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "hle_call.h"
+#include "lift_hle_route.h"
 #include "guest_context.h"
 #include "import_map.h"
 #define THREAD_MAX 1
@@ -91,3 +92,16 @@ int main(void){
  printf("REENTRY crossings=%u depth=%u skipped_hle=%llu failures=%u\n",crossings,max_depth,lift_quota_skipped_hle,failures);
  return failures?1:0;
 }
+
+/* Synthetic outer/inner services belong only to this ABI bank. The separate
+ * T2592 cache bank links the complete real F4 body/resolver and all math IDs. */
+void hle_resolve_route(const char *n,LiftHleRoute *r){*r=(LiftHleRoute){0};r->operation=me1_math_resolve(n);}
+uint64_t hle_dispatch_route(const char *n,const uint64_t *a,LiftHleResult *r,const LiftHleRoute *route){
+ check(!route->provider,"UNEXPECTED_PROVIDER");return hle_dispatch_frame(n,a,r);
+}
+unsigned lift_videoout_resolve(const char *n){(void)n;return 0;}
+unsigned lift_equeue_resolve(const char *n){(void)n;return 0;}
+int lift_videoout_dispatch_op(unsigned op,const char *n,const uint64_t *a,uint64_t *r){(void)op;(void)n;(void)a;(void)r;abort();}
+int lift_equeue_dispatch_op(unsigned op,const char *n,const uint64_t *a,uint64_t *r){(void)op;(void)n;(void)a;(void)r;abort();}
+void lift_terminal_values(const char *n,uint64_t a,uint64_t b,uint64_t c,uint64_t d){(void)n;(void)a;(void)b;(void)c;(void)d;}
+void lift_terminal_indirect(const char *n,uint64_t a,uint64_t b,uint64_t c,unsigned d,unsigned e,const char *f){(void)n;(void)a;(void)b;(void)c;(void)d;(void)e;(void)f;}
