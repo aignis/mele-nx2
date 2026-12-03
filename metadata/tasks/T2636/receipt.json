@@ -1,0 +1,207 @@
+{
+  "task": "T2636",
+  "utc": "2026-12-03T17:15:02.182465+00:00",
+  "source_commit": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "baseline": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/libvideocore-f2.a",
+    "sha256": "c39c5846ddac01e902a4a15c75c0e75d1e44a327c702003aa2bdfd1dbb838579",
+    "matches_F4_T2611_manifest": true
+  },
+  "F4_selected_input_identity": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2438-f4-switch/identity.json",
+    "sha256": "83995fc25463e482290954355d5a316bf9a47b1371d41b2acf150f5029bee9ae"
+  },
+  "comparison": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2636/comparison.json",
+    "sha256": "6d9a911070d47d7d549b97f73bac3b400ced881a7c4eebcce628cd1597814f5c",
+    "summary": {
+      "BYTE_IDENTICAL": 5,
+      "RUNTIME_RELEVANT_DIFFERENCES": 6
+    }
+  },
+  "compile_results": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2636/objects.json",
+    "sha256": "0e3ab92a987bdd04d6200924a389511a561c8b93917347ea9bc38c4e0515a446"
+  },
+  "source_identity": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2636/source-identity.json",
+    "sha256": "a47bf22bdbc2fcfb29cb0ff97e582ff10d83b6e0322aba8e3b94d2f8301c27cf"
+  },
+  "recipe": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2636/recipe.json",
+    "sha256": "3a0076b517e13c2f53a9084885998131578a4103122ac52564138435052c5c11"
+  },
+  "receipts": [
+    {
+      "member": "backend.cpp.o",
+      "compiler_receipt": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/backend.cpp.o.receipt.json",
+        "sha256": "2445157f1a4360cebe93b3a5e40ce23c4978b45500f83a1a51f06f975bc6ac45"
+      },
+      "toolchain_identical_T2611": true,
+      "external_common_count": 1277,
+      "external_mismatches": [],
+      "external_not_in_T2611": []
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "compiler_receipt": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+        "sha256": "b7ca6ce7d0daed5ff9a8ba0422d822479cf165b136a38f4d8d0ad62003a2bfa2"
+      },
+      "toolchain_identical_T2611": true,
+      "external_common_count": 1275,
+      "external_mismatches": [],
+      "external_not_in_T2611": []
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "compiler_receipt": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+        "sha256": "1213cf452e401af003fdb86d6c1ca9ac684a685fe6ebc5e43965a0b367918d4d"
+      },
+      "toolchain_identical_T2611": true,
+      "external_common_count": 1268,
+      "external_mismatches": [],
+      "external_not_in_T2611": []
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "compiler_receipt": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+        "sha256": "6a22db3e66088076a3ab702f4259e05ca21485796d644ae1552807701e84d672"
+      },
+      "toolchain_identical_T2611": true,
+      "external_common_count": 1273,
+      "external_mismatches": [],
+      "external_not_in_T2611": []
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "compiler_receipt": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+        "sha256": "531b6ef104f842180b478033f1cdd47923d4f7afeab2a72a8b086fd438ab8716"
+      },
+      "toolchain_identical_T2611": true,
+      "external_common_count": 1265,
+      "external_mismatches": [],
+      "external_not_in_T2611": []
+    },
+    {
+      "member": "src__video_core__texture_cache__blit_helper.cpp.o",
+      "compiler_receipt": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/src__video_core__texture_cache__blit_helper.cpp.o.receipt.json",
+        "sha256": "329759d8188f80477ce03ef2d3318409fc0a4c177bce131b141b6c04ef45fe87"
+      },
+      "toolchain_identical_T2611": true,
+      "external_common_count": 443,
+      "external_mismatches": [],
+      "external_not_in_T2611": []
+    },
+    {
+      "member": "src__video_core__texture_cache__image.cpp.o",
+      "compiler_receipt": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/src__video_core__texture_cache__image.cpp.o.receipt.json",
+        "sha256": "ad4b9fcf23403e2f259051174a1ffda5995808818fc8ac52caf01a94469b800d"
+      },
+      "toolchain_identical_T2611": true,
+      "external_common_count": 448,
+      "external_mismatches": [],
+      "external_not_in_T2611": []
+    },
+    {
+      "member": "src__video_core__texture_cache__image_view.cpp.o",
+      "compiler_receipt": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/src__video_core__texture_cache__image_view.cpp.o.receipt.json",
+        "sha256": "6b897c6c01361a934a3e0757239f774f052c252b35ec61d7deb6a508939b5ab9"
+      },
+      "toolchain_identical_T2611": true,
+      "external_common_count": 440,
+      "external_mismatches": [],
+      "external_not_in_T2611": []
+    },
+    {
+      "member": "src__video_core__texture_cache__sampler.cpp.o",
+      "compiler_receipt": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/src__video_core__texture_cache__sampler.cpp.o.receipt.json",
+        "sha256": "f3ea78c83c883626bb6e155b58ce7730bb5cb04fc1aab89c3f13005d1cdfdd8f"
+      },
+      "toolchain_identical_T2611": true,
+      "external_common_count": 332,
+      "external_mismatches": [],
+      "external_not_in_T2611": []
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "compiler_receipt": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+        "sha256": "16fc7562ea55c24dd6b5f5734785b64440e0e222ed4c8852894af57df7173a98"
+      },
+      "toolchain_identical_T2611": true,
+      "external_common_count": 1196,
+      "external_mismatches": [],
+      "external_not_in_T2611": []
+    },
+    {
+      "member": "src__video_core__texture_cache__tile_manager.cpp.o",
+      "compiler_receipt": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/src__video_core__texture_cache__tile_manager.cpp.o.receipt.json",
+        "sha256": "77e9a1dd0bfbcab6e9942d965cc64df6dd651356ef0886a53bf56c301b23b407"
+      },
+      "toolchain_identical_T2611": true,
+      "external_common_count": 450,
+      "external_mismatches": [],
+      "external_not_in_T2611": []
+    }
+  ],
+  "conclusions": [
+    "The T2611 eleven-consumer recipe does NOT reproduce the original F4 objects without R1/R3: see eleven hashes, code sections and symbolic relocations.",
+    "Five byte-identical objects: backend, rasterizer, shader_hle, texture_cache and tile_manager. Liverpool is the only object with changed executable sections; five other objects change diagnostic path strings and relocations, not code bytes.",
+    "Liverpool ProcessGraphics changes machine code and the original .text.__tls_init initializer for VideoCore::t400_scanned_images disappears. This proves a baseline rebuild delta beyond R1/R3 and beyond non-loaded metadata.",
+    "Diagnostic string path changes are recorded separately and do not by themselves prove functional regressions. Allocated string changes and relocation adjustments are conservatively retained as runtime-relevant.",
+    "R1 therefore cannot be described as original F4 plus only R1 at object level. This does not prove that the rebuild differences cause its observed graphical failure; a plain rebuilt F4 physical control would distinguish that hypothesis.",
+    "T2632 shares five byte-equivalent recipes with T2611; Liverpool is shared, so the baseline-rebuild confound also applies to R3 composition. Six R3-only consumers have NOT been compiled by this task.",
+    "No NRO, link, FTP or renderer edits performed. V1 driver reference is unchanged and outside this object-only test.",
+    "Original F4 archive is verified against its F4 selected-input identity and T2611 archive manifest, conserved unchanged. Its historical source-to-object provenance is inherited, not newly proved."
+  ],
+  "status": "DONE_ELEVEN_COMPARISONS_BASELINE_NOT_REPRODUCIBLE",
+  "r3_scope": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2632/recipe.json",
+    "sha256": "364e89e8ee100ea94b3d67d31c4a7ce4cb54c0ca1ce5f68b9e8f01e24f3b3aa4",
+    "shared": [
+      {
+        "unit": "backend.cpp.o",
+        "commands_equal": true
+      },
+      {
+        "unit": "src__video_core__amdgpu__liverpool.cpp.o",
+        "commands_equal": true
+      },
+      {
+        "unit": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+        "commands_equal": true
+      },
+      {
+        "unit": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+        "commands_equal": true
+      },
+      {
+        "unit": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+        "commands_equal": true
+      }
+    ],
+    "not_covered": [
+      "src__video_core__cache_storage.cpp.o",
+      "src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o",
+      "src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o",
+      "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o"
+    ]
+  },
+  "free_bytes": {
+    "/mnt/c": 272702840832,
+    "/mnt/v": 187022704640,
+    "/": 806830952448
+  }
+}
