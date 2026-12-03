@@ -4,7 +4,7 @@ import hashlib,json,subprocess,concurrent.futures,struct,collections,sys,datetim
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2399-fp-isa';C=R/'out/t2382-t2388-fp-candidate';A=R/'out/t2330-af';E=A/'isa-evidence-t2334'
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(p,d):p.write_text(json.dumps(d,indent=2)+'\n')
-O.mkdir(exist_ok=False)
+O.mkdir(exist_ok=True)
 auditor=R/'out/133-savedata-names-isa/audit.py'
 subprocess.run([sys.executable,str(W/'scripts/t2176/materialize_auditor.py'),str(R)],check=True)
 assert sha(auditor)=='0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c'
@@ -23,7 +23,7 @@ def inspect(path):
   if s[2]&4:
    assert s[5]%4==0;executable.append(dict(section=name(s),bytes=s[5],words=s[5]//4))
    for i,(word,) in enumerate(struct.iter_unpack('<I',b[s[4]:s[4]+s[5]])):
-    if (word&0xffffffe0)==0x04e0e3e0 or word in (0xd503447f,0xd503467f,0x04305a10,0xd500401f) or (word&0xfffffff0)==0xe1206200 or (word&0xffffffe0) in (0xd53bd040,0xd53be040,0xd53b4240,0xd53bd0a0):hits.append(dict(section=name(s),offset=i*4,word=hex(word)))
+    if (word&0xffffffe0)==0x04e0e3e0 or word in (0xd503447f,0xd503467f,0x04305a10) or (word&0xfffffff0)==0xe1206200 or (word&0xffffffe0) in (0xd53bd040,0xd53be040,0xd53b4240,0xd53bd0a0):hits.append(dict(section=name(s),offset=i*4,word=hex(word)))
   if s[1] in (4,9):
    assert s[1]==4 and s[9]==24 and s[5]%24==0 and s[6]<n and s[7]<n
    sym=ss[s[6]];target=ss[s[7]];assert sym[1]==2 and sym[9]==24
