@@ -1,0 +1,28 @@
+{
+  "task": "T2632",
+  "source_commit": "18da6d5cd79e4dd5ebf512a577081ffbf0dfbcfd",
+  "baseline": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "recipe": "out/t2632/recipe.json",
+  "source_identity": "out/t2632/source-identity.json",
+  "units": [
+    "backend.cpp.o",
+    "src__video_core__amdgpu__liverpool.cpp.o",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__cache_storage.cpp.o",
+    "src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o",
+    "src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o"
+  ],
+  "instrumentation": "R3_TIMING defaults 1; R3_COUNTERS frame1/every256 and R3_OBJECT stderr; persistent visible status not yet integrated",
+  "limits": [
+    "CP frame samples include residual work and are not ticket attribution",
+    "Counter loads are independent; windows need bounded endpoints",
+    "No p50/p95; no active CPU per object; no GPU timing added",
+    "live bytes includes plan only, excludes optional padding in Pipeline; report sizeof Pipeline on target",
+    "Instrumentation startup/timer empty overhead and visible status must be validated before physical measurement"
+  ]
+}
