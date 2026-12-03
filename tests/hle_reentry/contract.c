@@ -110,3 +110,5 @@ int lift_videoout_dispatch_op(unsigned op,const char *n,const uint64_t *a,uint64
 int lift_equeue_dispatch_op(unsigned op,const char *n,const uint64_t *a,uint64_t *r){(void)op;return lift_equeue_dispatch(n,a,r);}
 void lift_terminal_values(const char *e,uint64_t a,uint64_t b,uint64_t c,uint64_t d){(void)e;(void)a;(void)b;(void)c;(void)d;}
 void lift_terminal_indirect(const char *e,uint64_t r,uint64_t f,uint64_t s,unsigned v,unsigned stop,const char *l){(void)e;(void)r;(void)f;(void)s;(void)v;(void)stop;(void)l;abort();}
+
+void lift_stub_common(void){abort();} /* Unexpected production stub is fatal. */

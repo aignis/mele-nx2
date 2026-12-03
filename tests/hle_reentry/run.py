@@ -15,6 +15,10 @@ a+=' ldr x28,[sp,#1600]\n ldr x26,[sp,#1608]\n sub x26,x26,#8\n str xzr,[x28,x26
 a+=snapshot(0)+' stp x30,xzr,[sp,#-16]!\n bl _recomp_call_shim\n ldr x30,[sp],#16\n'+snapshot(800)
 # Legitimate outputs: guest RAX and exactly one consumed guest return word.
 a+=' movz x16,#0xdef0\n movk x16,#0x9abc,lsl #16\n movk x16,#0x5678,lsl #32\n movk x16,#0x1234,lsl #48\n str x16,[sp,#152]\n ldr x16,[sp,#208]\n add x16,x16,#8\n str x16,[sp,#208]\n'
+# Production fast-entry guard already defines scratch x2=0 and x16=entry NZCV
+# when disabled. Assert those exact F4 values rather than ignoring registers.
+if os.environ.get('HLE_REENTRY_PRODUCTION')=='1':
+ a+=' str xzr,[sp,#16]\n mov x16,#0xa0000000\n str x16,[sp,#128]\n'
 a+=' adrp x16,outer_mode\n ldr w16,[x16,:lo12:outer_mode]\n cbz w16,1f\n movz x16,#0x400a,lsl #48\n str x16,[sp,#256]\n str xzr,[sp,#264]\n1:\n'
 a+=' mov x0,#0\n add x1,sp,#800\n mov x2,#0\n2:\n ldr x3,[sp,x2]\n ldr x4,[x1,x2]\n cmp x3,x4\n b.ne 3f\n add x2,x2,#8\n cmp x2,#800\n b.lo 2b\n b 4f\n3:\n mov x0,#1\n4:\n str x0,[sp,#1592]\n'+snapshot(1600,True)+' ldr x0,[sp,#1592]\n add sp,sp,#2400\n ret\n'
 for name,shim,site in [('inner_guest','inner_shim',0x10001000),('leaf_guest','leaf_shim',0x20001000)]:

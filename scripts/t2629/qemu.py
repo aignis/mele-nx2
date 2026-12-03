@@ -9,6 +9,7 @@ reports=[]
 for mode in (0,1):
  env=dict(os.environ,LIFT_INLINE_BRIDGE_CONTEXT=str(mode))
  run([sys.executable,str(r/'tests/hle_reentry/run.py'),str(a.out/f'reentry-{mode}'),str(a.imports)],a.out/f'reentry-{mode}.log',env)
+ env['HLE_REENTRY_PRODUCTION']='1'
  env['HLE_REENTRY_BRIDGE']=str(r/'runtime/switch/source/sw_trampoline.S')
  run([sys.executable,str(r/'tests/hle_reentry/run.py'),str(a.out/f'production-reentry-{mode}'),str(a.imports)],a.out/f'production-reentry-{mode}.log',env)
  # Reuse cache collision/quota/diagnostic guards; bind real context TLS instead of the old getter stub.
@@ -23,5 +24,5 @@ for mode in (0,1):
   cmd+=[str(a.out/'cache.c'),str(a.out/'cache.S'),str(r/'runtime/bare/dispatch_guest.S'),str(r/'runtime/bare/guest_context.S'),str(r/'runtime/bare/guest_context.c'),'-o',str(exe)]
   run(cmd,a.out/f'cache-{mode}-{stats}-build.log');run(['qemu-aarch64-static','-cpu','max',str(exe)],a.out/f'cache-{mode}-{stats}.log')
   reports.append(dict(mode=mode,stats=stats,exe_sha256=hashlib.sha256(exe.read_bytes()).hexdigest()))
-(a.out/'results.json').write_text(json.dumps(dict(status='PASS',cache=reports,reentry_modes=[0,1],limits=['Service bodies and profiler hooks use fixtures; real bridge, getter, dispatcher and quota/depth bodies compiled.','Cache exercises hit, collision, quota exhaustion and diagnostics fallback; no physical performance measurement.']),indent=2)+'\n')
+(a.out/'results.json').write_text(json.dumps(dict(status='PASS',cache=reports,reentry_modes=[0,1],production_reentry_modes=[0,1],limits=['Service bodies and profiler hooks use fixtures; real bridge, getter, dispatcher and quota/depth bodies compiled.','Production guard disabled: assert inherited F4 scratch outputs x2=0, x16=entry NZCV; all other snapshot outputs use the existing strict contract.','Cache exercises hit, collision, quota exhaustion and diagnostics fallback; no physical performance measurement.']),indent=2)+'\n')
 print('QEMU PASS: OFF/ON reentry + two negative controls each; four cache contracts')
