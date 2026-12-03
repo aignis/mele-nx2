@@ -21,7 +21,9 @@ for i in range(16):
  h=json.loads((d/'thor-manifest.json').read_text())['binary']['sha256']
  for n in ['launch.py','run.py','collect.py','measure.py']:
   s=(A/n).read_text().replace('t2555-thor-c-emitter/run-0-off',rel).replace('38577a8c74ef6613fb7334f01975ecfed63d6e757c387797f0611aafdad52375',h)
+  if n=='run.py':s=s.replace("'nosample'","'sample'")
   if n=='measure.py':
+   s=s.replace('--duration 185','--duration 60')
    s=s.replace('t2548_enabled','t2693_enabled').replace("==0;threads=","=="+str(int(mode=='on'))+";threads=")
    s=s.replace("a += [(syms['g_threads']", "a += [(v,8) for k,v in syms.items() if k.startswith('t2693_') and k not in ['t2693_enabled','t2693_targets']]\n a += [(syms['g_threads']")
    s=s.replace('rec=dict(label=label,','extra={k:int.from_bytes(m[v],\'little\') for k,v in syms.items() if k.startswith(\'t2693_\') and k not in [\'t2693_enabled\',\'t2693_targets\']}\n if extra[\'t2693_dispatch_count\']:\n  size=min(extra[\'t2693_dispatch_count\'],4096)*8;raw=memory([(syms[\'t2693_targets\'],size)])[syms[\'t2693_targets\']];extra[\'targets\']=sorted(set(struct.unpack(\'<\'+\'Q\'*(size//8),raw)))\n rec=dict(tree=extra,label=label,')
