@@ -1,0 +1,26 @@
+{
+  "task": "T2562",
+  "status": "PASS_TARGETED_BANKS_AND_COHERENT_ARCHIVE",
+  "source_commit": "234a8351677df88aeef9c938586d877d82b821ec",
+  "baseline": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "renderer_delta": [
+    "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+    "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+    "renderer/base133/layers/01/texture_cache.cpp",
+    "renderer/base133/layers/01/vk_rasterizer.cpp"
+  ],
+  "archive_sha256": "ba45b68d3d64f36fa8102238869d5772b894a2562fb2c281acae1a4044f0818c",
+  "member_count": 187,
+  "rebuilt_consumers": 4,
+  "archive_receipt_sha256": "17b903710c76d07b8f97a20922eb60abc297107505953fae53f448a8150ce79d",
+  "banks": {
+    "differential/bank.json": "a41b24fca34312c84ff434bdebbf225300d5c6ac4869c08cbdc4f1a9edfe2352",
+    "qemu.json": "b6416d58d1070182bd321adca55a203f925edfd4d7cd823d9e026c206dd5de32",
+    "bucket-switch/bank.json": "517f773a69f7768bb0952037ec7b382cb9544a1617b6f2ae5cf8657f68729abd",
+    "bucket-linux/bank.json": "517f773a69f7768bb0952037ec7b382cb9544a1617b6f2ae5cf8657f68729abd"
+  },
+  "limits": [
+    "Six consumers rebuilt with generated receipts; inherited members preserved by hash, not newly accredited.",
+    "No R0/readback, final NRO/check_nro/ISA or physical validation; no upload."
+  ]
+}
