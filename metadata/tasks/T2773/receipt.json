@@ -1,0 +1,217 @@
+{
+  "task": "T2773",
+  "utc": "2026-12-03T22:09:19.120892+00:00",
+  "source_commit": "3f57d515a3d4704896ec8595a6b1d14af40c8311",
+  "base_commit": "90b1dd19",
+  "status": "PASS_ISOLATED_CP_OVERLAY_OBJECT_ONLY",
+  "object": {
+    "path": "out/t2773/lift_overlay.o",
+    "sha256": "c6dc0558a7433850bb746327dc11d598edd4bdcdf3c00d1103753003ff0bebf9",
+    "receipt_sha256": "04698472176acfca67f431a07d77e1db1cc0612e06717d45030503bcfac54328",
+    "compiler_warnings": 0
+  },
+  "tests": {
+    "task": "T2773",
+    "tests": [
+      {
+        "mode": "host",
+        "scenario": "actual_wrapper_present",
+        "status": "PASS"
+      },
+      {
+        "mode": "host",
+        "scenario": "actual_wrapper_absent",
+        "status": "PASS"
+      }
+    ],
+    "scope": "Directed status/durability injection; no Owners reproduction or physical UI proof"
+  },
+  "undefined_symbols": [
+    {
+      "binding": "U",
+      "name": "__errno"
+    },
+    {
+      "binding": "U",
+      "name": "__getreent"
+    },
+    {
+      "binding": "U",
+      "name": "appletGetOperationMode"
+    },
+    {
+      "binding": "U",
+      "name": "clock_gettime"
+    },
+    {
+      "binding": "U",
+      "name": "fclose"
+    },
+    {
+      "binding": "U",
+      "name": "fflush"
+    },
+    {
+      "binding": "U",
+      "name": "fileno"
+    },
+    {
+      "binding": "U",
+      "name": "fopen"
+    },
+    {
+      "binding": "U",
+      "name": "fprintf"
+    },
+    {
+      "binding": "U",
+      "name": "fread"
+    },
+    {
+      "binding": "U",
+      "name": "fsdevCommitDevice"
+    },
+    {
+      "binding": "U",
+      "name": "fsync"
+    },
+    {
+      "binding": "U",
+      "name": "fwrite"
+    },
+    {
+      "binding": "U",
+      "name": "lift_overlay_clk_gpu_mhz"
+    },
+    {
+      "binding": "w",
+      "name": "lift_overlay_diagnostic_action"
+    },
+    {
+      "binding": "w",
+      "name": "lift_overlay_diagnostic_line"
+    },
+    {
+      "binding": "w",
+      "name": "lift_overlay_shader_count"
+    },
+    {
+      "binding": "U",
+      "name": "lift_perf_clock_format"
+    },
+    {
+      "binding": "w",
+      "name": "lift_r0v3_ack_status"
+    },
+    {
+      "binding": "w",
+      "name": "lift_r0v3_status_text"
+    },
+    {
+      "binding": "U",
+      "name": "lift_session_log_line"
+    },
+    {
+      "binding": "U",
+      "name": "lift_session_path"
+    },
+    {
+      "binding": "U",
+      "name": "memchr"
+    },
+    {
+      "binding": "U",
+      "name": "memcmp"
+    },
+    {
+      "binding": "U",
+      "name": "memcpy"
+    },
+    {
+      "binding": "U",
+      "name": "memset"
+    },
+    {
+      "binding": "U",
+      "name": "psmExit"
+    },
+    {
+      "binding": "U",
+      "name": "psmGetBatteryChargePercentage"
+    },
+    {
+      "binding": "U",
+      "name": "psmInitialize"
+    },
+    {
+      "binding": "U",
+      "name": "puts"
+    },
+    {
+      "binding": "U",
+      "name": "remove"
+    },
+    {
+      "binding": "U",
+      "name": "rename"
+    },
+    {
+      "binding": "U",
+      "name": "snprintf"
+    },
+    {
+      "binding": "U",
+      "name": "sscanf"
+    },
+    {
+      "binding": "U",
+      "name": "strlen"
+    },
+    {
+      "binding": "U",
+      "name": "strncmp"
+    },
+    {
+      "binding": "U",
+      "name": "svcSleepThread"
+    },
+    {
+      "binding": "w",
+      "name": "t8_diag_reset"
+    },
+    {
+      "binding": "U",
+      "name": "tsExit"
+    },
+    {
+      "binding": "U",
+      "name": "tsGetTemperatureMilliC"
+    },
+    {
+      "binding": "U",
+      "name": "tsInitialize"
+    },
+    {
+      "binding": "U",
+      "name": "vsnprintf"
+    }
+  ],
+  "calibration_symbols_required": [],
+  "sink_provider": {
+    "path": "out/t2764/r0v3_capture.o",
+    "sha256": "77e7eada4978ef02f767acc79cb6a59a8c76d9e022b7e0d8bda7737b5b715c90",
+    "defines": [
+      "lift_r0v3_ack_status",
+      "lift_r0v3_status_text"
+    ]
+  },
+  "production_delta_from_T2764": "Only removes strong lift_calibration_marker declaration and call. CP recognition/HUD path unchanged.",
+  "recipe": "out/t2773/recipe.json",
+  "reproduce": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/t2773/source/scripts/t2773/test.py /mnt/v/masseffect/me1-sw2/out/t2773/source /mnt/v/masseffect/me1-sw2/out/t2773",
+  "integration": "Port only CP overlay change to integration; replace T2764 lift_overlay.o with this object. Preserve T2764 direct collector and T2760 renderer archive. No calibration objects needed or allowed for this correction.",
+  "limitations": [
+    "No NRO link/composition or physical UI check. E2 must verify final effective loads/symbols/check_nro.",
+    "Calibracion candidate T2763 and uploaded artifacts untouched.",
+    "No Owners reproduction or Vulkan replay claim."
+  ]
+}
