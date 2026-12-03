@@ -1,5 +1,6 @@
 #include "t2004_owned_submit.h"
 #include "t2538_indirect_owner.h"
+#include "t2567_submit_measure.h"
 #include "blackbox116.h"
 #include "candidate115.h"
 #include "t1285_snapshot.h"
@@ -654,6 +655,7 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
   invalidations.Open(0,UINT64_MAX);
 #endif
   T8::Profile::snapshots.Reset();
+  T2567::api={};T2567::cp={};
   last_flip_ns=0;std::fprintf(stderr,"T8B_INIT arena_backing=%zu bounded_async=1 InitSequence350=complete\n",guest_size);return 0;
  }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
 }
@@ -693,6 +695,7 @@ extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,con
     c->faulted=true;T8::Profile::snapshots.Error("submit_gfx",error.what());throw;
    }
   },bytes);
+  T2567::Submitted(live_indirect);
   if(live_indirect)c->work->Run([c]{c->wait_pending();});
   return 0;
  }catch(const std::exception& error){T8::Profile::snapshots.Error("submit_gfx",error.what());return -EIO;}
@@ -708,12 +711,14 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
   require(context && context->work,"backend absent");context->work->Check();
   require(index<context->buffers.size() && context->buffers[index].has_value(),"unregistered present index");
  auto* ptr=context.get();
- ptr->work->Post([ptr,index,flip_arg]{try{auto& c=*ptr;require(!c.faulted,"backend faulted");apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();c.gpu->WaitGpuIdle();
+ const auto submit_counts=T2567::Presented();const auto submit_ns=T8::Profile::Now();
+ ptr->work->Post([ptr,index,flip_arg,submit_counts,submit_ns]{try{auto& c=*ptr;require(!c.faulted,"backend faulted");apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();c.gpu->WaitGpuIdle();
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
    PublishHudPass();
    T633::Flush();
+   T2567::cp.Publish(submit_ns,submit_counts,[](const char* p,size_t n){return lift_t633_enqueue && lift_t633_enqueue(p,n);});
 #ifdef __SWITCH__
    T487::FrameBoundary(*c.scheduler,*c.instance);
 #endif

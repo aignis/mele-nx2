@@ -2,7 +2,9 @@
 from pathlib import Path
 import subprocess,sys,json,hashlib
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2566-owners-isa';O.mkdir(exist_ok=True)
+sys.modules.pop('elf',None)
 for member in ['backend.cpp.o','src__video_core__amdgpu__liverpool.cpp.o']:
+ sys.modules.pop('elf',None)
  s=(W/'scripts/t2525/audit.py').read_text().replace('backend.cpp.o',member)
  s=s.replace('out/t2525-ticket22-isa','out/t2566-owners-isa/'+member).replace('out/t2517/'+member,'out/t2538/'+member)
  s=s.replace("C=R/'out/t2519-ticket22';S=C/'switch'","C=R/'out/t2566-owners';S=C")
