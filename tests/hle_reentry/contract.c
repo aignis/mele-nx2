@@ -68,7 +68,7 @@ uint64_t hle_dispatch_frame(const char *name,const uint64_t *a,LiftHleResult *ou
   result=outer?ROOT_RET:0x6543u;
  } else {
   check(!strcmp(name,"leaf"),"RESOLVE");
-  uint64_t integer=0;check(me1_math_dispatch_frame("sqrt",a,&integer,sizeof arena,out),"MATH_ROUTE");
+  uint64_t integer=0;check(me1_math_dispatch_op(me1_math_resolve("sqrt"),a,&integer,sizeof arena,out),"MATH_ROUTE");
   check(out->fp_set==1 && out->fp_bits==UINT64_C(0x4008000000000000),"LEAF_FP");
  }
  /* Deliberately dirty all vector lanes and caller GPRs before crossing back. */

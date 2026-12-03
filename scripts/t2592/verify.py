@@ -1,0 +1,78 @@
+"""Frozen-source exact math, real dispatcher/cache and ARM bridge contracts."""
+from pathlib import Path
+import argparse, fcntl, hashlib, json, re, subprocess, shutil
+
+W=Path(__file__).resolve().parents[2]
+G=Path('/mnt/v/masseffect/me1-sw2/.git')
+R=Path('/mnt/v/masseffect/me1-sw2')
+BASE='78bccea1a44dcc4dace7dab085b6bc7b8483690f'
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def blob(commit,path):
+    return subprocess.check_output(['git','--git-dir='+str(G),'show',commit+':'+path])
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--commit',required=True);a=p.parse_args()
+    O=a.out;O.mkdir(parents=True,exist_ok=False)
+    B=Path('/tmp/me1-build/t2592')/O.name;B.mkdir(parents=True,exist_ok=False)
+    S=B/'source';S.mkdir()
+    tracked=subprocess.check_output(['git','--git-dir='+str(G),'ls-tree','-r','--name-only',a.commit,'runtime','scripts/t2039','scripts/t2592','scripts/t1987/cache-fixture.c','tests/hle','tests/hle_reentry','tests/spin_yield'],text=True).splitlines()
+    identity=[]
+    for path in tracked:
+        data=blob(a.commit,path);q=S/path;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(data)
+        assert sha(W/path)==sha(q),path
+        identity.append(dict(path=path,sha256=sha(q)))
+    names=json.loads((S/'scripts/t2592/operations.json').read_text())
+    (B/'math-operations.inc').write_text(''.join('{"'+n+'",LIFT_OP_'+n+'},\n' for n in names.values()))
+    original=blob(BASE,'runtime/bare/libm_shims.c').decode()
+    # Rename only public reference symbols, retaining every original body/selector.
+    public=re.findall(r'^(?:double|int) (\w+)\(',original,re.M)
+    ref=original
+    for n in public:
+        new='reference_math_dispatch_frame' if n=='me1_math_dispatch_frame' else 'reference_'+n
+        ref=re.sub(r'\b'+n+r'\b',new,ref)
+    (B/'reference.c').write_text(ref)
+    commands=[]
+    def run(name,cmd,timeout=240):
+        commands.append(list(map(str,cmd)))
+        q=subprocess.run(list(map(str,cmd)),capture_output=True,text=True,timeout=timeout)
+        (O/(name+'.log')).write_text(q.stdout+q.stderr)
+        if q.returncode:raise RuntimeError(name+': '+(q.stdout+q.stderr)[-3000:])
+        print(name,'PASS',flush=True)
+    inc=['-I'+str(S/'runtime/bare'),'-I'+str(S/'runtime/switch/source'),'-I'+str(B)]
+    for cc,label in [('gcc','native'),('aarch64-linux-gnu-gcc','arm')]:
+        exe=O/('libm-'+label)
+        run('build-libm-'+label,[cc,'-static','-O2','-DT2592_EQUIVALENCE',*inc,S/'tests/hle/libm_test.c',S/'runtime/bare/libm_shims.c',B/'reference.c','-lm','-o',exe])
+        if label=='arm':
+            with open('/home/icasula/qemu-bank.lock','a') as lock:
+                fcntl.flock(lock,fcntl.LOCK_EX);run('qemu-libm',['qemu-aarch64-static','-cpu','max',exe])
+        else:run('native-libm',[exe])
+    # T1987 support supplies platform boundaries; cache/body/math/sync are real.
+    fixture=(S/'scripts/t1987/cache-fixture.c').read_text().split('int main(void){')[0]
+    begin=fixture.index('const char *me1_name_for(');end=fixture.index('\n',begin)
+    fixture=fixture[:begin]+'static const char *selected_name;\nstatic unsigned resolve_calls;\nconst char *me1_name_for(uint64_t s){(void)s;resolve_calls++;return selected_name;}'+fixture[end:]
+    fixture+='\n'+(S/'scripts/t2592/cache-main.c').read_text()
+    (B/'cache.c').write_text(fixture)
+    includes=inc+['-I'+str(S/'scripts/t2039'),'-I'+str(S/'runtime/switch/savedata'),'-I'+str(R/'out/codex-imports/final'),'-I'+str(R/'out/pd3-gen'),'-I'+str(R/'out/lift-gen')]
+    flags=['-static','-O2','-pthread','-ffunction-sections','-fdata-sections','-fshort-wchar','-DLIFT_SYNC_CHECKS','-DME1_HOST_BENCH','-DME1_SERVICE_TEST','-DLIFT_VIDEOCORE']
+    refpointer=ref.replace('extern uint8_t guest[];','extern uint8_t *guest;');(B/'reference-pointer.c').write_text(refpointer)
+    for mode in ['off','on']:
+        # OFF is the exact F4 string implementation and old route/body.
+        text=(S/'scripts/t2039/sw_libc_shims.c').read_text() if mode=='on' else blob(BASE,'scripts/t2039/sw_libc_shims.c').decode()
+        text='extern long host_sh_call(unsigned long,unsigned long*);\n'+text.replace('cntpct_el0','cntvct_el0').replace('return nro_sh_call(op, block);','return host_sh_call(op, block);')
+        (B/(mode+'-shim.c')).write_text(text)
+        math=(S/'runtime/bare/libm_shims.c').read_text() if mode=='on' else original
+        (B/(mode+'-math.c')).write_text(math.replace('extern uint8_t guest[];','extern uint8_t *guest;').replace('#include "../switch/source/lift_hle_route.h"','#include "lift_hle_route.h"'))
+        exe=O/('cache-'+mode)
+        files=[B/'cache.c',B/'reference-pointer.c',B/(mode+'-shim.c'),B/(mode+'-math.c')]+[S/'runtime/switch/source'/('lift_'+n+'.c') for n in ['dispatch','sync','heap','heap_core','equeue','videoout']]
+        run('build-cache-'+mode,['aarch64-linux-gnu-gcc',*flags,*includes,*(['-DTEST_CANDIDATE'] if mode=='on' else []),*files,'-lm','-Wl,--gc-sections','-Wl,--wrap=pthread_mutex_lock,--wrap=pthread_cond_broadcast,--wrap=pthread_cond_wait','-o',exe])
+        with open('/home/icasula/qemu-bank.lock','a') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX);run('qemu-cache-'+mode,['qemu-aarch64-static','-cpu','max',exe])
+    # Copy the generated include alongside the reentry sources if needed later.
+    with open('/home/icasula/qemu-bank.lock','a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        run('reentry',['python3',S/'tests/hle_reentry/run.py',O/'reentry',R/'out/codex-imports/final'],timeout=240)
+    assert all(sha(W/x['path'])==x['sha256'] for x in identity)
+    (O/'receipt.json').write_text(json.dumps(dict(status='PASS',commit=a.commit,base=BASE,sources=identity,commands=commands,artifacts={str(x.relative_to(O)):sha(x) for x in O.rglob('*') if x.is_file()},limits=['QEMU/native equivalence does not measure Thor performance.','Existing mathematical algorithms/undefined-domain behavior retained.','Platform provider boundaries supplied by T1987 fixture; real dispatch/cache/body/sync and math.']),indent=2))
+    print('T2592 PASS',flush=True)
+
+if __name__=='__main__':main()

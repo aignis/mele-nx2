@@ -23,6 +23,8 @@ _Static_assert(sizeof(LiftHleCall)==HLE_CALL_SIZE,"HLE frame ABI");
  * FP bits/selectors are explicit output fields. Each caller owns its result. */
 uint64_t hle_dispatch(const char *, const uint64_t *);
 uint64_t hle_dispatch_frame(const char *, const uint64_t *, LiftHleResult *);
+unsigned me1_math_resolve(const char *);
+int me1_math_dispatch_op(unsigned, const uint64_t *, uint64_t *, uint64_t, LiftHleResult *);
 int me1_math_dispatch_frame(const char *, const uint64_t *, uint64_t *, uint64_t, LiftHleResult *);
 #endif
 #endif
