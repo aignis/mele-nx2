@@ -29,7 +29,9 @@ static int t2453_selftest(void){
  t2453_test=1;assert(lift_arena_map()==0);
  uint64_t a[12]={0},ret;assert(me1_io_hle("scePadInit",a,guest,LIFT_GUEST_SIZE,&ret)&&ret==0);
  assert(me1_io_hle("scePadOpen",a,guest,LIFT_GUEST_SIZE,&ret));a[5]=ret;a[4]=4096;a[3]=1;
- assert(!t2450_clock);t2453_tid=syscall(SYS_gettid);assert(t2450_arm(t2453_now));assert(!t2450_arm(t2453_now));
+ assert(!t2450_clock);unsetenv("ME1_ACTIVE_ARM");t2453_after("scePadReadState",a,0);assert(!t2450_clock);
+ char marker[]="/tmp/t2453-arm-XXXXXX";int fd=mkstemp(marker);assert(fd>=0);close(fd);assert(setenv("ME1_ACTIVE_ARM",marker,1)==0);
+ t2453_after("scePadReadState",a,0);assert(t2450_clock);assert(unlink(marker)==0);assert(!t2450_arm(t2453_now));
  unsigned xs[]={0,128,255,128,128};
  for(unsigned i=0;i<5;i++)for(unsigned multi=0;multi<2;multi++){
   const char *name=multi?"scePadRead":"scePadReadState";t2453_fake=i*8000000ull+1000;

@@ -52,8 +52,9 @@ for name,source in [('main',B/'main.c'),('semantic-active',B/'semantic-active.c'
  cmd+=['-c'] if name=='main' else ['-static']
  # Generated source transformations and all frozen header bytes are explicitly retained in receipt.
  spec=dict(name='T2453-isolated-harness',script=dict(local_path=str(S/'scripts/t2453/transform.py'),repo=str(W),commit=C,git_path='scripts/t2453/transform.py'),inputs=[dict(local_path=str(original)),dict(local_path=str(sem)),dict(local_path=str(S/'scripts/t2453/transform.py')),dict(local_path=str(S/'scripts/t2453/integration.h')),dict(local_path=str(S/'scripts/t2450/active.h'))],outputs=[str(source)],command=['python3',str(S/'scripts/t2453/transform.py'),str(original if name=='main' else sem),str(source)]+([] if name=='main' else ['semantic']))
- headers=[(str(x.relative_to(S)),str(x)) for x in [S/'runtime/switch/source/lift_hle_io.h'] if x.exists()]
- rec,rc,out,err=compile_with_receipt(object_path=str(obj),receipt_path=str(O/(name+'.receipt.json')),command=cmd,source_repo=str(W),source_commit=C,generated_sources=[str(source)],transform_specs=[spec],headers=headers)
+ headers=[('runtime/switch/source/lift_hle_io.h',str(S/'runtime/switch/source/lift_hle_io.h')),('scripts/t2453/integration.h',str(B/'integration.h'))]+[(h['git_path'],str(B/Path(h['git_path']).name)) for h in mainrec['headers']]
+ active_spec=dict(name='T2453-8second-phase',script=dict(local_path=str(S/'scripts/t2453/transform.py'),repo=str(W),commit=C,git_path='scripts/t2453/transform.py'),inputs=[dict(local_path=str(S/'scripts/t2450/active.h'),git_path='scripts/t2450/active.h')],outputs=[str(active)],command=['python3',str(S/'scripts/t2453/transform.py'),str(S/'scripts/t2450/active.h'),str(active),'active'])
+ rec,rc,out,err=compile_with_receipt(object_path=str(obj),receipt_path=str(O/(name+'.receipt.json')),command=cmd,source_repo=str(W),source_commit=C,generated_sources=[str(source),str(active)],transform_specs=[spec,active_spec],headers=headers)
  (O/(name+'.log')).write_text(out+err);assert rc==0,err[-2500:]
 comp=read(R/'out/t2048-thor-f1/main-composition.json')
 for path,h in comp['inputs'].items():assert sha(path)==h
