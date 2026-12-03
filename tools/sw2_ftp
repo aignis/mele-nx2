@@ -988,6 +988,75 @@ def cmd_read_batch(args):
     return 0
 
 
+def cmd_profile_move(args):
+    """Reversible config quarantine/restore only; never replaces a destination."""
+    if Path(args.receipt).resolve() == Path(args.manifest).resolve():
+        raise ValueError('Receipt must not overwrite manifest')
+    items = json.loads(Path(args.manifest).read_text())["moves"]
+    allowed = {'/me1/overlay.cfg', '/me1/autobench.cfg', '/me1/calibration.enable',
+               '/switch/me1-drv0.cfg', '/switch/me1-drv0-interactive.cfg',
+               '/switch/me1-gpu-timestamp.cfg', '/me1/overlay.cfg.bak',
+               '/switch/CUSA19500-submit-draw-interval.cfg', '/switch/me1-115-a.cfg',
+               '/switch/me1-115-b.cfg', '/switch/me1-imported-snapshot.cfg',
+               '/switch/me1-sparse-guard.cfg', '/switch/me1-backing-probe.cfg',
+               '/switch/me1-breadcrumbs.enable', '/switch/me1-cpu-memory-probe.cfg',
+               '/switch/me1-dispatch-capture.cfg', '/switch/me1-dispatch-isolate.enable',
+               '/switch/me1-publication-return.cfg'}
+    seen = set()
+    if not isinstance(items, list) or not items:
+        raise ValueError('Nonempty moves required')
+    for item in items:
+        src, dst = item['source'], item['destination']
+        base = re.sub(r'\.saved-[a-zA-Z0-9-]+$', '', src)
+        if (base not in allowed or re.sub(r'\.saved-[a-zA-Z0-9-]+$', '', dst) != base or
+                src == dst or any(p != norm_remote(p) or p in seen for p in (src, dst)) or
+                type(item['bytes']) is not int or not 0 <= item['bytes'] <= 8192 or
+                not re.fullmatch('[0-9a-f]{64}', item['sha256'])):
+            raise ValueError('Invalid/overlapping config move')
+        seen.update((src, dst))
+    receipt = dict(complete=False, files=[], remote_modified=False)
+    ftp = None
+    try:
+        ftp = ftp_connect(args.host, args.port, args.timeout)
+        dirs = {posixpath.dirname(p) for p in seen}
+        inventory = {d: set(list_entries(ftp, d)) for d in dirs}
+        # Check ALL sources, free destinations and content before any RNFR.
+        for item in items:
+            src, dst = item['source'], item['destination']
+            if (posixpath.basename(src) not in inventory[posixpath.dirname(src)] or
+                    posixpath.basename(dst) in inventory[posixpath.dirname(dst)]):
+                raise ValueError('Missing source or occupied destination: '+src+' -> '+dst)
+            if ftp_size(ftp, src) != item['bytes']:
+                raise ValueError('SIZE mismatch: '+src)
+            buf = bytearray()
+            def receive(data):
+                if len(buf)+len(data) > 8192:
+                    raise ValueError('Oversized profile: '+src)
+                buf.extend(data)
+            ftp.retrbinary('RETR '+src, receive)
+            if len(buf) != item['bytes'] or hashlib.sha256(buf).hexdigest() != item['sha256']:
+                raise ValueError('Hash mismatch: '+src)
+        for item in items:
+            # PacedFTP paces both hidden RNFR and RNTO; no retry after mutation.
+            rec = dict(item, status='rename_requested')
+            receipt['files'].append(rec)
+            receipt['remote_modified'] = True  # conservative on ambiguous failure
+            write_json(args.receipt, receipt)
+            ftp.rename(item['source'], item['destination'])
+            if ftp_size(ftp, item['destination']) != item['bytes']:
+                raise ValueError('Destination SIZE mismatch: '+item['destination'])
+            rec['status'] = 'moved'
+        receipt['complete'] = True
+    except (OSError, EOFError, ftplib.Error, ValueError) as exc:
+        receipt['error'] = f'{type(exc).__name__}: {exc}'
+        print(receipt['error'], file=sys.stderr)
+    finally:
+        if ftp is not None:
+            ftp.close()
+        write_json(args.receipt, receipt)
+    return 0 if receipt['complete'] else 3
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sw2_ftp", description="Switch 2 (kaiHEN) FTP CLI (never deletes remote files)")
     p.add_argument("--host", default=DEFAULT_HOST, help=f"FTP host (default: {DEFAULT_HOST})")
@@ -995,6 +1064,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("self-test", help="Run offline regression checks").set_defaults(func=cmd_self_test)
+    pm = sub.add_parser('profile-move', help='Quarantine/restore allowlisted small configs by verified RNFR/RNTO; never overwrite')
+    pm.add_argument('manifest')
+    pm.add_argument('--receipt', required=True)
+    pm.set_defaults(func=cmd_profile_move)
 
     p_read = sub.add_parser("read-batch", help="Read optional trees, files and SIZE in one connection; never modifies remote")
     p_read.add_argument("--tree", action="append", default=[])
