@@ -1,0 +1,15 @@
+{
+  "task": "T2544",
+  "native_elf": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-thor\\thor.elf",
+    "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2"
+  },
+  "native_map": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-thor\\thor.map",
+    "sha256": "336d15d79452534d78e625c551fb948c466d8de49719d3bf9dd756093377321b"
+  },
+  "manifest_sha256": "c339b8ce6c2d6cc5177990e3c7dbb262530dfb2b19a13ed009fabf261e94a554",
+  "retained_inputs": 513,
+  "scope": "Native ELF PC sampling, not guest address sampling; static ELF native symbols only; exact F4 corpus and map; inherited provenance limits retained",
+  "symbol_table_sha256": "0632fefb4c35c274300f329c8ed18412292f28e67274275ac90d61762c89df21"
+}
