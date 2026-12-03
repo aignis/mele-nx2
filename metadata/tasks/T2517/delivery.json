@@ -1,0 +1,21 @@
+{
+  "task": "T2517",
+  "source_commit": "c4f87883b3780a6645f2fdd105eb38a47bd4a08b",
+  "reference": "6410f4daf9cfc3743f11567be9df98be431606c0",
+  "functional_delta": "One FIFO completion barrier after each Post; pending.Wait uses existing CP ticket completion before API returns. No GPU wait added.",
+  "object": "out/t2517/backend.cpp.o",
+  "receipt": "out/t2517/backend.cpp.o.receipt.json",
+  "sha256": "5052ce5199e2c9ec1e53a36714a62909d67b18de8a755389e777ca2bf385d077",
+  "base_archive": "out/t2181-f2/libvideocore-f2.a",
+  "base_archive_sha256": "c39c5846ddac01e902a4a15c75c0e75d1e44a327c702003aa2bdfd1dbb838579",
+  "composition": "Replace backend.cpp.o only. All other archive members preserved by hash.",
+  "limits": [
+    "Targeted object ready for E2 composition; no NRO, QEMU, check_nro, ISA or physical run by E1",
+    "Functional bank uses actual CP/FIFO and controlled PM4/Vulkan tail; no physical attribution"
+  ],
+  "free_bytes": {
+    "C:/": 277901787136,
+    "V:/": 203388354560
+  },
+  "recorded_utc": "2026-12-03T13:00:55.511454+00:00"
+}
