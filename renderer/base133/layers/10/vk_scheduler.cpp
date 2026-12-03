@@ -516,20 +516,27 @@ void Scheduler::DeferEopTimestamp(u64 destination, Common::UniqueFunction<void, 
         VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,ring.eop_pool,slot_index);
     }
     auto value=std::make_shared<u64>(0);
-    PendingOp op{[value, publish=std::move(publish)]() mutable { publish(u64(*value)); }, ticket,
-        [this,slot_index,generation,epoch,value]() {
-            std::lock_guard lock(timestamp_mutex);
-            auto& ring=timestamp_rings.at(this);
-            ring.eops.Check(slot_index,generation,epoch);
-            uint64_t result[2]{};
-            const auto rc=VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(ring.device,ring.eop_pool,
-                slot_index,1,sizeof(result),result,sizeof(result),VK_QUERY_RESULT_64_BIT|VK_QUERY_RESULT_WITH_AVAILABILITY_BIT);
-            if (rc==VK_NOT_READY || (rc==VK_SUCCESS && !result[1])) return false;
-            if (rc!=VK_SUCCESS) throw std::runtime_error("T2720 EOP query failed; publication cancelled");
-            *value=ring.eop_clock.Convert(result[0],ring.bits,ring.period);
-            ring.eops.Release(slot_index);
-            return true;
-        }};
+    auto ready = [this,slot_index,generation,epoch,value]() {
+        std::lock_guard lock(timestamp_mutex);
+        auto& ring=timestamp_rings.at(this);
+        ring.eops.Check(slot_index,generation,epoch);
+        uint64_t result[2]{};
+        const auto rc=VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(ring.device,ring.eop_pool,
+            slot_index,1,sizeof(result),result,sizeof(result),VK_QUERY_RESULT_64_BIT|VK_QUERY_RESULT_WITH_AVAILABILITY_BIT);
+        if (rc==VK_NOT_READY || (rc==VK_SUCCESS && !result[1])) return false;
+        if (rc!=VK_SUCCESS) throw std::runtime_error("T2720 EOP query failed; publication cancelled");
+        *value=ring.eop_clock.Convert(result[0],ring.bits,ring.period);
+        ring.eops.Release(slot_index);
+        return true;
+    };
+    // Keep PendingOp and Scheduler layouts exactly as in the accepted base.
+    // The existing worker waits for the ticket before calling this wrapper.
+    PendingOp op{[value, ready=std::move(ready), publish=std::move(publish),
+                  stop=priority_pending_ops_thread.get_stop_token()]() mutable {
+        while (!stop.stop_requested() && !ready())
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        if (!stop.stop_requested()) publish(u64(*value));
+    }, ticket};
     { std::unique_lock lock(priority_pending_ops_mutex); priority_pending_ops.push(std::move(op)); }
     priority_pending_ops_cv.notify_one();
 }
@@ -562,11 +569,6 @@ void Scheduler::PriorityPendingOpsThread(std::stop_token stoken) {
             break;
         }
 
-        // A completed submission may still report NOT_READY. Keep this operation
-        // at the FIFO head; later labels cannot pass it. Stop cancels publication.
-        while (!stoken.stop_requested() && op.ready && !op.ready())
-            std::this_thread::sleep_for(std::chrono::milliseconds(1));
-        if (stoken.stop_requested()) break;
         T249::CallbackScope callback_scope;
         op.callback();
     }

@@ -450,7 +450,6 @@ private:
     struct PendingOp {
         Common::UniqueFunction<void> callback;
         u64 gpu_tick;
-        Common::UniqueFunction<bool> ready;
     };
     std::queue<PendingOp> pending_ops;
     std::recursive_mutex pending_ops_mutex;
