@@ -1,0 +1,22 @@
+{
+  "task": "T2445",
+  "base_collector": "547d7006b39204238cc07ee8d09c9ad6130ab6e8",
+  "binary": "out/t2445/capture",
+  "sha256": "f038caeb2cf63321ebeb9f6b77cf58b0f51ef825105408286ea1662821e9f3d2",
+  "platform": "Linux ARM64 static",
+  "test": "QEMU same decoder PASS nine registers, losses, malformed ABI/truncation, hit cap and identity cuts",
+  "recipe": "aarch64-linux-gnu-gcc -Wall -Wextra -Werror -O2 -static scripts/t2432/capture.c -o out/t2445/capture",
+  "run": "python3 scripts/t2432/collect.py --pid PID --binary out/t2445/capture --output NEW.jsonl",
+  "summary": "python3 scripts/t2432/collect.py --summarize NEW.jsonl",
+  "limits": [
+    "No Thor or live perf validation",
+    "No F4/T2438 artifact modified",
+    "One event per initial TID, inherit=0; later threads not covered",
+    "5s or 1000 hits per point, nine sequential points",
+    "Pending ring bytes reported separately, cannot be called zero loss",
+    "Double-read slot snapshots only detect observed changes, not atomic and no ABA exclusion",
+    "TID/start_ticks snapshots detect observed reuse, not uninterrupted lifetime proof",
+    "No calibrated pthread/TID layout available: live slot association unproven",
+    "No memory reads per hit; raw registers only; receiver/vtable/gate not inferred"
+  ]
+}
