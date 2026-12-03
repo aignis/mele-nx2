@@ -1,0 +1,49 @@
+{
+  "task": "T2763",
+  "utc": "2026-12-03T21:56:09.838167+00:00",
+  "base": "90b1dd19",
+  "source_commit": "60dce681ed2be393710213d242c4d23aaf89154b",
+  "objects": [
+    {
+      "object": "out/t2763/lift_overlay.o",
+      "sha256": "18a5c1c05bfe8b6da7e8f4d15f0244a78f451d84dde1a6c91ac7c2767bdac71a",
+      "receipt_sha256": "da75844935c23dd8589db9f430bd91f1690ec94f8d16a5deb52c9aa7206bef1d",
+      "elf_machine": "AArch64",
+      "compiler_warnings": 0
+    },
+    {
+      "object": "out/t2763/lift_calibration_switch.o",
+      "sha256": "6d10fff7eb4a3829370d82b1ab548c0aae7b926c68f0efa03d2edc598e176a8a",
+      "receipt_sha256": "9735446b38d2e5a9033781dfbab6b6bf4db396738c3ad4074d30762ab3c63e1d",
+      "elf_machine": "AArch64",
+      "compiler_warnings": 0
+    }
+  ],
+  "recipe": "out/t2763/recipe.json",
+  "tests": {
+    "task": "T2763",
+    "status": "PASS",
+    "stdout": "PASS states8 fields64 gates4 hidden-monitor prefix truncation\n",
+    "scope": "Actual overlay wrapper with hidden-HUD stub; state classification. Not physical presentation or scene evidence."
+  },
+  "recommendation": "T2762 team record 2026-12-03 22:50: reuse HUD, keep result visible after closing menu and with HUD hidden; scene readiness unknown.",
+  "behavior": [
+    "Mark remains existing overlay row3 A -> lift_calibration_marker. No additional menu or input binding.",
+    "Existing HUD prefix displays OFF/missing flag, armed, capturing, captured-complete, incomplete, or error.",
+    "Final state persists through later marks and menu close; no automatic dismissal or new acknowledgement gesture.",
+    "CAPTURADO completo means captured inputs, clock, anchors, typed fields and receipt I/O pass the displayed gates, never scene readiness.",
+    "All status transitions also log existing session output. Typed reads, input events and capture file schema unchanged."
+  ],
+  "limitations": [
+    "No physical display check and no NRO composition. E2 must compose and check final ELF/NRO.",
+    "Existing startup validation combines source/mode/clock reasons; display reports this combined rejection without inferring an exact failing subcheck."
+  ],
+  "unchanged": [
+    "E2 scripts",
+    "typed reader lift_calibration.c",
+    "generated cal_layout.h",
+    "driver",
+    "capture CP"
+  ],
+  "delivery": "Replace only lift_overlay.o and lift_calibration_switch.o from T2759 with out/t2763 versions; retain lift_calibration.o and generated layout from T2734. Port only delta to integration if base moves."
+}
