@@ -1,0 +1,777 @@
+{
+  "total": 109,
+  "reached": 109,
+  "parent": 26,
+  "child": 83,
+  "retry": [
+    "0x1753e47",
+    "0x1753e4b",
+    "0x1753e4e"
+  ],
+  "proof": "PASS cases=2368 direct_C_C complete_child_no_ARM_fallback indirect_existing_dispatch missing_lookup_fallback reentrant CTX832 GPR RIP RSP SIMD32 NZCV PF AF FPCR FPSR full_memory coverage=109/109",
+  "instructions": [
+    {
+      "site": 0,
+      "function": "0x1753e10",
+      "pc": "0x1753e10",
+      "instruction": "PUSH RBP",
+      "reached": true
+    },
+    {
+      "site": 1,
+      "function": "0x1753e10",
+      "pc": "0x1753e11",
+      "instruction": "MOV RBP, RSP",
+      "reached": true
+    },
+    {
+      "site": 2,
+      "function": "0x1753e10",
+      "pc": "0x1753e14",
+      "instruction": "PUSH RBX",
+      "reached": true
+    },
+    {
+      "site": 3,
+      "function": "0x1753e10",
+      "pc": "0x1753e15",
+      "instruction": "PUSH RAX",
+      "reached": true
+    },
+    {
+      "site": 4,
+      "function": "0x1753e10",
+      "pc": "0x1753e16",
+      "instruction": "TEST [RDI+0x10], 0x1",
+      "reached": true
+    },
+    {
+      "site": 5,
+      "function": "0x1753e10",
+      "pc": "0x1753e1a",
+      "instruction": "MOV RBX, RDI",
+      "reached": true
+    },
+    {
+      "site": 6,
+      "function": "0x1753e10",
+      "pc": "0x1753e1d",
+      "instruction": "JNE .+21",
+      "reached": true
+    },
+    {
+      "site": 7,
+      "function": "0x1753e10",
+      "pc": "0x1753e1f",
+      "instruction": "MOV RCX, [RBX+0x18]",
+      "reached": true
+    },
+    {
+      "site": 8,
+      "function": "0x1753e10",
+      "pc": "0x1753e23",
+      "instruction": "MOV RAX, [RBX]",
+      "reached": true
+    },
+    {
+      "site": 9,
+      "function": "0x1753e10",
+      "pc": "0x1753e26",
+      "instruction": "MOV RSI, [RCX+0x10]",
+      "reached": true
+    },
+    {
+      "site": 10,
+      "function": "0x1753e10",
+      "pc": "0x1753e2a",
+      "instruction": "MOV RDI, RBX",
+      "reached": true
+    },
+    {
+      "site": 11,
+      "function": "0x1753e10",
+      "pc": "0x1753e2d",
+      "instruction": "CALL [RAX+0x10]",
+      "reached": true
+    },
+    {
+      "site": 12,
+      "function": "0x1753e10",
+      "pc": "0x1753e30",
+      "instruction": "TEST EAX, EAX",
+      "reached": true
+    },
+    {
+      "site": 13,
+      "function": "0x1753e10",
+      "pc": "0x1753e32",
+      "instruction": "JNE .+28",
+      "reached": true
+    },
+    {
+      "site": 14,
+      "function": "0x1753e10",
+      "pc": "0x1753e34",
+      "instruction": "MOV RDI, [RBX+0x18]",
+      "reached": true
+    },
+    {
+      "site": 15,
+      "function": "0x1753e10",
+      "pc": "0x1753e38",
+      "instruction": "CALL .-9189181",
+      "reached": true
+    },
+    {
+      "site": 16,
+      "function": "0x1753e10",
+      "pc": "0x1753e3d",
+      "instruction": "MOV RAX, [RBX+0x18]",
+      "reached": true
+    },
+    {
+      "site": 17,
+      "function": "0x1753e10",
+      "pc": "0x1753e41",
+      "instruction": "CMP [RAX+0x8], 0x0",
+      "reached": true
+    },
+    {
+      "site": 18,
+      "function": "0x1753e10",
+      "pc": "0x1753e45",
+      "instruction": "JNE .+9",
+      "reached": true
+    },
+    {
+      "site": 19,
+      "function": "0x1753e10",
+      "pc": "0x1753e47",
+      "instruction": "MOV RSI, [RAX+0x10]",
+      "reached": true
+    },
+    {
+      "site": 20,
+      "function": "0x1753e10",
+      "pc": "0x1753e4b",
+      "instruction": "MOV RAX, [RBX]",
+      "reached": true
+    },
+    {
+      "site": 21,
+      "function": "0x1753e10",
+      "pc": "0x1753e4e",
+      "instruction": "JMP .-38",
+      "reached": true
+    },
+    {
+      "site": 22,
+      "function": "0x1753e10",
+      "pc": "0x1753e50",
+      "instruction": "ADD RSP, 0x8",
+      "reached": true
+    },
+    {
+      "site": 23,
+      "function": "0x1753e10",
+      "pc": "0x1753e54",
+      "instruction": "POP RBX",
+      "reached": true
+    },
+    {
+      "site": 24,
+      "function": "0x1753e10",
+      "pc": "0x1753e55",
+      "instruction": "POP RBP",
+      "reached": true
+    },
+    {
+      "site": 25,
+      "function": "0x1753e10",
+      "pc": "0x1753e56",
+      "instruction": "RET",
+      "reached": true
+    },
+    {
+      "site": 26,
+      "function": "0xe90700",
+      "pc": "0xe90700",
+      "instruction": "CMP [RDI+0x8], 0x0",
+      "reached": true
+    },
+    {
+      "site": 27,
+      "function": "0xe90700",
+      "pc": "0xe90704",
+      "instruction": "MOV EAX, [RDI]",
+      "reached": true
+    },
+    {
+      "site": 28,
+      "function": "0xe90700",
+      "pc": "0xe90706",
+      "instruction": "JE .+7",
+      "reached": true
+    },
+    {
+      "site": 29,
+      "function": "0xe90700",
+      "pc": "0xe90708",
+      "instruction": "XOR ECX, ECX",
+      "reached": true
+    },
+    {
+      "site": 30,
+      "function": "0xe90700",
+      "pc": "0xe9070a",
+      "instruction": "JMP .+295",
+      "reached": true
+    },
+    {
+      "site": 31,
+      "function": "0xe90700",
+      "pc": "0xe9070f",
+      "instruction": "MOV R9, [RIP+0x18ca16a]",
+      "reached": true
+    },
+    {
+      "site": 32,
+      "function": "0xe90700",
+      "pc": "0xe90716",
+      "instruction": "MOVSXD RDX, [RDI+0x4]",
+      "reached": true
+    },
+    {
+      "site": 33,
+      "function": "0xe90700",
+      "pc": "0xe9071a",
+      "instruction": "CMP [RIP+0x180d707], 0x0",
+      "reached": true
+    },
+    {
+      "site": 34,
+      "function": "0xe90700",
+      "pc": "0xe90721",
+      "instruction": "MOV R8, [R9+0x80]",
+      "reached": true
+    },
+    {
+      "site": 35,
+      "function": "0xe90700",
+      "pc": "0xe90728",
+      "instruction": "MOV R11, [R8+8*RDX]",
+      "reached": true
+    },
+    {
+      "site": 36,
+      "function": "0xe90700",
+      "pc": "0xe9072c",
+      "instruction": "MOV R10L, [R11+0x70]",
+      "reached": true
+    },
+    {
+      "site": 37,
+      "function": "0xe90700",
+      "pc": "0xe90730",
+      "instruction": "JE .+126",
+      "reached": true
+    },
+    {
+      "site": 38,
+      "function": "0xe90700",
+      "pc": "0xe90732",
+      "instruction": "DATA16 DATA16 DATA16 DATA16 CS NOP [RAX+RAX]",
+      "reached": true
+    },
+    {
+      "site": 39,
+      "function": "0xe90700",
+      "pc": "0xe90740",
+      "instruction": "INC EAX",
+      "reached": true
+    },
+    {
+      "site": 40,
+      "function": "0xe90700",
+      "pc": "0xe90742",
+      "instruction": "CMP EAX, R10L",
+      "reached": true
+    },
+    {
+      "site": 41,
+      "function": "0xe90700",
+      "pc": "0xe90745",
+      "instruction": "JL .+41",
+      "reached": true
+    },
+    {
+      "site": 42,
+      "function": "0xe90700",
+      "pc": "0xe90747",
+      "instruction": "INC EDX",
+      "reached": true
+    },
+    {
+      "site": 43,
+      "function": "0xe90700",
+      "pc": "0xe90749",
+      "instruction": "MOV [RDI+0x4], EDX",
+      "reached": true
+    },
+    {
+      "site": 44,
+      "function": "0xe90700",
+      "pc": "0xe9074c",
+      "instruction": "CMP EDX, [R9+0x88]",
+      "reached": true
+    },
+    {
+      "site": 45,
+      "function": "0xe90700",
+      "pc": "0xe90753",
+      "instruction": "JGE .+203",
+      "reached": true
+    },
+    {
+      "site": 46,
+      "function": "0xe90700",
+      "pc": "0xe90759",
+      "instruction": "MOVSXD RAX, EDX",
+      "reached": true
+    },
+    {
+      "site": 47,
+      "function": "0xe90700",
+      "pc": "0xe9075c",
+      "instruction": "MOV R11, [R8+8*RAX]",
+      "reached": true
+    },
+    {
+      "site": 48,
+      "function": "0xe90700",
+      "pc": "0xe90760",
+      "instruction": "MOV R10L, [R11+0x70]",
+      "reached": true
+    },
+    {
+      "site": 49,
+      "function": "0xe90700",
+      "pc": "0xe90764",
+      "instruction": "MOV EAX, [R11+0x1a4]",
+      "reached": true
+    },
+    {
+      "site": 50,
+      "function": "0xe90700",
+      "pc": "0xe9076b",
+      "instruction": "CMP EAX, R10L",
+      "reached": true
+    },
+    {
+      "site": 51,
+      "function": "0xe90700",
+      "pc": "0xe9076e",
+      "instruction": "JGE .-48",
+      "reached": true
+    },
+    {
+      "site": 52,
+      "function": "0xe90700",
+      "pc": "0xe90770",
+      "instruction": "INC [RDI+0xc]",
+      "reached": true
+    },
+    {
+      "site": 53,
+      "function": "0xe90700",
+      "pc": "0xe90773",
+      "instruction": "LEA ESI, [RAX+0x2]",
+      "reached": true
+    },
+    {
+      "site": 54,
+      "function": "0xe90700",
+      "pc": "0xe90776",
+      "instruction": "MOV RCX, [R11+0x68]",
+      "reached": true
+    },
+    {
+      "site": 55,
+      "function": "0xe90700",
+      "pc": "0xe9077a",
+      "instruction": "CMP ESI, R10L",
+      "reached": true
+    },
+    {
+      "site": 56,
+      "function": "0xe90700",
+      "pc": "0xe9077d",
+      "instruction": "JGE .+14",
+      "reached": true
+    },
+    {
+      "site": 57,
+      "function": "0xe90700",
+      "pc": "0xe9077f",
+      "instruction": "MOVSXD RSI, ESI",
+      "reached": true
+    },
+    {
+      "site": 58,
+      "function": "0xe90700",
+      "pc": "0xe90782",
+      "instruction": "MOV RSI, [RCX+8*RSI]",
+      "reached": true
+    },
+    {
+      "site": 59,
+      "function": "0xe90700",
+      "pc": "0xe90786",
+      "instruction": "PREFETCHT0 [RSI]",
+      "reached": true
+    },
+    {
+      "site": 60,
+      "function": "0xe90700",
+      "pc": "0xe90789",
+      "instruction": "PREFETCHT0 [RSI+0x40]",
+      "reached": true
+    },
+    {
+      "site": 61,
+      "function": "0xe90700",
+      "pc": "0xe9078d",
+      "instruction": "MOVSXD RSI, EAX",
+      "reached": true
+    },
+    {
+      "site": 62,
+      "function": "0xe90700",
+      "pc": "0xe90790",
+      "instruction": "MOV RCX, [RCX+8*RSI]",
+      "reached": true
+    },
+    {
+      "site": 63,
+      "function": "0xe90700",
+      "pc": "0xe90794",
+      "instruction": "TEST RCX, RCX",
+      "reached": true
+    },
+    {
+      "site": 64,
+      "function": "0xe90700",
+      "pc": "0xe90797",
+      "instruction": "JE .-89",
+      "reached": true
+    },
+    {
+      "site": 65,
+      "function": "0xe90700",
+      "pc": "0xe90799",
+      "instruction": "MOV RSI, [RCX+0x27c]",
+      "reached": true
+    },
+    {
+      "site": 66,
+      "function": "0xe90700",
+      "pc": "0xe907a0",
+      "instruction": "TEST SIB, 0x1",
+      "reached": true
+    },
+    {
+      "site": 67,
+      "function": "0xe90700",
+      "pc": "0xe907a4",
+      "instruction": "JNE .-102",
+      "reached": true
+    },
+    {
+      "site": 68,
+      "function": "0xe90700",
+      "pc": "0xe907a6",
+      "instruction": "JMP .+139",
+      "reached": true
+    },
+    {
+      "site": 69,
+      "function": "0xe90700",
+      "pc": "0xe907b0",
+      "instruction": "CMP [R11+0x328], 0x0",
+      "reached": true
+    },
+    {
+      "site": 70,
+      "function": "0xe90700",
+      "pc": "0xe907b8",
+      "instruction": "JNE .+7",
+      "reached": true
+    },
+    {
+      "site": 71,
+      "function": "0xe90700",
+      "pc": "0xe907ba",
+      "instruction": "INC EAX",
+      "reached": true
+    },
+    {
+      "site": 72,
+      "function": "0xe90700",
+      "pc": "0xe907bc",
+      "instruction": "CMP EAX, R10L",
+      "reached": true
+    },
+    {
+      "site": 73,
+      "function": "0xe90700",
+      "pc": "0xe907bf",
+      "instruction": "JL .+47",
+      "reached": true
+    },
+    {
+      "site": 74,
+      "function": "0xe90700",
+      "pc": "0xe907c1",
+      "instruction": "INC EDX",
+      "reached": true
+    },
+    {
+      "site": 75,
+      "function": "0xe90700",
+      "pc": "0xe907c3",
+      "instruction": "MOV [RDI+0x4], EDX",
+      "reached": true
+    },
+    {
+      "site": 76,
+      "function": "0xe90700",
+      "pc": "0xe907c6",
+      "instruction": "CMP EDX, [R9+0x88]",
+      "reached": true
+    },
+    {
+      "site": 77,
+      "function": "0xe90700",
+      "pc": "0xe907cd",
+      "instruction": "JGE .+85",
+      "reached": true
+    },
+    {
+      "site": 78,
+      "function": "0xe90700",
+      "pc": "0xe907cf",
+      "instruction": "MOVSXD RCX, EDX",
+      "reached": true
+    },
+    {
+      "site": 79,
+      "function": "0xe90700",
+      "pc": "0xe907d2",
+      "instruction": "MOV R11, [R8+8*RCX]",
+      "reached": true
+    },
+    {
+      "site": 80,
+      "function": "0xe90700",
+      "pc": "0xe907d6",
+      "instruction": "CMP [R11+0x328], 0x0",
+      "reached": true
+    },
+    {
+      "site": 81,
+      "function": "0xe90700",
+      "pc": "0xe907de",
+      "instruction": "MOV R10L, [R11+0x70]",
+      "reached": true
+    },
+    {
+      "site": 82,
+      "function": "0xe90700",
+      "pc": "0xe907e2",
+      "instruction": "JNE .-52",
+      "reached": true
+    },
+    {
+      "site": 83,
+      "function": "0xe90700",
+      "pc": "0xe907e4",
+      "instruction": "MOV EAX, [R11+0x1a4]",
+      "reached": true
+    },
+    {
+      "site": 84,
+      "function": "0xe90700",
+      "pc": "0xe907eb",
+      "instruction": "CMP EAX, R10L",
+      "reached": true
+    },
+    {
+      "site": 85,
+      "function": "0xe90700",
+      "pc": "0xe907ee",
+      "instruction": "JGE .-64",
+      "reached": true
+    },
+    {
+      "site": 86,
+      "function": "0xe90700",
+      "pc": "0xe907f0",
+      "instruction": "INC [RDI+0xc]",
+      "reached": true
+    },
+    {
+      "site": 87,
+      "function": "0xe90700",
+      "pc": "0xe907f3",
+      "instruction": "LEA ESI, [RAX+0x2]",
+      "reached": true
+    },
+    {
+      "site": 88,
+      "function": "0xe90700",
+      "pc": "0xe907f6",
+      "instruction": "MOV RCX, [R11+0x68]",
+      "reached": true
+    },
+    {
+      "site": 89,
+      "function": "0xe90700",
+      "pc": "0xe907fa",
+      "instruction": "CMP ESI, R10L",
+      "reached": true
+    },
+    {
+      "site": 90,
+      "function": "0xe90700",
+      "pc": "0xe907fd",
+      "instruction": "JGE .+14",
+      "reached": true
+    },
+    {
+      "site": 91,
+      "function": "0xe90700",
+      "pc": "0xe907ff",
+      "instruction": "MOVSXD RSI, ESI",
+      "reached": true
+    },
+    {
+      "site": 92,
+      "function": "0xe90700",
+      "pc": "0xe90802",
+      "instruction": "MOV RSI, [RCX+8*RSI]",
+      "reached": true
+    },
+    {
+      "site": 93,
+      "function": "0xe90700",
+      "pc": "0xe90806",
+      "instruction": "PREFETCHT0 [RSI]",
+      "reached": true
+    },
+    {
+      "site": 94,
+      "function": "0xe90700",
+      "pc": "0xe90809",
+      "instruction": "PREFETCHT0 [RSI+0x40]",
+      "reached": true
+    },
+    {
+      "site": 95,
+      "function": "0xe90700",
+      "pc": "0xe9080d",
+      "instruction": "MOVSXD RSI, EAX",
+      "reached": true
+    },
+    {
+      "site": 96,
+      "function": "0xe90700",
+      "pc": "0xe90810",
+      "instruction": "MOV RCX, [RCX+8*RSI]",
+      "reached": true
+    },
+    {
+      "site": 97,
+      "function": "0xe90700",
+      "pc": "0xe90814",
+      "instruction": "TEST RCX, RCX",
+      "reached": true
+    },
+    {
+      "site": 98,
+      "function": "0xe90700",
+      "pc": "0xe90817",
+      "instruction": "JE .-105",
+      "reached": true
+    },
+    {
+      "site": 99,
+      "function": "0xe90700",
+      "pc": "0xe90819",
+      "instruction": "TEST [RCX+0x27c], 0x1",
+      "reached": true
+    },
+    {
+      "site": 100,
+      "function": "0xe90700",
+      "pc": "0xe90820",
+      "instruction": "JNE .-114",
+      "reached": true
+    },
+    {
+      "site": 101,
+      "function": "0xe90700",
+      "pc": "0xe90822",
+      "instruction": "JMP .+18",
+      "reached": true
+    },
+    {
+      "site": 102,
+      "function": "0xe90700",
+      "pc": "0xe90824",
+      "instruction": "MOV RAX, 0x100000000",
+      "reached": true
+    },
+    {
+      "site": 103,
+      "function": "0xe90700",
+      "pc": "0xe9082e",
+      "instruction": "XOR ECX, ECX",
+      "reached": true
+    },
+    {
+      "site": 104,
+      "function": "0xe90700",
+      "pc": "0xe90830",
+      "instruction": "MOV [RDI+0x4], RAX",
+      "reached": true
+    },
+    {
+      "site": 105,
+      "function": "0xe90700",
+      "pc": "0xe90834",
+      "instruction": "XOR EAX, EAX",
+      "reached": true
+    },
+    {
+      "site": 106,
+      "function": "0xe90700",
+      "pc": "0xe90836",
+      "instruction": "MOV [RDI+0x10], RCX",
+      "reached": true
+    },
+    {
+      "site": 107,
+      "function": "0xe90700",
+      "pc": "0xe9083a",
+      "instruction": "MOV [RDI], EAX",
+      "reached": true
+    },
+    {
+      "site": 108,
+      "function": "0xe90700",
+      "pc": "0xe9083c",
+      "instruction": "RET",
+      "reached": true
+    }
+  ]
+}

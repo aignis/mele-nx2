@@ -1,0 +1,43 @@
+{
+  "task": "T2581",
+  "source_commit": "581c3b22d49282afeea883394c24172d4f5ef3ff",
+  "base": "d2367ce46c0296c3d937a9d26a05e9af610a36ef",
+  "output": "out/t2581-calls-02",
+  "status": "PASS_COMPLETE_PARENT_CHILD_QEMU",
+  "logs": [
+    "PASS cases=2368 direct_C_C complete_child_no_ARM_fallback indirect_existing_dispatch missing_lookup_fallback reentrant CTX832 GPR RIP RSP SIMD32 NZCV PF AF FPCR FPSR full_memory coverage=109/109",
+    "PASS cases=2368 direct_C_C complete_child_no_ARM_fallback indirect_existing_dispatch missing_lookup_fallback reentrant CTX832 GPR RIP RSP SIMD32 NZCV PF AF FPCR FPSR full_memory coverage=0/109"
+  ],
+  "cases": {
+    "total_per_binary": 2368,
+    "parent_per_binary": 1344,
+    "child_standalone_per_binary": 1024,
+    "initial_NZCV": 16,
+    "initial_PF_AF": 4
+  },
+  "changes": [
+    "Complete historical Go lowering of 83 child instructions; remove guarded ARM fallback",
+    "Reusable MOVSXD, LEA, INC with preserved physical carry, signed branches, NOP and prefetch lowering",
+    "F4 source contracts govern effective NZCV, carry normalization and PF/AF stores; no game-specific implementation",
+    "memcpy-backed typed memory proxy preserves unaligned accesses without C++ alias/alignment UB",
+    "Reuse per-activation CTX832, 32 SIMD registers, FPCR/FPSR and existing F4 indirect dispatch from T2575"
+  ],
+  "checks": [
+    "Go test and go vet PASS for recovered lifter/emitter/selected",
+    "109/109 instructions reached: 26/26 parent, 83/83 child, all three retry PCs",
+    "Full CTX832, guest GPR/RIP/RSP, 32 SIMD registers, NZCV/PF/AF, FPCR/FPSR and all 40MiB guest memory equal; normalize only TCB host-context pointer",
+    "Independent original ARM reference also used inside reentrant callbacks",
+    "nm -u production.o: only t2581_dispatch; no reference to ARM child, fallback or _recomp_call_shim",
+    "Unsupported emitted dependencies/opcodes rejected; CALL return address must match continuation or trap"
+  ],
+  "limits": [
+    "Full instruction coverage is not exhaustive CFG-edge, data-value, arithmetic-boundary or concurrency coverage",
+    "Valid mapped guest memory assumed; guest faults, unmapped pointers and nonlocal return/unwind are unsupported",
+    "Controlled guest callbacks and missing-lookup sink exercise the existing dispatcher; real external HLE and host-address targets are not accepted by this bank",
+    "No Thor, NRO, check_nro, ISA/review, Switch test or performance claim"
+  ],
+  "recipe": [
+    "python tests/t2581/prepare.py --out V:/masseffect/me1-sw2/out/<fresh-task-dir>",
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-plan-runtime/tests/t2581/build.py --out /mnt/v/masseffect/me1-sw2/out/<fresh-task-dir>"
+  ]
+}
