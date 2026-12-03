@@ -78,6 +78,11 @@ public:
         return SlotId{index};
     }
 
+    std::size_t AllocatedBytes() const noexcept {
+        return sizeof(*this) + (values ? (small_vector ? u64(max_entries_limit) * sizeof(T) : u64(max_chunks) * CHUNK_SIZE) : 0)
+            + stored_bitset.capacity() * sizeof(u64) + free_list.capacity() * sizeof(u32);
+    }
+
     std::size_t Size() const noexcept {
         return capacity - free_list.size();
     }
@@ -115,6 +120,9 @@ private:
     }
 
     [[nodiscard]] u32 FreeValueIndex() noexcept {
+        if (!values) {
+            AllocateBacking();
+        }
         if (free_list.empty()) {
             AddChunk();
         }
@@ -144,6 +152,15 @@ private:
         ASSERT_MSG(max_entries && reserved_bytes <= 64 * 1024 * 1024, "Stable slot budget exceeded");
         max_chunks = reserved_bytes / CHUNK_SIZE;
         small_vector = max_bytes <= CHUNK_SIZE;
+    }
+
+    void AllocateBacking() {
+        // First insertion pays the backing and bounded metadata costs. Never grow
+        // these allocations: intrusive links require stable object addresses.
+        free_list.reserve(max_entries_limit);
+        stored_bitset.reserve((max_entries_limit + 63) / 64);
+        const u32 max_entries = max_entries_limit;
+        const u64 reserved_bytes = u64(max_chunks) * CHUNK_SIZE;
         if (small_vector) {
             capacity = max_entries;
             values = static_cast<T*>(std::calloc(capacity, sizeof(T)));
