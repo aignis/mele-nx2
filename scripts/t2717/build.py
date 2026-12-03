@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json,subprocess,datetime,shutil
 R=Path(__file__).resolve().parents[2];O=Path('/mnt/v/masseffect/me1-sw2/out/t2717');T=Path('/tmp/me1-build/t2717');T.mkdir(parents=True,exist_ok=True)
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def git(*a):return subprocess.check_output(['git','-C',str(R),*a])
+def git(*a):return subprocess.check_output(['git','--git-dir='+str(R.parents[1]/'.git/worktrees'/R.name),'--work-tree='+str(R),*a])
 head=git('rev-parse','HEAD').decode().strip();cc='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc'
 assert shutil.disk_usage('/mnt/c').free>=40*1024**3 and shutil.disk_usage('/mnt/v').free>=40*1024**3
 SNAP=O/'source';
