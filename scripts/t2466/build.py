@@ -22,10 +22,11 @@ def main():
  ' uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,fs=t->tls_off;':' uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,fs=t->tls_off;\n t2466_context(slot,t->generation,arg);',
  ' t->result=result;t->native_bound=0;':' t2466_event(5,t->guest_arg,0,result);if(t->guest_fn==0x5eba90)t2466_dump();\n t->result=result;t->native_bound=0;',
  ' __atomic_store_n(&t->state,TH_FREE,__ATOMIC_RELEASE);\n lift_mutex_unlock(&thread_lock);*value=result;return 0;':' t2466_target(6,idx,gen,t->guest_arg,result);t2466_dump();\n __atomic_store_n(&t->state,TH_FREE,__ATOMIC_RELEASE);\n lift_mutex_unlock(&thread_lock);*value=result;return 0;',
+ ' t->native_created=1;t->native_ready=1;':' t2466_target(0,idx,t->generation,t->guest_arg,t->guest_fn);\n t->native_created=1;t->native_ready=1;',
  '  if(!rc){t->native_created=t->native_ready=0;':'  if(!rc){t2466_target(6,i,t->generation,t->guest_arg,t->result);t2466_dump();t->native_created=t->native_ready=0;'}
  for old,new in edits.items():assert source.count(old)==1,old;source=source.replace(old,new)
  (O/'threads.c').write_text(source)
- cmd=receipt['command'][:];cmd[cmd.index('-o')+1]=str(O/'threads.o');cmd[cmd.index('-c')+1]=str(O/'threads.c');cmd[cmd.index('-MF')+1]=str(B/'threads.d');run(cmd)
+ cmd=receipt['command'][:]+['-I'+str(O)];cmd[cmd.index('-o')+1]=str(O/'threads.o');cmd[cmd.index('-c')+1]=str(O/'threads.c');cmd[cmd.index('-MF')+1]=str(B/'threads.d');run(cmd)
  run(['aarch64-linux-gnu-gcc','-c','-O2','-pthread',str(W/'scripts/t2466/terminal.c'),'-o',str(O/'terminal.o')])
  # Same opt-in main harness, separately composed with each baseline; no F4 corpus in control.
  pairs={}
