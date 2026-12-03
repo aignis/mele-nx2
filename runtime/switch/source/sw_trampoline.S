@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "guest_context_asm.h"
+#include "guest_context_inline_asm.h"
 #include "hle_call.h"
 // Each invocation owns arguments, return channels and live guest state on SP.
 // No mutable process/TLS mailbox is involved, including nested callbacks/yields.
@@ -54,7 +55,7 @@
     stp q26,q27,[sp,#624]
     stp q28,q29,[sp,#656]
     stp q30,q31,[sp,#688]
-    bl _recomp_guest_context_v2
+    LIFT_BRIDGE_CONTEXT
     ldr x3,[sp,#832]
     LIFT_MATERIALIZE_GUEST_FLAGS x16,x3
     ldr x3,[x16,#0x98]
@@ -63,7 +64,7 @@
 .macro HLE_RETURN
     // Callbacks/scheduler initialization may rebind the active CPU context.
     // Restore this activation's flag prefix into the context active on return.
-    bl _recomp_guest_context_v2
+    LIFT_BRIDGE_CONTEXT
     ldr x3,[sp,#840]
     str x3,[x16,#0x98]
     ldr x3,[sp,#832]

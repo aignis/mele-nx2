@@ -35,16 +35,17 @@ clobber=[f'movi v{i}.16b,#0xa5' for i in range(32)]+[f'mov x{i},#{0xab00+i}' for
 regs=','.join(json.dumps(x) for x in ([f'x{i}' for i in range(19)]+[f'v{i}' for i in range(32)]+['cc','memory']))
 c=c.replace('/* AGGRESSIVE_CLOBBER */','__asm__ volatile('+json.dumps('\n'.join(clobber))+' ::: '+regs+');');(out/'fixture.c').write_text(c)
 legacy=Path(os.environ['HLE_REENTRY_LEGACY']).read_text() if 'HLE_REENTRY_LEGACY' in os.environ else subprocess.check_output(['git','show','96be21b4fa5daaf885247faf28ca0fa99d805fd1:runtime/bare/trampoline.S'],cwd=root,text=True);(out/'legacy.S').write_text(legacy)
+bridge=Path(os.environ.get('HLE_REENTRY_BRIDGE',str(root/'runtime/bare/trampoline.S')))
 math=(root/'runtime/bare/libm_shims.c').read_text();assert 'extern uint8_t guest[];' in math;(out/'libm.c').write_text(math.replace('extern uint8_t guest[];','extern uint8_t *guest;'))
 # Targeted negative: a per-entry context pointer misses a binding change.
-saved_context=(root/'runtime/bare/trampoline.S').read_text()
+saved_context=bridge.read_text()
 saved_context=saved_context.replace('    LIFT_BRIDGE_CONTEXT\n    ldr x3,[sp,#832]', '    LIFT_BRIDGE_CONTEXT\n    str x16,[sp,#848]\n    ldr x3,[sp,#832]',1)
 start=saved_context.index('.macro HLE_RETURN'); head,tail=saved_context[:start],saved_context[start:]
 assert tail[:tail.index('.endm')].count('    LIFT_BRIDGE_CONTEXT')==1
 saved_context=head+tail.replace('    LIFT_BRIDGE_CONTEXT','    ldr x16,[sp,#848]',1)
 (out/'saved-entry-context.S').write_text(saved_context)
 reports=[]
-for name,bridge,expected in [('positive',root/'runtime/bare/trampoline.S',0),('negative-legacy-mailbox',out/'legacy.S',1),('negative-saved-entry-context',out/'saved-entry-context.S',1)]:
+for name,bridge,expected in [('positive',bridge,0),('negative-legacy-mailbox',out/'legacy.S',1),('negative-saved-entry-context',out/'saved-entry-context.S',1)]:
  exe=out/name;cmd=['aarch64-linux-gnu-gcc','-static','-no-pie','-O2','-ffunction-sections','-fdata-sections','-DME1_HOST_BENCH','-I'+str(root/'runtime/switch/profiler'),'-I'+str(root/'runtime/bare'),'-I'+str(root/'runtime/switch/source'),'-I'+str(imports),str(out/'fixture.c'),str(out/'libm.c'),str(out/'probe.S'),str(bridge),str(root/'runtime/bare/guest_call.S'),str(root/'runtime/bare/guest_context.c'),str(root/'runtime/bare/guest_context.S'),str(root/'runtime/switch/source/lift_dispatch.c'),str(root/'runtime/switch/source/lift_spin_yield.S'),'-Wl,--gc-sections','-o',str(exe)]
  if name != 'negative-legacy-mailbox':cmd.insert(1,'-DLIFT_INLINE_BRIDGE_CONTEXT='+os.environ.get('LIFT_INLINE_BRIDGE_CONTEXT','0'))
  with (out/(name+'-build.log')).open('w') as log:r=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT)

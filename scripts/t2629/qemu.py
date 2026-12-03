@@ -9,6 +9,8 @@ reports=[]
 for mode in (0,1):
  env=dict(os.environ,LIFT_INLINE_BRIDGE_CONTEXT=str(mode))
  run([sys.executable,str(r/'tests/hle_reentry/run.py'),str(a.out/f'reentry-{mode}'),str(a.imports)],a.out/f'reentry-{mode}.log',env)
+ env['HLE_REENTRY_BRIDGE']=str(r/'runtime/switch/source/sw_trampoline.S')
+ run([sys.executable,str(r/'tests/hle_reentry/run.py'),str(a.out/f'production-reentry-{mode}'),str(a.imports)],a.out/f'production-reentry-{mode}.log',env)
  # Reuse cache collision/quota/diagnostic guards; bind real context TLS instead of the old getter stub.
  c=(r/'tests/arm64/indirect/cache_contract.c').read_text().replace('unsigned lift_quota_left=100,lift_fast_diag_block,recomp_sample_enabled;', 'unsigned lift_fast_diag_block,recomp_sample_enabled;\n_Thread_local unsigned lift_quota_left=100,lift_preemptive_mode;')
  c+='\nvoid pf_activate(void*p,uint64_t t){(void)p;(void)t;}\nvoid pf_reset(void*p){(void)p;}\n'
