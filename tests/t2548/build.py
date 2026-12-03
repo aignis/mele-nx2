@@ -14,7 +14,7 @@ asm=left+(O/'original.s').read_text()+(O/'candidate.s').read_text()+right+'\n.gl
 targets=[int(x,16) for x in re.findall(r'ctx->rax = \(uint64_t\)\((0x[0-9a-f]+)ULL\)',(O/'historical.c').read_text())];assert len(targets)==62,len(targets)
 # The last equality compares RDI to incoming RCX, supplied separately by bank.
 (O/'targets.h').write_text('static uint64_t targets[63]={'+','.join(hex(x)+'ULL' for x in targets)+',0};\n')
-cc=['/usr/lib/llvm-19/bin/clang++','--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-static','-O2','-fno-exceptions','-fno-rtti','-Werror','-Wall','-Wextra','-Wno-unused-label','-Wno-unused-function','-I'+str(O)]
+cc=['/usr/lib/llvm-19/bin/clang++','--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-nostdinc++','-nostdlib++','-static','-O2','-fno-exceptions','-fno-rtti','-Werror','-Wall','-Wextra','-Wno-unused-label','-Wno-unused-function','-I'+str(O)]
 commands=[]
 def run(cmd,name):
  commands.append(list(map(str,cmd)))
