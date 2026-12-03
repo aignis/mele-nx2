@@ -37,3 +37,21 @@ with patch('socket.socket',side_effect=AssertionError('NETWORK_FORBIDDEN')):
  checks.append('verify-only + archive one connection; occupied archive refused without RNFR')
 (O/'local-checks.json').write_text(json.dumps(dict(checks=checks,remote_modified=False,connections=0),indent=2)+'\n')
 print('PASS',checks)
+# Refresh pending candidates locally; never infer approval from filenames or hashes.
+session_path=O/'session.json'
+if session_path.exists():
+ session=json.loads(session_path.read_text(encoding='utf-8'))
+ pending=[]
+ for slot,folder in [('DRV0 T2715','t2715'),('timestamps T2731','t2731')]:
+  root=O.parent/'t2745'/folder;vp=root/'verification.json'
+  verification=json.loads(vp.read_text()) if vp.exists() else {}
+  artifacts=verification.get('artifacts',{})
+  nro=next((dict(path=str(root/name),**meta) for name,meta in artifacts.items() if name.endswith('.nro')),None)
+  pending.append(dict(candidate=slot,artifact=nro,evidence=str(vp),reported_status=verification.get('status','NOT_DELIVERED'),
+   blocked=['QEMU PASS not delivered','unique review PASS not delivered','ISA PASS not delivered','E2 final approval/receipt not delivered'],eligible=False))
+ for slot,folder in [('calibration T2734','calibration'),('CP capture T2736','cp')]:
+  root=O.parent/'t2745'/folder
+  pending.append(dict(candidate=slot,evidence=str(root),eligible=False,blocked=['Approved final NRO with local hash/size not delivered','QEMU/check_nro/unique review/ISA complete receipts not delivered']))
+ session.update(followup_task='T2750',pending_candidates=pending,deadline='2026-12-04T07:00:00+01:00',
+  policy='Wait for E2 delivery; upload each independently approved candidate without waiting for optional slots. Never reverify control or open an empty FTP connection. Keep configurations unchanged until complete restoration recipe and live revalidation. Pending data is informational, not an upload approval.')
+ session_path.write_text(json.dumps(session,indent=2,ensure_ascii=True)+'\n',encoding='utf-8')
