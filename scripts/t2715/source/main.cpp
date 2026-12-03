@@ -74,7 +74,7 @@ int main(){
  Thread timer{};alignas(4096) static unsigned char timer_stack[16384];
  Result tr=threadCreate(&timer,watchdog,nullptr,timer_stack,sizeof timer_stack,0x2b,-2);
  if(R_SUCCEEDED(tr))tr=threadStart(&timer);
- if(R_FAILED(tr)){journal.Put("ERROR watchdog unavailable; probe refused");return 5;}
  SwitchBackend backend;
+ if(R_FAILED(tr)){journal.Put("ERROR watchdog unavailable; probe refused");backend.Show({5,"watchdog unavailable; probe refused","watchdog",long(tr),errno},journal,path);return 5;}
  int result=Execute(journal,backend,path).code;measured.store(true);threadWaitForExit(&timer);threadClose(&timer);return result;
 }
