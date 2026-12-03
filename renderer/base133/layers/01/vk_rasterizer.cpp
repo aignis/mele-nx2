@@ -1,3 +1,4 @@
+#include "video_core/renderer_vulkan/r3_metrics.h"
 #include "video_core/renderer_vulkan/renderer_object_diagnostics.h"
 #include "common/elf_info.h"
 #include "video_core/renderer_vulkan/submit_draw_config.h"
@@ -224,6 +225,7 @@ void Rasterizer::EliminateFastClear() {
 }
 
 void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
+    R3::ObjectScope r3_object{0, []{return T8::Profile::Now();}};
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -283,11 +285,13 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
     DebugState.IncDrawCall();
 
+    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
     ResetBindings();
 }
 
 void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u32 stride,
                               u32 max_count, VAddr count_address) {
+    R3::ObjectScope r3_object{1, []{return T8::Profile::Now();}};
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -384,10 +388,12 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         DebugState.IncDrawCall();
     }
 
+    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
     ResetBindings();
 }
 
 void Rasterizer::DispatchDirect() {
+    R3::ObjectScope r3_object{2, []{return T8::Profile::Now();}};
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -427,10 +433,12 @@ void Rasterizer::DispatchDirect() {
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(1);
     DebugState.IncDispatch();
 
+    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
     ResetBindings();
 }
 
 void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
+    R3::ObjectScope r3_object{3, []{return T8::Profile::Now();}};
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -472,6 +480,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(1);
     DebugState.IncDispatch();
 
+    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
     ResetBindings();
 }
 
@@ -529,6 +538,7 @@ void Rasterizer::OnSubmit() {
 }
 
 bool Rasterizer::BindResources(const Pipeline* pipeline) {
+    R3::BindScope r3_bind{[]{return T8::Profile::Now();}};
     T1285::consumer=false;
     if (IsComputeImageCopy(pipeline) || IsComputeMetaClear(pipeline) ||
         IsComputeImageClear(pipeline)) {
@@ -558,33 +568,29 @@ bool Rasterizer::BindResources(const Pipeline* pipeline) {
     buffer_infos.clear();
     image_infos.clear();
 
-    bool uses_dma = false;
-
-    // Texture uploads can merge cached buffers. Resolve every stage's textures
-    // before taking the buffer handles that the draw/dispatch will consume.
+    const auto& plan = pipeline->GetBindingPlan();
+    // Invocation-owned indices: textures may change array cardinality each call.
+    std::array<Shader::Backend::Bindings, Shader::MaxStageTypes> buffer_stages{};
     Shader::Backend::Bindings binding{};
-    std::vector<std::pair<const Shader::Info*, Shader::Backend::Bindings>> buffer_stages;
+    set_writes.resize(plan.DescriptorWrites());
     push_data = MakeUserData(liverpool->regs);
-    for (const auto* stage : pipeline->GetStages()) {
-        if (!stage) {
-            continue;
-        }
-        set_writes.resize(set_writes.size() + stage->buffers.size() + stage->images.size() +
-                          stage->samplers.size());
+    std::size_t stage_index = 0;
+    for (const auto& entry : plan.Stages()) {
+        const auto* stage = entry.stage;
         stage->PushUd(binding, push_data);
-        buffer_stages.emplace_back(stage, binding);
-        binding.unified += stage->buffers.size();
-        binding.buffer += stage->buffers.size();
+        buffer_stages[stage_index++] = binding;
+        binding.unified += entry.buffer_count;
+        binding.buffer += entry.buffer_count;
         BindTextures(*stage, binding);
-        uses_dma |= stage->uses_dma;
     }
-    for (auto& [stage, buffer_binding] : buffer_stages) {
+    stage_index = 0;
+    for (const auto& entry : plan.Stages()) {
         T1285::consumer=snapshot_consumer;
-        BindBuffers(*stage, buffer_binding, push_data);
+        BindBuffers(*entry.stage, buffer_stages[stage_index++], push_data);
         T1285::consumer=false;
     }
 
-    if (uses_dma) {
+    if (plan.UsesDma()) {
         // We only use fault buffer for DMA right now.
         Common::RecursiveSharedLock lock{mapped_ranges_mutex};
         for (auto& range : mapped_ranges) {
@@ -1906,6 +1912,7 @@ void Rasterizer::EliminateFastClear() {
 }
 
 void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
+    R3::ObjectScope r3_object{0, []{return T8::Profile::Now();}};
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -1959,11 +1966,13 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
     DebugState.IncDrawCall();
 
+    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
     ResetBindings();
 }
 
 void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u32 stride,
                               u32 max_count, VAddr count_address) {
+    R3::ObjectScope r3_object{1, []{return T8::Profile::Now();}};
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -2053,10 +2062,12 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         DebugState.IncDrawCall();
     }
 
+    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
     ResetBindings();
 }
 
 void Rasterizer::DispatchDirect() {
+    R3::ObjectScope r3_object{2, []{return T8::Profile::Now();}};
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -2092,10 +2103,12 @@ void Rasterizer::DispatchDirect() {
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(1);
     DebugState.IncDispatch();
 
+    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
     ResetBindings();
 }
 
 void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
+    R3::ObjectScope r3_object{3, []{return T8::Profile::Now();}};
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -2133,6 +2146,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(1);
     DebugState.IncDispatch();
 
+    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
     ResetBindings();
 }
 
@@ -2190,6 +2204,7 @@ void Rasterizer::OnSubmit() {
 }
 
 bool Rasterizer::BindResources(const Pipeline* pipeline) {
+    R3::BindScope r3_bind{[]{return T8::Profile::Now();}};
     T1285::consumer=false;
     if (IsComputeImageCopy(pipeline) || IsComputeMetaClear(pipeline) ||
         IsComputeImageClear(pipeline)) {
@@ -2219,33 +2234,29 @@ bool Rasterizer::BindResources(const Pipeline* pipeline) {
     buffer_infos.clear();
     image_infos.clear();
 
-    bool uses_dma = false;
-
-    // Texture uploads can merge cached buffers. Resolve every stage's textures
-    // before taking the buffer handles that the draw/dispatch will consume.
+    const auto& plan = pipeline->GetBindingPlan();
+    // Invocation-owned indices: textures may change array cardinality each call.
+    std::array<Shader::Backend::Bindings, Shader::MaxStageTypes> buffer_stages{};
     Shader::Backend::Bindings binding{};
-    std::vector<std::pair<const Shader::Info*, Shader::Backend::Bindings>> buffer_stages;
+    set_writes.resize(plan.DescriptorWrites());
     push_data = MakeUserData(liverpool->regs);
-    for (const auto* stage : pipeline->GetStages()) {
-        if (!stage) {
-            continue;
-        }
-        set_writes.resize(set_writes.size() + stage->buffers.size() + stage->images.size() +
-                          stage->samplers.size());
+    std::size_t stage_index = 0;
+    for (const auto& entry : plan.Stages()) {
+        const auto* stage = entry.stage;
         stage->PushUd(binding, push_data);
-        buffer_stages.emplace_back(stage, binding);
-        binding.unified += stage->buffers.size();
-        binding.buffer += stage->buffers.size();
+        buffer_stages[stage_index++] = binding;
+        binding.unified += entry.buffer_count;
+        binding.buffer += entry.buffer_count;
         BindTextures(*stage, binding);
-        uses_dma |= stage->uses_dma;
     }
-    for (auto& [stage, buffer_binding] : buffer_stages) {
+    stage_index = 0;
+    for (const auto& entry : plan.Stages()) {
         T1285::consumer=snapshot_consumer;
-        BindBuffers(*stage, buffer_binding, push_data);
+        BindBuffers(*entry.stage, buffer_stages[stage_index++], push_data);
         T1285::consumer=false;
     }
 
-    if (uses_dma) {
+    if (plan.UsesDma()) {
         // We only use fault buffer for DMA right now.
         Common::RecursiveSharedLock lock{mapped_ranges_mutex};
         for (auto& range : mapped_ranges) {
