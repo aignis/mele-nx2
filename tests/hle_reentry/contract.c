@@ -5,6 +5,9 @@
 #include <stdlib.h>
 #include "hle_call.h"
 #include "guest_context.h"
+#include "profiler.h"
+#include "lift_hle_route.h"
+#include "lift_terminal_runtime.h"
 #include "import_map.h"
 #define THREAD_MAX 1
 #define LIFT_DIAG_PRINTF(...) ((void)0)
@@ -15,7 +18,14 @@ static unsigned failures,depth,max_depth,outer_mode,crossings;
 static const uint64_t *live_args[4];
 static LiftGuestContext rebound;
 static unsigned rebound_once;
-unsigned lift_yield_quota=4096,lift_quota_left __attribute__((visibility("hidden")))=4096;
+unsigned lift_yield_quota=4096;
+_Thread_local unsigned lift_quota_left __attribute__((visibility("hidden")))=4096;
+_Thread_local unsigned lift_preemptive_mode,native_backoff_rounds,lift_native_spin_left;
+static void native_progress(const char *event){(void)event;}
+static void native_backoff(void){failures++;puts("UNEXPECTED_NATIVE_BACKOFF");}
+void pf_event(unsigned k,uint64_t f,uintptr_t sp){(void)k;(void)f;(void)sp;}
+void pf_activate(void *p,uint64_t t){(void)p;(void)t;}
+void pf_reset(void *p){(void)p;}
 unsigned long long lift_quota_yields,lift_quota_skipped_hle;
 static int g_started=1,g_current_idx=-1;
 static unsigned g_hle_depth[THREAD_MAX+1];
@@ -90,3 +100,13 @@ int main(void){
  printf("REENTRY crossings=%u depth=%u skipped_hle=%llu failures=%u\n",crossings,max_depth,lift_quota_skipped_hle,failures);
  return failures?1:0;
 }
+
+/* Service/diagnostic fixtures; production dispatcher and context code remain real. */
+void hle_resolve_route(const char *n,LiftHleRoute *r){(void)n;memset(r,0,sizeof *r);}
+uint64_t hle_dispatch_route(const char *n,const uint64_t *a,LiftHleResult *o,const LiftHleRoute *r){(void)r;return hle_dispatch_frame(n,a,o);}
+unsigned lift_videoout_resolve(const char *n){(void)n;return 0;}
+unsigned lift_equeue_resolve(const char *n){(void)n;return 0;}
+int lift_videoout_dispatch_op(unsigned op,const char *n,const uint64_t *a,uint64_t *r){(void)op;return lift_videoout_dispatch(n,a,r);}
+int lift_equeue_dispatch_op(unsigned op,const char *n,const uint64_t *a,uint64_t *r){(void)op;return lift_equeue_dispatch(n,a,r);}
+void lift_terminal_values(const char *e,uint64_t a,uint64_t b,uint64_t c,uint64_t d){(void)e;(void)a;(void)b;(void)c;(void)d;}
+void lift_terminal_indirect(const char *e,uint64_t r,uint64_t f,uint64_t s,unsigned v,unsigned stop,const char *l){(void)e;(void)r;(void)f;(void)s;(void)v;(void)stop;(void)l;abort();}
