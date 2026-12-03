@@ -1,0 +1,19 @@
+{
+  "task": "T2632",
+  "status": "PASS_INCREMENTAL_DRIVER_ISA",
+  "library_sha256": "64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568",
+  "input_words": 1442702,
+  "linked_words": 1442702,
+  "members": 1,
+  "linked_spans": 7428,
+  "new_veneers": [],
+  "forbidden": 0,
+  "observed_sme_sve": 0,
+  "artifacts": {
+    "switch.elf": "3e14a0f0720e55676d94a79e3834c4e9be2261953ccc48b8555778c4662a512b",
+    "switch-nx2.elf": "70992b334580aa5fcb75b51aa735afe0aa2c5c53d892c93092cc9c4164188732",
+    "switch.map": "e83527a1fb952a0bb8155694567fcd49c7f586fb84a56b4bed389329ca624ce6",
+    "F4-R3-ME1.nro": "3770cd173686990d1a6690bc2a355f23835be790e64e828125f1f716a01c7d36"
+  },
+  "inherited": "T2440 F4 exact LOAD inputs except driver and libvulkan script replacement; no physical validation"
+}

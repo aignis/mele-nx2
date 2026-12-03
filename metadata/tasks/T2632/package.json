@@ -1,6 +1,6 @@
 {
   "task": "T2632",
-  "status": "LINK_QEMU_CHECK_NRO_PASS_ISA_PENDING",
+  "status": "LINK_QEMU_CHECK_NRO_ISA_PASS_REVIEW_PENDING_HOLD",
   "reference": "F4-V1, decision830",
   "candidate": {
     "path": "out/t2632/F4-R3-ME1.nro",
@@ -209,7 +209,7 @@
       "Persistent visible status not integrated; physical measurement gate pending"
     ]
   },
-  "hold": "No FTP; pending R1 cause and T2638 recomposition",
+  "hold": "No FTP; T2638 recomposition, R1 cause and persistent visible instrumentation pending",
   "receipts": {
     "out\\t2632\\tests\\tests.json": "8612091dfb923d21f38ee86e035f4ae8a048f1beb36d55ce43a5d31c07939a2a",
     "out\\t2632\\tests\\qemu.json": "2f1f346fb7af60b230a2731c2d1ff6370945a27b77b4f871333436a6817f0baa",
@@ -220,5 +220,19 @@
     "out\\t2632\\archive.json": "3de6ae2955d57014aa3b938eb94e99208ac45fa8b45e09e9a16eabefe6658fea",
     "out\\t2632\\identity.json": "d6fbfd323e7768f7a2c6770e3c28fab5c43ce4bafcef4e454b8942cf94eb9b29",
     "out\\t2632\\verification.json": "7be1f27398875358235889bdce9ad1b44924ab6e03413233226d21c558a2a036"
+  },
+  "isa": {
+    "isa": {
+      "receipt": "out\\t2632\\isa\\receipt.json",
+      "sha256": "c3528b234a0b8e273718cee671c017d753e0149561bc30b0dec3476cbf6a8ae7",
+      "words": 2932462,
+      "spans": 5652
+    },
+    "isa-driver": {
+      "receipt": "out\\t2632\\isa-driver\\receipt.json",
+      "sha256": "b7b67e0d61d12cfaa07891f4ad98c81f0232a5b734dd3669fbc9c3c9bd65119c",
+      "words": 1442702,
+      "spans": 7428
+    }
   }
 }
