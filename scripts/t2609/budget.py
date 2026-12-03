@@ -11,6 +11,6 @@ for name,count in [('image',16384),('sampler',65535)]:
  raw=sizes[name]*count;backing=raw if raw<=2097152 else ((raw+2097151)//2097152)*2097152
  meta=count*4+((count+63)//64)*8
  rows.append(dict(pool=name,slots=count,element_bytes=sizes[name],backing_bytes=backing,metadata_requested_bytes=meta,control_bytes=sizes['pool'],maximum_requested_bytes=backing+meta+sizes['pool']))
-result=dict(status='TARGET_ABI_BUDGET',source_commit=d['source_commit'],pools=rows,combined_maximum_requested_bytes=sum(x['maximum_requested_bytes'] for x in rows),idle_requested_bytes=2*sizes['pool'],allocation='Backing and both metadata vectors allocated only on first Insert. Fixed reserve sizes prevent later growth; libstdc++ reserve requests exact element count.',limits=['Allocator rounding/headers/fragmentation excluded; not measured physical peak. Sampler hash map and image payloads not part of slot-pool budget.'])
+result=dict(status='TARGET_ABI_BUDGET',source_commit=d['source_commit'],pools=rows,combined_maximum_requested_bytes=sum(x['maximum_requested_bytes'] for x in rows),idle_pool_control_bytes=2*sizes['pool'],idle_dynamic_requested_bytes=0,allocation='Backing and both metadata vectors allocated only on first Insert. Fixed reserve sizes prevent later growth; libstdc++ reserve requests exact element count.',limits=['Allocator rounding/headers/fragmentation excluded; not measured physical peak. Sampler hash map and image payloads not part of slot-pool budget.'])
 (O/'budget.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
 

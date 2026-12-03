@@ -1,0 +1,27 @@
+{
+  "task": "T2609",
+  "source_commit": "20ab9dc42291487f50e200b627c45a690c39f255",
+  "baseline": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/libvideocore-f2.a",
+  "baseline_sha256": "c39c5846ddac01e902a4a15c75c0e75d1e44a327c702003aa2bdfd1dbb838579",
+  "replacement_archive": "/mnt/v/masseffect/me1-sw2/out/t2609/libvideocore-t2609.a",
+  "replacement_sha256": "4a9089be96dc2496e85d74f42a5135c5168ffe0884da300688035d4e7faa3555",
+  "member_count": 187,
+  "recompiled_members": [
+    "backend.cpp.o",
+    "src__video_core__amdgpu__liverpool.cpp.o",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+    "src__video_core__texture_cache__blit_helper.cpp.o",
+    "src__video_core__texture_cache__image.cpp.o",
+    "src__video_core__texture_cache__image_view.cpp.o",
+    "src__video_core__texture_cache__sampler.cpp.o",
+    "src__video_core__texture_cache__texture_cache.cpp.o",
+    "src__video_core__texture_cache__tile_manager.cpp.o"
+  ],
+  "composition": "Replace renderer archive only in a clean F4 link recipe; use matching whole archive group flags and unchanged other F4 inputs. Never select old individual renderer objects after this archive.",
+  "gates": [
+    "Final NRO requires QEMU/check_nro/ISA/review; no FTP authorized here."
+  ],
+  "provenance": "PARTIAL: 11 generated compile receipts; inherited members and external headers preserved by hash, not newly accredited."
+}
