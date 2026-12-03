@@ -4,7 +4,7 @@ Use --build to compile/link; otherwise validate the frozen base and write the pl
 All material required across turns is retained under --out, including sources.
 """
 from pathlib import Path
-import argparse,hashlib,io,json,subprocess,tarfile
+import argparse,hashlib,io,json,subprocess,tarfile,struct
 
 R=Path('/mnt/v/masseffect/me1-sw2')
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -46,6 +46,28 @@ if a.build:
  nm=subprocess.check_output(['aarch64-linux-gnu-nm',str(O/'thor.elf')],text=True)
  for symbol in ['me1_math_resolve','me1_math_dispatch_op','me1_math_dispatch_frame','hle_resolve_route','hle_dispatch_route']:
   assert sum(line.endswith(' '+symbol)for line in nm.splitlines())==1,symbol
+ symbols={l.split()[-1]:int(l.split()[0],16)for l in nm.splitlines()if len(l.split())==3}
+ oldnm=subprocess.check_output(['aarch64-linux-gnu-nm',str(base/'thor.elf')],text=True)
+ oldsymbols={l.split()[-1]:int(l.split()[0],16)for l in oldnm.splitlines()if len(l.split())==3}
+ def relocate(pc):
+  value=int(pc,16);addr,key=max((v,k)for k,v in oldsymbols.items()if v<=value and k in symbols);return hex(symbols[key]+value-addr)
+ manifest=json.loads((base/'thor-manifest.json').read_text())
+ for row in manifest['application_probes']+manifest['task_probes']:row['host_pc']=relocate(row['host_pc'])
+ for key in ['host_pc','success_host_pc']:manifest['ret_probe'][key]=relocate(manifest['ret_probe'][key])
+ binary=(O/'thor.elf').read_bytes();offset=struct.unpack_from('<Q',binary,32)[0];entry,count=struct.unpack_from('<HH',binary,54)
+ def word(v):
+  for i in range(count):
+   typ,flags,pos,va,pa,fs,ms,align=struct.unpack_from('<IIQQQQQQ',binary,offset+i*entry)
+   if typ==1 and va<=v<va+fs:return struct.unpack_from('<I',binary,pos+v-va)[0]
+  raise ValueError(v)
+ rows=manifest['application_probes']+manifest['task_probes']+[manifest['ret_probe']]
+ for row in rows:assert word(int(row['host_pc'],16))==int(row['original'],16),row
+ manifest['binary']=dict(path=str(O/'thor.elf'),sha256=sha(O/'thor.elf'))
+ for row in manifest['retained_inputs']:
+  if row['path']in new:row.update(path=new[row['path']],sha256=sha(new[row['path']]))
+ (O/'thor-manifest.json').write_text(json.dumps(manifest,indent=2))
+ (O/'symbols.json').write_text(json.dumps({k:symbols[k]for k in ['g_threads','vo_flips','me1_math_resolve','me1_math_dispatch_op']}))
+ plan['functional_probes_checked']=len(rows)
  plan.update(status='BUILT_NOT_RUN_NOT_MEASURED',on_sha256=sha(O/'thor.elf'),map_sha256=sha(O/'thor.map'),selected_objects={n:sha(O/(n+'.o'))for n in old})
  (O/'recipe.json').write_text(json.dumps(plan,indent=2))
 print(plan['status'])
