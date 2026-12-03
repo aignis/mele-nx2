@@ -1,0 +1,124 @@
+{
+  "source_commit": "1735ee74f786578e0c0a5b5c82b884acc2dcb888",
+  "sources": [
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "sha256": "89f96b4bfa67d5d261a5b236c246caa15990c49be93e139342415ba55cbdd3e2",
+      "blob_equal": true
+    },
+    {
+      "path": "renderer/base133/layers/09/liverpool.cpp",
+      "sha256": "76839bb800d35efeafa6fcdfd405a8a912103f345a1411e968f7d6d0c5df4ffc",
+      "blob_equal": true
+    },
+    {
+      "path": "renderer/base133/layers/01/t2552_consume_hooks.h",
+      "sha256": "087d704d6b3dea1503b140e72202d52c45e5721757131c3a0747776ea98d936c",
+      "blob_equal": true
+    },
+    {
+      "path": "renderer/base133/layers/01/t2004_owned_submit.h",
+      "sha256": "7ef1d9e0bcdfb3ae41f1d8b1f85cb03b63bfa83f22617cffa55b8d74789a2782",
+      "blob_equal": true
+    },
+    {
+      "path": "renderer/base133/layers/01/t8_invalidation_queue.h",
+      "sha256": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8",
+      "blob_equal": true
+    },
+    {
+      "path": "renderer/base133/layers/01/t2217_trace.h",
+      "sha256": "eb0ddd3b5a0333d068efa6764f7b11de2a384cc98b2286839529f6a71c0ca6b5",
+      "blob_equal": true
+    },
+    {
+      "path": "renderer/base133/layers/01/lift_videocore_abi.h",
+      "sha256": "9ee55aaa8d6cafc2cf35535cf3be53395ac77a243fc36a6a7d7d61ef462baf59",
+      "blob_equal": true
+    },
+    {
+      "path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+      "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+      "blob_equal": true
+    },
+    {
+      "path": "scripts/t2512/bank.py",
+      "sha256": "b3a8ea936898e7b99e350deb58316b0c6aca717588fc5a0ddbcd197a598bcf58",
+      "blob_equal": true
+    },
+    {
+      "path": "scripts/t2004/worker_bank.py",
+      "sha256": "4745e2137f848a0d72ef0ee57ab14e1f10899e1573a99220c6bdda92f90ef044",
+      "blob_equal": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "out/t2552/bank.cpp",
+      "sha256": "d3746aa259a8e3ee369093c5bdc13b0f2733f0961aa7eda9f2ec6efa1b1c7435"
+    },
+    {
+      "path": "out/t2552/plain-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2552/plain-run.log",
+      "sha256": "43851065472964e57a00e18638546281ebd278aa1811349c7f1a3157441922dd"
+    },
+    {
+      "path": "out/t2552/asan-ubsan-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2552/asan-ubsan-run.log",
+      "sha256": "43851065472964e57a00e18638546281ebd278aa1811349c7f1a3157441922dd"
+    },
+    {
+      "path": "out/t2552/tsan-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2552/tsan-run.log",
+      "sha256": "43851065472964e57a00e18638546281ebd278aa1811349c7f1a3157441922dd"
+    },
+    {
+      "path": "out/t2552/result.json",
+      "sha256": "4b20708c9584bb88add8b3018172c06506960670fc588338c6cddb6b9c7e2310"
+    },
+    {
+      "path": "out/t2552/arm64-0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2552/arm64-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2552/arm64-2.log",
+      "sha256": "43851065472964e57a00e18638546281ebd278aa1811349c7f1a3157441922dd"
+    },
+    {
+      "path": "out/t2552/bank-arm64",
+      "sha256": "103ca7ba0ffd2fed722092f6cf8362b2b16d377b97d449eed10d84bac20e3701"
+    },
+    {
+      "path": "out/t2552/qemu.json",
+      "sha256": "4af526d3149be4e9319473ad1ad9f63af281a0deeb191652c06332be657c3b65"
+    },
+    {
+      "path": "out/t2552/source-paths.json",
+      "sha256": "100d4273559a4b2cb58da19983dad8f30ff30c01daadf17d8f50c8c95e3329f5"
+    },
+    {
+      "path": "out/t2552/sources.json",
+      "sha256": "ca5c83a37324b3f56942d4971e95c9ae87448d073c71147f79d01e37f21aa02f"
+    }
+  ],
+  "limits": [
+    "Production admission/FIFO/CP publication/worker/ticket methods; controlled packet decoder and Vulkan tail",
+    "No Switch object/NRO or physical run",
+    "E3 writer adapter and full capture coverage pending",
+    "Base integration retains synchronous submission wait; T2538 untouched"
+  ],
+  "contract": "renderer/base133/layers/01/t2552_consume_hooks.h"
+}

@@ -2,6 +2,16 @@
 import pathlib,subprocess,sys,json
 R=pathlib.Path(sys.argv[1]);O=pathlib.Path('/mnt/v/masseffect/me1-sw2/out/t2552');O.mkdir(parents=True,exist_ok=True)
 W=pathlib.Path('/tmp/me1-build/t2552');W.mkdir(parents=True,exist_ok=True)
+import hashlib
+source_commit=subprocess.check_output(['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git','rev-parse','1735ee74'],text=True).strip()
+paths=['renderer/base133/layers/01/backend.cpp','renderer/base133/layers/09/liverpool.cpp','renderer/base133/layers/01/t2552_consume_hooks.h','renderer/base133/layers/01/t2004_owned_submit.h','renderer/base133/layers/01/t8_invalidation_queue.h','renderer/base133/layers/01/t2217_trace.h','renderer/base133/layers/01/lift_videocore_abi.h','renderer/base133/base/video_core/amdgpu/liverpool.h','scripts/t2512/bank.py','scripts/t2004/worker_bank.py']
+# Freeze exact blobs inside the same invocation; no mutable checkout sources.
+R=W/'frozen'
+source_rows=[]
+for path in paths:
+ b=subprocess.check_output(['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git','show',source_commit+':'+path]);p=R/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);assert p.read_bytes()==b
+ source_rows.append(dict(path=path,sha256=hashlib.sha256(b).hexdigest(),blob_equal=True))
+(O/'sources.json').write_text(json.dumps(dict(source_commit=source_commit,sources=source_rows),indent=2))
 s=(R/'scripts/t2512/bank.py').read_text();s=s.split("cpp+=r'''\nusing namespace std::chrono_literals;")[0]
 s=s.replace("'/tmp/me1-build/t2512-candidate'","'/tmp/me1-build/t2552'")
 sys.argv=[sys.argv[0],str(R),str(O)];ns={};exec(s,ns);cpp=ns['cpp']
