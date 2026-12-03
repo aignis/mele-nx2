@@ -1,7 +1,7 @@
 """Recheck added counters/dispatch telemetry with the established T2581 bank."""
 from pathlib import Path
 import subprocess,fcntl,json,hashlib
-R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2597-thor-tree';P=R/'out/t2581-calls-02';B=Path('/tmp/me1-build/t2597/qemu');B.mkdir(exist_ok=False)
+R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2597-thor-tree';P=R/'out/t2581-calls-02';B=Path('/tmp/me1-build/t2597/qemu');B.mkdir(parents=True,exist_ok=False)
 old=(P/'bridge.S').read_text();old=old[old.index('.global run_original'):]
 (B/'bridge.S').write_text((O/'bridge.S').read_text()+'\n.text\n'+old)
 source=subprocess.check_output(['git','--git-dir='+str(R/'.git'),'show','b2f9dbf7:tests/t2581/bank.cpp']);(B/'bank.cpp').write_bytes(source)
