@@ -1,0 +1,26 @@
+{
+  "status": "PASS_ASAN_UBSAN",
+  "command": [
+    "clang++-19",
+    "-std=c++23",
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-I/tmp/me1-build/t2607-tests",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2611/work/source/renderer/base133/base",
+    "/tmp/me1-build/t2607-tests/bank.cpp",
+    "-o",
+    "/tmp/me1-build/t2607-tests/bank"
+  ],
+  "output": "PASS stable addresses, 200000 model operations, GC unlink/destruction, reuse, bool stop, lifetime; 12403 checks\n",
+  "exhaustion_returncode": -6,
+  "source_headers": {
+    "common/stable_slot_vector.h": "4d95c97227b335d53a41aed240ca148ab4429d54cf46634d00bc7fa84e365b9e",
+    "common/intrusive_lru_cache.h": "91b3b9f59a87ec3a987b77b17d4405ec10251fd1c95c20430a3322bc25ce9128",
+    "common/slot_vector.h": "42f48c2061a1be895173b742876a2bdcf1a40a86c00a329e48079dc7f60a3553"
+  },
+  "limits": [
+    "Host allocator/assert stubs; no Vulkan device or physical Switch acceptance."
+  ]
+}
