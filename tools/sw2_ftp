@@ -227,6 +227,27 @@ def cmd_put(args: argparse.Namespace) -> int:
     return 0 if ok else 3
 
 
+def verify_remote_sha256(ftp, remote, expected_bytes, expected_sha):
+    """Hash a complete RETR stream without creating another local binary copy."""
+    count = 0
+    digest = hashlib.sha256()
+    def consume(data):
+        nonlocal count
+        count += len(data)
+        if count > expected_bytes:
+            raise ValueError('Remote hash stream exceeds expected size: '+remote)
+        digest.update(data)
+    size = ftp_size(ftp, remote)
+    if size != expected_bytes:
+        raise ValueError('Remote hash SIZE mismatch: '+remote)
+    ftp.retrbinary('RETR '+remote, consume)
+    actual = digest.hexdigest()
+    if count != expected_bytes or actual != expected_sha:
+        raise ValueError('Remote SHA256 mismatch: '+remote)
+    return dict(method='RETR_STREAM_SHA256', bytes=count, remote_size=size,
+                sha256=actual, verified=True, local_copy_created=False)
+
+
 def cmd_put_batch(args):
     """Preflight the whole batch; publish each verified temporary with RNFR/RNTO."""
     import uuid
@@ -239,7 +260,11 @@ def cmd_put_batch(args):
         if args.attempts != 1:
             raise ValueError("put-batch requires --attempts 1")
         manifest = Path(args.manifest).resolve()
-        entries = json.loads(manifest.read_text())["files"]
+        batch = json.loads(manifest.read_text())
+        entries = batch['files']
+        archives = batch.get('archive_nro', [])
+        if any(not isinstance(n,str) or n != posixpath.basename(n) or not n.endswith('-ME1.nro') or n.startswith('133') or any(c in n for c in '\\/:\r\n') for n in archives) or len(set(archives)) != len(archives):
+            raise ValueError('Invalid archive NRO names')
         if not isinstance(entries, list) or not entries:
             raise ValueError("files must be a nonempty array")
         protected_inputs.update((manifest.parent / entry['local']).resolve() for entry in entries)
@@ -259,6 +284,8 @@ def cmd_put_batch(args):
                     remote != norm_remote(remote) or remote == '/' or
                     any(c in remote for c in ('\r', '\n', '\\'))):
                 raise ValueError("remote must be a canonical absolute file path")
+            if posixpath.basename(remote) in archives:
+                raise ValueError('Cannot archive a batch target')
             if remote in seen:
                 raise ValueError("duplicate remote path")
             seen.add(remote)
@@ -278,6 +305,11 @@ def cmd_put_batch(args):
         ftp = ftp_connect(args.host, args.port, args.timeout, attempts=1)
         for record in receipt['files']:
             current = record
+            if record['input'].get('verify_only', False):
+                record['integrity'] = verify_remote_sha256(ftp, record['remote'], record['bytes'], record['sha256'])
+                record['status'] = 'existing_verified'
+                write_json(args.receipt, receipt)
+                continue
             record['status'] = 'uploading'
             write_json(args.receipt, receipt)
             mkdir_components(ftp, posixpath.dirname(record['remote']))
@@ -290,8 +322,25 @@ def cmd_put_batch(args):
             record['status'] = 'publishing'
             write_json(args.receipt, receipt)
             ftp.rename(temporary, posixpath.basename(record['remote']))
+            if getattr(args, 'verify_remote_sha256', False):
+                record['integrity'] = verify_remote_sha256(ftp, record['remote'], record['bytes'], record['sha256'])
             record.update(status='published', published=True)
             write_json(args.receipt, receipt)
+        current = None
+        if archives:
+            source = set(list_entries(ftp, '/switch'))
+            destination = set(list_entries(ftp, '/switch/old'))
+            if any(n not in source or n in destination for n in archives):
+                raise ValueError('Archive source missing or destination occupied')
+            receipt['archives'] = []
+            for name in archives:
+                rec = dict(source='/switch/'+name, destination='/switch/old/'+name, status='requested')
+                receipt['archives'].append(rec)
+                write_json(args.receipt, receipt)
+                ftp.rename(rec['source'], rec['destination'])
+                rec['status'] = 'archived'
+                write_json(args.receipt, receipt)
+        receipt['inventory'] = {d:list_entries(ftp,d) for d in ('/switch','/switch/old')} if archives else {}
         receipt['complete'] = True
     except (OSError, EOFError, ftplib.Error, ValueError, KeyError, TypeError) as exc:
         receipt['error'] = f"{type(exc).__name__}: {exc}"
@@ -1027,6 +1076,7 @@ def build_parser() -> argparse.ArgumentParser:
                     'Example: sw2_ftp put-batch manifest.json --receipt recibo.json --attempts 1\n'
                     'One connection attempt on selected port (no fallback); published files are not rolled back.\n'
                     'A failed rename may have completed remotely: inspect receipt before manual retry.')
+    p_batch.add_argument("--verify-remote-sha256", action="store_true", help="Verify published bytes by streaming RETR SHA256; no local NRO copy")
     p_batch.add_argument("manifest")
     p_batch.add_argument("--receipt", required=True)
     p_batch.add_argument("--attempts", type=int, choices=[1], default=1)
