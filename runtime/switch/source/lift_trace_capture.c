@@ -12,7 +12,15 @@ extern uint64_t t2217_trace_status(uint64_t*,uint64_t);
 extern int t2217_trace_arm(void);
 extern int t2217_trace_read(uint64_t,LiftRtEvent*);
 extern void t2217_trace_stop(void);
+#if defined(LIFT_RENDERER_CAPTURE_ONLY) && LIFT_RENDERER_CAPTURE_ONLY
+/* Renderer-only diagnostic: keep the runtime synchronization ABI trace-OFF. */
+#define lift_threads_trace_snapshot_final() ((void)0)
+#define lift_threads_trace_snapshot() ((void)0)
+#define NATIVE_COVERAGE "renderer_only_no_runtime_thread_inventory"
+#else
 extern void lift_threads_trace_snapshot_final(void);
+#define NATIVE_COVERAGE "wrapped_libnx_create_close_and_explicit_self_only_256_lifetime_registrations_no_process_census"
+#endif
 #define DURATION UINT64_C(60000000000)
 #define SEAL_TIMEOUT UINT64_C(2000000000)
 enum { OFF, ACTIVE, STOPPING, DONE, FAILED };
@@ -69,7 +77,7 @@ static int verify_binary(void){
 static void finish(void){
  int verified=0;if(!io_error)verified=verify_binary();if(binfd>=0){if(close(binfd))fail(errno);binfd=-1;}
  char a[300],b[300],c[300],d[300],json[3000];words(a,sizeof a,initial);words(b,sizeof b,on);words(c,sizeof c,off);words(d,sizeof d,status);
- int n=snprintf(json,sizeof json,"{\"schema\":2,\"build\":\"%s\",\"run\":\"%s\",\"configuration\":{\"explicit_activation\":true,\"default_off\":true,\"duration_s\":60,\"runtime_trace\":1,\"native_coverage\":\"wrapped_libnx_create_close_and_explicit_self_only_256_lifetime_registrations_no_process_census\",\"renderer_trace\":1},\"status\":%s,\"cursor\":%"PRIu64",\"arm\":%s,\"stop\":%s,\"window\":{\"start_ns\":%"PRIu64",\"end_ns\":%"PRIu64",\"required_ns\":%"PRIu64"},\"persistence_verified\":%s,\"persisted_records\":%"PRIu64",\"io_errno\":%d,\"errors\":%s,\"lost\":%"PRIu64",\"binary\":\"trace-abi2.bin\",\"binary_fnv1a64\":\"%016"PRIx64"\",\"status_history\":[{\"phase\":\"initial\",\"status\":%s},{\"phase\":\"armed\",\"status\":%s},{\"phase\":\"stopped\",\"status\":%s},{\"phase\":\"sealed\",\"status\":%s}]}\n",lift_session_build(),lift_session_run(),d,cursor,armed?"true":"false",stopped?"true":"false",start,end,DURATION,verified?"true":"false",written,io_error,io_error?"[\"capture_or_persistence_failed\"]":"[]",status[5],digest,a,b,c,d);
+ int n=snprintf(json,sizeof json,"{\"schema\":2,\"build\":\"%s\",\"run\":\"%s\",\"configuration\":{\"explicit_activation\":true,\"default_off\":true,\"duration_s\":60,\"runtime_trace\":1,\"native_coverage\":\"" NATIVE_COVERAGE "\",\"renderer_trace\":1},\"status\":%s,\"cursor\":%"PRIu64",\"arm\":%s,\"stop\":%s,\"window\":{\"start_ns\":%"PRIu64",\"end_ns\":%"PRIu64",\"required_ns\":%"PRIu64"},\"persistence_verified\":%s,\"persisted_records\":%"PRIu64",\"io_errno\":%d,\"errors\":%s,\"lost\":%"PRIu64",\"binary\":\"trace-abi2.bin\",\"binary_fnv1a64\":\"%016"PRIx64"\",\"status_history\":[{\"phase\":\"initial\",\"status\":%s},{\"phase\":\"armed\",\"status\":%s},{\"phase\":\"stopped\",\"status\":%s},{\"phase\":\"sealed\",\"status\":%s}]}\n",lift_session_build(),lift_session_run(),d,cursor,armed?"true":"false",stopped?"true":"false",start,end,DURATION,verified?"true":"false",written,io_error,io_error?"[\"capture_or_persistence_failed\"]":"[]",status[5],digest,a,b,c,d);
  int metadata_ok=0;
  if(n<=0||(size_t)n>=sizeof json)fail(EOVERFLOW);
  else if(full_write(jsonfd,json,(size_t)n)){if(fsync(jsonfd))fail(errno);else metadata_ok=1;}
