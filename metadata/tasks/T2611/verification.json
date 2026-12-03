@@ -1,6 +1,6 @@
 {
   "task": "T2611",
-  "status": "LINK_CHECK_NRO_PASS_QEMU_ISA_REVIEW_PENDING",
+  "status": "PASS_QEMU_CHECK_NRO_ISA_REVIEW_REQUESTED",
   "artifacts": {
     "switch.elf": {
       "sha256": "70d573a32e85c6a7684caf7ba1c5af2a6c8c3977a2bf0b9bc01f160a6fbaf212",
@@ -20,5 +20,6 @@
     }
   },
   "identity_sha256": "8d4e3d466c3e8059aac5e8ec1508d3967db75a70c5e7e528dd921a074cda01c7",
-  "provenance": "Inherited inputs conserved by hash, no global source-to-object PASS"
+  "provenance": "Inherited inputs conserved by hash, no global source-to-object PASS",
+  "review": "Single independent review requested after check_nro through async request; result pending. E2 must wait for PASS before FTP."
 }

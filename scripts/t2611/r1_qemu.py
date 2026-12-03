@@ -1,7 +1,7 @@
 from pathlib import Path
 import subprocess,json,hashlib,tarfile,io
 O=Path('/mnt/v/masseffect/me1-sw2/out/t2611');W=O/'tests';C=O/'cross';C.mkdir(exist_ok=True)
-subprocess.run(['apt-get','download','libstdc++-13-dev-arm64-cross'],cwd=C,check=True,capture_output=True)
+if not list(C.glob('*.deb')): subprocess.run(['apt-get','download','libstdc++-13-dev-arm64-cross'],cwd=C,check=True,capture_output=True)
 p=list(C.glob('*.deb'));assert len(p)==1;
 with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(['dpkg-deb','--fsys-tarfile',str(p[0])]))) as t:
  t.extractall(C/'extracted',members=[m for m in t.getmembers() if m.isfile() and 'include/c++/' in m.name],filter='data')

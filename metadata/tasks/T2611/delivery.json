@@ -1,0 +1,34 @@
+{
+  "task": "T2611",
+  "status": "LOCAL_GATES_PASS_REVIEW_PENDING",
+  "branch": "entrega/2611-r1-nro",
+  "source_commit": "32bd8a0950238d146bf344ad5e1a2373ddb5c302",
+  "base": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "nro": "V:\\masseffect\\me1-sw2\\out\\t2611\\F4-R1-ME1.nro",
+  "bytes": 122683448,
+  "sha256": "2c450e4e66fbb70e74878c3a1f0c313a7cdc5e2fc74f1f5323f944556789f769",
+  "gates": {
+    "switch_consumers": 11,
+    "archive_members": 187,
+    "inherited_members": 176,
+    "sanitizers": "PASS",
+    "qemu_audio": "PASS",
+    "qemu_r1_arm64": "PASS",
+    "check_nro": "PASS",
+    "isa": "PASS_INCREMENTAL_RENDERER_ISA",
+    "review": "REQUESTED_PENDING"
+  },
+  "occupancy": "R1_POOLS current/peak/limits and requested bytes; sampled sequentially under existing pool locks at gc_tick 0 and each 256 calls; stderr only.",
+  "persistent_material": "out/t2611/work/source, work/objects, tests, cross, t2609-external-dependencies.tar.gz; no necessary material only in /tmp.",
+  "limitations": [
+    "No performance improvement accepted before comparable physical measurement.",
+    "Provenance PARTIAL: 11 new object receipts; inherited members and external headers preserved by hash.",
+    "No FTP performed; independent review must pass before E2 upload.",
+    "Maximum combined requested slot-pool bytes 19212444; excludes allocator overhead/fragmentation, map and GPU resources."
+  ],
+  "disk_free_bytes": {
+    "C:/": 272972484608,
+    "V:/": 190345641984
+  },
+  "utc": "2026-12-03T16:31:52.901594+00:00"
+}
