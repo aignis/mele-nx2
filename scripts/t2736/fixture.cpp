@@ -42,6 +42,11 @@ int main(int argc,char** argv){assert(argc==3);assert(!lift_r0v3_enabled());
  const std::string mode=argv[2];uint64_t budget=mode=="budget"?1024:8*1024*1024;
  assert(!r0v3_begin(argv[1],42,budget));
  if(mode=="source_bound"){R0V3Event e{};e.kind=RV_SEND;lift_r0v3_event(&e,(void*)1,16*1024*1024+1);}
+ else if(mode=="external"){
+  uint32_t packet[]={0xc0001000,123};int source,task,stream;
+  T2736::Emit(RV_EXTERNAL_ROOT,&source,&task,nullptr,0,packet,2,0,2,3,packet,sizeof packet);
+  T2736::Emit(RV_BIND,&source,&task);T2736::Enter(&source,&task,3);T2736::Emit(RV_STREAM,&source,nullptr,&stream,0,packet,2,0,2);T2736::Packet(&source,&stream,packet,2,2);T2736::Leave(&source,&task);
+ }
  else if(mode=="budget"){uint32_t payload[1024]{};T2736::Emit(RV_SEND,nullptr,nullptr,nullptr,0,payload,1024,0,0,0,payload,sizeof payload);}
  else if(mode=="invalid"){uint32_t bad=0x40000000;int stream;T2736::Enter((void*)1,(void*)2);T2736::Emit(RV_BIND,(void*)1,(void*)2,nullptr,7);T2736::Emit(RV_STREAM,(void*)1,nullptr,&stream,0,&bad,1,0,0);T2736::Packet((void*)1,&stream,&bad,1,0);}
  else if(mode=="overflow"){

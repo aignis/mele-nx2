@@ -1,7 +1,7 @@
 """Standalone V3 CP diagnostic reader. Does not change or relax E2's V2 reader."""
 from pathlib import Path
 import struct,hashlib,json,sys
-NAMES={1:'SEND',2:'OWN',3:'BIND',4:'ENTER',5:'LEAVE',6:'STREAM',7:'PACKET',8:'EDGE',9:'CPU_WRITE',10:'GPU_RECORD',11:'CP_DONE',12:'FRAME',13:'ERROR',14:'END'}
+NAMES={1:'SEND',2:'OWN',3:'BIND',4:'ENTER',5:'LEAVE',6:'STREAM',7:'PACKET',8:'EDGE',9:'CPU_WRITE',10:'GPU_RECORD',11:'CP_DONE',12:'FRAME',13:'ERROR',14:'END',15:'EXTERNAL_ROOT'}
 def read(path):
  data=Path(path).read_bytes();assert len(data)>=128 and data[:7]==b'ME1CPv3' and struct.unpack_from('<I',data,8)[0]==3,'bad V3 header'
  pos=128;seq=0;events=[];groups={};end=None;errors=[]
@@ -36,6 +36,8 @@ def read(path):
   if k=='SEND':sent[e['stream'],e['aux']]=e
   if k=='OWN':
    r=sent.get((e['stream'],e['aux']));owned[e['address'],e['route']]=dict(send=r,own=e)
+  if k=='EXTERNAL_ROOT':
+   roots[src,task,e['address'],e['route']]=dict(send=e,own=e)
   if k=='BIND':
    bound[key]=dict(ticket=e['ticket'],queue=src,task_version=e['seq'])
    if e['address']:roots[src,task,e['address'],e['route']]=owned.get((e['address'],e['route']))

@@ -7,7 +7,7 @@ rows=[]
 for mode,san in [('plain',[]),('asan-ubsan',['-fsanitize=address,undefined'])]:
  exe=B/mode;cmd=['clang++-19','-std=c++23','-O1','-g','-pthread','-DR0V3_TEST',*san,'-I'+str(R/'renderer/base133/layers/01'),str(R/'scripts/t2736/fixture.cpp'),str(R/'runtime/switch/source/t2736/capture.cpp'),'-o',str(exe)]
  p=subprocess.run(cmd,capture_output=True,text=True);(O/(mode+'-compile.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
- for fixture in ['normal','invalid','budget','source_bound','overflow']:
+ for fixture in ['normal','external','invalid','budget','source_bound','overflow']:
   path=B/(mode+'-'+fixture);p=subprocess.run([str(exe),str(path),fixture],capture_output=True,text=True,timeout=60);(O/(mode+'-'+fixture+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,p.stdout+p.stderr
   file=Path(str(path)+'.partial');result=reader.read(file);shutil.copyfile(file,O/file.name)
   if fixture=='normal':
@@ -20,6 +20,8 @@ for mode,san in [('plain',[]),('asan-ubsan',['-fsanitize=address,undefined'])]:
    # Header/payload corruption and abrupt termination are explicitly rejected.
    truncated=O/(mode+'-interrupted.partial');truncated.write_bytes(file.read_bytes()[:-100]);assert not reader.read(truncated)['accepted_diagnostic_prefix']
    corrupt=O/(mode+'-corrupt.partial');d=bytearray(file.read_bytes());d[288]^=1;corrupt.write_bytes(d);assert not reader.read(corrupt)['accepted_diagnostic_prefix']
+  elif fixture=='external':
+   assert result['accepted_diagnostic_prefix'],result['errors'];packet=next(e for e in result['events']if e['kind']=='PACKET');assert packet['binding']['ticket'] is None and packet['binding']['queue_id']==3 and packet['packet_guest_va'] is None
   else:
    assert not result['accepted_diagnostic_prefix'];expected={'invalid':6,'budget':3,'source_bound':5,'overflow':1}[fixture];assert result['end']['reason']==expected,result
    if fixture=='invalid':assert any(e['kind']=='PACKET'and e['payload_hex']=='00000040'for e in result['events'])

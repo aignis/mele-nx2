@@ -4,7 +4,7 @@
 #include <stddef.h>
 // V3 is independent of T2559/V2: the old reader's full-coverage gate is unchanged.
 extern "C" {
-enum R0V3Kind { RV_SEND=1,RV_OWN,RV_BIND,RV_ENTER,RV_LEAVE,RV_STREAM,RV_PACKET,RV_EDGE,RV_CPU_WRITE,RV_GPU_RECORD,RV_CP_DONE,RV_FRAME,RV_ERROR,RV_END };
+enum R0V3Kind { RV_SEND=1,RV_OWN,RV_BIND,RV_ENTER,RV_LEAVE,RV_STREAM,RV_PACKET,RV_EDGE,RV_CPU_WRITE,RV_GPU_RECORD,RV_CP_DONE,RV_FRAME,RV_ERROR,RV_END,RV_EXTERNAL_ROOT };
 struct R0V3Event { uint32_t kind,route;uint64_t source,task,stream,ticket,address,va,count,aux; };
 int lift_r0v3_enabled() __attribute__((weak));
 void lift_r0v3_event(const R0V3Event*,const void*,size_t) noexcept __attribute__((weak));

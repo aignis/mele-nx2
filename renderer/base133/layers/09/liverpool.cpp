@@ -1443,10 +1443,13 @@ void Liverpool::SubmitGfx(std::span<const u32> dcb, std::span<const u32> ccb) {
     }
 
     auto task = ProcessGraphics(dcb, ccb);
+    T2736::Emit(RV_EXTERNAL_ROOT,this,task.handle.address(),nullptr,0,dcb.data(),dcb.size(),0,0,0,dcb.data(),dcb.size_bytes());
+    if(!ccb.empty())T2736::Emit(RV_EXTERNAL_ROOT,this,task.handle.address(),nullptr,0,ccb.data(),ccb.size(),0,1,0,ccb.data(),ccb.size_bytes());
     {
         std::scoped_lock lock{queue.m_access};
         std::scoped_lock lk{submit_mutex};
         queue.submits.emplace(task.handle);
+        T2736::Emit(RV_BIND,this,task.handle.address());
         (void)task.Detach();
         ++num_submits;
         submit_cv.notify_all();
@@ -1459,10 +1462,12 @@ void Liverpool::SubmitAsc(u32 gnm_vqid, std::span<const u32> acb) {
 
     const auto vqid = gnm_vqid - 1;
     auto task = ProcessCompute(acb, vqid);
+    T2736::Emit(RV_EXTERNAL_ROOT,this,task.handle.address(),nullptr,0,acb.data(),acb.size(),0,2,gnm_vqid,acb.data(),acb.size_bytes());
     {
         std::scoped_lock lock{queue.m_access};
         std::scoped_lock lk{submit_mutex};
         queue.submits.emplace(task.handle);
+        T2736::Emit(RV_BIND,this,task.handle.address());
         (void)task.Detach();
         num_mapped_queues.store(std::max(num_mapped_queues.load(), gnm_vqid + 1),std::memory_order_release);
         ++num_submits;
