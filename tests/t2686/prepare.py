@@ -36,3 +36,17 @@ for j,row in enumerate(x for x in rows if x['Op']=='SHR'):
 print('generated 103 instructions; contracts',len(contracts))
 
 (O/'generation.json').write_text(json.dumps(dict(pinned_inputs=PINNED,generator_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=W).decode().strip(),artifacts={n:hashlib.sha256((O/n).read_bytes()).hexdigest()for n in ['core.cpp','adapter.S','bridge.S','historical.c','instructions.json','contracts.json']}),indent=2))
+
+# Fresh banks carry immutable Git identity automatically. Preserve an existing
+# receipt when checking deterministic regeneration of an already compiled bank.
+if not (O/'identity.json').exists():
+ commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=W).decode().strip()
+ names=subprocess.check_output(['git','ls-files','tests/t2548','tests/t2581','tests/t2686'],cwd=W).decode().splitlines()
+ sources=[]
+ for name in names:
+  blob=subprocess.check_output(['git','show',commit+':'+name],cwd=W,stderr=subprocess.DEVNULL)
+  path=W/name
+  assert path.read_text()==blob.decode().replace('\r\n','\n') if path.suffix not in ['.gz'] else path.read_bytes()==blob,name
+  path.write_bytes(blob)
+  sources.append(dict(path=name,sha256=hashlib.sha256(blob).hexdigest()))
+ (O/'identity.json').write_text(json.dumps(dict(commit=commit,sources=sources),indent=2))

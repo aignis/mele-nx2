@@ -44,7 +44,7 @@
   },
   "reproduce": [
     "python tests/t2686/prepare.py --out V:/masseffect/me1-sw2/out/<fresh-dir>",
-    "Create identity.json from committed tests/t2548,tests/t2581,tests/t2686 blobs as in out/t2686/identity.json; use exact blob bytes for compilation",
+    "Fresh prepare.py automatically writes identity.json from committed source blobs and normalizes exact source bytes before compilation; existing compiled identity receipts are preserved.",
     "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-plan-runtime/tests/t2686/build.py --out /mnt/v/masseffect/me1-sw2/out/<fresh-dir>",
     "python tests/t2686/test_contracts.py"
   ],
