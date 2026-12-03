@@ -1,0 +1,233 @@
+{
+  "task": "T2731",
+  "base": "1322890a",
+  "source_commit": "729110c1df5467145e230a93cb7a9dcca7d23558",
+  "compile_remote": "729110c1df5467145e230a93cb7a9dcca7d23558\trefs/heads/entrega/2731-vulkan-timestamp-probe",
+  "reused_sources": {
+    "T2715": "fe3f11cf343cc96a2106010d2e0a6e60d201afaf",
+    "T2720": "69e935d0d93984186bb4320de89690ce27ff0392"
+  },
+  "objects": [
+    {
+      "path": "out/t2731/main.o",
+      "sha256": "1289b831736f402424d00d8f895723c0ef96b73331b6585e3de3b6884a820a4b",
+      "receipt": "main-compile-receipt.json",
+      "receipt_sha256": "a6022bd4d5f9a3e7a15069695124d0c65d26f92a6be6f4053b970a6e90113a5e",
+      "sources": [
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "729110c1df5467145e230a93cb7a9dcca7d23558",
+          "git_path": "scripts/t2731/source/main.cpp",
+          "git_blob_oid": "340f99d1669bdbdcf8bcc419d8f594768cb15a48",
+          "git_blob_sha256": "db8172e24408221a69d632a5f09990ca5b79d832d06051dd5761922884d039bf",
+          "local_path": "/tmp/me1-build/t2731/source/scripts/t2731/source/main.cpp",
+          "sha256_before": "db8172e24408221a69d632a5f09990ca5b79d832d06051dd5761922884d039bf",
+          "sha256_after": "db8172e24408221a69d632a5f09990ca5b79d832d06051dd5761922884d039bf"
+        }
+      ],
+      "headers": [
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "729110c1df5467145e230a93cb7a9dcca7d23558",
+          "git_path": "scripts/t2731/source/workflow.h",
+          "git_blob_oid": "2f1ea16e7398d2e01096e2df6e402e1d9003f993",
+          "git_blob_sha256": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909",
+          "local_path": "/tmp/me1-build/t2731/source/scripts/t2731/source/workflow.h",
+          "sha256_before": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909",
+          "sha256_after": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909"
+        }
+      ]
+    },
+    {
+      "path": "out/t2731/drv0.o",
+      "sha256": "d35c7c942895798a647e6e4d099bcd2a2f3a924dec45bb28fa21f56f7c144a29",
+      "receipt": "drv0-compile-receipt.json",
+      "receipt_sha256": "df41e12d689227dca97649ce91730cad29389d15af903c4fd2b7958f688c63bb",
+      "sources": [
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "729110c1df5467145e230a93cb7a9dcca7d23558",
+          "git_path": "scripts/t2731/source/drv0.cpp",
+          "git_blob_oid": "edc0b7f167ddd3f46ef3fe209e573e0292626258",
+          "git_blob_sha256": "4b21a74f55f7dbe94f906355c60810b0d635df03cb842f9999d5773dc865dac9",
+          "local_path": "/tmp/me1-build/t2731/source/scripts/t2731/source/drv0.cpp",
+          "sha256_before": "4b21a74f55f7dbe94f906355c60810b0d635df03cb842f9999d5773dc865dac9",
+          "sha256_after": "4b21a74f55f7dbe94f906355c60810b0d635df03cb842f9999d5773dc865dac9"
+        }
+      ],
+      "headers": [
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "729110c1df5467145e230a93cb7a9dcca7d23558",
+          "git_path": "scripts/t2731/source/workflow.h",
+          "git_blob_oid": "2f1ea16e7398d2e01096e2df6e402e1d9003f993",
+          "git_blob_sha256": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909",
+          "local_path": "/tmp/me1-build/t2731/source/scripts/t2731/source/workflow.h",
+          "sha256_before": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909",
+          "sha256_after": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909"
+        },
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "729110c1df5467145e230a93cb7a9dcca7d23558",
+          "git_path": "scripts/t2731/source/va_range.h",
+          "git_blob_oid": "ed695bdcd787b864f3037635e7dd3f8f4faac8c3",
+          "git_blob_sha256": "36d917d32d194ef3f01cee312ca2fa02196e10638f5807eb2dea7d110bd6c54f",
+          "local_path": "/tmp/me1-build/t2731/source/scripts/t2731/source/va_range.h",
+          "sha256_before": "36d917d32d194ef3f01cee312ca2fa02196e10638f5807eb2dea7d110bd6c54f",
+          "sha256_after": "36d917d32d194ef3f01cee312ca2fa02196e10638f5807eb2dea7d110bd6c54f"
+        },
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "729110c1df5467145e230a93cb7a9dcca7d23558",
+          "git_path": "scripts/t2731/source/sample.h",
+          "git_blob_oid": "2a371e4ca1a15ec11b8d26cb606eb3dbe912ab8f",
+          "git_blob_sha256": "442275dfd1e0d525d77988d0b6fb112141adc17354b6f45e127e26f55d2cafa9",
+          "local_path": "/tmp/me1-build/t2731/source/scripts/t2731/source/sample.h",
+          "sha256_before": "442275dfd1e0d525d77988d0b6fb112141adc17354b6f45e127e26f55d2cafa9",
+          "sha256_after": "442275dfd1e0d525d77988d0b6fb112141adc17354b6f45e127e26f55d2cafa9"
+        },
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "729110c1df5467145e230a93cb7a9dcca7d23558",
+          "git_path": "scripts/t2731/source/eop_clock.h",
+          "git_blob_oid": "5039ba6aaf15d58808d5806f7a40c9986ec62d61",
+          "git_blob_sha256": "1c2e42237d1c8b4aed0192401d97051f427dda2802ec81fe3ad3a079add47ab7",
+          "local_path": "/tmp/me1-build/t2731/source/scripts/t2731/source/eop_clock.h",
+          "sha256_before": "1c2e42237d1c8b4aed0192401d97051f427dda2802ec81fe3ad3a079add47ab7",
+          "sha256_after": "1c2e42237d1c8b4aed0192401d97051f427dda2802ec81fe3ad3a079add47ab7"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "test": "test_va",
+      "mode": "plain",
+      "phase": "compile",
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "/tmp/me1-build/t2731/source/scripts/t2731/source/test_va.cpp",
+        "-o",
+        "/tmp/me1-build/t2731/test_va-plain"
+      ],
+      "returncode": 0
+    },
+    {
+      "test": "test_va",
+      "mode": "plain",
+      "phase": "run",
+      "command": [
+        "/tmp/me1-build/t2731/test_va-plain"
+      ],
+      "returncode": 0
+    },
+    {
+      "test": "test_workflow",
+      "mode": "plain",
+      "phase": "compile",
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "/tmp/me1-build/t2731/source/scripts/t2731/source/test_workflow.cpp",
+        "-o",
+        "/tmp/me1-build/t2731/test_workflow-plain"
+      ],
+      "returncode": 0
+    },
+    {
+      "test": "test_workflow",
+      "mode": "plain",
+      "phase": "run",
+      "command": [
+        "/tmp/me1-build/t2731/test_workflow-plain",
+        "/tmp/me1-build/t2731/workflow-ms0_o6jo"
+      ],
+      "returncode": 0
+    },
+    {
+      "test": "test_timestamp",
+      "mode": "plain",
+      "phase": "compile",
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "/tmp/me1-build/t2731/source/scripts/t2731/source/test_timestamp.cpp",
+        "-o",
+        "/tmp/me1-build/t2731/test_timestamp-plain"
+      ],
+      "returncode": 0
+    },
+    {
+      "test": "test_timestamp",
+      "mode": "plain",
+      "phase": "run",
+      "command": [
+        "/tmp/me1-build/t2731/test_timestamp-plain"
+      ],
+      "returncode": 0
+    },
+    {
+      "test": "test_timestamp",
+      "mode": "asan-ubsan",
+      "phase": "compile",
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-fsanitize=address,undefined",
+        "/tmp/me1-build/t2731/source/scripts/t2731/source/test_timestamp.cpp",
+        "-o",
+        "/tmp/me1-build/t2731/test_timestamp-asan-ubsan"
+      ],
+      "returncode": 0
+    },
+    {
+      "test": "test_timestamp",
+      "mode": "asan-ubsan",
+      "phase": "run",
+      "command": [
+        "/tmp/me1-build/t2731/test_timestamp-asan-ubsan"
+      ],
+      "returncode": 0
+    }
+  ],
+  "entry": "Standalone main.cpp.o + drv0.cpp.o replace prior standalone probe entry/probe; never link two mains",
+  "driver": "E2 selects the driver of the accepted base; no independent control archive or SDK retained/required by this task",
+  "marker": "sdmc:/switch/me1-gpu-timestamp.cfg exact bytes 31 0a; OFF if absent/invalid",
+  "output": "sdmc:/switch/gpu-timestamp-start-<tick>.log; sdmc:/switch/gpu-timestamp/run-<tick>.log; gpu-timestamp-timeout-<tick>.log",
+  "deadline": "Automatic only; three <=5s fence waits, <=500ms availability polls each, 100ms deliberate CPU delay per round; inherited 50s watchdog active through cleanup/display/exit",
+  "limits": [
+    "Physical execution NOT performed; <1min is target/watchdog design, not measured console duration",
+    "Real Vulkan code prepared; host directed tests use synthetic samples",
+    "Hardware wrap not forced: modular wrap/conversion tested synthetically",
+    "Guest reader acquisition remains pending E1; no controller connection",
+    "No gain presumed; no budget/floor/corpus/driver changes",
+    "Unresolved GPU ticket retains pool, buffers, device and instance; journal/display complete then process exit without invalid Vulkan destruction",
+    "Inherited linked harness objects remain for E2 to enumerate by hash; no full provenance PASS",
+    "Local labels and probe-local destinations only; no guest address relationship asserted",
+    "Timestamp origin/stages: queue-local clock, TOP_OF_PIPE start and BOTTOM_OF_PIPE end; no cross-queue calibration"
+  ]
+}

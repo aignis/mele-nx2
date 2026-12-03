@@ -1,0 +1,23 @@
+{
+  "build": "wsl -d Ubuntu -- python3 <checkout>/scripts/t2731/build.py 729110c1df5467145e230a93cb7a9dcca7d23558",
+  "source_snapshot": "V:/masseffect/me1-sw2/out/t2731/source",
+  "objects": [
+    "out/t2731/main.o",
+    "out/t2731/drv0.o"
+  ],
+  "composition": "V:/masseffect/me1-sw2/out/t2731/composition.json",
+  "handoff": "E2 composes independently using current accepted driver/harness; replaces standalone entry and probe. This task does not retain or require T2715 independent control.",
+  "marker": "sdmc:/switch/me1-gpu-timestamp.cfg exact bytes 31 0a; OFF if absent/invalid",
+  "output": "sdmc:/switch/gpu-timestamp-start-<tick>.log; sdmc:/switch/gpu-timestamp/run-<tick>.log; gpu-timestamp-timeout-<tick>.log",
+  "limits": [
+    "Physical execution NOT performed; <1min is target/watchdog design, not measured console duration",
+    "Real Vulkan code prepared; host directed tests use synthetic samples",
+    "Hardware wrap not forced: modular wrap/conversion tested synthetically",
+    "Guest reader acquisition remains pending E1; no controller connection",
+    "No gain presumed; no budget/floor/corpus/driver changes",
+    "Unresolved GPU ticket retains pool, buffers, device and instance; journal/display complete then process exit without invalid Vulkan destruction",
+    "Inherited linked harness objects remain for E2 to enumerate by hash; no full provenance PASS",
+    "Local labels and probe-local destinations only; no guest address relationship asserted",
+    "Timestamp origin/stages: queue-local clock, TOP_OF_PIPE start and BOTTOM_OF_PIPE end; no cross-queue calibration"
+  ]
+}

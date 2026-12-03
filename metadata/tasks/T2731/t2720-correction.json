@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "source_commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+  "baseline": "1322890a6d28708e1c55879b2825b3227c39711c",
+  "changed": [
+    {
+      "git_path": "renderer/base133/base/video_core/renderer_vulkan/t2720_eop_clock.h",
+      "sha256": "1c2e42237d1c8b4aed0192401d97051f427dda2802ec81fe3ad3a079add47ab7"
+    },
+    {
+      "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+      "sha256": "631e7e808e75d5ec117e58afaef922c8aae25153f7a147e7a1d8782764d40eb2"
+    },
+    {
+      "git_path": "renderer/base133/layers/09/liverpool.cpp",
+      "sha256": "c13aa6ac185220cab7a41d8d3b115a9d90492fb52772e277cf57ba474805ee7f"
+    },
+    {
+      "git_path": "renderer/base133/layers/10/vk_scheduler.cpp",
+      "sha256": "8fa087e9d89ab202cba8fbb8e5c5a6b31facf061472ee7441219c30add8cfedb"
+    }
+  ],
+  "objects": [
+    {
+      "unit": "src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "ce5fcef17488a81be320720d140bdbaa6773f8c694e5ff98021f56f5913fdc3b",
+      "receipt_sha256": "b63534a055fb42d917a65f07aa10742ff4a2ca88e695cbf93f52b10aa7f411a4"
+    },
+    {
+      "unit": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "50c23d3ce952cd7f56304c606a8206f8a65336376e290221dc18a2ee8c4e7d6d",
+      "receipt_sha256": "03654d38ec2737f777c012d760a551a413a109e44d7c61b9f6ab9064bd9c83a9"
+    }
+  ],
+  "source_header_entries": 73,
+  "recompiled": false,
+  "command": "python scripts/t2720/correct_recipe.py V:/masseffect/me1-sw2"
+}
