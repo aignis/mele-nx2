@@ -53,8 +53,8 @@ for item in changes:
 put('changed-input-binding.json',reports)
 tail=(W/'scripts/t2041/binding_tail.py').read_text().replace("(O/'F1-runtime-ME1.nro')","Path(c['nro'])").replace("(O/'F1-runtime-ME1.elf')","Path(c['raw_elf'])")
 exec(tail,dict(Path=Path,struct=struct,R=R,O=O,E=E,b=b,secs=secs,syms=syms,ph=ph,put=put,sha=sha,c=c))
-for name in ['guards.py','relocations.py']:subprocess.run([sys.executable,str(Path(__file__).with_name(name)),'--config',sys.argv[sys.argv.index('--config')+1]],check=True)
+for name in ['guards.py','relocations.py','data_relocations.py']:subprocess.run([sys.executable,str(Path(__file__).with_name(name)),'--config',sys.argv[sys.argv.index('--config')+1]],check=True)
 assert before=={k:sha(p) for k,p in paths.items()}
 for row in rows:assert sha(row['path'])==row['sha256']
 assert proofs=={p:sha(p) for p in proofs}
-put('receipt.json',dict(task='T2440',status='PASS_FINAL_ISA_BINDING',NRO_sha256=before['nro'],dispatch_tls=tls,artifacts=before,object_receipts=proofs,inputs=len(rows),changed_inputs=len(changes),evidence={n:sha(E/n) for n in ['dispatch-tls.json','input-delta.json','changed-input-binding.json','resolved-relocations.json','guards.json','nro-elf-binding.json','segment-coverage.json','libgcc-final.json']},utc=datetime.datetime.now(datetime.timezone.utc).isoformat()))
+put('receipt.json',dict(task='T2440',status='PASS_FINAL_ISA_BINDING',NRO_sha256=before['nro'],dispatch_tls=tls,artifacts=before,object_receipts=proofs,inputs=len(rows),changed_inputs=len(changes),evidence={n:sha(E/n) for n in ['dispatch-tls.json','input-delta.json','changed-input-binding.json','resolved-relocations.json','resolved-data-relocations.json','guards.json','nro-elf-binding.json','segment-coverage.json','libgcc-final.json']},utc=datetime.datetime.now(datetime.timezone.utc).isoformat()))
