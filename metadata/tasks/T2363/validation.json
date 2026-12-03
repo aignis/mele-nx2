@@ -1,0 +1,66 @@
+{
+  "image": "out\\wt-yield\\out\\lift\\guest_image.bin",
+  "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "sources": [
+    {
+      "path": "out\\t2354-f41\\emitted\\code_174\\code_174.s",
+      "sha256": "f92663f6a835c925cabe38a530aa3de19f1b699e71872a57e761465c9c443ea7"
+    }
+  ],
+  "fences_preserved": [
+    "0x8fd714",
+    "0x8fd748",
+    "0x8fd812",
+    "0x8fd842",
+    "0x8fd896",
+    "0x8fd912",
+    "0x8fd942",
+    "0x8fd99e",
+    "0x8fd9d0",
+    "0x8fde36",
+    "0x8fdf76",
+    "0x8fdff2"
+  ],
+  "xrefs": 13849,
+  "scope": "Direct RIP-relative references in E2 emitted corpus only; aliases and indirect callers require separate review",
+  "all_MFENCE_preserved": 1528,
+  "publication_sites": 681,
+  "publication_without_immediate_MFENCE": [
+    "0x8f6ac0",
+    "0xf6d38a",
+    "0x162fb70",
+    "0x1bf31d9"
+  ],
+  "reuse_reads": 912,
+  "reuse_reads_next_MFENCE": 0,
+  "publication_immediate_fence": 677,
+  "publication_stack_reload_after_fence": 3,
+  "initialization_stores": 1,
+  "final_source_MFENCE_preserved": 1528,
+  "consumer_producer_object_receipt": {
+    "source_sha256": "d9ab332371865eaf442283afad77d72272419337b1a52ad4b3f1282d365525d9",
+    "object_sha256": "552a65c7519d66f7aa1140f1ef05b430fb1bad5498ccb8898ed842f0df472275",
+    "receipt_sha256": "4befe644d77f1d0a0b7f80523453b97ddf5da49d73fb70e4528c0636565d8208"
+  },
+  "task": "T2363",
+  "status": "PASS_STATIC_SCAN_PARTIAL_CONTRACT",
+  "utc": "2026-12-03T08:58:06.800395+00:00",
+  "command": "python scripts/t2363/scan.py --root V:/masseffect/me1-sw2 --out V:/masseffect/me1-sw2/out/t2363-draw-order",
+  "evidence": [
+    {
+      "path": "out/t2363-draw-order/scan.json",
+      "sha256": "005febdd2076636fb7fdea1c003803cabad4209c62c4b42f26b7885d084f1939"
+    },
+    {
+      "path": "out/t2363-draw-order/xrefs.json",
+      "sha256": "f6dbafba8cde30f33c6e413298d384de9c26a1cc2c850c31d45e16b32160efaa"
+    },
+    {
+      "path": "out/t2363-draw-order/publication-sites.json",
+      "sha256": "34bee97ffc8609c257c651dfccbd07c4c3f27e6f25594141b0c9367c424d9b04"
+    }
+  ],
+  "publication": "Pending GitHub authentication; no retry per user instruction",
+  "production_delta": 0,
+  "QEMU": "Not run: no executable delta"
+}

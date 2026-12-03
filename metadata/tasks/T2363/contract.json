@@ -1,0 +1,125 @@
+{
+  "task": "T2363",
+  "status": "PARTIAL_STATIC_EVIDENCE_NO_PATCH",
+  "phase": "4.2",
+  "parent": "T2359",
+  "generator": "f16cea2429738dcdc204a7b12e4a70030491676d",
+  "queue": {
+    "base": "0x2747798",
+    "end": "0x27477a0",
+    "published": "0x27477a8",
+    "read_cursor": "0x27477b8",
+    "alignment": "0x27477c0",
+    "bytes": 2097152,
+    "initialization": "0x8f6a82..0x8f6ad1",
+    "consumer_r12": "0x27477a8 + 64 * runnable.index; index 0 analyzed"
+  },
+  "periodic_callback": {
+    "entry": "0x8fdaa0",
+    "array": "0x27578b8",
+    "count": "0x27578c0",
+    "finding": "Periodic object callbacks, NOT command dequeue; no queue pointers referenced directly"
+  },
+  "concrete_path": {
+    "producer": "0x8fdd10",
+    "payload": [
+      "0x8fdf6c stores vtable 0x2274b18",
+      "0x8fdf70 stores r14 pointer at slot+8"
+    ],
+    "publication": [
+      "0x8fdf76 MFENCE",
+      "0x8fdf79 stores advanced write cursor 0x27477a8"
+    ],
+    "observation": [
+      "0x8fd710 loads published cursor",
+      "0x8fd714 MFENCE",
+      "0x8fd717 compares read cursor",
+      "0x8fd748 MFENCE before payload"
+    ],
+    "consume": [
+      "0x8fd755 loads command vtable",
+      "0x8fd75b calls vtable+16",
+      "vtable 0x2274b18+16 = 0x8fe0e0",
+      "0x8fe0e6 loads pointer payload",
+      "0x8fe0f9..0x8fe11a invokes object callbacks",
+      "0x8fe11d returns size 16",
+      "0x8fd767 calls command destructor: vtable+0 = 0x8fe080 RET"
+    ],
+    "reuse": [
+      "0x8fd777 advances read cursor [r12+16] via ordinary ADD/ldr+str",
+      "0x8fddb1 and 0x8fddfb load read cursor 0x27477b8",
+      "0x8fddc2..0x8fde10 reject overlap; wrap uses base/end",
+      "0x8fdf01..0x8fdf60 repeats overlap test before new payload"
+    ],
+    "ordering_limit": "Publication/acquisition original MFENCE sites identified. Completion-before-read-cursor-store and read-cursor-observation-before-overwrite not accredited; a later fence does not by itself establish either edge. No assertion of observed failure."
+  },
+  "runnable": {
+    "wrapper": "0x16446c0",
+    "load": "0x16446f5 reads wrapper.arg+16",
+    "run_call": "0x16446fc invokes runnable.vtable+8",
+    "static_candidate_vtable": "0x2274ad0",
+    "static_run": "0x8fd680",
+    "slot15_runtime_identity": "NOT_PROVEN; T2310 descriptors contain pthread/TID, not guest wrapper/runnable pointers",
+    "thor_queries": "ps and grep did not return usable data; grep timeout 25s. No third attempt; no process launched.",
+    "static_index": "0: 0x1652701 initializes runnable+8"
+  },
+  "contract_review": {
+    "status": "NOT_REVIEWED",
+    "missing": [
+      "runtime slot15 -> wrapper -> runnable -> index binding",
+      "single producer ownership or producer serialization proof",
+      "complete paths for reuse ordering, wrap and alternate producers",
+      "all alias references beyond direct RIP scan",
+      "global final corpus/object correspondence beyond code_174 (not recompiled here)"
+    ],
+    "b2da243b_applied": false,
+    "reason": "No complete reviewed contract; existing transformer excludes read-modify-write ADD at 0x8fd777"
+  },
+  "delta_for_4_3": {
+    "production_barriers_added": 0,
+    "ready_for_relaxed_game_stress": false,
+    "next": "Use original publication fences as control; close reuse and ownership contracts before composing any patch or relaxed Thor game"
+  },
+  "artifacts": [
+    {
+      "path": "out/t2363-draw-order/0x162fb70.dis",
+      "sha256": "7f426fc04e538a6914348c8611bdfcf621ef15cd7aa2b48ed379445b7d8536a0"
+    },
+    {
+      "path": "out/t2363-draw-order/0x1bf31d9.dis",
+      "sha256": "3397ce274d3dbe0e945a719e24c0cd26d3293dfd6121cb2fc19ce03a1ad10b34"
+    },
+    {
+      "path": "out/t2363-draw-order/0xf6d38a.dis",
+      "sha256": "b615cf19c2b6ea4ef444a1206d144825d7189f8cda511f9b85b81cefce053523"
+    },
+    {
+      "path": "out/t2363-draw-order/consumer.dis",
+      "sha256": "894b9c63d753469c037e1ec621eba93c3e6d81b34e2ee1151896e1d0d375ccfc"
+    },
+    {
+      "path": "out/t2363-draw-order/create.dis",
+      "sha256": "e54f9b87c73f8c8479df36b0735d47b5d0a20ec34b36e07fc477fe7fc4eb97b9"
+    },
+    {
+      "path": "out/t2363-draw-order/execute.dis",
+      "sha256": "5477e9c8e368ed408a0d42ec88411985054c3de8bc3c20d2077246348a441a4d"
+    },
+    {
+      "path": "out/t2363-draw-order/init.dis",
+      "sha256": "6c837b935e3de60e6e0bcd59379143d531c024819cbe0b75dd7418799c1ff8b7"
+    },
+    {
+      "path": "out/t2363-draw-order/periodic.dis",
+      "sha256": "61470433b2495ef3f9a37d1491238d95e927da5f0a6694afe3dddea9d1761584"
+    },
+    {
+      "path": "out/t2363-draw-order/producer.dis",
+      "sha256": "b6f33fca3b294849e4e88adc075b8c47e1d7fca23b344d8e3bee0ff1bc2f06a9"
+    },
+    {
+      "path": "out/t2363-draw-order/wrapper.dis",
+      "sha256": "da260cfba564922ca0523484c7a096e5b77c15a20438cdce86a61d24d0e3481f"
+    }
+  ]
+}
