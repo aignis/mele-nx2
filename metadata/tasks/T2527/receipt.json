@@ -1,0 +1,42 @@
+{
+  "task": "T2527",
+  "status": "PASS_INCREMENTAL_ISA_ONLY",
+  "candidate": {
+    "lift_overlay.o": "2ebb3e2636e98363a30a2581936505ae5eee19ccea61a1ade125665933d659d3",
+    "switch.map": "00e769b6aba957f9636bc2f7a1c0e7216ab9ca3d0510167c5fc8dd4f54ff8c41",
+    "switch.elf": "217a3dacb247d26ee54a2f3338302929430de31401c4669a53938c3dc80b29ae",
+    "switch-nx2.elf": "c0ac63fc7916dd67136d7a9c3bb263b95bce70a7d5e727b32aeacd1865d2f544",
+    "F4-fixed720-ME1.nro": "0abfe07542dc168fe1a39824c4e447ebd52c7a13e9d892aa66afab5981fe7d58"
+  },
+  "object_sha256": "2ebb3e2636e98363a30a2581936505ae5eee19ccea61a1ade125665933d659d3",
+  "inherited_LOAD_inputs": 552,
+  "preserved_selected_inputs": 536,
+  "raw_overlay_words": 2605,
+  "linked_overlay_words": 2605,
+  "linked_spans": 23,
+  "linked_overlay_bytes": 9708,
+  "forbidden": 0,
+  "observed_sme_sve": 0,
+  "new_veneers": 0,
+  "evidence": {
+    "object-structure.json": "46beb69f7f60de8f5a4239633457d4c84965ced93c6e2b97ece17fadbc04a5db",
+    "overlay-isa.json": "912a2983028493f142262792d19eb576e50f5ee711108c9f138442a8e4a2967c",
+    "inherited-inputs.json": "76fcadd36a3fdc9d8ef8f6d74582d549a8956bc9bcb252f6800187af8ad21439",
+    "overlay-linked-isa.json": "12b98081fcbc5b3cade1f59c6c391be88ec1f840dfe9765749a604c8d8ff6c37",
+    "overlay-final-binding.json": "bf15fa189987dbf3148ffb59a734642d51b29552a170d434b789f9c5f35e3267",
+    "verification-adapter.json": "6dd46b4cca5735ad2a8d2aabddba163fc491e1a71d00e1979a0b9df9219186f5",
+    "config.json": "85885c9594f8c7b9f77d7336aeaac5085c17fc3e6019ceb2a8be94d86feb25b1",
+    "dispatch-tls.json": "89f7b528a1b8324c3c0676ebe636a5989f00a31280a5804288e5c938d8eaf9cf",
+    "guards.json": "4e713ee13ad6b4b295fa94878f8e173d3773b597c36f583aa95da431bd77fda7",
+    "nro-elf-binding.json": "224f2448f1202497954532a9ace26e3d47cffc4fbb55cc36c40063fbb5e0e69e",
+    "segment-coverage.json": "cfe6952cfe82d24ecd87bab619be88c0ed09493f71d9d56487bff88c737199a2",
+    "libgcc-final.json": "d04571b6fcd01919b74b48e70eba1859cf4a8d0788284027392c86abd2cf60b3"
+  },
+  "limits": [
+    "ISA only; no repeated correctness review",
+    "No QEMU/Thor/physical/performance acceptance",
+    "Inherited instructions reuse exact F4 input hashes; known F4 guarded libgcc exclusions preserved",
+    "Final overlay instruction scan covers linker relaxation; not relocation target semantic review"
+  ],
+  "utc": "2026-12-03T13:09:50.479623+00:00"
+}
