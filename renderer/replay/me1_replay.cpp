@@ -214,6 +214,8 @@ struct Submit {
     uint64_t ccb_bytes = 0;
 };
 
+#include "frame_v2_reader.h"
+
 struct Capture {
     // The capture (up to ~3 GB) is NOT loaded into memory: only the header/range table is parsed and
     // guest ranges are read from the file on demand (the Switch heap cannot spare it twice).
@@ -227,6 +229,7 @@ struct Capture {
     void require_no_missing_memory() const {
         if(missing_memory) throw std::runtime_error("replay requested memory absent from capture");
     }
+    std::unique_ptr<FrameV2Index> temporal;
     uint32_t version = 0;
     std::vector<Submit> submits;
     std::vector<Range> ranges;
@@ -265,7 +268,7 @@ struct Capture {
                 throw std::runtime_error("capture range exceeds guest memory");
     }
 
-    explicit Capture(const std::string& path) {
+    explicit Capture(const std::string& path, bool temporal_diagnostic=false) {
         in.open(path, std::ios::binary | std::ios::ate);
         if (!in) throw std::runtime_error("cannot open capture: " + path);
         const auto n = in.tellg();
@@ -276,6 +279,12 @@ struct Capture {
         if (u32(head, 0) != kMagic0 || u32(head, 4) != kMagic1)
             throw std::runtime_error("not an ME1FRAME capture");
         version = u32(head, 8);
+        if (version == 2) {
+            temporal.reset(new FrameV2Index);
+            temporal->load([&](size_t at,size_t count){return rd(at,count);},file_size,temporal_diagnostic);
+            if(!temporal_diagnostic)throw std::runtime_error("v2 backend consumer hooks pending; refusing legacy DCB/CCB flattening");
+            return;
+        }
         if (version != 1) throw std::runtime_error("unsupported ME1FRAME version");
         const uint32_t nsub = u32(head, 12);
         const uint32_t nrange = u32(head, 16);
@@ -308,6 +317,7 @@ struct Capture {
     }
 
     std::vector<uint8_t> read(uint64_t guest, uint64_t size, Pm4Probe* probe = nullptr) const {
+        if(temporal) throw std::runtime_error("v2 requires explicit READ_VERSION identity; no global VA image");
         for (const Range& r : ranges) {
             if (guest >= r.guest && size <= r.size && guest - r.guest <= r.size - size) {
                 if (mem) {
@@ -343,6 +353,7 @@ struct Capture {
     }
 
     void require_flat_coverage(uint64_t size) const {
+        if(temporal) throw std::runtime_error("v2 cannot be flattened for legacy jobs");
         uint64_t cursor=0;
         while(cursor<size) {
             uint64_t next=cursor;
@@ -5685,6 +5696,44 @@ int main(int argc, char** argv) {
             cap->require_no_missing_memory();
             std::cout<<"CAPTURE_RANGE_OK bytes="<<bytes.size()<<" zero_bytes="
                      <<std::count(bytes.begin(),bytes.end(),uint8_t(0))<<" graphics_executed=0\n";
+            return 0;
+        }catch(const std::exception& e){std::cerr<<"CAPTURE_REJECT "<<e.what()<<"\n";return 1;}
+    }
+    if(argc==3 && std::string(argv[1])=="--check-temporal") {
+        try {
+            Capture cap(argv[2],true);
+            if(!cap.temporal)throw std::runtime_error("temporal diagnostic requires v2");
+            // Owners live through A/B consumption. Direct PM4 walker only;
+            // this is not Liverpool, CE execution, CP tickets or Vulkan.
+            std::vector<std::vector<uint8_t>> owners;
+            Stats stats(nullptr);ReplayState state(nullptr);size_t pairs=0,ccbs=0;
+            for(const auto& e:cap.temporal->events) {
+                if(e.type!=FV2_SUBMIT)continue;
+                uint64_t count=fv2_get(e.payload.data(),8);
+                for(size_t i=0;i<count;++i) {
+                    for(unsigned stream=0;stream<2;++stream) {
+                        uint64_t id=fv2_get(e.payload.data()+8+16*i+8*stream,8);
+                        if(!id)continue;
+                        const auto &b=cap.temporal->blobs.at(id);
+                        owners.push_back(cap.rd(b.offset,b.size));
+                        const auto &bytes=owners.back();
+                        unsigned char digest[32];fv2_sha(bytes.data(),bytes.size(),digest);
+                        std::cout<<"TEMPORAL_BYTES submit="<<e.submit<<" pair="<<i<<" stream="<<stream<<" id="<<id<<" va="<<b.va<<" version="<<b.version<<" sha256=";
+                        for(auto v:digest)std::cout<<std::hex<<std::setw(2)<<std::setfill('0')<<unsigned(v);
+                        std::cout<<std::dec<<"\n";
+                        if(!stream) {std::vector<uint32_t> words(bytes.size()/4);memcpy(words.data(),bytes.data(),bytes.size());process_dcb(words,stats,state,nullptr,&cap);}
+                        else ++ccbs;
+                    }
+                    ++pairs;
+                }
+            }
+            for(size_t i=0;i<owners.size();++i) {
+                unsigned char digest[32];fv2_sha(owners[i].data(),owners[i].size(),digest);
+                std::cout<<"RETAINED owner="<<i<<" sha256=";
+                for(auto v:digest)std::cout<<std::hex<<std::setw(2)<<std::setfill('0')<<unsigned(v);
+                std::cout<<std::dec<<"\n";
+            }
+            std::cout<<"TEMPORAL_OK pairs="<<pairs<<" ccb_snapshots="<<ccbs<<" complete="<<cap.temporal->complete<<" backend_executed=0 graphics_executed=0\n";
             return 0;
         }catch(const std::exception& e){std::cerr<<"CAPTURE_REJECT "<<e.what()<<"\n";return 1;}
     }

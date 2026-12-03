@@ -16,6 +16,12 @@ typedef int (*LiftVcSubmitObserver)(void*, uint64_t sequence,
     const LiftVcSpan*, uint32_t, const LiftVcSpan*, uint32_t);
 void lift_vc_bridge_observe(LiftVcSubmitObserver, void*);
 int lift_vc_bridge_observation_failed(void);
+/* OFF by default. Begin before init; end closes a diagnostic .partial only.
+ * Does not attest IB/resource/store/GPU coverage. Return 0 means partial file
+ * closed, NOT a complete capture. No backend calls or per-submit drains. */
+int lift_vc_bridge_frame_begin(const char *path,const unsigned char f4_sha256[32],
+                               const unsigned char backend_sha256[32]);
+int lift_vc_bridge_frame_end(void);
 void lift_vc_bridge_stop(void);
 /* Called before a GNM submit; takes copies while the guest still owns the input. */
 int lift_vc_bridge_capture_submit(const char *name, const uint64_t *args,
