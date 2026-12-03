@@ -669,6 +669,7 @@ extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,con
     c->faulted=true;T8::Profile::snapshots.Error("submit_gfx",error.what());throw;
    }
   },bytes);
+  c->work->Run([c]{c->wait_pending();});
   return 0;
  }catch(const std::exception& error){T8::Profile::snapshots.Error("submit_gfx",error.what());return -EIO;}
 
