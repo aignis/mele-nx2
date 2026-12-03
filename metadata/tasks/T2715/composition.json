@@ -1,10 +1,10 @@
 {
   "task": "T2715",
-  "source_commit": "5d4604b86cdb1c81194c55086522cc2598538254",
+  "source_commit": "122b6fe85cb4d68b2bf61536de195dfc69e7c76e",
   "objects": [
     {
       "path": "out/t2715/main.o",
-      "sha256": "b9d033cd75173ba49e97aa9e2ca4362a72ab43aed570c21288d7e43b9334dfa8",
+      "sha256": "1bfed3165f22b8bd73edb54cea7bead281180a73122d90c9f351d3a2507c7b33",
       "receipt": "main-compile-receipt.json"
     },
     {
@@ -24,9 +24,9 @@
     "driver_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf"
   },
   "link": "E2 composes standalone NRO using full archive path and existing sonda132 inherited harness dependencies; preserve link map; no R0 or T2712 modification",
-  "marker": "sdmc:/switch/me1-drv0.cfg exact bytes 31 0a; absent/invalid => OFF",
+  "marker": "sdmc:/switch/me1-drv0.cfg exact bytes 31 0a; absent/invalid => OFF; interactive opt-in separately: sdmc:/switch/me1-drv0-interactive.cfg exact 31 0a",
   "output": "sdmc:/switch/drv0-start-<tick>.log; sdmc:/switch/drv0/run-<tick>.log; watchdog: sdmc:/switch/drv0-timeout-<tick>.log",
-  "deadline": "50s watchdog exits process on stalled driver/cleanup; 5s fence; successful/error result screen held for new + after release",
+  "deadline": "50s watchdog exits process on stalled driver/cleanup; 5s fence; automatic default exits after persisted result + one visible frame; interactive cfg opts into held screen",
   "limits": [
     "No physical execution; compatibility NOT_DECLARED",
     "Small 1MiB aligned import only; full 3758096384-byte arena NOT tested",
@@ -35,7 +35,7 @@
     "Watchdog process exit on driver stall cannot guarantee visible result; durable SD timeout attempted"
   ],
   "candidate_sdk": "NOT_LOCATED; see package-origin.json; compose V1 control now, same objects for candidate when supplied",
-  "reproduce": "wsl -d Ubuntu -- python3 <checkout-linux>/scripts/t2715/build.py 5d4604b86cdb1c81194c55086522cc2598538254",
+  "reproduce": "wsl -d Ubuntu -- python3 <checkout-linux>/scripts/t2715/build.py 122b6fe85cb4d68b2bf61536de195dfc69e7c76e",
   "base_recipe": "out/132-cpu-memory-probe-prepared/receipt.json or out/cpu132-selfcheck-fix/compose-recipe.json; E2 owns standalone NRO composition",
   "provenance_coverage": "New .o receipts bind source and local headers to commit. Toolchain/Vulkan external headers and inherited libraries require E2 inventory; PARTIAL_DIAGNOSTIC only.",
   "findings": {
@@ -44,6 +44,7 @@
     "V1": "T2602 68c926c2; full archive hash verified by build. No driver base change."
   },
   "va_source_gate": "/home/icasula/e2-ouncevk-va-reserve-06d7dbd/src/src/nouveau/vulkan/nvkmd/nvgpu/nvkmd_nvgpu_native_device_owner.c:135-150 (T2669); inspect corresponding candidate allocator, not only sparse optional guard",
-  "timing_not_claimed": "watchdog is programmed for 50 seconds; no console runtime measurement yet. Result display intentionally persists beyond measurement deadline.",
-  "test_count": 26
+  "timing_not_claimed": "Automatic default saves result, displays one frame, closes and exits without input. Watchdog remains active through screen/SD close and bounds driver stalls at programmed 50s. No console duration measurement yet. Interactive opt-in disables watchdog only after measurement+cleanup.",
+  "test_count": 27,
+  "automatic_test": "MockDisplay receives initial frame, no Buttons/Active calls, console closes, journal records automatic_exit; inherited interactive button behavior preserved."
 }

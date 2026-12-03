@@ -44,5 +44,6 @@
     "ouncebrew/mesa-switch": "404",
     "danfromtico/mesa-switch": "no assets",
     "HDErick/OpenBLOPS-NX": "NX/NX2 game-launcher zip assets only; no SDK archive identified"
-  }
+  },
+  "official_discovery": "out/t2715/official-discovery.json; HTTP200 releases: launcher only; HTTP200 Actions artifacts: total_count=0; recursive switch2 tree untruncated, no requested SDK archive"
 }
