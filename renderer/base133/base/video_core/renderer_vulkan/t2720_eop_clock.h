@@ -16,6 +16,13 @@ struct Clock {
         return static_cast<uint64_t>(static_cast<long double>(accumulated) * period_ns * 4 / 5);
     }
 };
+// Called only after the priority worker has completed the submission ticket.
+template<class Stop, class Ready, class Publish, class Pause>
+bool Await(Stop stop, Ready&& ready, Publish&& publish, Pause&& pause) {
+    while (!stop.stop_requested() && !ready()) pause();
+    if (stop.stop_requested()) return false;
+    publish(); return true;
+}
 template<unsigned N> struct Ring {
     struct Slot { uint64_t ticket{}, generation{}, destination{}, epoch{}; bool used{}; };
     std::array<Slot,N> slots{};

@@ -3,6 +3,7 @@
 #include <deque>
 #include <vector>
 #include <cstdio>
+#include <stop_token>
 struct Harness {
  T2720::Ring<2> ring; T2720::Clock clock;
  struct Op {unsigned slot;uint64_t gen,epoch,raw,ticket;bool available;bool label;};
@@ -30,6 +31,12 @@ int main(){
   // Cancellation: destroy without publication; no slot recycled before GPU completion.
  }
  for(uint64_t epoch=1;epoch<=20;++epoch){Harness h;h.record(100+epoch,epoch,1);h.record(120+epoch,epoch,2);h.done=2;h.fifo[0].available=h.fifo[1].available=true;h.poll();assert((h.out==std::vector<uint64_t>{0,40}));}
+ for(unsigned delay: {0u,1u,1000u}) {
+  std::stop_source stop; unsigned polls=0,pauses=0,published=0;
+  assert(T2720::Await(stop.get_token(),[&]{return polls++>=delay;},[&]{++published;},[&]{++pauses;}));
+  assert(published==1&&pauses==delay);
+ }
+ {std::stop_source stop;unsigned published=0;assert(!T2720::Await(stop.get_token(),[]{return false;},[&]{++published;},[&]{stop.request_stop();}));assert(!published);}
  T2720::Clock c;assert(c.Convert(1000,64,1)==0);assert(c.Convert(2000,64,1)==800);
  puts("PASS FIFO start/load/end/label; alternating availability; delayed callbacks; slot generations; exhaustion; cancellation; 20 epochs; 8-bit wrap; 800MHz");
 }

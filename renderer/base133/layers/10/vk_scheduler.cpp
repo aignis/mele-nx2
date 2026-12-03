@@ -533,9 +533,9 @@ void Scheduler::DeferEopTimestamp(u64 destination, Common::UniqueFunction<void, 
     // The existing worker waits for the ticket before calling this wrapper.
     PendingOp op{[value, ready=std::move(ready), publish=std::move(publish),
                   stop=priority_pending_ops_thread.get_stop_token()]() mutable {
-        while (!stop.stop_requested() && !ready())
+        T2720::Await(stop, ready, [&] { publish(u64(*value)); }, [] {
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
-        if (!stop.stop_requested()) publish(u64(*value));
+        });
     }, ticket};
     { std::unique_lock lock(priority_pending_ops_mutex); priority_pending_ops.push(std::move(op)); }
     priority_pending_ops_cv.notify_one();
