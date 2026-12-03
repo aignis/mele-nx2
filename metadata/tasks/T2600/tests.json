@@ -1,0 +1,238 @@
+{
+  "task": "T2595",
+  "status": "PASS_DIRECTED_FLIP",
+  "commands": [
+    {
+      "name": "runtime-asan-compile",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-fsanitize=address,undefined",
+        "runtime/switch/test/test_async_flip.c",
+        "runtime/switch/source/lift_videoout.c",
+        "runtime/switch/source/lift_render_job.c",
+        "runtime/switch/source/lift_videocore_bridge.c",
+        "-o",
+        "/tmp/me1-build/t2595-tests/runtime-asan"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "runtime-asan",
+      "command": [
+        "/tmp/me1-build/t2595-tests/runtime-asan"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "runtime-locks-compile",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-D_GNU_SOURCE",
+        "-DLIFT_SYNC_CHECKS",
+        "runtime/switch/test/test_async_flip.c",
+        "runtime/switch/source/lift_videoout.c",
+        "runtime/switch/source/lift_render_job.c",
+        "runtime/switch/source/lift_videocore_bridge.c",
+        "runtime/switch/source/lift_sync.c",
+        "-o",
+        "/tmp/me1-build/t2595-tests/runtime-locks"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "runtime-locks",
+      "command": [
+        "/tmp/me1-build/t2595-tests/runtime-locks"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "runtime-arm-compile",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "runtime/switch/test/test_async_flip.c",
+        "runtime/switch/source/lift_videoout.c",
+        "runtime/switch/source/lift_render_job.c",
+        "runtime/switch/source/lift_videocore_bridge.c",
+        "-o",
+        "/tmp/me1-build/t2595-tests/runtime-arm"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "runtime-qemu",
+      "command": [
+        "qemu-aarch64-static",
+        "-L",
+        "/usr/aarch64-linux-gnu",
+        "/tmp/me1-build/t2595-tests/runtime-arm"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "legacy-videoout-compile",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "runtime/switch/test/test_videoout.c",
+        "runtime/switch/source/lift_videoout.c",
+        "-o",
+        "/tmp/me1-build/t2595-tests/legacy-videoout"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "legacy-videoout",
+      "command": [
+        "/tmp/me1-build/t2595-tests/legacy-videoout"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "legacy-render-job-compile",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "runtime/switch/test/test_render_job.c",
+        "runtime/switch/source/lift_render_job.c",
+        "-o",
+        "/tmp/me1-build/t2595-tests/legacy-render-job"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "legacy-render-job",
+      "command": [
+        "/tmp/me1-build/t2595-tests/legacy-render-job"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "backend-asan-compile",
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fsanitize=address,undefined",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/renderer/base133/layers/01",
+        "/tmp/me1-build/t2595-tests/backend-bank.cpp",
+        "-o",
+        "/tmp/me1-build/t2595-tests/backend-asan"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "backend-asan",
+      "command": [
+        "/tmp/me1-build/t2595-tests/backend-asan"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "cross-headers-extract",
+      "command": [
+        "dpkg-deb",
+        "-x",
+        "/tmp/me1-build/t2595-tests/cross/libstdc++-13-dev-arm64-cross_13.3.0-6ubuntu2~24.04.1cross1_all.deb",
+        "/tmp/me1-build/t2595-tests/cross/extracted"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "backend-arm-compile",
+      "command": [
+        "clang++-19",
+        "--target=aarch64-linux-gnu",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-nostdinc++",
+        "-isystem",
+        "/tmp/me1-build/t2595-tests/cross/extracted/usr/aarch64-linux-gnu/include/c++/13",
+        "-isystem",
+        "/tmp/me1-build/t2595-tests/cross/extracted/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+        "-isystem",
+        "/usr/aarch64-linux-gnu/include",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/renderer/base133/layers/01",
+        "-c",
+        "/tmp/me1-build/t2595-tests/backend-bank.cpp",
+        "-o",
+        "/tmp/me1-build/t2595-tests/backend-arm.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "backend-arm-link",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "/tmp/me1-build/t2595-tests/backend-arm.o",
+        "/usr/aarch64-linux-gnu/lib/libstdc++.so.6",
+        "-lm",
+        "-o",
+        "/tmp/me1-build/t2595-tests/backend-arm"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "backend-qemu",
+      "command": [
+        "qemu-aarch64-static",
+        "-L",
+        "/usr/aarch64-linux-gnu",
+        "/tmp/me1-build/t2595-tests/backend-arm"
+      ],
+      "returncode": 0
+    }
+  ],
+  "backend_sha256": "4b3c650fccac1748d0b8c23526aca3d6f75bfe89f762bc1be35d58bf1e6708ea",
+  "generated_bank_sha256": "14d97079155a5e1f051b4629d46dc024bcd27f7a7c70695511afc8232b17705d",
+  "limits": [
+    "Controlled Vulkan output; no GPU/physical acceptance",
+    "EOP/RELEASE_MEM unchanged; tests do not execute final Horizon ELF"
+  ]
+}

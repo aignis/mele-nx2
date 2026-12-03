@@ -1,0 +1,40 @@
+{
+  "task": "T2600",
+  "status": "PASS",
+  "review_kind": "UNIQUE_REVIEW",
+  "reviewer": "/root/t2600_unique_review",
+  "source_commit": "7ef80ab78f452bf27c7e87fd7157eae975d463a1",
+  "base_commit": "a338290a58a2d7c0fb1e9399648fefc4adedd232",
+  "candidate": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2595/final/F4-22-flip-ME1.nro",
+    "sha256": "33ebcb1409fd106182ac661ac6f05af9d5121d2975050295299a4a569877f31e",
+    "bytes": 122708024
+  },
+  "elf": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2595/final/switch-nx2.elf",
+    "sha256": "5fcd84a3e14ad2905e8fba496f02b280f9df28a1b3de723350b3b6e256acc806",
+    "bytes": 231215360
+  },
+  "isa_receipt_sha256": "fb08e5eaf433676acd0df5b44db7ab9432dcf754e7f53d2ea977da0d144e354a",
+  "findings": [],
+  "verified": [
+    "Exact final ELF/NRO SHA256 and sizes",
+    "Four object hashes, compile receipts and matching ABI copies",
+    "FIFO ticket association after preceding Enqueue calls",
+    "Exactly-once completion/cancellation and close/reopen serialization",
+    "Telemetry stays on CP SPSC producer; EOP/RELEASE_MEM and Liverpool unchanged"
+  ],
+  "methods": [
+    "git diff against a338290a",
+    "Directed source and receipt reads",
+    "Python hashlib/json verification"
+  ],
+  "limits": [
+    "labels_deferred counts obligations 0/1, not stores or queue depth",
+    "wait_max_ns is one CP/GPU/output sample; not complete label latency",
+    "Sample precedes final housekeeping and Complete(true)",
+    "Production telemetry can leave 0..119 frames buffered; recorder bounded",
+    "QEMU uses controlled Vulkan/tail; no final Horizon image execution or physical acceptance"
+  ],
+  "utc": "2026-12-03T15:38:30.783990+00:00"
+}

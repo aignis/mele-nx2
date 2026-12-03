@@ -1,0 +1,55 @@
+{
+  "task": "T2600",
+  "status": "READY_FOR_E2_T2598",
+  "source_commit": "7ef80ab78f452bf27c7e87fd7157eae975d463a1",
+  "base_commit": "a338290a58a2d7c0fb1e9399648fefc4adedd232",
+  "candidate": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2595/final/F4-22-flip-ME1.nro",
+    "sha256": "33ebcb1409fd106182ac661ac6f05af9d5121d2975050295299a4a569877f31e",
+    "bytes": 122708024
+  },
+  "elf": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2595/final/switch-nx2.elf",
+    "sha256": "5fcd84a3e14ad2905e8fba496f02b280f9df28a1b3de723350b3b6e256acc806",
+    "bytes": 231215360
+  },
+  "gates": {
+    "check_nro": "PASS_STRUCTURAL",
+    "isa": "PASS_INCREMENTAL_ISA_ONLY",
+    "qemu": "PASS_QEMU_ARM64_CONTROLLED_CP",
+    "coherence": "PASS_CHANGED_INPUT_COHERENCE",
+    "review": "PASS_UNIQUE_REVIEW"
+  },
+  "telemetry": {
+    "sink": "CP -> existing T633 SPSC -> t8-telemetry.log",
+    "tag": "T2600 flip",
+    "frame": "One successful wait/GPU-idle/output phase of a VideoOut flip, identified by port generation and sequence; final callback may still fail if subsequent housekeeping throws",
+    "labels_deferred": "Count of per-slot label obligations admitted for this flip: 1 indexed, 0 blank. Repeated index may remain held by a later outstanding flip. Not count of physical clear stores.",
+    "wait_samples": "One combined backend wait interval per flip",
+    "wait_max_ns": "Nanoseconds across wait_pending, WaitGpuIdle and output_buffer/present. Maximum of the single combined sample. Excludes API FIFO residence and producer time.",
+    "batch_frames": 120,
+    "loss": "dropped_frames cumulative failed-enqueue frame count; recorder may independently lose batches; last 0..119 frames remain buffered. Missing records invalidate their intervals.",
+    "scope": "VideoOut only; EOP/RELEASE_MEM and Liverpool unchanged"
+  },
+  "receipts": {
+    "out/t2595/final/identity.json": "846ceaa2e2127c4f3d0efafadba268fa95cade7a416ff1783d1bd14c2c268515",
+    "out/t2595/final/verification.json": "f7b87b1bf273cf6bccd0583a887208ced83cb31a4145dcf69cdbab2e142cf79f",
+    "out/t2595/final/qemu.json": "1a955a974f8418630e8d8e9b6c72a4b857b847286aa9efc58a47e51d61426198",
+    "out/t2595/coherence.json": "a55cb1a2792a9f6f7b950fb817deb41e1beecfb5ea4e42f5299f6230db8f8546",
+    "out/t2595/objects.json": "e1aba402589f1429865668fabb9d8afe9b950f02cb78f7f33c92f84226d11f6f",
+    "out/t2595/tests/result.json": "dbb57fa5f7823df89836787993ac74c9c17dadc77e887f28467630d6164e9396",
+    "out/t2595/isa/receipt.json": "fb08e5eaf433676acd0df5b44db7ab9432dcf754e7f53d2ea977da0d144e354a",
+    "out/t2595/review.json": "02886db48962a2b0c2bf3257579f4a10c57dea14ce5ec46b356a97cd135fac18"
+  },
+  "inherited": "Owners selected objects retained by hash, without global source-to-object reaccreditation",
+  "ftp_opened": false,
+  "space_free": {
+    "/mnt/c": 273650733056,
+    "/mnt/v": 194915860480
+  },
+  "utc": "2026-12-03T15:37:47.906636+00:00",
+  "review": {
+    "path": "out/t2595/review.json",
+    "sha256": "02886db48962a2b0c2bf3257579f4a10c57dea14ce5ec46b356a97cd135fac18"
+  }
+}

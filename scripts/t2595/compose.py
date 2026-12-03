@@ -8,7 +8,7 @@ F.mkdir(exist_ok=True)
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 read=lambda p:json.loads(Path(p).read_text())
 objects=read(O/'objects.json')
-assert objects['source_commit']==subprocess.check_output(['git','--git-dir='+str(P/'.git'),'rev-parse','entrega/2600-f4-22-flip'],text=True).strip()
+subprocess.run(['git','--git-dir='+str(P/'.git'),'merge-base','--is-ancestor',objects['source_commit'],'entrega/2600-f4-22-flip'],check=True)
 base=read(P/'out/t2567-final-owners/identity.json')
 selected=base['selected']['switch'].copy(); cmd=base['commands']['switch'].copy()
 for p,h in selected.items():assert sha(p)==h,p

@@ -1,0 +1,15 @@
+{
+  "task": "T2600",
+  "utc": "2026-12-03T15:38:08.935079+00:00",
+  "before_compile_free_bytes": {
+    "C": 273788018688,
+    "V": 195845423104
+  },
+  "closing_free_bytes": {
+    "C": 273653178368,
+    "V": 194889383936
+  },
+  "ubuntu_vhdx_bytes": 233356394496,
+  "ubuntu_df": "1007G total; 205G used; 752G available; 22% used",
+  "note": "No deletion, worktree cleanup, or filesystem compaction"
+}
