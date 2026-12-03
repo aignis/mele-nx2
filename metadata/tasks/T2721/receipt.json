@@ -1,0 +1,160 @@
+{
+  "task": "T2721",
+  "status": "COMPLETE_NO_COMPARABLE_GAIN",
+  "base": "F4-V1+T2592",
+  "runner_commit": "2060adc2",
+  "closure_commit": "09bb232d",
+  "windows": 16,
+  "pairs": 8,
+  "root": "V:\\masseffect\\me1-sw2\\out\\t2693-final",
+  "recovery": "Preserved runs0-7 byte-for-byte, archived interrupted local8 and retained its remote directory; repeated8 and completed9-15",
+  "supervisor": "COMPLETE",
+  "guest_active": false,
+  "main": {
+    "off": {
+      "mean": 24.98442041150661,
+      "median": 24.993100969003983,
+      "sd": 0.18980821242200063,
+      "cv_percent": 0.7597062861405591,
+      "min": 24.707059978341583,
+      "max": 25.263159245911947,
+      "mad": 0.14773224256958883
+    },
+    "on": {
+      "mean": 24.968230315213905,
+      "median": 24.971919836627,
+      "sd": 0.09194753119693332,
+      "cv_percent": 0.3682581025412397,
+      "min": 24.822851731843574,
+      "max": 25.08738374396442,
+      "mad": 0.06126598440947717
+    },
+    "paired_delta_percent": [
+      -1.1895255107145508,
+      0.7014529528235558,
+      1.5081937219220798,
+      0.39878741565153586,
+      0.6959840941741291,
+      -1.0513964901413764,
+      -0.3630449996876006,
+      -1.1664456537306966
+    ],
+    "paired_delta_stats": {
+      "mean": -0.05824930871286549,
+      "median": 0.01787120798196762,
+      "sd": 1.0278805245607503,
+      "min": -1.1895255107145508,
+      "max": 1.5081937219220798,
+      "mad": 0.8764247214824661
+    },
+    "median_delta_percent": -0.0847479166480869
+  },
+  "submitflip": {
+    "off": {
+      "mean": 26.563609968829567,
+      "median": 26.44618955687792,
+      "sd": 0.5384007232666139,
+      "cv_percent": 2.0268356744372746,
+      "min": 25.969145139192864,
+      "max": 27.594261242259513,
+      "mad": 0.2609944111360676
+    },
+    "on": {
+      "mean": 26.386809450518147,
+      "median": 26.33141306628319,
+      "sd": 0.5723796714729078,
+      "cv_percent": 2.1691886339887456,
+      "min": 25.543511500572816,
+      "max": 27.462659347885147,
+      "mad": 0.31189104447507354
+    },
+    "paired_delta_percent": [
+      4.864967417046828,
+      -5.053586336770222,
+      -4.027467943062923,
+      1.342115472959371,
+      -2.530923307944055,
+      -1.9339218163493932,
+      1.7589206220133047,
+      0.6238976768157434
+    ],
+    "paired_delta_stats": {
+      "mean": -0.6194997769114183,
+      "median": -0.6550120697668249,
+      "sd": 3.3335277638530627,
+      "min": -5.053586336770222,
+      "max": 4.864967417046828,
+      "mad": 2.2055301172531627
+    },
+    "median_delta_percent": -0.4340001055648468
+  },
+  "draw_submit": {
+    "off": {
+      "mean": 28.97930370936006,
+      "median": 29.11759267906349,
+      "sd": 0.3409065261998059,
+      "cv_percent": 1.1763792864688327,
+      "min": 28.197532587216248,
+      "max": 29.226387712216624,
+      "mad": 0.04785747667524909
+    },
+    "on": {
+      "mean": 29.067660008722463,
+      "median": 29.038946990826865,
+      "sd": 0.2741049360103322,
+      "cv_percent": 0.9429893425479736,
+      "min": 28.56829284301977,
+      "max": 29.471972668387096,
+      "mad": 0.07538576107205408
+    },
+    "paired_delta_percent": [
+      -2.0139621965062693,
+      2.9721829001522204,
+      2.3385250823827697,
+      -0.46634313101107105,
+      1.058142399437556,
+      -0.5221404982096667,
+      -0.39867477166963816,
+      -0.41391979456413264
+    ],
+    "paired_delta_stats": {
+      "mean": 0.31922624875147104,
+      "median": -0.4062972831168854,
+      "sd": 1.668335972579035,
+      "min": -2.0139621965062693,
+      "max": 2.9721829001522204,
+      "mad": 0.7901414488236114
+    },
+    "median_delta_percent": -0.2700968074643484
+  },
+  "both_leaves_active_all_windows": true,
+  "functional_failures": 0,
+  "fatal_lines": 0,
+  "qemu_status": "PASS",
+  "artifacts": {
+    "out\\t2693-final\\summary.json": "d2f46ab2eabf872c181dec209e98d7342210afa43329fd73569929bfad835d69",
+    "out\\t2693-final\\windows.json": "cc0afa9fb2c1111b68675283159b6259994f0d0a90617a685d1f68af87e83947",
+    "out\\t2693-final\\final-summary.json": "9622af6d90228fe75e093e29cc535d76377dd3c21c955ca1e5963d891256c2ad",
+    "out\\t2693-final\\local-profile.json": "59e23c35a313034a5fcbc6c8509f02e69c25ac48082dd97bf77410990219debb",
+    "out\\t2693-final\\accepted-base.json": "59b6560269585d7f2f58dac4da497e73695b153b86bcc36c2b4ea6f3d8c3f09b",
+    "out\\t2693-final\\recovery-t2721\\comparison.json": "753d9cd03341cb76391bb0c520d94ae10412596be936414cad5625c2982309ee",
+    "out\\t2693-final\\recovery-t2721\\reproducibility.json": "d30d23c4ebc94669e0e9e642774145aaee7ef6f36ec415a484de0f0722e9b6bf",
+    "out\\t2693-final\\recovery-t2721\\preserved0-7.json": "d51b821f2665a04f7dd2957dd0ceaf40f451983c14566bc076997f0cc2f84e53",
+    "out\\t2693-final\\recovery-t2721\\process-preflight.json": "031ae040f9ed3d8b30d5f75a6129d8a3b84a3f05c041007408ab5c76d8c89298",
+    "out\\t2693-final\\recovery-t2721\\supervisor.json": "703cc6f36175aca1f1aa98763b683b141ada7319290760023f7ba7365255470a",
+    "out\\t2693-final\\recovery-t2721\\preserved-remote8.txt": "ac1b144b63e62bc35fedaab3f1250795b1ba673eaa9b3db9b04656a538b3a7a6",
+    "out\\t2693-final\\recovery-t2721\\guest-processes-final.txt": "5ad5c150fd6a11a14397449cba398085a7b7f505d0805813e866e0f15312f668"
+  },
+  "limits": [
+    "DVFS; sampled policy clocks do not prove fixed executing-core clocks.",
+    "No comparable whole-main gain: median -0.08475%; paired main delta SD1.02788 percentage points.",
+    "Typed semantic restoration and retained QEMU gates, not graphic equivalence; renderer not linked on Thor.",
+    "Local self-sample counts remain small; adapter and gate costs prevent attributing body-only savings.",
+    "No optimization acceptance, NRO or Switch FPS conclusion."
+  ],
+  "space_free_bytes": {
+    "C:/": 270500859904,
+    "V:/": 177614880768
+  },
+  "utc": "2026-12-03T21:12:38.298665+00:00"
+}
