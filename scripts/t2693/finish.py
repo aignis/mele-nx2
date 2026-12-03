@@ -1,7 +1,7 @@
 """Validate complete eight-pair evidence; no optimization acceptance under DVFS."""
 from pathlib import Path
 import hashlib,json,subprocess,statistics,re,shutil,datetime
-W=Path(__file__).resolve().parents[2];O=Path('V:/masseffect/me1-sw2/out/t2693-accepted');D=W/'metadata/tasks/T2693';D.mkdir(parents=True,exist_ok=True)
+W=Path(__file__).resolve().parents[2];O=Path('V:/masseffect/me1-sw2/out/t2693-final');D=W/'metadata/tasks/T2693';D.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 summary=json.loads((O/'summary.json').read_text());windows=json.loads((O/'windows.json').read_text());assert len(windows)==16
 runs=[];envs=[]

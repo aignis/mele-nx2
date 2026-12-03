@@ -1,7 +1,7 @@
 """Full T2581 C tree composed over immutable F4; original body selectable OFF."""
 from pathlib import Path
 import json,subprocess,hashlib,shutil,re,sys
-R=Path('/mnt/v/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2];O=R/'out/t2693-accepted';O.mkdir(exist_ok=True)
+R=Path('/mnt/v/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2];O=R/'out/t2693-final';O.mkdir(exist_ok=True)
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 b=R/'out/t2438-f4-thor';p=R/'out/t2581-calls-02';identity=json.loads((b/'identity.json').read_text());assert sha(b/'thor.elf')=='260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2'
 # Accepted T2592 CPU runtime adapted for Linux/Thor, independently verified.

@@ -1,7 +1,7 @@
 """Prepare 8 consecutive OFF/ON pairs, preserving typed Normandy gates."""
 from pathlib import Path
 import json,shutil,struct,hashlib
-R=Path('V:/masseffect/me1-sw2');O=R/'out/t2693-accepted';A=R/'out/t2555-thor-c-emitter/run-0-off'
+R=Path('V:/masseffect/me1-sw2');O=R/'out/t2693-final';A=R/'out/t2555-thor-c-emitter/run-0-off'
 for mode in ['off','on']:
  d=O/mode;b=(d/'thor.elf').read_bytes();off=struct.unpack_from('<Q',b,32)[0];ent,n=struct.unpack_from('<HH',b,54)
  def word(v):

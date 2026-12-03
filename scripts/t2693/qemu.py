@@ -1,7 +1,7 @@
 """Recheck counter-instrumented adapters against the existing independent banks."""
 from pathlib import Path
 import subprocess,fcntl,json,hashlib
-R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2693-accepted';B=Path('/tmp/me1-build/t2693-qemu');B.mkdir(exist_ok=True,parents=True)
+R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2693-final';B=Path('/tmp/me1-build/t2693-qemu');B.mkdir(exist_ok=True,parents=True)
 cc=['/usr/lib/llvm-19/bin/clang++','--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-static','-O2','-fno-exceptions','-fno-rtti','-march=armv8.4-a','-nostdinc++','-nostdlib++']
 commands=[]
 def run(cmd,name):
