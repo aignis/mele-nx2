@@ -11,6 +11,13 @@ def at(addr,n):
  raise AssertionError(hex(addr))
 def sign(x,bits):return x-(1<<bits) if x&(1<<(bits-1)) else x
 map_lines=Path(c['map']).read_text().split('Linker script and memory map',1)[1].splitlines()
+map_bases={};section=''
+import re
+for line in map_lines:
+ m=re.match(r'^ (\.[^\s]+)(?:\s|$)',line)
+ if m:section=m[1]
+ m=re.search(r'(0x[0-9a-f]+)\s+(0x[0-9a-f]+)\s+(.+?)\s*$',line)
+ if m:map_bases.setdefault(m[3],{})[section]=int(m[1],16)
 bindings=json.loads((E/'changed-input-binding.json').read_text());counts=collections.Counter();errors=[];veneers=0
 for row in bindings:
  p=Path(row['path']);raw,_,_,_=read(p);shoff=struct.unpack_from('<Q',raw,40)[0];z,n,si=struct.unpack_from('<HHH',raw,58);ss=[struct.unpack_from('<IIQQQQIIQQ',raw,shoff+i*z) for i in range(n)];names=raw[ss[si][4]:ss[si][4]+ss[si][5]]
@@ -18,13 +25,7 @@ for row in bindings:
  bases={x['section']:int(x['address'],16) for x in row['linked_spans']}
  # T2431 TLS relocation kinds remain unsupported until explicitly reviewed.
  # Map nonexecuting sections needed by ADRP/ADD relocations as well.
- lines=map_lines;section=''
- import re
- for line in lines:
-  m=re.match(r'^ (\.[^\s]+)(?:\s|$)',line)
-  if m:section=m[1]
-  m=re.search(r'(0x[0-9a-f]+)\s+(0x[0-9a-f]+)\s+(.+?)\s*$',line)
-  if m and m[3]==str(p):bases[section]=int(m[1],16)
+ bases.update(map_bases.get(str(p),{}))
  for rel in ss:
   if rel[1]!=4 or not ss[rel[7]][2]&4:continue
   target=ss[rel[7]];tn=name(target)

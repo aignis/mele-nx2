@@ -17,7 +17,8 @@ assert sha(ip)==parent['proof_sha256']['input-delta.json'];baseline={x['sha256']
 m=load(Path(c['prepared_inventory']));expected=dict(m['inputs'])
 for recipe in c['replacements']:
  for row in load(recipe)['rows']:
-  old=row['replaces'];assert expected.pop(old['object'])==old['object_sha256'];expected[row['object']]=row['object_sha256']
+  old=row['replaces'];aliases=[p for p,h in expected.items() if Path(p).name==Path(old['object']).name and h==old['object_sha256']];assert len(aliases)==1,aliases
+  assert expected.pop(aliases[0])==old['object_sha256'];expected[row['object']]=row['object_sha256']
 lines=paths['map'].read_text().splitlines();loads=[x[5:].strip() for x in lines if x.startswith('LOAD ') and x[5:].strip()!='linker stubs'];unique=list(dict.fromkeys(loads));assert set(expected)<=set(unique)
 indexdoc=load(paths['link_index']);index=indexdoc['switch']['inputs'] if 'switch' in indexdoc else indexdoc['inputs'];assert set(index)<=set(unique)
 rows=[];changes=[]
@@ -35,16 +36,19 @@ for i,line in enumerate(lines):
  if m:section=m[1]
  m=re.search(r'(0x[0-9a-f]+)\s+(0x[0-9a-f]+)\s+(.+?)\s*$',line)
  if m:(kept if i>=start else dropped).append((section,int(m[1],16),int(m[2],16),m[3]))
+byowner={};discarded_owner={}
+for span in kept:byowner.setdefault(span[3],[]).append(span)
+for span in dropped:discarded_owner.setdefault(span[3],[]).append(span)
 reports=[]
 for item in changes:
  _,os,_,_=readelf(Path(item['path']));spans=[]
- for section,addr,size,owner in kept:
+ for section,addr,size,owner in byowner.get(item['path'],[]):
   if owner!=item['path'] or not size:continue
   s=os.get(section)
   if not s or not s[2]&4:continue
   assert size==s[5];assert any(p[0]==1 and p[1]&1 and p[3]<=addr and addr+size<=p[3]+p[5] for p in ph)
   spans.append(dict(section=section,address=hex(addr),bytes=size))
- allx={n for n,s in os.items() if s[2]&4 and s[5]};kx={x['section'] for x in spans};dx={n for n,addr,size,owner in dropped if owner==item['path'] and size};assert allx<=kx|dx
+ allx={n for n,s in os.items() if s[2]&4 and s[5]};kx={x['section'] for x in spans};dx={n for n,addr,size,owner in discarded_owner.get(item['path'],[]) if size};assert allx<=kx|dx
  reports.append(dict(**item,linked_spans=spans,discarded=sorted(allx-kx)))
 put('changed-input-binding.json',reports)
 tail=(W/'scripts/t2041/binding_tail.py').read_text().replace("(O/'F1-runtime-ME1.nro')","Path(c['nro'])").replace("(O/'F1-runtime-ME1.elf')","Path(c['raw_elf'])")
