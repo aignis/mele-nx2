@@ -54,8 +54,10 @@ static uint64_t frame_thread(void) {
 }
 #include "lift_frame_sink.h"
 static Fv2Sink frame_sink=FV2_SINK_INIT;
+#include "lift_r0_adapter.h"
 static int frame_submit(void *context,uint64_t sequence,const LiftVcSpan *d,uint32_t nd,const LiftVcSpan *c,uint32_t nc) {
-    (void)context;return fvs_submit(&frame_sink,fvs_epoch(&frame_sink),frame_thread(),sequence,d,nd,c,nc);
+    (void)context;int rc=fvs_submit(&frame_sink,fvs_epoch(&frame_sink),frame_thread(),sequence,d,nd,c,nc);
+    return rc?rc:r0_expect(sequence,d,nd,c,nc);
 }
 uint64_t lift_vc_bridge_frame_epoch(void){return fvs_epoch(&frame_sink);}
 int lift_vc_bridge_frame_bind(uint64_t e,uint64_t submit,uint32_t q,uint64_t ticket){return fvs_bind(&frame_sink,e,submit,q,ticket);}
@@ -69,6 +71,7 @@ int lift_vc_bridge_frame_begin(const char *path,const unsigned char f4[32],const
     // is partial: guest stores, consumed IB/resources and GPU lifetimes missing.
     if(started||observer||frame_recording){UNLOCK();return -1;}
     if(fvs_open(&frame_sink,path,f4,backend)){UNLOCK();return -1;}
+    r0_start(fvs_epoch(&frame_sink));
     frame_recording=1;observer=frame_submit;observer_context=NULL;
     observer_sequence=0;observer_failed=0;UNLOCK();return 0;
 }
@@ -77,6 +80,7 @@ int lift_vc_bridge_frame_end(void) {
 
     observer=NULL;observer_context=NULL;frame_recording=0;
     // Never publish as complete: E1's consumed-version/ticket hooks pending.
+    r0_stop();
     int rc=fvs_close(&frame_sink,frame_thread(),observer_failed);UNLOCK();return rc;
 }
 
@@ -111,7 +115,7 @@ void lift_vc_bridge_stop(void) {
     __atomic_store_n(&lift_vc_active,0,__ATOMIC_RELEASE);
     if(observer) observer_failed=1; /* shutdown cancels an active observer */
     observer=NULL; observer_context=NULL;
-    lift_render_set_sink(NULL,NULL); stage_clear(); lift_vc_shutdown(); started=0; UNLOCK();
+    lift_render_set_sink(NULL,NULL); stage_clear(); lift_vc_shutdown(); r0_stop(); started=0; UNLOCK();
 }
 
 /* The existing render-job ring has flattened DCB/CCB, so take typed snapshots from
@@ -201,6 +205,7 @@ int lift_vc_bridge_capture_submit(const char *name,const uint64_t *a,const uint8
         stage_clear(); UNLOCK(); fprintf(stderr,"LIFT_VC_CAPTURE_INVALID count=%llu\n",(unsigned long long)count); return -1;
     }
     int result=lift_vc_submit_gfx_capture(stage.d,stage.nd,stage.c,stage.nc,bridge_capture_words,free,&stage.bytes);
+    r0_admission=0;
     if(result && observer) observer_failed=1;
     stage_clear(); UNLOCK();
     return result ? -1 : 1;
