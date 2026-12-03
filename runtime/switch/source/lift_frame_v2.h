@@ -47,7 +47,7 @@ static void fv2_sha(const void *p,size_t n,unsigned char out[32]){Fv2Hash h;fv2_
 /* Single externally synchronized producer. A sticky error leaves only .partial.
  * Caller owns writer lifetime and must close after removing observer. No backend calls.
  * Checkpoint/coverage and actual read/ticket hooks are deliberately external. */
-typedef struct {FILE *f;Fv2Hash hash;uint64_t seq,blobs,submits,coverage;int failed;char *partial,*final;} Fv2Writer;
+typedef struct {FILE *f;Fv2Hash hash;uint64_t seq,blobs,submits,coverage,thread;int failed;char *partial,*final;} Fv2Writer;
 static int fv2_write(Fv2Writer *w,const void *p,size_t n){if(w->failed||!w->f)return -1;if(fwrite(p,1,n,w->f)!=n){w->failed=1;return -1;}fv2_hash_add(&w->hash,p,n);return 0;}
 static int fv2_open(Fv2Writer *w,const char *path,const unsigned char f4[32],const unsigned char backend[32],uint64_t coverage){
  memset(w,0,sizeof(*w));if(!path||!f4||!backend||(coverage&~(uint64_t)FV2_ALL))return -1;
@@ -56,7 +56,7 @@ static int fv2_open(Fv2Writer *w,const char *path,const unsigned char f4[32],con
  memcpy(w->final,path,n+1);memcpy(w->partial,path,n);memcpy(w->partial+n,".partial",9);
  /* Exclusive creation preserves earlier partial evidence. Publication never replaces a final. */
  FILE *old=fopen(path,"rb");if(old){fclose(old);w->failed=1;return -1;}
- w->f=fopen(w->partial,"wbx");if(!w->f){w->failed=1;return -1;}w->coverage=coverage;fv2_hash_init(&w->hash);
+ w->f=fopen(w->partial,"wbx");if(!w->f){w->failed=1;return -1;}w->coverage=coverage;w->thread=1;fv2_hash_init(&w->hash);
  unsigned char h[128]={0};memcpy(h,"ME1FRAME",8);fv2_put(h+8,2,4);fv2_put(h+12,128,4);fv2_put(h+16,64,4);fv2_put(h+24,coverage,8);memcpy(h+32,f4,32);memcpy(h+64,backend,32);return fv2_write(w,h,sizeof h);
 }
 static int fv2_event(Fv2Writer *w,uint32_t type,uint64_t thread,uint64_t submit,uint32_t queue,uint32_t ordinal,const uint64_t *deps,uint32_t nd,const void *p,size_t n){
@@ -72,13 +72,13 @@ static uint64_t fv2_blob(Fv2Writer *w,uint64_t thread,uint64_t submit,uint32_t o
 }
 static int fv2_close(Fv2Writer *w,int complete){
  int ok=!w->failed&&w->f;unsigned char end[80]={0};fv2_put(end,w->seq,8);fv2_put(end+8,w->blobs,8);fv2_put(end+16,w->submits,8);fv2_put(end+24,w->coverage,8);fv2_put(end+32,complete&&w->coverage==FV2_ALL,8);fv2_hash_end(w->hash,end+48);
- uint64_t prev=w->seq;if(ok&&fv2_event(w,FV2_END,1,0,0,0,prev?&prev:NULL,prev?1:0,end,sizeof end))ok=0;
+ uint64_t prev=w->seq;if(ok&&fv2_event(w,FV2_END,w->thread,0,0,0,prev?&prev:NULL,prev?1:0,end,sizeof end))ok=0;
  if(w->f){if(fflush(w->f))ok=0;if(fclose(w->f))ok=0;w->f=NULL;}
  /* Read back the entire prefix and END before publication (checks media writes). */
  if(ok){FILE *f=fopen(w->partial,"rb");Fv2Hash h;fv2_hash_init(&h);uint64_t remain=0; /* prefix is file size minus END header/deps/payload */
   if(!f||fseek(f,0,SEEK_END))ok=0;else{long len=ftell(f);if(len<0||(uint64_t)len<144+(prev?8:0))ok=0;else remain=(uint64_t)len-144-(prev?8:0);rewind(f);}
   unsigned char b[4096],digest[32];while(ok&&remain){size_t n=remain>sizeof b?sizeof b:(size_t)remain;if(fread(b,1,n,f)!=n){ok=0;break;}fv2_hash_add(&h,b,n);remain-=n;}fv2_hash_end(h,digest);if(ok&&memcmp(digest,end+48,32))ok=0;
-  if(ok){unsigned char tail[152];size_t n=144+(prev?8:0);unsigned char expected[72]={0};fv2_put(expected,FV2_END,4);fv2_put(expected+4,n,4);fv2_put(expected+8,prev+1,8);fv2_put(expected+16,1,8);fv2_put(expected+40,prev?1:0,4);fv2_put(expected+48,80,8);if(prev)fv2_put(expected+64,prev,8);if(fread(tail,1,n,f)!=n||memcmp(tail,expected,n-80)||memcmp(tail+n-80,end,80))ok=0;}if(f)fclose(f);
+  if(ok){unsigned char tail[152];size_t n=144+(prev?8:0);unsigned char expected[72]={0};fv2_put(expected,FV2_END,4);fv2_put(expected+4,n,4);fv2_put(expected+8,prev+1,8);fv2_put(expected+16,w->thread,8);fv2_put(expected+40,prev?1:0,4);fv2_put(expected+48,80,8);if(prev)fv2_put(expected+64,prev,8);if(fread(tail,1,n,f)!=n||memcmp(tail,expected,n-80)||memcmp(tail+n-80,end,80))ok=0;}if(f)fclose(f);
  }
  if(ok&&complete&&w->coverage==FV2_ALL){FILE *exists=fopen(w->final,"rb");if(exists){fclose(exists);ok=0;}else if(link(w->partial,w->final))ok=0; /* atomic no-replace; unsupported filesystems fail closed */}
  else if(complete)ok=0;

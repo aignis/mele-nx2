@@ -45,19 +45,27 @@ void lift_vc_bridge_observe(LiftVcSubmitObserver sink, void *context) {
 int lift_vc_bridge_observation_failed(void) {
     LOCK(); int failed=observer_failed; UNLOCK(); return failed;
 }
+static uint64_t frame_thread(void) {
+#ifdef __SWITCH__
+    u64 id=0;if(R_FAILED(svcGetThreadId(&id,CUR_THREAD_HANDLE)))return 0;return id;
+#else
+    return (uint64_t)(uintptr_t)pthread_self();
+#endif
+}
 static Fv2Writer frame_writer;
 static int frame_submit(void *context,uint64_t sequence,const LiftVcSpan *d,uint32_t nd,const LiftVcSpan *c,uint32_t nc) {
     Fv2Writer *w=(Fv2Writer*)context;
+    w->thread=frame_thread();
     if(nd!=nc||!nd||nd>MAX_SPANS){w->failed=1;return -1;}
     unsigned char pairs[8+16*MAX_SPANS];fv2_put(pairs,nd,8);
     for(uint32_t i=0;i<nd;++i) {
-        uint64_t di=fv2_blob(w,1,sequence,2*i,d[i].guest_addr,d[i].words,(size_t)d[i].dwords*4);
-        uint64_t ci=c[i].dwords?fv2_blob(w,1,sequence,2*i+1,c[i].guest_addr,c[i].words,(size_t)c[i].dwords*4):0;
+        uint64_t di=fv2_blob(w,w->thread,sequence,2*i,d[i].guest_addr,d[i].words,(size_t)d[i].dwords*4);
+        uint64_t ci=c[i].dwords?fv2_blob(w,w->thread,sequence,2*i+1,c[i].guest_addr,c[i].words,(size_t)c[i].dwords*4):0;
         if(!di||(c[i].dwords&&!ci))return -1;
         fv2_put(pairs+8+16*i,di,8);fv2_put(pairs+16+16*i,ci,8);
     }
     uint64_t prev=w->seq;
-    if(fv2_event(w,FV2_SUBMIT,1,sequence,0,0,&prev,1,pairs,8+16*nd))return -1;
+    if(fv2_event(w,FV2_SUBMIT,w->thread,sequence,0,0,&prev,1,pairs,8+16*nd))return -1;
     ++w->submits;return 0;
 }
 static int started;
@@ -78,6 +86,7 @@ int lift_vc_bridge_frame_end(void) {
     if(observer_failed)frame_writer.failed=1;
     observer=NULL;observer_context=NULL;frame_recording=0;
     // Never publish as complete: E1's consumed-version/ticket hooks pending.
+    frame_writer.thread=frame_thread();
     int rc=fv2_close(&frame_writer,0);UNLOCK();return rc;
 }
 

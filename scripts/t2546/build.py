@@ -12,7 +12,10 @@ sources=['renderer/replay/shadps4_formats.cpp','renderer/replay/shadps4/video_co
 identity={}
 for src in sources:
  blob=subprocess.check_output(git+['show',commit+':'+src],cwd=R)
- identity[src]=dict(file=sha(R/src),blob=hashlib.sha256(blob).hexdigest())
+ actual=(R/src).read_bytes()
+ normalized=actual.replace(b'\r\n',b'\n')
+ if actual!=blob and normalized==blob:(R/src).write_bytes(normalized)
+ identity[src]=dict(file=sha(R/src),blob=hashlib.sha256(blob).hexdigest(),line_endings_normalized=actual!=blob and normalized==blob)
  assert identity[src]['file']==identity[src]['blob'],src
 rows=[]
 def run(cmd,name):
