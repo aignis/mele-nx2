@@ -1,0 +1,50 @@
+{
+  "diagnostic_slot": 2,
+  "forced_wait": true,
+  "baseline_coherent": "8be8c7f6",
+  "task": "T2519",
+  "status": "PASS_LINK_CHECK_NRO_QEMU",
+  "artifacts": {
+    "switch": {
+      "switch.map": "8a06d4ba0c159c85bb5a5bd78a3887de0e4ffd7c268a25c2a4e26098d7952e01",
+      "switch.elf": "8c9b63c1aa81d6d7c001de60c64006f7c2fbc242014849a99ff787e4a1fdb942",
+      "switch-nx2.elf": "a877ffdee35c81f7952c22c0545e78d3f7393933b4db2c393ca6d1c5e5a87e11",
+      "F4-22-ticket-ME1.nro": "792f7dfa2980e7381fae74c0a9203c2dfb58e99014b770cf04e3516679221303"
+    }
+  },
+  "archive_sha256": "08aa72b3ed02bde72a4074f50ba01466abc5a229504ed234e418709ca55d5526",
+  "E1_object_sha256": "5052ce5199e2c9ec1e53a36714a62909d67b18de8a755389e777ca2bf385d077",
+  "production_delta_vs_F4": [
+    "libvideocore-f2.a:backend.cpp.o only"
+  ],
+  "delta51": false,
+  "thor_limit": "Unchanged CPU control; no renderer linked; cannot witness 2.2 or predict physical gain",
+  "tests_E1_repeated": false,
+  "device_executed": false,
+  "artifacts_exact": {
+    "out\\t2519-ticket22\\switch\\switch.elf": {
+      "sha256": "8c9b63c1aa81d6d7c001de60c64006f7c2fbc242014849a99ff787e4a1fdb942",
+      "bytes": 231184256
+    },
+    "out\\t2519-ticket22\\switch\\switch-nx2.elf": {
+      "sha256": "a877ffdee35c81f7952c22c0545e78d3f7393933b4db2c393ca6d1c5e5a87e11",
+      "bytes": 231184256
+    },
+    "out\\t2519-ticket22\\switch\\F4-22-ticket-ME1.nro": {
+      "sha256": "792f7dfa2980e7381fae74c0a9203c2dfb58e99014b770cf04e3516679221303",
+      "bytes": 122691640
+    }
+  },
+  "unchanged_inputs_vs_T2513": 536,
+  "qemu_sha256": "e133a180346c0f8ed3a2ada2f6ef008a7b4e0c2fc9b0589b1266d87598b8b570",
+  "recorded_utc": "2026-12-03T13:06:43.496057+00:00",
+  "free_bytes": {
+    "C:/": 277764681728,
+    "V:/": 201955475456
+  },
+  "ftp": false,
+  "review": "PENDING",
+  "isa": "PENDING",
+  "provenance_scope": "New backend compiler receipt verified; inherited inputs conserved by hash, source-to-object not newly accredited",
+  "performance_claim": false
+}
