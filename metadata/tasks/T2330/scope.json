@@ -1,0 +1,32 @@
+{
+  "task": "T2330",
+  "source_delivery": "062e7c2a",
+  "selected_blobs": [
+    "scripts/t2328/analyze.py",
+    "scripts/t2328/build.py",
+    "scripts/t2328/collect.py",
+    "scripts/t2328/compare.py",
+    "scripts/t2328/compose_thor.py",
+    "scripts/t2328/count.py",
+    "scripts/t2328/finish.py",
+    "scripts/t2328/generate.py",
+    "scripts/t2328/launch.py",
+    "scripts/t2328/measure.py",
+    "scripts/t2328/offline.py",
+    "scripts/t2328/package.py",
+    "scripts/t2328/prepare_thor.py",
+    "scripts/t2328/qemu64.py",
+    "scripts/t2328/qemu_af.py",
+    "scripts/t2328/run.py",
+    "scripts/t2328/thor_objects.py",
+    "scripts/t2328/tops.py"
+  ],
+  "excluded": "Ancestor branch lacked T2327 receipts/scripts; preserved integration versions, imported only scripts/t2328",
+  "control_F3_unchanged": true,
+  "renderer_runtime": "All F3 direct inputs frozen by link-index hash; only corpus replaced. Dispatch C identical; selected F3 soft TLS object.",
+  "disk_free": {
+    "C:/": 245420855296,
+    "V:/": 235835490304
+  },
+  "utc": "2026-12-03T00:26:54.148879+00:00"
+}
