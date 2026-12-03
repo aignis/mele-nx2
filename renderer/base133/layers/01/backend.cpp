@@ -1,3 +1,4 @@
+#include "t2552_consume_hooks.h"
 #include "t2004_owned_submit.h"
 #include "blackbox116.h"
 #include "candidate115.h"
@@ -300,6 +301,8 @@ struct CapturedSubmit {
   };
   for(size_t i=0;i<nd;++i)require(same(out.d[i],ds[i]),"capture changed DCB metadata");
   for(size_t i=0;i<nc;++i)require(same(out.c[i],cs[i]),"capture changed CCB metadata");
+  for(const auto& span:out.d)T2552::Event(R0_ADMIT,nullptr,0,span.words,span.words,span.dwords,span.guest_addr,0);
+  for(const auto& span:out.c)T2552::Event(R0_ADMIT,nullptr,0,span.words,span.words,span.dwords,span.guest_addr,1);
   return out;
  }
  static int Share(void* opaque,LiftVcSpan*,uint32_t,LiftVcSpan*,uint32_t,void** out){

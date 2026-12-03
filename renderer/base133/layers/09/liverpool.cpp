@@ -1,3 +1,4 @@
+#include "t2552_consume_hooks.h"
 #include "t2217_trace.h"
 #include "candidate115.h"
 #ifdef T8_DRAIN_TEST
@@ -175,7 +176,9 @@ void Liverpool::Process(std::stop_token stoken) {
 #endif
             T2217::Scope trace_scope{T2217::CpEnter,T2217::CpExit,reinterpret_cast<uintptr_t>(this),uint64_t(curr_qid)};
             if (!capture_open) { VideoCore::StartCapture(); capture_open = true; }
+            T2552::Event(R0_ENTER,this,0,task.address());
             task.resume();
+            T2552::Event(R0_LEAVE,this,0,task.address());
 
             if (task.done()) {
                 const u64 completed_ticket = task.promise().completion_ticket;
@@ -192,6 +195,7 @@ void Liverpool::Process(std::stop_token stoken) {
                     if (rasterizer) { rasterizer->OnSubmit(); rasterizer->Flush(); }
                 }
 
+                if(completed_ticket)T2552::Event(R0_CP_DONE,this,completed_ticket);
                 std::scoped_lock lock{queue.m_access};
                 queue.submits.pop();
 
@@ -223,6 +227,7 @@ Liverpool::Task Liverpool::ProcessCeUpdate(std::span<const u32> ccb) {
     while (!ccb.empty()) {
         ProcessCommands();
 
+        T2552::Read(this,ccb.data(),ccb.size(),1);
         const auto* header = reinterpret_cast<const PM4Header*>(ccb.data());
         const u32 type = header->type;
         if (type != 3) {
@@ -304,6 +309,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
     while (!dcb.empty()) {
         ProcessCommands();
 
+        T2552::Read(this,dcb.data(),dcb.size(),0);
         const auto* header = reinterpret_cast<const PM4Header*>(dcb.data());
         const u32 type = header->type;
 
@@ -1405,6 +1411,14 @@ u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& publishe
         const u64 ticket = ++cp_submit_requested;
         T2217::Emit(T2217::Enqueue,reinterpret_cast<uintptr_t>(this),ticket);
         prepared.back().promise().completion_ticket = ticket;
+        for(size_t i=0;i<prepared.size();++i) {
+            T2552::Event(R0_BIND,this,ticket,prepared[i].address());
+            if(i<buffers.size()) {
+                const auto& [d,c]=buffers[i];
+                T2552::Event(R0_BIND,this,ticket,prepared[i].address(),d.data(),d.size(),0,0);
+                T2552::Event(R0_BIND,this,ticket,prepared[i].address(),c.data(),c.size(),0,1);
+            }
+        }
         T2217::Emit(T2217::Notify,reinterpret_cast<uintptr_t>(this)); submit_cv.notify_all();
         return ticket;
     } catch (...) {
@@ -1614,7 +1628,9 @@ void Liverpool::Process(std::stop_token stoken) {
                 task = queue.submits.front();
             }
             if (!capture_open) { VideoCore::StartCapture(); capture_open = true; }
+            T2552::Event(R0_ENTER,this,0,task.address());
             task.resume();
+            T2552::Event(R0_LEAVE,this,0,task.address());
 
             if (task.done()) {
                 const u64 completed_ticket = task.promise().completion_ticket;
@@ -1631,6 +1647,7 @@ void Liverpool::Process(std::stop_token stoken) {
                     if (rasterizer) { rasterizer->OnSubmit(); rasterizer->Flush(); }
                 }
 
+                if(completed_ticket)T2552::Event(R0_CP_DONE,this,completed_ticket);
                 std::scoped_lock lock{queue.m_access};
                 queue.submits.pop();
 
@@ -1662,6 +1679,7 @@ Liverpool::Task Liverpool::ProcessCeUpdate(std::span<const u32> ccb) {
     while (!ccb.empty()) {
         ProcessCommands();
 
+        T2552::Read(this,ccb.data(),ccb.size(),1);
         const auto* header = reinterpret_cast<const PM4Header*>(ccb.data());
         const u32 type = header->type;
         if (type != 3) {
@@ -1743,6 +1761,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
     while (!dcb.empty()) {
         ProcessCommands();
 
+        T2552::Read(this,dcb.data(),dcb.size(),0);
         const auto* header = reinterpret_cast<const PM4Header*>(dcb.data());
         const u32 type = header->type;
 
@@ -2754,6 +2773,14 @@ u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& publishe
         } catch (...) { submit_cv.notify_all(); throw; }
         const u64 ticket = ++cp_submit_requested;
         prepared.back().promise().completion_ticket = ticket;
+        for(size_t i=0;i<prepared.size();++i) {
+            T2552::Event(R0_BIND,this,ticket,prepared[i].address());
+            if(i<buffers.size()) {
+                const auto& [d,c]=buffers[i];
+                T2552::Event(R0_BIND,this,ticket,prepared[i].address(),d.data(),d.size(),0,0);
+                T2552::Event(R0_BIND,this,ticket,prepared[i].address(),c.data(),c.size(),0,1);
+            }
+        }
         submit_cv.notify_all();
         return ticket;
     } catch (...) {
