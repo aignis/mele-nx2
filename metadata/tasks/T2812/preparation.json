@@ -1,0 +1,172 @@
+{
+  "task": "T2812",
+  "status": "PREPARED_NOT_VALIDATED_WAIT_T2806_CLOSE",
+  "utc": "2026-12-03T23:41:26.679817+00:00",
+  "recommendation": "T2811 favorable relayed by orchestrator",
+  "input": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2693-runtime\\sw_libc_shims.c",
+    "sha256": "0c3e3d5047038127addf36b537579bfc46af12a485b11c74b032deda1c4be13c",
+    "receipt_sha256": "afaa3af7478aa44dfe5d7feaa0a7eabb248f8c54109f6817ac2a2261718cab8a"
+  },
+  "transformation": {
+    "script": "V:\\masseffect\\wt-e1-plan-runtime\\scripts\\t2812\\transform.py",
+    "sha256": "58bbca41960242d27b26cd0f5f85b72b7c93ffe310963e4cd11c2459611225ba",
+    "output": "V:\\masseffect\\me1-sw2\\out\\t2812\\corrected-shim.c",
+    "output_sha256": "278d52f60488d1795055239368351f7519fb45261c2f617d663fb9854d75ad56",
+    "edits": 3
+  },
+  "retained_math": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/sw_libm_shims.o",
+    "sha256": "980ae3d81a810b0795f27aedccee3781e6d3bc42be074ddc408c2176b58993c0",
+    "adaptation": "scripts/t2592/transform_math.py:6-7 retained unchanged"
+  },
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "f68da6bcc1583052846486a51474c2425d3670df",
+      "git_path": "runtime/bare/hle_call.h",
+      "git_blob_oid": "256266d3fe4f59adff5566af9de4bf319b618bd8",
+      "git_blob_sha256": "7c73fc37226087aac0cb1bdda19e7b374f62aae2f49bf2c87510387dc94ef6ae",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/runtime/bare/hle_call.h",
+      "sha256_before": "7c73fc37226087aac0cb1bdda19e7b374f62aae2f49bf2c87510387dc94ef6ae",
+      "sha256_after": "7c73fc37226087aac0cb1bdda19e7b374f62aae2f49bf2c87510387dc94ef6ae"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "f68da6bcc1583052846486a51474c2425d3670df",
+      "git_path": "runtime/switch/savedata/lift_savedata.h",
+      "git_blob_oid": "f987fa295aa81235af36b53b8b49267618b99963",
+      "git_blob_sha256": "c585cfe6a357ff218cab19c4654014f4132904ec4c6b60179971a1ed9f205e3b",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/runtime/switch/savedata/lift_savedata.h",
+      "sha256_before": "c585cfe6a357ff218cab19c4654014f4132904ec4c6b60179971a1ed9f205e3b",
+      "sha256_after": "c585cfe6a357ff218cab19c4654014f4132904ec4c6b60179971a1ed9f205e3b"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "f68da6bcc1583052846486a51474c2425d3670df",
+      "git_path": "runtime/bare/hle_service_locks.h",
+      "git_blob_oid": "6d67be8fce5a62160af8a1f67e170a6c75ee62df",
+      "git_blob_sha256": "32d9eb16079a912e458f60ff8c12158279b33a4ab1b3d7e57d9556a2b21e42a6",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/runtime/bare/hle_service_locks.h",
+      "sha256_before": "32d9eb16079a912e458f60ff8c12158279b33a4ab1b3d7e57d9556a2b21e42a6",
+      "sha256_after": "32d9eb16079a912e458f60ff8c12158279b33a4ab1b3d7e57d9556a2b21e42a6"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "f68da6bcc1583052846486a51474c2425d3670df",
+      "git_path": "runtime/switch/source/lift_sync.h",
+      "git_blob_oid": "b2a92bb029c73f347ebceee569b7178956788cf3",
+      "git_blob_sha256": "d635b61f50a6b8818b1f26429fc9f68c3983b911e1c24ae270081971a88df423",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/runtime/switch/source/lift_sync.h",
+      "sha256_before": "d635b61f50a6b8818b1f26429fc9f68c3983b911e1c24ae270081971a88df423",
+      "sha256_after": "d635b61f50a6b8818b1f26429fc9f68c3983b911e1c24ae270081971a88df423"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "f68da6bcc1583052846486a51474c2425d3670df",
+      "git_path": "runtime/switch/source/lift_service_owner.h",
+      "git_blob_oid": "495dab61c9ae269071c22c2a31a77ffe2a28fc13",
+      "git_blob_sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/runtime/switch/source/lift_service_owner.h",
+      "sha256_before": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d",
+      "sha256_after": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "f68da6bcc1583052846486a51474c2425d3670df",
+      "git_path": "runtime/switch/source/lift_wait_graph.h",
+      "git_blob_oid": "2e21447699e3bcc716ca63da46c02b8bbbd0801c",
+      "git_blob_sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/runtime/switch/source/lift_wait_graph.h",
+      "sha256_before": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804",
+      "sha256_after": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "f68da6bcc1583052846486a51474c2425d3670df",
+      "git_path": "runtime/switch/source/lift_runtime_trace.h",
+      "git_blob_oid": "2dd85f12f0f64c09a8e33e90a66eadbc942696d9",
+      "git_blob_sha256": "996af93114f3b3dbe94dc4b580a80f511d736da3e5d2040b2e6e722d51984cbd",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/runtime/switch/source/lift_runtime_trace.h",
+      "sha256_before": "996af93114f3b3dbe94dc4b580a80f511d736da3e5d2040b2e6e722d51984cbd",
+      "sha256_after": "996af93114f3b3dbe94dc4b580a80f511d736da3e5d2040b2e6e722d51984cbd"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "f68da6bcc1583052846486a51474c2425d3670df",
+      "git_path": "runtime/switch/source/lift_hle_route.h",
+      "git_blob_oid": "d5126cac0b8ea54e394906db803c38eba668d612",
+      "git_blob_sha256": "84064670406048f91ca87da0567c0ac3cc42128591c323bef826fdbbdd3a5edc",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/runtime/switch/source/lift_hle_route.h",
+      "sha256_before": "84064670406048f91ca87da0567c0ac3cc42128591c323bef826fdbbdd3a5edc",
+      "sha256_after": "84064670406048f91ca87da0567c0ac3cc42128591c323bef826fdbbdd3a5edc"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "f68da6bcc1583052846486a51474c2425d3670df",
+      "git_path": "runtime/bare/lift_resolution_config.h",
+      "git_blob_oid": "422229a7c1dd90859233cf4fb605cf8b8404f3ae",
+      "git_blob_sha256": "b8a3d5c81244e5fc01b3dd20e22083123b0c708ab066798f629e823bd5b30426",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/runtime/bare/lift_resolution_config.h",
+      "sha256_before": "b8a3d5c81244e5fc01b3dd20e22083123b0c708ab066798f629e823bd5b30426",
+      "sha256_after": "b8a3d5c81244e5fc01b3dd20e22083123b0c708ab066798f629e823bd5b30426"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "f68da6bcc1583052846486a51474c2425d3670df",
+      "git_path": "runtime/bare/lift_resolution_log.h",
+      "git_blob_oid": "7202784f5c38cb9cbbdf00d01777fe2547c2f49d",
+      "git_blob_sha256": "4d412bc181f9d593addfda63587160240338e2efd84ad096dc35b8937746368c",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/runtime/bare/lift_resolution_log.h",
+      "sha256_before": "4d412bc181f9d593addfda63587160240338e2efd84ad096dc35b8937746368c",
+      "sha256_after": "4d412bc181f9d593addfda63587160240338e2efd84ad096dc35b8937746368c"
+    }
+  ],
+  "compile_command": [
+    "aarch64-linux-gnu-gcc",
+    "-g",
+    "-O2",
+    "-pthread",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/scripts/t2039",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/runtime/switch/savedata",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/source/runtime/bare",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-I/mnt/v/masseffect/me1-sw2/out/lift-gen",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/t2812/corrected-shim.c",
+    "-o",
+    "/tmp/me1-build/t2812/corrected-shim.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t2812/corrected-shim.d"
+  ],
+  "link_base": "out/t2737/off/receipt.json; replace only out/t2693-runtime/sw_libc_shims.o; retain 512 remaining objects including accepted bridge and math",
+  "required_gates": [
+    "T2806 COMPLETE_8_PAIRS and no live guest before validation/profile",
+    "Reuse verify.py:61-84 and cache-main.c:52-60 on corrected Thor shim, integer/FP bitwise outputs, UNKNOWN/nonmath, cold/hot/collision/changed shim/reentry",
+    "Compilation receipt for changed shim and immutable input/header hashes",
+    "Final link unique selected shim and libm; ELF body calls dispatch_op, resolver calls math_resolve, no body call to dispatch_frame",
+    "Compare full HLE wrapper (name resolution, route, body, shim entry), not isolated symbol labels; aggregate preserved all-sample denominator",
+    "Repeat main self-PC profile only after gates; record losses, unknown, exact ELF/map and no overlap"
+  ],
+  "limits": [
+    "Bank parity correction is not a Switch optimization or Switch gain.",
+    "Thor-only sceSaveData strncmp is not common cost.",
+    "Host/native TLS still differs from Switch TLS.",
+    "T2806 active inputs/windows unchanged; no compilation, validation or device load launched"
+  ]
+}
