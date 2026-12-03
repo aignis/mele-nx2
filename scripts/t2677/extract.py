@@ -24,8 +24,13 @@ def analyze(spec):
  assert len(ids)==1,'Mixed runs'
  rows=sorted(rows.values(),key=lambda x:x['sample_tick']);windows=[];anchor=marker_anchor(p);t0=anchor['tick_ms']+5000;reasons=[]
  for w in range(3):
-  lo=t0+30000+w*20000;hi=lo+20000;intervals=[]
+  lo=t0+30000+w*20000;hi=lo+20000;intervals=[];boundary=[];gaps=[]
   for a,b in zip(rows,rows[1:]):
+   if a['sample_tick']<hi and b['sample_tick']>lo:
+    if int(b['seq'])!=int(a['seq'])+1 or b['sample_tick']-a['sample_tick']>7000:
+     gaps.append(dict(first_seq=int(a['seq']),last_seq=int(b['seq']),seconds=(b['sample_tick']-a['sample_tick'])/1000))
+    if not(lo<=a['sample_tick']<b['sample_tick']<=hi):
+     boundary.append(dict(first_seq=int(a['seq']),last_seq=int(b['seq']),start_tick=a['sample_tick'],end_tick=b['sample_tick'],overlap_seconds=max(0,min(hi,b['sample_tick'])-max(lo,a['sample_tick']))/1000))
    if not(lo<=a['sample_tick']<b['sample_tick']<=hi):continue
    frames=int(b['frames'])-int(a['frames']);dt=(b['sample_tick']-a['sample_tick'])/1000
    ok=frames>0 and int(b['seq'])==int(a['seq'])+1 and 0<dt<=7
@@ -36,8 +41,9 @@ def analyze(spec):
   frames=sum(i['frames'] for i in intervals);seconds=sum(i['seconds'] for i in intervals)
   cadence=[i['frames']/i['seconds'] for i in intervals]
   cv=statistics.stdev(cadence)/statistics.mean(cadence) if len(cadence)>1 else float('inf')
-  if seconds<13 or cv>0.10:reasons.append(f'window{w+1}: insufficient coverage or cadence CV>10%')
-  windows.append(dict(index=w+1,start_tick=lo,end_tick=hi,intervals=intervals,frames=frames,seconds=seconds,cadence_cv=cv if cv!=float('inf') else None,main_ms_frame=sum(i['main_ms'] for i in intervals)/frames if frames else None,cp_ms_frame=sum(i['cp_ms'] for i in intervals)/frames if frames else None))
+  if seconds<13:reasons.append(f'window{w+1}: complete-interval coverage {seconds:.3f}s <13s; boundary discards={len(boundary)}, sequence/time gaps={len(gaps)}')
+  if cv>0.10:reasons.append(f'window{w+1}: cadence CV>10%')
+  windows.append(dict(boundary_discarded=boundary,sequence_or_time_gaps=gaps,coverage_definition="Sum of valid full SAMPLER interval durations inside fixed window; boundary overlap is excluded, not missing telemetry",index=w+1,start_tick=lo,end_tick=hi,intervals=intervals,frames=frames,seconds=seconds,cadence_cv=cv if cv!=float('inf') else None,main_ms_frame=sum(i['main_ms'] for i in intervals)/frames if frames else None,cp_ms_frame=sum(i['cp_ms'] for i in intervals)/frames if frames else None))
  metrics={}
  for metric,key in [('main','main_ms'),('cp','cp_ms')]:
   values=[w[metric+'_ms_frame'] for w in windows];n=sum(w['frames'] for w in windows)
