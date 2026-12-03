@@ -6,16 +6,19 @@ r=json.loads(Path(__file__).with_name('recipe.json').read_text())
 for mode in ['candidate','reference']:
  path=a.root/r[mode];assert hashlib.sha256(path.read_bytes()).hexdigest()==r[mode+'_sha256'],path
 assert a.input_rsp.resolve()!=a.output_rsp.resolve();assert not a.output_rsp.exists()
-s=a.input_rsp.read_text();tokens=shlex.split(s);ref=str(a.root/r['reference']);candidate=str(a.root/r['candidate'])
-assert tokens.count(ref)==1,'Expected exact F4 renderer archive once; use canonical Linux paths'
-removed=[]
+s=a.input_rsp.read_text();ref=str(a.root/r['reference']);candidate=str(a.root/r['candidate'])
+# F4 places the renderer archive on the link command, outside switch.rsp.
+lines=[line for line in s.splitlines() if ref in line]
+assert len(lines)==1, 'Supply full F4 run-switch.sh, not its guest-only switch.rsp'
+import re
+command=lines[0];removed=[]
 if a.mode=='candidate':
- kept=[]
- for token in tokens:
-  if Path(token).name in ['backend.cpp.o','src__video_core__amdgpu__liverpool.cpp.o']:
-   removed.append(token);continue
-  kept.append(candidate if token==ref else token)
- s='\n'.join(shlex.quote(t) for t in kept)+'\n'
- # GCC response files support shell-like single/double quoting.
+ command=command.replace(ref,candidate)
+ def remove(m):removed.append(m.group(0));return ''
+ command=re.sub(r'[^\s]+/(?:backend\.cpp\.o|src__video_core__amdgpu__liverpool\.cpp\.o)(?=\s|$)',remove,command)
+# Preserve original guest response and all flags; isolate the output ELF/log.
+command=re.sub(r' -o [^\s]+', ' -o '+str(a.output_rsp.with_suffix('.elf')),command)
+command=command.split(' > ')[0]+' > '+str(a.output_rsp.with_suffix('.log'))+' 2>&1'
+s='#!/bin/sh\nset -eu\ncd '+str(a.input_rsp.resolve().parent)+'\n'+ '\n'.join(line for line in a.input_rsp.read_text().splitlines() if line.startswith('export '))+'\n'+command+'\n'
 with a.output_rsp.open('x') as f:f.write(s)
-print(json.dumps(dict(mode=a.mode,response=str(a.output_rsp),removed_overrides=removed,sha256=hashlib.sha256(s.encode()).hexdigest())))
+print(json.dumps(dict(mode=a.mode,script=str(a.output_rsp),removed_overrides=removed,sha256=hashlib.sha256(s.encode()).hexdigest())))
