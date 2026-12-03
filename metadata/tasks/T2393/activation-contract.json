@@ -1,0 +1,23 @@
+{
+  "task": "T2393",
+  "candidate": "out/t2385-f4-thor/thor.elf",
+  "control": "out/t2328-af-variant/lift-host-thor-af-t2328",
+  "required_launch_environment": {
+    "ME1_NATIVE_THREADS": "1"
+  },
+  "unset_or_other_value": "Cooperative backend selected; not equivalent to F3-AF native launch",
+  "native_off_scope": [
+    "pf_bridge",
+    "lift_fixed720_stub"
+  ],
+  "no_runtime_change": true,
+  "no_game_run": true,
+  "no_rebuild": true,
+  "verification_command": "wsl -d Ubuntu -- python3 <checkout>/scripts/t2393/verify.py",
+  "out": "out/t2393",
+  "space_free": {
+    "C": 253682786304,
+    "V": 219431305216
+  },
+  "utc": "2026-12-03T09:48:01.444968+00:00"
+}
