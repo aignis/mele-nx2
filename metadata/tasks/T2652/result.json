@@ -1,0 +1,38 @@
+{
+  "task": "T2652",
+  "status": "BOTH_UPLOADED_SIZE_PASS",
+  "reviews": [
+    "R1 T2649 PASS",
+    "R3 T2644 PASS"
+  ],
+  "names": [
+    "/switch/F4-R1-corrected-ME1.nro",
+    "/switch/F4-R3-ME1.nro"
+  ],
+  "preserved": [
+    "F4-V1-ME1.nro",
+    "133-savedata-names-ME1.nro",
+    "F4-22-flip-ME1.nro",
+    "F4-R1-corrected-ME1.nro",
+    "F4-R3-ME1.nro"
+  ],
+  "archived": [
+    {
+      "source": "/switch/F4-ME1.nro",
+      "destination": "/switch/old/F4-ME1.nro",
+      "archived": true
+    },
+    {
+      "source": "/switch/F4-R1-ME1.nro",
+      "destination": "/switch/old/F4-R1-ME1.nro",
+      "archived": true
+    }
+  ],
+  "one_connection": true,
+  "tool_extension": "put-batch optional archive/inventory after both verified publications; offline self-test PASS",
+  "R1_ISA_documentation": "Corrected inherited reference and source generator: original0860cb73, no R3/V1; old canonical receipt saved as receipt-before-T2652.json; binary hashes unchanged",
+  "space_free": {
+    "C": 272462438400,
+    "V": 182764699648
+  }
+}

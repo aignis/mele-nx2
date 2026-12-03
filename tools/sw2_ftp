@@ -273,6 +273,11 @@ def cmd_put_batch(args):
             record['status'] = 'validated'
         if Path(args.receipt).resolve() in {Path(r['local']) for r in receipt['files']} | {manifest}:
             raise ValueError("receipt must not overwrite an input")
+        preserved = set(getattr(args, 'keep_nro', []))
+        if any('/' in n or chr(92) in n or not n.endswith('-ME1.nro') for n in preserved):
+            raise ValueError('--keep-nro requires a plain *-ME1.nro basename')
+        if getattr(args, 'archive_obsolete_me1', False) and any(posixpath.dirname(r['remote']) != '/switch' for r in receipt['files']):
+            raise ValueError('archive requires all batch destinations directly in /switch')
         current = None
         write_json(args.receipt, receipt)
         ftp = ftp_connect(args.host, args.port, args.timeout, attempts=1)
@@ -292,6 +297,24 @@ def cmd_put_batch(args):
             ftp.rename(temporary, posixpath.basename(record['remote']))
             record.update(status='published', published=True)
             write_json(args.receipt, receipt)
+        if getattr(args, 'archive_obsolete_me1', False):
+            keep = {posixpath.basename(r['remote']) for r in receipt['files']} | preserved | {'133-savedata-names-ME1.nro'}
+            names = list_entries(ftp, '/switch')
+            mkdir_components(ftp, '/switch/old')
+            old = set(list_entries(ftp, '/switch/old'))
+            receipt['archives'] = []
+            for name in names:
+                if not name.endswith('-ME1.nro') or name in keep:
+                    continue
+                target = name if name not in old else 'T2652-' + token + '-' + name
+                if target in old:
+                    raise ValueError('Archive destination collision: ' + target)
+                cwd_components(ftp, '/switch')
+                ftp.rename(name, '/switch/old/' + target)
+                receipt['archives'].append(dict(source='/switch/'+name, destination='/switch/old/'+target, archived=True))
+                old.add(target)
+                write_json(args.receipt, receipt)
+            receipt['inventory'] = dict(switch=list_entries(ftp, '/switch'), old=list_entries(ftp, '/switch/old'))
         receipt['complete'] = True
     except (OSError, EOFError, ftplib.Error, ValueError, KeyError, TypeError) as exc:
         receipt['error'] = f"{type(exc).__name__}: {exc}"
@@ -1030,6 +1053,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_batch.add_argument("manifest")
     p_batch.add_argument("--receipt", required=True)
     p_batch.add_argument("--attempts", type=int, choices=[1], default=1)
+    p_batch.add_argument('--archive-obsolete-me1', action='store_true', help='After publishing all files, archive obsolete ME1 NROs and record inventory in same connection')
+    p_batch.add_argument('--keep-nro', action='append', default=[])
     p_batch.set_defaults(func=cmd_put_batch)
 
     p_install = sub.add_parser("install", help="Install CFG batch with local backups and RETR verification")
