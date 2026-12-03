@@ -100,6 +100,17 @@ int main(void) {
 def bank(root,out):
     b=Path('/tmp/me1-build/t2380');b.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     result=checks();results=[]
+    commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+    result['tested_commit']=commit;result['git_sources']={}
+    for relative in ['runtime/bare/guest_context.S','runtime/bare/guest_context_abi.h','scripts/t2380/test.py','scripts/t2380/compose.py','scripts/t2357/barriers.py','scripts/t2357/test.py']:
+        blob=subprocess.check_output(['git','show',commit+':'+relative],cwd=root)
+        actual=(root/relative).read_bytes()
+        if relative.startswith('runtime/'):
+            (b/Path(relative).name).write_bytes(blob)
+            assert (b/Path(relative).name).read_bytes()==blob
+        else:
+            assert actual==blob,relative
+        result['git_sources'][relative]=dict(blob_sha256=digest(blob),working_sha256=digest(actual),compiled_from='Git blob snapshot' if relative.startswith('runtime/') else 'working bytes equal Git blob')
     for protected in (False,True):
         tag='protected' if protected else 'relaxed'
         asm='''.text
@@ -143,10 +154,10 @@ observe:
             transformed,receipt=apply(asm.encode(),image,plan,cb);asm=transformed.decode()
             (out/'bank-transform.json').write_text(json.dumps(receipt,indent=2)+'\n')
         (b/(tag+'.S')).write_text(asm);(b/'bank.c').write_text(C)
-        inputs=[b/'bank.c',b/(tag+'.S'),root/'runtime/bare/guest_context.S',root/'runtime/bare/guest_context_abi.h']
+        inputs=[b/'bank.c',b/(tag+'.S'),b/'guest_context.S',b/'guest_context_abi.h']
         hashes={str(p):digest(p.read_bytes()) for p in inputs}
         binary=out/tag
-        cmd=['aarch64-linux-gnu-gcc','-static','-O2','-pthread',str(b/'bank.c'),str(b/(tag+'.S')),str(root/'runtime/bare/guest_context.S'),'-o',str(binary)]
+        cmd=['aarch64-linux-gnu-gcc','-static','-O2','-pthread',str(b/'bank.c'),str(b/(tag+'.S')),str(b/'guest_context.S'),'-o',str(binary)]
         subprocess.run(cmd,check=True,capture_output=True,timeout=60)
         proc=subprocess.run(['qemu-aarch64-static','-cpu','max',str(binary)],capture_output=True,text=True,timeout=60,check=True)
         assert 'PASS 2 independent lanes' in proc.stdout
