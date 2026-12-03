@@ -1,6 +1,6 @@
 {
   "task": "T2330",
-  "status": "CANDIDATE_PENDING_REVIEW_ISA",
+  "status": "CANDIDATE_ISA_PASS_REVIEW_PENDING",
   "source_commit": "062e7c2a",
   "runtime_source_commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
   "link": "PASS",
@@ -50,8 +50,12 @@
     "console_state": "NOT_INSPECTED_NO_FTP",
     "evidence": "metadata/t2169/verification.json; metadata/tasks/T2175/receipt.json"
   },
-  "ISA": "PENDING",
-  "review": "PENDING",
+  "ISA": {
+    "status": "PASS_ISA_ONLY_INCREMENTAL",
+    "receipt": "metadata/t2334/verification.json",
+    "commit": "1ca138334c2da71829957b8b22fa1c456d5d0878"
+  },
+  "review": "PENDING_T2333",
   "runtime_OFF": true,
   "diagnostic_symbols": false,
   "corpus_objects": 466,
@@ -172,5 +176,6 @@
     "Preserved objects retain their original compiler receipt and bind by exact new-source equality.",
     "No NRO, upload or physical performance acceptance."
   ],
-  "whole_harness_QEMU": "NOT_RUN; directed banks only"
+  "whole_harness_QEMU": "NOT_RUN; directed banks only",
+  "FTP": "Receipt integration nonblocking after review approval"
 }
