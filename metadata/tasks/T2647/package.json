@@ -1,0 +1,41 @@
+{
+  "task": "T2647",
+  "status": "LINK_QEMU_CHECK_NRO_PASS_ISA_PENDING_REVIEW_PENDING",
+  "candidate": {
+    "sha256": "88c2fc8116fdf8ddf70c261da3d16faf0be95a5fa55a3c27c0a11b198c919f9c",
+    "bytes": 122683448
+  },
+  "local": "out/t2647/F4-R1-corrected-ME1.nro",
+  "elf": {
+    "sha256": "f77ecd990ba0ead968f1d434b3d609c8f7aebad2f255795d9b99899620f8616f",
+    "bytes": 231170480
+  },
+  "reference": "Failed R1 SHA2c450e4e66fbb70e74878c3a1f0c313a7cdc5e2fc74f1f5323f944556789f769",
+  "delta": "Only Liverpool corrected from R1 sources by T2641; 186 archive members and every other selected input preserved; original driver0860cb73; no V1/R3/T2592",
+  "qemu": {
+    "status": "PASS_R1_POOL_LRU_QEMU_ARM64",
+    "command": [
+      "clang++-19",
+      "--target=aarch64-linux-gnu",
+      "-std=c++23",
+      "-O1",
+      "-nostdinc++",
+      "-isystem",
+      "/mnt/v/masseffect/me1-sw2/out/t2611/cross/extracted/usr/aarch64-linux-gnu/include/c++/13",
+      "-isystem",
+      "/mnt/v/masseffect/me1-sw2/out/t2611/cross/extracted/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+      "-isystem",
+      "/usr/aarch64-linux-gnu/include",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2647/tests",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2611/work/source/renderer/base133/base",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/t2647/tests/arm.cpp",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t2647/tests/differential-arm.o"
+    ],
+    "binary_sha256": "60836d470877d7943a5d34f7ecb53f6f3678f1ca3e05440c05e0e4131c279d18",
+    "source_sha256": "f2d1f30e9c05c2bdd2ded736233c431990c276e55a0c91deda3dd240fcc36582",
+    "limits": "Exact R1 pool/LRU headers and assertion overlay; no Vulkan/PM4 acceptance"
+  },
+  "hold": "NO_FTP_UNTIL_EXPLICIT_APPROVAL"
+}

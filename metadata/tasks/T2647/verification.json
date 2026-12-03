@@ -1,0 +1,24 @@
+{
+  "task": "T2647",
+  "status": "LINK_CHECK_NRO_PASS_QEMU_ISA_REVIEW_PENDING",
+  "artifacts": {
+    "switch.elf": {
+      "sha256": "08671a1e04f3e6f0b2c66a64875f031c60a431adf77135b2fcb7c285b007c4c4",
+      "bytes": 231170480
+    },
+    "switch-nx2.elf": {
+      "sha256": "f77ecd990ba0ead968f1d434b3d609c8f7aebad2f255795d9b99899620f8616f",
+      "bytes": 231170480
+    },
+    "switch.map": {
+      "sha256": "2434b8635cdbfddb5c48dd5636381d2c90b23d02c5e97df27335f1f33ad1f459",
+      "bytes": 27565899
+    },
+    "F4-R1-corrected-ME1.nro": {
+      "sha256": "88c2fc8116fdf8ddf70c261da3d16faf0be95a5fa55a3c27c0a11b198c919f9c",
+      "bytes": 122683448
+    }
+  },
+  "identity_sha256": "ef63e70636af700ce24a6f74ae67c50ffb808b482d080600206d7ee702e25e29",
+  "provenance": "Inherited inputs conserved by hash, no global source-to-object PASS"
+}
