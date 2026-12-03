@@ -28,7 +28,7 @@ for name in sorted(wanted):
   Path(cmd[cmd.index(flag)+1]).parent.mkdir(parents=True,exist_ok=True)
  # Override historical fallback headers with the coherent archive include stack.
  prefix=[v.replace('/tmp/me1-build/t2562',str(w)) for v in known['backend.cpp.o'] if v.startswith('-I/tmp/me1-build/t2562/source/')]
- cmd=[cmd[0],*prefix,*cmd[1:]]
+ cmd=[v.replace('/home/icasula/e2-t72-all-in-one/out/t72/library/tree/t8_guest_memory.h',str(r/'renderer/base133/layers/02/t8_guest_memory.h')) for v in [cmd[0],*prefix,*cmd[1:]]]
  units.append(dict(unit=name,command=cmd))
 recipe=dict(task='T2609',source_repo=sys.argv[1].removesuffix('/.git'),source_commit=commit,baseline='506238816c9fae32768354fa0b1a5591f562cff0',units=units,changed_headers=changed,composition=['Compile ALL listed units from this one frozen revision with generated provenance receipts; rediscover depfiles before compile.','Replace matching members in the F4 187-member archive, not in flip/V1. Retain all other members by hash with partial provenance.','Do not mix T2562 pre-LRU objects with this image/sampler layout. Final NRO requires QEMU/check_nro/ISA/review and physical validation.'],status='RECIPE_ONLY_NOT_COMPILED')
 (o/'recipe.json').write_text(json.dumps(recipe,indent=2)+'\n');print('Prepared',len(units),'coherent layout consumers:',[x['unit'] for x in units])
