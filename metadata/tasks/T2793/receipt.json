@@ -1,0 +1,121 @@
+{
+  "task": "T2793",
+  "source_commit": "3ddd3efefa001c711074e904d462fed58b8031ae",
+  "base_commit": "f7be5a840ec38dcb53556b0ed77cbfa9c03029c7",
+  "consumer_commit": "f9fd7bc8a98b2be4eff6fdda770a5cdf5b2cbfeb",
+  "r0_reused": "T2561 upstream PM4 declarations f952ac205b8b31f52e47c37a15e0b22b9558f2aa; R0 closure T2569 was not linked",
+  "scope": "HEADER_DECODER_ONLY",
+  "tests": 17,
+  "backend_executed": false,
+  "owners_reproduced": false,
+  "missing_inputs": {
+    "initial_state": "Queue-specific Liverpool registers, CE RAM/counters, predicates, index/draw/dispatch state at capture boundary",
+    "resources": "Versioned mapped ranges and bytes for shaders, descriptors, buffers, images, tiling/layout and alias identity at each read",
+    "synchronization": "Cross-queue dependency order, wait observed values, CPU/GPU visibility, GPU completion and EOP publication order",
+    "lifetime": "Allocation/import ownership, mapping generations and retirement tied to completion",
+    "backend": "Functional linked R0 Liverpool/renderer closure with matching revision/layout and Vulkan device capabilities"
+  },
+  "build": {
+    "upstream_commit": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa",
+    "inputs": {
+      "video_core/amdgpu/pm4_cmds.h": "51cf906fd4b552cb3d05b444bc0fa12803773f11b2987f9ab245e0338e97a85e",
+      "video_core/amdgpu/pm4_opcodes.h": "a71baef526b8051cb38fb89438c79a70a3e055ad0810a48bef0873e7d5274152",
+      "common/bit_field.h": "71661c7f40a8439733a42b8a6a1621afb537c7f50e658a5dd1033e71ea35308b",
+      "common/types.h": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc"
+    },
+    "transformation": "Exact namespace prefix through PM4Header; excludes packet handlers",
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2793/native",
+      "/mnt/v/masseffect/me1-sw2/out/t2793/native/decode.cpp",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t2793/native/decode"
+    ],
+    "executable_sha256": "533790672f02dc85017a8c8752a3e13853b31a797dbe7afc05514b331341c8fc"
+  },
+  "artifacts": [
+    {
+      "path": "asan-ubsan-result.json",
+      "sha256": "e033a92a26b08ccf95818dbb21e715ce8131121010011b546985b4062ff3955c",
+      "bytes": 29874
+    },
+    {
+      "path": "native\\common\\bit_field.h",
+      "sha256": "71661c7f40a8439733a42b8a6a1621afb537c7f50e658a5dd1033e71ea35308b",
+      "bytes": 5964
+    },
+    {
+      "path": "native\\common\\types.h",
+      "sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc",
+      "bytes": 932
+    },
+    {
+      "path": "native\\compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "native\\decode",
+      "sha256": "533790672f02dc85017a8c8752a3e13853b31a797dbe7afc05514b331341c8fc",
+      "bytes": 17296
+    },
+    {
+      "path": "native\\decode.cpp",
+      "sha256": "dd7b9178160f8989d16d77de966a0437ca6e678b2b6c815dbcc3669a55668cd0",
+      "bytes": 503
+    },
+    {
+      "path": "native\\native_header.h",
+      "sha256": "238c4287b162e07a1dd078e369ed601aa35ae9c0b0505ab0e9a36f331ef09fbd",
+      "bytes": 1718
+    },
+    {
+      "path": "native\\video_core\\amdgpu\\pm4_cmds.h",
+      "sha256": "51cf906fd4b552cb3d05b444bc0fa12803773f11b2987f9ab245e0338e97a85e",
+      "bytes": 36923
+    },
+    {
+      "path": "native\\video_core\\amdgpu\\pm4_opcodes.h",
+      "sha256": "a71baef526b8051cb38fb89438c79a70a3e055ad0810a48bef0873e7d5274152",
+      "bytes": 1899
+    },
+    {
+      "path": "plain-result.json",
+      "sha256": "30f3d4166de8fdfe67fb01a42d27b71aa8c1e088074ef706fedfed1a3c0ea1e5",
+      "bytes": 29874
+    },
+    {
+      "path": "result.json",
+      "sha256": "c407aa6576f555caca17fc892d561b9271a8574be7dac94f412b0dc7667ca77c",
+      "bytes": 30861
+    },
+    {
+      "path": "source\\scripts\\t2793\\consume.py",
+      "sha256": "7519847982519c3c34d41e4bfe51c966bca8c3ad058f59d9a703ad290fbfe019",
+      "bytes": 4719
+    },
+    {
+      "path": "source\\scripts\\t2793\\test.py",
+      "sha256": "2b43265fca75938d7549fadd0fbc5937527ccd9b846d8baf7628ef074f722844",
+      "bytes": 1926
+    },
+    {
+      "path": "tests.json",
+      "sha256": "114b42a76ce89f7751cc0de752ded65e38f70c510bdfbd4bc883aab4ebc08b5f",
+      "bytes": 2645
+    }
+  ],
+  "space": {
+    "C_free": 255739412480,
+    "V_free": 169022062592,
+    "wsl_root": "1007G total,205G used,752G free"
+  },
+  "reproduce": [
+    "python3 out/t2793/source/scripts/t2793/consume.py --repo /mnt/v/masseffect/me1-sw2 --upstream /home/icasula/e3-t5-f952-20261123/upstream --capture /mnt/v/masseffect/me1-sw2/out/t2736/plain-normal.partial --output /mnt/v/masseffect/me1-sw2/out/t2793",
+    "python3 out/t2793/source/scripts/t2793/test.py --repo /mnt/v/masseffect/me1-sw2 --fixtures /mnt/v/masseffect/me1-sw2/out/t2736 --output /mnt/v/masseffect/me1-sw2/out/t2793"
+  ]
+}
