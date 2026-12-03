@@ -1,0 +1,46 @@
+{
+  "task": "T2737",
+  "status": "DELTA_QEMU_AND_WITNESS_PASS_THOR_RUNNING",
+  "base_commit": "3b45eac5f4ad5e00436fb2296fb6a3b77791cdc2",
+  "source_build_commit": "a1e9e572",
+  "accepted_runtime": "F4-V1+T2592",
+  "review_T2415": "Read first; only old T2409 artifact approved, no approval transferred",
+  "delta": {
+    "sites": 199,
+    "pf_removals": 199,
+    "af_removals": 75,
+    "objects": 93,
+    "total_corpus": 466,
+    "unchanged_inputs": 420,
+    "memory_order": "All original source bytes preserved except listed cset and context byte stores",
+    "emitter_C": false
+  },
+  "QEMU": {
+    "af_states_per_mode": 18432,
+    "pf_states_per_mode": 17600,
+    "precise_fault_observations_per_mode": 128,
+    "scope": "Directed only, masked FP exceptions; not exhaustive corpus or game equivalence"
+  },
+  "artifacts": {
+    "port.json": "b7d20c5f8df0f1b665cfbfb622a2df9b77c416b7995f55c04fe11bec6a8c6cae",
+    "changes.json": "c9baaf5a689d5f29c0e2c87b831fef2eb087c048031cab33408c711b11029618",
+    "off/receipt.json": "210f6e257f8294388649029f46f8c1e9ebab3d9c19ef2e5c39b90651146514b1",
+    "on/receipt.json": "a90402de0a55109952e53665f8d278a54515509549dc647da8fdcbabf6ce5387",
+    "off/probe-proof.json": "4b9d35c95e198bd9f4f5ddb16bda4f2d8d4dae5ade94b0d9035b3f570d3f6228",
+    "on/probe-proof.json": "708082bd302ad697997821db648bae9a3ec06469caac0b3fddd6c98eb4684577",
+    "qemu/receipt.json": "4d59b8af324ae108f89b07e483aac86781c6a1ecd327f519ee7dd0fb95a8eb47",
+    "witness/receipt.json": "025c85a678f3f5a661e70a5d50ed999eb2d69f3d61d1ce9569d2821bf5eadb92",
+    "qemu/af/result.json": "81bdb52db6de0b99cfc609a8fe93ab2f3d109318f872c2b87f537a21494c4664",
+    "qemu/fp/bank-result.json": "36fa18d13b4e4daa501d5ffa62fd4d0a7e793d848d555985ec8a2b098cd69267",
+    "qemu/fp/fault-result.json": "c36c983dd8f1a07b817c78d8d548064946b808e28d7be6340f1f2f8b946dbcc1"
+  },
+  "thor": {
+    "windows": 16,
+    "seconds": 60,
+    "stabilization_seconds": 30,
+    "protocol": "8 alternating OFF/ON pairs; typed restoration; DVFS; no simpleperf; GFX_DIAG=0",
+    "renderer": "Not linked"
+  },
+  "optimization_accepted": false,
+  "utc": "2026-12-03T21:23:28.850638+00:00"
+}
