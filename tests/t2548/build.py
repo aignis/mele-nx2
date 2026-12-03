@@ -14,6 +14,8 @@ asm=left+(O/'original.s').read_text()+(O/'candidate.s').read_text()+right+'\n.gl
 targets=[int(x,16) for x in re.findall(r'ctx->r(?:ax|cx) = \(uint64_t\)\((0x[0-9a-f]+)ULL\)',(O/'historical.c').read_text())];assert len(targets)==63,len(targets)
 # Include the final LEA RCX equality as well as all LEA RAX targets.
 (O/'targets.h').write_text('static uint64_t targets[63]={'+','.join(hex(x)+'ULL' for x in targets)+'};\n')
+expected={0,63,64}|{int(x,16) for x in re.findall(r'MOV EAX, (0x[0-9a-f]+)',(O/'original.s').read_text())}
+with (O/'targets.h').open('a')as f:f.write('static const bool expected_outputs[65]={'+','.join('true' if x in expected else 'false' for x in range(65))+'};\n')
 cc=['/usr/lib/llvm-19/bin/clang++','--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-nostdinc++','-nostdlib++','-static','-O2','-fno-exceptions','-fno-rtti','-Werror','-Wall','-Wextra','-Wno-unused-label','-Wno-unused-function','-I'+str(O)]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 inputs=[O/'core.cpp',O/'adapter.S',O/'replay.S',O/'targets.h',D/'bank.cpp']

@@ -32,6 +32,6 @@ int main(int argc,char**argv){
 #ifndef T2548_NO_COVERAGE
  if(t2548_enabled&&covered!=317){fprintf(stderr,"FAIL coverage=%u/317\n",covered);return 1;}
 #endif
- for(unsigned v:outputs)if(!v){fprintf(stderr,"FAIL output coverage\n");return 1;}
+ for(unsigned k=0;k<65;k++)if((outputs[k]!=0)!=expected_outputs[k]){fprintf(stderr,"FAIL output coverage value=%u count=%u\n",k,outputs[k]);return 1;}
  printf("PASS mode=%u cases=%u instructions=%u/317 GPR_RIP_RSP_SIMD_NZCV_PF_AF_context_stack=equal digest=%016llx\n",t2548_enabled,cases,covered,(unsigned long long)digest);return 0;
 }
