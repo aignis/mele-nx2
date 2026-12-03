@@ -1,0 +1,48 @@
+{
+  "task": "T2473",
+  "base_commit": "fef2a29a778e358f8a01fe7daf6daa0bc2d28337",
+  "status": "PREPARED_WAITING_T2472",
+  "production_owner": "T2472",
+  "full_F5": false,
+  "tests_repeated": false,
+  "thor_executed": false,
+  "nro_created": false,
+  "reference": {
+    "t2438-f4-thor/thor.elf": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2",
+    "t2438-f4-switch/F4-ME1.nro": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3"
+  },
+  "protocol": {
+    "reference": "T2398",
+    "native_threads": 1,
+    "stabilization_seconds": 30,
+    "windows": 3,
+    "window_seconds": 60,
+    "map": "MapNOR01",
+    "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+    "save": "same preserved manual/autosave seed; CROSS only",
+    "run_commands": [],
+    "analysis_command": "PENDING freshly bound F4/substep pair"
+  },
+  "save_inventory_sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+  "harness_templates": {
+    "thor-manifest.json": "c339b8ce6c2d6cc5177990e3c7dbb262530dfb2b19a13ed009fabf261e94a554",
+    "save-inventory.json": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+    "heap-test.json": "e7cfae77b096176179f4608307c68713cfe43d76b9fda308cce7b02898d7e16b",
+    "task-test.json": "c329ad353a218d177a05bc56b9da5928d78aba8c8944cd7ff5af1ae0af841dc3",
+    "symbols.json": "e4a6547e5d5f2ec31642ba12c5077241bc22a2342117089c87e986858f167ca8",
+    "launch.py": "745557f1faf5d9377645abf56f7c0f8919f74842e2ed07e822c8305e6a3318da",
+    "run.py": "92256a639d158e5707392f51a4bfcbc9e303c261e58cbb4bb3b1f58fa4e6f13d",
+    "collect.py": "fa2dca8668da964cb7267b46dc9aef18808e3119f0a0584ecc6d21d89034a158",
+    "measure.py": "9aeccf573b122466aac2dc6861d326111283c10b3958ebc6746144b45932da77",
+    "analyze.py": "2b4cb3cabf92881aeb012fc1217f4e64c83b6f661d3a4a5e64128887570e51f4",
+    "tops.py": "c08a101d7cda42dd5a8f40d155ae9b8d5a1bcf3a6f384c5231eacaf928952abb"
+  },
+  "pending": [
+    "T2472 committed objects/receipts and existing tests evidence; do not repeat tests",
+    "Fresh ELF symbol/probe rebinding for both F4 control and candidate before runnable launchers",
+    "Thor released by E1; identical save, transform, cfg0 and environment; 30s + 3x60s; counters/frame, thread CPU/frame, dispersion and F0/previous deltas",
+    "QEMU/check_nro/single review/ISA on exact candidate before any upload",
+    "5.1 remaining mutex/condition/semaphore coverage requires E1 inventory; first substep does not close 5.1",
+    "5.2 waits and 5.3 priority remain pending; no full F5 label"
+  ]
+}
