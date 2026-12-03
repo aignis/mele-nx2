@@ -1,0 +1,207 @@
+{
+  "task": "T2360",
+  "status": "PASS_STATIC_CENSUS_NOT_OPTIMIZATION_ACCEPTANCE",
+  "base_project": "46a52c588c525b90a18cbea4bb5abf1c6841408c",
+  "reuses_project": "797e85f7eb00f42b7f9140a7b6bcbf130941331d",
+  "reuses_generator": "5e3f6dd163e0f550bd4fb2be3a10176e1fca93f3",
+  "AF_generator": "59d35b1ab73177231cc789ef0fd2f7902054fdcc",
+  "source_calls": 538620,
+  "ELF_calls": 538632,
+  "linked_routes": {
+    "validated_veneer": 46476,
+    "direct": 492156
+  },
+  "linked_inputs": {
+    "corpus": 538620,
+    "sw_trampoline.o": 6,
+    "t1977-bare_dispatch_guest.o": 2,
+    "bare_guest_call.o": 2,
+    "sw_threads_asm.o": 2
+  },
+  "per_unit_call_counts_match_ELF": true,
+  "footprints": {
+    "write:0x9d": 89646,
+    "write:0x9c": 242342,
+    "write:0x9c,write:0x9d": 203624,
+    "read:0x2e0,write:0x2e0": 3,
+    "read:0x2e0": 2,
+    "read:0x9c": 3000,
+    "read:0x9e": 3
+  },
+  "reason_bits": {
+    "CALL": 1,
+    "RET": 2,
+    "mixed_local_external": 4,
+    "external_unknown": 8,
+    "architectural_reader": 16,
+    "unknown_instruction": 32,
+    "terminal": 64
+  },
+  "cause_masks": {
+    "AF:1": 205793,
+    "PF:1": 346248,
+    "PF:3": 3866,
+    "AF:3": 5491,
+    "PF:9": 17222,
+    "PF:2": 54304,
+    "AF:2": 46205,
+    "AF:11": 1674,
+    "AF:9": 15608,
+    "PF:11": 715,
+    "PF:8": 8737,
+    "AF:8": 7284,
+    "PF:10": 225,
+    "AF:10": 221,
+    "PF:0": 11552,
+    "AF:0": 10934,
+    "PF:16": 2154,
+    "PF:17": 752,
+    "AF:65": 32,
+    "PF:65": 23,
+    "PF:18": 94,
+    "PF:25": 8,
+    "AF:66": 1,
+    "PF:64": 17,
+    "AF:64": 12,
+    "PF:19": 11,
+    "PF:26": 1,
+    "PF:27": 6,
+    "PF:24": 3,
+    "PF:73": 2,
+    "AF:73": 2,
+    "PF:4": 12,
+    "AF:13": 12,
+    "PF:13": 12,
+    "PF:12": 1,
+    "AF:12": 1,
+    "PF:66": 1
+  },
+  "fpcompare": {
+    "fpcompare_sites": 18243,
+    "pf_dead": 11552,
+    "af_dead": 10934,
+    "both_dead": 9344,
+    "either_dead": 13142
+  },
+  "runtime_consumers": {
+    "sw_trampoline.o": {
+      "calls": 6,
+      "state": "Four HLE_SAVE/HLE_RETURN context exports/restorations, canonical NZCV and CF/ZF/SF/OF mirrors plus prefix save/rebind. Two call_guest_prologue raw NZCV imports/exports at0x330."
+    },
+    "t1977-bare_dispatch_guest.o": {
+      "calls": 2,
+      "state": "SAVE_LIVE at indirect call/jump: canonical NZCV0x330 and CF/ZF/SF/OF mirrors0x98..0x9b."
+    },
+    "bare_guest_call.o": {
+      "calls": 2,
+      "state": "Guest callback entry/return raw NZCV read/write0x330."
+    },
+    "sw_threads_asm.o": {
+      "calls": 2,
+      "state": "Thread guest entry/return raw NZCV read/write0x330."
+    }
+  },
+  "next_change": {
+    "file": "pkg/lifter/arm64_lifter_fp.go:fpCompareFlags",
+    "candidate": "Use existing independent PF/AF post-instruction liveness to gate canonical PF/AF stores; preserve AXFLAG/NZCV. There are22486 dead store instances across13142 real fp compares;9344 have both dead.",
+    "contract": [
+      "No CALL/RET, HLE materialization, indirect dispatch, guest return-address store, context rebinding or async-observer barrier is weakened.",
+      "Retain the context getter initially. Removing it at9344 both-dead sites needs separate witness: valid stable TLS/context and preservation of getter/context-store faults and observable state.",
+      "Even dead canonical stores require valid context-field access and observer coverage; the census is a candidate inventory, not the missing per-site witness.",
+      "Before enabling: compare unordered/ordered FP outcomes and raw NZCV, both flag combinations, pre-overwrite guest faults and canonical observer paths using the same real macros; do not infer safety from ABI."
+    ]
+  },
+  "production_sites_authorized": 0,
+  "synthetic_opportunities_included": 0,
+  "scope": "Read-only static census; no game corpus generation, production generator edits, benchmark, NRO or memory edits.",
+  "repro": "python scripts/t2360/census.py --generator C:/src/PS4Recomp-t2350-e3 --snapshot C:/Users/halco/AppData/Local/RelevoHost/data/tmp/me1-t2350-5e3f6dd1 --out V:/masseffect/me1-sw2/out/t2360-context-census",
+  "tests": [
+    "Go trace reason-mask zero/nonzero equals production PF/AF liveness for every decoded instruction;538620 emitted sites PASS.",
+    "Source SHA256 equals delivery manifest for all465 code assembly sources;466-object delivery includes support.",
+    "ELF SHF_EXECINSTR and $x/$d mapping scan; validate long-call veneer machine words and destinations.",
+    "Per-unit ELF call counts equal source counts;12 runtime calls individually located by map."
+  ],
+  "limits": [
+    "Static sites and conservative reason unions, not dynamic execution counts.",
+    "CALL is a conservative boundary observer; readers may be on paths not taken.",
+    "No async observer exclusions or per-site context-fault safety witness established.",
+    "T2350 pre-callee return-store fault counterexample remains applicable."
+  ],
+  "artifacts": {
+    "census.json": {
+      "path": "out/t2360-context-census/census.json",
+      "sha256": "29524fbf99a72ee917c50fd1ea87acb642817ddebfb3ca49f8c7a603f3baeade",
+      "bytes": 76304
+    },
+    "source-census.json": {
+      "path": "out/t2360-context-census/source-census.json",
+      "sha256": "2aa64766aa67ab0c60497a8ad633b6db059b91316519b977376ab17822a91f8e",
+      "bytes": 74052
+    },
+    "linked-calls.json": {
+      "path": "out/t2360-context-census/linked-calls.json",
+      "sha256": "8fe0f44d534179bb80671adb7bb2661c78ea637679aadbeb2b7892d67cb72f5d",
+      "bytes": 109502753
+    },
+    "veneers.json": {
+      "path": "out/t2360-context-census/veneers.json",
+      "sha256": "dd2789d4f95c9b220c17f81b8ecd9fd08e3bfce8fa9245fb8f2835d231931d54",
+      "bytes": 208
+    },
+    "sites.csv.gz": {
+      "path": "out/t2360-context-census/sites.csv.gz",
+      "sha256": "d79b93938da68eccf9711a1134222b875d8369d81590a4e44ce0c212a9b061ad",
+      "bytes": 2533016
+    },
+    "reasons.csv": {
+      "path": "out/t2360-context-census/reasons.csv",
+      "sha256": "970c037ef703c7a403e2c48f96a689a40d88df45d752908c1d3bbac216bffc43",
+      "bytes": 21359218
+    },
+    "generator-blobs.json": {
+      "path": "out/t2360-context-census/generator-blobs.json",
+      "sha256": "b6500e5318acf642e91ccebde8e1bbb91880f1d3745d7a2328cadda4120e9029",
+      "bytes": 8893
+    },
+    "go.log": {
+      "path": "out/t2360-context-census/go.log",
+      "sha256": "776603c65da1abef2d66f06ac8d28cfad69a58b79cabfd4d130f6ba28a05b2f3",
+      "bytes": 212
+    }
+  },
+  "reason_counts_overlap": {
+    "PF": {
+      "CALL": 368865,
+      "RET": 59223,
+      "mixed_local_external": 25,
+      "external_unknown": 26932,
+      "architectural_reader": 3029,
+      "unknown_instruction": 0,
+      "terminal": 43
+    },
+    "AF": {
+      "CALL": 228612,
+      "RET": 53592,
+      "mixed_local_external": 13,
+      "external_unknown": 24802,
+      "architectural_reader": 0,
+      "unknown_instruction": 0,
+      "terminal": 47
+    }
+  },
+  "context_fields": {
+    "0x9c": "PF byte",
+    "0x9d": "AF byte",
+    "0x9e": "DF byte",
+    "0x2e0": "x87 FCW",
+    "0x330": "canonical raw NZCV"
+  },
+  "counterexample_reused": {
+    "project": "797e85f7eb00f42b7f9140a7b6bcbf130941331d",
+    "receipt": "metadata/t2350/verification.json at797e85f7",
+    "native_equals_OFF": 4,
+    "ungated_ON_diverges": 3,
+    "observation": "Precise failed guest CALL return-address store before callee overwrite."
+  },
+  "generator_compatibility": "AF59d35b1 differs from5e3f6dd in solver only by optional callKills handling. The census decodes fresh instructions with callKills=0 and does not invoke call-boundary optimization; reasons exactly match unchanged conservative PF/AF solver."
+}
