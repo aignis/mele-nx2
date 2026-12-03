@@ -55,7 +55,20 @@ for row in bindings:
     actual=(addr&~4095)+(sign(((word>>29)&3)|(((word>>5)&0x7ffff)<<2),21)<<12);valid=word&0x9f000000==0x90000000 and actual==dest&~4095
    elif typ==277:valid=word&0xffc00000==0x91000000 and (word>>10)&4095==dest&4095
    elif typ==257:valid=struct.unpack('<Q',at(addr,8))[0]==dest
-   elif typ==261:valid=struct.unpack('<i',at(addr,4))[0]==dest-addr
+   elif typ==261:
+    if tn=='.eh_frame':
+     # GNU ld shares/removes the input CIE and trims FDE alignment padding.
+     # Bind the retained FDE semantically, not by pre-relaxation input offset.
+     assert p.name=='switch-dispatch_gen.o'
+     cie_size=struct.unpack_from('<I',raw,target[4])[0]+4
+     assert struct.unpack_from('<I',raw,target[4]+4)[0]==0 and offset==cie_size+8
+     base=bases[tn];fde_size=struct.unpack('<I',at(base,4))[0]+4
+     cie_addr=base+4-struct.unpack('<I',at(base+4,4))[0]
+     assert at(cie_addr,cie_size)==raw[target[4]:target[4]+cie_size]
+     original_tail=raw[target[4]+offset+4:target[4]+target[5]].rstrip(b'\0')
+     assert at(base+12,fde_size-12).rstrip(b'\0')==original_tail
+     addr=base+8
+    valid=struct.unpack('<i',at(addr,4))[0]==dest-addr
    if not valid:errors.append(dict(object=p.name,type=typ,symbol=nm,address=hex(addr),word=hex(word),expected=hex(dest),actual=hex(actual) if typ in (282,283,275) else None))
    counts[typ]+=1
 summary=dict(status='PASS' if not errors else 'BLOCKED',relocations=sum(counts.values()),types=dict(counts),resolved_veneers=veneers,errors=errors[:30],error_count=len(errors),scope='Every retained allocated non-executable relocation of changed inputs, using final symbol/map addresses and linked bytes; no repeated ISA object scan')
