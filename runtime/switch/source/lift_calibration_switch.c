@@ -1,0 +1,66 @@
+﻿/* SPDX-License-Identifier: MIT */
+#include "lift_calibration.h"
+#include "lift_session.h"
+#include "lift_guest_arena.h"
+#include "cal_layout.h"
+#include <switch.h>
+#include <stdio.h>
+#include <string.h>
+#include <fcntl.h>
+#include <unistd.h>
+static LiftCalCapture capture;
+static atomic_uint active;
+static FILE *output;
+extern int lift_diag_enabled(void);
+/* Arena allocation remains owned by runtime; no VM mutations or debug SVCs. */
+static int read_guest(void *unused,uint64_t at,void *dst,size_t n){
+ (void)unused;if(!guest || !at || at>=LIFT_GUEST_SIZE || n>LIFT_GUEST_SIZE-at)return 0;
+ uintptr_t p=(uintptr_t)guest+(uintptr_t)at;if(p<(uintptr_t)guest)return 0;
+ unsigned regions=0;unsigned char *out=dst;
+ while(n){
+  MemoryInfo mi;u32 page=0;if(++regions>4 || R_FAILED(svcQueryMemory(&mi,&page,p)) || !(mi.perm&Perm_R) || mi.addr>p || mi.size<=p-mi.addr)return 0;
+  uint64_t available=mi.size-(p-mi.addr);size_t step=available<n?(size_t)available:n;
+  memcpy(out,(const void*)p,step);out+=step;p+=step;n-=step;
+ }
+ return 1;
+}
+static int source_matches(void){
+ FILE *f=fopen("sdmc:/me1/guest_image.bin","rb");if(!f)return 0;
+ Sha256Context ctx;sha256ContextCreate(&ctx);unsigned char buf[4096],hash[32];size_t n;uint64_t total=0;
+ while((n=fread(buf,1,sizeof buf,f))!=0){total+=n;if(total>cal_layout.image_size){fclose(f);return 0;}sha256ContextUpdate(&ctx,buf,n);}
+ int ok=!ferror(f)&&total==cal_layout.image_size;fclose(f);sha256ContextGetHash(&ctx,hash);return ok&&!memcmp(hash,cal_layout.image_sha,32);
+}
+void lift_calibration_init(void){
+ FILE *flag=fopen("sdmc:/me1/calibration.enable","rb");if(!flag)return;
+ char text[64]={0};size_t n=fread(text,1,sizeof text-1,flag);int ok=!ferror(flag);fclose(flag);
+ if(!ok || n!=strlen("T2717 CALIBRATION ONLY\n") || strcmp(text,"T2717 CALIBRATION ONLY\n"))return;
+ char path[512];if(!lift_session_path(path,sizeof path,"calibration.jsonl"))return;
+ int fd=open(path,O_WRONLY|O_CREAT|O_EXCL,0666);if(fd<0)return;output=fdopen(fd,"w");if(!output){close(fd);return;}
+ FILE *auto_cfg=fopen("sdmc:/me1/autobench.cfg","rb");int conflict=auto_cfg!=0;if(auto_cfg)fclose(auto_cfg);
+ ok=!conflict && !lift_diag_enabled() && source_matches();
+ fprintf(output,"{\"mode\":\"CALIBRATION_NOT_MEASUREMENT\",\"build\":\"%s\",\"run\":\"%s\",\"source_image_match\":%d,\"autobench_conflict\":%d}\n",lift_session_build(),lift_session_run(),ok,conflict);
+ if(fflush(output)||fsync(fileno(output)))ok=0;
+ lift_cal_start(&capture,ok);atomic_store_explicit(&active,ok,memory_order_release);
+ if(!ok){fputs("{\"status\":\"DISABLED_INVALID_SOURCE_OR_MODE\"}\n",output);fclose(output);output=0;}
+ lift_session_log_line(ok?"CALIBRATION enabled NOT_PERFORMANCE_DATA":"CALIBRATION rejected source_or_mode");
+}
+void lift_calibration_delivered(const void *serialized){
+ if(!atomic_load_explicit(&active,memory_order_relaxed))return;
+ const unsigned char *p=serialized;LiftCalEvent e={0};
+ memcpy(&e.buttons,p,4);memcpy(e.axes,p+4,6);e.connected=p[76];memcpy(&e.us,p+80,8);lift_cal_note(&capture,&e);
+}
+void lift_calibration_marker(unsigned marker,uint64_t ns){
+ if(!atomic_exchange_explicit(&active,0,memory_order_acq_rel))return;
+ atomic_store(&capture.enabled,0);
+ LiftCalEvent events[LIFT_CAL_EVENTS];unsigned n=0,dropped=0;
+ int stable=lift_cal_copy(&capture,events,&n,&dropped);int anchors=1;
+ for(unsigned i=0;i<sizeof cal_anchors/sizeof cal_anchors[0];i++){
+  unsigned char bytes[24];if(!read_guest(0,cal_anchors[i].pc,bytes,cal_anchors[i].n)||memcmp(bytes,cal_anchors[i].bytes,cal_anchors[i].n))anchors=0;
+ }
+ LiftCalWitness w={0};strcpy(w.reason,"image_anchor_mismatch");if(anchors)w=lift_cal_witness(read_guest,0,&cal_layout);
+ fprintf(output,"{\"marker\":%u,\"marker_ns\":%llu,\"input_complete\":%d,\"events\":%u,\"dropped\":%u,\"memory_anchors_match\":%d}\n",marker,(unsigned long long)ns,stable&&!dropped,n,dropped,anchors);
+ for(unsigned i=0;i<n;i++)fprintf(output,"{\"seq\":%u,\"us\":%llu,\"buttons\":%u,\"axes\":[%u,%u,%u,%u,%u,%u],\"connected\":%u}\n",i,(unsigned long long)events[i].us,events[i].buttons,events[i].axes[0],events[i].axes[1],events[i].axes[2],events[i].axes[3],events[i].axes[4],events[i].axes[5],events[i].connected);
+ fprintf(output,"{\"typed_identity_valid\":%u,\"reason\":\"%s\",\"world\":%llu,\"world_name\":\"%s\",\"world_type\":\"%s\",\"engine\":%llu,\"engine_type\":\"%s\",\"reads\":%u,\"bytes\":%u,\"scene_ready\":false}\n",w.valid,w.reason,(unsigned long long)w.world,w.world_name,w.world_type,(unsigned long long)w.engine,w.engine_type,w.reads,w.bytes);
+ int io=fflush(output)||fsync(fileno(output));fclose(output);output=0;
+ lift_session_log_line(io?"CALIBRATION receipt_io_error INVALID":"CALIBRATION captured NOT_PERFORMANCE_DATA scene_ready=unknown");
+}
