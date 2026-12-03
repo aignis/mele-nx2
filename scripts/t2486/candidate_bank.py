@@ -2,7 +2,16 @@
 import pathlib,subprocess,sys,json,hashlib
 R=pathlib.Path(sys.argv[1]);O=pathlib.Path(sys.argv[2]);O.mkdir(parents=True,exist_ok=True)
 W=pathlib.Path('/tmp/me1-build/t2486-candidate');W.mkdir(parents=True,exist_ok=True)
+commit=sys.argv[3] if len(sys.argv)>3 else None
+if commit:
+ import tarfile,io
+ R.mkdir(parents=True,exist_ok=True)
+ data=subprocess.check_output(['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git','archive',commit,'renderer/base133','scripts/t2004/worker_bank.py'])
+ with tarfile.open(fileobj=io.BytesIO(data)) as archive:archive.extractall(R,filter='data')
 b=(R/'renderer/base133/layers/01/backend.cpp').read_text();h=(R/'renderer/base133/base/video_core/amdgpu/liverpool.h').read_text();l=(R/'renderer/base133/layers/09/liverpool.cpp').read_text()
+if commit:
+ for path in ['renderer/base133/layers/01/backend.cpp','renderer/base133/base/video_core/amdgpu/liverpool.h','renderer/base133/layers/09/liverpool.cpp','scripts/t2004/worker_bank.py','renderer/base133/layers/01/t2004_owned_submit.h','renderer/base133/layers/01/t2217_trace.h','renderer/base133/layers/01/lift_videocore_abi.h','renderer/base133/layers/01/t8_invalidation_queue.h']:
+  assert (R/path).read_bytes()==subprocess.check_output(['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git','show',commit+':'+path]),path
 def block(s,start):
  i=s.index(start);j=s.index('{',i);n=1;k=j+1
  while n:n+=(s[k]=='{')-(s[k]=='}');k+=1
@@ -88,6 +97,6 @@ int main(){T2217::Arm();
 rows=[]
 for san,flags in [('plain',[]),('asan-ubsan',['-fsanitize=address,undefined']),('tsan',['-fsanitize=thread'])]:
  for phase,cmd in [('compile',['clang++-19','-std=c++23','-O1','-g','-pthread','-DT2217_TRACE=1','-I'+str(R/'renderer/base133/layers/01'),*flags,str(W/'bank.cpp'),'-o',str(W/san)]),('run',[str(W/san)])]:
-  run=subprocess.run(cmd,capture_output=True,text=True,timeout=90);(O/f'candidate-{san}-{phase}.log').write_text(run.stdout+run.stderr);print(san,phase,run.returncode,(run.stdout+run.stderr)[-2600:],flush=True);rows.append(dict(sanitizer=san,phase=phase,returncode=run.returncode,command=cmd))
+  run=subprocess.run(cmd,capture_output=True,text=True,timeout=90);(O/f'candidate-{san}-{phase}.log').write_text(run.stdout+run.stderr);print(san,phase,run.returncode,(run.stdout.split('TRACE')[0]+run.stderr)[-1500:],flush=True);rows.append(dict(sanitizer=san,phase=phase,returncode=run.returncode,command=cmd))
   if run.returncode:raise SystemExit(run.returncode)
-(O/'candidate-bank.json').write_text(json.dumps(dict(status='PASS',commands=rows,generated_sha256=hashlib.sha256(cpp.encode()).hexdigest(),backend_sha256=hashlib.sha256(b.encode()).hexdigest(),limits=['Actual FIFO/capture/submit functions, present prerequisite path; controlled PM4 and Vulkan tail excluded','No physical CPU/memory/performance claim; indirect lifetime bank separately required']),indent=2))
+(O/'candidate-bank.json').write_text(json.dumps(dict(status='PASS',commit=commit,commands=rows,generated_sha256=hashlib.sha256(cpp.encode()).hexdigest(),backend_sha256=hashlib.sha256(b.encode()).hexdigest(),limits=['Actual FIFO/capture/submit functions, present prerequisite path; controlled PM4 and Vulkan tail excluded','No physical CPU/memory/performance claim; indirect lifetime bank separately required']),indent=2))
