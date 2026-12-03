@@ -22,7 +22,7 @@ def main():
   shell('chmod 755 '+remote+'/'+name)
  shell('test ! -e '+remote+'/t2453.arm')
  shell('touch '+remote+'/t2453.arm')
- symbols=json.loads((O/'symbols.json').read_text());rows=[];deadline=time.monotonic()+70
+ symbols=json.loads((O/'symbols.json').read_text());rows=[];seen={};deadline=time.monotonic()+70
  def pad():
   text=shell('tail -n 1 '+remote+'/active-pad.jsonl 2>/dev/null || true').strip();return json.loads(text) if text else None
  while time.monotonic()<deadline:
@@ -33,11 +33,12 @@ def main():
    text=shell(remote+'/read '+pid+' '+ ' '.join(f'{symbols[k]:x}:{n}' for k,n in [('vo_flips',8),('calls',8),('enabled',4)]))
    mem={int(l.split()[0],16):int.from_bytes(bytes.fromhex(l.split()[1]),'little') for l in text.splitlines()}
    b=pad()
-   if b and a['phase']==b['phase'] and (a['elapsed_us']-(a['phase']-1)*8000000)>=750000:
+   if b and a['phase']==b['phase'] and a['reads']>seen.get(a['phase'],0) and (a['elapsed_us']-(a['phase']-1)*8000000)>=750000:
     assert mem[symbols['enabled']]==1 and mem[symbols['calls']]>0
     phase=['left','neutral-after-left','right','neutral-after-right'][a['phase']-1]
     w['status']='PASS_TYPED_RESTORATION' # same metadata/reciprocity, initial equality separately proven above
-    r=dict(phase=phase,host_monotonic=time.monotonic(),witness=w,counters=dict(vo_flips=mem[symbols['vo_flips']]),ring_calls=mem[symbols['calls']],pad=dict(lx=a['lx'],buttons=a['buttons'],returned_buffer_verified=a['returned_buffer_verified'],successful_reads=a['reads']))
+    r=dict(phase=phase,host_monotonic=time.monotonic(),witness=w,counters=dict(vo_flips=mem[symbols['vo_flips']]),ring_calls=mem[symbols['calls']],pad=dict(lx=a['lx'],buttons=a['buttons'],returned_buffer_verified=a['returned_buffer_verified'],successful_reads=a['reads']-seen.get(a['phase'],0)))
+    seen[a['phase']]=a['reads']
     rows.append(r)
     with (O/'active-snapshots.jsonl').open('a') as f:f.write(json.dumps(r)+'\n')
     if phase=='neutral-after-right' and len([r for r in rows if r['phase']==phase])>=3:break
