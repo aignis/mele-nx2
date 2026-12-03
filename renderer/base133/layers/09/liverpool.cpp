@@ -237,16 +237,19 @@ Liverpool::Task Liverpool::ProcessCeUpdate(std::span<const u32> ccb) {
         }
         case PM4ItOpcode::WriteConstRam: {
             const auto* write_const = reinterpret_cast<const PM4WriteConstRam*>(header);
-            memcpy(cblock.constants_heap.data() + write_const->Offset(), &write_const->data,
-                   write_const->Size());
-            T2736::Emit(RV_CPU_WRITE,this,nullptr,&ccb,0,cblock.constants_heap.data()+write_const->Offset(),write_const->Size(),0,1,1,cblock.constants_heap.data()+write_const->Offset(),write_const->Size());
+            auto* destination=cblock.constants_heap.data()+write_const->Offset();
+            const auto bytes=write_const->Size();
+            memcpy(destination,&write_const->data,bytes);
+            T2736::Emit(RV_CPU_WRITE,this,nullptr,&ccb,0,destination,bytes,0,1,1,destination,bytes);
             break;
         }
         case PM4ItOpcode::DumpConstRam: {
             const auto* dump_const = reinterpret_cast<const PM4DumpConstRam*>(header);
-            memcpy(dump_const->Address<void*>(),
-                   cblock.constants_heap.data() + dump_const->Offset(), dump_const->Size());
-            T2736::Emit(RV_CPU_WRITE,this,nullptr,&ccb,0,dump_const->Address<void*>(),dump_const->Size(),0,1,2,dump_const->Address<void*>(),dump_const->Size());
+            auto* destination=dump_const->Address<void*>();
+            const auto* source=cblock.constants_heap.data()+dump_const->Offset();
+            const auto bytes=dump_const->Size();
+            memcpy(destination,source,bytes);
+            T2736::Emit(RV_CPU_WRITE,this,nullptr,&ccb,0,destination,bytes,0,1,2,destination,bytes);
             break;
         }
         case PM4ItOpcode::IncrementCeCounter: {
@@ -833,35 +836,30 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     break;
                 }
                 if (dma_data->src_sel == DmaDataSrc::Data && dma_data->dst_sel == DmaDataDst::Gds) {
-                    rasterizer->FillBuffer(dma_data->dst_addr_lo, dma_data->NumBytes(),
+                    T2736::GpuCall(this,&dcb,0,1,[this](auto... args){rasterizer->FillBuffer(args...);},dma_data->dst_addr_lo, dma_data->NumBytes(),
                                            dma_data->data, true);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0);
                 } else if ((dma_data->src_sel == DmaDataSrc::Memory ||
                             dma_data->src_sel == DmaDataSrc::MemoryUsingL2) &&
                            dma_data->dst_sel == DmaDataDst::Gds) {
-                    rasterizer->CopyBuffer(dma_data->dst_addr_lo, dma_data->SrcAddress<VAddr>(),
+                    T2736::GpuCall(this,&dcb,0,2,[this](auto... args){rasterizer->CopyBuffer(args...);},dma_data->dst_addr_lo, dma_data->SrcAddress<VAddr>(),
                                            dma_data->NumBytes(), true, false);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0);
                 } else if (dma_data->src_sel == DmaDataSrc::Data &&
                            (dma_data->dst_sel == DmaDataDst::Memory ||
                             dma_data->dst_sel == DmaDataDst::MemoryUsingL2)) {
-                    rasterizer->FillBuffer(dma_data->DstAddress<VAddr>(), dma_data->NumBytes(),
+                    T2736::GpuCall(this,&dcb,0,1,[this](auto... args){rasterizer->FillBuffer(args...);},dma_data->DstAddress<VAddr>(), dma_data->NumBytes(),
                                            dma_data->data, false);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0);
                 } else if (dma_data->src_sel == DmaDataSrc::Gds &&
                            (dma_data->dst_sel == DmaDataDst::Memory ||
                             dma_data->dst_sel == DmaDataDst::MemoryUsingL2)) {
-                    rasterizer->CopyBuffer(dma_data->DstAddress<VAddr>(), dma_data->src_addr_lo,
+                    T2736::GpuCall(this,&dcb,0,2,[this](auto... args){rasterizer->CopyBuffer(args...);},dma_data->DstAddress<VAddr>(), dma_data->src_addr_lo,
                                            dma_data->NumBytes(), false, true);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0);
                 } else if ((dma_data->src_sel == DmaDataSrc::Memory ||
                             dma_data->src_sel == DmaDataSrc::MemoryUsingL2) &&
                            (dma_data->dst_sel == DmaDataDst::Memory ||
                             dma_data->dst_sel == DmaDataDst::MemoryUsingL2)) {
-                    rasterizer->CopyBuffer(dma_data->DstAddress<VAddr>(),
+                    T2736::GpuCall(this,&dcb,0,2,[this](auto... args){rasterizer->CopyBuffer(args...);},dma_data->DstAddress<VAddr>(),
                                            dma_data->SrcAddress<VAddr>(), dma_data->NumBytes(),
                                            false, false);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0);
                 } else {
                     UNREACHABLE_MSG("WriteData src_sel = {}, dst_sel = {}",
                                     u32(dma_data->src_sel.Value()), u32(dma_data->dst_sel.Value()));
@@ -1099,27 +1097,23 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                 break;
             }
             if (dma_data->src_sel == DmaDataSrc::Data && dma_data->dst_sel == DmaDataDst::Gds) {
-                rasterizer->FillBuffer(dma_data->dst_addr_lo, dma_data->NumBytes(), dma_data->data,
+                T2736::GpuCall(this,&acb,2,1,[this](auto... args){rasterizer->FillBuffer(args...);},dma_data->dst_addr_lo, dma_data->NumBytes(), dma_data->data,
                                        true);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2);
             } else if ((dma_data->src_sel == DmaDataSrc::Memory ||
                         dma_data->src_sel == DmaDataSrc::MemoryUsingL2) &&
                        dma_data->dst_sel == DmaDataDst::Gds) {
-                rasterizer->CopyBuffer(dma_data->dst_addr_lo, dma_data->SrcAddress<VAddr>(),
+                T2736::GpuCall(this,&acb,2,2,[this](auto... args){rasterizer->CopyBuffer(args...);},dma_data->dst_addr_lo, dma_data->SrcAddress<VAddr>(),
                                        dma_data->NumBytes(), true, false);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2);
             } else if (dma_data->src_sel == DmaDataSrc::Data &&
                        (dma_data->dst_sel == DmaDataDst::Memory ||
                         dma_data->dst_sel == DmaDataDst::MemoryUsingL2)) {
-                rasterizer->FillBuffer(dma_data->DstAddress<VAddr>(), dma_data->NumBytes(),
+                T2736::GpuCall(this,&acb,2,1,[this](auto... args){rasterizer->FillBuffer(args...);},dma_data->DstAddress<VAddr>(), dma_data->NumBytes(),
                                        dma_data->data, false);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2);
             } else if (dma_data->src_sel == DmaDataSrc::Gds &&
                        (dma_data->dst_sel == DmaDataDst::Memory ||
                         dma_data->dst_sel == DmaDataDst::MemoryUsingL2)) {
-                rasterizer->CopyBuffer(dma_data->DstAddress<VAddr>(), dma_data->src_addr_lo,
+                T2736::GpuCall(this,&acb,2,2,[this](auto... args){rasterizer->CopyBuffer(args...);},dma_data->DstAddress<VAddr>(), dma_data->src_addr_lo,
                                        dma_data->NumBytes(), false, true);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2);
             } else if ((dma_data->src_sel == DmaDataSrc::Memory ||
                         dma_data->src_sel == DmaDataSrc::MemoryUsingL2) &&
                        (dma_data->dst_sel == DmaDataDst::Memory ||
@@ -1134,8 +1128,7 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                     header->type == 3 && header->type3.opcode == PM4ItOpcode::DispatchDirect) {
                     indirect_patches.emplace_back(header, src_addr);
                 } else {
-                    rasterizer->CopyBuffer(dst_addr, src_addr, num_bytes, false, false);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2);
+                    T2736::GpuCall(this,&acb,2,2,[this](auto... args){rasterizer->CopyBuffer(args...);},dst_addr, src_addr, num_bytes, false, false);
                 }
             } else {
                 UNREACHABLE_MSG("WriteData src_sel = {}, dst_sel = {}",
@@ -1238,8 +1231,9 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                 Candidate115::CheckDestination("WRITE_DATA",write_data->Address<VAddr>(),
                     write_data->wr_one_addr.Value() && data_size ? 4 : data_size);
             if (!write_data->wr_one_addr.Value()) {
-                std::memcpy(write_data->Address<void*>(), write_data->data, data_size);
-                T2736::Emit(RV_CPU_WRITE,this,nullptr,&acb,0,write_data->Address<void*>(),data_size,0,2,3,write_data->Address<void*>(),data_size);
+                auto* destination=write_data->Address<void*>();
+                std::memcpy(destination, write_data->data, data_size);
+                T2736::Emit(RV_CPU_WRITE,this,nullptr,&acb,0,destination,data_size,0,2,3,destination,data_size);
             } else {
                 UNREACHABLE();
             }

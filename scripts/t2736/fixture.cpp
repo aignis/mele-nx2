@@ -27,12 +27,15 @@ struct Gpu {
     T2736::Emit(RV_EDGE,this,nullptr,stream,0,cc,c[5],ca,1);
     int ce_child;T2736::Emit(RV_STREAM,this,nullptr,&ce_child,0,cc,c[5],0,1);T2736::Packet(this,&ce_child,cc,c[5],1);
     // Controlled CE DumpConstRam producer: does not freeze the GPU's IB input.
-    leaf[1]=value;T2736::Emit(RV_CPU_WRITE,this,nullptr,stream,0,leaf+1,4,0,1,2,leaf+1,4);
+    leaf[1]=value;T2736::Emit(RV_CPU_WRITE,this,nullptr,&ce_child,0,leaf+1,4,0,1,2,leaf+1,4);
    }
    const void* stream=&d;T2736::Emit(RV_STREAM,this,nullptr,stream,0,d.data(),d.size(),0,0);T2736::Packet(this,stream,d.data(),d.size(),0);
    auto address=uint64_t(d[1])|(uint64_t(d[2]&0xffff)<<32);auto* child=reinterpret_cast<const uint32_t*>(address);
    T2736::Emit(RV_EDGE,this,nullptr,stream,0,child,d[3],address,0);
    int child_stream;T2736::Emit(RV_STREAM,this,nullptr,&child_stream,0,child,d[3],0,0);T2736::Packet(this,&child_stream,child,d[3],0);
+   uint64_t pattern=value;
+   T2736::GpuCall(this,&child_stream,0,1,[&](auto,auto,auto actual_pattern,auto){assert(actual_pattern==value);pattern=0;},address,uint64_t(4),pattern,false);
+   assert(pattern==0);
    assert(child[1]==value); // Observed current descendant, not send-time bytes.
   }
   T2736::Leave(this,&tasks[i]);T2736::Emit(RV_CP_DONE,this,nullptr,nullptr,i+1);

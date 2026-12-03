@@ -1,6 +1,6 @@
 """Frozen directed extensions of T2559 fixture (controlled CP, not real GPU replay)."""
 from pathlib import Path
-import subprocess,sys,json,importlib.util,shutil,tempfile
+import subprocess,sys,json,importlib.util,shutil,tempfile,struct
 R=Path(sys.argv[1]);O=Path(sys.argv[2]);B=Path(tempfile.mkdtemp(prefix='t2736-tests-',dir='/tmp/me1-build'));O.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('r0v3',R/'scripts/t2736/read.py');reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader)
 rows=[]
@@ -16,6 +16,8 @@ for mode,san in [('plain',[]),('asan-ubsan',['-fsanitize=address,undefined'])]:
    leaves=[e for e in packets if e['route']==0 and len(e['stream_version']['path'])==2];assert [int.from_bytes(bytes.fromhex(e['payload_hex'])[4:8],'little')for e in leaves]==[0xaaaa,0xbbbb]
    sends=[e for e in result['events']if e['kind']=='SEND'and e['route']==1];assert [int.from_bytes(bytes.fromhex(e['payload_hex'])[4:8],'little')for e in sends]==[0x1111,0x2222]
    assert [e['binding']['ticket']for e in leaves]==[1,2]
+   producers=[e for e in result['events']if e['kind']=='GPU_RECORD'];assert [struct.unpack('<4Q',bytes.fromhex(e['payload_hex']))[2]for e in producers]==[0xaaaa,0xbbbb]
+   assert all(e['effective_packet_version'] and e['aux']==1 for e in producers)
    ce_leaves=[e for e in packets if e['route']==1 and len(e['stream_version']['path'])==2];assert [int.from_bytes(bytes.fromhex(e['payload_hex'])[4:8],'little')for e in ce_leaves]==[0x3333,0x4444]
    # Header/payload corruption and abrupt termination are explicitly rejected.
    truncated=O/(mode+'-interrupted.partial');truncated.write_bytes(file.read_bytes()[:-100]);assert not reader.read(truncated)['accepted_diagnostic_prefix']

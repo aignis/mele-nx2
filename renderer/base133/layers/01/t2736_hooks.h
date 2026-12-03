@@ -30,6 +30,14 @@ inline void Packet(const void* source,const void* stream,const uint32_t* p,size_
  // Observes invalid header before existing CP validation/abort; never changes CP bytes.
  if((type!=2&&type!=3)||(route==1&&type!=3))Fail(6);else if(wanted>remaining&&route!=2)Fail(7);
 }
+// By-value arguments are the exact scalar arguments passed to the existing API.
+// Buffer contents remain live; no substitution/snapshot is used by the game.
+template<class F,class... Args>
+inline void GpuCall(const void* source,const void* stream,unsigned route,unsigned op,F&& function,Args... args) {
+ function(args...);
+ if(On()){const uint64_t values[]={static_cast<uint64_t>(args)...};
+  Emit(RV_GPU_RECORD,source,nullptr,stream,0,nullptr,sizeof...(args),0,route,op,values,sizeof values);}
+}
 inline void Arm(){if(lift_r0v3_arm)lift_r0v3_arm();}
 inline void Stop(){if(lift_r0v3_stop)lift_r0v3_stop();}
 }
