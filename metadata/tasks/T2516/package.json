@@ -1,6 +1,6 @@
 {
   "task": "T2516",
-  "status": "PREPARED_REVIEW_ISA_PENDING_NO_FTP",
+  "status": "ISA_PASS_FINAL_REVIEW_PENDING_NO_FTP",
   "candidate": {
     "local": "V:\\masseffect\\me1-sw2\\out\\t2513-coherent22\\switch\\F4-22-coherent-ME1.nro",
     "remote": "/switch/F4-22-coherent-ME1.nro",
@@ -10,7 +10,12 @@
   "diagnostic_slot": 1,
   "diagnostic_limit": 2,
   "review": "PENDING",
-  "isa": "PENDING",
+  "isa": {
+    "status": "PASS_INCREMENTAL_ISA_ONLY",
+    "commit": "f26daf973f96313fb23d0da33950e92d85471aae",
+    "receipt": "metadata/tasks/T2515/receipt.json",
+    "exact_candidate_hashes_verified": true
+  },
   "prerequisite_receipt": "metadata/tasks/T2513/verification.json",
   "preserve": [
     "/switch/F4-ME1.nro",
