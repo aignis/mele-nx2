@@ -1,0 +1,905 @@
+{
+  "task": "T2624",
+  "status": "READY_FOR_E2_COMPOSITION_NOT_PHYSICAL_CAPTURE",
+  "base": "1fb432c756e432b4e9793eef3c970dae8cc1c2aa",
+  "source_commit": "a250464a6f748113f31505bf0f235fe370e2c641",
+  "contract": "02e8e6cf:metadata/tasks/T2626/contract.json",
+  "source_delta": [
+    "renderer/base133/layers/01/backend.cpp",
+    "renderer/base133/layers/09/liverpool.cpp",
+    "runtime/switch/source/lift_equeue.c",
+    "runtime/switch/source/lift_flip_probe.h",
+    "runtime/switch/source/lift_overlay.c",
+    "runtime/switch/source/lift_render_job.c",
+    "runtime/switch/source/lift_threads.c",
+    "runtime/switch/source/lift_trace_capture.c",
+    "runtime/switch/source/lift_trace_capture.h",
+    "runtime/switch/source/lift_trace_capture_switch.c",
+    "runtime/switch/source/lift_videocore_bridge.c",
+    "runtime/switch/source/lift_videoout.c",
+    "runtime/switch/source/t2624_private/t2217_trace.h",
+    "runtime/switch/source/t2624_trace.cpp",
+    "runtime/switch/source/t2624_trace.h",
+    "scripts/t2039/lift_threads.c"
+  ],
+  "tests": {
+    "off": {
+      "commit": "3b94b471b8d5f4841741e3c311f6efa793d1219b",
+      "status": "PASS_OFF_PREPARED_ONLY",
+      "commands": [
+        {
+          "name": "compile-native",
+          "command": [
+            "gcc",
+            "-std=c11",
+            "-D_POSIX_C_SOURCE=200809L",
+            "-O2",
+            "-pthread",
+            "-DLIFT_VIDEOOUT_TEST",
+            "-DLIFT_VIDEOCORE",
+            "-Iruntime/bare",
+            "-Iruntime/switch/source",
+            "runtime/switch/test/test_async_flip.c",
+            "runtime/switch/source/lift_videoout.c",
+            "runtime/switch/source/lift_render_job.c",
+            "runtime/switch/source/lift_videocore_bridge.c",
+            "-static",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/off-native"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "run-native",
+          "command": [
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/off-native"
+          ],
+          "log_sha256": "49b050f8f02a7cee24c60fbd497903df761519d5e8643acb4ed05d8b202bd821"
+        },
+        {
+          "name": "compile-arm",
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-std=c11",
+            "-D_POSIX_C_SOURCE=200809L",
+            "-O2",
+            "-pthread",
+            "-DLIFT_VIDEOOUT_TEST",
+            "-DLIFT_VIDEOCORE",
+            "-Iruntime/bare",
+            "-Iruntime/switch/source",
+            "runtime/switch/test/test_async_flip.c",
+            "runtime/switch/source/lift_videoout.c",
+            "runtime/switch/source/lift_render_job.c",
+            "runtime/switch/source/lift_videocore_bridge.c",
+            "-static",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/off-arm"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "run-arm",
+          "command": [
+            "qemu-aarch64-static",
+            "-cpu",
+            "max",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/off-arm"
+          ],
+          "log_sha256": "49b050f8f02a7cee24c60fbd497903df761519d5e8643acb4ed05d8b202bd821"
+        },
+        {
+          "name": "compile-off-lift_videoout",
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-std=c11",
+            "-D_POSIX_C_SOURCE=200809L",
+            "-O2",
+            "-pthread",
+            "-DLIFT_VIDEOOUT_TEST",
+            "-DLIFT_VIDEOCORE",
+            "-Iruntime/bare",
+            "-Iruntime/switch/source",
+            "-c",
+            "runtime/switch/source/lift_videoout.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/lift_videoout.o"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "compile-off-lift_equeue",
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-std=c11",
+            "-D_POSIX_C_SOURCE=200809L",
+            "-O2",
+            "-pthread",
+            "-DLIFT_VIDEOOUT_TEST",
+            "-DLIFT_VIDEOCORE",
+            "-Iruntime/bare",
+            "-Iruntime/switch/source",
+            "-c",
+            "runtime/switch/source/lift_equeue.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/lift_equeue.o"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "compile-off-lift_render_job",
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-std=c11",
+            "-D_POSIX_C_SOURCE=200809L",
+            "-O2",
+            "-pthread",
+            "-DLIFT_VIDEOOUT_TEST",
+            "-DLIFT_VIDEOCORE",
+            "-Iruntime/bare",
+            "-Iruntime/switch/source",
+            "-c",
+            "runtime/switch/source/lift_render_job.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/lift_render_job.o"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "compile-off-lift_videocore_bridge",
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-std=c11",
+            "-D_POSIX_C_SOURCE=200809L",
+            "-O2",
+            "-pthread",
+            "-DLIFT_VIDEOOUT_TEST",
+            "-DLIFT_VIDEOCORE",
+            "-Iruntime/bare",
+            "-Iruntime/switch/source",
+            "-c",
+            "runtime/switch/source/lift_videocore_bridge.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/lift_videocore_bridge.o"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "compile-on-lift_videoout",
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-std=c11",
+            "-D_POSIX_C_SOURCE=200809L",
+            "-O2",
+            "-pthread",
+            "-DLIFT_VIDEOOUT_TEST",
+            "-DLIFT_VIDEOCORE",
+            "-Iruntime/bare",
+            "-Iruntime/switch/source",
+            "-DLIFT_FLIP_DIAGNOSTIC=1",
+            "-c",
+            "runtime/switch/source/lift_videoout.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/lift_videoout-on.o"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "compile-on-lift_equeue",
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-std=c11",
+            "-D_POSIX_C_SOURCE=200809L",
+            "-O2",
+            "-pthread",
+            "-DLIFT_VIDEOOUT_TEST",
+            "-DLIFT_VIDEOCORE",
+            "-Iruntime/bare",
+            "-Iruntime/switch/source",
+            "-DLIFT_FLIP_DIAGNOSTIC=1",
+            "-c",
+            "runtime/switch/source/lift_equeue.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/lift_equeue-on.o"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "compile-on-lift_render_job",
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-std=c11",
+            "-D_POSIX_C_SOURCE=200809L",
+            "-O2",
+            "-pthread",
+            "-DLIFT_VIDEOOUT_TEST",
+            "-DLIFT_VIDEOCORE",
+            "-Iruntime/bare",
+            "-Iruntime/switch/source",
+            "-DLIFT_FLIP_DIAGNOSTIC=1",
+            "-c",
+            "runtime/switch/source/lift_render_job.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/lift_render_job-on.o"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "compile-on-lift_videocore_bridge",
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-std=c11",
+            "-D_POSIX_C_SOURCE=200809L",
+            "-O2",
+            "-pthread",
+            "-DLIFT_VIDEOOUT_TEST",
+            "-DLIFT_VIDEOCORE",
+            "-Iruntime/bare",
+            "-Iruntime/switch/source",
+            "-DLIFT_FLIP_DIAGNOSTIC=1",
+            "-c",
+            "runtime/switch/source/lift_videocore_bridge.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/lift_videocore_bridge-on.o"
+          ],
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "worker-off",
+          "command": [
+            "python3",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/worker_bank.py",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off/source",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-final-off"
+          ],
+          "log_sha256": "f2d14fcd12d398cf3c8f712bb8bedb585a267d3c4eeae50460a1b0d295d323a3"
+        }
+      ],
+      "limits": [
+        "Recorder connection,120-frame activation/export and ON acceptance remain pending investigator contract.",
+        "No NRO, FTP or renderer archive built.",
+        "Real runtime asynchronous flip regression and extracted CP methods; generic PM4/output controlled."
+      ]
+    },
+    "on": {
+      "commit": "4b918fae8b49236c11ae31ec440cbae050212f83",
+      "status": "PASS_ISOLATED_ON_PATH",
+      "tests": [
+        {
+          "name": "mpsc-build",
+          "command": [
+            "clang++-19",
+            "-std=c++23",
+            "-O1",
+            "-pthread",
+            "-fsanitize=address,undefined",
+            "-DT2217_TRACE=1",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source/t2624_private",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/mpsc.cpp",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/mpsc"
+          ],
+          "stdout": ""
+        },
+        {
+          "name": "mpsc",
+          "command": [
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/mpsc"
+          ],
+          "stdout": "PASS cycles=4 copied=16985 attempts=34836 lost=17851 stop_during_emission=1 seal_inflight=1\n"
+        },
+        {
+          "name": "compile-native-lift_trace_capture.c",
+          "command": [
+            "gcc",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-DLIFT_FLIP_DIAGNOSTIC=1",
+            "-DLIFT_RUNTIME_TRACE=0",
+            "-fsanitize=address,undefined",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/bare",
+            "-c",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source/lift_trace_capture.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/native-lift_trace_capture.c.o"
+          ],
+          "stdout": ""
+        },
+        {
+          "name": "compile-native-lift_trace_capture_switch.c",
+          "command": [
+            "gcc",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-DLIFT_FLIP_DIAGNOSTIC=1",
+            "-DLIFT_RUNTIME_TRACE=0",
+            "-fsanitize=address,undefined",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/bare",
+            "-c",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source/lift_trace_capture_switch.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/native-lift_trace_capture_switch.c.o"
+          ],
+          "stdout": ""
+        },
+        {
+          "name": "compile-native-lift_overlay.c",
+          "command": [
+            "gcc",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-DLIFT_FLIP_DIAGNOSTIC=1",
+            "-DLIFT_RUNTIME_TRACE=0",
+            "-fsanitize=address,undefined",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/bare",
+            "-c",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source/lift_overlay.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/native-lift_overlay.c.o"
+          ],
+          "stdout": ""
+        },
+        {
+          "name": "link-native",
+          "command": [
+            "clang++-19",
+            "-fsanitize=address,undefined",
+            "-std=c++23",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-DLIFT_FLIP_DIAGNOSTIC=1",
+            "-DLIFT_RUNTIME_TRACE=0",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/bare",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source/t2624_trace.cpp",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/scripts/t2624/capture_bank.cpp",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/native-lift_trace_capture.c.o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/native-lift_trace_capture_switch.c.o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/native-lift_overlay.c.o",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-native"
+          ],
+          "stdout": ""
+        },
+        {
+          "name": "native-happy",
+          "command": [
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-native",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/native-happy",
+            "happy"
+          ],
+          "stdout": "FLIP_TRACE120 OFF default; explicit Advanced menu action starts120 flips\nFLIP_TRACE120 ON explicit=1 frames=120 timeout_s=60 selfcheck=arm_status_read export=flip-trace-120.bin\nFLIP_TRACE120 OFF sealed export written and readback verified\nPASS real private activation/consumer/stop/export mode=happy frames=120 tid=425 visible=Captura flip OFF guardado; reiniciar (120/120 120+envio posterior)\n"
+        },
+        {
+          "name": "native-cancel",
+          "command": [
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-native",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/native-cancel",
+            "cancel"
+          ],
+          "stdout": "FLIP_TRACE120 OFF default; explicit Advanced menu action starts120 flips\nFLIP_TRACE120 ON explicit=1 frames=120 timeout_s=60 selfcheck=arm_status_read export=flip-trace-120.bin\nFLIP_TRACE120 OFF sealed export written and readback verified\nPASS real private activation/consumer/stop/export mode=cancel frames=0 tid=668 visible=Captura flip OFF ERROR/parcial; ver registro (0/120 cierre solicitado)\n"
+        },
+        {
+          "name": "native-timeout",
+          "command": [
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-native",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/native-timeout",
+            "timeout"
+          ],
+          "stdout": "FLIP_TRACE120 ON explicit=1 frames=120 timeout_s=60 selfcheck=arm_status_read export=flip-trace-120.bin\nFLIP_TRACE120 OFF sealed export written and readback verified\nPASS real private activation/consumer/stop/export mode=timeout frames=0 tid=671 visible=Captura flip OFF ERROR/parcial; ver registro (0/120 tiempo agotado)\n"
+        },
+        {
+          "name": "native-prestop",
+          "command": [
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-native",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/native-prestop",
+            "prestop"
+          ],
+          "stdout": "PASS stop before arm\n"
+        },
+        {
+          "name": "compile-arm-lift_trace_capture.c",
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-DLIFT_FLIP_DIAGNOSTIC=1",
+            "-DLIFT_RUNTIME_TRACE=0",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/bare",
+            "-c",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source/lift_trace_capture.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/arm-lift_trace_capture.c.o"
+          ],
+          "stdout": ""
+        },
+        {
+          "name": "compile-arm-lift_trace_capture_switch.c",
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-DLIFT_FLIP_DIAGNOSTIC=1",
+            "-DLIFT_RUNTIME_TRACE=0",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/bare",
+            "-c",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source/lift_trace_capture_switch.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/arm-lift_trace_capture_switch.c.o"
+          ],
+          "stdout": ""
+        },
+        {
+          "name": "compile-arm-lift_overlay.c",
+          "command": [
+            "aarch64-linux-gnu-gcc",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-DLIFT_FLIP_DIAGNOSTIC=1",
+            "-DLIFT_RUNTIME_TRACE=0",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/bare",
+            "-c",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source/lift_overlay.c",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/arm-lift_overlay.c.o"
+          ],
+          "stdout": ""
+        },
+        {
+          "name": "link-arm",
+          "command": [
+            "clang++-19",
+            "--target=aarch64-linux-gnu",
+            "-nostdlib++",
+            "-nostdinc++",
+            "-isystem",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/cross/usr/aarch64-linux-gnu/include/c++/13",
+            "-isystem",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/cross/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+            "-isystem",
+            "/usr/aarch64-linux-gnu/include",
+            "-std=c++23",
+            "-O1",
+            "-g",
+            "-pthread",
+            "-DLIFT_FLIP_DIAGNOSTIC=1",
+            "-DLIFT_RUNTIME_TRACE=0",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source",
+            "-I/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/bare",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/runtime/switch/source/t2624_trace.cpp",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/source/scripts/t2624/capture_bank.cpp",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/arm-lift_trace_capture.c.o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/arm-lift_trace_capture_switch.c.o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/arm-lift_overlay.c.o",
+            "-o",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-arm",
+            "/usr/aarch64-linux-gnu/lib/libstdc++.so.6",
+            "-lm"
+          ],
+          "stdout": ""
+        },
+        {
+          "name": "arm-happy",
+          "command": [
+            "qemu-aarch64-static",
+            "-L",
+            "/usr/aarch64-linux-gnu",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-arm",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/arm-happy",
+            "happy"
+          ],
+          "stdout": "FLIP_TRACE120 OFF default; explicit Advanced menu action starts120 flips\nFLIP_TRACE120 ON explicit=1 frames=120 timeout_s=60 selfcheck=arm_status_read export=flip-trace-120.bin\nFLIP_TRACE120 OFF sealed export written and readback verified\nPASS real private activation/consumer/stop/export mode=happy frames=120 tid=688 visible=Captura flip OFF guardado; reiniciar (120/120 120+envio posterior)\n"
+        },
+        {
+          "name": "arm-cancel",
+          "command": [
+            "qemu-aarch64-static",
+            "-L",
+            "/usr/aarch64-linux-gnu",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-arm",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/arm-cancel",
+            "cancel"
+          ],
+          "stdout": "FLIP_TRACE120 OFF default; explicit Advanced menu action starts120 flips\nFLIP_TRACE120 ON explicit=1 frames=120 timeout_s=60 selfcheck=arm_status_read export=flip-trace-120.bin\nFLIP_TRACE120 OFF sealed export written and readback verified\nPASS real private activation/consumer/stop/export mode=cancel frames=0 tid=931 visible=Captura flip OFF ERROR/parcial; ver registro (0/120 cierre solicitado)\n"
+        },
+        {
+          "name": "arm-timeout",
+          "command": [
+            "qemu-aarch64-static",
+            "-L",
+            "/usr/aarch64-linux-gnu",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-arm",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/arm-timeout",
+            "timeout"
+          ],
+          "stdout": "FLIP_TRACE120 ON explicit=1 frames=120 timeout_s=60 selfcheck=arm_status_read export=flip-trace-120.bin\nFLIP_TRACE120 OFF sealed export written and readback verified\nPASS real private activation/consumer/stop/export mode=timeout frames=0 tid=934 visible=Captura flip OFF ERROR/parcial; ver registro (0/120 tiempo agotado)\n"
+        },
+        {
+          "name": "arm-prestop",
+          "command": [
+            "qemu-aarch64-static",
+            "-L",
+            "/usr/aarch64-linux-gnu",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-arm",
+            "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/arm-prestop",
+            "prestop"
+          ],
+          "stdout": "PASS stop before arm\n"
+        }
+      ],
+      "limits": [
+        "Producer API exercise with real recorder/UI action/dedicated consumer and filesystem; Vulkan output controlled.",
+        "Timeout case injects deterministic future step time; real emitted event clocks/TIDs remain monotonic."
+      ]
+    },
+    "owner": {
+      "commit": "4b918fae8b49236c11ae31ec440cbae050212f83",
+      "status": "PASS_ON_ACTUAL_CP_OWNER_METHODS_AND_SWITCH_SMOKE",
+      "limits": [
+        "Controlled generic PM4 body, real worker/publication/coroutine/ticket methods.",
+        "Switch compile smoke, no physical run or full video_core archive."
+      ]
+    },
+    "final_overlay_switch": {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-std=gnu11",
+        "-O2",
+        "-D__SWITCH__",
+        "-DLIFT_FLIP_DIAGNOSTIC=1",
+        "-DLIFT_RUNTIME_TRACE=0",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2624-sealed/source/runtime/switch/source",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2624-sealed/source/runtime/bare",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-sealed/source/runtime/switch/source/lift_overlay.c",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-sealed/lift_overlay.switch.o"
+      ],
+      "sha256": "ae92ecd0896656c0489c28df7a074e2d291e4d201efb08f57b0f3b9c5405a019"
+    },
+    "layouts": {
+      "off": "48 48 832 336",
+      "on": "48 48 832 336",
+      "fields": [
+        "LiftMutex",
+        "LiftCond",
+        "LiftGuestContext",
+        "LiftHleCall"
+      ]
+    },
+    "unchanged_headers": [
+      "runtime/switch/source/lift_sync.h",
+      "runtime/switch/source/lift_videocore_abi.h",
+      "renderer/base133/base/video_core/amdgpu/liverpool.h",
+      "renderer/base133/layers/01/t633_resolution_measure.h"
+    ],
+    "private_ring_exact": "fcffee02"
+  },
+  "e2": {
+    "compile_flags": [
+      "-DLIFT_FLIP_DIAGNOSTIC=1",
+      "-DLIFT_RUNTIME_TRACE=0"
+    ],
+    "T2217_TRACE": "defined1 locally ONLY in t2624_trace.cpp; never global",
+    "include": "candidate runtime/switch/source FIRST for backend/liverpool too",
+    "changed_or_new_translation_units": [
+      "renderer/base133/layers/01/backend.cpp",
+      "renderer/base133/layers/09/liverpool.cpp",
+      "runtime/switch/source/lift_equeue.c",
+      "runtime/switch/source/lift_overlay.c",
+      "runtime/switch/source/lift_render_job.c",
+      "runtime/switch/source/lift_threads.c",
+      "runtime/switch/source/lift_trace_capture.c",
+      "runtime/switch/source/lift_trace_capture_switch.c",
+      "runtime/switch/source/lift_videocore_bridge.c",
+      "runtime/switch/source/lift_videoout.c",
+      "runtime/switch/source/t2624_trace.cpp"
+    ],
+    "optional_Thor_only": [
+      "scripts/t2039/lift_threads.c"
+    ],
+    "replace_control_objects": [
+      "lift_trace_capture.o",
+      "lift_trace_capture_switch.o",
+      "lift_overlay.o"
+    ],
+    "keep_existing_trace_objects": "Do not replace lift_runtime_trace_sink/thread_wrap or enable censuses",
+    "activation": "Original, loaded fixed view/clocks; Advanced row11, A; capture OFF until action; HUD state remains visible; one capture per process",
+    "shutdown": "Verify selected runtime_lift.o resolves existing lift_trace_capture_init/shutdown call sites. Overlay also explicitly initializes consumer idempotently.",
+    "capture": "flip-trace-120.bin + flip-trace-120.json in current lift_session run directory",
+    "ticket_reads": "Producer/CP existing submit_mutex only. Pending LastTicket/Size read only on vc-api; size is retained owners, NOT unfinished count.",
+    "gates": [
+      "compose coherently on1fb432c7; assert one t2624 recorder and consumer via map/nm",
+      "full backend/liverpool objects and runtime thread source require existing coherent base recipes",
+      "single review and ISA/QEMU/check_nro before any upload"
+    ]
+  },
+  "event": {
+    "bytes": 64,
+    "words": [
+      "serial",
+      "ns",
+      "tid",
+      "kind",
+      "ticket_or_span",
+      "capture_frame",
+      "object",
+      "value"
+    ],
+    "codes": "lift_flip_probe.h starting512; kinds determine ticket/span/object/value meaning",
+    "correlation": "Descriptor event links capture epoch to actual port generation/flip sequence/index; CP completion uses explicit producer-published GPU/ticket mapping; no cross-thread TLS inheritance",
+    "ordering": "Serial reserves records; timestamp order can differ between producers. No kernel wakeup causality inferred.",
+    "window": "120 terminal present jobs plus first later submit; not guest frame-start markers;60s timeout has visible partial/error reason"
+  },
+  "limits": [
+    "ON capture/activation/dedicated consumer/seal/readback verified natively and in ARM QEMU; Vulkan presentation output controlled in capture producer bank.",
+    "ON actual CP worker/publication/coroutine/ticket methods tested with controlled generic PM4 body. Acquire/Present probes are not a physical Vulkan execution proof.",
+    "Outer wait CPU ticks only retain existing main spin query; other wait intervals are wrapper elapsed, not proven blocked CPU.",
+    "Pending size is lazy retained storage. Requested/completed snapshots and existing pending-wait return distinguish actual completion without adding new locks.",
+    "Unmapped/unstable counters, frame0, loss and partial boundary spans must remain explicit in analysis. No overlap claim based only on counters.",
+    "Capture code tested at4b918fae; later source differences only add descriptor/pending/execution probes and guard inherited UI callback index. Latest producer C ON/OFF syntax/regression and final Switch overlay smoke verified.",
+    "No NRO, FTP, physical capture or performance claim."
+  ],
+  "raw_evidence": [
+    "out/t2624-on-04",
+    "out/t2624-owner-02",
+    "out/t2624-final-off",
+    "out/t2624-sealed"
+  ],
+  "space_free": {
+    "/mnt/c": 272459800576,
+    "/mnt/v": 182780690432
+  },
+  "captures": {
+    "native": {
+      "metadata": {
+        "schema": 2,
+        "build": "T2624",
+        "run": "bank",
+        "configuration": {
+          "explicit_activation": true,
+          "default_off": true,
+          "timeout_s": 60,
+          "runtime_trace": 0,
+          "isolated_flip_trace": 1,
+          "native_coverage": "event_TIDs_only_no_census",
+          "renderer_global_trace": 0,
+          "isolated_renderer_probes": 1,
+          "frame_semantics": "120 terminal present jobs plus first later submit; not guest frame starts"
+        },
+        "status": [
+          2,
+          1,
+          64,
+          16384,
+          2043,
+          0,
+          0,
+          2043,
+          2043,
+          0,
+          1
+        ],
+        "cursor": 2043,
+        "arm": true,
+        "stop": true,
+        "window": {
+          "start_ns": 45664874496,
+          "end_ns": 45769019395,
+          "timeout_ns": 60000000000
+        },
+        "target_flips": 120,
+        "completed_flips": 120,
+        "window_complete": true,
+        "stop_reason": 1,
+        "unmapped_or_unstable": 0,
+        "persistence_verified": true,
+        "persisted_records": 2043,
+        "io_errno": 0,
+        "errors": [],
+        "lost": 0,
+        "binary": "flip-trace-120.bin",
+        "binary_fnv1a64": "6e5751fa125aad92",
+        "status_history": [
+          {
+            "phase": "initial",
+            "status": [
+              2,
+              1,
+              64,
+              16384,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "phase": "armed",
+            "status": [
+              2,
+              1,
+              64,
+              16384,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": "stopped",
+            "status": [
+              2,
+              1,
+              64,
+              16384,
+              2043,
+              0,
+              0,
+              2024,
+              2043,
+              0,
+              1
+            ]
+          },
+          {
+            "phase": "sealed",
+            "status": [
+              2,
+              1,
+              64,
+              16384,
+              2043,
+              0,
+              0,
+              2043,
+              2043,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "binary_sha256": "83953f4b31b2d4c4a1b1ed9e349c62c334cb317991f7576050078aad53fdcf18"
+    },
+    "arm": {
+      "metadata": {
+        "schema": 2,
+        "build": "T2624",
+        "run": "bank",
+        "configuration": {
+          "explicit_activation": true,
+          "default_off": true,
+          "timeout_s": 60,
+          "runtime_trace": 0,
+          "isolated_flip_trace": 1,
+          "native_coverage": "event_TIDs_only_no_census",
+          "renderer_global_trace": 0,
+          "isolated_renderer_probes": 1,
+          "frame_semantics": "120 terminal present jobs plus first later submit; not guest frame starts"
+        },
+        "status": [
+          2,
+          1,
+          64,
+          16384,
+          2043,
+          0,
+          0,
+          2043,
+          2043,
+          0,
+          1
+        ],
+        "cursor": 2043,
+        "arm": true,
+        "stop": true,
+        "window": {
+          "start_ns": 55498527180,
+          "end_ns": 55727672037,
+          "timeout_ns": 60000000000
+        },
+        "target_flips": 120,
+        "completed_flips": 120,
+        "window_complete": true,
+        "stop_reason": 1,
+        "unmapped_or_unstable": 0,
+        "persistence_verified": true,
+        "persisted_records": 2043,
+        "io_errno": 0,
+        "errors": [],
+        "lost": 0,
+        "binary": "flip-trace-120.bin",
+        "binary_fnv1a64": "515bfa16464da728",
+        "status_history": [
+          {
+            "phase": "initial",
+            "status": [
+              2,
+              1,
+              64,
+              16384,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "phase": "armed",
+            "status": [
+              2,
+              1,
+              64,
+              16384,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": "stopped",
+            "status": [
+              2,
+              1,
+              64,
+              16384,
+              2043,
+              0,
+              0,
+              2027,
+              2043,
+              0,
+              1
+            ]
+          },
+          {
+            "phase": "sealed",
+            "status": [
+              2,
+              1,
+              64,
+              16384,
+              2043,
+              0,
+              0,
+              2043,
+              2043,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "binary_sha256": "510c8bff73de7b01ab30f22fdc846d32dbfa705a1a3a9adb3f38e22fa1544363"
+    }
+  }
+}
