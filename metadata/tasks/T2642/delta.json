@@ -1,0 +1,26 @@
+{
+  "status": "PASS_R3_LIVERPOOL_ONLY_RECOMPILED",
+  "source_commit": "18da6d5cd79e4dd5ebf512a577081ffbf0dfbcfd",
+  "scanner": {
+    "repo": "/mnt/v/masseffect/me1-sw2",
+    "commit": "e982ad08ff6185dc1551d3a43fc120c9b04a1b0d",
+    "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2638/f4-include/t8_dirty_scanner.h",
+    "git_blob_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+    "sha256_before": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+    "historical_F4_dependency_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+    "sha256_after": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa"
+  },
+  "object_before": "1d60c7de30561b00f4195bd24154ee6cdf8e755a65df789ab724972b192727f4",
+  "object_after": "86b0089f961bfcf0b5977a9dd4991895093b906a5be2d7b3eed88e6fc6a9649c",
+  "compiler_receipt_sha256": "c7160cc3bb603a96e9e2ac0d759909cf36d799f5f79cbd9239828518ba1a6563",
+  "TLS": {
+    "before": [],
+    "after": [
+      "0000000000000000 W _ZGVN9VideoCore19t400_scanned_imagesE",
+      "0000000000000000 W _ZN9VideoCore19t400_scanned_imagesE",
+      "0000000000000000 W _ZTHN9VideoCore19t400_scanned_imagesE"
+    ]
+  },
+  "control_object_inserted": false
+}

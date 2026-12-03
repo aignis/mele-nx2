@@ -1,0 +1,18 @@
+{
+  "task": "T2642",
+  "source_commit": "18da6d5cd79e4dd5ebf512a577081ffbf0dfbcfd",
+  "objects": [
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2642/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "86b0089f961bfcf0b5977a9dd4991895093b906a5be2d7b3eed88e6fc6a9649c",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2642/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "c7160cc3bb603a96e9e2ac0d759909cf36d799f5f79cbd9239828518ba1a6563",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2632/work/source/renderer/base133/layers/09/liverpool.cpp",
+      "source_sha256": "a356fbb97fb16f5926adb4f29df77f124b0f02658d4019421e38a54b042c5dbb"
+    }
+  ],
+  "status": "PASS_TARGETED_OBJECTS",
+  "nro": false,
+  "physical": false
+}
