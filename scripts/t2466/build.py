@@ -6,7 +6,7 @@ sys.path.insert(0,str(W/'scripts/t2456'));from prepare import hook
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 read=lambda p:json.loads(Path(p).read_text())
 def run(c):
- p=subprocess.run(c,capture_output=True,text=True);assert p.returncode==0,(c,p.stderr[-3000:]);return p.stdout
+ p=subprocess.run(c,capture_output=True,text=True,cwd=B);assert p.returncode==0,(c,p.stderr[-3000:]);return p.stdout
 
 def probe(row,kind,ret=False):
  s=hook(row,kind).replace('    bl t2456_audio_record',f'    movz x2, #{int(row["pc"],16)&65535}\n    movk x2, #{int(row["pc"],16)>>16}, lsl #16\n    bl t2466_event')
@@ -19,7 +19,7 @@ def main():
  source=(O/'threads.original.c').read_text();receipt=read(R/'out/t2039-thor-f1/lift_threads.receipt.json');assert sha(O/'threads.original.c')==receipt['sources'][0]['git_blob_sha256']
  source='extern void t2466_context(unsigned long,unsigned long,unsigned long);\nextern void t2466_event(unsigned long,unsigned long,unsigned long,unsigned long);\nextern void t2466_target(unsigned long,unsigned long,unsigned long,unsigned long,unsigned long);\nextern void t2466_dump(void);\n'+source
  edits={
- ' uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,fs=t->tls_off;':' uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,fs=t->tls_off;\n t2466_context(slot,t->generation,arg);',
+ ' lift_guest_context_activate(&t->cpu);\n return 0;':' t2466_context(idx,t->generation,t->guest_arg);\n lift_guest_context_activate(&t->cpu);\n return 0;',
  ' t->result=result;t->native_bound=0;':' t2466_event(5,t->guest_arg,0,result);if(t->guest_fn==0x5eba90)t2466_dump();\n t->result=result;t->native_bound=0;',
  ' __atomic_store_n(&t->state,TH_FREE,__ATOMIC_RELEASE);\n lift_mutex_unlock(&thread_lock);*value=result;return 0;':' t2466_target(6,idx,gen,t->guest_arg,result);t2466_dump();\n __atomic_store_n(&t->state,TH_FREE,__ATOMIC_RELEASE);\n lift_mutex_unlock(&thread_lock);*value=result;return 0;',
  ' t->native_created=1;t->native_ready=1;':' t2466_target(0,idx,t->generation,t->guest_arg,t->guest_fn);\n t->native_created=1;t->native_ready=1;',
