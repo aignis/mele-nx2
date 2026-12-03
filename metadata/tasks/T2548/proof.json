@@ -1,0 +1,46 @@
+{
+  "task": "T2548",
+  "status": "PASS_PILOT_NOT_PERFORMANCE_ACCEPTANCE",
+  "source_commit": "3eda7f046618fd202df23b1269a04dfa7ece348a",
+  "output": "out/t2548-c-emitter/pilot-07",
+  "receipt_sha256": "9dd937f0275af19f653a7e6a442d07401ea901148dc78482cd5f327cf0404584",
+  "compile_receipt_sha256": "78ead49a1c640085f02feb606cb2bd6a2f8686813d9c221f8312ac1b1688f8bd",
+  "artifacts": {
+    "selected.exe": "48ef2847e68d3e9cb7c4c774e02ed908de976eca42fd756e0d8bd3986f0d7a96",
+    "historical.c": "7b98d37da4f52b5a34886e6bfb9027bfe52102cb3ab768ec8f116d9a7bbf63a3",
+    "core.cpp": "ce1c69b87d03ebe8453c46b8e853707c85ff7eb7d1ac6c82a1e02f45de0a1e54",
+    "adapter.S": "f74e47e322da1b47daeefb47f692a6258a7d23d5c732a693398c3d32a73021a5",
+    "candidate.s": "88cb7e676671dbac7e0735f1aec1071784713364cd8ad79dfc9410f391bac6a2",
+    "bank.elf": "8c15455c35e96203b96795904a61efabbe9fdb32a407c8ea8f0199a5a720ff4b",
+    "production.o": "882bed8232621a8c238fa6be9c372b3f376d77c28d2d59b1c1c44ff57d609c92",
+    "production-bank.elf": "8686dcb9945a5e0ffea427d0fa42427dae5f022da91248c2bdafd90abfa2c310"
+  },
+  "checks": {
+    "go_vet": "PASS",
+    "clang_O2": "PASS",
+    "qemu": [
+      "OFF 24576 cases",
+      "ON 24576 cases;317/317 instructions",
+      "OFF 24576 cases",
+      "production ON 24576 cases"
+    ],
+    "reachable_outputs": "64/64; output45 absent in original mapping",
+    "deterministic_regeneration": "PASS Windows/Linux byte-identical core/adapter/selector/contracts",
+    "unsupported_CALL": "REJECTED before writing C",
+    "source_mismatch": "REJECTED"
+  },
+  "limits": [
+    "Isolated complete leaf only; no NRO or global replacement",
+    "No CPU or memory improvement measurement yet",
+    "Sequential QEMU; ordering/concurrency outside leaf not accredited"
+  ],
+  "failures_resolved": [
+    "Missing F4 cfinv at RET: fixed and original-equivalence passed",
+    "Windows/Linux newline reproducibility: fixed",
+    "Bank output expectations corrected to uint32 zero-extension and original reachable set"
+  ],
+  "recipe": [
+    "python tests/t2548/prepare.py --out V:/masseffect/me1-sw2/out/t2548-c-emitter/NEW-DIRECTORY",
+    "python tests/t2548/test_contracts.py V:/masseffect/me1-sw2/out/t2548-c-emitter/NEW-DIRECTORY"
+  ]
+}
