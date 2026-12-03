@@ -1,0 +1,49 @@
+{
+  "task": "T2715",
+  "source_commit": "c6103897311beb9b768d5301bbd0eef199ffb99f",
+  "objects": [
+    {
+      "path": "out/t2715/main.o",
+      "sha256": "4f60071611656b87bb65f78f7a55da18aefebaa90ff7a8ca84bb6343d0bd7e99",
+      "receipt": "main-compile-receipt.json"
+    },
+    {
+      "path": "out/t2715/drv0.o",
+      "sha256": "69bd28002c6ca20bc01ba9205eb3aa4a82ca382390bb9facd1a9efb8dcf061f1",
+      "receipt": "drv0-compile-receipt.json"
+    }
+  ],
+  "tests": [
+    "VA boundaries/overflow PASS",
+    "inherited sonda132 journal/marker/display injected failures PASS"
+  ],
+  "entry": "main (standalone only; replace main and probe132 objects, never add both mains)",
+  "control": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2602/driver/lib/libouncevk.a",
+    "sha256": "64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568",
+    "driver_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf"
+  },
+  "link": "E2 composes standalone NRO using full archive path and existing sonda132 inherited harness dependencies; preserve link map; no R0 or T2712 modification",
+  "marker": "sdmc:/switch/me1-drv0.cfg exact bytes 31 0a; absent/invalid => OFF",
+  "output": "sdmc:/switch/drv0-start-<tick>.log; sdmc:/switch/drv0/run-<tick>.log; watchdog: sdmc:/switch/drv0-timeout-<tick>.log",
+  "deadline": "50s watchdog exits process on stalled driver/cleanup; 5s fence; successful/error result screen held for new + after release",
+  "limits": [
+    "No physical execution; compatibility NOT_DECLARED",
+    "Small 1MiB aligned import only; full 3758096384-byte arena NOT tested",
+    "Sampled VA/BDA/map ranges only, global reservation MUST be inspected in each linked driver",
+    "Inherited NRO objects conserved by hash only: E2 must enumerate; no global provenance PASS",
+    "Watchdog process exit on driver stall cannot guarantee visible result; durable SD timeout attempted"
+  ],
+  "candidate_sdk": "NOT_LOCATED; see package-origin.json; compose V1 control now, same objects for candidate when supplied",
+  "reproduce": "wsl -d Ubuntu -- python3 <checkout-linux>/scripts/t2715/build.py c6103897311beb9b768d5301bbd0eef199ffb99f",
+  "base_recipe": "out/132-cpu-memory-probe-prepared/receipt.json or out/cpu132-selfcheck-fix/compose-recipe.json; E2 owns standalone NRO composition",
+  "provenance_coverage": "New .o receipts bind source and local headers to commit. Toolchain/Vulkan external headers and inherited libraries require E2 inventory; PARTIAL_DIAGNOSTIC only.",
+  "findings": {
+    "T2669": "T351 requires HOST_ALLOCATION compatible HOST_VISIBLE type, BDA, allocate/bind/map; V1 physical import 3758096384 bytes alignment4096. New probe tests 1MiB aligned only.",
+    "T2711": "Adds GPU copy verification absent from CPU132; per-allocation VA observations cannot establish global allocator reservation.",
+    "V1": "T2602 68c926c2; full archive hash verified by build. No driver base change."
+  },
+  "va_source_gate": "/home/icasula/e2-ouncevk-va-reserve-06d7dbd/src/src/nouveau/vulkan/nvkmd/nvgpu/nvkmd_nvgpu_native_device_owner.c:135-150 (T2669); inspect corresponding candidate allocator, not only sparse optional guard",
+  "timing_not_claimed": "watchdog is programmed for 50 seconds; no console runtime measurement yet. Result display intentionally persists beyond measurement deadline.",
+  "test_count": 26
+}

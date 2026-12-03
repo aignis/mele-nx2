@@ -1,0 +1,48 @@
+{
+  "task": "T2715",
+  "origin": "https://github.com/HDErick/aw-nx2/tree/switch2",
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/HDErick/aw-nx2/switch2/README-switch2.md",
+      "path": "aw-README-switch2.md",
+      "sha256": "a4aac85caaae479f86d470c2bcd86a9f73db54c4a5d2d9722f4ebdee12c32e73",
+      "bytes": 13349
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HDErick/aw-nx2/switch2/docs/switch2.md",
+      "path": "aw-docs-switch2.md",
+      "sha256": "291254944468be846d19534fab7684da646b56f4bf55cb7fbfd7edf161aeacc2",
+      "bytes": 7671
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HDErick/aw-nx2/switch2/LICENSE",
+      "path": "aw-LICENSE",
+      "sha256": "1740beb300d05f8b1e9579e8f7cf30d5982bcb062edd909ff5ee8eb02762ce60",
+      "bytes": 35612
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HDErick/aw-nx2/switch2/THIRD_PARTY.md",
+      "path": "aw-THIRD_PARTY.md",
+      "sha256": "8040e9567ee640307373708c93ec9e88a389b6e10dfb0b9044a0cb00208748e8",
+      "bytes": 11212
+    }
+  ],
+  "assets": [
+    {
+      "name": "aw-nx2.nro",
+      "url": "https://github.com/HDErick/aw-nx2/releases/download/v0.3.0/aw-nx2.nro"
+    }
+  ],
+  "package": "mesa-26.2.7-switch2-horizon-sdk.zip",
+  "sdk_status": "NOT_LOCATED in searched local roots /home/icasula (depth5), /mnt/v/masseffect (depth5), Downloads (depth4); referenced by README but no archive obtained",
+  "sdk_sha256": null,
+  "license": "aw-nx2 GPL-3.0-only per LICENSE; third-party Mesa declaration MIT/compatible per THIRD_PARTY; exact SDK license unverified without package",
+  "source_reuse": "No aw-nx2 code used; documentation for package/link discovery only",
+  "publication": "No game code, NRO or saves included",
+  "release_queries": {
+    "ouncebrew/mesa": "404",
+    "ouncebrew/mesa-switch": "404",
+    "danfromtico/mesa-switch": "no assets",
+    "HDErick/OpenBLOPS-NX": "NX/NX2 game-launcher zip assets only; no SDK archive identified"
+  }
+}
