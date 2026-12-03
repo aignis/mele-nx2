@@ -1,0 +1,129 @@
+{
+  "task": "T2363",
+  "parent_commit": "1cf94ab6cd39e1ad77e11131f24d23078a798c24",
+  "status": "PARTIAL_STATIC_OWNERSHIP_CONTRACT",
+  "utc": "2026-12-03T09:04:47.090648+00:00",
+  "dynamic_identity": {
+    "owner": "Investigator requested by orchestrator",
+    "status": "PENDING_SEPARATELY",
+    "no_further_Thor_queries": true
+  },
+  "roles": {
+    "storage": "2 MiB allocated once at 0x8f6a82..0x8f6a98; returning a slot does not free the backing allocation",
+    "reserve": "456 inlined reservations in 165 functions; representative 0x8fdd2a..0x8fde12; candidate is private to the calling producer until cursor publication",
+    "publish": "Producer writes payload then advances global W=0x27477a8, protected by original MFENCE; reserve flag cleared afterwards",
+    "consume": "0x8fd680 index0 loads W through r12, MFENCE, compares R, MFENCE, dispatches command Execute then non-deleting destructor",
+    "return": "Consumer advances R=[r12+16]=0x27477b8 at 0x8fd777 by align_up(command_size,alignment); original lowering is ldr/add/str",
+    "reuse": "Producer admits candidate [start,end) only if R==W or R<start or R>end; otherwise reloads R and retries. The guard blocks R==end too, preserving cursor distinction.",
+    "wrap": "When W==buffer_end, start=base. Candidate end=min(start+aligned_size,buffer_end). Short tail is a padding command with vtable 0x2248ba0, Execute 0x7cdf70 returning stored tail size, destructor 0x7cdf10 RET; it is published before retrying the original allocation at base."
+  },
+  "transitions": [
+    {
+      "edge": "free interval -> private producer reservation",
+      "MFENCE": null,
+      "proof": "Interval guard excludes occupied bytes under one-producer/coherent-observation preconditions; 0x27477b0 is a plain state flag, not an acquired interlock."
+    },
+    {
+      "edge": "payload writes -> W publication",
+      "MFENCE": [
+        "0x8fde36 (padding)",
+        "0x8fdf76 (new slot after padding)",
+        "0x8fdff2 (direct slot)"
+      ],
+      "proof": "All 680 direct non-initialization W stores have original MFENCE locally before publication; final E2 sources preserve it."
+    },
+    {
+      "edge": "observed W -> Execute payload",
+      "MFENCE": [
+        "0x8fd714",
+        "0x8fd748"
+      ],
+      "proof": "0x8fd710 loads W, then barriers separate observation/comparison and vtable/payload access. Other polling paths have original fences 0x8fd812/842/896/912/942/99e/9d0."
+    },
+    {
+      "edge": "Execute/destructor completion -> R return",
+      "MFENCE": null,
+      "proof": "No explicit MFENCE after callback/destructor and before R update 0x8fd777. Later iteration MFENCE 0x8fd714 is after R publication. Callback/ABI-helper/dependency effects have not been proved to establish the required edge."
+    },
+    {
+      "edge": "observed R -> slot overwrite",
+      "MFENCE": null,
+      "proof": "Representative admission loop 0x8fddb1..0x8fde12 contains plain cursor reads and branches, without MFENCE. Control/data dependencies and ownership must be analyzed before concluding whether an extra barrier is required."
+    }
+  ],
+  "ownership_result": {
+    "reservation_flag_direct_stores": 1135,
+    "reservation_flag_direct_reads": 0,
+    "flag_values": {
+      "1": 456,
+      "0": 679
+    },
+    "only_descriptor_LEA": "0x8fd6b2 in Run",
+    "single_producer": "REQUIRED_NOT_ESTABLISHED",
+    "reason": "No interlocked reservation in the demonstrated path. Conditional two-producer witness admits the same slot twice. This is not a claim that ME1 actually invokes concurrent producers. 102 of 165 containing functions have no resolved direct caller; virtual/indirect call-tree ownership remains open."
+  },
+  "validation": {
+    "task": "T2363",
+    "status": "PASS_CONDITIONAL_SEQUENTIAL_PROTOCOL",
+    "guest_bytes_checked": 17,
+    "admission_cases": 302192,
+    "admitted": 196976,
+    "blocked": 105216,
+    "wrapped_admissions": 5488,
+    "truncated_admissions": 92752,
+    "reservation_flag_direct_stores": 1135,
+    "reservation_flag_direct_reads": 0,
+    "descriptor_LEA_escapes": [
+      "0x8fd6b2"
+    ],
+    "reservation_sites": 456,
+    "producer_functions": 165,
+    "producer_functions_without_direct_incoming": 102,
+    "two_producer_collision": {
+      "initial_write": 0,
+      "initial_read": 0,
+      "producer_A_slot": [
+        0,
+        1
+      ],
+      "producer_B_slot": [
+        0,
+        1
+      ],
+      "reservation_flag_after_both": 1
+    },
+    "preconditions": [
+      "one producer or serialization outside the analyzed enqueue path",
+      "consumer owns cursor R and finishes using a slot before returning it",
+      "coherent ordered observations of cursor progress"
+    ],
+    "scope": "Exhaustive integer interval algebra for capacities 1..32 in alignment units, all cursor positions and all sizes 1..capacity; clipped tail stands for padding. This checks overwrite exclusion under stated preconditions, not concurrency or ARM weak memory.",
+    "not_proven": [
+      "single producer call-tree ownership",
+      "weak-memory completion-to-return edge",
+      "slot15 dynamic identity"
+    ]
+  },
+  "command": "python scripts/t2363/protocol.py --root V:/masseffect/me1-sw2 --out V:/masseffect/me1-sw2/out/t2363-draw-order",
+  "evidence": [
+    {
+      "path": "out/t2363-draw-order/producer-owners.json",
+      "sha256": "0ff247557027083308fbd60d0a4862e8ade39f20c6497ca4edaba0705187a451"
+    },
+    {
+      "path": "out/t2363-draw-order/protocol-result.json",
+      "sha256": "3c05fc933376e998801164283dcea659bc0dad18f0b35f10213e27aecc22b5ae"
+    }
+  ],
+  "delta_for_4_3": {
+    "executable_changes": 0,
+    "barriers_added": 0,
+    "eligible_for_relaxed_game_stress": false,
+    "remaining_static_blockers": [
+      "single producer or external serialization across indirect callers",
+      "completion-to-return memory-order contract, including callback/helper effects and dependencies"
+    ],
+    "do_not_conflate": "Dynamic slot15 identity is a separate pending proof; obtaining it alone does not close these static blockers."
+  },
+  "publication": "Pending authentication per prior user instruction; no push retry"
+}
