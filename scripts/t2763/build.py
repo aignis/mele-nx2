@@ -1,7 +1,7 @@
 from pathlib import Path
 import subprocess,sys,json,hashlib,tarfile,io,shutil
 R=Path('/mnt/v/masseffect/me1-sw2');C=sys.argv[1];O=R/'out/t2763';S=O/'source';T=Path('/tmp/me1-build/t2763');S.mkdir(parents=True,exist_ok=True);T.mkdir(parents=True,exist_ok=True)
-b=subprocess.check_output(['git','-C',str(R),'archive',C]);tarfile.open(fileobj=io.BytesIO(b)).extractall(S,filter='data')
+b=subprocess.check_output(['git','-C',str(R),'archive',C,'runtime','scripts/t1987','scripts/t2763']);tarfile.open(fileobj=io.BytesIO(b)).extractall(S,filter='data')
 sys.path.insert(0,str(S/'scripts/t1987'));from compile_with_receipt import compile_with_receipt
 rows=[]
 for n,recpath,old in [('lift_overlay','out/t2745/lift_overlay.receipt.json','out/t2745/source'),('lift_calibration_switch','out/t2734/lift_calibration_switch.receipt.json','out/t2734/source')]:
