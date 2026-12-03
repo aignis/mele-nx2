@@ -1,0 +1,31 @@
+"""Linux clang -O2 bank using T1190 full-save replay and adapter."""
+from pathlib import Path
+import argparse,subprocess,re,json,hashlib,sys,fcntl
+D=Path(__file__).resolve().parent
+p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args();O=a.out
+sys.path.insert(0,str(D));from generate import adapt
+rows=adapt(O)
+B=Path('/tmp/me1-build/t2548');B.mkdir(parents=True,exist_ok=True)
+base=Path('/mnt/v/masseffect/me1-sw2/out/t1117/inputs/f_replay.s').read_text();oldentry='L_fn_0x604f60_loc_0x605120';oldend='L_fn_0x604f60_loc_0x6053af'
+left=base[:base.index('native_entry:')].replace('b '+oldentry,'adr x30,capture\nb _fn_0x1c49380').replace('b native_entry','adr x30,capture\nb _fn_0x1c49380_candidate')
+right=base[base.index(oldend+':'):].replace(oldend+':','capture:').replace('movz x0,#0x53af\nmovk x0,#0x60,lsl #16','ldr x0,[sp,#128]')
+asm=left+(O/'original.s').read_text()+(O/'candidate.s').read_text()+right+'\n.global _recomp_guest_context_v2\n_recomp_guest_context_v2:\nadrp x16,ctxptr\nldr x16,[x16,:lo12:ctxptr]\nret\n'
+(O/'replay.S').write_text(asm)
+targets=[int(x,16) for x in re.findall(r'ctx->rax = \(uint64_t\)\((0x[0-9a-f]+)ULL\)',(O/'historical.c').read_text())];assert len(targets)==62,len(targets)
+# The last equality compares RDI to incoming RCX, supplied separately by bank.
+(O/'targets.h').write_text('static uint64_t targets[63]={'+','.join(hex(x)+'ULL' for x in targets)+',0};\n')
+cc=['/usr/lib/llvm-19/bin/clang++','--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-static','-O2','-fno-exceptions','-fno-rtti','-Werror','-Wall','-Wextra','-Wno-unused-label','-Wno-unused-function','-I'+str(O)]
+commands=[]
+def run(cmd,name):
+ commands.append(list(map(str,cmd)))
+ with (O/name).open('w')as f:subprocess.run(list(map(str,cmd)),check=True,stdout=f,stderr=subprocess.STDOUT)
+for src,name,extra in [(O/'core.cpp','core.o',['-DT2548_COVERAGE']),(O/'adapter.S','adapter.o',[]),(O/'replay.S','replay.o',[])]:run(cc+extra+['-march=armv8.4-a','-c',src,'-o',B/name],name+'.log')
+run(cc+[D/'bank.cpp',B/'core.o',B/'adapter.o',B/'replay.o','-o',O/'bank.elf'],'link.log')
+lock=open('/home/icasula/qemu-bank.lock','w');fcntl.flock(lock,fcntl.LOCK_EX)
+logs=[]
+for n,mode in enumerate([0,1,0]):
+ name='qemu-'+str(n)+'-'+str(mode)+'.log';run(['qemu-aarch64-static','-cpu','max',O/'bank.elf',str(mode)],name);logs.append((O/name).read_text().strip())
+assert len({x.split('digest=')[-1] for x in logs})==1
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+(O/'result.json').write_text(json.dumps(dict(status='PASS',compiler=subprocess.check_output([cc[0],'--version']).decode().splitlines()[0],commands=commands,logs=logs,artifacts={str(x.relative_to(O)):sha(x) for x in O.iterdir() if x.is_file()},limits=['QEMU sequential equivalence; no measured CPU improvement yet','Only the pinned complete leaf; corpus unchanged; not linked into NRO']),indent=2))
+print('\n'.join(logs))
