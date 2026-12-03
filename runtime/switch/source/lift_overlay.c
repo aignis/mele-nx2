@@ -1,4 +1,3 @@
-#include "lift_trace_capture.h"
 // SPDX-License-Identifier: MIT
 #include "lift_overlay.h"
 #include <stdio.h>
@@ -12,30 +11,13 @@ extern void t8_diag_reset(void) __attribute__((weak));
 extern unsigned lift_overlay_diagnostic_count(void) __attribute__((weak));
 extern void lift_overlay_diagnostic_action(unsigned index,int delta) __attribute__((weak));
 extern void lift_overlay_diagnostic_line(unsigned index,char *dst,size_t size) __attribute__((weak));
-/* Keep the selectable range and visible viewport identical for input and HUD.
- * Six single-line rows leave room inside the existing 16-line HUD budget. */
-static unsigned overlay_menu_count(unsigned sub) { return sub?(LIFT_RUNTIME_TRACE?12u:11u):6u; }
-static void overlay_menu_rows(char *dst,size_t n,char rows[][128],unsigned sub,unsigned sel) {
- const unsigned count=overlay_menu_count(sub), visible=6;
- if(sel>=count)sel=0;
- unsigned first=sel>=visible?sel-visible+1:0;
- if(first+visible>count)first=count>visible?count-visible:0;
- size_t used=strlen(dst);
- if(used<n)snprintf(dst+used,n-used,"\n%s %u-%u/%u",sub?"Avanzado":"Opciones",first+1,first+visible<count?first+visible:count,count);
- for(unsigned i=first;i<count && i<first+visible;i++) {
-  char line[65];unsigned j=0;
-  for(;j<sizeof(line)-1 && rows[i][j];j++)line[j]=(rows[i][j]=='\n'||rows[i][j]=='\r')?' ':rows[i][j];
-  line[j]=0;
-  used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",sel==i?'>':' ',line[0]?line:"No disponible");
- }
-}
 void lift_overlay_init(LiftOverlay *s) { memset(s,0,sizeof(*s)); s->config.hud=1; s->config.fps=60; s->config.refresh_ms=1000; }
 uint32_t lift_overlay_input(LiftOverlay *s,uint32_t b,uint64_t now) {
  const uint32_t chord=OVERLAY_ZL|OVERLAY_ZR|OVERLAY_MINUS, nav=OVERLAY_UP|OVERLAY_DOWN|OVERLAY_LEFT|OVERLAY_RIGHT|OVERLAY_A|OVERLAY_B;
  uint32_t down=b & ~(uint32_t)s->previous; s->previous=b;
  if ((b&chord)==chord) { if (!s->chord_armed) { s->chord_start=now; s->chord_armed=1; } else if(s->chord_armed==1 && now>=s->chord_start && now-s->chord_start>=1000000000ull) { s->open=!s->open; s->chord_armed=2; } } else s->chord_armed=0;
  if(s->open) {
-  const unsigned count=overlay_menu_count(s->submenu); if(s->selected>=count)s->selected=0;
+  const unsigned count=s->submenu?11:6; if(s->selected>=count)s->selected=0;
   if(down&OVERLAY_B) { if(s->submenu){s->submenu=0;s->selected=4;} else s->open=0; }
   else {
    if(down&OVERLAY_UP) s->selected=(s->selected+count-1)%count;
@@ -48,9 +30,6 @@ uint32_t lift_overlay_input(LiftOverlay *s,uint32_t b,uint64_t now) {
     else if(s->selected==1) s->config.apm=(s->config.apm+3+d)%3;
     else if(s->selected==2) { int fps=(int)s->config.fps+d*10; if(fps<30)fps=60; if(fps>60)fps=30; s->config.fps=(unsigned)fps; s->next_frame=0; }
    } else if(down&OVERLAY_A) {
-#if LIFT_RUNTIME_TRACE
-    if(s->submenu && s->selected==11)lift_trace_capture_action();
-#endif
     if(s->submenu && (s->selected==5 || s->selected==7) && lift_overlay_diagnostic_action)lift_overlay_diagnostic_action(s->selected,1);
     else if(!s->submenu && s->selected==3)s->marker++;
     else if(!s->submenu && s->selected==5){s->config=(LiftOverlayConfig){1,0,60,1000,0};s->next_frame=0;if(t8_diag_reset)t8_diag_reset();}
@@ -85,11 +64,17 @@ int lift_overlay_parse(LiftOverlayConfig *c,const char *text) {
   int used=0;if(sscanf(tail,"refresh_ms=%u%n",&r,&used)!=1)return 0;tail+=used;
   while(*tail=='\n'||*tail==' '||*tail=='\r')++tail;
  }
- if(*tail) {
+ if(*tail && !strncmp(tail,"resolution=",11)) {
   int used=0;if(sscanf(tail,"resolution=%u%n",&res,&used)!=1)return 0;tail+=used;
   while(*tail=='\n'||*tail==' '||*tail=='\r')++tail;
-  if(*tail)return 0;
  }
+ /* Legacy deployment metadata, not a runtime trace switch. Only the exact
+  * terminal instrumentation=0/1 field is accepted; canonical saves omit it.
+  * Runtime tracing remains controlled by its existing build/UI contract. */
+ if(!strncmp(tail,"instrumentation=",16) && (tail[16]=='0' || tail[16]=='1')) {
+  tail+=17;while(*tail=='\n'||*tail==' '||*tail=='\r')++tail;
+ }
+ if(*tail)return 0;
  if(h>2 || a>2 || (f!=30 && f!=40 && f!=50 && f!=60) || (r!=500 && r!=1000 && r!=2000) || res>1)return 0;
  *c=(LiftOverlayConfig){h,a,f,r,res}; return 1;
 }
@@ -304,11 +289,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   gpu_clock=lift_overlay_clk_gpu_mhz();
  }
  unsigned mode=lift_overlay_hud_mode(),open=__atomic_load_n(&g_open,__ATOMIC_ACQUIRE);
- if(!mode && !open) {
-#if LIFT_RUNTIME_TRACE
-  if(lift_trace_capture_visible()){lift_trace_capture_line(dst,n);return;}
-#endif
-  *dst=0; return; }
+ if(!mode && !open) { *dst=0; return; }
  unsigned fps=__atomic_load_n(&g_fps,__ATOMIC_RELAXED), apm=lift_overlay_apm_mode(),rc=__atomic_load_n(&g_apm_rc,__ATOMIC_ACQUIRE),active=__atomic_load_n(&g_apm_active,__ATOMIC_RELAXED);
  char bat[24],temp[24];
  if(b<0) snprintf(bat,sizeof(bat),"--"); else snprintf(bat,sizeof(bat),"%d%%",b);
@@ -320,7 +301,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
  if(open) {
   extern uint64_t lift_overlay_clk_gpu_mhz(void);
   snprintf(dst,n,"Menu rapido\nFPS %.1f %.1fms GPU %lluMHz BAT %s",frame?1000000000.0/(double)frame:0.0,(double)frame/1000000.0,(unsigned long long)gpu_clock,bat);
-  unsigned sel=__atomic_load_n(&g_selected,__ATOMIC_RELAXED), sub=__atomic_load_n(&g_submenu,__ATOMIC_RELAXED); char rows[12][128]={{0}};
+  unsigned sel=__atomic_load_n(&g_selected,__ATOMIC_RELAXED), sub=__atomic_load_n(&g_submenu,__ATOMIC_RELAXED); char rows[11][128]={{0}};
   if(!sub){snprintf(rows[0],128,"Monitor < %s >",mode==0?"Oculto":mode==1?"Basico":"Completo");snprintf(rows[1],128,"Energia < %s > rc %08x",apm==0?"Normal":apm==1?"Alto":"Carga",rc);snprintf(rows[2],128,"Limite FPS < %u >",fps);snprintf(rows[3],128,"Marcar tramo [A]");snprintf(rows[4],128,"Avanzado >");snprintf(rows[5],128,"Por defecto [A]");}
   else {static const char *names[]={"Espera GPU","Control texturas","Refresco compute","Limpieza memoria","Shaders color","Volcar informe [A]"};for(unsigned i=0;i<6;i++){char val[96]={0};if(i<5 && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(i,val,sizeof val);snprintf(rows[i],128,"%s %s",names[i],val);}}
   if(sub)snprintf(rows[6],128,"Refresco del monitor < %s s >",lift_overlay_refresh_ms()==500?"0,5":lift_overlay_refresh_ms()==2000?"2":"1");
@@ -328,15 +309,11 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(8,rows[8],128);
   if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(9,rows[9],128);
   if(sub)lift_overlay_resolution_line(rows[10],128,__atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE),g_resolution_applied);
-  if(sub && LIFT_RUNTIME_TRACE)lift_trace_capture_line(rows[11],128);
-  overlay_menu_rows(dst,n,rows,sub,sel);
-  size_t used;
+  size_t used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%s",sub?"Avanzado":"Opciones");
+  for(unsigned i=0;i<(sub?11u:6u);i++){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",sel==i?'>':' ',rows[i]);}
   if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR config no guardada; reintente cambio");}
   if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR perfil rechazado; ver log");}
  }
-#if LIFT_RUNTIME_TRACE
- if(lift_trace_capture_visible() && !open){size_t used=strlen(dst);if(used+1<n){dst[used++]='\n';lift_trace_capture_line(dst+used,n-used);}}
-#endif
 }
 void lift_overlay_sample_system(void) {
  static uint64_t last; uint64_t now=runtime_now(); if(last && now-last<1000000000ull)return;last=now;
