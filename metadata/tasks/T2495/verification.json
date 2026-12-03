@@ -43,7 +43,7 @@
       "Priority ProcessCommands channel remains independent"
     ],
     "changed": "Submit/present serialized on owned API FIFO. Present pending/CP waits execute in API worker, not caller; admission retains top-level captures. No claim that indirect guest memory becomes owned.",
-    "coverage_limit": "Superseded by b845b79d: candidate FIFO joined with T2492 recursive cases; source-bound receipt and all 18 output hashes verified, tests not rerun. GPU resource coverage remains static.",
+    "coverage_limit": "Superseded by b845b79d: candidate FIFO joined with T2492 recursive cases; source-bound receipt and all 17 output hashes verified, tests not rerun. GPU resource coverage remains static.",
     "observation_limit": "Host E1 bank carried TID/batch/frame; received production Switch object uses default trace-off. Final physical TID/ticket trace not accredited."
   },
   "comparison": {
