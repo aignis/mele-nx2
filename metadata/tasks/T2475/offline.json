@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "device_access": false,
+  "E1_tests_repeated": false,
+  "checks": [
+    "F4 identity equality",
+    "probe words and label offsets",
+    "symbols",
+    "save bytes",
+    "AST",
+    "30+3x60 protocol",
+    "historical F4 reducer fixture with thread CPU/frame and dispersion"
+  ]
+}
