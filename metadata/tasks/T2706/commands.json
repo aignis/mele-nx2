@@ -1,0 +1,10 @@
+{
+  "validation": "python scripts/t2706/compare.py V:/masseffect/me1-sw2",
+  "comparison": "python scripts/t2706/compare.py V:/masseffect/me1-sw2 --candidate-receipt <recibo-P26.json> --candidate-build <build-T2698> --output V:/masseffect/me1-sw2/out/t2706/final.json",
+  "pending": "P26 verified run and functional/protocol review",
+  "disk": {
+    "C_free": 271408062464,
+    "V_free": 178207850496,
+    "WSL_root_available": "752G"
+  }
+}
