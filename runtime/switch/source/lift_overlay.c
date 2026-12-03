@@ -85,11 +85,17 @@ int lift_overlay_parse(LiftOverlayConfig *c,const char *text) {
   int used=0;if(sscanf(tail,"refresh_ms=%u%n",&r,&used)!=1)return 0;tail+=used;
   while(*tail=='\n'||*tail==' '||*tail=='\r')++tail;
  }
- if(*tail) {
+ if(*tail && !strncmp(tail,"resolution=",11)) {
   int used=0;if(sscanf(tail,"resolution=%u%n",&res,&used)!=1)return 0;tail+=used;
   while(*tail=='\n'||*tail==' '||*tail=='\r')++tail;
-  if(*tail)return 0;
  }
+ /* Legacy deployment metadata, not a runtime trace switch. Only the exact
+  * terminal instrumentation=0/1 field is accepted; canonical saves omit it.
+  * Runtime tracing remains controlled by its existing build/UI contract. */
+ if(!strncmp(tail,"instrumentation=",16) && (tail[16]=='0' || tail[16]=='1')) {
+  tail+=17;while(*tail=='\n'||*tail==' '||*tail=='\r')++tail;
+ }
+ if(*tail)return 0;
  if(h>2 || a>2 || (f!=30 && f!=40 && f!=50 && f!=60) || (r!=500 && r!=1000 && r!=2000) || res>1)return 0;
  *c=(LiftOverlayConfig){h,a,f,r,res}; return 1;
 }
