@@ -1,0 +1,180 @@
+{
+  "task": "T2624",
+  "status": "PREPARED_WAITING_SHARED_RECORDER",
+  "base": "1fb432c756e432b4e9793eef3c970dae8cc1c2aa",
+  "source_commit": "6d1b5acaecb56517e10de7c3524de75d3df17f60",
+  "switch": "LIFT_FLIP_DIAGNOSTIC absent/0 = OFF;1 requires pending real recorder implementation",
+  "interface": "runtime/switch/source/lift_flip_probe.h",
+  "points": [
+    {
+      "path": "runtime/switch/source/lift_videoout.c",
+      "line": 8,
+      "source": "LiftFlipProbeToken probe=lift_flip_probe_begin(LIFT_FLIP_WAIT_BEGIN,(uintptr_t)&g_vo_lock,LIFT_FLIP_VO_MUTEX);"
+    },
+    {
+      "path": "runtime/switch/source/lift_videoout.c",
+      "line": 10,
+      "source": "lift_flip_probe_end(LIFT_FLIP_WAIT_END,probe,(uintptr_t)&g_vo_lock,0);"
+    },
+    {
+      "path": "runtime/switch/source/lift_videoout.c",
+      "line": 448,
+      "source": "LiftFlipProbeToken probe=lift_flip_probe_begin(LIFT_FLIP_WAIT_BEGIN,(uintptr_t)&g_vo_lock,LIFT_FLIP_VBLANK);"
+    },
+    {
+      "path": "runtime/switch/source/lift_videoout.c",
+      "line": 450,
+      "source": "lift_flip_probe_end(LIFT_FLIP_WAIT_END,probe,(uintptr_t)&g_vo_lock,0);"
+    },
+    {
+      "path": "runtime/switch/source/lift_videoout.c",
+      "line": 603,
+      "source": "if(trace_submit)submit=lift_flip_probe_begin(LIFT_FLIP_SUBMIT_BEGIN,a[5],operation);"
+    },
+    {
+      "path": "runtime/switch/source/lift_videoout.c",
+      "line": 614,
+      "source": "if(trace_submit)lift_flip_probe_end(LIFT_FLIP_SUBMIT_END,submit,a[5],handled?*ret:UINT64_MAX);"
+    },
+    {
+      "path": "runtime/switch/source/lift_equeue.c",
+      "line": 298,
+      "source": "LiftFlipProbeToken probe=lift_flip_probe_begin(LIFT_FLIP_WAIT_BEGIN,RDI,LIFT_FLIP_EQUEUE);"
+    },
+    {
+      "path": "runtime/switch/source/lift_equeue.c",
+      "line": 300,
+      "source": "lift_flip_probe_end(LIFT_FLIP_WAIT_END,probe,RDI,r);"
+    },
+    {
+      "path": "runtime/switch/source/lift_render_job.c",
+      "line": 16,
+      "source": "LiftFlipProbeToken probe=lift_flip_probe_begin(LIFT_FLIP_WAIT_BEGIN,(uintptr_t)&g_render_lock,LIFT_FLIP_RENDER_MUTEX);"
+    },
+    {
+      "path": "runtime/switch/source/lift_render_job.c",
+      "line": 18,
+      "source": "lift_flip_probe_end(LIFT_FLIP_WAIT_END,probe,(uintptr_t)&g_render_lock,0);"
+    },
+    {
+      "path": "runtime/switch/source/lift_videocore_bridge.c",
+      "line": 29,
+      "source": "LiftFlipProbeToken probe=lift_flip_probe_begin(LIFT_FLIP_WAIT_BEGIN,(uintptr_t)&bridge_lock,LIFT_FLIP_BRIDGE_MUTEX);"
+    },
+    {
+      "path": "runtime/switch/source/lift_videocore_bridge.c",
+      "line": 31,
+      "source": "lift_flip_probe_end(LIFT_FLIP_WAIT_END,probe,(uintptr_t)&bridge_lock,0);"
+    },
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "line": 253,
+      "source": "{T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)this,LIFT_FLIP_API_ADMISSION};"
+    },
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "line": 270,
+      "source": "{T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)this,LIFT_FLIP_API_COMPLETION};"
+    },
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "line": 428,
+      "source": "{T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)&mutex,LIFT_FLIP_API_MUTEX};"
+    },
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "line": 550,
+      "source": "{T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)&c.presents,LIFT_FLIP_PRESENT_SLOT};"
+    },
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "line": 567,
+      "source": "{T2624::Scope probe{LIFT_FLIP_ACQUIRE_BEGIN,LIFT_FLIP_ACQUIRE_END,(uintptr_t)&swapchain};"
+    },
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "line": 585,
+      "source": "{T2624::Scope probe{LIFT_FLIP_PRESENT_BEGIN,LIFT_FLIP_PRESENT_END,(uintptr_t)&swapchain};"
+    },
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "line": 711,
+      "source": "if(live_indirect){T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)c->work.get(),LIFT_FLIP_API_COMPLETION};c->work->Run([c]{c->wait_pending();});}"
+    },
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "line": 732,
+      "source": "ptr->work->Post([ptr,index,flip_arg,submit_counts,submit_ns,completion LIFT_FLIP_CAPTURE(trace_context)]{LIFT_FLIP_BIND(trace_bind,trace_context);T2624::Scope job_probe{LIFT_FLIP_JOB_BEGIN,LIFT_FLIP_JOB_END,(uintptr_t)ptr};try{auto& c=*ptr;require(!c.faulted,\"backend faulted\");apply_invalidations(c);"
+    },
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "line": 738,
+      "source": "{T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)c.gpu.get(),LIFT_FLIP_CP_PENDING};c.wait_pending();}"
+    },
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "line": 739,
+      "source": "{T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)c.gpu.get(),LIFT_FLIP_CP_IDLE};c.gpu->WaitGpuIdle();}"
+    },
+    {
+      "path": "renderer/base133/layers/09/liverpool.cpp",
+      "line": 195,
+      "source": "lift_flip_probe_pair(LIFT_FLIP_COMPLETED,(uintptr_t)this,completed_ticket,cp_submit_requested);}"
+    },
+    {
+      "path": "renderer/base133/layers/09/liverpool.cpp",
+      "line": 1399,
+      "source": "lift_flip_probe_pair(LIFT_FLIP_TICKETS,(uintptr_t)this,cp_submit_requested,cp_submit_completed);"
+    },
+    {
+      "path": "renderer/base133/layers/09/liverpool.cpp",
+      "line": 1401,
+      "source": "lift_flip_probe_pair(LIFT_FLIP_ENQUEUED,(uintptr_t)this,ticket,cp_submit_completed);"
+    },
+    {
+      "path": "renderer/base133/layers/09/liverpool.cpp",
+      "line": 1626,
+      "source": "lift_flip_probe_pair(LIFT_FLIP_COMPLETED,(uintptr_t)this,completed_ticket,cp_submit_requested);}"
+    },
+    {
+      "path": "renderer/base133/layers/09/liverpool.cpp",
+      "line": 2744,
+      "source": "lift_flip_probe_pair(LIFT_FLIP_TICKETS,(uintptr_t)this,cp_submit_requested,cp_submit_completed);"
+    },
+    {
+      "path": "renderer/base133/layers/09/liverpool.cpp",
+      "line": 2746,
+      "source": "lift_flip_probe_pair(LIFT_FLIP_ENQUEUED,(uintptr_t)this,ticket,cp_submit_completed);"
+    }
+  ],
+  "tests": {
+    "path": "out/t2624-prepared-02/prepared-tests.json",
+    "sha256": "87cedb50e9ad28edf3fca16b5ccc78afcef1a983d981e3493148952d68d619be",
+    "status": "PASS_OFF_PREPARED_ONLY"
+  },
+  "not_changed": [
+    "LIFT_RUNTIME_TRACE global mode",
+    "LiftMutex/LiftCond layouts",
+    "Liverpool promise/header layouts",
+    "T633 producers",
+    "existing synchronization predicates and lock order"
+  ],
+  "pending": [
+    "Investigator concrete T2217/lift_rt_emit reuse on1fb432c7 without global LIFT_RUNTIME_TRACE.",
+    "Real bounded120-frame activation, common clock/serial, stop/export and ON-path test.",
+    "Connect current/frame/swap C API to common recorder; transfer context through existing queued callbacks.",
+    "Select first-following-submit ticket snapshot from owner-protected producer records.",
+    "Acquire/Present probes prepared, not yet exercised in a Vulkan renderer build."
+  ],
+  "limits": [
+    "Intervals wrap existing waits; they are not kernel blocked CPU time or proof of wakeup cause.",
+    "Ticket counters are read only inside existing submit_mutex ownership, never from HUD/main getters.",
+    "No recorder provider simulation and no ON acceptance.",
+    "No NRO, FTP or renderer archive built.",
+    "All sources, generated test materials and evidence are persistent under out/t2624-prepared-02."
+  ],
+  "space_free": {
+    "C:/": 272918646784,
+    "V:/": 190039195648
+  }
+}

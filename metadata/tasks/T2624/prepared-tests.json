@@ -1,0 +1,238 @@
+{
+  "commit": "6d1b5acaecb56517e10de7c3524de75d3df17f60",
+  "status": "PASS_OFF_PREPARED_ONLY",
+  "commands": [
+    {
+      "name": "compile-native",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O2",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "runtime/switch/test/test_async_flip.c",
+        "runtime/switch/source/lift_videoout.c",
+        "runtime/switch/source/lift_render_job.c",
+        "runtime/switch/source/lift_videocore_bridge.c",
+        "-static",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/off-native"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "run-native",
+      "command": [
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/off-native"
+      ],
+      "log_sha256": "49b050f8f02a7cee24c60fbd497903df761519d5e8643acb4ed05d8b202bd821"
+    },
+    {
+      "name": "compile-arm",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O2",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "runtime/switch/test/test_async_flip.c",
+        "runtime/switch/source/lift_videoout.c",
+        "runtime/switch/source/lift_render_job.c",
+        "runtime/switch/source/lift_videocore_bridge.c",
+        "-static",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/off-arm"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "run-arm",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/off-arm"
+      ],
+      "log_sha256": "49b050f8f02a7cee24c60fbd497903df761519d5e8643acb4ed05d8b202bd821"
+    },
+    {
+      "name": "compile-off-lift_videoout",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O2",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-c",
+        "runtime/switch/source/lift_videoout.c",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/lift_videoout.o"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "compile-off-lift_equeue",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O2",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-c",
+        "runtime/switch/source/lift_equeue.c",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/lift_equeue.o"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "compile-off-lift_render_job",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O2",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-c",
+        "runtime/switch/source/lift_render_job.c",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/lift_render_job.o"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "compile-off-lift_videocore_bridge",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O2",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-c",
+        "runtime/switch/source/lift_videocore_bridge.c",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/lift_videocore_bridge.o"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "compile-on-lift_videoout",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O2",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-DLIFT_FLIP_DIAGNOSTIC=1",
+        "-c",
+        "runtime/switch/source/lift_videoout.c",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/lift_videoout-on.o"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "compile-on-lift_equeue",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O2",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-DLIFT_FLIP_DIAGNOSTIC=1",
+        "-c",
+        "runtime/switch/source/lift_equeue.c",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/lift_equeue-on.o"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "compile-on-lift_render_job",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O2",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-DLIFT_FLIP_DIAGNOSTIC=1",
+        "-c",
+        "runtime/switch/source/lift_render_job.c",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/lift_render_job-on.o"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "compile-on-lift_videocore_bridge",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O2",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-DLIFT_FLIP_DIAGNOSTIC=1",
+        "-c",
+        "runtime/switch/source/lift_videocore_bridge.c",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/lift_videocore_bridge-on.o"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "worker-off",
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/worker_bank.py",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02/source",
+        "/mnt/v/masseffect/me1-sw2/out/t2624-prepared-02"
+      ],
+      "log_sha256": "f2d14fcd12d398cf3c8f712bb8bedb585a267d3c4eeae50460a1b0d295d323a3"
+    }
+  ],
+  "limits": [
+    "Recorder connection,120-frame activation/export and ON acceptance remain pending investigator contract.",
+    "No NRO, FTP or renderer archive built.",
+    "Real runtime asynchronous flip regression and extracted CP methods; generic PM4/output controlled."
+  ]
+}
