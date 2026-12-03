@@ -12,8 +12,8 @@ static void overlay_hud_lines_impl(char *d,size_t n){if(n)*d=0;}
 '''+body+'''
 int main(void){
  char b[256];
- for(unsigned st=0;st<=CAL_VIS_INIT;st++){state=st;lift_overlay_get_hud_lines(b,sizeof b);assert(st?strstr(b,"CAL:")!=0:!*b);}
- state=CAL_VIS_VALID;lift_overlay_get_hud_lines(b,sizeof b);assert(strstr(b,"VALIDA")&&strstr(b,"NO acreditada"));
+ for(unsigned st=0;st<=CAL_VIS_INIT;st++){state=st;lift_overlay_get_hud_lines(b,sizeof b);assert(strstr(b,"CAL:")!=0);}
+ state=CAL_VIS_VALID;lift_overlay_get_hud_lines(b,sizeof b);assert(strstr(b,"CAPTURADO completo")&&strstr(b,"NO acreditada"));
  state=CAL_VIS_INCOMPLETE;lift_overlay_get_hud_lines(b,sizeof b);assert(strstr(b,"INCOMPLETA"));
  for(unsigned bits=0;bits<64;bits++)assert(lift_cal_visible_result(0,1,1,1,1,bits)==(bits==63?CAL_VIS_VALID:CAL_VIS_INCOMPLETE));
  assert(lift_cal_visible_result(1,1,1,1,1,63)==CAL_VIS_IO);

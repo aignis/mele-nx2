@@ -10,11 +10,12 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <time.h>
+#include <errno.h>
 static LiftCalCapture capture;
 static atomic_uint active;
 static atomic_uint visible;
 const char *lift_calibration_status_text(void){return lift_cal_visible_text(atomic_load_explicit(&visible,memory_order_acquire));}
-#define STATUS(s) atomic_store_explicit(&visible,(s),memory_order_release)
+#define STATUS(s) do { atomic_store_explicit(&visible,(s),memory_order_release); lift_session_log_line(lift_cal_visible_text(s)); } while(0)
 static atomic_uint initialized, prior_inputs, clock_errors;
 static uint64_t origin_us;
 static FILE *output;
@@ -38,7 +39,7 @@ static int source_matches(void){
  int ok=!ferror(f)&&total==cal_layout.image_size;fclose(f);sha256ContextGetHash(&ctx,hash);return ok&&!memcmp(hash,cal_layout.image_sha,32);
 }
 static void calibration_init_impl(void){
- FILE *flag=fopen("sdmc:/me1/calibration.enable","rb");if(!flag)return;
+ FILE *flag=fopen("sdmc:/me1/calibration.enable","rb");if(!flag){STATUS(errno==ENOENT?CAL_VIS_OFF:CAL_VIS_IO);return;}
  char text[64]={0};size_t n=fread(text,1,sizeof text-1,flag);int ok=!ferror(flag);fclose(flag);
  if(!ok || n!=strlen("T2717 CALIBRATION ONLY\n") || strcmp(text,"T2717 CALIBRATION ONLY\n")){STATUS(CAL_VIS_CONFIG);return;}
  char path[512];if(!lift_session_path(path,sizeof path,"calibration.jsonl")){STATUS(CAL_VIS_IO);return;}

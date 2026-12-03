@@ -8,10 +8,10 @@ static inline unsigned lift_cal_visible_result(int io,int inputs,int clock,int a
 }
 static inline const char *lift_cal_visible_text(unsigned state){
  switch(state){
- case CAL_VIS_OFF:return "";
+ case CAL_VIS_OFF:return "CAL: OFF - sin calibration.enable";
  case CAL_VIS_ARMED:return "CAL: ARMADA - marcar tramo [A]";
  case CAL_VIS_CAPTURING:return "CAL: CAPTURANDO - espere";
- case CAL_VIS_VALID:return "CAL: CAPTURA VALIDA - escena NO acreditada";
+ case CAL_VIS_VALID:return "CAL: CAPTURADO completo - escena NO acreditada";
  case CAL_VIS_INCOMPLETE:return "CAL: INCOMPLETA - revisar calibration.jsonl";
  case CAL_VIS_IO:return "CAL: ERROR E/S - captura no acreditada";
  case CAL_VIS_CONFIG:return "CAL: ERROR configuracion";
