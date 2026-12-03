@@ -223,6 +223,10 @@ struct Capture {
     // runtime's `guest + addr`). When set, the file is not used; `ranges` still bounds what is valid.
     const uint8_t* mem = nullptr;
     size_t mem_size = 0;
+    mutable bool missing_memory = false;
+    void require_no_missing_memory() const {
+        if(missing_memory) throw std::runtime_error("replay requested memory absent from capture");
+    }
     uint32_t version = 0;
     std::vector<Submit> submits;
     std::vector<Range> ranges;
@@ -256,6 +260,9 @@ struct Capture {
         : mem(guest_base), mem_size(guest_size), version(1), submits(std::move(submit_list)),
           ranges(std::move(range_list)) {
         if (!mem) throw std::runtime_error("null guest memory");
+        for(const auto& r:ranges)
+            if(r.guest>mem_size || r.size>mem_size-r.guest)
+                throw std::runtime_error("capture range exceeds guest memory");
     }
 
     explicit Capture(const std::string& path) {
@@ -313,6 +320,7 @@ struct Capture {
                 return rd(off, static_cast<size_t>(size));
             }
         }
+        missing_memory=true;
         std::ostringstream msg;
         msg << "guest address is outside captured ranges: 0x" << std::hex << guest
             << "+0x" << size;
@@ -320,10 +328,30 @@ struct Capture {
     }
 
     bool contains(uint64_t guest, uint64_t size) const {
-        if (mem) return guest <= mem_size && size <= mem_size - guest;
+        if (mem && (guest > mem_size || size > mem_size - guest)) return false;
         for (const Range& r : ranges)
             if (guest >= r.guest && size <= r.size && guest - r.guest <= r.size - size) return true;
         return false;
+    }
+
+    void reject_indirect(uint64_t guest, uint64_t size) const {
+        if (!size || !contains(guest, size))
+            throw std::runtime_error("indirect buffer is outside captured ranges");
+        // process_dcb counts IBs but has no executor for them. Coverage alone
+        // must not turn a skipped indirect into a successful replay.
+        throw std::runtime_error("indirect buffer execution is unsupported by this offline consumer");
+    }
+
+    void require_flat_coverage(uint64_t size) const {
+        uint64_t cursor=0;
+        while(cursor<size) {
+            uint64_t next=cursor;
+            for(const auto& r:ranges)
+                if(r.guest<=cursor && cursor-r.guest<r.size)
+                    next=std::max(next, r.guest+r.size);
+            if(next==cursor) throw std::runtime_error("sparse capture cannot use flat render-job memory without coverage metadata");
+            cursor=next;
+        }
     }
 
     std::vector<uint32_t> dwords(uint64_t guest, uint64_t size, Pm4Probe* probe = nullptr) const {
@@ -358,9 +386,8 @@ struct GuestImage {
         size = static_cast<size_t>(end);
         base = static_cast<uint8_t*>(VirtualAlloc(nullptr, size, MEM_RESERVE, PAGE_NOACCESS));
         if (!base) throw std::runtime_error("cannot reserve guest image");
-        // The job path treats the whole image as addressable (as on the console), so commit it all (uncaptured
-        // pages read as zero) instead of faulting on a texture/buffer outside the captured ranges.
-        if (!VirtualAlloc(base, size, MEM_COMMIT, PAGE_READWRITE)) throw std::runtime_error("cannot commit guest image (out of memory)");
+        // Commit captured ranges only. Capture::read/contains retain exact byte
+        // coverage, including holes within the same committed host page.
         for (const Range& r : cap.ranges) {
             if (r.size == 0) continue;
             if (!VirtualAlloc(base + r.guest, static_cast<size_t>(r.size), MEM_COMMIT, PAGE_READWRITE))
@@ -784,7 +811,7 @@ void process_registers(uint32_t op, const Pm4Vector<uint32_t>& body, Stats& s,
     }
 }
 
-void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& state, Pm4Probe* probe = nullptr) {
+void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& state, Pm4Probe* probe = nullptr, const Capture* capture = nullptr) {
     size_t i = 0;
     while (i < words.size()) {
         const size_t packet_offset = i;
@@ -828,7 +855,11 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
         case 0x2f: ++s.num_instances; break;
         case 0x37: ++s.events; break; // counted as a recognized memory write
         case 0x3c: ++s.waits; break;
-        case 0x3f: ++s.indirect; break;
+        case 0x3f:
+            if(body.size()<3) throw std::runtime_error("truncated indirect buffer packet");
+            if(!capture) throw std::runtime_error("indirect buffer has no capture coverage metadata");
+            capture->reject_indirect(uint64_t(body[0]) | (uint64_t(body[1]&0xffffu)<<32), uint64_t(body[2]&0xfffffu)*4);
+            break;
         case 0x46: case 0x47: case 0x48: case 0x49: ++s.events; break;
         case 0x50: ++s.dma; break;
         case 0x58: ++s.acquire; break;
@@ -2001,12 +2032,10 @@ VkBufferResource make_uploaded_buffer(VkDevice device, VkPhysicalDevice physical
 }
 
 bool try_read_guest(const Capture& cap, uint64_t addr, uint64_t size, std::vector<uint8_t>& out) {
-    try {
-        out = cap.read(addr, size);
-        return true;
-    } catch (...) {
-        return false;
-    }
+    // A non-null requested resource missing from the capture is a rejection,
+    // not permission to bind a zero/dummy buffer and report replay success.
+    out = cap.read(addr, size);
+    return true;
 }
 
 // ---- per-draw push constants and stage buffers --------------------------------------------------------------------
@@ -4924,7 +4953,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
                   << " bytes=0x" << sub.dcb_bytes << std::dec
                   << " dwords=" << words.size() << "\n";
         opt.phase("replay.process_dcb");
-        process_dcb(words, total, replay_state, opt.pm4);
+        process_dcb(words, total, replay_state, opt.pm4, &cap);
     }
     opt.phase("replay.summary");
     print_summary(cap, total);
@@ -5154,7 +5183,8 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         REPLAY_LOG << "  frame_hash=" << frame_hash << "\n";
         for (ComputeShader& cs : compute_shaders)
             if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
-        return frame_hash;
+        cap.require_no_missing_memory();
+    return frame_hash;
     }
     opt.phase("replay.simple");
     try {
@@ -5167,6 +5197,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     } catch (const ComputeOnlyDone&) {
         for (ComputeShader& cs : compute_shaders)
             if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
+        cap.require_no_missing_memory();
         return "compute-only";
     } catch (const std::exception& e) {
         const std::string error = e.what();
@@ -5177,6 +5208,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     }
     for (ComputeShader& cs : compute_shaders)
         if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
+    cap.require_no_missing_memory();
     return frame_hash;
 }
 
@@ -5299,6 +5331,7 @@ int run_job_test(const char* capture_path, const std::string& expected) {
     const Capture src(capture_path);
     GuestImage image;
     image.load(src);
+    src.require_flat_coverage(image.size);
     JobRenderer renderer;
     lift_render_set_guest(image.base, image.size);
     lift_render_set_sink(&JobRenderer::sink, &renderer);
@@ -5337,6 +5370,7 @@ int run_job_seq(const std::vector<std::string>& paths) {
         const Capture src(path.c_str());
         GuestImage image;
         image.load(src);
+        src.require_flat_coverage(image.size);
         lift_render_set_guest(image.base, image.size);
         lift_render_set_sink(dropped ? &JobRenderer::sink_compute_only : &JobRenderer::sink, &renderer);
         for (const Submit& s : src.submits)
@@ -5420,7 +5454,7 @@ void gfx_thread(void* arg) {
             c->phase = "probe.dwords";
             const auto words = cap.dwords(sub.dcb, sub.dcb_bytes, &c->pm4);
             c->phase = "probe.process_dcb";
-            process_dcb(words, stats, state, &c->pm4);
+            process_dcb(words, stats, state, &c->pm4, &cap);
         }
         const bool movie = !state.dispatches.empty() && state.draws.size() <= 2;
         const uint64_t now = gfx_now_ns();

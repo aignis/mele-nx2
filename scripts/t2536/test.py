@@ -20,7 +20,8 @@ run([str(B/'bridge')],'bridge-run')
 s=(R/'renderer/replay/me1_replay.cpp').read_text()
 a=s.index('struct Range {');z=s.index('\n#if !defined(__SWITCH__)',a)
 code=s[a:z]
-harness='''#include <fstream>
+harness='''#include <algorithm>
+#include <fstream>
 #include <vector>
 #include <string>
 #include <stdexcept>
@@ -33,6 +34,19 @@ harness='''#include <fstream>
 constexpr uint32_t kMagic0=0x4631454d,kMagic1=0x454d4152;
 '''+code+'''
 int main(int argc,char**argv){
+ if(std::string(argv[2])=="coverage") {
+  unsigned char mem[64]{};Capture c(mem,sizeof mem,{},{{16,8,0}});
+  assert(c.contains(16,8)&&!c.contains(0,4)&&!c.contains(20,8));
+  auto zero=c.read(16,8);for(auto b:zero)assert(b==0);
+  try{c.read(8,4);return 10;}catch(const std::runtime_error&){}
+  try{c.require_no_missing_memory();return 15;}catch(const std::runtime_error&){}
+  try{c.dwords(8,4);return 11;}catch(const std::runtime_error&){}
+  try{c.reject_indirect(8,4);return 12;}catch(const std::runtime_error&){}
+  try{c.reject_indirect(16,4);return 13;}catch(const std::runtime_error&){}
+  try{c.require_flat_coverage(64);return 14;}catch(const std::runtime_error&){}
+  Capture full(mem,sizeof mem,{},{{0,32,0},{32,32,0}});full.require_flat_coverage(64);
+  return 0;
+ }
  bool reject=std::string(argv[2])=="reject";
  try {Capture c(argv[1]);auto w=c.dwords(0x1000,8);assert(w.size()==2&&w[0]==0xc0001000&&w[1]==0xabcd);
  if(reject)return 3;
@@ -42,6 +56,7 @@ int main(int argc,char**argv){
 '''
 (B/'reader.cpp').write_text(harness)
 run(['c++','-std=c++20','-O1','-I'+str(R),str(B/'reader.cpp'),'-o',str(B/'reader')],'actual-parser-build')
+run([str(B/'reader'),'unused','coverage'],'absent-vs-captured-zero-IB-resource')
 header=struct.pack('<6I',0x4631454d,0x454d4152,1,1,1,0)
 subs=struct.pack('<4Q',0x1000,8,0,0)
 good=header+subs+struct.pack('<2Q',0x1000,8)+struct.pack('<2I',0xc0001000,0xabcd)

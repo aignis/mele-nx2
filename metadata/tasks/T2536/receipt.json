@@ -15,9 +15,9 @@
   "source_hashes": {
     "runtime/switch/source/lift_videocore_bridge.c": "f22c37e6b20acae47e1b7e8613985905427bbc0efa638c1dceaa8cbc405df356",
     "runtime/switch/source/lift_videocore_bridge.h": "ab9af06f4a3cfb007bf1790156f61eb05c71d9cc068b3c501426b7ec2bca8e6c",
-    "renderer/replay/me1_replay.cpp": "2747cb3151d529e6bd5fc5745875eaaefa9906827b9554777a996398b0b15a15",
+    "renderer/replay/me1_replay.cpp": "6f57b9ca938ceb6a10636baa9a34e1a0010eb0aa8d5a4b19e279eb0e1c93e30e",
     "scripts/t2536/bridge_bank.c": "83030e4d78375a5426abbbca83ff132f078fc49ff0e820ab127523748b3a1c35",
-    "scripts/t2536/test.py": "1268171727d3e7753c63ae97ea00f2892b211dbe3bfdcb10745786c23579c740"
+    "scripts/t2536/test.py": "fe7025bb84b18e98b16356b6ed0b26d01efb5037126d36255f9041aea39eb361"
   },
   "delivered": [
     "Synchronous typed immutable observer snapshot per submit/sequence/pair index, separately allocated and freed from CP owner",
@@ -34,5 +34,14 @@
   "finding": "ME1FRAME v1 has global address ranges for all submits, incapable of representing reused-resource A/B versions; GuestImage::load zero-fills uncaptured pages. Neither path establishes complete real PM4 replay.",
   "no_nro": true,
   "no_ftp": true,
-  "acceptance": false
+  "acceptance": false,
+  "followup": {
+    "preserves": "414f4df84d303763d4bc059ebdc22dd93aa462dc",
+    "coverage": "contains uses captured ranges even for in-memory backing; absent reads poison replay result, captured zeros remain readable",
+    "indirect": "reject absent IB and explicitly reject covered IB because offline process_dcb has no IB executor",
+    "flat_jobs": "sparse capture rejected before legacy jobs lose range metadata; GuestImage commits captured ranges only",
+    "resources": "try_read_guest propagates missing resource instead of allowing dummy fallback",
+    "tests": "actual Capture fragment compiled/run; captured zero, absent resource/IB, unsupported covered IB, sparse flat coverage and prior fixtures PASS",
+    "limits": "No full me1_replay executable build or Vulkan/backend run; Windows VirtualAlloc branch inspected only; no temporal format chosen"
+  }
 }
