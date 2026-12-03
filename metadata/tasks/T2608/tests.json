@@ -1,0 +1,400 @@
+{
+  "task": "T2608",
+  "status": "PASS_REAL_WAIT_REG_MEM_REGRESSION",
+  "commands": [
+    {
+      "name": "runtime-asan-compile",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-fsanitize=address,undefined",
+        "runtime/switch/test/test_async_flip.c",
+        "runtime/switch/source/lift_videoout.c",
+        "runtime/switch/source/lift_render_job.c",
+        "runtime/switch/source/lift_videocore_bridge.c",
+        "-o",
+        "/tmp/me1-build/t2608-tests/runtime-asan"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "runtime-asan",
+      "command": [
+        "/tmp/me1-build/t2608-tests/runtime-asan"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "49b050f8f02a7cee24c60fbd497903df761519d5e8643acb4ed05d8b202bd821"
+    },
+    {
+      "name": "runtime-locks-compile",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-D_GNU_SOURCE",
+        "-DLIFT_SYNC_CHECKS",
+        "runtime/switch/test/test_async_flip.c",
+        "runtime/switch/source/lift_videoout.c",
+        "runtime/switch/source/lift_render_job.c",
+        "runtime/switch/source/lift_videocore_bridge.c",
+        "runtime/switch/source/lift_sync.c",
+        "-o",
+        "/tmp/me1-build/t2608-tests/runtime-locks"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "runtime-locks",
+      "command": [
+        "/tmp/me1-build/t2608-tests/runtime-locks"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "49b050f8f02a7cee24c60fbd497903df761519d5e8643acb4ed05d8b202bd821"
+    },
+    {
+      "name": "legacy-videoout-compile",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "runtime/switch/test/test_videoout.c",
+        "runtime/switch/source/lift_videoout.c",
+        "-o",
+        "/tmp/me1-build/t2608-tests/legacy-videoout"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "legacy-videoout",
+      "command": [
+        "/tmp/me1-build/t2608-tests/legacy-videoout"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "3ffe65d91243ca5293981a2eebb8ea3e4e3b4cfb95bace6bb3d36115ae9af83b"
+    },
+    {
+      "name": "asan-lift_videoout",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-fsanitize=address,undefined",
+        "-c",
+        "runtime/switch/source/lift_videoout.c",
+        "-o",
+        "/tmp/me1-build/t2608-tests/lift_videoout-asan.o"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "asan-lift_render_job",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-fsanitize=address,undefined",
+        "-c",
+        "runtime/switch/source/lift_render_job.c",
+        "-o",
+        "/tmp/me1-build/t2608-tests/lift_render_job-asan.o"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "asan-lift_videocore_bridge",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-fsanitize=address,undefined",
+        "-c",
+        "runtime/switch/source/lift_videocore_bridge.c",
+        "-o",
+        "/tmp/me1-build/t2608-tests/lift_videocore_bridge-asan.o"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "asan-bank-compile",
+      "command": [
+        "clang++-19",
+        "-fsanitize=address,undefined",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-I/tmp/me1-build/t2608-tests",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/renderer/base133/layers/01",
+        "-c",
+        "/tmp/me1-build/t2608-tests/wait-bank.cpp",
+        "-o",
+        "/tmp/me1-build/t2608-tests/wait-asan.o"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "7975296f8dd90923d510807bd0e035a5f7664d46815d94bb27806b5dbb6bbe31"
+    },
+    {
+      "name": "asan-bank-link",
+      "command": [
+        "clang++-19",
+        "-fsanitize=address,undefined",
+        "-pthread",
+        "/tmp/me1-build/t2608-tests/wait-asan.o",
+        "/tmp/me1-build/t2608-tests/lift_videoout-asan.o",
+        "/tmp/me1-build/t2608-tests/lift_render_job-asan.o",
+        "/tmp/me1-build/t2608-tests/lift_videocore_bridge-asan.o",
+        "-o",
+        "/tmp/me1-build/t2608-tests/wait-asan"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "asan-wait-bank",
+      "command": [
+        "/tmp/me1-build/t2608-tests/wait-asan"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "0c7c471d4f319b679f26ce4e5a9990f8402a5ffb3524e6b0daca412a3b529c46"
+    },
+    {
+      "name": "negative-old-compile",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-fsanitize=address,undefined",
+        "-c",
+        "/tmp/me1-build/t2608-tests/old-videoout.c",
+        "-o",
+        "/tmp/me1-build/t2608-tests/old-videoout.o"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "negative-old-link",
+      "command": [
+        "clang++-19",
+        "-fsanitize=address,undefined",
+        "-pthread",
+        "/tmp/me1-build/t2608-tests/wait-asan.o",
+        "/tmp/me1-build/t2608-tests/old-videoout.o",
+        "/tmp/me1-build/t2608-tests/lift_render_job-asan.o",
+        "/tmp/me1-build/t2608-tests/lift_videocore_bridge-asan.o",
+        "-o",
+        "/tmp/me1-build/t2608-tests/old-wait"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": false,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "negative-7ef80ab7",
+      "command": [
+        "/tmp/me1-build/t2608-tests/old-wait"
+      ],
+      "reused_successful_execution": true,
+      "expected_failure": true,
+      "log_sha256": "7e842712b539d8a412177548bdc53bfc9ced6ee2b788e88d669d81b3dcd2f6ab"
+    },
+    {
+      "name": "arm-lift_videoout",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-c",
+        "runtime/switch/source/lift_videoout.c",
+        "-o",
+        "/tmp/me1-build/t2608-tests/lift_videoout-arm.o"
+      ],
+      "returncode": 0,
+      "expected_failure": false
+    },
+    {
+      "name": "arm-lift_render_job",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-c",
+        "runtime/switch/source/lift_render_job.c",
+        "-o",
+        "/tmp/me1-build/t2608-tests/lift_render_job-arm.o"
+      ],
+      "returncode": 0,
+      "expected_failure": false
+    },
+    {
+      "name": "arm-lift_videocore_bridge",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DLIFT_VIDEOOUT_TEST",
+        "-DLIFT_VIDEOCORE",
+        "-Iruntime/bare",
+        "-Iruntime/switch/source",
+        "-c",
+        "runtime/switch/source/lift_videocore_bridge.c",
+        "-o",
+        "/tmp/me1-build/t2608-tests/lift_videocore_bridge-arm.o"
+      ],
+      "returncode": 0,
+      "expected_failure": false
+    },
+    {
+      "name": "arm-bank-compile",
+      "command": [
+        "clang++-19",
+        "--target=aarch64-linux-gnu",
+        "-nostdinc++",
+        "-isystem",
+        "/tmp/me1-build/t2608-tests/cross/extracted/usr/aarch64-linux-gnu/include/c++/13",
+        "-isystem",
+        "/tmp/me1-build/t2608-tests/cross/extracted/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+        "-isystem",
+        "/usr/aarch64-linux-gnu/include",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-I/tmp/me1-build/t2608-tests",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/renderer/base133/layers/01",
+        "-c",
+        "/tmp/me1-build/t2608-tests/wait-bank.cpp",
+        "-o",
+        "/tmp/me1-build/t2608-tests/wait-arm.o"
+      ],
+      "returncode": 0,
+      "expected_failure": false
+    },
+    {
+      "name": "arm-bank-link",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "/tmp/me1-build/t2608-tests/wait-arm.o",
+        "/tmp/me1-build/t2608-tests/lift_videoout-arm.o",
+        "/tmp/me1-build/t2608-tests/lift_render_job-arm.o",
+        "/tmp/me1-build/t2608-tests/lift_videocore_bridge-arm.o",
+        "/usr/aarch64-linux-gnu/lib/libstdc++.so.6",
+        "-lm",
+        "-o",
+        "/tmp/me1-build/t2608-tests/wait-arm"
+      ],
+      "returncode": 0,
+      "expected_failure": false
+    },
+    {
+      "name": "arm-wait-bank",
+      "command": [
+        "qemu-aarch64-static",
+        "-L",
+        "/usr/aarch64-linux-gnu",
+        "/tmp/me1-build/t2608-tests/wait-arm"
+      ],
+      "returncode": 0,
+      "expected_failure": false
+    }
+  ],
+  "videoout_sha256": "f967b955934ddbe7ca91d3391b5604757ed4f25c2e1e45cde2a34db111ff7fd5",
+  "backend_fixture_sha256": "14d97079155a5e1f051b4629d46dc024bcd27f7a7c70695511afc8232b17705d",
+  "generated_bank_sha256": "33fe08c1ca4d1bdfe1b96fd80058ba9e3414607c9d441ad33093b681b017f91a",
+  "pm4_source": {
+    "path": "/home/icasula/e2-t72-all-in-one/out/t72/library/tree/video_core/amdgpu/pm4_cmds.h",
+    "sha256": "830de3d49b61661ba0ff8d7dd80593586178e71ba593924d8d384725c97cb9c9",
+    "wait_definition_sha256": "24349eff4b413c233327d9eca8d2b20692ce6267c2c1255a6095553cc4aa376f"
+  },
+  "limits": [
+    "Actual PM4 WAIT structure/Test and runtime encoder; CP dispatch/output controlled",
+    "No manual flip completions, no timeout skip; timeout aborts",
+    "No Vulkan/physical/Horizon-image execution"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "task": "T2608",
+  "status": "LINK_CHECK_NRO_PASS_REVIEW_ISA_PENDING",
+  "check_nro": "PASS_STRUCTURAL",
+  "artifacts": {
+    "switch": {
+      "switch.elf": "1ae439e9cd8e13403d5943b9529ef67ed28547f561eb0836fba4a14f3ecbf7f5",
+      "switch-nx2.elf": "b5a317c581797e9ca17a6502c819a2faed719876b34675533ad2642a942d2d43",
+      "switch.map": "ed16643b2079eb027dcc6285e17356e9826eae2d583ce27da58793c908151735",
+      "F4-22-flip-ME1.nro": "b81fc97541fcf53e1d5e403b05c8a09471696052337d8e28e8ca23a21a8ac535"
+    }
+  },
+  "inherited_provenance": "Preserved by hash from owners; no global reaccreditation"
+}

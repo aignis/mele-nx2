@@ -1,0 +1,49 @@
+{
+  "task": "T2608",
+  "status": "READY_FOR_INVESTIGATOR_FOCUSED_CHECK",
+  "branch": "entrega/2608-f4-22-flip",
+  "source_commit": "a41f40e7aa41d1091a70b9a1d7ccadcb7a057708",
+  "base": "integration/me1@a338290a58a2d7c0fb1e9399648fefc4adedd232",
+  "candidate": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2608/final/F4-22-flip-ME1.nro",
+    "sha256": "b81fc97541fcf53e1d5e403b05c8a09471696052337d8e28e8ca23a21a8ac535",
+    "bytes": 122708024
+  },
+  "elf": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2608/final/switch-nx2.elf",
+    "sha256": "b5a317c581797e9ca17a6502c819a2faed719876b34675533ad2642a942d2d43",
+    "bytes": 231215056
+  },
+  "supersedes_do_not_upload": "33ebcb1409fd106182ac661ac6f05af9d5121d2975050295299a4a569877f31e",
+  "change": "GPU packets arm labels in command order; every completed presentation clears its labels regardless of later pending flips. Descriptor/cancellation/lifecycle preserved; EOP/RELEASE_MEM and Liverpool unchanged.",
+  "proof": {
+    "regression": "Real runtime encoder + upstream PM4 WAIT structure/Test, with real runtime/bridge/backend FIFO and CP tickets. No manual flip completions or timeout bypass.",
+    "positive": "asan-wait-bank.log and arm-wait-bank.log: queued same-index A/B and admission after A complete; 3 automatic flips/tickets and 2 wait predicates.",
+    "negative": "negative-7ef80ab7.log: exact old runtime aborts on WAIT_REG_MEM label retained by future flip"
+  },
+  "gates": {
+    "check_nro": "PASS_STRUCTURAL",
+    "qemu": "PASS_QEMU_ARM64_REAL_WAIT_BANK",
+    "isa": "PASS_INCREMENTAL_ISA_ONLY",
+    "coherence": "PASS_CHANGED_INPUT_COHERENCE",
+    "focused_review": "PENDING_INVESTIGADOR_RELEVO; no new general review requested"
+  },
+  "receipts": {
+    "out/t2608/final/identity.json": "bb927cfcff9afbd6f642621dec7b89f1cb34f79cd6d400cae1c43eda59b2f876",
+    "out/t2608/final/verification.json": "5b51756972c960a071f269669d98e698c43f8af5efae8c5de2e25d4b1aabb29a",
+    "out/t2608/final/check_nro.log": "9a449c03a9544f2bb8d65d7a72624b98040658c26ec3a54a173ab121407d54ed",
+    "out/t2608/final/qemu.json": "462d5cb1edc632dbc0262124f8c803676bd30f4fcafd08bbbadf2d128f6f674e",
+    "out/t2608/tests/result.json": "0b40794b16ab4998b0a24db1e7f1b08247f6f6f3b416c00e1d670368ea613bf2",
+    "out/t2608/isa/receipt.json": "b31b7bc44bb0f12f536d716a0c32532f905513bf5a7e2fdab72eb55631e260bd",
+    "out/t2608/coherence.json": "1f8d8a406c21573d6eb06ef6dfb56979e615cd92e8a9117fbf525c404b7d7e06",
+    "out/t2608/objects.json": "5ffb20bc3233ead1603d334e49b97a0c92365325688a57e14ae981cebae8aaa6"
+  },
+  "telemetry": "Existing T2600 counters unchanged: obligation count 0/1; one CP/GPU/output wait interval in ns; buffered tail <=119 frames and recorder losses remain limits.",
+  "inherited": "Only lift_videoout.o recompiled; other three T2595/T2600 changed units retained by compile receipts and bytes, other owners inputs retained by hash without global source-object reaccreditation.",
+  "ftp_opened": false,
+  "space_free": {
+    "/mnt/c": 273550802944,
+    "/mnt/v": 193938587648
+  },
+  "utc": "2026-12-03T15:50:30.400174+00:00"
+}

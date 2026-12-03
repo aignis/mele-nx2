@@ -1,0 +1,14 @@
+{
+  "task": "T2608",
+  "utc": "2026-12-03T15:50:43.207215+00:00",
+  "before_compile_free_bytes": {
+    "C": 273610366976,
+    "V": 194829090816
+  },
+  "closing_free_bytes": {
+    "C": 273549946880,
+    "V": 193934917632
+  },
+  "last_daily_ubuntu_vhdx_bytes": 233356394496,
+  "operations": "No deletion, FTP or filesystem compaction"
+}

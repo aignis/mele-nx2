@@ -4,13 +4,20 @@ Only Vulkan output and generic CP dispatch remain controlled. Never invoke a fli
 completion manually, and never bypass a WAIT on timeout: timeout aborts the bank.
 """
 from pathlib import Path
-import hashlib,json,subprocess,os
+import hashlib,json,subprocess,os,sys
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2')
 O=R/'out/t2608/tests';B=Path('/tmp/me1-build/t2608-tests')
 O.mkdir(parents=True,exist_ok=True);B.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 rows=[]
 def run(name,cmd,negative=False):
+ if '--resume-arm' in sys.argv and not name.startswith('arm-'):
+  log=O/(name+'.log');assert log.is_file(),name
+  if negative:assert 'FAIL WAIT_REG_MEM label retained by future flip' in log.read_text()
+  elif name=='asan-wait-bank':assert 'PASS real WAIT_REG_MEM:' in log.read_text()
+  if '-o' in cmd:assert Path(cmd[cmd.index('-o')+1]).is_file()
+  rows.append(dict(name=name,command=list(map(str,cmd)),reused_successful_execution=True,expected_failure=negative,log_sha256=sha(log)))
+  print('REUSE',name,flush=True);return
  p=subprocess.run(list(map(str,cmd)),cwd=W,capture_output=True,text=True,timeout=120)
  (O/(name+'.log')).write_text(p.stdout+p.stderr)
  if negative:assert p.returncode!=0 and 'FAIL WAIT_REG_MEM label retained by future flip' in p.stderr
@@ -118,7 +125,12 @@ int main(){
 '''
 (B/'wait-bank.cpp').write_text(cpp);(O/'wait-bank.cpp').write_text(cpp)
 inc=['-I'+str(B),'-I'+str(W/'renderer/base133/layers/01')]
-cross=Path('/tmp/me1-build/t2595-tests/cross/extracted/usr/aarch64-linux-gnu/include/c++/13')
+cross=B/'cross/extracted/usr/aarch64-linux-gnu/include/c++/13'
+if not cross.is_dir():
+ packages=B/'cross';packages.mkdir(exist_ok=True)
+ p=subprocess.run(['apt-get','download','libstdc++-13-dev-arm64-cross'],cwd=packages,capture_output=True,text=True);assert p.returncode==0,p.stderr
+ debs=list(packages.glob('libstdc++-13-dev-arm64-cross*.deb'));assert len(debs)==1
+ subprocess.run(['dpkg-deb','-x',str(debs[0]),str(packages/'extracted')],check=True)
 runtime=cs[1:]
 for mode,cc,cxx in [('asan','gcc',['clang++-19','-fsanitize=address,undefined']),('arm','aarch64-linux-gnu-gcc',['clang++-19','--target=aarch64-linux-gnu','-nostdinc++','-isystem',str(cross),'-isystem',str(cross/'aarch64-linux-gnu'),'-isystem','/usr/aarch64-linux-gnu/include'])]:
  objs=[]

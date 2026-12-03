@@ -66,7 +66,12 @@ for row in identity['objects']:
   linked[s[4]:s[4]+z]=value;spans.append(dict(section=n,address=addr,bytes=z))
  final=O/(name+'.linked.o');final.write_bytes(linked)
  scans=[]
+ prior=read(R/'out/t2595/isa/receipt.json')
+ previous=next(x for x in prior['units'] if x['member']==name)
  for kind,p in [('input',obj),('linked',final)]:
+  oldscan=next(x for x in previous['scans'] if x['kind']==kind)
+  if sha(p)==oldscan['sha256']:
+   scans.append(dict(**oldscan,reused_receipt='out/t2595/isa/receipt.json'));continue
   d=inspect(p);dest=O/(name+'.'+kind+'.json')
   subprocess.run([sys.executable,str(auditor),str(p),str(dest)],check=True)
   a=read(dest);assert not a['prohibited'] and not a['observed_sme_sve'] and not d['raw_forbidden_hits']
