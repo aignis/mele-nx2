@@ -39,8 +39,8 @@ void me1_ring_witness(void *arena,uint64_t event,uint64_t pc,uint64_t value,uint
   long old=atomic_exchange_explicit(&owner,0,memory_order_relaxed);
   if(old!=tid)fail("release_without_owner",tid,pc,w,r,value);
  } else if(event==4) {
-  if(!value||value>end-r||w==r)fail("R_sequence",tid,pc,w,r,value);
+  if(!value||value>end-r||w==r||(r<w&&value>w-r))fail("R_sequence",tid,pc,w,r,value);
  } else if(event==5) {
-  if(value!=base)fail("R_reset",tid,pc,w,r,value);
+  if(value!=base||r!=end)fail("R_reset",tid,pc,w,r,value);
  } else fail("unknown_event",tid,pc,w,r,value);
 }

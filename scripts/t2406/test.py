@@ -41,6 +41,8 @@ int main(int argc,char **argv){
  if(!strcmp(mode,"release")){test_leave(arena,0);test_leave(arena,0);return 0;}
  if(!strcmp(mode,"W")){test_publish(arena,0x1000);return 0;}
  if(!strcmp(mode,"R")){test_ret(arena,0);return 0;}
+ if(!strcmp(mode,"past_W")){put(0x27477a8,0x1010);test_ret(arena,32);return 0;}
+ if(!strcmp(mode,"early_reset")){test_reset(arena,0x1000);return 0;}
  if(!strcmp(mode,"reset")){test_reset(arena,0x1001);return 0;}
  test_publish(arena,0x201000);put(0x27477a8,0x201000);test_leave(arena,0);
  test_ret(arena,0x200000);put(0x27477b8,0x201000);
@@ -51,7 +53,7 @@ int main(int argc,char **argv){
 '''
  (B/'bank.c').write_text(c);exe=O/'witness-bank';cmd=['aarch64-linux-gnu-gcc','-static','-O2','-pthread','-march=armv8.4-a','-mno-outline-atomics',str(B/'bank.c'),str(B/'bank.S'),str(O/'objects/witness.o'),'-o',str(exe)]
  subprocess.run(cmd,check=True,capture_output=True);rows=[]
- causes={'live':'W_sequence_or_live_overlap','unowned':'publication_without_owner','release':'release_without_owner','range':'cursor_range','reentry':'producer_reentry','overlap':'producer_overlap','W':'W_sequence_or_live_overlap','R':'R_sequence','reset':'R_reset'}
+ causes={'past_W':'R_sequence','early_reset':'R_reset','live':'W_sequence_or_live_overlap','unowned':'publication_without_owner','release':'release_without_owner','range':'cursor_range','reentry':'producer_reentry','overlap':'producer_overlap','W':'W_sequence_or_live_overlap','R':'R_sequence','reset':'R_reset'}
  for active in (None,False,True):
   for scenario in ['valid',*causes]:
    env=dict(os.environ);env.pop("ME1_RING_WITNESS",None)
@@ -65,5 +67,5 @@ int main(int argc,char **argv){
    trace=O/f'bank-{str(active)}-{scenario}.log';trace.write_text(output)
    rows.append(dict(active=active,scenario=scenario,rc=p.returncode,trace=str(trace),sha256=sha(trace)))
  result=dict(status='PASS_IDENTICAL_GAME_HOOK_PATH_QEMU',selected_sites=selected,runs=rows,command=cmd,binary_sha256=sha(exe),selected_witness_object=dict(path=str(O/'objects/witness.o'),sha256=sha(O/'objects/witness.o')),inputs={str(p):sha(p) for p in [B/'bank.c',B/'bank.S',W/'scripts/t2406/witness.c']},limits=['Hook generator and observer identical to instrumented game; bank supplies synthetic cursors, not guest enqueue execution','QEMU checks activation and failures, not native timing or weak memory'])
- (O/'bank-results.json').write_text(json.dumps(result,indent=2)+'\n');print('PASS',len(rows),'cases: default/OFF/ON valid wrap and nine explicit invariant failures')
+ (O/'bank-results.json').write_text(json.dumps(result,indent=2)+'\n');print('PASS',len(rows),'cases: default/OFF/ON valid wrap and eleven explicit invariant failures')
 if __name__=='__main__':main()
