@@ -174,7 +174,7 @@
     "PASS mode=1 cases=24576 instructions=0/317 GPR_RIP_RSP_SIMD_NZCV_PF_AF_context_stack=equal digest=0e8b4a1aefb4ce00"
   ],
   "artifacts": {
-    "prepare.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "prepare.log": "35c79e09f21e7fcf27013c6da6041d4d17bef034a625a22789b5865ef6d7961a",
     "selected.exe": "48ef2847e68d3e9cb7c4c774e02ed908de976eca42fd756e0d8bd3986f0d7a96",
     "original.s": "6e47b1a03e4c90880b44e000fb9eca5858616f3de8bc8e7956032c9c54b9a8d8",
     "pcs.json": "c68c2156860be700f5c0eb8de406fbbab25caf946d08c5191e557d38ca71ce43",

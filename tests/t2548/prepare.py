@@ -27,4 +27,5 @@ run(['wsl','-d','Ubuntu','--','python3',linux(D/'build.py'),'--out',linux(O)])
 assert sha(source)==before
 for row in sources:assert sha(W/row['path'])==row['sha256']
 result=json.loads((O/'result.json').read_text());result['actual_F4']=dict(source=str(actual),source_sha256=sha(actual),object_sha256=sha(actual.parent/'code_451.o'),function_body_identical=True);result.update(task='T2548',source_commit=commit,sources=sources,prepare_commands=commands,source=dict(path=str(source),sha256=before,unchanged=True),profile=dict(path='metadata/tasks/T2544/top50.csv',symbol='_fn_0x1c49380',rank=43,samples=42,denominator=9290),historical_revision='dc9f7a45c74a40331421a60b1e148781f67cef32',t1190_revision='68e615f4c6a3d89b4970aadab331051963708d69')
+result['artifacts']['prepare.log']=sha(O/'prepare.log')
 (O/'receipt.json').write_text(json.dumps(result,indent=2));print('T2548 PASS',O)
