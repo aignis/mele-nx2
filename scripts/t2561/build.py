@@ -1,4 +1,4 @@
-﻿"""Recompose native Linux closure using existing T2144/T2158 recipes and F4 headers."""
+"""Recompose native Linux closure using existing T2144/T2158 recipes and F4 headers."""
 from pathlib import Path
 import concurrent.futures,hashlib,json,shutil,subprocess,time,tarfile
 R=Path('/mnt/v/masseffect/me1-sw2');W=R/'.relevo/worktrees/t2521-capture';B=Path('/tmp/me1-build/t2561');O=R/'out/t2561';U=Path('/home/icasula/e3-t5-f952-20261123');S=B/'source';T=B/'unified/src';start=time.monotonic()
@@ -20,7 +20,7 @@ for layer in ['01','10']:
 shim=B/'linux_commands.h';shim.write_text('#pragma once\n#include "video_core/renderer_vulkan/vk_common.h"\n#include "commands116.h"\nstatic_assert(sizeof(Blackbox116::Command)==sizeof(vk::CommandBuffer));\n')
 old=json.loads((R/'out/t2144-linux-command/result.json').read_text());aux=json.loads((R/'out/t2158-native-aux/receipt.json').read_text());jobs=[]
 def rewrite(x):
- return x.replace('/tmp/me1-build/t2144',str(B)).replace('/tmp/me1-build/t2158',str(B/'aux')).replace('/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed',str(S))
+ return x.replace('/tmp/me1-build/t2140',str(B)).replace('/tmp/me1-build/t2136',str(B)).replace('/tmp/me1-build/t2144',str(B)).replace('/tmp/me1-build/t2158',str(B/'aux')).replace('/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed',str(S))
 for row in old['commands']:
  relative=row['object'].split('CMakeFiles/shadps4.dir/src/',1)[1][:-2];candidates=[S/'renderer/base133/layers/01'/Path(relative).name,S/'renderer/base133/base'/relative,U/'upstream/src'/relative]
  if relative in ['video_core/renderer_vulkan/vk_scheduler.cpp','video_core/renderer_vulkan/vk_master_semaphore.cpp']:candidates.insert(0,S/'renderer/base133/layers/10'/Path(relative).name)
@@ -29,6 +29,8 @@ for row in old['commands']:
 for row in aux['recipe']:
  name=row['name'];source=R/'out/t2158-native-aux/sources'/Path(row['source_frozen']['path']).name;dest=B/'aux/sources'/source.name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,dest)
  cmd=[rewrite(x) for x in row['command']];cmd[cmd.index('-MF')+1]=str(B/('aux-'+name+'.d'));jobs.append(dict(name='aux/'+name,source=str(dest),source_origin=str(source),command=cmd))
+checkpoint=json.loads((O/'build.json').read_text()) if (O/'build.json').exists() else {}
+reusable={r['name']:r for r in checkpoint.get('commands',[]) if r.get('rc')==0}
 result=dict(task='T2561',commit=commit,status='BUILDING',transformations=['T2144 unified includes with F4 base/layers','T2106 existing IsMappedRange method','T2158 preserved auxiliary source bytes'],commands=[],limits=['Not yet linked or executed; historical fixture provenance retained.'])
 def save(): (O/'build.json').write_text(json.dumps(result,indent=2)+'\n')
 save()
@@ -36,6 +38,9 @@ for job in jobs:
  if time.monotonic()-start>44*60:result.update(status='BUDGET_TIME_STOP');break
  size=sum(p.stat().st_size for p in B.rglob('*') if p.is_file())
  if size>4*1024**3:result.update(status='BUDGET_DISK_STOP',temporary_bytes=size);break
+ previous=reusable.get(job['name'])
+ if previous and previous['command']==job['command'] and sha(Path(job['source']))==previous['source_sha256'] and Path(previous['output']['path']).is_file() and sha(Path(previous['output']['path']))==previous['output']['sha256']:
+  result['commands'].append(previous);continue
  cmd=job['command'];obj=Path(cmd[cmd.index('-o')+1]);obj.parent.mkdir(parents=True,exist_ok=True);before=sha(Path(job['source']));p=subprocess.run(cmd,cwd=U/'build',capture_output=True,text=True,timeout=300)
  (O/(job['name'].replace('/','_')+'.log')).write_text(p.stdout+p.stderr);job.update(rc=p.returncode,source_sha256=before,source_stable=before==sha(Path(job['source'])))
  if p.returncode==0:job['output']=dict(path=str(obj),sha256=sha(obj))
