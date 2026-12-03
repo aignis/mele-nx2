@@ -31,6 +31,7 @@ def adapt(O):
   contracts.append(dict(PC=p,flags=f))
   code+=['loc_'+hex(p)+':;','COVER('+str(ordinal)+');']
   if op=='RET':
+   if f['carry_flip']:code.append('raw_c=!raw_c;')
    code+=['memcpy(s+16,m+s[26],8);s[26]+=8;','s[31]=(uint64_t(f.sf)<<31)|(uint64_t(f.zf)<<30)|(uint64_t(raw_c)<<29)|(uint64_t(f.of)<<28);','ctx[0x9c]=pf;ctx[0x9d]=af;return s[16];'];continue
   lines='\n'.join(i['Lines']).replace('RECOMP_POP_UNWIND();','')
   for name,k in regs.items():lines=re.sub(r'ctx->'+name+r'\b','s['+str(k)+']',lines)
@@ -48,6 +49,7 @@ def adapt(O):
    at=lines.rfind('    }');require(at>=0,'missing arithmetic scope');lines=lines[:at]+'\n'.join(extra)+'\n'+lines[at:]
   require('ctx' not in lines and not re.search(r'\b(?:abort|recomp_dispatch|fn_0x)\b',lines),'unsupported emitted dependency')
   code.append(lines)
+  if f['carry_flip']:code.append('raw_c=!raw_c;')
  code.append('}')
  result='\n'.join(code)+'\n';result=result.replace('#include <string.h>','#include <string.h>\n#ifdef T2548_COVERAGE\nextern uint64_t coverage[317];\n#define COVER(i) (++coverage[i])\n#else\n#define COVER(i) ((void)0)\n#endif')
  (O/'core.cpp').write_text(result);(O/'contracts.json').write_text(json.dumps(contracts,indent=2))
