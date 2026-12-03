@@ -5,7 +5,8 @@ def tree(c):
  return {p.split('\t',1)[1]:p.split('\t',1)[0].split()[2]for p in git('ls-tree','-r',c,'runtime','renderer').decode().splitlines()}
 a=tree(base);b=tree(head);different=[p for p,h in a.items()if b.get(p)!=h];assert not different,different
 extras=sorted(set(b)-set(a));assert all(p.startswith(('runtime/switch/source/lift_calibration','runtime/switch/source/t2736/'))for p in extras),extras
-for p,h in a.items():assert git('hash-object','--path='+p,str(W/p)).decode().strip()==h,p
+for p,h in a.items():
+ raw=(W/p).read_bytes();raw=raw if b'\0'in raw else raw.replace(b'\r\n',b'\n');assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==h,p
 ref=R/'out/t2643/identity.json';assert sha(ref)=='40103e1de28d698c72dd1afc42f2948250d32c7a428cb0c195f369eb13f6e970';d=read(ref);selected=d['selected']['switch'];assert len(selected)==538
 for p,h in selected.items():assert sha(p)==h,p
 for p in selected:assert not any(t in p for t in ['/t2734/','/t2736/','/t2745/','/t2760/','/t2763/','/t2766/']),p
