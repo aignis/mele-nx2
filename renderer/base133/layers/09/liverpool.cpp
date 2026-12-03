@@ -1,3 +1,4 @@
+#include "lift_flip_probe.h"
 #include "t2538_indirect_owner.h"
 #include "candidate115.h"
 #ifdef T8_DRAIN_TEST
@@ -190,7 +191,8 @@ void Liverpool::Process(std::stop_token stoken) {
                 queue.submits.pop();
 
                 std::scoped_lock lock2{submit_mutex};
-                if (completed_ticket) cp_submit_completed = completed_ticket;
+                if (completed_ticket) {cp_submit_completed = completed_ticket;
+                    lift_flip_probe_pair(LIFT_FLIP_COMPLETED,(uintptr_t)this,completed_ticket,cp_submit_requested);}
                 --num_submits;
                 submit_cv.notify_all();
             }
@@ -1393,7 +1395,10 @@ u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& publishe
                 ++transferred; ++num_submits; published = true;
             }
         } catch (...) { submit_cv.notify_all(); throw; }
+        // Diagnostic snapshot belongs to this producer, under existing submit_mutex.
+        lift_flip_probe_pair(LIFT_FLIP_TICKETS,(uintptr_t)this,cp_submit_requested,cp_submit_completed);
         const u64 ticket = ++cp_submit_requested;
+        lift_flip_probe_pair(LIFT_FLIP_ENQUEUED,(uintptr_t)this,ticket,cp_submit_completed);
         prepared.back().promise().completion_ticket = ticket;
         submit_cv.notify_all();
         return ticket;
@@ -1617,7 +1622,8 @@ void Liverpool::Process(std::stop_token stoken) {
                 queue.submits.pop();
 
                 std::scoped_lock lock2{submit_mutex};
-                if (completed_ticket) cp_submit_completed = completed_ticket;
+                if (completed_ticket) {cp_submit_completed = completed_ticket;
+                    lift_flip_probe_pair(LIFT_FLIP_COMPLETED,(uintptr_t)this,completed_ticket,cp_submit_requested);}
                 --num_submits;
                 submit_cv.notify_all();
             }
@@ -2734,7 +2740,10 @@ u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& publishe
                 ++transferred; ++num_submits; published = true;
             }
         } catch (...) { submit_cv.notify_all(); throw; }
+        // Diagnostic snapshot belongs to this producer, under existing submit_mutex.
+        lift_flip_probe_pair(LIFT_FLIP_TICKETS,(uintptr_t)this,cp_submit_requested,cp_submit_completed);
         const u64 ticket = ++cp_submit_requested;
+        lift_flip_probe_pair(LIFT_FLIP_ENQUEUED,(uintptr_t)this,ticket,cp_submit_completed);
         prepared.back().promise().completion_ticket = ticket;
         submit_cv.notify_all();
         return ticket;

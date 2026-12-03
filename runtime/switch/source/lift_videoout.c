@@ -2,6 +2,7 @@
 #include "lift_diag.h"
 #include "lift_sync.h"
 #include "lift_wait_profile.h"
+#include "lift_flip_probe.h"
 static LiftMutex g_vo_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_VO);
 /* libSceVideoOut for the lifted runtime (NRO and AArch64 host bench), outside runtime/bare.
  *
@@ -439,7 +440,9 @@ static uint64_t vo_wait_vblank(const uint64_t *a) {
     lift_mutex_unlock(&g_vo_lock);
     lift_sync_assert_unlocked();
     uint64_t wt=lift_wait_enter(LIFT_WAIT_VBLANK);
+    LiftFlipProbeToken probe=lift_flip_probe_begin(LIFT_FLIP_WAIT_BEGIN,(uintptr_t)&g_vo_lock,LIFT_FLIP_VBLANK);
     while (vo_now_ns() < target) me1_yield();
+    lift_flip_probe_end(LIFT_FLIP_WAIT_END,probe,(uintptr_t)&g_vo_lock,0);
     lift_wait_leave(LIFT_WAIT_VBLANK,wt);
     lift_mutex_lock(&g_vo_lock);
     return VO_OK;
@@ -590,15 +593,21 @@ unsigned lift_videoout_resolve(const char *name) {
 int lift_videoout_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {return lift_videoout_dispatch_op(lift_videoout_resolve(name),name,a,ret);}
 int lift_videoout_dispatch_op(unsigned operation,const char *name,const uint64_t *a,uint64_t *ret) {
  if(!operation)return 0;
+ const int trace_submit=operation==LIFT_OP_sceVideoOutSubmitFlip || operation==LIFT_OP_sceVideoOutSubmitEopFlip || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffers || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload;
+ LiftFlipProbeToken submit={0};
+ if(trace_submit)submit=lift_flip_probe_begin(LIFT_FLIP_SUBMIT_BEGIN,a[5],operation);
 #ifdef LIFT_VIDEOCORE
  const int lifetime=operation==LIFT_OP_sceVideoOutOpen || operation==LIFT_OP_sceVideoOutClose;
  if(lifetime)lift_mutex_lock(&g_flip_events);
 #endif
+ LiftFlipProbeToken lock_probe=lift_flip_probe_begin(LIFT_FLIP_WAIT_BEGIN,(uintptr_t)&g_vo_lock,LIFT_FLIP_VO_MUTEX);
  lift_mutex_lock(&g_vo_lock);
+ lift_flip_probe_end(LIFT_FLIP_WAIT_END,lock_probe,(uintptr_t)&g_vo_lock,0);
  int handled=videoout_dispatch_locked(name,a,ret,operation);
  lift_mutex_unlock(&g_vo_lock);
 #ifdef LIFT_VIDEOCORE
  if(lifetime)lift_mutex_unlock(&g_flip_events);
 #endif
+ if(trace_submit)lift_flip_probe_end(LIFT_FLIP_SUBMIT_END,submit,a[5],handled?*ret:UINT64_MAX);
  return handled;
 }

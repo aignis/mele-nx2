@@ -1,3 +1,4 @@
+#include "lift_flip_probe.h"
 #include "t2004_owned_submit.h"
 #include "t2538_indirect_owner.h"
 #include "t2567_submit_measure.h"
@@ -249,7 +250,8 @@ class ApiFifo {
  }
  void put(std::function<void()> fn,size_t n,std::shared_ptr<Completion> completion){
   std::unique_lock lock(mutex);
-  changed.wait(lock,[&]{return closing || failure || (count<4 && n<=T2004::MaxQueuedBytes-bytes);});
+  {T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)this,LIFT_FLIP_API_ADMISSION};
+  changed.wait(lock,[&]{return closing || failure || (count<4 && n<=T2004::MaxQueuedBytes-bytes);});}
   if(failure)std::rethrow_exception(failure);
   require(!closing,"renderer FIFO closed");
   // The job owns all asynchronous captures before it becomes visible to worker.
@@ -265,7 +267,8 @@ public:
  void Run(std::function<void()> fn){
   auto completion=std::make_shared<Completion>();put(std::move(fn),0,completion);
   std::unique_lock lock(mutex);
-  changed.wait(lock,[&]{return completion->done;});
+  {T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)this,LIFT_FLIP_API_COMPLETION};
+  changed.wait(lock,[&]{return completion->done;});}
   if(completion->error)std::rethrow_exception(completion->error);
  }
  void Close(){
@@ -422,7 +425,8 @@ struct ApiLock {
  explicit ApiLock(std::mutex& mutex):lock(mutex,std::defer_lock){
   if(lock.try_lock())return;
   const auto t=T8::Profile::Now();api_fail.fetch_add(1,std::memory_order_relaxed);
-  lock.lock();api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
+  {T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)&mutex,LIFT_FLIP_API_MUTEX};
+  lock.lock();}api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
  }
 };
 std::mutex api_mutex;
@@ -543,7 +547,8 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
  const auto& r=*c.buffers[index];
  const size_t slot=c.presents.Slot();
  // Wait on the submission that last used this slot before changing any resource.
- c.presents.Acquire([&](u64 tick){run_on_gpu(c,[&]{c.scheduler->Wait(tick);});});
+ {T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)&c.presents,LIFT_FLIP_PRESENT_SLOT};
+ c.presents.Acquire([&](u64 tick){run_on_gpu(c,[&]{c.scheduler->Wait(tick);});});}
  PresentImage* out_ptr=nullptr;
  run_on_gpu(c,[&]{
   VideoCore::TextureCache::ImageDesc desc(r.group,r.address);auto& cache=c.rasterizer->GetTextureCache();auto id=cache.FindImage(desc);cache.UpdateImage(id);auto& image=cache.GetImage(id);
@@ -558,7 +563,9 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
  });
  if(!display)return;
  auto& out=*out_ptr;
- auto& swapchain=*c.swapchain;require(swapchain.AcquireNextImage(),"swapchain acquisition failed");
+ auto& swapchain=*c.swapchain;
+ {T2624::Scope probe{LIFT_FLIP_ACQUIRE_BEGIN,LIFT_FLIP_ACQUIRE_END,(uintptr_t)&swapchain};
+ require(swapchain.AcquireNextImage(),"swapchain acquisition failed");}
  run_on_gpu(c,[&]{
   auto& scheduler=*c.scheduler;scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
   const vk::ImageSubresourceRange range{vk::ImageAspectFlagBits::eColor,0,1,0,1};
@@ -575,7 +582,8 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);const u64 submit_tick=scheduler.CurrentTick();scheduler.Flush(submit);c.presents.Submitted(submit_tick);
   if(t488_present_requires_finish(swapchain.GetImageCount(),T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH)){ T8::Profile::FinishScope site{T8::Profile::FinishSite::Present}; scheduler.Finish(); c.presents.Drained(); }
  });
- {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
+ {T2624::Scope probe{LIFT_FLIP_PRESENT_BEGIN,LIFT_FLIP_PRESENT_END,(uintptr_t)&swapchain};
+ std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
  c.presents.Presented();
  c.startup_hud.reset(); // last startup image remains displayed until this first guest frame
 }
@@ -681,7 +689,9 @@ extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,con
   context->work->Check();
   auto batch=CapturedSubmit::Capture(dcbs,nd,ccbs,nc,capture,release,opaque);
   const auto bytes=batch.bytes;const bool live_indirect=batch.live_indirect;auto* c=context.get();
-  c->work->Post([c,batch=std::move(batch)]() mutable {
+  const auto trace_context=lift_flip_probe_current();
+  c->work->Post([c,batch=std::move(batch) LIFT_FLIP_CAPTURE(trace_context)]() mutable {
+   LIFT_FLIP_BIND(trace_bind,trace_context);
    try{
     require(!c->faulted,"backend faulted");
 #ifndef T8B_SUBMIT_TEST
@@ -698,7 +708,7 @@ extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,con
    }
   },bytes);
   T2567::Submitted(live_indirect);
-  if(live_indirect)c->work->Run([c]{c->wait_pending();});
+  if(live_indirect){T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)c->work.get(),LIFT_FLIP_API_COMPLETION};c->work->Run([c]{c->wait_pending();});}
   return 0;
  }catch(const std::exception& error){T8::Profile::snapshots.Error("submit_gfx",error.what());return -EIO;}
 
@@ -718,13 +728,15 @@ extern "C" int lift_vc_present_flip(uint32_t index,uint64_t flip_arg,const LiftV
   require(!done || (flip && uint32_t(flip->index)==index && uint64_t(flip->arg)==flip_arg),"flip descriptor mismatch");
  auto* ptr=context.get();
  const auto submit_counts=T2567::Presented();const auto submit_ns=T8::Profile::Now();
- ptr->work->Post([ptr,index,flip_arg,submit_counts,submit_ns,completion]{try{auto& c=*ptr;require(!c.faulted,"backend faulted");apply_invalidations(c);
+ const auto trace_context=lift_flip_probe_current();
+ ptr->work->Post([ptr,index,flip_arg,submit_counts,submit_ns,completion LIFT_FLIP_CAPTURE(trace_context)]{LIFT_FLIP_BIND(trace_bind,trace_context);T2624::Scope job_probe{LIFT_FLIP_JOB_BEGIN,LIFT_FLIP_JOB_END,(uintptr_t)ptr};try{auto& c=*ptr;require(!c.faulted,"backend faulted");apply_invalidations(c);
   const bool blank=completion->done && completion->flip.index==-1;
   require(blank || (index<c.buffers.size() && c.buffers[index].has_value()),"unregistered present index");
   // Read after preceding FIFO Enqueue calls assigned their tickets. This waits
   // only on vc-api; CP/priority GPU callbacks remain free to make progress.
   completion->ticket=c.pending.LastTicket();const auto wait_begin=T8::Profile::Now();
-  c.wait_pending();c.gpu->WaitGpuIdle();
+  {T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)c.gpu.get(),LIFT_FLIP_CP_PENDING};c.wait_pending();}
+  {T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)c.gpu.get(),LIFT_FLIP_CP_IDLE};c.gpu->WaitGpuIdle();}
   if(!blank)output_buffer(c,index,"present",true);
   completion->wait_ns=T8::Profile::Now()-wait_begin;
   VideoCore::DirtyScanner::Counters dc{};

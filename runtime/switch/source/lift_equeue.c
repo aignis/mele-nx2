@@ -2,6 +2,7 @@
 #include "lift_diag.h"
 #include "lift_sync.h"
 #include "lift_wait_profile.h"
+#include "lift_flip_probe.h"
 static LiftMutex g_equeue_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_EQ);
 static LiftCond equeue_changed;
 static int equeue_cond_ready;
@@ -293,7 +294,11 @@ static int equeue_dispatch_locked(const char *name, const uint64_t *a, uint64_t 
         else if ((operation==LIFT_OP_sceKernelWaitEqueue)) {
             qi=qidx(RDI); int video=0;
             if(qi>=0) for(int j=0;j<q[qi].n;j++) if(q[qi].ev[j].filter==F_VIDEOOUT) {video=1;break;}
-            uint64_t wt=video?lift_wait_enter(LIFT_WAIT_EQUEUE_FLIP):0; r=wait_equeue(a); lift_wait_leave(LIFT_WAIT_EQUEUE_FLIP,wt);
+            uint64_t wt=video?lift_wait_enter(LIFT_WAIT_EQUEUE_FLIP):0;
+            LiftFlipProbeToken probe=lift_flip_probe_begin(LIFT_FLIP_WAIT_BEGIN,RDI,LIFT_FLIP_EQUEUE);
+            r=wait_equeue(a);
+            lift_flip_probe_end(LIFT_FLIP_WAIT_END,probe,RDI,r);
+            lift_wait_leave(LIFT_WAIT_EQUEUE_FLIP,wt);
         }
         else if ((operation==LIFT_OP_sceKernelAddUserEvent) || (operation==LIFT_OP_sceKernelAddUserEventEdge)) {
             qi = qidx(RDI);
