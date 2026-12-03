@@ -1,0 +1,28 @@
+{
+  "task": "T2346",
+  "erratum_reference": {
+    "path": "out/t2339-provenance-eol/erratum.json",
+    "sha256": "ec3148815c3d7811899179730b2830f4ae90df543d8fb54e34d20e0da9aa14b3",
+    "sha256_scope": "Exact CRLF artifact bytes at path; not the integrated Git blob",
+    "bytes_eol": "CRLF",
+    "integrated_blob": {
+      "path": "metadata/tasks/T2341/erratum.json",
+      "commit": "b1a4dd9cb4ea4456221743225d30023e857160f2",
+      "sha256": "fe831f1f2c8a7c9a0562f7fab180546edbde63a111f770ac53ee850a3c50bf20",
+      "sha256_scope": "Raw LF Git blob bytes returned by git cat-file/show; independent of checkout EOL",
+      "bytes_eol": "LF"
+    },
+    "relationship": "Artifact bytes equal integrated LF blob after exact LF->CRLF conversion"
+  },
+  "original_receipts_verified": 4,
+  "NRO_sha256_verified": "13f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d",
+  "compiled": false,
+  "regenerated": false,
+  "global_provenance_exact": false,
+  "worktree": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed",
+    "status": "FUNCTIONAL_CLEAN_BEFORE_CHANGE",
+    "git_file": "Hidden regular file with valid reciprocal administrative pointer",
+    "repaired": false
+  }
+}
