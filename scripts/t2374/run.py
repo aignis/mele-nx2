@@ -23,8 +23,9 @@ if case=="publish-relaxed":
 source=subprocess.check_output(["git","show","1a8a17a6:scripts/prepare_mini.py"],cwd=ROOT).decode()
 source=source.replace('ROOT = Path(__file__).resolve().parent.parent',f'ROOT = Path({str(ROOT)!r})')
 source=source.replace('ROOT / "out" / "minilift" / name',f'Path({str(OUT)!r}) / name')
-prep=OUT/"prepare-effective.py";prep.write_text(source)
-evidence={"case":case,"ME1_NATIVE_THREADS":"1","timeout_seconds":60,"preparer_commit":"1a8a17a6776c6c6d004d6193f3a34ef39762c1a3","preparer_sha256":sha(prep)}
+source=source.replace('"-compile=false",','"-compile=false", "-tso='+('false' if case=="publish-relaxed" else 'true')+'",')
+prep=OUT/(case+"-prepare-effective.py");prep.write_text(source)
+evidence={"case":case,"ME1_NATIVE_THREADS":"1","tso":case=="publish","timeout_seconds":60,"preparer_commit":"1a8a17a6776c6c6d004d6193f3a34ef39762c1a3","preparer_sha256":sha(prep)}
 evidence["generation"]=run([sys.executable,str(prep),case],OUT/(case+"-generation.log"))
 (OUT/(case+"-receipt.json")).write_text(json.dumps(evidence,indent=2)+"\n")
 assert evidence["generation"]["returncode"]==0,evidence
@@ -54,7 +55,7 @@ tids=sorted(set(re.findall(r"MINI_NATIVE_MARK tid=(\d+)",log)))
 evidence["main_tid"]=main.group(1) if main else None
 evidence["mark_tids"]=tids
 evidence["status"]="PASS_NATIVE_PUBLISH" if evidence["execution"]["returncode"]==0 and "PASS iterations=200000 failures=0 slot_reused=200000" in log and "WORKER native begin" in log and main and len(tids)==2 and "LIFT_NATIVE_START" in log else "FAIL_CONTROL_CHAIN"
-evidence["limits"]=["Synthetic publication only, no whole-game/stress/performance claim", "Profiler disabled via explicit adapter; terminal diagnostic forwarded to stderr", "Relaxed variant uses guest relaxed atomics; pinned preparer provides no SetTSO selector, not accreditation of T2354 relaxed corpus"]
+evidence["limits"]=["Synthetic publication only, no whole-game/stress/performance claim", "Profiler disabled via explicit adapter; terminal diagnostic forwarded to stderr", "Relaxed variant uses guest relaxed atomics and explicit -tso=false; not accreditation of the full T2354 corpus"]
 (OUT/(case+"-receipt.json")).write_text(json.dumps(evidence,indent=2)+"\n")
 print(evidence["status"],case,"tids",tids)
 assert evidence["status"]=="PASS_NATIVE_PUBLISH"
