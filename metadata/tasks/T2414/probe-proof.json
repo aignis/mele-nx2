@@ -1,0 +1,122 @@
+[
+  {
+    "guest_pc": "0xcab1ce",
+    "host_pc": "0x316d648",
+    "original": "0xd2951010",
+    "source": "code_216.s",
+    "source_line": 255,
+    "instruction": "movz x16, #0xa880, lsl #0"
+  },
+  {
+    "guest_pc": "0xcb0364",
+    "host_pc": "0x317d178",
+    "original": "0xd28d3510",
+    "source": "code_216.s",
+    "source_line": 22440,
+    "instruction": "movz x16, #0x69a8, lsl #0"
+  },
+  {
+    "guest_pc": "0xcb0384",
+    "host_pc": "0x317d1a8",
+    "original": "0xd2951010",
+    "source": "code_216.s",
+    "source_line": 22462,
+    "instruction": "movz x16, #0xa880, lsl #0"
+  },
+  {
+    "guest_pc": "0xcb0411",
+    "host_pc": "0x317d300",
+    "original": "0xaa1903f0",
+    "source": "code_216.s",
+    "source_line": 22593,
+    "instruction": "mov x16, x25"
+  },
+  {
+    "guest_pc": "0xcb0428",
+    "host_pc": "0x317d324",
+    "original": "0xaa0f03f0",
+    "source": "code_216.s",
+    "source_line": 22608,
+    "instruction": "mov x16, x15"
+  },
+  {
+    "guest_pc": "0xcb0500",
+    "host_pc": "0x317d5c8",
+    "original": "0xaa0f03f0",
+    "source": "code_216.s",
+    "source_line": 22855,
+    "instruction": "mov x16, x15"
+  },
+  {
+    "guest_pc": "0xcb0af2",
+    "host_pc": "0x317e968",
+    "original": "0xd29bd210",
+    "source": "code_216.s",
+    "source_line": 24624,
+    "instruction": "movz x16, #0xde90, lsl #0"
+  },
+  {
+    "guest_pc": "0x6dd580",
+    "host_pc": "0x1dfe79c",
+    "original": "0xaa1303f7",
+    "source": "code_139.s",
+    "source_line": 46141,
+    "instruction": "mov x23, x19"
+  },
+  {
+    "guest_pc": "0x6de8e1",
+    "host_pc": "0x1e02924",
+    "original": "0xaa1a03f9",
+    "source": "code_139.s",
+    "source_line": 52130,
+    "instruction": "mov x25, x26"
+  },
+  {
+    "guest_pc": "0x6de904",
+    "host_pc": "0x1e0299c",
+    "original": "0xaa1403f0",
+    "source": "code_139.s",
+    "source_line": 52172,
+    "instruction": "mov x16, x20"
+  },
+  {
+    "guest_pc": "0x6de9e3",
+    "host_pc": "0x1e02d34",
+    "original": "0xaa1403f0",
+    "source": "code_139.s",
+    "source_line": 52485,
+    "instruction": "mov x16, x20"
+  },
+  {
+    "guest_pc": "0x769ae1",
+    "host_pc": "0x1fef02c",
+    "original": "0xaa1a03f9",
+    "source": "code_148.s",
+    "source_line": 48752,
+    "instruction": "mov x25, x26"
+  },
+  {
+    "guest_pc": "0x769cf8",
+    "host_pc": "0x1fef72c",
+    "original": "0xaa1403f0",
+    "source": "code_148.s",
+    "source_line": 49345,
+    "instruction": "mov x16, x20"
+  },
+  {
+    "guest_pc": "0x6dd4d4",
+    "host_pc": "0x1dfe5a4",
+    "original": "0xaa1303f7",
+    "source": "code_139.s",
+    "source_line": 45970,
+    "instruction": "mov x23, x19"
+  },
+  {
+    "guest_pc": "0xcb0f20",
+    "host_pc": "0x317f838",
+    "original": "f87a6b90",
+    "source": "code_216.s",
+    "source_line": 25906,
+    "instruction": "ldr x16, [x28, x26]"
+  }
+]
