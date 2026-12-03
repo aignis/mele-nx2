@@ -6,7 +6,10 @@ sys.path.insert(0,str(S/'scripts/t1987'));from compile_with_receipt import compi
 rows=[]
 for n,recpath,old in [('lift_overlay','out/t2745/lift_overlay.receipt.json','out/t2745/source'),('r0v3_capture','out/t2736/r0v3_capture.o.receipt.json','/tmp/me1-build/t2736/source')]:
  rec=json.loads((R/recpath).read_text());cmd=[v.replace(str(R/old),str(S)) for v in rec['command']];gp='runtime/switch/source/'+n+'.c' if n=='lift_overlay' else 'runtime/switch/source/t2736/capture.cpp';
- if n=='r0v3_capture':cmd=[v.replace('/tmp/me1-build/t2736/source/runtime',str(S/'runtime')).replace('-I/tmp/me1-build/t2736/source/renderer/base133/layers/01','-I'+str(R/'out/t2736/source/renderer/base133/layers/01')) if not v.startswith('-DR0V3_SOURCE_COMMIT=') else '-DR0V3_SOURCE_COMMIT=\"'+C+'\"' for v in cmd]
+ if n=='r0v3_capture':
+  cmd=[v.replace('/tmp/me1-build/t2736/source',str(R/'out/t2736/source')) if not v.startswith('-DR0V3_SOURCE_COMMIT=') else '-DR0V3_SOURCE_COMMIT='+chr(34)+C+chr(34) for v in rec['command']]
+  cmd[cmd.index('-c')+1]=str(S/gp)
+  hook=R/'out/t2736/source/renderer/base133/layers/01/t2736_hooks.h';assert hook.read_bytes()==subprocess.check_output(['git','-C',str(R),'show','ed998905:renderer/base133/layers/01/t2736_hooks.h'])
  obj=T/(n+'.o');dep=T/(n+'.d');cmd[cmd.index('-o')+1]=str(obj);cmd[cmd.index('-MF')+1]=str(dep)
  probe=cmd.copy();probe[probe.index('-c')]='-M';probe[probe.index('-o')+1]=str(T/'deps');p=subprocess.run(probe,capture_output=True,text=True);assert p.returncode==0,p.stderr
  paths=dep.read_text().replace('\\\n',' ').split(':',1)[1].split();headers=[(Path(p).relative_to(S).as_posix(),p)for p in paths if Path(p).is_file() and Path(p).is_relative_to(S) and Path(p)!=S/gp]
