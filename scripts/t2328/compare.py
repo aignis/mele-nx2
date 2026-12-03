@@ -10,6 +10,7 @@ raw=[json.loads(x) for x in (O/'snapshots.jsonl').read_text().splitlines()];base
 assert base['logical_map']=='MapNOR01' and base['transform_hex']=='0058a2c56b002746d8ed0cc7000000000040000000000000'
 rows=[];results={};previous=None
 for phase,name in [('F0','t2021-f0'),('F1a','t2021-f1a'),('F1','t2049-f1'),('F3','t2310-f3-thor2'),('AF','t2328-af-variant')]:
+ if phase=='F3':rows.append(dict(phase='F2',status='RENDERER_THOR2_NOT_APPLICABLE_NO_COMPARABLE_CPU_REFERENCE'))
  p=R/name/'results.json'
  if not p.exists():rows.append(dict(phase=phase,status='REFERENCE_ABSENT'));continue
  x=json.loads(p.read_text());s=x['summary'];results[phase]=s;mean=s['submitflip_s']['mean']
