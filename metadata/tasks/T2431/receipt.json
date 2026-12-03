@@ -1,0 +1,125 @@
+{
+  "task": "T2431",
+  "status": "DISPATCH_RELOCATION_CLASSIFICATION_AND_LINKER_COMPATIBILITY_ONLY",
+  "reference_commit": "ce56d996f007670c9559c31f973badbabda0614c",
+  "recipe": {
+    "task": "T2431",
+    "status": "LINK_ONLY_HARNESS_NOT_GAME_APPROVAL",
+    "dispatch_sha256": "63c8e9f53fc45aabd8a6ffaefb19fe98c5f209c140258319a86f3b501f517290",
+    "coverage": {
+      "executable": [
+        {
+          "section": ".text",
+          "bytes": 344,
+          "words": 86
+        }
+      ],
+      "raw_executable_words": 86,
+      "raw_forbidden_hits": [],
+      "relocation_count": 75335,
+      "relocation_types": {
+        "275": 5,
+        "277": 5,
+        "283": 2,
+        "549": 1,
+        "551": 1,
+        "257": 75320,
+        "261": 1
+      }
+    },
+    "classification": {
+      "549": "R_AARCH64_TLSLE_ADD_TPREL_HI12",
+      "551": "R_AARCH64_TLSLE_ADD_TPREL_LO12_NC"
+    },
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ld",
+      "-T",
+      "/opt/devkitpro/libnx/switch.ld",
+      "-e",
+      "recomp_lookup_guest",
+      "--emit-relocs",
+      "-Map=/mnt/v/masseffect/me1-sw2/out/t2431-dispatch/harness.map",
+      "/mnt/v/masseffect/me1-sw2/out/t2354-f41/dispatch/switch-dispatch_gen.o",
+      "/tmp/me1-build/t2431/readtp.o",
+      "/tmp/me1-build/t2431/stubs.o",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t2431-dispatch/harness.elf"
+    ],
+    "linker_sha256": "e56d18b96bc538f585054e6c8fad1b21b3b6e03d8ee3205019080465929fec67",
+    "linker_version": "GNU ld (GNU Binutils) 2.45.1",
+    "script_sha256": "253e3ea34d4d5df97a4a26c9e8f35f598060095365ce078c219e17cb28a95f7f",
+    "libnx_sha256": "12a59cdfdceab83e39ee129b0275dd803e393e83f19de3922a3b6cc95c767edd",
+    "readtp_sha256": "21a80d4e3a7c1ef9139e2ad17f83184879a6228bfa80e1c940d5980df7e999c8",
+    "stub_count": 75321,
+    "stub_source_sha256": "ffe6d5c235e0d66c3508e0eafd2763f7832fdd2c617a4b0f453c75f4a0e9963a",
+    "elf_sha256": "433737f38db2fcde12ec7b6f78475b8252d6b8d8bdbee9d67b90436b5a19f5dd",
+    "limits": [
+      "All unrelated unresolved game symbols are explicit ret aliases; no game execution or equivalence claim",
+      "Exact original dispatch and libnx readtp member, real Switch linker script; no corpus regenerated",
+      "Final full ELF must independently satisfy check.py; final ISA/NRO/provenance gates remain separate"
+    ]
+  },
+  "resolution": {
+    "task": "T2431",
+    "status": "PASS_ISOLATED_LINKER_COMPATIBILITY",
+    "elf_sha256": "433737f38db2fcde12ec7b6f78475b8252d6b8d8bdbee9d67b90436b5a19f5dd",
+    "map_sha256": "ad991716eaa7b1fab766e8cd63e4db667e39dd42f48ee45f8b78e92dcdf11801",
+    "dispatch_sha256": "63c8e9f53fc45aabd8a6ffaefb19fe98c5f209c140258319a86f3b501f517290",
+    "lookup": "0x0",
+    "tls_symbol": {
+      "info": 22,
+      "index": 15,
+      "value": 0,
+      "size": 8
+    },
+    "tls_alignment": 8,
+    "tcb_bias": 16,
+    "expected_tprel": 16,
+    "resolved_tprel": 16,
+    "instructions": [
+      "0x91400000",
+      "0x91004000"
+    ],
+    "helper": "0x158",
+    "helper_bytes": "60d03bd500fc40f9c0035fd6",
+    "global_approval": false,
+    "limits": [
+      "Only dispatch TLS pair and helper resolution",
+      "Map/member and exact bytes checked; no game execution or runtime TLS allocation proof",
+      "Remaining final ISA/NRO/provenance gates not replaced"
+    ]
+  },
+  "negative_test": {
+    "status": "PASS_REJECT_CORRUPTED_TLS_IMMEDIATE",
+    "returncode": 1,
+    "output_created": false
+  },
+  "evidence": {
+    "dispatch-relocations.txt": "5a012f330881e77e1ca90aeea8080afd8ce2d84a0f3fb894b419b7b5c6b0ee90",
+    "harness.map": "ad991716eaa7b1fab766e8cd63e4db667e39dd42f48ee45f8b78e92dcdf11801",
+    "harness.elf": "433737f38db2fcde12ec7b6f78475b8252d6b8d8bdbee9d67b90436b5a19f5dd",
+    "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "readtp.dis": "fa51f9e172fe52d4ca4349071250ca6b663669a9fc93f1fba924db8b98ca910d",
+    "resolved.dis": "508eaa3c07b879e3082c4d0fe416366e6f97fd6985a0fb6c3fc597ddd95edf19",
+    "tls.txt": "75f05fa5ffa49e0f3e9cc38c97d438ee716d225827d62f17cc1e130a8e9754dc",
+    "recipe.json": "797bf4b90ab93e9c516d12d51047c6352078c7675de184be59d32f70fd481ad0",
+    "check.json": "0f4bcc3ad878693e5483d7b9dbd25c65eac7dc13b85c1a5fda44b7b9adfd6596",
+    "negative-test.json": "b82d9f3cc0dc00a32b68f083513f3f5c264fe6a0c088cfff9b5c8e077e2124de"
+  },
+  "tools": {
+    "harness.py": "2ed812ec0f6dd244cca6251437116a79f3c6861c4ca4d25f86e8c109d53d382a",
+    "check.py": "1a314a9634e936fed5d6ca21fe2c1163894fc04ff134b49838bddd286fefd61e",
+    "negative.py": "c29081cbf61ab90b5bd819443a8456945a6100d771e6ec411fc44bdf7ddab242"
+  },
+  "final_command": "python3 scripts/t2431/check.py --elf <exact-final-Switch-ELF> --map <exact-final-map> --output <resolution-receipt.json>",
+  "final_requirements": [
+    "Run without --harness; map must select exact dispatch hash and libnx.a(readtp.o)",
+    "TLS symbol defined as TLS; ADD HI12/LO12 encode symbol offset plus aligned 16-byte TCB bias",
+    "BL must reach real soft TLS helper; executable bytes must match TPIDRRO_EL0 + load at0x1f8 + ret; veneers require separate audit",
+    "Archive hash must match recorded libnx; stale or changed toolchain/library requires rerun harness",
+    "Full final ELF/archive inventory, relocation/veneer ranges, check_nro and libgcc guards remain mandatory"
+  ],
+  "global_approval": false,
+  "device_used": false,
+  "utc": "2026-12-03T10:30:52.700607+00:00"
+}

@@ -2,6 +2,7 @@
 from pathlib import Path
 import struct,subprocess,json,sys
 W=Path(__file__).resolve().parents[2];O=Path('/mnt/v/masseffect/me1-sw2/out/t2431-dispatch');T=Path('/tmp/me1-build/t2431')
+T.mkdir(parents=True,exist_ok=True)
 b=bytearray((O/'harness.elf').read_bytes());off=struct.unpack_from('<Q',b,32)[0];ent,n=struct.unpack_from('<HH',b,54)
 for i in range(n):
  typ,flags,pos,va,pa,fs,ms,align=struct.unpack_from('<IIQQQQQQ',b,off+i*ent)
