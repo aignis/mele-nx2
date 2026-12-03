@@ -1,6 +1,6 @@
 {
   "task": "T2529",
-  "status": "READY_PENDING_UNIQUE_REVIEW",
+  "status": "DELIVERED_SIZE_PASS",
   "candidate": {
     "local": "V:\\masseffect\\me1-sw2\\out\\t2519-ticket22\\switch\\F4-22-ticket-ME1.nro",
     "remote": "/switch/F4-22-ticket-ME1.nro",
@@ -11,8 +11,8 @@
   "diagnostic_limit": 2,
   "review": {
     "task": "T2526",
-    "status": "PENDING",
-    "required": "Favorable verdict for exact final hashes"
+    "status": "PASS",
+    "form": "Favorable exact-hash verdict relayed by orchestrator"
   },
   "isa": {
     "task": "T2525",
@@ -58,12 +58,14 @@
     "C": 277504958464,
     "V": 200368193536
   },
-  "ftp_opened": false,
+  "ftp_opened": true,
   "instructions": [
     "Abrir F4-22-ticket-ME1.nro; comprobar primero imagen y que supera el cierre PM4 anterior. Si falla, detener prueba, conservar logs y volver a F4. Diagnostico2/2; sin nuevas variantes.",
     "Mantener la misma configuracion de F4: Original1920x1080, relojes998/1007/3200 MHz; no cambiar overlay ni activar trazas.",
     "Si imagen y estabilidad pasan, cargar el mismo guardado y fijar la misma vista para F4 y candidata.",
     "Estabilizar30s y medir3 ventanas de60s por NRO; registrar FPS/SubmitFlip por segundo, dispersion y condiciones.",
     "Conservar los runs separados por build; no atribuir solape fisico sin evidencia ni aceptar rendimiento si falla correccion."
-  ]
+  ],
+  "ftp_closed": true,
+  "ftp_receipt": "metadata/tasks/T2529/ftp.json"
 }
