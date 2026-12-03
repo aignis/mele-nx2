@@ -1,0 +1,44 @@
+{
+  "task": "T2499",
+  "status": "PASS_INCREMENTAL_ISA_ONLY",
+  "candidate": {
+    "switch.map": "326808e5df602529a17f60e07aefd808b814704f4e0f6b8164ce151731dae48f",
+    "switch.elf": "b1adf20212087bc6ba968ebc7554d2cfd7aa92346550ad282ad8c6f0e2f88dda",
+    "switch-nx2.elf": "36ba9be10d4babed792bb0fc67ddbea952b98fe30c6ed7aef07e6ca85fba7875",
+    "F4-22-ME1.nro": "7a1529cbb48c30c2fea246261535bc8381ebc709623e4dd157b4ee966d41ddc8"
+  },
+  "object_sha256": "887137f04b2cb2ac6d76ce17dc843cbb1c70af781e98dcec209dc7675e23cdf0",
+  "archive_sha256": "ba166b2eb24af9f99fa3cd3d2b2d94508dd7a2ed806e30b1974ba881b972033f",
+  "inherited_LOAD_inputs": 552,
+  "preserved_selected_inputs": 536,
+  "archive_members_preserved": 186,
+  "raw_backend_words": 41019,
+  "linked_backend_words": 41019,
+  "linked_spans": 255,
+  "linked_backend_bytes": 163704,
+  "forbidden": 0,
+  "observed_sme_sve": 0,
+  "new_veneers": 0,
+  "evidence": {
+    "object-structure.json": "53219593c709b2f310bec463a77e4b31d7bd86aac77d8c4b1f42fc2a1c687f94",
+    "backend-isa.json": "d29faea1b152fd476291c2cfb90b9a96fd60a2aec800fa0992da47ad325524cf",
+    "archive-members.json": "d85f9830d586da66951e2fbcc921d73ee1818fd55680712f1e87a6f4dd129547",
+    "inherited-inputs.json": "c312f57a14626d06d050ac109803906d016a67c86108bf2b993ffe8e167f87e8",
+    "backend-linked-isa.json": "9a16928b01dac3930d8db93d4304b6fb3e4be64af081937bc6eb9d35bf560243",
+    "backend-final-binding.json": "0313b97d5e9a6d9ca06725c433300adc2a36af2c9608141dd61fc54f25053d4e",
+    "verification-adapter.json": "e14a5a2a33113beeac005ffe1f74e1a28a0362db4e8a13cb0ef6e6d54a405a24",
+    "config.json": "ecad010573d745b07fda531581de823135ca08001febb8b937fafc16703712b7",
+    "dispatch-tls.json": "42b4f68e4038f01b9a371af1d3849b10dbdc6708f5a2259a785b2864356b328c",
+    "guards.json": "83cf28a250a4ae62e042c28ecfff9f12e29ba4ec266cec6e7e414784b5f1b844",
+    "nro-elf-binding.json": "211269363876c4c6ccad8a18fd903f3425acdaae72e7f0869e9983fb0fadb8a1",
+    "segment-coverage.json": "cd674a608722850920f234f5169f2fec83c402a2af3cb293c07450847be1a038",
+    "libgcc-final.json": "d04571b6fcd01919b74b48e70eba1859cf4a8d0788284027392c86abd2cf60b3"
+  },
+  "limits": [
+    "ISA only; no repeated correctness review",
+    "No QEMU/Thor/physical/performance acceptance",
+    "Inherited instructions reuse exact F4 input hashes; known F4 guarded libgcc exclusions preserved",
+    "Final backend instruction scan covers linker relaxation; not relocation target semantic review"
+  ],
+  "utc": "2026-12-03T12:19:34.278525+00:00"
+}
