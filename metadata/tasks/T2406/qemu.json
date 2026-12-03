@@ -1,0 +1,316 @@
+{
+  "status": "PASS_IDENTICAL_GAME_HOOK_PATH_QEMU",
+  "selected_sites": [
+    {
+      "chunk": "code_174.o",
+      "pc": "0x8fdd2a",
+      "event": 1,
+      "value_register": "xzr"
+    },
+    {
+      "chunk": "code_174.o",
+      "pc": "0x8fdf79",
+      "event": 2,
+      "value_register": "x20"
+    },
+    {
+      "chunk": "code_174.o",
+      "pc": "0x8fdf80",
+      "event": 3,
+      "value_register": "xzr"
+    },
+    {
+      "chunk": "code_174.o",
+      "pc": "0x8fd777",
+      "event": 4,
+      "value_register": "x19"
+    },
+    {
+      "chunk": "code_174.o",
+      "pc": "0x8fd732",
+      "event": 5,
+      "value_register": "x21"
+    }
+  ],
+  "runs": [
+    {
+      "active": null,
+      "scenario": "valid",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-None-valid.log",
+      "sha256": "e58dc57aebcb67b9bee6d8b68b52f242a3bd5617512c42ebe4ca7b1e9f3d330d"
+    },
+    {
+      "active": null,
+      "scenario": "past_W",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-None-past_W.log",
+      "sha256": "3a2ac8cd59f2d107039f851c4fd842284496a1c61d6f42d45d33dbad2c229bd9"
+    },
+    {
+      "active": null,
+      "scenario": "early_reset",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-None-early_reset.log",
+      "sha256": "c1c2229485d9b94ff940a3621b2c44571e0a38c80e4dc05dbb5f300876ad11b8"
+    },
+    {
+      "active": null,
+      "scenario": "live",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-None-live.log",
+      "sha256": "7dff196fc02e9e759f6d1ef3e1622164dd8002c7f6c8a561f1714051cd93fc2a"
+    },
+    {
+      "active": null,
+      "scenario": "unowned",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-None-unowned.log",
+      "sha256": "c386e4c5c43ef304fc66d445067d4c0c4397212217c4387322a2f22fa42c1b21"
+    },
+    {
+      "active": null,
+      "scenario": "release",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-None-release.log",
+      "sha256": "0b7b29e333d91fd7105bc75aa70c2879cd25a9c4e7f898394047777530ce0825"
+    },
+    {
+      "active": null,
+      "scenario": "range",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-None-range.log",
+      "sha256": "a2a1af831866fba814f926525818ffeab921d64b4e5bb8480daccedf7db1f903"
+    },
+    {
+      "active": null,
+      "scenario": "reentry",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-None-reentry.log",
+      "sha256": "199b161550454b77e5d386351d89dfc85b09b73185d4559a5b9ff17ac30be39a"
+    },
+    {
+      "active": null,
+      "scenario": "overlap",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-None-overlap.log",
+      "sha256": "2a6c58fed56733f558a5bbc22c1fefcdfaedfe5c259167acbd5475c856af5631"
+    },
+    {
+      "active": null,
+      "scenario": "W",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-None-W.log",
+      "sha256": "ec3b6b3aa3077f4682c680ee30192cdbfd133a4b499bdfa62519c4cf236884f1"
+    },
+    {
+      "active": null,
+      "scenario": "R",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-None-R.log",
+      "sha256": "75064ea9c3035536d5f0d5bb25c4cc9e1d9fcdfa3464d8b58bcba3188d43db9a"
+    },
+    {
+      "active": null,
+      "scenario": "reset",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-None-reset.log",
+      "sha256": "561128ae158ae0e63478a86ad8d200c0a5528656867a3d4d274b1bdf5aa6594f"
+    },
+    {
+      "active": false,
+      "scenario": "valid",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-False-valid.log",
+      "sha256": "66ef1310f8a20dbc5076796c21a0d5f8d0e9802dab83fc9aa687af28629d02f0"
+    },
+    {
+      "active": false,
+      "scenario": "past_W",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-False-past_W.log",
+      "sha256": "5c88afd4ded2d3a8a8cccc2196bf6fc0c6745798a919bcd1f90f3bf1ea0a402e"
+    },
+    {
+      "active": false,
+      "scenario": "early_reset",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-False-early_reset.log",
+      "sha256": "2a47bd8a7fcf84e06ba652e609898edc5bb79cd5f2bb4a81c418bd2821cc653c"
+    },
+    {
+      "active": false,
+      "scenario": "live",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-False-live.log",
+      "sha256": "63252a84845ab9935de4f59ed2bc3bfc3e634d5005849bfc4b866854154b7f57"
+    },
+    {
+      "active": false,
+      "scenario": "unowned",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-False-unowned.log",
+      "sha256": "73464a9ad3d2c87d6f0bbcf7807b412531728d43d5231d17b74616563dd8cbba"
+    },
+    {
+      "active": false,
+      "scenario": "release",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-False-release.log",
+      "sha256": "42fc61b935a049dc0ae9c907242a13334bd6fd682bf43bd4d01b3e8700501cbc"
+    },
+    {
+      "active": false,
+      "scenario": "range",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-False-range.log",
+      "sha256": "314759419fb75b988f8236022fa8b5bb8456a945e9ee2cb06da68f96e930ed9c"
+    },
+    {
+      "active": false,
+      "scenario": "reentry",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-False-reentry.log",
+      "sha256": "0b6a47dcf0a28806545e076e55c87efbdd0e108a74b208749f833938aea1ac95"
+    },
+    {
+      "active": false,
+      "scenario": "overlap",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-False-overlap.log",
+      "sha256": "70b6c7d76ac6fd6cb5c420d59188006ef2d996d5c3cafcb54af8689d01b0d579"
+    },
+    {
+      "active": false,
+      "scenario": "W",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-False-W.log",
+      "sha256": "a7eff396830664461a880763c2bd746fa0f76d085951e067f5d58bbc266236e8"
+    },
+    {
+      "active": false,
+      "scenario": "R",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-False-R.log",
+      "sha256": "44f1148d2123686b44bdd97dc318fb62ab2f272d499a3ee7fd968e504a3a978c"
+    },
+    {
+      "active": false,
+      "scenario": "reset",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-False-reset.log",
+      "sha256": "85ca5ab3e1fbf5ed9f9c84ba4a5a9e3d033541fdb3326f9939ae5a7b76a6fd0b"
+    },
+    {
+      "active": true,
+      "scenario": "valid",
+      "rc": 0,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-True-valid.log",
+      "sha256": "a174a1203baadfe12a4f286cb1f0bc926240a245d6caa3b45b442f8c334393bc"
+    },
+    {
+      "active": true,
+      "scenario": "past_W",
+      "rc": -6,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-True-past_W.log",
+      "sha256": "55ba65cd60a745cd9b627bc5b121eced825d82924ced2688a142edd1e8d18bd4"
+    },
+    {
+      "active": true,
+      "scenario": "early_reset",
+      "rc": -6,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-True-early_reset.log",
+      "sha256": "6fe063c03276b9edbee23acaddf6fd71f53c8b6940196039b33495059b42c474"
+    },
+    {
+      "active": true,
+      "scenario": "live",
+      "rc": -6,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-True-live.log",
+      "sha256": "2274ac5c74ac1e85304f8e786124f8a4be5372e38321be08013c82af5479bb3c"
+    },
+    {
+      "active": true,
+      "scenario": "unowned",
+      "rc": -6,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-True-unowned.log",
+      "sha256": "e2aa3246bbf48d92f1f9c3de15cbb204c67479ed323191449c3b78fc3e2c4334"
+    },
+    {
+      "active": true,
+      "scenario": "release",
+      "rc": -6,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-True-release.log",
+      "sha256": "92432a7308e24723529ad510cf6711b0cd0c33fda42ecd7ec9cc1573dcedd8af"
+    },
+    {
+      "active": true,
+      "scenario": "range",
+      "rc": -6,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-True-range.log",
+      "sha256": "07e2c16727387de704af8e6d6b79ea347813e87790961193e47eb29000e9fe5c"
+    },
+    {
+      "active": true,
+      "scenario": "reentry",
+      "rc": -6,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-True-reentry.log",
+      "sha256": "23b640660087720d73a2b72c74caea9b9447db048e5e856f92a0fc1d9d573ef2"
+    },
+    {
+      "active": true,
+      "scenario": "overlap",
+      "rc": -6,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-True-overlap.log",
+      "sha256": "3f1f183f9db8b1b68ecdee8dd01a49512ce9a9544c4ce62a65f8cdff5968869c"
+    },
+    {
+      "active": true,
+      "scenario": "W",
+      "rc": -6,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-True-W.log",
+      "sha256": "baacffe4d3f722e3e2c5fd5d28653bb67c97c61a9b6701b9b9ee7b0ac31d296e"
+    },
+    {
+      "active": true,
+      "scenario": "R",
+      "rc": -6,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-True-R.log",
+      "sha256": "f6508fc321298f7c061c46dd08227e49a5e62b86800a6e8af4c3b4569340902c"
+    },
+    {
+      "active": true,
+      "scenario": "reset",
+      "rc": -6,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2406/bank-True-reset.log",
+      "sha256": "96dd4b384aa6a4c740ddc4c356a33a24b770346b8bb14ccf80e790349cc58550"
+    }
+  ],
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-O2",
+    "-pthread",
+    "-march=armv8.4-a",
+    "-mno-outline-atomics",
+    "/tmp/me1-build/t2406/bank.c",
+    "/tmp/me1-build/t2406/bank.S",
+    "/mnt/v/masseffect/me1-sw2/out/t2406/objects/witness.o",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2406/witness-bank"
+  ],
+  "binary_sha256": "544da7e6e1158f5113f898a3571def99f5b0c5713db87a0bc592fce499702605",
+  "selected_witness_object": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2406/objects/witness.o",
+    "sha256": "32fb44ee05eb2779cf8ea0481fd88a56ac9a220a633c20e66a69ccb6a3acbce6"
+  },
+  "inputs": {
+    "/tmp/me1-build/t2406/bank.c": "4429c840fe05c7898ce5e1777048316bf0ea04e1e84fa7767d6b208ec36fbfed",
+    "/tmp/me1-build/t2406/bank.S": "b8841a938ddb4074018dfc16c36c6b1992df8407c4fd21450522f6ba16c228b2",
+    "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2406/witness.c": "4c8ef7eaa6b355874bd7da42f70f495778bfd0f5fc6580b9f261ae20129660ac"
+  },
+  "limits": [
+    "Hook generator and observer identical to instrumented game; bank supplies synthetic cursors, not guest enqueue execution",
+    "QEMU checks activation and failures, not native timing or weak memory"
+  ]
+}

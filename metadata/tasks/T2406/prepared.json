@@ -1,6 +1,6 @@
 {
   "task": "T2406",
-  "status": "PREPARED_STRESS_CANDIDATE_NO_THOR",
+  "status": "PASS_PREPARED_NATIVE_STRESS_PENDING",
   "base": "9c1d2ed66747d2ea430f4b440a3eb9c3b8242f41",
   "instrumented_sites": {
     "1": 456,
@@ -16,11 +16,11 @@
   },
   "stress_elf": {
     "path": "/mnt/v/masseffect/me1-sw2/out/t2406/thor-ring-stress.elf",
-    "sha256": "8d3d2084464257e9c64e216594c0ffe8561cd021e06af20c2fad2ac511b33470",
+    "sha256": "8878e5368ab161982ec7efe53ce79e7a3d33b118afd88ddb6f42786383c3a040",
     "bytes": 168927976
   },
   "activation": "ME1_RING_WITNESS=1; absent/default OFF",
-  "scope": "Real guest instruction sites for index0: 456 flag=1 reservation entries, 680 W publications, 679 flag=0 exits, one completion ADD R, five MOV R (initial path plus four alternate wrap paths). Conditional consumers skip descriptors other than 0x27477a8.",
+  "scope": "Real guest instruction sites for index0: 456 flag=1 reservation entries, 680 W publications, 679 flag=0 exits, one completion ADD R (rejects return beyond W), five guarded MOV R resets (initial path plus four alternate wrap paths). Conditional consumers skip descriptors other than 0x27477a8.",
   "cost": {
     "hook_instructions": 85,
     "stack_bytes": 800,
@@ -46,11 +46,11 @@
   "files": {
     "manifest.json": {
       "path": "out/t2406/manifest.json",
-      "sha256": "af267ce239d6eee3f06577683ab0ff7cf11445b04bed9650583849fa92fbe7c4"
+      "sha256": "9de57ab3ab221895fbc8b356009d596c846004ebea7eb0d63b329e5e979518e8"
     },
     "thor-manifest.json": {
       "path": "out/t2406/thor-manifest.json",
-      "sha256": "5c5761d4c09f87cb6193fb6480c859c8ebf8971d70f8f9de3a34557bdcae69a4"
+      "sha256": "a39ae073430fee63bd7901e41de61eed4dfb81f1f0d6a7ea0a7dd8db30bc7bf6"
     },
     "probe-proof.json": {
       "path": "out/t2406/probe-proof.json",
@@ -60,5 +60,15 @@
       "path": "out/t2406/cost.json",
       "sha256": "df3236e2d8db6a4d41e6663ddde462a93f10d45609b273dbf918158a4860dd41"
     }
-  }
+  },
+  "bank_gate": {
+    "status": "PASS_IDENTICAL_GAME_HOOK_PATH_QEMU",
+    "runs": 36,
+    "selected_witness_object": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2406/objects/witness.o",
+      "sha256": "32fb44ee05eb2779cf8ea0481fd88a56ac9a220a633c20e66a69ccb6a3acbce6"
+    },
+    "sha256": "bd7eaf0bd893db05adb9e5996e355aa2aff6d11e4aee18bbeaf44ec8fc01a597"
+  },
+  "compile_receipts": 61
 }

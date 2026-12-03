@@ -18,6 +18,7 @@ def main():
  ret=dict(guest_pc=m['ret_probe']['guest_ret'],original=m['ret_probe']['original'])
  proof=resolve(list(sources.values()),syms,word,m['application_probes']+m['task_probes']+[ret]);m['ret_probe']['host_pc']=ret['host_pc'];m['ret_probe']['success_host_pc']=hex(syms[m['ret_probe']['success_symbol']])
  m.update(task='T2406',status='STRESS_ONLY_OFF_DEFAULT_NOT_RUN',binary=x['binary'],link_command=x['link_command'],retained_inputs=x['retained_inputs']+[dict(path=r['object'],sha256=r['object_sha256']) for r in x['rows']]+[dict(path=x['witness']['object'],sha256=x['witness']['object_sha256'])],environment=x['environment'])
+ m.update(scope='T2406 stress diagnostics only; OFF by default; not a THOR-2 performance artifact',claims=['Native execution pending; no game correctness, speedup or ring safety acceptance'],stress_receipt_sha256=sha(O/'manifest.json'))
  (O/'thor-manifest.json').write_text(json.dumps(m,indent=2)+'\n');(O/'probe-proof.json').write_text(json.dumps(proof,indent=2)+'\n')
  (O/'symbols.json').write_text(json.dumps({k:hex(v) for k,v in syms.items() if k in ['g_arena','g_threads','me1_ring_witness']},indent=2)+'\n')
  from transform import hook
@@ -26,7 +27,7 @@ def main():
  assert not re.search(r'\b(?:casal|casa|casl|swpal|swpa|swpl|ldaddal|ldadda|ldaddl|dmb|dsb)\b',dis)
  (O/'cost.json').write_text(json.dumps(static,indent=2)+'\n')
  traces=[]
- for p in sorted(O.glob('bank-*.log')):
+ for p in [Path(r['trace']) for r in json.loads((O/'bank-results.json').read_text())['runs']]:
   z=p.with_suffix('.log.gz');z.write_bytes(gzip.compress(p.read_bytes(),mtime=0));traces.append(dict(path=str(z),sha256=sha(z),raw_sha256=sha(p)))
  (O/'trace-index.json').write_text(json.dumps(traces,indent=2)+'\n')
  print('PASS rebased probes',len(proof),'static hook instructions',static['hook_instructions'])
