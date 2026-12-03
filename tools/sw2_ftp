@@ -1128,12 +1128,60 @@ def cmd_collect_batch(args):
     return 0 if receipt['complete'] else 3
 
 
+def cmd_restore_nro_batch(args):
+    """Restore approved SD candidates with SIZE verification; never RETR/STOR/delete."""
+    spec=json.loads(Path(args.manifest).read_text());items=spec['files'];seen=set()
+    for item in items:
+        name=item['name']
+        if not re.fullmatch(r'[A-Za-z0-9_-]+-ME1\.nro',name) or name in seen:
+            raise ValueError('Invalid or duplicate NRO name')
+        seen.add(name)
+        if not re.fullmatch('[0-9a-f]{64}',item['sha256']) or type(item['bytes']) is not int or item['bytes']<=0:
+            raise ValueError('Invalid approved identity')
+    if not items:raise ValueError('Empty restoration batch')
+    report=dict(task=spec.get('task'),complete=False,files=[],moves=[],identity_verification='Remote SIZE against approved receipts; no remote content hash claimed')
+    try:
+        with ftp_connect(args.host,args.port,args.timeout,attempts=1) as ftp:
+            active=set(list_entries(ftp,'/switch'));old=set(list_entries(ftp,'/switch/old'))
+            if '133-savedata-names-ME1.nro' not in active:raise ValueError('Reference 133 absent')
+            # Verify every source before making any remote modification.
+            for item in items:
+                name=item['name'];source='/switch/'+name if name in active else '/switch/old/'+name
+                if name not in active and name not in old:raise ValueError('Candidate absent: '+name)
+                count=ftp_size(ftp,source)
+                if count!=item['bytes']:raise ValueError('SIZE mismatch: '+source)
+                report['files'].append(dict(item,source=source,remote='/switch/'+name,remote_size=count))
+            for item in report['files']:
+                if item['source']!=item['remote']:
+                    ftp.rename(item['source'],item['remote']);report['moves'].append(dict(source=item['source'],destination=item['remote']))
+                    write_json(args.receipt,report)
+                if ftp_size(ftp,item['remote'])!=item['bytes']:raise ValueError('Final SIZE mismatch')
+                item['verified']=True
+            keep=seen|{'133-savedata-names-ME1.nro'}
+            for name in sorted(active-keep):
+                if not name.endswith('-ME1.nro'):continue
+                target=name if name not in old else spec['task']+'-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+name
+                if target in old:raise ValueError('Archive collision')
+                ftp.rename('/switch/'+name,'/switch/old/'+target)
+                report['moves'].append(dict(source='/switch/'+name,destination='/switch/old/'+target));old.add(target)
+                write_json(args.receipt,report)
+            report['inventory']=dict(switch=list_entries(ftp,'/switch'),old=list_entries(ftp,'/switch/old'))
+            report['complete']=all(x['name'] in report['inventory']['switch'] for x in items)
+    except (OSError,EOFError,ftplib.Error,ValueError) as exc:
+        report['error']=f'{type(exc).__name__}: {exc}'
+    finally:
+        write_json(args.receipt,report)
+    print(json.dumps(report,indent=2));return 0 if report['complete'] else 3
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sw2_ftp", description="Switch 2 (kaiHEN) FTP CLI (never deletes remote files)")
     p.add_argument("--host", default=DEFAULT_HOST, help=f"FTP host (default: {DEFAULT_HOST})")
     p.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"FTP port (default: {DEFAULT_PORT})")
     p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
     sub = p.add_subparsers(dest="cmd", required=True)
+    restore=sub.add_parser('restore-nro-batch',help='Restore approved NROs from old; SIZE only, archive inactive ME1 candidates')
+    restore.add_argument('manifest');restore.add_argument('--receipt',required=True);restore.set_defaults(func=cmd_restore_nro_batch)
     sub.add_parser("self-test", help="Run offline regression checks").set_defaults(func=cmd_self_test)
     p_diag=sub.add_parser('diagnose-path',help='One-connection CWD/PWD/LIST/relative+absolute SIZE; no RETR or mutations')
     p_diag.add_argument('remote');p_diag.add_argument('--receipt',required=True)
