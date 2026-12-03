@@ -1,0 +1,163 @@
+{
+  "task": "T2460",
+  "utc": "2026-12-03T11:09:30.517584+00:00",
+  "base": "0c263a5562bb9a1150f47a9509bb83cf7db9e778",
+  "status": "PASS_SELECTIVE_HARNESS_INTEGRATION_ONLY",
+  "imports": [
+    {
+      "path": "scripts/t2450/active.h",
+      "source_commit": "11e41b14528948e208803945193a2f6bb02496d3",
+      "blob": "582d1dd5bfcab8ce348cb2b3e5f6d787736ab20d",
+      "already_in_integration": false
+    },
+    {
+      "path": "scripts/t2450/bank.c",
+      "source_commit": "11e41b14528948e208803945193a2f6bb02496d3",
+      "blob": "a035fd0d2a05a41ce76085d5c7c879d58b71ca08",
+      "already_in_integration": false
+    },
+    {
+      "path": "scripts/t2450/monitor.py",
+      "source_commit": "11e41b14528948e208803945193a2f6bb02496d3",
+      "blob": "58fa9b294a5684b984a74b9b227d3a93f179d633",
+      "already_in_integration": false
+    },
+    {
+      "path": "scripts/t2450/recipe.md",
+      "source_commit": "11e41b14528948e208803945193a2f6bb02496d3",
+      "blob": "99c4c913643c1815c93fececf88cb1786aa60d17",
+      "already_in_integration": false
+    },
+    {
+      "path": "scripts/t2450/test.py",
+      "source_commit": "11e41b14528948e208803945193a2f6bb02496d3",
+      "blob": "7803c653b1d815e5b94872f09d25a085227a3f20",
+      "already_in_integration": false
+    },
+    {
+      "path": "metadata/tasks/T2453/verification.json",
+      "source_commit": "8c543edcaa380e2dda6fc2c54a6ad1a09bba943f",
+      "blob": "88305501fd72367b3e521991e15a08cf2c3d32e8",
+      "already_in_integration": false
+    },
+    {
+      "path": "scripts/t2453/build.py",
+      "source_commit": "8c543edcaa380e2dda6fc2c54a6ad1a09bba943f",
+      "blob": "c8dc8349ab30beb59faf46831a6d5eca5e2ae8a8",
+      "already_in_integration": false
+    },
+    {
+      "path": "scripts/t2453/integration.h",
+      "source_commit": "8c543edcaa380e2dda6fc2c54a6ad1a09bba943f",
+      "blob": "cdb2267f9c0a9b79326f8e32a3187792b084163f",
+      "already_in_integration": false
+    },
+    {
+      "path": "scripts/t2453/monitor.py",
+      "source_commit": "8c543edcaa380e2dda6fc2c54a6ad1a09bba943f",
+      "blob": "9e051f13f2ae14bbc38aa18af7c46a46ac93e055",
+      "already_in_integration": false
+    },
+    {
+      "path": "scripts/t2453/package.py",
+      "source_commit": "8c543edcaa380e2dda6fc2c54a6ad1a09bba943f",
+      "blob": "e3db0072fc0dcb1c7c21a5fab6b5e5f54eebac9b",
+      "already_in_integration": false
+    },
+    {
+      "path": "scripts/t2453/recipe.md",
+      "source_commit": "8c543edcaa380e2dda6fc2c54a6ad1a09bba943f",
+      "blob": "70a6f86cbf587dfefb5ed5b7ee9403c16bcd1a65",
+      "already_in_integration": false
+    },
+    {
+      "path": "scripts/t2453/test.py",
+      "source_commit": "8c543edcaa380e2dda6fc2c54a6ad1a09bba943f",
+      "blob": "caf83bc7c6273553ad19302d9bc94b66fef11f70",
+      "already_in_integration": false
+    },
+    {
+      "path": "scripts/t2453/transform.py",
+      "source_commit": "8c543edcaa380e2dda6fc2c54a6ad1a09bba943f",
+      "blob": "3a58d7eb249cfb16e251a49e2683904e04115355",
+      "already_in_integration": false
+    }
+  ],
+  "already_present_via_T2457": {
+    "receipt": "metadata/tasks/T2457/receipt.json",
+    "combined_binary": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2457-combined-stress/thor-audio-active-stress.elf",
+      "sha256": "7dcd9c6a096dcbebb98b2ce6669204ad8941caff03d10ea7040b4e6216bf161d",
+      "bytes": 169005208
+    },
+    "note": "Composition scripts, corrected witness/audio integration and offline combined ELF gates already present; original T2450/T2453 source directories and final T2453 receipt absent before this task",
+    "base_verification_sha256": "4593e9ccf095c5c49a5cc24c97a79bb340ed57e5398fdffd355c0e8f34874f7a",
+    "final_T2453_receipt_sha256": "beb788538cc5fbe4aea838a2588a0b79642dcf4ea1dbca530c6ff8ae7d57403d",
+    "note_verification": "T2457 used earlier published local verification; T2453 final receipt additionally seals prepared package. Historical T2457 binding retained, not rewritten."
+  },
+  "preserved_artifacts": [
+    {
+      "name": "control",
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2328-af-variant\\lift-host-thor-af-t2328",
+      "bytes": 284940808,
+      "sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3"
+    },
+    {
+      "name": "candidate",
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-thor\\thor.elf",
+      "bytes": 168340712,
+      "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2"
+    },
+    {
+      "name": "nro",
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\F4-ME1.nro",
+      "bytes": 122675256,
+      "sha256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3"
+    },
+    {
+      "name": "switch.elf",
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\switch.elf",
+      "bytes": 231162000,
+      "sha256": "789a9c1d99b95db930f1ebfee9a026cf6bf9e8bedf545907efcb091367d80d5f"
+    },
+    {
+      "name": "switch-nx2.elf",
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\switch-nx2.elf",
+      "bytes": 231162000,
+      "sha256": "94e877a6571f10aa45bb667b49e891744d24797d6f03f4cb731a81d26e20cd91"
+    },
+    {
+      "name": "T2457",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2457-combined-stress/thor-audio-active-stress.elf",
+      "sha256": "7dcd9c6a096dcbebb98b2ce6669204ad8941caff03d10ea7040b4e6216bf161d",
+      "bytes": 169005208
+    },
+    {
+      "name": "T2453",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2453/thor-active-stress.elf",
+      "sha256": "3048dad507bae09cd98b177e050285b479dc0fd6ae7a173ea6b957e218d37ab1",
+      "bytes": 168938904
+    }
+  ],
+  "checks": [
+    "Git blob equality for every imported file (checkout CRLF accounted for)",
+    "Python AST and JSON parse",
+    "Recomputed SHA256 and size for F4 NRO, Switch ELF, paired Thor ELF, T2453 and T2457 diagnostic ELF",
+    "No builds, no repeated device tests, no FTP"
+  ],
+  "closable_scopes": {
+    "T2450": "isolated active-pad harness preparation and offline route checks",
+    "T2453": "isolated composed harness, E1 launcher and offline gates only",
+    "T2457": "combined audio/active diagnostic ELF preparation and offline gates only",
+    "T2460": "selective integration and publication"
+  },
+  "pending": [
+    "E1 concurrent active stress with ring witnesses and audio playback loop coverage",
+    "Native ARM audio bank result; no runtime/audio acceptance inferred from preparation",
+    "No FTP until remaining gates and orchestration authorization"
+  ],
+  "disk_free_bytes": {
+    "C:/": 273077252096,
+    "V:/": 207195734016
+  }
+}
