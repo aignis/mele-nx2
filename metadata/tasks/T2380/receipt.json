@@ -1,0 +1,91 @@
+{
+  "task": "T2380",
+  "status": "PASS_LOCAL_ORDER_DELTA_READY_FOR_COMPOSITION_NOT_4_2_CLOSED",
+  "utc": "2026-12-03T09:38:53.791122+00:00",
+  "base": "2ac65262a7fbc623f43ef5454ac2fc84d57d9ba5",
+  "tested_commit": "31c92fdfb0750c1103917b9061dcb14443a4c7a8",
+  "prior_mechanism_commit": "b2da243bc2493f548a0adf08d54f3afad7d5c958",
+  "consumer_identity_commit": "e50078ff559fec6d90b92a3c8596e7d0aa9619a1",
+  "changes": {
+    "return_ADD_full_barrier_before": 1,
+    "direct_R_reads_full_barrier_after": 912,
+    "corpus_files": 60,
+    "existing_wrap_fences_preserved": 4,
+    "producer_serialization_added": 0
+  },
+  "commands": [
+    "python scripts/t2357/test.py",
+    "python scripts/t2380/test.py",
+    "python scripts/t2380/compose.py --root V:/masseffect/me1-sw2 --out V:/masseffect/me1-sw2/out/t2380-ring-reuse",
+    "python scripts/t2380/prepare.py V:/masseffect/me1-sw2/out/t2380-ring-reuse",
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2380/test.py /mnt/v/masseffect/wt-e1-plan-runtime /mnt/v/masseffect/me1-sw2/out/t2380-ring-reuse"
+  ],
+  "proof": {
+    "unit_rejections_original": 19,
+    "unit_rejections_changed_ADD": 3,
+    "role_rejection": true,
+    "event_model_hazards": {
+      "relaxed": 75,
+      "return_only": 3,
+      "protected": 0
+    },
+    "QEMU_handoffs": 200000,
+    "admission_cases": 13752,
+    "wrapped_admissions": 696,
+    "padded_admissions": 6120
+  },
+  "composition": "Apply sealed plans to original t2354-f41 emitted sources before existing F3-AF transforms, or use patched.s files in out/t2380-ring-reuse. This task does not regenerate or compile the corpus; E2 owns corpus composition. All original instructions are preserved byte-for-byte after removing inserted DMB annotations.",
+  "limits": [
+    "Local ordering only; producer guards/exclusion pending investigator. Barriers cannot prevent simultaneous producers reserving the same slot.",
+    "No claim that 913 barriers is globally minimal; observation restores prior F3 ordering conservatively. No additional fences on four already fenced wrap transitions.",
+    "Directed event model uses documented ordering edges, not full ARM axioms; herd7 unavailable. QEMU functional activation does not predict weak-memory hardware outcomes.",
+    "No Thor, relaxed game, SD, NRO or performance acceptance; full 4.2/4.3 gates remain.",
+    "guest_context.S checkout differs from blob by EOL; bank compiles exact committed Git blob snapshots and verifies SHA, without modifying runtime."
+  ],
+  "references": [
+    "https://support.arm.com/documentation/102336/0100/Data-Memory-Barrier",
+    "https://support.arm.com/documentation/102336/0100/Memory-ordering",
+    "https://www.kernel.org/doc./html/latest/dev-tools/lkmm/docs/control-dependencies.html"
+  ],
+  "artifacts": {
+    "bank.json": {
+      "path": "out/t2380-ring-reuse/bank.json",
+      "bytes": 4784,
+      "sha256": "db8162979d696139c1e2410e2c60263fe1523624a7a7e9832b533b7b00b2a425"
+    },
+    "comparison.json": {
+      "path": "out/t2380-ring-reuse/comparison.json",
+      "bytes": 413198,
+      "sha256": "cb8eb78e8a6a2550a988f5a3fde2c12fb13d14f8f15a8e69dc87bacf148d4711"
+    },
+    "composition.json": {
+      "path": "out/t2380-ring-reuse/composition.json",
+      "bytes": 22074,
+      "sha256": "db8e5c4b1d944521d2958e4a6d6aabad98496cccfb5080f84ee74482c7d7ddff"
+    },
+    "relaxed": {
+      "path": "out/t2380-ring-reuse/relaxed",
+      "bytes": 785744,
+      "sha256": "4c42ea2b6c45fc26b40f611da927e74a8166e4b3cb60f9c2df5d6067d01aa277"
+    },
+    "protected": {
+      "path": "out/t2380-ring-reuse/protected",
+      "bytes": 785744,
+      "sha256": "140ed6a46db27ce0b71f8380cfcebcb6ce0922e73704bad54f5d69dfca7d3d1c"
+    },
+    "relaxed.dis": {
+      "path": "out/t2380-ring-reuse/relaxed.dis",
+      "bytes": 1966,
+      "sha256": "3bec8aafd2a2e1aee0c1772fd7faf2b563c018314cc9128b7c9e79ed90429802"
+    },
+    "protected.dis": {
+      "path": "out/t2380-ring-reuse/protected.dis",
+      "bytes": 1974,
+      "sha256": "dbc648cfd2b569d991927734771c3f51dea5b5f7cc25caf1e01a09715e2b4b11"
+    }
+  },
+  "disk_free_bytes": {
+    "C": 253792161792,
+    "V": 225047740416
+  }
+}

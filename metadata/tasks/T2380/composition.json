@@ -1,0 +1,462 @@
+{
+  "task": "T2380",
+  "status": "PASS_LOCAL_ORDER_COMPOSITION_ONLY",
+  "sites": 913,
+  "observations": 912,
+  "return_add": 1,
+  "groups": [
+    {
+      "source": "out/t2354-f41/emitted/code_154/code_154.s",
+      "source_sha256": "f77413ead09126dea1fe8c22fc658e833aebd83c58da5357fee3364be4582e1d",
+      "output": "out\\t2380-ring-reuse\\code_154\\patched.s",
+      "output_sha256": "81fbebfa7f23495214106950101d97d5582df79c42184ec4660c9a951cdee620",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_160/code_160.s",
+      "source_sha256": "ac7737956033c549cba3722dca627c1caacc1cd884dd7a5bc98427c3f5797e35",
+      "output": "out\\t2380-ring-reuse\\code_160\\patched.s",
+      "output_sha256": "92e34ee7393ebb9172509d1e4d6df6689f16641c71ab3a01cca3bf8605086c6f",
+      "sites": 8
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_161/code_161.s",
+      "source_sha256": "8b85026f6774b89425a8c933a3f222d3285f99f06f65a3ac58f58b1306d5b44e",
+      "output": "out\\t2380-ring-reuse\\code_161\\patched.s",
+      "output_sha256": "ab2d5f48b98ea0e064d4c003ca83307f3be2786cbb3d96828671f24300fac740",
+      "sites": 8
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_164/code_164.s",
+      "source_sha256": "532a4968065c195771d1cbaf0b64af7de79bf5043fc71cb6d2f9a96eb3525977",
+      "output": "out\\t2380-ring-reuse\\code_164\\patched.s",
+      "output_sha256": "8f776e80525ecd6dc28039a4922109e68913c1e4d0a0e434f61a9f770332f0ee",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_166/code_166.s",
+      "source_sha256": "d10a043e518bd5ea289763ce9e404cb3d5869313b1a1f455b02522cd3f23dc04",
+      "output": "out\\t2380-ring-reuse\\code_166\\patched.s",
+      "output_sha256": "90787cace4c20d0808043fd519207984c9e63a6dd900141fe449dc9b3564e80d",
+      "sites": 64
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_170/code_170.s",
+      "source_sha256": "26cff2f1ebd4f45b3f3055a19323780e0296722b2b3876bfed0562199520eb25",
+      "output": "out\\t2380-ring-reuse\\code_170\\patched.s",
+      "output_sha256": "0b1c1f85fd5e787eca67bcf4477dd058141f09306b5f07b57a38d04d90fd3454",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_173/code_173.s",
+      "source_sha256": "598908dbc5b927e0979429a82801591ea5c453c581cb92cd44f0f098b239286b",
+      "output": "out\\t2380-ring-reuse\\code_173\\patched.s",
+      "output_sha256": "9ba4f28efe92fe723c7de53ac5406a73f05960d0da8a26516fb7481c243688af",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_174/code_174.s",
+      "source_sha256": "f92663f6a835c925cabe38a530aa3de19f1b699e71872a57e761465c9c443ea7",
+      "output": "out\\t2380-ring-reuse\\code_174\\patched.s",
+      "output_sha256": "daaaf5e35f432d11d8ed547510c60badd86c6c57b5cf113bfd62ecd94af02dd4",
+      "sites": 25
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_175/code_175.s",
+      "source_sha256": "b32a475083ac98258e76411a5ec6eab3a2d3276f735567fa656459d66d8d1387",
+      "output": "out\\t2380-ring-reuse\\code_175\\patched.s",
+      "output_sha256": "720e63abefeb4101ea0f6fe0774b2dbd500fae3b7db8d31c7aa9c67339f6c654",
+      "sites": 24
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_176/code_176.s",
+      "source_sha256": "3149bf0f4b50cd0b0fa0faaa209a2bd30f5bdb185446b7f805cf1a6fb6650441",
+      "output": "out\\t2380-ring-reuse\\code_176\\patched.s",
+      "output_sha256": "4f34a7755b5eedda92c48c3f74e4be9e6d2c2f7061763ff4662661b21f175a36",
+      "sites": 12
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_177/code_177.s",
+      "source_sha256": "471f16f9b2bd4a199152fa9d0f6de3f991196f27ddec0fa3b8f3880ef4e89f60",
+      "output": "out\\t2380-ring-reuse\\code_177\\patched.s",
+      "output_sha256": "a9600f3550dad6480bf380dd5e9b2b5ec2886e3fc69f055702bb047d7f76bc65",
+      "sites": 24
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_194/code_194.s",
+      "source_sha256": "88a5a61156cc892232147197749daf551b8f7f7c8773450e3c7893baf4f5043e",
+      "output": "out\\t2380-ring-reuse\\code_194\\patched.s",
+      "output_sha256": "8bf1fe2e1031a93e25c7dbb61eee1688bd68b88aaf138588a460c7dddb95ce5d",
+      "sites": 16
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_195/code_195.s",
+      "source_sha256": "499f97dc212b8f3a260092458ebdde018a0a3bd247f4e3b99de305059435f2b2",
+      "output": "out\\t2380-ring-reuse\\code_195\\patched.s",
+      "output_sha256": "7027b6f511a9e1ae9d8d4c4d670cfc62d446a1d2cf60cb6fdaa5f373dc6df1b0",
+      "sites": 8
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_197/code_197.s",
+      "source_sha256": "6e5b9315966d9ca5f69ec9bcf653dff7c3fdd62c32f4b0c1af5d62cb0e2331db",
+      "output": "out\\t2380-ring-reuse\\code_197\\patched.s",
+      "output_sha256": "fbff478a0de59a2283bcbfb4de83d602f361c3724fc39c03cf91d63a4d850612",
+      "sites": 20
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_203/code_203.s",
+      "source_sha256": "758c98d4b56e9c73b87168bef2c3114f327847f4ddeac4ff637e0e0be16fbbd2",
+      "output": "out\\t2380-ring-reuse\\code_203\\patched.s",
+      "output_sha256": "b61ed9fe3ab6822f3173d1a7e59300bcf0b43422b9f05340d7eed295380bad38",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_210/code_210.s",
+      "source_sha256": "ec5d9094ff5c9741c4ba40d4348abfbc9f97b739a078c337c382b027cf889f5d",
+      "output": "out\\t2380-ring-reuse\\code_210\\patched.s",
+      "output_sha256": "0066e7a47aa7dd8d7f0e1761f3362b072f053d0ef8f6dca2ec5bd2fac0cf3caf",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_214/code_214.s",
+      "source_sha256": "2e1561b93baf7328fd83a8c3b60f90fc1a0ea306a6223f43f54a3af76a01932a",
+      "output": "out\\t2380-ring-reuse\\code_214\\patched.s",
+      "output_sha256": "1f5fb1e4866222f9d2f8aaaa417c19a95a55df4c420749bdecf09ee3c91c4f41",
+      "sites": 12
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_215/code_215.s",
+      "source_sha256": "eac1ad1dd0dd417e4e0f61b50e2477d062574e471754194ca88ce081906001e3",
+      "output": "out\\t2380-ring-reuse\\code_215\\patched.s",
+      "output_sha256": "7caf982b34993dde9aacbfcb5cf071a4f9c4eaa68b1cb42ef6117121962d1d21",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_224/code_224.s",
+      "source_sha256": "a930a19352546b4285f2f13acf38d1bfe390512cc44e64e51b5787ed84ce8ebf",
+      "output": "out\\t2380-ring-reuse\\code_224\\patched.s",
+      "output_sha256": "1934b4d56b710a4ffaf1a98dd85f7597ccef4795db7620a9219670f98650bdc3",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_226/code_226.s",
+      "source_sha256": "69ad4a304a461325cfacbe45ba87dac9e3af5514ac805fe9270fff1a11d15a1a",
+      "output": "out\\t2380-ring-reuse\\code_226\\patched.s",
+      "output_sha256": "ee99c058165969fb9c9224dfcbf03ac84fbd8ff06c9fbdfa2c77c01d0a722e1c",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_231/code_231.s",
+      "source_sha256": "8348fbf63065a7c610bfcbbc8346f311819e5e9d75be3a80c623e0db383f9326",
+      "output": "out\\t2380-ring-reuse\\code_231\\patched.s",
+      "output_sha256": "31cf146423f6fffdc692fe60773afd32be10ed6a14de3fbe7ba7ce0c46af8176",
+      "sites": 12
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_236/code_236.s",
+      "source_sha256": "d494e100187b768888432d9102d212093ffe4b736b6a4136edebc5873af168a5",
+      "output": "out\\t2380-ring-reuse\\code_236\\patched.s",
+      "output_sha256": "1fd686e1df97790b17ad1fbe9f11ce1ebe92236bb8fd57888bd6fac956b0161c",
+      "sites": 8
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_240/code_240.s",
+      "source_sha256": "84dd6d6927de989c2a71ba1d0108bb50585566675f23927eeb359846503362c3",
+      "output": "out\\t2380-ring-reuse\\code_240\\patched.s",
+      "output_sha256": "735de3a039cafc0a5e21e1b19c6ee3d0265677d9ceacd067f590ddb551a0b5da",
+      "sites": 20
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_241/code_241.s",
+      "source_sha256": "e1b797ce03807264c4f6ee925fdec11db9dbd5473a0a99c07f68b3849cad8532",
+      "output": "out\\t2380-ring-reuse\\code_241\\patched.s",
+      "output_sha256": "4252f21c34234592b8dc130d4a6eda3934c8dc8f511659ea85d26d51996869e8",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_243/code_243.s",
+      "source_sha256": "1b4a1e486747c91f9c3b369e24e052c47132b6ea621c71a5a540b778179869c9",
+      "output": "out\\t2380-ring-reuse\\code_243\\patched.s",
+      "output_sha256": "c7ebeef2c5502d98752e2e0f485c6d5b169a0fc1ff8b678ee8bc3b641bd5e3d5",
+      "sites": 8
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_244/code_244.s",
+      "source_sha256": "a11ffe193367c323bda2570ac7b2e844695c54d1bcaf99d0d97315b9c6f48b37",
+      "output": "out\\t2380-ring-reuse\\code_244\\patched.s",
+      "output_sha256": "8c4895105f7389f8f76efa4e44a38dcfff8ba07535c037732cb43ead9b787c72",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_257/code_257.s",
+      "source_sha256": "118c9a0d6741834e407042214177abf27190bfe30c10a03ae669502b71ea2b69",
+      "output": "out\\t2380-ring-reuse\\code_257\\patched.s",
+      "output_sha256": "26ad435babf8475ffc62dc41a520fef3a7e29e2aa13a432e5ff02aa210333ef1",
+      "sites": 12
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_258/code_258.s",
+      "source_sha256": "cbdf706e87d508fd4e2514a7dc8f9544df6694de4337f8e8bc5c1bd3111695e4",
+      "output": "out\\t2380-ring-reuse\\code_258\\patched.s",
+      "output_sha256": "ae7acab42af0dcf73917558f72619a960510113a3830ee5f1111acbcb934b9c0",
+      "sites": 24
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_260/code_260.s",
+      "source_sha256": "94f9462209685631675a10718725d81f051865ac865b1ed05d670e5a04aff1c8",
+      "output": "out\\t2380-ring-reuse\\code_260\\patched.s",
+      "output_sha256": "7e67e36b40193b3bd84b26c391827dbf11899c3a8fe028c06048141fbd46c5c9",
+      "sites": 28
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_261/code_261.s",
+      "source_sha256": "75ed2ac7458411561fba27f72802b06ec0d8863ad624db20acb59f4389c8a790",
+      "output": "out\\t2380-ring-reuse\\code_261\\patched.s",
+      "output_sha256": "20fcf4da4de66dbe2fb135234bb7e375d40510066891c559882deaaac6410842",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_262/code_262.s",
+      "source_sha256": "8f4233b64702f91697af33840f68055a5c3bc4778a0cb82f6c5a348d3db11eac",
+      "output": "out\\t2380-ring-reuse\\code_262\\patched.s",
+      "output_sha256": "5d6013f804d5603e8fc79d64b845962937ce2fa39787e2d178c10e8136f32c47",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_265/code_265.s",
+      "source_sha256": "2b9a35b98a05aa01274b88e53db87ba636e116d342c69f0ade583685b2009f19",
+      "output": "out\\t2380-ring-reuse\\code_265\\patched.s",
+      "output_sha256": "17e43a5f9f8733a29bf2ca16f6a231cc71f34104acac03197d3bb4217244420b",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_267/code_267.s",
+      "source_sha256": "5f88d850aae7e78976c7d27f8d1944d3a93302606e5a979571b6403b68351153",
+      "output": "out\\t2380-ring-reuse\\code_267\\patched.s",
+      "output_sha256": "2b7060f6ba41fae438170500d8b2e140be183972650f5473240dd552981afdd5",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_268/code_268.s",
+      "source_sha256": "28a4e13bc1e16c0946d1899fe2de3b96113fd52113f5962d10c18fdf12c69ae8",
+      "output": "out\\t2380-ring-reuse\\code_268\\patched.s",
+      "output_sha256": "1ba1c9120dfc41c680f1b474b4107b8e5c0a3a9adfdaae6ce28edd12a07a35a6",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_277/code_277.s",
+      "source_sha256": "a60a1663038b1ebe13ed47df3ad7aab1575d275aa0ae94e188abdc61d6288e5d",
+      "output": "out\\t2380-ring-reuse\\code_277\\patched.s",
+      "output_sha256": "17ceee407f6f4d8b88fed5042fa74272893ecd73cde5a12db4b8da68af136e68",
+      "sites": 8
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_278/code_278.s",
+      "source_sha256": "dc2914adc17d4ec8707892ef395c8e070e47ce460372dfc0d70d4b56f0ea9d20",
+      "output": "out\\t2380-ring-reuse\\code_278\\patched.s",
+      "output_sha256": "38b768a9ba3ed8e8a632c70920e97a987464bd6302a83a68f1766379fd998825",
+      "sites": 16
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_294/code_294.s",
+      "source_sha256": "8b1f0a50e7cd99e047c8aa6fddc714e552ff6d1a98c43733d9ca698f789e5ebf",
+      "output": "out\\t2380-ring-reuse\\code_294\\patched.s",
+      "output_sha256": "3cec8b4a86b98bf50cc3331f2d125788238d1db2647fc8838e54c8e68a661f92",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_296/code_296.s",
+      "source_sha256": "e33a0508bff04aab943200ec76f5c0125b780ec8e60fc6c3a80b49f8ffd74092",
+      "output": "out\\t2380-ring-reuse\\code_296\\patched.s",
+      "output_sha256": "dc0fcddd610332d9be665ee05e725fe44c203562e09f42bf58f6a0529b49cda8",
+      "sites": 88
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_299/code_299.s",
+      "source_sha256": "3aac2f525dfbb4c9cc02f424ac10f64fd5072d19fa67b4a706d1c0a5556a92d7",
+      "output": "out\\t2380-ring-reuse\\code_299\\patched.s",
+      "output_sha256": "4c03e41fe1af52f5d510a7f0c1718672f5c58c791e33efde8af15a1ac71dc653",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_305/code_305.s",
+      "source_sha256": "872c560ac2a68fd9a65ddd24f6a70d8528ac526d96d1d7315930b7bed6bb1a9b",
+      "output": "out\\t2380-ring-reuse\\code_305\\patched.s",
+      "output_sha256": "69c0e2fadbc72f5ad9fe6a9e1149c0dfe9a636a04300ad9782b7c690a8d03baa",
+      "sites": 8
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_322/code_322.s",
+      "source_sha256": "2b03b0b3672ad9ba6de79e452419f7ee2f602157e02dc515ca5ad8273e98b813",
+      "output": "out\\t2380-ring-reuse\\code_322\\patched.s",
+      "output_sha256": "0f1983250ed21d2e01aa0c02f4f9c8abdb5864c1f924fc9e9ff3cf271be50e68",
+      "sites": 20
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_324/code_324.s",
+      "source_sha256": "4987acfedfb77ace33a7afe1b30a083b28540d4aabf10837e4afdc6831d19f93",
+      "output": "out\\t2380-ring-reuse\\code_324\\patched.s",
+      "output_sha256": "a8cae4551f9a987f7b3f1861f2672079426f7f18aa4a8565cda0cbbf6fad15d7",
+      "sites": 36
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_325/code_325.s",
+      "source_sha256": "d407cb2224128abfedaa69d416a222a1b24780084e763a653046ea58e2d25960",
+      "output": "out\\t2380-ring-reuse\\code_325\\patched.s",
+      "output_sha256": "4b9c52f43922de321bdce154f697545647012c046b7094767d74d6d48bc08cdb",
+      "sites": 16
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_326/code_326.s",
+      "source_sha256": "d85f36ff17778dd87b8041d115d93bb7bbea3599a06784a371f0592cff59e378",
+      "output": "out\\t2380-ring-reuse\\code_326\\patched.s",
+      "output_sha256": "b4f84125a719b944e4d53aecabb261c4347991db4d8a1d181778f3d7f0ae4504",
+      "sites": 24
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_327/code_327.s",
+      "source_sha256": "9eb6c2caeeb9f811d86725a15c372ca1e72a594e69c0ffd7b1efbe25d6977e88",
+      "output": "out\\t2380-ring-reuse\\code_327\\patched.s",
+      "output_sha256": "ccf9b2e08f111f6c0a1e850a8eea067344ea1875ced680a79f9f5ffb1a8865e4",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_329/code_329.s",
+      "source_sha256": "d7fd218ef23391be9a51a9ce4278bad04cd802eccdf5d0ff722276210376d16b",
+      "output": "out\\t2380-ring-reuse\\code_329\\patched.s",
+      "output_sha256": "eeea4a35bc87b64e9fbbd482b92138ab8b79adcbb127bf5cf6e75479e980b4a8",
+      "sites": 48
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_330/code_330.s",
+      "source_sha256": "aa79a224a3aa452537f513178bac6935713466eb196178aa5401b128567286b3",
+      "output": "out\\t2380-ring-reuse\\code_330\\patched.s",
+      "output_sha256": "7ba019a4a22ff8b5112092e057e418bd67863eda1667576b54ed9d0cf65bdb75",
+      "sites": 28
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_337/code_337.s",
+      "source_sha256": "ef6dc927d3623248143d651cc206fdedd8d3db2c1ecd2efb41e9c85e4850f460",
+      "output": "out\\t2380-ring-reuse\\code_337\\patched.s",
+      "output_sha256": "afb092e80e0a26552aaab129acf7104d69d19115bd28512993a966777c0d06c8",
+      "sites": 16
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_340/code_340.s",
+      "source_sha256": "0bd1dbf68aa1735965c6fb8f276fee7d413a741522e86f880536a2705a281567",
+      "output": "out\\t2380-ring-reuse\\code_340\\patched.s",
+      "output_sha256": "6dba961674cb63ec4f9c16d3c927b4bbf517e0857d041a8a50312e40ad13bda9",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_341/code_341.s",
+      "source_sha256": "17b96a3952091a00b65aecd6a2d11ca7f55695550b1ed6b773e6667a9cecda9e",
+      "output": "out\\t2380-ring-reuse\\code_341\\patched.s",
+      "output_sha256": "e24fcc6be309625fc227dc60c63e6aa37bdec78274f1bf5b8b88eaae8e942d0d",
+      "sites": 12
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_356/code_356.s",
+      "source_sha256": "ab8c4f2353301eeda6aba839fa3ae5fa8db6e6a1dab8237f75b3dfd8236b8944",
+      "output": "out\\t2380-ring-reuse\\code_356\\patched.s",
+      "output_sha256": "a3119c79d517d73ba39812b06f410530027e4637f71df9815e222ee835f6784f",
+      "sites": 16
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_357/code_357.s",
+      "source_sha256": "e721f09875500702c756f13d11c694652fbea54130becb1ec68f3d164449ce94",
+      "output": "out\\t2380-ring-reuse\\code_357\\patched.s",
+      "output_sha256": "56c20f4e73d7ddc2584f5130d3ea9e7fbece7ae4499ac428bdd5231cc59de23c",
+      "sites": 108
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_358/code_358.s",
+      "source_sha256": "fcaed744058d28277bfd6f990888836f16426119f318b7f0dfd4b44952474a3d",
+      "output": "out\\t2380-ring-reuse\\code_358\\patched.s",
+      "output_sha256": "0953a021b3d5f5676eeb5876333bc645c42326b9e7430964eca86565b45b8ed4",
+      "sites": 8
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_368/code_368.s",
+      "source_sha256": "4322298884c79c23f3fc6906ef3327f733c0c5fc301533d3da5ace722fc67e12",
+      "output": "out\\t2380-ring-reuse\\code_368\\patched.s",
+      "output_sha256": "453259c5efc66e33afebed176a8ab97aa498e02347de11e124cb2247e75618e6",
+      "sites": 8
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_372/code_372.s",
+      "source_sha256": "665f6d5d88ea9c0464910934422ef818ec6fefa900aa6df890e12aeab5725e2f",
+      "output": "out\\t2380-ring-reuse\\code_372\\patched.s",
+      "output_sha256": "c6c9a29de4b7032e8a610a005caa33167b6ea5e10448c3fb16205118eb5ac8d8",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_417/code_417.s",
+      "source_sha256": "8851076f978e9093b80e033b2bbf6b8df98063a388937d75e64d2d834ccd6a4b",
+      "output": "out\\t2380-ring-reuse\\code_417\\patched.s",
+      "output_sha256": "46fdc9ec363eca5cb9216a5b69aa00365aa119e3a858af13b261e96891dbaae5",
+      "sites": 8
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_446/code_446.s",
+      "source_sha256": "133e595497fa8bc0fcdb0e1c8324b45e025f3768abd082d388686075a99ab5ef",
+      "output": "out\\t2380-ring-reuse\\code_446\\patched.s",
+      "output_sha256": "eac2f71cd65afae5567bcf3aece6e432b1a4128d41d10758ef398212cefbdb12",
+      "sites": 12
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_451/code_451.s",
+      "source_sha256": "d3d592978d261533a1ed034649b666dcd1c5b2905a90d9476dfa4b4b73da0ed9",
+      "output": "out\\t2380-ring-reuse\\code_451\\patched.s",
+      "output_sha256": "eb88b45318c58a930640d603461101693cf82d34337c61a182a1e5831b0176f5",
+      "sites": 8
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_453/code_453.s",
+      "source_sha256": "e653a907ffa1101963185267fb11c58355f86fae5f4a72e9e7753af0085a581a",
+      "output": "out\\t2380-ring-reuse\\code_453\\patched.s",
+      "output_sha256": "f454458c388e30871a293a4e602bc33626f4b0f9f2a082a26f676d54084966e8",
+      "sites": 4
+    },
+    {
+      "source": "out/t2354-f41/emitted/code_454/code_454.s",
+      "source_sha256": "c84d1b96404303749fd9b60c742d56f3b23f0218ac41e52631132f1d02c81725",
+      "output": "out\\t2380-ring-reuse\\code_454\\patched.s",
+      "output_sha256": "fd575ef67368c8f47b34310f5898f68200193b1509e33f7b1fa96e60f3bce38c",
+      "sites": 4
+    }
+  ],
+  "wraps": [
+    {
+      "fence": "0x8fd714",
+      "store": "0x8fd732",
+      "reason": "Existing original full MFENCE orders prior command completion before wrap R reset; no extra barrier."
+    },
+    {
+      "fence": "0x8fd812",
+      "store": "0x8fd830",
+      "reason": "Existing original full MFENCE orders prior command completion before wrap R reset; no extra barrier."
+    },
+    {
+      "fence": "0x8fd896",
+      "store": "0x8fd8bc",
+      "reason": "Existing original full MFENCE orders prior command completion before wrap R reset; no extra barrier."
+    },
+    {
+      "fence": "0x8fd912",
+      "store": "0x8fd930",
+      "reason": "Existing original full MFENCE orders prior command completion before wrap R reset; no extra barrier."
+    }
+  ],
+  "xrefs_sha256": "f6dbafba8cde30f33c6e413298d384de9c26a1cc2c850c31d45e16b32160efaa",
+  "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "prerequisites": [
+    "producer guards/exclusion from investigator",
+    "4.3 full stress and composition gates before relaxed game or SD"
+  ],
+  "limits": [
+    "No producer uniqueness or serialization introduced",
+    "Observation barriers conservatively restore F3 local order; subset may be removable after path/dependency proof",
+    "No Thor, performance or hardware weak-memory acceptance"
+  ]
+}

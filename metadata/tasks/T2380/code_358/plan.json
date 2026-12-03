@@ -1,0 +1,73 @@
+{
+  "version": 2,
+  "tso": false,
+  "assembly_sha256": "fcaed744058d28277bfd6f990888836f16426119f318b7f0dfd4b44952474a3d",
+  "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "contract_sha256": "ead49d792d243cf0f8c2cd30d48f260ff90c6916d388fabb7274711567068e81",
+  "sites": [
+    {
+      "id": "R_15a1820",
+      "role": "observe",
+      "pc": "0x15a1820",
+      "guest_hex": "488b05915f1a01",
+      "non_crossing_16byte": true,
+      "lowering": "    movz x16, #0x77b8, lsl #0\n    movk x16, #0x274, lsl #16\n    ldr x19, [x28, x16]\n"
+    },
+    {
+      "id": "R_15a186b",
+      "role": "observe",
+      "pc": "0x15a186b",
+      "guest_hex": "488b05465f1a01",
+      "non_crossing_16byte": true,
+      "lowering": "    movz x16, #0x77b8, lsl #0\n    movk x16, #0x274, lsl #16\n    ldr x19, [x28, x16]\n"
+    },
+    {
+      "id": "R_15a19a3",
+      "role": "observe",
+      "pc": "0x15a19a3",
+      "guest_hex": "488b050e5e1a01",
+      "non_crossing_16byte": true,
+      "lowering": "    movz x16, #0x77b8, lsl #0\n    movk x16, #0x274, lsl #16\n    ldr x19, [x28, x16]\n"
+    },
+    {
+      "id": "R_15a19eb",
+      "role": "observe",
+      "pc": "0x15a19eb",
+      "guest_hex": "488b05c65d1a01",
+      "non_crossing_16byte": true,
+      "lowering": "    movz x16, #0x77b8, lsl #0\n    movk x16, #0x274, lsl #16\n    ldr x19, [x28, x16]\n"
+    },
+    {
+      "id": "R_15a3639",
+      "role": "observe",
+      "pc": "0x15a3639",
+      "guest_hex": "488b0578411a01",
+      "non_crossing_16byte": true,
+      "lowering": "    movz x16, #0x77b8, lsl #0\n    movk x16, #0x274, lsl #16\n    ldr x19, [x28, x16]\n"
+    },
+    {
+      "id": "R_15a367b",
+      "role": "observe",
+      "pc": "0x15a367b",
+      "guest_hex": "488b0536411a01",
+      "non_crossing_16byte": true,
+      "lowering": "    movz x16, #0x77b8, lsl #0\n    movk x16, #0x274, lsl #16\n    ldr x19, [x28, x16]\n"
+    },
+    {
+      "id": "R_15a37a5",
+      "role": "observe",
+      "pc": "0x15a37a5",
+      "guest_hex": "488b050c401a01",
+      "non_crossing_16byte": true,
+      "lowering": "    movz x16, #0x77b8, lsl #0\n    movk x16, #0x274, lsl #16\n    ldr x19, [x28, x16]\n"
+    },
+    {
+      "id": "R_15a37eb",
+      "role": "observe",
+      "pc": "0x15a37eb",
+      "guest_hex": "488b05c63f1a01",
+      "non_crossing_16byte": true,
+      "lowering": "    movz x16, #0x77b8, lsl #0\n    movk x16, #0x274, lsl #16\n    ldr x19, [x28, x16]\n"
+    }
+  ]
+}
