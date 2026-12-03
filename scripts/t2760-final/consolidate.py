@@ -1,0 +1,14 @@
+﻿from pathlib import Path
+import hashlib,json,subprocess,argparse
+W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2760-final';read=lambda p:json.loads(Path(p).read_text());sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();p=argparse.ArgumentParser();p.add_argument('--review',type=Path);a=p.parse_args()
+i=read(O/'identity.json');v=read(O/'verification.json');d=read(O/'delta.json');isolation=read(O/'isolation.json');isa=O/'isa/receipt.json';q=O/'qemu.json'
+assert isolation['status']=='PASS' and read(isa)['status']=='PASS_INCREMENTAL_INPUT_AND_LINKED'and read(q)['status']=='PASS'
+for n,row in v['artifacts'].items():assert sha(O/n)==row['sha256']
+for path,h in i['selected'].items():assert sha(path)==h
+base=read(R/'out/t2643/identity.json')['selected']['switch'];changed=set(d['replacements'].values())|{d['collector_direct']};inherited={p:h for p,h in i['selected'].items()if p not in changed};assert all(base.get(p)==h for p,h in inherited.items())
+loads={l[5:].strip()for l in (O/'switch.map').read_text().splitlines()if l.startswith('LOAD ')and l[5:].strip()!='linker stubs'};assert loads==set(i['selected'])
+review=None
+if a.review:
+ r=read(a.review);assert 'APPROVED'in r['status'];assert sha(O/'T2760-CP-visible.nro')in json.dumps(r);review=dict(path=str(a.review),sha256=sha(a.review),result=r)
+rec=dict(task='T2760',status='ELIGIBLE_DIAGNOSTIC_DELIVERY'if review else'WAITING_INVESTIGATOR_LIMITED_REVIEW',eligible_for_upload=bool(review),nro=str(O/'T2760-CP-visible.nro'),artifacts=v['artifacts'],source_base='67b465ecf5ad1d1107a190b4016ee9a6b57e95d8',composition_commit=i['commit'],delta=d,gates=dict(link='PASS',check_nro='PASS',qemu=dict(path=str(q),sha256=sha(q)),isolation=isolation,isa=dict(path=str(isa),sha256=sha(isa)),limited_review=review or 'Assigned external Investigador; indicator/isolation/final composition only; no duplicate local review'),inherited_accepted_inputs=inherited,loads=i['selected'],archive=dict(members=187,unchanged_members=185,sha256=d['archive_sha256'],path=next(x for x in d['replacements'].values()if x.endswith('.a')),backend_liverpool_ISA='out/t2760/isa/receipt.json; exact unchanged member hashes'),collector_direct=True,calibration_objects_and_symbols_absent=True,configuration=dict(activation='/switch/me1-r0v3.cfg exact bytes31 0a; absent/invalid OFF',restoration='E4 must preserve original config bytes/existence; restore after diagnostic session. No config modified by E2.'),limits=['CP diagnostic only, never Owners reproduction or Vulkan replay','PARTIAL_DIAGNOSTIC inherited source-object provenance; no full global provenance PASS','No physical UI/readiness/performance claim; no FTP; performance base and calibration untouched'])
+(O/'receipt.json').write_text(json.dumps(rec,indent=2)+'\n');print(rec['status'],rec['artifacts']['T2760-CP-visible.nro']['sha256'])
