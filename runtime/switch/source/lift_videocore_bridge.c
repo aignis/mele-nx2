@@ -8,6 +8,7 @@ static void stage_clear(void);
 #include <string.h>
 #include <stdio.h>
 #include "lift_sync.h"
+#include "lift_flip_probe.h"
 static LiftMutex bridge_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_BRIDGE);
 #define TRY_LOCK() lift_mutex_try_lock(&bridge_lock)
 #define BLOCK_LOCK() lift_mutex_lock(&bridge_lock)
@@ -25,7 +26,9 @@ static void bridge_acquire(void) {
  if(TRY_LOCK())return;
  uint64_t t=bridge_now();
  __atomic_fetch_add(&bridge_fail,1,__ATOMIC_RELAXED);
+ LiftFlipProbeToken probe=lift_flip_probe_begin(LIFT_FLIP_WAIT_BEGIN,(uintptr_t)&bridge_lock,LIFT_FLIP_BRIDGE_MUTEX);
  BLOCK_LOCK();
+ lift_flip_probe_end(LIFT_FLIP_WAIT_END,probe,(uintptr_t)&bridge_lock,0);
  __atomic_fetch_add(&bridge_wait_ns,bridge_now()-t,__ATOMIC_RELAXED);
 }
 #define LOCK() bridge_acquire()
