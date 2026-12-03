@@ -1,0 +1,893 @@
+{
+  "task": "T2720",
+  "source_repo": "/mnt/v/masseffect/me1-sw2",
+  "source_commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+  "baseline": "1322890a",
+  "changed": [
+    "renderer/base133/base/video_core/renderer_vulkan/t2720_eop_clock.h",
+    "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+    "renderer/base133/layers/09/liverpool.cpp",
+    "renderer/base133/layers/10/vk_scheduler.cpp"
+  ],
+  "units": [
+    {
+      "unit": "src__video_core__amdgpu__liverpool.cpp.o",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+        "-I/tmp/me1-build/t2720/source/renderer/base133/layers/01",
+        "-I/tmp/me1-build/t2720/source/header-overlay",
+        "-I/tmp/me1-build/t2720/source/renderer/base133/layers/09",
+        "-DT577_ENABLE=1",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-I/home/icasula/e2-t72-all-in-one/out/t72/library/tree",
+        "-DLIFT_T73_SIX_CORE",
+        "-DLIFT_SYNC_CHECKS",
+        "-std=gnu++23",
+        "-O2",
+        "-DNDEBUG",
+        "-D__SWITCH__",
+        "-DFMT_HEADER_ONLY",
+        "-DSPDLOG_HEADER_ONLY",
+        "-DVULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL=0",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-fmax-errors=3",
+        "-Wno-attributes",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/icasula/e3-t5-f952-20261123/build/shadnet_proto_gen",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/video_core/host_shaders/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/imgui/renderer/generated_fonts",
+        "-I/home/icasula/e3-t5-f952-20261123/build/_cmrc/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/_deps/fmt-src/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/magic_enum/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/toml11/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/robin-map/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xbyak",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/tracy/public",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/./renderdoc",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ffmpeg-core/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/dear_imgui",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ImGuiFileDialog",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/gcn/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/half/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/_deps/zlib-build",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zlib-ng",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/libpng",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/libpng",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/minimp3",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/LibAtrac9/C/src",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/../include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/externals/SPIRV-Headers/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/zydis",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/dependencies/zycore/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/zydis/zycore",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/..",
+        "-I/home/icasula/e3-t5-f952-20261123/build/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/glslang",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/sdl3/include-revision",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sdl3/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/pugixml/src",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/stb",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/hwinfo/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/json/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/miniz",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libAACdec/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libFDK/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSYS/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libArithCoding/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libMpegTPDec/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSBRdec/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libPCMutils/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libDRCdec/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSACdec/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/CLI11/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include/AL",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/cpp-httplib",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/miniupnp/miniupnpc/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/freetype/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/freetype/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/src",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/abseil-cpp",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/third_party/utf8_range",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zarchive/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/libusb/libusb",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/discord-rpc/include",
+        "-I/opt/devkitpro/libounce/include",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-mno-outline-atomics",
+        "-D__SWITCH2__",
+        "-include",
+        "/home/icasula/e2-t72-all-in-one/out/t72/library/tree/t8_guest_memory.h",
+        "-DT292_BUFFER_GC=1",
+        "-DT292_BUDGET_MIB=0",
+        "-DME1_HOST_IMPORT_BUFFERS=1",
+        "-DME1_HOST_IMPORT_BUFFERS=1",
+        "-DXBYAK_DONT_USE_MMAP",
+        "-MD",
+        "-MF",
+        "/tmp/me1-build/t2720/objects/src__video_core__amdgpu__liverpool.cpp.o.d",
+        "-c",
+        "/tmp/me1-build/t2720/source/renderer/base133/layers/09/liverpool.cpp",
+        "-o",
+        "/tmp/me1-build/t2720/objects/src__video_core__amdgpu__liverpool.cpp.o",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/00=/mnt/v/masseffect/me1-sw2/out/124-terminal-gpu-fixed/source",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/01=/home/icasula/e2-t1404-merged/source",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/02=/home/icasula/e1-t121-native3/source",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/03=/mnt/v/masseffect/me1-sw2/out/t1367-compose118/candidate-inputs/source",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/04=/home/icasula/e3-116/t1357-sparse/source",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/05=/home/icasula/e3-116/t1354-va-v2/source",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/06=/home/icasula/e3-116/t1334-final-v2/source",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/07=/home/icasula/e3-116/t1327-final/source",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/08=/home/icasula/e3-116/t1320-final/source",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/09=/home/icasula/e3-115/t1315-final-v2/source",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/10=/home/icasula/e3-t1445-terminal-v2/source",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/11=/home/icasula/e1-t1353-fatal-dump/out/t1353/delta-final/source",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/12=/home/icasula/e3-116/t1366-switch/source",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/base=/home/icasula/e3-t964-graphics72-import/out/t964/tree",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/13=/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/candidate-inputs/source"
+      ],
+      "object_sha256": "ce5fcef17488a81be320720d140bdbaa6773f8c694e5ff98021f56f5913fdc3b",
+      "receipt_sha256": "b63534a055fb42d917a65f07aa10742ff4a2ca88e695cbf93f52b10aa7f411a4",
+      "sources": [
+        {
+          "git_path": "renderer/base133/layers/09/liverpool.cpp",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "d793289e95d71ca11857f84f463a25cee0402dac",
+          "git_blob_sha256": "c13aa6ac185220cab7a41d8d3b115a9d90492fb52772e277cf57ba474805ee7f",
+          "sha256_before": "c13aa6ac185220cab7a41d8d3b115a9d90492fb52772e277cf57ba474805ee7f",
+          "sha256_after": "c13aa6ac185220cab7a41d8d3b115a9d90492fb52772e277cf57ba474805ee7f"
+        }
+      ],
+      "headers": [
+        {
+          "git_path": "renderer/base133/layers/09/candidate115.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "42e6fe1690ef0ea94e3a8c06f61605fe3cc2cada",
+          "git_blob_sha256": "d1abc01a7b0df4cc6ff90200ebdef38aba86817061199ffee239ee506f973d0e",
+          "sha256_before": "d1abc01a7b0df4cc6ff90200ebdef38aba86817061199ffee239ee506f973d0e",
+          "sha256_after": "d1abc01a7b0df4cc6ff90200ebdef38aba86817061199ffee239ee506f973d0e"
+        },
+        {
+          "git_path": "renderer/base133/layers/09/journal115.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "9d780da90f9df8ef72ee2b9f3b1785397edcff3a",
+          "git_blob_sha256": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d",
+          "sha256_before": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d",
+          "sha256_after": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_session.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "9a8515ae241127c859a2668c8b36319bdc5bdd9f",
+          "git_blob_sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1",
+          "sha256_before": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1",
+          "sha256_after": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "fd70d1740165bfcaca8da35d2d84348e80dd164c",
+          "git_blob_sha256": "631e7e808e75d5ec117e58afaef922c8aae25153f7a147e7a1d8782764d40eb2",
+          "sha256_before": "631e7e808e75d5ec117e58afaef922c8aae25153f7a147e7a1d8782764d40eb2",
+          "sha256_after": "631e7e808e75d5ec117e58afaef922c8aae25153f7a147e7a1d8782764d40eb2"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t351_host_import.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "021c6a6eb638057c94d5b9c7d58d1c5a466851b7",
+          "git_blob_sha256": "c4e7ec243afe7a6b7ae4cb99d83931e70c87b400c50cf68155131cae72fda6bd",
+          "sha256_before": "c4e7ec243afe7a6b7ae4cb99d83931e70c87b400c50cf68155131cae72fda6bd",
+          "sha256_after": "c4e7ec243afe7a6b7ae4cb99d83931e70c87b400c50cf68155131cae72fda6bd"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/va1354.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "5385514bbb71495f6236959ab09bd4ab03aae037",
+          "git_blob_sha256": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967",
+          "sha256_before": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967",
+          "sha256_after": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/sparse1357.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "f4acedf884999873bcb554bed5f6b947f3e755fd",
+          "git_blob_sha256": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48",
+          "sha256_before": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48",
+          "sha256_after": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t351_host_import_plan.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "ca1512114a7e013be4363659d2cb03e151d67a58",
+          "git_blob_sha256": "e1378a957f7485076b6cf0c8765343885a05dcb4eadfce4684968ac6d229de00",
+          "sha256_before": "e1378a957f7485076b6cf0c8765343885a05dcb4eadfce4684968ac6d229de00",
+          "sha256_after": "e1378a957f7485076b6cf0c8765343885a05dcb4eadfce4684968ac6d229de00"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t376_metrics.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "f6b034d7df90ae9750ae67f3649ed62bf31b081c",
+          "git_blob_sha256": "46c7b7697e37a3ab553077844014ce51fab0bdfed890d29a23fa2ab318b66f0a",
+          "sha256_before": "46c7b7697e37a3ab553077844014ce51fab0bdfed890d29a23fa2ab318b66f0a",
+          "sha256_after": "46c7b7697e37a3ab553077844014ce51fab0bdfed890d29a23fa2ab318b66f0a"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_frame_profile.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "cf126cc809953c60b92e24ad4a5d6852036f9283",
+          "git_blob_sha256": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77",
+          "sha256_before": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77",
+          "sha256_after": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_vc_profile.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "e6b167f6c7987ce484af2e922dc1f55a3ade3454",
+          "git_blob_sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7",
+          "sha256_before": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7",
+          "sha256_after": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_2c0.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "c84936e8e967713add1a0cd24464a599a731aec0",
+          "git_blob_sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890",
+          "sha256_before": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890",
+          "sha256_after": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/ouncevk_channel_tap.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "df3367f2c80c5c3c7e605d98529bdba6a0c0e30d",
+          "git_blob_sha256": "5188d6e9cc149a27a9cf696b60b72cb94b95604f141906f1d578a48bcc8e8fca",
+          "sha256_before": "5188d6e9cc149a27a9cf696b60b72cb94b95604f141906f1d578a48bcc8e8fca",
+          "sha256_after": "5188d6e9cc149a27a9cf696b60b72cb94b95604f141906f1d578a48bcc8e8fca"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_diag_switches.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "fd9fd816a47fd534b6cdc399bc7af89c83cd7992",
+          "git_blob_sha256": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914",
+          "sha256_before": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914",
+          "sha256_after": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "1c1089547808abd71b435b8558b58f8f73624a97",
+          "git_blob_sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+          "sha256_before": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+          "sha256_after": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "a3bfe9157a2d3c58a62da318b2e19503dabbc418",
+          "git_blob_sha256": "dab7433555d725b6cc8268739a03f006692441cff2f9c07031ef59f2dd3221f5",
+          "sha256_before": "dab7433555d725b6cc8268739a03f006692441cff2f9c07031ef59f2dd3221f5",
+          "sha256_after": "dab7433555d725b6cc8268739a03f006692441cff2f9c07031ef59f2dd3221f5"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "1ad5733f0313d21cc87c0a152b899ec944d0660a",
+          "git_blob_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+          "sha256_before": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+          "sha256_after": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t400_metrics.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "a9062635f1487a5738886240beb118fed0c3cf8e",
+          "git_blob_sha256": "23e442f08524811a329d3203a7d348c7bcfe1a2a9f21132e701a8014366f9325",
+          "sha256_before": "23e442f08524811a329d3203a7d348c7bcfe1a2a9f21132e701a8014366f9325",
+          "sha256_after": "23e442f08524811a329d3203a7d348c7bcfe1a2a9f21132e701a8014366f9325"
+        },
+        {
+          "git_path": "renderer/base133/layers/09/video_core/buffer_cache/buffer.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "872d97c4e89d2d78218018da8a5ef9ca74ab8a31",
+          "git_blob_sha256": "a8872a127688f5d40866dd12973d35be02e0e045394ca40ea1f3c249cbefcb91",
+          "sha256_before": "a8872a127688f5d40866dd12973d35be02e0e045394ca40ea1f3c249cbefcb91",
+          "sha256_after": "a8872a127688f5d40866dd12973d35be02e0e045394ca40ea1f3c249cbefcb91"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "d0d24303dcb5b36a81b56ec40674cc5dae7f0644",
+          "git_blob_sha256": "2cb4ec2510792a6f79b1d0a15854724e98087f279eaf5e335394028a57c1208d",
+          "sha256_before": "2cb4ec2510792a6f79b1d0a15854724e98087f279eaf5e335394028a57c1208d",
+          "sha256_after": "2cb4ec2510792a6f79b1d0a15854724e98087f279eaf5e335394028a57c1208d"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/video_core/texture_cache/tile_manager.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "a2fbc6d16622decd3181ce6d147d88d94524fdc1",
+          "git_blob_sha256": "1ebcb499cfe60c3cde2157ff4cab7f98dd1911794361b4fb1123db2562bc360e",
+          "sha256_before": "1ebcb499cfe60c3cde2157ff4cab7f98dd1911794361b4fb1123db2562bc360e",
+          "sha256_after": "1ebcb499cfe60c3cde2157ff4cab7f98dd1911794361b4fb1123db2562bc360e"
+        }
+      ]
+    },
+    {
+      "unit": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+        "-I/tmp/me1-build/t2720/source/header-overlay",
+        "-I/tmp/me1-build/t2720/source/renderer/base133/layers/10",
+        "-I/tmp/me1-build/t2720/source/renderer/base133/layers/01",
+        "-I/tmp/me1-build/t2720/source/renderer/base133/layers/02",
+        "-I/tmp/me1-build/t2720/source/renderer/base133/layers/03",
+        "-I/tmp/me1-build/t2720/source/renderer/base133/layers/11",
+        "-I/tmp/me1-build/t2720/source/renderer/base133/layers/05",
+        "-I/tmp/me1-build/t2720/source/renderer/base133/layers/06",
+        "-I/tmp/me1-build/t2720/source/renderer/base133/layers/08",
+        "-I/tmp/me1-build/t2720/source/renderer/base133/layers/09",
+        "-DT577_ENABLE=1",
+        "-I/tmp/me1-build/t2720/source/renderer/base133/base",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-I/tmp/me1-build/t2720/source/renderer/base133/base",
+        "-DLIFT_T73_SIX_CORE",
+        "-DLIFT_SYNC_CHECKS",
+        "-std=gnu++23",
+        "-O2",
+        "-DNDEBUG",
+        "-D__SWITCH__",
+        "-DFMT_HEADER_ONLY",
+        "-DSPDLOG_HEADER_ONLY",
+        "-DVULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL=0",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-fmax-errors=3",
+        "-Wno-attributes",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/icasula/e3-t5-f952-20261123/build/shadnet_proto_gen",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/video_core/host_shaders/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/imgui/renderer/generated_fonts",
+        "-I/home/icasula/e3-t5-f952-20261123/build/_cmrc/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/_deps/fmt-src/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/magic_enum/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/toml11/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/robin-map/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xbyak",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/tracy/public",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/renderdoc",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ffmpeg-core/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/dear_imgui",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ImGuiFileDialog",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/gcn/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/half/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/_deps/zlib-build",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zlib-ng",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/libpng",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/libpng",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/minimp3",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/LibAtrac9/C/src",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/../include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/externals/SPIRV-Headers/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/zydis",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/dependencies/zycore/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/zydis/zycore",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/..",
+        "-I/home/icasula/e3-t5-f952-20261123/build/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/glslang",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/sdl3/include-revision",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sdl3/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/pugixml/src",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/stb",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/hwinfo/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/json/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/miniz",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libAACdec/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libFDK/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSYS/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libArithCoding/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libMpegTPDec/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSBRdec/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libPCMutils/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libDRCdec/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSACdec/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/CLI11/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include/AL",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/cpp-httplib",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/miniupnp/miniupnpc/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/externals/freetype/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/freetype/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/src",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/abseil-cpp",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/third_party/utf8_range",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zarchive/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/libusb/libusb",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/discord-rpc/include",
+        "-I/opt/devkitpro/libounce/include",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-mno-outline-atomics",
+        "-D__SWITCH2__",
+        "-include",
+        "/tmp/me1-build/t2720/source/renderer/base133/layers/02/t8_guest_memory.h",
+        "-DT292_BUFFER_GC=1",
+        "-DT292_BUDGET_MIB=0",
+        "-DME1_HOST_IMPORT_BUFFERS=1",
+        "-DME1_HOST_IMPORT_BUFFERS=1",
+        "-DXBYAK_DONT_USE_MMAP",
+        "-MD",
+        "-MF",
+        "/tmp/me1-build/t2720/objects/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.d",
+        "-c",
+        "/tmp/me1-build/t2720/source/renderer/base133/layers/10/vk_scheduler.cpp",
+        "-o",
+        "/tmp/me1-build/t2720/objects/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/layers/10/vk_scheduler.cpp=/home/icasula/e3-t1445-terminal-v2/source/vk_scheduler.cpp",
+        "-fmacro-prefix-map=/tmp/me1-build/t2720/source/renderer/base133/base/video_core/renderer_vulkan/vk_platform.h=/home/icasula/e3-t964-graphics72-import/out/t964/tree/video_core/renderer_vulkan/vk_platform.h"
+      ],
+      "object_sha256": "50c23d3ce952cd7f56304c606a8206f8a65336376e290221dc18a2ee8c4e7d6d",
+      "receipt_sha256": "03654d38ec2737f777c012d760a551a413a109e44d7c61b9f6ab9064bd9c83a9",
+      "sources": [
+        {
+          "git_path": "renderer/base133/layers/10/vk_scheduler.cpp",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "655d8c053ee2015481da94fb300ed22ef4bf204e",
+          "git_blob_sha256": "8fa087e9d89ab202cba8fbb8e5c5a6b31facf061472ee7441219c30add8cfedb",
+          "sha256_before": "8fa087e9d89ab202cba8fbb8e5c5a6b31facf061472ee7441219c30add8cfedb",
+          "sha256_after": "8fa087e9d89ab202cba8fbb8e5c5a6b31facf061472ee7441219c30add8cfedb"
+        }
+      ],
+      "headers": [
+        {
+          "git_path": "renderer/base133/layers/02/t8_guest_memory.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "3b72d7248a1efa7ce8a3cf6e1ce9ff066a445c9c",
+          "git_blob_sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+          "sha256_before": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+          "sha256_after": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/terminal_gpu.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "0ac06398ef437246b81e1f3005bb01cec062c241",
+          "git_blob_sha256": "c4f71cec74a5118fcb262088d3663c18ef1d99738f5e9b8bcfbda71b589823c0",
+          "sha256_before": "c4f71cec74a5118fcb262088d3663c18ef1d99738f5e9b8bcfbda71b589823c0",
+          "sha256_after": "c4f71cec74a5118fcb262088d3663c18ef1d99738f5e9b8bcfbda71b589823c0"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/terminal_record.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "b0e0aae58dbcb22a141ac6d3cfebae6018ba4b09",
+          "git_blob_sha256": "cf073d760a33a20bb50eda5184cb38926af6fc4951c661d3231b3f72b3d27148",
+          "sha256_before": "cf073d760a33a20bb50eda5184cb38926af6fc4951c661d3231b3f72b3d27148",
+          "sha256_after": "cf073d760a33a20bb50eda5184cb38926af6fc4951c661d3231b3f72b3d27148"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/gc1403.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "36f7818ca37da61509e3bdce2f32d1b1321ba0e1",
+          "git_blob_sha256": "dd2bdc402bbe4c71d7082f3310b633e12fa0fdbb1df4fc7a84100bda50ec43b1",
+          "sha256_before": "dd2bdc402bbe4c71d7082f3310b633e12fa0fdbb1df4fc7a84100bda50ec43b1",
+          "sha256_after": "dd2bdc402bbe4c71d7082f3310b633e12fa0fdbb1df4fc7a84100bda50ec43b1"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/blackbox116.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "988b33125bb9873e0344ad4c74076c30aa7f8ad4",
+          "git_blob_sha256": "4b173bd81690f4e520d30025b57a7f32e22aa8fc5f3a1bb9eedd871f86e79a74",
+          "sha256_before": "4b173bd81690f4e520d30025b57a7f32e22aa8fc5f3a1bb9eedd871f86e79a74",
+          "sha256_after": "4b173bd81690f4e520d30025b57a7f32e22aa8fc5f3a1bb9eedd871f86e79a74"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/va1354.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "5385514bbb71495f6236959ab09bd4ab03aae037",
+          "git_blob_sha256": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967",
+          "sha256_before": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967",
+          "sha256_after": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/sparse1357.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "f4acedf884999873bcb554bed5f6b947f3e755fd",
+          "git_blob_sha256": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48",
+          "sha256_before": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48",
+          "sha256_after": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/journal115.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "9d780da90f9df8ef72ee2b9f3b1785397edcff3a",
+          "git_blob_sha256": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d",
+          "sha256_before": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d",
+          "sha256_after": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t8_diag_switches.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "fd9fd816a47fd534b6cdc399bc7af89c83cd7992",
+          "git_blob_sha256": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914",
+          "sha256_before": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914",
+          "sha256_after": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t63_submit_gate.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "545953b85ab526fe931fbcbb5255299725ac9c76",
+          "git_blob_sha256": "a84e3b873ec318207bbab6fcde8451433a80e78d8ecb18001be478c4a2faa802",
+          "sha256_before": "a84e3b873ec318207bbab6fcde8451433a80e78d8ecb18001be478c4a2faa802",
+          "sha256_after": "a84e3b873ec318207bbab6fcde8451433a80e78d8ecb18001be478c4a2faa802"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t272_stage_diag.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "cce144f2919da2c6125309579f419284cf0254d9",
+          "git_blob_sha256": "fb1853db5b32f2d86f04b8486a08f6f995114c2a19931d1de084e14db495b760",
+          "sha256_before": "fb1853db5b32f2d86f04b8486a08f6f995114c2a19931d1de084e14db495b760",
+          "sha256_after": "fb1853db5b32f2d86f04b8486a08f6f995114c2a19931d1de084e14db495b760"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t8_frame_profile.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "cf126cc809953c60b92e24ad4a5d6852036f9283",
+          "git_blob_sha256": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77",
+          "sha256_before": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77",
+          "sha256_after": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/lift_vc_profile.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "e6b167f6c7987ce484af2e922dc1f55a3ade3454",
+          "git_blob_sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7",
+          "sha256_before": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7",
+          "sha256_after": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/lift_2c0.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "c84936e8e967713add1a0cd24464a599a731aec0",
+          "git_blob_sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890",
+          "sha256_before": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890",
+          "sha256_after": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t487_gpu_passes.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "ee1e53e2a0e9f7c88e4d3e3afa516c142172c4de",
+          "git_blob_sha256": "9ce2b92a66e0931fe07719928094cee27eb3652d77db19c91213cf5131c99b30",
+          "sha256_before": "9ce2b92a66e0931fe07719928094cee27eb3652d77db19c91213cf5131c99b30",
+          "sha256_after": "9ce2b92a66e0931fe07719928094cee27eb3652d77db19c91213cf5131c99b30"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/t2720_eop_clock.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "5039ba6aaf15d58808d5806f7a40c9986ec62d61",
+          "git_blob_sha256": "1c2e42237d1c8b4aed0192401d97051f427dda2802ec81fe3ad3a079add47ab7",
+          "sha256_before": "1c2e42237d1c8b4aed0192401d97051f427dda2802ec81fe3ad3a079add47ab7",
+          "sha256_after": "1c2e42237d1c8b4aed0192401d97051f427dda2802ec81fe3ad3a079add47ab7"
+        },
+        {
+          "git_path": "renderer/base133/base/common/assert.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "63bd1257e5f0a635b9d3fbe1fbd52914c3e9be63",
+          "git_blob_sha256": "5c2572bc096333d47dbee49cf8fe42a29d0bf791e4e48414d5500713fbdc3b81",
+          "sha256_before": "5c2572bc096333d47dbee49cf8fe42a29d0bf791e4e48414d5500713fbdc3b81",
+          "sha256_after": "5c2572bc096333d47dbee49cf8fe42a29d0bf791e4e48414d5500713fbdc3b81"
+        },
+        {
+          "git_path": "renderer/base133/base/common/logging/log.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "fcbdcfb44743cd88192a31deeb1c67aecd085e23",
+          "git_blob_sha256": "50e42407d4a39a7b176f98155aba462ad01e48eb0a68bb9921c19782506b28c8",
+          "sha256_before": "50e42407d4a39a7b176f98155aba462ad01e48eb0a68bb9921c19782506b28c8",
+          "sha256_after": "50e42407d4a39a7b176f98155aba462ad01e48eb0a68bb9921c19782506b28c8"
+        },
+        {
+          "git_path": "renderer/base133/base/common/logging/classes.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "68833e0276a6a66216344dd129ecaa772bd314e1",
+          "git_blob_sha256": "546aa094541d2285c6c3d6531013a7cff535a8e7f462caf080c1258443142dbc",
+          "sha256_before": "546aa094541d2285c6c3d6531013a7cff535a8e7f462caf080c1258443142dbc",
+          "sha256_after": "546aa094541d2285c6c3d6531013a7cff535a8e7f462caf080c1258443142dbc"
+        },
+        {
+          "git_path": "renderer/base133/base/common/path_util.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "922e75feb23b837e3cd8e15d301877e272ed53e4",
+          "git_blob_sha256": "9495652b0f967b7d9ca5a7c96d91972ef858079c793fd7d74012d20a6a05e538",
+          "sha256_before": "9495652b0f967b7d9ca5a7c96d91972ef858079c793fd7d74012d20a6a05e538",
+          "sha256_after": "9495652b0f967b7d9ca5a7c96d91972ef858079c793fd7d74012d20a6a05e538"
+        },
+        {
+          "git_path": "renderer/base133/base/common/thread.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "a300d10c37c1e6316cd3636192067200f8072a28",
+          "git_blob_sha256": "7679d4d3d21ef2eaafc55677d3af1148d9320ab86ec7e68596f10f328e45c29b",
+          "sha256_before": "7679d4d3d21ef2eaafc55677d3af1148d9320ab86ec7e68596f10f328e45c29b",
+          "sha256_after": "7679d4d3d21ef2eaafc55677d3af1148d9320ab86ec7e68596f10f328e45c29b"
+        },
+        {
+          "git_path": "renderer/base133/base/common/types.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "c2b7bd35ea2767287a80b84dc756394c72a7af03",
+          "git_blob_sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc",
+          "sha256_before": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc",
+          "sha256_after": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc"
+        },
+        {
+          "git_path": "renderer/base133/base/common/debug.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "92bf72550486a16324719202d44de71e0163c532",
+          "git_blob_sha256": "74ce8daf286f5e5cc55bffccc6f51ca3a8f3ea2c8db958867560395c3db1623c",
+          "sha256_before": "74ce8daf286f5e5cc55bffccc6f51ca3a8f3ea2c8db958867560395c3db1623c",
+          "sha256_after": "74ce8daf286f5e5cc55bffccc6f51ca3a8f3ea2c8db958867560395c3db1623c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_instance.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "21f2cbdcf70f9c4eb018a9c42b57ee9ffa1a099f",
+          "git_blob_sha256": "cd2de3122387db5acec8db6bccc4abef7060b5800d2b273a4dc87d3b64a77b2b",
+          "sha256_before": "cd2de3122387db5acec8db6bccc4abef7060b5800d2b273a4dc87d3b64a77b2b",
+          "sha256_after": "cd2de3122387db5acec8db6bccc4abef7060b5800d2b273a4dc87d3b64a77b2b"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_platform.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "a50eb4b7114bc13dac4bb52bc3abdb9fcdcfaead",
+          "git_blob_sha256": "806c0c6fe051560b2fae77de7a8f75f3dc81caf878c416856f09ed09ce325fd5",
+          "sha256_before": "806c0c6fe051560b2fae77de7a8f75f3dc81caf878c416856f09ed09ce325fd5",
+          "sha256_after": "806c0c6fe051560b2fae77de7a8f75f3dc81caf878c416856f09ed09ce325fd5"
+        },
+        {
+          "git_path": "renderer/base133/base/common/string_literal.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "9f64f62bd59028dceab52aa0ce22e50d6010889b",
+          "git_blob_sha256": "cdfd5035a3f18f7fe4d2e9b9783d1a3fa6bac30e96ec3c27eb62d389df94d62a",
+          "sha256_before": "cdfd5035a3f18f7fe4d2e9b9783d1a3fa6bac30e96ec3c27eb62d389df94d62a",
+          "sha256_after": "cdfd5035a3f18f7fe4d2e9b9783d1a3fa6bac30e96ec3c27eb62d389df94d62a"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_common.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "5fe199e0e0ee920b5bf66be8b41bdfa3ec9fc1b0",
+          "git_blob_sha256": "dde74266de65a08a04e7a96cab37c965afcfd5055420ec74b8a44ac1fb7b938d",
+          "sha256_before": "dde74266de65a08a04e7a96cab37c965afcfd5055420ec74b8a44ac1fb7b938d",
+          "sha256_after": "dde74266de65a08a04e7a96cab37c965afcfd5055420ec74b8a44ac1fb7b938d"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t514_device_fault.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "630b4bd14f2fafd893810f6a91971bb8f66d10da",
+          "git_blob_sha256": "f1941d9a5e666651a129175a5254a133d6fd1d360645b266e3c67507d977f6f0",
+          "sha256_before": "f1941d9a5e666651a129175a5254a133d6fd1d360645b266e3c67507d977f6f0",
+          "sha256_after": "f1941d9a5e666651a129175a5254a133d6fd1d360645b266e3c67507d977f6f0"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/lift_session.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "9a8515ae241127c859a2668c8b36319bdc5bdd9f",
+          "git_blob_sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1",
+          "sha256_before": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1",
+          "sha256_after": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "fd70d1740165bfcaca8da35d2d84348e80dd164c",
+          "git_blob_sha256": "631e7e808e75d5ec117e58afaef922c8aae25153f7a147e7a1d8782764d40eb2",
+          "sha256_before": "631e7e808e75d5ec117e58afaef922c8aae25153f7a147e7a1d8782764d40eb2",
+          "sha256_after": "631e7e808e75d5ec117e58afaef922c8aae25153f7a147e7a1d8782764d40eb2"
+        },
+        {
+          "git_path": "renderer/base133/base/common/unique_function.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "c15d88349eab62cc89315233b34486188bf29c21",
+          "git_blob_sha256": "09ced869d94edf9d87309570c9934c789e3c600072251cb443993eced6f8486c",
+          "sha256_before": "09ced869d94edf9d87309570c9934c789e3c600072251cb443993eced6f8486c",
+          "sha256_after": "09ced869d94edf9d87309570c9934c789e3c600072251cb443993eced6f8486c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_color.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "94b3a51b0e1add59dbd1feb43aa7c763b3b2eced",
+          "git_blob_sha256": "70b2e26e8af48eabc01061b34272aa7ef20338c11d4143f1823c31c269162c0f",
+          "sha256_before": "70b2e26e8af48eabc01061b34272aa7ef20338c11d4143f1823c31c269162c0f",
+          "sha256_after": "70b2e26e8af48eabc01061b34272aa7ef20338c11d4143f1823c31c269162c0f"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/pixel_format.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "8b836393ab72d631ad71138983b5c47395f9018a",
+          "git_blob_sha256": "3a0947318c2a1cad23dc39a5499691ea2af869b00ecbe4d097e45d4c33ce1cba",
+          "sha256_before": "3a0947318c2a1cad23dc39a5499691ea2af869b00ecbe4d097e45d4c33ce1cba",
+          "sha256_after": "3a0947318c2a1cad23dc39a5499691ea2af869b00ecbe4d097e45d4c33ce1cba"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/tiling.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "35d01d11144326db82ebec273bc5956293cf4aa1",
+          "git_blob_sha256": "2785d81f9ea5dcb83dc70c3c895b3ae644ebf3cdd0fbab7536bb54b9ca277d07",
+          "sha256_before": "2785d81f9ea5dcb83dc70c3c895b3ae644ebf3cdd0fbab7536bb54b9ca277d07",
+          "sha256_after": "2785d81f9ea5dcb83dc70c3c895b3ae644ebf3cdd0fbab7536bb54b9ca277d07"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_primitive.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "562ae656ce02a308a1504cfdc874c7039b480f61",
+          "git_blob_sha256": "41dbb300ada85890e69c9b4a2a4dafbc499e7a409ee72af644effa64774abef7",
+          "sha256_before": "41dbb300ada85890e69c9b4a2a4dafbc499e7a409ee72af644effa64774abef7",
+          "sha256_after": "41dbb300ada85890e69c9b4a2a4dafbc499e7a409ee72af644effa64774abef7"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_master_semaphore.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "956585a47529e655364afe3c56256ca0ce3a7e7d",
+          "git_blob_sha256": "fd6bc9445b938050205768f27830a1903dc89fc78e31aa5cb6cfddd02464ae1d",
+          "sha256_before": "fd6bc9445b938050205768f27830a1903dc89fc78e31aa5cb6cfddd02464ae1d",
+          "sha256_after": "fd6bc9445b938050205768f27830a1903dc89fc78e31aa5cb6cfddd02464ae1d"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_resource_pool.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "98c2ddb8c497979207328101b92a30bd485a2cf7",
+          "git_blob_sha256": "ec5a9ed2f4f7baa6fe65dd10cc979fb76e6af5f588bf31d25a46d85c20f53e30",
+          "sha256_before": "ec5a9ed2f4f7baa6fe65dd10cc979fb76e6af5f588bf31d25a46d85c20f53e30",
+          "sha256_after": "ec5a9ed2f4f7baa6fe65dd10cc979fb76e6af5f588bf31d25a46d85c20f53e30"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t577_progress.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "ee4084f0f24af9040e325ae0857454331852f2f7",
+          "git_blob_sha256": "74213cc68fe988399a220fd324e3df3c77671c33dba0b49b5c26475c42d3356f",
+          "sha256_before": "74213cc68fe988399a220fd324e3df3c77671c33dba0b49b5c26475c42d3356f",
+          "sha256_after": "74213cc68fe988399a220fd324e3df3c77671c33dba0b49b5c26475c42d3356f"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t351_host_import.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "021c6a6eb638057c94d5b9c7d58d1c5a466851b7",
+          "git_blob_sha256": "c4e7ec243afe7a6b7ae4cb99d83931e70c87b400c50cf68155131cae72fda6bd",
+          "sha256_before": "c4e7ec243afe7a6b7ae4cb99d83931e70c87b400c50cf68155131cae72fda6bd",
+          "sha256_after": "c4e7ec243afe7a6b7ae4cb99d83931e70c87b400c50cf68155131cae72fda6bd"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t351_host_import_plan.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "ca1512114a7e013be4363659d2cb03e151d67a58",
+          "git_blob_sha256": "e1378a957f7485076b6cf0c8765343885a05dcb4eadfce4684968ac6d229de00",
+          "sha256_before": "e1378a957f7485076b6cf0c8765343885a05dcb4eadfce4684968ac6d229de00",
+          "sha256_after": "e1378a957f7485076b6cf0c8765343885a05dcb4eadfce4684968ac6d229de00"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t376_metrics.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "f6b034d7df90ae9750ae67f3649ed62bf31b081c",
+          "git_blob_sha256": "46c7b7697e37a3ab553077844014ce51fab0bdfed890d29a23fa2ab318b66f0a",
+          "sha256_before": "46c7b7697e37a3ab553077844014ce51fab0bdfed890d29a23fa2ab318b66f0a",
+          "sha256_after": "46c7b7697e37a3ab553077844014ce51fab0bdfed890d29a23fa2ab318b66f0a"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/ouncevk_channel_tap.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "df3367f2c80c5c3c7e605d98529bdba6a0c0e30d",
+          "git_blob_sha256": "5188d6e9cc149a27a9cf696b60b72cb94b95604f141906f1d578a48bcc8e8fca",
+          "sha256_before": "5188d6e9cc149a27a9cf696b60b72cb94b95604f141906f1d578a48bcc8e8fca",
+          "sha256_after": "5188d6e9cc149a27a9cf696b60b72cb94b95604f141906f1d578a48bcc8e8fca"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t249_oom_retry.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "32109d3356f5f55a9c4b40e17fc890501cc2140a",
+          "git_blob_sha256": "3f523fa96416ecb9d5855993311678a89700b3de34109e7a3b952485b595a27a",
+          "sha256_before": "3f523fa96416ecb9d5855993311678a89700b3de34109e7a3b952485b595a27a",
+          "sha256_after": "3f523fa96416ecb9d5855993311678a89700b3de34109e7a3b952485b595a27a"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t198_prealloc_drain.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "ce0831f4c41c434482e574757e2be14de3638d12",
+          "git_blob_sha256": "4623334cc3d613f92e78e5b91743993acd1e31db09c8c3338f2d354c355f124f",
+          "sha256_before": "4623334cc3d613f92e78e5b91743993acd1e31db09c8c3338f2d354c355f124f",
+          "sha256_after": "4623334cc3d613f92e78e5b91743993acd1e31db09c8c3338f2d354c355f124f"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t514_budget.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "9c1bba5ecdae9620af034e0813e28862ab972b73",
+          "git_blob_sha256": "36223d651c0f4545e32301e06772b5838ef753c5c4951e8c6fc45437b5aaf756",
+          "sha256_before": "36223d651c0f4545e32301e06772b5838ef753c5c4951e8c6fc45437b5aaf756",
+          "sha256_after": "36223d651c0f4545e32301e06772b5838ef753c5c4951e8c6fc45437b5aaf756"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t514_budget_snapshot.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "ecfaaef0604e9948d33fbbe7db5c7c748bbaaf7b",
+          "git_blob_sha256": "47b9454b886dc6d6a278ab05e571a8936b4a75e2e247cc26fe6a42e735c60a6e",
+          "sha256_before": "47b9454b886dc6d6a278ab05e571a8936b4a75e2e247cc26fe6a42e735c60a6e",
+          "sha256_after": "47b9454b886dc6d6a278ab05e571a8936b4a75e2e247cc26fe6a42e735c60a6e"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t32_drain.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "984a1fbfcff774a0579e385b6ab13acba59a55ee",
+          "git_blob_sha256": "eb79862ddc6ff93f6f82bf43665660170b0a926eab24a97740a2ef2b9c8ab642",
+          "sha256_before": "eb79862ddc6ff93f6f82bf43665660170b0a926eab24a97740a2ef2b9c8ab642",
+          "sha256_after": "eb79862ddc6ff93f6f82bf43665660170b0a926eab24a97740a2ef2b9c8ab642"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/t31_metrics.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "6d992dfcba412201960bd8307935cecec7e46347",
+          "git_blob_sha256": "32a2f140d2bc1800c13a8294e747e6bc7257d9811afc7d63338d133fe2d0dc35",
+          "sha256_before": "32a2f140d2bc1800c13a8294e747e6bc7257d9811afc7d63338d133fe2d0dc35",
+          "sha256_after": "32a2f140d2bc1800c13a8294e747e6bc7257d9811afc7d63338d133fe2d0dc35"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/render116.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "c64c722845fb9d6bfbea2320d2f3953341a6b968",
+          "git_blob_sha256": "56832c94eb517c4246873dd13e87e5cdd71a22571027d7fdbd9ad347618898f5",
+          "sha256_before": "56832c94eb517c4246873dd13e87e5cdd71a22571027d7fdbd9ad347618898f5",
+          "sha256_after": "56832c94eb517c4246873dd13e87e5cdd71a22571027d7fdbd9ad347618898f5"
+        },
+        {
+          "git_path": "renderer/base133/layers/10/commands116.h",
+          "commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+          "git_blob_oid": "334d688e331c5a440fe061822fdbb150af7b74aa",
+          "git_blob_sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8",
+          "sha256_before": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8",
+          "sha256_after": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8"
+        }
+      ]
+    }
+  ],
+  "compile_remote": "69e935d0d93984186bb4320de89690ce27ff0392\trefs/heads/entrega/2720-eop-gpu-timestamp",
+  "changed_identity": [
+    {
+      "git_path": "renderer/base133/base/video_core/renderer_vulkan/t2720_eop_clock.h",
+      "sha256": "1c2e42237d1c8b4aed0192401d97051f427dda2802ec81fe3ad3a079add47ab7"
+    },
+    {
+      "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+      "sha256": "631e7e808e75d5ec117e58afaef922c8aae25153f7a147e7a1d8782764d40eb2"
+    },
+    {
+      "git_path": "renderer/base133/layers/09/liverpool.cpp",
+      "sha256": "c13aa6ac185220cab7a41d8d3b115a9d90492fb52772e277cf57ba474805ee7f"
+    },
+    {
+      "git_path": "renderer/base133/layers/10/vk_scheduler.cpp",
+      "sha256": "8fa087e9d89ab202cba8fbb8e5c5a6b31facf061472ee7441219c30add8cfedb"
+    }
+  ],
+  "correction": "T2731: corrected delta identity; existing compiled objects and original compile receipts unchanged"
+}
