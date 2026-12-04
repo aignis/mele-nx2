@@ -1,0 +1,160 @@
+{
+  "task": "T3157",
+  "status": "PASS_LOCAL_DELTA_QEMU_AND_SWITCH_OBJECTS",
+  "base": "3b6aef24ae9ec770f7f6e8bf68fd779585f0bfe3",
+  "source_commit": "471ef50665115adef5bb558618021eba86ab212d",
+  "compiled_source_commits": [
+    "471ef50665115adef5bb558618021eba86ab212d",
+    "b0a566ac6d2d8a74044f2da73bf1008cc0bfa31b",
+    "bc17aa682478c78283262d8940ce9ec08a10fc97"
+  ],
+  "objects": [
+    {
+      "member": "r0v3_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3157/r0v3_capture.o",
+      "sha256": "10cd5226c331c6408e152ae60467b8a589695e7089fbfdb46a954fd97865033a",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3157/r0v3_capture.o.receipt.json",
+      "receipt_sha256": "145bc89f301594355165b22a80d9e19aa561755e1dbc6d90a777b49312af2fec"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3157/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "f26efb1d3d84fdf326bd02697ea03a8da1e60f9e18240f63e72fe9c726a9127e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3157/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "6445858c9137d41f4d914829cb6a179496c5e018a5d19409a3168092742a8e5d"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3157/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "c0a2cadc1813a2a888a660a41fc0017bb374df8d96e346767595283d240be0bd",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3157/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "8da76ff1c16395b6fd020c1d5c8693f43e3681781394cfbc1166989b676df7c9"
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3157/src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "7229882525f11f8961d168e9049d18b76c40da4a30d6248cbedefb86ae3b842b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3157/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "receipt_sha256": "07a8670e5f58660d546d10640bcef85f23c2fa47cd450d83ba8b43d194617c75"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3157/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "278e6d8051e06f963d31d9bb5ae17bdde09fc3e2dcd5bcdd7b9d997218134e31",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3157/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "receipt_sha256": "211b06ec72b47022cb40df32570ad9192121d5dffeaf46107203395ccf0f68d6"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3157/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "f0dae19724e72bc27ddcac89863c94a41832f94d03c67347c0c34a7a9bf1897e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3157/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json",
+      "receipt_sha256": "484ae0d2f363b5b620327f880a6c2a225fcad6b8e23e3423e9e2e83c8b0e63d9"
+    },
+    {
+      "member": "t3039_cpu_sample.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3157/t3039_cpu_sample.o",
+      "sha256": "cee3bd7f93e182a83ea66b1a1d0e870483fd000be72344c2a964ff0ecc4afe01",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3157/t3039_cpu_sample.o.receipt.json",
+      "receipt_sha256": "dc78895328f642d119fea8235fd6b72cc9c95e050fd1cdfb3fdff898a29a8a65"
+    }
+  ],
+  "recipe": "out/t3157/recipe.json",
+  "recipe_sha256": "570249e57caef3cd43bc24771988bacb8f2b5cf7e18300d3fb1fa70f3dd0fe76",
+  "objects_manifest_sha256": "6a25d28ef41cdc24a2bf21c88f716c895a2ddcef4091291527ec35d0d24d22d2",
+  "format": {
+    "path": "scripts/t3157/schema.json",
+    "sha256": "85124dfc6a3ed3c26d01d5acd6bf2271216c5b5a2c3d36052f64b20f91cd3cd7",
+    "file_suffix": ".breakdown.json",
+    "reader": "scripts/t3157/read.py",
+    "reader_sha256": "576f3558a776b720230a55950888f3a141f8ed68ae62be98405396de035806dc",
+    "scope_order": [
+      "gap",
+      "rest",
+      "packet_exclusive",
+      "draw_exclusive",
+      "OnSubmit",
+      "Flush",
+      "instrumentation",
+      "pipeline",
+      "state",
+      "textures",
+      "upload",
+      "detile",
+      "queue_flush",
+      "scheduler_wait",
+      "wait_reg_mem",
+      "driver"
+    ]
+  },
+  "evidence": {
+    "test.json": "791da517eb307a9328b818953e67806d6e3a5d3ab0f08c0530d67a38ebd14776",
+    "ledger-test.json": "49dcbe8627341d04d685affa43f44e76057c5c818f4dc972deb66dc771ff05e4",
+    "reader-test.json": "bc5d84f8e3fd93c0f7ebe3d4ce061a70d18ccca7d29c7a33589d44ab3b0a81c3"
+  },
+  "runs": [
+    {
+      "mode": "complete",
+      "result": "PASS",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3157/run-complete-98d91fb70e3b445caa513c2b40e35d61"
+    },
+    {
+      "mode": "cut",
+      "result": "PASS",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3157/run-cut-27a42723feee4fdbbe565c51ae368b42"
+    },
+    {
+      "mode": "writefail",
+      "result": "PASS",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3157/run-writefail-0ebf65c8c07b423ea24445ec5278b679"
+    }
+  ],
+  "isa": {
+    "r0v3_capture.o": {
+      "object_sha256": "10cd5226c331c6408e152ae60467b8a589695e7089fbfdb46a954fd97865033a",
+      "report_sha256": "6b77453d0ae4c7b5d822e017efbe4335b1c83c95108fe5b351994d47238c1b16"
+    },
+    "src__video_core__amdgpu__liverpool.cpp.o": {
+      "object_sha256": "f26efb1d3d84fdf326bd02697ea03a8da1e60f9e18240f63e72fe9c726a9127e",
+      "report_sha256": "21a5735c145d90fb24790eb0fcc80348958f71c4fbeee913eefedbb0a60cb504"
+    },
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o": {
+      "object_sha256": "c0a2cadc1813a2a888a660a41fc0017bb374df8d96e346767595283d240be0bd",
+      "report_sha256": "b2be59f5b6af72c8cff1679bb57bcf1d59aaa1a60bf4a56ffd94d84028fc1428"
+    },
+    "src__video_core__texture_cache__texture_cache.cpp.o": {
+      "object_sha256": "7229882525f11f8961d168e9049d18b76c40da4a30d6248cbedefb86ae3b842b",
+      "report_sha256": "68ac1ca559c6c877d884301471b1d61cbe8f9a55b531314b4c5a745b06c58519"
+    },
+    "src__video_core__buffer_cache__buffer_cache.cpp.o": {
+      "object_sha256": "278e6d8051e06f963d31d9bb5ae17bdde09fc3e2dcd5bcdd7b9d997218134e31",
+      "report_sha256": "77a4f025279be73423241f307cc74fa2713b319d28c7373d2f3f557ca2f85588"
+    },
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o": {
+      "object_sha256": "f0dae19724e72bc27ddcac89863c94a41832f94d03c67347c0c34a7a9bf1897e",
+      "report_sha256": "4ba44e8d930bd20bc7b742d487604447bb624e37657c832f9184f6571eddc495"
+    },
+    "t3039_cpu_sample.o": {
+      "object_sha256": "cee3bd7f93e182a83ea66b1a1d0e870483fd000be72344c2a964ff0ecc4afe01",
+      "report_sha256": "21b51a1e046ceaf9e33df8c71dee9498e118f0c44ea705489bb462df78dc83f5"
+    }
+  },
+  "integration": [
+    "Reuse T3147 profile and HUD objects; replace CPU sample and capture, five archive members Liverpool/rasterizer/texture_cache/buffer_cache/scheduler",
+    "Joint reader must require .breakdown.json and consume T3157 reader; earlier T3163 alone does not validate this new accounting",
+    "Final clean link, check_nro, relocated ISA and candidate/image bank belong to E2/T3158 and open T3147"
+  ],
+  "limits": [
+    "Host deterministic ledger plus AArch64 Linux QEMU with simulated draw/GPU/driver work; not Horizon SVC permissions or physical timing",
+    "CP raw integer ticks and wall ns, no global overhead subtraction; existing cp_*_ns remain wall",
+    "Instrumentation is paired read-boundary cost; observer costs outside those boundaries remain in surrounding scopes; not an unbiased OFF performance estimate",
+    "Other threads retain handles/call counts, CPU null and excluded from CP; their durations are not measured",
+    "Draw calls, emitted/omitted calls and indirect capacity are distinct; GPU primitive count unknown",
+    "Identity capacity262144, active scopes512, driver result rows65536, foreign handles32; overflow/loss invalidates complete"
+  ],
+  "disk": {
+    "utc": "2026-12-04T15:07:00.158849+00:00",
+    "C_free": 245530423296,
+    "V_free": 123715715072
+  }
+}
