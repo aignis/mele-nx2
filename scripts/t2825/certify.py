@@ -19,13 +19,16 @@ def certify(path):
     report.update(path=str(path),sha256=sha(path),functions=functions)
     return report,'\n'.join(listing)
 
-reports={}
-for mode,path in [('thor',R/'out/t2814/control/thor.elf'),('switch',R/'out/t2643/switch.elf')]:
-    reports[mode],text=certify(path)
-    if mode=='switch':assert reports[mode]['sha256'].startswith('a7560d92')
-    (O/(mode+'-closure.asm')).write_text(text)
-    print(mode,reports[mode]['status'],reports[mode]['reachable'],flush=True)
-reports['status']='PASS' if all(r['status']=='PASS_SCALAR_CLOSED_CHAIN' for r in reports.values()) else 'USE_ORIGINAL_BRIDGE'
-reports['scope']='Linked machine code, direct call/tail-branch closure; no FP/SIMD, indirect callbacks, unknown instructions or unresolved callees. Objects separately verified by build.py.'
-(O/'closure.json').write_text(json.dumps(reports,indent=2)+'\n')
-assert reports['status']=='PASS'
+def main():
+    reports={}
+    for mode,path in [('thor',R/'out/t2814/control/thor.elf'),('switch',R/'out/t2643/switch.elf')]:
+        reports[mode],text=certify(path)
+        if mode=='switch':assert reports[mode]['sha256'].startswith('a7560d92')
+        (O/(mode+'-closure.asm')).write_text(text)
+        print(mode,reports[mode]['status'],reports[mode]['reachable'],flush=True)
+    reports['status']='PASS' if all(r['status']=='PASS_SCALAR_CLOSED_CHAIN' for r in reports.values()) else 'USE_ORIGINAL_BRIDGE'
+    reports['scope']='Linked machine code, direct call/tail-branch closure; no FP/SIMD, indirect callbacks, unknown instructions or unresolved callees. Objects separately verified by build.py.'
+    (O/'closure.json').write_text(json.dumps(reports,indent=2)+'\n')
+    assert reports['status']=='PASS'
+
+if __name__=='__main__':main()
