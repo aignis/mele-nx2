@@ -1,0 +1,2 @@
+#pragma once
+#define T3030_DRIVER_SHA256 "7e2643ffa1db263cae45ae3d3568fbab40e6ecd25838351035a622f1b583d15e"
