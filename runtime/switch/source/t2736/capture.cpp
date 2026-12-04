@@ -65,6 +65,7 @@ void run(){
  R0V3Event e{};e.kind=RV_END;bool footer_ok=write_record(e,head.load()+1,0,0,sizeof end,end,sizeof end);
  if(fflush(file)||fsync(fileno(file)))failure.store(4);
  if(fclose(file))failure.store(4);file=nullptr;
+ r0seg_end(); // Writer-side snapshot; any still-running CP segment remains explicitly partial.
  const unsigned why=failure.load();
  const bool closed=footer_ok&&!why&&!discarded&&!lost_chunks.load()&&written==tail.load()&&frames.load()>=3;
  visible.store(closed?3:256+(why?why:8),std::memory_order_release);
@@ -113,7 +114,7 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
  const unsigned mode=r0p_mode();
  if(mode==1||mode==2||mode==3||mode==5||mode==6){
   r0p_omit(n);lost_chunks+=n?(n+Chunk-1)/Chunk:1;
-  if(e->kind==RV_FRAME){r0p_frame();if(frames.fetch_add(1)+1>=3){enabled=0;visible=2;closing=true;}}
+  if(e->kind==RV_FRAME){r0seg_frame();r0p_frame();if(frames.fetch_add(1)+1>=3){enabled=0;visible=2;closing=true;}}
   calls.fetch_sub(1);return;
  }
  const uint64_t id=ids.fetch_add(1)+1;size_t offset=0;
@@ -130,19 +131,19 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
   if(count)std::memcpy(slot->bytes,static_cast<const unsigned char*>(bytes)+offset,count);
   slot->seq.store(pos+1,std::memory_order_release);offset+=count;
  }while(offset<n);
- if(e->kind==RV_FRAME)r0p_frame();
+ if(e->kind==RV_FRAME){r0seg_frame();r0p_frame();}
  if(e->kind==RV_FRAME&&frames.fetch_add(1)+1>=3){enabled.store(0,std::memory_order_release);{unsigned active=1;visible.compare_exchange_strong(active,2,std::memory_order_release);}closing=true;}
  calls.fetch_sub(1);
 }
 extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
  if(enabled.load()||calls.load())return -1;
  T3077::armed=false;
- if(worker.joinable())worker.join();r0p_end();
+ if(worker.joinable())worker.join();r0p_end();r0seg_end();
  if(!path||!run_epoch||budget<1024){visible.store(6);return -1;}
  visible.store(6);settled.store(true);
  if(r0p_mode()==1||r0p_mode()==2||r0p_mode()==3||r0p_mode()==5||r0p_mode()==6){
   head=tail=ids=calls=frames=lost_chunks=0;failure=0;closing=false;
-  settled=false;visible=1;r0p_begin(path);enabled=1;std::fprintf(stderr,"R0V3 TOTALS_ONLY path=%s.profile.json detail_coverage=0\n",path);return 0;
+  settled=false;visible=1;r0p_begin(path);r0seg_begin(path,explicit_admission_arm);enabled=1;std::fprintf(stderr,"R0V3 TOTALS_ONLY path=%s.profile.json detail_coverage=0\n",path);return 0;
  }
  partial=std::string(path)+".partial";file=fopen(partial.c_str(),"wbx");if(!file)return -1;
  epoch=run_epoch;disk_limit=budget;written_bytes=128;written=discarded=0;head=tail=ids=calls=frames=lost_chunks=0;failure=0;closing=false;
@@ -152,11 +153,11 @@ extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
  if(fwrite(h,1,sizeof h,file)!=sizeof h||fflush(file)||fsync(fileno(file))){fclose(file);file=nullptr;return -1;}
  settled.store(false);
  try{worker=std::thread(run);}catch(...){fclose(file);file=nullptr;settled.store(true);return -1;}
- r0p_begin(path);visible.store(1,std::memory_order_release);enabled.store(1,std::memory_order_release);return 0;
+ r0p_begin(path);r0seg_begin(path,explicit_admission_arm);visible.store(1,std::memory_order_release);enabled.store(1,std::memory_order_release);return 0;
 }
 extern "C" void lift_r0v3_stop(){
  if(enabled.exchange(0)){unsigned zero=0;if(failure.compare_exchange_strong(zero,10))visible.store(266,std::memory_order_release);}
- closing=true;if(worker.joinable())worker.join();r0p_end();if(r0p_mode()!=0){visible.store(failure.load()?256+failure.load():7);settled=true;}
+ closing=true;if(worker.joinable())worker.join();r0p_end();r0seg_end();if(r0p_mode()!=0){visible.store(failure.load()?256+failure.load():7);settled=true;}
 }
 extern "C" void lift_r0v3_arm(){
  if(enabled.load()||!settled.load())return;
