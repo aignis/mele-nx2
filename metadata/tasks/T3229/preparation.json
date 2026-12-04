@@ -1,0 +1,10 @@
+{
+  "task": "T3229",
+  "status": "WAITING_FINAL_ELF_NRO_CHECK_PASS",
+  "parent_nro_sha256": "47722327a62f933d04f7b3149614aadc62c4a0c50491a1191263503436fb313a",
+  "command": "python3 scripts/t3229/run.py NEW_NRO_SHA256",
+  "blocker": "out/t3228/link.log: undefined reference to lift_frame_lifetime_result from lift_threads.o; no final ELF/NRO/check_nro PASS",
+  "provisional_heap": "out/t2309-f3/lift_heap.o per link-selection.json; recheck final map",
+  "comparison": "Reconstruct accepted 563-input census from T2643 plus T3219 delta; audit changes against T3216 archive.",
+  "verifier": "If T3226 is selected, execute scripts/t3226/verify_elf.py; otherwise retain partial heap LOCK coverage."
+}
