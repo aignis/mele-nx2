@@ -36,14 +36,13 @@ FILE *lift_capture_io_open(const char *path,const char *mode){
  }
  return f;
 }
-int lift_capture_io_close(FILE *f){
+int lift_capture_io_close_untracked(FILE *f){
  if(!f)return EOF;
  int rc=0;
  if(ferror(f)){record_error("write",errno);rc=EOF;}
  if(fflush(f)){record_error("flush",errno);rc=EOF;}
  if(fsync(fileno(f))){record_error("sync",errno);rc=EOF;}
  if(fclose(f)){record_error("close",errno);rc=EOF;}
- if(atomic_load(&expected)){atomic_fetch_sub(&opened,1);atomic_fetch_add(&finished,1);}
  return rc;
 }
 int lift_capture_exit_error(void){return atomic_load_explicit(&first_error,memory_order_acquire);}
@@ -56,3 +55,17 @@ const char *lift_capture_exit_text(void){
 }
 void lift_capture_exit_presented(uint64_t now){if(!lift_capture_exit_closed())return;if(!atomic_load(&shown)){atomic_store(&shown_at,now);atomic_store(&shown,1);}}
 int lift_capture_exit_poll(uint64_t now){if(!lift_capture_exit_closed()||!atomic_load(&shown))return 0;uint64_t start=atomic_load(&shown_at);return now>=start && now-start>=2000;}
+
+void lift_capture_io_report(const char *stage,int cause){record_error(stage,cause);}
+int lift_capture_fd_close(int fd,const char *stage){
+ if(fd<0)return 0;
+ int rc=0;
+ if(fsync(fd)){record_error(stage,errno);rc=-1;}
+ if(close(fd)){record_error(stage,errno);rc=-1;}
+ return rc;
+}
+int lift_capture_io_close(FILE *f){
+ int rc=lift_capture_io_close_untracked(f);
+ if(f && atomic_load(&expected)){atomic_fetch_sub(&opened,1);atomic_fetch_add(&finished,1);}
+ return rc;
+}
