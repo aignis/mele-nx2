@@ -20,7 +20,7 @@ static int sampler_flush_locked(void) {
                 marked_bytes+=sampler_pending[i].size;
                 wrote=telemetry_write(sampler_pending[i].data,sampler_pending[i].size);
             } else telemetry_error("marked_sampler_reserve",ENOSPC);
-            if(sampler_pending[i].tick>marked_until && wrote) {
+            if(!marked_done && sampler_pending[i].tick>marked_until && wrote) {
                 marked_done=1;
                 extern void lift_vc_present_close(void) __attribute__((weak));
                 if(lift_vc_present_close)lift_vc_present_close();

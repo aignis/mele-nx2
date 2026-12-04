@@ -24,12 +24,23 @@ FILE *m=fopen("overlay.log","w");assert(m);fputs("OVERLAY MARK tramo=1 ts=0\n",m
 if(!strcmp(argv[1],"marked"))lift_profile_mark(0);
 #endif
 if(contend){pthread_barrier_init(&held,0,2);pthread_barrier_init(&release_writer,0,2);assert(!pthread_create(&worker,0,holder,0));pthread_barrier_wait(&held);}
-for(unsigned i=0;i<22;i++)assert(lift_profile_sample(i*5000,i==21));
+int recovery=!strcmp(argv[1],"recovery"), overflow=!strcmp(argv[1],"overflow");
+unsigned total=overflow?32:22;
+for(unsigned i=0;i<total;i++) {
+    if(recovery && i==10) {
+        pthread_barrier_wait(&release_writer);pthread_join(worker,0);
+        assert(sampler_pending_count==10);
+    }
+    assert(lift_profile_sample(i*5000,!overflow && i==21));
+}
+if(overflow){assert(!lift_profile_sample(160000,0));assert(lift_telemetry_errno()==ENOBUFS);}
+if(recovery)assert(!sampler_pending_count);
 /* All calls returned while writer is STILL held, including final admission. */
-if(contend){assert(!lift_profile_write_failed());assert(sampler_pending_count==22);pthread_barrier_wait(&release_writer);pthread_join(worker,0);}
+if(contend && !recovery){assert(!!lift_profile_write_failed()==overflow);assert(sampler_pending_count==total);pthread_barrier_wait(&release_writer);pthread_join(worker,0);}
+if(overflow){assert(lift_profile_sample(165000,1));}
 if(!strcmp(argv[1],"ebusy"))inject_write=EBUSY;
 if(!strcmp(argv[1],"eio"))inject_write=EIO;
 if(!strcmp(argv[1],"fsync"))inject_sync=EIO;
 lift_session_end();assert(!sampler_pending_count);
-int expected=!strcmp(argv[1],"ebusy")||!strcmp(argv[1],"eio")||!strcmp(argv[1],"fsync");assert(!!lift_profile_write_failed()==expected);
+int expected=overflow || !strcmp(argv[1],"ebusy")||!strcmp(argv[1],"eio")||!strcmp(argv[1],"fsync");assert(!!lift_profile_write_failed()==expected);
 printf("PASS pending=0 seq=%llu errno=%d failed=%d\n",(unsigned long long)telemetry_seq,lift_telemetry_errno(),lift_profile_write_failed());return 0;}
