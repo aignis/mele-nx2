@@ -300,7 +300,13 @@ void lift_session_end(void) {
     session_active=0;
     unlock(&profile_lock);
     unlock(&sample_lock);
-    if(!session_path_line(session_path,"RUN_END"))lift_capture_io_report("session_RUN_END",errno);
+    if(lift_capture_exit_active()) {
+        /* An SD failure must not trigger a fallback open during auto-exit. */
+        if(partial_fd>=0) {
+            if(!session_line("RUN_END",partial_fd))lift_capture_io_report("session_RUN_END",errno);
+            if(fsync(partial_fd))lift_capture_io_report("session_RUN_END_sync",errno);
+        } else lift_capture_io_report("session_RUN_END_missing",ENOENT);
+    } else if(!session_path_line(session_path,"RUN_END"))lift_capture_io_report("session_RUN_END",errno);
     if(session_log_fd>=0) { if(!session_line("RUN_END",session_log_fd))lift_capture_io_report("log_RUN_END",errno); if(fsync(session_log_fd))lift_capture_io_report("log_sync_end",errno); }
 }
 int lift_session_start(const char *path,const char *build,uint64_t a,uint64_t b) {
