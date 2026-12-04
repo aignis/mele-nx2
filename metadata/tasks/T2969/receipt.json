@@ -1,0 +1,37 @@
+{
+  "task": "T2969",
+  "status": "PASS_QEMU_QUOTA",
+  "tested_header_commit": "35ddf70cbe1817813716b89419d0d031b28e0135",
+  "code_commit": "69887925",
+  "base_commit": "44eee7eb3ae4efe063135f0335e84f77e3188aa6",
+  "boundary_test_commit": "fdb6f771a32923cd880356937c9e7b6268e6f321",
+  "header_sha256": "a561afe035e3a1c269434d4438fce6b42f81cfd69c2c99f3ab0de9f2c2e06bff",
+  "strict_bank_commit": "2688c98fb3f4b583d7eaef9b6adbec6e3cfb8483",
+  "strict_bank_sha256": "1f225043161f7e7560144084a9f7cb8800e5adb01b4f14cb70d96c42570cc8f8",
+  "strict_cases": 58,
+  "strict_mismatches": 0,
+  "boundary_cases": 5,
+  "strict_receipt": {
+    "path": "out/t2969/strict-pinned/receipt.json",
+    "sha256": "ea87e1f14201745e0157dfec5c63ce35d299553c6d7929e8c099491c869d983d"
+  },
+  "boundary_receipt": {
+    "path": "out/t2969/boundary-final/receipt.json",
+    "sha256": "6db3f73ae53995006335b049cadcdd1cb74eeb60e5a39a6069954858bbe2b6b4"
+  },
+  "proof_80": "CASE mode=1 pc=80 quota=10 consumed=10 actual_quota=0 expected_quota=0 next_pc=1cf6380 rsp=2faffd0 rdi=2f00000 registers=PASS memory=PASS quota=PASS",
+  "proof_ret": "CASE mode=1 pc=400a71b0 quota=8 consumed=1 actual_quota=7 expected_quota=7 next_pc=300000 rsp=2faffe0 rdi=2f00000 registers=PASS memory=PASS quota=PASS",
+  "recipe": "python3 scripts/t2958/run.py --out /mnt/v/masseffect/me1-sw2/out/t2969-e2 --adapter-commit 69887925 --budget-interface",
+  "integration": "Use budgeted dispatch_emitted(e,c,candidate_budget), not a void bridge. Apply own changes after runtime/cpp dependency T2896; do not merge unrelated ancestry.",
+  "limits": [
+    "QEMU only, no NRO or performance claim.",
+    "void entry retains one-instruction accounting; budget entry validates returned consumed count.",
+    "Blocks must obey budget and report guest instructions; invalid overcount rejects after return."
+  ],
+  "disk": {
+    "utc": "2026-12-04T08:34:11.943547+00:00",
+    "C_free": 259456745472,
+    "V_free": 154153779200,
+    "WSL_root_available": "751G"
+  }
+}
