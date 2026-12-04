@@ -1,13 +1,18 @@
-﻿// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 #include "import_ingress.h"
 extern "C" {
 #include "import_map.h"
 void host_shim_hit(const void *,uint64_t,LiftHleCall *);
 }
 namespace lift_cpp {
+static const SyntheticImport *synthetic;static size_t synthetic_count;
+void bind_synthetic_imports(const SyntheticImport *p,size_t n){synthetic=p;synthetic_count=n;}
+static const SyntheticImport *find_synthetic(uint64_t pc){for(size_t i=0;i<synthetic_count;i++)if(synthetic[i].pc==pc)return synthetic+i;return nullptr;}
 bool resolve_import(uint64_t pc,Route &route){
  const Me1Import *imp=me1_import_by_entry(pc);
- if(!imp)return false;
+ if(!imp){const auto *s=find_synthetic(pc);if(!s)return false;
+ if(!s->name || !s->shim)Executor::reject("unresolved synthetic import",pc);
+ route={s->name,pc,0};return true;}
  if(imp->binding!=ME1_IMPORT_NAMED || !imp->resolved_name)
   Executor::reject("unresolved real import",pc);
  route={imp->resolved_name,pc,imp->symbol};return true;
@@ -18,7 +23,8 @@ uint64_t dispatch_import(Executor &,const Route &route,const uint64_t *args,Lift
   Executor::reject("import route changed",route.site);
  LiftHleCall frame{};memcpy(frame.args,args,sizeof frame.args);
  // With no shim pointer, production resolve_name uses the real guest PC map.
- host_shim_hit(nullptr,route.site,&frame);
+ const auto *s=find_synthetic(route.site);
+ host_shim_hit(s?(const void *)s->shim:nullptr,route.site,&frame);
  out=frame.result;return frame.result.value;
 }
 void capture_import(FILE *file,const Route &r,const LiftHleCall &call,const uint8_t *arena,size_t size,bool entering){
