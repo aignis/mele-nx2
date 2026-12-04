@@ -36,7 +36,8 @@ std::atomic<bool> closing{};
 // 5 bad config, 6 arm failure, 256+capture failure. CP only stores atomics.
 std::atomic<unsigned> visible{};
 std::atomic<bool> settled{true};
-std::atomic<bool> admission_request{};
+std::atomic<bool> admission_request{},sequence_cancelled{};
+std::atomic<bool> transition_rebased{};
 bool explicit_admission_arm=false;
 std::atomic<bool> joint_started{},joint_end_requested{},joint_tail_seen{};
 std::atomic<uint64_t> joint_cuts{};
@@ -65,13 +66,15 @@ void joint_end_capture(bool force=false){
 }
 void finish_tickets(){
  while(!closing.load()||calls.load())std::this_thread::sleep_for(std::chrono::milliseconds(1));
+ if(sequence_cancelled&&!ticket_capture.started){settled.store(true,std::memory_order_release);return;}
+ while(ticket_capture.started&&!failure.load()&&!sequence_cancelled&&!joint_cut_ready())std::this_thread::sleep_for(std::chrono::milliseconds(1));
  enabled=false;joint_end_capture();if(failure.load()||ticket_capture.completed!=3)r0seg_abort();r0p_end();r0seg_end();r0x_export(ticket_capture.path.c_str(),failure.load()||ticket_capture.completed!=3);
  bool ok=!failure.load()&&ticket_capture.completed==3&&ticket_capture.selected==3&&r0p_closed_ok()&&r0s_closed_ok()&&r0seg_closed_ok()&&r0x_closed_ok();
  FILE* receipt=lift_capture_io_open((ticket_capture.path+".tickets.json").c_str(),"wx");bool io_ok=receipt;
  if(receipt){fprintf(receipt,"{\"schema\":1,\"capture_id\":%llu,\"completed\":%u,\"tickets\":[",(unsigned long long)epoch,ticket_capture.completed.load());for(unsigned i=0;i<ticket_capture.selected;++i){auto& slot=ticket_capture.slots[i];fprintf(receipt,"%s{\"ticket\":%llu,\"expected_bindings\":%u,\"bindings\":%u,\"done\":%s}",i?",":"",(unsigned long long)slot.ticket.load(),slot.expected,slot.bound,slot.done?"true":"false");}fprintf(receipt,"]}\n");io_ok=lift_capture_io_close(receipt)==0;}
  ok=ok&&io_ok;
  if(!ok){unsigned zero=0;failure.compare_exchange_strong(zero,11);}
- visible=ok?9:256+failure.load();settled.store(true,std::memory_order_release);
+ visible=ok?9:256+failure.load();settled.store(true,std::memory_order_release);lift_capture_image_ready();
 }
 const char* reason(unsigned n){switch(n){case 0:return "frame3_CP_prefix_only";case 1:return "queue_capacity";case 2:return "producer_contention";case 3:return "SD_budget";case 4:return "SD_IO";case 5:return "source_bound";case 6:return "invalid_PM4_header";case 7:return "truncated_PM4";case 8:return "backend_error";case 10:return "shutdown_before_frame3";default:return "unknown_error";}}
 bool write_record(const R0V3Event& e,uint64_t seq,uint64_t id,uint64_t offset,uint64_t total,const void* bytes,size_t n){
@@ -116,11 +119,13 @@ extern "C" int lift_r0v3_ticket_capture() noexcept {return ticket_capture.manual
 extern "C" uint64_t lift_r0v3_done3_cut_count() noexcept {return joint_done3_cuts.load();}
 extern "C" int lift_r0v3_ticket_allowed(uint64_t t) noexcept {return !ticket_capture.manual||(enabled.load(std::memory_order_acquire)&&slot_for(t)>=0);}
 extern "C" void lift_r0v3_admit(uint64_t t,unsigned expected) noexcept {
- if(!ticket_capture.manual||closing||(!ticket_capture.waiting&&!enabled))return;
+ struct Call{Call(){++calls;}~Call(){--calls;}} guard;
+ if(sequence_cancelled||!lift_capture_mark_ready()||!ticket_capture.manual||closing||(!ticket_capture.waiting&&!enabled))return;
  const unsigned i=ticket_capture.selected.load();if(i>=3)return;
  if(!t||!expected||expected>256||slot_for(t)>=0){fail(12);return;}
  if(ticket_capture.waiting.exchange(false)){
-  if(!lift_capture_mark_ready()||!lift_capture_exit_begin(8)){fail(15);return;}lift_capture_present_trace_adopt();
+  if(sequence_cancelled)return;
+  if(!lift_capture_mark_ready()||!lift_capture_joint_streams_begin()){fail(15);return;}lift_capture_present_trace_adopt();
   joint_begin_capture();r0p_begin(ticket_capture.path.c_str());r0seg_begin(ticket_capture.path.c_str(),1);if(r0seg_generation_value()!=lift_capture_reserved_generation()){fail(15);return;}ticket_capture.started=true;enabled.store(1,std::memory_order_release);visible=1;
  }
  auto& slot=ticket_capture.slots[i];slot.expected=expected;slot.bound=0;slot.done=false;slot.ticket.store(t,std::memory_order_release);ticket_capture.selected.store(i+1,std::memory_order_release);
@@ -179,6 +184,7 @@ extern "C" int lift_r0v3_enabled(){
 }
 extern "C" void lift_r0v3_fail(uint32_t why) noexcept {if(enabled.load())fail(why);}
 extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) noexcept {
+ if(sequence_cancelled)return;
  if(!enabled.load(std::memory_order_acquire)){
   if(e&&e->kind==RV_FRAME&&joint_started&&closing&&!joint_end_requested){
    joint_cut_capture();r0seg_frame();r0p_frame();
@@ -278,8 +284,37 @@ extern "C" void r0v3_test_hold(int value){hold.store(value);}
 #endif
 
 // Called by the serialized presentation API, never by CP or the writer.
-extern "C" void lift_r0v3_request_capture(){admission_request=true;}
+extern "C" void lift_r0v3_request_capture(){if(lift_capture_mark_ready()&&!sequence_cancelled)admission_request=true;}
 extern "C" void lift_r0v3_poll_capture(){
- if(!admission_request.exchange(false)||enabled.load()||!settled.load())return;
+ if(!lift_capture_mark_ready()||sequence_cancelled||!admission_request.exchange(false)||enabled.load()||!settled.load())return;
  explicit_admission_arm=true;lift_r0v3_arm();explicit_admission_arm=false;
+}
+
+// Nonblocking phase fence. New sampler generations reject old live samples.
+extern "C" int lift_capture_cp_transition(uint64_t next){
+ if(sequence_cancelled||failure.load())return -1;
+ if(calls.load()||enabled.load()||!settled.load())return 0;
+ if(next!=r0seg_generation_value()+1)return -1;
+ T3077::armed=false;admission_request=false;transition_rebased=true;return 1;
+}
+extern "C" int lift_capture_cp_status(void){
+ if(sequence_cancelled||failure.load()||lift_capture_exit_error())return -1;
+ return transition_rebased&&ticket_capture.selected==3&&ticket_capture.completed==3&&joint_cut_ready()?1:0;
+}
+static std::atomic<bool> retired_unstarted{};
+static void retire_unstarted(){
+ if(calls.load()||ticket_capture.started||retired_unstarted.exchange(true))return;
+ static const char *names[]={"joint_not_started_present","joint_not_started_main","joint_not_started_frame","joint_not_started_profile","joint_not_started_cpu","joint_not_started_segments","joint_not_started_breakdown","joint_not_started_tickets"};
+ for(const char *name:names)lift_capture_io_fail(name,ECANCELED);
+ lift_capture_image_ready();
+}
+extern "C" void lift_capture_cp_cancel(const char *reason){
+ if(sequence_cancelled.exchange(true))return;
+ admission_request=false;T3077::armed=false;enabled=false;ticket_capture.waiting=false;
+ unsigned zero=0;failure.compare_exchange_strong(zero,17);visible=273;closing=true;
+ retire_unstarted();
+}
+extern "C" int lift_capture_cp_drained(void){
+ if(sequence_cancelled)retire_unstarted();
+ return !calls.load()&&settled.load(std::memory_order_acquire)&&lift_capture_exit_closed();
 }

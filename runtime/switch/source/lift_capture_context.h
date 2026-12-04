@@ -23,6 +23,8 @@ void lift_capture_sequence_abort(uint64_t now_ms,const char *reason);
 int lift_capture_joint_streams_begin(void);
 /* E3: transition drains/discards old intervals; status requires 3 tickets AND
  * C0..C3 plus the post-DONE cut. Cancel must not wait on a worker. */
+int lift_capture_image_arm(uint64_t mark);
+void lift_capture_image_ready(void);
 int lift_capture_cp_transition(uint64_t generation);
 int lift_capture_cp_status(void);
 void lift_capture_cp_cancel(const char *reason);
