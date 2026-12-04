@@ -104,8 +104,6 @@ int lift_overlay_format(const LiftOverlayConfig *c,char *dst,size_t n) { return 
 /* Single writer (overlay input thread). Never replace a destination with rename:
  * Horizon rejects that operation. .bak remains the recovery copy across commit
  * and readback, including a boot which itself recovered from .bak. */
-static int config_error(const char *stage,int error,unsigned rc) {
- if(!error)error=EIO;
 /* T3260: optional T3258 provider; mark/poll belong to the session/timer.
  * Weak imports preserve overlays linked without the automatic OFF producer. */
 extern int lift_off_bench_active(void) __attribute__((weak));
@@ -126,6 +124,8 @@ static void autobench_append(char *dst,size_t n,uint64_t now_ns) {
  if(used<n && (autobench_revision() || lift_capture_exit_error()))snprintf(dst+used,n-used,"\nOFF %s",lift_capture_exit_error()?"Incompleta - ERROR E/S":lift_capture_exit_closed()?"Guardada":"Guardando");
 }
 
+static int config_error(const char *stage,int error,unsigned rc) {
+ if(!error)error=EIO;
 #ifdef __SWITCH__
  lift_overlay_log("OVERLAY CONFIG_IO stage=%s errno=%d rc=0x%08x",stage,error,rc);
 #else

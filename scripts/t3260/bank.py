@@ -12,7 +12,11 @@ def function(s,name):
  while depth:depth+=(s[i]=='{')-(s[i]=='}');i+=1
  return s[a:i]
 source=blob(commit,'runtime/switch/source/lift_overlay.c');assert source== (W/'runtime/switch/source/lift_overlay.c').read_text(encoding='utf-8-sig')
-a=source.index('/* T3260:');b=source.index('#ifdef __SWITCH__',a)
+full_commands=[]
+for compiler,flags,label in [('gcc',[],'native'),('/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc',['-D__SWITCH__','-march=armv8-a','-I/opt/devkitpro/libnx/include'],'switch')]:
+ cmd=[compiler,'-std=gnu11',*flags,'-I'+str(W/'runtime/switch/source'),'-c',str(W/'runtime/switch/source/lift_overlay.c'),'-o',str(B/('full-overlay-'+label+'.o'))]
+ full_commands.append(cmd);p=subprocess.run(cmd,capture_output=True,text=True);(O/('full-overlay-'+label+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
+a=source.index('/* T3260:');b=source.index('static int config_error(',a)
 facade=blob('019bf319','scripts/t3237/hud_facade.cpp');facade=facade.replace('static unsigned g_open,','static unsigned g_open,');facade=facade.replace('return 1;}','return bank_mode();}')
 facade=facade.replace('extern "C" {','extern "C" {\nunsigned bank_mode();\n#include "lift_capture_exit.h"')
 facade+=source[a:b]+function(source,'void lift_overlay_get_hud_lines(')+'\n}\n';(B/'facade.cpp').write_text(facade)
@@ -67,6 +71,6 @@ for case in ['normal','fail']:
   def chunk(k,v):return struct.pack('>I',len(v))+k+v+struct.pack('>I',zlib.crc32(k+v)&0xffffffff)
   png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',1280,720,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(scan))+chunk(b'IEND',b'')
   target=R/'out/png'/('t3260-'+version+'-'+case+'-'+phase+'.png');target.write_bytes(png);images.append(dict(path=str(target),sha256=hashlib.sha256(png).hexdigest()))
-(O/'result.json').write_text(json.dumps(dict(commit=commit,fixture='97315d84',images=images,commands=commands,limits=__doc__),indent=2))
+(O/'result.json').write_text(json.dumps(dict(commit=commit,fixture='97315d84',images=images,commands=commands,full_overlay_commands=full_commands,limits=__doc__),indent=2))
 print('PASS normal/fail, timer, real writers and rasterized production overlay, visible and hidden monitor')
 
