@@ -4,6 +4,7 @@
 #include "lift_joint_capture.h"
 #include "lift_vc_profile.h"
 #include "lift_frame_accounting.h"
+#include "t3318_clock.h"
 #include "t2736_hooks.h"
 #include "t3018_profile.h"
 #include "t3147_capture.h"
@@ -37,7 +38,7 @@ extern "C" int lift_capture_present_trace_adopt(){present_file=fopen("present-wa
 extern "C" void lift_vc_present_close(){if(present_file){fputs("{}\n",present_file);lift_capture_io_close(present_file);present_file=nullptr;}}
 extern "C" int lift_threads_main_absolute(LiftMainAbsolute*p){static uint64_t ticks=10;*p={7,ticks,1000000000,ticks*100,0};ticks+=10;return 1;}
 extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot*p){*p={};p->generation=1;p->state=1;return 1;}
-extern "C" int lift_threads_frame_main(LiftFrameThread*p,int){static uint64_t ticks=10;*p={uint64_t(syscall(SYS_gettid)),uint64_t(syscall(SYS_gettid)),1,ticks,1000000000,ticks*100,ticks*100,-1,0,0};ticks+=10;return 1;}
+extern "C" int lift_threads_frame_main(LiftFrameThread*p,int){auto c=lift_clock_read(false);*p={c.handle,c.tid,1,c.cpu,c.frequency,c.before,c.after,-1,0,int(c.rc)};return c.rc?-1:1;}
 extern "C" int lift_threads_frame_all(LiftFrameThread*p,size_t){return lift_threads_frame_main(p,0);}
 extern "C" int lift_threads_frame_one(uint32_t,int32_t,int32_t,uint64_t,LiftFrameThread*p){return lift_threads_frame_main(p,0);}
 static void count(unsigned want_e,unsigned want_s,unsigned want_f,unsigned want_o){unsigned e,s,f,o;bank_counts(&e,&s,&f,&o);assert(e==want_e&&s==want_s&&f==want_f&&o==want_o);}
@@ -60,9 +61,10 @@ int main(int argc,char**argv){
    lift_r0v3_admit(t,1);r0s_stop(&stale);assert(lift_r0v3_ticket_allowed(t));lift_joint_admit(t);
    lift_joint_present_begin(1,t);lift_joint_wait(t);
    if(t==101)event(RV_FRAME); // C0
+   auto wait=lf_enter(LF_TICKET);
    cp.run([&]{event(RV_BIND,t,t+1000);T3018::Enter(t,t+1000);{T3018::Packet p(0,0xc0001000);}});
    if(t<103)event(RV_FRAME); // C1,C2 cross a live CP segment
-   cp.run([&]{T3018::Leave();event(RV_CP_DONE,t);});
+   cp.run([&]{T3018::Leave();event(RV_CP_DONE,t);});lf_leave(wait);
    if(!drain||t!=103)lift_joint_present_end(1,t,1);
   }
   assert(lift_capture_cp_status()==0);assert(!lift_capture_image_claim(&mark));
