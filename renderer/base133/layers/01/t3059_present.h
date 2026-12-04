@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: MIT
+#pragma once
+#include <array>
+#include <mutex>
+#include <cstdio>
+#include <cstdint>
+#include <atomic>
+namespace T3059 {
+using Clock=uint64_t(*)();
+struct Span {uint64_t& value;Clock clock;uint64_t start;Span(uint64_t& v,Clock c):value(v),clock(c),start(c()){}~Span(){value+=clock()-start;}};
+struct Ticket {uint64_t id{},ns{};};
+struct Frame {
+ uint64_t frame{},start{},total_ns{},ticket_ns{},gpu_idle_ns{};Clock clock{};
+ std::array<Ticket,4> tickets{};unsigned ticket_count{},ticket_overflow{},stage{};int result{};
+ template<class F> bool WaitTicket(uint64_t id,F&& f){
+  Ticket t{id,0};bool ok;try {Span s(t.ns,clock);ok=f();} catch(...) {AddTicket(t);throw;}
+  AddTicket(t);return ok;
+ }
+ void AddTicket(Ticket t){ticket_ns+=t.ns;if(ticket_count<tickets.size())tickets[ticket_count++]=t;else ++ticket_overflow;}
+ template<class F> void WaitGpu(F&& f){stage=3;Span s(gpu_idle_ns,clock);f();}
+};
+inline constexpr size_t Capacity=40000; // > ten minutes at 60 presents/s.
+inline std::array<Frame,Capacity> rows;
+inline std::mutex mutex;
+inline std::atomic<uint64_t> sequence{};
+inline FILE* file{};inline size_t used{};inline uint64_t dropped{},total_frames{},total_ns{},ticket_ns{},gpu_ns{};
+inline const char* status="PRESENT TRACE INACTIVE";
+inline void Start(const char* path){
+ std::lock_guard g(mutex);if(file)return;
+ file=path?std::fopen(path,"wx"):nullptr;used=0;dropped=total_frames=total_ns=ticket_ns=gpu_ns=0;sequence=0;
+ status=file?"PRESENT TRACE ON":"PRESENT TRACE OPEN FAILED";
+ if(file){std::fprintf(file,"{\"schema\":1,\"state\":\"recording\",\"capacity\":%zu,\"gfx_diag_required\":false,\"scope\":\"host wall lift_vc_present including API lock; ticket ends after CP OnSubmit/Flush, not GPU completion; WaitGpuIdle is upstream wait, not GPU execution time\"}\n",Capacity);std::fflush(file);}
+ std::fprintf(stderr,"T3059 %s\n",status);
+}
+inline Frame Begin(Clock clock){Frame r{};r.clock=clock;r.start=clock();r.frame=sequence.fetch_add(1)+1;return r;}
+inline void End(Frame r,int rc){r.total_ns=r.clock()-r.start;r.result=rc;
+ std::lock_guard g(mutex);++total_frames;total_ns+=r.total_ns;ticket_ns+=r.ticket_ns;gpu_ns+=r.gpu_idle_ns;
+ if(file&&used<Capacity)rows[used++]=r;else ++dropped;
+ if(dropped)status=file?"PRESENT TRACE FULL":"PRESENT TRACE OPEN FAILED";
+}
+inline void Stop(){std::lock_guard g(mutex);if(!file)return;
+ bool failed=false;
+ for(size_t i=0;i<used;++i){const auto& r=rows[i];
+  failed|=std::fprintf(file,"{\"frame\":%llu,\"present_ns\":%llu,\"ticket_wait_ns\":%llu,\"wait_gpu_idle_ns\":%llu,\"other_ns\":%llu,\"stage\":%u,\"result\":%d,\"ticket_overflow\":%u,\"tickets\":[",(unsigned long long)r.frame,(unsigned long long)r.total_ns,(unsigned long long)r.ticket_ns,(unsigned long long)r.gpu_idle_ns,(unsigned long long)(r.total_ns-r.ticket_ns-r.gpu_idle_ns),r.stage,r.result,r.ticket_overflow)<0;
+  for(unsigned j=0;j<r.ticket_count;++j)failed|=std::fprintf(file,"%s{\"ticket\":%llu,\"wait_ns\":%llu}",j?",":"",(unsigned long long)r.tickets[j].id,(unsigned long long)r.tickets[j].ns)<0;
+  failed|=std::fprintf(file,"]}\n")<0;
+ }
+ failed|=std::fprintf(file,"{\"state\":\"closed\",\"frames\":%llu,\"retained\":%zu,\"dropped\":%llu,\"present_ns\":%llu,\"ticket_wait_ns\":%llu,\"wait_gpu_idle_ns\":%llu}\n",(unsigned long long)total_frames,used,(unsigned long long)dropped,(unsigned long long)total_ns,(unsigned long long)ticket_ns,(unsigned long long)gpu_ns)<0;
+ failed|=std::fclose(file)!=0;file=nullptr;status=failed?"PRESENT TRACE WRITE FAILED":"PRESENT TRACE CLOSED";std::fprintf(stderr,"T3059 %s dropped=%llu\n",status,(unsigned long long)dropped);
+}
+} // namespace T3059
