@@ -1,4 +1,4 @@
-"""VDIVSS directed bank against native x86; old emitter negative."""
+"""Shared XMM alias capture against native x86; T2951 negative."""
 from pathlib import Path
 import sys,subprocess,hashlib,json,tarfile,io,struct,datetime,shutil
 W=Path(__file__).resolve().parents[2];O=Path('V:/masseffect/me1-sw2/out/t2956');O.mkdir(exist_ok=True)
@@ -13,7 +13,7 @@ raw=subprocess.check_output(['git','archive',pin,'tests/t2548/historical'],cwd=W
 with tarfile.open(fileobj=io.BytesIO(raw)) as t:t.extractall(M,filter='data')
 M=M/'tests/t2548/historical';C=M/'cmd/t2956';C.mkdir(parents=True,exist_ok=True)
 export('tests/t2873/corpus.go',C/'main.go');s=(C/'main.go').read_text().replace('func main(){','func corpusMain(){',1);(C/'main.go').write_text(s,newline='\n')
-for src,name in [('tests/t2956/fixture.go','fixture.go'),('tests/t2873/corpus_test.go','corpus_test.go')]:export(src,C/name)
+for src,name in [('tests/t2956/fixture.go','fixture.go'),('tests/t2956/emit_test.go','emit_test.go'),('tests/t2873/corpus_test.go','corpus_test.go')]:export(src,C/name)
 commands=[]
 def run(label,args,cwd=W,expected=0):
  r=subprocess.run(args,cwd=cwd,capture_output=True,timeout=240);(O/(label+'.stdout')).write_bytes(r.stdout);(O/(label+'.stderr')).write_bytes(r.stderr);commands.append(dict(label=label,args=args,returncode=r.returncode));assert r.returncode==expected,(label,r.stderr.decode(errors='replace')[-2000:]);return r.stdout

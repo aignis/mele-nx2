@@ -82,7 +82,8 @@ func snapshotXmm(i disasm.Instruction,l *lifter.Lifter,fn *disasm.Function,next 
  if !dok||!sok||!tok||dst<x86asm.X0||dst>x86asm.X15||src1<x86asm.X0||src1>x86asm.X15||src2!=dst||src1==dst||len(lines)<2{return lines,nil}
  prefix:=fmt.Sprintf("ctx->xmm[%d] = ctx->xmm[%d];",dst-x86asm.X0,src1-x86asm.X0)
  suffix:=fmt.Sprintf("memset(&ctx->ymmh[%d], 0, 16);",dst-x86asm.X0)
- if strings.TrimSpace(lines[0])!=prefix||strings.TrimSpace(lines[len(lines)-1])!=suffix{return lines,nil}
+ copyAt:=0;for copyAt<len(lines)&&strings.HasPrefix(strings.TrimSpace(lines[copyAt]),"/*"){copyAt++}
+ if copyAt==len(lines)||strings.TrimSpace(lines[copyAt])!=prefix||strings.TrimSpace(lines[len(lines)-1])!=suffix{return lines,nil}
  // A compile-time scratch operand gives all helpers a distinct source name.
  // It is replaced by a C++ local in the output: no guest scratch is modified.
  scratch:=x86asm.X15;for scratch==dst||scratch==src1{scratch--}
