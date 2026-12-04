@@ -1,0 +1,7 @@
+/mnt/v/masseffect/me1-sw2/out/t2954/quota-final/source/direct.cpp:3:79: error: cannot initialize a parameter of type 'void (*)(GuestContext *)' with an lvalue of type 'uint64_t (GuestContext *, uint64_t)' (aka 'unsigned long (GuestContext *, unsigned long)'): different number of parameters (1 vs 2)
+    3 | void test(lift_cpp::Executor&e,GuestContext&c){lift_cpp::dispatch_emitted(e,c,candidate_budget);}
+      |                                                                               ^~~~~~~~~~~~~~~~
+/mnt/v/masseffect/me1-sw2/out/t2954/quota-final/source/emitted_step.h:8:65: note: passing argument to parameter 'dispatch' here
+    8 | inline bool dispatch_emitted(Executor &e,GuestContext &c,void (*dispatch)(GuestContext *)) {
+      |                                                                 ^
+1 error generated.

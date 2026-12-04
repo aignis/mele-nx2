@@ -1,0 +1,3 @@
+ZERO before pc=80 quota=0 mode=1
+CPP_REENTRY_REJECT quota exhausted pc=80
+qemu: uncaught target signal 6 (Aborted) - core dumped

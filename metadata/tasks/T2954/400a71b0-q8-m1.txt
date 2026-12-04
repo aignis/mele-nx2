@@ -1,0 +1,1 @@
+CASE mode=1 pc=400a71b0 quota=8 consumed=1 actual_quota=7 expected_quota=7 next_pc=300000 rsp=2faffe0 rdi=2f00000 registers=PASS memory=PASS quota=PASS

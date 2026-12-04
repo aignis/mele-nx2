@@ -1,0 +1,13 @@
+WRITE pc=80 address=2fafff8 size=8 value=0
+WRITE pc=84 address=2fafff0 size=8 value=0
+WRITE pc=86 address=2faffe8 size=8 value=0
+WRITE pc=88 address=2faffe0 size=8 value=2f00040
+WRITE pc=89 address=2faffd8 size=8 value=0
+WRITE pc=94 address=2faffd0 size=8 value=99
+WRITE pc=80 address=2fafff8 size=8 value=0
+WRITE pc=84 address=2fafff0 size=8 value=0
+WRITE pc=86 address=2faffe8 size=8 value=0
+WRITE pc=88 address=2faffe0 size=8 value=2f00040
+WRITE pc=89 address=2faffd8 size=8 value=0
+WRITE pc=94 address=2faffd0 size=8 value=99
+CASE mode=1 pc=80 quota=16 consumed=10 actual_quota=15 expected_quota=6 next_pc=1cf6380 rsp=2faffd0 rdi=2f00000 registers=PASS memory=PASS quota=MISMATCH
