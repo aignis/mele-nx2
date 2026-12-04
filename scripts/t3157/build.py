@@ -29,7 +29,7 @@ if resume:
   if rec['compile_returncode']!=0:continue
   import hashlib
   sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
-  assert all(sha(x['local_path'])==x['sha256_after']==x['git_blob_sha256'] for x in rec['sources']+rec['headers'])
+  if not all(sha(x['local_path'])==x['sha256_after']==x['git_blob_sha256'] for x in rec['sources']+rec['headers']):continue
   oldrows.append(dict(member=name,path=str(obj),sha256=sha(obj),receipt=str(receipt),receipt_sha256=sha(receipt),source=str(r/path),source_sha256=sha(r/path)))
  units=[u for u in units if u['unit'] not in {x['member'] for x in oldrows}]
 recipe.update(task='T3157',source_commit=c,source_repo=str(repo),units=units,remote=remote)

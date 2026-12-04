@@ -3,6 +3,11 @@ import json,sys
 NAMES=['gap','rest','packet_exclusive','draw_exclusive','OnSubmit','Flush','instrumentation','pipeline','state','textures','upload','detile','queue_flush','scheduler_wait','wait_reg_mem','driver']
 def analyze(d):
  if d['schema']!=1 or len(d['scope'])!=len(NAMES):raise ValueError('schema/scope mismatch')
+ def u(v):return type(v) is int and 0<=v<=2**64-1
+ for key in ['generation','frequency_hz','handle','first_ticks','last_ticks','first_wall_ns','last_wall_ns']:
+  if not u(d[key]):raise ValueError('noninteger/invalid clock counter')
+ for table in [d['scope'],d['unattributed_scope']]+[r['scope'] for r in d['opcodes']]:
+  if len(table)!=len(NAMES) or any(not u(b[k]) for b in table for k in ['ticks','wall_ns','intervals','calls']):raise ValueError('invalid bin')
  complete=d['complete'] and not any(d[k] for k in ['invalid','overflow','cut','loss'])
  if d['complete'] and not complete:raise ValueError('contradictory complete flag')
  if complete:
@@ -15,8 +20,10 @@ def analyze(d):
   key=(row['ticket'],row['route'],row['opcode'])
   if key in keys or len(row['scope'])!=len(NAMES):raise ValueError('duplicate/invalid opcode')
   keys.add(key)
+  if not row['ticket'] or not all(u(row[k]) for k in ['ticket','route','opcode','packets','draw_calls','emitted_calls','omitted_calls','command_capacity','suspensions','suspended_wall_ns']) or row['route']>=4 or row['opcode']>=258:raise ValueError('invalid opcode identity/counter')
   if complete and row['emitted_calls']+row['omitted_calls']!=row['draw_calls']:raise ValueError('draw coverage')
  for row in d['identities']:
+  if not u(row['packet']) or not row['packet'] or not u(row['draw']) or not u(row['ticket']) or not row['ticket']:raise ValueError('invalid packet/draw ID')
   if not row['draw']:
    if row['packet'] in packets:raise ValueError('duplicate packet ID')
    packets[row['packet']]=(row['ticket'],row['route'],row['opcode'])
@@ -27,6 +34,7 @@ def analyze(d):
    if packets.get(row['packet'])!=(row['ticket'],row['route'],row['opcode']):raise ValueError('orphan draw')
    if complete and not row['resolved']:raise ValueError('unresolved draw')
  if complete and (len(packets)!=sum(r['packets'] for r in d['opcodes']) or len(draws)!=sum(r['draw_calls'] for r in d['opcodes'])):raise ValueError('identity coverage')
+ if complete and len({row['ticket'] for row in d['opcodes']})!=3:raise ValueError('three selected tickets required')
  for k in range(len(NAMES)):
   for metric in ['ticks','wall_ns','intervals','calls']:
    subtotal=sum(r['scope'][k][metric] for r in d['opcodes'])

@@ -21,5 +21,7 @@ assert sum(x['draw_calls'] for x in raw['opcodes'])==6
 assert sum(x['emitted_calls'] for x in raw['opcodes'])==3
 assert sum(x['omitted_calls'] for x in raw['opcodes'])==3
 assert sum(x['command_capacity'] for x in raw['opcodes'])==24
+assert sum(x['calls'] for x in raw['foreign_threads'])==3
+assert all(x['cpu_ticks'] is None for x in raw['foreign_threads'])
 assert sum(x['suspensions'] for x in raw['opcodes'])==3
 (O/'reader-test.json').write_text(json.dumps(dict(status='PASS',cases=cases,source=str(run),clock_hz=raw['frequency_hz'],parent_child_packets=6,draw_calls=6,emitted=3,omitted=3,indirect_capacity_bound=24,suspensions=3),indent=2));print('PASS reader',cases)

@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: MIT
 #include "t3157_hooks.h"
+#include <exception>
 namespace T3157Runtime {
 using namespace T3157;
 Ledger<> ledger;
-struct Frame {uint64_t token{},parent{};Context context{};Point suspended{};bool paused{};};
+struct Frame {uint64_t token{},parent{};Context context{};Point suspended{};bool paused{};int exceptions{};};
 std::array<Frame,512> frames;
-uint64_t token_counter{},current{},epoch{},owner{},pending_suspend{};
+uint64_t token_counter{},current{},epoch{},pending_suspend{};std::atomic<uint64_t> owner{};
 struct DriverResult {Context context;int64_t result;};std::array<DriverResult,65536> driver_results;unsigned driver_used{};
 std::atomic<bool> written{};
 std::atomic<uint64_t> foreign_calls{},foreign_untracked{};
@@ -19,7 +20,7 @@ bool cp(){
  handle=threadGetCurHandle();auto expected=lift_2c0_role_handle(LIFT_2C0_CP);
  if(handle==expected&&expected)return true;
 #else
- handle=syscall(SYS_gettid);if(!owner||handle==owner)return true;
+ handle=syscall(SYS_gettid);if(owner&&handle==owner)return true;
 #endif
  ++foreign_calls;for(unsigned i=0;i<32;++i){uint64_t zero=0;foreign_handles[i].compare_exchange_strong(zero,handle);if(foreign_handles[i]==handle){++foreign_counts[i];return false;}}++foreign_untracked;return false;
 }
@@ -46,7 +47,9 @@ extern "C" void r0x_resume(uint64_t ticket,uint64_t,uint64_t token) noexcept {
  if(token){if(auto* f=scope_frame(token);f&&f->context.ticket==ticket)current=f->token;else ledger.invalid=true;}
 }
 extern "C" uint64_t r0x_push(unsigned kind,unsigned route,unsigned opcode,uint64_t capacity,uint64_t ticket,unsigned dynamic) noexcept {
- using namespace T3157Runtime;if(!enter_gate())return 0;
+ using namespace T3157Runtime;if(!T3116::accepting||!lift_r0v3_ticket_capture()||!cp())return 0;
+ auto* before=scope_frame(current);uint64_t selected=ticket?ticket:before?before->context.ticket:ledger.context.ticket;
+ if(!lift_r0v3_ticket_allowed(selected)||!enter_gate())return 0;
  if(epoch!=T3116::generation)reset();auto* parent=scope_frame(current);Context next=parent?parent->context:ledger.context;
  if(ticket)next.ticket=ticket;if(!next.ticket||!lift_r0v3_ticket_allowed(next.ticket)){leave_gate();return 0;}
  auto a=read();if(!owner)owner=a.handle;ledger.select(next.ticket);ledger.begin(a);
@@ -55,13 +58,13 @@ extern "C" uint64_t r0x_push(unsigned kind,unsigned route,unsigned opcode,uint64
  if(kind==Packet){next.route=route;next.opcode=opcode;next.packet=ledger.packet(next);next.draw=0;}
  if(kind==Draw){next.draw=ledger.draw(next,capacity,dynamic!=0);}
  next.kind=kind;ledger.add(ledger.scope[kind].calls,1);if(auto* b=ledger.bin(next))ledger.add(b->exclusive[kind].calls,1);
- uint64_t token=++token_counter;*slot={token,current,next};current=token;ledger.end(read(),next);leave_gate();return token;
+ uint64_t token=++token_counter;*slot={token,current,next};slot->exceptions=std::uncaught_exceptions();current=token;ledger.end(read(),next);leave_gate();return token;
 }
 extern "C" void r0x_pop(uint64_t token,unsigned emitted,int64_t result) noexcept {
  using namespace T3157Runtime;if(!enter_gate())return;auto* f=scope_frame(token);
  if(!f||current!=token){ledger.invalid=true;leave_gate();return;}
  ledger.begin(read());if(f->context.kind==Draw)ledger.draw_result(f->context,emitted!=0);
- if(f->context.kind==Driver){if(driver_used==driver_results.size())ledger.overflow=true;else driver_results[driver_used++]={f->context,result};if(result!=0)ledger.invalid=true;}
+ if(f->context.kind==Driver){if(std::uncaught_exceptions()>f->exceptions)result=INT64_MIN;if(driver_used==driver_results.size())ledger.overflow=true;else driver_results[driver_used++]={f->context,result};if(result!=0)ledger.invalid=true;}
  current=f->parent;Context next=scope_frame(current)?scope_frame(current)->context:(T3116::active>=0?Context{f->context.ticket,0,0,0,257,Rest}:Context{});f->token=0;
  ledger.end(read(),next);leave_gate();
 }
