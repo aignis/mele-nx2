@@ -1,0 +1,83 @@
+{
+  "task": "T2971",
+  "fork_source": "/home/icasula/e4-t2889-masseffect-nx",
+  "fork_commit": "f361e8ce96dec9e0e03cbf26cebdba3ccc540392",
+  "fork_remote": "out/t2889/fork-delivery.git",
+  "fork_delivery": "entrega/2957-crash-probe",
+  "recipe": "tools/t2957/prepare.py",
+  "receipt": "out/t2957/prepare-receipt.json",
+  "source_base": "75fb6cf7361d33e715be8bbee06dae44b26843a0",
+  "preserved_reference": {
+    "nro": "out/t2905/t2905-unwind-abort.nro",
+    "sha256": "6a1d7151bb2fde84d2cd8943774a12d726625fa18cf6b88f21260ffb86c592a9"
+  },
+  "sd_log": "sdmc:/switch/t2957-probe.log",
+  "log_mode": "append; distinguish latest run by run=<tick> and seq=0; collect before rerun",
+  "startup_evidence": "out/t2957/startup-disassembly.log",
+  "startup_order": [
+    "__libnx_init: envSetup/newlibSetup/virtmem/heap/thread/argv/malloc",
+    "__appInit: SM/applet/HID/time/FS/fsdevMountSdmc/cwd/window/userAppInit",
+    "userAppInit: earliest implemented SD mark APPINIT_AFTER_SD_MOUNT",
+    "__wrap___libc_init_array: CTORS_BEFORE, real original constructor runner, CTORS_AFTER",
+    "priority101 terminate + crash hooks, priority102 profiler, all bracketed",
+    "main console/fibers main+worker/clock/Xenos/Vulkan create/submit/wait/map/readback/exit"
+  ],
+  "reused_implementation": [
+    "runtime/switch/source/lift_nro_io.c:lift_early_mark open/write/fflush/fclose technique",
+    "runtime/switch/source/replay_nro.c:userAppInit hook used by F4 runtime; original libounce startup retained"
+  ],
+  "e2_steps": [
+    "Port recipe/test only from E4 project branch into integration/me1; fork code remains isolated at fork_commit.",
+    "Use five objects in prepare-receipt; reuse unchanged startup objects and archives from T2905 by their hashes.",
+    "Execute link_command from link_cwd, then verify __appInit calls userAppInit and __libnx_init calls __wrap___libc_init_array in disassembly; real __libc_init_array remains called exactly once.",
+    "Verify map selects unwind-dw2.o 8b7b6f2d and five new objects; no libgcc.a(unwind-dw2.o).",
+    "Package as T2957 Startup Crash Probe, retain original ELF, use same guarded patch_replay_libgcc packaging policy, then run check_nro and fresh ISA audit, compute final ELF/NRO hashes and request review before FTP.",
+    "Expected final PASS T2957 standalone; full game NOT tested; SD_LOG_FAILURE errno phase=1 means open, phase=2 means write/flush/sync/close; test failures print FAIL T2957.",
+    "Require latest run APPINIT/CTORS/MAIN and complete PASS chain in SD; missing log is inconclusive, not proof that main was never reached."
+  ],
+  "local_gates": {
+    "changed_objects_compile": "PASS 5",
+    "source_blob_equality": "PASS all 5",
+    "host_failure_injection": "PASS success + five error cases; close checked; real ctor runner once",
+    "link_nro_isa": "PENDING E2 final composition",
+    "physical": "PENDING"
+  },
+  "limits": [
+    "No T2955 artifact available at preparation; brackets based on actual linked T2905 startup plus explicit known constructors. Reconcile T2955 findings before final candidate review.",
+    "SD persistence starts only after libounce has initialized SD. Earlier startup faults can only emit kernel/loader diagnostics; no SD claim before mount.",
+    "Inherited archives preserved by hash without global source-object accreditation; diagnostic only."
+  ],
+  "composition": "T2971 activation fix",
+  "status": "PENDING_NEW_REVIEW_AND_ISA",
+  "visible_name": "T2957 Startup Crash Probe",
+  "nro": "out/t2971/t2957-probe.nro",
+  "sha256": "087d17b23e757c1dcc55b8eee4070e5632f16c512500a8232ca0bf87935b9fcc",
+  "bytes": 18935864,
+  "console_steps": [
+    "Tras ambos dictamenes favorables y la entrega de E4, abrir T2957 Startup Crash Probe. No ejecutar ahora.",
+    "Al abrir: texto T2957 START; observar PASS de fibras/reloj/Xenos, PASS Vulkan offscreen y PASS T2957 standalone; anotar FAIL o SD_LOG_FAILURE con errno y phase. El resultado permanece visible hasta +.",
+    "La imagen roja 960x544 es una comprobacion offscreen; no se espera una escena ni un fotograma rojo presentado.",
+    "Tras el resultado, pulsar + una vez: debe volver al lanzador. Comprobar EXIT_BEFORE en el log; si crashea durante la salida, conservar igualmente el log parcial y el reporte de crash disponible."
+  ],
+  "collection": {
+    "sd_path": "sdmc:/switch/t2957-probe.log",
+    "ftp_path_when_authorized": "/switch/t2957-probe.log",
+    "mode": "append; identificar ultima ejecucion por run=<tick> y seq=0; recoger antes de repetir aunque crashee",
+    "inspect": [
+      "APPINIT_AFTER_SD_MOUNT",
+      "CTORS_BEFORE",
+      "CTORS_AFTER",
+      "MAIN_ENTER_CONSOLE_BEFORE",
+      "CONSOLE_AFTER",
+      "PASS T2957 standalone; full game NOT tested",
+      "EXIT_BEFORE"
+    ],
+    "interpretation": "Ultima marca persistida delimita progreso; log ausente no demuestra que main no llegase a ejecutarse. SD_LOG_FAILURE invalida verificabilidad del resultado. No hay persistencia SD garantizada antes del montaje."
+  },
+  "gates": {
+    "review": "PENDING new verdict",
+    "isa": "PENDING new verdict",
+    "ftp": "NONE; E4 after both favorable verdicts",
+    "physical_request": "NONE"
+  }
+}
