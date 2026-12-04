@@ -1,0 +1,76 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-04T10:34:56.071787Z",
+  "finished_utc": "2026-12-04T10:34:56.678698Z",
+  "duration_s": 0.606982,
+  "cwd": "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-std=gnu11",
+    "-O3",
+    "-g",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-ftls-model=local-exec",
+    "-fPIE",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fstack-usage",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t3024/lift_calibration.d",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-misleading-indentation",
+    "-I/mnt/v/masseffect/me1-sw2/out/t3024/source",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/t3024/source/lift_calibration.c",
+    "-o",
+    "/tmp/me1-build/t3024/lift_calibration.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "bbbfe8c349a37b3c50b6989e9a97e4d6a2b49655",
+      "git_path": "runtime/switch/source/lift_calibration.c",
+      "git_blob_oid": "51a753685aafc4b7e2e5381f41c077477d62ad01",
+      "git_blob_sha256": "33286ce8b662688069dca20944f421c6651189fcf7f3d059823126b32e2cb320",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t3024/source/lift_calibration.c",
+      "sha256_before": "33286ce8b662688069dca20944f421c6651189fcf7f3d059823126b32e2cb320",
+      "sha256_after": "33286ce8b662688069dca20944f421c6651189fcf7f3d059823126b32e2cb320"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "bbbfe8c349a37b3c50b6989e9a97e4d6a2b49655",
+      "git_path": "runtime/switch/source/lift_calibration.h",
+      "git_blob_oid": "edeae3628d171b545b4b8485a6bdff828abb0a87",
+      "git_blob_sha256": "c0cdb41a4085af5da72c176dfbbcf1b9193bded7371389ce6b15964f8c808b93",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t3024/source/lift_calibration.h",
+      "sha256_before": "c0cdb41a4085af5da72c176dfbbcf1b9193bded7371389ce6b15964f8c808b93",
+      "sha256_after": "c0cdb41a4085af5da72c176dfbbcf1b9193bded7371389ce6b15964f8c808b93"
+    }
+  ],
+  "depfile": null,
+  "transformations": [],
+  "object": {
+    "name": "lift_calibration.o",
+    "path": "/tmp/me1-build/t3024/lift_calibration.o",
+    "sha256": "4b4685f3a064d48d3681b7fc8a1d2c4dc233f60be49b236e79e544ab31a62996",
+    "size_bytes": 97680
+  },
+  "receipt_digest_sha256": "2747c70896972c2a2ad8f0093add83b2b271de83ab4b79b5494bfa2a54355c22"
+}

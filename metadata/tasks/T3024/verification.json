@@ -1,0 +1,23 @@
+{
+  "task": "T3024",
+  "status": "LINK_CHECK_NRO_PASS_REVIEW_ISA_PENDING",
+  "artifacts": {
+    "switch.elf": {
+      "sha256": "51413afa45a1c0b5a05c5eb232e16c278bc3b7e68ed7077753e6551ac3ac7c04",
+      "bytes": 231267424
+    },
+    "switch-nx2.elf": {
+      "sha256": "99abd259a43b88c8284204742e69b56995a15b789d58832faa9deb455de3c6c5",
+      "bytes": 231267424
+    },
+    "switch.map": {
+      "sha256": "459084fed42b005c894d1cff3bea27c97aa0faeaad804b4bf6c73bbad0064d8d",
+      "bytes": 27034325
+    },
+    "T3024-calibration.nro": {
+      "sha256": "3ba67506d4b537e469e15c99c0d92189c471909a084e30e2a711b47acaf80600",
+      "bytes": 122699832
+    }
+  },
+  "selected_object_sha256": "4b4685f3a064d48d3681b7fc8a1d2c4dc233f60be49b236e79e544ab31a62996"
+}

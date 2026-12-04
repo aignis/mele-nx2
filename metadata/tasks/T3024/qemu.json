@@ -1,0 +1,72 @@
+{
+  "task": "T3024",
+  "status": "PASS",
+  "compile": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-std=gnu11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-misleading-indentation",
+    "-Wno-unused-function",
+    "-I/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/runtime/switch/source",
+    "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/tests/t3015/walk.c",
+    "/mnt/v/masseffect/me1-sw2/out/t3024/source/lift_calibration.c",
+    "-o",
+    "/tmp/me1-build/t3024/walk"
+  ],
+  "run": [
+    "qemu-aarch64-static",
+    "-cpu",
+    "max",
+    "/tmp/me1-build/t3024/walk"
+  ],
+  "stdout": "PASS SYNTHETIC point extraction plus19 rejections; bounded reads; no readiness or saved-transform equivalence claimed\nFIXED full point reads=1992 bytes=10197 reflected_xyz=576 rotation=588\nPASS snapshot-local class cache revalidation rejects late metadata mutation\nPASS reflected transform: rejects Inf, wrong rotation kind/dimension/bounds; accepts finite origin without guessing world bounds\nPASS uncached metadata pressure still stops at 16384 and invalidates the point\n",
+  "test_sha256": "a610c64ebdcb8f5088ccd4a7ff29f5ac085fc7b760dd40d5962486f6ffcec0d7",
+  "reused_producer": {
+    "legacy": {
+      "output": "PASS SYNTHETIC point extraction plus19 rejections; bounded reads; no readiness or saved-transform equivalence claimed\nLEGACY exhaustion reads=16384 bytes=29879 controller=77824 pawn=0\n",
+      "command": [
+        "cc",
+        "-DLEGACY=1",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-Wno-unused-function",
+        "-fsanitize=address,undefined",
+        "-g",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/runtime/switch/source",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/tests/t3015/walk.c",
+        "/tmp/me1-build/t3015/legacy.c",
+        "-o",
+        "/tmp/me1-build/t3015/legacy"
+      ],
+      "source_sha256": "288cfbc36735dfcc51e3b3ec6ed0f5258d88f54405676a6fd792a875ab8e1e6e"
+    },
+    "fixed": {
+      "output": "PASS SYNTHETIC point extraction plus19 rejections; bounded reads; no readiness or saved-transform equivalence claimed\nFIXED full point reads=1992 bytes=10197 reflected_xyz=576 rotation=588\nPASS snapshot-local class cache revalidation rejects late metadata mutation\nPASS reflected transform: rejects Inf, wrong rotation kind/dimension/bounds; accepts finite origin without guessing world bounds\nPASS uncached metadata pressure still stops at 16384 and invalidates the point\n",
+      "command": [
+        "cc",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-Wno-unused-function",
+        "-fsanitize=address,undefined",
+        "-g",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/runtime/switch/source",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/tests/t3015/walk.c",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/runtime/switch/source/lift_calibration.c",
+        "-o",
+        "/tmp/me1-build/t3015/fixed"
+      ],
+      "source_sha256": "5af08b7194b8e743f145ada925c090c818505c00b139dbe4d649e9333a6966d1"
+    }
+  },
+  "limits": "Synthetic core on AArch64 QEMU; no physical scene readiness or saved-transform equivalence"
+}

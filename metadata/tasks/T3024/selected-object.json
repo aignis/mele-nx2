@@ -1,0 +1,94 @@
+{
+  "task": "T3024",
+  "status": "PASS_SELECTED_OBJECT_BOUND_TO_FINAL_ELF",
+  "object_sha256": "4b4685f3a064d48d3681b7fc8a1d2c4dc233f60be49b236e79e544ab31a62996",
+  "linked_object_sha256": "587be7e9d99dcf0855d65b12dc825b5ea1ff84776d89b3c4f8e9888c21d57cb4",
+  "spans": [
+    {
+      "section": ".text.get",
+      "address": 679808,
+      "bytes": 100,
+      "linked_sha256": "5b84963b2cf15104781391ab3930f49f95d2ce80f6d4bd141101eaa818fc2838"
+    },
+    {
+      "section": ".text.name",
+      "address": 679936,
+      "bytes": 868,
+      "linked_sha256": "749796c96bcdae489c87d51b9bcb08b9d28253e14199389b18218fd2a6f83014"
+    },
+    {
+      "section": ".text.typed",
+      "address": 680832,
+      "bytes": 704,
+      "linked_sha256": "68eea119caee653905d5350a8dc4059b308cb903f2b6a4a9a171d153962a04b4"
+    },
+    {
+      "section": ".text.types_stable",
+      "address": 681536,
+      "bytes": 492,
+      "linked_sha256": "260ed7a58ffde4ea0260f6c1dcc503d2241c8fb0be9463991793558d30570504"
+    },
+    {
+      "section": ".text.field",
+      "address": 682048,
+      "bytes": 2228,
+      "linked_sha256": "200de2556f1e637bd61876410d73dd075a473730e985d2ce2abe8ac9806d95aa"
+    },
+    {
+      "section": ".text.map_name",
+      "address": 684288,
+      "bytes": 704,
+      "linked_sha256": "7ccd07f57cc70e96e3c966fb2a14233cb7d19203df243cc7155d8b0b9805aab7"
+    },
+    {
+      "section": ".text.lift_cal_start",
+      "address": 684992,
+      "bytes": 84,
+      "linked_sha256": "1350b6876cc4ed31ac5467009481e34d76b21eeae3c769d9d55a2acd4f49ab03"
+    },
+    {
+      "section": ".text.lift_cal_note",
+      "address": 685088,
+      "bytes": 260,
+      "linked_sha256": "4c3dd73d4f36823051b178a0113e344f90a275c5a1945465333cbc3328db7d25"
+    },
+    {
+      "section": ".text.lift_cal_copy",
+      "address": 685376,
+      "bytes": 104,
+      "linked_sha256": "b1e8ee33a7e7e0f6ed73a28ecffa4b3de13e5cd81d6424275241294ed2607559"
+    },
+    {
+      "section": ".text.lift_cal_witness",
+      "address": 685504,
+      "bytes": 652,
+      "linked_sha256": "a554c4c2d286380a100e670a19f1f925106c51eb81023b1678b155f004ab6542"
+    },
+    {
+      "section": ".text.lift_cal_point",
+      "address": 686176,
+      "bytes": 4032,
+      "linked_sha256": "58389860b16a781e66d1bc96c5c0f5f669fe6a14860f1d86a866158695f955f7"
+    }
+  ],
+  "artifacts": {
+    "switch.elf": {
+      "sha256": "51413afa45a1c0b5a05c5eb232e16c278bc3b7e68ed7077753e6551ac3ac7c04",
+      "bytes": 231267424
+    },
+    "switch-nx2.elf": {
+      "sha256": "99abd259a43b88c8284204742e69b56995a15b789d58832faa9deb455de3c6c5",
+      "bytes": 231267424
+    },
+    "switch.map": {
+      "sha256": "459084fed42b005c894d1cff3bea27c97aa0faeaad804b4bf6c73bbad0064d8d",
+      "bytes": 27034325
+    },
+    "T3024-calibration.nro": {
+      "sha256": "3ba67506d4b537e469e15c99c0d92189c471909a084e30e2a711b47acaf80600",
+      "bytes": 122699832
+    }
+  },
+  "compile_receipt_sha256": "565c0e1c17ef7792097df6420aecca4a99844bd1a4d0267c32a760ce587f7597",
+  "limits": "Relocated object is ISA input; independent review and ISA pending. Inherited closure has partial provenance."
+}
