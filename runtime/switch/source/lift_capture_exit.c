@@ -88,3 +88,8 @@ int lift_capture_io_close(FILE *f){
  if(f && atomic_load(&expected)){atomic_fetch_sub(&opened,1);atomic_fetch_add(&finished,1);}
  return rc;
 }
+
+void lift_capture_io_fail(const char *stage,int cause){
+ record_error(stage,cause);
+ if(atomic_load(&expected)){atomic_fetch_add(&started,1);atomic_fetch_add(&finished,1);}
+}
