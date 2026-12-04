@@ -24,7 +24,8 @@ cc=['gcc','-std=gnu11','-O2','-Wall','-Wextra','-Werror','-pthread','-I'+str(roo
 log+=run(cc)
 log+=run([str(root/'session'),str(out/'session-main.log'),str(out/'session-extra.log')])
 (out/'test.log').write_text(log)
-inputs={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in paths if (root/p).is_file()}
+tracked=subprocess.check_output(g+['ls-tree','-r','--name-only',commit,*paths],text=True).splitlines()
+inputs={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in tracked}
 assert all(h==hashlib.sha256(subprocess.check_output(g+['show',commit+':'+p])).hexdigest() for p,h in inputs.items())
-(out/'receipt.json').write_text(json.dumps(dict(commit=commit,inputs=inputs,compile=cmd,link=link,qemu=qemu,binary_sha256=hashlib.sha256((out/'fixture.elf').read_bytes()).hexdigest(),scope='AArch64 Linux QEMU bridge header; not Horizon backend integration'),indent=2)+'\n')
+(out/'receipt.json').write_text(json.dumps(dict(commit=commit,inputs=inputs,compile=cmd,link=link,qemu=qemu,session_compile=cc,binary_sha256=hashlib.sha256((out/'fixture.elf').read_bytes()).hexdigest(),scope='AArch64 Linux QEMU bridge header; not Horizon backend integration'),indent=2)+'\n')
 print(log)
