@@ -33,7 +33,7 @@ for name in ['entry-16777219','entry-1000000000']:
  realloc_requests=[l for l in lines if l.startswith('REALLOC_REQUEST ')];realloc_results=[l for l in lines if l.startswith('REALLOC_RESULT ')];realloc_returns=[l for l in lines if l.startswith('REALLOC_RETURN ')]
  assert len(realloc_requests)==len(realloc_results)==len(realloc_returns)>0
  for i,(req,res,ret) in enumerate(zip(realloc_requests,realloc_results,realloc_returns),1):
-  a,b,c=fields(req),fields(res),fields(ret);assert int(a['ordinal'])==i and b['ordinal']==c['ordinal']==a['ordinal'];assert b['bytes']==a['bytes'] and int(b['preserved'])==min(int(a['old_usable']),int(a['size'])) and b['content_equal']=='1' and b['heap_reset']=='0';assert int(b['usable'])>=int(a['size']);assert c['pc']==a['resume'] and c['rax']==b['pointer'] and int(c['rsp'],16)==int(a['rsp'],16)+8
+  a,b,c=fields(req),fields(res),fields(ret);assert int(a['ordinal'])==i and b['ordinal']==c['ordinal']==a['ordinal'];assert len(bytes.fromhex(a['bytes']))==min(int(a['preserved']),256);assert b['bytes']==a['bytes'] and int(b['preserved'])==min(int(a['old_usable']),int(a['size'])) and b['content_equal']=='1' and b['heap_reset']=='0';assert int(b['usable'])>=int(a['size']);assert c['pc']==a['resume'] and c['rax']==b['pointer'] and int(c['rsp'],16)==int(a['rsp'],16)+8
  first=fields(realloc_requests[0]);assert first['pointer']=='120010d0' and first['size']=='192' and first['old_usable']=='64' and first['resume']=='62e82b';raw=bytes.fromhex(first['bytes']);assert len(raw)==64 and any(raw)
  case_args=[l for l in lines if l.startswith('STRCASECMP_ARG ')];case_results=[l for l in lines if l.startswith('STRCASECMP_RESULT ')];case_returns=[l for l in lines if l.startswith('STRCASECMP_RETURN ')]
  assert len(case_args)==2*len(case_results) and len(case_results)==len(case_returns)>0
@@ -43,11 +43,12 @@ for name in ['entry-16777219','entry-1000000000']:
    f=fields(case_args[2*(i-1)+j]);raw=bytes.fromhex(f['bytes']);assert raw[-1]==0 and len(raw)==int(f['length'])+1
   x,y=[bytes.fromhex(fields(case_args[2*(i-1)+j])['bytes']).lower() for j in range(2)];expected=next((a-b for a,b in zip(x,y) if a!=b),0);assert int(a['signed'])==expected
  assert fields(case_args[0])['address']=='258c5b6' and fields(case_args[1])['address']=='2faf958' and fields(case_returns[0])['pc']=='6bc34e'
+ guards=[l for l in lines if l.startswith('GUARD_PASS ')]
  rows=[l for l in lines if l.startswith('BOUNDARY_PENDING')];assert len(rows)==pending
- traces.append(dict(name=name,boundary=boundary,cpu=next(l for l in lines if l.startswith('CPU ')),constructors_entered=enters,constructors_returned=returns,allocations=allocations,allocation_results=results,pending=rows,heap=next(l for l in lines if l.startswith('HEAP_BOUNDARY ')),realloc_requests=realloc_requests,realloc_results=realloc_results,realloc_returns=realloc_returns,strcasecmp_args=case_args,strcasecmp_results=case_results,strcasecmp_returns=case_returns,unresolved=[l for l in lines if l.startswith(('UNRESOLVED_IMPORT','UNACCREDITED_PROVIDER'))]))
+ traces.append(dict(name=name,boundary=boundary,cpu=next(l for l in lines if l.startswith('CPU ')),constructors_entered=enters,constructors_returned=returns,allocations=allocations,allocation_results=results,pending=rows,heap=next(l for l in lines if l.startswith('HEAP_BOUNDARY ')),guards=guards,realloc_requests=realloc_requests,realloc_results=realloc_results,realloc_returns=realloc_returns,strcasecmp_args=case_args,strcasecmp_results=case_results,strcasecmp_returns=case_returns,unresolved=[l for l in lines if l.startswith(('UNRESOLVED_IMPORT','UNACCREDITED_PROVIDER'))]))
 for t in traces:
  assert int(t['constructors_returned'][1]['rax'],16)==int(t['name'].split('-')[1])
-for key in ['boundary','cpu','constructors_entered','allocations','allocation_results','pending','heap','unresolved','strcasecmp_args','strcasecmp_results','strcasecmp_returns','realloc_requests','realloc_results','realloc_returns']:assert traces[0][key]==traces[1][key],key
+for key in ['boundary','cpu','constructors_entered','allocations','allocation_results','pending','heap','unresolved','strcasecmp_args','strcasecmp_results','strcasecmp_returns','realloc_requests','realloc_results','realloc_returns','guards']:assert traces[0][key]==traces[1][key],key
 for i,(a,b) in enumerate(zip(traces[0]['constructors_returned'],traces[1]['constructors_returned'])):
  assert {k:v for k,v in a.items() if not(i==1 and k=='rax')}=={k:v for k,v in b.items() if not(i==1 and k=='rax')}
 
