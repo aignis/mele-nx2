@@ -8,6 +8,8 @@ static ssize_t injected_write(int fd,const void *p,size_t n){if(fail_write){fail
 #define write injected_write
 #include "lift_session.c"
 #undef write
+/* Profiler lifecycle is outside this sampler bank. */
+void pf_switch_stop(void){}
 static int bad_callback;
 static int snapshot(char *p,size_t cap,void *ctx){(void)ctx;if(bad_callback)return -1;return snprintf(p,cap,"valid_payload=1");}
 static pthread_barrier_t held,release_lock;
