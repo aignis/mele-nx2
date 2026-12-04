@@ -1,0 +1,60 @@
+{
+  "task": "T3128",
+  "milestone": 158,
+  "status": "PASS_SELECTED_REAL_PATH_QEMU",
+  "base_commit": "66dc315d7d8813cd52d76548df449c5b78cbbdfc",
+  "code_commit": "14a042d90adfc8d9bdf32aa91cc040e3137d2ddc",
+  "reused": {
+    "rule": "e0bbf1194cd731c5d4cba36b5a017d716d8d5b5b",
+    "fifo_flip_prerequisites": "7ef80ab78f452bf27c7e87fd7157eae975d463a1",
+    "runtime_regression": "ea3f93d13fe41d347a02e535fdd709cf44544c58"
+  },
+  "checks": [
+    "Producer enters N+1 while actual CP ticket N remains incomplete.",
+    "Guest roots overwritten X999; actual selected Nop consumes retained A001/A002.",
+    "Publications sequence/ticket 1/1 and 2/2 exactly once; same-slot label held at first and cleared once at second.",
+    "AcquireMem, state established by prior actual AcquireMem, unknown-direct submit all block while CP gated.",
+    "Unprotected present also blocks through controlled output consumption.",
+    "Unknown indirect classified synchronous without speculative guest dereference.",
+    "Existing runtime out-of-order, duplicate, error and close regressions pass ASan/UBSan."
+  ],
+  "artifacts": [
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3128/delta.patch",
+      "sha256": "2340b9318e28c332c9cb58716d819bc1a76956b00971c521c0c25f235756ae14"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3128/handoff.json",
+      "sha256": "da7961fced2d0a30fd18fcd4aa3521e68be30d4ecad88a50c907ed8ee975cd57"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3128/receipt.json",
+      "sha256": "c8f53e74071dd8f0d06864be5874cb4d2e97a22627d8e90c83af06f991262d1b"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3128/qemu.log",
+      "sha256": "0bb6f0e2b0a447159cdb3661e27b23f749bd802a0d82006f47f6e74e7f482e72"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3128/runtime-regression.log",
+      "sha256": "49b050f8f02a7cee24c60fbd497903df761519d5e8643acb4ed05d8b202bd821"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3128/bank.cpp",
+      "sha256": "6330fb49984d2b380b58746ce6e484ced7e77ff5678370a01adf4864d0b199ca"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3128/bank",
+      "sha256": "caa110f0414bf426197ea4f2a2c21c82cb02fb1e9e71e6f14a95d5cc96113ae4"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3128/apply-check.json",
+      "sha256": "014a03f1b0ea523613b64c1999158881b731ecac73f576a47d397a6104d80b70"
+    }
+  ],
+  "limits": [
+    "Selected inline marker batch; Vulkan output controlled, other PM4 arms abort. Diagnostic T3018 hooks stubbed; synchronization bodies unchanged. No Switch runtime or performance claim.",
+    "No full Vulkan/physical/85ms performance proof; E2 must build changed Switch objects and pass existing gates.",
+    "T3059 consumption begins/ends on vc-api; producer return latency is distinct."
+  ]
+}
