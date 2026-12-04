@@ -1,0 +1,37 @@
+{
+  "task": "T2987",
+  "recipe_commit": "08d8ea76331d0ae3381466c725ff4e6d71c39650",
+  "parent": "363a7971a1c679952ed66a04ab7b805521b35c68",
+  "status": "PASS QEMU and disassembly; no Thor or performance claim",
+  "commands": [
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2987/run.py --out /mnt/v/masseffect/me1-sw2/out/t2987-v1",
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2987/verify.py /mnt/v/masseffect/me1-sw2/out/t2987-v1"
+  ],
+  "artifacts": "V:\\masseffect\\me1-sw2\\out\\t2987-v1",
+  "binaries": {
+    "f4": "dd1a59d7b71bba8b0f527d1af304523cd290dd8820c71bb8820b5a7ba744a0ef",
+    "block": "20d549371dde770a193353cd6c6018b9192b08727bed392894ebabdd271feb19"
+  },
+  "proof": {
+    "status": "PASS",
+    "cases_per_backend": 1152,
+    "callbacks_per_backend": 576,
+    "unchanged": "real function bodies, callback stubs, candidate, reference and memory wrappers",
+    "f4_begin": "<t2987_f4_begin>:\n  408f48:\td5033fdf \tisb\n  408f4c:\td53be051 \tmrs\tx17, cntvct_el0\n  408f50:\tf90037f1 \tstr\tx17, [sp, #104]\n  408f54:\t94000027 \tbl\t408ff0 <_fn_0x1753e10>\n\n0000000000408f58 <t2987_f4_end>",
+    "f4_end": "<t2987_f4_end>:\n  408f58:\td5033fdf \tisb\n  408f5c:\td53be040 \tmrs\tx0, cntvct_el0\n  408f60:\td53b4211 \tmrs\tx17, nzcv\n  408f64:\tf94037f0 \tldr\tx16, [sp, #104]\n  408f68:\tcb100000 \tsub\tx0, x0, x16\n  408f6c:\tb00004d0 \tadrp\tx16, 4a1000 <_dl",
+    "block_boundaries": "CNTVCT 0x408cb0 -> 0x408d48 (normal completion); candidate BL 0x408d14; callback 0x408ce0-0x408d00; empty fast path 0x408cd0; failure path 0x408eac",
+    "limits": [
+      "CNTVCT ticks, QEMU functional only",
+      "F4 start timestamp store and BL/return plus final ISB remain timed; no overhead calibration",
+      "T2915 retains PC/quota/CheckedMemory and synthetic callback costs; no isolated emitter attribution"
+    ]
+  },
+  "evidence": {
+    "receipt.json": "a9c73e8e39073d393f97884308f5970922031207b55b7b7f7e128cdf19889d04",
+    "boundary-proof.json": "6179bd1f3073e4befb6ea90968059c7da4142af6cf91204f7494ea50328057ab",
+    "f4.log": "caa6fdc916307107ae3c05a49ed9cf8462cf3ea41f68ba2213d55c86a77decf2",
+    "block.log": "e8f3177a05d25fee09782913d054800e5fdde3ba0e04f390dc4c42dc8b579c9a",
+    "f4.dis": "d55fd40bd17de3d72909c803708d586cc1bb54157c3ee5b4f4d15d2158c2c5da",
+    "block.dis": "288c8d5e107d8b0f5165bfe8aec42f609ca3521b72b7c1e90aafec9d7f850cc9"
+  }
+}
