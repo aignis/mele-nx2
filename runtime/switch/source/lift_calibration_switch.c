@@ -96,6 +96,7 @@ void lift_calibration_marker(unsigned marker,uint64_t ns){
   unsigned char bytes[24];if(!read_guest(0,cal_anchors[i].pc,bytes,cal_anchors[i].n)||memcmp(bytes,cal_anchors[i].bytes,cal_anchors[i].n))anchors=0;
  }
  LiftCalPoint point={0};strcpy(point.identity.reason,"image_anchor_mismatch");if(anchors)point=lift_cal_point(read_guest,0,&cal_layout);
+ char point_status[256];lift_cal_point_status_json(point_status,sizeof point_status,&point);fprintf(output,"%s\n",point_status);
  LiftCalWitness w=point.identity;
  fprintf(output,"{\"marker\":%u,\"marker_ns\":%llu,\"input_complete\":%d,\"events\":%u,\"dropped\":%u,\"memory_anchors_match\":%d}\n",marker,(unsigned long long)ns,stable&&!dropped&&n&&!atomic_load(&prior_inputs)&&!atomic_load(&clock_errors),n,dropped,anchors);
  for(unsigned i=0;i<n;i++)fprintf(output,"{\"seq\":%u,\"us\":%llu,\"buttons\":%u,\"axes\":[%u,%u,%u,%u,%u,%u],\"connected\":%u}\n",i,(unsigned long long)events[i].us,events[i].buttons,events[i].axes[0],events[i].axes[1],events[i].axes[2],events[i].axes[3],events[i].axes[4],events[i].axes[5],events[i].connected);
