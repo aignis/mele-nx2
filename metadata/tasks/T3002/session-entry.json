@@ -1,0 +1,89 @@
+{
+  "task": "T3002",
+  "fork_source": "/home/icasula/e4-t2889-masseffect-nx",
+  "fork_commit": "36da2d50b1f87aea0d88e16c25155397ad1affb4",
+  "fork_remote": "out/t2889/fork-delivery.git",
+  "fork_delivery": "entrega/2994-profiler-marks",
+  "recipe": "scripts/t2994/prepare.py",
+  "receipt": "out/t2996/link-receipt.json",
+  "source_base": "75fb6cf7361d33e715be8bbee06dae44b26843a0",
+  "preserved_reference": {
+    "nro": "out/t2905/t2905-unwind-abort.nro",
+    "sha256": "6a1d7151bb2fde84d2cd8943774a12d726625fa18cf6b88f21260ffb86c592a9"
+  },
+  "sd_log": "sdmc:/switch/t2994-profiler.log",
+  "log_mode": "append; distinguish latest run by run=<tick> and seq=0; collect before rerun",
+  "startup_evidence": "out/t2998/linked-delta.log",
+  "startup_order": [
+    "__libnx_init: envSetup/newlibSetup/virtmem/heap/thread/argv/malloc",
+    "__appInit: SM/applet/HID/time/FS/fsdevMountSdmc/cwd/window/userAppInit",
+    "userAppInit: earliest implemented SD mark APPINIT_AFTER_SD_MOUNT",
+    "__wrap___libc_init_array: CTORS_BEFORE, real original constructor runner, CTORS_AFTER",
+    "priority101 terminate + crash hooks, priority102 profiler, all bracketed",
+    "main console/fibers main+worker/clock/Xenos/Vulkan create/submit/wait/map/readback/exit"
+  ],
+  "reused_implementation": [
+    "runtime/switch/source/lift_nro_io.c:lift_early_mark open/write/fflush/fclose technique",
+    "runtime/switch/source/replay_nro.c:userAppInit hook used by F4 runtime; original libounce startup retained"
+  ],
+  "e2_steps": [
+    "Port recipe/test only from E4 project branch into integration/me1; fork code remains isolated at fork_commit.",
+    "Use five objects in prepare-receipt; reuse unchanged startup objects and archives from T2905 by their hashes.",
+    "Execute link_command from link_cwd, then verify __appInit calls userAppInit and __libnx_init calls __wrap___libc_init_array in disassembly; real __libc_init_array remains called exactly once.",
+    "Verify map selects unwind-dw2.o 8b7b6f2d and five new objects; no libgcc.a(unwind-dw2.o).",
+    "Package as T2957 Startup Crash Probe, retain original ELF, use same guarded patch_replay_libgcc packaging policy, then run check_nro and fresh ISA audit, compute final ELF/NRO hashes and request review before FTP.",
+    "Expected final PASS T2957 standalone; full game NOT tested; SD_LOG_FAILURE errno phase=1 means open, phase=2 means write/flush/sync/close; test failures print FAIL T2957.",
+    "Require latest run APPINIT/CTORS/MAIN and complete PASS chain in SD; missing log is inconclusive, not proof that main was never reached."
+  ],
+  "local_gates": {
+    "isa": "PASS all executable words",
+    "check_nro": "PASS",
+    "qemu": "PASS fiber/unwinder only; no startup validation",
+    "physical": "PENDING"
+  },
+  "limits": [
+    "No T2955 artifact available at preparation; brackets based on actual linked T2905 startup plus explicit known constructors. Reconcile T2955 findings before final candidate review.",
+    "SD persistence starts only after libounce has initialized SD. Earlier startup faults can only emit kernel/loader diagnostics; no SD claim before mount.",
+    "Inherited archives preserved by hash without global source-object accreditation; diagnostic only."
+  ],
+  "composition": "T2994/99ce9ab6 with log literal transformation",
+  "status": "UPLOADED_VERIFIED_NEXT_JOINT_SESSION",
+  "visible_name": "T2994 Profiler Startup Probe",
+  "nro": "out/t2996/t2994-profiler.nro",
+  "sha256": "a10e99eeacfa4efe41a63c87ee390861181a2a48e39ccb4b4613200fbdadca56",
+  "bytes": 18935864,
+  "console_steps": [
+    "En la pr?xima sesi?n conjunta, abrir T2994 Profiler Startup Probe (t2994-profiler.nro) una vez; recoger el log antes de repetir.",
+    "Al abrir: texto T2957 START; observar PASS de fibras/reloj/Xenos, PASS Vulkan offscreen y PASS T2957 standalone; anotar FAIL o SD_LOG_FAILURE con errno y phase. El resultado permanece visible hasta +.",
+    "La imagen roja 960x544 es una comprobacion offscreen; no se espera una escena ni un fotograma rojo presentado.",
+    "Tras el resultado, pulsar + una vez: debe volver al lanzador. Comprobar EXIT_BEFORE en el log; si crashea durante la salida, conservar igualmente el log parcial y el reporte de crash disponible."
+  ],
+  "collection": {
+    "sd_path": "sdmc:/switch/t2994-profiler.log",
+    "ftp_path_when_authorized": "/switch/t2994-profiler.log",
+    "mode": "append; identificar ultima ejecucion por run=<tick> y seq=0; recoger antes de repetir aunque crashee",
+    "inspect": [
+      "APPINIT_AFTER_SD_MOUNT",
+      "CTORS_BEFORE",
+      "CTORS_AFTER",
+      "MAIN_ENTER_CONSOLE_BEFORE",
+      "CONSOLE_AFTER",
+      "PASS T2957 standalone; full game NOT tested",
+      "EXIT_BEFORE",
+      "PROFILER_MAIN_REGISTERED",
+      "PROFILER_CREATE_AFTER result=",
+      "PROFILER_START_BEFORE",
+      "PROFILER_START_AFTER result=",
+      "PROFILER_MAIN_ENTER"
+    ],
+    "interpretation": "Ultima marca persistida delimita progreso; log ausente no demuestra que main no llegase a ejecutarse. SD_LOG_FAILURE invalida verificabilidad del resultado. No hay persistencia SD garantizada antes del montaje."
+  },
+  "gates": {
+    "isa": "PASS a10e99eeacfa4efe41a63c87ee390861181a2a48e39ccb4b4613200fbdadca56",
+    "review": "T2999 APPROVED exact SHA, orchestrator T3002",
+    "ftp": "PASS SIZE 18935864",
+    "physical_request": "NEXT_JOINT_SESSION_ONLY"
+  },
+  "remote": "/switch/t2994-profiler.nro",
+  "upload_receipt": "out/t3002/upload-receipt.json"
+}
