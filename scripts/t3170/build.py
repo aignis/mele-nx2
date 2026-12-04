@@ -10,5 +10,6 @@ for name,index in [('lift_calibration.o',0),('lift_scene_observe.o',0),('lift_sc
  cmd=[x.replace('/tmp/me1-build/t3117/source',str(S))for x in templates[index]['command']]
  for flag,value in [('-c',str(S/'runtime/switch/source'/name.replace('.o','.c'))),('-o',str(B/'objects'/name)),('-MF',str(B/'objects'/(name+'.d')))]:cmd[cmd.index(flag)+1]=value
  units.append(dict(unit=name,command=cmd))
+if len(sys.argv)>2:units=[u for u in units if u['unit'] in sys.argv[2:]]
 recipe=dict(task='T3170',source_repo=str(R),source_commit=c,remote=remote,units=units,generated_layout=dict(path=str(R/'out/t2734/cal_layout.h'),sha256=hashlib.sha256((R/'out/t2734/cal_layout.h').read_bytes()).hexdigest(),origin='T2734 layout.py; inherited generated anchors; not a new game-image hash accreditation'))
 (O/'recipe.json').write_text(json.dumps(recipe,indent=2));s=(S/'scripts/t2538/build.py').read_text().replace('out/t2538',str(O.relative_to(R))).replace('/tmp/me1-build/t2538',str(B));exec(compile(s,'targeted-build','exec'))

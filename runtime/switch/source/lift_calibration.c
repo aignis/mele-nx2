@@ -187,8 +187,8 @@ LiftCalPoint lift_cal_point(LiftCalRead fn,void *arg,const LiftCalLayout *l){
 
 /* T3170: use only current validated reflection; a save map is not a loaded map. */
 static int derived(Reader* r,uint64_t obj,const char* expected){
- uint64_t cls=0,seen[16];if(!q(r,obj+0x58,&cls))return 0;
- for(unsigned i=0;cls&&i<16;i++){char type[96];for(unsigned j=0;j<i;j++)if(seen[j]==cls)return 0;seen[i]=cls;if(!class_type(r,cls,type))return 0;if(!strcmp(type,expected))return 1;if(!q(r,cls+0x68,&cls))return 0;}return 0;
+ uint64_t cls=0,seen[16];if(!q(r,obj+0x58,&cls))return -1;
+ for(unsigned i=0;cls&&i<16;i++){char type[96];for(unsigned j=0;j<i;j++)if(seen[j]==cls)return -1;seen[i]=cls;if(!class_type(r,cls,type))return -1;if(!strcmp(type,expected))return 1;if(!q(r,cls+0x68,&cls))return -1;}return cls?-1:0;
 }
 LiftSceneWitness lift_cal_scene(LiftCalRead fn,void* arg,const LiftCalLayout* l){
  LiftSceneWitness s={0};s.point=lift_cal_point(fn,arg,l);Reader r={.read=fn,.arg=arg,.l=l,.w=&s.point.identity};strcpy(s.world_info_reason,"world_or_level_unavailable");
@@ -197,15 +197,15 @@ LiftSceneWitness lift_cal_scene(LiftCalRead fn,void* arg,const LiftCalLayout* l)
  if(!(s.point.found&CAL_WORLD))return s;
  uint64_t obj=s.point.identity.world,seen[16];
  for(unsigned i=0;obj&&i<16;i++){char type[96];uint64_t outer=0;int cycle=0;for(unsigned j=0;j<i;j++)if(seen[j]==obj)cycle=1;if(cycle||!typed(&r,obj,type)||!q(&r,obj+0x48,&outer))break;seen[i]=obj;if(!outer){if(!strcmp(type,"Package"))s.package_object=obj;break;}obj=outer;}
- unsigned found=0;
+ unsigned found=0,enumerated=0;
  uint32_t actor_capacity=0;char level_type[96];
  if(s.point.level&&typed(&r,s.point.level,level_type)&&!strcmp(level_type,"Level")&&s.point.actors&&get(&r,s.point.level+0x74,&actor_capacity,4)&&s.point.actor_count<=4096&&actor_capacity>=s.point.actor_count&&actor_capacity<=4096){
   strcpy(s.world_info_reason,"unique_typed_WorldInfo_not_found");
-  for(unsigned i=0;i<s.point.actor_count;i++){uint64_t actor=0;if(!q(&r,s.point.actors+8ull*i,&actor))break;if(actor&&derived(&r,actor,"WorldInfo")){++found;s.world_info=actor;if(!typed(&r,actor,s.world_info_type))found=2;}}
-  if(found==1)s.world_info_reason[0]=0;else s.world_info=0;
+  for(unsigned i=0;i<s.point.actor_count;i++){uint64_t actor=0;if(!q(&r,s.point.actors+8ull*i,&actor))break;if(actor){int is=derived(&r,actor,"WorldInfo");if(is<0)break;if(is==1){++found;s.world_info=actor;if(!typed(&r,actor,s.world_info_type))break;}}enumerated++;}
+  if(found==1&&enumerated==s.point.actor_count)s.world_info_reason[0]=0;else s.world_info=0;
  }
  for(unsigned i=0;i<LIFT_SCENE_PROPERTIES;i++){
-  LiftSceneProperty* p=&s.properties[i];p->object=i<3?s.world_info:s.point.controller;if(!p->object)continue;
+  LiftSceneProperty* p=&s.properties[i];p->object=i<3?s.world_info:((s.point.found&CAL_CONTROLLER)?s.point.controller:0);if(!p->object)continue;
   uint32_t off=0;r.diag=&p->metadata;
   if(!field(&r,p->object,names[i],0,0,&off)){strcpy(p->reason,p->metadata.reason[0]?p->metadata.reason:"metadata_rejected");r.diag=0;continue;}r.diag=0;
   const char* t=p->metadata.property_type;unsigned n=p->metadata.bytes;
@@ -219,7 +219,7 @@ LiftSceneWitness lift_cal_scene(LiftCalRead fn,void* arg,const LiftCalLayout* l)
  int stable=(!(s.point.found&CAL_PACKAGE)||(point_package(&r,s.point.identity.world,package_again)&&!strcmp(package_again,s.point.package)))&&q(&r,l->world_slot,&world)&&world==s.point.identity.world&&q(&r,l->engine_slot,&engine)&&engine==s.point.identity.engine;
  if(s.point.level)stable=stable&&q(&r,world+0x90,&level)&&level==s.point.level&&q(&r,level+0x68,&actors)&&actors==s.point.actors&&get(&r,level+0x70,&count,4)&&count==s.point.actor_count;
  if(s.point.found&CAL_PAWN)stable=stable&&q(&r,s.point.controller+s.point.pawn_offset,&pawn)&&pawn==s.point.pawn&&q(&r,pawn+s.point.controller_offset,&controller)&&controller==s.point.controller;
- stable=stable&&types_stable(&r)&&r.w->reads<LIFT_CAL_READS&&r.w->bytes<LIFT_CAL_BYTES;
+ stable=stable&&(!s.world_info||derived(&r,s.world_info,"WorldInfo")==1)&&types_stable(&r)&&r.w->reads<LIFT_CAL_READS&&r.w->bytes<LIFT_CAL_BYTES;
  if(!stable){s.point.found=0;s.world_info=0;strcpy(s.world_info_reason,"changed_or_budget_exhausted");for(unsigned i=0;i<LIFT_SCENE_PROPERTIES;i++){s.properties[i].valid=0;strcpy(s.properties[i].reason,"changed_or_budget_exhausted");}}
  const unsigned required=CAL_WORLD|CAL_PACKAGE|CAL_CONTROLLER|CAL_PAWN;
  s.valid=stable&&(s.point.found&required)==required&&s.package_object&&s.world_info;return s;

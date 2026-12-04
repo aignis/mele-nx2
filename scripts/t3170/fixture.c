@@ -6,7 +6,7 @@
 static char directory[1024];static atomic_uint tickets,read_in_progress,arm,order;static unsigned marks,scene_done,admitted_order[3];
 static void* cp_worker(void* unused){(void)unused;while(!atomic_load_explicit(&arm,memory_order_acquire))sched_yield();for(unsigned i=0;i<3;i++){assert(!atomic_load(&read_in_progress));admitted_order[i]=atomic_fetch_add(&order,1)+1;atomic_fetch_add(&tickets,1);}return 0;}
 static int anchors=1;
-const char* lift_session_build(void){return "synthetic-build";}const char* lift_session_run(void){return "synthetic-run";}
+const char* lift_session_build(void){return "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";}const char* lift_session_run(void){return "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";}
 int lift_session_path(char* p,size_t n,const char* file){return snprintf(p,n,"%s/%s",directory,file)>0;}
 void lift_session_log_line(const char* line){puts(line);}
 int lift_scene_read_guest(void* p,uint64_t a,void* out,size_t n){assert(!tickets);read_in_progress++;int result=rd(p,a,out,n);read_in_progress--;return result;}
@@ -19,7 +19,7 @@ int main(int argc,char** argv){assert(argc==2);snprintf(directory,sizeof directo
  scene_fixture();u32(LEVEL+0x70,4097);assert(!lift_cal_scene(rd,0,&layout).valid);
  scene_fixture();u32(0x21200+0x7c,16);assert(!lift_cal_scene(rd,0,&layout).properties[2].valid);
  scene_fixture();u64(WORLD+0x48,WORLD);assert(!lift_cal_scene(rd,0,&layout).valid);
- scene_fixture();u64(0x100,0);assert(lift_scene_observe(0,0,0,0));
- scene_fixture();u64(PAWN+0x220,ENGINE);assert(lift_scene_observe(1,0,0,0));
- scene_fixture();pthread_t worker;assert(!pthread_create(&worker,0,cp_worker,0));marks++;assert(lift_scene_observe(2,1,1000000000,99));assert(!lift_scene_observe(2,1,1000000000,99));assert(marks==1&&!read_in_progress);scene_done=atomic_fetch_add(&order,1)+1;atomic_store_explicit(&arm,1,memory_order_release);assert(!pthread_join(worker,0));assert(tickets==3&&scene_done==1&&admitted_order[0]==2&&admitted_order[1]==3&&admitted_order[2]==4);puts("ORDER one_mark=1 scene_done=1 ticket_admissions=2,3,4 overlap=0");
+ scene_fixture();u64(0x100,0);assert(lift_scene_observe(0,0,0,0,0));
+ scene_fixture();u64(PAWN+0x220,ENGINE);assert(lift_scene_observe(1,0,0,0,0));
+ scene_fixture();pthread_t worker;assert(!pthread_create(&worker,0,cp_worker,0));marks++;assert(lift_scene_observe(2,1,1000000000,99,1));assert(!lift_scene_observe(2,1,1000000000,99,1));assert(marks==1&&!read_in_progress);scene_done=atomic_fetch_add(&order,1)+1;atomic_store_explicit(&arm,1,memory_order_release);assert(!pthread_join(worker,0));assert(tickets==3&&scene_done==1&&admitted_order[0]==2&&admitted_order[1]==3&&admitted_order[2]==4);puts("ORDER one_mark=1 scene_done=1 ticket_admissions=2,3,4 overlap=0");
  puts("PASS one mark; bounded menu/loading/Normandy observations; reciprocal/WorldInfo/package/type rejects; no reads overlap three measured tickets; manual CP continues on rejected scene");}
