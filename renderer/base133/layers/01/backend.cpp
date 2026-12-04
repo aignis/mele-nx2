@@ -235,7 +235,7 @@ struct Context {
  std::jthread cache_writer;
  T2004::Queue<AmdGpu::Liverpool> pending;
  void wait_pending(){pending.Wait(*gpu);}
- void wait_pending(T3059::Frame& frame){frame.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t ticket){lift_joint_wait(ticket);return frame.WaitTicket(ticket,[&]{return g.WaitSubmitTicket(ticket);});});}
+ void wait_pending(T3059::Frame& frame){frame.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t ticket){lift_joint_wait(ticket);return frame.WaitTicket(ticket,[&]{LiftFrameWaitScope wait(LF_TICKET,ticket);return g.WaitSubmitTicket(ticket);});});}
  void drain(){
   wait_pending();
   if(gpu){gpu->SubmitDone();
@@ -243,7 +243,7 @@ struct Context {
    std::optional<std::jthread> concurrent_done;
    if(std::getenv("T8_CONCURRENT_SUBMIT_DONE")) concurrent_done.emplace([p=gpu.get()]{std::this_thread::sleep_for(std::chrono::milliseconds(5));p->SubmitDone();});
 #endif
-   {T8::Profile::Scope timer{wait_gpu_idle_ns}; gpu->WaitGpuIdle();}
+   {T8::Profile::Scope timer{wait_gpu_idle_ns}; {LiftFrameWaitScope wait(LF_GPU);gpu->WaitGpuIdle();}}
 #ifdef T8_DRAIN_TEST
    if(concurrent_done) concurrent_done->join();
    if(gpu->DrainEarlyForTest()){std::fprintf(stderr,"T8_DRAIN_EARLY_RETURN\n");throw std::runtime_error("CP tail still active after WaitGpuIdle");}
@@ -255,7 +255,7 @@ struct Context {
     rasterizer->Flush();
    });
    callbacks_done->acquire();
-   gpu->WaitGpuIdle();
+   {LiftFrameWaitScope wait(LF_GPU);gpu->WaitGpuIdle();}
    T8::Profile::Scope timer{finish_ns};rasterizer->Finish();
    presents.Drained();
   }
@@ -287,7 +287,7 @@ static void startup_progress(void* opaque,const T791::Progress& progress,const c
   Blackbox116::Command(cmd).pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
   Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);
   scheduler.Flush(submit);scheduler.Finish(); // startup staging reuse is synchronous
-  {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"startup presentation failed");}
+  {LiftFrameLock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"startup presentation failed");}
   c.startup_ns=now;c.startup_final=final;
  }catch(...){c.startup_error=std::current_exception();}
 }
@@ -299,7 +299,7 @@ struct ApiLock {
  explicit ApiLock(std::mutex& mutex):lock(mutex,std::defer_lock){
   if(lock.try_lock())return;
   const auto t=T8::Profile::Now();api_fail.fetch_add(1,std::memory_order_relaxed);
-  lock.lock();api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
+  {LiftFrameWaitScope wait(LF_LOCK,(uintptr_t)&mutex);lock.lock();}api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
  }
 };
 std::mutex api_mutex;
@@ -456,7 +456,7 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);const u64 submit_tick=scheduler.CurrentTick();scheduler.Flush(submit);c.presents.Submitted(submit_tick);
   if(t488_present_requires_finish(swapchain.GetImageCount(),T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH)){ T8::Profile::FinishScope site{T8::Profile::FinishSite::Present}; scheduler.Finish(); c.presents.Drained(); }
  });
- {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};const bool success=swapchain.Present();c.presents.Presented(success);require(success,"swapchain presentation failed");if(displayed)*displayed=true;if(host_sequence)*host_sequence=c.presents.sequence;}
+ {LiftFrameLock lock{Vulkan::Scheduler::submit_mutex};const bool success=swapchain.Present();c.presents.Presented(success);require(success,"swapchain presentation failed");if(displayed)*displayed=true;if(host_sequence)*host_sequence=c.presents.sequence;}
  if(c.hud_slots[slot])c.hud_slots[slot]->state.Presented(T8::FpsHud::State::NowNs());
  c.startup_hud.reset(); // last startup image remains displayed until this first guest frame
 }
@@ -573,7 +573,7 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 static std::mutex presentation_mutex;
 static uint64_t presentation_generation=1,presentation_sequence=0,presentation_host_sequence=0;
 static int present_impl(uint32_t index,uint64_t flip_arg,const LiftVcFlip* flip){
- std::lock_guard serial(presentation_mutex);
+ LiftFrameLock serial(presentation_mutex);
  const uint64_t generation=flip?flip->generation:presentation_generation;
  const uint64_t sequence=flip?flip->sequence:++presentation_sequence;
  if(!T8::Profile::snapshots.CanPresent(generation,sequence))return -EALREADY;
@@ -584,7 +584,7 @@ static int present_impl(uint32_t index,uint64_t flip_arg,const LiftVcFlip* flip)
  auto measurement=T3059::Begin(T8::Profile::Now);measurement.stage=1;
  LiftVcProfile delta{};
  lift_joint_present_begin(measurement.generation,measurement.frame);
- const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);if(blank){c.wait_pending(measurement);measurement.stage=5;return;}require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
+ const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);if(blank){c.wait_pending(measurement);measurement.stage=5;return;}require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{{LiftFrameWaitScope wait(LF_GPU);c.gpu->WaitGpuIdle();}});measurement.stage=4;
   output_buffer(c,index,"present",true,&image_presented,&presentation_host_sequence);
   T3077::Frame();
   T2736::Emit(RV_FRAME);
