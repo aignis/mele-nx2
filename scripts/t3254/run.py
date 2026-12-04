@@ -1,6 +1,6 @@
 """Reproduce db8e7046 producer failures; no extractor or production-source edits."""
 from pathlib import Path
-import subprocess as s,tarfile,io,json,hashlib,re,sys
+import subprocess as s,tarfile,io,json,hashlib,re,sys,time
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3254';O.mkdir(exist_ok=True);B=Path('/tmp/me1-build/t3254');B.mkdir(parents=True,exist_ok=True)
 commit='db8e7046bf8e7958acd2f90ae532f7238aaae64f'
 a=s.check_output(['git','--git-dir='+str(R/'.git'),'archive',commit,'runtime/switch/source','runtime/switch/profiler']);tarfile.open(fileobj=io.BytesIO(a)).extractall(B,filter='data');src=B/'runtime/switch/source'
@@ -10,12 +10,12 @@ if proposal:
 cmd=['aarch64-linux-gnu-gcc','-static','-O1','-g','-pthread','-ffunction-sections','-fdata-sections','-I'+str(src),'-I'+str(B/'runtime/switch/profiler'),str(W/'scripts/t3254/fixture.c'),'-Wl,--gc-sections','-o',str(B/'bank')];p=s.run(cmd,capture_output=True,text=True);(O/'build.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
 results=[]
 for mode in ['lock','write','callback']:
- d=O/mode;d.mkdir(exist_ok=True);p=s.run(['qemu-aarch64-static',str(B/'bank'),mode],cwd=d,capture_output=True,text=True);(d/'stdout').write_text(p.stdout);(d/'stderr').write_text(p.stderr);assert p.returncode==0,p.stderr
+ d=O/mode/str(time.time_ns());d.mkdir(parents=True,exist_ok=False);p=s.run(['qemu-aarch64-static',str(B/'bank'),mode],cwd=d,capture_output=True,text=True);(d/'stdout').write_text(p.stdout);(d/'stderr').write_text(p.stderr);assert p.returncode==0,p.stderr
  text=(d/'telemetry.log').read_text();rows=[dict(re.findall(r'(\w+)=([^ ]+)',l))for l in text.splitlines()if 'SAMPLER' in l];seq=[int(r['seq'])for r in rows];assert seq==([1,3,4]if mode!='callback' else [1,2,3,4]);assert all(r['errno']=='16' for r in rows[-2:])if mode!='callback' else all(r['errno']=='0'for r in rows)
  assert ('stage=writer_busy' in p.stderr)==(mode=='lock');assert ('stage=write errno=16' in p.stderr)==(mode=='write');assert sum(r['snapshot_error']=='1'for r in rows)==(mode=='callback')
  if proposal:
   last=rows[-1];assert [int(last[k]) for k in ['producer_lock_busy','producer_write_failures','producer_callback_failures']]==[int(mode=='lock'),int(mode=='write'),int(mode=='callback')]
- results.append(dict(mode=mode,rows=rows,stderr=p.stderr,state=p.stdout))
+ results.append(dict(mode=mode,run=str(d),rows=rows,stderr=p.stderr,state=p.stdout))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 run=next((R/'out/t3247/collection').glob('*/*/t8-telemetry.log')).parent
 originals=[]
