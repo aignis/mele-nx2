@@ -10,7 +10,7 @@ for mode in ['off','on']:
  with open('/home/icasula/qemu-bank.lock','a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX);p=subprocess.run(['qemu-aarch64-static','-cpu','max',str(exe)],capture_output=True,text=True,timeout=180)
  (O/('domain-'+mode+'-qemu.log')).write_text(p.stdout+p.stderr);assert p.returncode==0 and 'FULL_CORPUS_LOOKUP_PASS' in p.stdout,(mode,p.returncode,p.stdout,p.stderr)
- rsp=[x[1:] for x in cmd if x.startswith('@')];corpus=[]
+ rsp=[x[1:] for x in cmd if x.startswith('@')];corpus=[dict(path=x,sha256=hashlib.sha256(Path(x).read_bytes()).hexdigest()) for x in cmd if Path(x).name.startswith('code_') and x.endswith('.o')]
  for rp in rsp:
   import shlex
   paths=shlex.split(Path(rp).read_text());corpus += [dict(path=p,sha256=hashlib.sha256(Path(p).read_bytes()).hexdigest()) for p in paths if Path(p).name.startswith('code_')]
