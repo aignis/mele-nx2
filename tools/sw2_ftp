@@ -1038,6 +1038,10 @@ def cmd_read_batch(args):
 
 
 def cmd_probe_profile(args):
+    if getattr(args, 'off_action', None):
+        if args.cp or args.calibration or args.restore or args.snapshot:
+            raise ValueError('OFF batch cannot mix activation/legacy restore options')
+        return cmd_off_profile(args)
     """Fixed two-probe opt-in; preserve originals remotely, restore without deletion."""
     paths = ['/switch/me1-drv0.cfg', '/switch/me1-gpu-timestamp.cfg',
              '/switch/me1-drv0-interactive.cfg']
@@ -1152,6 +1156,107 @@ def cmd_probe_profile(args):
     return 0 if receipt['complete'] else 3
 
 
+
+OFF_PATHS = ('/me1/calibration.enable', '/me1/autobench.cfg',
+             '/switch/me1-r0v3.cfg', '/switch/me1-r0v3.scene',
+             '/switch/me1-gpu-scale.cfg', '/switch/me1-drv0.cfg',
+             '/switch/me1-gpu-timestamp.cfg', '/switch/me1-drv0-interactive.cfg')
+
+
+def cmd_off_profile(args):
+    """Journalled quarantine using the probe-profile backup/rename/readback operation.
+
+    Reuse --output for retries and final restore. No STOR or deletion; a rename
+    whose reply was lost is reconciled from both paths and verified bytes.
+    """
+    root = Path(args.output).resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    journal = root/'off-state.json'
+    state = json.loads(journal.read_text()) if journal.exists() else None
+    action = args.off_action
+    if action != 'prepare' and state is None:
+        raise ValueError('OFF state missing; prepare first')
+    if state is not None and (state.get('paths') != list(OFF_PATHS) or
+                             state.get('host') != args.host):
+        raise ValueError('OFF state host/path mismatch')
+    if action == 'prepare' and state and state['phase'] in ('restoring','restored'):
+        raise ValueError('Use a new output directory for another batch')
+    def save():
+        # Atomic replacement preserves the previous durable intent on interruption.
+        temp = journal.with_suffix('.tmp')
+        with temp.open('w', encoding='utf-8') as f:
+            json.dump(state, f, indent=2); f.flush(); os.fsync(f.fileno())
+        os.replace(temp, journal)
+    conn = ftp_connect(args.host, args.port, args.timeout)
+    try:
+        def entries(path):
+            return {e['name']:e for e in directory_entries(conn,posixpath.dirname(path))}
+        def exists(path):
+            return posixpath.basename(path) in entries(path)
+        def verify(path, rec, tag):
+            result = download_file(conn,path,root/'readback'/tag,
+                                   {'bytes':rec['bytes'],'sha256':rec['sha256']})
+            if not result['complete'] or not result['verified']:
+                raise ValueError('OFF bytes mismatch: '+path)
+        if state is None:
+            token = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%f')
+            records = []
+            # Snapshot ALL originals before first mutation; never infer original
+            # absence from a partially executed preparation.
+            for i,path in enumerate(OFF_PATHS):
+                listing = entries(path); entry = listing.get(posixpath.basename(path))
+                rec = dict(remote=path,saved=path+'.saved-OFF-'+token,exists=entry is not None)
+                if posixpath.basename(rec['saved']) in listing:
+                    raise ValueError('OFF backup occupied')
+                if entry:
+                    if entry['directory'] or entry['bytes'] is None or entry['bytes'] > 1048576:
+                        raise ValueError('Unbounded OFF marker: '+path)
+                    backup = download_file(conn,path,root/'originals'/str(i),{'bytes':entry['bytes']})
+                    if not backup['complete'] or not backup['verified']:
+                        raise ValueError('OFF backup failed: '+path)
+                    rec.update(bytes=backup['bytes'],sha256=backup['sha256'],local=backup['local'])
+                records.append(rec)
+            state = dict(paths=list(OFF_PATHS),host=args.host,port=conn.port,phase='preparing',originals=records,checks=[])
+            save()
+        if action in ('prepare','restore'):
+            if action == 'restore':
+                state['phase']='restoring';save()
+            # Preflight the WHOLE inventory before any rename. Both-present or
+            # both-missing states are conflicts, never guesses about lost replies.
+            moves=[]
+            for i,rec in enumerate(state['originals']):
+                source,dest = ((rec['remote'],rec['saved']) if action=='prepare'
+                               else (rec['saved'],rec['remote']))
+                src,dst=exists(source),exists(dest)
+                if not rec['exists']:
+                    if src or dst:raise ValueError('Unexpected OFF path: '+rec['remote'])
+                    continue
+                if src == dst:raise ValueError('Ambiguous OFF paths: '+rec['remote'])
+                verify(source if src else dest,rec,str(i))
+                if src:moves.append((source,dest))
+            for source,dest in moves:
+                conn.rename(source,dest)
+            for i,rec in enumerate(state['originals']):
+                active,saved=exists(rec['remote']),exists(rec['saved'])
+                if action=='prepare':
+                    if active or saved != rec['exists']:raise ValueError('OFF final presence mismatch')
+                else:
+                    if saved or active != rec['exists']:raise ValueError('Restore final presence mismatch')
+                    if active:verify(rec['remote'],rec,'restored-'+str(i))
+            state['phase']='off' if action=='prepare' else 'restored';save()
+        else:
+            if state['phase'] != 'off':raise ValueError('OFF preparation not complete')
+            if not args.run:raise ValueError('--run control or t3143 required')
+            absent={path:not exists(path) for path in OFF_PATHS}
+            check=dict(run=args.run,utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),absent=absent,complete=all(absent.values()))
+            state['checks'].append(check);save()
+            if not check['complete']:raise ValueError('OFF launch gate failed')
+        print('OFF_PROFILE '+action+' PASS '+str(journal))
+        return 0
+    finally:
+        conn.close()
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sw2_ftp", description="Switch 2 (kaiHEN) FTP CLI (never deletes remote files)")
     p.add_argument("--host", default=DEFAULT_HOST, help=f"FTP host (default: {DEFAULT_HOST})")
@@ -1159,6 +1264,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
     sub = p.add_subparsers(dest="cmd", required=True)
     pp = sub.add_parser('probe-profile', help='Activate/restore exact independent probe markers with verified originals and no deletion')
+    pp.add_argument('--off-action', choices=['prepare','check','restore'], help='Reversible full OFF batch; reuse --output for retries/restore')
+    pp.add_argument('--run', choices=['control','t3143'], help='Label a fresh OFF launch check')
     pp.add_argument('--cp', action='store_true', help='Use bounded CP capture opt-in only')
     pp.add_argument('--calibration', action='store_true', help='Use calibration opt-in and quarantine autobench instead of independent probes')
     pp.add_argument('--snapshot', help='Completed configuration snapshot receipt for live revalidation')
