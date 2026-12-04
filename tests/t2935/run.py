@@ -50,7 +50,7 @@ run('generate',['C:/Program Files/Go/bin/go.exe','run','-mod=vendor','./cmd/t293
 prior=Path('V:/masseffect/me1-sw2/out/t2903/final/sources')
 old=json.loads(subprocess.check_output(['git','show','501ada9c:metadata/tasks/T2910/receipt.json'],cwd=W))['t2903_artifacts_preserved']
 for name in ['recomp_context.h','flags.h']:
- assert sha(prior/name)==old[name];(O/name).write_bytes((prior/name).read_bytes())
+ assert sha(prior/name)==old['sources'+chr(92)+name];(O/name).write_bytes((prior/name).read_bytes())
 for src,name in [('tests/t2873/machine.h','machine.h'),('tests/t2873/clock.h','clock.h'),('runtime/cpp/guest_provider.h','guest_provider.h'),('tests/t2935/bank.cpp','bank.cpp')]:export(src,O/name)
 compiled={p.name:sha(p) for p in O.iterdir() if p.suffix in ['.h','.cpp']}
 linux=lambda p:'/mnt/v/'+str(p.resolve()).replace('\\','/')[3:]
