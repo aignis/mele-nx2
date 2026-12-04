@@ -1,0 +1,35 @@
+{
+  "task": "T2851",
+  "status": "PASS_CONSUMER_COMPATIBLE_WITH_UPLOADED_GDS",
+  "source_commit": "710b2a0c03224c1e6bd57237045fe48040d547df",
+  "utc": "2026-12-04T03:03:09.102959+00:00",
+  "source_identity": {
+    "scripts/t2851/consume.py": "2e49b3c09c77d3b5f75ec7675fb3cc58f74dac4193b7996f46de730f6f24910d",
+    "scripts/t2851/test.py": "7331ba4ffdca1baa89945918eb8bf579a36197ae43e3eb7d7a93bf9e9a784437"
+  },
+  "reused_consumer": "f9fd7bc8:scripts/t2755/consume.py",
+  "reader": "ed998905:scripts/t2736/read.py",
+  "producer": {
+    "nro_sha256": "b9bfef7e0ce0d30be037f290450b5911a5b5fc0d1b57e7b7de0dea6f0a5dd277",
+    "source": "8695ec5b:renderer/base133/layers/09/liverpool.cpp:1334",
+    "contract": "GPU_RECORD route2 aux4: payload three uint64 {dst,gds_index,num_dwords}; event count is semantic num_dwords"
+  },
+  "change": "Only tagged compute GDS records use exact 24-byte layout plus RELEASE_MEM parent and uint16/index/count checks. Generic producer/hash/version/order/task closure/preflight unchanged.",
+  "tests": {
+    "historical": 30,
+    "new": 21,
+    "result_sha256": "b28b7321e85523efc20ba23bf4fecbbb2bc4f9f231c55a12d715f972fffcfa5f",
+    "mutation": "Old consumer rejects GDS7; corrected consumer accepts"
+  },
+  "reproduce": "python scripts/t2851/test.py",
+  "consume": "python scripts/t2851/consume.py CAPTURE --repo REPO --output RESULT.json",
+  "limits": [
+    "CP consumption validation only; no renderer/Vulkan/Owners result",
+    "T2793 remains pinned to old T2755; use corrected T2851 consumer explicitly. Native-header integration must select this consumer.",
+    "No capture, producer, uploaded NRO, activation config or lot changed"
+  ],
+  "disk_free": {
+    "C:/": 265346465792,
+    "V:/": 165248761856
+  }
+}

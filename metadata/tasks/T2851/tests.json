@@ -1,0 +1,114 @@
+{
+  "task": "T2851",
+  "status": "PASS_WIRE_GDS_AND_HISTORICAL",
+  "historical_cases": 30,
+  "new_cases": [
+    {
+      "case": "gds-0",
+      "status": "PASS_ACCEPTED",
+      "events": 7
+    },
+    {
+      "case": "gds-1",
+      "status": "PASS_ACCEPTED",
+      "events": 7
+    },
+    {
+      "case": "gds-2",
+      "status": "PASS_ACCEPTED",
+      "events": 7
+    },
+    {
+      "case": "gds-3",
+      "status": "PASS_ACCEPTED",
+      "events": 7
+    },
+    {
+      "case": "gds-4",
+      "status": "PASS_ACCEPTED",
+      "events": 7
+    },
+    {
+      "case": "gds-65535",
+      "status": "PASS_ACCEPTED",
+      "events": 7
+    },
+    {
+      "case": "physical-bytes-0",
+      "status": "PASS_REJECTED",
+      "reason": "INVALID_GDS_ARGUMENT_BYTES"
+    },
+    {
+      "case": "physical-bytes-8",
+      "status": "PASS_REJECTED",
+      "reason": "INVALID_GDS_ARGUMENT_BYTES"
+    },
+    {
+      "case": "physical-bytes-16",
+      "status": "PASS_REJECTED",
+      "reason": "INVALID_GDS_ARGUMENT_BYTES"
+    },
+    {
+      "case": "physical-bytes-23",
+      "status": "PASS_REJECTED",
+      "reason": "INVALID_GDS_ARGUMENT_BYTES"
+    },
+    {
+      "case": "physical-bytes-25",
+      "status": "PASS_REJECTED",
+      "reason": "INVALID_GDS_ARGUMENT_BYTES"
+    },
+    {
+      "case": "physical-bytes-32",
+      "status": "PASS_REJECTED",
+      "reason": "INVALID_GDS_ARGUMENT_BYTES"
+    },
+    {
+      "case": "count-mismatch",
+      "status": "PASS_REJECTED",
+      "reason": "GDS_SEMANTIC_COUNT_MISMATCH"
+    },
+    {
+      "case": "num-dwords-overflow",
+      "status": "PASS_REJECTED",
+      "reason": "GDS_SEMANTIC_COUNT_MISMATCH"
+    },
+    {
+      "case": "gds-index-overflow",
+      "status": "PASS_REJECTED",
+      "reason": "GDS_SEMANTIC_COUNT_MISMATCH"
+    },
+    {
+      "case": "wrong-packet",
+      "status": "PASS_REJECTED",
+      "reason": "GDS_WITHOUT_RELEASE_MEM"
+    },
+    {
+      "case": "wrong-operation",
+      "status": "PASS_REJECTED",
+      "reason": "MISSING_PRODUCER_PAYLOAD"
+    },
+    {
+      "case": "wrong-route",
+      "status": "PASS_REJECTED",
+      "reason": "ROOT_VERSION_MISMATCH"
+    },
+    {
+      "case": "generic-producer-valid",
+      "status": "PASS_ACCEPTED",
+      "events": 7
+    },
+    {
+      "case": "truncated-wire",
+      "status": "PASS_REJECTED",
+      "reason": "V3_REJECTED:BAD_HEADER_OR_TRUNCATED_PAYLOAD,OPEN_INCOMPLETE:process_interruption_or_IO_failure"
+    },
+    {
+      "case": "corrupt-hash",
+      "status": "PASS_REJECTED",
+      "reason": "V3_REJECTED:PAYLOAD_HASH_MISMATCH,OPEN_INCOMPLETE:process_interruption_or_IO_failure"
+    }
+  ],
+  "mutation": "Old consumer rejects GDS7; corrected consumer accepts",
+  "scope": "CP consumption only; no renderer execution"
+}
