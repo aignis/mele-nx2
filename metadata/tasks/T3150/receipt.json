@@ -1,0 +1,88 @@
+{
+  "task": "T3150",
+  "code_commit": "c00e12e2b804fea069348e5b9b5cffec0e9af0cd",
+  "base": "5a10821bcd5d474e1d45367f2e42b6f2a0dc9a53",
+  "status": "PASS_QEMU_COHERENT_SNAPSHOT_BANK",
+  "fields": {
+    "present_generation": "uint64_t",
+    "present_id": "uint64_t",
+    "present_snapshot_state": "uint64_t"
+  },
+  "states": {
+    "0": "unpublished/unarmed",
+    "1": "valid",
+    "2": "failed",
+    "4": "loss",
+    "8": "discontinuity"
+  },
+  "trace": "out/t3150/qemu.log",
+  "pairs": "out/t3150/pairs.json",
+  "sources": [
+    {
+      "path": "renderer/base133/base/lift_vc_profile.h",
+      "sha256": "f41767b9819c2a267178908f2fe8f76fa0b74ea3423eee4a2b582ea088a8c998",
+      "git_blob_sha256": "53c47a2aa06a9f4ace87f8c78d32a745c8261829c1d3c4d3d3553c1654631817"
+    },
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "sha256": "e9e0b6cebbcc4b3e1896a7e6ce05a8dc2a92efadc65f9534416c8c81aab9085d",
+      "git_blob_sha256": "0577ec1231119e1b72c506e5d79e52ef07c9e26b1fb5a368aaf12291e90e2a1a"
+    },
+    {
+      "path": "renderer/base133/layers/01/lift_vc_profile.h",
+      "sha256": "f41767b9819c2a267178908f2fe8f76fa0b74ea3423eee4a2b582ea088a8c998",
+      "git_blob_sha256": "53c47a2aa06a9f4ace87f8c78d32a745c8261829c1d3c4d3d3553c1654631817"
+    },
+    {
+      "path": "renderer/base133/layers/01/t3059_present.h",
+      "sha256": "537751caf6fd1ec50033126fc61cd29918aa7961d3196c5f4e72966cf0aa9b5c",
+      "git_blob_sha256": "afbe9188661e6eafd35a47fbc59d6fefc5d0a7a429061ee17d7cbc1b4255a398"
+    },
+    {
+      "path": "renderer/base133/layers/01/t8_frame_profile.h",
+      "sha256": "b06d844e991ae293f9c583488a08d5452242dfb7e81a5cf5ea760e686a73503e",
+      "git_blob_sha256": "a996ec9d96ebbf1a7262409945515ec87cd355c7cd71a843ad7afa799ade8faf"
+    },
+    {
+      "path": "runtime/switch/source/lift_profile_integration.c",
+      "sha256": "cfb2803d32e5e043c9e257a0317a41f0c2df725b68409c5e257ed0997c350887",
+      "git_blob_sha256": "5f4c375b4372bd0f32bc73b9386f3fc9dc448fb675b8c59e07cd52934cd82c9d"
+    },
+    {
+      "path": "runtime/switch/source/lift_session.c",
+      "sha256": "49a6aba743b43fa9aca4eac5f5a254bb43bfd68912dec8a8b475cc5affe1c30f",
+      "git_blob_sha256": "a3d595a3d26867a85b0b5eaa64b9b6e121b986f1985a2615ce7820830ef182e2"
+    },
+    {
+      "path": "runtime/switch/source/lift_vc_profile.h",
+      "sha256": "f41767b9819c2a267178908f2fe8f76fa0b74ea3423eee4a2b582ea088a8c998",
+      "git_blob_sha256": "53c47a2aa06a9f4ace87f8c78d32a745c8261829c1d3c4d3d3553c1654631817"
+    },
+    {
+      "path": "scripts/t3103/fixture.cpp",
+      "sha256": "2f5b4a619626b2dc8f1489201b3eb52d37cf6cfed81afda222158da0465457b5",
+      "git_blob_sha256": "3e2e47c7a81be7189c64b08482ad41f6c971ab54de353342a373d3f5400e9d93"
+    },
+    {
+      "path": "scripts/t3150/fixture.cpp",
+      "sha256": "79541fbb47af4db8b1b11f2a0408e07d989ef3581e97f20483bb1bf86b9e51d6",
+      "git_blob_sha256": "962d747d4e6e8adcca4a4731ea0ecd5005fc4de73923ae1c2a063e6e62e551c7"
+    },
+    {
+      "path": "scripts/t3150/run.py",
+      "sha256": "5313216025ce58372e4c1705349b5a8802a97bce172695622da1ad4914db580d",
+      "git_blob_sha256": "b534ee58e27e9f36fa6bb1d07d5ca68676b8253e8a7bc2f5770fa21bcbfc4949"
+    }
+  ],
+  "validation": [
+    "actual T3059 and Snapshots under AArch64 QEMU; T3103 fixture entry",
+    "both sampler orders; pause after End before publication; interruption",
+    "unpublished,missing predecessor,gap,generation,loss and sticky rejection",
+    "backend Switch syntax PASS; integration C -Werror syntax PASS"
+  ],
+  "limitations": [
+    "No Switch objects, NRO or physical performance test",
+    "QEMU synthetic counters/clock; #834 cadence and geometry remain reader gates",
+    "New capture delivery still requires final gameplay status legibility per #856"
+  ]
+}
