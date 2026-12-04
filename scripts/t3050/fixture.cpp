@@ -25,7 +25,7 @@ int main(int argc,char** argv){
   }
   go.acquire(); // Keep CP alive while the presenter reads its final border.
  });
- for(unsigned f=0;f<3;++f){go.release();done.acquire();if(f==1)r0s_test_reader(mode);else r0s_test_reader(0);r0p_frame();}
+ for(unsigned f=0;f<3;++f){go.release();done.acquire();if(f==1)r0s_test_reader(mode);else r0s_test_reader(0);r0p_frame();r0s_test_reader(0);}
  r0p_end();go.release();cp.join();
  printf("{\"truth_cpu_ns\":%llu,\"checksum\":%llu,\"cp_handle\":%u,\"presenter_handle\":%u}\n",(unsigned long long)truth,(unsigned long long)checksum,cp_tid,unsigned(syscall(SYS_gettid)));
 }

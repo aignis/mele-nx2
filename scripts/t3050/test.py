@@ -29,6 +29,7 @@ for mode,name in [(0,'reconciled'),(1,'failed'),(3,'handle-change')]:
   assert w['opcode_elapsed_ns']>measured+10_000_000
  else:
   assert w['measured_cp_cpu_ns'] is None and w['measured_cpu_minus_estimate_ns'] is None
+  assert all(b['failed']==0 for b in cpu['opcodes']) # Fault is confined to the border reader.
   assert ('read_failure' if mode==1 else 'handle_change') in result['excluded_cpu_readings']
  (o/(name+'.analysis.json')).write_text(json.dumps(result,indent=2)+'\n')
  report['cases'][name]={'truth':truth,'snapshots':snap,'window':w,'excluded':result['excluded_cpu_readings'],'file_sha256':{ext:sha(str(path)+ext) for ext in ['.cpu.json','.cpu-snapshots.json','.profile.json']}}

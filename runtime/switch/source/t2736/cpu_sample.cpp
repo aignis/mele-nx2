@@ -35,7 +35,7 @@ uint64_t frequency{},seed=0x3039;unsigned log_period=6,used{};
 std::string path;
 thread_local uint64_t rng{},local_generation{};
 #ifdef R0V3_TEST
-std::atomic<unsigned> test_reader{};
+std::atomic<unsigned> test_reader{},test_packet_reads{};
 #endif
 uint64_t wall(){return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
 Reading read_cpu(bool border=false){
@@ -65,7 +65,8 @@ Reading read_cpu(bool border=false){
 #endif
  }
 #ifdef R0V3_TEST
- if(test_reader.load()==2&&(read_calls.load()&1))r.ticks=0;
+ // Border queries must not change the packet-pair fault injection phase.
+ if(!border&&test_reader.load()==2&&(test_packet_reads.fetch_add(1)&1))r.ticks=0;
  if(test_reader.load()==3)++r.handle;
 #endif
  r.wall_after=wall();auto cost=r.wall_after-before;read_calls.fetch_add(1);read_wall.fetch_add(cost);
@@ -85,6 +86,9 @@ extern "C" void r0s_begin_capture(const char* p,unsigned enabled) noexcept {
  std::lock_guard<std::mutex> g(mutex);path=std::string(p)+".cpu.json";
  for(auto& b:bins){b.seen=0;b.selected=0;b.valid=b.bad=b.boundary=b.ticks=0;b.squares=0;}
  border_count=0;
+#ifdef R0V3_TEST
+ test_packet_reads=0;
+#endif
 #ifndef __SWITCH__
  native_cp_handle=0;
 #endif
