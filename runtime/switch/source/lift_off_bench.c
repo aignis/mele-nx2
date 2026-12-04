@@ -13,13 +13,14 @@ static LiftBench timer;
 static FILE *receipt;
 static atomic_uint active,done;
 void lift_off_bench_mark(uint64_t now){
- if(atomic_load(&active)||lift_capture_exit_active())return;
+ if(!lift_capture_reserved_id()||atomic_load(&active)||lift_capture_exit_active())return;
  if(!lift_capture_exit_begin(9))return;
  LiftBenchPlan plan={.enabled=1};lift_bench_begin(&timer,&plan,now);
  timer.state=LIFT_BENCH_MEASURING;timer.marked=1;timer.mark_ms=now;
  char path[512];
  if(lift_session_path(path,sizeof path,"off-autobench.jsonl"))receipt=lift_capture_io_open(path,"w");
  else lift_capture_io_fail("off_path",errno);
+ if(receipt)lift_capture_write_identity(receipt);
  if(receipt)fprintf(receipt,"{\"event\":\"MARK\",\"mark_ms\":%llu,\"duration_ms\":100000}\n",(unsigned long long)now);
  if(lift_telemetry_errno())lift_capture_io_report("off_prior_sampler_error",lift_telemetry_errno());
  if(!receipt)atomic_store(&done,1);
