@@ -1,0 +1,6 @@
+DIRECTED_FROM_T2918_F4_FALLBACK_CAPTURE not_full_boot
+BOUNDARY scheduler initialization deferred; pre-HLE slice only
+WRITE_GUARD_SELFTEST PASS
+WRITE address=2faffd0 before=99 after=a1
+WRITES changed_bytes=1 pages=1
+STATE pc=1cf6390 r0=2faffd0 r1=2fafff8 r2=2f00040 r3=1 r4=2f00008 r5=2f00040 r6=2f00040 r7=0 resume=a1

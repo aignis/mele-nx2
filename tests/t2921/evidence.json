@@ -1,0 +1,82 @@
+{
+  "task": "T2921",
+  "status": "MATCH_DIRECTED_CONTINUATION_FROM_F4_FALLBACK_CAPTURE",
+  "commit": "b514ddd17f0f5574f4bc4a1be179220f23a110d3",
+  "base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "binary_sha256": "0df4e480dd4a049467e04b5fe0255d4e063608ebe1fb58f6a029e92dff2beba7",
+  "comparison": [
+    [
+      "STATE pc=1cf6390 r0=2faffd0 r1=2fafff8 r2=2f00040 r3=1 r4=2f00008 r5=2f00040 r6=2f00040 r7=0 resume=a1"
+    ],
+    [
+      "STATE pc=1cf6390 r0=2faffd0 r1=2fafff8 r2=2f00040 r3=1 r4=2f00008 r5=2f00040 r6=2f00040 r7=0 resume=a1"
+    ]
+  ],
+  "limitations": [
+    "Directed continuation from T2918 F4 fallback capture at 0x99, two instructions to next external target 0x1cf6390; no provider executed.",
+    "Production arena map/load and memory initialization with scheduler deferred; only captured defined registers seeded/compared; consumed RBX and RSP; PC comes from emitted instruction. Entry from 0x80 still rejects _init_env.",
+    "Object provenance not globally accredited."
+  ],
+  "artifact_directory": "V:\\masseffect\\me1-sw2\\out\\t2921-v1",
+  "label": "Execution from captured F4 _init_env fallback, not C++ boot through _init_env",
+  "captured_state": {
+    "source_commit": "1b484542399d14c40816454e2feecc5c69c2254b",
+    "source": "tests/t2918/f4-trace.txt",
+    "source_sha256": "280927b10291b09f8332ee527ee4bcf4c5e39a462b2c228233846d29c79f8d20",
+    "initial_pc": "0x99",
+    "state_fields": [
+      "rsp",
+      "rbp",
+      "rbx",
+      "r14",
+      "r15",
+      "rdi",
+      "rsi",
+      "rax"
+    ],
+    "state": [
+      "0x2faffd8",
+      "0x2fafff8",
+      "0x2f00040",
+      "0x1",
+      "0x2f00008",
+      "0x2f00000",
+      "0x2f00040",
+      "0x0"
+    ],
+    "consumed": [
+      "RBX=0x2f00040 by MOV RDI,RBX",
+      "RSP=0x2faffd8 by CALL stack push"
+    ],
+    "memory": "Original T2918 image and arena memory initialization; stack at 0x2faffd0=0x99, other saved words zero; T2918 handler had no guest writes."
+  },
+  "capture_source_matches_git_blob": true,
+  "instruction_limit": 2,
+  "endpoint": {
+    "pc": "0x1cf6390",
+    "name": "atexit",
+    "executed": false,
+    "stacked_return": "0xa1"
+  },
+  "compared_registers": [
+    "RSP",
+    "RBP",
+    "RBX",
+    "R14",
+    "R15",
+    "RDI",
+    "RSI",
+    "RAX"
+  ],
+  "writes": {
+    "instruction_store_bytes": 8,
+    "address": "0x2faffd0",
+    "old_word": "0x99",
+    "new_word": "0xa1",
+    "net_changed_bytes": 1,
+    "dirty_pages": 1,
+    "protected_arena_bytes": 3758096384,
+    "guard_selftest": "PASS"
+  },
+  "negative": "DIRECTED_FROM_T2918_F4_FALLBACK_CAPTURE not_full_boot\nBOUNDARY scheduler initialization deferred; pre-HLE slice only\nCPP_REENTRY_REJECT unresolved real import pc=1cf6380\nqemu: uncaught target signal 6 (Aborted) - core dumped\n"
+}
