@@ -1,0 +1,86 @@
+{
+  "task": "T3064",
+  "status": "LINK_QEMU_CHECK_NRO_PASS_REVIEW_ISA_PENDING",
+  "source_base": "066e7c20250f696e261d3f3d16c09e23a7d1577b",
+  "source_port": "776ba09263e87fe9b2020fac65304f424b6f0b2b",
+  "producer": "89d7882e0ab1d2ef069ad38442e37f8b4d78d6f8",
+  "compiled_backend": "2b5e8942b202327e5039c410ff1a83606ea1430d",
+  "control": {
+    "task": "T3064",
+    "control": {
+      "path": "out/t2643/F4-V1-T2592-ME1.nro",
+      "sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+      "identity_path": "out/t2643/identity.json",
+      "identity_sha256": "40103e1de28d698c72dd1afc42f2948250d32c7a428cb0c195f369eb13f6e970",
+      "selected_inputs": 538,
+      "driver": [
+        {
+          "path": "/mnt/v/masseffect/me1-sw2/out/t2602/driver/lib/libouncevk.a",
+          "sha256": "64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568"
+        }
+      ]
+    },
+    "configuration": {
+      "GFX_DIAG": "OFF at startup; static g_diag_on zero; inherited runtime object unchanged; do not toggle diagnostic ON",
+      "probe": "Always active; startup PRESENT TRACE ON or OPEN FAILED; no new marker/config",
+      "CP_capture": "No T3049 collector/profile/sample object linked; weak observation hooks remain inactive"
+    },
+    "physical": {
+      "protocol": "Same Normandy save/camera/clocks as F4-V1+T2592; diagnosis OFF",
+      "criterion": "F1 <=85 ms/frame; pending physical measurement, not asserted by local gates",
+      "shutdown": "Use orderly in-app exit to serialize per-frame rows; abrupt termination loses rows"
+    }
+  },
+  "artifacts": {
+    "switch.elf": {
+      "sha256": "af8d807179c675dc910e9bddfb89433b6b840330720f523dcb53175552e55510",
+      "bytes": 231182504
+    },
+    "switch-nx2.elf": {
+      "sha256": "59ca147d4538e79cb5a48f6a92fff75ed56b77303afd569af981a5e2238860ce",
+      "bytes": 231182504
+    },
+    "T3064-present-waits.nro": {
+      "sha256": "5e7aea1d427e37cd5f1ec9d7a650b67cbb6109864e092b9d35d15d4bd3e2a221",
+      "bytes": 122683448
+    },
+    "switch.map": {
+      "sha256": "95696cfb99f83ae18b0aa900bedb0d3103a2a47f769f4fc261a0e88f4d062c6d",
+      "bytes": 27026348
+    }
+  },
+  "isolation": {
+    "status": "PASS_ONLY_BACKEND_MEMBER_CHANGED",
+    "baseline_LOAD_count": 552,
+    "candidate_LOAD_count": 552,
+    "unchanged_LOAD_files": 551,
+    "GFX_DIAG": "g_diag_on remains local BSS zero",
+    "CP_collectors_defined": false
+  },
+  "archive": {
+    "changed": 1,
+    "unchanged": 186,
+    "sha256": "c204e0a9e0906be3a7f4d366ad48b329395949364f0bc5ab3115a86b71955152"
+  },
+  "provenance": "PARTIAL_DIAGNOSTIC; one generated backend receipt; 131 source/header entries match port; inherited inputs conserved by hash only",
+  "gates": [
+    "QEMU Cortex-A53 production queue/timing hooks with injected ticket/idle waits, failure ownership and four reconciled frame totals; not full Vulkan/Horizon",
+    "clean run-link",
+    "check_nro PASS",
+    "GFX_DIAG g_diag_on in BSS zero; CP collector absent",
+    "only backend archive member differs; 551 other LOAD files unchanged"
+  ],
+  "scope": "lift_vc_present wall duration includes API lock; ticket waits end after CP OnSubmit/Flush, not GPU completion; WaitGpuIdle wall is not GPU execution time",
+  "normalization": "Existing five guarded libgcc SME/GCS normalizations applied; raw ELF and patch.log retained for ISA",
+  "evidence": {
+    "control.json": "121e737df780e000552067fba1b6d4510792675631aa808662182ad2e8e10a72",
+    "control-identity.json": "8d5ce05d1372b82a9587a7819d9919582990326f5c1586ce50d4e43d4f9d89af",
+    "identity.json": "b3483ffebc96c5ddd3aaa0d4751f5ef44dc85f635e0c2ebe53d5781f6cf585e9",
+    "delta.json": "4ff7cc013fc7dcfd60f693781ee84e32a92110cf74153081d6910045eda01b95",
+    "provenance.json": "5c7d9b9f00deff54161f9d7c1b7a97008e9b13a134d6a984f8a498a49c45e598",
+    "isolation.json": "5a6e94963dcde482e3615c3970c8becfe77e7493b4068c21796505204e241c9b",
+    "qemu\\receipt.json": "070662c2a0ac5f79f15068504c725c03944b4a3f3539f7895c8d46232541b6fd",
+    "check_nro.log": "1be62c8612d933ec3db72cdda0e1bf69923270192366d87b6882985216695ec7"
+  },
+  "handoff": "Ready for Investigator single review and parallel ISA. No FTP or physical acceptance performed; no claim of <=85 ms/frame."
+}
