@@ -20,4 +20,4 @@ incs=includes('threads')
 asm=R/'out/t1931-thor133/objects/sw_threads_asm.o';target=B/'ctx.o';run('ctx-copy',['aarch64-linux-gnu-objcopy','--redefine-sym','call_guest_thread=unused_guest_thread',asm,target])
 objects=[target,R/'out/t1931-thor133/objects/guest_context.o',R/'out/t1931-thor133/objects/guest_context_asm.o',R/'out/t2030-fast-path/linux-objects/lift_sync.o']
 run('bank-build',['aarch64-linux-gnu-gcc','-static','-g','-O2','-pthread','-fshort-wchar','-DME1_HOST_BENCH','-ffunction-sections','-fdata-sections',*incs,S/'scripts/t3359/bank.c',*objects,'-Wl,--gc-sections','-o',B/'bank'])
-for mode,args in [('off',[]),('on',['on'])]:run('bank-'+mode,['qemu-aarch64-static',B/'bank',*args])
+for mode,args in [('off',[]),('on',['on']),('native',['native'])]:run('bank-'+mode,['qemu-aarch64-static',B/'bank',*args])

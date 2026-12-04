@@ -11,7 +11,36 @@ static uint64_t worker(uint64_t arg){
  order[norder++]=i;return 0xabc+i;
 }
 static void drain(int slot){assert(me1_thread_join(slot)==0xabc+(int)g_threads[slot].guest_arg);}
+static void *native_waiter(void *arg){
+ int i=(int)(intptr_t)arg;g_current_idx=i;lift_preemptive_mode=1;
+ uint32_t us=3000000;rc[i]=me1_sema_wait_full(i==2?other:sem,1,&us,100);
+ return NULL;
+}
+static void await_queue(int id,int count){
+ for(unsigned k=0;k<200000;k++){
+  lift_mutex_lock(&sema_lock);int n=0;for(SemaWaiter*w=g_semas[id].waiters;w;w=w->next)n++;lift_mutex_unlock(&sema_lock);
+  if(n==count)return;sched_yield();
+ }assert(!"queue publication timeout");
+}
+static int native_bank(void){
+ setenv("ME1_COOP_SEMA_PARK","1",1);me1_threads_init(0);lift_preemptive_mode=1;
+ sem=me1_sema_create_ex(0,8,1);other=me1_sema_create(0);
+ pthread_t t[3];
+ for(int round=0;round<100;round++){
+  for(int i=0;i<3;i++){rc[i]=SEMA_PENDING;assert(!pthread_create(&t[i],NULL,native_waiter,(void*)(intptr_t)i));}
+  await_queue(sem,2);await_queue(other,1);
+  assert(me1_sema_signal_n(sem,2)==0);
+  pthread_join(t[0],NULL);pthread_join(t[1],NULL);assert(rc[0]==0&&rc[1]==0);
+  lift_mutex_lock(&sema_lock);assert(g_semas[other].waiters&&g_semas[other].waiters->result==SEMA_PENDING);lift_mutex_unlock(&sema_lock);
+  int count=0;assert(me1_sema_cancel(other,0,&count)==0&&count==1);pthread_join(t[2],NULL);assert(rc[2]==SCE_SEMA_ECANCELED);
+ }
+ assert(!pthread_create(&t[0],NULL,native_waiter,0));await_queue(sem,1);
+ assert(me1_sema_delete(sem)==0);assert(me1_sema_create_ex(1,8,1)==sem);pthread_join(t[0],NULL);assert(rc[0]==SCE_SEMA_EACCES);assert(me1_sema_poll(sem,1)==0);
+ uint32_t us=1000;assert(me1_sema_wait_full(sem,1,&us,100)==SCE_SEMA_ETIMEDOUT&&us==0);
+ puts("PASS native per-ID conditions 300 contended waits, cancel, delete/reuse, timeout");return 0;
+}
 int main(int argc,char **argv){
+ if(argc>1 && !strcmp(argv[1],"native"))return native_bank();
  if(argc>1)setenv("ME1_COOP_SEMA_PARK","1",1);else unsetenv("ME1_COOP_SEMA_PARK");
  guest=mmap(NULL,0x10000000,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);assert(guest!=MAP_FAILED);
  me1_threads_init(0x100000);me1_threads_activate_main();
