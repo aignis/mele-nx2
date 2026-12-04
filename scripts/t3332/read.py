@@ -27,19 +27,23 @@ def read(spec):
   for a,b in zip(present,present[1:]):
    assert b['sequence']-a['sequence']==b['completed']-a['completed']+b['failed']-a['failed'],'outcome sequence mismatch'
    assert all(b[k]>=a[k]for k in ['images','blanks','failed','sequence']),'counter reversal'
-  image=json.loads(get('image_receipt').read_text());raw=get('image').read_bytes();head=raw.split(b'\n',3);assert head[0]==b'P6' and head[2]==b'255','image format'
-  w,h=map(int,head[1].split());payload=head[3];assert (w,h)==(image['width'],image['height']) and len(payload)==w*h*3,'image size'
-  assert (image['build'],image['run'],image['mark'])==(identity['build'],identity['run'],identity['marker']['timestamp_ns']),'foreign image identity'
-  assert image['image_closed'] and image['time_ns']>=cuts[-1]['time_ns'],'image missing/unclosed/inside windows'
-  assert image['sequence']>=present[-1]['host_sequence'],'foreign image sequence'
-  assert any(b!=255 for b in payload),'white image'
-  assert image['hash_algorithm']=='fnv1a64_rgb_payload','unknown image hash'
-  hv=14695981039346656037
-  for b in payload:hv=((hv^b)*1099511628211)&((1<<64)-1)
-  assert image['hash']==f'{hv:016x}','image payload hash'
+  image_witness(identity,get('image'),get('image_receipt'),cuts[-1]['time_ns'],present[-1]['host_sequence'])
   scene=json.loads(get('scene_receipt').read_text());assert scene['identity']==identity,'foreign scene identity'
   assert scene['origin']==3 and scene['physical_scene_verified'] is False,'unaccredited scene claim'
   assert scene['scope']=='unclassified_pass_fixture','unknown scene scope'
   r.update(evidence_valid=True,cut_count=4,image_nonwhite=True,context_scope=scene['scope'],limits=['Bank-only controlled cut/presentation inputs; no NRO run.','Unclassified pass is not scene_ready or camera/save identity.','Shared T3299 reader still needs explicit contract integration.'])
  except (AssertionError,KeyError,ValueError,TypeError,OSError)as e:r['issues'].append(str(e))
  return r
+
+def image_witness(identity,image_path,receipt,after_ns=0,minimum_sequence=0):
+ image=json.loads(Path(receipt).read_text());raw=Path(image_path).read_bytes();head=raw.split(b'\n',3);assert head[0]==b'P6' and head[2]==b'255','image format'
+ w,h=map(int,head[1].split());payload=head[3];assert (w,h)==(image['width'],image['height']) and len(payload)==w*h*3,'image size'
+ assert (image['build'],image['run'],image['mark'])==(identity['build'],identity['run'],identity['marker']['timestamp_ns']),'foreign image identity'
+ assert image['image_closed'] and image['time_ns']>=after_ns,'image missing/unclosed/inside windows'
+ assert image['sequence']>=minimum_sequence,'foreign image sequence'
+ assert any(b!=255 for b in payload),'white image'
+ assert image['hash_algorithm']=='fnv1a64_rgb_payload','unknown image hash'
+ hv=14695981039346656037
+ for b in payload:hv=((hv^b)*1099511628211)&((1<<64)-1)
+ assert image['hash']==f'{hv:016x}','image payload hash'
+ return dict(identity=identity,image_nonwhite=True,physical_scene_verified=False,scope="visual_image_only")
