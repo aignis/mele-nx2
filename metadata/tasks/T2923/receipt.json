@@ -1,0 +1,220 @@
+{
+  "task": "T2923",
+  "code_commit": "c08042b373c0aa01356a3a32e27600074e7076b3",
+  "source_blobs": {
+    "tests/t2873/corpus.go": "fcd5b4b8bf72c406f9c739d8ae4f1683c18bde87d231bc8e123961a165c3b6ae",
+    "tests/t2923/fixture.go": "2ec38f926412d4e222569033c44b251d513575fce6d5c7064884bb2d80d594d4",
+    "tests/t2923/emit_test.go": "995730f0b557108448b7a37bcff3cbfd5809e0900b5e69b03a17daa0cf1b05d9",
+    "tests/t2873/corpus_test.go": "7aa976ca0df08a48f9a9e1b1b0cda80af4ea026ee6019ac802dd839df77a461e",
+    "tests/t2923/bank.cpp": "b3237be2da007f2630cf98bb3cb075d98e443d6caf1360572b2e5e8e35e0d7a1",
+    "tests/t2923/bridge.S": "80b13e68bb2983f4bbee7d1bd2bb25fe0a96697e7edd2415a3400859319e8d0c",
+    "runtime/bare/guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+    "runtime/bare/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+    "runtime/bare/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+  },
+  "compiled": {
+    "insert.cpp": "cc367857bf201414fbc63fe40a3ffedac22bc308eb33a5a4657dcf12cb575fec",
+    "machine.h": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+    "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "bank.cpp": "b3237be2da007f2630cf98bb3cb075d98e443d6caf1360572b2e5e8e35e0d7a1",
+    "bridge.S": "80b13e68bb2983f4bbee7d1bd2bb25fe0a96697e7edd2415a3400859319e8d0c",
+    "guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+    "guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+    "guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+    "reference.S": "53e61975828768db0054648587cd26694f7b67143f2081c13113f1024fb2578a"
+  },
+  "commands": [
+    {
+      "label": "go-test",
+      "command": [
+        "C:/Program Files/Go/bin/go.exe",
+        "test",
+        "-mod=vendor",
+        "./cmd/t2923"
+      ],
+      "returncode": 0,
+      "seconds": 5.292795000001206
+    },
+    {
+      "label": "generate",
+      "command": [
+        "C:/Program Files/Go/bin/go.exe",
+        "run",
+        "-mod=vendor",
+        "./cmd/t2923",
+        "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_image.bin",
+        "V:\\masseffect\\me1-sw2\\out\\t2923\\insert.cpp"
+      ],
+      "returncode": 0,
+      "seconds": 1.1069799999968382
+    },
+    {
+      "label": "build-arm64",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "/usr/lib/llvm-19/bin/clang++",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-std=c++17",
+        "-O2",
+        "-nostdinc++",
+        "-nostdlib++",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fno-strict-aliasing",
+        "-static",
+        "-march=armv8.4-a",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2923",
+        "/mnt/v/masseffect/me1-sw2/out/t2923/bank.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2923/insert.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2923/reference.S",
+        "/mnt/v/masseffect/me1-sw2/out/t2923/bridge.S",
+        "/mnt/v/masseffect/me1-sw2/out/t2923/guest_context.S",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2923/paired.elf"
+      ],
+      "returncode": 0,
+      "seconds": 1.5596924999990733
+    },
+    {
+      "label": "qemu",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2923/paired.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.4784783999930369
+    },
+    {
+      "label": "qemu-repeat",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2923/paired.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.4735013999888906
+    }
+  ],
+  "reference": {
+    "0xe03efa": {
+      "source": "code_236.s",
+      "source_sha256": "5e89b96430b5c93dad3dc0961ebb0b9043e503e2b5cc0fb099dd76e8845dd281",
+      "body_sha256": "262470357593c21ab1637fb663b93fc4d705364cd60ad91ec8599857f1e78adf"
+    },
+    "0xe50c01": {
+      "source": "code_241.s",
+      "source_sha256": "62730a90bac463c61fac0fa72d8686463db2c70f4e7c5b507c740fdc0d27afe2",
+      "body_sha256": "262470357593c21ab1637fb663b93fc4d705364cd60ad91ec8599857f1e78adf"
+    },
+    "0xe50d42": {
+      "source": "code_241.s",
+      "source_sha256": "62730a90bac463c61fac0fa72d8686463db2c70f4e7c5b507c740fdc0d27afe2",
+      "body_sha256": "262470357593c21ab1637fb663b93fc4d705364cd60ad91ec8599857f1e78adf"
+    }
+  },
+  "reference_transform": "extract four ARM64 instructions per site unchanged; add isolated entry and next-PC return",
+  "amd_manual": "AMD APM vol4 26568 rev3.22 pp154-155; https://kib.kiev.ua/x86docs/AMD/AMD64/26568_APM_v4-r3.22.pdf",
+  "policy": "Preserve undefined XMM[127:64], matching F4; legacy YMM upper preserved; no flags/MXCSR/GPR/memory changes.",
+  "reuse": "F4 bfi mask/insert semantics with original source captured first; GPL-2.0-or-later inherited D lifter; T2878 SIMD alias/preservation precedent. SwARc 9170ecc1 rejects INSERTQ; no unsupported upstream emission claimed.",
+  "result": "PASS_THREE_SITES_EXPECTED_F4_CPP_QEMU_REPEAT",
+  "recipe": "python tests/t2923/run.py",
+  "free_gb": {
+    "C": 230.69650650024414,
+    "V": 146.7197265625
+  },
+  "artifacts": {
+    "go-test.stdout": "4f776a2684ce45df40328d91680a9327ddb58f0b58f6561632637e0405c0f82c",
+    "go-test.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "insert.cpp": "cc367857bf201414fbc63fe40a3ffedac22bc308eb33a5a4657dcf12cb575fec",
+    "generate.stdout": "d449c8c7b9f4e80faff66ba58f0bc25e4f08ee5ccaf615b5da8079754e167bb2",
+    "generate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "machine.h": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+    "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "bank.cpp": "b3237be2da007f2630cf98bb3cb075d98e443d6caf1360572b2e5e8e35e0d7a1",
+    "bridge.S": "80b13e68bb2983f4bbee7d1bd2bb25fe0a96697e7edd2415a3400859319e8d0c",
+    "guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+    "guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+    "guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+    "reference.S": "53e61975828768db0054648587cd26694f7b67143f2081c13113f1024fb2578a",
+    "paired.elf": "bc9b41779bd0586ad8fab6833732850ecef6797b23d6554ee78b4b645cd23d39",
+    "build-arm64.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-arm64.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu.stdout": "c208fbb76012af8146b320aff7376b86be894bc2150f1e22e8015624aa21e6ed",
+    "qemu.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu-repeat.stdout": "c208fbb76012af8146b320aff7376b86be894bc2150f1e22e8015624aa21e6ed",
+    "qemu-repeat.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trace-e03efa.txt": "adafad6771a316c58643b75f805ef2487c1cae78b6b2e3eeca3bcea7ba498f1e",
+    "trace-e50c01.txt": "ee0aba9806d2193f8775fad09b66c26f9845f2a81012a864c696e33af621568a",
+    "trace-e50d42.txt": "c4352f6858bd1133d94e2d501f7849b11101b4e34ea1e5eb03492c858e2c4fd0"
+  },
+  "utc": "2026-12-04T07:36:54.299802+00:00",
+  "preserved_candidates": {
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\sources-sha256.json": "4bc8ffd669845c42f7bb8775c1d2c90248d308b6dd51dd3ae6075fab63de3ec4",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\recipe.json": "bd86285412a641c8ed576891652b89d6ffd915b83b9c89589762605b426979fd",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\native\\emitter.json": "c9e993fd2a338d5f0608bb1cb6752ecfed6e2233161e07ae21164e64d9898779",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\native\\comparison.elf": "041c34c964510a89f3ae23d064f2748589a3dbcfd325f5ce46d26f2691da8f17",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\native\\build.log": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\native\\run.log": "d79e437cdbadaa5684967be8e2007b0a160caac905243901adcfb0d881cd727d",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\native\\receipt.json": "df6cdd55f7d986c7fcec4cab6d069e94c5560ea74ddf369c8858159f251d46e8",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\arm64\\reference.o": "1968db63d261a25d6de5adacaefccdce8a33b590777f9d06edcd3a1fb88f5033",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\arm64\\build-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\arm64\\comparison.elf": "1e741f096d0742f325950f5686e0bdbd1c4bb050746368fdb0e48b5be88d8c20",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\arm64\\build-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\arm64\\run.log": "d79e437cdbadaa5684967be8e2007b0a160caac905243901adcfb0d881cd727d",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\arm64\\receipt.json": "355727f270429dcc516cb82c99df1614b6ebc9f6ea7b9f5240b75234ebac275c",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\sources\\resume.inc": "37fed5dbac8d23f525696bff1d6c2c1c8ec655d76971f945b266dd156a4fe632",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\sources\\contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\sources\\flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\sources\\self_candidate.cpp": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\sources\\compare.inc": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\sources\\tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\sources\\candidate.cpp": "fc9950f66a0ebe0fcb0a2ba39066b8ad820e85a66da4376b291754f2e79273e4",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\sources\\bank.cpp": "4c2a0a87cf267866fc3ffbc43a2d65b2ab26374bd16d8ccc060c21f672873236",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\sources\\machine.h": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\sources\\directed.inc": "c24b670d7f10648fb5041f4af411749359ee0afb0f75998fc0c2da4db1ed26e0",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\sources\\recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\sources\\emit.py": "c06590bf3c4d8768efeab0e4a5bafae41fce1677c93d7b837c7d2a03c98ee849",
+    "V:\\masseffect\\me1-sw2\\out\\t2915\\sources\\resume.inc": "37fed5dbac8d23f525696bff1d6c2c1c8ec655d76971f945b266dd156a4fe632",
+    "V:\\masseffect\\me1-sw2\\out\\t2915\\sources\\contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+    "V:\\masseffect\\me1-sw2\\out\\t2915\\sources\\flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "V:\\masseffect\\me1-sw2\\out\\t2915\\sources\\self_candidate.cpp": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+    "V:\\masseffect\\me1-sw2\\out\\t2915\\sources\\compare.inc": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866",
+    "V:\\masseffect\\me1-sw2\\out\\t2915\\sources\\tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+    "V:\\masseffect\\me1-sw2\\out\\t2915\\sources\\candidate.cpp": "a57cc82613d151c2b695cfd7f2eaa0d53c2e0ae866302ef0b281822bdb7de3ce",
+    "V:\\masseffect\\me1-sw2\\out\\t2915\\sources\\bank.cpp": "c7e51db264b928a379da3e5f858ae422dd3158918de8a088f8b660e5c061c17b",
+    "V:\\masseffect\\me1-sw2\\out\\t2915\\sources\\machine.h": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+    "V:\\masseffect\\me1-sw2\\out\\t2915\\sources\\directed.inc": "4f3883782738c0638fd9ed1b4a09afa8eb52e0c6fb9774ef4f82793a147f8dd6",
+    "V:\\masseffect\\me1-sw2\\out\\t2915\\sources\\recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "V:\\masseffect\\me1-sw2\\out\\t2915\\sources\\emit.py": "072bd51f5e5eb3a2edfaf2f37d58cdf70e844bacd4ab55e1164ef3ffcd37d50f"
+  },
+  "comparison": {
+    "real_sites": 3,
+    "real_cases": 18432,
+    "synthetic_cases": 24,
+    "flags": 128,
+    "mxcsr_values": 6,
+    "patterns": 8,
+    "qemu_repetitions": 2,
+    "differences": 0,
+    "high64": "undefined architecturally; preserved by explicit policy, same as F4",
+    "legacy_ymm_upper": "preserved"
+  },
+  "trace_extraction": "Select qemu.stdout lines starting pc=<site>; eight representative patterns per site; complete assertions run all 18432 cases."
+}
