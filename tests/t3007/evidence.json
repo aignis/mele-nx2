@@ -1,0 +1,4665 @@
+{
+  "task": "T3007",
+  "status": "PASS",
+  "compiled_commit": "c9a706dc969486f49b48decedb9466e89ce82ba3",
+  "artifact_root": "/mnt/v/masseffect/me1-sw2/out/t3007-v2",
+  "binary_sha256": "c4581051bae235e06cfc62d2cc867d3adfc30ef13b91a108fcd8493e4efd9a35",
+  "source_checks": [
+    {
+      "path": "tests/t3007/run.py",
+      "sha256": "6d0a166f0eace70a2eaab722c0bb8440694c6c04e9370e51c0972c292669d129"
+    },
+    {
+      "path": "tests/t3007/bank.cpp",
+      "sha256": "e9b4c4e39e6694b40f22a8b492f9b65129202b352036ff9f243fd56989bb67ff"
+    },
+    {
+      "path": "tests/t3007/compose.py",
+      "sha256": "cfbdea34abee382d50d409b332bbfb73d1b4ecf221c1f1e9f74b23c1c878e72f"
+    },
+    {
+      "path": "runtime/cpp/atexit_registry.cpp",
+      "sha256": "8ca0c6e79d551c09e1c99b93a49454f0ebb29401463e915210ca5fdedb17854c"
+    },
+    {
+      "path": "runtime/cpp/hle_reentry.cpp",
+      "sha256": "add76ef634c23ccec5b2f5de05b1d53c4ffd8d37f73db4ea3c64fc45d57120c4"
+    }
+  ],
+  "allocator_identical_to_T2993": [
+    {
+      "path": "runtime/switch/source/lift_heap.c",
+      "sha256": "ab01c97ad9f03e4a43d51f1eea3c3a412cf3626481777374d9aaa8529b63ef01"
+    },
+    {
+      "path": "runtime/switch/source/lift_heap_core.c",
+      "sha256": "aae75017d716715d91bf63952c02ed8401b7d05a6190bd4197391f13691e00dd"
+    },
+    {
+      "path": "runtime/switch/source/lift_heap_core.h",
+      "sha256": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c"
+    },
+    {
+      "path": "shim.c",
+      "sha256": "0f4391892d060051cf03df6595bcd7baafe6574715db9bdb72eeb987c09273be"
+    }
+  ],
+  "composition": {
+    "compositions": [
+      {
+        "pc": "0x96bfd0",
+        "root": "0x96bfd0",
+        "end": "0x96c090",
+        "chunk": "chunk_181.cpp",
+        "chunk_sha256": "434dfb3bc2ce74473036f7b08f14c4e609d47b45ef1f5975cad59394e80b3a4a",
+        "added_cases": 46,
+        "slice_sha256": "a82897a7a476e74894350f898cbac36da91b2acdc4746ffaf4045d9f767d677e"
+      },
+      {
+        "pc": "0x96bf10",
+        "root": "0x96bf10",
+        "end": "0x96bfd0",
+        "chunk": "chunk_181.cpp",
+        "chunk_sha256": "434dfb3bc2ce74473036f7b08f14c4e609d47b45ef1f5975cad59394e80b3a4a",
+        "added_cases": 46,
+        "slice_sha256": "777062c4ec4dd39a1393019d518beb7100edff6c05590611add3e84771ba0814"
+      },
+      {
+        "pc": "0x96be50",
+        "root": "0x96be50",
+        "end": "0x96bf10",
+        "chunk": "chunk_181.cpp",
+        "chunk_sha256": "434dfb3bc2ce74473036f7b08f14c4e609d47b45ef1f5975cad59394e80b3a4a",
+        "added_cases": 46,
+        "slice_sha256": "fc9eb08f376d4e38788f8b47a0a705079c6489d38d613913dedde9750b15230e"
+      },
+      {
+        "pc": "0x96bd60",
+        "root": "0x96bd60",
+        "end": "0x96be50",
+        "chunk": "chunk_181.cpp",
+        "chunk_sha256": "434dfb3bc2ce74473036f7b08f14c4e609d47b45ef1f5975cad59394e80b3a4a",
+        "added_cases": 53,
+        "slice_sha256": "d45f48e6faf8323f6bb11ba9a76de01da1df698047fa6a7ef3eb71117bb800f5"
+      },
+      {
+        "pc": "0x96bc70",
+        "root": "0x96bc70",
+        "end": "0x96bd60",
+        "chunk": "chunk_181.cpp",
+        "chunk_sha256": "434dfb3bc2ce74473036f7b08f14c4e609d47b45ef1f5975cad59394e80b3a4a",
+        "added_cases": 53,
+        "slice_sha256": "f3303d74924df63a80c3a63e50cb405345ccce701f1a350e014ad67a1b6512e7"
+      },
+      {
+        "pc": "0x96bb80",
+        "root": "0x96bb80",
+        "end": "0x96bc70",
+        "chunk": "chunk_181.cpp",
+        "chunk_sha256": "434dfb3bc2ce74473036f7b08f14c4e609d47b45ef1f5975cad59394e80b3a4a",
+        "added_cases": 53,
+        "slice_sha256": "bd0202cda77c8c8b4777522a4a0f47ac093723b1e37f22cef28c4974dac8d72a"
+      },
+      {
+        "pc": "0x96ba90",
+        "root": "0x96ba90",
+        "end": "0x96bb80",
+        "chunk": "chunk_181.cpp",
+        "chunk_sha256": "434dfb3bc2ce74473036f7b08f14c4e609d47b45ef1f5975cad59394e80b3a4a",
+        "added_cases": 53,
+        "slice_sha256": "1cdac35bd9b23325e71e789dcbfff2e3cc14f8d71ad75d03cbabec74247fb008"
+      },
+      {
+        "pc": "0x96b9a0",
+        "root": "0x96b9a0",
+        "end": "0x96ba90",
+        "chunk": "chunk_181.cpp",
+        "chunk_sha256": "434dfb3bc2ce74473036f7b08f14c4e609d47b45ef1f5975cad59394e80b3a4a",
+        "added_cases": 53,
+        "slice_sha256": "3a8ca19f802b37c5d93f160c2c785d00db0f248a8e6b9c4dcd6263df5afe41d0"
+      },
+      {
+        "pc": "0x96b8b0",
+        "root": "0x96b8b0",
+        "end": "0x96b9a0",
+        "chunk": "chunk_181.cpp",
+        "chunk_sha256": "434dfb3bc2ce74473036f7b08f14c4e609d47b45ef1f5975cad59394e80b3a4a",
+        "added_cases": 53,
+        "slice_sha256": "b4b32795b814d9e6abb4e420bf7afd6206b35d527f58d9cfa2e6bfaf96fd5171"
+      },
+      {
+        "pc": "0x96b7c0",
+        "root": "0x96b7c0",
+        "end": "0x96b8b0",
+        "chunk": "chunk_181.cpp",
+        "chunk_sha256": "434dfb3bc2ce74473036f7b08f14c4e609d47b45ef1f5975cad59394e80b3a4a",
+        "added_cases": 53,
+        "slice_sha256": "795773e71e802fbf2fe7d6a3b84d207765e4c931ee2b5cafc3b1abda74a493f5"
+      },
+      {
+        "pc": "0x96b6d0",
+        "root": "0x96b6d0",
+        "end": "0x96b7c0",
+        "chunk": "chunk_181.cpp",
+        "chunk_sha256": "434dfb3bc2ce74473036f7b08f14c4e609d47b45ef1f5975cad59394e80b3a4a",
+        "added_cases": 53,
+        "slice_sha256": "3b0e6a784133527f0ccdeb2afb769ab5c7f287da03ca6875db96625c785fe9c6"
+      },
+      {
+        "pc": "0x1c8ffe0",
+        "root": "0x1c8ffe0",
+        "end": "0x1c90020",
+        "chunk": "chunk_456.cpp",
+        "chunk_sha256": "cd3ebf8d4c95e768a2359ad23ed42fe91010a1fbf37cc7e5a6108fa8109e469a",
+        "added_cases": 16,
+        "slice_sha256": "d84ef26bb93b399614462693a6f9929159eccdd8eabc879cd8cc8e9dcb426511"
+      },
+      {
+        "pc": "0x1c8a860",
+        "root": "0x1c8a860",
+        "end": "0x1c8a950",
+        "chunk": "chunk_455.cpp",
+        "chunk_sha256": "d20fe2cc8762647b4e86de34c2e991b8ba5d5e0fe09a867c67e56dad507ebad5",
+        "added_cases": 34,
+        "slice_sha256": "d9d0c9af8b92b1b08a5cdd247ac73857e05bb5e85629e3f1521e0bfcafad86d8"
+      },
+      {
+        "pc": "0x1c73d30",
+        "root": "0x1c73d30",
+        "end": "0x1c73e00",
+        "chunk": "chunk_454.cpp",
+        "chunk_sha256": "7adc659a55e46734af0f5d56b4dbf0e1f3ab0881a5d2ae131e548f1c4b6c8073",
+        "added_cases": 30,
+        "slice_sha256": "47f5b5b980467d49eef455da35fc3447dba0ecffedca9aac350d85edb6d9a3a9"
+      },
+      {
+        "pc": "0x1c5ebc0",
+        "root": "0x1c5ebc0",
+        "end": "0x1c5ece0",
+        "chunk": "chunk_453.cpp",
+        "chunk_sha256": "7abe7770793781231cc65b9ee325a0dea8543f5d9ddb77c15000e04bed5949f8",
+        "added_cases": 49,
+        "slice_sha256": "54c645a1a88818c843ac4a0ecaa5810bd0c6eb89bd1e23e5670a66810cbf23d8"
+      },
+      {
+        "pc": "0x1c492b0",
+        "root": "0x1c492b0",
+        "end": "0x1c49380",
+        "chunk": "chunk_451.cpp",
+        "chunk_sha256": "9408f1c5bc7136cb60ddb63f85cef3ec3eb2bb0225823d95a8cfc56b65c41038",
+        "added_cases": 30,
+        "slice_sha256": "ec2b73f1345003fc8cc15c15a5c8bf7c5a700759fb881c9731425f764ae5e1b1"
+      },
+      {
+        "pc": "0x1c44330",
+        "root": "0x1c44330",
+        "end": "0x1c44400",
+        "chunk": "chunk_451.cpp",
+        "chunk_sha256": "9408f1c5bc7136cb60ddb63f85cef3ec3eb2bb0225823d95a8cfc56b65c41038",
+        "added_cases": 30,
+        "slice_sha256": "e21dad955f024b1146b1ced4b0854f0ebf3f8902f8c4df7f3829853b94bd2942"
+      },
+      {
+        "pc": "0x1c30020",
+        "root": "0x1c30020",
+        "end": "0x1c303b0",
+        "chunk": "chunk_450.cpp",
+        "chunk_sha256": "28c608b53dd4a08074da43a81b3f6793da6396492fd68a47bfee98da417ba122",
+        "added_cases": 161,
+        "slice_sha256": "b0ecbca76b7ca997ab4a4e0cc6b7be3d5d1846e9f83ce5d774e9f4f378908087"
+      },
+      {
+        "pc": "0x6bbb20",
+        "root": "0x6bbb20",
+        "end": "0x6bc060",
+        "chunk": "chunk_137.cpp",
+        "chunk_sha256": "c62be57269f9f9cefb5c86c084c5d54d068fb5f77d78bcc74cf35b235d5954d0",
+        "added_cases": 330,
+        "slice_sha256": "9fd9bfbddefa1348cea8c88c4ee5322506202b8aa7de4804b972b49fef2a3e56"
+      },
+      {
+        "pc": "0x164a280",
+        "root": "0x164a280",
+        "end": "0x164a2a0",
+        "chunk": "chunk_369.cpp",
+        "chunk_sha256": "d192cd5e716ac725ae0a2152e3b75f0f8f64acd644a4b80fc086b9a95e0d0ad0",
+        "added_cases": 9,
+        "slice_sha256": "79db2bfeee2c68c4b02ac9aaf7a1b3c3cb894ed50563cb12ec17fdf93bc5c607"
+      },
+      {
+        "pc": "0x6bc220",
+        "root": "0x6bc220",
+        "end": "0x6bc640",
+        "chunk": "chunk_137.cpp",
+        "chunk_sha256": "c62be57269f9f9cefb5c86c084c5d54d068fb5f77d78bcc74cf35b235d5954d0",
+        "added_cases": 254,
+        "slice_sha256": "457f55eba130dce69043afadebbdcf569646b25651ae26b60f589569ba460b7f"
+      },
+      {
+        "pc": "0x6bc060",
+        "root": "0x6bc060",
+        "end": "0x6bc220",
+        "chunk": "chunk_137.cpp",
+        "chunk_sha256": "c62be57269f9f9cefb5c86c084c5d54d068fb5f77d78bcc74cf35b235d5954d0",
+        "added_cases": 109,
+        "slice_sha256": "8edda51aec208b2303b886c32f1fa00e89d038d15d923a4639dd53f21155b40d"
+      },
+      {
+        "pc": "0x1c09ad0",
+        "root": "0x1c09ad0",
+        "end": "0x1c09bd0",
+        "chunk": "chunk_447.cpp",
+        "chunk_sha256": "015c03de7a38dabe8c0ab547c5074b15994d4de298e0e95e4d0b3b3a16252786",
+        "added_cases": 35,
+        "slice_sha256": "a6bf92d48ff6ee1f09e00bf9a857dae278e7b4d1ffc85a48ef0f1f9ecee0bef0"
+      },
+      {
+        "pc": "0x1bf39a0",
+        "root": "0x1bf39a0",
+        "end": "0x1bf3ad0",
+        "chunk": "chunk_446.cpp",
+        "chunk_sha256": "f431ab7736b77193ff31bdb6a025224d7b967392e98fa856426400dc74ecaadc",
+        "added_cases": 40,
+        "slice_sha256": "3c09fb182136488604c7cf8ce8454eb167444e3daf7bb58bb9c2fe96094aa490"
+      },
+      {
+        "pc": "0x1bd1150",
+        "root": "0x1bd1150",
+        "end": "0x1bd1220",
+        "chunk": "chunk_444.cpp",
+        "chunk_sha256": "35b6ab96f34d029ae3dc6a42e703cec09966959d266dc66bc2ca5f9767e2907b",
+        "added_cases": 30,
+        "slice_sha256": "01f3c1791a5a737919b79adc2f7b28e138d60f0a6d67d30474ec26caa492d8e1"
+      },
+      {
+        "pc": "0x1bbd3d0",
+        "root": "0x1bbd3d0",
+        "end": "0x1bbd4a0",
+        "chunk": "chunk_443.cpp",
+        "chunk_sha256": "7d0e858a760734be2b661b4d73352c28711856bb0d49ab6b4e96117e2d7559e9",
+        "added_cases": 30,
+        "slice_sha256": "fe5c7ef9f70c732a27fd3b14cbb75ca75778262a124f6e566998afe8983b59cc"
+      },
+      {
+        "pc": "0x1ba8020",
+        "root": "0x1ba8020",
+        "end": "0x1ba8240",
+        "chunk": "chunk_442.cpp",
+        "chunk_sha256": "26f4ed32949ebbde3bf741b8700ab0ee8ce00360a74c711f3f7e1eb6144dc313",
+        "added_cases": 94,
+        "slice_sha256": "92d155e48df3f504b3d63beda324a60d8810e2a9f154f71c513da8168fb0bb9b"
+      },
+      {
+        "pc": "0x1b82720",
+        "root": "0x1b82720",
+        "end": "0x1b829d0",
+        "chunk": "chunk_440.cpp",
+        "chunk_sha256": "61d14c063533ccb5ed1d7d8fab0232b26d4c0e01c1a6c7955384da644e1e095e",
+        "added_cases": 122,
+        "slice_sha256": "0575ad31f01d495cc2b5d7d86f7caebce112cd2b0feba5e59e056fdc4bdb8501"
+      },
+      {
+        "pc": "0x1b5c750",
+        "root": "0x1b5c750",
+        "end": "0x1b5c830",
+        "chunk": "chunk_438.cpp",
+        "chunk_sha256": "ebccb14ceb3fedd79b4a6e012c4aaa418c94ef90b1b6351b25a9fde78968aaab",
+        "added_cases": 31,
+        "slice_sha256": "9a5d2ee69cc42968918972b75d0ddc05118cfdf1d1b3515cdc5bd52e77185148"
+      },
+      {
+        "pc": "0x1b429e0",
+        "root": "0x1b429e0",
+        "end": "0x1b42ad0",
+        "chunk": "chunk_436.cpp",
+        "chunk_sha256": "eacaa6377f8f522fcc2ae9f1e27e844a4a0830a0f86afdc3be4dd67233e32c9c",
+        "added_cases": 34,
+        "slice_sha256": "46898573a5b8b3fa8346bf2d22b47343541fb7a0149d7dc3616f8f45ab3cb14a"
+      },
+      {
+        "pc": "0x1b23500",
+        "root": "0x1b23500",
+        "end": "0x1b235d0",
+        "chunk": "chunk_434.cpp",
+        "chunk_sha256": "273b449eb8abc743761c74710eab448a548625b3f2d31d84f07ad4724848e7c3",
+        "added_cases": 30,
+        "slice_sha256": "dfc2f4bcf44d280bfefa35e21f81c2fb58165269ab8c03e09025b2e9675b7ffd"
+      },
+      {
+        "pc": "0x1b03ee0",
+        "root": "0x1b03ee0",
+        "end": "0x1b03fd0",
+        "chunk": "chunk_432.cpp",
+        "chunk_sha256": "75a917b36397a289948147c39e711e3fb0015c49cf71ec952383127af36566d6",
+        "added_cases": 33,
+        "slice_sha256": "0a3354e270d407df173e071a42a084444d3c9b78e547fc6f6bb06c47ab8a85b1"
+      },
+      {
+        "pc": "0x1aeb090",
+        "root": "0x1aeb090",
+        "end": "0x1aeb160",
+        "chunk": "chunk_431.cpp",
+        "chunk_sha256": "443739e00065f4c431234968ca79e0916410c4d0fafa3fc9d45cc22bf0c38565",
+        "added_cases": 30,
+        "slice_sha256": "faa6ff4a322ee1a89a17e4f027eec3a06d8ea73887c7dab69ab1347d025b60ec"
+      },
+      {
+        "pc": "0x19e1300",
+        "root": "0x19e1300",
+        "end": "0x19e1420",
+        "chunk": "chunk_425.cpp",
+        "chunk_sha256": "1abc0deade493b3689751aeec3455183f5d898973fa5917bb54d386a162dd5ff",
+        "added_cases": 41,
+        "slice_sha256": "310fd4021f65429d306d7bbc733ab084c4f970e51934a74a226607e4e8b8df29"
+      },
+      {
+        "pc": "0x193a880",
+        "root": "0x193a880",
+        "end": "0x193a960",
+        "chunk": "chunk_414.cpp",
+        "chunk_sha256": "70e282bee2bd9f7ba90b1435e2bfc65fd7965ef7c4dd4a1f3963292bdc76fe39",
+        "added_cases": 31,
+        "slice_sha256": "616eb32c6c7d9fd92a2733e3b24cc67340fa5a50509a0b84c726b31fb48d9679"
+      },
+      {
+        "pc": "0x1914db0",
+        "root": "0x1914db0",
+        "end": "0x1914e80",
+        "chunk": "chunk_411.cpp",
+        "chunk_sha256": "bafe7ffb4ab5b577d1022027eebbe3c300353c786e376a54f9b0efbdf42ee4bd",
+        "added_cases": 30,
+        "slice_sha256": "7fe8876174682336694ad080deaa7c3716b64d37c265df8f09ef7fc459e95b97"
+      },
+      {
+        "pc": "0x18dc2f0",
+        "root": "0x18dc2f0",
+        "end": "0x18dc410",
+        "chunk": "chunk_408.cpp",
+        "chunk_sha256": "f9fa1ac2373e1629b627d1801095764d73a1eaac8a5b4b4f173b961d786f3b0e",
+        "added_cases": 38,
+        "slice_sha256": "4aea6b6c2abc1cebfb229323de7a96e5d9f23651160a3773d76295254cdbae1b"
+      },
+      {
+        "pc": "0x18c2a90",
+        "root": "0x18c2a90",
+        "end": "0x18c2bd0",
+        "chunk": "chunk_407.cpp",
+        "chunk_sha256": "530240249088032671a2d8ea21e9cce3fc0a312bcbd26d6f40efcf84c3408577",
+        "added_cases": 45,
+        "slice_sha256": "878097aed8b2919577a09e26e917b9ba705690cd762d1f1215be488ae991c7a9"
+      },
+      {
+        "pc": "0x18a85c0",
+        "root": "0x18a85c0",
+        "end": "0x18a86b0",
+        "chunk": "chunk_405.cpp",
+        "chunk_sha256": "da3d738f2883a139f1d210beb3b945f118df31d7723cf85b59746003a405d78b",
+        "added_cases": 34,
+        "slice_sha256": "84f656ee949a0dfca01a632dbf114d5ef6341fb88b5478d418ea9e2343e9fe2f"
+      },
+      {
+        "pc": "0x187ef30",
+        "root": "0x187ef30",
+        "end": "0x187f000",
+        "chunk": "chunk_403.cpp",
+        "chunk_sha256": "4591ebce55f65449d4ab2ab73186d9b3fd389377231c7ec995d55fbddf9de3dc",
+        "added_cases": 30,
+        "slice_sha256": "2db4a0678a8878ea7f4eb17f24480aee0246f1ed7fa2694788a713c8b99fc22d"
+      },
+      {
+        "pc": "0x18429c0",
+        "root": "0x18429c0",
+        "end": "0x1842b90",
+        "chunk": "chunk_400.cpp",
+        "chunk_sha256": "02b753ec2c260d5dccc300f65710c9258782a546da0ba328b1e9c38e087804f4",
+        "added_cases": 79,
+        "slice_sha256": "e9f97af9cfabd3556ee5df47c44f657dbc32f16e444c91f3eb1dfc860dfccea2"
+      },
+      {
+        "pc": "0x181e5c0",
+        "root": "0x181e5c0",
+        "end": "0x181e6e0",
+        "chunk": "chunk_397.cpp",
+        "chunk_sha256": "df1cb8e579363abd16d16243b03bbf071ed25f83f014dbcee6afeaaf3513c90f",
+        "added_cases": 38,
+        "slice_sha256": "2f5e7f86aba7f8c4e43399027e63703ec438191158f66bd88fb0452e633fd4f7"
+      },
+      {
+        "pc": "0x180c220",
+        "root": "0x180c220",
+        "end": "0x180c2f0",
+        "chunk": "chunk_396.cpp",
+        "chunk_sha256": "32a0d3e40c1149bcde9198d363541128817b5bcbb552390df9b52bb5af8bfc4a",
+        "added_cases": 30,
+        "slice_sha256": "ecdc412df89cda909a531b086b821757ff15d08c3746cb754957e274f6e08323"
+      },
+      {
+        "pc": "0x17f69e0",
+        "root": "0x17f69e0",
+        "end": "0x17f6bc0",
+        "chunk": "chunk_395.cpp",
+        "chunk_sha256": "5cbf454318f345e692fb0346ad3b71de28b05098c036b08ad54322aa38d5f804",
+        "added_cases": 80,
+        "slice_sha256": "829871c50563841ca92dba5975fbcf99d9c3b1deb5929bfbe025a667f59ec06e"
+      },
+      {
+        "pc": "0x17b7140",
+        "root": "0x17b7140",
+        "end": "0x17b7210",
+        "chunk": "chunk_391.cpp",
+        "chunk_sha256": "1e54f955cd98f220405a6f18e3843b1c9cac3f887f461313639905de9866cd82",
+        "added_cases": 30,
+        "slice_sha256": "f3dce00fe6535baaf582635aa32ad25c2af367356118b7dfcdd3e586e34ff342"
+      },
+      {
+        "pc": "0x17b4810",
+        "root": "0x17b4810",
+        "end": "0x17b4b60",
+        "chunk": "chunk_391.cpp",
+        "chunk_sha256": "1e54f955cd98f220405a6f18e3843b1c9cac3f887f461313639905de9866cd82",
+        "added_cases": 112,
+        "slice_sha256": "0916df43fc22cc170c5f2675c4ee66fb3e46ae54c19b1473ab4e04a561409d1d"
+      },
+      {
+        "pc": "0x178a1b0",
+        "root": "0x178a1b0",
+        "end": "0x178a2a0",
+        "chunk": "chunk_389.cpp",
+        "chunk_sha256": "5ce42b08348f4c213427bb3c4ea192e0aba30813f17fa672e11de4305db7f08d",
+        "added_cases": 34,
+        "slice_sha256": "6b8db3f9d74c8d45afe9e5aac4def565576197aed23c34973631fd9f0a0648e1"
+      },
+      {
+        "pc": "0x17604b0",
+        "root": "0x17604b0",
+        "end": "0x1760870",
+        "chunk": "chunk_386.cpp",
+        "chunk_sha256": "0f9fe3ab33e1f17707f2c0974ee0106887044b202dd017eee64a77194f8a7767",
+        "added_cases": 167,
+        "slice_sha256": "234d04c95becbb58c1812d50f395b2e75bf574d339fbd19b2c4fc002b4db1213"
+      },
+      {
+        "pc": "0x174ecd0",
+        "root": "0x174ecd0",
+        "end": "0x174edf0",
+        "chunk": "chunk_385.cpp",
+        "chunk_sha256": "83b91d221f46b2b0be34ab0ddfb43a9c6a0212b6f6ac85642a1e0352f8c54771",
+        "added_cases": 38,
+        "slice_sha256": "4b42d3da78be6d5fc268bd33cd6cb35a1cc034dd5af871d0f79cbc83bbcf3d48"
+      },
+      {
+        "pc": "0x17373a0",
+        "root": "0x17373a0",
+        "end": "0x1737470",
+        "chunk": "chunk_384.cpp",
+        "chunk_sha256": "067b2ed2cf7ccfad02b2af0d257719efee064faee40dd9224ab101e22f174d9e",
+        "added_cases": 30,
+        "slice_sha256": "d36051c596b38bbcae370ce8421c8befb3d23ac8e98967bc1acd486eb3ee0ffa"
+      },
+      {
+        "pc": "0x16ccfb0",
+        "root": "0x16ccfb0",
+        "end": "0x16cd370",
+        "chunk": "chunk_377.cpp",
+        "chunk_sha256": "5f313ed3a03442939ed2e2cb7dbdec8df05beb91a45ff3f58f785abbcaa32c62",
+        "added_cases": 165,
+        "slice_sha256": "56428ef5443754ffa798237f303395fa40faaa882a73607c32e35d5c9c374a53"
+      },
+      {
+        "pc": "0x16ae130",
+        "root": "0x16ae130",
+        "end": "0x16ae470",
+        "chunk": "chunk_375.cpp",
+        "chunk_sha256": "29b344790755a3be26db903341fb7220bceb497eb3ca4ad8acc1f5a6901501c0",
+        "added_cases": 144,
+        "slice_sha256": "8582f722afaede9d01722db747d401cf3dba41858c693665741146a31a3b1415"
+      },
+      {
+        "pc": "0x168acd0",
+        "root": "0x168acd0",
+        "end": "0x168ae10",
+        "chunk": "chunk_373.cpp",
+        "chunk_sha256": "af1cce40663087c2ed27f8002fef7f5bb2a32aab8fc5cb29fdd99360aed27706",
+        "added_cases": 45,
+        "slice_sha256": "3b710b56b46c78c16d44e600abeeac0c3885750c9068bdf8634d6d476c1a7ba3"
+      },
+      {
+        "pc": "0x1670b50",
+        "root": "0x1670b50",
+        "end": "0x1670f00",
+        "chunk": "chunk_372.cpp",
+        "chunk_sha256": "d29570ea59f7093a9815ff6667d4ae95e0002176ee48682c6c3832e1cfcda0bb",
+        "added_cases": 169,
+        "slice_sha256": "01bcbc99ed6399049f6f028e97351f127f089d39a3c98c28b6f059829f1c0e92"
+      },
+      {
+        "pc": "0x62e7d0",
+        "root": "0x62e7d0",
+        "end": "0x62e840",
+        "chunk": "chunk_128.cpp",
+        "chunk_sha256": "4e916a8f54c4271f3d029e8dbe8df805630985a8828cd9600e816ddd50523339",
+        "added_cases": 36,
+        "slice_sha256": "7d955475fa10fc4183e1d67d57d9b4d93ad92213ab1501e92fd92f4aa0ef45dd"
+      },
+      {
+        "pc": "0x164a2a0",
+        "root": "0x164a2a0",
+        "end": "0x164a2e0",
+        "chunk": "chunk_369.cpp",
+        "chunk_sha256": "d192cd5e716ac725ae0a2152e3b75f0f8f64acd644a4b80fc086b9a95e0d0ad0",
+        "added_cases": 19,
+        "slice_sha256": "c4eee9ea99d2f88cab3c58e60f20e3877fe231b61e1532e045bef9fd0c1dfc40"
+      },
+      {
+        "pc": "0x1649680",
+        "root": "0x1649680",
+        "end": "0x1649a90",
+        "chunk": "chunk_369.cpp",
+        "chunk_sha256": "d192cd5e716ac725ae0a2152e3b75f0f8f64acd644a4b80fc086b9a95e0d0ad0",
+        "added_cases": 155,
+        "slice_sha256": "d54ad99023509733aeca7b7e124961bf024219df5d2ec406678d876f0ba80ec9"
+      },
+      {
+        "pc": "0x16495b0",
+        "root": "0x16495b0",
+        "end": "0x1649680",
+        "chunk": "chunk_369.cpp",
+        "chunk_sha256": "d192cd5e716ac725ae0a2152e3b75f0f8f64acd644a4b80fc086b9a95e0d0ad0",
+        "added_cases": 30,
+        "slice_sha256": "cb9ec52ebc2055babcafb981ed610486661638c53a5dd3e2beff4daf91cd5f7c"
+      },
+      {
+        "pc": "0x16448a0",
+        "root": "0x16448a0",
+        "end": "0x1644b60",
+        "chunk": "chunk_369.cpp",
+        "chunk_sha256": "d192cd5e716ac725ae0a2152e3b75f0f8f64acd644a4b80fc086b9a95e0d0ad0",
+        "added_cases": 129,
+        "slice_sha256": "7330d3aba52fbd8157cb1c340e4e34986133f5c5889d33f91ff647a04fc44e7f"
+      },
+      {
+        "pc": "0x16319f0",
+        "root": "0x16319f0",
+        "end": "0x1631c70",
+        "chunk": "chunk_368.cpp",
+        "chunk_sha256": "4597fcb378acc559105f2745e4aa5656fb39aa17e629ed9c3482521c4b4e4842",
+        "added_cases": 115,
+        "slice_sha256": "1422bd65d0ab4149880abe286f6ecc28e430b2db3a85e8b03cf5560cb504c53d"
+      },
+      {
+        "pc": "0x162ac40",
+        "root": "0x162ac40",
+        "end": "0x162af70",
+        "chunk": "chunk_367.cpp",
+        "chunk_sha256": "5a5f7111a8dd179c0634de0f0a1e63760a1dd01c21aa7055f59ce4b5a0807557",
+        "added_cases": 146,
+        "slice_sha256": "951ad7ca9bbb255335d6f96353849f40c608d7b9c84a72c3c8fa7fbe0b1e1668"
+      },
+      {
+        "pc": "0x62e780",
+        "root": "0x62e780",
+        "end": "0x62e7d0",
+        "chunk": "chunk_128.cpp",
+        "chunk_sha256": "4e916a8f54c4271f3d029e8dbe8df805630985a8828cd9600e816ddd50523339",
+        "added_cases": 29,
+        "slice_sha256": "0e2dbca49a326f055a20855650a7aa2beeac5e320df179f7e3dbf199a95d2315"
+      },
+      {
+        "pc": "0x1622e30",
+        "root": "0x1622e30",
+        "end": "0x1623060",
+        "chunk": "chunk_367.cpp",
+        "chunk_sha256": "5a5f7111a8dd179c0634de0f0a1e63760a1dd01c21aa7055f59ce4b5a0807557",
+        "added_cases": 97,
+        "slice_sha256": "74b674539be019deb29f7999a5902eb0734a1501421c199d5389edcf2dc299b9"
+      },
+      {
+        "pc": "0x1613a20",
+        "root": "0x1613a20",
+        "end": "0x1613b10",
+        "chunk": "chunk_366.cpp",
+        "chunk_sha256": "1b74eccd1f6de0db3aaf29719fb11119a6809feabcfcf1dc0ed95527e20ac3f7",
+        "added_cases": 33,
+        "slice_sha256": "6a78531e89365d57b455ea289b879af33fbd3c2d479de6513de3ad05ad6623a7"
+      },
+      {
+        "pc": "0x15fe6a0",
+        "root": "0x15fe6a0",
+        "end": "0x15fe830",
+        "chunk": "chunk_365.cpp",
+        "chunk_sha256": "97691381b57e4785912ba87d3b613d80b2827eb0cf97a3d4d578838239fb8a47",
+        "added_cases": 62,
+        "slice_sha256": "afd7ea52f116bee0ea5a407b84170692d626b303a91747209f405cfb3eb83ee4"
+      },
+      {
+        "pc": "0x15b6090",
+        "root": "0x15b6090",
+        "end": "0x15b72e0",
+        "chunk": "chunk_359.cpp",
+        "chunk_sha256": "1d60fba180ac1b3b9e1a929de3d4c9aee07a41f7bc2e350d17338a8b41392d26",
+        "added_cases": 907,
+        "slice_sha256": "59970bb4a4a6b1416de9875f9e7866946e1fcf8493e4ca6d18d9b8ee3beac187"
+      },
+      {
+        "pc": "0x7d2d80",
+        "root": "0x7d2d80",
+        "end": "0x7d34f0",
+        "chunk": "chunk_155.cpp",
+        "chunk_sha256": "d0f2d22272f9b5f6c6b954e6d8dec20b9c643883bb0ac01bbc5cd37edbe6b98e",
+        "added_cases": 459,
+        "slice_sha256": "1c2bfab2035655e1071a337fc269df1d05b58ef134b6eef56ebe08d111a710f1"
+      },
+      {
+        "pc": "0x8ea0b0",
+        "root": "0x8ea0b0",
+        "end": "0x8ea1c0",
+        "chunk": "chunk_173.cpp",
+        "chunk_sha256": "ceb8e9cc3fd4903ea5fc40198e8a75613f16d77555470757ba1dbd14ad3566a4",
+        "added_cases": 62,
+        "slice_sha256": "f7eda6f8f5e00e3fa83079b8e4a402800cf5cbb5f04674301b31a5780d33485f"
+      },
+      {
+        "pc": "0x63cfc0",
+        "root": "0x63cfc0",
+        "end": "0x63d140",
+        "chunk": "chunk_129.cpp",
+        "chunk_sha256": "703c0ab914adb388ab0dcf113b78f2cee4ff00fddc610f2afdea13070e0aac15",
+        "added_cases": 117,
+        "slice_sha256": "365db49e1ff1ed9cf2265527220c4619083678ba78c03798183133e0552346d3"
+      }
+    ],
+    "probes": [
+      "T3007_BOUNDARY reason=missing emitted PC pc=8ea0b0 entered=62 returned=61 slot=2645350 target=15b6090 pending=72 callbacks=0",
+      "T3007_BOUNDARY reason=missing emitted PC pc=63cfc0 entered=62 returned=61 slot=2645350 target=15b6090 pending=72 callbacks=0",
+      "T3007_BOUNDARY reason=unresolved real import pc=1cf4bb0 entered=62 returned=61 slot=2645350 target=15b6090 pending=89 callbacks=0"
+    ]
+  },
+  "traces": [
+    {
+      "name": "entry-16777219",
+      "boundary": "T3007_BOUNDARY reason=unresolved real import pc=1cf4bb0 entered=62 returned=61 slot=2645350 target=15b6090 pending=89 callbacks=0",
+      "cpu": "CPU rip=1cf4bb0 rax=23dadc8 rbx=0 rcx=8 rdx=0 rdi=12004eb0 rsi=12004eb0 rsp=2fafec0 rbp=2fafec8 r8=0 r9=1 r10=226f078 r11=2f01000 r12=2600080 r13=1ee r14=2747c10 r15=12004eb0 fs_base=2fef000 cf=0 zf=0 sf=0 of=0 pf=0 af=0 mxcsr=0",
+      "constructors_entered": [
+        {
+          "ordinal": "1",
+          "slot": "2645538",
+          "target": "24af0",
+          "caller_rsp": "2faffb8",
+          "pending": "2"
+        },
+        {
+          "ordinal": "2",
+          "slot": "2645530",
+          "target": "2c0e0",
+          "caller_rsp": "2faffb8",
+          "pending": "3"
+        },
+        {
+          "ordinal": "3",
+          "slot": "2645528",
+          "target": "96c090",
+          "caller_rsp": "2faffb8",
+          "pending": "3"
+        },
+        {
+          "ordinal": "4",
+          "slot": "2645520",
+          "target": "96bfd0",
+          "caller_rsp": "2faffb8",
+          "pending": "4"
+        },
+        {
+          "ordinal": "5",
+          "slot": "2645518",
+          "target": "96bf10",
+          "caller_rsp": "2faffb8",
+          "pending": "5"
+        },
+        {
+          "ordinal": "6",
+          "slot": "2645510",
+          "target": "96be50",
+          "caller_rsp": "2faffb8",
+          "pending": "6"
+        },
+        {
+          "ordinal": "7",
+          "slot": "2645508",
+          "target": "96bd60",
+          "caller_rsp": "2faffb8",
+          "pending": "7"
+        },
+        {
+          "ordinal": "8",
+          "slot": "2645500",
+          "target": "96bc70",
+          "caller_rsp": "2faffb8",
+          "pending": "8"
+        },
+        {
+          "ordinal": "9",
+          "slot": "26454f8",
+          "target": "96bb80",
+          "caller_rsp": "2faffb8",
+          "pending": "9"
+        },
+        {
+          "ordinal": "10",
+          "slot": "26454f0",
+          "target": "96ba90",
+          "caller_rsp": "2faffb8",
+          "pending": "10"
+        },
+        {
+          "ordinal": "11",
+          "slot": "26454e8",
+          "target": "96b9a0",
+          "caller_rsp": "2faffb8",
+          "pending": "11"
+        },
+        {
+          "ordinal": "12",
+          "slot": "26454e0",
+          "target": "96b8b0",
+          "caller_rsp": "2faffb8",
+          "pending": "12"
+        },
+        {
+          "ordinal": "13",
+          "slot": "26454d8",
+          "target": "96b7c0",
+          "caller_rsp": "2faffb8",
+          "pending": "13"
+        },
+        {
+          "ordinal": "14",
+          "slot": "26454d0",
+          "target": "96b6d0",
+          "caller_rsp": "2faffb8",
+          "pending": "14"
+        },
+        {
+          "ordinal": "15",
+          "slot": "26454c8",
+          "target": "1c8ffe0",
+          "caller_rsp": "2faffb8",
+          "pending": "15"
+        },
+        {
+          "ordinal": "16",
+          "slot": "26454c0",
+          "target": "1c8a860",
+          "caller_rsp": "2faffb8",
+          "pending": "16"
+        },
+        {
+          "ordinal": "17",
+          "slot": "26454b8",
+          "target": "1c73d30",
+          "caller_rsp": "2faffb8",
+          "pending": "17"
+        },
+        {
+          "ordinal": "18",
+          "slot": "26454b0",
+          "target": "1c5ebc0",
+          "caller_rsp": "2faffb8",
+          "pending": "17"
+        },
+        {
+          "ordinal": "19",
+          "slot": "26454a8",
+          "target": "1c492b0",
+          "caller_rsp": "2faffb8",
+          "pending": "18"
+        },
+        {
+          "ordinal": "20",
+          "slot": "26454a0",
+          "target": "1c44330",
+          "caller_rsp": "2faffb8",
+          "pending": "18"
+        },
+        {
+          "ordinal": "21",
+          "slot": "2645498",
+          "target": "1c30020",
+          "caller_rsp": "2faffb8",
+          "pending": "18"
+        },
+        {
+          "ordinal": "22",
+          "slot": "2645490",
+          "target": "1c09ad0",
+          "caller_rsp": "2faffb8",
+          "pending": "20"
+        },
+        {
+          "ordinal": "23",
+          "slot": "2645488",
+          "target": "1bf39a0",
+          "caller_rsp": "2faffb8",
+          "pending": "20"
+        },
+        {
+          "ordinal": "24",
+          "slot": "2645480",
+          "target": "1bd1150",
+          "caller_rsp": "2faffb8",
+          "pending": "21"
+        },
+        {
+          "ordinal": "25",
+          "slot": "2645478",
+          "target": "1bbd3d0",
+          "caller_rsp": "2faffb8",
+          "pending": "21"
+        },
+        {
+          "ordinal": "26",
+          "slot": "2645470",
+          "target": "1ba8020",
+          "caller_rsp": "2faffb8",
+          "pending": "21"
+        },
+        {
+          "ordinal": "27",
+          "slot": "2645468",
+          "target": "1b82720",
+          "caller_rsp": "2faffb8",
+          "pending": "21"
+        },
+        {
+          "ordinal": "28",
+          "slot": "2645460",
+          "target": "1b5c750",
+          "caller_rsp": "2faffb8",
+          "pending": "24"
+        },
+        {
+          "ordinal": "29",
+          "slot": "2645458",
+          "target": "1b429e0",
+          "caller_rsp": "2faffb8",
+          "pending": "24"
+        },
+        {
+          "ordinal": "30",
+          "slot": "2645450",
+          "target": "1b23500",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "31",
+          "slot": "2645448",
+          "target": "1b03ee0",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "32",
+          "slot": "2645440",
+          "target": "1aeb090",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "33",
+          "slot": "2645438",
+          "target": "19e1300",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "34",
+          "slot": "2645430",
+          "target": "193a880",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "35",
+          "slot": "2645428",
+          "target": "1914db0",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "36",
+          "slot": "2645420",
+          "target": "18dc2f0",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "37",
+          "slot": "2645418",
+          "target": "18c2a90",
+          "caller_rsp": "2faffb8",
+          "pending": "26"
+        },
+        {
+          "ordinal": "38",
+          "slot": "2645410",
+          "target": "18a85c0",
+          "caller_rsp": "2faffb8",
+          "pending": "26"
+        },
+        {
+          "ordinal": "39",
+          "slot": "2645408",
+          "target": "187ef30",
+          "caller_rsp": "2faffb8",
+          "pending": "27"
+        },
+        {
+          "ordinal": "40",
+          "slot": "2645400",
+          "target": "18429c0",
+          "caller_rsp": "2faffb8",
+          "pending": "27"
+        },
+        {
+          "ordinal": "41",
+          "slot": "26453f8",
+          "target": "181e5c0",
+          "caller_rsp": "2faffb8",
+          "pending": "29"
+        },
+        {
+          "ordinal": "42",
+          "slot": "26453f0",
+          "target": "180c220",
+          "caller_rsp": "2faffb8",
+          "pending": "30"
+        },
+        {
+          "ordinal": "43",
+          "slot": "26453e8",
+          "target": "17f69e0",
+          "caller_rsp": "2faffb8",
+          "pending": "30"
+        },
+        {
+          "ordinal": "44",
+          "slot": "26453e0",
+          "target": "17b7140",
+          "caller_rsp": "2faffb8",
+          "pending": "30"
+        },
+        {
+          "ordinal": "45",
+          "slot": "26453d8",
+          "target": "17b4810",
+          "caller_rsp": "2faffb8",
+          "pending": "30"
+        },
+        {
+          "ordinal": "46",
+          "slot": "26453d0",
+          "target": "178a1b0",
+          "caller_rsp": "2faffb8",
+          "pending": "31"
+        },
+        {
+          "ordinal": "47",
+          "slot": "26453c8",
+          "target": "17604b0",
+          "caller_rsp": "2faffb8",
+          "pending": "32"
+        },
+        {
+          "ordinal": "48",
+          "slot": "26453c0",
+          "target": "174ecd0",
+          "caller_rsp": "2faffb8",
+          "pending": "34"
+        },
+        {
+          "ordinal": "49",
+          "slot": "26453b8",
+          "target": "17373a0",
+          "caller_rsp": "2faffb8",
+          "pending": "35"
+        },
+        {
+          "ordinal": "50",
+          "slot": "26453b0",
+          "target": "16ccfb0",
+          "caller_rsp": "2faffb8",
+          "pending": "35"
+        },
+        {
+          "ordinal": "51",
+          "slot": "26453a8",
+          "target": "16ae130",
+          "caller_rsp": "2faffb8",
+          "pending": "37"
+        },
+        {
+          "ordinal": "52",
+          "slot": "26453a0",
+          "target": "168acd0",
+          "caller_rsp": "2faffb8",
+          "pending": "37"
+        },
+        {
+          "ordinal": "53",
+          "slot": "2645398",
+          "target": "1670b50",
+          "caller_rsp": "2faffb8",
+          "pending": "37"
+        },
+        {
+          "ordinal": "54",
+          "slot": "2645390",
+          "target": "1649680",
+          "caller_rsp": "2faffb8",
+          "pending": "39"
+        },
+        {
+          "ordinal": "55",
+          "slot": "2645388",
+          "target": "16495b0",
+          "caller_rsp": "2faffb8",
+          "pending": "45"
+        },
+        {
+          "ordinal": "56",
+          "slot": "2645380",
+          "target": "16448a0",
+          "caller_rsp": "2faffb8",
+          "pending": "45"
+        },
+        {
+          "ordinal": "57",
+          "slot": "2645378",
+          "target": "16319f0",
+          "caller_rsp": "2faffb8",
+          "pending": "53"
+        },
+        {
+          "ordinal": "58",
+          "slot": "2645370",
+          "target": "162ac40",
+          "caller_rsp": "2faffb8",
+          "pending": "57"
+        },
+        {
+          "ordinal": "59",
+          "slot": "2645368",
+          "target": "1622e30",
+          "caller_rsp": "2faffb8",
+          "pending": "64"
+        },
+        {
+          "ordinal": "60",
+          "slot": "2645360",
+          "target": "1613a20",
+          "caller_rsp": "2faffb8",
+          "pending": "69"
+        },
+        {
+          "ordinal": "61",
+          "slot": "2645358",
+          "target": "15fe6a0",
+          "caller_rsp": "2faffb8",
+          "pending": "70"
+        },
+        {
+          "ordinal": "62",
+          "slot": "2645350",
+          "target": "15b6090",
+          "caller_rsp": "2faffb8",
+          "pending": "71"
+        }
+      ],
+      "constructors_returned": [
+        {
+          "ordinal": "1",
+          "slot": "2645538",
+          "target": "24af0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "3",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "2",
+          "slot": "2645530",
+          "target": "2c0e0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1000003",
+          "pending": "3",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "3",
+          "slot": "2645528",
+          "target": "96c090",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "4",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "4",
+          "slot": "2645520",
+          "target": "96bfd0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "5",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "5",
+          "slot": "2645518",
+          "target": "96bf10",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "6",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "6",
+          "slot": "2645510",
+          "target": "96be50",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "7",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "7",
+          "slot": "2645508",
+          "target": "96bd60",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "8",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "8",
+          "slot": "2645500",
+          "target": "96bc70",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "9",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "9",
+          "slot": "26454f8",
+          "target": "96bb80",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "10",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "10",
+          "slot": "26454f0",
+          "target": "96ba90",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "11",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "11",
+          "slot": "26454e8",
+          "target": "96b9a0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "12",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "12",
+          "slot": "26454e0",
+          "target": "96b8b0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "13",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "13",
+          "slot": "26454d8",
+          "target": "96b7c0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "14",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "14",
+          "slot": "26454d0",
+          "target": "96b6d0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "15",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "15",
+          "slot": "26454c8",
+          "target": "1c8ffe0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "16",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "16",
+          "slot": "26454c0",
+          "target": "1c8a860",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "17",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "17",
+          "slot": "26454b8",
+          "target": "1c73d30",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1c73d30",
+          "pending": "17",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "18",
+          "slot": "26454b0",
+          "target": "1c5ebc0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "18",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "19",
+          "slot": "26454a8",
+          "target": "1c492b0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1c492b0",
+          "pending": "18",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "20",
+          "slot": "26454a0",
+          "target": "1c44330",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1c44330",
+          "pending": "18",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "21",
+          "slot": "2645498",
+          "target": "1c30020",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "20",
+          "new_callbacks": "2"
+        },
+        {
+          "ordinal": "22",
+          "slot": "2645490",
+          "target": "1c09ad0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1c09ad0",
+          "pending": "20",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "23",
+          "slot": "2645488",
+          "target": "1bf39a0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "21",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "24",
+          "slot": "2645480",
+          "target": "1bd1150",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1bd1150",
+          "pending": "21",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "25",
+          "slot": "2645478",
+          "target": "1bbd3d0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1bbd3d0",
+          "pending": "21",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "26",
+          "slot": "2645470",
+          "target": "1ba8020",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "c41",
+          "pending": "21",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "27",
+          "slot": "2645468",
+          "target": "1b82720",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "24",
+          "new_callbacks": "3"
+        },
+        {
+          "ordinal": "28",
+          "slot": "2645460",
+          "target": "1b5c750",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1b5c750",
+          "pending": "24",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "29",
+          "slot": "2645458",
+          "target": "1b429e0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "25",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "30",
+          "slot": "2645450",
+          "target": "1b23500",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1b23500",
+          "pending": "25",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "31",
+          "slot": "2645448",
+          "target": "1b03ee0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1b03ee0",
+          "pending": "25",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "32",
+          "slot": "2645440",
+          "target": "1aeb090",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1aeb090",
+          "pending": "25",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "33",
+          "slot": "2645438",
+          "target": "19e1300",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "19e1300",
+          "pending": "25",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "34",
+          "slot": "2645430",
+          "target": "193a880",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "193a880",
+          "pending": "25",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "35",
+          "slot": "2645428",
+          "target": "1914db0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1914db0",
+          "pending": "25",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "36",
+          "slot": "2645420",
+          "target": "18dc2f0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "26",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "37",
+          "slot": "2645418",
+          "target": "18c2a90",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1234fedc5678ba90",
+          "pending": "26",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "38",
+          "slot": "2645410",
+          "target": "18a85c0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "27",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "39",
+          "slot": "2645408",
+          "target": "187ef30",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "187ef30",
+          "pending": "27",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "40",
+          "slot": "2645400",
+          "target": "18429c0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "29",
+          "new_callbacks": "2"
+        },
+        {
+          "ordinal": "41",
+          "slot": "26453f8",
+          "target": "181e5c0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "30",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "42",
+          "slot": "26453f0",
+          "target": "180c220",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "180c220",
+          "pending": "30",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "43",
+          "slot": "26453e8",
+          "target": "17f69e0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1234fedc5678ba90",
+          "pending": "30",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "44",
+          "slot": "26453e0",
+          "target": "17b7140",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "17b7140",
+          "pending": "30",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "45",
+          "slot": "26453d8",
+          "target": "17b4810",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "31",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "46",
+          "slot": "26453d0",
+          "target": "178a1b0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "32",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "47",
+          "slot": "26453c8",
+          "target": "17604b0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "23fca38",
+          "pending": "34",
+          "new_callbacks": "2"
+        },
+        {
+          "ordinal": "48",
+          "slot": "26453c0",
+          "target": "174ecd0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "35",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "49",
+          "slot": "26453b8",
+          "target": "17373a0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "17373a0",
+          "pending": "35",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "50",
+          "slot": "26453b0",
+          "target": "16ccfb0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "37",
+          "new_callbacks": "2"
+        },
+        {
+          "ordinal": "51",
+          "slot": "26453a8",
+          "target": "16ae130",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1234fedc5678ba90",
+          "pending": "37",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "52",
+          "slot": "26453a0",
+          "target": "168acd0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "24b1251",
+          "pending": "37",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "53",
+          "slot": "2645398",
+          "target": "1670b50",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1234fedc5678ba90",
+          "pending": "39",
+          "new_callbacks": "2"
+        },
+        {
+          "ordinal": "54",
+          "slot": "2645390",
+          "target": "1649680",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "45",
+          "new_callbacks": "6"
+        },
+        {
+          "ordinal": "55",
+          "slot": "2645388",
+          "target": "16495b0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "16495b0",
+          "pending": "45",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "56",
+          "slot": "2645380",
+          "target": "16448a0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "53",
+          "new_callbacks": "8"
+        },
+        {
+          "ordinal": "57",
+          "slot": "2645378",
+          "target": "16319f0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "300000000",
+          "pending": "57",
+          "new_callbacks": "4"
+        },
+        {
+          "ordinal": "58",
+          "slot": "2645370",
+          "target": "162ac40",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "64",
+          "new_callbacks": "7"
+        },
+        {
+          "ordinal": "59",
+          "slot": "2645368",
+          "target": "1622e30",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "69",
+          "new_callbacks": "5"
+        },
+        {
+          "ordinal": "60",
+          "slot": "2645360",
+          "target": "1613a20",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "70",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "61",
+          "slot": "2645358",
+          "target": "15fe6a0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "71",
+          "new_callbacks": "1"
+        }
+      ],
+      "allocations": [
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "1",
+          "size": "8",
+          "resume": "6bbb89",
+          "rsp": "2faf8a0",
+          "inherited_top": "10001000",
+          "ready_top": "0",
+          "pending": "19"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "2",
+          "size": "32",
+          "resume": "164a28b",
+          "rsp": "2faf890",
+          "inherited_top": "10001020",
+          "ready_top": "10001020",
+          "pending": "19"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "3",
+          "size": "33554432",
+          "resume": "164a28b",
+          "rsp": "2faf830",
+          "inherited_top": "10001050",
+          "ready_top": "10001050",
+          "pending": "19"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "4",
+          "size": "10",
+          "resume": "62e82b",
+          "rsp": "2faff60",
+          "inherited_top": "12001060",
+          "ready_top": "12001060",
+          "pending": "37"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "5",
+          "size": "34",
+          "resume": "62e82b",
+          "rsp": "2faff40",
+          "inherited_top": "12001080",
+          "ready_top": "12001080",
+          "pending": "62"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "6",
+          "size": "64",
+          "resume": "62e82b",
+          "rsp": "2faff40",
+          "inherited_top": "120010c0",
+          "ready_top": "120010c0",
+          "pending": "63"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "7",
+          "size": "60",
+          "resume": "62e82b",
+          "rsp": "2faff70",
+          "inherited_top": "120013b0",
+          "ready_top": "120013b0",
+          "pending": "70"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "8",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12001400",
+          "ready_top": "12001400",
+          "pending": "71"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "9",
+          "size": "14592",
+          "resume": "62e82b",
+          "rsp": "2fafeb0",
+          "inherited_top": "12001430",
+          "ready_top": "12001430",
+          "pending": "72"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "10",
+          "size": "48",
+          "resume": "62e82b",
+          "rsp": "2fafe60",
+          "inherited_top": "12004d40",
+          "ready_top": "12004d40",
+          "pending": "72"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "11",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004e10",
+          "ready_top": "12004e10",
+          "pending": "73"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "12",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004e40",
+          "ready_top": "12004e40",
+          "pending": "74"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "13",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004e70",
+          "ready_top": "12004e70",
+          "pending": "75"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "14",
+          "size": "64",
+          "resume": "62e82b",
+          "rsp": "2fafed0",
+          "inherited_top": "12004ea0",
+          "ready_top": "12004ea0",
+          "pending": "75"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "15",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004ef0",
+          "ready_top": "12004ef0",
+          "pending": "76"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "16",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004f20",
+          "ready_top": "12004f20",
+          "pending": "77"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "17",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004f50",
+          "ready_top": "12004f50",
+          "pending": "78"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "18",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004f80",
+          "ready_top": "12004f80",
+          "pending": "79"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "19",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004fb0",
+          "ready_top": "12004fb0",
+          "pending": "80"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "20",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004fe0",
+          "ready_top": "12004fe0",
+          "pending": "81"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "21",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12005010",
+          "ready_top": "12005010",
+          "pending": "82"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "22",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12005040",
+          "ready_top": "12005040",
+          "pending": "83"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "23",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12005070",
+          "ready_top": "12005070",
+          "pending": "84"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "24",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "120050a0",
+          "ready_top": "120050a0",
+          "pending": "85"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "25",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "120050d0",
+          "ready_top": "120050d0",
+          "pending": "86"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "26",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12005100",
+          "ready_top": "12005100",
+          "pending": "87"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "27",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12005130",
+          "ready_top": "12005130",
+          "pending": "88"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "28",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12005160",
+          "ready_top": "12005160",
+          "pending": "89"
+        }
+      ],
+      "allocation_results": [
+        {
+          "ordinal": "1",
+          "pointer": "10001010",
+          "usable": "16",
+          "heap_top": "10001020",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "2",
+          "pointer": "10001030",
+          "usable": "32",
+          "heap_top": "10001050",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "3",
+          "pointer": "10001060",
+          "usable": "33554432",
+          "heap_top": "12001060",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "4",
+          "pointer": "12001070",
+          "usable": "16",
+          "heap_top": "12001080",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "5",
+          "pointer": "12001090",
+          "usable": "48",
+          "heap_top": "120010c0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "6",
+          "pointer": "120010d0",
+          "usable": "64",
+          "heap_top": "12001110",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "7",
+          "pointer": "120013c0",
+          "usable": "64",
+          "heap_top": "12001400",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "8",
+          "pointer": "12001410",
+          "usable": "32",
+          "heap_top": "12001430",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "9",
+          "pointer": "12001440",
+          "usable": "14592",
+          "heap_top": "12004d40",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "10",
+          "pointer": "12004d50",
+          "usable": "48",
+          "heap_top": "12004d80",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "11",
+          "pointer": "12004e20",
+          "usable": "32",
+          "heap_top": "12004e40",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "12",
+          "pointer": "12004e50",
+          "usable": "32",
+          "heap_top": "12004e70",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "13",
+          "pointer": "12004e80",
+          "usable": "32",
+          "heap_top": "12004ea0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "14",
+          "pointer": "12004eb0",
+          "usable": "64",
+          "heap_top": "12004ef0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "15",
+          "pointer": "12004f00",
+          "usable": "32",
+          "heap_top": "12004f20",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "16",
+          "pointer": "12004f30",
+          "usable": "32",
+          "heap_top": "12004f50",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "17",
+          "pointer": "12004f60",
+          "usable": "32",
+          "heap_top": "12004f80",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "18",
+          "pointer": "12004f90",
+          "usable": "32",
+          "heap_top": "12004fb0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "19",
+          "pointer": "12004fc0",
+          "usable": "32",
+          "heap_top": "12004fe0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "20",
+          "pointer": "12004ff0",
+          "usable": "32",
+          "heap_top": "12005010",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "21",
+          "pointer": "12005020",
+          "usable": "32",
+          "heap_top": "12005040",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "22",
+          "pointer": "12005050",
+          "usable": "32",
+          "heap_top": "12005070",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "23",
+          "pointer": "12005080",
+          "usable": "32",
+          "heap_top": "120050a0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "24",
+          "pointer": "120050b0",
+          "usable": "32",
+          "heap_top": "120050d0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "25",
+          "pointer": "120050e0",
+          "usable": "32",
+          "heap_top": "12005100",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "26",
+          "pointer": "12005110",
+          "usable": "32",
+          "heap_top": "12005130",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "27",
+          "pointer": "12005140",
+          "usable": "32",
+          "heap_top": "12005160",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "28",
+          "pointer": "12005170",
+          "usable": "32",
+          "heap_top": "12005190",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        }
+      ],
+      "pending": [
+        "BOUNDARY_PENDING ordinal=0 type=1 pc=2f00040 arg=0 dso=0",
+        "BOUNDARY_PENDING ordinal=1 type=1 pc=1cf4860 arg=0 dso=0",
+        "BOUNDARY_PENDING ordinal=2 type=2 pc=248d0 arg=2645c80 dso=2600080",
+        "BOUNDARY_PENDING ordinal=3 type=2 pc=9b3180 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=4 type=2 pc=9b58f0 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=5 type=2 pc=9b8060 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=6 type=2 pc=9ba7d0 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=7 type=2 pc=9bcf40 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=8 type=2 pc=9bd1e0 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=9 type=2 pc=9bd480 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=10 type=2 pc=9bd720 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=11 type=2 pc=9bd9c0 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=12 type=2 pc=9bdc60 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=13 type=2 pc=9bdf00 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=14 type=2 pc=9be1a0 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=15 type=2 pc=1c90020 arg=27805c0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=16 type=2 pc=1c8a950 arg=277f3f8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=17 type=2 pc=6a3dc0 arg=277f150 dso=2600080",
+        "BOUNDARY_PENDING ordinal=18 type=2 pc=1c303b0 arg=277ecd8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=19 type=2 pc=1c304b0 arg=277ebe0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=20 type=2 pc=1beeb90 arg=277dfc8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=21 type=2 pc=1b829d0 arg=277d8a0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=22 type=2 pc=7854a0 arg=277d8b0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=23 type=2 pc=7854a0 arg=277d8c0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=24 type=2 pc=1b42ad0 arg=277cd40 dso=2600080",
+        "BOUNDARY_PENDING ordinal=25 type=2 pc=16cd370 arg=277bbc0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=26 type=2 pc=18a86b0 arg=277b798 dso=2600080",
+        "BOUNDARY_PENDING ordinal=27 type=2 pc=6c38f0 arg=277b120 dso=2600080",
+        "BOUNDARY_PENDING ordinal=28 type=2 pc=1842b90 arg=277b2b0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=29 type=2 pc=6f6d40 arg=277ad58 dso=2600080",
+        "BOUNDARY_PENDING ordinal=30 type=2 pc=17b4b60 arg=2779b58 dso=2600080",
+        "BOUNDARY_PENDING ordinal=31 type=2 pc=6cf560 arg=2779900 dso=2600080",
+        "BOUNDARY_PENDING ordinal=32 type=2 pc=16cd370 arg=2779528 dso=2600080",
+        "BOUNDARY_PENDING ordinal=33 type=2 pc=6cf560 arg=27794f0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=34 type=2 pc=174edf0 arg=27791a0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=35 type=2 pc=16cd370 arg=27789c0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=36 type=2 pc=16cd470 arg=2778a10 dso=2600080",
+        "BOUNDARY_PENDING ordinal=37 type=2 pc=6c38f0 arg=2778020 dso=2600080",
+        "BOUNDARY_PENDING ordinal=38 type=2 pc=1670f00 arg=2778030 dso=2600080",
+        "BOUNDARY_PENDING ordinal=39 type=2 pc=1649a90 arg=2777b98 dso=2600080",
+        "BOUNDARY_PENDING ordinal=40 type=2 pc=16b5af0 arg=2777c00 dso=2600080",
+        "BOUNDARY_PENDING ordinal=41 type=2 pc=163f590 arg=2777e28 dso=2600080",
+        "BOUNDARY_PENDING ordinal=42 type=2 pc=163f590 arg=2777e80 dso=2600080",
+        "BOUNDARY_PENDING ordinal=43 type=2 pc=6a51f0 arg=2777ed8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=44 type=2 pc=785440 arg=2777268 dso=2600080",
+        "BOUNDARY_PENDING ordinal=45 type=2 pc=6a3dc0 arg=2777168 dso=2600080",
+        "BOUNDARY_PENDING ordinal=46 type=2 pc=1644b60 arg=2776f20 dso=2600080",
+        "BOUNDARY_PENDING ordinal=47 type=2 pc=6a3dc0 arg=2776fb0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=48 type=2 pc=1644e80 arg=2776fc8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=49 type=2 pc=6a3dc0 arg=2777040 dso=2600080",
+        "BOUNDARY_PENDING ordinal=50 type=2 pc=6a3dc0 arg=2777080 dso=2600080",
+        "BOUNDARY_PENDING ordinal=51 type=2 pc=6a3dc0 arg=2777058 dso=2600080",
+        "BOUNDARY_PENDING ordinal=52 type=2 pc=1645270 arg=2777070 dso=2600080",
+        "BOUNDARY_PENDING ordinal=53 type=2 pc=6a3dc0 arg=2776ef0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=54 type=2 pc=7ed280 arg=2776d38 dso=2600080",
+        "BOUNDARY_PENDING ordinal=55 type=2 pc=1631c70 arg=2776d80 dso=2600080",
+        "BOUNDARY_PENDING ordinal=56 type=2 pc=6a3dc0 arg=2776db8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=57 type=2 pc=6a3dc0 arg=2776cd8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=58 type=2 pc=6a3dc0 arg=2776ae0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=59 type=2 pc=162af70 arg=2776af8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=60 type=2 pc=162b290 arg=2776b80 dso=2600080",
+        "BOUNDARY_PENDING ordinal=61 type=2 pc=6c38f0 arg=2776bb8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=62 type=2 pc=6c38f0 arg=2776bc8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=63 type=2 pc=162b2f0 arg=2776bd8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=64 type=2 pc=6a3dc0 arg=2776658 dso=2600080",
+        "BOUNDARY_PENDING ordinal=65 type=2 pc=1623060 arg=27764c8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=66 type=2 pc=1623380 arg=2776518 dso=2600080",
+        "BOUNDARY_PENDING ordinal=67 type=2 pc=6a3dc0 arg=2776670 dso=2600080",
+        "BOUNDARY_PENDING ordinal=68 type=2 pc=16236a0 arg=2776570 dso=2600080",
+        "BOUNDARY_PENDING ordinal=69 type=2 pc=1613b10 arg=2776368 dso=2600080",
+        "BOUNDARY_PENDING ordinal=70 type=2 pc=6c38f0 arg=2776270 dso=2600080",
+        "BOUNDARY_PENDING ordinal=71 type=2 pc=8e9d90 arg=2747bd0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=72 type=2 pc=7d34f0 arg=2773c28 dso=2600080",
+        "BOUNDARY_PENDING ordinal=73 type=2 pc=7d34f0 arg=2773d20 dso=2600080",
+        "BOUNDARY_PENDING ordinal=74 type=2 pc=7d34f0 arg=2773e18 dso=2600080",
+        "BOUNDARY_PENDING ordinal=75 type=2 pc=7d34f0 arg=2773f10 dso=2600080",
+        "BOUNDARY_PENDING ordinal=76 type=2 pc=7d34f0 arg=2774008 dso=2600080",
+        "BOUNDARY_PENDING ordinal=77 type=2 pc=7d34f0 arg=2774100 dso=2600080",
+        "BOUNDARY_PENDING ordinal=78 type=2 pc=7d34f0 arg=27741f8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=79 type=2 pc=7d34f0 arg=27742f0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=80 type=2 pc=7d34f0 arg=27743e8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=81 type=2 pc=7d34f0 arg=27744e0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=82 type=2 pc=7d34f0 arg=27745d8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=83 type=2 pc=7d34f0 arg=27746d0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=84 type=2 pc=7d34f0 arg=27747c8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=85 type=2 pc=7d34f0 arg=27748c0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=86 type=2 pc=7d34f0 arg=27749b8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=87 type=2 pc=7d34f0 arg=2774ab0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=88 type=2 pc=7d34f0 arg=2774ba8 dso=2600080"
+      ],
+      "heap": "HEAP_BOUNDARY allocations=28 reallocations=3 top=12005190 first_pointer=10001010",
+      "guards": [
+        "GUARD_PASS site=1cf48d0 address=2747bc8 before=0000 after=0001 result=1 resume=7d3481 pending=71",
+        "GUARD_PASS site=1cf48c0 address=2747bc8 before=0001 after=0100 result=0 resume=7d34e3 pending=72"
+      ],
+      "realloc_requests": [
+        "REALLOC_REQUEST ordinal=1 pointer=120010d0 size=192 old_usable=64 preserved=64 resume=62e82b rsp=2faff40 pending=63 bytes=0000000000000000e8030000000000000000000000000000d0070000000000000000000000000000b80b0000000000000000000000000000a00f000000000000",
+        "REALLOC_REQUEST ordinal=2 pointer=120010d0 size=736 old_usable=192 preserved=192 resume=62e82b rsp=2faff40 pending=63 bytes=0000000000000000e8030000000000000000000000000000d0070000000000000000000000000000b80b0000000000000000000000000000a00f00000000000000000000000000008813000000000000000000000000000070170000000000000000000000000000581b0000000000000000000000000000401f00000000000000000000000000002823000000000000000000000000000010270000000000000000000000000000f82a0000000000000000000000000000e02e000000000000",
+        "REALLOC_REQUEST ordinal=3 pointer=12004d50 size=184 old_usable=48 preserved=48 resume=62e82b rsp=2fafe60 pending=72 bytes=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "realloc_results": [
+        "REALLOC_RESULT ordinal=1 pointer=120010d0 usable=192 preserved=64 content_equal=1 heap_top=12001190 heap_reset=0 bytes=0000000000000000e8030000000000000000000000000000d0070000000000000000000000000000b80b0000000000000000000000000000a00f000000000000",
+        "REALLOC_RESULT ordinal=2 pointer=120010d0 usable=736 preserved=192 content_equal=1 heap_top=120013b0 heap_reset=0 bytes=0000000000000000e8030000000000000000000000000000d0070000000000000000000000000000b80b0000000000000000000000000000a00f00000000000000000000000000008813000000000000000000000000000070170000000000000000000000000000581b0000000000000000000000000000401f00000000000000000000000000002823000000000000000000000000000010270000000000000000000000000000f82a0000000000000000000000000000e02e000000000000",
+        "REALLOC_RESULT ordinal=3 pointer=12004d50 usable=192 preserved=48 content_equal=1 heap_top=12004e10 heap_reset=0 bytes=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "realloc_returns": [
+        "REALLOC_RETURN ordinal=1 pc=62e82b rsp=2faff48 rax=120010d0",
+        "REALLOC_RETURN ordinal=2 pc=62e82b rsp=2faff48 rax=120010d0",
+        "REALLOC_RETURN ordinal=3 pc=62e82b rsp=2fafe68 rax=12004d50"
+      ],
+      "strcasecmp_args": [
+        "STRCASECMP_ARG ordinal=1 index=0 address=258c5b6 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=1 index=1 address=2faf958 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=2 index=0 address=258c5c9 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=2 index=1 address=2faf958 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=3 index=0 address=2526c50 length=5 bytes=4c6162656c00",
+        "STRCASECMP_ARG ordinal=3 index=1 address=2faf958 length=5 bytes=4c6162656c00",
+        "STRCASECMP_ARG ordinal=4 index=0 address=1000106c length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=4 index=1 address=2faf958 length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=5 index=0 address=10001082 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=5 index=1 address=2faf958 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=6 index=0 address=10001098 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=6 index=1 address=2faf958 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=7 index=0 address=100010ae length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=7 index=1 address=2faf958 length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=8 index=0 address=100010c4 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=8 index=1 address=2faf958 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=9 index=0 address=100010da length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=9 index=1 address=2faf958 length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=10 index=0 address=100010f0 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=10 index=1 address=2faf958 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=11 index=0 address=10001106 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=11 index=1 address=2faf958 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=12 index=0 address=1000111c length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=12 index=1 address=2faf958 length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=13 index=0 address=258c5b6 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=13 index=1 address=2faf958 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=14 index=0 address=258c5c9 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=14 index=1 address=2faf958 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=15 index=0 address=10001132 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=15 index=1 address=2faf958 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=16 index=0 address=10001145 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=16 index=1 address=2faf958 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=17 index=0 address=10001158 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=17 index=1 address=2faf958 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=18 index=0 address=1000116b length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=18 index=1 address=2faf958 length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=19 index=0 address=1000117e length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=19 index=1 address=2faf958 length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=20 index=0 address=10001191 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=20 index=1 address=2faf958 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=21 index=0 address=100011a4 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=21 index=1 address=2faf958 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=22 index=0 address=1000106c length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=22 index=1 address=2faf958 length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=23 index=0 address=10001082 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=23 index=1 address=2faf958 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=24 index=0 address=10001098 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=24 index=1 address=2faf958 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=25 index=0 address=100010ae length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=25 index=1 address=2faf958 length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=26 index=0 address=100010c4 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=26 index=1 address=2faf958 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=27 index=0 address=100010da length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=27 index=1 address=2faf958 length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=28 index=0 address=100010f0 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=28 index=1 address=2faf958 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=29 index=0 address=10001106 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=29 index=1 address=2faf958 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=30 index=0 address=1000111c length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=30 index=1 address=2faf958 length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=31 index=0 address=258c5b6 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=31 index=1 address=2faf958 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=32 index=0 address=258c5c9 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=32 index=1 address=2faf958 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=33 index=0 address=10001132 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=33 index=1 address=2faf958 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=34 index=0 address=10001145 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=34 index=1 address=2faf958 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=35 index=0 address=10001158 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=35 index=1 address=2faf958 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=36 index=0 address=1000116b length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=36 index=1 address=2faf958 length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=37 index=0 address=1000117e length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=37 index=1 address=2faf958 length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=38 index=0 address=10001191 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=38 index=1 address=2faf958 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=39 index=0 address=100011a4 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=39 index=1 address=2faf958 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=40 index=0 address=1000106c length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=40 index=1 address=2faf968 length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=41 index=0 address=10001082 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=41 index=1 address=2faf968 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=42 index=0 address=10001098 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=42 index=1 address=2faf968 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=43 index=0 address=100010ae length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=43 index=1 address=2faf968 length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=44 index=0 address=100010c4 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=44 index=1 address=2faf968 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=45 index=0 address=100010da length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=45 index=1 address=2faf968 length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=46 index=0 address=100010f0 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=46 index=1 address=2faf968 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=47 index=0 address=10001106 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=47 index=1 address=2faf968 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=48 index=0 address=1000111c length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=48 index=1 address=2faf968 length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=49 index=0 address=258c5b6 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=49 index=1 address=2faf968 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=50 index=0 address=258c5c9 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=50 index=1 address=2faf968 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=51 index=0 address=10001132 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=51 index=1 address=2faf968 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=52 index=0 address=10001145 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=52 index=1 address=2faf968 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=53 index=0 address=10001158 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=53 index=1 address=2faf968 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=54 index=0 address=1000116b length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=54 index=1 address=2faf968 length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=55 index=0 address=1000117e length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=55 index=1 address=2faf968 length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=56 index=0 address=10001191 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=56 index=1 address=2faf968 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=57 index=0 address=100011a4 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=57 index=1 address=2faf978 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=58 index=0 address=1000106c length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=58 index=1 address=2faf958 length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=59 index=0 address=10001082 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=59 index=1 address=2faf958 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=60 index=0 address=10001098 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=60 index=1 address=2faf958 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=61 index=0 address=100010ae length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=61 index=1 address=2faf958 length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=62 index=0 address=100010c4 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=62 index=1 address=2faf958 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=63 index=0 address=100010da length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=63 index=1 address=2faf958 length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=64 index=0 address=100010f0 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=64 index=1 address=2faf958 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=65 index=0 address=10001106 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=65 index=1 address=2faf958 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=66 index=0 address=1000111c length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=66 index=1 address=2faf958 length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=67 index=0 address=258c5b6 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=67 index=1 address=2faf958 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=68 index=0 address=258c5c9 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=68 index=1 address=2faf958 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=69 index=0 address=10001132 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=69 index=1 address=2faf958 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=70 index=0 address=10001145 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=70 index=1 address=2faf958 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=71 index=0 address=10001158 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=71 index=1 address=2faf958 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=72 index=0 address=1000116b length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=72 index=1 address=2faf958 length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=73 index=0 address=1000117e length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=73 index=1 address=2faf958 length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=74 index=0 address=10001191 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=74 index=1 address=2faf958 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=75 index=0 address=100011a4 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=75 index=1 address=2faf978 length=6 bytes=56616c75653900"
+      ],
+      "strcasecmp_results": [
+        "STRCASECMP_RESULT ordinal=1 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=19",
+        "STRCASECMP_RESULT ordinal=2 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=19",
+        "STRCASECMP_RESULT ordinal=3 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=27",
+        "STRCASECMP_RESULT ordinal=4 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=5 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=6 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=7 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=8 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=9 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=10 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=11 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=12 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=13 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=14 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=15 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=16 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=17 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=18 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=19 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=20 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=21 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=22 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=23 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=24 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=25 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=26 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=27 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=28 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=29 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=30 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=31 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=32 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=33 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=34 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=35 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=36 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=37 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=38 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=39 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=40 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=41 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=42 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=43 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=44 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=45 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=46 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=47 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=48 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=49 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=50 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=51 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=52 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=53 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=54 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=55 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=56 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=57 signed=0 raw=0 resume=6bc34e rsp=2faf860 pending=37",
+        "STRCASECMP_RESULT ordinal=58 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=59 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=60 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=61 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=62 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=63 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=64 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=65 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=66 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=67 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=68 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=69 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=70 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=71 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=72 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=73 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=74 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=75 signed=0 raw=0 resume=6bc34e rsp=2faf860 pending=39"
+      ],
+      "strcasecmp_returns": [
+        "STRCASECMP_RETURN ordinal=1 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=2 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=3 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=4 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=5 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=6 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=7 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=8 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=9 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=10 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=11 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=12 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=13 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=14 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=15 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=16 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=17 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=18 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=19 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=20 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=21 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=22 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=23 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=24 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=25 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=26 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=27 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=28 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=29 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=30 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=31 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=32 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=33 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=34 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=35 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=36 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=37 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=38 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=39 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=40 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=41 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=42 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=43 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=44 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=45 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=46 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=47 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=48 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=49 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=50 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=51 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=52 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=53 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=54 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=55 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=56 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=57 pc=6bc34e rsp=2faf868 rax=0",
+        "STRCASECMP_RETURN ordinal=58 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=59 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=60 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=61 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=62 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=63 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=64 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=65 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=66 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=67 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=68 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=69 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=70 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=71 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=72 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=73 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=74 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=75 pc=6bc34e rsp=2faf868 rax=0"
+      ],
+      "unresolved": [
+        "UNRESOLVED_IMPORT pc=1cf4bb0 nid=tIhsqj0qsFE name=free binding=1 slot=259ace8"
+      ]
+    },
+    {
+      "name": "entry-1000000000",
+      "boundary": "T3007_BOUNDARY reason=unresolved real import pc=1cf4bb0 entered=62 returned=61 slot=2645350 target=15b6090 pending=89 callbacks=0",
+      "cpu": "CPU rip=1cf4bb0 rax=23dadc8 rbx=0 rcx=8 rdx=0 rdi=12004eb0 rsi=12004eb0 rsp=2fafec0 rbp=2fafec8 r8=0 r9=1 r10=226f078 r11=2f01000 r12=2600080 r13=1ee r14=2747c10 r15=12004eb0 fs_base=2fef000 cf=0 zf=0 sf=0 of=0 pf=0 af=0 mxcsr=0",
+      "constructors_entered": [
+        {
+          "ordinal": "1",
+          "slot": "2645538",
+          "target": "24af0",
+          "caller_rsp": "2faffb8",
+          "pending": "2"
+        },
+        {
+          "ordinal": "2",
+          "slot": "2645530",
+          "target": "2c0e0",
+          "caller_rsp": "2faffb8",
+          "pending": "3"
+        },
+        {
+          "ordinal": "3",
+          "slot": "2645528",
+          "target": "96c090",
+          "caller_rsp": "2faffb8",
+          "pending": "3"
+        },
+        {
+          "ordinal": "4",
+          "slot": "2645520",
+          "target": "96bfd0",
+          "caller_rsp": "2faffb8",
+          "pending": "4"
+        },
+        {
+          "ordinal": "5",
+          "slot": "2645518",
+          "target": "96bf10",
+          "caller_rsp": "2faffb8",
+          "pending": "5"
+        },
+        {
+          "ordinal": "6",
+          "slot": "2645510",
+          "target": "96be50",
+          "caller_rsp": "2faffb8",
+          "pending": "6"
+        },
+        {
+          "ordinal": "7",
+          "slot": "2645508",
+          "target": "96bd60",
+          "caller_rsp": "2faffb8",
+          "pending": "7"
+        },
+        {
+          "ordinal": "8",
+          "slot": "2645500",
+          "target": "96bc70",
+          "caller_rsp": "2faffb8",
+          "pending": "8"
+        },
+        {
+          "ordinal": "9",
+          "slot": "26454f8",
+          "target": "96bb80",
+          "caller_rsp": "2faffb8",
+          "pending": "9"
+        },
+        {
+          "ordinal": "10",
+          "slot": "26454f0",
+          "target": "96ba90",
+          "caller_rsp": "2faffb8",
+          "pending": "10"
+        },
+        {
+          "ordinal": "11",
+          "slot": "26454e8",
+          "target": "96b9a0",
+          "caller_rsp": "2faffb8",
+          "pending": "11"
+        },
+        {
+          "ordinal": "12",
+          "slot": "26454e0",
+          "target": "96b8b0",
+          "caller_rsp": "2faffb8",
+          "pending": "12"
+        },
+        {
+          "ordinal": "13",
+          "slot": "26454d8",
+          "target": "96b7c0",
+          "caller_rsp": "2faffb8",
+          "pending": "13"
+        },
+        {
+          "ordinal": "14",
+          "slot": "26454d0",
+          "target": "96b6d0",
+          "caller_rsp": "2faffb8",
+          "pending": "14"
+        },
+        {
+          "ordinal": "15",
+          "slot": "26454c8",
+          "target": "1c8ffe0",
+          "caller_rsp": "2faffb8",
+          "pending": "15"
+        },
+        {
+          "ordinal": "16",
+          "slot": "26454c0",
+          "target": "1c8a860",
+          "caller_rsp": "2faffb8",
+          "pending": "16"
+        },
+        {
+          "ordinal": "17",
+          "slot": "26454b8",
+          "target": "1c73d30",
+          "caller_rsp": "2faffb8",
+          "pending": "17"
+        },
+        {
+          "ordinal": "18",
+          "slot": "26454b0",
+          "target": "1c5ebc0",
+          "caller_rsp": "2faffb8",
+          "pending": "17"
+        },
+        {
+          "ordinal": "19",
+          "slot": "26454a8",
+          "target": "1c492b0",
+          "caller_rsp": "2faffb8",
+          "pending": "18"
+        },
+        {
+          "ordinal": "20",
+          "slot": "26454a0",
+          "target": "1c44330",
+          "caller_rsp": "2faffb8",
+          "pending": "18"
+        },
+        {
+          "ordinal": "21",
+          "slot": "2645498",
+          "target": "1c30020",
+          "caller_rsp": "2faffb8",
+          "pending": "18"
+        },
+        {
+          "ordinal": "22",
+          "slot": "2645490",
+          "target": "1c09ad0",
+          "caller_rsp": "2faffb8",
+          "pending": "20"
+        },
+        {
+          "ordinal": "23",
+          "slot": "2645488",
+          "target": "1bf39a0",
+          "caller_rsp": "2faffb8",
+          "pending": "20"
+        },
+        {
+          "ordinal": "24",
+          "slot": "2645480",
+          "target": "1bd1150",
+          "caller_rsp": "2faffb8",
+          "pending": "21"
+        },
+        {
+          "ordinal": "25",
+          "slot": "2645478",
+          "target": "1bbd3d0",
+          "caller_rsp": "2faffb8",
+          "pending": "21"
+        },
+        {
+          "ordinal": "26",
+          "slot": "2645470",
+          "target": "1ba8020",
+          "caller_rsp": "2faffb8",
+          "pending": "21"
+        },
+        {
+          "ordinal": "27",
+          "slot": "2645468",
+          "target": "1b82720",
+          "caller_rsp": "2faffb8",
+          "pending": "21"
+        },
+        {
+          "ordinal": "28",
+          "slot": "2645460",
+          "target": "1b5c750",
+          "caller_rsp": "2faffb8",
+          "pending": "24"
+        },
+        {
+          "ordinal": "29",
+          "slot": "2645458",
+          "target": "1b429e0",
+          "caller_rsp": "2faffb8",
+          "pending": "24"
+        },
+        {
+          "ordinal": "30",
+          "slot": "2645450",
+          "target": "1b23500",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "31",
+          "slot": "2645448",
+          "target": "1b03ee0",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "32",
+          "slot": "2645440",
+          "target": "1aeb090",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "33",
+          "slot": "2645438",
+          "target": "19e1300",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "34",
+          "slot": "2645430",
+          "target": "193a880",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "35",
+          "slot": "2645428",
+          "target": "1914db0",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "36",
+          "slot": "2645420",
+          "target": "18dc2f0",
+          "caller_rsp": "2faffb8",
+          "pending": "25"
+        },
+        {
+          "ordinal": "37",
+          "slot": "2645418",
+          "target": "18c2a90",
+          "caller_rsp": "2faffb8",
+          "pending": "26"
+        },
+        {
+          "ordinal": "38",
+          "slot": "2645410",
+          "target": "18a85c0",
+          "caller_rsp": "2faffb8",
+          "pending": "26"
+        },
+        {
+          "ordinal": "39",
+          "slot": "2645408",
+          "target": "187ef30",
+          "caller_rsp": "2faffb8",
+          "pending": "27"
+        },
+        {
+          "ordinal": "40",
+          "slot": "2645400",
+          "target": "18429c0",
+          "caller_rsp": "2faffb8",
+          "pending": "27"
+        },
+        {
+          "ordinal": "41",
+          "slot": "26453f8",
+          "target": "181e5c0",
+          "caller_rsp": "2faffb8",
+          "pending": "29"
+        },
+        {
+          "ordinal": "42",
+          "slot": "26453f0",
+          "target": "180c220",
+          "caller_rsp": "2faffb8",
+          "pending": "30"
+        },
+        {
+          "ordinal": "43",
+          "slot": "26453e8",
+          "target": "17f69e0",
+          "caller_rsp": "2faffb8",
+          "pending": "30"
+        },
+        {
+          "ordinal": "44",
+          "slot": "26453e0",
+          "target": "17b7140",
+          "caller_rsp": "2faffb8",
+          "pending": "30"
+        },
+        {
+          "ordinal": "45",
+          "slot": "26453d8",
+          "target": "17b4810",
+          "caller_rsp": "2faffb8",
+          "pending": "30"
+        },
+        {
+          "ordinal": "46",
+          "slot": "26453d0",
+          "target": "178a1b0",
+          "caller_rsp": "2faffb8",
+          "pending": "31"
+        },
+        {
+          "ordinal": "47",
+          "slot": "26453c8",
+          "target": "17604b0",
+          "caller_rsp": "2faffb8",
+          "pending": "32"
+        },
+        {
+          "ordinal": "48",
+          "slot": "26453c0",
+          "target": "174ecd0",
+          "caller_rsp": "2faffb8",
+          "pending": "34"
+        },
+        {
+          "ordinal": "49",
+          "slot": "26453b8",
+          "target": "17373a0",
+          "caller_rsp": "2faffb8",
+          "pending": "35"
+        },
+        {
+          "ordinal": "50",
+          "slot": "26453b0",
+          "target": "16ccfb0",
+          "caller_rsp": "2faffb8",
+          "pending": "35"
+        },
+        {
+          "ordinal": "51",
+          "slot": "26453a8",
+          "target": "16ae130",
+          "caller_rsp": "2faffb8",
+          "pending": "37"
+        },
+        {
+          "ordinal": "52",
+          "slot": "26453a0",
+          "target": "168acd0",
+          "caller_rsp": "2faffb8",
+          "pending": "37"
+        },
+        {
+          "ordinal": "53",
+          "slot": "2645398",
+          "target": "1670b50",
+          "caller_rsp": "2faffb8",
+          "pending": "37"
+        },
+        {
+          "ordinal": "54",
+          "slot": "2645390",
+          "target": "1649680",
+          "caller_rsp": "2faffb8",
+          "pending": "39"
+        },
+        {
+          "ordinal": "55",
+          "slot": "2645388",
+          "target": "16495b0",
+          "caller_rsp": "2faffb8",
+          "pending": "45"
+        },
+        {
+          "ordinal": "56",
+          "slot": "2645380",
+          "target": "16448a0",
+          "caller_rsp": "2faffb8",
+          "pending": "45"
+        },
+        {
+          "ordinal": "57",
+          "slot": "2645378",
+          "target": "16319f0",
+          "caller_rsp": "2faffb8",
+          "pending": "53"
+        },
+        {
+          "ordinal": "58",
+          "slot": "2645370",
+          "target": "162ac40",
+          "caller_rsp": "2faffb8",
+          "pending": "57"
+        },
+        {
+          "ordinal": "59",
+          "slot": "2645368",
+          "target": "1622e30",
+          "caller_rsp": "2faffb8",
+          "pending": "64"
+        },
+        {
+          "ordinal": "60",
+          "slot": "2645360",
+          "target": "1613a20",
+          "caller_rsp": "2faffb8",
+          "pending": "69"
+        },
+        {
+          "ordinal": "61",
+          "slot": "2645358",
+          "target": "15fe6a0",
+          "caller_rsp": "2faffb8",
+          "pending": "70"
+        },
+        {
+          "ordinal": "62",
+          "slot": "2645350",
+          "target": "15b6090",
+          "caller_rsp": "2faffb8",
+          "pending": "71"
+        }
+      ],
+      "constructors_returned": [
+        {
+          "ordinal": "1",
+          "slot": "2645538",
+          "target": "24af0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "3",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "2",
+          "slot": "2645530",
+          "target": "2c0e0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "3b9aca00",
+          "pending": "3",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "3",
+          "slot": "2645528",
+          "target": "96c090",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "4",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "4",
+          "slot": "2645520",
+          "target": "96bfd0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "5",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "5",
+          "slot": "2645518",
+          "target": "96bf10",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "6",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "6",
+          "slot": "2645510",
+          "target": "96be50",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "7",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "7",
+          "slot": "2645508",
+          "target": "96bd60",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "8",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "8",
+          "slot": "2645500",
+          "target": "96bc70",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "9",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "9",
+          "slot": "26454f8",
+          "target": "96bb80",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "10",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "10",
+          "slot": "26454f0",
+          "target": "96ba90",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "11",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "11",
+          "slot": "26454e8",
+          "target": "96b9a0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "12",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "12",
+          "slot": "26454e0",
+          "target": "96b8b0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "13",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "13",
+          "slot": "26454d8",
+          "target": "96b7c0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "14",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "14",
+          "slot": "26454d0",
+          "target": "96b6d0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "15",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "15",
+          "slot": "26454c8",
+          "target": "1c8ffe0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "16",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "16",
+          "slot": "26454c0",
+          "target": "1c8a860",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "17",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "17",
+          "slot": "26454b8",
+          "target": "1c73d30",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1c73d30",
+          "pending": "17",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "18",
+          "slot": "26454b0",
+          "target": "1c5ebc0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "18",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "19",
+          "slot": "26454a8",
+          "target": "1c492b0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1c492b0",
+          "pending": "18",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "20",
+          "slot": "26454a0",
+          "target": "1c44330",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1c44330",
+          "pending": "18",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "21",
+          "slot": "2645498",
+          "target": "1c30020",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "20",
+          "new_callbacks": "2"
+        },
+        {
+          "ordinal": "22",
+          "slot": "2645490",
+          "target": "1c09ad0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1c09ad0",
+          "pending": "20",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "23",
+          "slot": "2645488",
+          "target": "1bf39a0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "21",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "24",
+          "slot": "2645480",
+          "target": "1bd1150",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1bd1150",
+          "pending": "21",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "25",
+          "slot": "2645478",
+          "target": "1bbd3d0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1bbd3d0",
+          "pending": "21",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "26",
+          "slot": "2645470",
+          "target": "1ba8020",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "c41",
+          "pending": "21",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "27",
+          "slot": "2645468",
+          "target": "1b82720",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "24",
+          "new_callbacks": "3"
+        },
+        {
+          "ordinal": "28",
+          "slot": "2645460",
+          "target": "1b5c750",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1b5c750",
+          "pending": "24",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "29",
+          "slot": "2645458",
+          "target": "1b429e0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "25",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "30",
+          "slot": "2645450",
+          "target": "1b23500",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1b23500",
+          "pending": "25",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "31",
+          "slot": "2645448",
+          "target": "1b03ee0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1b03ee0",
+          "pending": "25",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "32",
+          "slot": "2645440",
+          "target": "1aeb090",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1aeb090",
+          "pending": "25",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "33",
+          "slot": "2645438",
+          "target": "19e1300",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "19e1300",
+          "pending": "25",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "34",
+          "slot": "2645430",
+          "target": "193a880",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "193a880",
+          "pending": "25",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "35",
+          "slot": "2645428",
+          "target": "1914db0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1914db0",
+          "pending": "25",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "36",
+          "slot": "2645420",
+          "target": "18dc2f0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "26",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "37",
+          "slot": "2645418",
+          "target": "18c2a90",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1234fedc5678ba90",
+          "pending": "26",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "38",
+          "slot": "2645410",
+          "target": "18a85c0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "27",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "39",
+          "slot": "2645408",
+          "target": "187ef30",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "187ef30",
+          "pending": "27",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "40",
+          "slot": "2645400",
+          "target": "18429c0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "29",
+          "new_callbacks": "2"
+        },
+        {
+          "ordinal": "41",
+          "slot": "26453f8",
+          "target": "181e5c0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "30",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "42",
+          "slot": "26453f0",
+          "target": "180c220",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "180c220",
+          "pending": "30",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "43",
+          "slot": "26453e8",
+          "target": "17f69e0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1234fedc5678ba90",
+          "pending": "30",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "44",
+          "slot": "26453e0",
+          "target": "17b7140",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "17b7140",
+          "pending": "30",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "45",
+          "slot": "26453d8",
+          "target": "17b4810",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "31",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "46",
+          "slot": "26453d0",
+          "target": "178a1b0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "32",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "47",
+          "slot": "26453c8",
+          "target": "17604b0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "23fca38",
+          "pending": "34",
+          "new_callbacks": "2"
+        },
+        {
+          "ordinal": "48",
+          "slot": "26453c0",
+          "target": "174ecd0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "35",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "49",
+          "slot": "26453b8",
+          "target": "17373a0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "17373a0",
+          "pending": "35",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "50",
+          "slot": "26453b0",
+          "target": "16ccfb0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "37",
+          "new_callbacks": "2"
+        },
+        {
+          "ordinal": "51",
+          "slot": "26453a8",
+          "target": "16ae130",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1234fedc5678ba90",
+          "pending": "37",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "52",
+          "slot": "26453a0",
+          "target": "168acd0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "24b1251",
+          "pending": "37",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "53",
+          "slot": "2645398",
+          "target": "1670b50",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "1234fedc5678ba90",
+          "pending": "39",
+          "new_callbacks": "2"
+        },
+        {
+          "ordinal": "54",
+          "slot": "2645390",
+          "target": "1649680",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "45",
+          "new_callbacks": "6"
+        },
+        {
+          "ordinal": "55",
+          "slot": "2645388",
+          "target": "16495b0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "16495b0",
+          "pending": "45",
+          "new_callbacks": "0"
+        },
+        {
+          "ordinal": "56",
+          "slot": "2645380",
+          "target": "16448a0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "53",
+          "new_callbacks": "8"
+        },
+        {
+          "ordinal": "57",
+          "slot": "2645378",
+          "target": "16319f0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "300000000",
+          "pending": "57",
+          "new_callbacks": "4"
+        },
+        {
+          "ordinal": "58",
+          "slot": "2645370",
+          "target": "162ac40",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "64",
+          "new_callbacks": "7"
+        },
+        {
+          "ordinal": "59",
+          "slot": "2645368",
+          "target": "1622e30",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "69",
+          "new_callbacks": "5"
+        },
+        {
+          "ordinal": "60",
+          "slot": "2645360",
+          "target": "1613a20",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "70",
+          "new_callbacks": "1"
+        },
+        {
+          "ordinal": "61",
+          "slot": "2645358",
+          "target": "15fe6a0",
+          "pc": "74",
+          "rsp": "2faffb8",
+          "rax": "0",
+          "pending": "71",
+          "new_callbacks": "1"
+        }
+      ],
+      "allocations": [
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "1",
+          "size": "8",
+          "resume": "6bbb89",
+          "rsp": "2faf8a0",
+          "inherited_top": "10001000",
+          "ready_top": "0",
+          "pending": "19"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "2",
+          "size": "32",
+          "resume": "164a28b",
+          "rsp": "2faf890",
+          "inherited_top": "10001020",
+          "ready_top": "10001020",
+          "pending": "19"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "3",
+          "size": "33554432",
+          "resume": "164a28b",
+          "rsp": "2faf830",
+          "inherited_top": "10001050",
+          "ready_top": "10001050",
+          "pending": "19"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "4",
+          "size": "10",
+          "resume": "62e82b",
+          "rsp": "2faff60",
+          "inherited_top": "12001060",
+          "ready_top": "12001060",
+          "pending": "37"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "5",
+          "size": "34",
+          "resume": "62e82b",
+          "rsp": "2faff40",
+          "inherited_top": "12001080",
+          "ready_top": "12001080",
+          "pending": "62"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "6",
+          "size": "64",
+          "resume": "62e82b",
+          "rsp": "2faff40",
+          "inherited_top": "120010c0",
+          "ready_top": "120010c0",
+          "pending": "63"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "7",
+          "size": "60",
+          "resume": "62e82b",
+          "rsp": "2faff70",
+          "inherited_top": "120013b0",
+          "ready_top": "120013b0",
+          "pending": "70"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "8",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12001400",
+          "ready_top": "12001400",
+          "pending": "71"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "9",
+          "size": "14592",
+          "resume": "62e82b",
+          "rsp": "2fafeb0",
+          "inherited_top": "12001430",
+          "ready_top": "12001430",
+          "pending": "72"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "10",
+          "size": "48",
+          "resume": "62e82b",
+          "rsp": "2fafe60",
+          "inherited_top": "12004d40",
+          "ready_top": "12004d40",
+          "pending": "72"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "11",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004e10",
+          "ready_top": "12004e10",
+          "pending": "73"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "12",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004e40",
+          "ready_top": "12004e40",
+          "pending": "74"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "13",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004e70",
+          "ready_top": "12004e70",
+          "pending": "75"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "14",
+          "size": "64",
+          "resume": "62e82b",
+          "rsp": "2fafed0",
+          "inherited_top": "12004ea0",
+          "ready_top": "12004ea0",
+          "pending": "75"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "15",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004ef0",
+          "ready_top": "12004ef0",
+          "pending": "76"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "16",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004f20",
+          "ready_top": "12004f20",
+          "pending": "77"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "17",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004f50",
+          "ready_top": "12004f50",
+          "pending": "78"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "18",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004f80",
+          "ready_top": "12004f80",
+          "pending": "79"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "19",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004fb0",
+          "ready_top": "12004fb0",
+          "pending": "80"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "20",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12004fe0",
+          "ready_top": "12004fe0",
+          "pending": "81"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "21",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12005010",
+          "ready_top": "12005010",
+          "pending": "82"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "22",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12005040",
+          "ready_top": "12005040",
+          "pending": "83"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "23",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12005070",
+          "ready_top": "12005070",
+          "pending": "84"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "24",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "120050a0",
+          "ready_top": "120050a0",
+          "pending": "85"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "25",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "120050d0",
+          "ready_top": "120050d0",
+          "pending": "86"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "26",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12005100",
+          "ready_top": "12005100",
+          "pending": "87"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "27",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12005130",
+          "ready_top": "12005130",
+          "pending": "88"
+        },
+        {
+          "nid": "gQX+4GDQjpM",
+          "ordinal": "28",
+          "size": "24",
+          "resume": "164a28b",
+          "rsp": "2fafef0",
+          "inherited_top": "12005160",
+          "ready_top": "12005160",
+          "pending": "89"
+        }
+      ],
+      "allocation_results": [
+        {
+          "ordinal": "1",
+          "pointer": "10001010",
+          "usable": "16",
+          "heap_top": "10001020",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "2",
+          "pointer": "10001030",
+          "usable": "32",
+          "heap_top": "10001050",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "3",
+          "pointer": "10001060",
+          "usable": "33554432",
+          "heap_top": "12001060",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "4",
+          "pointer": "12001070",
+          "usable": "16",
+          "heap_top": "12001080",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "5",
+          "pointer": "12001090",
+          "usable": "48",
+          "heap_top": "120010c0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "6",
+          "pointer": "120010d0",
+          "usable": "64",
+          "heap_top": "12001110",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "7",
+          "pointer": "120013c0",
+          "usable": "64",
+          "heap_top": "12001400",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "8",
+          "pointer": "12001410",
+          "usable": "32",
+          "heap_top": "12001430",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "9",
+          "pointer": "12001440",
+          "usable": "14592",
+          "heap_top": "12004d40",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "10",
+          "pointer": "12004d50",
+          "usable": "48",
+          "heap_top": "12004d80",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "11",
+          "pointer": "12004e20",
+          "usable": "32",
+          "heap_top": "12004e40",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "12",
+          "pointer": "12004e50",
+          "usable": "32",
+          "heap_top": "12004e70",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "13",
+          "pointer": "12004e80",
+          "usable": "32",
+          "heap_top": "12004ea0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "14",
+          "pointer": "12004eb0",
+          "usable": "64",
+          "heap_top": "12004ef0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "15",
+          "pointer": "12004f00",
+          "usable": "32",
+          "heap_top": "12004f20",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "16",
+          "pointer": "12004f30",
+          "usable": "32",
+          "heap_top": "12004f50",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "17",
+          "pointer": "12004f60",
+          "usable": "32",
+          "heap_top": "12004f80",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "18",
+          "pointer": "12004f90",
+          "usable": "32",
+          "heap_top": "12004fb0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "19",
+          "pointer": "12004fc0",
+          "usable": "32",
+          "heap_top": "12004fe0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "20",
+          "pointer": "12004ff0",
+          "usable": "32",
+          "heap_top": "12005010",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "21",
+          "pointer": "12005020",
+          "usable": "32",
+          "heap_top": "12005040",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "22",
+          "pointer": "12005050",
+          "usable": "32",
+          "heap_top": "12005070",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "23",
+          "pointer": "12005080",
+          "usable": "32",
+          "heap_top": "120050a0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "24",
+          "pointer": "120050b0",
+          "usable": "32",
+          "heap_top": "120050d0",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "25",
+          "pointer": "120050e0",
+          "usable": "32",
+          "heap_top": "12005100",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "26",
+          "pointer": "12005110",
+          "usable": "32",
+          "heap_top": "12005130",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "27",
+          "pointer": "12005140",
+          "usable": "32",
+          "heap_top": "12005160",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        },
+        {
+          "ordinal": "28",
+          "pointer": "12005170",
+          "usable": "32",
+          "heap_top": "12005190",
+          "same_allocator": "1",
+          "heap_reset": "0"
+        }
+      ],
+      "pending": [
+        "BOUNDARY_PENDING ordinal=0 type=1 pc=2f00040 arg=0 dso=0",
+        "BOUNDARY_PENDING ordinal=1 type=1 pc=1cf4860 arg=0 dso=0",
+        "BOUNDARY_PENDING ordinal=2 type=2 pc=248d0 arg=2645c80 dso=2600080",
+        "BOUNDARY_PENDING ordinal=3 type=2 pc=9b3180 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=4 type=2 pc=9b58f0 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=5 type=2 pc=9b8060 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=6 type=2 pc=9ba7d0 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=7 type=2 pc=9bcf40 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=8 type=2 pc=9bd1e0 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=9 type=2 pc=9bd480 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=10 type=2 pc=9bd720 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=11 type=2 pc=9bd9c0 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=12 type=2 pc=9bdc60 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=13 type=2 pc=9bdf00 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=14 type=2 pc=9be1a0 arg=0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=15 type=2 pc=1c90020 arg=27805c0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=16 type=2 pc=1c8a950 arg=277f3f8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=17 type=2 pc=6a3dc0 arg=277f150 dso=2600080",
+        "BOUNDARY_PENDING ordinal=18 type=2 pc=1c303b0 arg=277ecd8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=19 type=2 pc=1c304b0 arg=277ebe0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=20 type=2 pc=1beeb90 arg=277dfc8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=21 type=2 pc=1b829d0 arg=277d8a0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=22 type=2 pc=7854a0 arg=277d8b0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=23 type=2 pc=7854a0 arg=277d8c0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=24 type=2 pc=1b42ad0 arg=277cd40 dso=2600080",
+        "BOUNDARY_PENDING ordinal=25 type=2 pc=16cd370 arg=277bbc0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=26 type=2 pc=18a86b0 arg=277b798 dso=2600080",
+        "BOUNDARY_PENDING ordinal=27 type=2 pc=6c38f0 arg=277b120 dso=2600080",
+        "BOUNDARY_PENDING ordinal=28 type=2 pc=1842b90 arg=277b2b0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=29 type=2 pc=6f6d40 arg=277ad58 dso=2600080",
+        "BOUNDARY_PENDING ordinal=30 type=2 pc=17b4b60 arg=2779b58 dso=2600080",
+        "BOUNDARY_PENDING ordinal=31 type=2 pc=6cf560 arg=2779900 dso=2600080",
+        "BOUNDARY_PENDING ordinal=32 type=2 pc=16cd370 arg=2779528 dso=2600080",
+        "BOUNDARY_PENDING ordinal=33 type=2 pc=6cf560 arg=27794f0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=34 type=2 pc=174edf0 arg=27791a0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=35 type=2 pc=16cd370 arg=27789c0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=36 type=2 pc=16cd470 arg=2778a10 dso=2600080",
+        "BOUNDARY_PENDING ordinal=37 type=2 pc=6c38f0 arg=2778020 dso=2600080",
+        "BOUNDARY_PENDING ordinal=38 type=2 pc=1670f00 arg=2778030 dso=2600080",
+        "BOUNDARY_PENDING ordinal=39 type=2 pc=1649a90 arg=2777b98 dso=2600080",
+        "BOUNDARY_PENDING ordinal=40 type=2 pc=16b5af0 arg=2777c00 dso=2600080",
+        "BOUNDARY_PENDING ordinal=41 type=2 pc=163f590 arg=2777e28 dso=2600080",
+        "BOUNDARY_PENDING ordinal=42 type=2 pc=163f590 arg=2777e80 dso=2600080",
+        "BOUNDARY_PENDING ordinal=43 type=2 pc=6a51f0 arg=2777ed8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=44 type=2 pc=785440 arg=2777268 dso=2600080",
+        "BOUNDARY_PENDING ordinal=45 type=2 pc=6a3dc0 arg=2777168 dso=2600080",
+        "BOUNDARY_PENDING ordinal=46 type=2 pc=1644b60 arg=2776f20 dso=2600080",
+        "BOUNDARY_PENDING ordinal=47 type=2 pc=6a3dc0 arg=2776fb0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=48 type=2 pc=1644e80 arg=2776fc8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=49 type=2 pc=6a3dc0 arg=2777040 dso=2600080",
+        "BOUNDARY_PENDING ordinal=50 type=2 pc=6a3dc0 arg=2777080 dso=2600080",
+        "BOUNDARY_PENDING ordinal=51 type=2 pc=6a3dc0 arg=2777058 dso=2600080",
+        "BOUNDARY_PENDING ordinal=52 type=2 pc=1645270 arg=2777070 dso=2600080",
+        "BOUNDARY_PENDING ordinal=53 type=2 pc=6a3dc0 arg=2776ef0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=54 type=2 pc=7ed280 arg=2776d38 dso=2600080",
+        "BOUNDARY_PENDING ordinal=55 type=2 pc=1631c70 arg=2776d80 dso=2600080",
+        "BOUNDARY_PENDING ordinal=56 type=2 pc=6a3dc0 arg=2776db8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=57 type=2 pc=6a3dc0 arg=2776cd8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=58 type=2 pc=6a3dc0 arg=2776ae0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=59 type=2 pc=162af70 arg=2776af8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=60 type=2 pc=162b290 arg=2776b80 dso=2600080",
+        "BOUNDARY_PENDING ordinal=61 type=2 pc=6c38f0 arg=2776bb8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=62 type=2 pc=6c38f0 arg=2776bc8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=63 type=2 pc=162b2f0 arg=2776bd8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=64 type=2 pc=6a3dc0 arg=2776658 dso=2600080",
+        "BOUNDARY_PENDING ordinal=65 type=2 pc=1623060 arg=27764c8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=66 type=2 pc=1623380 arg=2776518 dso=2600080",
+        "BOUNDARY_PENDING ordinal=67 type=2 pc=6a3dc0 arg=2776670 dso=2600080",
+        "BOUNDARY_PENDING ordinal=68 type=2 pc=16236a0 arg=2776570 dso=2600080",
+        "BOUNDARY_PENDING ordinal=69 type=2 pc=1613b10 arg=2776368 dso=2600080",
+        "BOUNDARY_PENDING ordinal=70 type=2 pc=6c38f0 arg=2776270 dso=2600080",
+        "BOUNDARY_PENDING ordinal=71 type=2 pc=8e9d90 arg=2747bd0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=72 type=2 pc=7d34f0 arg=2773c28 dso=2600080",
+        "BOUNDARY_PENDING ordinal=73 type=2 pc=7d34f0 arg=2773d20 dso=2600080",
+        "BOUNDARY_PENDING ordinal=74 type=2 pc=7d34f0 arg=2773e18 dso=2600080",
+        "BOUNDARY_PENDING ordinal=75 type=2 pc=7d34f0 arg=2773f10 dso=2600080",
+        "BOUNDARY_PENDING ordinal=76 type=2 pc=7d34f0 arg=2774008 dso=2600080",
+        "BOUNDARY_PENDING ordinal=77 type=2 pc=7d34f0 arg=2774100 dso=2600080",
+        "BOUNDARY_PENDING ordinal=78 type=2 pc=7d34f0 arg=27741f8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=79 type=2 pc=7d34f0 arg=27742f0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=80 type=2 pc=7d34f0 arg=27743e8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=81 type=2 pc=7d34f0 arg=27744e0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=82 type=2 pc=7d34f0 arg=27745d8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=83 type=2 pc=7d34f0 arg=27746d0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=84 type=2 pc=7d34f0 arg=27747c8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=85 type=2 pc=7d34f0 arg=27748c0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=86 type=2 pc=7d34f0 arg=27749b8 dso=2600080",
+        "BOUNDARY_PENDING ordinal=87 type=2 pc=7d34f0 arg=2774ab0 dso=2600080",
+        "BOUNDARY_PENDING ordinal=88 type=2 pc=7d34f0 arg=2774ba8 dso=2600080"
+      ],
+      "heap": "HEAP_BOUNDARY allocations=28 reallocations=3 top=12005190 first_pointer=10001010",
+      "guards": [
+        "GUARD_PASS site=1cf48d0 address=2747bc8 before=0000 after=0001 result=1 resume=7d3481 pending=71",
+        "GUARD_PASS site=1cf48c0 address=2747bc8 before=0001 after=0100 result=0 resume=7d34e3 pending=72"
+      ],
+      "realloc_requests": [
+        "REALLOC_REQUEST ordinal=1 pointer=120010d0 size=192 old_usable=64 preserved=64 resume=62e82b rsp=2faff40 pending=63 bytes=0000000000000000e8030000000000000000000000000000d0070000000000000000000000000000b80b0000000000000000000000000000a00f000000000000",
+        "REALLOC_REQUEST ordinal=2 pointer=120010d0 size=736 old_usable=192 preserved=192 resume=62e82b rsp=2faff40 pending=63 bytes=0000000000000000e8030000000000000000000000000000d0070000000000000000000000000000b80b0000000000000000000000000000a00f00000000000000000000000000008813000000000000000000000000000070170000000000000000000000000000581b0000000000000000000000000000401f00000000000000000000000000002823000000000000000000000000000010270000000000000000000000000000f82a0000000000000000000000000000e02e000000000000",
+        "REALLOC_REQUEST ordinal=3 pointer=12004d50 size=184 old_usable=48 preserved=48 resume=62e82b rsp=2fafe60 pending=72 bytes=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "realloc_results": [
+        "REALLOC_RESULT ordinal=1 pointer=120010d0 usable=192 preserved=64 content_equal=1 heap_top=12001190 heap_reset=0 bytes=0000000000000000e8030000000000000000000000000000d0070000000000000000000000000000b80b0000000000000000000000000000a00f000000000000",
+        "REALLOC_RESULT ordinal=2 pointer=120010d0 usable=736 preserved=192 content_equal=1 heap_top=120013b0 heap_reset=0 bytes=0000000000000000e8030000000000000000000000000000d0070000000000000000000000000000b80b0000000000000000000000000000a00f00000000000000000000000000008813000000000000000000000000000070170000000000000000000000000000581b0000000000000000000000000000401f00000000000000000000000000002823000000000000000000000000000010270000000000000000000000000000f82a0000000000000000000000000000e02e000000000000",
+        "REALLOC_RESULT ordinal=3 pointer=12004d50 usable=192 preserved=48 content_equal=1 heap_top=12004e10 heap_reset=0 bytes=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "realloc_returns": [
+        "REALLOC_RETURN ordinal=1 pc=62e82b rsp=2faff48 rax=120010d0",
+        "REALLOC_RETURN ordinal=2 pc=62e82b rsp=2faff48 rax=120010d0",
+        "REALLOC_RETURN ordinal=3 pc=62e82b rsp=2fafe68 rax=12004d50"
+      ],
+      "strcasecmp_args": [
+        "STRCASECMP_ARG ordinal=1 index=0 address=258c5b6 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=1 index=1 address=2faf958 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=2 index=0 address=258c5c9 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=2 index=1 address=2faf958 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=3 index=0 address=2526c50 length=5 bytes=4c6162656c00",
+        "STRCASECMP_ARG ordinal=3 index=1 address=2faf958 length=5 bytes=4c6162656c00",
+        "STRCASECMP_ARG ordinal=4 index=0 address=1000106c length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=4 index=1 address=2faf958 length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=5 index=0 address=10001082 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=5 index=1 address=2faf958 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=6 index=0 address=10001098 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=6 index=1 address=2faf958 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=7 index=0 address=100010ae length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=7 index=1 address=2faf958 length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=8 index=0 address=100010c4 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=8 index=1 address=2faf958 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=9 index=0 address=100010da length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=9 index=1 address=2faf958 length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=10 index=0 address=100010f0 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=10 index=1 address=2faf958 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=11 index=0 address=10001106 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=11 index=1 address=2faf958 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=12 index=0 address=1000111c length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=12 index=1 address=2faf958 length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=13 index=0 address=258c5b6 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=13 index=1 address=2faf958 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=14 index=0 address=258c5c9 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=14 index=1 address=2faf958 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=15 index=0 address=10001132 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=15 index=1 address=2faf958 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=16 index=0 address=10001145 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=16 index=1 address=2faf958 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=17 index=0 address=10001158 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=17 index=1 address=2faf958 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=18 index=0 address=1000116b length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=18 index=1 address=2faf958 length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=19 index=0 address=1000117e length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=19 index=1 address=2faf958 length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=20 index=0 address=10001191 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=20 index=1 address=2faf958 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=21 index=0 address=100011a4 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=21 index=1 address=2faf958 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=22 index=0 address=1000106c length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=22 index=1 address=2faf958 length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=23 index=0 address=10001082 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=23 index=1 address=2faf958 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=24 index=0 address=10001098 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=24 index=1 address=2faf958 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=25 index=0 address=100010ae length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=25 index=1 address=2faf958 length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=26 index=0 address=100010c4 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=26 index=1 address=2faf958 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=27 index=0 address=100010da length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=27 index=1 address=2faf958 length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=28 index=0 address=100010f0 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=28 index=1 address=2faf958 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=29 index=0 address=10001106 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=29 index=1 address=2faf958 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=30 index=0 address=1000111c length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=30 index=1 address=2faf958 length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=31 index=0 address=258c5b6 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=31 index=1 address=2faf958 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=32 index=0 address=258c5c9 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=32 index=1 address=2faf958 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=33 index=0 address=10001132 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=33 index=1 address=2faf958 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=34 index=0 address=10001145 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=34 index=1 address=2faf958 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=35 index=0 address=10001158 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=35 index=1 address=2faf958 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=36 index=0 address=1000116b length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=36 index=1 address=2faf958 length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=37 index=0 address=1000117e length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=37 index=1 address=2faf958 length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=38 index=0 address=10001191 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=38 index=1 address=2faf958 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=39 index=0 address=100011a4 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=39 index=1 address=2faf958 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=40 index=0 address=1000106c length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=40 index=1 address=2faf968 length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=41 index=0 address=10001082 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=41 index=1 address=2faf968 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=42 index=0 address=10001098 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=42 index=1 address=2faf968 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=43 index=0 address=100010ae length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=43 index=1 address=2faf968 length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=44 index=0 address=100010c4 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=44 index=1 address=2faf968 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=45 index=0 address=100010da length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=45 index=1 address=2faf968 length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=46 index=0 address=100010f0 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=46 index=1 address=2faf968 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=47 index=0 address=10001106 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=47 index=1 address=2faf968 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=48 index=0 address=1000111c length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=48 index=1 address=2faf968 length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=49 index=0 address=258c5b6 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=49 index=1 address=2faf968 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=50 index=0 address=258c5c9 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=50 index=1 address=2faf968 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=51 index=0 address=10001132 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=51 index=1 address=2faf968 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=52 index=0 address=10001145 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=52 index=1 address=2faf968 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=53 index=0 address=10001158 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=53 index=1 address=2faf968 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=54 index=0 address=1000116b length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=54 index=1 address=2faf968 length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=55 index=0 address=1000117e length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=55 index=1 address=2faf968 length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=56 index=0 address=10001191 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=56 index=1 address=2faf968 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=57 index=0 address=100011a4 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=57 index=1 address=2faf978 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=58 index=0 address=1000106c length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=58 index=1 address=2faf958 length=9 bytes=50726f70657274793100",
+        "STRCASECMP_ARG ordinal=59 index=0 address=10001082 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=59 index=1 address=2faf958 length=9 bytes=50726f70657274793200",
+        "STRCASECMP_ARG ordinal=60 index=0 address=10001098 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=60 index=1 address=2faf958 length=9 bytes=50726f70657274793300",
+        "STRCASECMP_ARG ordinal=61 index=0 address=100010ae length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=61 index=1 address=2faf958 length=9 bytes=50726f70657274793400",
+        "STRCASECMP_ARG ordinal=62 index=0 address=100010c4 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=62 index=1 address=2faf958 length=9 bytes=50726f70657274793500",
+        "STRCASECMP_ARG ordinal=63 index=0 address=100010da length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=63 index=1 address=2faf958 length=9 bytes=50726f70657274793600",
+        "STRCASECMP_ARG ordinal=64 index=0 address=100010f0 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=64 index=1 address=2faf958 length=9 bytes=50726f70657274793700",
+        "STRCASECMP_ARG ordinal=65 index=0 address=10001106 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=65 index=1 address=2faf958 length=9 bytes=50726f70657274793800",
+        "STRCASECMP_ARG ordinal=66 index=0 address=1000111c length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=66 index=1 address=2faf958 length=9 bytes=50726f70657274793900",
+        "STRCASECMP_ARG ordinal=67 index=0 address=258c5b6 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=67 index=1 address=2faf958 length=6 bytes=56616c75653100",
+        "STRCASECMP_ARG ordinal=68 index=0 address=258c5c9 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=68 index=1 address=2faf958 length=6 bytes=56616c75653200",
+        "STRCASECMP_ARG ordinal=69 index=0 address=10001132 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=69 index=1 address=2faf958 length=6 bytes=56616c75653300",
+        "STRCASECMP_ARG ordinal=70 index=0 address=10001145 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=70 index=1 address=2faf958 length=6 bytes=56616c75653400",
+        "STRCASECMP_ARG ordinal=71 index=0 address=10001158 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=71 index=1 address=2faf958 length=6 bytes=56616c75653500",
+        "STRCASECMP_ARG ordinal=72 index=0 address=1000116b length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=72 index=1 address=2faf958 length=6 bytes=56616c75653600",
+        "STRCASECMP_ARG ordinal=73 index=0 address=1000117e length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=73 index=1 address=2faf958 length=6 bytes=56616c75653700",
+        "STRCASECMP_ARG ordinal=74 index=0 address=10001191 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=74 index=1 address=2faf958 length=6 bytes=56616c75653800",
+        "STRCASECMP_ARG ordinal=75 index=0 address=100011a4 length=6 bytes=56616c75653900",
+        "STRCASECMP_ARG ordinal=75 index=1 address=2faf978 length=6 bytes=56616c75653900"
+      ],
+      "strcasecmp_results": [
+        "STRCASECMP_RESULT ordinal=1 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=19",
+        "STRCASECMP_RESULT ordinal=2 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=19",
+        "STRCASECMP_RESULT ordinal=3 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=27",
+        "STRCASECMP_RESULT ordinal=4 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=5 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=6 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=7 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=8 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=9 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=10 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=11 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=12 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=13 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=14 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=15 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=16 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=17 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=18 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=19 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=20 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=21 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=32",
+        "STRCASECMP_RESULT ordinal=22 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=23 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=24 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=25 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=26 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=27 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=28 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=29 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=30 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=31 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=32 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=33 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=34 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=35 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=36 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=37 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=38 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=39 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=35",
+        "STRCASECMP_RESULT ordinal=40 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=41 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=42 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=43 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=44 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=45 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=46 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=47 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=48 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=49 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=50 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=51 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=52 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=53 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=54 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=55 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=56 signed=0 raw=0 resume=6bc34e rsp=2faf850 pending=37",
+        "STRCASECMP_RESULT ordinal=57 signed=0 raw=0 resume=6bc34e rsp=2faf860 pending=37",
+        "STRCASECMP_RESULT ordinal=58 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=59 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=60 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=61 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=62 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=63 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=64 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=65 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=66 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=67 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=68 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=69 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=70 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=71 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=72 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=73 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=74 signed=0 raw=0 resume=6bc34e rsp=2faf840 pending=39",
+        "STRCASECMP_RESULT ordinal=75 signed=0 raw=0 resume=6bc34e rsp=2faf860 pending=39"
+      ],
+      "strcasecmp_returns": [
+        "STRCASECMP_RETURN ordinal=1 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=2 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=3 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=4 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=5 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=6 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=7 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=8 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=9 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=10 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=11 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=12 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=13 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=14 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=15 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=16 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=17 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=18 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=19 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=20 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=21 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=22 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=23 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=24 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=25 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=26 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=27 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=28 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=29 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=30 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=31 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=32 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=33 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=34 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=35 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=36 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=37 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=38 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=39 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=40 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=41 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=42 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=43 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=44 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=45 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=46 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=47 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=48 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=49 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=50 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=51 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=52 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=53 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=54 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=55 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=56 pc=6bc34e rsp=2faf858 rax=0",
+        "STRCASECMP_RETURN ordinal=57 pc=6bc34e rsp=2faf868 rax=0",
+        "STRCASECMP_RETURN ordinal=58 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=59 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=60 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=61 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=62 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=63 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=64 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=65 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=66 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=67 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=68 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=69 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=70 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=71 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=72 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=73 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=74 pc=6bc34e rsp=2faf848 rax=0",
+        "STRCASECMP_RETURN ordinal=75 pc=6bc34e rsp=2faf868 rax=0"
+      ],
+      "unresolved": [
+        "UNRESOLVED_IMPORT pc=1cf4bb0 nid=tIhsqj0qsFE name=free binding=1 slot=259ace8"
+      ]
+    }
+  ],
+  "trace_archive_sha256": "626e296a5f4aa563c9feb51ee622e5846ac3aeb83ef8386e1854603376902d14",
+  "limits": [
+    "Inherited guard fixture and deferred scheduler; no complete boot or Switch validation. F4 parity only prior first-constructor slice.",
+    "No invented semantics or native fallback; existing generated CFG cases composed on demand; first unresolved dependency stops explicitly."
+  ],
+  "provider": {
+    "nid": "Y7aJ1uydPMo",
+    "pc": "0x1cf62b0",
+    "slot": "0x259b868",
+    "existing_source": "runtime/switch/source/lift_heap.c",
+    "core": "runtime/switch/source/lift_heap_core.c",
+    "scope": "Same live guest heap and existing realloc; usable-size diagnostic query plus full preserved-prefix memcmp. Trace dumps up to 256 preserved bytes; complete comparison is asserted at runtime."
+  },
+  "boundary_import": {
+    "pc": "0x1cf4bb0",
+    "slot": "0x259ace8",
+    "nid": "tIhsqj0qsFE",
+    "name": "free",
+    "binding": 1
+  },
+  "commands": [
+    "python3 tests/t3007/run.py --commit c9a706dc969486f49b48decedb9466e89ce82ba3 --composition-seed /mnt/v/masseffect/me1-sw2/out/t3007-v1/composition.json --tree-seed /mnt/v/masseffect/me1-sw2/out/t3007-v1 --out /mnt/v/masseffect/me1-sw2/out/t3007-v2",
+    "python3 tests/t3007/verify.py /mnt/v/masseffect/me1-sw2/out/t3007-v2"
+  ]
+}
