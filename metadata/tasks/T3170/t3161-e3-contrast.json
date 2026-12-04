@@ -1,0 +1,32 @@
+{
+  "e3": "3b6aef24",
+  "objects": [
+    {
+      "member": "t3039_cpu_sample.o",
+      "mismatches": []
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "mismatches": [
+        "renderer/base133/layers/01/lift_videocore_abi.h",
+        "renderer/base133/layers/01/t8_frame_profile.h",
+        "renderer/base133/layers/01/lift_vc_profile.h"
+      ]
+    },
+    {
+      "member": "r0v3_capture.o",
+      "mismatches": [
+        "renderer/base133/layers/01/lift_videocore_abi.h"
+      ]
+    },
+    {
+      "member": "t3018_profile.o",
+      "mismatches": []
+    },
+    {
+      "member": "lift_overlay.o",
+      "mismatches": []
+    }
+  ],
+  "decision": "Rebuild liverpool.cpp.o with T3150 t8_frame_profile.h: Snapshots layout changed; do not combine old layout with new backend. capture/overlay pending hook changes."
+}

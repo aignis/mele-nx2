@@ -1,8 +1,12 @@
 """Bind bounded scene observations to the verified T3168 identity; scene failure does not stop manual CP."""
-import json,sys
+import json,sys,re
 from pathlib import Path
 def read(identity,paths):
  if identity.get('kind')!='identity' or identity.get('schema')!=1:raise ValueError('T3168 identity record required')
+ if any(re.fullmatch('[0-9a-f]{32}',identity.get(k,''))is None for k in ['build','run']):raise ValueError('invalid T3168 build/run')
+ if any(type(identity.get(k))is not int or identity[k]<=0 for k in ['capture','generation']):raise ValueError('invalid T3168 capture/generation')
+ marker=identity.get('marker',{})
+ if any(type(marker.get(k))is not int or marker[k]<=0 for k in ['tramo','timestamp_ns']):raise ValueError('invalid T3168 marker')
  phases={};reasons=[]
  for path in paths:
   row=json.loads(Path(path).read_text());phase=row.get('phase')

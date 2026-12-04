@@ -1,0 +1,158 @@
+{
+  "task": "T3170",
+  "status": "COMPONENT_OBJECTS_AND_BANK_PASS",
+  "source_commit": "e5fce36f823fd45261dfc49488f72196de9dbfcf",
+  "objects": [
+    {
+      "member": "lift_calibration.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3170-build/lift_calibration.o",
+      "sha256": "e56b74d930c549b5519072bcf74011eabcf54989ceaa501af1107a36b1be067f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3170-build/lift_calibration.o.receipt.json",
+      "receipt_sha256": "b5aaf76d6cb63702f65e4083d92fbffb9308d7aa6526255c9c0d3e0310276b4f",
+      "source": "/tmp/me1-build/t3170-switch/source/runtime/switch/source/lift_calibration.c",
+      "source_sha256": "88fa5beed81617f5402cdf21bb27be2744bb239ad2d996d31352b5b760714619",
+      "source_commit": "e5fce36f823fd45261dfc49488f72196de9dbfcf"
+    },
+    {
+      "member": "lift_scene_observe.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3170-build/lift_scene_observe.o",
+      "sha256": "7bff10ee11e9632b28071a1c644b4523e47d51b48e2531fbe6926f8404c0fec8",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3170-build/lift_scene_observe.o.receipt.json",
+      "receipt_sha256": "6b488c5e1de02ab007e64cb239cca7495ba1d71bb61f7605763db6703cc46dfb",
+      "source": "/tmp/me1-build/t3170-switch/source/runtime/switch/source/lift_scene_observe.c",
+      "source_sha256": "24dce4f9d5b968758b7980a67f80f2a5aa0fda837a2193966352264814b886f7",
+      "source_commit": "e5fce36f823fd45261dfc49488f72196de9dbfcf"
+    },
+    {
+      "member": "lift_scene_switch.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3170-build/lift_scene_switch.o",
+      "sha256": "895104cf06b139fcbd87860a2a61a353a9ec291a511ef874435f44378e853e39",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3170-build/lift_scene_switch.o.receipt.json",
+      "receipt_sha256": "acbaf14c3bb5f845291bff660041e2666ce35fbbff42f6477c24e0e9a6a734a2",
+      "source": "/tmp/me1-build/t3170-switch/source/runtime/switch/source/lift_scene_switch.c",
+      "source_sha256": "867b9b48f9c40d04d65b6bde5357a3c26c544f299474887de49c034327d19812",
+      "source_commit": "e5fce36f823fd45261dfc49488f72196de9dbfcf"
+    }
+  ],
+  "substitutions": [
+    {
+      "add": "/mnt/v/masseffect/me1-sw2/out/t3170-build/lift_calibration.o",
+      "sha256": "e56b74d930c549b5519072bcf74011eabcf54989ceaa501af1107a36b1be067f"
+    },
+    {
+      "add": "/mnt/v/masseffect/me1-sw2/out/t3170-build/lift_scene_observe.o",
+      "sha256": "7bff10ee11e9632b28071a1c644b4523e47d51b48e2531fbe6926f8404c0fec8"
+    },
+    {
+      "add": "/mnt/v/masseffect/me1-sw2/out/t3170-build/lift_scene_switch.o",
+      "sha256": "895104cf06b139fcbd87860a2a61a353a9ec291a511ef874435f44378e853e39"
+    }
+  ],
+  "control": {
+    "nro": "out/t2643/F4-V1-T2592-ME1.nro",
+    "sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632"
+  },
+  "origins": {
+    "T1984": "8ab2995138285f3b256499b9a45a6749e65e311a semantic loaded-world/package and reciprocal pawn",
+    "T3117": "91d0a9b7af49c35d7908ab29ffeaabc5f4b6f601 bounded live reflection and safe Switch reader",
+    "license": "MIT, existing project contributors"
+  },
+  "generated_layout": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2734/cal_layout.h",
+    "sha256": "1eedab42da239a026fcf40864aff4df91e113fa692271b956c7df5b5dac180f8",
+    "origin": "T2734 layout.py; inherited generated anchors; not a new game-image hash accreditation"
+  },
+  "call": "int lift_scene_observe(unsigned phase,uint64_t tramo,uint64_t timestamp_ns,uint64_t capture,uint64_t generation)",
+  "phase": {
+    "0": "menu, once; marker/capture/generation may be zero",
+    "1": "loading, once; marker/capture/generation may be zero",
+    "2": "existing single mark; pass already reserved T3168 IDs, finish this synchronous call BEFORE admitting the first measured ticket; ignore return for manual CP admission"
+  },
+  "status_api": "const char* lift_scene_status_text(void); E3 may include in menu-closed indicator",
+  "outputs": [
+    "scene-menu.json",
+    "scene-loading.json",
+    "scene-mark.json"
+  ],
+  "identity": "build/run from lift_session, marker object {tramo,timestamp_ns}, capture,generation; bound to verified T3168 identity",
+  "reader": "python scripts/t3170/read.py identity.json result.json scene-menu.json scene-loading.json scene-mark.json",
+  "bank": {
+    "status": "PASS",
+    "scope": "Synthetic reflection/guest memory; actual bounded readers and observer. No loaded game or physical readiness claim.",
+    "tests": {
+      "native": {
+        "directory": "/mnt/v/masseffect/me1-sw2/out/t3170/native-1796395462010402810",
+        "binary_sha256": "6939ac352a027697591064ffb0a2fa1c0dc3eab5d22795a5f7fa488387fc8623",
+        "compile": [
+          "gcc",
+          "-fsanitize=address,undefined",
+          "-g",
+          "-std=gnu11",
+          "-pthread",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-misleading-indentation",
+          "-Wno-unused-function",
+          "-I/mnt/v/masseffect/wt-e1-plan-runtime/runtime/switch/source",
+          "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t3170/fixture.c",
+          "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/switch/source/lift_calibration.c",
+          "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/switch/source/lift_scene_observe.c",
+          "-lm",
+          "-o",
+          "/tmp/me1-build/t3170-bank/native"
+        ],
+        "run": [
+          "/tmp/me1-build/t3170-bank/native",
+          "/mnt/v/masseffect/me1-sw2/out/t3170/native-1796395462010402810"
+        ]
+      },
+      "qemu": {
+        "directory": "/mnt/v/masseffect/me1-sw2/out/t3170/qemu-1796395463600476149",
+        "binary_sha256": "d732d8e9d5b654166f1121d8f46c4b4ece078f7fd7c899c827751e9f6cb12a32",
+        "compile": [
+          "aarch64-linux-gnu-gcc",
+          "-std=gnu11",
+          "-pthread",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Wno-misleading-indentation",
+          "-Wno-unused-function",
+          "-I/mnt/v/masseffect/wt-e1-plan-runtime/runtime/switch/source",
+          "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t3170/fixture.c",
+          "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/switch/source/lift_calibration.c",
+          "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/switch/source/lift_scene_observe.c",
+          "-lm",
+          "-o",
+          "/tmp/me1-build/t3170-bank/qemu"
+        ],
+        "run": [
+          "qemu-aarch64-static",
+          "-cpu",
+          "cortex-a53",
+          "-L",
+          "/usr/aarch64-linux-gnu",
+          "/tmp/me1-build/t3170-bank/qemu",
+          "/mnt/v/masseffect/me1-sw2/out/t3170/qemu-1796395463600476149"
+        ]
+      }
+    }
+  },
+  "tests": [
+    "Native ASan/UBSan and AArch64 QEMU",
+    "Existing T3015 reflection bank plus WorldInfo/class-cycle/package/reciprocal/property-size rejections",
+    "One mark, one observation/phase; concurrent CP admissions numbered 2/3/4 after scene_done=1; zero reader/ticket overlap",
+    "Failed mark scene identification saved and three manual CP tickets still admitted",
+    "Four foreign run/mark/capture/generation identities rejected"
+  ],
+  "limits": [
+    "Observational bounded snapshot, not an atomic guest snapshot or scene readiness proof",
+    "BoolProperty value/mask unaccredited: rejection retained; save map never claimed loaded-map proof",
+    "E3 owns overlay/transition calls and final gameplay status rendering; NRO and final bank image pending",
+    "Inherited generated layout conserved by hash, source-object coverage outside these three objects remains partial"
+  ],
+  "T3161_contrast": "out/t3161-joint-build/e3-contrast.json: rebuild E3 liverpool with T3150 t8_frame_profile.h due Snapshots layout; capture needs final hooks"
+}
