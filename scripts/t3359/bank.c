@@ -1,0 +1,40 @@
+#include "lift_threads.c"
+#include <assert.h>
+#include <sys/mman.h>
+uint8_t *guest;
+void *recomp_lookup_guest(uint64_t rip){return (void*)(uintptr_t)rip;}
+uint64_t call_guest_thread(uint64_t fn,uint64_t base,uint64_t sp,uint64_t fs,uint64_t arg){(void)base;(void)sp;(void)fs;return ((uint64_t(*)(uint64_t))fn)(arg);}
+static int sem,other,order[8],norder,rc[8];
+static uint64_t worker(uint64_t arg){
+ int i=(int)arg;rc[i]=me1_sema_wait_full(sem,i==0?3:1,NULL,100);
+ order[norder++]=i;return 0xabc+i;
+}
+static void drain(int slot){uint64_t r=0;assert(me1_thread_join(slot,&r)==0);assert(r==0xabc+(unsigned)slot);}
+int main(int argc,char **argv){
+ if(argc>1)setenv("ME1_COOP_SEMA_PARK","1",1);else unsetenv("ME1_COOP_SEMA_PARK");
+ guest=mmap(NULL,0x10000000,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);assert(guest!=MAP_FAILED);
+ me1_threads_init(0x100000);me1_threads_activate_main();
+ sem=me1_sema_create_ex(0,8,1);other=me1_sema_create(0);
+ int a=me1_thread_create((uint64_t)worker,0),b=me1_thread_create((uint64_t)worker,1);assert(a==0&&b==1);
+ me1_switch_to(a);me1_switch_to(b);assert(norder==0);
+ unsigned long long before=lift_thread_switches;
+ for(int i=0;i<5;i++)me1_yield();
+ if(coop_wait_enabled)assert(lift_thread_switches==before);
+ assert(me1_sema_signal_n(other,1)==0);assert(norder==0);
+ assert(me1_sema_signal_n(sem,1)==0);me1_yield();assert(norder==1&&order[0]==1&&rc[1]==0);
+ assert(me1_sema_signal_n(sem,3)==0);me1_yield();assert(norder==2&&order[1]==0&&rc[0]==0);
+ drain(a);drain(b);
+ // Cancellation and delete/recreate resolve the old stack waiter only.
+ a=me1_thread_create((uint64_t)worker,0);me1_switch_to(a);int count=0;
+ assert(me1_sema_cancel(sem,0,&count)==0&&count==1);me1_yield();assert(rc[0]==SCE_SEMA_ECANCELED);drain(a);
+ a=me1_thread_create((uint64_t)worker,0);me1_switch_to(a);
+ assert(me1_sema_delete(sem)==0);assert(me1_sema_create_ex(4,8,1)==sem);me1_yield();assert(rc[0]==SCE_SEMA_EACCES);drain(a);
+ assert(me1_sema_poll(sem,4)==0);
+ if(coop_wait_enabled){
+  uint32_t us=1500;uint64_t start=wait_now_ns();assert(me1_sema_wait_full(sem,1,&us,100)==SCE_SEMA_ETIMEDOUT);assert(us==0&&wait_now_ns()-start>=1500000);
+  start=wait_now_ns();assert(me1_coop_sleep_ns(1200000)==1&&wait_now_ns()-start>=1200000);assert(lift_coop_idle>0);
+  // Signal before scheduling cannot be overwritten by park publication.
+  for(int i=0;i<50;i++){assert(me1_sema_signal(sem)==0);us=10;assert(me1_sema_wait_full(sem,1,&us,100)==0);}
+ }
+ printf("PASS park=%d switches=%llu parks=%llu skips=%llu idle=%llu\n",coop_wait_enabled,(unsigned long long)lift_thread_switches,lift_coop_parks,lift_coop_skips,lift_coop_idle);
+}
