@@ -28,7 +28,7 @@ Point read(){
 #endif
  auto r=lift_clock_read(true);return {r.cpu,r.frequency?uint64_t((__uint128_t(r.after)*1000000000)/r.frequency):0,r.frequency,uint32_t(r.handle),r.rc,r};
 }
-bool valid(const Point& a,const Point& b){return !a.rc&&!b.rc&&a.handle&&a.handle==b.handle&&a.frequency&&a.frequency==b.frequency&&b.cpu>=a.cpu&&b.wall>=a.wall;}
+bool valid(const Point& a,const Point& b){return a.clock.phase==b.clock.phase&&a.clock.epoch==b.clock.epoch&&a.clock.generation==b.clock.generation&&!a.rc&&!b.rc&&a.handle&&a.handle==b.handle&&a.frequency&&a.frequency==b.frequency&&b.cpu>=a.cpu&&b.wall>=a.wall;}
 uint64_t ns(const Point& a,const Point& b){return uint64_t((__uint128_t(b.cpu-a.cpu)*1000000000)/a.frequency);}
 int append(unsigned kind,uint64_t ticket,uint64_t task,Point a){
  if(used==Capacity){loss=true;return -1;}
