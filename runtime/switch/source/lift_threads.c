@@ -1067,7 +1067,7 @@ int lift_threads_main_absolute(LiftMainAbsolute* out) {
 #include "lift_frame_accounting.h"
 #include "t3192_registry.h"
 int lift_threads_frame_one(uint32_t h,int32_t slot,int32_t role,uint64_t generation,LiftFrameThread* out){
- memset(out,0,sizeof(*out));out->handle=h;out->slot=slot;out->role=role;out->generation=generation;out->rc=-1;out->diagnostic=lift_frame_aux_class(h);
+ memset(out,0,sizeof(*out));out->handle=h;out->slot=slot;out->role=role;out->generation=generation;out->rc=-1;out->diagnostic=lift_frame_aux_class(h);out->binding_role=-1;for(unsigned r=1;r<LIFT_2C0_ROLES;r++)if(lift_2c0_role_handle((Lift2c0Role)r)==h&&h)out->binding_role=(int32_t)r;
 #ifdef __SWITCH__
  out->wall_begin=armTicksToNs(armGetSystemTick());out->frequency=armGetSystemTickFreq();u64 ticks=0,tid=0;
  out->rc=h?(int32_t)svcGetInfo(&ticks,InfoType_ThreadTickCount,(Handle)h,TickCountInfo_Total):-1;

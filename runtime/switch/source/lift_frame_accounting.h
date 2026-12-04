@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 enum {LF_REST,LF_TICKET,LF_GPU,LF_LOCK,LF_CONDITION,LF_SEMAPHORE,LF_TIMER,LF_SPIN,LF_EVENT,LF_FLIP,LF_JOIN,LF_IO,LF_KINDS};
-typedef struct {uint64_t handle,tid,generation,ticks,frequency,wall_begin,wall_end;int32_t slot,role,rc,diagnostic;} LiftFrameThread;
+typedef struct {uint64_t handle,tid,generation,ticks,frequency,wall_begin,wall_end;int32_t slot,role,rc,diagnostic,binding_role;} LiftFrameThread;
 int lift_threads_frame_one(uint32_t,int32_t,int32_t,uint64_t,LiftFrameThread*);
 int lift_threads_frame_all(LiftFrameThread*,size_t);
 int lift_threads_frame_main(LiftFrameThread*,int require_self);

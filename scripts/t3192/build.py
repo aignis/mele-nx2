@@ -27,4 +27,4 @@ for name in ['lift_threads.o','lift_vc_pthread_stack.o','lift_2c0.o','lift_job_m
 if len(sys.argv)>2:units=[u for u in units if u['unit'] in sys.argv[2:]]
 recipe.update(task='T3187',source_commit=c,source_repo=str(repo),units=units,remote=remote)
 (o/'recipe.json').write_text(json.dumps(recipe,indent=2))
-s=(r/'scripts/t2538/build.py').read_text().replace('out/t2538',o.relative_to(repo).as_posix()).replace('/tmp/me1-build/t2538',str(b));exec(compile(s,'t3018-build','exec'))
+s=(r/'scripts/t2538/build.py').read_text().replace('T3187','T3192').replace('out/t2538',o.relative_to(repo).as_posix()).replace('/tmp/me1-build/t2538',str(b));exec(compile(s,'t3018-build','exec'))
