@@ -36,6 +36,19 @@ static void compare(GuestContext&c,unsigned point){auto&r=snap[point];
  printf("point=%u pc=%llx eax=%llx edx=%llx flags=%u%u%u%u%u%u memory=equal\n",point,(unsigned long long)c.rip,(unsigned long long)c.rax,(unsigned long long)c.rdx,c.cf,c.zf,c.sf,c.of,c.pf,c.af);
 }
 int main(){
+ // T2926: actual instruction entry; same zero result, different last bit out.
+ for(unsigned bit=0;bit<2;bit++)for(unsigned flags=0;flags<64;flags++){
+  uint8_t mem[4096]={};GuestContext c{};c.mem_base=mem;c.mem_size=sizeof mem;
+  c.rip=0x67862;c.rdx=uint64_t(bit)<<32;
+  c.cf=flags&1;c.zf=(flags>>1)&1;c.sf=(flags>>2)&1;c.of=(flags>>3)&1;c.pf=(flags>>4)&1;c.af=(flags>>5)&1;
+  GuestContext want=c;want.rip=0x67866;want.rdx=0;want.cf=bit;want.zf=1;want.sf=0;want.pf=1;
+  clock_step(&c);
+  // OF/AF undefined for count 32: compare only defined flags and untouched state.
+  want.of=c.of;want.af=c.af;assert(!memcmp(&c,&want,sizeof c));
+  for(auto v:mem)assert(v==0);
+  if(!flags)printf("SHL pc=67862 rdx_in=%llx count=32 result=%llx cf=%u defined_flags=CF,SF,ZF,PF untouched_state=equal memory=equal\n",(unsigned long long)(uint64_t(bit)<<32),(unsigned long long)c.rdx,c.cf);
+ }
+
  for(unsigned flags=0;flags<64;flags++)for(unsigned site=0;site<2;site++){
   uint8_t mem[4096]={};GuestContext c{};c.mem_base=mem;c.mem_size=4096;c.rip=site?0x6789d:0x67860;
   c.rax=c.rdx=~0ULL;c.cf=flags&1;c.zf=(flags>>1)&1;c.sf=(flags>>2)&1;c.of=(flags>>3)&1;c.pf=(flags>>4)&1;c.af=(flags>>5)&1;
