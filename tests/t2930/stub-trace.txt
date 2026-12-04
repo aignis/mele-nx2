@@ -1,0 +1,11 @@
+ATEXIT_STUB name=atexit operation=19 pointer=771910 registered=0 ignored=1
+HLE pc=1cf6390 rdi=771910 rsp=90000 resume=1234cafe rax=0
+HOST_HLE_CALL atexit nid=8G2LB+A3rzg site=0x1cf6390 rdi=0x771910 rsi=0x0 rdx=0x0 -> 0x0
+REGISTER pc=771910 return=0 calls=0
+ATEXIT_STUB name=atexit operation=19 pointer=1753e10 registered=0 ignored=1
+HLE pc=1cf6390 rdi=1753e10 rsp=90000 resume=1234cafe rax=0
+HOST_HLE_CALL atexit nid=8G2LB+A3rzg site=0x1cf6390 rdi=0x1753e10 rsi=0x0 rdx=0x0 -> 0x0
+REGISTER pc=1753e10 return=0 calls=0
+NORMAL_EXIT boundary=test_driver
+NO_GUEST_EXIT_DRAIN selected_runtime_has_none
+CONTRACT FAIL registrations=2 zero_returns=2 calls_during_registration=0 calls_at_exit=0 violations=0

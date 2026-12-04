@@ -1,0 +1,6 @@
+REGISTER pc=771910 return=0 calls=0
+REGISTER pc=1753e10 return=0 calls=0
+NORMAL_EXIT boundary=test_driver
+ENTER_CALLBACK phase=2 pc=1753e10
+CALLBACK phase=2 pc=1753e10 result=1 returned=1 steps_total=18
+CONTRACT FAIL registrations=2 zero_returns=2 calls_during_registration=0 calls_at_exit=1 violations=0

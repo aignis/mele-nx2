@@ -1,0 +1,12 @@
+ENTER_CALLBACK phase=1 pc=771910
+CALLBACK phase=1 pc=771910 result=0 returned=1 steps_total=8
+REGISTER pc=771910 return=0 calls=1
+ENTER_CALLBACK phase=1 pc=1753e10
+CALLBACK phase=1 pc=1753e10 result=1 returned=1 steps_total=26
+REGISTER pc=1753e10 return=0 calls=2
+NORMAL_EXIT boundary=test_driver
+ENTER_CALLBACK phase=2 pc=1753e10
+CALLBACK phase=2 pc=1753e10 result=1 returned=1 steps_total=44
+ENTER_CALLBACK phase=2 pc=771910
+CALLBACK phase=2 pc=771910 result=0 returned=1 steps_total=52
+CONTRACT FAIL registrations=2 zero_returns=2 calls_during_registration=2 calls_at_exit=2 violations=4

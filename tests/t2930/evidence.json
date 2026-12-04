@@ -1,0 +1,75 @@
+{
+  "task": "T2930",
+  "status": "CONTRACT_BANK_READY_REAL_STUB_FAILS",
+  "commit": "c66a0722",
+  "base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "binary_sha256": "4b67eccb08a3602f6da4c078f6661a7d1c5b987da000e16dfbd452006f39c859",
+  "runs": [
+    {
+      "name": "scripted",
+      "returncode": 0
+    },
+    {
+      "name": "stub",
+      "returncode": 2
+    },
+    {
+      "name": "fifo",
+      "returncode": 2
+    },
+    {
+      "name": "early",
+      "returncode": 2
+    },
+    {
+      "name": "missing",
+      "returncode": 2
+    },
+    {
+      "name": "duplicate",
+      "returncode": 2
+    }
+  ],
+  "limitations": [
+    "Scripted positive is checker self-test only, not a registry implementation or normal process exit integration.",
+    "Two emitted function entries use fixture memory and unspecified argument registers; callback ABI is void(void), return values only distinguish executed paths.",
+    "Production sources and adapter reused. Inherited object provenance remains partial."
+  ],
+  "artifact_directory": "V:/masseffect/me1-sw2/out/t2930-v4",
+  "reusable_paths": {
+    "dispatch": "runtime/cpp/emitted_step.h: dispatch_emitted (T2896)",
+    "reentry": "runtime/cpp/hle_reentry.cpp: Executor::invoke (T2891)",
+    "contract_interface": "tests/t2930/contract.h: Candidate/register_guest/normal_exit, check and invoke_guest"
+  },
+  "runtime_search": {
+    "scope": [
+      "runtime",
+      "scripts/t2039"
+    ],
+    "pattern": "atexit|at_exit|exit_handler|exit_callback|__cxa_finalize",
+    "partial_registry": "runtime/bare/pd3_entry.c:62-63,569-570 stores up to eight guest PCs; 690-695 only prints in registration order. No drain or invocation. Silent overflow must not be copied as success.",
+    "other_hits": "bare/libc_shims.c and sw_libc_shims125.c also success stubs. Audio/session/video_core host atexit calls register host cleanup only."
+  },
+  "normal_exit_scope": "Explicit test-driver boundary, not a real guest exit implementation. Positive provider is a fixed scripted checker self-test and stores no registrations. Registry implementation intentionally pending precedent.",
+  "stub_path": "Direct host_shim_hit at 0x1cf6390 with real import_map and shim identity as T2925. resolve_import C++ intentionally rejects current binding, preserved; not a new working C++ import connection.",
+  "callbacks": [
+    {
+      "pc": "0x771910",
+      "steps": 8,
+      "result": 0
+    },
+    {
+      "pc": "0x1753e10",
+      "steps": 18,
+      "result": 1
+    }
+  ],
+  "logs": {
+    "scripted": "97eb3a55b56e82173d6f65d52d61877a2a071dc3e630a5fea2254c5659f6706a",
+    "stub": "14a27a157453d413ec2c08741fc0554fb046e95259aa803bb17d767829d8fa5e",
+    "fifo": "eb3fd2b321544420319909fe7bed210ddd206cd9129ea01ae80c69bda0f005d8",
+    "early": "732ce51f7e79253f46de422c0c2eb7109db16346479c23f8ab735981391450b4",
+    "missing": "924357440637c835e2a2de8e018dfb6f054b5d36474ab0878681dde32d7e0475",
+    "duplicate": "7fff79606ad88d0967bc40defc927e31b176e502a386c21b6b5d11be34c8f7b6"
+  }
+}
