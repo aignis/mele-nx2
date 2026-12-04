@@ -1,0 +1,54 @@
+{
+  "task": "T2797",
+  "status": "COLLECTED_ARCHIVED_RESTORED",
+  "timestamp": "2026-12-04T09:16:23.081120+00:00",
+  "collection_receipt": "out/t2797/collection-receipt.json",
+  "collection_receipt_sha256": "d10d6636f284ac51c97d94d73db70ea191b3ea76df9e81996ec9b235bcc81b34",
+  "correspondence": "out/t2797/correspondence.json",
+  "cp_handoff": "out/t2797/cp-handoff.json",
+  "cp_sha256": "122cb7bde4fd5184ff0746016fe4d7e658a9d78ba83754ee4142bffc9cf1afd7",
+  "cp_bytes": 110560,
+  "cp_status": "partial capture; transport verified, decoding pending E3",
+  "probe_summary": "out/t2797/probe-summary.json",
+  "probe_last_mark": "PROFILER_BEFORE",
+  "probe_last_seq": 6,
+  "probe_run": "6b2da5003a0",
+  "probe_first_error": null,
+  "downloaded_files": 58,
+  "downloaded_bytes": 4484815,
+  "runs_archived": [
+    {
+      "source": "/me1/runs/baad86aa0ee24dd14ad4c37e39050755/885ad5f3ce60c3c8f86a86fbc76146fb",
+      "destination": "/me1/runs-old/baad86aa0ee24dd14ad4c37e39050755/885ad5f3ce60c3c8f86a86fbc76146fb",
+      "archived": true
+    },
+    {
+      "source": "/me1/runs/6d00ead4a844989a73ea90b9cd00a6d9/05a435d46482ab35c955e178c9d2d0d1",
+      "destination": "/me1/runs-old/6d00ead4a844989a73ea90b9cd00a6d9/05a435d46482ab35c955e178c9d2d0d1",
+      "archived": true
+    },
+    {
+      "source": "/me1/runs/6bb1f22da124876487837ae4eed08c37/9f7deaf39a77575dc34c37ba756fc404",
+      "destination": "/me1/runs-old/6bb1f22da124876487837ae4eed08c37/9f7deaf39a77575dc34c37ba756fc404",
+      "archived": true
+    }
+  ],
+  "restored_receipts": [
+    "out/t2776/restoration/receipt.json",
+    "out/t2770/restoration/receipt.json",
+    "out/t2761/restoration/receipt.json"
+  ],
+  "original_states_verified": 17,
+  "ftp_connections": 2,
+  "connection_deviation": "Initial read-only discovery scanned historical builds and was interrupted; one subsequent connection performed targeted collection, archive and all restoration. No remote mutation in discovery.",
+  "errors": {
+    "/atmosphere/crash_reports": "550 Directory unavailable",
+    "/atmosphere/fatal_errors": "550 Directory unavailable"
+  },
+  "evidence_index": "out/t2797/evidence-index.json",
+  "console_log": "out/t2797/collection.log",
+  "disk_free_at_close": {
+    "C:/": 254705537024,
+    "V:/": 152634916864
+  }
+}
