@@ -855,6 +855,7 @@ static volatile int g_sampler_run;
 static uint64_t g_prev[DIAG_SLOTS];
 
 static void sampler_main(void *arg) {
+    lift_frame_aux_start(1);
     (void)arg;
 #ifdef LIFT_T73_SIX_CORE
     { extern void lift_2c0_bind(const char *,int); lift_2c0_bind("sampler",0); }
@@ -928,6 +929,7 @@ static void sampler_main(void *arg) {
 #ifdef ME1_AUDIO
     lift_audio_session_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 1);
 #endif
+    lift_frame_aux_end();
 }
 
 void lift_profile_final(void) {
@@ -941,7 +943,7 @@ void lift_sampler_stop(void) {
 
     if (!__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) return;
     __atomic_store_n(&g_sampler_run, 0, __ATOMIC_RELAXED);
-    threadWaitForExit(&g_sampler);
+    if(threadWaitForExit(&g_sampler))return;
     threadClose(&g_sampler);
 }
 

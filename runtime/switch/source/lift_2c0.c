@@ -29,6 +29,7 @@ static uint64_t t61_service_mask(uint64_t permitted) {
 static Lift2c0Snapshot records;
 static uint32_t role_handles[LIFT_2C0_ROLES];
 uint32_t lift_2c0_role_handle(Lift2c0Role role){return (unsigned)role<LIFT_2C0_ROLES?__atomic_load_n(&role_handles[role],__ATOMIC_ACQUIRE):0u;}
+void lift_2c0_forget_handle(uint32_t h){for(unsigned r=1;r<LIFT_2C0_ROLES;r++){uint32_t expected=h;__atomic_compare_exchange_n(&role_handles[r],&expected,0,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE);}}
 static Lift2c0FatalSink fatal_sink;
 static void *fatal_context;
 void lift_2c0_set_fatal_sink(Lift2c0FatalSink sink,void *context){LOCK();fatal_sink=sink;fatal_context=context;UNLOCK();}

@@ -202,7 +202,7 @@ endif
 
 ifeq ($(GFX):$(GFX_BACKEND):$(CEILING_SINK),1:videocore:0)
 OFILES += lift_vc_pthread_stack.o
-LDFLAGS += -Wl,--wrap=pthread_create
+LDFLAGS += -Wl,--wrap=pthread_create -Wl,--wrap=threadWaitForExit
 endif
 ifeq ($(CEILING_SINK),1)
 OFILES += lift_ceiling.o

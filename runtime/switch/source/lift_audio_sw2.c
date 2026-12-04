@@ -1,5 +1,6 @@
 #include "partial-mode.h"
 #include "lift_2c0.h"
+#include "lift_frame_accounting.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * Downmix matrix adapted from shadPS4 sdl_audio_out.cpp:402-420 (GPL-2.0-or-later). */
 #include "lift_audio_sw2.h"
@@ -63,7 +64,7 @@ static int mix_pop(int16_t *dst,uint32_t last[AUDIO_DIAG_PORTS],unsigned char va
     return filled;
 }
 static void audio_worker(void *arg) {
-    lift_2c0_bind("audio",0);
+    lift_frame_aux_start(0);lift_2c0_bind("audio",0);
     (void)arg;
     for(unsigned i=0;i<2;i++) {
         memset(device[i].buffer,0,DEVICE_BYTES);
@@ -113,9 +114,9 @@ static void audio_worker(void *arg) {
         int nonzero=0;for(unsigned i=0;i<DEVICE_BYTES/sizeof(int16_t);i++)nonzero|=((int16_t *)next->buffer)[i]!=0;
         if(nonzero)lift_audio_diag_backend(AB_APPEND_NONZERO,1);
     }
-    return;
+    lift_frame_aux_end();return;
 failed:
-    lift_audio_diag_state(-1);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);
+    lift_audio_diag_state(-1);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);lift_frame_aux_end();
 }
 static void audio_cleanup(void) {
 #if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
@@ -125,7 +126,7 @@ static void audio_cleanup(void) {
     lift_audio_diag_state(-1);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);
     if (!__atomic_exchange_n(&worker_live,0,__ATOMIC_ACQ_REL)) return;
     __atomic_store_n(&stop_requested,1,__ATOMIC_RELEASE);
-    threadWaitForExit(&worker);threadClose(&worker);
+    Result joined=threadWaitForExit(&worker);if(joined){__atomic_store_n(&worker_live,1,__ATOMIC_RELEASE);return;}threadClose(&worker);
     Result rc=audoutStopAudioOut();report_rc("stop",rc);audoutExit();
     for(unsigned i=0;i<DEVICE_BUFFERS;i++){free(device[i].buffer);device[i].buffer=NULL;}
 }

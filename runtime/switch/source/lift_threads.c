@@ -12,6 +12,9 @@
 #include "lift_diag.h"
 #include "lift_wait_profile.h"
 #include "lift_frame_accounting.h"
+#ifdef __SWITCH__
+#include "t3192_join.h"
+#endif
 #include "lift_audio_timing.h"
 #include "lift_hle_observer.h"
 /* Cooperative guest threads (fibers) for the lifted corpus: NRO + host bench.
@@ -360,7 +363,7 @@ static int native_join_result_impl(int idx,uint64_t ns,uint64_t *value) {
  else {
   lift_mutex_unlock(&thread_lock);
 #ifdef __SWITCH__
-  Result rc=threadWaitForExit(&t->os_thread);if(!rc)lift_frame_lifetime(2,(int)(t-g_threads),t->generation,(uint32_t)t->os_thread.handle);__atomic_store_n(&g_thread_os_handles[idx],0u,__ATOMIC_RELEASE);if(!rc)rc=threadClose(&t->os_thread);
+  Result rc=lift_frame_join_os(&t->os_thread,(int)(t-g_threads),t->generation);if(!rc)__atomic_store_n(&g_thread_os_handles[idx],0u,__ATOMIC_RELEASE);
 #else
   int rc=pthread_join(t->os_thread,NULL);
 #endif
@@ -912,7 +915,7 @@ static void native_reap_detached(void) {
   if(t->state!=TH_DONE || !t->detached || !t->native_created || t->native_joining){lift_mutex_unlock(&thread_lock);continue;}
   t->native_joining=1;lift_mutex_unlock(&thread_lock);
 #ifdef __SWITCH__
-  Result rc=threadWaitForExit(&t->os_thread);if(!rc)lift_frame_lifetime(2,(int)(t-g_threads),t->generation,(uint32_t)t->os_thread.handle);__atomic_store_n(&g_thread_os_handles[i],0u,__ATOMIC_RELEASE);if(!rc)rc=threadClose(&t->os_thread);
+  Result rc=lift_frame_join_os(&t->os_thread,(int)(t-g_threads),t->generation);if(!rc)__atomic_store_n(&g_thread_os_handles[i],0u,__ATOMIC_RELEASE);
 #else
   int rc=pthread_join(t->os_thread,NULL);
 #endif
@@ -1062,12 +1065,13 @@ int lift_threads_main_absolute(LiftMainAbsolute* out) {
 }
 
 #include "lift_frame_accounting.h"
+#include "t3192_registry.h"
 int lift_threads_frame_one(uint32_t h,int32_t slot,int32_t role,uint64_t generation,LiftFrameThread* out){
- memset(out,0,sizeof(*out));out->handle=h;out->slot=slot;out->role=role;out->generation=generation;out->rc=-1;
+ memset(out,0,sizeof(*out));out->handle=h;out->slot=slot;out->role=role;out->generation=generation;out->rc=-1;out->diagnostic=lift_frame_aux_class(h);
 #ifdef __SWITCH__
  out->wall_begin=armTicksToNs(armGetSystemTick());out->frequency=armGetSystemTickFreq();u64 ticks=0,tid=0;
  out->rc=h?(int32_t)svcGetInfo(&ticks,InfoType_ThreadTickCount,(Handle)h,TickCountInfo_Total):-1;
- if(!out->rc)out->rc=(int32_t)svcGetThreadId(&tid,(Handle)h);out->ticks=ticks;out->tid=tid;if(!generation&&role>0)out->generation=tid;if(slot>=0&&!generation)out->rc=-6;out->wall_end=armTicksToNs(armGetSystemTick());
+ if(!out->rc)out->rc=(int32_t)svcGetThreadId(&tid,(Handle)h);out->ticks=ticks;out->tid=tid;if(!generation&&role!=0)out->generation=tid;if(slot>=0&&!generation)out->rc=-6;out->wall_end=armTicksToNs(armGetSystemTick());
 #endif
  return out->rc==0;
 }
@@ -1090,6 +1094,7 @@ int lift_threads_frame_all(LiftFrameThread* out,size_t cap){
  lift_mutex_unlock(&thread_lock);lift_threads_frame_main(&out[n++],0);
  for(int i=0;i<THREAD_MAX;i++)if(handles[i]){if(n==cap)return -3;lift_threads_frame_one(handles[i],i,0,generations[i],&out[n++]);}
  for(int i=0;i<THREAD_MAX;i++)if(!handles[i]&&(states[i]==TH_RUNNABLE||states[i]==TH_RUNNING)){if(n==cap)return -3;lift_threads_frame_one(0,i,0,generations[i],&out[n]);out[n++].rc=-4;}
+ int extra=lift_frame_aux_snapshot(out+n,cap-n);if(extra<0)return extra;n+=(size_t)extra;
  for(unsigned role=1;role<LIFT_2C0_ROLES;role++){uint32_t h=lift_2c0_role_handle((Lift2c0Role)role);if(!h)continue;int seen=0;for(size_t i=0;i<n;i++)if(out[i].handle==h)seen=1;if(seen)continue;if(n==cap)return -3;lift_threads_frame_one(h,-2,(int32_t)role,0,&out[n++]);}
  return (int)n;
 #else

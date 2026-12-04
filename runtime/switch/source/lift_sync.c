@@ -123,6 +123,10 @@ static unsigned wg_limit(const char *name,unsigned def,unsigned lo,unsigned hi){
 static unsigned wg_budget(void){return wg_limit("ME1_WAIT_GRAPH_SECONDS",210,1,1200);}
 static unsigned wg_stall(void){return wg_limit("ME1_WAIT_GRAPH_STALL_SECONDS",30,1,1200);}
 static void *wg_monitor(void *unused){
+
+#ifdef __SWITCH__
+ lift_frame_aux_diagnostic();
+#endif
  (void)unused;uint64_t last_report=0;unsigned seconds=wg_budget();uint64_t stall_ns=(uint64_t)wg_stall()*1000000000ull;
  for(;;){
 #if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE

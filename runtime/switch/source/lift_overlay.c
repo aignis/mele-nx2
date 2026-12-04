@@ -1,3 +1,4 @@
+#include "lift_frame_accounting.h"
 // SPDX-License-Identifier: MIT
 #include "lift_overlay.h"
 #include <stdio.h>
@@ -281,7 +282,7 @@ unsigned lift_overlay_apm_mode(void) { return __atomic_load_n(&g_apm,__ATOMIC_AC
 void lift_overlay_set_apm_result(int active,unsigned rc) { __atomic_store_n(&g_apm_active,(unsigned)active,__ATOMIC_RELAXED); __atomic_store_n(&g_apm_rc,rc,__ATOMIC_RELEASE); }
 void lift_overlay_present(uint64_t now) {
  unsigned fps=__atomic_load_n(&g_fps,__ATOMIC_ACQUIRE); if(g_present.config.fps!=fps) {g_present.config.fps=fps;g_present.next_frame=0;}
- uint64_t wait=lift_overlay_pace(&g_present,now); if(wait) svcSleepThread((s64)wait);
+ uint64_t wait=lift_overlay_pace(&g_present,now); if(wait){uint64_t token=lf_enter(LF_TIMER);svcSleepThread((s64)wait);lf_leave(token);}
  now=runtime_now(); if(g_last_frame && now>g_last_frame) { lift_overlay_frame(&g_present,now-g_last_frame); } g_last_frame=now;
  /* Only additions per frame; division and sorting occur at monitor cadence. */
  if(g_present.interval_ns >= (uint64_t)lift_overlay_refresh_ms()*1000000ull) {

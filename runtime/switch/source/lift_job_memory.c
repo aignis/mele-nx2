@@ -1,4 +1,5 @@
 #include "lift_job_memory.h"
+#include "lift_frame_accounting.h"
 #include <malloc.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -9,7 +10,10 @@ static LiftMemorySample totals;
 static unsigned char memory_lock;
 
 static void lock(void) {
-    while (__atomic_test_and_set(&memory_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000);
+    if(!__atomic_test_and_set(&memory_lock,__ATOMIC_ACQUIRE))return;
+    uint64_t token=lf_enter_detail(LF_LOCK,(uintptr_t)&memory_lock);
+    do{svcSleepThread(1000);}while(__atomic_test_and_set(&memory_lock,__ATOMIC_ACQUIRE));
+    lf_leave(token);
 }
 static void unlock(void) { __atomic_clear(&memory_lock, __ATOMIC_RELEASE); }
 

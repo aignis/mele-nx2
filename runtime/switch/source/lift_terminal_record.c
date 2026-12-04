@@ -1,3 +1,4 @@
+#include "lift_frame_accounting.h"
 #include "partial-mode.h"
 /* Permanent terminal sink: bounded raw writes, no stdio/heap/diagnostic dependency. */
 #include "lift_terminal_runtime.h"
@@ -141,7 +142,7 @@ static unsigned heartbeat_run;
 #ifdef __SWITCH__
 static Thread heartbeat_thread;
 #define HEARTBEAT_STACK_SIZE 0x10000u /* SDK adds TLS/reent to this usable stack. */
-static void heartbeat_entry(void *arg){(void)arg;while(__atomic_load_n(&heartbeat_run,__ATOMIC_ACQUIRE)){lift_terminal_heartbeat_once();svcSleepThread(1000000000ll);}}
+static void heartbeat_entry(void *arg){lift_frame_aux_start(1);(void)arg;while(__atomic_load_n(&heartbeat_run,__ATOMIC_ACQUIRE)){lift_terminal_heartbeat_once();svcSleepThread(1000000000ll);}lift_frame_aux_end();}
 #else
 static pthread_t heartbeat_thread;
 static void *heartbeat_entry(void *arg){(void)arg;while(__atomic_load_n(&heartbeat_run,__ATOMIC_ACQUIRE)){lift_terminal_heartbeat_once();struct timespec t={1,0};nanosleep(&t,NULL);}return NULL;}
