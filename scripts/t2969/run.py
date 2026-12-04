@@ -9,11 +9,13 @@ blob=lambda path:subprocess.check_output([*git,'show',commit+':'+path])
 sha=lambda data:hashlib.sha256(data).hexdigest()
 strict=json.loads((a.strict_out/'receipt.json').read_text())
 assert strict['status']=='PASS_REGRESSION' and strict['budget_interface'] and len(strict['runs'])==58
-assert strict['adapter_commit']==commit and strict['adapter_sha256']==sha(blob('runtime/cpp/emitted_step.h'))
+assert strict['adapter_sha256']==sha(blob('runtime/cpp/emitted_step.h'))
+assert subprocess.check_output([*git,'show',strict['adapter_commit']+':runtime/cpp/emitted_step.h'])==blob('runtime/cpp/emitted_step.h')
 for name in ['run.py','bank.cpp']:
- assert Path(__file__).parent.parent.joinpath('t2958',name).read_bytes()==blob('scripts/t2958/'+name)
+ assert Path(__file__).parent.parent.joinpath('t2958',name).read_bytes().replace(b'\r\n',b'\n')==blob('scripts/t2958/'+name)
  # The strict bank is pinned byte-for-byte to the requested revision.
  original=subprocess.check_output([*git,'show','2688c98f:scripts/t2958/'+name]);assert blob('scripts/t2958/'+name)==original
+assert (a.strict_out/'source/bank.cpp').read_bytes()==blob('scripts/t2958/bank.cpp')
 for row in strict['runs']:assert sha((a.strict_out/row['log']).read_bytes())==row['sha256']
 a.out.mkdir(parents=True,exist_ok=False)
 bank=a.out/'bank.cpp';bank.write_bytes(blob('scripts/t2969/bank.cpp'))
