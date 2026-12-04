@@ -1,0 +1,18 @@
+{
+  "task": "T2816",
+  "status": "REUSE_VALIDATED_COMPILED_OBJECT",
+  "cause": "False negative comparing Windows CRLF-prepared source hash with Linux LF generation; identical after newline normalization",
+  "object_sha256": "f92dc4b8ea8e3f87f41aa36976e42ca52108ba1c2ade1018ff22134dab47749d",
+  "source_sha256": "e4b41a879c6467e9c251628447ff46f5ffbb6722897a73735cc88c23d9fce4fa",
+  "prepared_source_sha256": "278d52f60488d1795055239368351f7519fb45261c2f617d663fb9854d75ad56",
+  "receipt_sha256": "73c885104299068d6153b3498b8ac6e2b47369170bcbcdb87f10be95c8fb95fe",
+  "bank_validation_sha256": "f625a58d04bff3388aaba89de18a37266f7fdeb074f57500eea943cfcb662630",
+  "T2806_final": {
+    "commit": "05c8f466dadfdedff992e24d1b4aa3653a7a15be",
+    "remote": "05c8f466dadfdedff992e24d1b4aa3653a7a15be\trefs/heads/e1/t2806-nzcv-spill\n05c8f466dadfdedff992e24d1b4aa3653a7a15be\trefs/heads/entrega/2806-nzcv-spill\n",
+    "utc": "2026-12-04T00:00:04.212205+00:00"
+  },
+  "repeat_T2806": false,
+  "repeat_bank": false,
+  "repeat_compile": false
+}
