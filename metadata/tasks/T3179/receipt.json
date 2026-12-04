@@ -1,0 +1,430 @@
+{
+  "task": "T3179",
+  "status": "SUPERSEDED_T3213_FALSE_COMPLETE_REGRESSION",
+  "source_head": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+  "object_source_commits": [
+    "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+    "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+    "c9c2285594cae4c1e9c90ceb191421e46f8eaadb"
+  ],
+  "objects": [
+    {
+      "member": "t3039_cpu_sample.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/t3039_cpu_sample.o",
+      "sha256": "a8a9a1591545a23c8679891e4b11061d84d3d5fa06fbcbc6ba9223627c461895",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/t3039_cpu_sample.o.receipt.json",
+      "receipt_sha256": "460d043250faba664895af39b469afa7f04b38be7432d1aec2ce2b48909f5fde",
+      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/t2736/cpu_sample.cpp",
+      "source_sha256": "b167785a199a4034f0a9b523214a235920d323fb56f85bd0b694fcfc1d4639f8"
+    },
+    {
+      "member": "r0v3_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/r0v3_capture.o",
+      "sha256": "f1674879a30189bf04d2e5d5fa45a9ba593898a0088b713f0459ad6214d29074",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/r0v3_capture.o.receipt.json",
+      "receipt_sha256": "5c847cadc086f3bd1423c1fc2e3c0f5577828c90630e7b979f564a2650ea125f",
+      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/t2736/capture.cpp",
+      "source_sha256": "4dc38a82d8083fdae0e852ed5e03897cfbfbd42e9b26209fdd940610ce5f26f7"
+    },
+    {
+      "member": "t3018_profile.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/t3018_profile.o",
+      "sha256": "aa89d1849c8589518210ca0647f52bb398f0e7b298b480ece56785288559bca3",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/t3018_profile.o.receipt.json",
+      "receipt_sha256": "6703493542fc454baaa1222a33a22845fa23104d8de795c1cf1d6ac5ba221b6e",
+      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/t2736/profile.cpp",
+      "source_sha256": "32bff691f9d7ceff57cfa2a778fe121f9ab7e35eb4174495a086214842c9b281"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "757b88f30d675aa0391f036d30c1d1db0c3c7adc2f9558b8845a3791f04562cc",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "6b0076f2357717bc7b0a5b7686dfd1647172b2709212155cdd07627cef0a47a8",
+      "source": "/tmp/me1-build/t3179-switch/source/renderer/base133/layers/09/liverpool.cpp",
+      "source_sha256": "dbe1f3935798384e13dab786d037dab9c676b4832248cc1fdf46a37095354b8f"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "c0a2cadc1813a2a888a660a41fc0017bb374df8d96e346767595283d240be0bd",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "4f1ba5fa3666f1d9257af9fad371e23bd36a34a99580f275b634c508fda5c673",
+      "source": "/tmp/me1-build/t3179-switch/source/renderer/base133/layers/01/vk_rasterizer.cpp",
+      "source_sha256": "447d0fa4e72f98430f4143a6a8d257ada7378d7f3ad3ffb7fb4624b7c78e66b1"
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "37eb7825be6cb0169bed4100dccb23d3f750c34fc55b82904db76daec9d7351e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "receipt_sha256": "b765bd4393a8524f0a8a32fff3a236a286431250bf3a6273fa357b62c62936c3",
+      "source": "/tmp/me1-build/t3179-switch/source/renderer/base133/layers/01/texture_cache.cpp",
+      "source_sha256": "109545e137012930b7ae2a90b0284f5b8fd34063a8e025ab8284259a2156f3a0"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "22d250d1eb100d5066549f179e1c151a3296b81e5c53b9c1210a8b900008aa9a",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "receipt_sha256": "5fe07295f978aa74d4de599d78f0e3d4f72f7c2862602322d101d2078a73aab7",
+      "source": "/tmp/me1-build/t3179-switch/source/renderer/base133/layers/01/buffer_cache.cpp",
+      "source_sha256": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "7b9aaffc1eb7eedaa4ab0c519b50aab6ebb6080191eee4776d7fe515634194f6",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json",
+      "receipt_sha256": "afb78450356b5770db9645db41f86d74661200d347999325b27c719ff277c73c",
+      "source": "/tmp/me1-build/t3179-switch/source/renderer/base133/layers/10/vk_scheduler.cpp",
+      "source_sha256": "1db06acfce2ef6d897d4d1f799e89ed9963f11193679b57f5c999127e7ccdbbb"
+    },
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/backend.cpp.o",
+      "sha256": "a67cc8518bb6baa59cd60989c03adf6a61976b30c9323e6e163198ab37c744e2",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/backend.cpp.o.receipt.json",
+      "receipt_sha256": "55cf7e608b9ae58d353a76203a1ab2fca53c6e0c828d0558550748011a22f306",
+      "source": "/tmp/me1-build/t3179-switch/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "7500aeb52671bed8c6a51da205860d0ed4ceb238dbeafd6dd7bcd48e1c024bf1"
+    },
+    {
+      "member": "t3161_joint.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/t3161_joint.o",
+      "sha256": "6f96dc9a42a60f78440b01d12ecb6faf41a7d3c293d99f6cd5196698df1b85a4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/t3161_joint.o.receipt.json",
+      "receipt_sha256": "3e65fc632217612b4bca9f53aa776a84b20b168624e7b51a358b8b88ff0c48c7",
+      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/t3161_joint.cpp",
+      "source_sha256": "3f6921f3a9750f12be6165eb6c59f7d6fc372319461023fbe104e4d89819575e"
+    },
+    {
+      "member": "lift_capture_context.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_capture_context.o",
+      "sha256": "4d50b1fff41a82abb265b8b55525aa554630e8e985057d8dd35086a54eb43b6a",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_capture_context.o.receipt.json",
+      "receipt_sha256": "a079ffef49890d4f638e863cc172a2b2405307020073a4b26327ccadcd16c368",
+      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/lift_capture_context.c",
+      "source_sha256": "66fc3d546a3202a20f9e913294fd47c1f58b528ee61044efc80f1451cbcbd14d"
+    },
+    {
+      "member": "lift_capture_exit.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_capture_exit.o",
+      "sha256": "af0864188deadeac63059d7b9195b57a2d1c403a0c7f0c9753c3a665c92118f2",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_capture_exit.o.receipt.json",
+      "receipt_sha256": "36164edae882e14fced81e3c7fe96539600124a708ba4e18c9604c52784a766f",
+      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/lift_capture_exit.c",
+      "source_sha256": "9767aa361ca4b019f159d03f98e79ba4743c244c594ca79e3cccf3a0a3869049"
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_overlay.o",
+      "sha256": "a82666db2ba4ad50d12588a07f6644a2b927f015cd8eafd5175e585a4ee9520a",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_overlay.o.receipt.json",
+      "receipt_sha256": "62f86204237862762f6b5b5c7b9ac5ce3ead02a0d2e99b769df771a7ad3dc4dd",
+      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/lift_overlay.c",
+      "source_sha256": "f4143b46d6f1a153aeb03ebfd21b94d9cdf983848e8787fd19611e8ebeb54acc"
+    },
+    {
+      "member": "lift_session.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_session.o",
+      "sha256": "e44d57c3f134c325304d839b80152790670e41d5d18e87e8c73a563993b784d4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_session.o.receipt.json",
+      "receipt_sha256": "d5924360027c996c7c9b1e37496eebef910bfba10a21e4ed0610ebbee79b9e3a",
+      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/lift_session.c",
+      "source_sha256": "e2502961782fb58136ba1be5c124b96ac31689b11b72f36e5fb79031cdfbe318"
+    },
+    {
+      "member": "lift_nro_io.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_nro_io.o",
+      "sha256": "de284015fc59ddf08971d82f73f1e6623598ca0ec24c0de3456574b5a448ee00",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_nro_io.o.receipt.json",
+      "receipt_sha256": "2e2c10dc11936c90a6625830f9b9225075008defde7ca27392f2f07420eb1904",
+      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/lift_nro_io.c",
+      "source_sha256": "c6c141daee4211d3c2dabf951a1ca908e8174a1776812226ccc20580d9794970"
+    },
+    {
+      "member": "runtime_lift.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/runtime_lift.o",
+      "sha256": "809115cb1f472fe836f26356dab800f4ab83473f9d3e3c46e6cf43d39c9d3871",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/runtime_lift.o.receipt.json",
+      "receipt_sha256": "689d430f972ca97ededeca491188a5abb20f610edab738042ed37839f8ad38ab",
+      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/runtime_lift.c",
+      "source_sha256": "bf2810bf670bc249ad14f888991cd34d199983d949ea3b8f6501ae850ce18271"
+    },
+    {
+      "member": "lift_calibration.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_calibration.o",
+      "sha256": "b6f6d502ce52f653118c824b488d204cc63fa0c2b50970a96b151a4df2db48d7",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_calibration.o.receipt.json",
+      "receipt_sha256": "99f45507c8dc0b5c2e18130db31d0de5bd3d481abe9151837f159cca2af10b26",
+      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/lift_calibration.c",
+      "source_sha256": "88fa5beed81617f5402cdf21bb27be2744bb239ad2d996d31352b5b760714619"
+    },
+    {
+      "member": "lift_scene_observe.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_scene_observe.o",
+      "sha256": "77a15b644a9e33909c85e2ba8749dd0b254bb1864b798d2307be86077fce70cc",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_scene_observe.o.receipt.json",
+      "receipt_sha256": "42f69624d958afae8fd499bcbb30a10a017dc2ce1e1eb999ac1bb255957d6968",
+      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/lift_scene_observe.c",
+      "source_sha256": "24dce4f9d5b968758b7980a67f80f2a5aa0fda837a2193966352264814b886f7"
+    },
+    {
+      "member": "lift_scene_switch.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_scene_switch.o",
+      "sha256": "7d1099c2d06669f4d03ec8ab5389237679c8a8fc7908cabb761778900273318e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_scene_switch.o.receipt.json",
+      "receipt_sha256": "f8cef25c17ef82de33e07cca635a4e6963555db8bf995960a61dd6e928fca6da",
+      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/lift_scene_switch.c",
+      "source_sha256": "867b9b48f9c40d04d65b6bde5357a3c26c544f299474887de49c034327d19812"
+    }
+  ],
+  "input_isa": [
+    {
+      "member": "t3039_cpu_sample.o",
+      "object_sha256": "a8a9a1591545a23c8679891e4b11061d84d3d5fa06fbcbc6ba9223627c461895",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/t3039_cpu_sample.o.isa.json",
+      "isa_report_sha256": "52b334d268695bb14ee3ae942125c9702b662caaef8562051477cb8a4cb8aca2",
+      "decoded_words": 5056
+    },
+    {
+      "member": "r0v3_capture.o",
+      "object_sha256": "f1674879a30189bf04d2e5d5fa45a9ba593898a0088b713f0459ad6214d29074",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/r0v3_capture.o.isa.json",
+      "isa_report_sha256": "0cda305ac160308b1667bad2c17d40796e3f8db6f45f6b769d82eafe5f8e9e9c",
+      "decoded_words": 3492
+    },
+    {
+      "member": "t3018_profile.o",
+      "object_sha256": "aa89d1849c8589518210ca0647f52bb398f0e7b298b480ece56785288559bca3",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/t3018_profile.o.isa.json",
+      "isa_report_sha256": "8d00be5f646bf92405f3fd7cc901928b990eacbbf16d5a4ba491fe8b52d9aed4",
+      "decoded_words": 1692
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "object_sha256": "757b88f30d675aa0391f036d30c1d1db0c3c7adc2f9558b8845a3791f04562cc",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__amdgpu__liverpool.cpp.o.isa.json",
+      "isa_report_sha256": "ea9b0bae6a960630b7aab6892b05fa73f1c3c7a79c7bde6be1911bd4956bfe99",
+      "decoded_words": 41115
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "object_sha256": "c0a2cadc1813a2a888a660a41fc0017bb374df8d96e346767595283d240be0bd",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.isa.json",
+      "isa_report_sha256": "ee28ad8ddf140d959b70a2ddad215da222aa925f9304ca6e9a6510845631913e",
+      "decoded_words": 37442
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "object_sha256": "37eb7825be6cb0169bed4100dccb23d3f750c34fc55b82904db76daec9d7351e",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__texture_cache__texture_cache.cpp.o.isa.json",
+      "isa_report_sha256": "bb5c2112e25cc862af61266c765809b1b94e5b1f275494a1361c627b47fb68b4",
+      "decoded_words": 55184
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "object_sha256": "22d250d1eb100d5066549f179e1c151a3296b81e5c53b9c1210a8b900008aa9a",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__buffer_cache__buffer_cache.cpp.o.isa.json",
+      "isa_report_sha256": "9d9b7d2df9b6bce8fa565806e132c85198eb95eb8f392769593588031e3d1d5e",
+      "decoded_words": 56059
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "object_sha256": "7b9aaffc1eb7eedaa4ab0c519b50aab6ebb6080191eee4776d7fe515634194f6",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.isa.json",
+      "isa_report_sha256": "19a2c90bd04f0a1df93a07c001263c26af167ef55fea8035c16f3f74eb74f244",
+      "decoded_words": 44073
+    },
+    {
+      "member": "backend.cpp.o",
+      "object_sha256": "a67cc8518bb6baa59cd60989c03adf6a61976b30c9323e6e163198ab37c744e2",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/backend.cpp.o.isa.json",
+      "isa_report_sha256": "eb224204d2cf3520ce660a65e8de536304c21fab90c00c1587899ea5f30adf7b",
+      "decoded_words": 40661
+    },
+    {
+      "member": "t3161_joint.o",
+      "object_sha256": "6f96dc9a42a60f78440b01d12ecb6faf41a7d3c293d99f6cd5196698df1b85a4",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/t3161_joint.o.isa.json",
+      "isa_report_sha256": "53747dd31353977a299ddcaec11b6ee5774f8fc7904e18f89d6b032ba658c918",
+      "decoded_words": 633
+    },
+    {
+      "member": "lift_capture_context.o",
+      "object_sha256": "4d50b1fff41a82abb265b8b55525aa554630e8e985057d8dd35086a54eb43b6a",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_capture_context.o.isa.json",
+      "isa_report_sha256": "3ea06c74258d5fea8ac4292ca2c1c92393aeba4bef12a6f3222371ea74bf6837",
+      "decoded_words": 173
+    },
+    {
+      "member": "lift_capture_exit.o",
+      "object_sha256": "af0864188deadeac63059d7b9195b57a2d1c403a0c7f0c9753c3a665c92118f2",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_capture_exit.o.isa.json",
+      "isa_report_sha256": "603665fdbd7453e400ec3c576cb2eb76d9e6a945eda5799a260dfe453c119cd1",
+      "decoded_words": 493
+    },
+    {
+      "member": "lift_overlay.o",
+      "object_sha256": "a82666db2ba4ad50d12588a07f6644a2b927f015cd8eafd5175e585a4ee9520a",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_overlay.o.isa.json",
+      "isa_report_sha256": "58958fb67f55baa3e3bde3b2c553f4198c7ef26641151deac61c6a20948cef4e",
+      "decoded_words": 2681
+    },
+    {
+      "member": "lift_session.o",
+      "object_sha256": "e44d57c3f134c325304d839b80152790670e41d5d18e87e8c73a563993b784d4",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_session.o.isa.json",
+      "isa_report_sha256": "f8eba74770a8eb9357bfe40b282ab7081de81e84665dcdd58adb47d9d8d8a252",
+      "decoded_words": 5486
+    },
+    {
+      "member": "lift_nro_io.o",
+      "object_sha256": "de284015fc59ddf08971d82f73f1e6623598ca0ec24c0de3456574b5a448ee00",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_nro_io.o.isa.json",
+      "isa_report_sha256": "6c537004d03b2421bf5a7b7e2a3e902dde78d68ee4383f473aa8d13b536ef7b1",
+      "decoded_words": 3156
+    },
+    {
+      "member": "runtime_lift.o",
+      "object_sha256": "809115cb1f472fe836f26356dab800f4ab83473f9d3e3c46e6cf43d39c9d3871",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/runtime_lift.o.isa.json",
+      "isa_report_sha256": "ff881ef231d4c5d68d30c7273a7cf74c619c9290e0d7131a471a2d52f8219257",
+      "decoded_words": 945
+    },
+    {
+      "member": "lift_calibration.o",
+      "object_sha256": "b6f6d502ce52f653118c824b488d204cc63fa0c2b50970a96b151a4df2db48d7",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_calibration.o.isa.json",
+      "isa_report_sha256": "374e5e9a246c8ac5ad8ad4f434782081876e7eb6697cf87d136f831fdeeff903",
+      "decoded_words": 2560
+    },
+    {
+      "member": "lift_scene_observe.o",
+      "object_sha256": "77a15b644a9e33909c85e2ba8749dd0b254bb1864b798d2307be86077fce70cc",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_scene_observe.o.isa.json",
+      "isa_report_sha256": "131907db2c4ba094665b50dd14f221fab1810142a7011757c5d585ff1f6e90cf",
+      "decoded_words": 320
+    },
+    {
+      "member": "lift_scene_switch.o",
+      "object_sha256": "7d1099c2d06669f4d03ec8ab5389237679c8a8fc7908cabb761778900273318e",
+      "isa_report": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_scene_switch.o.isa.json",
+      "isa_report_sha256": "2bc961392d983c99ae31d4c75ed2279cc82453b27aa0d2a4068ac49565796615",
+      "decoded_words": 101
+    }
+  ],
+  "canonical_T3177_headers": {
+    "renderer/base133/base/t8_frame_profile.h": "a996ec9d96ebbf1a7262409945515ec87cd355c7cd71a843ad7afa799ade8faf",
+    "renderer/base133/layers/00/t8_frame_profile.h": "a996ec9d96ebbf1a7262409945515ec87cd355c7cd71a843ad7afa799ade8faf",
+    "renderer/base133/layers/01/t8_frame_profile.h": "a996ec9d96ebbf1a7262409945515ec87cd355c7cd71a843ad7afa799ade8faf",
+    "renderer/base133/layers/10/t8_frame_profile.h": "a996ec9d96ebbf1a7262409945515ec87cd355c7cd71a843ad7afa799ade8faf",
+    "renderer/base133/base/lift_vc_profile.h": "53c47a2aa06a9f4ace87f8c78d32a745c8261829c1d3c4d3d3553c1654631817",
+    "renderer/base133/layers/00/lift_vc_profile.h": "53c47a2aa06a9f4ace87f8c78d32a745c8261829c1d3c4d3d3553c1654631817",
+    "renderer/base133/layers/01/lift_vc_profile.h": "53c47a2aa06a9f4ace87f8c78d32a745c8261829c1d3c4d3d3553c1654631817",
+    "renderer/base133/layers/10/lift_vc_profile.h": "53c47a2aa06a9f4ace87f8c78d32a745c8261829c1d3c4d3d3553c1654631817",
+    "runtime/switch/source/lift_vc_profile.h": "53c47a2aa06a9f4ace87f8c78d32a745c8261829c1d3c4d3d3553c1654631817"
+  },
+  "tests": {
+    "test.json": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/test.json",
+      "sha256": "497605d740d5dee5c6bed6482a5aa5f3f99f7f96a7b3ac6a2e0d404b04201d99"
+    },
+    "joint-test.json": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/joint-test.json",
+      "sha256": "ef3f1d1968a5d46df52c672b9fc7fd90dd0fcda9282eced59d78840d73058fc5"
+    },
+    "hud-test.json": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/hud-test.json",
+      "sha256": "a237295a60aa3c5c9275c936ea1468d39940102bee9da86f27dea749acd20641"
+    },
+    "closure/receipt.json": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/closure/receipt.json",
+      "sha256": "7e81798d626646261e0fcea2ffed435d84bc67b41da12ecc2f4d25222cd7efa4"
+    }
+  },
+  "writers": {
+    "expected": 7,
+    "streams": [
+      {
+        "name": "CP profile",
+        "path": "*.profile.json",
+        "close": "r0p_end"
+      },
+      {
+        "name": "CPU sampler metadata",
+        "path": "*.cpu.json",
+        "close": "r0s_end called by r0p_end"
+      },
+      {
+        "name": "CP resume segments",
+        "path": "*.segments.json",
+        "close": "r0seg_end; placeholder if no observations"
+      },
+      {
+        "name": "CP exhaustive breakdown",
+        "path": "*.breakdown.json",
+        "close": "r0x_export; invalid if no observations"
+      },
+      {
+        "name": "ticket completion receipt",
+        "path": "*.tickets.json",
+        "close": "finish_tickets"
+      },
+      {
+        "name": "main consecutive-cut CPU",
+        "path": "joint-main.jsonl",
+        "close": "Finish deferred through pending PresentEnd"
+      },
+      {
+        "name": "present ticket waits",
+        "path": "present-waits.jsonl",
+        "close": "T3059 Stop deferred through active End"
+      }
+    ],
+    "scene_before_CP": [
+      "scene-menu.json",
+      "scene-loading.json",
+      "scene-mark.json"
+    ],
+    "epilogue": [
+      "sampler stop",
+      "final profile sample",
+      "RUN_END via existing partial fd",
+      "overlay log fclose",
+      "SD log detach and fd close",
+      "telemetry/partial/fatal/emergency descriptor close"
+    ],
+    "proof": "Eight AArch64 QEMU cases assert all seven registered streams retired; four host epilogue cases assert all six descriptors closed, first error retained and late-error stale-revision rejection"
+  },
+  "scene": {
+    "origin": "e5fce36f823fd45261dfc49488f72196de9dbfcf",
+    "serialized": true,
+    "menu_trigger": "First guest output_buffer call; protocol witness, not guest menu-state recognition",
+    "loading_trigger": "A button down while host overlay closed; protocol witness, not guest loading-state recognition",
+    "mark_trigger": "Accepted overlay marker; observation finished before request_capture and first selected admission",
+    "generated_layout": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2734/cal_layout.h",
+      "sha256": "1eedab42da239a026fcf40864aff4df91e113fa692271b956c7df5b5dac180f8"
+    }
+  },
+  "integration": [
+    "Use T3213 corrected capture/main writer and strict reader before any NRO test",
+    "Native CP delta retains T3157 and T3169 work from e267140a; no ancestry merge required",
+    "Backend based on b1cf8764 accepted joint producer, with T3177 canonical snapshots and HUD presentation acknowledgment; do not carry the unrelated async FIFO from the earlier audit branch",
+    "Replace all 19 objects listed; do not reuse the original b1cf joint module because this version tracks writer closure and emits the T3168 identity prefix",
+    "Combine E1 remaining T3177 consumers and final archive census; clean link/check_nro/relocated ISA/ELF to NRO identity remain with E2",
+    "T3147 candidate legibility images in out/png await the exact final NRO; no physical or FPS claim"
+  ],
+  "limits": [
+    "Actual production hooks, allocator, overlay action, joint recorder, present trace, scene exporter and exit tracker in Linux AArch64 QEMU; guest anchor rejection and main absolute CPU/GPU/presentation behavior simulated",
+    "Main CPU emitted only for valid consecutive endpoint pairs; association ambiguity remains explicit",
+    "Profile counter bucket 3 is explicitly >=3; exclusive breakdown and segment frame indices remain separate",
+    "Seven stream durable closure does not certify three valid tickets: ticket/CPU/breakdown readers must independently validate complete",
+    "All six descriptor closers and production finalizer extracted directly; sampler/profile/session_end side effects stubbed only in the finalizer bank"
+  ],
+  "nro": false,
+  "physical": false,
+  "known_regression": "T3212: fixture duplicated Enqueue admission; pinned b1cf reader accepted fewer than C0..C3. Input ISA and object provenance remain valid; earlier COMPLETE bank qualification is withdrawn."
+}

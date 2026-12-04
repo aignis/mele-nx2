@@ -1,0 +1,10 @@
+{"kind":"identity","schema":1,"build":"0123456789abcdef0123456789abcdef","run":"abcdef0123456789abcdef0123456789","marker":{"tramo":1,"timestamp_ns":1000000109},"capture":1000000109,"generation":1}
+{"kind":"cut","capture":1000000109,"cut":0,"generation":1,"present_id":1,"state":1,"pending":1,"pending_generation":1,"pending_id":2,"handle":7,"ticks":100,"frequency":31250000,"wall_ns":1000000,"rc":0}
+{"kind":"cut","capture":1000000109,"cut":1,"generation":1,"present_id":1,"state":1,"pending":1,"pending_generation":1,"pending_id":2,"handle":7,"ticks":110,"frequency":31250000,"wall_ns":2000000,"rc":0}
+{"kind":"cut","capture":1000000109,"cut":2,"generation":1,"present_id":2,"state":1,"pending":1,"pending_generation":1,"pending_id":3,"handle":7,"ticks":120,"frequency":31250000,"wall_ns":3000000,"rc":0}
+{"kind":"cut","capture":1000000109,"cut":3,"generation":1,"present_id":2,"state":1,"pending":1,"pending_generation":1,"pending_id":3,"handle":7,"ticks":130,"frequency":31250000,"wall_ns":4000000,"rc":0}
+{"kind":"cut","capture":1000000109,"cut":4,"generation":1,"present_id":3,"state":1,"pending":1,"pending_generation":1,"pending_id":4,"handle":7,"ticks":140,"frequency":31250000,"wall_ns":5000000,"rc":0}
+{"kind":"present","generation":1,"present_id":2,"state":1,"admitted":[102,102],"waited":[102],"admitted_overflow":0,"waited_overflow":0}
+{"kind":"present","generation":1,"present_id":3,"state":1,"admitted":[103,103],"waited":[103],"admitted_overflow":0,"waited_overflow":0}
+{"kind":"present","generation":1,"present_id":4,"state":1,"admitted":[104,104],"waited":[104],"admitted_overflow":0,"waited_overflow":0}
+{"kind":"closed","capture":1000000109,"loss":0,"pending":0,"unassigned_admissions":0,"unassigned_overflow":0}

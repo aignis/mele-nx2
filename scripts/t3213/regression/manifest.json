@@ -1,0 +1,25 @@
+{
+  "origin": "T3179 bank incorrectly accepted by pinned b1cf reader; T3212 regression",
+  "producer_commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+  "bank_sha256": "6ae171262803a6ba396ecaa243ba2cc004f1c31449e7935cfd910d55e67017e0",
+  "rows": [
+    {
+      "mode": "complete",
+      "original_path": "/mnt/v/masseffect/me1-sw2/out/t3179/run-complete-e6c90324b1bc4b85861fb571e78e76d1/sdmc:/switch/joint-main.jsonl",
+      "fixture": "scripts/t3213/regression/complete.jsonl",
+      "sha256": "d1ed11395c436521d61de8ae9cfa88b5d459b7f2fd427d5d6e758687af8b006d"
+    },
+    {
+      "mode": "two-cuts",
+      "original_path": "/mnt/v/masseffect/me1-sw2/out/t3179/run-two-cuts-11d89ad99e7745fc89cc85325e681cae/sdmc:/switch/joint-main.jsonl",
+      "fixture": "scripts/t3213/regression/two-cuts.jsonl",
+      "sha256": "585de869889c5173b5c2109f36ed5a592e2e6565332d9fc4f6de025b9418a408"
+    },
+    {
+      "mode": "five-cuts",
+      "original_path": "/mnt/v/masseffect/me1-sw2/out/t3179/run-five-cuts-eb20e9233b1a452781c1ec1ca08e8d0e/sdmc:/switch/joint-main.jsonl",
+      "fixture": "scripts/t3213/regression/five-cuts.jsonl",
+      "sha256": "d09bfce7f8cfc30c40baf0c6c0a546467c57d98b4432fcb96268c76f84d7f6e3"
+    }
+  ]
+}

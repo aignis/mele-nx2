@@ -1,3 +1,4 @@
+raise SystemExit("T3179 bank qualification withdrawn by T3212; run scripts/t3213/test.py with strict C0..C3 and duplicate admission checks")
 from pathlib import Path
 import subprocess,json,importlib.util
 W=Path(__file__).resolve().parents[2];G=['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git']

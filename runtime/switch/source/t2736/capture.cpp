@@ -40,6 +40,7 @@ std::atomic<bool> admission_request{};
 bool explicit_admission_arm=false;
 std::atomic<bool> joint_started{},joint_end_requested{},joint_tail_seen{};
 std::atomic<uint64_t> joint_cuts{};
+std::atomic<uint64_t> joint_done3_cuts{UINT64_MAX};
 
 struct TicketCapture {
  std::atomic<bool> manual{},waiting{},started{};
@@ -55,9 +56,13 @@ std::atomic<bool> hold{};
 Fv2Hash prefix;
 std::thread worker;FILE* file{};std::string partial;uint64_t epoch{},disk_limit{},written_bytes{},written{},discarded{};
 void fail(unsigned why){unsigned zero=0;if(failure.compare_exchange_strong(zero,why))visible.store(256+why,std::memory_order_release);enabled.store(0,std::memory_order_release);closing=true;}
-void joint_begin_capture(){joint_cuts=0;joint_end_requested=false;joint_tail_seen=false;lift_joint_begin(epoch);joint_started=true;}
+void joint_begin_capture(){joint_cuts=0;joint_done3_cuts=UINT64_MAX;joint_end_requested=false;joint_tail_seen=false;lift_joint_begin(epoch);joint_started=true;}
 void joint_cut_capture(){if(joint_started)lift_joint_cut(epoch,joint_cuts.fetch_add(1));}
-void joint_end_capture(){if(joint_started&&!joint_end_requested.exchange(true)){lift_joint_end();lift_vc_present_close();}}
+bool joint_cut_ready(){return joint_cuts.load()>=4&&joint_done3_cuts.load()!=UINT64_MAX&&joint_cuts.load()>joint_done3_cuts.load();}
+void joint_end_capture(bool force=false){
+ if(!force&&ticket_capture.manual&&!failure.load()&&ticket_capture.completed==3&&!joint_cut_ready())return;
+ if(joint_started&&!joint_end_requested.exchange(true)){lift_joint_end();lift_vc_present_close();}
+}
 void finish_tickets(){
  while(!closing.load()||calls.load())std::this_thread::sleep_for(std::chrono::milliseconds(1));
  enabled=false;joint_end_capture();if(failure.load()||ticket_capture.completed!=3)r0seg_abort();r0p_end();r0seg_end();r0x_export(ticket_capture.path.c_str(),failure.load()||ticket_capture.completed!=3);
@@ -108,6 +113,7 @@ void run(){
 }
 }
 extern "C" int lift_r0v3_ticket_capture() noexcept {return ticket_capture.manual;}
+extern "C" uint64_t lift_r0v3_done3_cut_count() noexcept {return joint_done3_cuts.load();}
 extern "C" int lift_r0v3_ticket_allowed(uint64_t t) noexcept {return !ticket_capture.manual||(enabled.load(std::memory_order_acquire)&&slot_for(t)>=0);}
 extern "C" void lift_r0v3_admit(uint64_t t,unsigned expected) noexcept {
  if(!ticket_capture.manual||closing||(!ticket_capture.waiting&&!enabled))return;
@@ -161,16 +167,17 @@ extern "C" void lift_r0v3_ack_status(){
   visible.compare_exchange_strong(value,4,std::memory_order_acq_rel);
 }
 extern "C" int lift_r0v3_enabled(){
- // T2736::Emit gates all events through this ABI. Permit the one final real RV_FRAME
- // after DONE(3); the event consumer still rejects every non-frame while CP is disabled.
- return enabled.load(std::memory_order_acquire)||(joint_started&&closing&&!joint_tail_seen);
+ // Keep actual frame cuts until C0..C3 and one cut after DONE(3) exist.
+ // Non-frame events are still excluded after the selected CP work completes.
+ return enabled.load(std::memory_order_acquire)||(joint_started&&closing&&!joint_end_requested);
 }
 extern "C" void lift_r0v3_fail(uint32_t why) noexcept {if(enabled.load())fail(why);}
 extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) noexcept {
  if(!enabled.load(std::memory_order_acquire)){
-  // DONE(3) can precede the pending presentation's RV_FRAME. Preserve that final real cut,
-  // without reopening CP capture, before T3161's deferred PresentEnd closes its recorder.
-  if(e&&e->kind==RV_FRAME&&joint_started&&closing&&!joint_tail_seen.exchange(true))joint_cut_capture();
+  if(e&&e->kind==RV_FRAME&&joint_started&&closing&&!joint_end_requested){
+   joint_cut_capture();r0seg_frame();r0p_frame();
+   if(joint_cut_ready()){joint_tail_seen=true;joint_end_capture();}
+  }
   return;
  }
  calls.fetch_add(1);
@@ -183,7 +190,7 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
   if(e->kind==RV_CP_DONE){int i=slot_for(e->ticket);if(i<0){calls.fetch_sub(1);return;}auto& slot=ticket_capture.slots[i];
    if(!slot.done&& !r0seg_ticket_ok(e->ticket)){fail(13);calls.fetch_sub(1);return;}
    if(slot.bound!=slot.expected){fail(12);calls.fetch_sub(1);return;}
-   if(!slot.done.exchange(true)&&ticket_capture.completed.fetch_add(1)+1==3){enabled=false;visible=2;closing=true;}
+   if(!slot.done.exchange(true)&&ticket_capture.completed.fetch_add(1)+1==3){joint_done3_cuts=joint_cuts.load();enabled=false;visible=2;closing=true;}
   }
  }
  if(e&&e->kind==RV_BIND&&e->ticket)r0p_bind(e->task,e->ticket);
@@ -241,9 +248,13 @@ extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
  joint_begin_capture();r0p_begin(path);r0seg_begin(path,explicit_admission_arm);visible.store(1,std::memory_order_release);enabled.store(1,std::memory_order_release);return 0;
 }
 extern "C" void lift_r0v3_stop(){
+ if(ticket_capture.manual&&ticket_capture.started&&!joint_cut_ready()){
+  lift_capture_io_report("joint_missing_C3_or_post_DONE_cut",EINVAL);
+  unsigned zero=0;failure.compare_exchange_strong(zero,16);visible=256+failure.load();
+ }
  if(ticket_capture.manual&&!settled){ticket_capture.waiting=false;unsigned zero=0;failure.compare_exchange_strong(zero,10);}
  if(enabled.exchange(0)){unsigned zero=0;if(failure.compare_exchange_strong(zero,10))visible.store(266,std::memory_order_release);}
- closing=true;if(worker.joinable())worker.join();joint_end_capture();r0p_end();r0seg_end();if(!ticket_capture.manual&&r0p_mode()!=0){visible.store(failure.load()?256+failure.load():7);settled=true;}
+ closing=true;if(worker.joinable())worker.join();joint_end_capture(true);r0p_end();r0seg_end();if(!ticket_capture.manual&&r0p_mode()!=0){visible.store(failure.load()?256+failure.load():7);settled=true;}
 }
 extern "C" void lift_r0v3_arm(){
  if(enabled.load()||!settled.load())return;
