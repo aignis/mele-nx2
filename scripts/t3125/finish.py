@@ -19,7 +19,7 @@ checks={
 }
 # Check all callers of r0seg lifecycle in the final capture object code by restricted symbol disassembly.
 nm=subprocess.check_output(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm',str(E)],text=True)
-callers=[l.split()[-1] for l in nm.splitlines() if len(l.split())>=3 and l.split()[-2] in ['t','T'] and ('r0v3' in l.split()[-1] or 'Writer' in l.split()[-1])]
+callers=[l.split()[-1] for l in nm.splitlines() if len(l.split())>=3 and l.split()[-2] in ['t','T','W','w'] and ('r0v3' in l.split()[-1] or 'Writer' in l.split()[-1])]
 extra=''.join(subprocess.check_output([objdump,'-d','--disassemble='+n,str(E)],text=True) for n in callers)
 (O/'capture-paths.dis').write_text(extra)
 checks['capture_closes_segments']=bool(re.search(r'\b(?:bl|b)\s+[0-9a-f]+ <r0seg_end>',extra))
@@ -28,3 +28,4 @@ checks['frame_cuts_segments']=bool(re.search(r'\b(?:bl|b)\s+[0-9a-f]+ <r0seg_fra
 v=json.loads((O/'verification.json').read_text());i=json.loads((O/'identity.json').read_text());d=json.loads((O/'delta.json').read_text())
 r=dict(task='T3125',status='LINK_QEMU_CHECK_NRO_LIFECYCLE_PASS_REVIEW_ISA_PENDING',commit=i['commit'],base='out/t3084/identity.json',producer='d8dbf9b855251d6f257b1ab73c219ca0e25c6d51',objects=d['rows'],checks=checks,qemu='out/t3125/qemu-reused.json',artifacts={p.name:dict(sha256=sha(p),bytes=p.stat().st_size) for p in [E,O/'switch.elf',O/'switch.map',O/'T3125-manual-ticket-cpu.nro']},coverage='PARTIAL_DIAGNOSTIC; inherited retained by hash only',limits=['Independent review and incremental relocated ISA pending','No FTP or physical timing/SVC permission validation'])
 (O/'receipt.json').write_text(json.dumps(r,indent=2));print(json.dumps(r['artifacts'],indent=2))
+
