@@ -32,7 +32,12 @@ for name in ['entry-16777219','entry-1000000000']:
  boundary=next(l for l in lines if l.startswith('T2995_BOUNDARY'));bf=fields(boundary);assert int(bf['entered'])==len(enters) and int(bf['returned'])==len(returns) and int(bf['pending'])==pending
  rows=[l for l in lines if l.startswith('BOUNDARY_PENDING')];assert len(rows)==pending
  traces.append(dict(name=name,boundary=boundary,cpu=next(l for l in lines if l.startswith('CPU ')),constructors_entered=enters,constructors_returned=returns,allocations=allocations,allocation_results=results,pending=rows,heap=next(l for l in lines if l.startswith('HEAP_BOUNDARY ')),unresolved=[l for l in lines if l.startswith(('UNRESOLVED_IMPORT','UNACCREDITED_PROVIDER'))]))
-for key in ['boundary','cpu','constructors_entered','constructors_returned','allocations','allocation_results','pending','heap','unresolved']:assert traces[0][key]==traces[1][key],key
+for t in traces:
+ assert int(t['constructors_returned'][1]['rax'],16)==int(t['name'].split('-')[1])
+for key in ['boundary','cpu','constructors_entered','allocations','allocation_results','pending','heap','unresolved']:assert traces[0][key]==traces[1][key],key
+for i,(a,b) in enumerate(zip(traces[0]['constructors_returned'],traces[1]['constructors_returned'])):
+ assert {k:v for k,v in a.items() if not(i==1 and k=='rax')}=={k:v for k,v in b.items() if not(i==1 and k=='rax')}
+
 with zipfile.ZipFile(out/'traces.zip','w',zipfile.ZIP_DEFLATED) as z:
  for n in ['entry-16777219.log','entry-1000000000.log','cpp.log','f4.log','tail.log']:z.write(out/n,n)
 e=dict(task='T2995',status='PASS',compiled_commit=r['commit'],artifact_root=str(out),binary_sha256=r['binary_sha256'],source_checks=checks,allocator_identical_to_T2993=allocator,composition=composition,traces=traces,trace_archive_sha256=hashlib.sha256((out/'traces.zip').read_bytes()).hexdigest(),limits=['Inherited guard fixture and deferred scheduler; no complete boot or Switch validation. F4 parity only prior first-constructor slice.','No invented semantics or native fallback; existing generated CFG cases composed on demand; first unresolved dependency stops explicitly.'])
