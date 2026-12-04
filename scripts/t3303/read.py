@@ -74,6 +74,9 @@ def read(spec):
  out['clock_coverage']=False;out['common_clock_reports']={}
  try:
   for phase in out['phases']:
+   if phase['phase']=='joint' and 'segments_trace' in phase['artifacts']:
+    expected=dict(out['identity'],phase=phase['phase'],epoch=phase['epoch'],generation=phase['generation'])
+    out['common_clock_reports']['joint']=joint.module('t3318').read(phase['artifacts']['joint_trace']['path'],phase['artifacts']['segments_trace']['path'],expected);continue
    path=spec['common_clock_traces'][phase['phase']];artifact=phase['artifacts']['common_clock_trace']
    require(Path(path).resolve()==Path(artifact['path']),'clock file from another phase')
    expected=dict(out['identity'],phase=phase['phase'],epoch=phase['epoch'],generation=phase['generation'])

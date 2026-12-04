@@ -1,4 +1,5 @@
 #include "lift_capture_exit.h"
+#include "t3318_clock.h"
 #include <cerrno>
 // SPDX-License-Identifier: MIT
 #include "t3187_ledger.h"
@@ -9,7 +10,7 @@ extern "C" const char* lift_session_build(void);
 extern "C" const char* lift_session_run(void);
 extern "C" int lift_session_path(char*,size_t,const char*);
 namespace {std::mutex mutex;std::atomic<bool> active{};std::atomic<unsigned> status{};T3187::Ledger ledger;uint64_t capture{},used{},events{},loss{},lives{};
-struct Frame {uint64_t id;int n;T3187::Totals totals;std::array<LiftFrameThread,128> threads;};std::array<Frame,16> frames;
+struct Frame {LiftClockPoint clock;uint64_t id;int n;T3187::Totals totals;std::array<LiftFrameThread,128> threads;};std::array<Frame,16> frames;
 struct Event {unsigned op,kind;uint64_t token,detail;LiftFrameThread point;};std::array<Event,8192> event;
 struct Life {int exit;LiftFrameThread point;};std::array<Life,256> life;
 void Note(unsigned op,unsigned kind,uint64_t token,const LiftFrameThread& p,uint64_t detail=0){if(events<event.size())event[events++]={op,kind,token,detail,p};else ++loss;}
@@ -19,7 +20,7 @@ extern "C" void lift_frame_begin(uint64_t id){std::lock_guard g(mutex);if(active
 extern "C" uint64_t lift_frame_wait_begin_detail(unsigned kind,uint64_t detail){if(!active.load())return 0;std::lock_guard g(mutex);LiftFrameThread p{};if(!active)return 0;int read=lift_threads_frame_main(&p,1);if(!read)return 0;if(read<0){++ledger.sums.errors;ledger.broken=true;Note(4,kind,0,p,detail);return 0;}uint64_t token=ledger.Enter(kind,p);Note(token?1:5,kind,token,p,detail);return token;}
 extern "C" uint64_t lift_frame_wait_begin(unsigned kind){return lift_frame_wait_begin_detail(kind,0);}
 extern "C" void lift_frame_wait_end(uint64_t token){if(!token||!active.load())return;std::lock_guard g(mutex);LiftFrameThread p{};if(!active)return;int read=lift_threads_frame_main(&p,1);if(!read)return;if(read<0){++ledger.sums.errors;ledger.broken=true;Note(4,0,token,p);return;}unsigned kind=ledger.depth?ledger.stack[ledger.depth-1].kind:0;ledger.Leave(token,p);Note(2,kind,token,p);}
-extern "C" void lift_frame_cut(uint64_t id,uint64_t cut){if(!active.load())return;std::lock_guard g(mutex);if(!active)return;if(id!=capture||used==frames.size()){++loss;return;}auto& f=frames[used++];f={};f.id=cut;f.n=lift_threads_frame_all(f.threads.data(),f.threads.size());if(f.n<1){++loss;++ledger.sums.errors;ledger.have=false;return;}f.totals=ledger.Cut(f.threads[0]);Note(3,0,cut,f.threads[0]);}
+extern "C" void lift_frame_cut(uint64_t id,uint64_t cut){if(!active.load())return;std::lock_guard g(mutex);if(!active)return;if(id!=capture||used==frames.size()){++loss;return;}auto& f=frames[used++];f={};f.id=cut;f.n=lift_threads_frame_all(f.threads.data(),f.threads.size());if(f.n<1){++loss;++ledger.sums.errors;ledger.have=false;return;}f.clock=lift_clock_read(false);auto& main=f.threads[0];main.handle=f.clock.handle;main.tid=f.clock.tid;main.generation=f.clock.generation;main.ticks=f.clock.cpu;main.frequency=f.clock.frequency;main.rc=f.clock.rc;main.wall_begin=f.clock.frequency?uint64_t((__uint128_t(f.clock.before)*1000000000)/f.clock.frequency):0;main.wall_end=f.clock.frequency?uint64_t((__uint128_t(f.clock.after)*1000000000)/f.clock.frequency):0;f.totals=ledger.Cut(main);Note(3,0,cut,f.threads[0]);}
 extern "C" void lift_frame_lifetime_result(int exited,int slot,int role,uint64_t generation,uint32_t handle,int result){if(!active.load())return;std::lock_guard g(mutex);if(!active)return;LiftFrameThread p{};lift_threads_frame_one(handle,slot,role,generation,&p);if(result)p.rc=result;if(lives<life.size())life[lives++]={exited,p};else ++loss;}
 extern "C" void lift_frame_lifetime_role(int e,int s,int r,uint64_t g,uint32_t h){lift_frame_lifetime_result(e,s,r,g,h,0);}
 extern "C" void lift_frame_lifetime(int e,int s,uint64_t g,uint32_t h){lift_frame_lifetime_role(e,s,0,g,h);}
@@ -32,3 +33,5 @@ extern "C" void lift_frame_end(){if(!active.exchange(false))return;std::lock_gua
 }
 
 extern "C" const char* lift_frame_status_text(){switch(status.load()){case 1:return "FRAMECPU: ACTIVO";case 2:return "FRAMECPU: CERRADO, limites/CPU en JSON";case 3:return "FRAMECPU: ERROR archivo";case 4:return "FRAMECPU: INCOMPLETO, consultar errores";default:return "FRAMECPU: OFF";}}
+
+extern "C" int lift_frame_clock_endpoint(uint64_t id,uint64_t cut,LiftClockPoint* p){std::lock_guard g(mutex);if(!p||id!=capture||!used||frames[used-1].id!=cut)return 0;*p=frames[used-1].clock;return 1;}

@@ -59,7 +59,10 @@ def read(spec):
  result['clock_coverage']=False
  try:
   clock=module('t3310');expected=dict(build=spec['build'],run=spec['run'],marker=spec['marker'],phase=spec['phase'],epoch=spec['epoch'],generation=spec['generation'])
-  result['interval_concurrency']=clock.read(source('common_clock_trace'),expected);result['clock_coverage']=result['interval_concurrency']['eligible']
+  if 'segments_trace' in spec:
+   result['interval_concurrency']=module('t3318').read(source('joint_trace'),source('segments_trace'),expected)
+  else:result['interval_concurrency']=clock.read(source('common_clock_trace'),expected)
+  result['clock_coverage']=result['interval_concurrency']['eligible']
   if result['clock_coverage']:
    for f in result['frames']:
     intervals=[q for q in result['interval_concurrency']['intervals'] if q.get('role')=='main' and q.get('begin_cut')==f['begin_cut'] and q.get('end_cut')==f['end_cut']]

@@ -13,6 +13,14 @@
 #include <fstream>
 #include <filesystem>
 #include <thread>
+#include <atomic>
+#include <time.h>
+extern "C" int __wrap_clock_gettime(clockid_t id,struct timespec* t){static std::atomic<unsigned long long> tick{1000000};auto v=tick.fetch_add(10000);if(id==CLOCK_THREAD_CPUTIME_ID)v/=4;t->tv_sec=v/1000000000;t->tv_nsec=v%1000000000;return 0;}
+#include <future>
+#include <functional>
+#include <condition_variable>
+#include <mutex>
+struct Worker {std::mutex m;std::condition_variable cv;std::function<void()> job;bool stop=false;std::thread t;Worker():t([this]{std::unique_lock l(m);for(;;){cv.wait(l,[&]{return stop||bool(job);});if(stop)return;auto f=std::move(job);job={};l.unlock();f();l.lock();}}){}~Worker(){{std::lock_guard l(m);stop=true;}cv.notify_one();t.join();}void run(std::function<void()> f){std::promise<void> done;auto future=done.get_future();{std::lock_guard l(m);job=[&]{f();done.set_value();};}cv.notify_one();future.get();}};
 extern "C" void bank_counts(unsigned*,unsigned*,unsigned*,unsigned*);
 static unsigned final_count;
 extern "C" void lift_capture_exit_finalize(){++final_count;}
@@ -45,12 +53,14 @@ int main(int argc,char**argv){
   lift_off_bench_poll(101001);assert(lift_capture_phase()==LIFT_CAPTURE_JOINT);lift_r0v3_poll_capture();
   // Old sample belongs to an earlier generation and must be discarded.
   R0CpuSample stale{};stale.flags=1;stale.generation=0;stale.ticket=99;
+  Worker cp;
   for(uint64_t t=101;t<=103;++t){
    lift_r0v3_admit(t,1);r0s_stop(&stale);assert(lift_r0v3_ticket_allowed(t));lift_joint_admit(t);
    lift_joint_present_begin(1,t);lift_joint_wait(t);
    if(t==101)event(RV_FRAME); // C0
-   event(RV_BIND,t,t+1000);T3018::Enter(t,t+1000);{T3018::Packet p(0,0xc0001000);}T3018::Leave();event(RV_CP_DONE,t);
-   if(t<103)event(RV_FRAME); // C1,C2
+   cp.run([&]{event(RV_BIND,t,t+1000);T3018::Enter(t,t+1000);{T3018::Packet p(0,0xc0001000);}});
+   if(t<103)event(RV_FRAME); // C1,C2 cross a live CP segment
+   cp.run([&]{T3018::Leave();event(RV_CP_DONE,t);});
    if(!drain||t!=103)lift_joint_present_end(1,t,1);
   }
   assert(lift_capture_cp_status()==0);assert(!lift_capture_image_claim(&mark));
