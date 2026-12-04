@@ -27,7 +27,11 @@ report=dict(task='T3203',status='SUBSTITUTIONS_PREPARED_PRELINK_BLOCKED',buffer_
 parity=R/'out/t3206/receipt.json'
 if parity.exists():
  proof=json.loads(parity.read_text());chosen=proof['selected_object'];assert proof['result']=='PASS_INPUT_PARITY' and all(r['match'] for r in proof['checks']) and sha(chosen['path'])==chosen['sha256'];report['writer_delta'].update(object_pending=False,object=chosen,parity_receipt=str(parity),parity_sha256=sha(parity),final_T3192_revalidation_pending=True)
+combined=R/'out/t3208/handoff.json'
+if combined.exists():
+ ready=json.loads(combined.read_text());chosen=next(r for r in ready['objects'] if r['member']=='t3161_joint.o');assert sha(chosen['path'])==chosen['sha256'] and sha(chosen['receipt'])==chosen['receipt_sha256'];report['writer_delta'].update(object=chosen,final_T3192_revalidation_pending=False,combined_handoff=str(combined))
 (O/'prelink.json').write_text(json.dumps(report,indent=2)+'\n');print('Prepared buffer + E4 writer delta; joint-main counted once');print([(r['member'],r['status']) for r in rows])
+
 
 
 
