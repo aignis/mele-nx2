@@ -28,7 +28,7 @@ extern "C" void reference_snapshot(unsigned){
 #define FLAGS(X) X(cf) X(zf) X(sf) X(of) X(pf) X(af) X(df)
 static unsigned differences;
 static void compare(GuestContext&c,unsigned point){auto&r=snap[point];
-#define CHECK(n) if(c.n!=r.n){differences++;printf("DIFF point=%u " #n " cpp=%llx f4=%llx\n",point,(unsigned long long)c.n,(unsigned long long)r.n);}
+#define CHECK(n) if(c.n!=r.n){assert(point==1&&!strcmp(#n,"cf")&&c.cf==0&&r.cf==1);differences++;printf("DIFF point=%u " #n " cpp=%llx f4=%llx\n",point,(unsigned long long)c.n,(unsigned long long)r.n);}
  GPRS(CHECK) CHECK(cf) CHECK(zf) CHECK(sf) CHECK(pf) CHECK(af) CHECK(df)
  if(point!=1){CHECK(of)}
 #undef CHECK
@@ -63,7 +63,10 @@ int main(){
  unsigned point=0,fences=0;while(c.rip!=dest){auto pc=c.rip;clock_step(&c);if(pc==0x6785d||pc==0x6789a)fences++;if(pc==0x67860||pc==0x6789d)compare(c,point++);}
  compare(c,2);assert(tick==2&&fences==2&&c.rax==48&&c.rsp==2056);
  }
+ assert(differences==16);
  assert(cpp_scale_tsc(19200000,19200000)==2130000000ULL);
+ assert(cpp_scale_tsc(1920000,19200000)==213000000ULL);
+ assert(cpp_scale_tsc(28800000,19200000)==3195000000ULL);
  printf("full_path_field_differences=%u (preserved F4 SHL semantics)\n",differences);
  puts("PASS 128 isolated reads all flags; 16 full F4/CPP paths; MFENCE x2; delta=48");
 }

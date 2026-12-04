@@ -1,6 +1,6 @@
 """Generate overlapping PCs independently and compare QEMU against x86 stack oracle."""
 from pathlib import Path
-import subprocess,hashlib,tarfile,io,json,sys,time,datetime
+import subprocess,hashlib,tarfile,io,json,sys,time,datetime,shutil
 W=Path(__file__).resolve().parents[2];O=Path('V:/masseffect/me1-sw2/out/t2920');O.mkdir(exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 linux=lambda p:'/mnt/v/'+str(p.resolve()).replace('\\','/')[3:]
@@ -24,6 +24,8 @@ cmd('generate',['C:/Program Files/Go/bin/go.exe','run','-mod=vendor','./cmd/t292
 prior=Path('V:/masseffect/me1-sw2/out/t2903/final/sources')
 for n in ['machine.h','recomp_context.h','flags.h']:(O/n).write_bytes((prior/n).read_bytes())
 for n in ['bank.cpp','bridge.S','clock.h']:export('tests/t2920/'+n,O/n)
+assert (W/'tests/t2873/clock.h').read_bytes()==(W/'tests/t2920/clock.h').read_bytes()
+export('tests/t2920/SWARC-LICENSE',O/'SWARC-LICENSE')
 (O/'machine.h').write_text('#include "clock.h"\n'+(O/'machine.h').read_text(encoding='utf-8-sig'))
 for n in ['guest_context.h','guest_context.S','guest_context_abi.h']:export('runtime/bare/'+n,O/n)
 import re
@@ -49,6 +51,8 @@ assert body.count('dmb ish')==2
 compiled={p.name:sha(p) for p in O.iterdir() if p.suffix in ('.h','.cpp','.S')}
 cc=['wsl','-d','Ubuntu','--','/usr/lib/llvm-19/bin/clang++','--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-std=c++17','-O2','-nostdinc++','-nostdlib++','-fno-exceptions','-fno-rtti','-fno-strict-aliasing','-static','-march=armv8.4-a','-DT2920_INJECT','-I'+linux(O)]
 cmd('build-arm64',cc+[linux(O/n) for n in ['bank.cpp','clock.cpp','reference.S','bridge.S','guest_context.S']]+['-o',linux(O/'paired.elf')])
+# Compile the production counter provider separately: injection is bank-only.
+cmd('build-production-clock',[x for x in cc if x!='-DT2920_INJECT']+['-c',linux(O/'clock.cpp'),'-o',linux(O/'production-clock.o')])
 a=cmd('qemu',['wsl','-d','Ubuntu','--','qemu-aarch64-static','-cpu','max',linux(O/'paired.elf')]);b=cmd('qemu-repeat',['wsl','-d','Ubuntu','--','qemu-aarch64-static','-cpu','max',linux(O/'paired.elf')]);assert a==b
 assert all(sha(O/n)==h for n,h in compiled.items())
 preserved={}
@@ -56,5 +60,5 @@ for task,ref,key in [('t2903','501ada9c:metadata/tasks/T2910/receipt.json','t290
  old=json.loads(subprocess.check_output(['git','show',ref],cwd=W))
  base=Path('V:/masseffect/me1-sw2/out')/task/('final' if task=='t2903' else 'sources')
  for n,h in old[key].items():assert sha(base/n)==h;preserved[str(base/n)]=h
-receipt=dict(task='T2920',code_commit=commit,source_blobs=blobs,compiled=compiled,commands=commands,reference_source_sha256=sha(src),reference_transform='extract 0x67850; replace only two counter scaling sequences with identical already-scaled stamps; capture after each read; MFENCE retained',preserved=preserved,result='RDTSC_PASS_FULL_CHAIN_CF_DIVERGENCE_RECORDED',limits=['RDTSC flags all64 combinations isolated C++; full F4 comparison 16 incoming NZCV combinations PF=1 AF=0 due to historical SHL missing PF update.','At second RDTSC compare all defined flags; OF/AF after SHL32 are undefined. No frequency/latency measurement, NRO or full corpus claim.'],artifacts={p.name:sha(p) for p in O.iterdir() if p.is_file()},utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+receipt=dict(task='T2920',code_commit=commit,source_blobs=blobs,compiled=compiled,commands=commands,upstream=dict(project='JTM-rootstorm/SwARc',commit='9170ecc1ebea55ef48a0a7b9c10882711dd3c213',path='tools/lifter_x86/emit.cpp',url='https://github.com/JTM-rootstorm/SwARc/blob/9170ecc1ebea55ef48a0a7b9c10882711dd3c213/tools/lifter_x86/emit.cpp',license='MIT; Copyright (c) 2026 JT',license_sha256=sha(O/'SWARC-LICENSE'),reuse='EDX:EAX split; provider adapted to F4 2.13GHz instead of upstream 3GHz'),free_gb={d:shutil.disk_usage(d+':/').free/2**30 for d in ['C','V']},reference_source_sha256=sha(src),reference_transform='extract 0x67850; replace only two counter scaling sequences with identical already-scaled stamps; capture after each read; MFENCE retained',preserved=preserved,result='RDTSC_PASS_FULL_CHAIN_CF_DIVERGENCE_RECORDED',limits=['RDTSC flags all64 combinations isolated F4/CPP; full F4 comparison 16 incoming NZCV combinations PF=1 AF=0 due to historical SHL missing PF update.','At second RDTSC compare all defined flags; OF/AF after SHL32 are undefined. No frequency/latency measurement, NRO or full corpus claim.'],artifacts={p.name:sha(p) for p in O.iterdir() if p.is_file()},utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
 (O/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');meta=W/'metadata/tasks/T2920';meta.mkdir(parents=True,exist_ok=True);(meta/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(receipt['result'])
