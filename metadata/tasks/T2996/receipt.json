@@ -1,0 +1,41 @@
+{
+  "task": "T2996",
+  "status": "PACKAGED_GATES_PASS_PENDING_NEW_REVIEW_AND_ISA",
+  "link_receipt": "out/t2996/link-receipt.json",
+  "artifacts": [
+    {
+      "path": "out/t2996/t2994-composed.elf",
+      "sha256": "c0380f02ee575add2d1547f9a58417a962fa768dc1008479003e7550020cd643",
+      "bytes": 28192192
+    },
+    {
+      "path": "out/t2996/t2994-package.elf",
+      "sha256": "f3936e47454c4e9cfc8b7c41d5b640c96705ea8b3da7a3f3df8b7bb5142fcd1b",
+      "bytes": 28192192
+    },
+    {
+      "path": "out/t2996/t2994-profiler.nro",
+      "sha256": "a10e99eeacfa4efe41a63c87ee390861181a2a48e39ccb4b4613200fbdadca56",
+      "bytes": 18935864
+    },
+    {
+      "path": "out/t2996/t2994-composed.map",
+      "sha256": "a9b8a9cf20ccd05beb0fd6f6b594659c71682b8c3159e938e44fb5505cade3f8",
+      "bytes": 21293857
+    }
+  ],
+  "check_nro": "PASS",
+  "qemu": "fresh execution of T2905 fiber/exception banks; not Horizon/startup validation",
+  "physical": false,
+  "ftp_connections": 0,
+  "provenance": "PARTIAL_DIAGNOSTIC; inherited archives conserved by hash, no global source-object claim",
+  "base_commit": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "source_delta": "99ce9ab693651288b3ed971b5e915201c74039f1",
+  "fork_commit": "36da2d50b1f87aea0d88e16c25155397ad1affb4",
+  "visible_name": "T2994 Profiler Startup Probe",
+  "sd_log": "sdmc:/switch/t2994-profiler.log",
+  "qemu_binding": "out/t2996/qemu-binding.json",
+  "host_test": "out/t2996/host-test.log",
+  "review": "PENDING independent review and ISA; no FTP",
+  "utc": "2026-12-04T09:28:25.163757+00:00"
+}

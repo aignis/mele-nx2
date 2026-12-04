@@ -1,0 +1,13 @@
+{
+  "task": "T2980",
+  "checked_by": "T2996",
+  "status": "INCOMPLETE_NO_RELAUNCH",
+  "completed_legs": 5,
+  "expected_legs": 16,
+  "session_4219": "Unknown process id; no matching local tree_pairs.py process",
+  "last_adb_record": "2026-12-04T09:21:29.432995+00:00",
+  "evaluation_exists": false,
+  "reason": "Not established; leg 05-block has no captured completed stdout. Cannot run final_tree.py without 16 legs.",
+  "evidence": "out/t2980/thor-tree",
+  "internal_prefix": "Complete eight direct pairs retained in out/t2980/prefix-receipt.json"
+}
