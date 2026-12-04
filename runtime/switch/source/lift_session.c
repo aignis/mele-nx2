@@ -207,8 +207,12 @@ int lift_profile_sample(uint64_t tick, int final) {
     __atomic_store_n(&telemetry_tick, tick, __ATOMIC_RELAXED);
     extern void t63_gate_format(char*,size_t) __attribute__((weak));
     if(t63_gate_format)t63_gate_format(gate,sizeof gate);
+    extern int lift_vc_present_boundary(uint64_t*) __attribute__((weak));
+    uint64_t before=0,after=0; int bv=lift_vc_present_boundary?lift_vc_present_boundary(&before):0;
     uint64_t seq = ++telemetry_seq;
     int n = profile_source ? profile_source(payload, sizeof payload, profile_context) : 0;
+    int av=lift_vc_present_boundary?lift_vc_present_boundary(&after):0;
+    char present_bridge[160]; snprintf(present_bridge,sizeof present_bridge," present_bridge_valid=%d present_before=%llu present_after=%llu",bv && av && before==after,(unsigned long long)before,(unsigned long long)after);
     int ok = 0;
     if (n < 0) payload[0] = 0;
     if (n >= 0 && (size_t)n >= sizeof payload) (void)lift_session_append_profile("", PROFILE_LIMIT, final);
@@ -217,10 +221,10 @@ int lift_profile_sample(uint64_t tick, int final) {
         if (n > 0) payload[n] = 0;
         int cn = lift_threads_sample_cpu(cpu_buf, sizeof cpu_buf, final);
         if (cn <= 0 || (size_t)cn >= sizeof cpu_buf) cpu_buf[0] = 0;
-        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s%s%s%s%s\n",
+        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s%s%s%s%s%s\n",
                            session_build, session_run, (unsigned long long)tick, (unsigned long long)seq,
                            lift_telemetry_errno(), 0, n < 0, final, payload,
-                           cpu_buf[0] ? " " : "", cpu_buf, clocks, vkpc[0] ? " " : "", vkpc, gate[0] ? " " : "", gate);
+                           cpu_buf[0] ? " " : "", cpu_buf, clocks, vkpc[0] ? " " : "", vkpc, gate[0] ? " " : "", gate, present_bridge);
         if (len > 0 && (size_t)len < sizeof line) ok = lift_session_append_profile(line, (unsigned long)len, final);
     }
     unlock(&sample_lock); return ok;
