@@ -1152,12 +1152,42 @@ def cmd_probe_profile(args):
     return 0 if receipt['complete'] else 3
 
 
+def cmd_f1_ready(args):
+    out=Path(args.output).resolve();out.mkdir(parents=True,exist_ok=False)
+    r=dict(task='T3135',complete=False,closed=False,originals=[],actions=[]);ftp=None
+    def save():write_json(out/'receipt.json',r)
+    try:
+        ftp=ftp_connect(args.host,args.port,args.timeout)
+        paths=['/me1/calibration.enable','/me1/autobench.cfg','/switch/me1-r0v3.cfg','/switch/me1-r0v3.scene','/switch/me1-gpu-scale.cfg']
+        for path in paths:
+            parent=posixpath.dirname(path);name=posixpath.basename(path);names=list_entries(ftp,parent)
+            rec=dict(remote=path,exists=name in names);r['originals'].append(rec);save()
+            if rec['exists']:
+                rec['backup']=download_file(ftp,path,out/name)
+                if not rec['backup']['complete']:raise ValueError('Backup incomplete')
+                dest=path+'.saved-T3135-original'
+                if posixpath.basename(dest) in names:raise ValueError('Backup collision')
+                cwd_components(ftp,parent);ftp.rename(name,dest);r['actions'].append(dict(source=path,destination=dest));save()
+        r['inventory']={d:list_entries(ftp,d) for d in ['/me1','/switch']}
+        if any(posixpath.basename(p) in r['inventory'][posixpath.dirname(p)] for p in paths):raise ValueError('Marker still present')
+        r['sizes']={p:ftp_size(ftp,p) for p in ['/switch/T3103-mark-capture.nro','/switch/T3125-manual-ticket-cpu.nro']}
+        if list(r['sizes'].values())!=[122687544,122724408]:raise ValueError('NRO SIZE mismatch')
+        r['complete']=True
+    finally:
+        if ftp:
+            try:ftp.quit()
+            finally:ftp.close();r['closed']=True
+        save()
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sw2_ftp", description="Switch 2 (kaiHEN) FTP CLI (never deletes remote files)")
     p.add_argument("--host", default=DEFAULT_HOST, help=f"FTP host (default: {DEFAULT_HOST})")
     p.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"FTP port (default: {DEFAULT_PORT})")
     p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
     sub = p.add_subparsers(dest="cmd", required=True)
+    c=sub.add_parser('f1-ready');c.add_argument('--output',required=True);c.set_defaults(func=cmd_f1_ready)
     pp = sub.add_parser('probe-profile', help='Activate/restore exact independent probe markers with verified originals and no deletion')
     pp.add_argument('--cp', action='store_true', help='Use bounded CP capture opt-in only')
     pp.add_argument('--calibration', action='store_true', help='Use calibration opt-in and quarantine autobench instead of independent probes')
