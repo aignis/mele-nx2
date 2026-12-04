@@ -49,6 +49,9 @@ if __name__ == '__main__':
         sessions['t3143'] = read(a.t3143)
         result['cpu_comparison'] = reader.compare(dict(v1=sessions['f4'], t2592=sessions['t3143']))
         result['wall_comparison'] = [dict(window=f'{35+20*i}-{55+20*i}s', f4_ms=b['wall_ms_frame'], t3143_ms=c['wall_ms_frame'], difference_ms=c['wall_ms_frame']-b['wall_ms_frame'] if None not in (c['wall_ms_frame'], b['wall_ms_frame']) else None) for i,(b,c) in enumerate(zip(sessions['f4']['windows'], sessions['t3143']['windows']))]
+        result['descriptive_comparison_only'] = [dict(window=f'{35+20*i}-{55+20*i}s', f4_ms=b['wall_ms_frame'],t3143_ms=c['wall_ms_frame'],difference_ms=c['wall_ms_frame']-b['wall_ms_frame'] if None not in (b['wall_ms_frame'],c['wall_ms_frame']) else None,comparable=False) for i,(b,c) in enumerate(zip(sessions['f4']['rejected_observations_only'],sessions['t3143']['rejected_observations_only']))]
+        result['le85ms_accredited'] = False
     dest=path(a.output);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:dict(eligible=v['eligible'],reasons=v['reasons'],wall_ms_frame=v['wall_ms_frame'],windows=[dict(frames=w['frames'],seconds=w['seconds'],wall_ms_frame=w['wall_ms_frame'],main_ms_frame=w['main_ms_frame'],cp_ms_frame=w['cp_ms_frame']) for w in v['windows']]) for k,v in sessions.items()},indent=2))
+
 
