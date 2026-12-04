@@ -1,0 +1,67 @@
+{
+  "task": "T2823",
+  "status": "PASS_LIMITED_DIAGNOSTIC_DELIVERY",
+  "reviewed_commit": "444d9e57de635d50fd322dd54c655eaafefb3b0d",
+  "identity_sha256": "ad65b1c12e8eacac8b38b5996398151970ce764c58dd2421fe0cec11baee73e5",
+  "artifact_count": 37,
+  "artifact_hashes": "all match published identity",
+  "off_original_elf_sha256": "54e717849ec2961565b1b67ed13e7a2d68f77ebe0ec4a7c023c560ff5c2952f7",
+  "on_elf_sha256": "b96cef11bf0fe7c9a4caea7418bbbed6485ad549935ad39b25f0957fb0723253",
+  "retained_inputs": 512,
+  "changed_paths": [
+    "metadata/tasks/T2819/bridge-generated-identity.json",
+    "metadata/tasks/T2819/bridge-generated.receipt.json",
+    "metadata/tasks/T2819/build.json",
+    "metadata/tasks/T2819/disk.json",
+    "metadata/tasks/T2819/handlers.csv",
+    "metadata/tasks/T2819/identity.json",
+    "metadata/tasks/T2819/probe.receipt.json",
+    "metadata/tasks/T2819/result.json",
+    "metadata/tasks/T2819/validation.json",
+    "scripts/t2819/build.py",
+    "scripts/t2819/capture.py",
+    "scripts/t2819/chain.py",
+    "scripts/t2819/close.py",
+    "scripts/t2819/compose.py",
+    "scripts/t2819/evaluate.py",
+    "scripts/t2819/prepare.py",
+    "scripts/t2819/probe.c",
+    "scripts/t2819/receipt.py",
+    "scripts/t2819/transform.py",
+    "scripts/t2819/validate.py"
+  ],
+  "excluded_inherited_paths": [
+    "scripts/t2786",
+    "scripts/t2812",
+    "scripts/t1958/replay_objects.py"
+  ],
+  "legs": [
+    {
+      "name": "run-a1-0-off",
+      "binary_sha256": "54e717849ec2961565b1b67ed13e7a2d68f77ebe0ec4a7c023c560ff5c2952f7"
+    },
+    {
+      "name": "run-a1-1-on",
+      "binary_sha256": "b96cef11bf0fe7c9a4caea7418bbbed6485ad549935ad39b25f0957fb0723253"
+    },
+    {
+      "name": "run-a1-2-off",
+      "binary_sha256": "54e717849ec2961565b1b67ed13e7a2d68f77ebe0ec4a7c023c560ff5c2952f7"
+    }
+  ],
+  "windows": 9,
+  "limits": [
+    "Inclusive CPU is CLOCK_THREAD_CPUTIME_ID between entry/exit probes. Includes saved-state probe and timing overhead; excludes the outer entry save and final exit restore, and counter aggregation. Not the uninstrumented per-handler cost.",
+    "Wall counter includes sleeping, preemption and nested callbacks. Inclusive nested invocations can double-count; totals are not disjoint main-CPU attribution.",
+    "Main native thread only. External dispatch is preserved and excluded; child native threads execute ABI-identical diagnostic calls but are not counted.",
+    "Rejection = gate/table refusal before fast handler; fallback = fast handler returned tagged UINT64_MAX; fast = accepted fast return.",
+    "Snapshots are read-only sequential non-atomic reads; counter intervals bracket performance snapshots and differ by their observer overhead. Completed calls only; boundary-spanning calls can include time outside window.",
+    "Per-handler cpu_ms_frame uses the corresponding performance-window flips and is approximate because counter/performance boundaries differ; raw per-call CPU and counts remain the primary instrumented measurements.",
+    "DVFS observed, not locked. OFF/ON/OFF reveals variation/drift but does not permit subtracting a universal per-call diagnostic cost.",
+    "Observed policy7 median differs: OFF 1843200kHz versus ON 3187200kHz. ON/OFF CPU deltas are whole-experiment perturbations including DVFS, not a pure fixed-frequency probe tax. Clean uninstrumented per-handler attribution is unavailable from this experiment.",
+    "Thor CPU bank, not Switch performance, GPU time or rendered FPS. No optimization or NRO. Inherited objects conserved by hash, source-object coverage partial.",
+    "Initial failed pre-window attempt preserved in run-0-off; no completed measurement windows discarded. Reducer identity comes from first measured boundary; transient threads at stabilization-start are outside measured windows."
+  ],
+  "conclusion": "Counts are completed invocations on main native thread; ON times inclusive and intrusive, not uninstrumented handler cost. OFF/ON/OFF +65.40% is observed whole-run perturbation with DVFS/drift; cannot isolate pure instrumentation overhead or infer optimization gain. No Switch or whole-program provenance claim.",
+  "tests_repeated": false
+}
