@@ -1,0 +1,161 @@
+{
+  "task": "T3030",
+  "status": "PREPARED_LOCAL_PASS_REVIEW_ISA_AND_FINAL_FORK_DRIVER_CHECK_PENDING",
+  "verification": {
+    "task": "T3030",
+    "status": "LINK_CHECK_NRO_PASS_REVIEW_ISA_PENDING",
+    "artifacts": {
+      "switch.elf": {
+        "sha256": "984e978b4da16b6fb0039b25aaf57cab488d6e962feb51aa2199ee55879b13a6",
+        "bytes": 16731056
+      },
+      "switch-nx2.elf": {
+        "sha256": "7959d8d5617af1b2dd687a67ef6f13ecfb32c981b10411f6d23663fe6ecd8dc7",
+        "bytes": 16731056
+      },
+      "switch.map": {
+        "sha256": "b845761fc241845237d3ed4a3921c88017225d2b5fb9601e87b96cb78b074188",
+        "bytes": 6219202
+      },
+      "T3030-gpu-scale.nro": {
+        "sha256": "54403c9511ee634879e92efc6a73b82d5a0d06165a4f6268e40cfd7c0bbe5c0f",
+        "bytes": 9670712
+      }
+    },
+    "driver_sha256": "7e2643ffa1db263cae45ae3d3568fbab40e6ecd25838351035a622f1b583d15e"
+  },
+  "synthetic_tests": "known 2.5 ns/tick and factor 1.627 contained by calculated bounds; modular wrap; 5 rejection cases; inconsistent slope has empty intersection",
+  "analysis_sha256": "a20d7f51850472ae9f4ac8df0d9b2ce0afff91b8a556a0e96352372f7e92bc58",
+  "test_sha256": "240dac54cd060ecde66f2d994629324fe79fe0c24b205b5f0d2dc8c58fb0119b",
+  "source_commit": "830bd75bb72e000427e61ab7204184ca7716237a",
+  "objects": [
+    {
+      "path": "out/t3030/main.o",
+      "sha256": "e1f989e7cbc72ddfefe1491f2d23267539262beb35b0453ff0905ccec429305f",
+      "receipt": "main-compile-receipt.json",
+      "receipt_sha256": "20b8ac74decd2be67b82c1ff975db54e9e5ec5cf5c5d0b90b9420dbebf89ac94",
+      "sources": [
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "830bd75bb72e000427e61ab7204184ca7716237a",
+          "git_path": "scripts/t3030/source/main.cpp",
+          "git_blob_oid": "a4f127c3c7a434373037e4aeaeab56985c7b1fb9",
+          "git_blob_sha256": "216e7f3743ae460870c25e8fe0f657b6a51af58b28220dc55673062512d6efd5",
+          "local_path": "/tmp/me1-build/t3030/source/scripts/t3030/source/main.cpp",
+          "sha256_before": "216e7f3743ae460870c25e8fe0f657b6a51af58b28220dc55673062512d6efd5",
+          "sha256_after": "216e7f3743ae460870c25e8fe0f657b6a51af58b28220dc55673062512d6efd5"
+        }
+      ],
+      "headers": [
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "830bd75bb72e000427e61ab7204184ca7716237a",
+          "git_path": "scripts/t3030/source/workflow.h",
+          "git_blob_oid": "2f1ea16e7398d2e01096e2df6e402e1d9003f993",
+          "git_blob_sha256": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909",
+          "local_path": "/tmp/me1-build/t3030/source/scripts/t3030/source/workflow.h",
+          "sha256_before": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909",
+          "sha256_after": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909"
+        }
+      ]
+    },
+    {
+      "path": "out/t3030/drv0.o",
+      "sha256": "66db23a3baeb8d5ae787f2666ea833ee7e5d997b71560056c15b17d9092f1548",
+      "receipt": "drv0-compile-receipt.json",
+      "receipt_sha256": "d55343725a03c9d0278aba34ec8ccc5fce8b1c224c2451ff30eaf0a3711fbff4",
+      "sources": [
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "830bd75bb72e000427e61ab7204184ca7716237a",
+          "git_path": "scripts/t3030/source/drv0.cpp",
+          "git_blob_oid": "910b80131c8c07aca35929f001714372b4f11066",
+          "git_blob_sha256": "9c19606fdc39c044527f497ef2a52e5fb236bc467d6d76e35bda1c8859b3e04c",
+          "local_path": "/tmp/me1-build/t3030/source/scripts/t3030/source/drv0.cpp",
+          "sha256_before": "9c19606fdc39c044527f497ef2a52e5fb236bc467d6d76e35bda1c8859b3e04c",
+          "sha256_after": "9c19606fdc39c044527f497ef2a52e5fb236bc467d6d76e35bda1c8859b3e04c"
+        }
+      ],
+      "headers": [
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "830bd75bb72e000427e61ab7204184ca7716237a",
+          "git_path": "scripts/t3030/source/workflow.h",
+          "git_blob_oid": "2f1ea16e7398d2e01096e2df6e402e1d9003f993",
+          "git_blob_sha256": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909",
+          "local_path": "/tmp/me1-build/t3030/source/scripts/t3030/source/workflow.h",
+          "sha256_before": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909",
+          "sha256_after": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909"
+        },
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "830bd75bb72e000427e61ab7204184ca7716237a",
+          "git_path": "scripts/t3030/source/submit_lifetime.h",
+          "git_blob_oid": "7922518c7aff9a3add6a680ce0dacc2f21b1a3c8",
+          "git_blob_sha256": "d80c0b148d816dbc1f414f104cc4173cf1403ed7b27cb80d8694fade5d93630d",
+          "local_path": "/tmp/me1-build/t3030/source/scripts/t3030/source/submit_lifetime.h",
+          "sha256_before": "d80c0b148d816dbc1f414f104cc4173cf1403ed7b27cb80d8694fade5d93630d",
+          "sha256_after": "d80c0b148d816dbc1f414f104cc4173cf1403ed7b27cb80d8694fade5d93630d"
+        },
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "830bd75bb72e000427e61ab7204184ca7716237a",
+          "git_path": "scripts/t3030/source/va_range.h",
+          "git_blob_oid": "ed695bdcd787b864f3037635e7dd3f8f4faac8c3",
+          "git_blob_sha256": "36d917d32d194ef3f01cee312ca2fa02196e10638f5807eb2dea7d110bd6c54f",
+          "local_path": "/tmp/me1-build/t3030/source/scripts/t3030/source/va_range.h",
+          "sha256_before": "36d917d32d194ef3f01cee312ca2fa02196e10638f5807eb2dea7d110bd6c54f",
+          "sha256_after": "36d917d32d194ef3f01cee312ca2fa02196e10638f5807eb2dea7d110bd6c54f"
+        },
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "830bd75bb72e000427e61ab7204184ca7716237a",
+          "git_path": "scripts/t3030/source/sample.h",
+          "git_blob_oid": "2a371e4ca1a15ec11b8d26cb606eb3dbe912ab8f",
+          "git_blob_sha256": "442275dfd1e0d525d77988d0b6fb112141adc17354b6f45e127e26f55d2cafa9",
+          "local_path": "/tmp/me1-build/t3030/source/scripts/t3030/source/sample.h",
+          "sha256_before": "442275dfd1e0d525d77988d0b6fb112141adc17354b6f45e127e26f55d2cafa9",
+          "sha256_after": "442275dfd1e0d525d77988d0b6fb112141adc17354b6f45e127e26f55d2cafa9"
+        },
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "830bd75bb72e000427e61ab7204184ca7716237a",
+          "git_path": "scripts/t3030/source/eop_clock.h",
+          "git_blob_oid": "5039ba6aaf15d58808d5806f7a40c9986ec62d61",
+          "git_blob_sha256": "1c2e42237d1c8b4aed0192401d97051f427dda2802ec81fe3ad3a079add47ab7",
+          "local_path": "/tmp/me1-build/t3030/source/scripts/t3030/source/eop_clock.h",
+          "sha256_before": "1c2e42237d1c8b4aed0192401d97051f427dda2802ec81fe3ad3a079add47ab7",
+          "sha256_after": "1c2e42237d1c8b4aed0192401d97051f427dda2802ec81fe3ad3a079add47ab7"
+        },
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "830bd75bb72e000427e61ab7204184ca7716237a",
+          "git_path": "scripts/t3030/source/driver_identity.h",
+          "git_blob_oid": "d6e748cad4d35aca929bf18baaab2e52b5dcea0a",
+          "git_blob_sha256": "efaf2f8f0560168068c3591959a6da0ddb100e6abfb13603329f50569d4c3d8f",
+          "local_path": "/tmp/me1-build/t3030/source/scripts/t3030/source/driver_identity.h",
+          "sha256_before": "efaf2f8f0560168068c3591959a6da0ddb100e6abfb13603329f50569d4c3d8f",
+          "sha256_after": "efaf2f8f0560168068c3591959a6da0ddb100e6abfb13603329f50569d4c3d8f"
+        }
+      ]
+    }
+  ],
+  "driver_sha256": "7e2643ffa1db263cae45ae3d3568fbab40e6ecd25838351035a622f1b583d15e",
+  "pending": [
+    "No physical scale measurement.",
+    "50s watchdog; incomplete samples rejected.",
+    "PARTIAL_DIAGNOSTIC inherited source-object provenance.",
+    "Review and ISA pending."
+  ],
+  "session": "out/t3030/session.json",
+  "ftp": false
+}

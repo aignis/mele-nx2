@@ -1,0 +1,13 @@
+{
+  "task": "T3030",
+  "title": "T3030 GPU Scale",
+  "nro": "out/t3030/T3030-gpu-scale.nro",
+  "sha256": "54403c9511ee634879e92efc6a73b82d5a0d06165a4f6268e40cfd7c0bbe5c0f",
+  "enable": "sdmc:/switch/me1-gpu-scale.cfg exact bytes 31 0a",
+  "logs": "sdmc:/switch/gpu-scale-start-<tick>.log; sdmc:/switch/gpu-scale/run-<tick>.log; gpu-scale-timeout-<tick>.log",
+  "protocol": "18 completed samples; nine per 100/500ms group, eight intervals each",
+  "mode": "automatic; visible result/error, then exit; 50s watchdog",
+  "configuration": "Snapshot prior marker including absence; enable only for this probe; restore exact bytes or prior absence after run.",
+  "analysis": "python scripts/t3030/analyze.py <run-log> <result.json>",
+  "driver_gate": "Planned fork driver; compare final T3021 LOAD and hash before upload"
+}

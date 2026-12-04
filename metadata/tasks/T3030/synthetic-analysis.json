@@ -1,0 +1,213 @@
+{
+  "driver_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "announced_period_ns": 1.5365703749231714,
+  "valid_bits": 64,
+  "groups": {
+    "100": {
+      "pairs": 8,
+      "median_ns_per_tick": 2.5,
+      "interval_ns_per_tick": [
+        2.4949973334583997,
+        2.5050026667917336
+      ],
+      "compatible_constant_clock": true
+    },
+    "500": {
+      "pairs": 8,
+      "median_ns_per_tick": 2.5,
+      "interval_ns_per_tick": [
+        2.4989994666716693,
+        2.501000533338336
+      ],
+      "compatible_constant_clock": true
+    }
+  },
+  "pairs": [
+    {
+      "separation_ms": 100,
+      "epochs": [
+        1,
+        2
+      ],
+      "delta_raw": 40000000,
+      "ns_per_tick_low": 2.4949973334583997,
+      "ns_per_tick_high": 2.5050026667917336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 100,
+      "epochs": [
+        2,
+        3
+      ],
+      "delta_raw": 40000000,
+      "ns_per_tick_low": 2.4949973334583997,
+      "ns_per_tick_high": 2.5050026667917336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 100,
+      "epochs": [
+        3,
+        4
+      ],
+      "delta_raw": 40000000,
+      "ns_per_tick_low": 2.4949973334583997,
+      "ns_per_tick_high": 2.5050026667917336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 100,
+      "epochs": [
+        4,
+        5
+      ],
+      "delta_raw": 40000000,
+      "ns_per_tick_low": 2.4949973334583997,
+      "ns_per_tick_high": 2.5050026667917336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 100,
+      "epochs": [
+        5,
+        6
+      ],
+      "delta_raw": 40000000,
+      "ns_per_tick_low": 2.4949973334583997,
+      "ns_per_tick_high": 2.5050026667917336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 100,
+      "epochs": [
+        6,
+        7
+      ],
+      "delta_raw": 40000000,
+      "ns_per_tick_low": 2.4949973334583997,
+      "ns_per_tick_high": 2.5050026667917336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 100,
+      "epochs": [
+        7,
+        8
+      ],
+      "delta_raw": 40000000,
+      "ns_per_tick_low": 2.4949973334583997,
+      "ns_per_tick_high": 2.5050026667917336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 100,
+      "epochs": [
+        8,
+        9
+      ],
+      "delta_raw": 40000000,
+      "ns_per_tick_low": 2.4949973334583997,
+      "ns_per_tick_high": 2.5050026667917336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 500,
+      "epochs": [
+        10,
+        11
+      ],
+      "delta_raw": 200000000,
+      "ns_per_tick_low": 2.4989994666716693,
+      "ns_per_tick_high": 2.501000533338336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 500,
+      "epochs": [
+        11,
+        12
+      ],
+      "delta_raw": 200000000,
+      "ns_per_tick_low": 2.4989994666716693,
+      "ns_per_tick_high": 2.501000533338336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 500,
+      "epochs": [
+        12,
+        13
+      ],
+      "delta_raw": 200000000,
+      "ns_per_tick_low": 2.4989994666716693,
+      "ns_per_tick_high": 2.501000533338336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 500,
+      "epochs": [
+        13,
+        14
+      ],
+      "delta_raw": 200000000,
+      "ns_per_tick_low": 2.4989994666716693,
+      "ns_per_tick_high": 2.501000533338336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 500,
+      "epochs": [
+        14,
+        15
+      ],
+      "delta_raw": 200000000,
+      "ns_per_tick_low": 2.4989994666716693,
+      "ns_per_tick_high": 2.501000533338336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 500,
+      "epochs": [
+        15,
+        16
+      ],
+      "delta_raw": 200000000,
+      "ns_per_tick_low": 2.4989994666716693,
+      "ns_per_tick_high": 2.501000533338336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 500,
+      "epochs": [
+        16,
+        17
+      ],
+      "delta_raw": 200000000,
+      "ns_per_tick_low": 2.4989994666716693,
+      "ns_per_tick_high": 2.501000533338336,
+      "ns_per_tick_mid": 2.5
+    },
+    {
+      "separation_ms": 500,
+      "epochs": [
+        17,
+        18
+      ],
+      "delta_raw": 200000000,
+      "ns_per_tick_low": 2.4989994666716693,
+      "ns_per_tick_high": 2.501000533338336,
+      "ns_per_tick_mid": 2.5
+    }
+  ],
+  "common_interval_ns_per_tick": [
+    2.4989994666716693,
+    2.501000533338336
+  ],
+  "announced_scale_ratio_interval": [
+    1.6263488529099224,
+    1.627651147096589
+  ],
+  "uncertainty": "Deterministic completion-bracket bounds including CPU counter and GPU tick quantization; not a statistical confidence interval. Assumes monotonic same-queue clock and less than half-wrap between samples.",
+  "limits": "No physical GPU accuracy claim without collected console samples. Empty intersection reports incompatible constant slope; no interpolation or outlier removal."
+}
