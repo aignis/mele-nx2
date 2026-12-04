@@ -33,6 +33,8 @@ int lift_overlay_format_change(char *,size_t,uint64_t,const char *,unsigned,unsi
 int lift_overlay_format_mark(char *dst,size_t n,unsigned marker,uint64_t timestamp);
 
 /* Runtime facade. Input masks use the OVERLAY_* bits above. */
+/* Internal mark admission; exported for full-source input regression bank. */
+int lift_overlay_commit_mark(LiftOverlay*, unsigned previous, uint64_t now_ns);
 void lift_overlay_runtime_init(void);
 void lift_overlay_log(const char *format, ...);
 uint32_t lift_overlay_runtime_input(uint32_t buttons, uint64_t now_ns);

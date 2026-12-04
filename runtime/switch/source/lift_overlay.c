@@ -116,7 +116,10 @@ static unsigned autobench_revision(void) {
 }
 static void autobench_append(char *dst,size_t n,uint64_t now_ns) {
  if(!lift_off_bench_active || !lift_off_bench_active() || !lift_off_bench_text)return;
- char line[160]={0};lift_off_bench_text(line,sizeof line,now_ns/1000000ull);
+ char raw[128]={0},line[160]={0};lift_off_bench_text(raw,sizeof raw,now_ns/1000000ull);
+ const char* measuring="OFF: MIDIENDO ";
+ if(!strncmp(raw,measuring,strlen(measuring)))snprintf(line,sizeof line,"Captura en curso %s",raw+strlen(measuring));
+ else snprintf(line,sizeof line,"%s",raw);
  size_t used=strlen(dst);
  if(*line && used<n)snprintf(dst+used,n-used,"%s%s",used?"\n":"",line);
  /* Producer completion precedes session/telemetry flush. Only shared closure
@@ -224,6 +227,21 @@ int lift_overlay_load(LiftOverlayConfig *c,const char *path) {
 
 int lift_overlay_format_change(char *out,size_t n,uint64_t ts,const char *option,unsigned old,unsigned value) {return snprintf(out,n,"OVERLAY CHANGE ts=%llu option=%s old=%u new=%u",(unsigned long long)ts,option,old,value);}
 int lift_overlay_format_mark(char *dst,size_t n,unsigned marker,uint64_t timestamp) { return snprintf(dst,n,"OVERLAY MARK tramo=%u ts=%llu",marker,(unsigned long long)timestamp); }
+#if defined(__SWITCH__) || defined(LIFT_OVERLAY_MARK_TEST)
+/* Admission is shared by the runtime and the native full-source input bank. */
+int lift_overlay_commit_mark(LiftOverlay* ui,unsigned previous,uint64_t now) {
+ if(previous==ui->marker)return 0;
+ if(lift_off_bench_active && lift_off_bench_active()) {
+  ui->marker=previous;ui->open=0;ui->capture_until_release=1;return 0;
+ }
+ if(!lift_capture_mark_prepare(ui->marker,now)){ui->marker=previous;return 0;}
+ char msg[96];lift_overlay_format_mark(msg,sizeof msg,ui->marker,now);
+ lift_overlay_log("%s",msg);if(lift_vc_present_mark)lift_vc_present_mark();
+ lift_profile_mark(now/1000000ull);lift_capture_mark_commit();
+ if(lift_off_bench_active && lift_off_bench_active()){ui->open=0;ui->capture_until_release=1;}
+ return 1;
+}
+#endif
 #ifdef __SWITCH__
 #include <switch.h>
 #include <stdarg.h>
@@ -283,6 +301,7 @@ void lift_overlay_runtime_init(void) {
 uint32_t lift_overlay_runtime_input(uint32_t b,uint64_t now) {
  LiftOverlayConfig old=g_ui.config; unsigned marker=g_ui.marker, selected=g_ui.selected, was_open=g_ui.open, was_submenu=g_ui.submenu; char olddiag[128]={0}; if(was_submenu && lift_overlay_diagnostic_line) lift_overlay_diagnostic_line(selected,olddiag,sizeof olddiag); uint32_t down=b & ~(uint32_t)g_ui.previous;
  uint32_t out=lift_overlay_input(&g_ui,b,now);
+ lift_overlay_commit_mark(&g_ui,marker,now);
  if(was_open!=g_ui.open || (g_ui.open && (down&(OVERLAY_UP|OVERLAY_DOWN|OVERLAY_LEFT|OVERLAY_RIGHT|OVERLAY_A|OVERLAY_B)))) __atomic_fetch_add(&g_revision,1,__ATOMIC_RELEASE);
  __atomic_store_n(&g_open,g_ui.open,__ATOMIC_RELEASE); __atomic_store_n(&g_submenu,g_ui.submenu,__ATOMIC_RELEASE); __atomic_store_n(&g_selected,g_ui.selected,__ATOMIC_RELEASE); __atomic_store_n(&g_marker,g_ui.marker,__ATOMIC_RELEASE);
  if(memcmp(&old,&g_ui.config,sizeof(old))) {
@@ -298,8 +317,7 @@ uint32_t lift_overlay_runtime_input(uint32_t b,uint64_t now) {
  }
  if(was_open && was_submenu && (selected<4 || selected==8 || selected==9) && (down&(OVERLAY_LEFT|OVERLAY_RIGHT)) && lift_overlay_diagnostic_line) {char newdiag[128]={0};lift_overlay_diagnostic_line(selected,newdiag,sizeof newdiag);lift_overlay_log("OVERLAY CHANGE ts=%llu option=Avanzado_%u old=%s new=%s",(unsigned long long)now,selected,olddiag,newdiag);}
  if(was_open && !was_submenu && selected==5 && (down&OVERLAY_A)) {lift_overlay_log("OVERLAY RESET_DEFAULTS ts=%llu",(unsigned long long)now); runtime_save();}
- if(marker!=g_ui.marker && !lift_capture_mark_prepare(g_ui.marker,now)){g_ui.marker=marker;__atomic_store_n(&g_marker,marker,__ATOMIC_RELEASE);}
- if(marker!=g_ui.marker) { char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); if(lift_vc_present_mark)lift_vc_present_mark(); lift_profile_mark(now/1000000ull); lift_capture_mark_commit(); }
+
  return out;
 }
 void lift_overlay_note_disk_read(size_t bytes) { if(bytes) __atomic_fetch_add(&g_io_bytes,bytes,__ATOMIC_RELAXED); }
@@ -337,7 +355,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   gpu_clock=lift_overlay_clk_gpu_mhz();
  }
  unsigned mode=lift_overlay_hud_mode(),open=__atomic_load_n(&g_open,__ATOMIC_ACQUIRE);
- if(!mode && !open) { snprintf(dst,n,"%s\n%s",lift_r0v3_status_text?lift_r0v3_status_text():"",lift_scene_status_text?lift_scene_status_text():""); autobench_append(dst,n,now); return; }
+ if(!mode && !open) { snprintf(dst,n,"%s\n%s",(!lift_off_bench_active || !lift_off_bench_active()) && lift_r0v3_status_text?lift_r0v3_status_text():"",lift_scene_status_text?lift_scene_status_text():""); autobench_append(dst,n,now); return; }
  unsigned fps=__atomic_load_n(&g_fps,__ATOMIC_RELAXED), apm=lift_overlay_apm_mode(),rc=__atomic_load_n(&g_apm_rc,__ATOMIC_ACQUIRE),active=__atomic_load_n(&g_apm_active,__ATOMIC_RELAXED);
  char bat[24],temp[24];
  if(b<0) snprintf(bat,sizeof(bat),"--"); else snprintf(bat,sizeof(bat),"%d%%",b);
@@ -350,7 +368,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   extern uint64_t lift_overlay_clk_gpu_mhz(void);
   snprintf(dst,n,"Menu rapido\nFPS %.1f %.1fms GPU %lluMHz BAT %s",frame?1000000000.0/(double)frame:0.0,(double)frame/1000000.0,(unsigned long long)gpu_clock,bat);
   unsigned sel=__atomic_load_n(&g_selected,__ATOMIC_RELAXED), sub=__atomic_load_n(&g_submenu,__ATOMIC_RELAXED); char rows[11+T2624_TRACE][128]={{0}};
-  if(!sub){snprintf(rows[0],128,"Monitor < %s >",mode==0?"Oculto":mode==1?"Basico":"Completo");snprintf(rows[1],128,"Energia < %s > rc %08x",apm==0?"Normal":apm==1?"Alto":"Carga",rc);snprintf(rows[2],128,"Limite FPS < %u >",fps);snprintf(rows[3],128,"Marcar tramo [A]");snprintf(rows[4],128,"Avanzado >");snprintf(rows[5],128,"Por defecto [A]");}
+  if(!sub){snprintf(rows[0],128,"Monitor < %s >",mode==0?"Oculto":mode==1?"Basico":"Completo");snprintf(rows[1],128,"Energia < %s > rc %08x",apm==0?"Normal":apm==1?"Alto":"Carga",rc);snprintf(rows[2],128,"Limite FPS < %u >",fps);snprintf(rows[3],128,"%s",lift_off_bench_active && lift_off_bench_active()?"Captura en curso":"Marcar tramo [A]");snprintf(rows[4],128,"Avanzado >");snprintf(rows[5],128,"Por defecto [A]");}
   else {static const char *names[]={"Espera GPU","Control texturas","Refresco compute","Limpieza memoria","Shaders color","Volcar informe [A]"};for(unsigned i=0;i<6;i++){char val[96]={0};if(i<5 && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(i,val,sizeof val);snprintf(rows[i],128,"%s %s",names[i],val);}}
   if(sub)snprintf(rows[6],128,"Refresco del monitor < %s s >",lift_overlay_refresh_ms()==500?"0,5":lift_overlay_refresh_ms()==2000?"2":"1");
   if(sub){char val[96]={0};if(lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(7,val,sizeof val);snprintf(rows[7],128,"Capturar progreso GPU [A] %s",val);}
@@ -363,7 +381,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR perfil rechazado; ver log");}
  }
  {const char* scene=lift_scene_status_text?lift_scene_status_text():"";size_t used=strlen(dst);if(*scene&&used<n)snprintf(dst+used,n-used,"\n%s",scene);}
- {const char* capture=lift_r0v3_status_text?lift_r0v3_status_text():"";size_t used=strlen(dst);if(*capture&&used<n)snprintf(dst+used,n-used,"\n%s",capture);}
+ {const char* capture=(!lift_off_bench_active || !lift_off_bench_active()) && lift_r0v3_status_text?lift_r0v3_status_text():"";size_t used=strlen(dst);if(*capture&&used<n)snprintf(dst+used,n-used,"\n%s",capture);}
  autobench_append(dst,n,now);
 }
 
