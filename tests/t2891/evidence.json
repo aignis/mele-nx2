@@ -1,0 +1,198 @@
+{
+  "task": "T2891",
+  "status": "PASS_DIRECTED_CPP_REENTRY",
+  "commit": "7d3debee",
+  "context_commit": "3aaddf5876ceebf51df19b8449948d7ec2847fca",
+  "reference_commit": "f2197141720469ad3fc16bffb274e3daa0db806d",
+  "comparison": {
+    "status": "MATCH",
+    "events": 16
+  },
+  "sources": [
+    {
+      "path": "recomp_context.h",
+      "commit": "3aaddf5876ceebf51df19b8449948d7ec2847fca",
+      "blob_path": "tests/t2548/historical/pkg/runtime/core/recomp_context.h",
+      "source_sha256": "362b4ac7d920cb27f4970075115d22def7443ff31341b1313a40874f80e00b2d",
+      "blob_sha256": "362b4ac7d920cb27f4970075115d22def7443ff31341b1313a40874f80e00b2d"
+    },
+    {
+      "path": "runtime/bare/hle_call.h",
+      "commit": "7d3debee",
+      "blob_path": "runtime/bare/hle_call.h",
+      "source_sha256": "7c73fc37226087aac0cb1bdda19e7b374f62aae2f49bf2c87510387dc94ef6ae",
+      "blob_sha256": "7c73fc37226087aac0cb1bdda19e7b374f62aae2f49bf2c87510387dc94ef6ae"
+    },
+    {
+      "path": "runtime/bare/libm_shims.c",
+      "commit": "7d3debee",
+      "blob_path": "runtime/bare/libm_shims.c",
+      "source_sha256": "9de0f9c5301efc2f124cfb9ba0a6b9348ef3f9f5d665198cbe0ef8dbb1fb1c57",
+      "blob_sha256": "9de0f9c5301efc2f124cfb9ba0a6b9348ef3f9f5d665198cbe0ef8dbb1fb1c57"
+    },
+    {
+      "path": "runtime/cpp/hle_reentry.cpp",
+      "commit": "7d3debee",
+      "blob_path": "runtime/cpp/hle_reentry.cpp",
+      "source_sha256": "add76ef634c23ccec5b2f5de05b1d53c4ffd8d37f73db4ea3c64fc45d57120c4",
+      "blob_sha256": "add76ef634c23ccec5b2f5de05b1d53c4ffd8d37f73db4ea3c64fc45d57120c4"
+    },
+    {
+      "path": "runtime/cpp/hle_reentry.h",
+      "commit": "7d3debee",
+      "blob_path": "runtime/cpp/hle_reentry.h",
+      "source_sha256": "b20c0888700e4a539d008cf8869a1c9fb73b8c1bc24e7cfb11f3f48afc8b966c",
+      "blob_sha256": "b20c0888700e4a539d008cf8869a1c9fb73b8c1bc24e7cfb11f3f48afc8b966c"
+    },
+    {
+      "path": "runtime/switch/source/lift_hle_route.h",
+      "commit": "7d3debee",
+      "blob_path": "runtime/switch/source/lift_hle_route.h",
+      "source_sha256": "84064670406048f91ca87da0567c0ac3cc42128591c323bef826fdbbdd3a5edc",
+      "blob_sha256": "84064670406048f91ca87da0567c0ac3cc42128591c323bef826fdbbdd3a5edc"
+    },
+    {
+      "path": "runtime/switch/source/lift_service_owner.h",
+      "commit": "7d3debee",
+      "blob_path": "runtime/switch/source/lift_service_owner.h",
+      "source_sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d",
+      "blob_sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+    },
+    {
+      "path": "runtime/switch/source/lift_sync.h",
+      "commit": "7d3debee",
+      "blob_path": "runtime/switch/source/lift_sync.h",
+      "source_sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad",
+      "blob_sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+    },
+    {
+      "path": "runtime/switch/source/lift_wait_graph.h",
+      "commit": "7d3debee",
+      "blob_path": "runtime/switch/source/lift_wait_graph.h",
+      "source_sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804",
+      "blob_sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+    },
+    {
+      "path": "tests/t2891/bank.cpp",
+      "commit": "7d3debee",
+      "blob_path": "tests/t2891/bank.cpp",
+      "source_sha256": "f8d2b602ce306887fab9b605389bf94685296b8323673320e1b5de690a30cb4a",
+      "blob_sha256": "f8d2b602ce306887fab9b605389bf94685296b8323673320e1b5de690a30cb4a"
+    },
+    {
+      "path": "tests/t2891/run.py",
+      "commit": "7d3debee",
+      "blob_path": "tests/t2891/run.py",
+      "source_sha256": "03f153eddefe31564e0a5fefab8ea0271812915d9b357166402258e5806ced64",
+      "blob_sha256": "03f153eddefe31564e0a5fefab8ea0271812915d9b357166402258e5806ced64"
+    }
+  ],
+  "commands": [
+    [
+      "/usr/lib/llvm-19/bin/clang",
+      "--target=aarch64-linux-gnu",
+      "--gcc-toolchain=/usr",
+      "-O2",
+      "-march=armv8-a",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2891-v2/source",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2891-v2/source/runtime/bare",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2891-v2/source/runtime/cpp",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/t2891-v2/source/runtime/bare/libm_shims.c",
+      "-o",
+      "/tmp/me1-build/t2891/t2891-v2/libm.o"
+    ],
+    [
+      "/usr/lib/llvm-19/bin/clang++",
+      "--target=aarch64-linux-gnu",
+      "--gcc-toolchain=/usr",
+      "-O2",
+      "-march=armv8-a",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2891-v2/source",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2891-v2/source/runtime/bare",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2891-v2/source/runtime/cpp",
+      "-std=c++17",
+      "-nostdinc++",
+      "-nostdlib++",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-strict-aliasing",
+      "-static",
+      "/mnt/v/masseffect/me1-sw2/out/t2891-v2/source/runtime/cpp/hle_reentry.cpp",
+      "/mnt/v/masseffect/me1-sw2/out/t2891-v2/source/tests/t2891/bank.cpp",
+      "/tmp/me1-build/t2891/t2891-v2/libm.o",
+      "-Wl,--gc-sections",
+      "-lm",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t2891-v2/qemu.elf"
+    ]
+  ],
+  "runs": [
+    {
+      "name": "positive",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2891-v2/qemu.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.06395265399999062
+    },
+    {
+      "name": "negative-missing",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2891-v2/qemu.elf",
+        "missing"
+      ],
+      "returncode": -6,
+      "seconds": 0.859214264000002
+    },
+    {
+      "name": "negative-stack",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2891-v2/qemu.elf",
+        "stack"
+      ],
+      "returncode": -6,
+      "seconds": 1.3895347620000393
+    },
+    {
+      "name": "negative-quota",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2891-v2/qemu.elf",
+        "quota"
+      ],
+      "returncode": -6,
+      "seconds": 1.171287398000004
+    }
+  ],
+  "binary_sha256": "5dc4468689c0395d1901940d54e9c6cf38f10f3c2289ded0bfd797327e30a92d",
+  "trace_sha256": "c3df921e18608ec247c502c8fb987c6120cbc490a9d87d06469b58f5a6dc5242",
+  "limits": [
+    "Directed C++ guest fixture mirroring T2880, not emitted game corpus or Switch runtime integration.",
+    "Test outer/inner HLE providers perform actual synchronous C++ callback execution; leaf uses existing production libm_shims.",
+    "FS is a transported pattern, not dereferenced TLS; no real fiber/thread switch.",
+    "Observer is an integration hook; production video capture/invalidation hooks are not yet wired. Slot8 carries guest return PC, not legacy ARM host LR.",
+    "No ARM fallback, emitter modifications or T2887 changes."
+  ],
+  "attribution": [
+    "GuestContext from PS4Recomp historical snapshot GPL-2.0-or-later; existing HLE frame/math code reused from project. New cooperative adapter GPL-3.0-or-later."
+  ],
+  "canonical_out": "V:/masseffect/me1-sw2/out/t2891-v2",
+  "base_commit": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "failed_attempt": "V:/masseffect/me1-sw2/out/t2891-v1/libm-build.log (missing transitive headers, corrected in source commit)"
+}
