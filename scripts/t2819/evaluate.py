@@ -1,6 +1,6 @@
 """Reduce all predeclared windows, no selection by measured costs."""
 from pathlib import Path
-import json,statistics,hashlib,datetime,csv
+import json,statistics,hashlib,datetime,csv,re
 R=Path('V:/masseffect/me1-sw2');O=R/'out/t2819';W=Path(__file__).resolve().parents[2];M=W/'metadata/tasks/T2819';M.mkdir(parents=True,exist_ok=True)
 read=lambda p:json.loads(Path(p).read_text());sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def spread(v):
@@ -11,7 +11,10 @@ for i,mode in enumerate(['off','on','off']):
  d=O/('run-a1-'+str(i)+'-'+mode);r=read(d/'results.json');assert len(r['windows'])==3
  snaps=[json.loads(l) for l in (d/'snapshots.jsonl').read_text().splitlines()]
  assert all(s['witness']['transform_hex']=='0058a2c56b002746d8ed0cc7000000000040000000000000' for s in snaps)
- legs.append(dict(leg=i,mode=mode,windows=r['windows'],summary=r['summary'],binary=read(d/'thor-manifest.json')['binary'],clocks_sha256=sha(d/'clocks.jsonl'),snapshots_sha256=sha(d/'snapshots.jsonl')))
+ clocks={}
+ for line in (d/'clocks.jsonl').read_text().splitlines():
+  for policy,value in re.findall(r'CPU:/sys/devices/system/cpu/cpufreq/(policy\d+)\n(\d+)',json.loads(line)['observed']):clocks.setdefault(policy,[]).append(int(value))
+ legs.append(dict(leg=i,mode=mode,windows=r['windows'],summary=r['summary'],binary=read(d/'thor-manifest.json')['binary'],observed_frequency_khz={k:dict(min=min(v),median=statistics.median(v),max=max(v),samples=len(v)) for k,v in clocks.items()},clocks_sha256=sha(d/'clocks.jsonl'),snapshots_sha256=sha(d/'snapshots.jsonl')))
 off=[w for leg in [legs[0],legs[2]] for w in leg['windows']];on=legs[1]['windows'];overhead={}
 for role in ['main','draw-submit','other']:
  a=[w['cpu_ms_frame'][role] for w in off];b=[w['cpu_ms_frame'][role] for w in on]
@@ -30,21 +33,23 @@ for i,(a,b) in enumerate(zip(snap[::2],snap[1::2])):
    h=handlers.setdefault((key,route),dict(site=key,name=r['name'] or '(unresolved)',route=route,windows=[]))
    h['windows'].append(dict(window=i+1,count=n,cpu_ns=cpu,wall_ns=wall,cpu_ns_call=cpu/n if n else None,cpu_ms_frame=cpu/1e6/on[i]['flips']))
    for k,v in [('count',n),('cpu_ns',cpu),('wall_ns',wall)]:totals[route][k]+=v
- windows.append(dict(window=i+1,counter_interval_seconds=b['host_monotonic']-a['host_monotonic'],performance_interval_seconds=on[i]['seconds'],counter_completed_delta=b['t2819_completed']-a['t2819_completed'],routes=totals,flips=on[i]['flips']))
+ completed=b['t2819_completed']-a['t2819_completed'];counted=sum(r['count'] for r in totals.values())
+ windows.append(dict(window=i+1,counter_interval_seconds=b['host_monotonic']-a['host_monotonic'],performance_interval_seconds=on[i]['seconds'],counter_completed_delta=completed,sum_route_count=counted,non_atomic_count_difference=counted-completed,non_atomic_count_difference_percent=100*(counted/completed-1),routes=totals,flips=on[i]['flips']))
 rank=[]
 for h in handlers.values():
  n=sum(w['count'] for w in h['windows']);cpu=sum(w['cpu_ns'] for w in h['windows']);wall=sum(w['wall_ns'] for w in h['windows'])
  if n:rank.append(dict(**h,count=n,cpu_ns=cpu,wall_ns=wall,cpu_ns_call=cpu/n,wall_ns_call=wall/n,cpu_ms_frame=spread([w['cpu_ms_frame'] for w in h['windows']])))
 rank.sort(key=lambda h:h['cpu_ns'],reverse=True)
 result=dict(task='T2819',status='MEASURED_DIAGNOSTIC_ONLY',utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),base='T2592 accepted + T2816 corrected Thor math routing; original bridge in OFF',legs=legs,diagnostic_overhead=overhead,route_windows=windows,handlers=rank,limits=[
- 'Inclusive CPU is CLOCK_THREAD_CPUTIME_ID between entry/exit probes. Includes saved-state probe and timing overhead; not the uninstrumented per-handler cost.',
+ 'Inclusive CPU is CLOCK_THREAD_CPUTIME_ID between entry/exit probes. Includes saved-state probe and timing overhead; excludes the outer entry save and final exit restore, and counter aggregation. Not the uninstrumented per-handler cost.',
  'Wall counter includes sleeping, preemption and nested callbacks. Inclusive nested invocations can double-count; totals are not disjoint main-CPU attribution.',
  'Main native thread only. External dispatch is preserved and excluded; child native threads execute ABI-identical diagnostic calls but are not counted.',
  'Rejection = gate/table refusal before fast handler; fallback = fast handler returned tagged UINT64_MAX; fast = accepted fast return.',
  'Snapshots are read-only sequential non-atomic reads; counter intervals bracket performance snapshots and differ by their observer overhead. Completed calls only; boundary-spanning calls can include time outside window.',
+ 'Per-handler cpu_ms_frame uses the corresponding performance-window flips and is approximate because counter/performance boundaries differ; raw per-call CPU and counts remain the primary instrumented measurements.',
  'DVFS observed, not locked. OFF/ON/OFF reveals variation/drift but does not permit subtracting a universal per-call diagnostic cost.',
  'Thor CPU bank, not Switch performance, GPU time or rendered FPS. No optimization or NRO. Inherited objects conserved by hash, source-object coverage partial.',
- 'Initial failed pre-window attempt preserved in run-0-off; no completed measurement windows discarded.'
+ 'Initial failed pre-window attempt preserved in run-0-off; no completed measurement windows discarded. Reducer identity comes from first measured boundary; transient threads at stabilization-start are outside measured windows.'
  ],validation=read(O/'validation.json'),build=read(O/'build.json'))
 (O/'evaluation.json').write_text(json.dumps(result,indent=2));(M/'result.json').write_text(json.dumps(result,indent=2))
 with (M/'handlers.csv').open('w',newline='') as f:
