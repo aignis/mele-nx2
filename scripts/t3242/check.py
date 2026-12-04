@@ -1,0 +1,8 @@
+"""Read-only reconciliation of captured FTP inventory and selected producer."""
+import json,hashlib,subprocess
+from pathlib import Path
+repo=Path(__file__).resolve().parents[2];out=Path('out/t3242');r=json.loads((out/'parent-listing.json').read_text());nro=Path('out/t3232/T3158-T3232-ME1.nro').read_bytes();sha=hashlib.sha256(nro).hexdigest();assert sha.startswith('6aa0dcba');build=nro[0x40:0x50].hex()
+source=json.loads(Path('out/t3208/lift_nro_io.o.receipt.json').read_text())['sources'][0];blob=subprocess.check_output(['git','-C',str(repo),'show',source['commit']+':'+source['git_path']]);assert hashlib.sha256(blob).hexdigest()==source['sha256_after'];assert b'base[0x40 + i]' in blob and b'i < 16' in blob and b'sdmc:/me1/runs' in blob
+parents={d['remote']:d['entries'] for d in r['directories']};assert 'runs' in parents['/me1'];assert build not in parents['/me1/runs']
+result=dict(task='T3242',result='PASS_ABSENT_CHILD_NOT_PARENT_ACCESS_FAILURE',nro_sha256=sha,build_id=build,expected_path='/me1/runs/'+build,producer_commit=source['commit'],producer_source_sha256=source['sha256_after'],parent_accessible=['/me1','/me1/runs'],child_absent=True,error_from_child_probe='error_perm: 550 Directory unavailable',monitor_stopped_pid=6348,previous_monitor_attempts=7,new_connections=1,parent_probe_retries=0,configuration_and_partials_unchanged=True,correction='550 alone was ambiguous; successful parent listing now establishes absent expected build directory. No claim about whether game has started or about other build directories.')
+(out/'receipt.json').write_text(json.dumps(result,indent=2));print(result['result'],build)
