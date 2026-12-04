@@ -1,0 +1,60 @@
+{
+  "task": "T3290",
+  "status": "PASS_INCREMENTAL_INPUT_AND_LINKED_ISA",
+  "nro_sha256": "1a6e749b8c33ade1dce1d01306f27f3b1742c0f0239684cd18e59464abd6da35",
+  "heap_object": "/mnt/v/masseffect/me1-sw2/out/t3226-build/lift_heap.o",
+  "heap_lock_coverage": "PASS_T3226_LINKED_HEAP_LOCK_CALLS",
+  "verdict": "out/t3265/verdict.json",
+  "verdict_sha256": "d9300377441d29be01aa5566b314d31c673ad17bffc8c240b20e27d511a6c62d",
+  "changed_inputs": 4,
+  "audited_objects_members": 6,
+  "retained_archive_members": 179,
+  "unchanged_loads": 561,
+  "artifacts": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3280/switch.elf",
+      "sha256": "0c882f41287704f3d7190a0a62de7b515b36387c8d3511093d5af5f6c38c1b44",
+      "bytes": 246035800
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3280/switch-nx2.elf",
+      "sha256": "afa35f16d1a61f7591fb36f96aa5eb9517b4a2290b153d766a9fbd46ba534f41",
+      "bytes": 246035800
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3280/switch.map",
+      "sha256": "c321fe29b82a868e1b9dac814ef19488d6ef3d9f2b981469a9490e08a308856f",
+      "bytes": 27158040
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3280/T3280-OFF-IMAGE-ME1.nro",
+      "sha256": "1a6e749b8c33ade1dce1d01306f27f3b1742c0f0239684cd18e59464abd6da35",
+      "bytes": 137330744
+    }
+  ],
+  "limits": [
+    "Unchanged LOADs and exact inherited archive members reuse the accepted 92df1599/T3265 boundary, not new source provenance.",
+    "Changed objects/members audited at input and after replacing retained executable sections with linked ELF bytes; data and discarded sections are not linked execution claims.",
+    "PARTIAL_DIAGNOSTIC provenance remains; this ISA gate does not attest physical performance, full session or all-source provenance."
+  ],
+  "selection_report": "/mnt/v/masseffect/me1-sw2/out/t3290/selection.json",
+  "selection_report_sha256": "ba40cad1de74ec54d93377c64a8de516a45234922ad5a392d9e5324669bbeb89",
+  "snapshots_consumers": [
+    {
+      "input": "/mnt/v/masseffect/me1-sw2/out/t3280/libvideocore-t3280.a(backend.cpp.o)",
+      "sha256": "e302528ca94d7afdeaba4c8b59959b6ed779031a5608e5d522c36a3a59c2533b",
+      "spans": 237
+    },
+    {
+      "input": "/mnt/v/masseffect/me1-sw2/out/t3280/libvideocore-t3280.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      "sha256": "fb0184f7bf39cd939c0c8baf256f486ba9be812654c1c241c422f5bbbe27ca6f",
+      "spans": 92
+    },
+    {
+      "input": "/mnt/v/masseffect/me1-sw2/out/t3280/libvideocore-t3280.a(t8_diag_switches.cpp.o)",
+      "sha256": "c5960f0a4d2dfddf45239dd783e485b6aae0c4eb9b9fb707229446f174db15e1",
+      "spans": 10
+    }
+  ],
+  "executable_contributions": 412
+}
