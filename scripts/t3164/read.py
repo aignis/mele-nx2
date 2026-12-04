@@ -6,6 +6,9 @@ from pathlib import Path
 p=Path(__file__).parents[1]/'t3163/read.py';s=importlib.util.spec_from_file_location('cuts',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 def read(path):
     rows=[json.loads(l) for l in Path(path).read_text().splitlines()]
+    return read_rows(rows,hashlib.sha256(Path(path).read_bytes()).hexdigest())
+
+def read_rows(rows,trace_sha256):
     m.require(all(r['kind'] in ('cut','present','closed') for r in rows),'unknown row kind')
     cuts=[r for r in rows if r['kind']=='cut'];ps=[r for r in rows if r['kind']=='present'];closed=[r for r in rows if r['kind']=='closed']
     m.require(len(closed)==1 and rows[-1]['kind']=='closed','missing/duplicate close')
@@ -42,6 +45,7 @@ def read(path):
         normalized['presentations']=[dict(dummy,present_id=pr['present_id'],admitted_tickets=pr['admitted'],waited_tickets=pr['waited'])]
         complete.extend(m.analyze(normalized,require_session_identity=False)['presentations'])
     used={(p['generation'],p['present_id']) for p in complete}
-    return dict(status='LOCAL_DELTAS_WITH_OPEN_EDGES' if ambiguous else 'LOCAL_DELTAS_VALID',trace_sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(),capture=footer['capture'],session_identity_complete=False,intervals=complete,ambiguous_edges=ambiguous,unmapped_presentations=[p for k,p in presentations.items() if k not in used],joint_session_eligible=False,limits=['Original trace lacks build/run/mark timestamp; no session identity invented.','Only recorded pending/publication relations join consecutive RV_FRAME cuts.','Admitted and waited tickets remain distinct; CPU stays once per interval, never per ticket.','Not whole-session or physical performance evidence.'])
+    return dict(status='LOCAL_DELTAS_WITH_OPEN_EDGES' if ambiguous else 'LOCAL_DELTAS_VALID',trace_sha256=trace_sha256,capture=footer['capture'],session_identity_complete=False,intervals=complete,ambiguous_edges=ambiguous,unmapped_presentations=[p for k,p in presentations.items() if k not in used],joint_session_eligible=False,limits=['Original trace lacks build/run/mark timestamp; no session identity invented.','Only recorded pending/publication relations join consecutive RV_FRAME cuts.','Admitted and waited tickets remain distinct; CPU stays once per interval, never per ticket.','Not whole-session or physical performance evidence.'])
 if __name__=='__main__':
     r=read(sys.argv[1]);Path(sys.argv[2]).write_text(json.dumps(r,indent=2)+'\n');print(r['status'],len(r['intervals']),'attributed deltas')
+
