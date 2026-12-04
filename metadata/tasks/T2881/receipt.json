@@ -1,0 +1,24 @@
+{
+  "task": "T2881",
+  "status": "WAITING_CLEAN_CHECKOUT_GATE_RESOLUTION",
+  "source_commit": "d7b13d23afe27b5061d205ab4aa0c4578e9e005b",
+  "accepted_base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "assembled": [
+    "T2874/a91f1dd1044a8a5e1d3f508ea74603f2839e3102",
+    "T2879/45f3994f63ef75e7f1cd0cd1e4bc3449e9154a50"
+  ],
+  "windows_git_status": "",
+  "windows_clean": true,
+  "failures": [
+    "Windows gitdir path initially incompatible with WSL; explicit metadata mapping added",
+    "WSL clean gate failed without Windows autocrlf normalization",
+    "WSL clean gate failed again with core.autocrlf=true; no third attempt"
+  ],
+  "reproduction": "From clean checkout at source_commit: python3 scripts/t2881/reproduce.py --repo \"$PWD\" --assets /mnt/v/masseffect/me1-sw2 --commit d7b13d23afe27b5061d205ab4aa0c4578e9e005b --out /mnt/v/masseffect/me1-sw2/out/t2881/clean-run",
+  "candidate_status": "E1 executable ELF/map delivery pending; not audited",
+  "utc": "2026-12-04T06:29:18.129716+00:00",
+  "free_bytes": {
+    "C:/": 257156968448,
+    "V:/": 161485684736
+  }
+}
