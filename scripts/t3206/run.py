@@ -8,7 +8,7 @@ final=git('rev-parse','1eb47b8e').decode().strip();delta=git('rev-parse','b2866f
 r=json.loads(Path('out/t3205/compile.receipt.json').read_text())
 path='runtime/switch/source/t3161_joint.cpp';stage=out/'expected';target=stage/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(git('show',final+':'+path))
 patch=git('diff',delta+'^',delta,'--',path);(out/'writer.patch').write_bytes(patch)
-subprocess.run(['git','apply','--unsafe-paths','--directory='+str(stage),'--whitespace=nowarn','-'],cwd=repo,input=patch,check=True)
+subprocess.run(['git','-c','core.autocrlf=false','apply','--unsafe-paths','--directory='+str(stage),'--whitespace=nowarn','-'],cwd=repo,input=patch,check=True)
 checks=[]
 for rec in r['sources']+r['headers']:
     if rec.get('origin')!='git':continue
