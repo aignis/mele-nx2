@@ -1,0 +1,38 @@
+{
+  "task": "T3017",
+  "status": "WAITING_E3_E2_FINAL_NRO_AND_MATCHED_GATES",
+  "authorization": "T3017 and decision854: upload immediately once local gates pass; do not wait for remaining batch",
+  "required_gates": [
+    "integration/me1 final NRO/ELF and local SHA256",
+    "QEMU PASS with scope/binding",
+    "check_nro PASS",
+    "review approved exact final SHA256",
+    "ISA approved exact final SHA256"
+  ],
+  "ftp": {
+    "tool": "tools/sw2_ftp",
+    "host": "192.168.1.36",
+    "port": 5000,
+    "fallback": 1337,
+    "connections_started": 0,
+    "verification": "Local hash and remote SIZE; one connection for upload and data-path inventory; pacing>=1s, max2 retries spaced5s"
+  },
+  "data_path": {
+    "source": "/home/icasula/e3-masseffect-nx/editions/ru/overlay/app/src/masseffect_app.h:64",
+    "rule": "Unless overridden, game_data_root = GetExecutableFolder()/game_root, conditional on directory existence",
+    "suggested_nro_directory": "/switch/masseffect-nx",
+    "expected_if_default": "/switch/masseffect-nx/game_root",
+    "effective_final_config": "PENDING inspection of final recipe/config",
+    "local_t3004_game_root": "Only default.xex (5586944 bytes) is present; full game data not accredited",
+    "remote": "PENDING live inventory in delivery batch; old /switch inventory alone is not evidence of contents"
+  },
+  "delivery_fields_pending": [
+    "launcher_name_from_final_NACP",
+    "SD_path",
+    "local_bytes",
+    "remote_SIZE",
+    "data_tree_inventory_and_required_assets",
+    "first_test_steps_from_final_recipe"
+  ],
+  "scope": "No NRO, no FTP and no session request by this preparation. Do not treat old T3010 receipt as final build gates."
+}
