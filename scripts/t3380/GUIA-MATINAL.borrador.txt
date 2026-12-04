@@ -1,0 +1,21 @@
+LOTE MATINAL - T3350 conjunta y control F4-V1+T2592. No solicita prueba nocturna.
+Orden: conjunta T3350, despues control T3264. Variantes pendientes de sus puertas; no ejecutar otras versiones para sustituirlas.
+1. Abrir /switch/T3350-JOINT-ME1.nro, SHA d5d29563, SIZE 137355320; cargar el guardado de Normandy indicado y mantener camara, modo, alimentacion, ajustes y relojes efectivos.
+2. Abrir HUD con ZL+ZR+Minus 1 s; Opciones > Marcar tramo [A] UNA vez; cerrar HUD con B. No activar otras sondas ni volver a marcar; mantener personaje y camara inmoviles.
+3. Progreso automatico: OFF: MIDIENDO n/100 s; despues OFF->CP y transicion (limite 10 s), conjunta de tres tickets entre C0 y C3 (limite 30 s), y guardado/drenaje (limite 10 s). No son duraciones fijas sumadas.
+4. Esperar CP: CERRADO - resultado listo; salida automatica, o CP: ERROR E/S - fallo de captura; salida automatica. Resultado visible al menos 2 s antes de volver al lanzador tras cerrar escritores. Si siguen pendientes, conservar el estado/error mostrado; no repetir la marca.
+5. E4 recoge originales al terminar, verifica y archiva sin borrar. Se evaluan por separado adquisicion cerrada, imagen valida y contexto; SCENE desconocida no bloquea evidencia ni acredita contexto completo.
+
+CONTROL F4-V1+T2592 OFF - despues de la conjunta; sin peticion nocturna.
+1. E4 verifica/restaura el estado OFF antes de la prueba; abrir /switch/T3264-OFF-ME1.nro, SHA 92df1599, SIZE 137326648. Nunca L3+R3 ni activar sondas.
+2. Cargar el mismo guardado de Normandy; mantener camara, modo, alimentacion, ajustes y relojes efectivos. No mover personaje ni camara.
+3. Abrir HUD con ZL+ZR+Minus 1 s; Opciones > Marcar tramo [A] UNA vez; cerrar HUD con B antes de 5 s.
+4. OFF: MIDIENDO n/100 s; esperar OFF: CERRADO o ERROR E/S, guardado y salida automatica tras resultado visible 2 s. No repetir marca; conservar imagen si falla.
+5. E4 recoge originales y parciales al terminar, verifica y archiva sin borrar. El banco simula SDK/escena/reloj/presentacion/lanzador; ejecucion fisica y ganancia pendientes.
+
+BORRADOR N1.1 - NO EJECUTAR: pendiente NRO/SHA/SIZE, puertas y configuracion exacta de E2/T3379.
+1. E4 acredita en vivo configuracion original, activacion N1.1 y restauracion/OFF; identidad y ruta de candidata PENDIENTES. Conservar control T3264, T3350 y 133.
+2. Cargar el mismo guardado de Normandy que el control; mantener camara, modo, alimentacion, ajustes y relojes efectivos. No mover personaje ni camara.
+3. Abrir HUD con ZL+ZR+Minus 1 s; Opciones > Marcar tramo [A] UNA vez; cerrar HUD con B antes de 5 s.
+4. Medicion automatica comparable de 100 s; esperar cierre, guardado y vuelta al lanzador. Mensajes finales pendientes de validar en la candidata; no repetir marca si falla.
+5. E4 recoge originales y parciales terminados, verifica y archiva sin borrar; restaura bytes/ausencias originales y verifica OFF en vivo antes de cualquier control.
