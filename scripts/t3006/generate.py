@@ -12,7 +12,7 @@ def main():
  paths=['tools/build_host.sh','tools/edition.sh','tools/codegen.sh','editions/ru/edition.env'];sources=[]
  for name in paths:
   b=git('show',PIN+':'+name);assert (a.repo/name).read_bytes()==b;sources.append(dict(path=name,sha256=hashlib.sha256(b).hexdigest(),source_matches_blob=True))
- env=os.environ.copy();env.update(CC='/usr/lib/llvm-19/bin/clang',CXX='/usr/lib/llvm-19/bin/clang++',JOBS='2',BUILD_DIR='/tmp/me1-build/t3006/host',EDITION_XEX=str(a.xex))
+ env=os.environ.copy();env.update(CC='/usr/lib/llvm-19/bin/clang',CXX='/usr/lib/llvm-19/bin/clang++',JOBS='3',BUILD_DIR='/home/icasula/me1-build/t3006/host',EDITION_XEX=str(a.xex))
  if a.host_deps:
   lib=a.host_deps/'usr/lib/x86_64-linux-gnu';env.update(PKG_CONFIG_PATH=str(lib/'pkgconfig'),LIBRARY_PATH=str(lib))
  commands=[];started=time.time();status='STARTED';error=None
