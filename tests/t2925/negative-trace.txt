@@ -1,0 +1,4 @@
+DIRECTED_FROM_T2918_F4_FALLBACK_CAPTURE not_full_boot
+BOUNDARY scheduler initialization deferred; pre-HLE slice only
+CPP_REENTRY_REJECT unresolved real import pc=1cf6380
+qemu: uncaught target signal 6 (Aborted) - core dumped

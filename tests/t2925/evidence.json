@@ -1,0 +1,24 @@
+{
+  "task": "T2925",
+  "status": "F4_ATEXIT_SUCCESS_STUB_NO_CALLBACK_REGISTRATION",
+  "commit": "5d99fb41",
+  "base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "binary_sha256": "f1ec2ae26758f54bb2a72ed25212cbfb86800e730367e96cbaf6d548ec97ba94",
+  "comparison": [
+    "STATE pc=a1 r0=2faffd8 r1=2fafff8 r2=2f00040 r3=1 r4=2f00008 r5=2f00040 r6=2f00040 r7=0"
+  ],
+  "limitations": [
+    "Directed continuation of T2921/T2918 fallback capture, not full boot. F4 atexit uses explicit success stub; callback registration and execution are absent. C++ entry from 0x80 still rejects _init_env.",
+    "Production arena initialization reused; scheduler deferred. Object provenance not globally accredited."
+  ],
+  "artifact_directory": "V:/masseffect/me1-sw2/out/t2925-v2",
+  "route": [
+    "0x1cf6390 wrapper _shim_unresolved_stub identity (not invoked)",
+    "import_map binding=1 resolved_name=atexit",
+    "host_shim_hit resolves atexit by guest PC",
+    "hle_resolve_route operation=LIFT_OP_atexit (19)",
+    "hle_dispatch_route -> hle_dispatch_body explicit return 0"
+  ],
+  "callback_pointer": "0x2f00040: ignored; no registration, guest read, translation or invocation in the selected original branch",
+  "scope": "F4 stub evidence only: no registration provider exists on selected route; no C++ provider connected. Not a complete boot."
+}
