@@ -1,0 +1,59 @@
+{
+  "task": "T3137",
+  "status": "PASS_QEMU_EXACT_T3135_CONFIG",
+  "nro_sha256": "c429284870254fef524a92a92bb680b39904ff3a07eab875f0727cb6eec9118f",
+  "producer": "5edb68584a966be4ddebc0a66acf605886b4d23c",
+  "cfg_hex": "330a",
+  "scene_hex": "6d616e75616c0a",
+  "selected_mode": 6,
+  "premark_frames": 9,
+  "postmark_frames": 3,
+  "tickets": [
+    110,
+    111,
+    112
+  ],
+  "resumed_segments": 6,
+  "reader_status": "COMPLETE",
+  "loss": false,
+  "issues": [],
+  "binary_sha256": "cd05af21aeb931f04cf4e4252947b77f2064b36f00d3ff32684a78a2f05c53a1",
+  "preserved_run": "/mnt/v/masseffect/me1-sw2/out/t3137/run-df60148bdb3a41758534a01c34b6fa1e",
+  "reader_commit": "0d723356a447c3f9260a60d7b20e5f5036c1c203",
+  "reader_sha256": "d18d1734901132e5481706e6d053d3bffb3d8539a27bf666b27c13c7d97bef8d",
+  "source_binding_sha256": "182ad66e6bc4822fd28832b9d168fec0e6678d3f977db584536f0e8fbe029a16",
+  "files": {
+    "sdmc:/switch/r0v3-279131542602.bin.segments.json": "46d8f51c5a20c808e2d710345128f97c99e0e1f3cdbdbeab1cd4a5adb75c5cd9",
+    "sdmc:/switch/r0v3-279131542602.bin.profile.json": "4c870c617a9430c51baa10785a8949114dedc353b4800f350436ce46b933d88e",
+    "sdmc:/switch/r0v3-279131542602.bin.cpu.json": "67a5c48446762d25c7c609b805f99d440434fd576db45f38849dad0c2f7e0a66",
+    "sdmc:/switch/me1-r0v3.scene": "cd60ed2fa8c947cb05cb57b23884dea9390e4b6aec0add666e69bf842fc68da0",
+    "sdmc:/switch/me1-r0v3.cfg": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+  },
+  "evidence": {
+    "trigger.log": "88114945dabe611741b45d069c159134e4b667ad2f7fd2a8650291cfec47361e",
+    "reader-result.json": "33bbeeb0d05f63e827540b4f97ada05e79374270bf8fb74064e90c9ec0237e7c",
+    "preserved-reader-result.json": "b99d4e44c090890d72c6bfb546875b4ab04c6f0a94379181aec60b74cfb67c6b"
+  },
+  "cpu_summary": {
+    "read_calls": 36,
+    "read_failures": 0,
+    "outstanding_samples": 0,
+    "dropped_observation_records": 0,
+    "frequency_hz": 0
+  },
+  "first_expected_difference": "cfg33 selects totals+sample mode6: profile/cpu/segments, no PM4 .partial/admission scene; persistent status TOTALES detenidos",
+  "limits": [
+    "Same simulation as T3134: synthetic menus/scene/graphics and controlled presentation; actual overlay facade/queue/allocator/CP hooks/capture/profile/reader",
+    "AArch64 Linux QEMU CLOCK_THREAD_CPUTIME_ID, not Horizon SVC permissions, GPU or physical timing",
+    "manual+LF is an arm gate, not evidence that Normandy loaded",
+    "CPU packet sampler remains production Bernoulli 1/64; an empty sample set does not establish zero packet CPU; segments cover all resumed intervals"
+  ],
+  "producer_binding_matches_T3134": true,
+  "T3134_receipt_sha256": "ba49b2a7798e40b37201d92fd03ce14d5bf814c6bb75646a2cdf95938d6ffeff",
+  "reproduction": "wsl -d Ubuntu -- python3 scripts/t3137/test.py",
+  "disk": {
+    "utc": "2026-12-04T13:43:56.425190+00:00",
+    "C_free": 246397644800,
+    "V_free": 125070475264
+  }
+}
