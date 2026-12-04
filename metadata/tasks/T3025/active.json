@@ -1,0 +1,12 @@
+{
+  "task": "T3025",
+  "pid": 1864,
+  "receipt": "out/t3025/resume2/transfer/receipt.json",
+  "progress": "out/t3025/resume2/transfer/progress.jsonl",
+  "log": "out/t3025/resume2/transfer.log",
+  "namespace": "/switch/me-nx-ru-t3022",
+  "game_root": "/switch/me-nx-ru-t3022/game_root",
+  "completion_gate": "Read this active receipt; require complete=true and ended persisted after FTP close. The original out/t3025/transfer/receipt.json is immutable historical evidence, NOT the completion gate.",
+  "old_evidence_preserved": true,
+  "blocked_nro": "ef4795e938edb6a43bccadd17e4ecec69f6233ad7c7d6add9324abf2fe3e0000"
+}
