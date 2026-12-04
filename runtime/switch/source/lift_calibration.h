@@ -30,6 +30,7 @@ typedef struct {
  LiftCalPawnDiagnostic pawn_diagnostic;
  LiftCalWitness identity;
  unsigned found;
+ char status[64];
  char errors[7][64],package[96],map[96],controller_type[96],pawn_type[96];
  uint64_t level,actors,save,controller,pawn;
  uint32_t actor_count,pawn_offset,controller_offset,location_offset,rotation_offset;
@@ -37,6 +38,7 @@ typedef struct {
 } LiftCalPoint;
 /* Same shared read/byte budget as identity; one manual-mark snapshot only.
  * Even a full point signature is NOT proof of loaded save/scene readiness. */
+int lift_cal_point_status_json(char *,size_t,const LiftCalPoint *);
 LiftCalPoint lift_cal_point(LiftCalRead,void *,const LiftCalLayout *);
 void lift_calibration_init(void);
 /* Hook after final serialization; clock_is_monotonic must be g_time_us==NULL.
