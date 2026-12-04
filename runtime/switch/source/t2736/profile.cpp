@@ -48,22 +48,22 @@ struct Guard {
  ~Guard(){auto end=now();overhead+=end-t;++calls;ctx.start=end;}
 };
 }
-extern "C" void r0p_configure(unsigned m) noexcept {if(!started)mode=m<=5?m:0;}
+extern "C" void r0p_configure(unsigned m) noexcept {if(!started)mode=m<=6?m:0;}
 extern "C" unsigned r0p_mode() noexcept {return mode;}
 extern "C" void r0p_omit(uint64_t bytes) noexcept {++omitted_events;omitted_bytes+=bytes;}
 extern "C" void r0p_begin(const char* p) noexcept {
  std::lock_guard<std::mutex> g(lock);path=std::string(p)+".profile.json";rows={};bindings={};
  for(auto& f:counts)for(auto& c:f)c=0;
  for(auto& t:ticket_counts){t.ticket=0;for(auto& f:t.values)for(auto& c:f)c=0;}++generation;
- frame=0;omitted_events=omitted_bytes=clock_reads=0;lost=overflow_ns=overhead=calls=0;contexts.clear();ctx={};started=true;enabled=true;
+ frame=0;omitted_events=omitted_bytes=clock_reads=0;lost=overflow_ns=overhead=calls=0;contexts.clear();ctx={};started=true;enabled=true;r0s_begin_capture(p,mode==6);
 }
 extern "C" void r0p_active(unsigned active) noexcept {if(!enabled||mode==4)return;if(mode==1){now();now();return;}Guard g;ctx.active=enabled.load()&&active;ctx.frame=frame.load();local_generation=generation.load();local_counts=active?ticket_slot(ctx.ticket):nullptr;}
-extern "C" void r0p_select(uint64_t ticket,unsigned route,unsigned opcode) noexcept {if(!enabled||mode==4||mode==5)return;if(mode==1){now();now();return;}Guard g;ctx.ticket=ticket;ctx.route=route;ctx.opcode=opcode;ctx.frame=frame.load();}
+extern "C" void r0p_select(uint64_t ticket,unsigned route,unsigned opcode) noexcept {if(!enabled||mode==4||(mode==5||mode==6))return;if(mode==1){now();now();return;}Guard g;ctx.ticket=ticket;ctx.route=route;ctx.opcode=opcode;ctx.frame=frame.load();}
 extern "C" void r0p_count(unsigned kind,uint64_t n) noexcept {if(enabled&&kind<4){unsigned f=frame.load();if(f>3)f=3;counts[f][kind]+=n;auto* c=(local_generation==generation.load()&&local_counts)?local_counts:&ticket_counts[0];c->values[f][kind]+=n;}}
-extern "C" void r0p_frame() noexcept {if(!enabled)return;Guard g;const unsigned next=frame.fetch_add(1)+1;for(auto& [id,c]:contexts){flush_context(c,g.t);c.start=g.t;c.frame=next;if(next>=3)c.active=false;}if(next>=3)enabled=false;}
+extern "C" void r0p_frame() noexcept {if(!enabled)return;r0s_frame();Guard g;const unsigned next=frame.fetch_add(1)+1;for(auto& [id,c]:contexts){flush_context(c,g.t);c.start=g.t;c.frame=next;if(next>=3)c.active=false;}if(next>=3)enabled=false;}
 extern "C" void r0p_loss(uint64_t n) noexcept {lost+=n;}
 extern "C" void r0p_end() noexcept {
- if(!started.exchange(false))return;
+ if(!started.exchange(false))return;r0s_end_capture();
  {Guard g;for(auto& [id,c]:contexts){flush_context(c,g.t);c.active=false;}enabled=false;}
  std::lock_guard<std::mutex> g(lock);FILE* f=fopen(path.c_str(),"wx");if(!f){fprintf(stderr,"T3018 PROFILE_WRITE_FAILED %s\n",path.c_str());return;}
  fprintf(f,"{\"schema\":2,\"clock\":\"steady_clock_nanoseconds\",\"scope\":\"CP resumed wall time; includes blocking; not executed CPU or GPU time\",\"lost_detail_chunks\":%" PRIu64 ",\"unattributed_table_ns\":%" PRIu64 ",\"instrumentation_ns\":%" PRIu64 ",\"instrumentation_calls\":%" PRIu64 ",\"rows\":[",lost.load(),overflow_ns.load(),overhead.load(),calls.load());
@@ -76,4 +76,4 @@ extern "C" void r0p_end() noexcept {
 }
 
 extern "C" void r0p_bind(uint64_t task,uint64_t ticket) noexcept {if(!enabled)return;std::lock_guard<std::mutex> g(lock);for(auto& b:bindings)if(!b.first||b.first==task){b={task,ticket};return;}}
-extern "C" uint64_t r0p_ticket(uint64_t task) noexcept {if(!enabled)return 0;std::lock_guard<std::mutex> g(lock);if(mode==5){ctx.ticket=0;ctx.opcode=257;}for(auto& b:bindings)if(b.first==task){if(mode==5){ctx.ticket=b.second;ctx.opcode=257;}return b.second;}return 0;}
+extern "C" uint64_t r0p_ticket(uint64_t task) noexcept {if(!enabled)return 0;std::lock_guard<std::mutex> g(lock);if((mode==5||mode==6)){ctx.ticket=0;ctx.opcode=257;}for(auto& b:bindings)if(b.first==task){if((mode==5||mode==6)){ctx.ticket=b.second;ctx.opcode=257;}return b.second;}return 0;}

@@ -70,7 +70,7 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
  if(e&&e->kind==RV_BIND&&e->ticket)r0p_bind(e->task,e->ticket);
  if(!e||n>MaxSource||(n&&!bytes)){fail(5);calls.fetch_sub(1);return;}
  const unsigned mode=r0p_mode();
- if(mode==1||mode==2||mode==3||mode==5){
+ if(mode==1||mode==2||mode==3||mode==5||mode==6){
   r0p_omit(n);lost_chunks+=n?(n+Chunk-1)/Chunk:1;
   if(e->kind==RV_FRAME){r0p_frame();if(frames.fetch_add(1)+1>=3){enabled=0;closing=true;}}
   calls.fetch_sub(1);return;
@@ -97,7 +97,7 @@ extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
  if(enabled.load()||calls.load())return -1;
  if(worker.joinable())worker.join();r0p_end();
  if(!path||!run_epoch||budget<1024)return -1;
- if(r0p_mode()==1||r0p_mode()==2||r0p_mode()==3||r0p_mode()==5){
+ if(r0p_mode()==1||r0p_mode()==2||r0p_mode()==3||r0p_mode()==5||r0p_mode()==6){
   head=tail=ids=calls=frames=lost_chunks=0;failure=0;closing=false;
   r0p_begin(path);enabled=1;std::fprintf(stderr,"R0V3 TOTALS_ONLY path=%s.profile.json detail_coverage=0\n",path);return 0;
  }
@@ -115,12 +115,12 @@ extern "C" void lift_r0v3_stop(){
  closing=true;if(worker.joinable())worker.join();r0p_end();
 }
 extern "C" void lift_r0v3_arm(){
- FILE* marker=fopen("sdmc:/switch/me1-r0v3.cfg","rb");if(!marker)return;char b[3]{};size_t n=fread(b,1,3,marker);bool good=n==2&&(b[0]=='1'||b[0]=='2')&&b[1]=='\n'&&!ferror(marker);if(fclose(marker))good=false;if(!good)return;
- r0p_configure(b[0]=='2'?5:0);
+ FILE* marker=fopen("sdmc:/switch/me1-r0v3.cfg","rb");if(!marker)return;char b[3]{};size_t n=fread(b,1,3,marker);bool good=n==2&&(b[0]=='1'||b[0]=='2'||b[0]=='3')&&b[1]=='\n'&&!ferror(marker);if(fclose(marker))good=false;if(!good)return;
+ r0p_configure(b[0]=='3'?6:b[0]=='2'?5:0);
  const auto tick=uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
  char path[512],name[96];snprintf(name,sizeof name,"r0v3-%llu.bin",(unsigned long long)tick);
  if(!lift_session_path||!lift_session_path(path,sizeof path,name))snprintf(path,sizeof path,"sdmc:/switch/%s",name);
- const int rc=r0v3_begin(path,tick,256ull*1024*1024);std::fprintf(stderr,"R0V3 %s path=%s%s epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,r0p_mode()==5?".profile.json":".partial",(unsigned long long)tick);
+ const int rc=r0v3_begin(path,tick,256ull*1024*1024);std::fprintf(stderr,"R0V3 %s path=%s%s epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,(r0p_mode()==5||r0p_mode()==6)?".profile.json":".partial",(unsigned long long)tick);
 }
 
 #ifdef R0V3_TEST

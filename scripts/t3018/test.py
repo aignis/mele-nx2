@@ -8,7 +8,7 @@ old=reader.read(partial);assert sum(e['kind']=='PACKET' for e in old['events'])=
 assert old['end']['enqueued']==554 and old['end']['reason']==1
 report={'old':{'sha256':hashlib.sha256(partial.read_bytes()).hexdigest(),'packets':529,'end':old['end']},'local':[]}
 exe=pathlib.Path('/tmp/me1-build/t3018/fixture');exe.parent.mkdir(parents=True,exist_ok=True)
-cmd=['clang++-19','-std=c++23','-O2','-pthread','-DR0V3_TEST','-I'+str(repo/'renderer/base133/layers/01'),str(repo/'scripts/t3018/fixture.cpp'),str(repo/'runtime/switch/source/t2736/capture.cpp'),str(repo/'runtime/switch/source/t2736/profile.cpp'),'-o',str(exe)]
+cmd=['clang++-19','-std=c++23','-O2','-pthread','-DR0V3_TEST','-I'+str(repo/'renderer/base133/layers/01'),str(repo/'scripts/t3018/fixture.cpp'),str(repo/'runtime/switch/source/t2736/capture.cpp'),str(repo/'runtime/switch/source/t2736/profile.cpp'),str(repo/'runtime/switch/source/t2736/cpu_sample.cpp'),'-o',str(exe)]
 p=subprocess.run(cmd,capture_output=True,text=True);(out/'compile.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
 checksums=[]
 for mode in ['saturation','timing']+['off','on']*8:
