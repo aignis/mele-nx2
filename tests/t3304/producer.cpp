@@ -39,6 +39,7 @@ int main(int argc,char**argv){
  lift_r0v3_admit(99,1);assert(!lift_r0v3_ticket_capture());lift_off_bench_poll(100999);assert(lift_capture_phase()==LIFT_CAPTURE_OFF);
  bool early=!strcmp(argv[1],"early"),missing=!strcmp(argv[1],"missing-C3"),drain=!strcmp(argv[1],"drain-timeout");
  if(early){lift_off_bench_finish(100999);lift_capture_sequence_abort(100999,"premature_user_exit");}
+ else if(!strcmp(argv[1],"transition-timeout")){lift_off_bench_poll(101000);lift_off_bench_poll(111000);assert(lift_capture_exit_error());}
  else{
   lift_off_bench_poll(101000);assert(lift_capture_phase()==LIFT_CAPTURE_TRANSITION);assert(!lift_capture_image_claim(&mark));
   lift_off_bench_poll(101001);assert(lift_capture_phase()==LIFT_CAPTURE_JOINT);lift_r0v3_poll_capture();
@@ -60,7 +61,7 @@ int main(int argc,char**argv){
  assert(!lift_capture_exit_closed());unsigned char pixels[4]={1,2,3,255};assert(lift_capture_image_save(pixels,1,1,0,mark,2000000000,4));
  if(drain){assert(!lift_capture_exit_closed());lift_off_bench_poll(101002);lift_off_bench_poll(111003);assert(lift_capture_phase()==LIFT_CAPTURE_FAILED);lift_joint_present_end(1,103,1);}
  for(unsigned i=0;i<2000&&!lift_capture_exit_closed();++i)std::this_thread::sleep_for(std::chrono::milliseconds(1));
- count(11,11,11,0);assert(lift_capture_exit_closed());assert(!!lift_capture_exit_error()==(early||missing||drain));
+ count(11,11,11,0);assert(lift_capture_exit_closed());assert(!!lift_capture_exit_error()==(early||missing||drain||!strcmp(argv[1],"transition-timeout")));
  lift_off_bench_poll(132000);lift_r0v3_stop();assert(!lift_capture_exit_poll(132000));assert(final_count==1);lift_capture_exit_presented(132000);assert(lift_capture_exit_poll(134000)&&lift_capture_exit_poll(134001)&&final_count==1);
  FILE*f=fopen("counters.json","w");fprintf(f,"{\"expected\":11,\"started\":11,\"finished\":11,\"opened\":0,\"finalize\":%u,\"error\":%d}\n",final_count,lift_capture_exit_error());fclose(f);puts("PASS real producer: expected=11 started=11 finished=11 opened=0 finalize=1");
 }

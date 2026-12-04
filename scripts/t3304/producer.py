@@ -31,7 +31,16 @@ for i,src in enumerate(C+CPP):
  cmd=['aarch64-linux-gnu-gcc','-std=c11','-D_GNU_SOURCE']if src in C else ['clang++-19','--target=aarch64-linux-gnu','-std=c++23','-nostdinc++','-isystem','/home/icasula/e3-t235-arm-toolchain/root/usr/aarch64-linux-gnu/include/c++/13','-isystem','/home/icasula/e3-t235-arm-toolchain/root/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu']
  p=subprocess.run(cmd+['-O1','-g','-pthread']+inc+['-c',str(src),'-o',str(obj)],capture_output=True,text=True);(O/(str(i)+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr[-3000:]
 elf=B/'producer.elf';subprocess.run(['aarch64-linux-gnu-gcc','-pthread',*objects,'/home/icasula/e3-t235-arm-toolchain/root/usr/lib/gcc-cross/aarch64-linux-gnu/13/libstdc++.a','-lm','-o',str(elf)],check=True)
-for case in ['complete','early','missing-C3','drain-timeout']:
- d=O/case;d.mkdir(exist_ok=True)
+for case in ['complete','early','transition-timeout','missing-C3','drain-timeout']:
+ import time
+ d=O/(case+'-'+str(time.time_ns()));d.mkdir(exist_ok=True)
  p=subprocess.run(['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu',str(elf),case],cwd=d,capture_output=True,text=True,timeout=30);(d/'qemu.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr[-2000:];print('PASS',case,p.stdout,flush=True)
+ counters=json.loads((d/'counters.json').read_text());assert [counters[k]for k in ['expected','started','finished','opened','finalize']]==[11,11,11,0,1]
+ files=[x for x in d.iterdir()if x.name not in ['counters.json','qemu.log']and x.is_file()]
+ if case=='complete':
+  assert len(files)==11
+  joint=[json.loads(l)for l in (d/'joint-main.jsonl').read_text().splitlines()];assert [x['cut']for x in joint if x['kind']=='cut']==[0,1,2,3]
+  assert joint[-1]['post_done_cut'] and joint[-1]['done3_cut_count']==3
+  cpu=json.loads(next(d.glob('*.cpu.json')).read_text());assert all(x['ticket']!=99 for x in cpu['observations'])
+ (d/'inventory.json').write_text(json.dumps(dict(case=case,counters=counters,artifacts=[dict(path=str(x),bytes=x.stat().st_size,sha256=hashlib.sha256(x.read_bytes()).hexdigest())for x in files]),indent=2))
 (O/'sources.json').write_text(json.dumps({gp:dict(commit=rev,sha256=hashlib.sha256((S/gp).read_bytes()).hexdigest())for gp,rev in pins.items()},indent=2))
