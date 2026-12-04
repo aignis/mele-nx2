@@ -1,7 +1,9 @@
+#include "../lift_capture_exit.h"
 // SPDX-License-Identifier: MIT
 // Included by cpu_sample.cpp to use the exact T3049 CP reader. CP never writes files.
 #include "t3116_segments.h"
 #include <map>
+#include <cerrno>
 #include <thread>
 namespace T3116 {
 struct Point {uint64_t cpu{},wall{},frequency{};uint32_t handle{},rc{};};
@@ -12,7 +14,7 @@ std::atomic_flag gate=ATOMIC_FLAG_INIT;
 std::atomic<bool> accepting{},cut{},loss{};
 std::atomic<unsigned> frame{};
 unsigned used{};uint64_t generation{},sequence{};int active=-1;
-bool previous_valid{},first_valid{};Point previous{},first{},last{};
+bool previous_valid{},first_valid{},export_pending{};Point previous{},first{},last{};
 std::string path;
 #ifdef R0V3_TEST
 Point (*injected)(){};
@@ -43,7 +45,7 @@ void point(FILE* f,const Point& p){fprintf(f,"{\"cpu_ticks\":%llu,\"wall_ns\":%l
 extern "C" void r0seg_begin(const char* p,unsigned manual) noexcept {
 
  while(gate.test_and_set(std::memory_order_acquire))std::this_thread::yield();
- accepting=false;used=0;active=-1;sequence=0;++generation;frame=0;cut=false;loss=false;first_valid=previous_valid=false;path=std::string(p)+".segments.json";accepting=manual!=0;
+ export_pending=true;accepting=false;used=0;active=-1;sequence=0;++generation;frame=0;cut=false;loss=false;first_valid=previous_valid=false;path=std::string(p)+".segments.json";accepting=manual!=0;
  gate.clear(std::memory_order_release);
 }
 extern "C" void r0seg_frame() noexcept {if(T3116::accepting&&++T3116::frame>=3)T3116::cut=true;}
@@ -56,10 +58,16 @@ if(!accepting)return;
 extern "C" void r0seg_end() noexcept {
 
  while(gate.test_and_set(std::memory_order_acquire))std::this_thread::yield();
+ if(!export_pending){gate.clear(std::memory_order_release);return;}export_pending=false;
  accepting=false;
- if(!first_valid){gate.clear(std::memory_order_release);return;}
+ if(!first_valid){
+  FILE* f=lift_capture_io_open(path.c_str(),"wx");
+  if(f){fprintf(f,"{\"schema\":1,\"loss\":true,\"reason\":\"no_CP_observations\",\"segments\":[]}\n");lift_capture_io_close(f);}
+  lift_capture_io_report("segments_no_observation",ENODATA);
+  gate.clear(std::memory_order_release);return;
+ }
  if(active>=0){records[active].partial=true;active=-1;} // foreign-thread close: no CP reading fabricated
- FILE* f=fopen(path.c_str(),"wx");if(!f){fprintf(stderr,"T3116 SEGMENTS_WRITE_FAILED\n");first_valid=false;gate.clear(std::memory_order_release);return;}
+ FILE* f=lift_capture_io_open(path.c_str(),"wx");if(!f){fprintf(stderr,"T3116 SEGMENTS_WRITE_FAILED\n");first_valid=false;gate.clear(std::memory_order_release);return;}
  std::map<uint64_t,Total> totals;uint64_t resumed=0,gaps=0,instrument=0,wall_sum=0;bool complete=!loss;
  fprintf(f,"{\"schema\":1,\"generation\":%llu,\"loss\":%s,\"segments\":[",(unsigned long long)generation,loss?"true":"false");
  for(unsigned i=0;i<used;++i){auto& r=records[i];bool ok=r.closed&&!r.partial&&valid(r.begin,r.end);complete&=ok;
@@ -73,7 +81,7 @@ extern "C" void r0seg_end() noexcept {
  uint64_t global_cpu=global_valid?ns(first,last):0;
  // Rounding is per interval; expose residual instead of silently changing a ticket sum.
  fprintf(f,"],\"global\":{\"complete\":%s,\"cpu_valid\":%s,\"delta_cpu_ns\":%llu,\"resumed_cpu_ns\":%llu,\"gap_cpu_ns\":%llu,\"instrumentation_cpu_ns\":%llu,\"wall_ns\":%llu,\"interval_wall_ns\":%llu,\"begin\":",global_ok?"true":"false",global_valid?"true":"false",(unsigned long long)global_cpu,(unsigned long long)resumed,(unsigned long long)gaps,(unsigned long long)instrument,(unsigned long long)(last.wall-first.wall),(unsigned long long)wall_sum);point(f,first);fprintf(f,",\"end\":");point(f,last);fprintf(f,"},\"limits\":[\"kind 0 resumed, 1 gap, 2 measured boundary instrumentation; raw CPU includes reader costs\",\"Unknown ticket remains unattributed; partial/open or invalid intervals invalidate affected totals\",\"Per-interval integer ns conversion can leave rounding residual below interval count\",\"CP prefix only; no Owners replay, physical validation or GPU coverage\"]}\n");
- if(fclose(f))fprintf(stderr,"T3116 SEGMENTS_CLOSE_FAILED\n");else fprintf(stderr,"T3116 SEGMENTS_CLOSED complete=%u intervals=%u\n",global_ok,used);
+ if(lift_capture_io_close(f))fprintf(stderr,"T3116 SEGMENTS_CLOSE_FAILED\n");else fprintf(stderr,"T3116 SEGMENTS_CLOSED complete=%u intervals=%u\n",global_ok,used);
  first_valid=false;gate.clear(std::memory_order_release);
 }
 

@@ -438,6 +438,11 @@ idle:
             extern void lift_perf_overlay_tick(void); extern void lift_overlay_sample_system(void);
             lift_perf_overlay_tick(); lift_overlay_sample_system();
         }
+        /* Joint capture opts in only after admission. The HUD must confirm an
+         * actual final-result draw; all registered streams must be closed. */
+        { extern int lift_capture_exit_poll(uint64_t) __attribute__((weak));
+          if (lift_capture_exit_poll && lift_capture_exit_poll(armTicksToNs(armGetSystemTick())/1000000ull)) break;
+        }
         if (lift_exit_chord_update(hid, padGetButtonsDown(&pad),
                                    HidNpadButton_Plus, HidNpadButton_Minus,
                                    padIsConnected(&pad))) break;
@@ -517,5 +522,8 @@ idle:
     { extern void lift_profile_final(void); lift_profile_final(); }
     { extern void lift_session_end(void); lift_session_end(); }
     lift_log_flush();
+    { extern void lift_overlay_shutdown(void) __attribute__((weak)); if(lift_overlay_shutdown)lift_overlay_shutdown(); }
+    { extern void lift_log_close(void) __attribute__((weak)); if(lift_log_close)lift_log_close(); }
+    { extern void lift_session_close_files(void) __attribute__((weak)); if(lift_session_close_files)lift_session_close_files(); }
     return 0;
 }

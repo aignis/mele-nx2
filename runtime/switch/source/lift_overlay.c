@@ -205,7 +205,10 @@ int lift_overlay_format_mark(char *dst,size_t n,unsigned marker,uint64_t timesta
 #include <time.h>
 #include <unistd.h>
 #include <errno.h>
+#include "lift_capture_exit.h"
 static FILE *g_overlay_log;
+void lift_overlay_shutdown(void){FILE *f=g_overlay_log;g_overlay_log=0;if(f)lift_capture_io_close_untracked(f);}
+
 void lift_overlay_log(const char *fmt, ...) {
  char text[512]; va_list ap; va_start(ap,fmt); int n=vsnprintf(text,sizeof(text),fmt,ap); va_end(ap); if(n<0)return;
  printf("%s\n",text); fflush(stdout);
