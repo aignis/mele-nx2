@@ -581,6 +581,7 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   if(t488_present_requires_finish(swapchain.GetImageCount(),T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH)){ T8::Profile::FinishScope site{T8::Profile::FinishSite::Present}; scheduler.Finish(); c.presents.Drained(); }
  });
  {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
+ if(c.hud_slots[slot])c.hud_slots[slot]->state.Presented(T8::FpsHud::State::NowNs());
  c.presents.Presented();
  c.startup_hud.reset(); // last startup image remains displayed until this first guest frame
 }
