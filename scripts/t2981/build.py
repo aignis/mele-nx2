@@ -5,7 +5,7 @@ root=Path('/mnt/v/masseffect/me1-sw2');prior=root/'out/t2901/final-block';proof=
 for p in (prior/'sources').iterdir():
  if p.is_file():shutil.copyfile(p,s/p.name)
 for path,h in proof['compiled_inputs'].items():assert sha(s/Path(path).name)==h,path
-bp=root/'out/t2931/block/receipt.json';br=json.loads(bp.read_text());candidate=root/'out/t2931/block/sources/candidate.cpp'
+bp=root/'out/t2931/block/receipt.json';br=json.loads(bp.read_text());candidate=Path(br['candidate_origin'])
 assert sha(candidate)==br['candidate_source_sha256'];shutil.copyfile(candidate,s/'candidate.cpp')
 fields=['rax','rbx','rcx','rdx','rsi','rdi','rbp','rsp','fs_base','mem_base']+['r'+str(i) for i in range(8,16)]
 (s/'offsets.cpp').write_text('#include "machine.h"\n#include <stddef.h>\n#define OFF(n) extern "C" unsigned off_##n=offsetof(GuestContext,n);\n'+''.join('OFF('+f+')\n' for f in fields))
@@ -51,3 +51,4 @@ with open('/home/icasula/qemu-bank.lock','a') as lock:
   (out/(mode+'.log')).write_text(r.stdout+r.stderr);runs.append(dict(mode=mode,returncode=r.returncode,output=r.stdout+r.stderr))
 receipt=dict(task='T2981',commit=a.commit,status='PASS' if all(not r['returncode'] for r in runs) else 'FIRST_DISAGREEMENT',origins=origins,commands=commands,compiled={p.name:sha(p) for p in s.iterdir() if p.is_file()},runs=runs,binaries={m:sha(out/(m+'.elf')) for m in ['block','f4']},limits=['Fixture callback at 300000 implemented identically; native callback count instrumentation remains enabled, not ready for timing unless gates pass and it is removed.','Native bridge decodes final carry using F4 inverted convention; no guest instruction body edits.'])
 (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(dict(status=receipt['status'],runs=runs)))
+
