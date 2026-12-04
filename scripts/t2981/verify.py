@@ -32,6 +32,11 @@ for n,pc in [('386','1753e10'),('245','e90700'),('149','771910')]:
  a,ra=function(path,'_fn_0x'+pc);b,rb=function(out/'native.o','_fn_0x'+pc)
  assert a==b,(pc,len(a),len(b),[(i,x,y) for i,(x,y) in enumerate(zip(a,b)) if x!=y][:8])
  assert ra==rb,(pc,ra,rb)
+ checked,rc=function(out/'native.o','_checked_fn_0x'+pc)
+ rc=[(*x[:3],x[3].replace('_checked_fn_','_fn_').replace('_recomp_indirect_call_checked','_recomp_indirect_call')) for x in rc]
+ assert checked==a and rc==ra,(pc,'checked body mismatch')
  rows.append(dict(pc=pc,accepted_object=str(path),accepted_sha256=digest,masked_body_sha256=sha(a),body_bytes=len(a),relocations=ra,equal=True))
-r=dict(status='PASS_ACCEPTED_F4_OBJECT_PARITY',manifest_sha256=sha(manifest.read_bytes()),native_object_sha256=sha((out/'native.o').read_bytes()),rows=rows)
+callback,relocs=function(out/'native.o','_recomp_indirect_call')
+assert callback==struct.pack('<III',0xd2800033,0x9100235a,0xd65f03c0) and not relocs
+r=dict(timed_callback='PASS three instructions, no counter',status='PASS_ACCEPTED_F4_OBJECT_PARITY',manifest_sha256=sha(manifest.read_bytes()),native_object_sha256=sha((out/'native.o').read_bytes()),rows=rows)
 (out/'accepted-object-parity.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))
