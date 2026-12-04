@@ -412,7 +412,7 @@ static void apply_invalidations(Context& c,bool close=false){
  }); } catch(...) { c.faulted=true; throw; }
 }
 extern "C" void lift_capture_observe_phase(unsigned,uint64_t);
-static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display){
+static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display,bool* displayed=nullptr,uint64_t* host_sequence=nullptr){
  static bool menu_witness=false;if(!menu_witness){menu_witness=true;lift_capture_observe_phase(0,T8::FpsHud::State::NowNs());}
  require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
  const auto& r=*c.buffers[index];
@@ -450,7 +450,7 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);const u64 submit_tick=scheduler.CurrentTick();scheduler.Flush(submit);c.presents.Submitted(submit_tick);
   if(t488_present_requires_finish(swapchain.GetImageCount(),T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH)){ T8::Profile::FinishScope site{T8::Profile::FinishSite::Present}; scheduler.Finish(); c.presents.Drained(); }
  });
- {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};const bool success=swapchain.Present();c.presents.Presented(success);require(success,"swapchain presentation failed");}
+ {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};const bool success=swapchain.Present();c.presents.Presented(success);require(success,"swapchain presentation failed");if(displayed)*displayed=true;if(host_sequence)*host_sequence=c.presents.sequence;}
  if(c.hud_slots[slot])c.hud_slots[slot]->state.Presented(T8::FpsHud::State::NowNs());
  c.startup_hud.reset(); // last startup image remains displayed until this first guest frame
 }
@@ -579,7 +579,7 @@ static int present_impl(uint32_t index,uint64_t flip_arg,const LiftVcFlip* flip)
  LiftVcProfile delta{};
  lift_joint_present_begin(measurement.generation,measurement.frame);
  const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);if(blank){c.wait_pending(measurement);measurement.stage=5;return;}require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
-  output_buffer(c,index,"present",true);image_presented=true;presentation_host_sequence=c.presents.sequence;
+  output_buffer(c,index,"present",true,&image_presented,&presentation_host_sequence);
   T3077::Frame();
   T2736::Emit(RV_FRAME);
   VideoCore::DirtyScanner::Counters dc{};
