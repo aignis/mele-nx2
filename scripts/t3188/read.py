@@ -71,7 +71,12 @@ def analyze(d):
   else:row['unattributed_nonexecuting_ns']=remainder
   row['complete']=not issues;rows.append(row)
  return dict(complete=bool(rows) and all(r['complete'] for r in rows),scope='Normalized measured frame cuts; producer adapter and whole session still pending',frames=rows,limits=['Frame wall = main CPU + exclusive wait nonexecuting + unattributed nonexecuting, only with covered endpoints/waits.','Thread CPU, including CP once, is separate and may overlap main; never add it to frame wall.','A third ticket completion is not the final RV_FRAME endpoint. Missing endpoints/threads remain unknown.'])
+def read_original(path):
+ import importlib.util
+ p=Path(__file__).parents[1]/'t3191/read.py';s=importlib.util.spec_from_file_location('frame_original',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m.read(path)
+
 if __name__=='__main__':
  try:r=analyze(json.loads(Path(sys.argv[1]).read_text(encoding='utf-8-sig')))
  except (ValueError,KeyError,TypeError) as e:r=dict(complete=False,reasons=[str(e)])
  Path(sys.argv[2]).write_text(json.dumps(r,indent=2)+'\n');print('complete',r['complete'])
+

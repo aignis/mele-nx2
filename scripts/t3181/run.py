@@ -37,7 +37,7 @@ def run(nro,expected,out,evidence=None,command=None):
     r=load('t3184').run(data[key]);results[key]=r
     if not r['eligible']:missing.append('exclusive breakdown reconciliation')
    elif key=='whole_frames':
-    r=load('t3188').analyze(json.loads(Path(data[key]).read_text()));results[key]=r
+    reader=load('t3188');r=reader.read_original(data[key]) if Path(data[key]).suffix=='.jsonl' else reader.analyze(json.loads(Path(data[key]).read_text()));results[key]=r
     if not r['complete']:missing.append('whole-frame endpoints/thread/wait coverage')
     missing.append('T3188 real producer adapter and final cut verification pending')
    elif key=='hud_images':
@@ -54,5 +54,6 @@ def run(nro,expected,out,evidence=None,command=None):
  report['missing']=list(dict.fromkeys(missing));(out/'result.json').write_text(json.dumps(report,indent=2)+'\n');print(report['status'],len(report['missing']),'missing requirements');return report
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('nro',type=Path);p.add_argument('sha256');p.add_argument('output',type=Path);p.add_argument('--evidence',type=Path);p.add_argument('--session-command',type=Path);a=p.parse_args();r=run(a.nro,a.sha256,a.output,a.evidence,a.session_command);raise SystemExit(0 if r['eligible'] else 2)
+
 
 
