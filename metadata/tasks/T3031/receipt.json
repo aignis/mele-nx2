@@ -1,0 +1,192 @@
+{
+  "task": "T3031",
+  "delta_base": "67eb650d8198d05c6152ecb471f2a06bae5a8520",
+  "source_commit": "1dd84d71db90b7a39b11265dba9cb64f182ed479",
+  "source_repo": "/mnt/v/masseffect/me1-sw2",
+  "objects_compiled_commit": "f04791f157c6619e0335802f4e151c7ec9f938ae",
+  "source_header_entries_equal_final_commit": 8,
+  "objects": [
+    {
+      "member": "r0v3_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3031-build/r0v3_capture.o",
+      "sha256": "90eeb0f2a1ea228957ca9cce4a527d4b0118577e59601abc6a9e39b61648e09f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3031-build/r0v3_capture.o.receipt.json",
+      "receipt_sha256": "67dd91609c4707b3b0bed7cc1487ca836ddebb547017b2865b010634fe1d366d",
+      "source": "/tmp/me1-build/t3031-switch/source/runtime/switch/source/t2736/capture.cpp",
+      "source_sha256": "e607fe97fbcbac53573f260c6801da440ff6451b20dd1d2081f92d07d024dc75"
+    },
+    {
+      "member": "t3018_profile.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3031-build/t3018_profile.o",
+      "sha256": "52b5b50003183b75643ba9ef173f7f5e4b7198affa68040bd7c8745baa41fb71",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3031-build/t3018_profile.o.receipt.json",
+      "receipt_sha256": "50693a51afe36ac168b4f5f42bd6800177483668501b075cd54843b09d47dd56",
+      "source": "/tmp/me1-build/t3031-switch/source/runtime/switch/source/t2736/profile.cpp",
+      "source_sha256": "e5425b1e9a8e0e85de89d8855b74b68d0997cda8cb994131897c79ee3e6171a5"
+    }
+  ],
+  "benchmark": {
+    "path": "out/t3031-v7/result.json",
+    "sha256": "66337fda837373f47c6dc6a3246362721def5f0f166dc75130e8a522ec855264",
+    "binary": "out/t3031-v7/fixture.elf",
+    "binary_sha256": "6cd80a5f557572c082dd7bfaf0d7f4d096782c44d9bc81bda83d76ddbcfca945",
+    "compiled_commit": "1dd84d71db90b7a39b11265dba9cb64f182ed479",
+    "verified_inputs": {
+      "scripts/t3031/fixture.cpp": "b9c667da6e7b9132b12286e485a63b43aaa87d1247c599ce9fcab58d74c1fe9c",
+      "runtime/switch/source/t2736/capture.cpp": "e607fe97fbcbac53573f260c6801da440ff6451b20dd1d2081f92d07d024dc75",
+      "runtime/switch/source/t2736/profile.cpp": "e5425b1e9a8e0e85de89d8855b74b68d0997cda8cb994131897c79ee3e6171a5",
+      "runtime/switch/source/t2736/v2_primitives.h": "4593b9f3820c1c1b8007d60b7657ef511a82326b3431d024a157fae44eb498d3",
+      "renderer/base133/layers/01/t3018_profile.h": "d1cdd3d9bf4169194e8dcdb3a9eaede465cbb3af4e3bb4346bdb2e00cc2d25f3",
+      "renderer/base133/layers/01/t2736_hooks.h": "16716ae515fed55cf40ab1fd81e0f89316d9096aa3e97e1e31e3376db2b752a5"
+    },
+    "command": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-plan-runtime/scripts/t3031/test.py /mnt/v/masseffect/wt-e1-plan-runtime /mnt/v/masseffect/me1-sw2/out/t3031-v7 1dd84d71db90b7a39b11265dba9cb64f182ed479"
+  },
+  "summary": {
+    "clock": {
+      "pairs": 8,
+      "wall_pct": {
+        "median": 313.3939196397023,
+        "min": 280.67031884661435,
+        "max": 359.00820771839113
+      },
+      "producer_cpu_pct": {
+        "median": 11.53538464792695,
+        "min": 4.5128975707488195,
+        "max": 13.633188242248373
+      },
+      "work_wall_pct_median": 11.45300599620892,
+      "work_excess_ns_median": 423202.0,
+      "finalize_excess_ns_median": 11033268.0,
+      "finalize_fraction_of_excess_median": 0.9662621729475761
+    },
+    "aggregate": {
+      "pairs": 8,
+      "wall_pct": {
+        "median": 124.1246088666091,
+        "min": 115.57573056005856,
+        "max": 145.96291430959107
+      },
+      "producer_cpu_pct": {
+        "median": 8.546242477356525,
+        "min": 6.541715475725618,
+        "max": 9.199089403973515
+      },
+      "work_wall_pct_median": 8.461102978022506,
+      "work_excess_ns_median": 315123.5,
+      "finalize_excess_ns_median": 4334078.0,
+      "finalize_fraction_of_excess_median": 0.9326066297387101
+    },
+    "profile": {
+      "pairs": 8,
+      "wall_pct": {
+        "median": 277.2738983307886,
+        "min": 262.0880948637978,
+        "max": 319.5122474994287
+      },
+      "producer_cpu_pct": {
+        "median": 17.538666995244036,
+        "min": 11.2032016524658,
+        "max": 21.650202125665952
+      },
+      "work_wall_pct_median": 17.497496195409013,
+      "work_excess_ns_median": 648419.0,
+      "finalize_excess_ns_median": 9734341.0,
+      "finalize_fraction_of_excess_median": 0.9402859051782686
+    },
+    "detail": {
+      "pairs": 8,
+      "wall_pct": {
+        "median": 875.4402861375938,
+        "min": 802.2905665856143,
+        "max": 898.4449325991966
+      },
+      "producer_cpu_pct": {
+        "median": 3.193949430859433,
+        "min": -0.7171029042667643,
+        "max": 16.892774327673976
+      },
+      "work_wall_pct_median": 3.1334490314326335,
+      "work_excess_ns_median": 116307.0,
+      "finalize_excess_ns_median": 31898323.0,
+      "finalize_fraction_of_excess_median": 0.996450201529436
+    },
+    "on": {
+      "pairs": 8,
+      "wall_pct": {
+        "median": 858.523055120192,
+        "min": 800.0735497665822,
+        "max": 924.9627994144969
+      },
+      "producer_cpu_pct": {
+        "median": 18.846465004102154,
+        "min": 15.25815566401234,
+        "max": 33.217846658379834
+      },
+      "work_wall_pct_median": 18.901515093495703,
+      "work_excess_ns_median": 706692.0,
+      "finalize_excess_ns_median": 31187306.0,
+      "finalize_fraction_of_excess_median": 0.9783620779652373
+    },
+    "low": {
+      "pairs": 8,
+      "wall_pct": {
+        "median": 280.18777467953055,
+        "min": 256.80174909432964,
+        "max": 298.4861946428073
+      },
+      "producer_cpu_pct": {
+        "median": 1.0814286121736405,
+        "min": -1.724980076608651,
+        "max": 2.8905353229677466
+      },
+      "work_wall_pct_median": 1.1122497575399182,
+      "work_excess_ns_median": 41136.5,
+      "finalize_excess_ns_median": 10344890.5,
+      "finalize_fraction_of_excess_median": 0.9961213099246247
+    }
+  },
+  "regressions": {
+    "result": "out/t3031-v7/regression/result.json",
+    "old_partial_packets": 529,
+    "full_saturation": "PASS: three frames, 3000 draws, lost chunks explicitly recorded",
+    "low_saturation": "PASS: three frames, 3000 packets/draws, 1500 state setters, three pipelines, all counts attributed to tickets 1/2/3",
+    "low_opcode_timing_coverage_pct": 0,
+    "low_omitted_detail_events": 3006,
+    "low_transport_lost_chunks": 0,
+    "low_unattributed_table_ns": 0,
+    "low_opcode_unattributed_ns": 3740237,
+    "suspension": "PASS: 60ms excluded from resumed wall, 12ms sleep inside resume included in wall but excluded from Linux thread CPU"
+  },
+  "T3014": {
+    "report": "Recovered from canonical .relevo/trazas/60da2d00-2026-12-04T10-29-05.md:37674",
+    "accepted_library": "out/t2181-f2/libvideocore-f2.a, source 50623881",
+    "checked_sources": [
+      "50623881:renderer/base133/layers/01/backend.cpp:557 (wait_pending + WaitGpuIdle)",
+      "50623881:renderer/base133/base/video_core/amdgpu/liverpool.h:85 (ticket/CP condition-variable waits)"
+    ],
+    "interpretation": "Submit is asynchronous; present can wait for CP and slot/timeline, and a CP ticket completed after OnSubmit/Flush does not mean GPU execution finished. Resumed wall includes blocking. Physical thread CPU and presentation wait remain null, not zero. No wait was changed."
+  },
+  "integration": [
+    "Port only the delta from T3018; do not merge unrelated ancestry. Preserve E2 T2764 HUD/status/capture changes.",
+    "Config me1-r0v3.cfg bytes 32 0a selects totals-only; 31 0a retains full detail. Absent/invalid remains OFF. Runtime startup names the correct output.",
+    "Totals-only creates <path>.profile.json, never a V3 binary or a writer thread. It freezes at three existing RV_FRAME marks and serializes at stop.",
+    "Low mode intentionally records zero opcode time/detail coverage. Opcode 257 is all resumed time without opcode attribution. Ticket 0 records missing binding/counter overflow and must not be assigned to a known ticket.",
+    "Per-ticket counts table capacity 1023 known tickets plus unknown bucket; timing table capacity 16384, overflow_ns explicitly unattributed. First frame bucket may be partial.",
+    "If E2 uses later T2764 HUD/status functions, do not replace its sink object wholesale with this baseline object: port the source delta preserving status and rebuild the complete E2 unit. Supplied object receipts attest this task source only.",
+    "Keep T3018 renderer objects/corpus/HLE/driver; only two sink units changed. Rebuild E2 header consumers if its receipt gate requires current blobs.",
+    "Physical Switch NRO link, check_nro, ISA, visible HUD test and same-session OFF/ON remain E2/E4 work."
+  ],
+  "limits": [
+    "Component ablations are non-additive: contention, buffering and shutdown interact.",
+    "Clock mode replaces aggregation with equivalent clock calls; aggregate mode uses zero timestamps and cannot measure execution.",
+    "Low mode preserves counts and resumed wall totals per bound ticket/frame, but has zero opcode time and detail coverage.",
+    "Resumed wall time includes blocking inside task.resume; it is not thread CPU or presentation wait.",
+    "Benchmark thread_cpu_ns is Linux CLOCK_THREAD_CPUTIME_ID on the producer thread, excludes writer CPU and includes profiler work on that thread.",
+    "No physical console performance, presentation-wait duration or GPU timing is inferred.",
+    "Historical +851.9% and current reproduction are total local bank wall including shutdown; they are not PS4 CP or physical game overhead.",
+    "The detail ablation groups queue/copy/hash/write/drain/fsync; it does not isolate a disk-write syscall cost. Its writer CPU is outside producer thread CPU.",
+    "The serialized JSON itself costs fixed local filesystem wall at stop. Low mode is inexpensive during the measured work window, not zero-cost shutdown.",
+    "Clock_reads bookkeeping and exact counters remain in ablations; isolated component deltas are not pure instruction latencies and cannot be summed.",
+    "Supplied targeted Switch receipts cover two units only; inherited renderer objects remain conserved by hash, not globally source-to-object accredited."
+  ]
+}
