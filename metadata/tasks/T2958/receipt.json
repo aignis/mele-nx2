@@ -1,0 +1,609 @@
+{
+  "task": "T2958",
+  "status": "FAIL_REGRESSION",
+  "adapter_commit": null,
+  "budget_interface": false,
+  "first_discrepancy": {
+    "pc": "0x80",
+    "quota": 10,
+    "mode": 1,
+    "log": "80-q10-m1.log",
+    "result": "WRITE pc=80 address=2fafff8 size=8 value=0\nWRITE pc=84 address=2fafff0 size=8 value=0\nWRITE pc=86 address=2faffe8 size=8 value=0\nWRITE pc=88 address=2faffe0 size=8 value=2f00040\nWRITE pc=89 address=2faffd8 size=8 value=0\nWRITE pc=94 address=2faffd0 size=8 value=99\nWRITE pc=80 address=2fafff8 size=8 value=0\nWRITE pc=84 address=2fafff0 size=8 value=0\nWRITE pc=86 address=2faffe8 size=8 value=0\nWRITE pc=88 address=2faffe0 size=8 value=2f00040\nWRITE pc=89 address=2faffd8 size=8 value=0\nWRITE pc=94 address=2faffd0 size=8 value=99\nCASE mode=1 pc=80 quota=10 consumed=10 actual_quota=9 expected_quota=0 next_pc=1cf6380 rsp=2faffd0 rdi=2f00000 registers=PASS memory=PASS quota=MISMATCH\n"
+  },
+  "runs": [
+    {
+      "pc": "0x80",
+      "quota": 0,
+      "mode": 0,
+      "returncode": -6,
+      "quota_mismatch": false,
+      "log": "80-q0-m0.log",
+      "sha256": "b7c43e00827ccdad31b9524e9ef0b6926ec241e8629b2fb3822b881514d54675"
+    },
+    {
+      "pc": "0x80",
+      "quota": 0,
+      "mode": 1,
+      "returncode": -6,
+      "quota_mismatch": false,
+      "log": "80-q0-m1.log",
+      "sha256": "1d3b31533565d4e6fcb517217c5d5bda54a4172821773e7e10471ddbba1f9958"
+    },
+    {
+      "pc": "0x80",
+      "quota": 1,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q1-m0.log",
+      "sha256": "ad350c38def092015b26051a9f9650fefbdf82dc4fe524873bdb668678bb2ddb"
+    },
+    {
+      "pc": "0x80",
+      "quota": 1,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q1-m1.log",
+      "sha256": "a5e7e9f717f54e5b21e2f7087353ef1dfebbbc0275020057338393153cc66a94"
+    },
+    {
+      "pc": "0x80",
+      "quota": 2,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q2-m0.log",
+      "sha256": "c3abe5f34511a86ece6e5285987872d57910d11a56c125f420196f8f356ab4d3"
+    },
+    {
+      "pc": "0x80",
+      "quota": 2,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q2-m1.log",
+      "sha256": "8fca8bcc9e2d580ba9b7664f9b6fc974fc16cbf4340216675c3506d4be6532a8"
+    },
+    {
+      "pc": "0x80",
+      "quota": 3,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q3-m0.log",
+      "sha256": "cbd1c788d13c5a7368d1cb80046715e0fb50cab92dbbbc7c93b637c885772e2d"
+    },
+    {
+      "pc": "0x80",
+      "quota": 3,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q3-m1.log",
+      "sha256": "0226d70dcdee5986c7fe009a2f5f5b339289beea83040292be1ea36107485348"
+    },
+    {
+      "pc": "0x80",
+      "quota": 4,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q4-m0.log",
+      "sha256": "24e112e35f6cbc09db32243944b351e33c4649041bc4318d6a74bf0704162943"
+    },
+    {
+      "pc": "0x80",
+      "quota": 4,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q4-m1.log",
+      "sha256": "f62b8e90c3ab10c0baadd9f4e6aaec027454fd6cd48be49cdeb4932fbc4b5451"
+    },
+    {
+      "pc": "0x80",
+      "quota": 5,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q5-m0.log",
+      "sha256": "2418d4393b9bc7c7548dda7df66ae5be78171b338303cb1bd56fabc582b48f01"
+    },
+    {
+      "pc": "0x80",
+      "quota": 5,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q5-m1.log",
+      "sha256": "5b7b6d00da2f829cde20b456d95539d05e44447f146e3f07899107b139485f18"
+    },
+    {
+      "pc": "0x80",
+      "quota": 6,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q6-m0.log",
+      "sha256": "e5d560e4c250078adbc1a0c8a9e60cc2e692625c2623d70a1fa748d020a849ff"
+    },
+    {
+      "pc": "0x80",
+      "quota": 6,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q6-m1.log",
+      "sha256": "2d3a0d9d80b0c28daf20100492bf3111096e61d840f78ce58786a06379709e4a"
+    },
+    {
+      "pc": "0x80",
+      "quota": 7,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q7-m0.log",
+      "sha256": "3a702ae972af02c7c6e257e653ac4cc1f724e8f3d4d3477d16448ecd21efb84b"
+    },
+    {
+      "pc": "0x80",
+      "quota": 7,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q7-m1.log",
+      "sha256": "f20c5ff2d8dafd8298ecf235beb2978c005776c5cdcf5bdf6faaacdd8fe9ab64"
+    },
+    {
+      "pc": "0x80",
+      "quota": 8,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q8-m0.log",
+      "sha256": "904f593538bbc09279589dd375841ed5aa1390dc1c0db804020b33951d01e275"
+    },
+    {
+      "pc": "0x80",
+      "quota": 8,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q8-m1.log",
+      "sha256": "cc9d3561fce7551c8dd34f321d327f9b5087e093ba2060609b00870c4af70de8"
+    },
+    {
+      "pc": "0x80",
+      "quota": 9,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q9-m0.log",
+      "sha256": "2fed90b1525d4017f4a43476140347c8ed4a906e5f886ad55a7d671e9d18a4a0"
+    },
+    {
+      "pc": "0x80",
+      "quota": 9,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q9-m1.log",
+      "sha256": "a7fbb3f38a43561a2f4244f897d1f1ce8e9ce22acb8b16846813d08cae8751e8"
+    },
+    {
+      "pc": "0x80",
+      "quota": 10,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q10-m0.log",
+      "sha256": "b2dcb29b712ae06e666a8c84819fb7726faaa86f34e65755f1fd7c4d282c6a65"
+    },
+    {
+      "pc": "0x80",
+      "quota": 10,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": true,
+      "log": "80-q10-m1.log",
+      "sha256": "6917e6d07ecfdf06b033ad0a182de482642f7e64b9f41a7178e3e9f9d5ded9ca"
+    },
+    {
+      "pc": "0x80",
+      "quota": 11,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q11-m0.log",
+      "sha256": "d05a10bb26a396e48e9e2bca2cdca7bf0551c6990bc6a7e7de6194bd29a9c477"
+    },
+    {
+      "pc": "0x80",
+      "quota": 11,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": true,
+      "log": "80-q11-m1.log",
+      "sha256": "06e5807bb44944aca66cea77b23ddc93880ae95de9b5b0ae267d8cabb8e3f2d3"
+    },
+    {
+      "pc": "0x80",
+      "quota": 12,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q12-m0.log",
+      "sha256": "539736a7c7de7bca338d409c8fd89a7043c01d8eb7d803683f25ac09a1a97a23"
+    },
+    {
+      "pc": "0x80",
+      "quota": 12,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": true,
+      "log": "80-q12-m1.log",
+      "sha256": "a953336cf01e55c52f70db94d5b990e5a2d5a08381dee1bb16b4d5cd5e29da9e"
+    },
+    {
+      "pc": "0x80",
+      "quota": 13,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q13-m0.log",
+      "sha256": "2e47a848d0ce9880c91ae228e5509d04eb7b0eaa08e7fae2fcfd2d58d78b0de8"
+    },
+    {
+      "pc": "0x80",
+      "quota": 13,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": true,
+      "log": "80-q13-m1.log",
+      "sha256": "f1eed40ffab4cf5b111fdaf2b937f6f1ef3458df524e67368cdb7164bc5cd0c2"
+    },
+    {
+      "pc": "0x80",
+      "quota": 14,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q14-m0.log",
+      "sha256": "c69148d7d833c2407f918cbee54fb9c6637dec33511f2258fe740d26ec26c240"
+    },
+    {
+      "pc": "0x80",
+      "quota": 14,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": true,
+      "log": "80-q14-m1.log",
+      "sha256": "a0ab7947da950734266e58e0b0f7d00ae28691895597a3909b65ed2c32ee0b2a"
+    },
+    {
+      "pc": "0x80",
+      "quota": 15,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q15-m0.log",
+      "sha256": "cf2bdf6c0bfa59ff3b25bbac39f5233449505f44c63c7b05dc5e61a2de512e5a"
+    },
+    {
+      "pc": "0x80",
+      "quota": 15,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": true,
+      "log": "80-q15-m1.log",
+      "sha256": "7f517999dbc429fd77afe6a18e3ec5c804c8c274265c693c0bd6f730523626d2"
+    },
+    {
+      "pc": "0x80",
+      "quota": 16,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "80-q16-m0.log",
+      "sha256": "8c4e8b938a8e24e4c245b35b25c6bb05a35e87662ad48ea8f49715360d3f9a57"
+    },
+    {
+      "pc": "0x80",
+      "quota": 16,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": true,
+      "log": "80-q16-m1.log",
+      "sha256": "764de70b1d00e381bea9826b83836c594a17542169ee918f8b08d24d71b4fed1"
+    },
+    {
+      "pc": "0x99",
+      "quota": 0,
+      "mode": 0,
+      "returncode": -6,
+      "quota_mismatch": false,
+      "log": "99-q0-m0.log",
+      "sha256": "f67830b49eea09e0e7eb22267b04c6027fc8df913a72d71a0a106cc2baed8ef1"
+    },
+    {
+      "pc": "0x99",
+      "quota": 0,
+      "mode": 1,
+      "returncode": -6,
+      "quota_mismatch": false,
+      "log": "99-q0-m1.log",
+      "sha256": "c9174abacb73e950aed58d5b059248acacd4b4886e3255b0f5d23b5b65e25a9a"
+    },
+    {
+      "pc": "0x99",
+      "quota": 1,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "99-q1-m0.log",
+      "sha256": "94e399830c8d66548638e90b93b270b8dd07f194e476dfafca9b591acdd30174"
+    },
+    {
+      "pc": "0x99",
+      "quota": 1,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "99-q1-m1.log",
+      "sha256": "2b7b49592225d35c744ea8010fc039d6789dd5117084f612deeaf6e1f30eab8d"
+    },
+    {
+      "pc": "0x99",
+      "quota": 2,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "99-q2-m0.log",
+      "sha256": "600fba322ba695eaf886907829d4b6e43b858967754072ae2f18dcab70510aca"
+    },
+    {
+      "pc": "0x99",
+      "quota": 2,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": true,
+      "log": "99-q2-m1.log",
+      "sha256": "c3c02f6d4f1a95b0d2150a6a763bdfc2d1e920169970ad72939d80191fbe2654"
+    },
+    {
+      "pc": "0x99",
+      "quota": 3,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "99-q3-m0.log",
+      "sha256": "ff56748c502177e2ba4adef32e0d5e874c033eaa79daedd7efc6b77c8c58375b"
+    },
+    {
+      "pc": "0x99",
+      "quota": 3,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": true,
+      "log": "99-q3-m1.log",
+      "sha256": "4311e475df6fd6acc8dab39439006ce0ae7a2d5dff52a353e31245a9dc5f483d"
+    },
+    {
+      "pc": "0x99",
+      "quota": 8,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "99-q8-m0.log",
+      "sha256": "538b33ae3efea224db3e9fa8e64383be32a0ef943379b0345ce2bd6dab3b7166"
+    },
+    {
+      "pc": "0x99",
+      "quota": 8,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": true,
+      "log": "99-q8-m1.log",
+      "sha256": "ef73962a4afa5371a439d949a8c4c69e5d89ae5292569a3139718b0de2956e40"
+    },
+    {
+      "pc": "0xa1",
+      "quota": 0,
+      "mode": 0,
+      "returncode": -6,
+      "quota_mismatch": false,
+      "log": "a1-q0-m0.log",
+      "sha256": "a39f1ee5cd091fbe1073610deeedbb7ab94699298b5ad37d781a415e3486e51f"
+    },
+    {
+      "pc": "0xa1",
+      "quota": 0,
+      "mode": 1,
+      "returncode": -6,
+      "quota_mismatch": false,
+      "log": "a1-q0-m1.log",
+      "sha256": "6a3a271c9533af0144f7ea060bbe089a8611afe5a7dc47cf03d1cd97a1a0f7e2"
+    },
+    {
+      "pc": "0xa1",
+      "quota": 1,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "a1-q1-m0.log",
+      "sha256": "ef4451e5eaf972c80b4002c1e226bf524147d5a1d83cae1f76cbc3f8f2ffa3a6"
+    },
+    {
+      "pc": "0xa1",
+      "quota": 1,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "a1-q1-m1.log",
+      "sha256": "0c5a1e9882fe90271fd2fa524903e70ed6e0246879f0f593b8c994b69e0a3f3c"
+    },
+    {
+      "pc": "0xa1",
+      "quota": 2,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "a1-q2-m0.log",
+      "sha256": "3e05210360a4f03990e197b6cde7b0364dfc502187a17b46cdf45d63db87cfe9"
+    },
+    {
+      "pc": "0xa1",
+      "quota": 2,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": true,
+      "log": "a1-q2-m1.log",
+      "sha256": "76086b3a8ae87bc520bdf97c70687f8f753a3db22682e8de61fa10c6882a5e3d"
+    },
+    {
+      "pc": "0xa1",
+      "quota": 8,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "a1-q8-m0.log",
+      "sha256": "99a8f8cac87e8eb22c42fa9dd3255c9510e594381e30fbdf8a3c49ea08b0f81a"
+    },
+    {
+      "pc": "0xa1",
+      "quota": 8,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": true,
+      "log": "a1-q8-m1.log",
+      "sha256": "c2056888f505c792f15288c2722e51188a9a4aa67653dcf73e85b0c3cb1cf5a9"
+    },
+    {
+      "pc": "0x400a71b0",
+      "quota": 0,
+      "mode": 0,
+      "returncode": -6,
+      "quota_mismatch": false,
+      "log": "400a71b0-q0-m0.log",
+      "sha256": "45e2ccdc298684894222c32c5a3a186740f13e64d3fcbc835a68c4f7384c2d0c"
+    },
+    {
+      "pc": "0x400a71b0",
+      "quota": 0,
+      "mode": 1,
+      "returncode": -6,
+      "quota_mismatch": false,
+      "log": "400a71b0-q0-m1.log",
+      "sha256": "d2545737a6537a9270873c810a6ef3715186831db659bed6418029ab39e991f3"
+    },
+    {
+      "pc": "0x400a71b0",
+      "quota": 1,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "400a71b0-q1-m0.log",
+      "sha256": "7b816a77f5fd5a740355d79c4192d22fffbc450c9d2e53ec5c8787e0f2c75a0a"
+    },
+    {
+      "pc": "0x400a71b0",
+      "quota": 1,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "400a71b0-q1-m1.log",
+      "sha256": "2be96d7be7a5950fefc8f431e010abef1fa7b463d7a5cac2e9bdbbd918113861"
+    },
+    {
+      "pc": "0x400a71b0",
+      "quota": 8,
+      "mode": 0,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "400a71b0-q8-m0.log",
+      "sha256": "586d61278086a6e253a82dad2258e39ac4683e806be1211fcb94d3f7801d2068"
+    },
+    {
+      "pc": "0x400a71b0",
+      "quota": 8,
+      "mode": 1,
+      "returncode": 0,
+      "quota_mismatch": false,
+      "log": "400a71b0-q8-m1.log",
+      "sha256": "58badb49274f7a895f8db74a9a8f3d5e92d8cde4cffd41d49c3a37f21ee6a787"
+    }
+  ],
+  "command": [
+    "/usr/lib/llvm-19/bin/clang++",
+    "--target=aarch64-linux-gnu",
+    "--gcc-toolchain=/usr",
+    "-std=c++17",
+    "-static",
+    "-O2",
+    "-nostdinc++",
+    "-nostdlib++",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-fno-strict-aliasing",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2958/current-final/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2950/joint-v2/source/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2950/joint-v2/source/runtime/bare",
+    "/mnt/v/masseffect/me1-sw2/out/t2958/current-final/source/hle_reentry.cpp",
+    "/mnt/v/masseffect/me1-sw2/out/t2958/current-final/source/tree.cpp",
+    "/mnt/v/masseffect/me1-sw2/out/t2958/current-final/source/candidate.cpp",
+    "/mnt/v/masseffect/me1-sw2/out/t2958/current-final/source/bank.cpp",
+    "-Wl,--gc-sections",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2958/current-final/quota.elf"
+  ],
+  "binary_sha256": "f12061cb8aa6e53b93646ca5426c4765d4cca41caaf71988aacdf54cb7e8c437",
+  "compiled": {
+    "machine.h": "c89ae8658f10dcdb3f430cff01ff8d15243f01155c1bcffcfec9eb1614da16ea",
+    "recomp_context.h": "a3ad878ece8951ea3908c703c7d7c6278cd0cef7b1dea19429fb4a859ac1bebf",
+    "tree.cpp": "908d7b17a76bdc24832ca8d83b79ad075c88a7f8a25056a28f750edb41e5b7e1",
+    "candidate.cpp": "463a0ca45776cd53bbc926b88b9e3a3800d32ec11bfb76ab24dd42286f3eff00",
+    "contract.h": "b78cf2f4804591d9c516f0e4225a9cc04ce8fd0a1a907131ca7e1c8c101f766a",
+    "emitted_step.h": "49735532d0b6fdb3aeea13a5a9a9d484362f9913797f11b38e95657d6facd733",
+    "hle_reentry.h": "b20c0888700e4a539d008cf8869a1c9fb73b8c1bc24e7cfb11f3f48afc8b966c",
+    "hle_reentry.cpp": "add76ef634c23ccec5b2f5de05b1d53c4ffd8d37f73db4ea3c64fc45d57120c4",
+    "bank.cpp": "0574fc5a146e17d2f0cdf1e41b7a677a1ebad572b543d98d3468486290d42f0f",
+    "direct.cpp": "7fbb03d5a35647e14fabdba8225a7dce5632e5e0d606d9505c308411a167c268"
+  },
+  "adapter_sha256": "49735532d0b6fdb3aeea13a5a9a9d484362f9913797f11b38e95657d6facd733",
+  "source": "T2950 ed227349 / out/t2950/joint-v2",
+  "boundary_cases": {
+    "provider": "PC80 q>=10 ->1cf6380; PC99 q>=2 ->1cf6390",
+    "callback": "Actual emitted provider RET at 400a71b0 seeded with return target 300000; q8 retains7, callback not executed"
+  },
+  "limits": [
+    "No runtime edits. Void bridge captures offered quota before real dispatch_emitted; records returned count but deliberately does not repair runtime accounting.",
+    "Callback return target is an explicit bank fixture, not a physical callback capture.",
+    "Quota zero preserves real fail-closed rejection; not silent success.",
+    "Full GuestContext and 64MiB memory compared against same-count instruction path. No timing binaries modified."
+  ],
+  "artifact_directory": "out/t2958/current-final",
+  "recipe": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/scripts/t2958/run.py --out /mnt/v/masseffect/me1-sw2/out/t2958/repeat",
+  "observed_command": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/scripts/t2958/run.py --out /mnt/v/masseffect/me1-sw2/out/t2958/current-final",
+  "observed_returncode": 1,
+  "expected_current_failure": "PC0x80 q10 -> PC0x1cf6380 RSP0x2faffd0; remaining quota9 versus0; registers and memory identical",
+  "strict_acceptance": "Exit0 only if all58 cases match quota, PC, complete GuestContext and64MiB memory; expected zero-quota rejections also checked. Any nonzero-quota crash or missing PASS fails.",
+  "future_header_selection": "--adapter-commit FULL_SHA exports runtime/cpp/emitted_step.h only; --budget-interface calls dispatch_emitted with counted uint64_t(GuestContext*,uint64_t) callback, including quota zero. No runtime source edits.",
+  "preserved_timing_binaries": {
+    "T2903": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2901\\final-block\\timing.elf",
+      "sha256": "7091b2fd7b11dc01f0ae7936e3a7e2441226eca5e8299831786e2b6dbffd5509"
+    },
+    "T2915": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2931\\block\\timing.elf",
+      "sha256": "c343df197a8c458896267e731cc0bed814d01617ee2340147be2422fb2986107"
+    }
+  },
+  "utc": "2026-12-04T08:19:29.318006+00:00",
+  "disk_free_bytes": {
+    "C": 259528720384,
+    "V": 155494383616
+  }
+}
