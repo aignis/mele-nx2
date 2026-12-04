@@ -1,0 +1,65 @@
+{
+  "task": "T2966",
+  "compiled_commit": "d7bbec90011343fad17aa46f2a5844080c986838",
+  "artifact_root": "V:\\masseffect\\me1-sw2\\out\\t2966-v1",
+  "status": "CONTINUOUS_SECOND_CONSTRUCTOR_TWO_FREQUENCIES_X86",
+  "binary_sha256": "8bdd098fb0151d30e40aa3f77ae809799b2e9b619ca5fd5a41f78213e8f7b305",
+  "source_blob_checks": [
+    {
+      "path": "tests/t2966/bank.cpp",
+      "sha256": "2a3966b58b9f5c235ee5fa43bd6548d0be3ae9f4e8b74c747cb819eabbef1db5",
+      "match": true
+    },
+    {
+      "path": "tests/t2966/run.py",
+      "sha256": "2c6c7657cad5699d07ac6620b0a5a7918a4f91f8746d4a90bba373a84540114d",
+      "match": true
+    },
+    {
+      "path": "runtime/cpp/atexit_registry.cpp",
+      "sha256": "8ca0c6e79d551c09e1c99b93a49454f0ebb29401463e915210ca5fdedb17854c",
+      "match": true
+    },
+    {
+      "path": "runtime/cpp/atexit_registry.h",
+      "sha256": "0f1f12091a5ecf82302080b33327471a08b04fe0f29ee0fda8c57941ae8d2c47",
+      "match": true
+    }
+  ],
+  "runs": [
+    {
+      "name": "cpp",
+      "returncode": 0
+    },
+    {
+      "name": "f4",
+      "returncode": 0
+    },
+    {
+      "name": "tail",
+      "returncode": 0
+    },
+    {
+      "name": "entry-16777219",
+      "returncode": 0
+    },
+    {
+      "name": "entry-1000000000",
+      "returncode": 0
+    }
+  ],
+  "artifacts": {
+    "qemu.elf": "8bdd098fb0151d30e40aa3f77ae809799b2e9b619ca5fd5a41f78213e8f7b305",
+    "receipt.json": "f9f104c2f15236a841552d5163e38e06d9ab28ddd2583cc44b95355662713ea1",
+    "x86.log": "0c4d5a14367adbb98b9ff46bd1efc1371d627a839ff3509e7e33bee7bd1dfbc2",
+    "oracle.bin": "0792e9260accbaeda45d9389dd3c2513ec0fff91a956e82efc8f52e0127a4002",
+    "entry-16777219.log": "26e27c1774cdbc9c87856925a5dd74fb3fe592adc6d23500402a94f1e0d9c16d",
+    "entry-1000000000.log": "59a9f752e2b3dddcf9db68a34f92463bc26b616e72434041512b725d4cbfd83a"
+  },
+  "limits": [
+    "Continuous ELF startup with live context, stack, memory and atexit registry; three callbacks remain pending.",
+    "Frequency provider fixture at actual HLE boundary 0x1cf6760 for each independent run: 16777219 and 1000000000 Hz. No other intermediate state injection.",
+    "Pre-boot guard fixture, scheduler deferral and partial F4 source-object provenance inherited from T2960. No full boot, Switch validation or performance claim."
+  ],
+  "reuse": "T2951 candidate.cpp d206be5d4c9fca8bc6f8bb97c8f04cf9d7ea760dd6f46db38ce86fb2b32a90c6; PS4Recomp frontend / SwARc 9170ecc1 VDIVSS alias temporary precedent (MIT, Copyright 2026 JT); source receipt retained in artifacts."
+}
