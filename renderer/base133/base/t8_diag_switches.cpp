@@ -9,7 +9,7 @@ extern "C" {
 }
 #include <algorithm>
 #include <mutex>
-#include "lift_renderer_settings.h"
+#include "../layers/01/lift_renderer_settings.h"
 namespace {std::mutex settings_mutex;uint64_t settings_revision=1;}
 #include <cerrno>
 #include <cstdio>
