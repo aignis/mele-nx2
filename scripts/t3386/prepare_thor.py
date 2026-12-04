@@ -1,0 +1,22 @@
+from pathlib import Path
+import subprocess,json,shutil,hashlib
+R=Path('V:/masseffect/me1-sw2');O=R/'out/t3386';B=R/'out/t2592-thor-01';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+for i in range(16):
+ mode='on'if i%2 else 'off';D=O/('pair-'+str(i)+'-'+mode);D.mkdir(exist_ok=True);T=R/'out/t3359'/('pair-'+str(i%2)+'-'+mode);elf=(O if mode=='on'else B)/'thor.elf';h=sha(elf)
+ for n in ['save-inventory.json','heap-test.json','task-test.json']:shutil.copyfile(T/n,D/n)
+ shutil.copyfile((O if mode=='on'else B)/'thor-manifest.json',D/'thor-manifest.json')
+ nm=subprocess.check_output(['wsl','-d','Ubuntu','--','aarch64-linux-gnu-nm',elf.as_posix().replace('V:','/mnt/v')],text=True);syms={l.split()[-1]:int(l.split()[0],16)for l in nm.splitlines()if len(l.split())==3}
+ names=['g_threads','vo_flips','native_enabled','lift_thread_switches']+(['draw_priority_enabled','lift_draw_priority_turns','lift_draw_priority_matches','lift_draw_priority_normal']if mode=='on'else [])
+ (D/'symbols.json').write_text(json.dumps({k:syms[k]for k in names}))
+ for n in ['run.py','launch.py','collect.py','measure.py','analyze.py']:
+  s=(T/n).read_text().replace('t3359/pair-'+str(i%2)+'-'+mode,'t3386/pair-'+str(i)+'-'+mode)
+  old=json.loads((T/'thor-manifest.json').read_text())['binary']['sha256'];s=s.replace(old,h)
+  s=s.replace("env['ME1_NATIVE_THREADS']='1';env['ME1_COOP_SEMA_PARK']='"+str(i%2)+"';", "env['ME1_NATIVE_THREADS']='0';env['ME1_COOP_DRAW_PRIORITY']='"+str(i%2)+"';env['ME1_YIELD_QUOTA']='4096';")
+  if n=='measure.py':
+   a=s.index(" a=[(syms['vo_flips'],8)]");b=s.index(" m=memory(a);",a)
+   s=s[:a]+" a=[(v,4 if k in ['native_enabled','draw_priority_enabled']else 8)for k,v in syms.items()if k!='g_threads']\n"+s[b:]
+   a=s.index(' slots=[]');b=s.index(' extra=',a);s=s[:a]+" slots=[];descriptors={}\n"+s[b:]
+   s=s.replace(" assert extra['coop_wait_enabled']==1 and extra['native_enabled']==1", " assert extra['draw_priority_enabled']==1 and extra['native_enabled']==0")
+   s=s.replace(" rec=dict(variant=extra", " assert extra['native_enabled']==0\n rec=dict(variant=extra")
+  compile(s,str(D/n),'exec');(D/n).write_text(s)
+print('Prepared 8 cooperative pairs, exact T2592 control, native=0 quota=4096 both')
