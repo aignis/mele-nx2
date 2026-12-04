@@ -21,6 +21,7 @@
  * Run: SD card needs  /me1/guest_image.bin  (out/lift/guest_image.bin) and the dump's ME1
  * folder copied to  /me1/ME1/  (BIOGame/..., Binaries/...).  See PROGRESS.md. */
 #include <switch.h>
+#include "lift_capture_context.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -446,6 +447,11 @@ idle:
         {
             const uint64_t masks[] = {HidNpadButton_ZL,HidNpadButton_ZR,HidNpadButton_Minus,HidNpadButton_Up,HidNpadButton_Down,HidNpadButton_Left,HidNpadButton_Right,HidNpadButton_A,HidNpadButton_B};
             uint32_t bits=0; for(unsigned i=0;i<9;i++) if(hid&masks[i]) bits|=1u<<i;
+            /* Input witness for the loading request, not proof of guest readiness. */
+            if(padGetButtonsDown(&pad)&HidNpadButton_A) {
+                extern unsigned lift_overlay_is_open(void);
+                if(!lift_overlay_is_open())lift_capture_observe_phase(1,armTicksToNs(armGetSystemTick()));
+            }
             (void)lift_overlay_runtime_input(bits,armTicksToNs(armGetSystemTick()));
             extern void lift_perf_overlay_tick(void); extern void lift_overlay_sample_system(void);
             lift_perf_overlay_tick(); lift_overlay_sample_system();
