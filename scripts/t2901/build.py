@@ -1,5 +1,5 @@
 from pathlib import Path
-import argparse,subprocess,hashlib,json,importlib.util
+import argparse,subprocess,hashlib,json,importlib.util,re
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 p=argparse.ArgumentParser();p.add_argument('--repo',required=True,type=Path);p.add_argument('--git',default='git');p.add_argument('--git-repo');p.add_argument('--inputs',required=True,type=Path);p.add_argument('--helper-commit',required=True);p.add_argument('--build',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--candidate',type=Path);p.add_argument('--native-smoke',action='store_true');a=p.parse_args();g=a.git_repo or str(a.repo);a.build.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True)
 def git(*args):return subprocess.check_output([a.git,'-C',g,*args])
@@ -25,7 +25,7 @@ cc=['g++'] if a.native_smoke else ['/usr/lib/llvm-19/bin/clang++','--target=aarc
 cmd=cc+['-std=c++17','-O2','-fno-strict-aliasing','-I'+str(a.build),'-include',str(a.build/'diagnostics_off.h'),str(a.build/'tree.cpp'),str(a.build/'bank.cpp'),str(a.candidate),'-Wl,-Map='+str(a.out/'timing.map'),'-o',str(a.out/'timing.elf')]
 compiled={str(p):sha(p) for p in a.build.iterdir() if p.suffix in ('.h','.cpp','.inc','.py')};compiled[str(a.candidate)]=sha(a.candidate);r=subprocess.run(cmd,capture_output=True,text=True);(a.out/'build.log').write_text(r.stdout+r.stderr);assert r.returncode==0,r.stderr
 nm=subprocess.check_output(['nm',str(a.out/'timing.elf')],text=True);assert 't2893_dispatch' not in nm and 't2893_write' not in nm and 'candidate_dispatches' not in nm
-objdump='objdump' if a.native_smoke else 'aarch64-linux-gnu-objdump';dis=subprocess.check_output([objdump,'-d',str(a.out/'timing.elf')],text=True);assert '<candidate_budget>' in dis;assert 'candidate_budget>' in dis
+objdump='objdump' if a.native_smoke else 'aarch64-linux-gnu-objdump';dis=subprocess.check_output([objdump,'-d',str(a.out/'timing.elf')],text=True);assert '<candidate_budget>' in dis;assert re.search(r'\b(?:bl|call)\s+[0-9a-fx]+\s+<candidate_budget>',dis)
 (a.out/'timing.nm').write_text(nm);(a.out/'timing.disassembly').write_text(dis)
 assert all(sha(Path(n))==h for n,h in compiled.items())
 receipt=dict(task='T2901',commit=commit,helper_commit=a.helper_commit,inputs=inputs,exports=exports,compiled_inputs=compiled,command=cmd,binary=dict(path=str(a.out/'timing.elf'),sha256=sha(a.out/'timing.elf')),diagnostics=False,candidate_source_sha256=sha(a.candidate),backend='candidate' if is_candidate else 'instruction',scope='Only tree execution timed; setup, dirty-page restoration, all state/write validation and warmup outside timing. Two clock reads per traversal included; no timer-overhead subtraction. Warmup captures final-different pages, repeat restores those pages, validates context/changed pages each repetition and complete memory at end. No LTO; candidate_budget call retained. Separate equivalence receipt required before Thor pairs.')
