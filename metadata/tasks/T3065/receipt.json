@@ -1,0 +1,41 @@
+{
+  "task": "T3065",
+  "status": "PASS_SELECTED_INTEGRATED_LOCAL_PATH",
+  "base_commit": "7ef80ab78f452bf27c7e87fd7157eae975d463a1",
+  "delta": "scripts/t3065/backend.patch",
+  "delta_sha256": "c895525d453821ff3771ce33dbea5da6f38bbbe31e423d60a7965adc3117da11",
+  "delta_applies": "git apply LF patch on declared base; includes new header and backend classification. Requires deferred flip runtime/FIFO prerequisites T2595/T2600 from that base, not ancestry merge.",
+  "reproduce": "WSL python3 scripts/t3065/run.py; fixture and upstream PM4 paths/hash recorded in script/result",
+  "artifacts": {
+    "V:\\masseffect\\me1-sw2\\out\\t3065\\backend.patch": "c895525d453821ff3771ce33dbea5da6f38bbbe31e423d60a7965adc3117da11",
+    "V:\\masseffect\\me1-sw2\\out\\t3065\\bank.log": "d6aae750c9a91f2d3968758f5f6d469366a1dc7ea8d7f4bb9f385933d2cf676b",
+    "V:\\masseffect\\me1-sw2\\out\\t3065\\bank.cpp": "ecd9b3444f3c70d56a761e8338759ad884b06b782cd245738f65613ffd6619b4",
+    "V:\\masseffect\\me1-sw2\\out\\t3065\\result.json": "074a361a9d592e13f957c3b25f86d95b3b1cbbf745d8f9db20753153e3d76d8b",
+    "V:\\masseffect\\me1-sw2\\out\\t3065\\cp-source-check.json": "9553117113d57490e412e2a83d2572f579ea9a19b535ad58a0531055d48785fe",
+    "V:\\masseffect\\me1-sw2\\out\\t3065\\source-identity.json": "24fb77076fe9edc93135f8cd681abd49c67bd04b0ef0d14e03a98f467deb15e6"
+  },
+  "checks": [
+    "ASan/UBSan C runtime plus C++ bank PASS",
+    "Real bridge capture and runtime VideoOut -> API FIFO -> T2004 owner -> real Liverpool SubmitOwnedGfx/Process worker and ticket marker",
+    "Actual selected ProcessGraphics packet loop and Nop/ContextControl arms; inline markers observed at rasterizer marker sink",
+    "CP gated: two frames admitted, same guest commands overwritten; observed A001/A002 instead of X999",
+    "Completion sequence/ticket 1/1 and 2/2; exactly two ordered flip events and label held through first completion, zero after second",
+    "Duplicate Complete(true) invocation does not publish twice",
+    "Unknown direct ContextControl and sticky external-live case both block producer for controlled 40ms gate, then return after ticket1"
+  ],
+  "findings": [
+    "Real bridge passes empty CCB descriptors with nd==nc; eligibility must inspect dwords, not vector emptiness",
+    "Old live_indirect predicate only waited on indirect streams; narrow proof delta waits for every class outside protected inline markers"
+  ],
+  "limits": [
+    "Only inline Nop DebugMarkerPush/Pop with zero-length CCBs selected; no draw/resource/general PM4 coverage",
+    "CP worker/submission source matches declared commit; ProcessGraphics extraction excludes unselected opcode arms and adds test gate/co_return",
+    "Controlled output/rasterizer sink; no real GPU, NRO, Switch compile or console proof",
+    "40ms is a test gate, not physical frame latency; no <=85ms acceptance claim",
+    "No protection of arbitrary mutable guest resources; all unselected classes retain CP wait"
+  ],
+  "attribution": [
+    "shadPS4 Emulator Project: selected Liverpool/PM4 GPL-2.0-or-later",
+    "T2538 ownership helper SPDX GPL-3.0-or-later; existing runtime retains original license headers"
+  ]
+}

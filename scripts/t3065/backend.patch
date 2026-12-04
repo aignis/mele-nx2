@@ -1,0 +1,45 @@
+--- a/renderer/base133/layers/01/backend.cpp
++++ b/renderer/base133/layers/01/backend.cpp
+@@ -1,5 +1,6 @@
+ #include "t2004_owned_submit.h"
+ #include "t2538_indirect_owner.h"
++#include "t3065_submit_class.h"
+ #include "t2567_submit_measure.h"
+ #include "t2600_flip_measure.h"
+ #include "t2595_flip_completion.h"
+@@ -323,7 +324,11 @@
+   for(auto& c:out.c)commands->Scan({c.words,c.dwords},read);
+   for(auto& d:out.d)commands->Scan({d.words,d.dwords},read);
+   if(commands->live)T2538::producer_seen.store(true,std::memory_order_release);
+-  out.live_indirect=commands->has_indirect && commands->live;
++  bool protected_inline=!commands->live;
++  for(const auto& c:out.c)protected_inline=protected_inline && c.dwords==0;
++  for(const auto& d:out.d)protected_inline=protected_inline && T3065::Protected({d.words,d.dwords});
++  // All other classes retain synchronous CP ownership, including unknown direct packets.
++  out.live_indirect=!protected_inline;
+   commands->Install();out.bytes=commands->bytes;out.owner=std::move(commands);
+   return out;
+  }
+--- /dev/null
++++ b/renderer/base133/layers/01/t3065_submit_class.h
+@@ -0,0 +1,20 @@
++// Narrow proof class: inline debug markers only, with no CE or guest pointers.
++#pragma once
++#include <span>
++#include <cstdint>
++namespace T3065 {
++inline bool Protected(std::span<const uint32_t> words) {
++ for(size_t i=0;i<words.size();) {
++  const uint32_t h=words[i];if((h>>30)==2){++i;continue;}
++  if((h>>30)!=3 || ((h>>8)&255)!=0x10)return false;
++  const size_t count=(h>>16)&0x3fff,n=count+2;
++  if(n>words.size()-i)return false;
++  // Only marker push/pop, inline payload. Exclude patched flips and all addresses.
++  const auto tag=words[i+1];
++  if(tag==0x68750001u) {if(!count || count*2>(n-2)*4)return false;}
++  else if(tag!=0x68750002u || !count)return false;
++  i+=n;
++ }
++ return !words.empty();
++}
++}
