@@ -8,7 +8,7 @@ for row in rows:
  rec=read(row['receipt'])
  for x in rec['sources']+rec['headers']:
   assert x['sha256_before']==x['sha256_after']==x['git_blob_sha256']
-  b=subprocess.check_output(G+['show',C+':'+x['git_path']]);assert hashlib.sha256(b).hexdigest()==x['git_blob_sha256'],x['git_path'];entries+=1
+  b=subprocess.check_output(G+['show',handoff['source_commit']+':'+x['git_path']]);assert hashlib.sha256(b).hexdigest()==x['git_blob_sha256'],x['git_path'];entries+=1
 oldlib=handoff['substitutions'][0]['archive'];assert sha(oldlib)==selected[oldlib];lib=O/'libvideocore-t3090.a';shutil.copyfile(oldlib,lib);subprocess.run([ar,'r',str(lib),rows[0]['path']],check=True)
 names=subprocess.check_output([ar,'t',oldlib],text=True).splitlines();assert names==subprocess.check_output([ar,'t',str(lib)],text=True).splitlines();members=[]
 for n in names:
@@ -21,3 +21,4 @@ for old,new in changes.items():del selected[old];selected[new]=sha(new)
 cmd=[changes.get(x,x) for x in cmd]
 (O/'delta.json').write_text(json.dumps(dict(base='out/t3064/identity.json',handoff=handoff,changes=changes,members=members,verified_source_header_entries=entries,conserved_inputs=len(selected)-2),indent=2))
 finish(O,cmd,selected,'T3090-present-alignment')
+
