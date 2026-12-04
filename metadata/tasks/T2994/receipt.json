@@ -1,0 +1,388 @@
+{
+  "task": "T2994",
+  "fork_commit": "36da2d50b1f87aea0d88e16c25155397ad1affb4",
+  "base": "T2971",
+  "objects": [
+    {
+      "source": "/home/icasula/e4-t2889-masseffect-nx/sdk/src/ui/switch_perf.cpp",
+      "source_sha256": "0befc4a12bf44a8fb7cb96d95dfc21f2f89a529011b5b269f15037230357e7d6",
+      "blob_sha256": "0befc4a12bf44a8fb7cb96d95dfc21f2f89a529011b5b269f15037230357e7d6",
+      "header_sha256": "9808d676e7fe2bf4f7c7aaebf4f92fc469d7e2be36aa90de7706b2ef4672eff4",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2994/ON/switch_perf.cpp.o",
+      "object_sha256": "9b7779342f8236043cb997c01debbe0961890a0844b2dc1b511c9b008f674b3a",
+      "variant": "ON",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+        "-DREXGLUE_T2957_PROBE=1",
+        "-I/home/icasula/e4-t2889-masseffect-nx/sdk/switch_compat",
+        "-I/home/icasula/e4-t2889-masseffect-nx/sdk/include",
+        "-isystem",
+        "/opt/devkitpro/devkitA64/include",
+        "-isystem",
+        "/opt/devkitpro/libounce/include",
+        "-isystem",
+        "/opt/devkitpro/portlibs/switch2/include",
+        "-isystem",
+        "/opt/devkitpro/portlibs/switch/include",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-ftls-model=local-exec",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-D__SWITCH2__",
+        "-DNX",
+        "-D_GNU_SOURCE",
+        "-DSPDLOG_NO_TZ_OFFSET",
+        "-Wno-psabi",
+        "-O3",
+        "-DNDEBUG",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2994/ON/switch_perf.cpp.o",
+        "-c",
+        "/home/icasula/e4-t2889-masseffect-nx/sdk/src/ui/switch_perf.cpp",
+        "-MMD",
+        "-MF",
+        "/mnt/v/masseffect/me1-sw2/out/t2994/ON/switch_perf.cpp.o.d"
+      ],
+      "symbols": [
+        "                 U T2957Mark",
+        "                 U T2957MarkResult"
+      ]
+    },
+    {
+      "source": "/home/icasula/e4-t2889-masseffect-nx/tools/switch2/t2957_marks.c",
+      "source_sha256": "6c3c0221531e9aa47a16abae4e5d2eb6b244aca5fce1a17b44aaf18d4b5f6dc0",
+      "blob_sha256": "6c3c0221531e9aa47a16abae4e5d2eb6b244aca5fce1a17b44aaf18d4b5f6dc0",
+      "header_sha256": "9808d676e7fe2bf4f7c7aaebf4f92fc469d7e2be36aa90de7706b2ef4672eff4",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2994/ON/t2957_marks.c.o",
+      "object_sha256": "7cbf8ff769bf22261e7659e5a555fb005d6822b986ad9345a161b01964dc25cd",
+      "variant": "ON",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-DREXGLUE_T2957_PROBE=1",
+        "-DREX_HAS_VULKAN=1",
+        "-DSPDLOG_COMPILED_LIB",
+        "-DSPDLOG_FMT_EXTERNAL",
+        "-I/home/icasula/e4-t2889-masseffect-nx/sdk/include",
+        "-I/home/icasula/e4-t2968-build/sdk/include",
+        "-I/home/icasula/e4-t2889-masseffect-nx/sdk/thirdparty/simde",
+        "-I/home/icasula/e4-t2889-masseffect-nx/sdk/thirdparty/simde/simde",
+        "-I/home/icasula/e4-t2889-masseffect-nx/sdk/thirdparty/fmt/include",
+        "-I/home/icasula/e4-t2889-masseffect-nx/sdk/thirdparty/spdlog/include",
+        "-I/home/icasula/e4-t2889-masseffect-nx/sdk/thirdparty/vulkan-headers/include",
+        "-I/home/icasula/e4-t2889-masseffect-nx/sdk/thirdparty/vulkan-memory-allocator/include",
+        "-isystem",
+        "/opt/devkitpro/devkitA64/include",
+        "-isystem",
+        "/opt/devkitpro/libounce/include",
+        "-isystem",
+        "/opt/devkitpro/portlibs/switch2/include",
+        "-isystem",
+        "/opt/devkitpro/portlibs/switch/include",
+        "-isystem",
+        "/home/icasula/e4-t2889-masseffect-nx/sdk/thirdparty/tomlplusplus/include",
+        "-isystem",
+        "/home/icasula/e4-t2889-masseffect-nx/sdk/thirdparty/spirv-tools/include",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-ftls-model=local-exec",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-D__SWITCH2__",
+        "-DNX",
+        "-D_GNU_SOURCE",
+        "-DSPDLOG_NO_TZ_OFFSET",
+        "-Wno-psabi",
+        "-O3",
+        "-DNDEBUG",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2994/ON/t2957_marks.c.o",
+        "-c",
+        "/home/icasula/e4-t2889-masseffect-nx/tools/switch2/t2957_marks.c",
+        "-MMD",
+        "-MF",
+        "/mnt/v/masseffect/me1-sw2/out/t2994/ON/t2957_marks.c.o.d"
+      ],
+      "symbols": [
+        "0000000000000000 T T2957LogError",
+        "0000000000000000 T T2957LogPhase",
+        "0000000000000000 T T2957Mark",
+        "0000000000000000 T T2957MarkResult"
+      ]
+    },
+    {
+      "source": "/home/icasula/e4-t2889-masseffect-nx/sdk/src/ui/switch_perf.cpp",
+      "source_sha256": "0befc4a12bf44a8fb7cb96d95dfc21f2f89a529011b5b269f15037230357e7d6",
+      "blob_sha256": "0befc4a12bf44a8fb7cb96d95dfc21f2f89a529011b5b269f15037230357e7d6",
+      "header_sha256": "9808d676e7fe2bf4f7c7aaebf4f92fc469d7e2be36aa90de7706b2ef4672eff4",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2994/OFF/switch_perf.cpp.o",
+      "object_sha256": "b62a95e19b586179df9c8ff833c724a43bdf331c44b9e3975102ef256536246a",
+      "variant": "OFF",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+        "-DREXGLUE_BUILD_CONFIG=\"Release\"",
+        "-I/home/icasula/e4-t2889-masseffect-nx/sdk/include",
+        "-isystem",
+        "/home/icasula/e4-t2889-masseffect-nx/sdk/switch_compat",
+        "-isystem",
+        "/opt/devkitpro/devkitA64/include",
+        "-isystem",
+        "/opt/devkitpro/libounce/include",
+        "-isystem",
+        "/opt/devkitpro/portlibs/switch2/include",
+        "-isystem",
+        "/opt/devkitpro/portlibs/switch/include",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-ftls-model=local-exec",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-D__SWITCH2__",
+        "-DNX",
+        "-D_GNU_SOURCE",
+        "-DSPDLOG_NO_TZ_OFFSET",
+        "-Wno-psabi",
+        "-O3",
+        "-DNDEBUG",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2994/OFF/switch_perf.cpp.o",
+        "-c",
+        "/home/icasula/e4-t2889-masseffect-nx/sdk/src/ui/switch_perf.cpp",
+        "-MMD",
+        "-MF",
+        "/mnt/v/masseffect/me1-sw2/out/t2994/OFF/switch_perf.cpp.o.d"
+      ],
+      "symbols": []
+    }
+  ],
+  "link_command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+    "/mnt/v/masseffect/me1-sw2/out/t2905/unwind-dw2.o",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-ftls-model=local-exec",
+    "-fPIE",
+    "-D__SWITCH__",
+    "-D__SWITCH2__",
+    "-DNX",
+    "-D_GNU_SOURCE",
+    "-DSPDLOG_NO_TZ_OFFSET",
+    "-Wno-psabi",
+    "-O3",
+    "-DNDEBUG",
+    "-specs=/home/icasula/e4-t2968-build/switch.specs",
+    "-Wl,--gc-sections",
+    "-Wl,--allow-multiple-definition",
+    "-Wl,--no-relax",
+    "-Wl,--wrap=__libc_init_array",
+    "-Wl,--whole-archive,/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/librexruntime.a,/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/librexgpu-xenos.a,--no-whole-archive",
+    "-Wl,--undefined=rex_gpu_create,--undefined=T2889ReferencePresent",
+    "-Wl,-Map,/mnt/v/masseffect/me1-sw2/out/t2994/t2994-composed.map",
+    "-pthread",
+    "-Wl,--wrap=threadCreate,--wrap=threadClose",
+    "-Wl,--wrap=nvFenceWait,--wrap=nvGpuChannelKickoff,--wrap=nvMapCreate",
+    "-Wl,--wrap=nvAddressSpaceAllocFixed,--wrap=nvioctlNvhostAsGpu_MapBufferEx",
+    "-Wl,--wrap=armDCacheClean,--wrap=nwindowQueueBuffer,--wrap=bqDequeueBuffer",
+    "-Wl,--wrap=nwindowCancelBuffer,--wrap=nwindowReleaseBuffers,--wrap=nwindowConfigureBuffer",
+    "-Wl,--wrap=bqRequestBuffer,--wrap=bqCancelBuffer",
+    "-Wl,--wrap=svcSleepThread",
+    "/mnt/v/masseffect/me1-sw2/out/t2968/ON/runtime_switch.cpp.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2968/ON/switch_elf_stubs.c.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2968/ON/switch_crash_hooks.c.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2994/ON/switch_perf.cpp.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2968/ON/switch_saltynx.cpp.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2968/ON/switch_sysclk.cpp.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2968/ON/switch_apm.cpp.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2968/ON/probe.cpp.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2994/ON/t2957_marks.c.o",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2994/t2994-composed.elf",
+    "-L/opt/devkitpro/devkitA64/lib",
+    "-L/opt/devkitpro/libounce/lib",
+    "-L/opt/devkitpro/portlibs/switch2/lib",
+    "-L/opt/devkitpro/portlibs/switch/lib",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/librexruntime.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/librexgpu-xenos.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/librexruntime.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libaes128.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libmspack.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libo1heap.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/liblibavcodec.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/liblibavutil.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libspdlog.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libfmt.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libxxhash.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libSPIRV.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libglslang.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libMachineIndependent.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libGenericCodeGen.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libOSDependent.a",
+    "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libOGLCompiler.a",
+    "-lvulkan",
+    "-lexpat",
+    "-lzstd",
+    "-lz",
+    "-lnx",
+    "-lvulkan",
+    "-lexpat",
+    "-lzstd",
+    "-lz",
+    "-lnx",
+    "-lstdc++",
+    "-lm"
+  ],
+  "link_cwd": "/home/icasula/e4-t2968-build",
+  "inherited": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2905/unwind-dw2.o",
+      "sha256": "8b7b6f2d815037b77f57807b8773ccc2e025a2477e9d4c75fbb704665139026b",
+      "bytes": 202368
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2968/ON/runtime_switch.cpp.o",
+      "sha256": "c74289cb5637723ea32e5b9885359b0f444acc5542b1cf9c7a6d58b0709b4f7a",
+      "bytes": 6224
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2968/ON/switch_elf_stubs.c.o",
+      "sha256": "88cc2110288a9b885b24d7ec7bc907cf2218a465741cd408763ec633a16f2240",
+      "bytes": 4184
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2968/ON/switch_crash_hooks.c.o",
+      "sha256": "d7e1d43c1d49ad4d8b483e162d92fee864ebc22321f93b727cb81f514b3e6067",
+      "bytes": 6456
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2968/ON/switch_saltynx.cpp.o",
+      "sha256": "a939868b985a1217bb6ad06f83b198f6884f7098a74aad8af7d4af227bcd8861",
+      "bytes": 35280
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2968/ON/switch_sysclk.cpp.o",
+      "sha256": "a99c519716e2c5fe6679cbd7e2fb6a4fb76a9e05e49d0bf3a4f631e6236a6cca",
+      "bytes": 23520
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2968/ON/switch_apm.cpp.o",
+      "sha256": "346a13d12eee6b9eb5c5d559830f757495dd75176ee02bc65a68088c353ff8fc",
+      "bytes": 15960
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2968/ON/probe.cpp.o",
+      "sha256": "446b6d00e2d251875221e832299083a7c396de08ab061c83d5fb1951521b89a5",
+      "bytes": 29952
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/librexruntime.a",
+      "sha256": "72f914d6918d202e504258a6fe7bdd0779da0b398fbe0af2222fd0a49ad2a09b",
+      "bytes": 22843536
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/librexgpu-xenos.a",
+      "sha256": "d795cf3cafd966215453eea555091f3b7d15f0e1d22800477151fd76785f05f2",
+      "bytes": 6347106
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/librexruntime.a",
+      "sha256": "72f914d6918d202e504258a6fe7bdd0779da0b398fbe0af2222fd0a49ad2a09b",
+      "bytes": 22843536
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libaes128.a",
+      "sha256": "c570b7d8a3a7c0a1eadb75c753638c655a4be41ec110f3b3b4afe9e9b9122954",
+      "bytes": 7366
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libmspack.a",
+      "sha256": "f681b0864a409b3b3c5555d279276e90712b917ba7482327ea997035d2eb18ec",
+      "bytes": 23276
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libo1heap.a",
+      "sha256": "6f0be9519212e429ea2ff4486960bde9e2ad1eb341c107b9715f3291a24afb16",
+      "bytes": 7060
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/liblibavcodec.a",
+      "sha256": "1c1d87256822390432bfef8cea997b96b4ec43113575277549250c90de5b0154",
+      "bytes": 2868818
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/liblibavutil.a",
+      "sha256": "786ce0b31512d874b5390a5eeda21ab0a67a09b74af9ccc481b1a2b832c263c0",
+      "bytes": 1057874
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libspdlog.a",
+      "sha256": "af3f007359c6bb760663d23add12f27c269b4d7499bbecc2bd38e4cc3069e179",
+      "bytes": 1193016
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libfmt.a",
+      "sha256": "f2d78ac0103182c07957ad67f655e2193c01d15cb90d0cba5d87f4c9e0199d61",
+      "bytes": 256526
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libxxhash.a",
+      "sha256": "421ee547a3d2012703fe0960f722f5e765a97bda7c9b6e9954637c0eccd7b4d3",
+      "bytes": 82088
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libSPIRV.a",
+      "sha256": "0dff5160546b5e95e9803afdb5b1ba195b9d8921ab082e75438a51de4c27e54d",
+      "bytes": 1034058
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libglslang.a",
+      "sha256": "04d4673f97cff5b6b52a7947c3c96373fe5c9c30c4ea2d5a2dc0591be9dc378a",
+      "bytes": 34148
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libMachineIndependent.a",
+      "sha256": "8cdf1eb94eca6ed79782a6185eaff9f165ef8a9d1b47e1f37f6d3fc2735487fc",
+      "bytes": 4383880
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libGenericCodeGen.a",
+      "sha256": "1d5694f62cc06ba1ae937f990870ff2103b77840bab1ef48e9dc5da5e28239de",
+      "bytes": 33536
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libOSDependent.a",
+      "sha256": "69a4444ae07ac42916ad66b4307866cbcc305c33cf6e368f788ec694f43c3a2f",
+      "bytes": 6924
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2889/sdk-libs/libOGLCompiler.a",
+      "sha256": "002cbee8704b62baa7baaf67262e6fcac74290774487bea1eeca4c80e7c9d60a",
+      "bytes": 4302
+    }
+  ],
+  "link_executed": false,
+  "provenance": "PARTIAL_DIAGNOSTIC: inherited inputs conserved by hash, no global source-object claim",
+  "fork_remote": "out/t2889/fork-delivery.git",
+  "fork_branch": "entrega/2994-profiler-marks",
+  "host_tests": "PASS fault bank, 8 concurrent writers, 8 startup order cases",
+  "logs": [
+    "out/t2994/host-test.log",
+    "out/t2994/compile.log"
+  ],
+  "e2_steps": [
+    "Fetch entrega/2994-profiler-marks from fork_remote; fork delta 36da2d50 on T2968/T2971 isolated probe sources only. Do not merge into production SDK.",
+    "Use link_command/link_cwd from out/t2994/prepare-receipt.json: replaces only switch_perf.cpp.o and t2957_marks.c.o; all other T2971 inputs conserved by hashes.",
+    "Link to fresh output, package with existing T2971 guarded patch policy and visible name; retain ELF, check_nro, new ISA and independent review before FTP. No NRO produced by T2994.",
+    "Expected order: MAIN_REGISTERED, CREATE_AFTER result; only on successful create START_BEFORE, START_AFTER result; MAIN_ENTER may appear before or after START_AFTER. Failure codes preserved as eight hexadecimal digits.",
+    "Logger mutex covers one whole record through close, never threadCreate/threadStart; seq is persistence order. Diagnostic blocking SD writes change timing, not a performance measurement."
+  ],
+  "physical": false,
+  "ftp_connections": 0
+}
