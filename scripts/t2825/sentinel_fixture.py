@@ -13,7 +13,7 @@ import sys
 
 root = Path('/mnt/v/masseffect/me1-sw2')
 scalar = len(sys.argv)>2
-out = root / ('out/t2087-light-bridge/sentinels-scalar' if scalar else 'out/t2087-light-bridge/sentinels')
+out = root / 'out/t2825/sentinels'
 out.mkdir(parents=True, exist_ok=True)
 trampoline = Path(sys.argv[1])
 asm = ['.text', '.global bridge_probe', 'bridge_probe:',
@@ -60,6 +60,7 @@ c = r'''
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+uint64_t lift_fast_threadid(uint8_t *g,uint64_t a,uint64_t b,uint64_t c){return 0x1234;}
 unsigned lift_fast_diag_block,lift_fast_hle_enabled,lift_fast_trace_left,lift_hle_limit;
 int *lift_fast_heap_stats_ptr;
 uintptr_t lift_fast_tbl[16]; uint64_t lift_fast_plt_base,lift_fast_tbl_count;
@@ -95,9 +96,12 @@ static int check(struct record *r,unsigned salt){
  return 0;
 }
 int main(void){
- for(mode=0;mode<2;mode++){
+ for(mode=0;mode<4;mode++){
+  lift_fast_hle_enabled=(mode>=2);lift_fast_diag_block=(mode==3);
+  lift_fast_plt_base=0x1000;lift_fast_tbl_count=1;lift_fast_tbl[0]=(uintptr_t)lift_fast_threadid;
+
   struct record outer;seed(&outer,0);active_context=contexts[0];bridge_probe(&outer);
-  int rc=check(&outer,0);if(!rc && mode)rc=check(&inner,123);
+  int rc=check(&outer,0);if(!rc && mode==1)rc=check(&inner,123);
   if(rc){fprintf(stderr,"FAIL mode=%u code=%d\n",mode,rc);return rc;}
   /* Verify that checking both halves catches a corrupted upper vector bit. */
   outer.vec[63]^=1;if(check(&outer,0)!=1)return 4;
@@ -161,7 +165,10 @@ void adversary_callback(void){
 ''')
     c=c.replace('if(i==19)want=0x1234;', 'if(i==19)want=(packet_size==7 && packet_dst)?0:UINT64_MAX;')
     c=c.replace('if(i==26)want=0x108;', 'if(i==21)want=0;if(i==22)want=3;if(i==23)want=packet_size;if(i==24)want=packet_dst;if(i==26)want=0x108;')
-    c=c.replace('for(mode=0;mode<2;mode++){', '''for(mode=0;mode<12;mode++){
+    c=c.replace('for(mode=0;mode<4;mode++){
+  lift_fast_hle_enabled=(mode>=2);lift_fast_diag_block=(mode==3);
+  lift_fast_plt_base=0x1000;lift_fast_tbl_count=1;lift_fast_tbl[0]=(uintptr_t)lift_fast_threadid;
+', '''for(mode=0;mode<12;mode++){
   lift_light_gnm_enabled=1;lift_fast_trace_left=0;lift_light_gnm_tbl[0]="sceGnmDrawIndexAuto";
   pf_enabled=0;lift_preemptive_mode=0;native_progress_count=0;g_hle_depth[0]=0;full_calls=0;
   packet_size=7;packet_dst=0x1000;
@@ -179,7 +186,7 @@ void adversary_callback(void){
   uint64_t args[38]={0},ret;args[5]=packet_dst;args[4]=packet_size;args[3]=3;
   guest=reference;baseline_gnm_dispatch("sceGnmDrawIndexAuto",args,&ret);guest=arena;
 ''')
-    c=c.replace('if(!rc && mode)rc=check(&inner,123);','if(!rc && (mode==1 || mode==11))rc=check(&inner,123);')
+    c=c.replace('if(!rc && mode==1)rc=check(&inner,123);','if(!rc && (mode==1 || mode==11))rc=check(&inner,123);')
     c=c.replace('if(rc){fprintf', '''if(!rc && memcmp(arena,reference,sizeof arena))rc=5;
   unsigned expected_full=(mode==0 || mode==4 || mode==9 || mode==10)?0:((mode==1 || mode==11)?2:1);
   if(!rc && full_calls!=expected_full)rc=6;
