@@ -1,0 +1,156 @@
+{
+  "task": "T3100",
+  "status": "DONE_STARTUP_ONLY_COMPLETE_NORMANDY_COUNTS_UNKNOWN",
+  "criterion": {
+    "commit": "e0bbf1194cd731c5d4cba36b5a017d716d8d5b5b",
+    "patch_sha256": "c895525d453821ff3771ce33dbea5da6f38bbbe31e423d60a7965adc3117da11",
+    "extracted_header_sha256": "ae2517f9edb78fd39099ec1d2a79f00166dcd188a0758fe6764049674c5fa263"
+  },
+  "startup_capture_sha256": "122cb7bde4fd5184ff0746016fe4d7e658a9d78ba83754ee4142bffc9cf1afd7",
+  "provenance": {
+    "capture_sha256": "122cb7bde4fd5184ff0746016fe4d7e658a9d78ba83754ee4142bffc9cf1afd7",
+    "scene": "STARTUP_CP_PREFIX: renderer initialization arm, first captured present only; no save/camera or Normandy witness",
+    "scene_basis": "Archived backend arms at renderer initialization, after init SubmitGfx/drain. Capture tickets2/3 and one FRAME; no loaded-save claim.",
+    "build": "baad86aa0ee24dd14ad4c37e39050755",
+    "run": "885ad5f3ce60c3c8f86a86fbc76146fb",
+    "nro_sha256": "b9bfef7e0ce0d30be037f290450b5911a5b5fc0d1b57e7b7de0dea6f0a5dd277",
+    "handoff_sha256": "d5de0f5ad1187d91e97caee4abb75d378d15927ce102c7324b0efb8d2ef0b124",
+    "collection_receipt_sha256": "d10d6636f284ac51c97d94d73db70ea191b3ea76df9e81996ec9b235bcc81b34",
+    "source_provenance_sha256": "f654fc55c3fec1104542e3ccd5c472689c2431b554c6b4ec7bdb19b9e6863a0f",
+    "source_integration_commit": "628b1997bced6e2d0ad0bdd72f69c93c98c31001",
+    "sources": [
+      {
+        "path": "diagnostics/t2760/source/renderer/base133/layers/01/backend.cpp",
+        "sha256": "5563b8ac2238a00317c60816acf27cec038e5217670d094807bd41b663f35550"
+      },
+      {
+        "path": "diagnostics/t2760/source/renderer/base133/layers/01/t2004_owned_submit.h",
+        "sha256": "6362120083ee35a68ece3e03688f7489904ce35a29ae93a3a60d1b377f31bb12"
+      },
+      {
+        "path": "diagnostics/t2760/source/renderer/base133/layers/01/t2736_hooks.h",
+        "sha256": "16716ae515fed55cf40ab1fd81e0f89316d9096aa3e97e1e31e3376db2b752a5"
+      },
+      {
+        "path": "diagnostics/t2760/source/renderer/base133/layers/09/liverpool.cpp",
+        "sha256": "93244304f8253c3c273d3a35c0aeda4d48f0b77e0f034fefa9af8a17f31b4663"
+      },
+      {
+        "path": "diagnostics/t2760/source/runtime/switch/source/lift_overlay.c",
+        "sha256": "c4faeeea2d380781ddff10c4ecc8b347d1514842c5fa9e2e2391372f670c6d2b"
+      },
+      {
+        "path": "diagnostics/t2760/source/runtime/switch/source/t2736/capture.cpp",
+        "sha256": "b25f2dbf325380406d57b0701f3cb694be1357e4ee6a5a73943b2d02bcd66049"
+      }
+    ]
+  },
+  "ticket_rows": [
+    {
+      "ticket": 2,
+      "observed_roots": [
+        {
+          "route": 0,
+          "send_sequence": 1,
+          "own_sequence": 3,
+          "bind_sequence": 5,
+          "bytes": 5900,
+          "sha256": "7868b667c6575731c534ed86d129dae8dc662335496e5609af97dad7f38ced95",
+          "protected": false,
+          "first_opcode": "0x58"
+        }
+      ],
+      "complete_admission": false,
+      "overlap_candidate": false,
+      "wait_reasons": [
+        "DCB_outside_T3065_inline_class",
+        "original_submit_count_and_dependency_state_absent",
+        "capture_ended_queue_capacity"
+      ]
+    },
+    {
+      "ticket": 3,
+      "observed_roots": [
+        {
+          "route": 0,
+          "send_sequence": 299,
+          "own_sequence": 301,
+          "bind_sequence": 303,
+          "bytes": 4820,
+          "sha256": "0898a1dae28f0f3157fbb1316f83f17d3870b3d9e8215c7ae71aec38862b2620",
+          "protected": false,
+          "first_opcode": "0x58"
+        }
+      ],
+      "complete_admission": false,
+      "overlap_candidate": false,
+      "wait_reasons": [
+        "DCB_outside_T3065_inline_class",
+        "original_submit_count_and_dependency_state_absent",
+        "capture_ended_queue_capacity"
+      ]
+    }
+  ],
+  "observed_tickets": 2,
+  "overlap_candidates": 0,
+  "total_complete_scene_submits": null,
+  "normandy_complete_submits": null,
+  "transport": {
+    "reason": 1,
+    "enqueued": 554,
+    "written": 554,
+    "dropped": 0,
+    "attempted_events": 555,
+    "frames": 1,
+    "reason_text": "queue_capacity"
+  },
+  "physical_r0v3_files_found": 1,
+  "discovery_checked_files": 1321,
+  "existing_old_snapshot_inventory": "out/t3072/inventory.json; 54 roots, no complete original-call/ticket/scene coverage; not recounted as ticket submissions",
+  "startup_command": "python3 scripts/t3100/classify.py /mnt/v/masseffect/me1-sw2/out/t2797/console/me1/runs/baad86aa0ee24dd14ad4c37e39050755/885ad5f3ce60c3c8f86a86fbc76146fb/r0v3-1796374951371948448.bin.partial /mnt/v/masseffect/me1-sw2/out/t3100/startup-provenance.json /mnt/v/masseffect/me1-sw2/out/t3100/startup-result.json",
+  "manual_normandy": {
+    "command": "python3 scripts/t3100/classify.py CAPTURE.partial PROVENANCE.json RESULT.json",
+    "provenance_required": [
+      "capture_sha256: actual collected file hash",
+      "scene: Normandy; declared JSON must be inside sealed session",
+      "build/run/nro_sha256/collection_receipt_sha256: collected and independently verified identities"
+    ],
+    "requirements": [
+      "T3080/T3082 capture support; explicit HUD Mark after loading same save/camera",
+      "Sealed no-loss three-frame prefix; complete admission descriptors and nonzero tickets",
+      "Scene/save/camera/build/witness_sha256 in session; verify scene witness separately",
+      "Reject clipped rows, missing scene, nonempty CCB, live/unknown dependency evidence and corrupted/lossy transport"
+    ],
+    "external_actions": "None; no console run requested"
+  },
+  "test": {
+    "status": "PASS",
+    "criterion": {
+      "commit": "e0bbf1194cd731c5d4cba36b5a017d716d8d5b5b",
+      "patch_sha256": "c895525d453821ff3771ce33dbea5da6f38bbbe31e423d60a7965adc3117da11",
+      "extracted_header_sha256": "ae2517f9edb78fd39099ec1d2a79f00166dcd188a0758fe6764049674c5fa263"
+    },
+    "exact_cpp_cases": 8,
+    "admission_rows": 4,
+    "eligible": 2,
+    "missing_scene_rejected": true,
+    "loss_rejected": true,
+    "corruption_rejected": true,
+    "fixture_sha256": "bff5c123f22e374f7293f499bf602168602345bfa89746955491bbe4ab93cb34"
+  },
+  "evidence": {
+    "discovery.json": "8b4e7a94c4565c2b74b3c87accbc5d2dfb31de79ec2feb01815b8bfb549d4be3",
+    "startup-provenance.json": "01518798acb4af26e93339baa68dba05cfac280bca579bda036c1097f281c208",
+    "startup-result.json": "243ef6454de307d4f94eab4e91e1be4a0f786aa3e22263db2b229164f705743b",
+    "admission-fixture-result.json": "42c90802e2b22b20d1eb9115da10e67881bde9dd6efddd673c096fd4f75e6e9d",
+    "test.json": "0bdad19a878da062593790ddb3ace9f8262b634dabdf668d4c8007b3a636433e"
+  },
+  "limits": [
+    "T3065 unchanged: inline marker DCB, empty CCB, no live dependency; no broader class inferred",
+    "Negative observed root excludes its ticket even in incomplete capture; positive eligibility requires complete admission evidence",
+    "No physical overlap or lifetime performance proof; unknown scene/total is never zero",
+    "Capture failed queue_capacity at frame1 with zero dropped counter; incomplete despite valid prefix hash",
+    "Two negative observed tickets do not establish original call counts, workload frequency or gains in Normandy",
+    "Header source commit recorded; hooks additionally checked against archived T2760 Git blobs and actual NRO hash"
+  ]
+}
