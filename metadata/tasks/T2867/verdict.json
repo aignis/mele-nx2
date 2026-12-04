@@ -1,0 +1,51 @@
+{
+  "task": "T2867",
+  "verdict": "NULL_OR_NOT_ABOVE_VARIATION",
+  "source_commit": "045f588dda967410749b2d0f2b9a51de0897de8b",
+  "remote": "045f588dda967410749b2d0f2b9a51de0897de8b\trefs/heads/e1/t2847-immutable-rows\n045f588dda967410749b2d0f2b9a51de0897de8b\trefs/heads/entrega/2847-immutable-rows\n",
+  "hash_checks": {
+    "identity": 429,
+    "recovery": 522,
+    "t2866": 48
+  },
+  "mismatches": [],
+  "windows_reduced_from_snapshots": 16,
+  "evaluation_evidence_hashes_checked": 80,
+  "binary_hashes_verified": {
+    "off": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2847\\off\\thor.elf",
+      "sha256": "8c6dcb3ab60a062fc619d2e5245e108e115c729e897d54ceccbebc4db5c53636"
+    },
+    "on": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2847\\on\\thor.elf",
+      "sha256": "c245e37a5b42eefd01cbb0ec3e28f6389c5db4626dedee124b7d833df08e916d"
+    }
+  },
+  "metrics": {
+    "principal": {
+      "paired_mean_percent": 0.23458327493057346,
+      "CI95_percent": [
+        -2.138623407668907,
+        2.6077899575300543
+      ]
+    },
+    "thor_submission_thread": {
+      "paired_mean_percent": -0.4690174793850449,
+      "CI95_percent": [
+        -2.2063211578509523,
+        1.2682861990808627
+      ]
+    }
+  },
+  "provenance": "PARTIAL_DIAGNOSTIC; inherited runtime/corpus preserved by hash, not complete historical source/object accreditation",
+  "limits": [
+    "CPU ms per SubmitFlip request, not rendered frame",
+    "Thor renderer and GPU/physical CP not linked; slot15 is submission thread CPU",
+    "DVFS; paired CI is descriptive and cannot remove thermal or frequency confounding",
+    "Corrected T2816 direct math dispatch; original T2592 libm retained. Thor CPU only; not a Switch performance result.",
+    "No simpleperf; GFX_DIAG=0; typed state and exact transform invariant"
+  ],
+  "integration": false,
+  "original_evaluation_sha256": "5048a7c1e5f8e644ff3094b285ecce741c7bb904fb1e283f87e898ff9ffb151c",
+  "numeric_comparison": "principal/submission snapshot reductions rel_tol 1e-12; paired means and CI abs_tol 1e-10"
+}
