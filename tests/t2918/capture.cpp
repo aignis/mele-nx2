@@ -22,6 +22,11 @@ extern "C" void __wrap_host_shim_hit(const void*shim,uint64_t site,LiftHleCall*c
  lift_cpp::capture_import(stdout,route,*call,guest,LIFT_GUEST_SIZE,true);
  struct sigaction action{},old{};action.sa_sigaction=fault;action.sa_flags=SA_SIGINFO;sigemptyset(&action.sa_mask);assert(!sigaction(SIGSEGV,&action,&old));
  assert(sysconf(_SC_PAGESIZE)==4096);assert(!mprotect(guest,LIFT_GUEST_SIZE,PROT_READ));
+ volatile uint8_t *probe=guest+0x3000000;uint8_t saved=*probe;*probe=saved^0x5a;
+ assert(count==1&&pages[0]==0x3000000&&before[0][0]==saved&&*probe==(uint8_t)(saved^0x5a));*probe=saved;
+ assert(!mprotect(guest,LIFT_GUEST_SIZE,PROT_READ|PROT_WRITE));count=0;
+ puts("WRITE_GUARD_SELFTEST fault=1 changed=1 restored=1");
+ assert(!mprotect(guest,LIFT_GUEST_SIZE,PROT_READ));
  __real_host_shim_hit(shim,site,call);
  assert(!mprotect(guest,LIFT_GUEST_SIZE,PROT_READ|PROT_WRITE));assert(!sigaction(SIGSEGV,&old,nullptr));
  unsigned writes=0;for(unsigned i=0;i<count;i++)for(unsigned j=0;j<4096;j++)if(before[i][j]!=guest[pages[i]+j]){++writes;printf("WRITE address=%llx before=%02x after=%02x\n",(unsigned long long)(pages[i]+j),before[i][j],guest[pages[i]+j]);}
