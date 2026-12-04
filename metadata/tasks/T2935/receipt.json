@@ -1,0 +1,183 @@
+{
+  "task": "T2935",
+  "commit": "562ecd7119c985fc4c7089e9cd9c78b7a840c8eb",
+  "result": "PASS_CONTINUOUS_ELF_ENTRY_TO_ATEXIT",
+  "source_blobs": {
+    "tests/t2935/run.py": "2692dd8e8297be470733f70387d54d9aafa11aca166441a391ce64c26c7b8d09",
+    "runtime/cpp/guest_provider.h": "4efc513d34fc2fb06ae6f8bbcb92503a614c7b19f09e5f70563002cdc9a7594f",
+    "tools/ps4elf.py": "6146fef17c3137a038c6d7714d583cfd1294859a083e0570d3fb773dd4c47e67",
+    "tests/t2873/corpus.go": "241150b061b7237e0440148b3b5603c29528ad6e4b6dbcb5b9d0be1b136a9361",
+    "tests/t2935/fixture.go": "1c5b19c8a052faee3b8e7ae2aaec4ec20c88dfd53fd9a8f4bfde88d470f94a85",
+    "tests/t2873/corpus_test.go": "7aa976ca0df08a48f9a9e1b1b0cda80af4ea026ee6019ac802dd839df77a461e",
+    "tests/t2910/emit_test.go": "0da488b3015185a2619a238725d0c1fc7777b217df308b780cdc54d23da95a8a",
+    "tests/t2873/machine.h": "d84fde747781485868d44b3c17cdac56ca3160c988a8e87d0ded51af1ad96653",
+    "tests/t2873/clock.h": "1b7614bff8b31e089ac713f5fb29696a8e64af390c23d38122f0472d52397755",
+    "tests/t2935/bank.cpp": "36a403ccd12375ea803667d946b1efa847a451996b234bbee7a4d03d4ff97afc"
+  },
+  "compiled": {
+    "identity.h": "955c04d63b6f824fe8b444cc95a63d1ecc68b7640df10f2400bbed49298851ab",
+    "startup.cpp": "e39d70404dacd10c2980ed47df0e53cd9893ba0d8b7a2b3570351fdc881c648b",
+    "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "machine.h": "d84fde747781485868d44b3c17cdac56ca3160c988a8e87d0ded51af1ad96653",
+    "clock.h": "1b7614bff8b31e089ac713f5fb29696a8e64af390c23d38122f0472d52397755",
+    "guest_provider.h": "4efc513d34fc2fb06ae6f8bbcb92503a614c7b19f09e5f70563002cdc9a7594f",
+    "bank.cpp": "36a403ccd12375ea803667d946b1efa847a451996b234bbee7a4d03d4ff97afc"
+  },
+  "commands": [
+    {
+      "label": "go-test",
+      "args": [
+        "C:/Program Files/Go/bin/go.exe",
+        "test",
+        "-mod=vendor",
+        "./cmd/t2935"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "generate",
+      "args": [
+        "C:/Program Files/Go/bin/go.exe",
+        "run",
+        "-mod=vendor",
+        "./cmd/t2935",
+        "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_image.bin",
+        "V:\\masseffect\\me1-sw2\\out\\t2935\\provider.bin",
+        "V:\\masseffect\\me1-sw2\\out\\t2935\\startup.cpp"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "build",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "/usr/lib/llvm-19/bin/clang++",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-std=c++17",
+        "-O2",
+        "-static",
+        "-nostdinc++",
+        "-nostdlib++",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fno-strict-aliasing",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2935",
+        "/mnt/v/masseffect/me1-sw2/out/t2935/startup.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2935/bank.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2935/paired.elf"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "qemu",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2935/paired.elf"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "qemu-repeat",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2935/paired.elf"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "unresolved",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2935/paired.elf",
+        "missing"
+      ],
+      "returncode": 2
+    }
+  ],
+  "provider": {
+    "path": "V:\\masseffect\\UP0006-CUSA19500_00-METR000000000000-A0100-V0100\\sce_module\\libc.prx",
+    "sha256": "0b0cd7be2ac6715ecc59d71ce191bf42d30e6aa38e9f979c61a7fb650536318d",
+    "symbol": 2096,
+    "nid": "bzQExy189ZI",
+    "module": "libc",
+    "library": "libc",
+    "version": 1,
+    "relative_pc": "0xa71b0",
+    "mapped_pc": "0x400a71b0",
+    "self_offset": "0xa8300",
+    "code_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "source": "Local game module; proprietary game code excluded from Git"
+  },
+  "importer": {
+    "path": "V:\\masseffect\\UP0006-CUSA19500_00-METR000000000000-A0100-V0100\\ME1\\LTCG-BioGame.elf",
+    "sha256": "e6e610e7d4497e9b7867e9ca8288394499fba9cf7a9aed3c7bbeeca06bfa978b",
+    "symbol": 441,
+    "entry": "0x80",
+    "site": "0x1cf6380",
+    "library_id": 56,
+    "module_id": 54
+  },
+  "historical_commit": "3aaddf5876ceebf51df19b8449948d7ec2847fca",
+  "header_origin": "out/t2903/final/sources; preserved context and flags",
+  "limits": [
+    "Directed startup slice only, stops BEFORE atexit provider. No scheduler, complete boot, NRO or performance claim.",
+    "Fixture initial args/stack are valid guest memory; production arena initialization is not exercised.",
+    "Guest provider code mapped at base 0x40000000; only verified single-RET export is emitted; unresolved or ambiguous identities reject."
+  ],
+  "free_gb": {
+    "C": 219.22017669677734,
+    "V": 145.997802734375
+  },
+  "utc": "2026-12-04T07:54:59.932080+00:00",
+  "artifacts": {
+    "ps4elf.py": "6146fef17c3137a038c6d7714d583cfd1294859a083e0570d3fb773dd4c47e67",
+    "provider.bin": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "identity.h": "955c04d63b6f824fe8b444cc95a63d1ecc68b7640df10f2400bbed49298851ab",
+    "go-test.stdout": "43e7d1c544b8259e0dafecf377bfefd103df7dd2a051f63fe2d64fce1ce496dd",
+    "go-test.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "startup.cpp": "e39d70404dacd10c2980ed47df0e53cd9893ba0d8b7a2b3570351fdc881c648b",
+    "generate.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "generate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "machine.h": "d84fde747781485868d44b3c17cdac56ca3160c988a8e87d0ded51af1ad96653",
+    "clock.h": "1b7614bff8b31e089ac713f5fb29696a8e64af390c23d38122f0472d52397755",
+    "guest_provider.h": "4efc513d34fc2fb06ae6f8bbcb92503a614c7b19f09e5f70563002cdc9a7594f",
+    "bank.cpp": "36a403ccd12375ea803667d946b1efa847a451996b234bbee7a4d03d4ff97afc",
+    "build.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu.stdout": "63dfdc4befad42ba4bcaa348f104cf7a2376196632d135864ea09d04308ee9e4",
+    "qemu.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu-repeat.stdout": "63dfdc4befad42ba4bcaa348f104cf7a2376196632d135864ea09d04308ee9e4",
+    "qemu-repeat.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "unresolved.stdout": "c76c45c436120a8a56ed2378865ae4551f36f70a44df4da52600d57a2021623a",
+    "unresolved.stderr": "16e7cd286c8f9ff3c9ce4ecde083921c610b1a170f8435d264c2712761d85f02",
+    "receipt.json": "79a187985baedf326bcd23b2217f599873e85199ee2e606354f4541a1f4a8aeb",
+    "recipe.py": "2692dd8e8297be470733f70387d54d9aafa11aca166441a391ce64c26c7b8d09",
+    "paired.elf": "dd4d0de70a5f146da825057e36eccf88533ff695c9f04cb9bc0faa9fa13de244"
+  }
+}
