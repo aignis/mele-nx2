@@ -1,4 +1,4 @@
-﻿"""Join original diagnostic records. Missing measurements stay unknown.
+"""Join original diagnostic records. Missing measurements stay unknown.
 CLI: read.py SPEC.json RESULT.json. Paths in SPEC are original producer files.
 """
 import importlib.util,json,hashlib,sys
@@ -56,9 +56,22 @@ def read(spec):
  for key in ('presentation_cuts','scene_receipt'):
   if key not in spec:result['issues'].append('missing '+key+' producer contract');continue
   result['issues'].append(key+' supplied but final E1/E3 contract validation pending')
- result['complete']=result['core_complete'] and result['image_interval_complete'] and result['presentation_cut_coverage'] and result['scene_coverage'] and not result['issues']
+ result['clock_coverage']=False
+ try:
+  clock=module('t3310');expected=dict(build=spec['build'],run=spec['run'],marker=spec['marker'],phase=spec['phase'],epoch=spec['epoch'],generation=spec['generation'])
+  result['interval_concurrency']=clock.read(source('common_clock_trace'),expected);result['clock_coverage']=result['interval_concurrency']['eligible']
+  if result['clock_coverage']:
+   for f in result['frames']:
+    intervals=[q for q in result['interval_concurrency']['intervals'] if q.get('role')=='main' and q.get('begin_cut')==f['begin_cut'] and q.get('end_cut')==f['end_cut']]
+    require(len(intervals)==1 and intervals[0]['cpu_ns']==f['main_cpu_ns'],'common clock main interval does not match native cut CPU')
+  if not result['clock_coverage']:result['issues'].append('common clock concurrency incomplete')
+ except (ValueError,KeyError,TypeError,OSError)as e:result['clock_coverage']=False;result['issues'].append('common clock: '+str(e))
+ result['complete']=result['clock_coverage'] and result['core_complete'] and result['image_interval_complete'] and result['presentation_cut_coverage'] and result['scene_coverage'] and not result['issues']
  result['limits']=['CP and main CPU may overlap; overlap duration is unknown from endpoint totals.','Registry coverage only; unregistered threads not accredited.','CP opcode timing is distinct from CP thread CPU; no division by admitted or waited tickets.','Images/blanks/failed remain independent from RV_FRAME until original per-cut producer mapping validates.']
  return result
 if __name__=='__main__':
  spec=json.loads(Path(sys.argv[1]).read_text());r=read(spec);Path(sys.argv[2]).write_text(json.dumps(r,indent=2)+'\n');print('core_complete',r['core_complete'],'complete',r['complete'])
+
+
+
 
