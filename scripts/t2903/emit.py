@@ -29,7 +29,7 @@ def emit(source):
   if pc not in lengths:lengths[pc]=1+length(normal[pc][0],seen|{pc})
   return lengths[pc]
  for pc in normal:length(pc,set())
- out=['#include "contract.h"','void reference_step(GuestContext*);',
+ out=['#include "contract.h"',
  'extern "C" uint64_t candidate_budget(GuestContext*ctx,uint64_t quota){',
  'if(!quota||ctx->rip==0x300000||ctx->rip==0x1234cafe)return 0;',
  't2893_dispatch();uint64_t consumed=0;switch(ctx->rip){']
@@ -37,8 +37,8 @@ def emit(source):
   n=lengths.get(pc,0)
   out.append(f'case 0x{pc:x}ULL:')
   if n>=2:out.append(f'if(quota>={n})goto run_{pc:x};')
-  out.append('reference_step(ctx);return 1;')
- out.append('default:reference_step(ctx);return 1;}')
+  out.append('{'+bodies[pc].replace('return;', 'return 1;')+'}')
+ out.append('default:fail(ctx->rip);}')
  for pc,(target,prefix) in normal.items():
   out.append(f'run_{pc:x}:{{{prefix}\nctx->rip=0x{target:x}ULL;++consumed;}}')
   out.append(f'goto run_{target:x};' if target in normal else 'return consumed;')

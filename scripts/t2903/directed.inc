@@ -5,7 +5,7 @@ static void check_entry(const GuestContext&original){
  if(checked_entry[original.rip])return;checked_entry[original.rip]=true;directed_entries++;
  Arena ma(original.mem_size),mb(original.mem_size);
  auto* saved_active=active;uint64_t saved_dispatches=candidate_dispatches;
- for(unsigned q: {0u,1u,2u,3u,7u,31u,999u}){
+ for(unsigned q: {0u,1u,2u,3u,4u,5u,6u,7u,8u,9u,10u,11u,12u,31u,999u}){
   memcpy(ma.data(),original.mem_base,original.mem_size);memcpy(mb.data(),original.mem_base,original.mem_size);
   GuestContext a=original,b=original;a.mem_base=ma.data();b.mem_base=mb.data();
   std::vector<Write> wa,wb;active=&wb;
