@@ -19,7 +19,7 @@ for name,path in paths:
  cmd=[s.replace('/tmp/me1-build/t2538',str(b)) for s in templates[1 if 'liverpool' in path else 0]['command']]
  for flag,val in [('-c',str(r/path)),('-o',str(b/'objects'/name)),('-MF',str(b/'objects'/(name+'.d')))]:cmd[cmd.index(flag)+1]=val
  for flag in ['-o','-MF']:Path(cmd[cmd.index(flag)+1]).parent.mkdir(parents=True,exist_ok=True)
- cmd.insert(cmd.index('-c'),'-I'+str(r/'renderer/switch_videocore/diagnostics'));cmd.insert(cmd.index('-c'),'-I'+str(r/'renderer/base133/layers/00'));cmd.insert(cmd.index('-c'),'-I'+str(r/'renderer/base133/layers/07'));cmd.insert(cmd.index('-c'),'-I/home/icasula/e3-t5-f952-20261123/upstream/src');cmd.insert(1,'-DR0V3_SOURCE_COMMIT="'+c+'"');units.append(dict(unit=name,command=cmd))
+ cmd.insert(cmd.index('-c'),'-I'+str(r/'runtime/switch/source'));cmd.insert(cmd.index('-c'),'-I'+str(r/'renderer/switch_videocore/diagnostics'));cmd.insert(cmd.index('-c'),'-I'+str(r/'renderer/base133/layers/00'));cmd.insert(cmd.index('-c'),'-I'+str(r/'renderer/base133/layers/07'));cmd.insert(cmd.index('-c'),'-I/home/icasula/e3-t5-f952-20261123/upstream/src');cmd.insert(1,'-DR0V3_SOURCE_COMMIT="'+c+'"');units.append(dict(unit=name,command=cmd))
 # Runtime units inherit the exact accepted Switch runtime compiler configuration.
 ctemplate=json.loads((repo/'out/t2278-menu/lift_overlay.compile.json').read_text())['command']
 for name in ['lift_capture_context','lift_capture_exit','lift_overlay','lift_session','lift_nro_io','runtime_lift','lift_calibration','lift_scene_observe','lift_scene_switch']:

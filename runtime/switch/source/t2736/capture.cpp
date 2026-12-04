@@ -121,7 +121,7 @@ extern "C" void lift_r0v3_admit(uint64_t t,unsigned expected) noexcept {
 }
 extern "C" unsigned lift_r0v3_status_revision(){return (visible.load()<<16)^(ticket_capture.completed.load()<<8)^failure.load();}
 extern "C" const char* lift_r0v3_status_text(){
- if(lift_capture_exit_active()&&lift_capture_exit_error())return "Captura incompleta - fallo de escritor; ver registro";
+ if(lift_capture_exit_active()&&lift_capture_exit_error()){thread_local char failure_text[192];snprintf(failure_text,sizeof failure_text,"Captura incompleta - %u/3\n%s (error %d)",ticket_capture.completed.load(),lift_capture_exit_error_stage(),lift_capture_exit_error());return failure_text;}
  if(visible==9&&lift_capture_exit_active()&&!lift_capture_exit_closed())return "Captura en curso - 3/3 - escritores pendientes";
 
  if(ticket_capture.manual){
