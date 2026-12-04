@@ -1,0 +1,72 @@
+{
+  "task": "T3041",
+  "candidate": "out/t3021/masseffect-nx2.nro",
+  "nro_sha256": "ef4795e938edb6a43bccadd17e4ecec69f6233ad7c7d6add9324abf2fe3e0000",
+  "bytes": 56810707,
+  "isa": {
+    "status": "FAIL_UNPROVED_SVE",
+    "receipt": "out/t3041/audit.json",
+    "sha256": "be588152aca4fe8bdc8f1eb421184f648b268e35e2713714387fa0912c9f3944",
+    "unproved_sve": [
+      {
+        "function": "execute_stack_op",
+        "address": "0x2a0a664",
+        "opcode": "04e0e3e0",
+        "asm": "cntd\tx0"
+      },
+      {
+        "function": "execute_stack_op",
+        "address": "0x2a0a670",
+        "opcode": "04e0e3e0",
+        "asm": "cntd\tx0"
+      },
+      {
+        "function": "uw_update_context_1",
+        "address": "0x2a0ab18",
+        "opcode": "04e0e3e0",
+        "asm": "cntd\tx0"
+      },
+      {
+        "function": "uw_update_context_1",
+        "address": "0x2a0ab7c",
+        "opcode": "04e0e3e0",
+        "asm": "cntd\tx0"
+      },
+      {
+        "function": "uw_update_context",
+        "address": "0x2a0aca0",
+        "opcode": "04e0e3e0",
+        "asm": "cntd\tx0"
+      }
+    ]
+  },
+  "qemu": {
+    "receipt": "out/t3042/receipt.json",
+    "sha256": "44680a997657ddb5e1d2303d6c9a1179262093ee76257ce39d5e66ea9d564ca1",
+    "status": "PASS_EXACT_ENTRY_TO_HORIZON_BOUNDARY",
+    "scope": [
+      "QEMU Linux cannot implement Horizon svcSetMemoryPermission; signal4 follows diagnostic abort, not game execution.",
+      "No guest startup, HLE/game-data SD access or Vulkan execution credited.",
+      "Retained exception bank not reused: selected full SDK/unwinder equivalence not accredited.",
+      "Local boundary gate closed; playable physical boot remains unverified."
+    ]
+  },
+  "review": {
+    "status": "PENDING independent reviewer",
+    "receipt": null
+  },
+  "game_root": {
+    "complete": false,
+    "evidence": "out/t3041/data-transfer-check.json"
+  },
+  "upload": {
+    "status": "BLOCKED_BY_ISA_AND_INCOMPLETE_GAME_ROOT",
+    "ftp_connections_opened": 0,
+    "remote_intended": "/switch/me-nx-ru-t3022/masseffect-nx-rus.nro",
+    "required_size": 56810707
+  },
+  "no_physical_claim": true,
+  "normalization": "PASS only five intended changes and guards",
+  "elf_nro_identity": "PASS21loaded sections,56744741bytes",
+  "suggested_owner_action": "E2/E3: evaluate existing T2905 no-SVE unwinder (out/t2905/unwind-dw2.o SHA8b7b6f2d...) instead of introducing an unguarded instruction patch; new linked candidate requires fresh identity/ISA/QEMU and review."
+}

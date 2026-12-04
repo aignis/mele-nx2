@@ -1,0 +1,19 @@
+{
+  "task": "T3041",
+  "checked_utc": "2026-12-04T11:05:53.859182+00:00",
+  "status": "INCOMPLETE_NO_TRANSFER_PROCESS_FOUND",
+  "observation": "Get-CimInstance Win32_Process filtered python.exe CommandLine containing sw2_ftp returned no process; original exec session66368 unknown. No reconnect attempted.",
+  "complete": false,
+  "files_verified": 275,
+  "bytes_verified": 17155072,
+  "current": {
+    "index": 275,
+    "path": "FillerFiles/5d5vxqzm.jnk",
+    "bytes": 5120,
+    "status": "uploading"
+  },
+  "error_in_transfer_receipt": null,
+  "game_data_directory": "/switch/me-nx-ru-t3022/game_root",
+  "progress_integrity": "PASS sequential complete JSONL and manifest correspondence; no remote revalidation performed",
+  "resume_requires": "Fresh connection only after confirmed old connection ended; remote inventory and SIZE of prior own files/partial current file; preserve all previous content; no blind restart into a new7GB directory"
+}
