@@ -19,3 +19,5 @@ run=O/('frame-failure-'+str(time.time_ns()));run.mkdir();env=dict(os.environ,T32
 (O/'failure-result.json').write_text(json.dumps(dict(status='PASS_FRAME_IO_FAILURE_PREVENTS_SAVED',run=str(run),fault='helper fopen redirected to /dev/full only for frame-cpu-waits; actual frame writer flush/close and error propagation',NRO_executed=False),indent=2));print('PASS eight writers: frame IO fault prevents Saved')
 
 
+import hashlib
+source=Path('/tmp/me1-build/t3232-bank/bank-source/runtime/switch/source/t3187_frame.cpp');body=source.read_text();sel=json.loads((O/'link-selection.json').read_text());rec=json.loads(Path(next(r for r in sel['objects']if r['member']=='t3187_frame.o')['receipt']).read_text());digest=hashlib.sha256(source.read_bytes()).hexdigest();assert digest==rec['sources'][0]['git_blob_sha256'];assert all(x in body for x in ['binding_role','lift_frame_lifetime_result','used<4','lift_capture_io_close(f)']);(O/'compiled-collector-check.json').write_text(json.dumps(dict(source=str(source),sha256=digest,selected_source_sha256=rec['sources'][0]['git_blob_sha256'],match=True,required_API_and_four_cuts=True),indent=2))
