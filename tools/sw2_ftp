@@ -180,7 +180,17 @@ def cmd_put(args: argparse.Namespace) -> int:
     preserved = set(getattr(args, 'keep_nro', []))
     if any('/' in name or '\\' in name or not name.endswith('-ME1.nro') for name in preserved):
         raise ValueError('--keep-nro requires a plain *-ME1.nro basename')
+    explicit_archives = set(getattr(args, 'archive_nro', []))
+    if any(n != posixpath.basename(n) or not n.endswith('.nro') or
+           any(c in n for c in '\\/:\r\n') or n.startswith('133')
+           for n in explicit_archives):
+        raise ValueError('--archive-nro requires an unprotected plain .nro basename')
     remote = norm_remote(args.remote)
+    archive_requested = getattr(args, 'archive_obsolete_me1', False) or bool(explicit_archives)
+    if archive_requested and posixpath.dirname(remote) != '/switch':
+        raise ValueError('NRO archival requires upload to /switch')
+    if explicit_archives & ({posixpath.basename(remote), '133-savedata-names-ME1.nro'} | preserved):
+        raise ValueError('Cannot archive uploaded candidate or preserved NRO')
     local_bytes, local_sha = local.stat().st_size, sha256_file(local)
     start = datetime.datetime.now(datetime.timezone.utc).isoformat()
     t0 = time.monotonic()
@@ -188,13 +198,17 @@ def cmd_put(args: argparse.Namespace) -> int:
         port = ftp.port
         mkdir_components(ftp, posixpath.dirname(remote))
         name = posixpath.basename(remote)
+        if explicit_archives:
+            missing = explicit_archives - set(list_entries(ftp, '/switch'))
+            if missing:
+                raise ValueError('Archive source missing: ' + ', '.join(sorted(missing)))
         def upload():
             with local.open("rb") as f:
                 ftp.storbinary("STOR " + name, f, blocksize=65536)
         retry(upload)
         remote_size = retry(lambda: ftp_size(ftp, name))
         archives = []
-        if getattr(args, 'archive_obsolete_me1', False):
+        if archive_requested:
             if remote_size != local_bytes:
                 raise ValueError('SIZE mismatch: archive refused')
             keep = {name, '133-savedata-names-ME1.nro'} | preserved
@@ -202,18 +216,19 @@ def cmd_put(args: argparse.Namespace) -> int:
             mkdir_components(ftp, '/switch/old')
             old = set(list_entries(ftp, '/switch/old'))
             for obsolete in names:
-                if not obsolete.endswith('-ME1.nro') or obsolete in keep:
+                automatic = getattr(args, 'archive_obsolete_me1', False) and obsolete.endswith('-ME1.nro')
+                if (not automatic and obsolete not in explicit_archives) or obsolete in keep:
                     continue
                 target = obsolete
                 if target in old:
-                    target = 'T2471-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S') + '-' + obsolete
+                    target = 'archive-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S') + '-' + obsolete
                 if target in old:
                     raise ValueError('Archive destination collision: ' + target)
                 cwd_components(ftp, '/switch')
                 ftp.rename(obsolete, '/switch/old/' + target)
                 archives.append(dict(source='/switch/'+obsolete, destination='/switch/old/'+target, archived=True))
                 old.add(target)
-        inventory = dict(switch=list_entries(ftp, '/switch'), old=list_entries(ftp, '/switch/old')) if getattr(args, 'archive_obsolete_me1', False) else None
+        inventory = dict(switch=list_entries(ftp, '/switch'), old=list_entries(ftp, '/switch/old')) if archive_requested else None
     elapsed = max(time.monotonic() - t0, 1e-6)
     ok = remote_size == local_bytes
     mbps = local_bytes / (1024 * 1024) / elapsed
@@ -1188,6 +1203,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_put.add_argument("remote")
     p_put.add_argument("--receipt", default=None, help="Optional JSON receipt output path")
     p_put.add_argument('--archive-obsolete-me1', action='store_true', help='After SIZE verification archive other *-ME1.nro, retaining 133, explicit --keep-nro controls and uploaded candidate; record inventory in same connection')
+    p_put.add_argument('--archive-nro', action='append', default=[], help='Explicit obsolete .nro basename to archive after SIZE verification, in the upload connection (repeatable)')
     p_put.add_argument('--keep-nro', action='append', default=[], help='Active comparison NRO basename to preserve during archive (repeatable)')
     p_put.set_defaults(func=cmd_put)
 

@@ -1,0 +1,43 @@
+{
+  "task": "T2975",
+  "nro": "out/t2971/t2957-probe.nro",
+  "sha256": "087d17b23e757c1dcc55b8eee4070e5632f16c512500a8232ca0bf87935b9fcc",
+  "bytes": 18935864,
+  "remote": "/switch/t2957-probe.nro",
+  "visible_name": "T2957 Startup Crash Probe",
+  "guide": "out/t2971/session-entry.json",
+  "isa": "out/t2972/audit.json",
+  "isa_status": "PASS",
+  "review": {
+    "task": "T2973",
+    "status": "APPROVED",
+    "sha256": "087d17b23e757c1dcc55b8eee4070e5632f16c512500a8232ca0bf87935b9fcc",
+    "authority": "Orchestrator T2975 resume message 2026-12-04; explicit approval of full SHA256"
+  },
+  "ftp_command": [
+    "python",
+    "tools/sw2_ftp",
+    "put",
+    "V:\\masseffect\\me1-sw2\\out\\t2971\\t2957-probe.nro",
+    "/switch/t2957-probe.nro",
+    "--receipt",
+    "V:\\masseffect\\me1-sw2\\out\\t2975\\upload-receipt.json",
+    "--archive-obsolete-me1",
+    "--keep-nro",
+    "F4-V1-T2592-ME1.nro",
+    "--archive-nro",
+    "T2745-t2715.nro",
+    "--archive-nro",
+    "T2745-t2731.nro",
+    "--archive-nro",
+    "T2766-calibration-visible.nro",
+    "--archive-nro",
+    "T2760-CP-visible.nro",
+    "--archive-nro",
+    "t2905-unwind-abort.nro"
+  ],
+  "logs": "out/t2975/upload.log",
+  "receipt": "out/t2975/upload-receipt.json",
+  "sd_inventory": "out/t2975/upload-receipt.json:inventory",
+  "archive_policy": "Preserve current base F4-V1-T2592, reference 133, uploaded active probe and console utilities; archive obsolete project NROs by RNFR/RNTO, without deletion."
+}
