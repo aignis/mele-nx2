@@ -1,0 +1,53 @@
+{
+  "task": "T3183",
+  "source_commit": "d51d6c1fe49ced6661af70084caa512fd23f5cc5",
+  "objects": [
+    {
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3183-build/src__video_core__buffer_cache__buffer.cpp.o",
+      "sha256": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3183-build/src__video_core__buffer_cache__buffer.cpp.o.receipt.json",
+      "receipt_sha256": "caefcb80267e968614f31740ccc90d18771dd336634a59518880506bf9599096",
+      "source": "/tmp/me1-build/t3183-switch/source/renderer/base133/layers/00/buffer.cpp",
+      "source_sha256": "0d2e81aac5d8812f420db12b7ce67a2add60981cbb3a04fdcc2df1a7b327696e"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3183-build/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "db9768d97580b605b0ba44f4d128bca1b6292f47a9716dc30630a9c87e98966a",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3183-build/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "receipt_sha256": "748fc7be541dabffa39985187913d2e6405230fc6de6ce04ce5115093fa43c97",
+      "source": "/tmp/me1-build/t3183-switch/source/renderer/base133/layers/01/buffer_cache.cpp",
+      "source_sha256": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3183-build/src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "sha256": "096ff2ed3c746898b38d4c3d56881f398fb845cd2e28bd2ee71e06e76df6bd8e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3183-build/src__video_core__renderer_vulkan__vk_instance.cpp.o.receipt.json",
+      "receipt_sha256": "16afaa71770007930fdde5b7eee38719f739ac594ef242eb92990bc026ab2d16",
+      "source": "/tmp/me1-build/t3183-switch/source/renderer/base133/layers/10/vk_instance.cpp",
+      "source_sha256": "e2a6bf315fb47b834b268c862c8ac3c20d1cc20dc31c615f6bc4993368db3cf5"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3183-build/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3183-build/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+      "receipt_sha256": "c685502dade18883695ebb6272d975cc06898fcca46aded78cd80fd69c0792cb",
+      "source": "/tmp/me1-build/t3183-switch/source/renderer/base133/layers/01/vk_shader_hle.cpp",
+      "source_sha256": "d219eaafded9fb6ae4195494d98c7729da905e340a11406d0b5d5541a1e66719"
+    }
+  ],
+  "status": "FOUR_STABLE_BODIES_COMPILED_FINAL_HEADER_CHECK_PENDING",
+  "nro": false,
+  "physical": false,
+  "E3_headers": "471ef506",
+  "pending_sources": [
+    "src__video_core__amdgpu__liverpool.cpp.o",
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "src__video_core__texture_cache__texture_cache.cpp.o"
+  ],
+  "note": "T3157 changes texture_cache too: replace the old T3177 helper. All four prepared objects retain accepted source bodies but need final E3 header hash comparison. Ten-consumer checker is a prelink gate, not yet passed."
+}
