@@ -18,6 +18,11 @@ link=[x.replace('/tmp/me1-build/t3064-qemu',str(root)).replace('/mnt/v/masseffec
 qemu=receipt['command'][:5]+[str(out/'fixture.elf'),str(out/'bridge.jsonl')];log+=run(qemu)
 log+=run(['python3',str(root/'scripts/t3088/test.py'),str(out)])
 log+=run(['python3',str(root/'scripts/t3088/inspect.py'),str(repo/'out/t3064/switch.elf'),str(out)])
+# Only capture hooks are stubbed; compile and execute the actual session writer.
+(root/'capture.h').write_text('static inline void pf_switch_stop(void){}\nstatic inline void pf_switch_failure(void){}\n')
+cc=['gcc','-std=gnu11','-O2','-Wall','-Wextra','-Werror','-pthread','-I'+str(root),'-I'+str(root/'runtime/switch/source'),str(root/'scripts/t3088/session.c'),str(root/'runtime/switch/source/lift_session.c'),'-o',str(root/'session')]
+log+=run(cc)
+log+=run([str(root/'session'),str(out/'session-main.log'),str(out/'session-extra.log')])
 (out/'test.log').write_text(log)
 inputs={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in paths if (root/p).is_file()}
 assert all(h==hashlib.sha256(subprocess.check_output(g+['show',commit+':'+p])).hexdigest() for p,h in inputs.items())
