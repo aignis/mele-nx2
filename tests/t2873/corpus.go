@@ -47,27 +47,9 @@ func lower(i disasm.Instruction,l *lifter.Lifter)(string,error){
  if i.Inst.Op==x86asm.PUSH && i.Inst.Args[0]==x86asm.RSP {
   return fmt.Sprintf("{uint64_t original_rsp=ctx->rsp;ctx->rsp-=8;MEM_U64(ctx->rsp)=original_rsp;ctx->rip=0x%xULL;return;}",next),nil
  }
- // T2951: snapshot both VDIVSS inputs before any destination write.
- // Alias-temporary precedent: SwARc 9170ecc1 emit.cpp, MIT, (c) 2026 JT.
- // Only scalar XMM VDIVSS is certified here; other shared XMM and YMM
- // operations retain their existing lowering and require separate validation.
- if i.Inst.Op==x86asm.VDIVSS {
-  dst,dok:=i.Inst.Args[0].(x86asm.Reg);src1,sok:=i.Inst.Args[1].(x86asm.Reg)
-  if !dok||!sok||dst<x86asm.X0||dst>x86asm.X15||src1<x86asm.X0||src1>x86asm.X15{return "",fmt.Errorf("invalid VDIVSS registers")}
-  var divisor string
-  switch src2:=i.Inst.Args[2].(type){
-  case x86asm.Reg:
-   if src2<x86asm.X0||src2>x86asm.X15{return "",fmt.Errorf("invalid VDIVSS divisor")}
-   divisor=fmt.Sprintf("ctx->xmm[%d].f32[0]",src2-x86asm.X0)
-  case x86asm.Mem:
-   addr,err:=lifter.MemAddrExpr(src2,next);if err!=nil{return "",err}
-   divisor=fmt.Sprintf("({uint32_t bits=MEM_U32(%s);float value;memcpy(&value,&bits,4);value;})",addr)
-  default:return "",fmt.Errorf("invalid VDIVSS divisor")
-  }
-  return fmt.Sprintf("{const xmm_reg_t source=ctx->xmm[%d];const float divisor=%s;const float result=source.f32[0]/divisor;ctx->xmm[%d]=source;ctx->xmm[%d].f32[0]=result;memset(&ctx->ymmh[%d],0,16);ctx->rip=0x%xULL;return;}",src1-x86asm.X0,divisor,dst-x86asm.X0,dst-x86asm.X0,dst-x86asm.X0,next),nil
- }
  fn:=&disasm.Function{Blocks:map[uint64]*disasm.BasicBlock{}}
  lines,e:=l.LiftInstruction(i,next,fn);if e!=nil{return "",e}
+ lines,e=snapshotXmm(i,l,fn,next,lines);if e!=nil{return "",e}
  s:=strings.Join(lines,"\n")
  // T2927: use the audited T2894 helper, including masked-zero preservation.
  if i.Inst.Op==x86asm.SHL {
@@ -89,6 +71,27 @@ func lower(i disasm.Instruction,l *lifter.Lifter)(string,error){
   return "",fmt.Errorf("unported semantic/runtime dependency for %s",i.Inst.Op)
  }
  return s+fmt.Sprintf("\nctx->rip=0x%xULL;return;",next),nil
+}
+// snapshotXmm protects the shared XMM copy-src1/operate-src2 route, identified
+// by its copy prefix and YMMH-clear suffix. Separate YMM/early-special paths
+// do not have this pair. No opcode-specific VDIVSS implementation remains.
+// SwARc 9170ecc1 emit.cpp:2657-2676 uses the same alias-temporary principle;
+// MIT, Copyright (c) 2026 JT. The preserved lifter still owns each operation.
+func snapshotXmm(i disasm.Instruction,l *lifter.Lifter,fn *disasm.Function,next uint64,lines []string)([]string,error){
+ dst,dok:=i.Inst.Args[0].(x86asm.Reg);src1,sok:=i.Inst.Args[1].(x86asm.Reg);src2,tok:=i.Inst.Args[2].(x86asm.Reg)
+ if !dok||!sok||!tok||dst<x86asm.X0||dst>x86asm.X15||src1<x86asm.X0||src1>x86asm.X15||src2!=dst||src1==dst||len(lines)<2{return lines,nil}
+ prefix:=fmt.Sprintf("ctx->xmm[%d] = ctx->xmm[%d];",dst-x86asm.X0,src1-x86asm.X0)
+ suffix:=fmt.Sprintf("memset(&ctx->ymmh[%d], 0, 16);",dst-x86asm.X0)
+ if strings.TrimSpace(lines[0])!=prefix||strings.TrimSpace(lines[len(lines)-1])!=suffix{return lines,nil}
+ // A compile-time scratch operand gives all helpers a distinct source name.
+ // It is replaced by a C++ local in the output: no guest scratch is modified.
+ scratch:=x86asm.X15;for scratch==dst||scratch==src1{scratch--}
+ rewritten:=i;rewritten.Inst.Args[2]=scratch
+ code,err:=l.LiftInstruction(rewritten,next,fn);if err!=nil{return nil,err}
+ from:=fmt.Sprintf("ctx->xmm[%d]",scratch-x86asm.X0)
+ for j:=range code {code[j]=strings.ReplaceAll(code[j],from,"vex_src2")}
+ result:=[]string{fmt.Sprintf("{const xmm_reg_t vex_src2=ctx->xmm[%d];",src2-x86asm.X0)}
+ result=append(result,code...);result=append(result,"}");return result,nil
 }
 // AMD APM vol4 INSERTQ immediate: length then index, masked to 6 bits.
 // Direct-byte extension because the pinned x/arch decoder lacks SSE4a INSERTQ.
