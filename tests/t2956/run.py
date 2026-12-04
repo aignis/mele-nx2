@@ -43,6 +43,19 @@ run('build-old',cc+[linux(oldout/'candidate.cpp'),linux(O/'bank.cpp'),'-o',linux
 q[q.index(linux(O/'paired.elf'))]=linux(O/'old.elf');run('old-negative',q,expected=2)
 assert b'DISAGREE pc=d807e2 op=VADDPS' in (O/'old-negative.stdout').read_bytes()
 assert all(sha(O/n)==h for n,h in compiled.items())
+run('constructor',[sys.executable,str(W/'tests/t2951/run.py'),str(O/'constructor')])
 sites=json.loads((O/'sites.json').read_text())
-r=dict(task='T2956',commit=commit,result='PASS_SHARED_XMM_X86_QEMU_REPEAT',source_blobs=blobs,compiled=compiled,commands=commands,sites=sites,old_emitter=dict(commit=old_commit,blob_sha256=hashlib.sha256(old).hexdigest()),historical_commit=pin,rounding='FE_TONEAREST; native MXCSR=0x1f80; ARM64 FPCR=0',reuse='SwARc 9170ecc1 alias source temporary precedent, MIT Copyright 2026 JT.',limits=['Directed finite operands; no full MXCSR/exceptions/NaN equivalence, F4 runtime equivalence or performance claim.'],free_gb={d:shutil.disk_usage(d+':/').free/2**30 for d in ['C','V']},utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),artifacts={p.name:sha(p) for p in O.iterdir() if p.is_file()})
+inventory=json.loads((O/'inventory.json').read_text());assert inventory['Unique']==36498 and sum(inventory['ByOpcode'].values())==36521
+assert len(inventory['ByOpcode'])==67
+assert all(s['Snapshot']!=s['Ymm'] for s in sites)
+assert {s['PC'] for s in sites}>={0xd807e2,0xd84497,0x8ac9c9,0x8ac9cd}
+# Separate YMM paths are byte-identical between both emitted variants.
+def cases(path):
+ return dict((int(pc,16),body) for pc,body in __import__('re').findall(r'case 0x([0-9a-f]+)ULL:(.*?)(?=case 0x|default:)',path.read_text(),__import__('re').S))
+new_cases,old_cases=cases(O/'candidate.cpp'),cases(oldout/'candidate.cpp')
+assert all(new_cases[s['PC']]==old_cases[s['PC']] for s in sites if s['Ymm'])
+old_log=(O/'old-negative.stdout').read_text();failures={int(pc,16):int(n) for pc,n in __import__('re').findall(r'SITE pc=([0-9a-f]+) op=\w+ cases=32 disagreements=(\d+)',old_log)}
+assert all(failures[pc]==32 for pc in [0xd807e2,0xd84497,0x8ac9c9,0x8ac9cd])
+
+r=dict(task='T2956',commit=commit,result='PASS_SHARED_XMM_X86_QEMU_REPEAT',source_blobs=blobs,compiled=compiled,commands=commands,sites=sites,inventory=inventory,previous_disagreements=failures,constructor_receipt_sha256=sha(O/'constructor/receipt.json'),helper_review='All 67 common XMM opcodes represented. Helpers may read destination as copied src1 (scalar arithmetic/minmax, per-lane packed/integer/bitwise/shift and unpack); src2 references are rewritten to immutable vex_src2 before copy. Unpack/pack helpers snapshot cross-lane input; QEMU has no remaining disagreements for these finite cases. No blanket numerical certification.',old_emitter=dict(commit=old_commit,blob_sha256=hashlib.sha256(old).hexdigest()),historical_commit=pin,rounding='FE_TONEAREST; native MXCSR=0x1f80; ARM64 FPCR=0',reuse='SwARc 9170ecc1 alias source temporary precedent, MIT Copyright 2026 JT.',limits=['Directed finite operands; no full MXCSR/exceptions/NaN equivalence, F4 runtime equivalence or performance claim.'],free_gb={d:shutil.disk_usage(d+':/').free/2**30 for d in ['C','V']},utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),artifacts={p.name:sha(p) for p in O.iterdir() if p.is_file()})
 (O/'receipt.json').write_text(json.dumps(r,indent=2)+'\n');meta=W/'metadata/tasks/T2956';meta.mkdir(parents=True,exist_ok=True);(meta/'receipt.json').write_text(json.dumps(r,indent=2)+'\n');print(r['result'])

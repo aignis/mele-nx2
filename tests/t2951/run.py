@@ -1,7 +1,7 @@
 """VDIVSS directed bank against native x86; old emitter negative."""
 from pathlib import Path
 import sys,subprocess,hashlib,json,tarfile,io,struct,datetime,shutil
-W=Path(__file__).resolve().parents[2];O=Path('V:/masseffect/me1-sw2/out/t2951');O.mkdir(exist_ok=True)
+W=Path(__file__).resolve().parents[2];O=Path(sys.argv[1]) if len(sys.argv)>1 else Path('V:/masseffect/me1-sw2/out/t2951');O.mkdir(parents=True,exist_ok=True)
 commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=W,text=True).strip();blobs={}
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def export(rel,dst):
@@ -42,4 +42,7 @@ q[q.index(linux(O/'paired.elf'))]=linux(O/'old.elf');run('old-negative',q,expect
 assert b'FIRST_DISAGREEMENT hz=16777219 pc=2c142 xmm0=3f800000 expected=426e6b24' in (O/'old-negative.stderr').read_bytes()
 assert all(sha(O/n)==h for n,h in compiled.items())
 r=dict(task='T2951',commit=commit,result='PASS_VDIVSS_TWO_FREQUENCIES_X86_QEMU_REPEAT_OLD_NEGATIVE',source_blobs=blobs,compiled=compiled,commands=commands,old_emitter=dict(commit=old_commit,blob_sha256=hashlib.sha256(old).hexdigest()),historical_commit=pin,rounding='FE_TONEAREST; native MXCSR=0x1f80; ARM64 FPCR=0',reuse='SwARc 9170ecc1 alias source temporary precedent, MIT Copyright 2026 JT; existing PS4Recomp/D lifter retained for other operations.',scope='Only VDIVSS XMM register/memory operands corrected; T2949 shared XMM operations and 816 separate YMM sites are not certified or changed.',coverage='Every PC 0x2c11f..0x2c18e for both frequencies, native x86 instruction bytes for conversion/divides; native stores rebased to fixture memory; all 16 XMM and YMMH registers, ten DWORD stores, two QWORD frequencies; flags and guest MXCSR preserved.',limits=['No general MXCSR rounding/exceptions emulation, NaN or denormal validation, F4 equivalence, full startup or performance claim.','Synthetic upper lanes deliberately nonzero at entry, unlike VMOVSS loads before this directed segment.'],free_gb={d:shutil.disk_usage(d+':/').free/2**30 for d in ['C','V']},utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),artifacts={p.name:sha(p) for p in O.iterdir() if p.is_file()})
-(O/'receipt.json').write_text(json.dumps(r,indent=2)+'\n');meta=W/'metadata/tasks/T2951';meta.mkdir(parents=True,exist_ok=True);(meta/'receipt.json').write_text(json.dumps(r,indent=2)+'\n');print(r['result'])
+(O/'receipt.json').write_text(json.dumps(r,indent=2)+'\n');
+if len(sys.argv)==1:
+ meta=W/'metadata/tasks/T2951';meta.mkdir(parents=True,exist_ok=True);(meta/'receipt.json').write_text(json.dumps(r,indent=2)+'\n')
+print(r['result'])

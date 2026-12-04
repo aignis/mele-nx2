@@ -2,13 +2,14 @@ package main
 import("fmt";"os";"bufio";"path/filepath";"sort";"strings";"encoding/json";"ps4-recomp/pkg/disasm";"ps4-recomp/pkg/lifter";"golang.org/x/arch/x86/x86asm")
 type Site struct{PC uint64;Op string;Dst,Src1,Src2 int;Bytes string;Snapshot bool;Ymm bool}
 func main(){
- image,e:=os.ReadFile(os.Args[1]);check(e);pcs:=map[uint64]bool{};first:=map[string]bool{}
+ image,e:=os.ReadFile(os.Args[1]);check(e);pcs:=map[uint64]bool{};first:=map[string]bool{};counts:=map[string]int{};unique:=map[uint64]bool{}
  for _,pc:=range []uint64{0xd807e2,0xd84497,0x8ac9c9,0x8ac9cd,0x2c142,0x2df59,0x124605,0x4ffb6f,0x1582c,0xff3374,0x16141d,0x14f51f,0x1532e9,0x168fce,0xfa8d26,0x839386,0x140d0f}{pcs[pc]=true}
  paths,e:=filepath.Glob(filepath.Join(os.Args[2],"code_*.s"));check(e);sort.Strings(paths)
  if len(os.Args)>4{data,e:=os.ReadFile(os.Args[4]);check(e);var previous []Site;check(json.Unmarshal(data,&previous));pcs=map[uint64]bool{};for _,site:=range previous{pcs[site.PC]=true};paths=nil}
  for _,p:=range paths{f,e:=os.Open(p);check(e);sc:=bufio.NewScanner(f);sc.Buffer(make([]byte,65536),1024*1024)
- for sc.Scan(){m:=pcLine.FindStringSubmatch(sc.Text());if m==nil{continue};pc:=number(m[1]);i,e:=x86asm.Decode(image[pc:],64);if e!=nil{continue};d,ok:=i.Args[0].(x86asm.Reg);a,ok1:=i.Args[1].(x86asm.Reg);b,ok2:=i.Args[2].(x86asm.Reg);if !ok||!ok1||!ok2||d<x86asm.X0||d>x86asm.X15||a<x86asm.X0||a>x86asm.X15||d!=b||d==a{continue};body,err:=lower(disasm.Instruction{Address:pc,Inst:i},lifter.NewLifter(nil));if err!=nil||!strings.Contains(body,"const xmm_reg_t vex_src2="){continue};key:=i.Op.String();if !first[key]{pcs[pc]=true;first[key]=true}}
+ for sc.Scan(){m:=pcLine.FindStringSubmatch(sc.Text());if m==nil{continue};pc:=number(m[1]);i,e:=x86asm.Decode(image[pc:],64);if e!=nil{continue};d,ok:=i.Args[0].(x86asm.Reg);a,ok1:=i.Args[1].(x86asm.Reg);b,ok2:=i.Args[2].(x86asm.Reg);if !ok||!ok1||!ok2||d<x86asm.X0||d>x86asm.X15||a<x86asm.X0||a>x86asm.X15||d!=b||d==a{continue};body,err:=lower(disasm.Instruction{Address:pc,Inst:i},lifter.NewLifter(nil));if err!=nil||!strings.Contains(body,"const xmm_reg_t vex_src2="){continue};key:=i.Op.String();counts[key]++;unique[pc]=true;if !first[key]{pcs[pc]=true;first[key]=true}}
  check(sc.Err());f.Close()}
+ inventory,e:=json.MarshalIndent(struct{ByOpcode map[string]int;Unique int}{counts,len(unique)},"","  ");check(e);check(os.WriteFile(os.Args[3]+"/inventory.json",inventory,0644))
  ordered:=[]uint64{};for pc:=range pcs{ordered=append(ordered,pc)};sort.Slice(ordered,func(i,j int)bool{return ordered[i]<ordered[j]})
  f,e:=os.Create(os.Args[3]+"/candidate.cpp");check(e);defer f.Close();o,e:=os.Create(os.Args[3]+"/reference.cpp");check(e);defer o.Close();h,e:=os.Create(os.Args[3]+"/sites.h");check(e);defer h.Close()
  fmt.Fprintln(f,"#include \"machine.h\"\nvoid candidate(GuestContext*ctx){switch(ctx->rip){")
