@@ -17,8 +17,9 @@ assert a.m.compare(sessions)['eligible']
 p=Path(specs['control']['run_dir'])/'t8-telemetry.log';original=p.read_text()
 for bad in (original.replace('seq=8 ', 'seq=10 '), original.replace('present_after=800','present_after=801'), original.replace('present_bridge_valid=1','present_bridge_valid=0'), original.replace(' present_before=800',' present_before=801')):
     p.write_text(bad)
-    try:r=a.recorded(specs['control'],out,'bad');assert not r['eligible']
-    except (ValueError,AssertionError):pass
+    try:r=a.recorded(specs['control'],out,'bad')
+    except (ValueError,AssertionError):continue
+    assert not r['eligible']
 p.write_text(original)
 (out/'specs.json').write_text(json.dumps({k:dict(run_dir=v['run_dir']) for k,v in specs.items()},indent=2)+'\n')
 print('PASS recorded alignment, crossing, missing bridge, mismatched IDs and telemetry gaps')
