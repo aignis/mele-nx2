@@ -50,6 +50,16 @@ func lower(i disasm.Instruction,l *lifter.Lifter)(string,error){
  fn:=&disasm.Function{Blocks:map[uint64]*disasm.BasicBlock{}}
  lines,e:=l.LiftInstruction(i,next,fn);if e!=nil{return "",e}
  s:=strings.Join(lines,"\n")
+ // T2927: use the audited T2894 helper, including masked-zero preservation.
+ if i.Inst.Op==x86asm.SHL {
+  pattern:=regexp.MustCompile(`(?s)(\{ uint(8|16|32|64)_t a = [^\n]*?uint8_t count = [^\n]*? & )0x3f; uint(?:8|16|32|64)_t res;\s*res = a << count;\s*set_flags_logic_u(?:8|16|32|64)\(ctx, res\);`)
+  m:=pattern.FindStringSubmatch(s)
+  if m==nil{return "",fmt.Errorf("unrecognized SHL lowering at %x",i.Address)}
+  mask:="0x1f";if m[2]=="64"{mask="0x3f"}
+  replacement:=m[1]+mask+"; uint"+m[2]+"_t res = flags_shift_u"+m[2]+"(ctx,a,count,0);"
+  s=strings.Replace(s,m[0],replacement,1)
+ }
+
  s=strings.ReplaceAll(s,"RECOMP_POP_UNWIND();","")
  s=strings.ReplaceAll(s,"recomp_dispatch(ctx, call_target);","return;")
  // All other dispatches are tail transfers. Preserve their expression.
