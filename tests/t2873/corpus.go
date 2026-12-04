@@ -47,6 +47,25 @@ func lower(i disasm.Instruction,l *lifter.Lifter)(string,error){
  if i.Inst.Op==x86asm.PUSH && i.Inst.Args[0]==x86asm.RSP {
   return fmt.Sprintf("{uint64_t original_rsp=ctx->rsp;ctx->rsp-=8;MEM_U64(ctx->rsp)=original_rsp;ctx->rip=0x%xULL;return;}",next),nil
  }
+ // T2951: snapshot both VDIVSS inputs before any destination write.
+ // Alias-temporary precedent: SwARc 9170ecc1 emit.cpp, MIT, (c) 2026 JT.
+ // Only scalar XMM VDIVSS is certified here; other shared XMM and YMM
+ // operations retain their existing lowering and require separate validation.
+ if i.Inst.Op==x86asm.VDIVSS {
+  dst,dok:=i.Inst.Args[0].(x86asm.Reg);src1,sok:=i.Inst.Args[1].(x86asm.Reg)
+  if !dok||!sok||dst<x86asm.X0||dst>x86asm.X15||src1<x86asm.X0||src1>x86asm.X15{return "",fmt.Errorf("invalid VDIVSS registers")}
+  var divisor string
+  switch src2:=i.Inst.Args[2].(type){
+  case x86asm.Reg:
+   if src2<x86asm.X0||src2>x86asm.X15{return "",fmt.Errorf("invalid VDIVSS divisor")}
+   divisor=fmt.Sprintf("ctx->xmm[%d].f32[0]",src2-x86asm.X0)
+  case x86asm.Mem:
+   addr,err:=lifter.MemAddrExpr(src2,next);if err!=nil{return "",err}
+   divisor=fmt.Sprintf("({uint32_t bits=MEM_U32(%s);float value;memcpy(&value,&bits,4);value;})",addr)
+  default:return "",fmt.Errorf("invalid VDIVSS divisor")
+  }
+  return fmt.Sprintf("{const xmm_reg_t source=ctx->xmm[%d];const float divisor=%s;const float result=source.f32[0]/divisor;ctx->xmm[%d]=source;ctx->xmm[%d].f32[0]=result;memset(&ctx->ymmh[%d],0,16);ctx->rip=0x%xULL;return;}",src1-x86asm.X0,divisor,dst-x86asm.X0,dst-x86asm.X0,dst-x86asm.X0,next),nil
+ }
  fn:=&disasm.Function{Blocks:map[uint64]*disasm.BasicBlock{}}
  lines,e:=l.LiftInstruction(i,next,fn);if e!=nil{return "",e}
  s:=strings.Join(lines,"\n")
