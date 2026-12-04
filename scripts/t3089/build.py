@@ -6,7 +6,7 @@ c=subprocess.check_output(g+['rev-parse',sys.argv[1]],text=True).strip()
 sink_only=False
 base='t3089-switch'
 b=Path('/tmp/me1-build')/base;r=b/'source';o=repo/'out/t3089-build';r.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
-remote=subprocess.check_output(g+['ls-remote','origin','refs/heads/e1/t3089-present-waits'],text=True).strip();assert remote.split()[0]==c
+remote=subprocess.check_output(g+['ls-remote','origin','refs/heads/e1/t3089-switch-objects'],text=True).strip();assert remote.split()[0]==c
 for path in ['/mnt/c','/mnt/v','/tmp']:assert shutil.disk_usage(path).free>40*1024**3
 with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(g+['archive',c,'renderer/base133','runtime/switch/source','runtime/bare','runtime/switch/profiler','scripts/t3018','scripts/t2538','scripts/t1987','metadata/tasks/T2538/recipe.json']))) as t:t.extractall(r,filter='data')
 for path in ['video_core/texture_cache/texture_cache.h','video_core/amdgpu/liverpool.h','video_core/renderer_vulkan/vk_rasterizer.h']:
