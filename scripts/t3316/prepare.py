@@ -20,8 +20,10 @@ for obj in incoming:
   except subprocess.CalledProcessError:h=None
   checked.append(path)
   if h!=dep['sha256_after']:changed.append(dict(path=path,compiled=dep['sha256_after'],integrated=h))
- old=[x for x in selected if Path(x).name==p.name];assert len(old)==1,old
- if not changed:del selected[old[0]];selected[str(p)]=obj['sha256']
+ old=[x for x in selected if Path(x).name==p.name];assert len(old)<=1,old
+ if not changed:
+  if old:del selected[old[0]]
+  selected[str(p)]=obj['sha256']
  rows.append(dict(path=str(p),sha256=sha(p),receipt=obj['receipt'],receipt_sha256=sha(obj['receipt']),dependencies_checked=len(checked),dependency_differences=changed,eligible=not changed))
 pending=[
  'T3304 final accepted commit and Switch receipts: current objects.json still pins 220eb893; final CP hooks not accepted or ported.',
@@ -34,3 +36,4 @@ pending=[
 contract=dict(task='T3316',source_commit=C,status='COMPOSED_NOT_RUNTIME_COMPLETE',selected=selected,objects=rows,pending_runtime=pending,bank_entry='scripts/t3314/bank.py',bank_mode='NOT_RUN: existing fixture contains explicit CP/SDK/ledger doubles',required_real_path='final coordinator -> real CP and main cut producers -> original phase files -> T3303/T3299/T3310 -> runtime HUD -> unique drained global close',clock_contract='T3305: pending work, bounded interval concurrency and consumed CPU remain separate; no scheduler overlap claim',global_pass=False,nro_linked=False,unit_tests_rerun=False)
 (O/'composition.json').write_text(json.dumps(contract,indent=2)+'\n')
 print('Composition receipt:',len(rows),'objects; dependency differences:',[len(x['dependency_differences']) for x in rows]);print('Runtime gates:',len(pending),'; no NRO link')
+
