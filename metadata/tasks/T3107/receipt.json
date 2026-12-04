@@ -1,0 +1,140 @@
+{
+  "task": "T3107",
+  "status": "DONE_THREE_TICKETS_INDETERMINATE_NO_PM4_PAYLOAD",
+  "profile_sha256": "2b2f5b479b5b9b39204db5c9b4ec72c4f64e7acb5003d9d0b92500054602fd90",
+  "cpu_sha256": "b9e872fee1e47987a0e80ae6eb1d3a4d440dc0d7db61c0c3e55e402254879d26",
+  "collection_receipt_sha256": "36736cec1f664251a836c9e60ab192fcdf23c80fa47af77794433d02da7096d8",
+  "coverage": {
+    "observed_tickets": 3,
+    "classifiable_tickets": 0,
+    "indeterminate_tickets": 3,
+    "eligible_tickets": null,
+    "ineligible_tickets": null,
+    "complete_submit_count": null,
+    "PM4_words": 0,
+    "packets_counted_only": 774
+  },
+  "tickets": [
+    {
+      "ticket": 2,
+      "frame": 0,
+      "packets_counted": 284,
+      "draws_counted": 1,
+      "raw_pm4_words_available": false,
+      "complete_submit_boundaries_available": false,
+      "T3065_status": "INDETERMINATE",
+      "overlap_permitted": null,
+      "wait_dependency": null,
+      "missing": [
+        "PM4_dwords_at_admission",
+        "original_nd_nc_and_complete_DCB_CCB_descriptors",
+        "submit_admission_id_and_ticket_binding",
+        "admission_dependency_state_CE_ASC_external",
+        "scene_save_camera_witness_bound_to_capture"
+      ]
+    },
+    {
+      "ticket": 3,
+      "frame": 1,
+      "packets_counted": 245,
+      "draws_counted": 1,
+      "raw_pm4_words_available": false,
+      "complete_submit_boundaries_available": false,
+      "T3065_status": "INDETERMINATE",
+      "overlap_permitted": null,
+      "wait_dependency": null,
+      "missing": [
+        "PM4_dwords_at_admission",
+        "original_nd_nc_and_complete_DCB_CCB_descriptors",
+        "submit_admission_id_and_ticket_binding",
+        "admission_dependency_state_CE_ASC_external",
+        "scene_save_camera_witness_bound_to_capture"
+      ]
+    },
+    {
+      "ticket": 4,
+      "frame": 2,
+      "packets_counted": 245,
+      "draws_counted": 1,
+      "raw_pm4_words_available": false,
+      "complete_submit_boundaries_available": false,
+      "T3065_status": "INDETERMINATE",
+      "overlap_permitted": null,
+      "wait_dependency": null,
+      "missing": [
+        "PM4_dwords_at_admission",
+        "original_nd_nc_and_complete_DCB_CCB_descriptors",
+        "submit_admission_id_and_ticket_binding",
+        "admission_dependency_state_CE_ASC_external",
+        "scene_save_camera_witness_bound_to_capture"
+      ]
+    }
+  ],
+  "fieldmatrix": [
+    {
+      "field": "PM4_dwords_at_admission",
+      "T3049_mode6": "ABSENT",
+      "T3084_cfg1": "RECORDED_WITH_EXPLICIT_CLIP_AND_LOSS_GATES"
+    },
+    {
+      "field": "original_nd_nc_and_complete_DCB_CCB_descriptors",
+      "T3049_mode6": "ABSENT",
+      "T3084_cfg1": "RECORDED_WITH_EXPLICIT_CLIP_AND_LOSS_GATES"
+    },
+    {
+      "field": "submit_admission_id_and_ticket_binding",
+      "T3049_mode6": "ABSENT",
+      "T3084_cfg1": "RECORDED_WITH_EXPLICIT_CLIP_AND_LOSS_GATES"
+    },
+    {
+      "field": "admission_dependency_state_CE_ASC_external",
+      "T3049_mode6": "ABSENT",
+      "T3084_cfg1": "RECORDED_WITH_EXPLICIT_CLIP_AND_LOSS_GATES"
+    },
+    {
+      "field": "scene_save_camera_witness_bound_to_capture",
+      "T3049_mode6": "ABSENT",
+      "T3084_cfg1": "RECORDED_WITH_EXPLICIT_CLIP_AND_LOSS_GATES"
+    }
+  ],
+  "T3084": {
+    "nro_sha256": "049f7ae138955f3c2c8ed833c2527bc8826339da5df62c38fb78737fef507cb9",
+    "sink_sha256": "cb980e153353d5ec5f7fe4f238a3f86e2f2eff9a62d02f1cf46a45fd1f5cb20d",
+    "source_checks": [
+      {
+        "path": "runtime/switch/source/t2736/capture.cpp",
+        "commit": "d12fe09078fb52a69b1c6a968325912e976b939b",
+        "sha256": "cacb2a6743444d89c1558e7ea66a0cbb639fbeaaaf86a5e3dfd84fb7e17ce050"
+      },
+      {
+        "path": "renderer/base133/layers/01/t3077_admission.h",
+        "commit": "d12fe09078fb52a69b1c6a968325912e976b939b",
+        "sha256": "93c2ed38e4a89b2f2efe08cf5c3a31e84558d54a5dbed36610ad1ea6699e564e"
+      }
+    ],
+    "mode": "cfg exact bytes 31 0a -> full raw mode0; cfg32/33 0a -> totals modes5/6 omit all detail",
+    "stores": [
+      "admission id, ticket, frame interval, original nd/nc",
+      "all ordered DCB/CCB guest addresses and admitted/captured sizes, payload offsets",
+      "copied PM4 words up to explicit per-call cap65536 bytes",
+      "CE/ASC/external and unknown/clipped flags",
+      "scene/save/camera/build/witness JSON session"
+    ],
+    "conditions": [
+      "OFF by default; scene JSON present at startup yields READY; explicit HUD Mark after loading Normandy",
+      "Oversize payload retains descriptors but sets clipped; never classify missing words",
+      "Writer chunk/SD bounds and loss/end validation remain required; three frames alone do not prove all data captured",
+      "Scene JSON is a declaration; independent witness verification remains separate"
+    ],
+    "test_recipe": "scripts/t3100/classify.py CAPTURE.partial PROVENANCE.json RESULT.json"
+  },
+  "evidence": "V:/masseffect/me1-sw2/out/t3107/result.json",
+  "evidence_sha256": "e74c4e27b64777ec882f7a222afbcf9a7a00934fa2c9b85e733d38b351cc085f",
+  "reproduction": "python scripts/t3107/analyze.py V:/masseffect/me1-sw2",
+  "limits": [
+    "Counts and sampled opcode IDs are not admission PM4 words or submit boundaries; do not reconstruct words from aggregates",
+    "Non-inline sampled opcode IDs are retained as observations, not converted here into complete T3065 ticket classification",
+    "No CP timing analysis; assigned separately to Investigator",
+    "No production/renderer/config changes, FTP or physical rerun"
+  ]
+}
