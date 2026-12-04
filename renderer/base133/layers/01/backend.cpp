@@ -1,5 +1,6 @@
 #include "t2736_hooks.h"
 #include "t2004_owned_submit.h"
+#include "t3059_present.h"
 #include "blackbox116.h"
 #include "candidate115.h"
 #include "t1285_snapshot.h"
@@ -99,6 +100,7 @@ void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Fo
 #endif
 extern "C" void lift_2c0_bind(const char*,int);
 #include "t2004_owned_submit.h"
+#include "t3059_present.h"
 namespace {
 void require(bool ok,const char* text){if(!ok)throw std::runtime_error(text);}
 struct Registration {u64 address;Libraries::VideoOut::BufferAttributeGroup group;};
@@ -229,6 +231,7 @@ struct Context {
  std::jthread cache_writer;
  T2004::Queue<AmdGpu::Liverpool> pending;
  void wait_pending(){pending.Wait(*gpu);}
+ void wait_pending(T3059::Frame& frame){frame.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t ticket){return frame.WaitTicket(ticket,[&]{return g.WaitSubmitTicket(ticket);});});}
  void drain(){
   wait_pending();
   if(gpu){gpu->SubmitDone();
@@ -267,6 +270,7 @@ static void startup_progress(void* opaque,const T791::Progress& progress,const c
   const auto now=T8::FpsHud::State::NowNs();
   if(!final && c.startup_ns && now-c.startup_ns<100000000ull)return;
   char text[384];T961::Text(text,sizeof text,progress,phase);
+  const auto text_len=std::strlen(text);std::snprintf(text+text_len,sizeof(text)-text_len,"\n%s",T3059::status);
   auto& swapchain=*c.swapchain;auto& scheduler=*c.scheduler;
   require(swapchain.AcquireNextImage(),"startup swapchain acquisition failed");
   scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
@@ -475,6 +479,7 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
   auto next=std::make_unique<Context>(*static_cast<Frontend::WindowSDL*>(native_window));
 #endif
   T1285::Freeze("sdmc:/switch/me1-imported-snapshot.cfg");
+  char present_path[1024];T3059::Start(lift_session_path(present_path,sizeof(present_path),"present-waits.jsonl")?present_path:nullptr);
   char path116[1024];
   if(lift_session_path(path116,sizeof(path116),"candidate116-blackbox.bin")) Blackbox116::Start(path116);
   char path1354[1024];if(lift_session_path(path1354,sizeof(path1354),"candidate1354-va.log")) VA1354::Start(path1354);
@@ -557,7 +562,8 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 }
 #ifndef T8B_SUBMIT_TEST
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
- return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();c.gpu->WaitGpuIdle();
+ auto measurement=T3059::Begin(T8::Profile::Now);measurement.stage=1;
+ const int present_result=invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
   output_buffer(c,index,"present",true);
   T2736::Emit(RV_FRAME);
   VideoCore::DirtyScanner::Counters dc{};
@@ -607,8 +613,9 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
    T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),wait_gpu_idle_ns.exchange(0)+finish_ns.exchange(0)+wait_idle_ns.exchange(0),
    T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),
    dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned});
-   c.cache_boundary=true;
+   c.cache_boundary=true;measurement.stage=5;
  });
+ T3059::End(measurement,present_result);return present_result;
 }
 extern "C" void lift_vc_note_fast_invalidation(void){ ++T400::fast; }
 extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
@@ -651,6 +658,7 @@ extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
 extern "C" void lift_vc_shutdown_set_fatal_sink(LiftVcShutdownFatalSink sink,void* ctx){T8::Profile::snapshots.SetFatalSink(sink,ctx);}
 extern "C" int lift_vc_shutdown_snapshot(LiftVcShutdownStatus* out){return out&&T8::Profile::snapshots.ReadShutdown(*out);}
 extern "C" void lift_vc_shutdown(){
+ T3059::Stop();
  LiftVcShutdownStatus shutdown{};
  {ApiLock lock(api_mutex);
  if(context){

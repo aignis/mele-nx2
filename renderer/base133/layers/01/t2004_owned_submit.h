@@ -37,10 +37,11 @@ public:
             batches.pop_front();
         }
     }
-    void Wait(Gpu& gpu) {
+    void Wait(Gpu& gpu) { Wait(gpu,[](Gpu& g,uint64_t t){return g.WaitSubmitTicket(t);}); }
+    template<class Waiter> void Wait(Gpu& gpu,Waiter&& wait) {
         while (!batches.empty()) {
             const auto ticket = batches.front().ticket;
-            if (!ticket || !gpu.WaitSubmitTicket(ticket))
+            if (!ticket || !wait(gpu,ticket))
                 throw std::runtime_error("CP ticket did not complete; retain command owners");
             Retire(gpu);
         }
