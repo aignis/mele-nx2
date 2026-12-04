@@ -4,11 +4,8 @@ W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'o
 for name in ['lift_profile_sample','lift_overlay_poll','lift_vc_present_mark','lift_vc_present_close','lift_vc_present_boundary']:
  d=subprocess.check_output([obj,'-d','--disassemble='+name,str(elf)],text=True);(O/(name+'.dis')).write_text(d)
 sampler=(O/'lift_profile_sample.dis').read_text();assert len(re.findall(r'\bbl\s+.*<lift_vc_present_boundary>',sampler))>=2;assert '<lift_vc_present_close>' in sampler
-# Resolve overlay entry from symbol listing rather than assuming static function names.
-all_dis=subprocess.check_output([obj,'-d','--disassemble=runtime_input',str(elf)],text=True)
-if '<lift_vc_present_mark>' not in all_dis:
- all_dis=subprocess.check_output([obj,'-d',str(R/'out/t3103-build/lift_overlay.o')],text=True) if False else subprocess.check_output([obj,'-dr',str(R/'out/t3103-build/lift_overlay.o')],text=True)
-assert 'lift_vc_present_mark' in all_dis and 'lift_profile_mark' in all_dis;(O/'marker-path.dis').write_text(all_dis)
+marker=subprocess.check_output([obj,'-d','--disassemble=lift_overlay_runtime_input',str(elf)],text=True)
+assert '<lift_vc_present_mark>' in marker and '<lift_profile_mark>' in marker;(O/'marker-path.dis').write_text(marker)
 base=read(R/'out/t3090/identity.json');identity=read(O/'identity.json');delta=read(O/'delta.json');expected={delta['changes'].get(p,p):sha(delta['changes'][p]) if p in delta['changes'] else h for p,h in base['selected'].items()};assert identity['selected']==expected
 q=read(O/'qemu/receipt.json');assert q['status']=='PASS';rec=read(R/'out/t3103-build/objects.json');C=rec['source_commit'];g=['git','--git-dir='+str(R/'.git')]
 for p in ['renderer/base133/layers/01/t3059_present.h','runtime/switch/source/lift_session.c','scripts/t3103/fixture.cpp']:
