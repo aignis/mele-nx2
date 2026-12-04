@@ -10,6 +10,7 @@ inline uint64_t Bounds(uint64_t offset,uint64_t size,const Resource& r) {
  return offset>r.size || size>r.size-offset ? 2:0;
 }
 template<class P> void RecordCommand(uint64_t op,uint64_t sk,uint64_t sh,uint64_t dk,uint64_t dh,const P& p,uint64_t flags=0) {
+ if(!Recording())return;
  CommandRow row{.cpu_ns=ClockNs(),.tick=current_tick.load(),.completed=completed_tick.load(),.opcode=op,.flags=flags|8,.bytes=sizeof(P)};
  row.src=Lookup(sk,sh);row.dst=Lookup(dk,dh);
  if((sh&&!row.src.generation)||(dh&&!row.dst.generation))row.flags|=1;
