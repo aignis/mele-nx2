@@ -41,7 +41,7 @@ int main(){
  // Same guest command address is overwritten while the real CP worker is gated.
  marker(0x32303041);assert(submit()==1);assert(!call("sceVideoOutSubmitFlip",1,0,0,102));
  marker(0x39393958);assert(events==0 && markers.empty() && probes>0);
- puts("TRACE tid=%llu role=principal frame=2 CP=stopped guest_overwritten=X999 events=0 label=1",tid());
+ printf("TRACE tid=%llu role=principal frame=2 CP=stopped guest_overwritten=X999 events=0 label=1\n",(unsigned long long)tid());
  gate=true;until([]{return events.load(std::memory_order_acquire)==1;});
  assert(get64(labels)==1);puts("TRACE first_flip events=1 label=1 second_slot_obligation=retained");
  allow_second=true;drain();assert(events==2 && (event_args==std::vector<uint64_t>{101,102}));assert(get64(labels)==0);
@@ -54,7 +54,7 @@ int main(){
   else {put32(0x500000,mode==2?0xc0025800:0xc0022800);put32(0x500004,0);put32(0x500008,0);put32(0x50000c,0);}
   auto waiting=std::async(std::launch::async,[]{return submit();});until([]{return probes.load()>0;});
   assert(waiting.wait_for(40ms)==std::future_status::timeout);
-  printf("TRACE tid=%llu role=principal unprotected=%s CP=stopped producer_returned=0\n",tid(),external?"external-live":mode==2?"AcquireMem":"unknown-direct");
+  printf("TRACE tid=%llu role=principal unprotected=%s CP=stopped producer_returned=0\n",(unsigned long long)tid(),external?"external-live":mode==2?"AcquireMem":"unknown-direct");
   gate=true;assert(waiting.get()==1);drain();assert(context->gpu->IsSubmitComplete(1));
   if(external)assert((markers==std::vector<std::string>{"A003"}));
   puts("PASS unprotected submission waits effectively until CP completion");stop();

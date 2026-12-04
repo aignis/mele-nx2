@@ -81,6 +81,10 @@ else:(B/'bit_field.h').write_bytes(subprocess.check_output([*G,'show',PIN+':rend
 objects=[]
 for name in ['lift_videoout','lift_render_job','lift_videocore_bridge']:
     obj=B/(name+'.o');run(name,['aarch64-linux-gnu-gcc','-std=c11',*flags,'-c',str(B/'runtime/switch/source'/(name+'.c')),'-o',str(obj)]);objects.append(str(obj))
-run('compile',['aarch64-linux-gnu-g++','-std=c++23','-static',*flags,str(B/'bank.cpp'),*objects,'-o',str(O/'bank')])
-run('qemu',['qemu-aarch64-static','-cpu','cortex-a53',str(O/'bank')])
+toolchain=Path('/home/icasula/e3-t235-arm-toolchain/root/usr')
+cxx=toolchain/'aarch64-linux-gnu/include/c++/13'
+includes=[arg for p in [cxx,cxx/'aarch64-linux-gnu',cxx/'backward'] for arg in ['-isystem',str(p)]]
+run('compile',['clang++-19','--target=aarch64-linux-gnu','-std=c++23','-nostdinc++',*includes,*flags,'-c',str(B/'bank.cpp'),'-o',str(B/'bank.o')])
+run('link',['aarch64-linux-gnu-gcc','-pthread',str(B/'bank.o'),*objects,str(toolchain/'lib/gcc-cross/aarch64-linux-gnu/13/libstdc++.a'),'-lm','-o',str(O/'bank')])
+run('qemu',['qemu-aarch64-static','-cpu','cortex-a53','-L','/usr/aarch64-linux-gnu',str(O/'bank')])
 (O/'receipt.json').write_text(json.dumps(dict(task='T3128',commit=PIN,status='PASS_SELECTED_REAL_PATH_QEMU',sources=sources,commands=commands,exact_bodies=checks,scaffold_sha256=sha(scaffold),binary_sha256=sha(O/'bank'),generated_sha256=sha(O/'bank.cpp'),limits=['Selected inline marker batch; Vulkan output controlled, other PM4 arms abort. Diagnostic T3018 hooks stubbed; synchronization bodies unchanged. No Switch runtime or performance claim.']),indent=2)+'\n')
