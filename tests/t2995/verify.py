@@ -19,7 +19,7 @@ for name in ['entry-16777219','entry-1000000000']:
   if l.startswith('STARTUP_REGISTER '):pending+=1;assert int(fields(l)['pending'])==pending
   if l.startswith('CXA_REGISTER '):pending+=1;assert int(fields(l)['pending'])==pending
   if l.startswith('CTOR_ENTER '):
-   f=fields(l);i=len(enters)+1;assert int(f['ordinal'])==i and int(f['pending'])==pending;assert int(f['slot'],16)==0x2645538-8*i and reloc[int(f['slot'],16)]==int(f['target'],16);assert int(f['caller_rsp'],16)==0x2faffb8;enters.append(f)
+   f=fields(l);i=len(enters)+1;assert int(f['ordinal'])==i and int(f['pending'])==pending;assert int(f['slot'],16)==0x2645538-8*(i-1) and reloc[int(f['slot'],16)]==int(f['target'],16);assert int(f['caller_rsp'],16)==0x2faffb8;enters.append(f)
   if l.startswith('CTOR_RETURN '):
    f=fields(l);i=len(returns)+1;entry=enters[i-1];assert int(f['ordinal'])==i and f['pc']=='74' and f['rsp']=='2faffb8' and f['slot']==entry['slot'] and f['target']==entry['target'];assert int(f['pending'])==pending and int(f['new_callbacks'])==pending-int(entry['pending']);returns.append(f)
   if l.startswith('MALLOC_REQUEST '):

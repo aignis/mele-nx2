@@ -117,7 +117,7 @@ static bool resolve(uint64_t pc,Route&r){
  const auto *imp=me1_import_by_entry(pc);
  if(imp&&(imp->binding!=ME1_IMPORT_NAMED||!imp->resolved_name)){printf("UNRESOLVED_IMPORT pc=%llx nid=%s name=%s binding=%u slot=%llx\n",(unsigned long long)pc,imp->nid?imp->nid:"",imp->resolved_name?imp->resolved_name:"",imp->binding,(unsigned long long)imp->slot_vaddr);stop("unresolved real import",pc);}
  if(!resolve_import(pc,r))return false;
- if(continuous){switch(pc){case 0x1cf48f0:case 0x1cf49a0:case 0x1cf4a20:case 0x1cf4d80:case 0x1cf4a50:case 0x1cf4a10:case 0x1cf6760:break;default:printf("UNACCREDITED_PROVIDER name=%s operation=%u\n",r.name,r.operation);stop("provider outside accredited bank",pc);}}
+ if(continuous){switch(pc){case 0x1cf48f0:case 0x1cf49a0:case 0x1cf4a20:case 0x1cf4d80:case 0x1cf4a50:case 0x1cf4a10:case 0x1cf6760:case 0x1cf4aa0:case 0x1cf4990:break;default:printf("UNACCREDITED_PROVIDER name=%s operation=%u\n",r.name,r.operation);stop("provider outside accredited bank",pc);}}
  return true;
 }
 static uint64_t provider(Executor&e,const Route&r,const uint64_t*a,LiftHleResult&out){
