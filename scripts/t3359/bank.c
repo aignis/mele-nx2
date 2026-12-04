@@ -38,7 +38,13 @@ static int native_bank(void){
  assert(!pthread_create(&t[0],NULL,native_waiter,0));await_queue(sem,1);
  assert(me1_sema_delete(sem)==0);assert(me1_sema_create_ex(1,8,1)==sem);pthread_join(t[0],NULL);assert(rc[0]==SCE_SEMA_EACCES);assert(me1_sema_poll(sem,1)==0);
  uint32_t us=1000;assert(me1_sema_wait_full(sem,1,&us,100)==SCE_SEMA_ETIMEDOUT&&us==0);
- puts("PASS native per-ID conditions 300 contended waits, cancel, delete/reuse, timeout");return 0;
+ assert(me1_sema_delete(sem)==0);sem=me1_sema_create_ex(0,8,0);
+ g_threads[0].ps4_priority=700;g_threads[1].ps4_priority=500;
+ assert(!pthread_create(&t[0],NULL,native_waiter,0));await_queue(sem,1);
+ assert(!pthread_create(&t[1],NULL,native_waiter,(void*)1));await_queue(sem,2);
+ assert(me1_sema_signal_n(sem,1)==0);pthread_join(t[1],NULL);assert(rc[1]==0);
+ int count=0;assert(me1_sema_cancel(sem,0,&count)==0&&count==1);pthread_join(t[0],NULL);assert(rc[0]==SCE_SEMA_ECANCELED);
+ puts("PASS native per-ID conditions 300 contended waits, cancel, delete/reuse, timeout, priority");return 0;
 }
 int main(int argc,char **argv){
  if(argc>1 && !strcmp(argv[1],"native"))return native_bank();
