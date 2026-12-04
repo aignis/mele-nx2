@@ -1,0 +1,21 @@
+﻿{
+  "schema": "T3303-v1",
+  "status": "PROPOSED_FOR_T3300_NOT_YET_PRODUCER_VALIDATED",
+  "input": "Producer-emitted ordered JSONL ledger, sequence integers 0..N, monotonic time_ns; no retrospective phase labels.",
+  "root": {"build": "NRO build ID, 32 hex", "run": "session run ID", "marker": {"tramo": "positive root mark number", "timestamp_ns": "positive root mark time"}},
+  "order": ["begin(identity=root)", "mark(root,time_ns,timestamp_ns)", "OFF phase_begin/context/cpu_interval/artifact/drain/phase_close", "joint phase_begin/context/cpu_interval/artifact/drain/phase_close", "exit", "global_close"],
+  "every_record_after_begin": ["sequence", "kind", "root", "time_ns"],
+  "phase_records": ["phase: OFF or joint", "epoch: unique positive", "generation: unique positive"],
+  "context": ["settings_requested: nonempty object", "settings_applied: identical observed object", "clocks_mhz: actual cpu/gpu/emc positive integers"],
+  "cpu_interval": {"begin_and_end": ["phase", "epoch", "generation", "wall_ns", "frequency", "handle", "rc", "ticks"], "clocks_mhz": "same observed values as phase context", "boundary": "both endpoints after phase begin, before record, same epoch/generation; no interval across transition"},
+  "artifact": ["name", "path: canonical original", "sha256: recorded by producer before drain; path cannot be reused by another phase"],
+  "drain": ["pending=0", "open_streams=0", "loss=0", "io_errors=0"],
+  "phase_close": "status=closed, after drain; no artifacts or CPU records after drain",
+  "global_close": "status=closed, pending=open_streams=io_errors=0, exactly once after both phase closes and exit",
+  "native_joint_spec": "Unchanged T3299 spec. Its frame_trace/joint_trace/event_trace/session_log/overlay_log must be artifacts registered in the joint phase; candidate/root/generation must match.",
+  "off_image_run": "T3279 native run directory; t8-telemetry.log must be registered as OFF artifact named telemetry. Independent ms/image unit remains unchanged.",
+  "scene_interface_E1": {"status": "PENDING_FINAL_CONTRACT", "required": ["root and phase/epoch/generation", "save/config hashes", "observed scene/camera anchors and readiness", "requested/applied settings and live clocks", "integrity/closure status"], "gate": "scene data cannot grant complete=true until final contract is adapted and tested"},
+  "image_interface_E3": {"status": "PENDING_FINAL_CONTRACT", "required": ["root and phase/epoch/generation", "presentation/cut identity C0..C3", "images/blanks/failures and generations", "actual captured image hash and status", "integrity/closure status"], "gate": "image data cannot grant complete=true until final contract is adapted and tested"},
+  "controls": "F4-V1+T2592 OFF and T3143 OFF are separate binary runs with their own NRO hashes; neither phase substitutes either control.",
+  "limits": ["Sequence contract tests are synthetic and do not attest T3300 runtime.", "Sequence validity does not imply full diagnostic coverage.", "CPU endpoint totals do not establish overlap duration; overlap_ns remains null."]
+}
