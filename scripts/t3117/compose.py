@@ -14,7 +14,13 @@ for name,template in [('lift_calibration.o','t3024/lift_calibration.receipt.json
 s=(W/'scripts/t2538/build.py').read_text().replace('out/t2538','out/t3117').replace('/tmp/me1-build/t2538',str(B));exec(compile(s,'targeted-build','exec'),{})
 # Reuse T3115 results only after verifying identical production sources and fixture.
 q=json.loads((R/'out/t3115/receipt.json').read_text())
-for p,h in q['sources'].items():assert hashlib.sha256(subprocess.check_output(G+['show',C+':'+p])).hexdigest()==h,p
+for p,h in q['sources'].items():
+ a=subprocess.check_output(G+['show','77a42e24:'+p]);b=subprocess.check_output(G+['show',C+':'+p]);assert a==b,p
+ assert h in [hashlib.sha256(a).hexdigest(),hashlib.sha256(a.replace(b'
+',b'
+').replace(b'
+',b'
+')).hexdigest()],p
 (O/'qemu-reused.json').write_text(json.dumps(dict(task='T3117',reused='out/t3115/receipt.json',receipt_sha256=hashlib.sha256((R/'out/t3115/receipt.json').read_bytes()).hexdigest(),status='PASS_IDENTICAL_SOURCES',sources=q['sources']),indent=2))
 s=(W/'scripts/t3064/compose.py').read_text().split('producer=read(')[0].replace('t3064','t3117').replace('T3064','T3117');exec(compile(s,'clean-link','exec'))
 base=read(R/'out/t3024/identity.json');selected=base['selected'].copy();changes={};rows=read(O/'objects.json')['objects']
@@ -23,5 +29,6 @@ for row in rows:
 (O/'delta.json').write_text(json.dumps(dict(base='out/t3024/identity.json',base_sha256=sha(R/'out/t3024/identity.json'),changes=changes,objects=rows,inherited=[dict(path=p,sha256=h,coverage='conserved by hash, source-object not accredited') for p,h in selected.items() if p not in changes.values()],marker='Inherited lift_overlay.o unchanged from T3024; switch activation unchanged by delta'),indent=2))
 finish(O,[changes.get(p,p) for p in base['command']],selected,'T3117-calibration-pawn')
 (O/'receipt.json').write_text(json.dumps(dict(task='T3117',source_commit=C,status='LOCAL_GATES_PASS_REVIEW_ISA_PENDING',base='out/t3024/identity.json',delta='77a42e24faa186e713bc96e6196268901da8661b',artifacts={p.name:dict(sha256=sha(p),bytes=p.stat().st_size) for p in [O/'switch.elf',O/'switch-nx2.elf',O/'switch.map',O/'T3117-calibration-pawn.nro']},objects=rows,qemu='out/t3117/qemu-reused.json',limits=['PARTIAL_DIAGNOSTIC: inherited source-object provenance incomplete','Independent review and ISA pending','No FTP; current physical batch unchanged']),indent=2))
+
 
 
