@@ -27,7 +27,7 @@ for gp in []:
  (S/gp).write_bytes(subprocess.check_output(G+['show','78aeba31:'+gp]));pins[gp]='78aeba31'
 probe=B/'exit_probe.c';probe.write_text('#include "'+str(S/'runtime/switch/source/lift_capture_exit.c')+'"\nvoid bank_counts(unsigned *e,unsigned*s,unsigned*f,unsigned*o){*e=atomic_load(&expected);*s=atomic_load(&started);*f=atomic_load(&finished);*o=atomic_load(&opened);}' )
 C=[S/'runtime/switch/source'/(n+'.c')for n in ['lift_capture_context','lift_off_bench','lift_autobench','lift_scene_observe']]+[probe,S/'tests/t3350/scene_adapter.c']
-CPP=[S/'runtime/switch/source/t2736'/n for n in ['capture.cpp','profile.cpp','cpu_sample.cpp']]+[S/'runtime/switch/source'/n for n in ['t3161_joint.cpp','t3187_frame.cpp']]+[S/'tests/t3350/producer.cpp','tests/t3350/scene_adapter.c','runtime/switch/source/lift_scene_observe.c','runtime/switch/source/lift_scene_calibration_abi.h','runtime/switch/source/lift_scene_result.h']
+CPP=[S/'runtime/switch/source/t2736'/n for n in ['capture.cpp','profile.cpp','cpu_sample.cpp']]+[S/'runtime/switch/source'/n for n in ['t3161_joint.cpp','t3187_frame.cpp']]+[S/'tests/t3350/producer.cpp']
 inc=['-I'+str(S/'runtime/switch/source'),'-I'+str(S/'renderer/base133/layers/01')];objects=[]
 for i,src in enumerate(C+CPP):
  obj=B/(str(i)+'.o');objects.append(str(obj))
@@ -49,5 +49,6 @@ for case in (['complete']if natural else ['complete']):
   cpu=json.loads(next(d.glob('*.cpu.json')).read_text());assert all(x['ticket']!=99 for x in cpu['observations'])
  (d/'inventory.json').write_text(json.dumps(dict(case=case,counters=counters,artifacts=[dict(path=str(x),bytes=x.stat().st_size,sha256=hashlib.sha256(x.read_bytes()).hexdigest())for x in files]),indent=2))
 (O/'sources.json').write_text(json.dumps({gp:dict(commit=rev,sha256=hashlib.sha256((S/gp).read_bytes()).hexdigest())for gp,rev in pins.items()},indent=2))
+
 
 
