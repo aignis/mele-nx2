@@ -110,6 +110,11 @@ int lift_overlay_format(const LiftOverlayConfig *c,char *dst,size_t n) { return 
 extern int lift_off_bench_active(void) __attribute__((weak));
 extern unsigned lift_off_bench_revision(void) __attribute__((weak));
 extern void lift_off_bench_text(char *,size_t,uint64_t) __attribute__((weak));
+static const char* capture_status_text(void) {
+ const char* text=lift_r0v3_status_text?lift_r0v3_status_text():"";
+ if(lift_off_bench_active && lift_off_bench_active() && strstr(text,"Marcar tramo [A]"))return "";
+ return text;
+}
 static unsigned autobench_revision(void) {
  return lift_off_bench_active && lift_off_bench_active() && lift_off_bench_revision
   ? lift_off_bench_revision() : 0;
@@ -355,7 +360,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   gpu_clock=lift_overlay_clk_gpu_mhz();
  }
  unsigned mode=lift_overlay_hud_mode(),open=__atomic_load_n(&g_open,__ATOMIC_ACQUIRE);
- if(!mode && !open) { snprintf(dst,n,"%s\n%s",(!lift_off_bench_active || !lift_off_bench_active()) && lift_r0v3_status_text?lift_r0v3_status_text():"",lift_scene_status_text?lift_scene_status_text():""); autobench_append(dst,n,now); return; }
+ if(!mode && !open) { snprintf(dst,n,"%s\n%s",capture_status_text(),lift_scene_status_text?lift_scene_status_text():""); autobench_append(dst,n,now); return; }
  unsigned fps=__atomic_load_n(&g_fps,__ATOMIC_RELAXED), apm=lift_overlay_apm_mode(),rc=__atomic_load_n(&g_apm_rc,__ATOMIC_ACQUIRE),active=__atomic_load_n(&g_apm_active,__ATOMIC_RELAXED);
  char bat[24],temp[24];
  if(b<0) snprintf(bat,sizeof(bat),"--"); else snprintf(bat,sizeof(bat),"%d%%",b);
@@ -381,7 +386,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR perfil rechazado; ver log");}
  }
  {const char* scene=lift_scene_status_text?lift_scene_status_text():"";size_t used=strlen(dst);if(*scene&&used<n)snprintf(dst+used,n-used,"\n%s",scene);}
- {const char* capture=(!lift_off_bench_active || !lift_off_bench_active()) && lift_r0v3_status_text?lift_r0v3_status_text():"";size_t used=strlen(dst);if(*capture&&used<n)snprintf(dst+used,n-used,"\n%s",capture);}
+ {const char* capture=capture_status_text();size_t used=strlen(dst);if(*capture&&used<n)snprintf(dst+used,n-used,"\n%s",capture);}
  autobench_append(dst,n,now);
 }
 
