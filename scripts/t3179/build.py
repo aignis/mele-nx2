@@ -8,7 +8,7 @@ base='t3179-switch'
 b=Path('/tmp/me1-build')/base;r=b/'source';o=repo/'out/t3179';r.mkdir(parents=True,exist_ok=True);o.mkdir(parents=True,exist_ok=True)
 remote=subprocess.check_output(g+['ls-remote','origin','refs/heads/entrega/3179-capture-composition'],text=True).strip();assert remote.split()[0]==c
 for path in ['/mnt/c','/mnt/v','/tmp']:assert shutil.disk_usage(path).free>40*1024**3
-with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(g+['archive',c,'renderer/base133','renderer/switch_videocore/diagnostics','runtime/switch/source','runtime/bare','scripts/t3018','scripts/t2538','scripts/t1987','metadata/tasks/T2538/recipe.json']))) as t:t.extractall(r,filter='data')
+with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(g+['archive',c,'renderer/base133','renderer/switch_videocore/diagnostics','runtime/switch/source','runtime/switch/profiler','runtime/bare','scripts/t3018','scripts/t2538','scripts/t1987','metadata/tasks/T2538/recipe.json']))) as t:t.extractall(r,filter='data')
 for path in ['video_core/texture_cache/texture_cache.h','video_core/amdgpu/liverpool.h','video_core/renderer_vulkan/vk_rasterizer.h']:
  p=r/'header-overlay'/path;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(r/'renderer/base133/base'/path,p)
 recipe=json.loads((r/'metadata/tasks/T2538/recipe.json').read_text());templates=recipe['units'];units=[]
