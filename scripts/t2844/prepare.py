@@ -1,7 +1,7 @@
 """Freeze exact F4 plus isolated binding delta; select all header consumers from archived depfiles."""
 from pathlib import Path
 import subprocess,sys,tarfile,io,json,hashlib,shutil
-O=Path('/mnt/v/masseffect/me1-sw2/out/t2844');W=Path('/tmp/me1-build/t2844');R=W/'source';R.mkdir(parents=True,exist_ok=True)
+O=Path('/mnt/v/masseffect/me1-sw2/out/t2844');O.mkdir(parents=True,exist_ok=True);W=Path('/tmp/me1-build/t2844');R=W/'source';R.mkdir(parents=True,exist_ok=True)
 G=['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git'];commit=sys.argv[1]
 changed=subprocess.check_output(G+['diff','--name-only','a5906b3a',commit,'--','renderer/base133'],text=True).splitlines()
 assert set(changed)=={'renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h','renderer/base133/layers/01/vk_rasterizer.cpp'},changed
