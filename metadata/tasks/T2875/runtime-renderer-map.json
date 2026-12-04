@@ -24,7 +24,7 @@
     {
       "area": "HLE",
       "action": "adapt",
-      "existing": "host_shim_hit_frame / me1_dispatch_external_c and LiftHleCall",
+      "existing": "host_shim_hit / me1_dispatch_external_c and LiftHleCall",
       "contract": "Marshal guest registers/stack into the existing args[38] layout (RDI=args[5], RSI=args[4], RDX=args[3]); preserve FP result selector/bits and per-call ownership. Retain capture-before-HLE, routing and post-result invalidation. Do not call hle_dispatch alone and bypass these hooks.",
       "evidence": "runtime/switch/source/lift_dispatch.c"
     },
