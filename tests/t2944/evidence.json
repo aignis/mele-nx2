@@ -1,9 +1,9 @@
 {
   "task": "T2944",
-  "status": "DIRECTED_SIX_CALLS_MATCH_AND_CPP_TAIL_TO_CXA_ENTRY",
-  "commit": "332b4d8b",
+  "status": "DIRECTED_AND_CONTINUOUS_ELF_ENTRY_TO_CXA",
+  "commit": "868aaa01",
   "base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
-  "binary_sha256": "61796cc595cc03237e352d83f0c5af619b13bae4fd0d2096e4dd9bc6bde7f068",
+  "binary_sha256": "c1c1a9aa8efa46b2e694d3eb5f996790bc7c2cd3ab0fdfcf22cefc7bbbf2f096",
   "runs": [
     {
       "name": "cpp",
@@ -16,31 +16,63 @@
     {
       "name": "tail",
       "returncode": 0
+    },
+    {
+      "name": "entry",
+      "returncode": 0
     }
   ],
   "limitations": [
-    "Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. F4 comparison ends after Destroy at 0x2cae5. C++ tail uses explicit fixture frames to __cxa_atexit; T2941 pending for real stack/caller. Scheduler deferred; source-object provenance partial."
+    "Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. F4 comparison ends after Destroy at 0x2cae5. C++ tail uses explicit fixture frames to __cxa_atexit; Continuous ELF entry reuses T2941 emission and relocations with live stack. External guard fixture installed before boot; scheduler deferred. Scheduler deferred; source-object provenance partial."
   ],
-  "artifact_directory": "V:/masseffect/me1-sw2/out/t2944-v7",
-  "scope": "DIRECTED_ONLY. Six imports compare C++ and F4 to 0x2cae5. C++ then continues emitted epilogues and caller to __cxa_atexit entry; no cxa handler executed.",
-  "tail_fixture": "After matched Destroy state, explicitly seed canary pointer/value and saved frames for RET->0x2ca1d->0x24b0c. These frame bytes are test input, not a T2941 capture.",
-  "tail_result": {
-    "jump_pc": "0x24b23",
-    "target": "0x1cf4a40",
-    "rdi": "0x248d0",
-    "rsi": "0x2645c80",
-    "rdx": "0x2600080",
-    "rsp_before_and_after_jump": "0x80140",
-    "stacked_return": "0x74",
-    "return_origin": "Fixture uses CALL 0x72 continuation 0x74 verified by T2941."
+  "artifact_directory": "V:/masseffect/me1-sw2/out/t2944-v9",
+  "scope": "DIRECTED_AND_CONTINUOUS: fixture C++/F4 six-import equality retained; separate live ELF-entry C++ path to __cxa_atexit entry. No cxa handler or registered callbacks executed.",
+  "dependencies": {
+    "startup": "T2938/b48faa7ac5e752d6ee3a301a3950705e5b6009de context and emitted T2873 startup slice",
+    "init_env": "T2935 verified identity and emitted guest RET at 0x400a71b0",
+    "constructor": "T2941/115174ab emitted constructor.cpp and relocations.bin, hashes checked against its receipt",
+    "atexit": "T2936 registry, two actual emitted registrations before constructors",
+    "hle": "Existing F4 dispatcher/shims from d756acd9"
   },
-  "continuity_gate": {
-    "status": "NOT_MATCHED_NOT_EXECUTED_FROM_80",
-    "T2938_entry_20_rsp": "0x2faffd0",
-    "T2941_fixture_entry_20_rsp": "0x2faffc8",
-    "delta_bytes": 8,
-    "T2941_commit": "115174abf4b83f64c2ea4d55a522522474b12e6e",
-    "T2941_observed_import_rsp": "0x2fafe68",
-    "note": "T2941 fixture initial 0x20 RSP differs from T2938 actual constructor entry. Re-execute earlier segment from matching entry state before claiming continuity."
+  "live_capture_lines": [
+    "LIVE_CONSTRUCTOR_ENTRY pc=20 rsp=2faffd0 stacked=b2",
+    "LIVE_CAPTURE pc=1cf49a0 rsp=2fafe70 rbp=2fafed8 rax=1234fedc5678ba90 rbx=2fafef0 r12=2f01000 r14=2645c80 r15=2fafe80 rdi=2fafe80 rsi=2fafef0 rdx=1 stacked=2ca80 attr=2fafe80 desc=2fafef0",
+    "CONTINUOUS_PASS entry=80 stop=1cf4a40 rdi=248d0 rsi=2645c80 rdx=2600080 rsp=2faffb0 stacked=74 registrations=2 callbacks=0"
+  ],
+  "continuity": {
+    "status": "PASS_WITH_LIVE_STATE",
+    "at_20": {
+      "rsp": "0x2faffd0",
+      "stacked": "0xb2"
+    },
+    "first_import": {
+      "pc": "0x1cf49a0",
+      "rsp": "0x2fafe70",
+      "rbp": "0x2fafed8",
+      "attribute_slot": "0x2fafe80",
+      "descriptor": "0x2fafef0",
+      "stacked": "0x2ca80"
+    },
+    "final": {
+      "pc": "0x1cf4a40",
+      "rdi": "0x248d0",
+      "rsi": "0x2645c80",
+      "rdx": "0x2600080",
+      "rsp": "0x2faffb0",
+      "stacked": "0x74"
+    },
+    "injected_intermediate_state": false,
+    "original_T2941_8_byte_fixture_difference": "Resolved by repeating emitted earlier segment from T2938 live entry; original fixture capture never copied."
+  },
+  "initialization_limits": [
+    "Guest image and production arena state initialized before execution; T2941 relocations applied before 0x80.",
+    "External __stack_chk_guard pointer/value is explicit T2941 fixture installed before boot; no full dynamic linker claimed.",
+    "Scheduler initialization deferred as prior banks. Stops before __cxa_atexit; not full boot or normal exit validation."
+  ],
+  "trace_hashes": {
+    "cpp": "fe5e4b4744709a1c0ea7950c786ff978efbce10051e32166b510b8f9ceecbf9d",
+    "f4": "df31097b318c4f029771b9c08032136be8aaada3082c45144f3e062e4247a608",
+    "tail": "2449107aa2f0411485efe9d22568df44f7616097e5dd5a9dde9a7cee249f1aaa",
+    "entry": "f9a484696d4fc30a66f246cf2e886e2449e70b334e362cc26b6d1bd64361af8b"
   }
 }

@@ -2,15 +2,15 @@ DIRECTED_FIXTURE_NOT_CAPTURE_NOT_ELF_BOOT
 BOUNDARY scheduler initialization deferred; pre-HLE slice only
 HLE pc=1cf49a0 rdi=80010 rsp=80000 resume=2ca80 rax=0
 HOST_SYNC_HLE n=1 slot=-1 name=scePthreadMutexattrInit ret=0x0
-HOST_HLE_CALL scePthreadMutexattrInit nid=F8bUHwAG284 site=0x1cf49a0 rdi=0x80010 rsi=0x0 rdx=0x1 -> 0x0
+HOST_HLE_CALL scePthreadMutexattrInit nid=F8bUHwAG284 site=0x1cf49a0 rdi=0x80010 rsi=0x0 rdx=0x4e0000 -> 0x0
 CALL ordinal=0 site=1cf49a0 rdi=80010 return=0 resume=2ca80 attr=41545452 handle=0
 HLE pc=1cf4a20 rdi=80010 rsp=80000 resume=2ca8d rax=0
 HOST_SYNC_HLE n=2 slot=-1 name=scePthreadMutexattrSettype ret=0x0
-HOST_HLE_CALL scePthreadMutexattrSettype nid=iMp8QpE+XO4 site=0x1cf4a20 rdi=0x80010 rsi=0x2 rdx=0x1 -> 0x0
+HOST_HLE_CALL scePthreadMutexattrSettype nid=iMp8QpE+XO4 site=0x1cf4a20 rdi=0x80010 rsi=0x2 rdx=0x4e0000 -> 0x0
 CALL ordinal=1 site=1cf4a20 rdi=80010 rsi=2 return=0 resume=2ca8d attr=41545452 handle=0
 HLE pc=1cf4a20 rdi=80010 rsp=80000 resume=2ca97 rax=0
 HOST_SYNC_HLE n=3 slot=-1 name=scePthreadMutexattrSettype ret=0x0
-HOST_HLE_CALL scePthreadMutexattrSettype nid=iMp8QpE+XO4 site=0x1cf4a20 rdi=0x80010 rsi=0x0 rdx=0x1 -> 0x0
+HOST_HLE_CALL scePthreadMutexattrSettype nid=iMp8QpE+XO4 site=0x1cf4a20 rdi=0x80010 rsi=0x0 rdx=0x4e0000 -> 0x0
 CALL ordinal=2 site=1cf4a20 rdi=80010 rsi=0 return=0 resume=2ca97 attr=41545452 handle=0
 HLE pc=1cf4d80 rdi=80018 rsp=80000 resume=2caa9 rax=80018
 HOST_HLE_CALL strncpy nid=6sJWiWSRuqk site=0x1cf4d80 rdi=0x80018 rsi=0x110001 rdx=0x1f -> 0x80018
