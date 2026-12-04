@@ -1,0 +1,47 @@
+{
+  "task": "T2981",
+  "status": "READY_FOR_E2_EIGHT_DIRECT_PAIRS",
+  "build_commit": "829aeed7ad4d1d3634a75b69a3282bbb438cc926",
+  "verifier_commit": "66ad2d2c3fef53a460cc33df56ab1dbc63493cd4",
+  "proof": {
+    "path": "out/t2981-v7/receipt.json",
+    "sha256": "3f1ee0a42d00cdbfd06e5a808f776f7ad7f4d0073e04c4b3ff13e2ef1487fb20"
+  },
+  "native_parity": {
+    "path": "out/t2981-v7/accepted-object-parity.json",
+    "sha256": "282a042bad7ed10a7cd6e6f7105ee7c40f960b2dcf1c1fc34b4e1044ad576fa3"
+  },
+  "manifest": {
+    "path": "out/t2981-manifest.json",
+    "sha256": "7d81670660ea14ae8da3ad2352e1326e4593743aaac323bbb60df1a0b41c2120"
+  },
+  "pairs_script": {
+    "path": "out/t2981-pairs.py",
+    "sha256": "689005676ee515fd8c199547eca59aecdf0db05da6c757cee2542b3fb9426270"
+  },
+  "invocation": "python V:/masseffect/me1-sw2/out/t2981-pairs.py V:/masseffect/me1-sw2/out/t2981-manifest.json --execute",
+  "binaries": {
+    "block": "bc58726ee6fea3b2704392138c20550e111f17df8e3cf52a2e6de0f43de451cb",
+    "f4": "9454b5cd6a5888a5799e73f749640b98a987f2579a5ac11a61a0ced3fceca063"
+  },
+  "qemu": {
+    "cases_per_backend": 18,
+    "callbacks_per_backend": 9,
+    "full_context": true,
+    "full_40MiB_memory": true,
+    "initial_flag_patterns": 1
+  },
+  "native_body_bytes": 3048,
+  "limits": [
+    "QEMU quick gate covers all 18 topology/busy variants, one initial flags pattern. Thor binary defaults to all 1152 cases, 576 callbacks and performs reference context/memory assertions per entry.",
+    "Timed native callback is three counter-free instructions; checked corpus clone counts callbacks outside measured traversal.",
+    "Native context-to-register bridge and final flags extraction included in F4 time; no equivalent whole-game, CP or Switch claim.",
+    "This is a directed synthetic fixture of real F4 functions, not a physical tree capture.",
+    "T2979 pending; no changes to third constructor work."
+  ],
+  "disk": {
+    "utc": "2026-12-04T08:53:38.111332+00:00",
+    "C_free": 258816745472,
+    "V_free": 153395134464
+  }
+}
