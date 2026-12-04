@@ -1,13 +1,20 @@
 """Run unchanged T2765 replay under a task-local debugger; no rebuild/patch."""
 from pathlib import Path
 import subprocess,os,json,hashlib,shutil,time,resource
-R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3384';O.mkdir(exist_ok=True);B=Path('/tmp/me1-build/t3384/debugger');sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3384';O.mkdir(exist_ok=True);B=O/'debugger';B.mkdir(exist_ok=True);sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+packages=['gdb','libbabeltrace1','libipt2','libsource-highlight4t64','libdebuginfod1t64','libboost-regex1.83.0']
+if not (B/'root/usr/bin/gdb').exists():
+ p=subprocess.run(['apt-get','download',*packages],cwd=B,capture_output=True,text=True);(O/'debugger-download.log').write_text(p.stdout+p.stderr);assert p.returncode==0
+ for f in B.glob('*.deb'):subprocess.run(['dpkg-deb','-x',str(f),str(B/'root')],check=True)
 old=json.loads((R/'out/t2765/result.json').read_text());cmd=old['command'];assert sha(cmd[0])==old['binary_sha256'];assert sha(cmd[1])==old['capture_sha256']
 for p in ['/mnt/c','/mnt/v','/tmp']:assert shutil.disk_usage(p).free>40*1024**3
 before=O/'before';before.mkdir(exist_ok=True);saved=[]
 for p in Path(old['cwd']).iterdir():
  if p.is_file():
-  target=before/p.name;assert not target.exists();shutil.copy2(p,target);saved.append(dict(path=str(p),copy=str(target),sha256=sha(target)))
+  target=before/p.name
+  if target.exists():assert sha(target)==sha(p)
+  else:shutil.copy2(p,target)
+  saved.append(dict(path=str(p),copy=str(target),sha256=sha(target)))
 gdb=B/'root/usr/bin/gdb';env=dict(os.environ,LD_LIBRARY_PATH=str(B/'root/usr/lib/x86_64-linux-gnu'),DEBUGINFOD_URLS='');env.update(old['environment_override'])
 gdbcommands=O/'capture.gdb';gdbcommands.write_text('\n'.join(['set pagination off','set confirm off','set debuginfod enabled off','set auto-load off','set disable-randomization off','unset environment LD_LIBRARY_PATH','handle SIGABRT stop print nopass','run','info program','info threads','thread apply all bt full 32','info registers','info sharedlibrary','info proc mappings','generate-core-file '+str(O/'replay.core'),'quit'])+'\n')
 resource.setrlimit(resource.RLIMIT_CORE,(-1,-1));started=time.time()
