@@ -1,0 +1,199 @@
+{
+  "task": "T3169",
+  "status": "HOOKS_AND_OBJECTS_READY_JOINT_CLOSE_ACK_PENDING",
+  "base": "bdb3e28459a948db20d0693ab7c48e86ec89819f",
+  "source_commit": "9f5948d58b04311816313667071ca4b825d9a78d",
+  "joint_contract": "b1cf87640590d180b26e3cc84dad986295d84142",
+  "objects": [
+    {
+      "member": "t3039_cpu_sample.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3169/t3039_cpu_sample.o",
+      "sha256": "cf687b0d4aff61f5a78c3a1b3366f4400ca207f5d84cc0e8b20aefcf4475c990",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3169/t3039_cpu_sample.o.receipt.json",
+      "receipt_sha256": "d051e3171d9c1edce38265f3fbc79148520eee01a44a97c8e3c58caf8c6963e9"
+    },
+    {
+      "member": "r0v3_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3169/r0v3_capture.o",
+      "sha256": "85946f6018f293fb0109df78db948f8be3c78758a4ef3769d01405ca280f42f3",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3169/r0v3_capture.o.receipt.json",
+      "receipt_sha256": "b1b328cf39aea911c8fa6184111a2d8b575c392d08f4b5b1c55224a69af1ec25"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3169/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "2a53cd8a6bfe097c6d59c3ab0605a6d7775f17f2df619f0422c421f9e9ea4cab",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3169/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "7925b6ceb21b8a69cbb3cf056aece24a89c92365da94987d5b3f5842dbf774cb"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3169/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "c0a2cadc1813a2a888a660a41fc0017bb374df8d96e346767595283d240be0bd",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3169/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "28d27144282ee5cd60957a554f98a7276471fe5df7ee22a4e4b4beda2e3ee567"
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3169/src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "7324610a0fe4ec4038c4fab6df8ffa8088d5047df95b7e0917c93bc610550468",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3169/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "receipt_sha256": "53f75d170184099546e7ea5ae45234ad6c4516d46d105a36606e503d9c511009"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3169/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "22d250d1eb100d5066549f179e1c151a3296b81e5c53b9c1210a8b900008aa9a",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3169/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "receipt_sha256": "372b9a780c2beee1d726d48602e80c6144ffa5a6f1fdb2efb83be5ec0f8ab791"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3169/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "7b9aaffc1eb7eedaa4ab0c519b50aab6ebb6080191eee4776d7fe515634194f6",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3169/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json",
+      "receipt_sha256": "2574dfed3319c67f2a678121188f4412a654f07a51cdfd1916df6ff92aa11fac"
+    }
+  ],
+  "recipe": "out/t3169/recipe.json",
+  "recipe_sha256": "9dd95d608a2e9acab4218b75e3c800171ee070c4c74dc5d39449bd0fa998b662",
+  "objects_sha256": "87871f1b7b593b0fc065b16fdee4e635e8f3665f11324e420725aa26bbbf5930",
+  "format": {
+    "schema": "CP_BREAKDOWN_V2",
+    "wire_schema": 2,
+    "scope_order": [
+      "gap",
+      "rest",
+      "packet_exclusive",
+      "draw_exclusive",
+      "OnSubmit",
+      "Flush",
+      "instrumentation",
+      "pipeline",
+      "state",
+      "textures",
+      "upload",
+      "detile",
+      "queue_flush",
+      "scheduler_wait",
+      "wait_reg_mem",
+      "driver",
+      "range_preparation"
+    ],
+    "contract": "scripts/t3157/schema.json",
+    "contract_sha256": "bd69595422c52cb098ee4ce67c2c64d6c9d9e06809ea50f2b0742ab19d0c0e52",
+    "reader": "scripts/t3157/read.py",
+    "reader_sha256": "8c0de918aa13a8dca9e4a372a6ced2bc5cad30af5ec127952393eedc309b9179",
+    "backward_compatible_V1": true
+  },
+  "hooks": [
+    "begin once at first selected admission before profile generation/RV_BIND, using actual run_epoch",
+    "cut zero-based at both original RV_FRAME handlers",
+    "one final real RV_FRAME allowed through T2736 transport after DONE3, without reopening CP samples",
+    "end once from drain worker before CP file I/O; T3161 defers finish to pending PresentEnd",
+    "tickets.json.capture_id binds joint cuts capture to CP window"
+  ],
+  "tests": {
+    "status": "PASS",
+    "reports": [
+      {
+        "mode": "complete",
+        "main_status": "COMPLETE",
+        "cp_status": "COMPLETE",
+        "cuts": 3,
+        "tickets": [
+          102,
+          103,
+          104
+        ],
+        "capture_id": 459857917303
+      },
+      {
+        "mode": "cut",
+        "main_status": "COMPLETE",
+        "cp_status": "INCOMPLETE",
+        "cuts": 3,
+        "tickets": [
+          102,
+          103,
+          104
+        ],
+        "capture_id": 460145353890
+      },
+      {
+        "mode": "writefail",
+        "status": "INCOMPLETE_IO"
+      },
+      {
+        "mode": "inflight",
+        "main_status": "INCOMPLETE_OR_AMBIGUOUS",
+        "cp_status": "COMPLETE",
+        "cuts": 3,
+        "tickets": [
+          102,
+          103,
+          104
+        ],
+        "capture_id": 460599980440
+      }
+    ],
+    "module_commit": "b1cf87640590d180b26e3cc84dad986295d84142",
+    "limits": "Actual joint module + capture hooks, simulated main CPU absolute readings/snapshot and presentation; final pending present closure tested; no Horizon or physical claim"
+  },
+  "evidence": {
+    "joint-test.json": "6558eb6f85f0fb7698342a88312a1a8d19cff149d9301267d027484c7e6581dd",
+    "test.json": "5b07ce7615b0286d7487d6516f099ee4c8ddb026771c16713f0886eb791be9a3",
+    "core-test-v2.json": "b5eeaa6a21d9c5624be5ab3702acffe7d9ac379b66ce992728b13867feeb3694",
+    "compatibility-test.json": "bac55208ec9fa14030b4d4532be1de743c6b5cb8b8d59b75ecf46b563ef1c950",
+    "core-evidence-restoration.json": "fa429fc5900931f8588d85bfdd3953653c255f16a761ba4e2420769a38217014"
+  },
+  "isa_inputs": {
+    "t3039_cpu_sample.o": {
+      "object_sha256": "cf687b0d4aff61f5a78c3a1b3366f4400ca207f5d84cc0e8b20aefcf4475c990",
+      "report_sha256": "061bb79aa0780ab295be34e4f670bd01e0773cab1f4e93ce8e278aaa2d87583d"
+    },
+    "r0v3_capture.o": {
+      "object_sha256": "85946f6018f293fb0109df78db948f8be3c78758a4ef3769d01405ca280f42f3",
+      "report_sha256": "55a3d9cd0dbb952e1de7319143ebafecea2398660d70a3cd8d7adcb814706fa1"
+    },
+    "src__video_core__amdgpu__liverpool.cpp.o": {
+      "object_sha256": "2a53cd8a6bfe097c6d59c3ab0605a6d7775f17f2df619f0422c421f9e9ea4cab",
+      "report_sha256": "aef5be8ed5b0263b9b5cb81a1025b971737394e34ce56e2aea8d8b55f68d0fab"
+    },
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o": {
+      "object_sha256": "c0a2cadc1813a2a888a660a41fc0017bb374df8d96e346767595283d240be0bd",
+      "report_sha256": "0c0ce50775740d289518ff4989b687418d5f68ba9a0224a10e4690c9c5e149c3"
+    },
+    "src__video_core__texture_cache__texture_cache.cpp.o": {
+      "object_sha256": "7324610a0fe4ec4038c4fab6df8ffa8088d5047df95b7e0917c93bc610550468",
+      "report_sha256": "5dd2d04c6673e647ac0608887073a2cd8ec68cc3973b3793c07dd9fb7dc0b599"
+    },
+    "src__video_core__buffer_cache__buffer_cache.cpp.o": {
+      "object_sha256": "22d250d1eb100d5066549f179e1c151a3296b81e5c53b9c1210a8b900008aa9a",
+      "report_sha256": "e47f5e90a000e6457be8fe225c877908c58f0926f1a108b604fb44cf4c42326a"
+    },
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o": {
+      "object_sha256": "7b9aaffc1eb7eedaa4ab0c519b50aab6ebb6080191eee4776d7fe515634194f6",
+      "report_sha256": "f54b54fd0b287661300db6da0c5429ad9856be9186183ed50197ab879f49bce5"
+    }
+  },
+  "integration": [
+    "Reuse E1 joint objects exactly from b1cf8764; no E1 alternate ancestry merge",
+    "Apply T3157 plus this own delta; replace five renderer members and CPU/capture standalone objects using this manifest",
+    "Use updated T3157 reader for V2 and E1 analyze_joint reader; state/association errors remain separate",
+    "E2 must clean link/check_nro/audit relocated code and verify exact final NRO/image bank before console"
+  ],
+  "important_limitation": "b1cf8764 exports void lift_joint_end, no close/error acknowledgment. Actual module bank proves CP saved state can precede joint-main file creation while pending PresentEnd. T3147 whole-joint saved/IO-error visibility cannot be accredited until E1 supplies close status; not a full NRO delivery.",
+  "limits": [
+    "Synthetic graphics/presentations and main CPU readings with actual capture hooks and actual pinned joint module; no Horizon/physical timing",
+    "Ticks/wall exclusive; range_preparation is separate from QueueFlush/cache-maintenance and driver queue submit",
+    "Cut case main file can be structurally complete while CP is incomplete; do not promote combined capture to complete",
+    "Inflight start deliberately preserves loss/ambiguity; no identity reconstruction",
+    "Existing T3157 V1 core receipt restored by exact original SHA after new unit bank reused its output path; V2 evidence now separate"
+  ],
+  "disk": {
+    "utc": "2026-12-04T15:38:34.738994+00:00",
+    "C_free": 245306142720,
+    "V_free": 123537195008
+  }
+}

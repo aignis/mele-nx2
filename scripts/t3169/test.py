@@ -22,12 +22,13 @@ for row in tests['results']:
  run=Path(row['run']);trace=run/'sdmc:/switch/joint-main.jsonl'
  if row['mode']=='writefail':
   assert 'WRITE FAILED' in (run/'bank.log').read_text();reports.append(dict(mode='writefail',status='INCOMPLETE_IO'));continue
+ cp_spec=importlib.util.spec_from_file_location('cp_reader',W/'scripts/t3157/read.py');cp_reader=importlib.util.module_from_spec(cp_spec);cp_spec.loader.exec_module(cp_reader);cp=cp_reader.run(run);assert cp[0]['status']==('INCOMPLETE' if row['mode']=='cut' else 'COMPLETE')
  report=mod.analyze(trace);(run/'joint-main-analysis.json').write_text(json.dumps(report,indent=2));rows=[json.loads(line)for line in trace.read_text().splitlines()];cuts=[x for x in rows if x['kind']=='cut'];closed=rows[-1]
  capture=json.loads(next(run.rglob('*.tickets.json')).read_text())
  assert all(c['capture']==capture['capture_id'] and c['cut']==i for i,c in enumerate(cuts));assert len(cuts)==3
  assert all(p['admitted']==p['waited']==[t] for p,t in zip([p for p in report['presentations'] if p['present_id']>=2],[102,103,104]));assert all(c['pending']==1 for c in cuts)
  assert report['status']==('INCOMPLETE_OR_AMBIGUOUS' if row['mode']=='inflight' else 'COMPLETE'),report
- assert [i['cpu_ticks'] for i in report['intervals']]==[10,10] and [i['wall_ns'] for i in report['intervals']]==[1000000,1000000]
+ assert [i['cpu_ticks'] for i in report['intervals']]==[10,10] and [i['wall_ns'] for i in report['intervals']]==[1000000,1000000] and [i['cpu_ns'] for i in report['intervals']]==[320,320]
  assert closed['pending']==closed['unassigned_admissions']==0;assert closed['loss']==(1 if row['mode']=='inflight' else 0)
  reports.append(dict(mode=row['mode'],main_status=report['status'],cp_status='INCOMPLETE' if row['mode']=='cut' else 'COMPLETE',cuts=3,tickets=[102,103,104],capture_id=capture['capture_id']))
 (O/'joint-test.json').write_text(json.dumps(dict(status='PASS',reports=reports,module_commit='b1cf87640590d180b26e3cc84dad986295d84142',limits='Actual joint module + capture hooks, simulated main CPU absolute readings/snapshot and presentation; final pending present closure tested; no Horizon or physical claim'),indent=2));print('PASS joint begin/cuts/tail cut/deferred end/identity')

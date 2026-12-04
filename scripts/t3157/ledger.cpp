@@ -4,7 +4,7 @@
 using namespace T3157;
 static Ledger<> ledger;
 uint64_t clock_ticks{};
-Point read(){clock_ticks+=10;return {clock_ticks,clock_ticks*2,31250000,99,0};}
+Point read(){clock_ticks+=10;return {clock_ticks,clock_ticks*64,31250000,99,0};}
 void transition(Context c){ledger.begin(read());ledger.end(read(),c);}
 int main(){ledger.reset(77);for(uint64_t t:{101,102,103})assert(ledger.select(t));
  Context root{101,0,0,0,257,Rest};transition(root);
