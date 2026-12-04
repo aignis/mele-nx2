@@ -1,0 +1,41 @@
+{
+  "task": "T3094",
+  "status": "PASS_ISA_ONLY",
+  "nro_sha256": "0e9042bcd677a2e5f4282981552c4f287fe8b787cffd689198438f2cfc7071fd",
+  "elf_sha256": "bdc45a5fd15de56007c57543702f3c244c6b4d11a0ac26e8d25048e4a66454b6",
+  "map_sha256": "1fbcf3284a3a58d986fed88e00836747d9a2dca18220826cd710a865e4ab77ef",
+  "auditor_sha256": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c",
+  "inherited_inputs": 550,
+  "unbacked_inputs_full_final_scan": 2,
+  "changed_objects": 2,
+  "evidence": {
+    "inheritance.json": "85f1bfce150d54218e18c97be814cb2f48ae5db8b264a89ff921d82dcdf6e3f6",
+    "0-input.json": "9b5de030ecd7c22c626feb35e3bb6b7821ea3dc25db7764529e4395c737c6df8",
+    "0-linked.json": "01cadcd763f4adfd49d8df95928dc7f88cf61d930f027f8820a3c2d86238ad4f",
+    "1-input.json": "c89c752a1bfa7f9c0d762bab9596046770632c55427ed1326c25589d0c3338a7",
+    "1-linked.json": "a24caa9c765b339f4d24b011c954147816c4c33216308f4182b74ed69cd54ddb",
+    "changed.json": "ff354e8bb7febf6528f10407917a5c81984b7c86301a768d7088063313f7c5dc",
+    "final-isa.json": "1dbe0dcd5667a25ffe84cf31fa4fe04c3bca5a4c83f5ec3960af14b5aa9300fc",
+    "isa.json": "1dbe0dcd5667a25ffe84cf31fa4fe04c3bca5a4c83f5ec3960af14b5aa9300fc",
+    "verification.json": "44d8995238eafa1b68ff77da874c0a05341034c44b56c49587420ee5f0fbf233",
+    "coverage.json": "d38409caa5e6425278617b84a40306b8cd235cb9f017a1151ff232a2017e0c43",
+    "raw-word-scan.json": "a81d243579b3d76b0b2d5cf4bbb737a0b1852f39a3a97a2418e639c256344b76",
+    "guards.json": "0975361776c42b469324a78f66785f9e44f84909c9529083621c7bccb3d4c3f5",
+    "nro-elf-binding.json": "d745ce14d4b28331ded77a83a809a38787e3d890681dede2a3944e9e7317346d",
+    "segment-coverage.json": "75b900cef65698df9274a5e8f9b2e8422c33aae9956a6fda430815a52af7a9de",
+    "libgcc-final.json": "d04571b6fcd01919b74b48e70eba1859cf4a8d0788284027392c86abd2cf60b3"
+  },
+  "limits": [
+    "Directed prohibited ISA scan and accredited raw masks, not exhaustive architecture proof",
+    "No source provenance, physical execution, performance or full replay claim",
+    "All unbacked linked executable bytes covered by full final scan; discarded code cannot execute",
+    "NRO generated header 0x10..0x80 excluded via verified branch; assets outside executable coverage"
+  ],
+  "reproduction": "wsl -d Ubuntu -- python3 scripts/t3094/run.py",
+  "candidate_root": "V:/masseffect/me1-sw2/out/t3090",
+  "evidence_root": "V:/masseffect/me1-sw2/out/t3094",
+  "baseline": "T3064/T3069",
+  "baseline_receipt_sha256": "9a4aee2bc19170bdab255b0dc54a8bf766ed57cc3393c313e22d369b1c807787",
+  "archive_members": 187,
+  "archive_members_preserved": 186
+}
