@@ -21,6 +21,13 @@ LiftCalWitness lift_cal_witness(LiftCalRead,void *,const LiftCalLayout *);
 enum { CAL_WORLD=1, CAL_PACKAGE=2, CAL_MAP=4, CAL_CONTROLLER=8,
        CAL_PAWN=16, CAL_TRANSFORM=32, CAL_SAVE_TRANSFORM=64 };
 typedef struct {
+ char reason[64],property_name[96],property_type[96];
+ uint64_t object_class,declaring_class,property,owner;
+ uint32_t depth,total,offset,bytes,dimension;
+} LiftCalPawnDiagnostic;
+int lift_cal_pawn_diagnostic_json(char *,size_t,const LiftCalPawnDiagnostic *);
+typedef struct {
+ LiftCalPawnDiagnostic pawn_diagnostic;
  LiftCalWitness identity;
  unsigned found;
  char errors[7][64],package[96],map[96],controller_type[96],pawn_type[96];
