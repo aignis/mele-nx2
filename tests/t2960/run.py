@@ -21,7 +21,6 @@ def main():
  raw=(old/'startup.cpp').read_bytes();assert hashlib.sha256(raw).hexdigest()==proof35['compiled']['startup.cpp']
  provider=raw.decode();provider=provider[provider.index('case 0x400a71b0ULL:'):provider.index('default:fail(ctx->rip);',provider.index('case 0x400a71b0ULL:'))]
  startup=(generated/'chunk_000.cpp').read_text();startup=startup[startup.index('case 0x80ULL:'):startup.index('case 0xb2ULL:')]
- ctor+= (generated/'chunk_000.cpp').read_text().split('case 0x60ULL:')[1].split('case 0x76ULL:')[0].join(['case 0x60ULL:',''])
  tree=(s/'tree.cpp').read_text();(s/'tree.cpp').write_text(tree.replace('default:fail(ctx->rip);',ctor+startup+provider+'default:fail(ctx->rip);'))
  (s/'runtime/cpp/guest_provider.h').write_bytes(blob('4737d21285d5fdb3fb984362e83d282ef0bc419b','runtime/cpp/guest_provider.h'))
  root=Path('/mnt/v/masseffect/me1-sw2/out/t2354-f41/sources')
@@ -73,7 +72,7 @@ def main():
  selected=[[l for l in text.splitlines() if l.startswith(('CALL ','STATE '))] for text in logs]
  assert selected[0]==selected[1] and len(selected[0])==7
  for path,h in inputs.items():assert sha(s/path)==h
- receipt=dict(task='T2960',status='CONTINUOUS_CXA_SUCCESS_SECOND_CONSTRUCTOR',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. F4 comparison ends after Destroy at 0x2cae5. C++ tail uses explicit fixture frames to __cxa_atexit; Continuous ELF entry reuses T2941 emission and relocations with live stack. External guard fixture installed before boot; scheduler deferred. Scheduler deferred; source-object provenance partial.'])
+ receipt=dict(task='T2960',status='CONTINUOUS_CXA_SUCCESS_SECOND_CONSTRUCTOR',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['No full boot or Switch validation. Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. F4 comparison ends after Destroy at 0x2cae5. C++ tail uses explicit fixture frames to __cxa_atexit; Continuous ELF entry reuses T2941 emission and relocations with live stack. External guard fixture installed before boot; scheduler deferred. Scheduler deferred; source-object provenance partial.'])
  (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'status':receipt['status'],'runs':runs}))
 if __name__=='__main__':main()
 
