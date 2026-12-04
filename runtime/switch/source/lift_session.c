@@ -38,7 +38,14 @@ static lift_profile_source profile_source;
 static void *profile_context;
 static void lock(unsigned *p) { while (__atomic_exchange_n(p, 1, __ATOMIC_ACQUIRE)) {} }
 static void unlock(unsigned *p) { __atomic_store_n(p, 0, __ATOMIC_RELEASE); }
-void lift_profile_mark(uint64_t tick){lock(&sample_lock);if(!marked_until){marked_until=tick+95000;marked_bytes=0;marked_done=0;}unlock(&sample_lock);}
+void lift_profile_mark(uint64_t tick){
+ int first=0;
+ lock(&sample_lock);
+ if(!marked_until){marked_until=tick+100000;marked_bytes=0;marked_done=0;first=1;}
+ unlock(&sample_lock);
+ extern void lift_off_bench_mark(uint64_t) __attribute__((weak));
+ if(first&&lift_off_bench_mark)lift_off_bench_mark(tick);
+}
 static int session_write_all(int fd, const char *p, size_t n);
 static int session_line(const char *kind, int fd);
 static void sync_dir(const char *path);
