@@ -87,7 +87,7 @@ def main():
  selected=[[l for l in text.splitlines() if l.startswith(('CALL ','STATE '))] for text in logs]
  assert selected[0]==selected[1] and len(selected[0])==7
  for path,h in inputs.items():assert sha(s/path)==h
- receipt=dict(task='T2970',status='CONTINUOUS_CONSTRUCTOR_LOOP_FIRST_UNACCREDITED_PROVIDER',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['No full boot or Switch validation. Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. F4 comparison ends after Destroy at 0x2cae5. C++ tail uses explicit fixture frames to __cxa_atexit; Continuous ELF entry reuses T2941 emission and relocations with live stack. External guard fixture installed before boot; scheduler deferred. Scheduler deferred; source-object provenance partial.'])
+ receipt=dict(task='T2970',status='CONTINUOUS_CONSTRUCTOR_LOOP_UNCOMPOSED_GUEST_TARGET',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['No full boot or Switch validation. Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. F4 comparison ends after Destroy at 0x2cae5. C++ tail uses explicit fixture frames to __cxa_atexit; Continuous ELF entry reuses T2941 emission and relocations with live stack. External guard fixture installed before boot; scheduler deferred. Scheduler deferred; source-object provenance partial.'])
  (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'status':receipt['status'],'runs':runs}))
 if __name__=='__main__':main()
 
