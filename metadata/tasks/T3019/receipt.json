@@ -1,0 +1,268 @@
+{
+  "task": "T3019",
+  "phase": "full",
+  "command": [
+    "cmake",
+    "--build",
+    "/home/icasula/me1-build/t3019/ru",
+    "--target",
+    "masseffect",
+    "-j",
+    "2"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 1173.1224327087402,
+  "fork_commit": "36da2d50b1f87aea0d88e16c25155397ad1affb4",
+  "generated_files_verified": 419,
+  "objects": 795,
+  "libraries": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/libaes128.a",
+      "bytes": 7366,
+      "sha256": "08493bea42e32f6347df56d37c31561cc21d508d9a2de1bd3b19e157f6c3613e"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/libo1heap.a",
+      "bytes": 7060,
+      "sha256": "a32961f656e5d6b5c7adad3f9718bfdb54849daa725063ff0153bd525da55db3"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/libmspack.a",
+      "bytes": 23276,
+      "sha256": "bb4418e5b48db9e5e20d5d7152dc0b3b84987d5338777120f51e3a90452f8242"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/liblibavutil.a",
+      "bytes": 1057818,
+      "sha256": "9c8e71b056b8ef0237a38aca81569f9f658a7aeb43a7c46fc6f4bf3564b1e8dc"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/libxxhash.a",
+      "bytes": 82088,
+      "sha256": "7410dc8c2dda1ebf1096d3d44ddb90388b9662fe0059c63d5ee913c7a14a825a"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/liblibavcodec.a",
+      "bytes": 2868666,
+      "sha256": "e18b1e13cd553e648f43fcd363f1c19b09b8417e8487311778fec7aaab268c4f"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/libfmt.a",
+      "bytes": 256526,
+      "sha256": "15ca910137a03065c9dfde5a92d36a8d15872528d4aa91fea414b2ad365e4287"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/libGenericCodeGen.a",
+      "bytes": 33536,
+      "sha256": "dfe0181e04bfcf7fbba9f487648bd26c62e89c220a1988d18b50d87e0e6c2979"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/libspdlog.a",
+      "bytes": 1193016,
+      "sha256": "ce17089adf8dac03618f8ff4e464c909ab3c5081996f064926458d54830d3d26"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/libOGLCompiler.a",
+      "bytes": 4302,
+      "sha256": "c49d8db410241fe72668913d5da84270999ef50c5a26b73266e9bbba1f1a6718"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/libMachineIndependent.a",
+      "bytes": 4383880,
+      "sha256": "568bf15fbb970288f145bb7ae877a7942ec18f2c3b57ba0f5af56a9777a30206"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/libglslang.a",
+      "bytes": 34148,
+      "sha256": "a4746e130fbc5e41f29944338275ebbf597141053d21c2430600cfda44080002"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/libSPIRV.a",
+      "bytes": 1034058,
+      "sha256": "c387ef6b29e065c420bcf755b91fe39d706d302fd1fa2b2b6f3f40e42e02172d"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/librexruntime.a",
+      "bytes": 22842920,
+      "sha256": "c51b20a92a93d2f2ebf1e2ff65765515bed74c14259ab9f9c8d4931966e22ee3"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/librexgpu-xenos.a",
+      "bytes": 6347010,
+      "sha256": "f1592238f99d863c6041cad60c15fcbbd1e614cf73a980fc9d9b6f8fde5d6f43"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3019/sdk-libs/libOSDependent.a",
+      "bytes": 6924,
+      "sha256": "ca32ea62fcd41cc3c679dbb51a46ed3991340ee5294fc1b349a39ddd51943e7f"
+    }
+  ],
+  "compiler": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+  "toolchain": "/home/icasula/e3-masseffect-nx/tools/switch2/switch2-gcc.cmake",
+  "driver": "/opt/devkitpro/portlibs/switch2/lib/libouncevk.a",
+  "thor_used": false,
+  "limits": [
+    "Object hashes and configured commands retained; complete per-header source-to-object provenance is not accredited.",
+    "No physical execution; compiler success alone does not establish game correctness."
+  ],
+  "status": "LOCAL_GAME_BUILD_AND_STRUCTURAL_GATES_PASS_PARTIAL_PROVENANCE",
+  "recipes": [
+    {
+      "commit": "589913ce",
+      "path": "scripts/t3019/build.py",
+      "sha256": "a8bf487bf046e5b75c2a9b70e07a5fa097279510e597d3ae0097dc9afe98a650",
+      "source_matches_blob": true
+    },
+    {
+      "commit": "9ed69588",
+      "path": "scripts/t3019/package.py",
+      "sha256": "b86f9e1785a7c7b9876860a1a9c1e07a12fe591f5c03cd7085845d2f864893f1",
+      "source_matches_blob": true
+    }
+  ],
+  "package": {
+    "task": "T3019",
+    "commands": [
+      [
+        "python3",
+        "/home/icasula/e3-masseffect-nx/tools/t2905/patch_replay_libgcc.py",
+        "/mnt/v/masseffect/me1-sw2/out/t3019/bin/masseffect",
+        "/mnt/v/masseffect/me1-sw2/out/t3019/bin/masseffect.compat.elf"
+      ],
+      [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-strip",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t3019/bin/masseffect.compat.stripped.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t3019/bin/masseffect.compat.elf"
+      ],
+      [
+        "/opt/devkitpro/tools/bin/elf2nro",
+        "/mnt/v/masseffect/me1-sw2/out/t3019/bin/masseffect.compat.stripped.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t3019/bin/masseffect-nx-rus.nro",
+        "--nacp=/mnt/v/masseffect/me1-sw2/out/t3019/bin/masseffect.nacp",
+        "--icon=/home/icasula/e3-masseffect-nx/out/edition-ru/app/../extras/icon.jpg"
+      ]
+    ],
+    "helper_commit": "36da2d50b1f87aea0d88e16c25155397ad1affb4",
+    "helper_sha256": "73c69be39afbd14304f8a95e9ae5bb1e9bb4cbb15fb571339b70bf441b9ca8c8",
+    "compatibility": "Existing fail-closed T2905 pass: five SME/GCS instructions with verified guards; original ELF unchanged.",
+    "artifacts": [
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3019/bin/masseffect",
+        "bytes": 85724648,
+        "sha256": "dddea28b18340a9d60aaa663f2e8f3579e851172d7bf0c6e3b920392fedd3b1f"
+      },
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3019/bin/masseffect.compat.elf",
+        "bytes": 85724648,
+        "sha256": "6ebc90dc8dfaabacd41077f8b529a190705363cd9a60b5cb39a527f719cda7b0"
+      },
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3019/bin/masseffect-nx-rus.nro",
+        "bytes": 56810707,
+        "sha256": "ef4795e938edb6a43bccadd17e4ecec69f6233ad7c7d6add9324abf2fe3e0000"
+      }
+    ]
+  },
+  "first_unit_pass": true,
+  "sdk_targets_pass": true,
+  "full_target_pass": true,
+  "generated_translation_units": 229,
+  "object_archive": "V:\\masseffect\\me1-sw2\\out\\t3019\\incremental-build.tar.zst",
+  "object_archive_sha256": "3a4f2d30d1af02dd9d4afb7f37e444107d3e98f61bef4b7cb0e16a82723b4207",
+  "archive_validation": {
+    "objects_verified": 795,
+    "object_hashes_match": true
+  },
+  "cleanup": {
+    "path": "/home/icasula/me1-build/t3019/ru",
+    "objects": 795,
+    "bytes": 1604185103,
+    "archive": "incremental-build.tar.zst"
+  },
+  "restore_command": "mkdir -p /home/icasula/me1-build/t3019 && tar --zstd -xf /mnt/v/masseffect/me1-sw2/out/t3019/incremental-build.tar.zst -C /home/icasula/me1-build/t3019",
+  "nro": "V:\\masseffect\\me1-sw2\\out\\t3019\\bin\\masseffect-nx-rus.nro",
+  "nro_bytes": 56810707,
+  "nro_sha256": "ef4795e938edb6a43bccadd17e4ecec69f6233ad7c7d6add9324abf2fe3e0000",
+  "check_nro_status": "PASS",
+  "check_nro_source_commit": "f1c7df28",
+  "full_per_header_provenance": false,
+  "physical_execution": false,
+  "root_game_content_in_git": false,
+  "fork_branch": "entrega/3019-me-nx-ru",
+  "fork_push_verified": true,
+  "fork_remote": "out/t2889/fork-delivery.git",
+  "fork_remote_hash": "36da2d50b1f87aea0d88e16c25155397ad1affb4",
+  "license": "me-nx GPL-3.0; ReXGlue SDK BSD-3-Clause; fork notices preserve upstream authors; libgcc pass reused unchanged.",
+  "build_seconds": 1173.1224327087402,
+  "artifacts": {
+    "configure.log": {
+      "bytes": 2760,
+      "sha256": "713dc822f7773275544958967abbf704dcbd5bb83723b98fbf5f677e9d99df78"
+    },
+    "ru-commands.txt": {
+      "bytes": 1448708,
+      "sha256": "f4770390f881badadcecf26502b267a3a054add35bd8404c7aa65953f2e480cf"
+    },
+    "first-unit.log": {
+      "bytes": 243,
+      "sha256": "733ab211641b0d6ed8f07955cbb097f2c42833978f1295d7970bb963ed85eef0"
+    },
+    "sdk-build.log": {
+      "bytes": 617411,
+      "sha256": "d07383e6858334be9e8853c9c43c7b24a941b00c41cf9092fdaa6148bb5a701b"
+    },
+    "build.py": {
+      "bytes": 2994,
+      "sha256": "a8bf487bf046e5b75c2a9b70e07a5fa097279510e597d3ae0097dc9afe98a650"
+    },
+    "full-build.log": {
+      "bytes": 37873,
+      "sha256": "d35617ad3b54e352bf9005227807f21f9944a7b752cc1fd41f2bfa283cdd5a3b"
+    },
+    "configure-command.json": {
+      "bytes": 793,
+      "sha256": "eb2687701247d1c5b1dbb814cad157d34c2b590f467e3ba6b5e586a1b559acf8"
+    },
+    "sdk-exports.json": {
+      "bytes": 295,
+      "sha256": "07f0e3d575c5ef1ce60843e408d3167a04891aeacaeadb9e247f61af54c6aae4"
+    },
+    "compiled-objects.json": {
+      "bytes": 1584474,
+      "sha256": "37c672a8cad6bcd20abde92d99ebc011c5f2bed54e34dd6301dfa3b92e67f0bd"
+    },
+    "full-receipt.json": {
+      "bytes": 3968,
+      "sha256": "3f29cebcd77d36bd7f35c828fc69efb4e59295c3907324f2e8a872aa2bfda51b"
+    },
+    "check_nro.py": {
+      "bytes": 45573,
+      "sha256": "edd8f0b0fe8eba9f2f29a07c624596b59c21650825fbd849f5e7700373d0011f"
+    },
+    "check-nro.log": {
+      "bytes": 1655,
+      "sha256": "3b115a246d73121c4a77eb027f5fc6a3da14587252ccad6e487ab09562a7c2c7"
+    },
+    "check-nro-compatible.log": {
+      "bytes": 1443,
+      "sha256": "716fd956152caf8553d061d3b11968833ac1b326b1877f4b204b476d000f8c5c"
+    },
+    "package.py": {
+      "bytes": 1652,
+      "sha256": "b86f9e1785a7c7b9876860a1a9c1e07a12fe591f5c03cd7085845d2f864893f1"
+    },
+    "package-receipt.json": {
+      "bytes": 1762,
+      "sha256": "b1bfa6d3c35dace9743d6654a75fbfa795498de2f82d876d5cc2673e96ee566b"
+    },
+    "cleanup.json": {
+      "bytes": 121,
+      "sha256": "0ac101fc7f14231880853788efa5e2d48a8a99d0bd7f95007e1767dc927a60f4"
+    },
+    "archive-validation.json": {
+      "bytes": 54,
+      "sha256": "0322f71923a37570801febb141410cdeab149525fb326c5d745589965c4142e6"
+    }
+  }
+}
