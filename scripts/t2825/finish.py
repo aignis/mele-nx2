@@ -5,6 +5,8 @@ W=Path(__file__).resolve().parents[2];R=Path('V:/masseffect/me1-sw2');O=R/'out/t
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def run(cmd):return subprocess.check_output(list(map(str,cmd)),cwd=W,text=True,stderr=subprocess.STDOUT)
 assert json.loads((O/'supervisor.json').read_text())['state']=='COMPLETE'
+disk=dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),free_bytes={p:shutil.disk_usage(p+':/').free for p in ['C','V']},df=run(['wsl','-d','Ubuntu','--','df','-h','/']),vhdx_status='HKCU Lxss unavailable in this execution account; no VHDX operation performed.')
+(O/'disk.json').write_text(json.dumps(disk,indent=2)+'\n')
 run([sys.executable,W/'scripts/t2825/evaluate.py',O]);x=json.loads((O/'evaluation.json').read_text())
 clocks=[]
 for i in range(16):
@@ -24,12 +26,12 @@ x['optimization_accepted']=False;x['integration']='None; isolated pilot only, no
 (O/'evaluation.json').write_text(json.dumps(x,indent=2)+'\n')
 assert run(['git','branch','--show-current']).strip()=='e1/t2825-threadid-pilot'
 M.mkdir(parents=True,exist_ok=True)
-for n in ['evaluation.json','build.json','closure.json','objects.json','candidate-closure.json','switch-candidate-closure.json','bridge-generated.receipt.json','bridge-generated-identity.json','native-pilot.receipt.json','switch-pilot.receipt.json','switch-link-receipt.json']:
+for n in ['evaluation.json','build.json','closure.json','objects.json','candidate-closure.json','switch-candidate-closure.json','bridge-generated.receipt.json','bridge-generated-identity.json','switch-generated.receipt.json','switch-generated-identity.json','native-pilot.receipt.json','switch-pilot.receipt.json','switch-link-receipt.json','disk.json']:
  shutil.copyfile(O/n,M/n)
 shutil.copyfile(O/'sentinels/receipt.json',M/'sentinels.json')
 artifacts={}
 for pth in O.rglob('*'):
- if pth.is_file() and pth.suffix in ['.json','.jsonl','.o','.elf','.S','.py','.log','.asm'] and not any(pth.name.startswith(a) for a in ['adb','semantic-adb']):artifacts[pth.relative_to(O).as_posix()]=dict(sha256=sha(pth),bytes=pth.stat().st_size)
+ if pth.is_file() and pth.suffix in ['.json','.jsonl','.o','.elf','.S','.py','.log','.asm'] and pth.name not in ['identity.json','finalizer.json','final-remote.json'] and not any(pth.name.startswith(a) for a in ['adb','semantic-adb']):artifacts[pth.relative_to(O).as_posix()]=dict(sha256=sha(pth),bytes=pth.stat().st_size)
 identity=dict(task='T2825',scope='PARTIAL_DIAGNOSTIC; inherited objects retained by hash, not newly accredited.',control_sha256=sha(R/'out/t2814/control/thor.elf'),candidate_sha256=sha(O/'on/thor.elf'),switch_reference_sha256=sha(R/'out/t2643/switch.elf'),switch_candidate_sha256=sha(O/'switch.elf'),artifacts=artifacts)
 (O/'identity.json').write_text(json.dumps(identity,indent=2)+'\n');shutil.copyfile(O/'identity.json',M/'identity.json')
 run(['git','add','scripts/t2825','metadata/tasks/T2825']);run(['git','commit','-m','runtime: close exclusive threadid pilot with eight Thor pairs (T2825)'])
