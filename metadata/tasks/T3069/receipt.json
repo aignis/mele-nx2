@@ -1,0 +1,70 @@
+{
+  "task": "T3069",
+  "status": "PASS_FINAL_ISA_WITH_GUARDED_LIBGCC_EXCEPTIONS",
+  "NRO_sha256": "5e7aea1d427e37cd5f1ec9d7a650b67cbb6109864e092b9d35d15d4bd3e2a221",
+  "artifacts": {
+    "switch.elf": {
+      "sha256": "af8d807179c675dc910e9bddfb89433b6b840330720f523dcb53175552e55510",
+      "bytes": 231182504
+    },
+    "switch-nx2.elf": {
+      "sha256": "59ca147d4538e79cb5a48f6a92fff75ed56b77303afd569af981a5e2238860ce",
+      "bytes": 231182504
+    },
+    "T3064-present-waits.nro": {
+      "sha256": "5e7aea1d427e37cd5f1ec9d7a650b67cbb6109864e092b9d35d15d4bd3e2a221",
+      "bytes": 122683448
+    },
+    "switch.map": {
+      "sha256": "95696cfb99f83ae18b0aa900bedb0d3103a2a47f769f4fc261a0e88f4d062c6d",
+      "bytes": 27026348
+    }
+  },
+  "coverage": {
+    "final_executable_segments": [
+      {
+        "address": 0,
+        "bytes": 114335720,
+        "section_bytes": 114335720,
+        "sections": [
+          ".text",
+          ".init",
+          ".fini"
+        ]
+      }
+    ],
+    "all_executable_segments_covered": true,
+    "decoded_words": 28512979,
+    "raw_words": 28583930,
+    "selected_inputs": 552,
+    "identical_T2643_control": 551,
+    "changed_inputs": 1,
+    "input_and_relocated_changed_object": "PASS",
+    "other_inputs": "All retained executable bytes examined in full final-image scan; no inherited full ISA PASS assumed.",
+    "inherited_baseline_scope": "T3061 full audited final image plus T2643 exact control hashes; complete T3064 final image scanned afresh"
+  },
+  "control_conserved": 551,
+  "control_exact_to_T3061": 550,
+  "original_HUD_newly_audited": true,
+  "incremental_changed_entries": 6,
+  "preserved_files_and_members": 732,
+  "ELF_NRO_sections": 21,
+  "normalizations": 5,
+  "guarded_SME_observations": 20,
+  "prohibited": 0,
+  "evidence": {
+    "path": "out/t3069/receipt.json",
+    "sha256": "9a4aee2bc19170bdab255b0dc54a8bf766ed57cc3393c313e22d369b1c807787"
+  },
+  "incremental_driver": {
+    "origin_commit": "8c1288965738f5bf894a097ff085239f221852ee",
+    "path": "scripts/t3052/isa.py",
+    "sha256": "f0e5cc99acfe6db7b3c5f903d50e5db971f527dd42fb28f0c3219a8a471a3cc2"
+  },
+  "reproduce": "wsl -d Ubuntu -- python3 scripts/t3069/run.py",
+  "limits": [
+    "Static ISA gate only; not Horizon execution or scene readiness.",
+    "Source-object provenance remains PARTIAL_DIAGNOSTIC, independent of final ISA coverage.",
+    "Raw sweep uses established forbidden-register/flag/SME masks; objdump follows ELF mapping symbols."
+  ]
+}
