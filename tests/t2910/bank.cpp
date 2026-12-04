@@ -25,6 +25,7 @@ int main(int argc,char**argv){
   GuestContext c{};c.mem_base=mem;c.mem_size=sizeof mem;c.rip=entry;c.rsp=initial;c.rax=0x300000;
   c.cf=flags&1;c.pf=(flags>>1)&1;c.af=(flags>>2)&1;c.zf=(flags>>3)&1;c.sf=(flags>>4)&1;c.of=(flags>>5)&1;c.df=1;
   for(unsigned n=0;n<16;n++){c.xmm[n].u64[0]=0x123456789abcdef0ULL+n;c.xmm[n].u64[1]=0xfedcba9876543210ULL+n;c.ymmh[n].u64[0]=~uint64_t(n);c.ymmh[n].u64[1]=n+5;}
+  c.xmm[2].u64[0]=0x0f0f0f0f0f0f0f0fULL;c.xmm[2].u64[1]=0xf0f0f0f0f0f0f0f0ULL;
   put(initial,0x300000);put(initial+oracle[0],0xdec0de);GuestContext e=c;
   bool log=initial==0x400&&flags==0;unsigned phase=0;if(log)trace(entry,phase++,c,initial);
   if(entry==0x133f80d){
