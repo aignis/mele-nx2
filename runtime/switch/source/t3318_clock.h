@@ -13,7 +13,7 @@
 #include <sys/syscall.h>
 #endif
 struct LiftClockPoint {
- uint64_t marker{},capture{},before{},after{},cpu{},frequency{},handle{},tid{},generation{},epoch{}; unsigned phase{},rc{};
+ uint64_t thread_generation{},marker{},capture{},before{},after{},cpu{},frequency{},handle{},tid{},generation{},epoch{}; unsigned phase{},rc{};
 };
 inline uint64_t lift_clock_tick(){
 #ifdef __SWITCH__
@@ -23,7 +23,7 @@ inline uint64_t lift_clock_tick(){
 #endif
 }
 inline LiftClockPoint lift_clock_read(bool cp){
- LiftClockPoint p{};p.marker=lift_capture_marker_tramo();p.capture=lift_capture_reserved_id();p.phase=lift_capture_phase();p.epoch=lift_capture_phase_revision();p.generation=lift_capture_reserved_generation();
+ LiftClockPoint p{};p.marker=lift_capture_marker_tramo();p.capture=lift_capture_reserved_id();p.phase=lift_capture_phase();p.epoch=lift_capture_phase_revision();p.generation=lift_capture_reserved_generation();p.thread_generation=p.generation;
 #ifdef __SWITCH__
  p.frequency=armGetSystemTickFreq();p.handle=lift_2c0_role_handle(cp?LIFT_2C0_CP:LIFT_2C0_GUEST);
  p.before=armGetSystemTick();
@@ -48,7 +48,7 @@ inline void lift_clock_json(FILE* f,const LiftClockPoint& p){
 #else
  "host-CLOCK_MONOTONIC", "host bank CLOCK_MONOTONIC shared process origin; CPU CLOCK_THREAD_CPUTIME_ID nanoseconds",
 #endif
- (unsigned long long)p.before,(unsigned long long)p.after,(unsigned long long)p.cpu,(unsigned long long)p.frequency,p.rc,(unsigned long long)p.handle,(unsigned long long)p.tid,(unsigned long long)p.generation);
+ (unsigned long long)p.before,(unsigned long long)p.after,(unsigned long long)p.cpu,(unsigned long long)p.frequency,p.rc,(unsigned long long)p.handle,(unsigned long long)p.tid,(unsigned long long)p.thread_generation);
 }
 
 /* Same main endpoint is published once by the frame ledger and reused by joint. */

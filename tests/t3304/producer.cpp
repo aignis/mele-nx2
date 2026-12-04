@@ -13,6 +13,8 @@
 #include <fstream>
 #include <filesystem>
 #include <thread>
+#include <unistd.h>
+#include <sys/syscall.h>
 #include <atomic>
 #include <time.h>
 extern "C" int __wrap_clock_gettime(clockid_t id,struct timespec* t){static std::atomic<unsigned long long> tick{1000000};auto v=tick.fetch_add(10000);if(id==CLOCK_THREAD_CPUTIME_ID)v/=4;t->tv_sec=v/1000000000;t->tv_nsec=v%1000000000;return 0;}
@@ -35,7 +37,7 @@ extern "C" int lift_capture_present_trace_adopt(){present_file=fopen("present-wa
 extern "C" void lift_vc_present_close(){if(present_file){fputs("{}\n",present_file);lift_capture_io_close(present_file);present_file=nullptr;}}
 extern "C" int lift_threads_main_absolute(LiftMainAbsolute*p){static uint64_t ticks=10;*p={7,ticks,1000000000,ticks*100,0};ticks+=10;return 1;}
 extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot*p){*p={};p->generation=1;p->state=1;return 1;}
-extern "C" int lift_threads_frame_main(LiftFrameThread*p,int){static uint64_t ticks=10;*p={7,7,1,ticks,1000000000,ticks*100,ticks*100,-1,0,0};ticks+=10;return 1;}
+extern "C" int lift_threads_frame_main(LiftFrameThread*p,int){static uint64_t ticks=10;*p={uint64_t(syscall(SYS_gettid)),uint64_t(syscall(SYS_gettid)),1,ticks,1000000000,ticks*100,ticks*100,-1,0,0};ticks+=10;return 1;}
 extern "C" int lift_threads_frame_all(LiftFrameThread*p,size_t){return lift_threads_frame_main(p,0);}
 extern "C" int lift_threads_frame_one(uint32_t,int32_t,int32_t,uint64_t,LiftFrameThread*p){return lift_threads_frame_main(p,0);}
 static void count(unsigned want_e,unsigned want_s,unsigned want_f,unsigned want_o){unsigned e,s,f,o;bank_counts(&e,&s,&f,&o);assert(e==want_e&&s==want_s&&f==want_f&&o==want_o);}
