@@ -33,8 +33,7 @@ std::atomic<bool> hold{};
 Fv2Hash prefix;
 std::thread worker;FILE* file{};std::string partial;uint64_t epoch{},disk_limit{},written_bytes{},written{},discarded{};
 void fail(unsigned why){unsigned zero=0;if(failure.compare_exchange_strong(zero,why))visible.store(256+why,std::memory_order_release);enabled.store(0,std::memory_order_release);closing=true;}
-const char* reason(unsigned n){switch(n){case 0:return "frame3_CP_prefix_only";case 1:return "queue_capacity";case 2:return "producer_contention";case 7:return "CP: TOTALES detenidos - verificar JSON/log\nMarcar tramo [A]: reconocer";
- case 3:return "SD_budget";case 4:return "SD_IO";case 5:return "source_bound";case 6:return "invalid_PM4_header";case 7:return "truncated_PM4";case 8:return "backend_error";case 10:return "shutdown_before_frame3";default:return "unknown_error";}}
+const char* reason(unsigned n){switch(n){case 0:return "frame3_CP_prefix_only";case 1:return "queue_capacity";case 2:return "producer_contention";case 3:return "SD_budget";case 4:return "SD_IO";case 5:return "source_bound";case 6:return "invalid_PM4_header";case 7:return "truncated_PM4";case 8:return "backend_error";case 10:return "shutdown_before_frame3";default:return "unknown_error";}}
 bool write_record(const R0V3Event& e,uint64_t seq,uint64_t id,uint64_t offset,uint64_t total,const void* bytes,size_t n){
  unsigned char h[160]{};fv2_put(h,e.kind,4);fv2_put(h+4,e.route,4);
  const uint64_t values[]={seq,id,epoch,e.source,e.task,e.stream,e.ticket,e.address,e.va,e.count,e.aux,offset,total,n};
