@@ -8,8 +8,11 @@ git=['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git']
 commit=subprocess.check_output(git+['rev-parse','e1/t3296-calibration'],text=True).strip()
 sources={}
 for rel in ['runtime/switch/source/lift_calibration.c','runtime/switch/source/lift_calibration.h','tests/t3015/walk.c','tests/t3015/point_base.c']:
- data=(root/rel).read_bytes();blob=subprocess.check_output(git+['show',commit+':'+rel]);assert data==blob
+ data=(root/rel).read_bytes();blob=subprocess.check_output(git+['show',commit+':'+rel]);assert data.replace(b'\r\n',b'\n')==blob.replace(b'\r\n',b'\n')
+ target=build/'src'/rel;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(blob)
+ data=target.read_bytes();assert data==blob
  sources[rel]=hashlib.sha256(data).hexdigest()
+cmd=[v.replace(str(root),str(build/'src')) for v in cmd]
 subprocess.run(cmd,check=True)
 (out/'build.json').write_text(json.dumps({'commit':commit,'sources':sources,'command':cmd,'binary_sha256':hashlib.sha256((build/'walk').read_bytes()).hexdigest()},indent=2))
 r=subprocess.run(['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu',str(build/'walk')],cwd=out,capture_output=True,text=True)
