@@ -1,0 +1,31 @@
+{
+  "task": "T2879",
+  "status": "AUDITOR_PREPARED_SEMANTIC_CANDIDATE_ACCEPTANCE_PENDING",
+  "dependency": "T2874/a91f1dd1044a8a5e1d3f508ea74603f2839e3102",
+  "evidence": {
+    "t2879\\baseline.json": "fc21f1a5dd6522478b03e82b537ee315276e422858b8b855633637e9f298dc9a",
+    "t2879\\effective-archives.json": "97ff0999533234234cf60233f2ccf7c060312686aed08274cdc12779dcf8bf31"
+  },
+  "baseline_objects": 474,
+  "fingerprints": 493,
+  "archive_members": [
+    4,
+    408,
+    187,
+    1
+  ],
+  "map_member_mentions": [
+    4,
+    5,
+    187,
+    1
+  ],
+  "effective_elf_defined_symbols": 1154234,
+  "tests": "Native positive/negative fixtures PASS; AArch64 direct/archive rejection PASS; T2874 regression PASS",
+  "limits": [
+    "No emitter changes, NRO, integration, Thor or FTP",
+    "Candidate semantics still require emitter/source review and functional failure witnesses",
+    "Fingerprints do not prove absence of transformed/inlined/reimplemented fallback",
+    "Inherited provenance remains partial"
+  ]
+}
