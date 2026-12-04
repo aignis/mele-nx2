@@ -15,7 +15,7 @@ def main():
  root=Path('/mnt/v/masseffect/me1-sw2/out/t2354-f41/sources')
  arm=(root/'code_002.s').read_text();begin=arm.index('    // 0x2ca80:');end=arm.index('    // 0x2cae5:',begin)
  template=(s/'tests/t2944/reference.S').read_text();(s/'tests/t2944/reference.S').write_text(template.replace('// SLICE',' bl _fn_0x1cf49a0\n'+arm[begin:end]))
- synth=(root/'code_463.s').read_text();wrappers='.text\n'
+ synth=(root/'code_462.s').read_text();wrappers='.text\n'
  for pc in ['1cf49a0','1cf4a20','1cf4d80','1cf4a50','1cf4a10']:
   start=synth.index('.globl _fn_0x'+pc);finish=synth.index('.globl',start+7);wrappers+=synth[start:finish]
  (s/'wrappers.S').write_text(wrappers)
@@ -64,4 +64,5 @@ def main():
  receipt=dict(task='T2944',status='DIRECTED_CPP_F4_SIX_CALLS_MATCH',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. Ends after Destroy at 0x2cae5; T2941 pending for real stack/caller and continuation to __cxa_atexit. Scheduler deferred; source-object provenance partial.'])
  (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'status':receipt['status'],'runs':runs}))
 if __name__=='__main__':main()
+
 
