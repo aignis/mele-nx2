@@ -34,9 +34,8 @@ def run(nro,expected,out,evidence=None,command=None):
     spec=json.loads(Path(data[key]).read_text());assert spec['nro_sha256']==expected and Path(spec['nro']).resolve()==nro.resolve(),'identity binary mismatch';r=load('t3168').read(spec);results[key]=r
     if not r['identity_verified'] or r['ambiguous_edges'] or r['unmapped_presentations']:missing.append('unambiguous main/presentation/ticket relations')
    elif key=='breakdown':
-    r=load('t3172').analyze(json.loads(Path(data[key]).read_text()));results[key]=r
+    r=load('t3184').run(data[key]);results[key]=r
     if not r['eligible']:missing.append('exclusive breakdown reconciliation')
-    missing.append('final exporter adapter (current reader remains draft normalized)')
    elif key=='hud_images':
     images=data[key];assert images and all(Path(i).is_file() for i in images),'missing HUD image files';files[key]=[dict(path=i,sha256=sha(i)) for i in images]
     missing.append('E3 final HUD legibility and presented_revision review')
@@ -51,3 +50,4 @@ def run(nro,expected,out,evidence=None,command=None):
  report['missing']=list(dict.fromkeys(missing));(out/'result.json').write_text(json.dumps(report,indent=2)+'\n');print(report['status'],len(report['missing']),'missing requirements');return report
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('nro',type=Path);p.add_argument('sha256');p.add_argument('output',type=Path);p.add_argument('--evidence',type=Path);p.add_argument('--session-command',type=Path);a=p.parse_args();r=run(a.nro,a.sha256,a.output,a.evidence,a.session_command);raise SystemExit(0 if r['eligible'] else 2)
+
