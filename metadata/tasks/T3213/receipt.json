@@ -1,7 +1,7 @@
 {
   "task": "T3213",
   "status": "PASS_LOCAL_CUT_CONTRACT_BANK_AND_OBJECTS",
-  "source_commit": "542d52a7d07faab59bd30a74293336a4aafcc9a9",
+  "source_commit": "7979ee6f2a903bb3d996a3245bdce6d1ae4a0699",
   "objects": [
     {
       "member": "t3039_cpu_sample.o",
@@ -94,15 +94,6 @@
       "source_sha256": "9767aa361ca4b019f159d03f98e79ba4743c244c594ca79e3cccf3a0a3869049"
     },
     {
-      "member": "lift_overlay.o",
-      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_overlay.o",
-      "sha256": "a82666db2ba4ad50d12588a07f6644a2b927f015cd8eafd5175e585a4ee9520a",
-      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_overlay.o.receipt.json",
-      "receipt_sha256": "62f86204237862762f6b5b5c7b9ac5ce3ead02a0d2e99b769df771a7ad3dc4dd",
-      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/lift_overlay.c",
-      "source_sha256": "f4143b46d6f1a153aeb03ebfd21b94d9cdf983848e8787fd19611e8ebeb54acc"
-    },
-    {
       "member": "lift_session.o",
       "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_session.o",
       "sha256": "e44d57c3f134c325304d839b80152790670e41d5d18e87e8c73a563993b784d4",
@@ -157,15 +148,6 @@
       "source_sha256": "867b9b48f9c40d04d65b6bde5357a3c26c544f299474887de49c034327d19812"
     },
     {
-      "member": "r0v3_capture.o",
-      "path": "/mnt/v/masseffect/me1-sw2/out/t3213/r0v3_capture.o",
-      "sha256": "1d6d1b331a589dc440ab4b7b8d1ae420558698af75f43c04b3048601d55daa10",
-      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3213/r0v3_capture.o.receipt.json",
-      "receipt_sha256": "e97e4eaa8c3e44e6b0696874bfdc8d28a198e928cf10e460f58dc9edba4491e7",
-      "source": "/tmp/me1-build/t3213-switch/source/runtime/switch/source/t2736/capture.cpp",
-      "source_sha256": "cf774c5106ec10667cb4ef934efbb2d21f95949dd98f600f10c9bfd588d6d1fe"
-    },
-    {
       "member": "t3161_joint.o",
       "path": "/mnt/v/masseffect/me1-sw2/out/t3213/t3161_joint.o",
       "sha256": "3b1fbd310ff8434969b893021e4a5a048c830553efa81a95aef502fa8cc6f552",
@@ -173,19 +155,28 @@
       "receipt_sha256": "33c784a2d5f6a01689ef00b7fb7a2cf9fda4141017d959b8d688d6e78e6808ac",
       "source": "/tmp/me1-build/t3213-switch/source/runtime/switch/source/t3161_joint.cpp",
       "source_sha256": "d393bfb62c4ff69bdefc22d60f05040713545629bac0d9d94c65f5e903ef3753"
+    },
+    {
+      "member": "r0v3_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3213/r0v3_capture.o",
+      "sha256": "d6c310a60f18216ae64ad6781c73bc0b8832f57d0c417df94cac6029acc4a72e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3213/r0v3_capture.o.receipt.json",
+      "receipt_sha256": "4decfd448a7e049cff7931d6ec0b2f5f2c0d0adefc05679d4c25710696e53286",
+      "source": "/tmp/me1-build/t3213-switch/source/runtime/switch/source/t2736/capture.cpp",
+      "source_sha256": "297b48e57a24cdd07545838e80b768b915210adae4fae9cf6cf0fc6bfe8d8ef7"
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3213/lift_overlay.o",
+      "sha256": "20903bb4d87f97bbe05cd774836e324591f32ff7703e9fdfc5148f0a0976b074",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3213/lift_overlay.o.receipt.json",
+      "receipt_sha256": "b2184abef99f458b38aedde79fdb49b01195d1fb68c3ba3c7eaeaaeb135631ea",
+      "source": "/tmp/me1-build/t3213-switch/source/runtime/switch/source/lift_overlay.c",
+      "source_sha256": "56d59444888068619dcc7ea750f1dc9fa5a38d8ab757ce3382e1f55ae5d7e230"
     }
   ],
   "modified_objects": [
     {
-      "member": "r0v3_capture.o",
-      "path": "/mnt/v/masseffect/me1-sw2/out/t3213/r0v3_capture.o",
-      "sha256": "1d6d1b331a589dc440ab4b7b8d1ae420558698af75f43c04b3048601d55daa10",
-      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3213/r0v3_capture.o.receipt.json",
-      "receipt_sha256": "e97e4eaa8c3e44e6b0696874bfdc8d28a198e928cf10e460f58dc9edba4491e7",
-      "source": "/tmp/me1-build/t3213-switch/source/runtime/switch/source/t2736/capture.cpp",
-      "source_sha256": "cf774c5106ec10667cb4ef934efbb2d21f95949dd98f600f10c9bfd588d6d1fe"
-    },
-    {
       "member": "t3161_joint.o",
       "path": "/mnt/v/masseffect/me1-sw2/out/t3213/t3161_joint.o",
       "sha256": "3b1fbd310ff8434969b893021e4a5a048c830553efa81a95aef502fa8cc6f552",
@@ -193,6 +184,24 @@
       "receipt_sha256": "33c784a2d5f6a01689ef00b7fb7a2cf9fda4141017d959b8d688d6e78e6808ac",
       "source": "/tmp/me1-build/t3213-switch/source/runtime/switch/source/t3161_joint.cpp",
       "source_sha256": "d393bfb62c4ff69bdefc22d60f05040713545629bac0d9d94c65f5e903ef3753"
+    },
+    {
+      "member": "r0v3_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3213/r0v3_capture.o",
+      "sha256": "d6c310a60f18216ae64ad6781c73bc0b8832f57d0c417df94cac6029acc4a72e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3213/r0v3_capture.o.receipt.json",
+      "receipt_sha256": "4decfd448a7e049cff7931d6ec0b2f5f2c0d0adefc05679d4c25710696e53286",
+      "source": "/tmp/me1-build/t3213-switch/source/runtime/switch/source/t2736/capture.cpp",
+      "source_sha256": "297b48e57a24cdd07545838e80b768b915210adae4fae9cf6cf0fc6bfe8d8ef7"
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3213/lift_overlay.o",
+      "sha256": "20903bb4d87f97bbe05cd774836e324591f32ff7703e9fdfc5148f0a0976b074",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3213/lift_overlay.o.receipt.json",
+      "receipt_sha256": "b2184abef99f458b38aedde79fdb49b01195d1fb68c3ba3c7eaeaaeb135631ea",
+      "source": "/tmp/me1-build/t3213-switch/source/runtime/switch/source/lift_overlay.c",
+      "source_sha256": "56d59444888068619dcc7ea750f1dc9fa5a38d8ab757ce3382e1f55ae5d7e230"
     }
   ],
   "inherited_objects": [
@@ -287,15 +296,6 @@
       "source_sha256": "9767aa361ca4b019f159d03f98e79ba4743c244c594ca79e3cccf3a0a3869049"
     },
     {
-      "member": "lift_overlay.o",
-      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_overlay.o",
-      "sha256": "a82666db2ba4ad50d12588a07f6644a2b927f015cd8eafd5175e585a4ee9520a",
-      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_overlay.o.receipt.json",
-      "receipt_sha256": "62f86204237862762f6b5b5c7b9ac5ce3ead02a0d2e99b769df771a7ad3dc4dd",
-      "source": "/tmp/me1-build/t3179-switch/source/runtime/switch/source/lift_overlay.c",
-      "source_sha256": "f4143b46d6f1a153aeb03ebfd21b94d9cdf983848e8787fd19611e8ebeb54acc"
-    },
-    {
       "member": "lift_session.o",
       "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_session.o",
       "sha256": "e44d57c3f134c325304d839b80152790670e41d5d18e87e8c73a563993b784d4",
@@ -352,21 +352,26 @@
   ],
   "new_input_isa": [
     {
-      "member": "r0v3_capture.o",
-      "report": "/mnt/v/masseffect/me1-sw2/out/t3213/r0v3_capture.o.isa.json",
-      "sha256": "69d068aacc44c7c64c49ff388fdcb2fa79691a5449051603b037f187423e0c7c"
-    },
-    {
       "member": "t3161_joint.o",
       "report": "/mnt/v/masseffect/me1-sw2/out/t3213/t3161_joint.o.isa.json",
       "sha256": "d13800876390fc088372da2dea63f1cc6a3169f37e9634ae3b3cfda9a76802cb"
+    },
+    {
+      "member": "r0v3_capture.o",
+      "report": "/mnt/v/masseffect/me1-sw2/out/t3213/r0v3_capture.o.isa.json",
+      "sha256": "2a5f75a2ef393499989881bf460d31ee8a7bd8e24c2161d655fecbe33d81df2d"
+    },
+    {
+      "member": "lift_overlay.o",
+      "report": "/mnt/v/masseffect/me1-sw2/out/t3213/lift_overlay.o.isa.json",
+      "sha256": "9b001fe0d168f1ef0af37623e338721062a2aaaead6fd53746743ff746dda73e"
     }
   ],
   "inheritance_proof": {
     "reference_head": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
     "reference_receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/receipt.json",
     "reference_receipt_sha256": "2909a70351804d4e7b0c7c8b8477c2a2a391882ad32004c24a3e1f7a72c4ec21",
-    "method": "Exact object and generated receipt hashes; none of the 17 inherited compiler dependency Git paths changed since the fully checked reference tree"
+    "method": "Exact object and generated receipt hashes; none of the 16 inherited compiler dependency Git paths changed since the fully checked reference tree"
   },
   "tests": {
     "path": "/mnt/v/masseffect/me1-sw2/out/t3213/joint-test.json",
@@ -509,80 +514,80 @@
   "trace_manifest": [
     {
       "mode": "complete",
-      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef",
       "files": [
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/bank.log",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/bank.log",
           "sha256": "edb1f6f8cfe06c355c2caaba945c533ba3b1bb5bd26faf4762e2cb50ea8d9a73",
           "bytes": 694
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/breakdown-analysis.json",
-          "sha256": "7c3f061a6f66ab687c72deecbe0f6db4674296949327beef00b1d19c28de6247",
-          "bytes": 25564
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/breakdown-analysis.json",
+          "sha256": "ca2a13d2d5c8d6ec789fd781b4616ed240cddc614fcd275678dd6c0a387c5166",
+          "bytes": 25556
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/main-analysis.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/main-analysis.json",
           "sha256": "bef46f2abf4ef54c4edb7c4a5522d16905a4d2f479d92fe990fdc6fdd9b6e83e",
           "bytes": 1724
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/sdmc:/switch/capture.bin.breakdown.json",
-          "sha256": "f220aff40d1caef3c3ea1a909f6d7a5d764d1667670fe62d327439d762e86377",
-          "bytes": 13340
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/sdmc:/switch/capture.bin.breakdown.json",
+          "sha256": "1e56689782d880598b45f6c7b17e826b7ffa51afbe7802a88b99d8187934e7bf",
+          "bytes": 13331
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/sdmc:/switch/capture.bin.cpu.json",
-          "sha256": "8d0fb7b34c458e299ba876a2aa2e5301b296c466c47654fc4bf5778bd1744749",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/sdmc:/switch/capture.bin.cpu.json",
+          "sha256": "d0dcc5fd6579e574d1f37739ca90bd2810e36d5973c919c0f773bbdec05f6820",
           "bytes": 1246
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/sdmc:/switch/capture.bin.profile.json",
-          "sha256": "7cce1bc4d1f37a072bca573386815ed11e7981ee451840e1c5987bcaa9e02bd3",
-          "bytes": 1284
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/sdmc:/switch/capture.bin.profile.json",
+          "sha256": "8683c837ec2de3aa624e2bd33a1299bb6ba082b2e6ce98fc111f5c2ff4e59f53",
+          "bytes": 1283
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/sdmc:/switch/capture.bin.segments.json",
-          "sha256": "9dc5da7e494356fe081844df923558f43cc8407e28546fa220de7802d57c2688",
-          "bytes": 18990
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/sdmc:/switch/capture.bin.segments.json",
+          "sha256": "5bba350bc45d881f130eaebaf509f9d927ddee9a45944e2a6a1e7023c7910e4b",
+          "bytes": 19014
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/sdmc:/switch/capture.bin.tickets.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/sdmc:/switch/capture.bin.tickets.json",
           "sha256": "35283de0d025f7753cedd62b38de3e6cc9532373fb8ac5e51fe0339570933210",
           "bytes": 249
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/sdmc:/switch/joint-main.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/sdmc:/switch/joint-main.jsonl",
           "sha256": "e22c7a183aa2aee10b8f6e9d4004a4e959d5759daf248af866f37bd8ccd52a85",
           "bytes": 1592
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/sdmc:/switch/me1-r0v3.cfg",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/sdmc:/switch/me1-r0v3.cfg",
           "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
           "bytes": 2
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/sdmc:/switch/me1-r0v3.scene",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/sdmc:/switch/me1-r0v3.scene",
           "sha256": "cd60ed2fa8c947cb05cb57b23884dea9390e4b6aec0add666e69bf842fc68da0",
           "bytes": 7
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/sdmc:/switch/present-waits.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/sdmc:/switch/present-waits.jsonl",
           "sha256": "e4c6a29eaabf5b1f94ca6c2a1aff4af1455159bcf0d015ee881dd1c8abbcd95c",
           "bytes": 754
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/sdmc:/switch/scene-loading.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/sdmc:/switch/scene-loading.json",
           "sha256": "48d81dc64f9015a774d94222b1f3be2273442eeb9e3793f628701c9872af43f7",
           "bytes": 2244
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/sdmc:/switch/scene-mark.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/sdmc:/switch/scene-mark.json",
           "sha256": "391a736f9f7992dfd7c47c51447bdd4cd51458fb54e40bb528fef8a235fe002b",
           "bytes": 2261
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-83b9180810cd4d8ea8f94db993fac307/sdmc:/switch/scene-menu.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-complete-e746aabfcc91421fb487d2a16d97f4ef/sdmc:/switch/scene-menu.json",
           "sha256": "5eccb6b0dc5e600b75934dcda8338a397c9ec0ba8a234be9566ac84949d9bc24",
           "bytes": 2244
         }
@@ -630,80 +635,80 @@
     },
     {
       "mode": "late-tail",
-      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd",
       "files": [
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/bank.log",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/bank.log",
           "sha256": "edb1f6f8cfe06c355c2caaba945c533ba3b1bb5bd26faf4762e2cb50ea8d9a73",
           "bytes": 694
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/breakdown-analysis.json",
-          "sha256": "225414ac4f2f9b7ae16b4ff5149ab282a4d5188c36459caf2eb1489237740f82",
-          "bytes": 25563
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/breakdown-analysis.json",
+          "sha256": "c46a21a5f688d204582942adca74d49d9f9042d6f6c5a5cf0d191158694638b1",
+          "bytes": 25555
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/main-analysis.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/main-analysis.json",
           "sha256": "16e8ef2b5650d96668730019b01449af8d65f81b270077fa1968eb1b06b020f2",
           "bytes": 1869
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/sdmc:/switch/capture.bin.breakdown.json",
-          "sha256": "9d19605b0e19b3c6a879367106342ba37bd4316d003c017db3a1026b80e8706e",
-          "bytes": 13339
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/sdmc:/switch/capture.bin.breakdown.json",
+          "sha256": "bad37f7e21d3ab66e8014595975c46b6e5bd2d709ca85dc07ef5a1d544d970fb",
+          "bytes": 13329
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/sdmc:/switch/capture.bin.cpu.json",
-          "sha256": "8af0a3b21518f7fe83277139b0466f640011fc12a46ba7aca5f8cc5e0f6de7dc",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/sdmc:/switch/capture.bin.cpu.json",
+          "sha256": "c952746db108d0a4dc270f8cee13a8b8a6cc6b4b3c030f94d51f7ae41ac41449",
           "bytes": 1246
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/sdmc:/switch/capture.bin.profile.json",
-          "sha256": "3651658b089c74ade06acabad9e5ee84a3d8bb98212c76cbf0d4f1a1334351b1",
-          "bytes": 1286
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/sdmc:/switch/capture.bin.profile.json",
+          "sha256": "9ae946af278a34d31ba89b29a2b25eefe85565435e3fabadd014528c7cebac1b",
+          "bytes": 1283
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/sdmc:/switch/capture.bin.segments.json",
-          "sha256": "30ab9c7c756594d3c9e05ef7150d90598e5f8671ff44c967cdebbfb9f80a60a0",
-          "bytes": 19039
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/sdmc:/switch/capture.bin.segments.json",
+          "sha256": "65ec23e46626977bdc42266538247474d65497abbc39c4ef6bf6cd92466799ec",
+          "bytes": 19021
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/sdmc:/switch/capture.bin.tickets.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/sdmc:/switch/capture.bin.tickets.json",
           "sha256": "35283de0d025f7753cedd62b38de3e6cc9532373fb8ac5e51fe0339570933210",
           "bytes": 249
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/sdmc:/switch/joint-main.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/sdmc:/switch/joint-main.jsonl",
           "sha256": "266670a08eafcf86c143e5b9b81543a1ebc4a0f5cd1a0714e255bdc86f16d332",
           "bytes": 1719
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/sdmc:/switch/me1-r0v3.cfg",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/sdmc:/switch/me1-r0v3.cfg",
           "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
           "bytes": 2
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/sdmc:/switch/me1-r0v3.scene",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/sdmc:/switch/me1-r0v3.scene",
           "sha256": "cd60ed2fa8c947cb05cb57b23884dea9390e4b6aec0add666e69bf842fc68da0",
           "bytes": 7
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/sdmc:/switch/present-waits.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/sdmc:/switch/present-waits.jsonl",
           "sha256": "ddabb27a30d5efd984511251ab814d603a319a80300b1be475cc1982a2e58673",
           "bytes": 888
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/sdmc:/switch/scene-loading.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/sdmc:/switch/scene-loading.json",
           "sha256": "48d81dc64f9015a774d94222b1f3be2273442eeb9e3793f628701c9872af43f7",
           "bytes": 2244
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/sdmc:/switch/scene-mark.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/sdmc:/switch/scene-mark.json",
           "sha256": "391a736f9f7992dfd7c47c51447bdd4cd51458fb54e40bb528fef8a235fe002b",
           "bytes": 2261
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-e96f8c85fb5646d3a76dead3acc5a90b/sdmc:/switch/scene-menu.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-late-tail-02eb4459d1d44bffbd049ce8bcfb49bd/sdmc:/switch/scene-menu.json",
           "sha256": "5eccb6b0dc5e600b75934dcda8338a397c9ec0ba8a234be9566ac84949d9bc24",
           "bytes": 2244
         }
@@ -753,80 +758,80 @@
     },
     {
       "mode": "missing-C3",
-      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab",
       "files": [
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/bank.log",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/bank.log",
           "sha256": "858f6dcb41b531cce670b99cc3d675a7b7242237da9a294ff9db34f6d974f2b1",
           "bytes": 741
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/breakdown-analysis.json",
-          "sha256": "e8cde0e50e8f2955ff50ca432cf61769d40d91368d589c147662fd94192ffc5d",
-          "bytes": 25573
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/breakdown-analysis.json",
+          "sha256": "9d3c2106ad88280d84a69679d77a0a6cd29617cf1fb0cf1dd33fb20ada45560b",
+          "bytes": 25557
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/main-analysis.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/main-analysis.json",
           "sha256": "5034b055ea724deb39290aa4df074f34898055948791c0f7016d79f02fb2eb0f",
           "bytes": 1479
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/sdmc:/switch/capture.bin.breakdown.json",
-          "sha256": "0c280b177c30d018f96f277ff1ca17ab4f2c9fc61e2cca4b7d8a75d3b246f68f",
-          "bytes": 13348
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/sdmc:/switch/capture.bin.breakdown.json",
+          "sha256": "49d6760cffaa9b1af570653c9223e415be2c02770d43e427e5b545a6a8cd38a4",
+          "bytes": 13330
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/sdmc:/switch/capture.bin.cpu.json",
-          "sha256": "5f179a695964b77c2d042dbcec706a4ec10aac66f0ee9a73c784f219de57b355",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/sdmc:/switch/capture.bin.cpu.json",
+          "sha256": "d3117f2d6be119a9b9d8dddb255d7f21d1915af4e36d290c6344e36e7871fd7c",
           "bytes": 1246
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/sdmc:/switch/capture.bin.profile.json",
-          "sha256": "0d82b415aeabcbaea403b228dbb045a8bba4900bbd7a4ddf54271d4508d5f7b2",
-          "bytes": 1286
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/sdmc:/switch/capture.bin.profile.json",
+          "sha256": "33c437a8235bd3171c9db6a0e63be5917aafefe939f3f33e9e443d6edd706e16",
+          "bytes": 1283
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/sdmc:/switch/capture.bin.segments.json",
-          "sha256": "acc71356a6655edb1c0adf1cbb49316ab0b9249bacdb783d9ec8dc2331d15875",
-          "bytes": 19042
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/sdmc:/switch/capture.bin.segments.json",
+          "sha256": "efd0f43cefa755085dbe1743bb2b55f86f8646f7a637fc6c618b3190acbb629b",
+          "bytes": 19017
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/sdmc:/switch/capture.bin.tickets.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/sdmc:/switch/capture.bin.tickets.json",
           "sha256": "35283de0d025f7753cedd62b38de3e6cc9532373fb8ac5e51fe0339570933210",
           "bytes": 249
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/sdmc:/switch/joint-main.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/sdmc:/switch/joint-main.jsonl",
           "sha256": "38f34291bda3d7a97479c1087b31af2ae484fdd4d4dd3426a58b71c8ef36e8f6",
           "bytes": 1389
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/sdmc:/switch/me1-r0v3.cfg",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/sdmc:/switch/me1-r0v3.cfg",
           "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
           "bytes": 2
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/sdmc:/switch/me1-r0v3.scene",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/sdmc:/switch/me1-r0v3.scene",
           "sha256": "cd60ed2fa8c947cb05cb57b23884dea9390e4b6aec0add666e69bf842fc68da0",
           "bytes": 7
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/sdmc:/switch/present-waits.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/sdmc:/switch/present-waits.jsonl",
           "sha256": "e4c6a29eaabf5b1f94ca6c2a1aff4af1455159bcf0d015ee881dd1c8abbcd95c",
           "bytes": 754
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/sdmc:/switch/scene-loading.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/sdmc:/switch/scene-loading.json",
           "sha256": "48d81dc64f9015a774d94222b1f3be2273442eeb9e3793f628701c9872af43f7",
           "bytes": 2244
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/sdmc:/switch/scene-mark.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/sdmc:/switch/scene-mark.json",
           "sha256": "391a736f9f7992dfd7c47c51447bdd4cd51458fb54e40bb528fef8a235fe002b",
           "bytes": 2261
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-e7a0d766769e4854a7c412564928442f/sdmc:/switch/scene-menu.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-missing-C3-29dc804198f8443c846e521c2ffb43ab/sdmc:/switch/scene-menu.json",
           "sha256": "5eccb6b0dc5e600b75934dcda8338a397c9ec0ba8a234be9566ac84949d9bc24",
           "bytes": 2244
         }
@@ -873,80 +878,80 @@
     },
     {
       "mode": "five-cuts",
-      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6",
       "files": [
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/bank.log",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/bank.log",
           "sha256": "edb1f6f8cfe06c355c2caaba945c533ba3b1bb5bd26faf4762e2cb50ea8d9a73",
           "bytes": 694
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/breakdown-analysis.json",
-          "sha256": "a6aa8c44af4c110bf2fa51a9290e11e59efcfd9e34e85ef3199d541bc1c8ae89",
-          "bytes": 25568
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/breakdown-analysis.json",
+          "sha256": "e0000732085b09f80cc739c16e62384b66c31b36bbe1ebcadc026548d3fb923a",
+          "bytes": 25556
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/main-analysis.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/main-analysis.json",
           "sha256": "da3b18b12a210c172aa97be7b1f92ae182b5f28961192a270273a972c1667ebb",
           "bytes": 2010
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/sdmc:/switch/capture.bin.breakdown.json",
-          "sha256": "b65d99533adc30e46e30cd1d88fa0bf21081ed8fab4d424909aca31441daf5c9",
-          "bytes": 13342
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/sdmc:/switch/capture.bin.breakdown.json",
+          "sha256": "f00a24337635a8178dfdfd68b4b0133381d2b4a92c2e33e440836eacd52e3518",
+          "bytes": 13330
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/sdmc:/switch/capture.bin.cpu.json",
-          "sha256": "b57b807059d0483d753cef237b28392a36fc4dcca44ccff5e80b50d2153b26d7",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/sdmc:/switch/capture.bin.cpu.json",
+          "sha256": "3b58c4d95ce86a8ddee6770e635dd84641e7a06ae27d190f917047c902ffe3fc",
           "bytes": 1246
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/sdmc:/switch/capture.bin.profile.json",
-          "sha256": "fc9d2e2cef7ceea32a1d2dcc44d25b3f88f2e25610e17f08428b15372bb00ff6",
-          "bytes": 1286
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/sdmc:/switch/capture.bin.profile.json",
+          "sha256": "85fdffb402ad5a1cc025d11ab6813f3435a679103794fd6db3a37d9b4963b3bd",
+          "bytes": 1283
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/sdmc:/switch/capture.bin.segments.json",
-          "sha256": "52116d29494382bd8c1ff9d19fd45c3dcd75370d712881760b4bee70af255803",
-          "bytes": 18950
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/sdmc:/switch/capture.bin.segments.json",
+          "sha256": "6d300cc4208dc4931ab4d5779e58b1767ec561cf7f1f0b869e3ced09975e367c",
+          "bytes": 19017
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/sdmc:/switch/capture.bin.tickets.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/sdmc:/switch/capture.bin.tickets.json",
           "sha256": "35283de0d025f7753cedd62b38de3e6cc9532373fb8ac5e51fe0339570933210",
           "bytes": 249
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/sdmc:/switch/joint-main.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/sdmc:/switch/joint-main.jsonl",
           "sha256": "ba56663837ff28d80a53f6eaa9ab8542bb68e4241145043e4d65e7d1b6f56d06",
           "bytes": 1795
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/sdmc:/switch/me1-r0v3.cfg",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/sdmc:/switch/me1-r0v3.cfg",
           "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
           "bytes": 2
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/sdmc:/switch/me1-r0v3.scene",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/sdmc:/switch/me1-r0v3.scene",
           "sha256": "cd60ed2fa8c947cb05cb57b23884dea9390e4b6aec0add666e69bf842fc68da0",
           "bytes": 7
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/sdmc:/switch/present-waits.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/sdmc:/switch/present-waits.jsonl",
           "sha256": "e4c6a29eaabf5b1f94ca6c2a1aff4af1455159bcf0d015ee881dd1c8abbcd95c",
           "bytes": 754
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/sdmc:/switch/scene-loading.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/sdmc:/switch/scene-loading.json",
           "sha256": "48d81dc64f9015a774d94222b1f3be2273442eeb9e3793f628701c9872af43f7",
           "bytes": 2244
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/sdmc:/switch/scene-mark.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/sdmc:/switch/scene-mark.json",
           "sha256": "391a736f9f7992dfd7c47c51447bdd4cd51458fb54e40bb528fef8a235fe002b",
           "bytes": 2261
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-3035b22f652846e49cfa0799c6cd4e24/sdmc:/switch/scene-menu.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-five-cuts-011af3fe46fc44c98c63c809e8ea10d6/sdmc:/switch/scene-menu.json",
           "sha256": "5eccb6b0dc5e600b75934dcda8338a397c9ec0ba8a234be9566ac84949d9bc24",
           "bytes": 2244
         }
@@ -995,80 +1000,80 @@
     },
     {
       "mode": "cpuerror",
-      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203",
       "files": [
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/bank.log",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/bank.log",
           "sha256": "edb1f6f8cfe06c355c2caaba945c533ba3b1bb5bd26faf4762e2cb50ea8d9a73",
           "bytes": 694
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/breakdown-analysis.json",
-          "sha256": "389cf6ba1cb5385121ca9b2ddd592b2f99964c1f0cd18e69a14acc74982cc836",
-          "bytes": 25568
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/breakdown-analysis.json",
+          "sha256": "7fe35e7344e2d8cc3ea93e905bc9f6ff677c9dee1aaccb4a85f66d480b44bc10",
+          "bytes": 25552
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/main-analysis.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/main-analysis.json",
           "sha256": "8462a7730353c257a4fec2cb2a27b37e1568dd8728583adf9bed1a23a42b1f99",
           "bytes": 1797
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/sdmc:/switch/capture.bin.breakdown.json",
-          "sha256": "1c275faf38a642639b270e535c748d670975162575a87057afcdf9737590b575",
-          "bytes": 13344
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/sdmc:/switch/capture.bin.breakdown.json",
+          "sha256": "6f4d85117e29c7465620be05bd52c3119ada8fb5f65b877e07fcfcbd2ad7c43f",
+          "bytes": 13327
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/sdmc:/switch/capture.bin.cpu.json",
-          "sha256": "54e9f3ff5276aa1173e504b2f971e973c5c167b1deebdcd1c7e7ae7fe20f3b63",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/sdmc:/switch/capture.bin.cpu.json",
+          "sha256": "6daee8ffd359a2c3395b47cdfc7f0175b614572b490a1c44826b73f5663fee52",
           "bytes": 1246
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/sdmc:/switch/capture.bin.profile.json",
-          "sha256": "37e495ba2c5100360577d36a0c3013ec8cbf5c64d159931532a700596a205aac",
-          "bytes": 1285
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/sdmc:/switch/capture.bin.profile.json",
+          "sha256": "395d59a1de56248051966f0e7d2c323102fb2c0e376c62cb452e08ebbee823bb",
+          "bytes": 1283
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/sdmc:/switch/capture.bin.segments.json",
-          "sha256": "f3934285c090016ffb6d0f1795d7bd3ed87a0f42e42c828c9909609487f35104",
-          "bytes": 19010
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/sdmc:/switch/capture.bin.segments.json",
+          "sha256": "326c523a5247a7c3e513d3a568de1fa824bcd31a3d5771f42d147a71959756b8",
+          "bytes": 19019
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/sdmc:/switch/capture.bin.tickets.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/sdmc:/switch/capture.bin.tickets.json",
           "sha256": "35283de0d025f7753cedd62b38de3e6cc9532373fb8ac5e51fe0339570933210",
           "bytes": 249
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/sdmc:/switch/joint-main.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/sdmc:/switch/joint-main.jsonl",
           "sha256": "9dbbf6ee7295488fc64c9921fd92741a7909285c78b5db49c94b75f5f9a283f9",
           "bytes": 1593
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/sdmc:/switch/me1-r0v3.cfg",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/sdmc:/switch/me1-r0v3.cfg",
           "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
           "bytes": 2
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/sdmc:/switch/me1-r0v3.scene",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/sdmc:/switch/me1-r0v3.scene",
           "sha256": "cd60ed2fa8c947cb05cb57b23884dea9390e4b6aec0add666e69bf842fc68da0",
           "bytes": 7
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/sdmc:/switch/present-waits.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/sdmc:/switch/present-waits.jsonl",
           "sha256": "e4c6a29eaabf5b1f94ca6c2a1aff4af1455159bcf0d015ee881dd1c8abbcd95c",
           "bytes": 754
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/sdmc:/switch/scene-loading.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/sdmc:/switch/scene-loading.json",
           "sha256": "48d81dc64f9015a774d94222b1f3be2273442eeb9e3793f628701c9872af43f7",
           "bytes": 2244
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/sdmc:/switch/scene-mark.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/sdmc:/switch/scene-mark.json",
           "sha256": "391a736f9f7992dfd7c47c51447bdd4cd51458fb54e40bb528fef8a235fe002b",
           "bytes": 2261
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-2fb192c4d33a45f98c5368d599755895/sdmc:/switch/scene-menu.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cpuerror-934e1719c6a044df8657652a7b249203/sdmc:/switch/scene-menu.json",
           "sha256": "5eccb6b0dc5e600b75934dcda8338a397c9ec0ba8a234be9566ac84949d9bc24",
           "bytes": 2244
         }
@@ -1116,75 +1121,75 @@
     },
     {
       "mode": "noobs",
-      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3",
       "files": [
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/bank.log",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/bank.log",
           "sha256": "1c53d524cc9c1d1f3434da78b32e2672818dccafd9f7bdf4b70042295accb7c9",
           "bytes": 672
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/breakdown-analysis.json",
-          "sha256": "8cd0155173660b5934398068667f27bd478bad3c15c4ee3175f76fe77ac56daa",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/breakdown-analysis.json",
+          "sha256": "e949e5563b5ed361610be257b258e43a71b292706e2d6a3dd1388b448f80101a",
           "bytes": 2640
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/sdmc:/switch/capture.bin.breakdown.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/sdmc:/switch/capture.bin.breakdown.json",
           "sha256": "807849df1c0ce3ab755c5c1cea2baa1148da4189b7cd08b2997675464d8a71b4",
           "bytes": 2167
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/sdmc:/switch/capture.bin.cpu.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/sdmc:/switch/capture.bin.cpu.json",
           "sha256": "af4d5c89aa69aec9ab4ce4fcfc7474d62151cd14ae75ba89ebe487746dcf60c8",
           "bytes": 954
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/sdmc:/switch/capture.bin.profile.json",
-          "sha256": "4f5aaf95debe3b464a55ae7191e2b4aafe93ef602af8314ab7919914c435321f",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/sdmc:/switch/capture.bin.profile.json",
+          "sha256": "be2449b65c8c95e2c198a1d071cbd15f66b93c9b4b6e01a59be0557269e9c82e",
           "bytes": 800
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/sdmc:/switch/capture.bin.segments.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/sdmc:/switch/capture.bin.segments.json",
           "sha256": "d03474c717aebdcf838e2de1cc90d626d16053fd55c08b8c9e1ab11da9972ca1",
           "bytes": 189
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/sdmc:/switch/capture.bin.tickets.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/sdmc:/switch/capture.bin.tickets.json",
           "sha256": "953a2140af93ddeba2128a40f3b377b705c37d7b3c5843acd5ca859de17addb4",
           "bytes": 126
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/sdmc:/switch/joint-main.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/sdmc:/switch/joint-main.jsonl",
           "sha256": "bfc04ce835868f4a47f848d9e7fbbc11201d99bd3745fada37a74a426db3d283",
           "bytes": 534
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/sdmc:/switch/me1-r0v3.cfg",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/sdmc:/switch/me1-r0v3.cfg",
           "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
           "bytes": 2
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/sdmc:/switch/me1-r0v3.scene",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/sdmc:/switch/me1-r0v3.scene",
           "sha256": "cd60ed2fa8c947cb05cb57b23884dea9390e4b6aec0add666e69bf842fc68da0",
           "bytes": 7
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/sdmc:/switch/present-waits.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/sdmc:/switch/present-waits.jsonl",
           "sha256": "580c6bf22e3649a4c780ec434f1715f5420f31a046b5d37a2c598b240c4589e2",
           "bytes": 486
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/sdmc:/switch/scene-loading.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/sdmc:/switch/scene-loading.json",
           "sha256": "48d81dc64f9015a774d94222b1f3be2273442eeb9e3793f628701c9872af43f7",
           "bytes": 2244
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/sdmc:/switch/scene-mark.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/sdmc:/switch/scene-mark.json",
           "sha256": "391a736f9f7992dfd7c47c51447bdd4cd51458fb54e40bb528fef8a235fe002b",
           "bytes": 2261
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-a8beb565949c491ebf6106b19e19dcc6/sdmc:/switch/scene-menu.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-noobs-bb55ab541ced4b31a2dac3e0d83704d3/sdmc:/switch/scene-menu.json",
           "sha256": "5eccb6b0dc5e600b75934dcda8338a397c9ec0ba8a234be9566ac84949d9bc24",
           "bytes": 2244
         }
@@ -1215,80 +1220,80 @@
     },
     {
       "mode": "cut",
-      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136",
       "files": [
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/bank.log",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/bank.log",
           "sha256": "e6772c55893baf967a45a58d36a1de0cbe68bd7e43e47dc00c8613834dd1e394",
           "bytes": 740
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/breakdown-analysis.json",
-          "sha256": "490a307ab5525972273c4bbe4b5784f130ae40494fdebb8e8519afe72fceb714",
-          "bytes": 17965
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/breakdown-analysis.json",
+          "sha256": "035abcf202a98cf5b97049aff6b2ab3f13fcd15d7d1b9258bda504e2f9c531b0",
+          "bytes": 17953
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/main-analysis.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/main-analysis.json",
           "sha256": "590a73e6cabf21ab1b64a8d5beca830a0144ce372d11d9589631fb0144be5b82",
           "bytes": 1514
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/sdmc:/switch/capture.bin.breakdown.json",
-          "sha256": "192e2d23a8431052996f20acbbdfb9efd475ea4fb722c736538788041cc63704",
-          "bytes": 9675
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/sdmc:/switch/capture.bin.breakdown.json",
+          "sha256": "d4523f935f79083924e6bbc0ae05bb1b0552a678bc539b57c440b1f323e6bbb7",
+          "bytes": 9662
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/sdmc:/switch/capture.bin.cpu.json",
-          "sha256": "751585ed6a352fda4d8d87405564e0e69a1b0af494b7183aa9fd6d8028bc53c2",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/sdmc:/switch/capture.bin.cpu.json",
+          "sha256": "26dab9fce95c0ec3a6b45e3250f6491cbd9b0fb2b5d0f3b747b925032e6382d2",
           "bytes": 1245
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/sdmc:/switch/capture.bin.profile.json",
-          "sha256": "e6e4fb3f215987b1918e342ffab664a41a85a72a9db71b0e4a2e1a6ccefdfeeb",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/sdmc:/switch/capture.bin.profile.json",
+          "sha256": "26b1d9b3bf0b6bd5391951425e8f5d777d0a7f0e6ef2115305a29311ea31f341",
           "bytes": 1124
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/sdmc:/switch/capture.bin.segments.json",
-          "sha256": "9addf9df0d348368d0d6e90a75e3d234649b2a68e25c6ff0bf9bc9267c0b7b7a",
-          "bytes": 12813
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/sdmc:/switch/capture.bin.segments.json",
+          "sha256": "8eec14431ae1d8f00d5d3a194376ef3e6ef4a14f44765a94b2a8ad7de3b8b2e0",
+          "bytes": 12839
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/sdmc:/switch/capture.bin.tickets.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/sdmc:/switch/capture.bin.tickets.json",
           "sha256": "9d7a4255a510a04a72ed3787c7f89012ad8f866ba59962b6ad3c45301eccfb93",
           "bytes": 250
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/sdmc:/switch/joint-main.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/sdmc:/switch/joint-main.jsonl",
           "sha256": "cfa9f1a44361708a98536326a044c742cfe07e51f93d7fa51013a8c1407e0eb0",
           "bytes": 1409
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/sdmc:/switch/me1-r0v3.cfg",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/sdmc:/switch/me1-r0v3.cfg",
           "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
           "bytes": 2
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/sdmc:/switch/me1-r0v3.scene",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/sdmc:/switch/me1-r0v3.scene",
           "sha256": "cd60ed2fa8c947cb05cb57b23884dea9390e4b6aec0add666e69bf842fc68da0",
           "bytes": 7
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/sdmc:/switch/present-waits.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/sdmc:/switch/present-waits.jsonl",
           "sha256": "e4c6a29eaabf5b1f94ca6c2a1aff4af1455159bcf0d015ee881dd1c8abbcd95c",
           "bytes": 754
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/sdmc:/switch/scene-loading.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/sdmc:/switch/scene-loading.json",
           "sha256": "48d81dc64f9015a774d94222b1f3be2273442eeb9e3793f628701c9872af43f7",
           "bytes": 2244
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/sdmc:/switch/scene-mark.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/sdmc:/switch/scene-mark.json",
           "sha256": "391a736f9f7992dfd7c47c51447bdd4cd51458fb54e40bb528fef8a235fe002b",
           "bytes": 2261
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-66ad157395514b14856904eb030efbb9/sdmc:/switch/scene-menu.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-cut-59ad08ad02e24c63bc5c1c5d2d2a7136/sdmc:/switch/scene-menu.json",
           "sha256": "5eccb6b0dc5e600b75934dcda8338a397c9ec0ba8a234be9566ac84949d9bc24",
           "bytes": 2244
         }
@@ -1335,70 +1340,70 @@
     },
     {
       "mode": "writefail",
-      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d",
       "files": [
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14/bank.log",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d/bank.log",
           "sha256": "0271cdb4852ff075570da2ba1527a7f1c7fe3bbfb468be826f181d1fe8bae0fa",
           "bytes": 619
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14/sdmc:/switch/capture.bin.breakdown.json",
-          "sha256": "4d1b4a7a487e6f3380acfae624bcc7d5ade1295fed20f02b0148cec8ed28e777",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d/sdmc:/switch/capture.bin.breakdown.json",
+          "sha256": "3d32f2d49b0631f31ccb1a77f4e5fd0f927cb8db46e23b5e55ec1a07cbb7178c",
           "bytes": 512
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14/sdmc:/switch/capture.bin.cpu.json",
-          "sha256": "614750dbb1c4409cfbaa623170e0f97a88d557b5939eac9a3020bd5f29085a5f",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d/sdmc:/switch/capture.bin.cpu.json",
+          "sha256": "605d2c92845a3bb2f97e2a978a0a85953418b69c50c4cc02088e1bdaaba04642",
           "bytes": 512
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14/sdmc:/switch/capture.bin.profile.json",
-          "sha256": "aff65e6cb644dbd1ff2960063bdbb59fd2338efb13f4f34e934aaf898fd310fa",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d/sdmc:/switch/capture.bin.profile.json",
+          "sha256": "0fbef40e63dd3dfb662dc3f9965513f9088c9442e16c1c3a4692956d18a2c68a",
           "bytes": 512
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14/sdmc:/switch/capture.bin.segments.json",
-          "sha256": "e2fb781a264c24a370d4e02d102d4f4961915bd0f8991901c1a92674cebac6d2",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d/sdmc:/switch/capture.bin.segments.json",
+          "sha256": "83f59f212eb8140d1a63a4707f3cff97e383b2a4f29bae32413fbe3ed3d1376b",
           "bytes": 512
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14/sdmc:/switch/capture.bin.tickets.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d/sdmc:/switch/capture.bin.tickets.json",
           "sha256": "35283de0d025f7753cedd62b38de3e6cc9532373fb8ac5e51fe0339570933210",
           "bytes": 249
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14/sdmc:/switch/joint-main.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d/sdmc:/switch/joint-main.jsonl",
           "sha256": "c8ae726b3f76d38355e898869d1793f2c0e5100a10b1683d988ab1b9dfcc1f21",
           "bytes": 512
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14/sdmc:/switch/me1-r0v3.cfg",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d/sdmc:/switch/me1-r0v3.cfg",
           "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
           "bytes": 2
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14/sdmc:/switch/me1-r0v3.scene",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d/sdmc:/switch/me1-r0v3.scene",
           "sha256": "cd60ed2fa8c947cb05cb57b23884dea9390e4b6aec0add666e69bf842fc68da0",
           "bytes": 7
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14/sdmc:/switch/present-waits.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d/sdmc:/switch/present-waits.jsonl",
           "sha256": "d72d6c3f034fb3ba5501dcfec2be27bbd49f89d2a01c118e6b0eda1df7a71128",
           "bytes": 512
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14/sdmc:/switch/scene-loading.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d/sdmc:/switch/scene-loading.json",
           "sha256": "48d81dc64f9015a774d94222b1f3be2273442eeb9e3793f628701c9872af43f7",
           "bytes": 2244
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14/sdmc:/switch/scene-mark.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d/sdmc:/switch/scene-mark.json",
           "sha256": "391a736f9f7992dfd7c47c51447bdd4cd51458fb54e40bb528fef8a235fe002b",
           "bytes": 2261
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-7a0606d76e224a8bb0f0fbb760082a14/sdmc:/switch/scene-menu.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-writefail-5e4c8c99a22f4cd8bc4da61f96d2463d/sdmc:/switch/scene-menu.json",
           "sha256": "5eccb6b0dc5e600b75934dcda8338a397c9ec0ba8a234be9566ac84949d9bc24",
           "bytes": 2244
         }
@@ -1406,80 +1411,80 @@
     },
     {
       "mode": "inflight",
-      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a",
       "files": [
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/bank.log",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/bank.log",
           "sha256": "565df2ac1ee0d9dab1ef810d8df04a65bb201ea917c03c05c93c2bc1aea15e92",
           "bytes": 718
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/breakdown-analysis.json",
-          "sha256": "b35ef6983522e4cf478bed85616b326828cc67efe265375caf44b6634c21aac4",
-          "bytes": 25561
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/breakdown-analysis.json",
+          "sha256": "93470bacf880a6c09150ef2d41b904d0d6c8fbace5f19660f55e14f8a3557a02",
+          "bytes": 25557
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/main-analysis.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/main-analysis.json",
           "sha256": "0f0a74b46d4eba0ebdf14cd23fbed3c9f985dae0484fe487952aeb981c579b95",
           "bytes": 1911
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/sdmc:/switch/capture.bin.breakdown.json",
-          "sha256": "9ed3c62075d5d55da9897fb937dd4b76a20dc4149d6f6fe1d4ec5a4df77ae8d6",
-          "bytes": 13336
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/sdmc:/switch/capture.bin.breakdown.json",
+          "sha256": "23865d51f56f689e4f1c5abaf7790b50edaaa601e1aa76d2b889789d3625da63",
+          "bytes": 13332
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/sdmc:/switch/capture.bin.cpu.json",
-          "sha256": "99810ed5af89582fe34ada2aa3eba4838b537bc6d976bc1f5dbbe7167f12d508",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/sdmc:/switch/capture.bin.cpu.json",
+          "sha256": "362d040a25eb7d528c4c803dd5ab0580a42912905ffcda65860407aad47288ce",
           "bytes": 1246
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/sdmc:/switch/capture.bin.profile.json",
-          "sha256": "d2d80b4adec851f19b4014505bda6e16c6cfaa0d37c558ab80402e852574884a",
-          "bytes": 1285
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/sdmc:/switch/capture.bin.profile.json",
+          "sha256": "23b6d8f13d7e3dc122dfa3fb7579b09716a5cd3857f89cea94921f40831b2e49",
+          "bytes": 1283
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/sdmc:/switch/capture.bin.segments.json",
-          "sha256": "47907e9ea18968152cf59b3e50e243bf6878e3081593221ef2fbfa8b3f8c6cb2",
-          "bytes": 18928
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/sdmc:/switch/capture.bin.segments.json",
+          "sha256": "3e5a7c6c769c4eca8c1106c498ab4f13c1b21644724b5c753cee1733c86d149c",
+          "bytes": 19016
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/sdmc:/switch/capture.bin.tickets.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/sdmc:/switch/capture.bin.tickets.json",
           "sha256": "35283de0d025f7753cedd62b38de3e6cc9532373fb8ac5e51fe0339570933210",
           "bytes": 249
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/sdmc:/switch/joint-main.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/sdmc:/switch/joint-main.jsonl",
           "sha256": "acdb8fc7e69e08bf260225ee4fb36a99997e051cc808a0464ad803c605a80643",
           "bytes": 1719
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/sdmc:/switch/me1-r0v3.cfg",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/sdmc:/switch/me1-r0v3.cfg",
           "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
           "bytes": 2
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/sdmc:/switch/me1-r0v3.scene",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/sdmc:/switch/me1-r0v3.scene",
           "sha256": "cd60ed2fa8c947cb05cb57b23884dea9390e4b6aec0add666e69bf842fc68da0",
           "bytes": 7
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/sdmc:/switch/present-waits.jsonl",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/sdmc:/switch/present-waits.jsonl",
           "sha256": "e4c6a29eaabf5b1f94ca6c2a1aff4af1455159bcf0d015ee881dd1c8abbcd95c",
           "bytes": 754
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/sdmc:/switch/scene-loading.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/sdmc:/switch/scene-loading.json",
           "sha256": "48d81dc64f9015a774d94222b1f3be2273442eeb9e3793f628701c9872af43f7",
           "bytes": 2244
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/sdmc:/switch/scene-mark.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/sdmc:/switch/scene-mark.json",
           "sha256": "391a736f9f7992dfd7c47c51447bdd4cd51458fb54e40bb528fef8a235fe002b",
           "bytes": 2261
         },
         {
-          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-6130e0bf68ca4feab4b026156b3c5371/sdmc:/switch/scene-menu.json",
+          "path": "/mnt/v/masseffect/me1-sw2/out/t3213/run-inflight-9b483ef0096d405d98b836505161cf4a/sdmc:/switch/scene-menu.json",
           "sha256": "5eccb6b0dc5e600b75934dcda8338a397c9ec0ba8a234be9566ac84949d9bc24",
           "bytes": 2244
         }
@@ -1529,6 +1534,15 @@
     }
   ],
   "contract": {
+    "hud": {
+      "registered_writers": 7,
+      "joint_main_registered_once": true,
+      "pending": "Guardando until final cut and durable closure of all seven streams",
+      "saved": "Three complete CP tickets; no failure; valid CP/profile/sample/segment/breakdown totals; final cut; lift_capture_exit_closed and no exit error",
+      "error": "Retain first cause and valid count; late error increments revision",
+      "visual_ack": "Read revision before text; cache with rendered frame; acknowledge only after successful presentation",
+      "scene_status": "lift_scene_status_text in persistent overlay"
+    },
     "minimum_cuts": 4,
     "indices": "C0..C3 consecutive real RV_FRAME; retain further real cuts until post-DONE3 edge",
     "done3_cut_count": "Number of cuts already observed when the third distinct selected ticket completes; UINT64_MAX if absent",
