@@ -26,3 +26,12 @@ assert all(x['git_blob_sha256']==x['sha256_before']==x['sha256_after'] for x in 
 shutil.copyfile(B/'backend.o',O/'backend.o')
 archive=O/'libt3298-changed.a';subprocess.run(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar','rcs',str(archive),str(O/'backend.o')],check=True)
 (O/'objects.json').write_text(json.dumps(dict(commit=c,backend_sha256=hashlib.sha256((O/'backend.o').read_bytes()).hexdigest(),archive_sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),scope='Changed backend object only; NOT a drop-in full renderer archive. All inline Snapshots consumers need rebuilding before an NRO.'),indent=2));print('PASS complete Switch backend, generated receipt, changed-object archive')
+
+selection=json.loads((R/'out/t3264/link-selection.json').read_text())
+row=next(r for r in selection['objects'] if r['member']=='lift_session.o')
+rec=json.loads(Path(row['receipt']).read_text());sr=rec['sources'][0];oldroot=sr['local_path'][:-len(sr['git_path'])].rstrip('/')
+gp='runtime/switch/source/lift_capture_exit.c';src=S/gp;obj=B/'lift_capture_exit.o';dep=B/'lift_capture_exit.d';cmd=[x.replace(oldroot,str(S))for x in rec['command']]
+for flag,value in [('-c',str(src)),('-o',str(obj)),('-MF',str(dep))]:cmd[cmd.index(flag)+1]=value
+headers=[('runtime/switch/source/'+n,str(S/'runtime/switch/source'/n))for n in ['lift_capture_exit.h','lift_session.h']]
+receipt,rc,stdout,stderr=compile_with_receipt(object_path=str(obj),object_name='lift_capture_exit.o',receipt_path=str(O/'lift_capture_exit.receipt.json'),command=cmd,source_repo=str(R),source_commit=c,sources=[(gp,str(src))],headers=headers,depfile=str(dep),depfile_repo_root=str(S))
+(O/'lift_capture_exit.log').write_text(stdout+stderr);assert rc==0,stderr[-5000:];shutil.copyfile(obj,O/'lift_capture_exit.o');print('PASS Switch capture exit object')
