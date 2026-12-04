@@ -17,7 +17,7 @@ def function(path,name):
   for pos in range(sec[4],sec[4]+sec[5],sec[9]):
    address,info,addend=struct.unpack_from('<QQq',b,pos)
    if start<=address<end:
-    raw[address-start:address-start+4]=b'\0'*4;relocations.append((address-start,info&0xffffffff,addend))
+    raw[address-start:address-start+4]=b'\0'*4;relocations.append((address-start,info&0xffffffff,addend,syms[info>>32][0]))
  return bytes(raw),relocations
 out=Path(sys.argv[1]);root=Path('/mnt/v/masseffect/me1-sw2');manifest=root/'out/t2592-thor-01/thor-manifest.json';m=json.loads(manifest.read_text())
 def walk(x):
