@@ -58,8 +58,9 @@ int main(int argc,char**argv){
    lift_r0v3_admit(t,1);r0s_stop(&stale);assert(lift_r0v3_ticket_allowed(t));lift_joint_admit(t);
    lift_joint_present_begin(1,t);lift_joint_wait(t);
    if(t==101)event(RV_FRAME); // C0
-   cp.run([&]{event(RV_BIND,t,t+1000);T3018::Enter(t,t+1000);{T3018::Packet p(0,0xc0001000);}T3018::Leave();event(RV_CP_DONE,t);});
-   if(t<103)event(RV_FRAME); // C1,C2
+   cp.run([&]{event(RV_BIND,t,t+1000);T3018::Enter(t,t+1000);{T3018::Packet p(0,0xc0001000);}});
+   if(t<103)event(RV_FRAME); // C1,C2 cross a live CP segment
+   cp.run([&]{T3018::Leave();event(RV_CP_DONE,t);});
    if(!drain||t!=103)lift_joint_present_end(1,t,1);
   }
   assert(lift_capture_cp_status()==0);assert(!lift_capture_image_claim(&mark));
