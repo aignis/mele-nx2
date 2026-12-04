@@ -3,7 +3,7 @@ import subprocess,tarfile,io,json,hashlib,fcntl,resource,argparse,re
 from compose import compose
 BASE='d756acd9ad3ba0cab0877cafb0dec3c987e0f774'
 def main():
- p=argparse.ArgumentParser();p.add_argument('--commit',required=True);p.add_argument('--composition-seed',type=Path);p.add_argument('--out',type=Path,required=True);a=p.parse_args();resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+ p=argparse.ArgumentParser();p.add_argument('--commit',required=True);p.add_argument('--composition-seed',type=Path);p.add_argument('--tree-seed',type=Path);p.add_argument('--out',type=Path,required=True);a=p.parse_args();resource.setrlimit(resource.RLIMIT_CORE,(0,0))
  g=['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git'];blob=lambda pin,path:subprocess.check_output([*g,'show',pin+':'+path])
  out=a.out;out.mkdir(parents=True,exist_ok=False);s=out/'source';s.mkdir();sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
  for pin,paths in [(BASE,['runtime','scripts/t2039','scripts/t1987/cache-fixture.c']),(a.commit,['runtime/cpp','tests/t2995'])]:
@@ -74,7 +74,9 @@ def main():
  seed_compositions=[]
  if a.composition_seed:
   seed=json.loads(a.composition_seed.read_text())
-  for record in seed['compositions']:
+  if a.tree_seed:
+   seed_receipt=json.loads((a.tree_seed/'receipt.json').read_text());seed_tree=a.tree_seed/'source/tree.cpp';assert sha(seed_tree)==seed_receipt['inputs']['tree.cpp'];(s/'tree.cpp').write_bytes(seed_tree.read_bytes());seed_compositions=list(seed['compositions'])
+  for record in ([] if a.tree_seed else seed['compositions']):
    result=compose(int(record['pc'],16),generated,root,(s/'tree.cpp').read_text());assert result is not None
    text,actual=result;assert actual==record,(actual,record);(s/'tree.cpp').write_text(text);seed_compositions.append(record)
  inputs={str(p.relative_to(s)):sha(p) for p in s.rglob('*') if p.is_file()};commands=[]
