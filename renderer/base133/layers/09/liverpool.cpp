@@ -1,4 +1,5 @@
 #include "t3077_admission.h"
+#include "t3147_capture.h"
 #include "t3018_profile.h"
 #include "t2736_hooks.h"
 #include "candidate115.h"
@@ -195,7 +196,7 @@ void Liverpool::Process(std::stop_token stoken) {
                     }
 #endif
                     VideoCore::EndCapture(); capture_open = false;
-                    if (rasterizer) { rasterizer->OnSubmit(); rasterizer->Flush(); }
+                    if (rasterizer) { {T3157::Scope scope(T3157::OnSubmit,0,257,0,completed_ticket);rasterizer->OnSubmit();} {T3157::Scope scope(T3157::Flush,0,257,0,completed_ticket);rasterizer->Flush();} }
                 }
 
                 std::scoped_lock lock{queue.m_access};
@@ -935,6 +936,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 break;
             }
             case PM4ItOpcode::WaitRegMem: {
+                T3157::Scope wait_scope(T3157::WaitRegMem);
                 const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
                 // ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
                 // Optimization: VO label waits are special because the emulator
@@ -1271,7 +1273,8 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             break;
         }
         case PM4ItOpcode::WaitRegMem: {
-            const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
+            T3157::Scope wait_scope(T3157::WaitRegMem);
+                const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
             ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
             while (!wait_reg_mem->Test(regs.reg_array)) {
                 YIELD_ASC(vqid);
@@ -1434,6 +1437,7 @@ u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& publishe
         } catch (...) { submit_cv.notify_all(); throw; }
         const u64 ticket = ++cp_submit_requested;
         prepared.back().promise().completion_ticket = ticket;
+        lift_r0v3_admit(ticket,prepared.size()); // Both admission locks still held; generation precedes RV_BIND.
         for(size_t i=0;i<prepared.size();++i){
             T2736::Emit(RV_BIND,this,prepared[i].address(),nullptr,ticket);
             if(i<buffers.size()){const auto& [d,c]=buffers[i];
@@ -1668,7 +1672,7 @@ void Liverpool::Process(std::stop_token stoken) {
                     }
 #endif
                     VideoCore::EndCapture(); capture_open = false;
-                    if (rasterizer) { rasterizer->OnSubmit(); rasterizer->Flush(); }
+                    if (rasterizer) { {T3157::Scope scope(T3157::OnSubmit,0,257,0,completed_ticket);rasterizer->OnSubmit();} {T3157::Scope scope(T3157::Flush,0,257,0,completed_ticket);rasterizer->Flush();} }
                 }
 
                 std::scoped_lock lock{queue.m_access};
@@ -2370,6 +2374,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 break;
             }
             case PM4ItOpcode::WaitRegMem: {
+                T3157::Scope wait_scope(T3157::WaitRegMem);
                 const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
                 // ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
                 // Optimization: VO label waits are special because the emulator
@@ -2699,7 +2704,8 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             break;
         }
         case PM4ItOpcode::WaitRegMem: {
-            const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
+            T3157::Scope wait_scope(T3157::WaitRegMem);
+                const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
             ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
             while (!wait_reg_mem->Test(regs.reg_array)) {
                 YIELD_ASC(vqid);
@@ -2803,6 +2809,7 @@ u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& publishe
         } catch (...) { submit_cv.notify_all(); throw; }
         const u64 ticket = ++cp_submit_requested;
         prepared.back().promise().completion_ticket = ticket;
+        lift_r0v3_admit(ticket,prepared.size()); // Both admission locks still held; generation precedes RV_BIND.
         submit_cv.notify_all();
         return ticket;
     } catch (...) {
