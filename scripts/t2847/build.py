@@ -1,7 +1,7 @@
 """Build paired dispatch objects with source/transform receipts, retaining peers by hash."""
 from pathlib import Path
 import subprocess,sys,json,hashlib,shutil,os
-W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2847';B=Path('/tmp/me1-build/t2847');C=sys.argv[1];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2847';B=Path('/home/icasula/me1-build/t2847');B.mkdir(parents=True,exist_ok=True);C=sys.argv[1];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert json.loads((O/'directed.json').read_text())['status']=='PASS'
 os.environ.update(GIT_DIR=str(R/'.git/worktrees/wt-e1-plan-runtime'),GIT_COMMON_DIR=str(R/'.git'),GIT_WORK_TREE=str(W));sys.path.insert(0,str(W/'scripts/t1987'));from compile_with_receipt import compile_with_receipt
 src=O/'dispatch_gen.c';original=R/'out/t2354-f41/dispatch/dispatch_gen.c';script=W/'scripts/t2847/transform.py'
