@@ -1,0 +1,195 @@
+{
+  "commit": "21b43609e0c1a214140f20e11e9126c5f3948fb0",
+  "fixture": "97315d84",
+  "images": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3260-21b43609e0c1-normal-progress.png",
+      "sha256": "ae1d56f52ec996de424d07598740239ae9deefdfdf6551de50ec2710e4c3e272"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3260-21b43609e0c1-normal-saved.png",
+      "sha256": "35c75bda564151d04c91fabdd1db9d9a4d7c34501606181fb55953bb3044d0be"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3260-21b43609e0c1-normal-saved-hidden.png",
+      "sha256": "31e54a0e029ab2bf6dfd773215fc1b030a402246226a70e11f3a7fa8ccfef39b"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3260-21b43609e0c1-fail-progress.png",
+      "sha256": "ae1d56f52ec996de424d07598740239ae9deefdfdf6551de50ec2710e4c3e272"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3260-21b43609e0c1-fail-failure.png",
+      "sha256": "85ca6f90708c2a9edb7a5e165373ee92518d6d2f4b292e5e37032e5261102c57"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3260-21b43609e0c1-fail-failure-hidden.png",
+      "sha256": "a469272ea43e1365a2387b9c9e6e03746f60b573f4e0e78979560f69297fda48"
+    }
+  ],
+  "commands": [
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3260",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3260/fixture.c",
+      "-o",
+      "/tmp/me1-build/t3260/fixture.o"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3260",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3260/lift_autobench.c",
+      "-o",
+      "/tmp/me1-build/t3260/lift_autobench.o"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3260",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3260/lift_capture_exit.c",
+      "-o",
+      "/tmp/me1-build/t3260/lift_capture_exit.o"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3260",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3260/lift_off_bench.c",
+      "-o",
+      "/tmp/me1-build/t3260/lift_off_bench.o"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3260",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3260/lift_session.c",
+      "-o",
+      "/tmp/me1-build/t3260/lift_session.o"
+    ],
+    [
+      "g++",
+      "-std=c++20",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3260",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3260/facade.cpp",
+      "-o",
+      "/tmp/me1-build/t3260/facade.o"
+    ],
+    [
+      "g++",
+      "-std=c++20",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3260",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3260/visual.cpp",
+      "-o",
+      "/tmp/me1-build/t3260/visual.o"
+    ]
+  ],
+  "full_overlay_commands": [
+    [
+      "gcc",
+      "-std=gnu11",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-c",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source/lift_overlay.c",
+      "-o",
+      "/tmp/me1-build/t3260/full-overlay-native.o"
+    ],
+    [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-std=gnu11",
+      "-D__SWITCH__",
+      "-march=armv8-a",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-c",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source/lift_overlay.c",
+      "-o",
+      "/tmp/me1-build/t3260/full-overlay-switch.o"
+    ]
+  ],
+  "limits": "T3256 timer/IO fixture + production overlay body + T3237 rasterizer path.\nSynthetic clock, telemetry, scene and launcher. No NRO or physical execution.\n",
+  "tasks": [
+    "T3260",
+    "T3262"
+  ],
+  "status": "PASS_FULL_OVERLAY_NATIVE_SWITCH_AND_VISUAL_BANK",
+  "legibility": "Inspected full 1280x720 progress, saved and write-error images; complete OFF text readable, menu closed.",
+  "ack": "Bank invokes production FpsHud::State::Presented after framebuffer output; final exit denied at 201999 ms and allowed at 202000 ms.",
+  "saving_limit": "T3258 closes its receipt synchronously; the frame labelled saving is already shared-closed. It is not evidence of an asynchronous pending-save frame.",
+  "source_bindings": [
+    {
+      "path": "runtime/switch/source/lift_overlay.c",
+      "commit": "21b43609e0c1a214140f20e11e9126c5f3948fb0",
+      "sha256": "3c0a7745f9e1a990ba7d898a857b19e92ce6daf75f35f9839be5fb598005cb41",
+      "blob_matches": true
+    },
+    {
+      "path": "runtime/switch/source/lift_overlay.h",
+      "commit": "21b43609e0c1a214140f20e11e9126c5f3948fb0",
+      "sha256": "05a0d4f3fafad3d1d831ade5dbbe4170ba086b0e24e54928597f0a4cc1cb0c3b",
+      "blob_matches": true
+    },
+    {
+      "path": "renderer/base133/layers/01/t8_fps_hud.h",
+      "commit": "21b43609e0c1a214140f20e11e9126c5f3948fb0",
+      "sha256": "6e0c386bd9da13c7f652b8e7c56ad0cef9a8d1eca995dced3c7b5beddece0600",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t3260/bank.py",
+      "commit": "21b43609e0c1a214140f20e11e9126c5f3948fb0",
+      "sha256": "225b53e9e11c78a8cdbc965f598b3de788256600846339b7399cd91a8f6d5d2c",
+      "blob_matches": true
+    }
+  ]
+}
