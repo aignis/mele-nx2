@@ -13,6 +13,8 @@ const char *lift_session_build(void){return "11111111111111111111111111111111";}
 const char *lift_session_run(void){return "22222222222222222222222222222222";}
 int lift_session_path(char *out,size_t cap,const char *name){snprintf(out,cap,"%s/%s",getenv("BANK_OUT"),name);return 1;}
 int lift_telemetry_errno(void){return 0;}
+int lift_capture_image_arm(uint64_t mark){return 1;}
+void lift_capture_image_ready(void){}
 int lift_diag_enabled(void){return 0;}
 int lift_capture_cp_transition(uint64_t g){assert(g==18);assert(lift_capture_phase()==LIFT_CAPTURE_TRANSITION);transition_calls++;return transition_ready;}
 int lift_capture_cp_status(void){return finished;}
