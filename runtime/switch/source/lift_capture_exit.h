@@ -12,6 +12,8 @@ int lift_capture_exit_begin(unsigned expected_streams);
 /* Call arm after begin, BEFORE streams close. Adds image+receipt to exit gate.
  * ready only after ALL measurement windows end; claim is one-shot. */
 int lift_capture_image_arm(uint64_t mark);
+/* Ready/unclaimed images expire after 10s of exit polling; late claims/saves
+ * are rejected. Claimed GPU callbacks remain owned until save/fail returns. */
 void lift_capture_image_ready(void);
 int lift_capture_image_claim(uint64_t *mark);
 void lift_capture_image_fail(const char *stage,int cause);
