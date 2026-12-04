@@ -1,4 +1,4 @@
-ï»¿from pathlib import Path
+from pathlib import Path
 import subprocess,json,hashlib,argparse,shutil,fcntl,re,os,resource
 p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--commit',required=True);a=p.parse_args();resource.setrlimit(resource.RLIMIT_CORE,(0,0));out=a.out;out.mkdir(parents=True,exist_ok=False);s=out/'source';s.mkdir()
 root=Path('/mnt/v/masseffect/me1-sw2');prior=root/'out/t2901/final-block';proof=json.loads((prior/'receipt.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
