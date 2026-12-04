@@ -1,0 +1,155 @@
+{
+  "task": "T2794",
+  "capture": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2797\\console\\me1\\runs\\baad86aa0ee24dd14ad4c37e39050755\\885ad5f3ce60c3c8f86a86fbc76146fb\\r0v3-1796374951371948448.bin.partial",
+    "bytes": 110560,
+    "sha256": "122cb7bde4fd5184ff0746016fe4d7e658a9d78ba83754ee4142bffc9cf1afd7",
+    "nro_sha256": "b9bfef7e0ce0d30be037f290450b5911a5b5fc0d1b57e7b7de0dea6f0a5dd277",
+    "build": "baad86aa0ee24dd14ad4c37e39050755"
+  },
+  "source_identities": {
+    "reader": {
+      "commit": "ed998905c36d247f1493672285308a901796c195",
+      "path": "scripts/t2736/read.py",
+      "sha256": "ecc7c76870c4fa29d28a08b54fc96c33315af98a476576817ecc5b64afad9325"
+    },
+    "temporal": {
+      "commit": "f9fd7bc8a98b2be4eff6fdda770a5cdf5b2cbfeb",
+      "path": "scripts/t2755/consume.py",
+      "sha256": "ded64a2ae6b79dafbe532ffc7d1ff599ef3784976dd988b167875b79eb5a48c3"
+    },
+    "native": {
+      "commit": "3ddd3efefa001c711074e904d462fed58b8031ae",
+      "path": "scripts/t2793/consume.py",
+      "sha256": "64b88622f16d01b8a3e31ae57925ad43376f547b2e2472e946bffd28431f7d42"
+    }
+  },
+  "header": {
+    "source_commit": "cfaca00ba08c6cfa315fbcbfbd914a2473ca9c26",
+    "budget": 268435456,
+    "queue_cells": 256
+  },
+  "timing": {
+    "measurable_intervals": [],
+    "reason": "V3 records contain sequence/order, not per-event timestamps; +120 is schema version 1, not time.",
+    "missing_for_75ms": "Comparable CP task/ticket start and completion timestamps with clock scale and profiler frame/window correlation; representative completed windows, diagnostic overhead accounted for.",
+    "header_decode_timing": "Not measured and cannot represent renderer cost"
+  },
+  "version_issues": [],
+  "isolated_native_headers": 529,
+  "consumers": {
+    "T2755": {
+      "status": "REJECTED",
+      "reason": "V3_REJECTED:CAPTURE_FAILED:queue_capacity",
+      "dispatched": 0
+    },
+    "T2793": {
+      "status": "REJECTED",
+      "reason": "V3_REJECTED:CAPTURE_FAILED:queue_capacity"
+    }
+  },
+  "reader_errors": [
+    "CAPTURE_FAILED:queue_capacity"
+  ],
+  "end": {
+    "reason": 1,
+    "name": "queue_capacity",
+    "enqueued": 554,
+    "written": 554,
+    "dropped": 0,
+    "event_ids": 555,
+    "frames": 1
+  },
+  "payload_hashes_verified": 555,
+  "end_prefix_hash_verified": true,
+  "wire_records": 555,
+  "complete_events": 554,
+  "counts": {
+    "SEND": 4,
+    "OWN": 2,
+    "BIND": 6,
+    "ENTER": 4,
+    "STREAM": 2,
+    "PACKET": 529,
+    "GPU_RECORD": 2,
+    "LEAVE": 3,
+    "CP_DONE": 1,
+    "FRAME": 1
+  },
+  "cut": {
+    "offset": 110560,
+    "remaining": 0,
+    "reason": "END_CAPTURE_FAILURE"
+  },
+  "last_wire": {
+    "offset": 110272,
+    "end": 110560,
+    "kind": "END",
+    "seq": 555,
+    "event_id": 0,
+    "payload_bytes": 128,
+    "fragment_offset": 0,
+    "event_payload_bytes": 128
+  },
+  "wire_sequence_contiguous": true,
+  "epochs": [
+    1796374951371948448
+  ],
+  "tickets": [
+    2,
+    3
+  ],
+  "open_tasks": [
+    [
+      312071290880,
+      312272224304
+    ]
+  ],
+  "completed_tasks": 3,
+  "streams": [
+    {
+      "declared_words": 1475,
+      "observed_words": 1475,
+      "stream": 312272158752,
+      "source": 312071290880,
+      "task": 312272158720,
+      "version": 8
+    },
+    {
+      "declared_words": 1205,
+      "observed_words": 1205,
+      "stream": 312272160032,
+      "source": 312071290880,
+      "task": 312272160000,
+      "version": 306
+    }
+  ],
+  "packet_issues": [],
+  "limits": [
+    "Original partial retained unchanged; no fabricated END or accepted prefix.",
+    "Strict consumers reject capture failure before native decoding or backend dispatch; isolated headers are diagnostic only.",
+    "No renderer/backend timing attribution to header decoding."
+  ],
+  "source_commit": "1cdc2a096fb0e417ce1405bee25ff05c2e9b9f48",
+  "script_sha256": "66df834458f1d63a24ca94817fd990ecdc8f88f9e62dfb46772d55e0381de509",
+  "source_matches_blob": true,
+  "command": "python V:/masseffect/me1-sw2/out/t2794/source/analyze.py --repo V:/masseffect/me1-sw2 --handoff V:/masseffect/me1-sw2/out/t2797/cp-handoff.json --output V:/masseffect/me1-sw2/out/t2794 --decoder V:/masseffect/me1-sw2/out/t2793/native/decode",
+  "artifacts": {
+    "reader.json": {
+      "bytes": 1055350,
+      "sha256": "75c5d2c405fc411c6f20d895391f749c9103184e13a807405038359136679ba7"
+    },
+    "wire-records.json": {
+      "bytes": 109540,
+      "sha256": "738bc21c9fc8b3a383569ab5526844a750f03087c2733a0fc91a4056e45573ed"
+    },
+    "result.json": {
+      "bytes": 519077,
+      "sha256": "347244365634856e0ae4e10eaa6d07891f551ef71fcc72b9fd0138b6c3393b66"
+    },
+    "isolated-native-headers.json": {
+      "bytes": 48664,
+      "sha256": "bb662d84a0278419bb24a3d70a1b5619b6d50cf2f748ea8041834313408bfee1"
+    }
+  }
+}
