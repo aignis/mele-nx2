@@ -6,11 +6,20 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-int lift_threads_sample_cpu(char *p,size_t n,int f){(void)f;return snprintf(p,n,"cpu_total=100");}
+#include <pthread.h>
+int lift_threads_sample_cpu(char *p,size_t n,int f){(void)f;
+#ifdef NO_CPU
+(void)p;(void)n;return 0;
+#else
+return snprintf(p,n,"cpu_total=100");
+#endif
+}
 static int stopped;
 #ifdef PRESENTATION
 static int reads;
+static void *contend(void *unused){(void)unused;assert(!lift_profile_sample(6,0));return 0;}
 int lift_vc_presentation_snapshot(LiftVcPresentationSnapshot *p){
+ pthread_t t;assert(!pthread_create(&t,0,contend,0));pthread_join(t,0);
  assert(p->size==sizeof *p && p->version==1); memset(p,0,sizeof *p);p->size=sizeof *p;p->version=1;
  p->generation=3;p->last_sequence=7;p->completed=5;p->images=3;p->blanks=2;p->failed=2;p->host_sequence=3;p->state=2;p->profile.frames=22;
 #ifdef RACING
@@ -46,7 +55,7 @@ int main(void){
 #ifdef PRESENTATION
  assert(strstr(text,"presentation_images=3 presentation_blanks=2 presentation_failed=2"));
  assert(strstr(text,"presentation_generation=3"));
-#ifdef RACING
+#if defined(RACING) || defined(NO_CPU)
  assert(strstr(text,"cpu_snapshot_coherent=0"));
 #else
  assert(strstr(text,"cpu_snapshot_coherent=1"));

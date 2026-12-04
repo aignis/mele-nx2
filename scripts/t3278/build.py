@@ -11,7 +11,7 @@ for name in ['lift_session','lift_profile_integration']:
  probe=cmd.copy();probe[probe.index('-c')]='-M';subprocess.run(probe,check=True,capture_output=True)
  paths=dep.read_text().replace('\\\n',' ').split(':',1)[1].split();headers=[]
  for path in paths:
-  q=Path(path)
+  q=Path(path).resolve()
   if q.is_file() and q.is_relative_to(S) and q!=S/src:headers.append((q.relative_to(S).as_posix(),str(q)))
  receipt,rc,stdout,stderr=compile_with_receipt(object_path=str(obj),object_name=name+'.o',receipt_path=str(O/(name+'.receipt.json')),command=cmd,source_repo=str(R),source_commit=c,sources=[(src,str(S/src))],headers=headers,depfile=str(dep),depfile_repo_root=str(S))
  (O/(name+'.log')).write_text(stdout+stderr);assert rc==0,stderr
