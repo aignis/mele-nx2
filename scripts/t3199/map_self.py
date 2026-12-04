@@ -1,5 +1,5 @@
 ﻿"""Map delta preflight: reuse T2643 input-section parser; no ISA rule changes.
-T3196 comparator artifact path is still required for final integration.
+T3196 hash-census comparator is implemented separately in compare.py.
 """
 import hashlib,json,re
 from pathlib import Path
@@ -14,4 +14,5 @@ def parse(path):
  assert rows
  return rows
 p=R/'out/t2643/switch.map';a=parse(p);b=parse(p);added=sorted(set(b)-set(a));removed=sorted(set(a)-set(b));assert not added and not removed
-(O/'map-self-comparison.json').write_text(json.dumps(dict(status='PASS_T2643_SELF_ZERO_CHANGES',map=str(p),map_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),parsed_records=len(a),added=added,removed=removed,parser_reference='scripts/t2643/isa.py',T3196_artifact_pending=True,limits='Map preflight only; not ISA audit or final delta determination.'),indent=2)+'\n');print('PASS T2643 self map:',len(a),'records; zero changes; T3196 integration pending')
+(O/'map-self-comparison.json').write_text(json.dumps(dict(status='PASS_T2643_SELF_ZERO_CHANGES',map=str(p),map_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),parsed_records=len(a),added=added,removed=removed,parser_reference='scripts/t2643/isa.py',T3196_artifact_pending=False,limits='Map preflight only; not ISA audit or final delta determination.'),indent=2)+'\n');print('PASS T2643 self map:',len(a),'records; zero changes; hash-census comparison in compare.py')
+
