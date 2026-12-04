@@ -167,14 +167,9 @@ int lift_session_append_audio(const char *data, unsigned long size, int final) {
     }
     unlock(&profile_lock); return ok;
 }
-int lift_session_append_profile(const char *data, unsigned long size, int final) {
+static int append_profile_locked(const char *data, unsigned long size, int final) {
     enum { MARKER_RESERVE = 160 };
     unsigned long limit = (final ? PROFILE_LIMIT : PROFILE_LIMIT - PROFILE_FINAL_RESERVE) - MARKER_RESERVE;
-    if (__atomic_exchange_n(&profile_lock, 1, __ATOMIC_ACQUIRE)) {
-        __atomic_store_n(&writer_busy, 1, __ATOMIC_RELAXED);
-        __atomic_store_n(&telemetry_errno, EBUSY, __ATOMIC_RELEASE);
-        __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE); return 0;
-    }
     int ok = 0;
     if (session_active && telemetry_fd < 0
 #ifdef ME1_DISABLE_SD_LOGS
@@ -193,8 +188,19 @@ int lift_session_append_profile(const char *data, unsigned long size, int final)
             }
         }
     }
+    return ok;
+}
+int lift_session_append_profile(const char *data, unsigned long size, int final) {
+    if (__atomic_exchange_n(&profile_lock, 1, __ATOMIC_ACQUIRE)) {
+        __atomic_store_n(&writer_busy, 1, __ATOMIC_RELAXED);
+        __atomic_store_n(&telemetry_errno, EBUSY, __ATOMIC_RELEASE);
+        __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE); return 0;
+    }
+    int ok=append_profile_locked(data,size,final);
     unlock(&profile_lock); return ok;
 }
+#define LIFT_SAMPLER_MARKED 1
+#include "lift_sampler_pending.h"
 void lift_profile_register(lift_profile_source source, void *context) {
     lock(&sample_lock);
     if (!profile_final) { profile_source = source; profile_context = context; }
@@ -235,13 +241,7 @@ int lift_profile_sample(uint64_t tick, int final) {
                            lift_telemetry_errno(), 0, n < 0, final, payload,
                            cpu_buf[0] ? " " : "", cpu_buf, clocks, vkpc[0] ? " " : "", vkpc, gate[0] ? " " : "", gate, present_bridge);
         if (len > 0 && (size_t)len < sizeof line) {
-            if(marked_until && !marked_done){
-                lock(&profile_lock);
-                if(marked_bytes+(unsigned)len<=1024*1024){marked_bytes+=(unsigned)len;ok=telemetry_write(line,(size_t)len);}
-                else telemetry_error("marked_sampler_reserve",ENOSPC);
-                unlock(&profile_lock);
-                if(tick>marked_until && ok){marked_done=1;extern void lift_vc_present_close(void) __attribute__((weak));if(lift_vc_present_close)lift_vc_present_close();}
-            }else ok = lift_session_append_profile(line, (unsigned long)len, final);
+            ok = sampler_submit(line, (unsigned long)len, final);
         }
     }
     unlock(&sample_lock); return ok;
@@ -290,6 +290,7 @@ void lift_session_end(void) {
     if (lift_profile_final) lift_profile_final();
     lock(&sample_lock);
     lock(&profile_lock);
+    (void)sampler_flush_locked();
     if(__atomic_exchange_n(&writer_busy,0,__ATOMIC_RELAXED))telemetry_error("writer_busy",EBUSY);
     if(telemetry_fd>=0) {
         if(!session_line("RUN_END",telemetry_fd))telemetry_error("write_end",errno);
