@@ -1,0 +1,23 @@
+{
+  "task": "T3282",
+  "status": "REFERENCE_AND_PRELINK_INPUTS_PASS_WAITING_FINAL_T3280",
+  "parent_nro_sha256": "92df15994906d3a939c3ea4fbbb4b57a7919f9cd1586b2e63cae67b8e746782f",
+  "reference_inputs": 565,
+  "preparation": "out/t3282/preparation.json",
+  "preparation_sha256": "bb9f25a5c3d240e4d33974ad7612edfc826a2fa7fdd6e14f396bd1a85da7ca13",
+  "input_cache": "out/t3282/input-cache.json",
+  "input_cache_sha256": "eccd0b71ad08d72ca5784c9cb4008092617caed5e02582bf38ba6376f340bf47",
+  "prelink_objects": 3,
+  "waiting_for": [
+    "ELF",
+    "map",
+    "delivery.json",
+    "check_nro PASS",
+    "final NRO SHA256",
+    "remaining recompiled Snapshots consumers"
+  ],
+  "resume": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-plan-runtime/scripts/t3282/run.py <NRO_SHA256>",
+  "limits": [
+    "Preparation and input ISA do not constitute linked ISA PASS."
+  ]
+}
