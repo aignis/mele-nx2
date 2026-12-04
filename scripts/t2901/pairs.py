@@ -7,7 +7,7 @@ def spread(v):
  m=statistics.mean(v);med=statistics.median(v);sd=statistics.stdev(v)
  return dict(values=v,mean=m,median=med,sd=sd,cv_percent=100*sd/m,mad=statistics.median(abs(x-med)for x in v),minimum=min(v),maximum=max(v))
 def gate(m):
- assert m['pairs']==8 and m['repetitions']>0
+ assert m['pairs']==8 and 0<m['repetitions']<=4096 and m['stabilize_seconds']>=30
  builds={}
  for mode in ('instruction','block'):
   x=m[mode];p=Path(x['receipt']);assert sha(p)==x['receipt_sha256'];b=json.loads(p.read_text());assert b['diagnostics'] is False
@@ -43,18 +43,26 @@ def main():
  for mode in ('instruction','block'):
   target=remote+'/t2901-'+mode;call(['push',m[mode]['binary'],target]);shell('chmod 755 '+target);assert shell('sha256sum '+target).split()[0]==m[mode]['binary_sha256']
  for leg in range(16):
-  mode='instruction' if leg%2==0 else 'block';d=out/f'{leg:02d}-{mode}';d.mkdir();clocks=[];stop=threading.Event()
+  mode='instruction' if leg%2==0 else 'block';d=out/f'{leg:02d}-{mode}';d.mkdir();clocks=[];clock_errors=[];stop=threading.Event()
   def sample():
-   while not stop.is_set():
-    clocks.append(dict(monotonic=time.monotonic(),observed=shell(CLOCKS)));stop.wait(2)
+   try:
+    while not stop.is_set():
+     clocks.append(dict(monotonic=time.monotonic(),observed=shell(CLOCKS)));stop.wait(2)
+   except Exception as e:clock_errors.append(repr(e))
   # Same stabilization as T2864; observations only, no governor or clock writes.
   shell(CLOCKS);time.sleep(m['stabilize_seconds']);sampler=threading.Thread(target=sample);sampler.start()
   command='ME1_GFX_DIAG=0 ME1_BRIDGE_DIAG=0 ME1_TIMING_REPEATS='+str(m['repetitions'])+' '+remote+'/t2901-'+mode
   try:text=shell(command)
   finally:stop.set();sampler.join()
+  assert not clock_errors,clock_errors
+  clocks.append(dict(monotonic=time.monotonic(),observed=shell(CLOCKS)))
   (d/'stdout').write_text(text);(d/'clocks.jsonl').write_text(''.join(json.dumps(x)+'\n'for x in clocks));assert clocks
   timings=[json.loads(l)for l in text.splitlines()if l.startswith('{')];assert len(timings)==1;t=timings[0];assert t['diagnostics'] is False and t['traversals']==1152*m['repetitions'];assert 'PASS cases=1152 callbacks=576' in text
   if rows:assert t['checksum']==rows[0]['timing']['checksum']
-  rows.append(dict(leg=leg,mode=mode,timing=t,clocks_sha256=sha(d/'clocks.jsonl'),binary_sha256=m[mode]['binary_sha256']));(out/'windows.json').write_text(json.dumps(rows,indent=2)+'\n')
+  frequency={}
+  for obs in clocks:
+   for path,value in re.findall(r'CPU:([^\n]+)\s*\n(\d+)',obs['observed']):frequency.setdefault(path,[]).append(int(value))
+  assert frequency,'CPU frequency observations unavailable'
+  rows.append(dict(frequency_khz={k:dict(minimum=min(v),maximum=max(v),samples=len(v))for k,v in frequency.items()},leg=leg,mode=mode,timing=t,clocks_sha256=sha(d/'clocks.jsonl'),binary_sha256=m[mode]['binary_sha256']));(out/'windows.json').write_text(json.dumps(rows,indent=2)+'\n')
  (out/'evaluation.json').write_text(json.dumps(evaluate(rows),indent=2)+'\n');print(json.dumps(evaluate(rows),indent=2))
 if __name__=='__main__':main()
