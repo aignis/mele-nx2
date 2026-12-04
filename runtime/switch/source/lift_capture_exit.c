@@ -151,7 +151,7 @@ static int image_save_owned(const unsigned char *pixels,unsigned w,unsigned h,in
 
 int lift_capture_image_save(const unsigned char *pixels,unsigned w,unsigned h,int bgra,uint64_t mark,uint64_t ns,uint64_t seq){
  /* Check ownership BEFORE touching a potentially stale readback pointer. */
- if(mark!=image_mark||current_generation()!=image_generation)return 0;
  unsigned claimed=3;if(!atomic_compare_exchange_strong(&image_state,&claimed,5))return 0;
+ if(mark!=image_mark||current_generation()!=image_generation){atomic_store(&image_state,3);return 0;}
  int rc=image_save_owned(pixels,w,h,bgra,mark,ns,seq);atomic_store_explicit(&image_state,4,memory_order_release);return rc;
 }
