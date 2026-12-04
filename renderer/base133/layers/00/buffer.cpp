@@ -1,3 +1,16 @@
+#ifndef T3370_SKIP_NORMAL_VA_DIAG
+#define T3370_SKIP_NORMAL_VA_DIAG 0
+#endif
+#if T3370_SKIP_NORMAL_VA_DIAG
+extern "C" int lift_diag_enabled(void);
+#endif
+static bool t3370_record_normal_va() {
+#if T3370_SKIP_NORMAL_VA_DIAG
+ return lift_diag_enabled()!=0;
+#else
+ return true;
+#endif
+}
 #include "va1354.h"
 #include "blackbox116.h"
 #include "candidate115.h"
@@ -154,7 +167,7 @@ void UniqueBuffer::Create(const vk::BufferCreateInfo& buffer_ci, MemoryUsage usa
         bda_addr = bda_result;
         Blackbox116::Address(Blackbox116::Id(buffer),bda_result);
     }
-    VA1354::Add(Blackbox116::Id(buffer),buffer_ci.size,bda_addr,Blackbox116::Id(vk::DeviceMemory{va_info.deviceMemory}),va_info.offset,va_info.size,va_usage,va_eligible,with_bda,"VMA");
+    if(t3370_record_normal_va()) VA1354::Add(Blackbox116::Id(buffer),buffer_ci.size,bda_addr,Blackbox116::Id(vk::DeviceMemory{va_info.deviceMemory}),va_info.offset,va_info.size,va_usage,va_eligible,with_bda,"VMA");
 }
 
 Buffer::Buffer(const Vulkan::Instance& instance_, Vulkan::Scheduler& scheduler_, MemoryUsage usage_,
@@ -172,7 +185,7 @@ Buffer::Buffer(const Vulkan::Instance& instance_, Vulkan::Scheduler& scheduler_,
         buffer.Create(buffer_ci, usage, &alloc_info);
     }
 
-    VA1354::Guest(Blackbox116::Id(Handle()),cpu_addr,cpu_addr!=0);
+    if(t3370_record_normal_va()) VA1354::Guest(Blackbox116::Id(Handle()),cpu_addr,cpu_addr!=0);
     const auto device = instance->GetDevice();
     Vulkan::SetObjectName(device, Handle(), "Buffer {:#x}:{:#x}", cpu_addr, size_bytes);
 
@@ -245,7 +258,7 @@ constexpr u64 WATCHES_RESERVE_CHUNK = 0x1000;
 StreamBuffer::StreamBuffer(const Vulkan::Instance& instance, Vulkan::Scheduler& scheduler,
                            MemoryUsage usage, u64 size_bytes)
     : Buffer{instance, scheduler, usage, 0, AllFlags, size_bytes} {
-    VA1354::Guest(Blackbox116::Id(Handle()),0,false,"stream/staging");
+    if(t3370_record_normal_va()) VA1354::Guest(Blackbox116::Id(Handle()),0,false,"stream/staging");
     ReserveWatches(current_watches, WATCHES_INITIAL_RESERVE);
     ReserveWatches(previous_watches, WATCHES_INITIAL_RESERVE);
     const auto device = instance.GetDevice();
