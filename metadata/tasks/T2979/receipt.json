@@ -1,0 +1,228 @@
+{
+  "task": "T2979",
+  "status": "PASS_CFG_GENERATION_AND_ACTUAL_DISPATCH_COUNTS",
+  "base": "65339930190fc1e0b8edc4a13c0e1d99925dde34",
+  "compile_commit": "8e61d72fec676341cdc7ca3903b89cf76f701fcd",
+  "verifier_commit": "b58ca32d",
+  "emitter_commit": "4f43876f68250e3485cb58fd06a3aa5a433d0fde",
+  "generation": {
+    "nodes": 181,
+    "linear_edges": 134,
+    "max_block": 12,
+    "observer_cuts": "Derived from preserved T2966 step checks, not a block PC list.",
+    "candidate_identical_to_T2976": true,
+    "candidate_sha256": "608ea15bf2ee998fbd16cacabbf7e670259ec24e2babe936a5e2d1be36a45907",
+    "cfg": {
+      "path": "out/t2979/cfg.json",
+      "sha256": "bd65dd6ef8b12c1c92361a56e93be0aee622c6dd1c8ef8bd7fab233995220a73"
+    }
+  },
+  "proof": {
+    "path": "out/t2979/dispatch-proof.json",
+    "sha256": "ebd2d5f6910f91e6716ba92d85bfb5813b801d6766be0673397611ecb020ad01"
+  },
+  "build_receipt": {
+    "path": "out/t2979/receipt.json",
+    "sha256": "bccd8d93f17ba650e4ed4d7b7ace36ed4a275da2fed7aadba97e2ac4b16ae79d"
+  },
+  "summary": [
+    {
+      "mode": "instruction",
+      "hz": 16777219,
+      "dispatches": 158,
+      "guest_instructions": 158,
+      "quota_remaining": 866,
+      "grouped_dispatches": 0,
+      "instructions_per_dispatch": {
+        "1": 158
+      },
+      "unique_executed_entries": 152,
+      "six_boundaries": [
+        {
+          "dispatched": 16,
+          "guest": 16
+        },
+        {
+          "dispatched": 74,
+          "guest": 74
+        },
+        {
+          "dispatched": 120,
+          "guest": 120
+        },
+        {
+          "dispatched": 120,
+          "guest": 120
+        },
+        {
+          "dispatched": 128,
+          "guest": 128
+        },
+        {
+          "dispatched": 158,
+          "guest": 158
+        }
+      ]
+    },
+    {
+      "mode": "block",
+      "hz": 16777219,
+      "dispatches": 40,
+      "guest_instructions": 158,
+      "quota_remaining": 866,
+      "grouped_dispatches": 29,
+      "instructions_per_dispatch": {
+        "1": 11,
+        "2": 6,
+        "3": 7,
+        "4": 5,
+        "5": 1,
+        "6": 2,
+        "7": 2,
+        "9": 2,
+        "10": 1,
+        "11": 1,
+        "12": 2
+      },
+      "unique_executed_entries": 38,
+      "six_boundaries": [
+        {
+          "dispatched": 5,
+          "guest": 16
+        },
+        {
+          "dispatched": 16,
+          "guest": 74
+        },
+        {
+          "dispatched": 28,
+          "guest": 120
+        },
+        {
+          "dispatched": 28,
+          "guest": 120
+        },
+        {
+          "dispatched": 32,
+          "guest": 128
+        },
+        {
+          "dispatched": 40,
+          "guest": 158
+        }
+      ]
+    },
+    {
+      "mode": "instruction",
+      "hz": 1000000000,
+      "dispatches": 158,
+      "guest_instructions": 158,
+      "quota_remaining": 866,
+      "grouped_dispatches": 0,
+      "instructions_per_dispatch": {
+        "1": 158
+      },
+      "unique_executed_entries": 152,
+      "six_boundaries": [
+        {
+          "dispatched": 16,
+          "guest": 16
+        },
+        {
+          "dispatched": 74,
+          "guest": 74
+        },
+        {
+          "dispatched": 120,
+          "guest": 120
+        },
+        {
+          "dispatched": 120,
+          "guest": 120
+        },
+        {
+          "dispatched": 128,
+          "guest": 128
+        },
+        {
+          "dispatched": 158,
+          "guest": 158
+        }
+      ]
+    },
+    {
+      "mode": "block",
+      "hz": 1000000000,
+      "dispatches": 40,
+      "guest_instructions": 158,
+      "quota_remaining": 866,
+      "grouped_dispatches": 29,
+      "instructions_per_dispatch": {
+        "1": 11,
+        "2": 6,
+        "3": 7,
+        "4": 5,
+        "5": 1,
+        "6": 2,
+        "7": 2,
+        "9": 2,
+        "10": 1,
+        "11": 1,
+        "12": 2
+      },
+      "unique_executed_entries": 38,
+      "six_boundaries": [
+        {
+          "dispatched": 5,
+          "guest": 16
+        },
+        {
+          "dispatched": 16,
+          "guest": 74
+        },
+        {
+          "dispatched": 28,
+          "guest": 120
+        },
+        {
+          "dispatched": 28,
+          "guest": 120
+        },
+        {
+          "dispatched": 32,
+          "guest": 128
+        },
+        {
+          "dispatched": 40,
+          "guest": 158
+        }
+      ]
+    }
+  ],
+  "recipe": [
+    [
+      "python3",
+      "out/t2979/recipe/run.py",
+      "--commit",
+      "8e61d72fec676341cdc7ca3903b89cf76f701fcd",
+      "--out",
+      "/mnt/v/masseffect/me1-sw2/out/t2979-repeat"
+    ],
+    [
+      "python3",
+      "out/t2979/recipe/verify.py",
+      "/mnt/v/masseffect/me1-sw2/out/t2979-repeat"
+    ]
+  ],
+  "limits": [
+    "QEMU only, not Thor or performance percentages.",
+    "Scope ends at second return to 74, no third constructor.",
+    "CFG emitted by T2915 from explicit instruction-case transitions; conservative constant edges may include unreachable fallback text, indirect successors remain dynamic.",
+    "Dispatch counts exclude import/HLE scheduling; guest instruction consumption validated independently against quota and six common boundaries."
+  ],
+  "disk": {
+    "utc": "2026-12-04T08:57:49.768188+00:00",
+    "C_free": 258538897408,
+    "V_free": 153108348928
+  }
+}
