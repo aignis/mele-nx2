@@ -1,4 +1,4 @@
-"""Isolated coherent native Sirit closure; existing recipes, no production changes."""
+﻿"""Isolated coherent native Sirit closure; existing recipes, no production changes."""
 from pathlib import Path
 import subprocess,os,json,hashlib,shutil,time,tarfile,io,shlex,sys,concurrent.futures,functools
 R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3396';O.mkdir(exist_ok=True);B=Path('/tmp/me1-build/t3396');S=B/'source';T=B/'unified/src';U=Path('/home/icasula/e3-t5-f952-20261123');UP=U/'upstream';SP=UP/'externals/sirit';N=B/'sirit';BASE='506238816c9fae32768354fa0b1a5591f562cff0';start=time.time();origin={}
@@ -42,7 +42,7 @@ for row in old['commands']:
  if oldobj not in selected or not any(y['path'].endswith('/vulkan.hpp')for y in row['dependencies']):continue
  gp=row['name']
  if gp.startswith('aux/'):
-  source=Path(row['source_origin']);data=source.read_bytes();blob=git(R,'hash-object','--stdin') if False else subprocess.check_output(['git','-C',str(R),'hash-object','--stdin'],input=data).decode().strip();assert blob in blobpaths,(gp,blob);path=blobpaths[blob];dest=B/'aux/sources'/source.name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);origin[str(dest.resolve())]=(str(R),BASE,path)
+  source=Path(row['source_origin']);path='scripts/t3396/fixtures/'+source.name;fixture_commit='ce312f1d24353c1aa343d2a634d7b91fdb1df816';data=git(R,'show',fixture_commit+':'+path);assert data==source.read_bytes(),gp;dest=B/'aux/sources'/source.name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);origin[str(dest.resolve())]=(str(R),fixture_commit,path)
  else:
   candidates=[S/'renderer/base133/layers/01'/Path(gp).name,S/'renderer/base133/base'/gp,B/'upstream/src'/gp]
   if gp in ['video_core/renderer_vulkan/vk_scheduler.cpp','video_core/renderer_vulkan/vk_master_semaphore.cpp']:candidates.insert(0,S/'renderer/base133/layers/10'/Path(gp).name)
@@ -93,3 +93,4 @@ with (O/'replay.stdout').open('w')as stdout,(O/'replay.stderr').open('w')as stde
  try:p=subprocess.run(run,cwd=hist['cwd'],env=env,stdout=stdout,stderr=stderr,timeout=180);rc=p.returncode;timeout=False
  except subprocess.TimeoutExpired:rc=None;timeout=True
 (O/'run.json').write_text(json.dumps(dict(command=run,cwd=hist['cwd'],environment_override=hist['environment_override'],rc=rc,timeout=timeout,elapsed_s=time.time()-t,binary_sha256=sha(binary),historical_binary_sha256=sha(hist['command'][0]),capture_sha256=sha(hist['command'][1]),total_elapsed_s=time.time()-start,status='RUN_OBSERVED_NOT_R0_PASS'),indent=2));print('DONE',rc,flush=True)
+
