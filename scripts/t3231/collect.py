@@ -19,7 +19,7 @@ assert d['bank']['execution']in ['nro','bank_selected_code']
 events=[json.loads(line)for line in Path(d['trace']['path']).read_text().splitlines()];present=[e for e in events if e['kind']=='present'];assert present
 assert [e['sequence']for e in present]==list(range(present[0]['sequence'],present[0]['sequence']+len(present))),'missing presentation rows'
 assert all(b['time_ms']>=x['time_ms']for x,b in zip(present,present[1:]));end=[e for e in events if e['kind']=='exit_decision'];assert len(end)==1
-last=end[0];assert last['allow_exit']and last['writers_closed']and last['expected_streams']==last['finished_streams']==8and last['open_streams']==0
+last=end[0];assert last['allow_exit']and last['writers_closed']and last['expected_streams']==last['finished_streams']==8 and last['open_streams']==0
 assert (last['error_code']!=0)==(d['case']=='frame-failure')
 revision=last['revision'];final=[e for e in present if e['revision']==revision and e['final']and e['menu_open']is False];assert final
 first=final[0];assert ('incompleta'in first['status_text'].lower())if d['case']=='frame-failure'else ('guardada'in first['status_text'].lower())

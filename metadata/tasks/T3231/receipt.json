@@ -1,0 +1,433 @@
+{
+  "task": "T3231",
+  "status": "PASS_EIGHT_WRITER_BANK_IMAGES_LEGIBLE_AND_2S",
+  "nro": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t3228/T3158-T3228-ME1.nro",
+    "sha256": "d8864ad25754c44aa46ed56c43aa11416641d5b956567ad49fcc95faad8f44ee",
+    "bytes": 137322552
+  },
+  "cases": [
+    {
+      "task": "T3231",
+      "status": "PASS_BANK_IMAGES_LEGIBLE_AND_2S",
+      "nro": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3228/T3158-T3228-ME1.nro",
+        "sha256": "d8864ad25754c44aa46ed56c43aa11416641d5b956567ad49fcc95faad8f44ee",
+        "bytes": 137322552
+      },
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3228/switch-nx2.elf",
+        "sha256": "4f070a5a0bafaae02e00398b17300ae507b5209badbc9efd1faf11e3d2785e33",
+        "bytes": 246004120
+      },
+      "bank": {
+        "execution": "bank_selected_code",
+        "nro_sha256": "d8864ad25754c44aa46ed56c43aa11416641d5b956567ad49fcc95faad8f44ee",
+        "binary_sha256": "bb04b17f540829354d3bd4bd0fcd4e4114bb7c3d8cbfd9082740b94892db3b99",
+        "sources": "/mnt/v/masseffect/me1-sw2/out/t3231/visual-bank/visual-source-bindings.json",
+        "sources_sha256": "4bc9596c71df341f9d8ef19b400c74359841442b494da05481aaa98957b04113",
+        "actual_nro_execution": false,
+        "mocked_components": [
+          "Synthetic scene/GPU, OS CPU endpoints and sensors",
+          "Native bank framebuffer publication replaces Vulkan presentation",
+          "Default HUD=1, menu closed; exact selected formatter and HUD rasterizer"
+        ]
+      },
+      "trace": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3231/visual-bank/run-complete-b82ecd3399da49308c68aa77a9e67cb6/visual-trace.jsonl",
+        "sha256": "7d871492063c74dbdcc2c7142b392e4a9a8373af8c742f328020afceb78a350a"
+      },
+      "dwell_ms": 2135,
+      "final_revision": 0,
+      "images": [
+        {
+          "phase": "progress",
+          "path": "/mnt/v/masseffect/me1-sw2/out/png/t3231-d8864ad25754-progress.png",
+          "sha256": "38bd08279c27073aafdefde6ecf1c891b07e8df8c0672d807991c25c139cbc5b",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "sequence": 0,
+          "text": "FPS 0.0 0.0ms 1%LOW 0.0 SHADERS(0)\n\nCPU 0 GPU 0 EMC 0 MHZ RC 00000000\nSCENE: rechazada; CP manual continua\nCaptura en curso - 1/3\nclk_gpu_mhz 0\nAPM rc --\nPASE (escena sin identificar) sin medida\nSOLICITADA sin dato | SALIDA 1280x720\nGUEST principal CPU sin medida ms ultimo frame\nGUEST transcurrida sin medida ms ultimo frame\nCP CPU consumida sin medida ms ultimo frame\nCP transcurrida sin medida ms ultimo frame\nGPU transcurrida sin medida ms/submit\nCONFIG sin verificar | pase draw 0 edad 0 ms",
+          "status_text": "Captura en curso - 1/3",
+          "manual_legibility": "PASS: full capture status and error cause legible; default basic HUD=1, menu closed"
+        },
+        {
+          "phase": "result",
+          "path": "/mnt/v/masseffect/me1-sw2/out/png/t3231-d8864ad25754-guardada.png",
+          "sha256": "26c746664bcb9e3a702c9efb3bae0c0c9236cbb7fb69ae56e59ee29897f28e88",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "sequence": 1,
+          "text": "FPS 0.0 0.0ms 1%LOW 0.0 SHADERS(0)\n\nCPU 0 GPU 0 EMC 0 MHZ RC 00000000\nSCENE: rechazada; CP manual continua\nCaptura guardada - 3/3\nclk_gpu_mhz 0\nAPM rc --\nPASE (escena sin identificar) sin medida\nSOLICITADA sin dato | SALIDA 1280x720\nGUEST principal CPU sin medida ms ultimo frame\nGUEST transcurrida sin medida ms ultimo frame\nCP CPU consumida sin medida ms ultimo frame\nCP transcurrida sin medida ms ultimo frame\nGPU transcurrida sin medida ms/submit\nCONFIG sin verificar | pase draw 0 edad 0 ms",
+          "status_text": "Captura guardada - 3/3",
+          "manual_legibility": "PASS: full capture status and error cause legible; default basic HUD=1, menu closed"
+        }
+      ],
+      "limits": "Bank-selected-code images do not attest execution of the NRO. Inspect full text in both PNGs before accepting legibility.",
+      "exit": {
+        "kind": "exit_decision",
+        "time_ms": 51555,
+        "revision": 0,
+        "allow_exit": true,
+        "writers_closed": true,
+        "expected_streams": 8,
+        "finished_streams": 8,
+        "open_streams": 0,
+        "error_code": 0
+      }
+    },
+    {
+      "task": "T3231",
+      "status": "PASS_BANK_IMAGES_LEGIBLE_AND_2S",
+      "nro": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3228/T3158-T3228-ME1.nro",
+        "sha256": "d8864ad25754c44aa46ed56c43aa11416641d5b956567ad49fcc95faad8f44ee",
+        "bytes": 137322552
+      },
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3228/switch-nx2.elf",
+        "sha256": "4f070a5a0bafaae02e00398b17300ae507b5209badbc9efd1faf11e3d2785e33",
+        "bytes": 246004120
+      },
+      "bank": {
+        "execution": "bank_selected_code",
+        "nro_sha256": "d8864ad25754c44aa46ed56c43aa11416641d5b956567ad49fcc95faad8f44ee",
+        "binary_sha256": "bb04b17f540829354d3bd4bd0fcd4e4114bb7c3d8cbfd9082740b94892db3b99",
+        "sources": "/mnt/v/masseffect/me1-sw2/out/t3231/visual-bank/visual-source-bindings.json",
+        "sources_sha256": "4bc9596c71df341f9d8ef19b400c74359841442b494da05481aaa98957b04113",
+        "actual_nro_execution": false,
+        "mocked_components": [
+          "Synthetic scene/GPU, OS CPU endpoints and sensors",
+          "Native bank framebuffer publication replaces Vulkan presentation",
+          "Default HUD=1, menu closed; exact selected formatter and HUD rasterizer"
+        ]
+      },
+      "trace": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3231/visual-bank/run-frame-failure-1796404247235870571/visual-trace.jsonl",
+        "sha256": "e35549cc436b247a2970d40b1a834d53370697057af4c720f7e1765a8b7fa59d"
+      },
+      "dwell_ms": 2137,
+      "final_revision": 1,
+      "images": [
+        {
+          "phase": "progress",
+          "path": "/mnt/v/masseffect/me1-sw2/out/png/t3231-d8864ad25754-progress.png",
+          "sha256": "38bd08279c27073aafdefde6ecf1c891b07e8df8c0672d807991c25c139cbc5b",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "sequence": 0,
+          "text": "FPS 0.0 0.0ms 1%LOW 0.0 SHADERS(0)\n\nCPU 0 GPU 0 EMC 0 MHZ RC 00000000\nSCENE: rechazada; CP manual continua\nCaptura en curso - 1/3\nclk_gpu_mhz 0\nAPM rc --\nPASE (escena sin identificar) sin medida\nSOLICITADA sin dato | SALIDA 1280x720\nGUEST principal CPU sin medida ms ultimo frame\nGUEST transcurrida sin medida ms ultimo frame\nCP CPU consumida sin medida ms ultimo frame\nCP transcurrida sin medida ms ultimo frame\nGPU transcurrida sin medida ms/submit\nCONFIG sin verificar | pase draw 0 edad 0 ms",
+          "status_text": "Captura en curso - 1/3",
+          "manual_legibility": "PASS: full capture status and error cause legible; default basic HUD=1, menu closed"
+        },
+        {
+          "phase": "result",
+          "path": "/mnt/v/masseffect/me1-sw2/out/png/t3231-d8864ad25754-incompleta.png",
+          "sha256": "76021f29058c119f2473a485b0d15f26b72283b865786562224997f99b227f13",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "sequence": 1,
+          "text": "FPS 0.0 0.0ms 1%LOW 0.0 SHADERS(0)\n\nCPU 0 GPU 0 EMC 0 MHZ RC 00000000\nSCENE: rechazada; CP manual continua\nCaptura incompleta - 3/3\nflush (error 28)\nclk_gpu_mhz 0\nAPM rc --\nPASE (escena sin identificar) sin medida\nSOLICITADA sin dato | SALIDA 1280x720\nGUEST principal CPU sin medida ms ultimo frame\nGUEST transcurrida sin medida ms ultimo frame\nCP CPU consumida sin medida ms ultimo frame\nCP transcurrida sin medida ms ultimo frame\nGPU transcurrida sin medida ms/submit\nCONFIG sin verificar | pase draw 0 edad 0 ms",
+          "status_text": "Captura incompleta - 3/3\nflush (error 28)",
+          "manual_legibility": "PASS: full capture status and error cause legible; default basic HUD=1, menu closed"
+        }
+      ],
+      "limits": "Bank-selected-code images do not attest execution of the NRO. Inspect full text in both PNGs before accepting legibility.",
+      "exit": {
+        "kind": "exit_decision",
+        "time_ms": 54068,
+        "revision": 1,
+        "allow_exit": true,
+        "writers_closed": true,
+        "expected_streams": 8,
+        "finished_streams": 8,
+        "open_streams": 0,
+        "error_code": 28
+      }
+    }
+  ],
+  "helper_source": {
+    "commit": "d251f1d46dbcd0a4dbcf121ea353d47c271b7057",
+    "templates": {
+      "visual_bank.py": "45f8e5957ed40bd306ec4f2a2157dc1fbb63714a0290a3735fc825b1fd2002f3",
+      "visual.cpp": "b656512109395d8d45df4312cef4de496de06fdc20c2d5764dadc26c188c2e1b",
+      "hud_facade.cpp": "571f4306d98cb0d8f02fd621aa1d3699e3bb873f0d56c47f7cfd1769f938283a",
+      "frame_fault.cpp": "07b195163811b0edd0bd6d02a4d44b0a5bf58618f4e9fac60044bb1ddc3ed73f"
+    },
+    "E2_bank_commit": "86ba09c3"
+  },
+  "source_bindings": [
+    {
+      "member": "t3039_cpu_sample.o",
+      "git_path": "runtime/switch/source/t2736/cpu_sample.cpp",
+      "source_commit": "c9c2285594cae4c1e9c90ceb191421e46f8eaadb",
+      "source_sha256": "b167785a199a4034f0a9b523214a235920d323fb56f85bd0b694fcfc1d4639f8",
+      "bank_source_sha256": "b167785a199a4034f0a9b523214a235920d323fb56f85bd0b694fcfc1d4639f8",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "t3018_profile.o",
+      "git_path": "runtime/switch/source/t2736/profile.cpp",
+      "source_commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+      "source_sha256": "32bff691f9d7ceff57cfa2a778fe121f9ab7e35eb4174495a086214842c9b281",
+      "bank_source_sha256": "32bff691f9d7ceff57cfa2a778fe121f9ab7e35eb4174495a086214842c9b281",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "t3161_joint.o",
+      "git_path": "runtime/switch/source/t3161_joint.cpp",
+      "source_commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+      "source_sha256": "4d86aadabd8879806adf0876aad158af9a6a241e7e4ab66f236556ed883e0c56",
+      "bank_source_sha256": "4d86aadabd8879806adf0876aad158af9a6a241e7e4ab66f236556ed883e0c56",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_capture_context.o",
+      "git_path": "runtime/switch/source/lift_capture_context.c",
+      "source_commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+      "source_sha256": "66fc3d546a3202a20f9e913294fd47c1f58b528ee61044efc80f1451cbcbd14d",
+      "bank_source_sha256": "66fc3d546a3202a20f9e913294fd47c1f58b528ee61044efc80f1451cbcbd14d",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_capture_exit.o",
+      "git_path": "runtime/switch/source/lift_capture_exit.c",
+      "source_commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+      "source_sha256": "43947e75433d2c33738a75055f57aacba6be842d9a5577763f70a9b643007fc9",
+      "bank_source_sha256": "3f02e9168aeb559bfbc0335c9979f512e9db55659cd748ed8938a00e59e39e70",
+      "matches_selected_source": true,
+      "append_only_test_accessors": true
+    },
+    {
+      "member": "lift_overlay.o",
+      "git_path": "runtime/switch/source/lift_overlay.c",
+      "source_commit": "332583aa19a1936a149e528866fcabd76f09f165",
+      "source_sha256": "aab1850d018d1435b957724f799025deda2e687a50ffe124db6a785e7ff9069e",
+      "bank_source_sha256": "aab1850d018d1435b957724f799025deda2e687a50ffe124db6a785e7ff9069e",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_session.o",
+      "git_path": "runtime/switch/source/lift_session.c",
+      "source_commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+      "source_sha256": "e2502961782fb58136ba1be5c124b96ac31689b11b72f36e5fb79031cdfbe318",
+      "bank_source_sha256": "e2502961782fb58136ba1be5c124b96ac31689b11b72f36e5fb79031cdfbe318",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_nro_io.o",
+      "git_path": "runtime/switch/source/lift_nro_io.c",
+      "source_commit": "e9841e3a677a15f4da451e5ab384046a37e8941e",
+      "source_sha256": "71be64ce9c5cc71e928afeefd21d400a18c068e229fe70f40ccf8dfba0e4ad5e",
+      "bank_source_sha256": "71be64ce9c5cc71e928afeefd21d400a18c068e229fe70f40ccf8dfba0e4ad5e",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "runtime_lift.o",
+      "git_path": "runtime/switch/source/runtime_lift.c",
+      "source_commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+      "source_sha256": "bf2810bf670bc249ad14f888991cd34d199983d949ea3b8f6501ae850ce18271",
+      "bank_source_sha256": "bf2810bf670bc249ad14f888991cd34d199983d949ea3b8f6501ae850ce18271",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_calibration.o",
+      "git_path": "runtime/switch/source/lift_calibration.c",
+      "source_commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+      "source_sha256": "88fa5beed81617f5402cdf21bb27be2744bb239ad2d996d31352b5b760714619",
+      "bank_source_sha256": "88fa5beed81617f5402cdf21bb27be2744bb239ad2d996d31352b5b760714619",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_scene_observe.o",
+      "git_path": "runtime/switch/source/lift_scene_observe.c",
+      "source_commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+      "source_sha256": "24dce4f9d5b968758b7980a67f80f2a5aa0fda837a2193966352264814b886f7",
+      "bank_source_sha256": "24dce4f9d5b968758b7980a67f80f2a5aa0fda837a2193966352264814b886f7",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_scene_switch.o",
+      "git_path": "runtime/switch/source/lift_scene_switch.c",
+      "source_commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+      "source_sha256": "867b9b48f9c40d04d65b6bde5357a3c26c544f299474887de49c034327d19812",
+      "bank_source_sha256": "867b9b48f9c40d04d65b6bde5357a3c26c544f299474887de49c034327d19812",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_threads.o",
+      "git_path": "runtime/switch/source/lift_threads.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "c602c947192706a8a080fc5fed24ec41b80ce5f8177dc752f15bda4af2cb9476",
+      "bank_source_sha256": "c602c947192706a8a080fc5fed24ec41b80ce5f8177dc752f15bda4af2cb9476",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_vc_pthread_stack.o",
+      "git_path": "runtime/switch/source/lift_vc_pthread_stack.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "bd7c6eba2cc9f6151ed4e62acf392432c19fe95dd5859187b011b3a6b11c5b79",
+      "bank_source_sha256": "bd7c6eba2cc9f6151ed4e62acf392432c19fe95dd5859187b011b3a6b11c5b79",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_2c0.o",
+      "git_path": "runtime/switch/source/lift_2c0.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "be4b7a6d2a5dcb90ab9973c5987fbe393eb4272609d6a84256ce4e816947173e",
+      "bank_source_sha256": "be4b7a6d2a5dcb90ab9973c5987fbe393eb4272609d6a84256ce4e816947173e",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_job_memory.o",
+      "git_path": "runtime/switch/source/lift_job_memory.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "7b5961471b6dfed7ec1e92cc06703d0a7dd23df3590871fc771546f758be1dbd",
+      "bank_source_sha256": "7b5961471b6dfed7ec1e92cc06703d0a7dd23df3590871fc771546f758be1dbd",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_audio_sw2.o",
+      "git_path": "runtime/switch/source/lift_audio_sw2.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "b99c9785635db3e3707b5e9dfdafdffc0b69eeb143b6b4fbdc7230cc3c9a9899",
+      "bank_source_sha256": "b99c9785635db3e3707b5e9dfdafdffc0b69eeb143b6b4fbdc7230cc3c9a9899",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_sync.o",
+      "git_path": "runtime/switch/source/lift_sync.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "4ef88f97c0fbdbe670feb4e33c9d21f20b6a4247731fbca7f4360d7c9af66157",
+      "bank_source_sha256": "4ef88f97c0fbdbe670feb4e33c9d21f20b6a4247731fbca7f4360d7c9af66157",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_terminal_record.o",
+      "git_path": "runtime/switch/source/lift_terminal_record.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "914d6ba9a74fa9ce29c3e3706d8392554f24cd3a6e94e9f510a7e4091e6680e1",
+      "bank_source_sha256": "914d6ba9a74fa9ce29c3e3706d8392554f24cd3a6e94e9f510a7e4091e6680e1",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "r0v3_capture.o",
+      "git_path": "runtime/switch/source/t2736/capture.cpp",
+      "source_commit": "034781d134d53df15a88cfded2477379a4748428",
+      "source_sha256": "b047d742e04d7a9ac2dad8137a46d6194f309c02428924a3bcf021df1a5aade4",
+      "bank_source_sha256": "b047d742e04d7a9ac2dad8137a46d6194f309c02428924a3bcf021df1a5aade4",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "t3187_frame.o",
+      "git_path": "runtime/switch/source/t3187_frame.cpp",
+      "source_commit": "bbdcfd6ef2e023b0c0def34485dee47c5422ace9",
+      "source_sha256": "c555490ab63fbe4476710c44b8ec034afa3460ed7cd07e687c712b3b1321380b",
+      "bank_source_sha256": "c555490ab63fbe4476710c44b8ec034afa3460ed7cd07e687c712b3b1321380b",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    }
+  ],
+  "fault": {
+    "status": "PASS_EIGHTH_WRITER_IO_FAILURE",
+    "run": "/mnt/v/masseffect/me1-sw2/out/t3231/visual-bank/run-frame-failure-1796404247235870571",
+    "fault": "--wrap=fopen redirects only frame-cpu-waits.jsonl to /dev/full; selected writer and close/error controller unchanged"
+  },
+  "scope": "Actual selected eight-writer control/formatter in QEMU; simulated hardware and native software framebuffer; NRO not executed.",
+  "preserved_artifacts": {
+    "status": "PASS",
+    "checked_files": 405,
+    "new_files": 0,
+    "changed_or_missing": []
+  },
+  "header_contracts": {
+    "variants": {
+      "runtime/switch/source/lift_capture_exit.h": [
+        "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c",
+        "ef0bed001645379221be7f09abdf6a4406db7570b56ce5f81999eb3f9b700aff"
+      ],
+      "runtime/switch/source/lift_frame_accounting.h": [
+        "420f633a47d7a17c98029a03767e84c58e24795eac37943bd8e77633680bd494",
+        "bcb2eab0f347b04b13f4589d0c7ee649ae0c274215e0ba1ab853a057a25f421a"
+      ],
+      "renderer/base133/layers/01/t3018_profile.h": [
+        "24d1295a2d36d56ad0b33b68dbc817e04ca2adb4517cf6bc59f8749dd305bf64",
+        "d104264da0229ab4696de9fd06bcbb61088bd4b72d78de8e7a2d8e71bc5f0f80"
+      ],
+      "renderer/base133/layers/01/t3039_sample.h": [
+        "cb9efa132ed0dbe4e0beee7b702fd085be33443cf9649775f3dba1362fbc0151",
+        "ee8d5807f637b641b4c5c643218e69511ab95e3611769d0ffe256b269235d8e3"
+      ]
+    },
+    "overlays": {
+      "/tmp/me1-build/t3231-visual/bank-source/runtime/switch/source/t2736/cpu_sample.cpp": "/tmp/me1-build/t3231-visual/bank-source/overlay-cpu_sample.cpp.json",
+      "/tmp/me1-build/t3231-visual/bank-source/runtime/switch/source/t2736/profile.cpp": "/tmp/me1-build/t3231-visual/bank-source/overlay-profile.cpp.json",
+      "/tmp/me1-build/t3231-visual/bank-source/runtime/switch/source/t3161_joint.cpp": "/tmp/me1-build/t3231-visual/bank-source/overlay-t3161_joint.cpp.json",
+      "/tmp/me1-build/t3231-visual/bank-source/runtime/switch/source/t2736/capture.cpp": "/tmp/me1-build/t3231-visual/bank-source/overlay-capture.cpp.json",
+      "/tmp/me1-build/t3231-visual/bank-source/runtime/switch/source/t3187_frame.cpp": "/tmp/me1-build/t3231-visual/bank-source/overlay-t3187_frame.cpp.json"
+    },
+    "global_fixture_contract": "T3018/R0CpuSample from selected CP reader, matching packet producer; frame endpoints use selected frame collector header"
+  },
+  "validator_tests": {
+    "status": "PASS",
+    "cases": [
+      {
+        "case": "valid",
+        "accepted": true
+      },
+      {
+        "case": "short",
+        "accepted": false
+      },
+      {
+        "case": "stale",
+        "accepted": false
+      },
+      {
+        "case": "menu",
+        "accepted": false
+      },
+      {
+        "case": "missing",
+        "accepted": false
+      },
+      {
+        "case": "changed",
+        "accepted": false
+      },
+      {
+        "case": "open-writer",
+        "accepted": false
+      }
+    ],
+    "scope": "Synthetic validator tests; no actual NRO/ELF, no candidate images; outputs confined to /tmp/me1-build/t3231-tests"
+  },
+  "compiled_scope": "Selected capture/profile/CPU/context/exit/joint/frame/scene/calibration plus overlay core and exact selected HUD formatting body. Session identity/path, OS CPU endpoints, sensors, GPU and framebuffer presentation are simulated; no NRO execution."
+}
