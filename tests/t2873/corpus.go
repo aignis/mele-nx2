@@ -61,6 +61,18 @@ func lower(i disasm.Instruction,l *lifter.Lifter)(string,error){
  }
  return s+fmt.Sprintf("\nctx->rip=0x%xULL;return;",next),nil
 }
+// AMD APM vol4 INSERTQ immediate: length then index, masked to 6 bits.
+// Direct-byte extension because the pinned x/arch decoder lacks SSE4a INSERTQ.
+// Preserve undefined XMM[127:64] to match F4; legacy encoding preserves YMMH.
+func lowerInsertq(pc uint64,code []byte)(string,string,bool,error){
+ if len(code)<3 || code[0]!=0xf2 || code[1]!=0x0f || (code[2]!=0x78 && code[2]!=0x79){return "","",false,nil}
+ if len(code)<6 || code[2]!=0x78 || code[3]!=0xc0{return "","",true,fmt.Errorf("unported INSERTQ form at %x",pc)}
+ length,index:=uint(code[4]&63),uint(code[5]&63);if length==0{length=64}
+ if length+index>64{return "","",true,fmt.Errorf("undefined INSERTQ field at %x",pc)}
+ mask:=^uint64(0);if length<64{mask=(uint64(1)<<length)-1}
+ body:=fmt.Sprintf("{uint64_t source=ctx->xmm[0].u64[0];uint64_t original=ctx->xmm[0].u64[0];ctx->xmm[0].u64[0]=(original & ~0x%xULL)|((source & 0x%xULL)<<%d);ctx->rip=0x%xULL;return;}",mask<<index,mask,index,pc+6)
+ return body,fmt.Sprintf("INSERTQ X0, X0, 0x%x, 0x%x",code[4],code[5]),true,nil
+}
 func main(){
  if len(os.Args)!=4{panic("corpus IMAGE SOURCES OUT")}
  image,e:=os.ReadFile(os.Args[1]);check(e);out:=os.Args[3];check(os.MkdirAll(out,0755))
@@ -80,6 +92,13 @@ func main(){
    m:=pcLine.FindStringSubmatch(line);if m==nil{continue};if current==nil{panic("instruction outside function")}
    pc:=number(m[1]);report.Instructions++;current.Instructions++
    if pc>=uint64(len(image)){panic("PC outside pinned image")}
+   if body,description,handled,err:=lowerInsertq(pc,image[pc:]);handled{
+    if err!=nil{report.Rejected++;current.Rejected++;report.Errors[err.Error()]++;continue}
+    if description!=m[2]{report.DecodeMismatch++;report.Rejected++;current.Rejected++;report.Errors["decoder: "+m[2]]++;continue}
+    report.Opcodes["INSERTQ"]++;report.Generated++;fmt.Fprintf(w,"case 0x%xULL:{%s}\n",pc,body)
+    if selected[current.Entry]{fmt.Fprintf(tree,"case 0x%xULL:{%s}\n",pc,body)}
+    continue
+   }
    inst,err:=x86asm.Decode(image[pc:],64)
    if err!=nil || inst.String()!=m[2]{report.DecodeMismatch++;report.Rejected++;current.Rejected++;report.Errors["decoder: "+m[2]]++;continue}
    report.Opcodes[inst.Op.String()]++
