@@ -25,6 +25,10 @@ int lift_capture_exit_begin(unsigned count){
  atomic_store(&revision,0);atomic_store(&shown_revision,0);atomic_store(&finalized,0);
  atomic_store(&expected,count);return 1;
 }
+int lift_capture_io_adopt(FILE* f){
+ if(!atomic_load(&expected))return 0;atomic_fetch_add(&started,1);
+ if(f)atomic_fetch_add(&opened,1);else {record_error("adopt_missing",ENOENT);atomic_fetch_add(&finished,1);}return f!=0;
+}
 FILE *lift_capture_io_open(const char *path,const char *mode){
  FILE *f;
 #ifdef LIFT_CAPTURE_EXIT_TEST
@@ -89,7 +93,4 @@ int lift_capture_io_close(FILE *f){
  return rc;
 }
 
-void lift_capture_io_fail(const char *stage,int cause){
- record_error(stage,cause);
- if(atomic_load(&expected)){atomic_fetch_add(&started,1);atomic_fetch_add(&finished,1);}
-}
+void lift_capture_io_fail(const char *stage,int cause){record_error(stage,cause);if(atomic_load(&expected)){atomic_fetch_add(&started,1);atomic_fetch_add(&finished,1);}}
