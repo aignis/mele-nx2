@@ -522,5 +522,8 @@ idle:
     { extern void lift_profile_final(void); lift_profile_final(); }
     { extern void lift_session_end(void); lift_session_end(); }
     lift_log_flush();
+    { extern void lift_overlay_shutdown(void) __attribute__((weak)); if(lift_overlay_shutdown)lift_overlay_shutdown(); }
+    { extern void lift_log_close(void) __attribute__((weak)); if(lift_log_close)lift_log_close(); }
+    { extern void lift_session_close_files(void) __attribute__((weak)); if(lift_session_close_files)lift_session_close_files(); }
     return 0;
 }

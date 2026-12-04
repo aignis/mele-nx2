@@ -1,3 +1,4 @@
+#include "lift_capture_exit.h"
 #include "capture.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "lift_session.h"
@@ -96,6 +97,7 @@ static int boot_observing;
 /* Caller owns profile_lock. Errors are sticky and independent of the failed write. */
 static void telemetry_report(const char *stage, int code, int profile_error) {
     if (!code) code = EIO;
+    lift_capture_io_report(stage,code);
     __atomic_store_n(&telemetry_errno, code, __ATOMIC_RELEASE);
     if (profile_error) __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE);
     if (error_reports++ >= 16) return;
@@ -298,8 +300,8 @@ void lift_session_end(void) {
     session_active=0;
     unlock(&profile_lock);
     unlock(&sample_lock);
-    (void)session_path_line(session_path,"RUN_END");
-    if(session_log_fd>=0) { (void)session_line("RUN_END",session_log_fd); (void)fsync(session_log_fd); }
+    if(!session_path_line(session_path,"RUN_END"))lift_capture_io_report("session_RUN_END",errno);
+    if(session_log_fd>=0) { if(!session_line("RUN_END",session_log_fd))lift_capture_io_report("log_RUN_END",errno); if(fsync(session_log_fd))lift_capture_io_report("log_sync_end",errno); }
 }
 int lift_session_start(const char *path,const char *build,uint64_t a,uint64_t b) {
     lift_session_boot_trace("start.enter",session_active,0,path);
@@ -504,4 +506,14 @@ void lift_pf_close(int complete){
  if(pf_fd>=0){if(fsync(pf_fd))ok=0;if(close(pf_fd))ok=0;pf_fd=-1;}
  if(complete&&ok){if(rename(pf_partial,pf_complete))ok=0;else sync_dir(pf_complete);}
  if(!complete||!ok)lift_session_boot_trace("profiler.partial",-1,ok?0:errno,pf_partial);
+}
+
+/* After final log flush: all aliases are invalidated before closing. */
+void lift_session_detach_log(int fd){if(session_log_fd==fd)session_log_fd=-1;}
+void lift_session_close_files(void){
+ int *owned[]={&telemetry_fd,&partial_fd,&fatal_fd,&emergency_fd};
+ const char *names[]={"telemetry_final_close","session_partial_close","session_fatal_close","session_emergency_close"};
+ for(unsigned i=0;i<4;i++){int fd=*owned[i];*owned[i]=-1;lift_capture_fd_close(fd,names[i]);}
+ /* The ring owns session_log_fd and closes it through lift_log_close. */
+ session_log_fd=-1;
 }

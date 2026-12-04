@@ -11,6 +11,9 @@ extern "C" {
 int lift_capture_exit_begin(unsigned expected_streams);
 FILE *lift_capture_io_open(const char *,const char *);
 int lift_capture_io_close(FILE *);
+void lift_capture_io_report(const char *stage,int cause);
+int lift_capture_fd_close(int fd,const char *stage);
+int lift_capture_io_close_untracked(FILE *);
 int lift_capture_exit_error(void);
 const char *lift_capture_exit_error_stage(void);
 int lift_capture_exit_closed(void);
