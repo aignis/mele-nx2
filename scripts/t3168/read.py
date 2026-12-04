@@ -36,7 +36,9 @@ def read(spec):
     if clock_rows:
         m.m.require([r['cut']for r in clock_rows]==[r['cut']for r in rows[1:]if r['kind']=='cut'],'common endpoint/cut mismatch')
         m.m.require(all(all(r['endpoint']['identity'][k]==expected[k]for k in ('build','run','marker','generation'))for r in clock_rows),'common endpoint root mismatch')
-    result=m.read_rows([r for r in rows[1:]if r.get('kind')!='common_endpoint'],sha(trace))
+    if any(r.get('kind')in ('capture_event','event_close')for r in rows):
+        s=importlib.util.spec_from_file_location('original_events',Path(__file__).parents[1]/'t3334/read.py');events=importlib.util.module_from_spec(s);s.loader.exec_module(events);events.read_events(rows)
+    result=m.read_rows([r for r in rows[1:]if r.get('kind')not in ('common_endpoint','capture_event','event_close')],sha(trace))
     result.update(identity_verified=True,identity=expected,nro_sha256=spec['nro_sha256'],sources={k:dict(path=spec[k],sha256=sha(spec[k])) for k in ('session_log','overlay_log','joint_trace')},joint_session_eligible=False)
     return result
 if __name__=='__main__':
