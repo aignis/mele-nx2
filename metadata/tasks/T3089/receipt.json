@@ -1,0 +1,46 @@
+{
+  "task": "T3089",
+  "source_commit": "60755ae65a3b7597ad6d6272fd2b42c6bdd5e451",
+  "base": "776ba09263e87fe9b2020fac65304f424b6f0b2b",
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3089-build/backend.cpp.o",
+      "sha256": "706d9b32bb707555d3544cd2684a0c9de95c7501abf08cd8726b9c5e4b135c8e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3089-build/backend.cpp.o.receipt.json",
+      "receipt_sha256": "093cc25fd8f59514e041a57c5776976718f0093a8d31a70d08e97408a8c323ff",
+      "source": "/tmp/me1-build/t3089-switch/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "89bcb597dd359d539df97261ce994ad54a722aeb4aaff5323dc2e760a21ce742",
+      "verified_source_and_header_entries": 131,
+      "size": 1495624
+    },
+    {
+      "member": "lift_session.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3089-build/lift_session.o",
+      "sha256": "801b002eb5cc4b005c7c6b3e165a5b74af0443a820a83245ea1747326f5b9733",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3089-build/lift_session.o.receipt.json",
+      "receipt_sha256": "9f1043e4acef58aac40f40d0a7757bc69a85a1c0a3ac47cad7e7fbc8d5fa32f8",
+      "source": "/tmp/me1-build/t3089-switch/source/runtime/switch/source/lift_session.c",
+      "source_sha256": "31b6b9eb18a3f124f5720de8d1f4773a3b49f776e41f66c9a08944838c1e82eb",
+      "verified_source_and_header_entries": 8,
+      "size": 228304
+    }
+  ],
+  "substitutions": [
+    {
+      "archive": "/mnt/v/masseffect/me1-sw2/out/t3064/libvideocore-t3064.a",
+      "member": "backend.cpp.o",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3089-build/backend.cpp.o",
+      "old_member_sha256": "be838be663b76165bed781defdf45ba4a95b58bd5f5ab3bad0404f32e6136d52"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_session.o",
+      "old_sha256": "e876adeb343bd9df3ee3fcd85b9249d0a42f99d290fe7164495e2e3189211f80",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3089-build/lift_session.o"
+    }
+  ],
+  "sampler": "lift_profile_sample: Boundary before profile_source and immediately after; same idle prefix, no errors/drops required; fields present_bridge_valid/present_before/present_after",
+  "bank": "out/t3089-bank/receipt.json",
+  "current_data_reader": "python scripts/t3088/analyze.py trace <present-waits.jsonl> <output.json>",
+  "limits": "Targeted objects only. No link, NRO, FTP or physical test. Inherited T3064 objects conserved, not rebuilt/proven here."
+}
