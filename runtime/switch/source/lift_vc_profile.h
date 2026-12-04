@@ -21,6 +21,9 @@ void lift_vc_shutdown_set_fatal_sink(LiftVcShutdownFatalSink sink,void *context)
 int lift_vc_shutdown_snapshot(LiftVcShutdownStatus *out);
 int lift_vc_profile_error_snapshot(LiftVcProfileError *out);
 int lift_vc_profile_snapshot(LiftVcProfile *out);
+/* state: 0 unpublished/unarmed, 1 valid, 2 failed, 4 loss, 8 discontinuity. */
+typedef struct {LiftVcProfile profile;uint64_t generation,present_id,state;} LiftVcPresentSnapshot;
+int lift_vc_present_snapshot(LiftVcPresentSnapshot *out);
 void lift_vc_bridge_profile_snapshot(LiftVcBridgeProfile *out);
 #ifdef __cplusplus
 }
