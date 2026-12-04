@@ -54,7 +54,11 @@ for item in delta['changed']:
   n=len(audited);source=B/f'{n}-input.o';source.write_bytes(payload)
   if h==known_report['sha256']:
    report=Path(known_report['object_isa_report']);input_proof=dict(report=str(report),sha256=sha(report),reused_from='T3199 verification.json',verification_sha256=sha(R/'out/t3199/verification.json'));r=json.loads(report.read_text());assert not r['prohibited']and not r['observed_sme_sve']
-  else:input_proof=isa(source,O/f'{n}-input.json')
+  else:
+   cache=json.loads((O/'input-cache.json').read_text())if (O/'input-cache.json').exists()else {}
+   if h in cache:
+    input_proof=cache[h];assert sha(input_proof['report'])==input_proof['sha256'];assert sha(input_proof['receipt'])==input_proof['receipt_sha256']
+   else:input_proof=isa(source,O/f'{n}-input.json')
   raw,sections,_,_=read(source);patched=bytearray(raw);used=[]
   for span in subset:
    section=sections.get(span['section'])
