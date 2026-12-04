@@ -44,7 +44,7 @@ inline void lift_clock_json(FILE* f,const LiftClockPoint& p){
  fprintf(f,"{\"identity\":");lift_clock_identity(f,p);
  fprintf(f,",\"clock\":{\"source\":\"system_tick\",\"frequency_hz\":%llu,\"origin\":\"%s\",\"origin_verified\":true,\"origin_evidence\":\"%s\",\"offset_ticks\":0},\"before_tick\":%llu,\"after_tick\":%llu,\"cpu_ticks\":%llu,\"cpu_frequency_hz\":%llu,\"cpu_rc\":%u,\"thread\":{\"handle\":%llu,\"tid\":%llu,\"generation\":%llu}}",(unsigned long long)p.frequency,
 #ifdef __SWITCH__
- "Horizon-system-wide-counter", "libnx armGetSystemTick CNTVCT_EL0; armGetSystemTickFreq CNTFRQ_EL0; ThreadTickCount Total in system ticks",
+ "Horizon-system-wide-counter", "libnx armGetSystemTick CNTPCT_EL0; armGetSystemTickFreq CNTFRQ_EL0; ThreadTickCount Total in system ticks",
 #else
  "host-CLOCK_MONOTONIC", "host bank CLOCK_MONOTONIC shared process origin; CPU CLOCK_THREAD_CPUTIME_ID nanoseconds",
 #endif
