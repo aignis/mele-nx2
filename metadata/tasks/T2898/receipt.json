@@ -1,0 +1,127 @@
+{
+  "task": "T2898",
+  "mode": "REFERENCE_SELF_CHECK_ONLY",
+  "commit": "682127ce09acab33025f55887f72feb8ff25d07a",
+  "inputs": {
+    "tree.cpp": "4c9f86b6a711db7d6e766cc71cc0c4fb7d257d1607192d265ede4982b9c89df9",
+    "machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+    "recomp_context.h": "a3ad878ece8951ea3908c703c7d7c6278cd0cef7b1dea19429fb4a859ac1bebf",
+    "bank.cpp": "ce72f375a41e2eb1570afe2064857d47778ce60296d7dbdf1a82d02fcf855c3e"
+  },
+  "helpers_commit": "1c2111a58a32563a20630750528801e831cc821b",
+  "helper_blobs": {
+    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "install.py": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156"
+  },
+  "resume_flags": true,
+  "blob_exports": {
+    "contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+    "self_candidate.cpp": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+    "compare.inc": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866",
+    "resume.inc": "37fed5dbac8d23f525696bff1d6c2c1c8ec655d76971f945b266dd156a4fe632"
+  },
+  "compiled_inputs": {
+    "/home/icasula/me1-build/t2898-corrected/resume.inc": "37fed5dbac8d23f525696bff1d6c2c1c8ec655d76971f945b266dd156a4fe632",
+    "/home/icasula/me1-build/t2898-corrected/contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+    "/home/icasula/me1-build/t2898-corrected/flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "/home/icasula/me1-build/t2898-corrected/self_candidate.cpp": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+    "/home/icasula/me1-build/t2898-corrected/compare.inc": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866",
+    "/home/icasula/me1-build/t2898-corrected/tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+    "/home/icasula/me1-build/t2898-corrected/bank.cpp": "ea8a4272568bbdd897a195979c8366c4a5ea88c418981d7eb34c419db56e4f0d",
+    "/home/icasula/me1-build/t2898-corrected/machine.h": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+    "/home/icasula/me1-build/t2898-corrected/recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba"
+  },
+  "commands": [
+    [
+      "g++",
+      "-std=c++17",
+      "-O2",
+      "-fno-strict-aliasing",
+      "-I/home/icasula/me1-build/t2898-corrected",
+      "-Dtree_step=reference_step",
+      "-c",
+      "/home/icasula/me1-build/t2898-corrected/tree.cpp",
+      "-o",
+      "/home/icasula/me1-build/t2898-corrected/reference.o"
+    ],
+    [
+      "g++",
+      "-std=c++17",
+      "-O2",
+      "-fno-strict-aliasing",
+      "-I/home/icasula/me1-build/t2898-corrected",
+      "/home/icasula/me1-build/t2898-corrected/bank.cpp",
+      "/home/icasula/me1-build/t2898-corrected/self_candidate.cpp",
+      "/home/icasula/me1-build/t2898-corrected/reference.o",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t2898/corrected-reference/comparison.elf"
+    ]
+  ],
+  "reference_object_sha256": "89c68935a31846df73265aae69a28803dd19baa7462d5cab304f7dd141e58470",
+  "toolchain": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "elf_sha256": "b95791f3e22005452ce0f879d05e21c9f66e01cb2d6bd34a5553983963c74bf7",
+  "returncode": 0,
+  "result": "PASS cases=1152 callbacks=576 unique_pcs=110 parent_child_tree C++_only missing quota stack callee_saved list_result\nT2898 resume_flags cases=16512 zero_quota=49536 one_quota=33024 pcs=e90700,e90704,e90706 PASS\nT2893 reference_dispatches=120128 candidate_dispatches=120128 candidate_budget_calls=120128 zero_checks=120128 checkpoints=120128 writes=13504 interior_cuts=2176\n",
+  "seconds": 21.55625653000004,
+  "scope": "native differential semantic bank; no QEMU or NRO performance claim; original T2885 ELF unchanged; emitted source inherited by execution hash, partial provenance",
+  "status": "PASS_CORRECTED_INSTRUCTION_REFERENCE_BLOCK_VARIANT_NOT_REQUIRED",
+  "reference_recipe_commit": "682127ce09acab33025f55887f72feb8ff25d07a",
+  "old_reference_preserved": {
+    "t2893\\reference-final\\comparison.elf": "00b01c6998fa14aab616f97d269733285f68b777b9e6081afd2e524ff66b152e",
+    "t2893\\reference-final\\receipt.json": "fb3eb11cf98c92e605a2b504c48f4e1985d2e83e0c275a9fad592ff5c947b911",
+    "t2893\\reference-final\\run.log": "a1fe64376fb2295a34e874296bf4e9a23b80be226b8a301703811cd23787e20d",
+    "t2885\\qemu.elf": "e64866030db8bdcfc8301d12245446a45d3b28e3f6ff9e4878221c5d7c6b74b9"
+  },
+  "new_evidence": {
+    "t2898\\corrected-reference\\comparison.elf": "b95791f3e22005452ce0f879d05e21c9f66e01cb2d6bd34a5553983963c74bf7",
+    "t2898\\corrected-reference\\receipt.json": "5c0f1164b82fa01b1a17ea25eca1d8f023e64e9a04db31774f7e07da38a12002",
+    "t2898\\corrected-reference\\run.log": "f36bcc2d1ebe33e614bbf85e4fb38a3838a479a75714d41a1239d1e2ee0f972a",
+    "t2898\\old-directed-rejection\\receipt.json": "3e94eef57f062e7559e5628f60589b5888b7f5552df47467c4e20d8bf2b3ec8d"
+  },
+  "retained_generated_sources": {
+    "resume.inc": "37fed5dbac8d23f525696bff1d6c2c1c8ec655d76971f945b266dd156a4fe632",
+    "install.py": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156",
+    "contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "self_candidate.cpp": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+    "compare.inc": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866",
+    "tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+    "bank.cpp": "ea8a4272568bbdd897a195979c8366c4a5ea88c418981d7eb34c419db56e4f0d",
+    "machine.h": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+    "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba"
+  },
+  "old_directed_control": {
+    "returncode": -6,
+    "reason": "Expected rejection of incorrect CMP PF/AF by independent oracle; previous bank compared reference to itself and did not establish flag correctness."
+  },
+  "recipe": {
+    "checkout_commit": "682127ce09acab33025f55887f72feb8ff25d07a",
+    "precondition": "Clean checkout containing scripts/t2893 and scripts/t2898; helper commit 1c2111a58a32563a20630750528801e831cc821b present. git exports exact helper blobs; original inputs checked against T2885 execution hashes before transformations. Use fresh output/build paths for repeats.",
+    "command": [
+      "python3",
+      "scripts/t2893/run.py",
+      "--repo",
+      ".",
+      "--inputs",
+      "/mnt/v/masseffect/me1-sw2/out/t2885/inputs",
+      "--out",
+      "/mnt/v/masseffect/me1-sw2/out/t2898/corrected-reference-repeat",
+      "--build",
+      "/home/icasula/me1-build/t2898-corrected-repeat",
+      "--resume-flags",
+      "--helpers-commit",
+      "1c2111a58a32563a20630750528801e831cc821b"
+    ]
+  },
+  "free_bytes": {
+    "C": 259274997760,
+    "V": 158958354432
+  },
+  "utc": "2026-12-04T06:55:52.610961+00:00",
+  "limits": [
+    "Native instrumented semantic bank, not new QEMU execution or block emitter validation.",
+    "flags.h and install.py exported exactly from E1 commit; source/context transformations logged by input and output hashes. Original tree/ELF and previous reference retained.",
+    "Checks CMP defined flags CF/ZF/SF/OF/PF/AF against independent CMP-zero oracle for 258 values and all 64 initial flag combinations. MOV EAX must preserve these flags, clear upper RAX and resume exactly.",
+    "No requirement to wait for block variant; it can later use candidate_budget contract."
+  ]
+}
