@@ -1,0 +1,14 @@
+{
+  "task": "T3217",
+  "check_nro": "PASS",
+  "nro": {"path": "FINAL_NRO", "sha256": "EXACT_SHA256"},
+  "elf": {"path": "FINAL_ELF", "sha256": "EXACT_SHA256"},
+  "trace": {"path": "PRESENTATION_TRACE_JSONL", "sha256": "EXACT_SHA256"},
+  "bank": {"execution": "nro OR bank_selected_code", "nro_sha256": "EXACT_SHA256", "mocked_components": []},
+  "images": {
+    "progress": {"path": "ACTUAL_BANK_PNG", "sha256": "EXACT_SHA256", "sequence": 1},
+    "result": {"path": "ACTUAL_BANK_PNG", "sha256": "EXACT_SHA256", "sequence": 2}
+  },
+  "presentation_row_contract": {"kind": "present", "sequence": 1, "time_ms": 100, "revision": 0, "menu_open": false, "final": false, "text": "FULL_ACTUAL_DRAWN_TEXT", "status_text": "FULL_CAPTURE_STATUS"},
+  "exit_row_contract": {"kind": "exit_decision", "time_ms": 2200, "revision": 0, "allow_exit": true, "writers_closed": true, "expected_streams": 7, "finished_streams": 7, "open_streams": 0}
+}
