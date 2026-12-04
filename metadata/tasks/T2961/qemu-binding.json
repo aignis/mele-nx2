@@ -1,0 +1,6 @@
+{
+  "fiber_bytes_identical": true,
+  "fiber_sha256": "8293b277876a8f82b79d63337e1460e51e6e175c140a36f9d2a9e8f264afa499",
+  "unwinder_sha256": "8b7b6f2d815037b77f57807b8773ccc2e025a2477e9d4c75fbb704665139026b",
+  "scope": "fresh original T2905 harness executions, exact selected inputs unchanged; not Horizon or startup-hook execution"
+}

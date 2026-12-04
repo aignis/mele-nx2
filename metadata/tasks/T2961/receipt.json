@@ -1,0 +1,50 @@
+{
+  "task": "T2961",
+  "status": "PACKAGED_GATES_PASS_PENDING_REVIEW_AND_ISA",
+  "link_receipt": "out/t2961/link-receipt.json",
+  "artifacts": [
+    {
+      "path": "out/t2961/t2957-composed.elf",
+      "sha256": "b2dfffa6c692f3c73e9458789124da40e6be2dffcc90c485aec55ab5c53cd3c2",
+      "bytes": 28191984
+    },
+    {
+      "path": "out/t2961/t2957-package.elf",
+      "sha256": "6ba2b746648348338191d4e6090fd80667b9d63cb3e9422981c1573454b5a259",
+      "bytes": 28191984
+    },
+    {
+      "path": "out/t2961/t2957-probe.nro",
+      "sha256": "48634f75a262a46259230997b69ffe702a48b743ab767e3108173e06574115b4",
+      "bytes": 18935864
+    },
+    {
+      "path": "out/t2961/t2957-composed.map",
+      "sha256": "8bb771cb4f6f63d4a43d73c2d65aea4df9c4398ac89cd1cac1b0d57bf4078742",
+      "bytes": 21293054
+    }
+  ],
+  "check_nro": "PASS",
+  "qemu": "fresh execution of T2905 fiber/exception banks; not Horizon/startup validation",
+  "physical": false,
+  "ftp_connections": 0,
+  "provenance": "PARTIAL_DIAGNOSTIC; inherited archives conserved by hash, no global source-object claim",
+  "project_source_delta": "27d2bf8aca2c240ea747e8233e1cd98944978d18",
+  "fork_commit": "f361e8ce96dec9e0e03cbf26cebdba3ccc540392",
+  "base_commit": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "disk_free_bytes": {
+    "C": 259231834112,
+    "V": 155137343488
+  },
+  "utc": "2026-12-04T08:23:38.225161+00:00",
+  "review": "PENDING independent review and ISA; no upload",
+  "logs": [
+    "out/t2961/check_nro.log",
+    "out/t2961/qemu-fiber.log",
+    "out/t2961/qemu-exception.log",
+    "out/t2961/host-test.log",
+    "out/t2961/startup-disassembly.log",
+    "out/t2961/link.log",
+    "out/t2961/qemu-binding.json"
+  ]
+}
