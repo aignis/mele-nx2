@@ -79,7 +79,7 @@ static int run_continuous(const char*relocations){
 }
 int main(int argc,char**argv){
  setbuf(stdout,nullptr);assert(argc>=2);bool f4=!strcmp(argv[1],"f4");
- puts("DIRECTED_FIXTURE_NOT_CAPTURE_NOT_ELF_BOOT");assert(!lift_arena_map());assert(lift_arena_load_image("/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin")>0);lift_arena_init_state();
+ puts(!strcmp(argv[1],"entry")?"CONTINUOUS_ELF_ENTRY_80_LIVE_CONTEXT":"DIRECTED_FIXTURE_NOT_CAPTURE_NOT_ELF_BOOT");assert(!lift_arena_map());assert(lift_arena_load_image("/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin")>0);lift_arena_init_state();
  if(!strcmp(argv[1],"entry")){assert(argc==3);return run_continuous(argv[2]);}
  memset(guest+0x80000,0xa5,0x80);memset(guest+object,0,16);guest[desc]=1;guest[desc+1]=0;
  uint64_t ret=0x2ca80;memcpy(guest+0x80000,&ret,8);
