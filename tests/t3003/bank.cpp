@@ -29,7 +29,7 @@ extern "C" uint64_t me1_heap_top(void);
 extern "C" uint64_t lift_heap_top(void);
 static uint64_t case_stack,case_resume,case_result;static unsigned case_calls;static bool case_waiting;
 static uint64_t malloc_pointer,malloc_stack,malloc_top;static unsigned malloc_calls;
-static uint64_t wcs_result;static unsigned calls;static bool tracing_tail;static bool saw_tail;
+static uint64_t wcs_stack;static size_t wcs_pending;static uint64_t wcs_result;static unsigned calls;static bool tracing_tail;static bool saw_tail;
 static uint64_t attr=0x80010,desc=0x110000,name=0x80018;static constexpr uint64_t object=0x2645c80;static bool continuous;static uint64_t tail_rsp=0x80140;
 static uint64_t word(uint64_t p){uint64_t x;memcpy(&x,guest+p,8);return x;}
 extern "C" void __wrap_host_shim_hit(const void*shim,uint64_t site,LiftHleCall*frame){
@@ -59,7 +59,7 @@ void* traced_memcpy(void*dst,const void*src,size_t n){uintptr_t a=(uintptr_t)dst
 static GuestContext helper_entry;static uint64_t old_head;static uint8_t old_flags;
 static bool step(Executor&e,GuestContext&c){
  if(continuous&&case_waiting&&c.rip==case_resume){assert(c.rax==case_result&&c.rsp==case_stack+8);printf("STRCASECMP_RETURN ordinal=%u pc=%llx rsp=%llx rax=%llx\n",case_calls,(unsigned long long)c.rip,(unsigned long long)c.rsp,(unsigned long long)c.rax);case_waiting=false;}
- if(continuous&&c.rip==0x6bbb60){assert(c.rax==wcs_result&&c.rsp==0x2faf8a8&&pending_count()==19);puts("WCSLEN_RETURN_PASS pc=6bbb60 rsp=2faf8a8 pending=19");}
+ if(continuous&&c.rip==0x6bbb60){assert(c.rax==wcs_result&&c.rsp==wcs_stack+8&&pending_count()==wcs_pending);printf("WCSLEN_RETURN_PASS pc=6bbb60 rsp=%llx pending=%zu\n",(unsigned long long)c.rsp,pending_count());}
  if(continuous&&c.rip==0x6bbb89){assert(malloc_calls==1&&c.rax==malloc_pointer&&c.rsp==malloc_stack+8);printf("MALLOC_RESUME pc=6bbb89 rax=%llx rsp=%llx pending=%zu\n",(unsigned long long)c.rax,(unsigned long long)c.rsp,pending_count());}
  if(continuous&&c.rip==0x6bbb96){assert(c.rdi==malloc_pointer&&word(malloc_pointer)==0x23dadc8);printf("MALLOC_FIRST_USE store_pc=6bbb93 address=%llx value=%llx\n",(unsigned long long)malloc_pointer,(unsigned long long)word(malloc_pointer));}
  if(continuous&&c.rip==0x6bbb9d){assert(c.rdi==malloc_pointer&&word(malloc_pointer)==0x23dadc8&&word(0x267e520)==malloc_pointer);printf("MALLOC_PUBLISH pc=6bbb96 slot=267e520 pointer=%llx pending=%zu\n",(unsigned long long)malloc_pointer,pending_count());}
@@ -133,7 +133,7 @@ static uint64_t provider(Executor&e,const Route&r,const uint64_t*a,LiftHleResult
  if(r.site==0x1cf4960){assert(!strcmp(r.name,"strlen"));size_t n=0;assert(a[5]<LIFT_GUEST_SIZE);while(a[5]+n<LIFT_GUEST_SIZE&&guest[a[5]+n])++n;assert(a[5]+n<LIFT_GUEST_SIZE);auto rc=dispatch_import(e,r,a,out);assert(rc==n);printf("STRLEN_PASS pointer=%llx bytes=%zu resume=%llx\n",(unsigned long long)a[5],n,(unsigned long long)word(a[7]));return rc;}
  if(r.site==0x1cf4e80){assert(r.operation==LIFT_OP_malloc&&a[5]<LIFT_GUEST_SIZE);if(!malloc_calls)assert(a[5]==8&&word(a[7])==0x6bbb89);malloc_stack=a[7];malloc_top=me1_heap_top();uint64_t prior=lift_heap_top();printf("MALLOC_REQUEST nid=gQX+4GDQjpM ordinal=%u size=%llu resume=%llx rsp=%llx inherited_top=%llx ready_top=%llx pending=%zu\n",malloc_calls+1,(unsigned long long)a[5],(unsigned long long)word(a[7]),(unsigned long long)malloc_stack,(unsigned long long)malloc_top,(unsigned long long)prior,pending_count());
  LiftHleCall frame{};memcpy(frame.args,a,sizeof frame.args);__real_host_shim_hit(nullptr,r.site,&frame);out=frame.result;uint64_t result=out.value;if(!malloc_calls)malloc_pointer=result;++malloc_calls;assert(!result||(result<LIFT_GUEST_SIZE&&a[5]<=LIFT_GUEST_SIZE-result));printf("MALLOC_RESULT ordinal=%u pointer=%llx heap_top=%llx same_allocator=1 heap_reset=0\n",malloc_calls,(unsigned long long)result,(unsigned long long)lift_heap_top());return out.value;}
- if(r.site==0x1cf4900){assert(r.operation==LIFT_OP_wcslen);size_t n=0;uint16_t u;do{assert(a[5]+2*n+2<=LIFT_GUEST_SIZE);memcpy(&u,guest+a[5]+2*n,2);if(u)n++;}while(u);
+ if(r.site==0x1cf4900){wcs_stack=a[7];wcs_pending=pending_count();assert(r.operation==LIFT_OP_wcslen);size_t n=0;uint16_t u;do{assert(a[5]+2*n+2<=LIFT_GUEST_SIZE);memcpy(&u,guest+a[5]+2*n,2);if(u)n++;}while(u);
  LiftHleCall frame{};memcpy(frame.args,a,sizeof frame.args);__real_host_shim_hit(nullptr,r.site,&frame);out=frame.result;assert(out.value==n);wcs_result=n;printf("WCSLEN_RESULT units=%zu result=%llu resume=%llx pending=%zu\n",n,(unsigned long long)out.value,(unsigned long long)word(a[7]),pending_count());return out.value;}
 
  if(r.site==0x1cf6760){assert(!strcmp(r.name,"sceKernelGetProcessTimeCounterFrequency"));++frequency_calls;printf("FREQUENCY_FIXTURE site=1cf6760 hz=%llu\n",(unsigned long long)frequency);return frequency;}

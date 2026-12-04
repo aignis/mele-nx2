@@ -98,6 +98,7 @@ def main():
   with open('/home/icasula/qemu-bank.lock','a') as lock:
    fcntl.flock(lock,fcntl.LOCK_EX)
    proc=subprocess.run(['qemu-aarch64-static','-cpu','max',str(binary),'entry',str(out/'relocations.bin'),'16777219'],capture_output=True,text=True,timeout=120)
+  (out/"last-probe.log").write_text(proc.stdout+proc.stderr)
   assert proc.returncode==3,(proc.returncode,proc.stdout[-3000:],proc.stderr)
   boundary=next(l for l in proc.stdout.splitlines() if l.startswith('T3003_BOUNDARY'))
   probes.append(boundary);print(boundary,flush=True)
