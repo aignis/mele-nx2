@@ -15,6 +15,7 @@ static atomic_uint active,done;
 void lift_off_bench_mark(uint64_t now){
  if(!lift_capture_reserved_id()||atomic_load(&active)||lift_capture_exit_active())return;
  if(!lift_capture_exit_begin(9))return;
+ if(!lift_capture_image_arm(lift_capture_reserved_id()))lift_capture_io_report("sequence_image_arm",EINVAL);
  LiftBenchPlan plan={.enabled=1};lift_bench_begin(&timer,&plan,now);
  timer.state=LIFT_BENCH_MEASURING;timer.marked=1;timer.mark_ms=now;
  char path[512];
