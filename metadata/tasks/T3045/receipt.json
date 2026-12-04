@@ -22,5 +22,11 @@
   "validation": "shared state/strings tested using injected initial/later CPU failure, OFF/ON, first/second swap, failure latch and restart; T3043 CPU/wait regression passes",
   "artifacts": "out/t3045",
   "baseline_sha256": "ef4795e938edb6a43bccadd17e4ecec69f6233ad7c7d6add9324abf2fe3e0000",
-  "delivery_scope": "delta only; separate from T3044; no NRO changed or linked; no physical UI validation or Switch overhead measurement claimed"
+  "delivery_scope": "delta only; separate from T3044; no NRO changed or linked; no physical UI validation or Switch overhead measurement claimed",
+  "compile_validation": {
+    "result": "PASS three Switch translation units",
+    "receipt": "out/t3045/compile-check.json",
+    "scope": "compile check only, no global header provenance or linked delivery claim"
+  },
+  "delta_sha256": "cba3373deb1feb1ffafdf220fb7dc24c6497a4ad229f7091a3b7714da73c1356"
 }
