@@ -23,5 +23,23 @@
   "stop_pc": "0x2042d2",
   "entry_pc": "0x2042bf",
   "handler_pc": "0x1cf48f0",
-  "handler_hits_per_slot_per_backend": 1
+  "handler_hits_per_slot_per_backend": 1,
+  "source_audit": {
+    "status": "SOURCE_IDENTITIES_MATCH_OBJECT_PROVENANCE_PARTIAL",
+    "matched": 277,
+    "derived_inputs": [
+      "recomp_context.h",
+      "tree.cpp",
+      "machine.h",
+      "import_map.c",
+      "support.c",
+      "shim.c",
+      "math.c",
+      "wrapper.S",
+      "ctx.c",
+      "tests/t2908/reference.S"
+    ],
+    "emitted_chunk_sha256": "cea1372f197e071f86cbc8dc254ed5e969db5757fb641591ccbd620a9362ebf5",
+    "sha256": "388690056e636ae9fdbe6ddbd954cfcfa4393ba0278a0f2efdbbf1910e7339fe"
+  }
 }
