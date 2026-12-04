@@ -24,7 +24,7 @@ cmd('generate',['C:/Program Files/Go/bin/go.exe','run','-mod=vendor','./cmd/t292
 prior=Path('V:/masseffect/me1-sw2/out/t2903/final/sources')
 for n in ['machine.h','recomp_context.h','flags.h']:(O/n).write_bytes((prior/n).read_bytes())
 for n in ['bank.cpp','bridge.S','clock.h']:export('tests/t2920/'+n,O/n)
-(O/'machine.h').write_text('#include "clock.h"\n'+(O/'machine.h').read_text())
+(O/'machine.h').write_text('#include "clock.h"\n'+(O/'machine.h').read_text(encoding='utf-8-sig'))
 for n in ['guest_context.h','guest_context.S','guest_context_abi.h']:export('runtime/bare/'+n,O/n)
 import re
 src=Path('V:/masseffect/me1-sw2/out/t2354-f41/sources/code_006.s');assembly=src.read_text();start=assembly.index('_fn_0x67850:');end=assembly.index('\n.globl ',start);body=assembly[start:end]
