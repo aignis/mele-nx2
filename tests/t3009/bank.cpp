@@ -110,6 +110,7 @@ static size_t pending_count(){return registry.size();}
  #define REG(n) printf(" " #n "=%llx",(unsigned long long)c.n)
  printf("CPU");REG(rip);REG(rax);REG(rbx);REG(rcx);REG(rdx);REG(rdi);REG(rsi);REG(rsp);REG(rbp);REG(r8);REG(r9);REG(r10);REG(r11);REG(r12);REG(r13);REG(r14);REG(r15);REG(fs_base);REG(cf);REG(zf);REG(sf);REG(of);REG(pf);REG(af);REG(mxcsr);puts("");
  #undef REG
+ for(size_t i=0;i<sizeof(c.xmm)/sizeof(c.xmm[0]);i++)printf("BOUNDARY_XMM index=%zu low=%016llx high=%016llx\n",i,(unsigned long long)c.xmm[i].u64[0],(unsigned long long)c.xmm[i].u64[1]);
  for(size_t i=0;i<registry.size();i++){AtexitRegistry::Entry row{};assert(registry.registered_entry(i,row));printf("BOUNDARY_PENDING ordinal=%zu type=%llu pc=%llx arg=%llx dso=%llx\n",i,(unsigned long long)row.type,(unsigned long long)row.pc,(unsigned long long)row.arg,(unsigned long long)row.dso);}
  for(uint64_t a=c.rsp;a<c.rsp+0x100;a+=8)printf("BOUNDARY_STACK address=%llx value=%llx\n",(unsigned long long)a,(unsigned long long)word(a));
  printf("BOUNDARY_MEMORY arena_list=%llx arena_handle=%llx first_object=%llx frequency=%llu\n",(unsigned long long)word(0x2646958),(unsigned long long)word(0x2646950),(unsigned long long)word(object),(unsigned long long)word(0x26012c0));
