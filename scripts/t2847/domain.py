@@ -10,10 +10,10 @@ for mode in ['off','on']:
  with open('/home/icasula/qemu-bank.lock','a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX);p=subprocess.run(['qemu-aarch64-static','-cpu','max',str(exe)],capture_output=True,text=True,timeout=180)
  (O/('domain-'+mode+'-qemu.log')).write_text(p.stdout+p.stderr);assert p.returncode==0 and 'FULL_CORPUS_LOOKUP_PASS' in p.stdout,(mode,p.returncode,p.stdout,p.stderr)
- rsp=[x[1:] for x in cmd if x.startswith('@')];corpus=[dict(path=x,sha256=hashlib.sha256(Path(x).read_bytes()).hexdigest()) for x in cmd if Path(x).name.startswith('code_') and x.endswith('.o')]
+ rsp=[x[1:] for x in cmd if x.startswith('@')];corpus=[dict(path=x,sha256=hashlib.sha256(Path(x).read_bytes()).hexdigest()) for x in cmd if (Path(x).name.startswith('code_') or Path(x).name=='guest_modules_synth.o') and x.endswith('.o')]
  for rp in rsp:
   import shlex
-  paths=shlex.split(Path(rp).read_text());corpus += [dict(path=p,sha256=hashlib.sha256(Path(p).read_bytes()).hexdigest()) for p in paths if Path(p).name.startswith('code_')]
+  paths=shlex.split(Path(rp).read_text());corpus += [dict(path=p,sha256=hashlib.sha256(Path(p).read_bytes()).hexdigest()) for p in paths if (Path(p).name.startswith('code_') or Path(p).name=='guest_modules_synth.o')]
  assert len(corpus)==466,(len(corpus),rsp)
  reports.append(dict(mode=mode,result=p.stdout.strip(),corpus=corpus,sha256=hashlib.sha256(exe.read_bytes()).hexdigest()));print(mode,'FULL_CORPUS_LOOKUP_PASS',flush=True)
 (O/'domain.json').write_text(json.dumps(dict(status='PASS',reports=reports,scope='Actual 466 objects linked; all table targets and adjacent gaps executed through lookup under QEMU; guest bodies not executed, not a gameplay gate'),indent=2))
