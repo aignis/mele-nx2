@@ -1,0 +1,25 @@
+{
+  "task": "T3223",
+  "status": "LINKED_MEMORY_PATH_UNINSTRUMENTED_CANDIDATE_UNCHANGED",
+  "nro_sha256": "47722327a62f933d04f7b3149614aadc62c4a0c50491a1191263503436fb313a",
+  "evidence": "out/t3223/evidence.json",
+  "evidence_sha256": "8657dbd15c2d592e60d36aa4d763c96b8f6d55589e56622e5748e7f0ea6d4d19",
+  "script_sha256": "74369782d5fe0e0195c7d7b8eccb78889d1915c40648e9bef8ebc43751f02cea",
+  "direct_calls": {
+    "lift_fast_heap_malloc": [],
+    "lift_heap_dispatch_op": [],
+    "malloc": [
+      "0x9b300",
+      "0x9b3cc",
+      "0xa5e98",
+      "0x64ea168",
+      "0x64ea2b4",
+      "0x64ea308"
+    ]
+  },
+  "reader": [
+    "LF_LOCK records cover only actual linked hook sites. Zero LOCK is not proof of no memory contention.",
+    "Guest heap waits on this route stay in unattributed main wall/CPU, with endpoint totals retained; never relabel as game work or infer zero wait.",
+    "The discarded job-memory accounting lock is absent, not a live uninstrumented copy; host and guest allocator internals remain outside that coverage."
+  ]
+}
