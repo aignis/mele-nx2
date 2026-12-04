@@ -1,0 +1,20 @@
+{
+  "task": "T2816",
+  "base": "T2592 corrected Thor control",
+  "candidate_NZCV": false,
+  "candidate_parity": false,
+  "candidate_semaphore": false,
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2814/control/thor.elf",
+    "sha256": "54e717849ec2961565b1b67ed13e7a2d68f77ebe0ec4a7c023c560ff5c2952f7",
+    "bytes": 168353296
+  },
+  "map_sha256": "efa74c189822908dd68856fece3b472434cbd0231fdf8a0fde6083e673a4282f",
+  "native_symbols_sha256": "f4cd671da5a6981ce0c92edda97ae6563e3ea1365bf576cff1a99986ac7ed941",
+  "scope": "Main TID self CPU-clock:u 99Hz 185s; same typed Normandy stationary; no physical GPU/CP",
+  "limits": [
+    "Thor corrected mathematical opcode route; correction is not a Switch gain.",
+    "Thor-only sceSaveData strncmp not common cost.",
+    "Native TLS differs from Switch TLS; compare complete HLE wrapper, no isolated-label gain attribution."
+  ]
+}
