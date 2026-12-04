@@ -102,6 +102,8 @@ str x12,[x16,#96]
 str x13,[x16,#104]
 str x14,[x16,#112]
 str x15,[x16,#120]
+ldr x17,[sp,#128]
+str x17,[x16,#128]
 ldr x17,[sp,#248]
 str x17,[x16,#0x330]
 bl reference_snapshot
