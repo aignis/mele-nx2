@@ -291,7 +291,7 @@ static unsigned g_refresh_ms=1000;
 unsigned lift_overlay_refresh_ms(void) { return __atomic_load_n(&g_refresh_ms,__ATOMIC_ACQUIRE); }
 static unsigned g_hud=1, g_apm, g_fps=60, g_open, g_submenu, g_selected, g_marker, g_revision;
 static unsigned g_resolution_pending, g_resolution_applied, g_resolution_error, g_config_save_error;
-#include "../../../../renderer/base133/layers/01/lift_renderer_settings.h"
+#include "../../../renderer/base133/layers/01/lift_renderer_settings.h"
 static unsigned g_settings_lock;
 static LiftRendererRuntimeSettings g_settings;
 static void settings_lock(void) {while(__atomic_exchange_n(&g_settings_lock,1,__ATOMIC_ACQUIRE)) {}}
