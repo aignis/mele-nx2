@@ -1152,6 +1152,53 @@ def cmd_probe_profile(args):
     return 0 if receipt['complete'] else 3
 
 
+def cmd_probe_collect(args):
+    """Collect probe and recent exception candidates with raw remote date evidence."""
+    out = Path(args.output)
+    out.mkdir(parents=True, exist_ok=False)
+    report = dict(started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), listings=[], files=[], remote_modified=False)
+    try:
+        with ftp_connect(args.host, args.port, args.timeout) as ftp:
+            report['port'] = ftp.port
+            for directory in ['/switch'] + args.report_dir:
+                item = dict(remote=directory, raw_list=[])
+                report['listings'].append(item)
+                try:
+                    cwd_components(ftp, directory)
+                    retry(lambda: ftp.retrlines('LIST', item['raw_list'].append))
+                except ftplib.error_perm as exc:
+                    item['error'] = str(exc)
+                    continue
+                candidates = []
+                for line in item['raw_list']:
+                    fields = line.split(None, 8)
+                    if len(fields) != 9 or not fields[0].startswith('-'):
+                        continue
+                    name = fields[8]
+                    if '/' in name or '\\' in name:
+                        continue
+                    if directory == '/switch' and name != 't2889-probe.log':
+                        continue
+                    if directory != '/switch' and (int(fields[4]) > 2097152 or not name.endswith(('.log', '.txt', '.bin'))):
+                        continue
+                    candidates.append((name, int(fields[4]), line))
+                for name, size, raw in sorted(candidates, reverse=True)[:3]:
+                    remote = directory + '/' + name
+                    metadata = dict(remote=remote, list_line=raw)
+                    try:
+                        cwd_components(ftp, directory)
+                        metadata['mdtm'] = ftp.sendcmd('MDTM ' + name)
+                    except ftplib.error_perm as exc:
+                        metadata['mdtm_error'] = str(exc)
+                    dst = out/name if directory == '/switch' else out/'exceptions'/directory.strip('/').replace('/', '_')/name
+                    metadata.update(download_file(ftp, remote, dst, expected={'bytes': size}))
+                    report['files'].append(metadata)
+    finally:
+        write_json(out/'collection-receipt.json', report)
+    print(json.dumps(report, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sw2_ftp", description="Switch 2 (kaiHEN) FTP CLI (never deletes remote files)")
     p.add_argument("--host", default=DEFAULT_HOST, help=f"FTP host (default: {DEFAULT_HOST})")
@@ -1238,6 +1285,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_an.add_argument("--name", action="append", default=[], metavar="BASENAME", help="Repeatable project NRO basename")
     p_an.add_argument("--receipt", required=True)
     p_an.set_defaults(func=cmd_archive_nro_batch)
+    p_probe = sub.add_parser('probe-collect', help='Collect probe log and latest three exception files per directory, retaining LIST/MDTM evidence')
+    p_probe.add_argument('--output', required=True)
+    p_probe.add_argument('--report-dir', action='append', default=[])
+    p_probe.set_defaults(func=cmd_probe_collect)
     return p
 
 
