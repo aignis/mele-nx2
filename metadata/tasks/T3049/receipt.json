@@ -1,0 +1,40 @@
+{
+  "task": "T3049",
+  "status": "LINK_CHECK_NRO_QEMU_PASS_REVIEW_ISA_PENDING",
+  "base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "compiled_source_commits": [
+    "ebae9acf5ac1e1b95bcb40c99a3cbca8e558d074",
+    "7df1cbf5f096b45ddbb4755783bb3ac12a44200d"
+  ],
+  "artifacts": {
+    "switch.elf": {
+      "sha256": "ff1ce61209e226a91a6037126cae2f2c870213812acb84d2488b1a94f5d70f2c",
+      "bytes": 231225944
+    },
+    "switch-nx2.elf": {
+      "sha256": "a06ef00868bcd42ccccd9b2f7e8731cbac3b0ffa883c09e5d104778d05e05655",
+      "bytes": 231225944
+    },
+    "switch.map": {
+      "sha256": "1a5eba2b6d0e41ddd6a3fbdd96a9fef9e45924b1d32a90c4aef7c88ff2c05403",
+      "bytes": 27062387
+    },
+    "T3049-CP-capture.nro": {
+      "sha256": "40975e16ed1f56af8ac5a805024d136d615bdd475ef1297346108c2a4e6e5d0d",
+      "bytes": 122716216
+    }
+  },
+  "gates": [
+    "seven targeted Switch objects with generated receipts",
+    "242 source/header blob entries equal final tree",
+    "QEMU Cortex-A53 seven CPU fixture modes",
+    "QEMU HUD OFF/error/active/closing/stop/ack",
+    "clean link",
+    "check_nro PASS"
+  ],
+  "coverage": "PARTIAL_DIAGNOSTIC; inherited objects conserved by hash only",
+  "activation": "Absent/invalid me1-r0v3.cfg OFF. bytes 33 0a: totals plus CPU sampling; GFX_DIAG stays OFF. Three frame marks; orderly renderer shutdown serializes JSON; do not hard kill.",
+  "scope": "Resumed packet wall segments and sampled executed CP CPU by opcode/ticket; no direct GPU/present waits, no redistribution of missing borders or CPU outside hooks.",
+  "normalization": "Existing patch_replay_libgcc.py changed five guarded SME/GCS instructions; raw ELF and patch.log retained; review/ISA must validate.",
+  "review": "Investigator and E4 may review/audit these exact SHA256 artifacts in parallel; no FTP before approval."
+}
