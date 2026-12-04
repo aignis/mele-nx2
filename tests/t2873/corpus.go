@@ -1,0 +1,81 @@
+﻿// Corpus-wide resumable C++ lowering, reusing the preserved D lifter.
+package main
+
+import (
+ "bufio"
+ "encoding/json"
+ "fmt"
+ "os"
+ "path/filepath"
+ "regexp"
+ "sort"
+ "strconv"
+ "strings"
+ "ps4-recomp/pkg/disasm"
+ "ps4-recomp/pkg/lifter"
+ "golang.org/x/arch/x86/x86asm"
+)
+var pcLine=regexp.MustCompile(`^\s*// (0x[0-9a-f]+): (.*)$`)
+var fnLine=regexp.MustCompile(`^_fn_(0x[0-9a-f]+):$`)
+var dispatchLine=regexp.MustCompile(`recomp_dispatch\(ctx, ([^;]+)\);`)
+var gotoLine=regexp.MustCompile(`goto loc_0x([0-9a-f]+);`)
+type Function struct { Entry uint64; Instructions int; Rejected int; Calls int; Indirect int; External []uint64 }
+type Report struct { Files int; Functions []Function; Instructions int; Rejected int; DecodeMismatch int; Errors map[string]int; Opcodes map[string]int; Generated int }
+func number(s string) uint64 { n,e:=strconv.ParseUint(strings.TrimPrefix(s,"0x"),16,64);if e!=nil{panic(e)};return n }
+func check(e error){if e!=nil{panic(e)}}
+// One state transition per instruction: CALL pushes the guest return address,
+// RET reads it. No C recursion, host unwinding or assembly fallback is involved.
+func lower(i disasm.Instruction,l *lifter.Lifter)(string,error){
+ next:=i.Address+uint64(i.Inst.Len)
+ if i.Inst.Op==x86asm.RET {
+  if i.Inst.Args[0]!=nil{return "",fmt.Errorf("RET immediate needs review")}
+  return "ctx->rip=MEM_U64(ctx->rsp);ctx->rsp+=8;return;",nil
+ }
+ fn:=&disasm.Function{Blocks:map[uint64]*disasm.BasicBlock{}}
+ lines,e:=l.LiftInstruction(i,next,fn);if e!=nil{return "",e}
+ s:=strings.Join(lines,"\n")
+ s=strings.ReplaceAll(s,"RECOMP_POP_UNWIND();","")
+ s=strings.ReplaceAll(s,"recomp_dispatch(ctx, call_target);","return;")
+ // All other dispatches are tail transfers. Preserve their expression.
+ dispatch:=dispatchLine
+ s=dispatch.ReplaceAllString(s,"ctx->rip=$1;return;")
+ s=gotoLine.ReplaceAllString(s,"ctx->rip=0x${1}ULL;return;")
+ if strings.Contains(s,"recomp_") || strings.Contains(s,"asm") || strings.Contains(s,"fn_0x") || strings.Contains(s,"__cur_unwind_frame") {
+  return "",fmt.Errorf("unported semantic/runtime dependency for %s",i.Inst.Op)
+ }
+ return s+fmt.Sprintf("\nctx->rip=0x%xULL;return;",next),nil
+}
+func main(){
+ if len(os.Args)!=4{panic("corpus IMAGE SOURCES OUT")}
+ image,e:=os.ReadFile(os.Args[1]);check(e);out:=os.Args[3];check(os.MkdirAll(out,0755))
+ paths,e:=filepath.Glob(filepath.Join(os.Args[2],"code_*.s"));check(e);sort.Strings(paths)
+ report:=Report{Errors:map[string]int{},Opcodes:map[string]int{}}
+ l:=lifter.NewLifter(nil)
+ selected:=map[uint64]bool{0x1753e10:true,0xe90700:true,0x771910:true}
+ tree,e:=os.Create(filepath.Join(out,"tree.cpp"));check(e);defer tree.Close()
+ fmt.Fprintln(tree,"#include \"machine.h\"\nvoid tree_step(GuestContext*ctx){ switch(ctx->rip){")
+ var current *Function
+ for fileID,path:=range paths {
+  input,e:=os.Open(path);check(e);scanner:=bufio.NewScanner(input);scanner.Buffer(make([]byte,65536),1024*1024)
+  generated,e:=os.Create(filepath.Join(out,fmt.Sprintf("chunk_%03d.cpp",fileID)));check(e);w:=bufio.NewWriter(generated)
+  fmt.Fprintf(w,"#include \"machine.h\"\nvoid chunk_%03d(GuestContext*ctx){switch(ctx->rip){\n",fileID)
+  for scanner.Scan(){line:=scanner.Text()
+   if m:=fnLine.FindStringSubmatch(line);m!=nil {report.Functions=append(report.Functions,Function{Entry:number(m[1])});current=&report.Functions[len(report.Functions)-1];continue}
+   m:=pcLine.FindStringSubmatch(line);if m==nil{continue};if current==nil{panic("instruction outside function")}
+   pc:=number(m[1]);report.Instructions++;current.Instructions++
+   if pc>=uint64(len(image)){panic("PC outside pinned image")}
+   inst,err:=x86asm.Decode(image[pc:],64)
+   if err!=nil || inst.String()!=m[2]{report.DecodeMismatch++;report.Rejected++;current.Rejected++;report.Errors["decoder: "+m[2]]++;continue}
+   report.Opcodes[inst.Op.String()]++
+   if inst.Op==x86asm.CALL{current.Calls++;if rel,ok:=inst.Args[0].(x86asm.Rel);ok{current.External=append(current.External,uint64(int64(pc)+int64(inst.Len)+int64(rel)))}else{current.Indirect++}}
+   body,err:=lower(disasm.Instruction{Address:pc,Inst:inst},l)
+   if err!=nil{current.Rejected++;report.Rejected++;key:=inst.Op.String()+": "+err.Error();report.Errors[key]++;continue}
+   report.Generated++;fmt.Fprintf(w,"case 0x%xULL:{%s}\n",pc,body)
+   if selected[current.Entry]{fmt.Fprintf(tree,"case 0x%xULL:{%s}\n",pc,body)}
+  }
+  check(scanner.Err());check(input.Close());fmt.Fprintln(w,"default:throw Missing{ctx->rip};}}");check(w.Flush());check(generated.Close());report.Files++
+ }
+ fmt.Fprintln(tree,"default:throw Missing{ctx->rip};}}")
+ data,e:=json.MarshalIndent(report,"","  ");check(e);check(os.WriteFile(filepath.Join(out,"coverage.json"),data,0644))
+ fmt.Printf("files=%d functions=%d instructions=%d generated=%d rejected=%d decode_mismatch=%d\n",report.Files,len(report.Functions),report.Instructions,report.Generated,report.Rejected,report.DecodeMismatch)
+}
