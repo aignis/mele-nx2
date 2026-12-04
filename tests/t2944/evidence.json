@@ -1,0 +1,41 @@
+{
+  "task": "T2944",
+  "status": "DIRECTED_CPP_F4_SIX_CALLS_MATCH",
+  "commit": "bffc6eb6",
+  "base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "binary_sha256": "263087bfabd79ad981f56cffa54de1a834691a95dda71ec9fedc92d0ae9d8a43",
+  "runs": [
+    {
+      "name": "cpp",
+      "returncode": 0
+    },
+    {
+      "name": "f4",
+      "returncode": 0
+    }
+  ],
+  "limitations": [
+    "Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. Ends after Destroy at 0x2cae5; T2941 pending for real stack/caller and continuation to __cxa_atexit. Scheduler deferred; source-object provenance partial."
+  ],
+  "artifact_directory": "V:/masseffect/me1-sw2/out/t2944-v4",
+  "scope": "PARTIAL_DIRECTED_FIXTURE_ONLY: first MutexattrInit entry to return of Destroy at 0x2cae5, not yet __cxa_atexit or ELF entry.",
+  "fixture": {
+    "rsp": "0x80000",
+    "rbp": "0x80068",
+    "attribute_slot": "0x80010",
+    "name_buffer": "0x80018",
+    "descriptor": "0x110000",
+    "descriptor_name": "empty",
+    "object": "0x2645c80",
+    "object8_initial": 0,
+    "import_return": "0x2ca80"
+  },
+  "assertions": [
+    "Six imports: Init, Settype(2), Settype(0), strncpy(31), MutexInit(null name), Destroy.",
+    "Defined arguments, integer returns and stacked resume PCs equal between C++ and F4.",
+    "First sync handle=0x5359000000000001; object+8 remains zero.",
+    "Attribute slot=0x41545452 after Init and after Destroy; copied name has 32 zero bytes including emitted terminator.",
+    "Eight selected final registers match."
+  ],
+  "pending": "T2941 captured stack/register/memory state required to replace fixture and continue through real caller/canary to __cxa_atexit; then compose with T2938 for 0x80 run."
+}

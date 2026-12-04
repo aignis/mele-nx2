@@ -1,0 +1,26 @@
+DIRECTED_FIXTURE_NOT_CAPTURE_NOT_ELF_BOOT
+BOUNDARY scheduler initialization deferred; pre-HLE slice only
+HLE pc=1cf49a0 rdi=80010 rsp=80000 resume=2ca80 rax=0
+HOST_SYNC_HLE n=1 slot=-1 name=scePthreadMutexattrInit ret=0x0
+HOST_HLE_CALL scePthreadMutexattrInit nid=F8bUHwAG284 site=0x1cf49a0 rdi=0x80010 rsi=0x0 rdx=0x0 -> 0x0
+CALL ordinal=0 site=1cf49a0 rdi=80010 return=0 resume=2ca80 attr=41545452 handle=0
+HLE pc=1cf4a20 rdi=80010 rsp=80000 resume=2ca8d rax=0
+HOST_SYNC_HLE n=2 slot=-1 name=scePthreadMutexattrSettype ret=0x0
+HOST_HLE_CALL scePthreadMutexattrSettype nid=iMp8QpE+XO4 site=0x1cf4a20 rdi=0x80010 rsi=0x2 rdx=0x0 -> 0x0
+CALL ordinal=1 site=1cf4a20 rdi=80010 rsi=2 return=0 resume=2ca8d attr=41545452 handle=0
+HLE pc=1cf4a20 rdi=80010 rsp=80000 resume=2ca97 rax=0
+HOST_SYNC_HLE n=3 slot=-1 name=scePthreadMutexattrSettype ret=0x0
+HOST_HLE_CALL scePthreadMutexattrSettype nid=iMp8QpE+XO4 site=0x1cf4a20 rdi=0x80010 rsi=0x0 rdx=0x0 -> 0x0
+CALL ordinal=2 site=1cf4a20 rdi=80010 rsi=0 return=0 resume=2ca97 attr=41545452 handle=0
+HLE pc=1cf4d80 rdi=80018 rsp=80000 resume=2caa9 rax=80018
+HOST_HLE_CALL strncpy nid=6sJWiWSRuqk site=0x1cf4d80 rdi=0x80018 rsi=0x110001 rdx=0x1f -> 0x80018
+CALL ordinal=3 site=1cf4d80 rdi=80018 rsi=110001 rdx=1f return=80018 resume=2caa9 attr=41545452 handle=0
+HLE pc=1cf4a50 rdi=2645c80 rsp=80000 resume=2cada rax=0
+HOST_SYNC_HLE n=4 slot=-1 name=scePthreadMutexInit ret=0x0
+HOST_HLE_CALL scePthreadMutexInit nid=cmo1RIYva9o site=0x1cf4a50 rdi=0x2645c80 rsi=0x80010 rdx=0x0 -> 0x0
+CALL ordinal=4 site=1cf4a50 rdi=2645c80 rsi=80010 rdx=0 return=0 resume=2cada attr=41545452 handle=5359000000000001
+HLE pc=1cf4a10 rdi=80010 rsp=80000 resume=2cae5 rax=0
+HOST_SYNC_HLE n=5 slot=-1 name=scePthreadMutexattrDestroy ret=0x0
+HOST_HLE_CALL scePthreadMutexattrDestroy nid=smWEktiyyG0 site=0x1cf4a10 rdi=0x80010 rsi=0x80010 rdx=0x0 -> 0x0
+CALL ordinal=5 site=1cf4a10 rdi=80010 return=0 resume=2cae5 attr=41545452 handle=5359000000000001
+STATE pc=2cae5 r0=80008 r1=80068 r2=0 r3=2645c80 r4=80010 r5=80010 r6=80010 r7=0 handle=5359000000000001 object8=0 attr=41545452 name_zero_bytes=32
