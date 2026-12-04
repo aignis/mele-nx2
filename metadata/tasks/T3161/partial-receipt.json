@@ -1,0 +1,76 @@
+{
+  "task": "T3161",
+  "source_commit": "466f35cf037135321a98f3b4fd7eecb88f8cd0a0",
+  "patch_base": "5a10821bcd5d474e1d45367f2e42b6f2a0dc9a53",
+  "delta_sha256": "33ebe3d783d4adbbc7b4bdf050bb1858c242f61ef240433954a17990ecbbb9be",
+  "producer_delta_recorded": true,
+  "control": {
+    "path": "out/t2643/F4-V1-T2592-ME1.nro",
+    "sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+    "identity_path": "out/t2643/identity.json",
+    "identity_sha256": "40103e1de28d698c72dd1afc42f2948250d32c7a428cb0c195f369eb13f6e970",
+    "selected_inputs": 538,
+    "driver": [
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2602/driver/lib/libouncevk.a",
+        "sha256": "64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568"
+      }
+    ]
+  },
+  "control_link": "out/t2643/run-link.sh",
+  "control_inputs_verified": 538,
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3161-build/backend.cpp.o",
+      "sha256": "6e89c1795ceeaa8ae667ef969f31960311a7235afae8aa9ff033efa96ab5f64d",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3161-build/backend.cpp.o.receipt.json",
+      "receipt_sha256": "eea7bcd6f2bcd3d917e6636d1d9e92313bacd094a7d0ae5b55f7b8c08e0bd7e4",
+      "source": "/tmp/me1-build/t3161-switch/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "0577ec1231119e1b72c506e5d79e52ef07c9e26b1fb5a368aaf12291e90e2a1a"
+    },
+    {
+      "member": "lift_session.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3161-build/lift_session.o",
+      "sha256": "a70021df7c6f790057698ff88a37418b7fade174902208f77b106880719d39ef",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3161-build/lift_session.o.receipt.json",
+      "receipt_sha256": "44e9940da23546c0b0160b6d3e5779e96586d851aadc5b968d96220b9057880b",
+      "source": "/tmp/me1-build/t3161-switch/source/runtime/switch/source/lift_session.c",
+      "source_sha256": "a3d595a3d26867a85b0b5eaa64b9b6e121b986f1985a2615ce7820830ef182e2"
+    },
+    {
+      "member": "lift_profile_integration.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3161-build/lift_profile_integration.o",
+      "sha256": "8f5db883e08fd63d55150dd9df5b21018e2ef32085c8d0a6a0866ad0da755029",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3161-build/lift_profile_integration.o.receipt.json",
+      "receipt_sha256": "1e18f19073be4ff2d0f2e61a27d1e553f000256f4dfdc649c11f191d2b703fd1",
+      "source": "/tmp/me1-build/t3161-switch/source/runtime/switch/source/lift_profile_integration.c",
+      "source_sha256": "5f4c375b4372bd0f32bc73b9386f3fc9dc448fb675b8c59e07cd52934cd82c9d"
+    }
+  ],
+  "substitutions": [
+    {
+      "archive": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/libvideocore-f2.a",
+      "archive_sha256": "c39c5846ddac01e902a4a15c75c0e75d1e44a327c702003aa2bdfd1dbb838579",
+      "member": "backend.cpp.o",
+      "old_member_sha256": "d6ac50747396f082091d43dbff7a8088ec630b8a3a4228312d8e537e491eaf0d",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3161-build/backend.cpp.o",
+      "new_sha256": "6e89c1795ceeaa8ae667ef969f31960311a7235afae8aa9ff033efa96ab5f64d"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_session.o",
+      "old_sha256": "e876adeb343bd9df3ee3fcd85b9249d0a42f99d290fe7164495e2e3189211f80",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3161-build/lift_session.o",
+      "new_sha256": "a70021df7c6f790057698ff88a37418b7fade174902208f77b106880719d39ef"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_profile_integration.o",
+      "old_sha256": "14c58435734e36d8ad1b873983a71444c33bcf417bf9129d22d10ea7d42c0dab",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3161-build/lift_profile_integration.o",
+      "new_sha256": "8f5db883e08fd63d55150dd9df5b21018e2ef32085c8d0a6a0866ad0da755029"
+    }
+  ],
+  "configuration": "Control defaults GFX_DIAG OFF; record actual joint diagnostic settings; no performance comparison. Joint capture composition: retain E3 changes in any overlapping member; these objects alone are T3150 producer only.",
+  "validation": "T3150 coherent snapshot QEMU reused; generated Switch compilation receipts verified. No link/NRO/physical performance assertion.",
+  "inherited": "Conserved control inputs by hash; not recompiled, source-to-object provenance incomplete for inherited objects."
+}
