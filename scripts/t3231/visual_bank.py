@@ -51,10 +51,8 @@ a=t.index(' if(mode=="complete"){unsigned rev=');t=t[:a]+' bank_visual_result();
 f=S/'runtime/switch/source/lift_capture_exit.c';t=f.read_text();t+='\nunsigned bank_exit_expected(void){return atomic_load(&expected);}\nunsigned bank_exit_finished(void){return atomic_load(&finished);}\nunsigned bank_exit_opened(void){return atomic_load(&opened);}\n';f.write_text(t)
 f=S/'scripts/t3213/test.py';t=f.read_text();t=t.replace("['complete','late-tail','missing-C3']","['complete']");t=t.replace("(W/'runtime/switch/source/t3187_frame.cpp','E1-collector')","(W/'runtime/switch/source/t3187_frame.cpp','E1-collector'),(S/'scripts/t3213/visual.cpp','visual'),(S/'scripts/t3213/hud-facade.cpp','hud-facade'),(S/'scripts/t3213/frame-fault.cpp','frame-fault')".replace("S/'scripts", "TASK/'scripts"));t=t.replace("c=cmd[:cmd.index(str(B/'trigger.cpp'))]+", "c=cmd[:cmd.index(str(B/'trigger.cpp'))]+['-I/usr/include']+")
 t=t.replace("exec(compile(s,", "s=s.replace(\"['aarch64-linux-gnu-gcc','-pthread',*objects\",\"['aarch64-linux-gnu-gcc','-pthread','-Wl,--wrap=fopen',*objects\")\nexec(compile(s,")
-native_patch="overlays="+repr(overlays)+"\n for_source=str(src)\n if for_source in overlays:c[1:1]=['-ivfsoverlay',overlays[for_source]]\n "
-t=t.replace("p=subprocess.run(c,capture_output=True,text=True)",native_patch+"p=subprocess.run(c,capture_output=True,text=True)")
-# Some staged module compiles use result instead of p; their source variable is src.
-t=t.replace("result=subprocess.run(c,capture_output=True,text=True)",native_patch+"result=subprocess.run(c,capture_output=True,text=True)")
+compiler_guard="import subprocess\nfrom pathlib import Path\n_BANK_VFS="+repr(overlays)+"\n_BANK_RUN=subprocess.run\ndef _bank_run(command,*args,**kw):\n if isinstance(command,list) and command and 'clang++' in command[0] and '-c' in command:\n  source=command[command.index('-c')+1];overlay=_BANK_VFS.get(source)or next((v for k,v in _BANK_VFS.items()if Path(k).name==Path(source).name),None)\n  if overlay:command=[command[0],'-ivfsoverlay',overlay,*command[1:]]\n return _BANK_RUN(command,*args,**kw)\nsubprocess.run=_bank_run\n"
+t=compiler_guard+t
 t=t.replace('out/t3216','out/t3231/visual-bank').replace('out/t3228','out/t3231/visual-bank').replace('/tmp/me1-build/t3216/bank','/tmp/me1-build/t3231-visual/bank');assert 'out/t3216'not in t and 'out/t3217'not in t and 'out/t3228'not in t
 f.write_text(t)
 """
