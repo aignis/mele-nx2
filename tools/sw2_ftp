@@ -1192,6 +1192,15 @@ def cmd_priority_tree(args):
         if sha256_file(manifest)!=prior['manifest_sha256']:raise ValueError('Manifest changed')
         entries=json.loads(manifest.read_text());rows=[json.loads(l) for l in (prior_dir/'progress.jsonl').read_text().splitlines()]
         owned=priority_checkpoint(prior,rows,entries)
+        ancestor=prior.get('previous');seen={str(prior_dir)}
+        while ancestor:
+            ancestor_dir=Path(ancestor).resolve()
+            if str(ancestor_dir) in seen:raise ValueError('Cyclic checkpoint ancestry')
+            seen.add(str(ancestor_dir));parent=json.loads((ancestor_dir/'receipt.json').read_text())
+            if parent['manifest_sha256']!=prior['manifest_sha256'] or parent['source']!=prior['source'] or parent['game_data_directory']!=prior['game_data_directory']:raise ValueError('Checkpoint ancestor identity mismatch')
+            parent_rows=[json.loads(l) for l in (ancestor_dir/'progress.jsonl').read_text().splitlines()]
+            for rel,row in priority_checkpoint(parent,parent_rows,entries).items():owned.setdefault(rel,row)
+            ancestor=parent.get('previous')
         root=norm_remote(prior['game_data_directory'])
         if root!='/switch/me-nx-ru-t3022/game_root':raise ValueError('Unexpected namespace')
         for e in entries:
