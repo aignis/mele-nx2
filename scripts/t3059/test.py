@@ -19,7 +19,7 @@ assert frames[1]['ticket_wait_ns']>=25_000_000 and frames[1]['wait_gpu_idle_ns']
 assert frames[2]['wait_gpu_idle_ns']>=25_000_000 and frames[2]['ticket_wait_ns']<10_000_000
 assert frames[3]['result']==-5 and frames[3]['stage']==2 and frames[3]['wait_gpu_idle_ns']==0
 assert summary['frames']==4 and summary['dropped']==0 and summary['retained']==4
-backend=(r/'renderer/base133/layers/01/backend.cpp').read_text();assert 'c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});' in backend
+backend=(r/'renderer/base133/layers/01/backend.cpp').read_text();assert 'c.wait_pending(measurement);measurement.WaitGpu([&]{{LiftFrameWaitScope wait(LF_GPU);c.gpu->WaitGpuIdle();}});' in backend
 assert inputs=={p:sha(r/p) for p in inputs}
 result=dict(task='T3059',compiled_commit=c,inputs=inputs,command=cmd,binary_sha256=sha(o/'fixture.elf'),frames=frames,summary=summary,tests=['image blank failure duplicate old-generation gap and 10000 concurrent coherent snapshots','30ms ticket delay attributed only to ticket','30ms WaitGpuIdle delay attributed only to idle','failed ticket retains queue owners and does not invoke idle','per-frame totals reconcile','GFX_DIAG=0'],limits=['Wall duration, not GPU execution time.','Production queue and timing header with fake GPU waits; no native full Vulkan backend.','Only first 40000 frame records retained; totals and drop count survive overflow.','Rows flushed on orderly lift_vc_shutdown; abrupt crash loses unflushed rows.'])
 (o/'result.json').write_text(json.dumps(result,indent=2)+'\n');print('PASS independent ticket/GPU delays, frame/ticket identities, failure/ownership and reconciled totals',flush=True)

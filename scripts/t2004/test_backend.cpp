@@ -64,3 +64,5 @@ int main(){
 }
 
 extern "C" void lift_joint_admit(uint64_t) {} // Standalone queue fixture; joint recorder tested in T3306.
+
+extern "C" int lift_vc_present_flip(uint32_t index,uint64_t arg,const LiftVcFlip*,LiftVcFlipDone){return lift_vc_present(index,arg);}
