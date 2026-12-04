@@ -1,0 +1,571 @@
+diff --git a/sdk/cmake/rexglue_switch.cmake b/sdk/cmake/rexglue_switch.cmake
+index 21f8575..f68eda1 100644
+--- a/sdk/cmake/rexglue_switch.cmake
++++ b/sdk/cmake/rexglue_switch.cmake
+@@ -30,7 +30,7 @@ if(NOT TARGET rex::nvk)
+     target_link_directories(rexglue_switch_nvk INTERFACE
+         "${REXGLUE_SWITCH_NVK_SDK}/lib"
+         "${DEVKITPRO}/portlibs/switch/lib"
+-        "${DEVKITPRO}/libnx/lib")
++        "${DEVKITPRO}/libounce/lib")
+     target_link_libraries(rexglue_switch_nvk INTERFACE
+         vulkan expat zstd z nx
+         vulkan expat zstd z nx
+@@ -137,7 +137,7 @@ function(rexglue_switch_add_nro target_name)
+         endif()
+     endif()
+     if(NOT ARG_ICON)
+-        set(ARG_ICON "${DEVKITPRO}/libnx/default_icon.jpg")
++        set(ARG_ICON "${DEVKITPRO}/libounce/default_icon.jpg")
+     endif()
+ 
+     find_program(REXGLUE_NACPTOOL nacptool HINTS "${DEVKITPRO}/tools/bin" NO_DEFAULT_PATH REQUIRED)
+diff --git a/sdk/src/ui/CMakeLists.txt b/sdk/src/ui/CMakeLists.txt
+index 7dc2adc..0fd0460 100644
+--- a/sdk/src/ui/CMakeLists.txt
++++ b/sdk/src/ui/CMakeLists.txt
+@@ -196,3 +196,7 @@ if(REXGLUE_USE_D3D12)
+     target_link_libraries(rexui PUBLIC dxc-headers)
+ endif()
+ 
++
++if(REXGLUE_PLATFORM_SWITCH)
++  target_sources(rexui PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../../tools/switch2/reference_metrics.cpp")
++endif()
+diff --git a/sdk/src/ui/vulkan/vulkan_presenter.cpp b/sdk/src/ui/vulkan/vulkan_presenter.cpp
+index eab2460..6b41ba3 100644
+--- a/sdk/src/ui/vulkan/vulkan_presenter.cpp
++++ b/sdk/src/ui/vulkan/vulkan_presenter.cpp
+@@ -9,6 +9,9 @@
+  * @modified    Tom Clay, 2026 - Adapted for ReXGlue runtime
+  */
+ 
++#if defined(__SWITCH2__)
++extern "C" void T2889ReferencePresent(int result);
++#endif
+ #include <algorithm>
+ #include <atomic>
+ #include <chrono>  // present_wait_acquisition_in_cpu
+@@ -2967,6 +2970,9 @@ Presenter::PaintResult VulkanPresenter::PaintAndPresentImplInner(bool execute_ui
+     profile = PaintedSpan(kChunkPadlockPresent, profile);
+     present_result = dfn.vkQueuePresentKHR(queue_acquisition.queue(), &present_info);
+     profile = PaintedSpan(kChunkPresent, profile);
++#if defined(__SWITCH2__)
++    T2889ReferencePresent(static_cast<int>(present_result));
++#endif
+   }
+   /*
+    * Request the next frame's image right now, with a zero timeout.
+diff --git a/sdk/thirdparty/FFmpeg/config.h b/sdk/thirdparty/FFmpeg/config.h
+new file mode 100644
+index 0000000..614356e
+--- /dev/null
++++ b/sdk/thirdparty/FFmpeg/config.h
+@@ -0,0 +1,33 @@
++#if defined(__SWITCH__)
++#include "config_switch_aarch64.h"
++#else
++#if defined(WIN32) || defined(_WIN32)
++#if defined(__aarch64__) || defined(_M_ARM64)
++#include "config_windows_aarch64.h"
++#else
++#include "config_windows_x86_64.h"
++#endif
++#elif defined(__APPLE__) && defined(__MACH__)
++#if defined(__aarch64__) || defined(__arm64__)
++#include "config_macos_aarch64.h"
++#else
++#include "config_macos_x86_64.h"
++#endif
++#elif defined(__gnu_linux__)
++#if defined(__aarch64__)
++#include "config_linux_aarch64.h"
++#else
++#include "config_linux_x86_64.h"
++#endif
++#elif defined(__ANDROID__)
++#if defined(__aarch64__)
++#include "config_android_aarch64.h"
++#elif defined(__amd64__) || defined(__x86_64__)
++#include "config_android_x86_64.h"
++#else
++#error "android arch unsupported"
++#endif
++#else
++#error "no config"
++#endif
++#endif
+diff --git a/tools/switch2/audit.py b/tools/switch2/audit.py
+new file mode 100755
+index 0000000..aa6c13a
+--- /dev/null
++++ b/tools/switch2/audit.py
+@@ -0,0 +1,51 @@
++"""Read-only link audit in the isolated fork; writes evidence only under --output."""
++import argparse
++import hashlib
++import json
++import platform
++import subprocess
++from pathlib import Path
++
++p = argparse.ArgumentParser(description=__doc__)
++p.add_argument('--output', type=Path, required=True)
++a = p.parse_args(); out = a.output.resolve(); root = Path.cwd()
++def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
++def command(*args): return subprocess.check_output(args, cwd=root).decode().strip()
++assert not command('git','status','--porcelain','--untracked-files=no')
++commit = command('git','rev-parse','HEAD')
++assert command('git','merge-base','650e14ef109fb0d39bd68ba8d7af61fe459265b8',commit) == '650e14ef109fb0d39bd68ba8d7af61fe459265b8'
++elf = out/'t2889-full'; mapfile = out/'t2889-full.map'; nro = out/'t2889-full.nro'
++maptext = mapfile.read_text()
++need = ['librexruntime.a','librexgpu-xenos.a','/libounce/lib/libnx.a','/portlibs/switch2/lib/libvulkan.a','runtime_switch.cpp.obj','switch_perf.cpp.obj','switch_crash_hooks.c.obj']
++assert all(item in maptext for item in need)
++assert '/libnx/' not in maptext, 'Unexpected Switch 1 platform library'
++nm = command('/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm','-g',str(elf))
++symbols = {}
++for name in ['rex_fiber_swap','rex_gpu_create','T2889ReferencePresent','vkCreateInstance']:
++    matches = [line for line in nm.splitlines() if line.endswith(' T '+name)]
++    assert len(matches) == 1, name
++    symbols[name] = matches[0]
++assert nro.read_bytes()[16:20] == b'NRO0'
++readelf = command('/opt/devkitpro/devkitA64/bin/aarch64-none-elf-readelf','-h',str(elf))
++assert 'AArch64' in readelf and 'DYN (Position-Independent Executable file)' in readelf
++config = (root/'app/masseffect.toml').read_bytes()
++assert b'masseffect_scene_width = 960' in config and b'masseffect_scene_height = 544' in config
++blob = subprocess.check_output(['git','show','650e14ef:app/masseffect.toml'],cwd=root)
++assert config == blob
++assets = root/'assets/game_root/default.xex'
++assert not assets.exists() and not (root/'app/generated/default/sources.cmake').exists()
++artifacts = [elf,mapfile,nro,out/'sdk-libs/librexruntime.a',out/'sdk-libs/librexgpu-xenos.a']
++libraries = [Path(s) for s in ['/opt/devkitpro/libounce/lib/libnx.a','/opt/devkitpro/portlibs/switch2/lib/libvulkan.a','/opt/devkitpro/portlibs/switch2/lib/libouncevk.a']]
++rec = dict(task='T2889', status='SWITCH2_LINK_PROVEN_NO_PHYSICAL_EXECUTION',
++    fork=str(root), commit=commit, architecture='AArch64 Horizon / libounce / Cortex-A78C',executor=platform.machine(),
++    compiler=command('/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++','--version').splitlines()[0],
++    map_required=need, live_symbols=symbols,
++    artifacts=[dict(path=str(f),bytes=f.stat().st_size,sha256=sha(f)) for f in artifacts],
++    inherited_platform_libraries=[dict(path=str(f),resolved=str(f.resolve()),sha256=sha(f),coverage='Conserved by hash; no source-to-object claim') for f in libraries],
++    sources=[dict(project='nebadasSwifty/masseffect-nx',commit='650e14ef109fb0d39bd68ba8d7af61fe459265b8',license='GPL-3.0 root; SDK BSD-3-Clause',authors='NebadasSwifty; SDK Tom Clay, Ben Vanik/Xenia and StevensND (THIRD_PARTY_NOTICES.md)'),dict(project='itsPLK/fastcars-recomp-nx2',commit='1bcae241733531bc3d8b8a1a02e245d849aa96f5',license='GPL-3.0',authors='itsPLK and contributors',reuse='Platform/portlibs selection and CPU target; GCC soft TLS retained, clang TLS wrappers unnecessary')],
++    missing_inputs=dict(file='assets/game_root/default.xex',edition='Mass Effect USA/Europe En,Es,Pl Rev 1 Xbox 360',sha256='db14a72a5a24a57309b8c51bd0311c676b7018ca6524e3eb85fbc891c2dfc70b',also=['matching disc assets Layer0/Layer1','generated C++ app/generated/default/sources.cmake from host codegen','shader library from the same owned game data','Eden Prime Xbox 360 save and recorded forward route']),
++    physical_protocol=dict(status='NOT_EXECUTED',scene='Eden Prime, same save and recorded forward route, 45-90 seconds',scene_resolution=[960,544],config_sha256=sha(root/'app/masseffect.toml'),route_tool='tools/console-test/switch_cycle.sh --route (preserved, NOT executed; FTP must use team tools/sw2_ftp instead)',samples='sdmc:/switch/masseffect-nx/t2889-present.jsonl',metrics=['successful/suboptimal vkQueuePresentKHR only; not guest D3D Swap counters','per-present tick delta frame_ms; first frame has no interval','effective CPU/GPU/memory clkrst Hz with result codes every 300 accepted frames; zero/failed clock reads invalid'],limits=['Accepted presentation cadence does not prove display scanout or GPU timestamp duration','No gameplay, physical FPS, frame time or effective-clock result yet','Mark scene/route/loading boundaries explicitly; no selection by frame costs','Stock upstream settings target Switch 1; effective Switch 2 behavior remains unverified']),
++    limits=['Full SDK archive/object compilation and final symbol/map evidence; not a complete source-to-object provenance approval for every SDK dependency','Standalone probe has separate 5-source/62-dependency build-receipt.json; inherited libraries only hashed','No SD upload, FTP, console execution or game data publication'])
++(out/'receipt.json').write_text(json.dumps(rec,indent=2)+'\n')
++(out/'readelf.txt').write_text(readelf+'\n')
++print('PASS: AArch64 ELF/NRO, live Xenos/metrics/runtime/Vulkan symbols, platform objects and archives; no physical/game claim')
+diff --git a/tools/switch2/build.py b/tools/switch2/build.py
+new file mode 100755
+index 0000000..53ce2a9
+--- /dev/null
++++ b/tools/switch2/build.py
+@@ -0,0 +1,81 @@
++"""Run under Linux in the isolated fork; creates no game code or game assets.
++
++python3 tools/switch2/build.py --output /mnt/v/masseffect/me1-sw2/out/t2889
++Object intermediates live in /tmp/me1-build/t2889; final ELF/map/NRO on V:.
++"""
++import argparse
++import hashlib
++import json
++import os
++import shlex
++import subprocess
++import time
++from pathlib import Path
++
++p = argparse.ArgumentParser(description=__doc__)
++p.add_argument('--output', type=Path, required=True)
++a = p.parse_args()
++root = Path(__file__).resolve().parents[2]
++out = a.output.resolve(); out.mkdir(parents=True, exist_ok=True)
++obj = Path('/tmp/me1-build/t2889'); obj.mkdir(parents=True, exist_ok=True)
++dk = Path('/opt/devkitpro'); cc = str(dk / 'devkitA64/bin/aarch64-none-elf-g++')
++os.environ['DEVKITPRO'] = str(dk)
++def run(cmd):
++    print(shlex.join(map(str, cmd)), flush=True)
++    subprocess.run(list(map(str, cmd)), cwd=root, check=True)
++def git(*args): return subprocess.check_output(['git', *args], cwd=root).decode().strip()
++def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++commit = git('rev-parse', 'HEAD')
++assert not git('status', '--porcelain', '--untracked-files=no')
++sources = ['tools/switch2/probe.cpp', 'sdk/src/core/fiber_switch.cpp', 'sdk/src/core/clock_posix.cpp', 'sdk/src/core/mutex.cpp', 'sdk/src/graphics/format/ucode.cpp']
++# Select the same libounce/OunceVK roots and Cortex-A78C target as Fastcars
++# 1bcae241 switch2/cmake/switch2-clang.cmake. Keep GCC because this fork's
++# SDK supports GCC and uses -mtp=soft TLS; Fastcars' clang TLS wrappers are
++# intentionally unnecessary here. Do not mix libnx's crt0 with libounce.
++flags = ['-std=gnu++23','-O2','-g1','-mcpu=cortex-a78c+crypto','-mtp=soft','-ftls-model=local-exec','-fPIE','-ffunction-sections','-fdata-sections','-D__SWITCH__','-D__SWITCH2__','-D_GNU_SOURCE','-DFMT_HEADER_ONLY','-ffp-contract=off','-fno-strict-aliasing']
++for inc in ['libounce/include','portlibs/switch2/include','portlibs/switch/include']:
++    flags += ['-isystem',str(dk / inc)]
++for inc in ['sdk/include','sdk/switch_compat','sdk/thirdparty/fmt/include','sdk/thirdparty/simde','sdk/thirdparty/spdlog/include','sdk/thirdparty/tomlplusplus/include']:
++    flags += ['-I',str(root / inc)]
++manifest = dict(task='T2889', fork_commit=commit, base='650e14ef109fb0d39bd68ba8d7af61fe459265b8', compiler=subprocess.check_output([cc,'--version']).decode().splitlines()[0], objects=[], source_bindings=[], libraries=[], start=time.time(), physical_execution=False, limits=['Standalone runtime and Vulkan transfer backend only; not full SDK/native renderer or game validation','System libraries conserved by hash; no source-to-object accreditation for inherited archives'])
++for name in sources:
++    raw = (root / name).read_bytes()
++    blob = subprocess.check_output(['git','show',commit+':'+name],cwd=root)
++    assert raw == blob, name
++    manifest['source_bindings'].append(dict(path=name,sha256=hashlib.sha256(raw).hexdigest(),blob_sha256=hashlib.sha256(blob).hexdigest()))
++    target = obj / (Path(name).stem + '.o'); dep = target.with_suffix('.d')
++    cmd = [cc,*flags,'-MMD','-MF',str(dep),'-c',name,'-o',str(target)]
++    run(cmd)
++    headers = []
++    for item in shlex.split(dep.read_text().replace('\\\n',' ').split(':',1)[1]):
++        path = Path(item); path = path if path.is_absolute() else root / path
++        rec = dict(path=str(path),sha256=sha(path))
++        if path.is_relative_to(root):
++            rel = path.relative_to(root).as_posix()
++            b = subprocess.run(['git','show',commit+':'+rel],cwd=root,capture_output=True)
++            if b.returncode == 0:
++                rec['blob_sha256'] = hashlib.sha256(b.stdout).hexdigest()
++                assert rec['blob_sha256'] == rec['sha256']
++            else: rec['coverage'] = 'Fetched dependency; hashed, not tracked in fork'
++        headers.append(rec)
++    manifest['objects'].append(dict(path=str(target),sha256=sha(target),source=name,command=cmd,headers=headers))
++libs = [dk/'portlibs/switch2/lib/libvulkan.a',dk/'libounce/lib/libnx.a',dk/'portlibs/switch/lib/libexpat.a',dk/'portlibs/switch/lib/libzstd.a',dk/'portlibs/switch/lib/libz.a']
++for path in libs: manifest['libraries'].append(dict(path=str(path),sha256=sha(path)))
++elf = out/'t2889-runtime-vulkan.elf'; mapfile = out/'t2889-runtime-vulkan.map'
++run([cc,*flags,'-specs='+str(dk/'libounce/switch.specs'),*[v['path'] for v in manifest['objects']],'-L'+str(dk/'libounce/lib'),'-L'+str(dk/'portlibs/switch2/lib'),'-L'+str(dk/'portlibs/switch/lib'),'-Wl,-Map='+str(mapfile),'-Wl,--gc-sections','-Wl,--no-relax','-Wl,--start-group','-lvulkan','-lnx','-lexpat','-lzstd','-lz','-pthread','-lm','-Wl,--end-group','-o',str(elf)])
++maptext = mapfile.read_text()
++assert '/libnx/' not in maptext, 'Switch 1 archive/object leaked into link'
++assert '/libounce/lib/' in maptext and '/portlibs/switch2/lib/libvulkan.a' in maptext
++for v in manifest['objects']: assert v['path'] in maptext
++run([dk/'tools/bin/nacptool','--create','T2889 Runtime Vulkan','E4 / NebadasSwifty / ReXGlue / Xenia','0.1',out/'t2889.nacp'])
++stripped = obj/'stripped.elf'; run([dk/'devkitA64/bin/aarch64-none-elf-strip','-o',str(stripped),str(elf)])
++run([dk/'tools/bin/elf2nro',stripped,out/'t2889-runtime-vulkan.nro','--nacp='+str(out/'t2889.nacp')])
++assert git('rev-parse','HEAD') == commit and not git('status','--porcelain','--untracked-files=no')
++for v in manifest['source_bindings']: assert sha(root/v['path']) == v['sha256']
++for v in manifest['objects']:
++    assert sha(v['path']) == v['sha256']
++    for h in v['headers']: assert sha(h['path']) == h['sha256']
++for v in manifest['libraries']: assert sha(v['path']) == v['sha256']
++manifest.update(status='LINKED_PARTIAL_DIAGNOSTIC_NOT_PHYSICALLY_TESTED',end=time.time(),artifacts=[dict(path=str(f),bytes=f.stat().st_size,sha256=sha(f)) for f in [elf,mapfile,out/'t2889-runtime-vulkan.nro']])
++(out/'build-receipt.json').write_text(json.dumps(manifest,indent=2)+'\n')
++print('PASS standalone Switch 2 link/map; not full game; no SD/FTP execution')
+diff --git a/tools/switch2/probe.cpp b/tools/switch2/probe.cpp
+new file mode 100755
+index 0000000..aca8d8f
+--- /dev/null
++++ b/tools/switch2/probe.cpp
+@@ -0,0 +1,134 @@
++// Standalone diagnostic only: no game code, assets, guest CPU or gameplay FPS.
++// Reuses NebadasSwifty's ReXGlue/Xenia clock, fiber and Xenos opcode sources.
++#include <switch.h>
++#include <vulkan/vulkan.h>
++#include <rex/thread/fiber.h>
++#include <rex/thread/mutex.h>
++#include <rex/chrono/clock.h>
++#include <rex/graphics/format/ucode.h>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <thread>
++#include <stdexcept>
++
++static FILE* log_file;
++static void log(const char* text) {
++  printf("%s\n", text);
++  if (log_file) { fprintf(log_file, "%s\n", text); fflush(log_file); }
++  consoleUpdate(nullptr);
++}
++static void require(bool ok, const char* why) { if (!ok) throw std::runtime_error(why); }
++static void vkcheck(VkResult result, const char* op) {
++  if (result != VK_SUCCESS) {
++    char buf[180]; snprintf(buf, sizeof(buf), "%s VkResult=%d", op, result);
++    throw std::runtime_error(buf);
++  }
++}
++struct FiberTest { rex::thread::Fiber* caller; unsigned visits = 0; };
++static void fiber_entry(void* arg) {
++  auto* s = static_cast<FiberTest*>(arg);
++  for (;;) { ++s->visits; rex::thread::Fiber::SwitchTo(s->caller); }
++}
++static void runtime_test() {
++  auto lock = rex::thread::global_critical_region::AcquireDirect();
++  FiberTest s{rex::thread::Fiber::ConvertCurrentThread()};
++  auto* child = rex::thread::Fiber::Create(128 * 1024, fiber_entry, &s);
++  require(child != nullptr, "Fiber::Create");
++  for (unsigned i = 1; i <= 1000; ++i) {
++    rex::thread::Fiber::SwitchTo(child);
++    require(s.visits == i && rex::thread::Fiber::Current() == s.caller, "fiber resume invariant");
++  }
++  child->Destroy();
++  s.caller->Destroy();
++}
++static uint32_t memory_type(VkPhysicalDevice gpu, uint32_t mask, VkMemoryPropertyFlags flags) {
++  VkPhysicalDeviceMemoryProperties m{}; vkGetPhysicalDeviceMemoryProperties(gpu, &m);
++  for (uint32_t i = 0; i < m.memoryTypeCount; ++i)
++    if ((mask & (1u << i)) && (m.memoryTypes[i].propertyFlags & flags) == flags) return i;
++  throw std::runtime_error("No compatible Vulkan memory type");
++}
++static void renderer_probe() {
++  VkApplicationInfo ai{VK_STRUCTURE_TYPE_APPLICATION_INFO};
++  ai.pApplicationName = "T2889 isolated backend"; ai.apiVersion = VK_API_VERSION_1_1;
++  VkInstanceCreateInfo ici{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO}; ici.pApplicationInfo = &ai;
++  VkInstance instance; vkcheck(vkCreateInstance(&ici, nullptr, &instance), "vkCreateInstance");
++  uint32_t count = 0; vkcheck(vkEnumeratePhysicalDevices(instance, &count, nullptr), "enumerate");
++  require(count > 0, "No physical device");
++  VkPhysicalDevice gpu; count = 1;
++  VkResult en = vkEnumeratePhysicalDevices(instance, &count, &gpu);
++  require(en == VK_SUCCESS || en == VK_INCOMPLETE, "enumerate device");
++  VkPhysicalDeviceProperties props{}; vkGetPhysicalDeviceProperties(gpu, &props);
++  char message[256]; snprintf(message, sizeof(message), "GPU=%s api=%u driver=%u", props.deviceName, props.apiVersion, props.driverVersion); log(message);
++  uint32_t qc = 0; vkGetPhysicalDeviceQueueFamilyProperties(gpu, &qc, nullptr);
++  auto* qprops = new VkQueueFamilyProperties[qc]; vkGetPhysicalDeviceQueueFamilyProperties(gpu, &qc, qprops);
++  uint32_t family = qc;
++  for (uint32_t i = 0; i < qc; ++i) if (qprops[i].queueFlags & VK_QUEUE_GRAPHICS_BIT) { family = i; break; }
++  delete[] qprops; require(family < qc, "No graphics queue");
++  float priority = 1;
++  VkDeviceQueueCreateInfo qi{VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO}; qi.queueFamilyIndex = family; qi.queueCount = 1; qi.pQueuePriorities = &priority;
++  VkDeviceCreateInfo dci{VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO}; dci.queueCreateInfoCount = 1; dci.pQueueCreateInfos = &qi;
++  VkDevice dev; vkcheck(vkCreateDevice(gpu, &dci, nullptr, &dev), "vkCreateDevice");
++  VkQueue queue; vkGetDeviceQueue(dev, family, 0, &queue);
++  VkImageCreateInfo im{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO}; im.imageType = VK_IMAGE_TYPE_2D; im.format = VK_FORMAT_R8G8B8A8_UNORM;
++  im.extent = {960,544,1}; im.mipLevels = im.arrayLayers = 1; im.samples = VK_SAMPLE_COUNT_1_BIT; im.tiling = VK_IMAGE_TILING_OPTIMAL;
++  im.usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
++  VkImage image; vkcheck(vkCreateImage(dev, &im, nullptr, &image), "image");
++  VkMemoryRequirements mr{}; vkGetImageMemoryRequirements(dev, image, &mr);
++  VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO}; alloc.allocationSize = mr.size; alloc.memoryTypeIndex = memory_type(gpu, mr.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
++  VkDeviceMemory image_mem; vkcheck(vkAllocateMemory(dev, &alloc, nullptr, &image_mem), "image memory"); vkcheck(vkBindImageMemory(dev, image, image_mem, 0), "bind image");
++  VkBufferCreateInfo bi{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO}; bi.size = 960 * 544 * 4; bi.usage = VK_BUFFER_USAGE_TRANSFER_DST_BIT;
++  VkBuffer buffer; vkcheck(vkCreateBuffer(dev, &bi, nullptr, &buffer), "buffer");
++  vkGetBufferMemoryRequirements(dev, buffer, &mr); alloc.allocationSize = mr.size;
++  alloc.memoryTypeIndex = memory_type(gpu, mr.memoryTypeBits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
++  VkDeviceMemory buffer_mem; vkcheck(vkAllocateMemory(dev, &alloc, nullptr, &buffer_mem), "buffer memory"); vkcheck(vkBindBufferMemory(dev, buffer, buffer_mem, 0), "bind buffer");
++  VkCommandPoolCreateInfo pi{VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO}; pi.queueFamilyIndex = family;
++  VkCommandPool pool; vkcheck(vkCreateCommandPool(dev, &pi, nullptr, &pool), "pool");
++  VkCommandBufferAllocateInfo cai{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO}; cai.commandPool = pool; cai.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY; cai.commandBufferCount = 1;
++  VkCommandBuffer cb; vkcheck(vkAllocateCommandBuffers(dev, &cai, &cb), "command buffer");
++  VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO}; vkcheck(vkBeginCommandBuffer(cb, &begin), "begin");
++  VkImageMemoryBarrier barrier{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER}; barrier.image = image; barrier.oldLayout = VK_IMAGE_LAYOUT_UNDEFINED; barrier.newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
++  barrier.srcQueueFamilyIndex = barrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
++  barrier.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT,0,1,0,1}; barrier.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
++  vkCmdPipelineBarrier(cb, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0,nullptr,0,nullptr,1,&barrier);
++  VkClearColorValue color{}; color.float32[0] = color.float32[3] = 1;
++  vkCmdClearColorImage(cb, image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &color, 1, &barrier.subresourceRange);
++  barrier.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL; barrier.newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
++  barrier.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT; barrier.dstAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
++  vkCmdPipelineBarrier(cb,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT,0,0,nullptr,0,nullptr,1,&barrier);
++  VkBufferImageCopy copy{}; copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT,0,0,1}; copy.imageExtent = im.extent;
++  vkCmdCopyImageToBuffer(cb,image,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,buffer,1,&copy);
++  VkMemoryBarrier host{VK_STRUCTURE_TYPE_MEMORY_BARRIER}; host.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT; host.dstAccessMask = VK_ACCESS_HOST_READ_BIT;
++  vkCmdPipelineBarrier(cb,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_HOST_BIT,0,1,&host,0,nullptr,0,nullptr);
++  vkcheck(vkEndCommandBuffer(cb), "end");
++  VkFenceCreateInfo fi{VK_STRUCTURE_TYPE_FENCE_CREATE_INFO}; VkFence fence; vkcheck(vkCreateFence(dev,&fi,nullptr,&fence),"fence");
++  VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO}; submit.commandBufferCount = 1; submit.pCommandBuffers = &cb;
++  vkcheck(vkQueueSubmit(queue,1,&submit,fence),"submit"); vkcheck(vkWaitForFences(dev,1,&fence,VK_TRUE,10000000000ull),"wait bounded 10s");
++  void* bytes; vkcheck(vkMapMemory(dev,buffer_mem,0,bi.size,0,&bytes),"map");
++  const auto* pixels = static_cast<const unsigned char*>(bytes);
++  for (size_t i=0; i<bi.size; i+=4) require(pixels[i]==255 && pixels[i+1]==0 && pixels[i+2]==0 && pixels[i+3]==255,"960x544 readback mismatch");
++  vkUnmapMemory(dev,buffer_mem); vkDestroyFence(dev,fence,nullptr); vkDestroyCommandPool(dev,pool,nullptr);
++  vkDestroyBuffer(dev,buffer,nullptr); vkFreeMemory(dev,buffer_mem,nullptr); vkDestroyImage(dev,image,nullptr); vkFreeMemory(dev,image_mem,nullptr);
++  vkDestroyDevice(dev,nullptr); vkDestroyInstance(instance,nullptr);
++  log("PASS Vulkan offscreen clear/readback 960x544; NOT game renderer or scene FPS");
++}
++int main() {
++  consoleInit(nullptr);
++  log_file = fopen("sdmc:/switch/t2889-probe.log", "w");
++  PadState pad; padConfigureInput(1,HidNpadStyleSet_NpadStandard); padInitializeDefault(&pad);
++  log("T2889 START: standalone runtime/backend; no game data; press + after result");
++  int status = 1;
++  try {
++    runtime_test(); std::exception_ptr error;
++    std::thread other([&]{try {runtime_test();} catch (...) {error=std::current_exception();}}); other.join();
++    if (error) std::rethrow_exception(error);
++    require(rex::chrono::Clock::host_tick_frequency_platform() > 0, "tick frequency");
++    auto before = rex::chrono::Clock::host_tick_count_platform(); svcSleepThread(1000000);
++    require(rex::chrono::Clock::host_tick_count_platform() > before,"tick monotonicity");
++    require(!strcmp(rex::graphics::ucode::kAluScalarOpcodeInfos[0].name,"adds"),"Xenos opcode metadata");
++    log("PASS upstream fibers 1000 switches x 2 threads, clock, Xenos ALU metadata");
++    renderer_probe(); status = 0; log("PASS T2889 standalone; full game NOT tested");
++  } catch (const std::exception& e) { log(e.what()); log("FAIL T2889"); }
++  while (appletMainLoop()) { padUpdate(&pad); if (padGetButtonsDown(&pad)&HidNpadButton_Plus) break; consoleUpdate(nullptr); svcSleepThread(16000000); }
++  if (log_file) fclose(log_file); consoleExit(nullptr); return status;
++}
+diff --git a/tools/switch2/reference_metrics.cpp b/tools/switch2/reference_metrics.cpp
+new file mode 100755
+index 0000000..6d20616
+--- /dev/null
++++ b/tools/switch2/reference_metrics.cpp
+@@ -0,0 +1,40 @@
++// T2889: measurement only for the isolated Xbox 360 reference fork.
++// Accepted vkQueuePresentKHR cadence, not guest Swap calls or display scanout.
++#include <switch.h>
++#include <cstdio>
++#include <mutex>
++
++extern "C" void T2889ReferencePresent(int result) {
++  static std::mutex mutex;
++  std::lock_guard<std::mutex> lock(mutex);
++  static FILE* file = nullptr;
++  static bool attempted = false;
++  static unsigned long long frames = 0, last = 0, start = 0;
++  static ClkrstSession sessions[3]{};
++  static bool opened[3]{};
++  if (!attempted) {
++    attempted = true;
++    file = fopen("sdmc:/switch/masseffect-nx/t2889-present.jsonl", "w");
++    if (file) setvbuf(file, nullptr, _IOFBF, 65536);
++    if (R_SUCCEEDED(clkrstInitialize())) {
++      const PcvModuleId ids[] = {PcvModuleId_CpuBus,PcvModuleId_GPU,PcvModuleId_EMC};
++      for (unsigned i=0;i<3;++i) opened[i] = R_SUCCEEDED(clkrstOpenSession(&sessions[i],ids[i],3));
++    }
++  }
++  if (!file) return;  // Full app already has crash/profiler logs; never fabricate samples.
++  unsigned long long tick = armGetSystemTick(), freq = armGetSystemTickFreq();
++  // Both success and VK_SUBOPTIMAL_KHR mean the present was accepted. Errors
++  // are logged but are not counted as rendered/presented frames.
++  bool accepted = result == 0 || result == 1000001003;
++  if (!accepted) { fprintf(file,"{\"event\":\"present_error\",\"vk_result\":%d,\"tick\":%llu}\n",result,tick); fflush(file); return; }
++  if (!start) start = tick;
++  ++frames;
++  fprintf(file,"{\"event\":\"accepted_present\",\"frame\":%llu,\"tick\":%llu,\"tick_hz\":%llu,\"frame_ms\":%.6f}\n",frames,tick,freq,last?double(tick-last)*1000.0/freq:0.0);
++  last = tick;
++  if (frames % 300 == 0) {
++    u32 hz[3]{}; Result rc[3] = {1,1,1};
++    for (unsigned i=0;i<3;++i) if (opened[i]) rc[i] = clkrstGetClockRate(&sessions[i],&hz[i]);
++    fprintf(file,"{\"event\":\"clocks\",\"frame\":%llu,\"cpu_hz\":%u,\"gpu_hz\":%u,\"memory_hz\":%u,\"rc\":[%u,%u,%u],\"accepted_fps_since_start\":%.6f}\n",frames,hz[0],hz[1],hz[2],rc[0],rc[1],rc[2],tick>start?double(frames-1)*freq/double(tick-start):0.0);
++    fflush(file);
++  }
++}
+diff --git a/tools/switch2/sdk/CMakeLists.txt b/tools/switch2/sdk/CMakeLists.txt
+new file mode 100644
+index 0000000..779b854
+--- /dev/null
++++ b/tools/switch2/sdk/CMakeLists.txt
+@@ -0,0 +1,27 @@
++cmake_minimum_required(VERSION 3.25)
++project(T2889Sdk LANGUAGES C CXX)
++# Consume as the game does: standalone SDK install references host-only targets.
++add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../../../sdk" sdk)
++if(T2889_ARTIFACT_DIR)
++  function(artifact_dirs directory)
++    get_property(targets DIRECTORY "${directory}" PROPERTY BUILDSYSTEM_TARGETS)
++    foreach(target IN LISTS targets)
++      set_target_properties(${target} PROPERTIES ARCHIVE_OUTPUT_DIRECTORY "${T2889_ARTIFACT_DIR}")
++    endforeach()
++    get_property(children DIRECTORY "${directory}" PROPERTY SUBDIRECTORIES)
++    foreach(child IN LISTS children)
++      artifact_dirs("${child}")
++    endforeach()
++  endfunction()
++  artifact_dirs("${CMAKE_CURRENT_SOURCE_DIR}")
++endif()
++
++add_executable(t2889-full ../probe.cpp)
++set_target_properties(t2889-full PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${T2889_ARTIFACT_DIR}/..")
++target_compile_features(t2889-full PRIVATE cxx_std_23)
++target_link_libraries(t2889-full PRIVATE rexruntime rexgpu-xenos rex::nvk rexglue_switch_startup)
++target_link_options(t2889-full PRIVATE
++  "LINKER:--whole-archive,$<TARGET_FILE:rexruntime>,$<TARGET_FILE:rexgpu-xenos>,--no-whole-archive"
++  "LINKER:--undefined=rex_gpu_create,--undefined=T2889ReferencePresent"
++  "LINKER:-Map,${T2889_ARTIFACT_DIR}/../t2889-full.map")
++rexglue_switch_add_nro(t2889-full NAME "T2889 Full SDK Probe" AUTHOR "NebadasSwifty / ReXGlue / Xenia / E4" VERSION "0.1")
+diff --git a/tools/switch2/switch2-gcc.cmake b/tools/switch2/switch2-gcc.cmake
+new file mode 100644
+index 0000000..cfa8048
+--- /dev/null
++++ b/tools/switch2/switch2-gcc.cmake
+@@ -0,0 +1,105 @@
++# T2889: libounce/OunceVK roots and CPU selection following itsPLK Fastcars
++# 1bcae241733531bc3d8b8a1a02e245d849aa96f5 (GPL-3.0). GCC retains soft TLS.
++# Based on the toolchain file of the reference ReXGlue Switch port by StevensND (GPL-3.0): a generic devkitA64 + libnx
++# toolchain for ReXGlue Switch builds, with no game-specific code.
++# Nintendo Switch / libnx cross toolchain for devkitPro devkitA64.
++#
++# Based on skate3recomp-nx's toolchain, which builds a ReXGlue title for Switch.
++# Differences, and why:
++#   - The SDK's own CMake handles the Switch specifics once REXGLUE_PLATFORM_SWITCH
++#     is set (switch_compat headers, static runtime, NVK, NRO packaging); this
++#     file only picks the compiler, flags and linker specs.
++#   - The static NVK driver comes from the Mesa Horizon SDK
++#     (REXGLUE_SWITCH_NVK_SDK).
++#
++# Usage:
++#   cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=<this file> \
++#         -DREXGLUE_SWITCH_NVK_SDK=<mesa-...-horizon-sdk>/opt/devkitpro/portlibs/switch ...
++
++set(CMAKE_SYSTEM_NAME Generic)
++set(CMAKE_SYSTEM_VERSION 1)
++set(CMAKE_SYSTEM_PROCESSOR aarch64)
++set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
++
++set(REXGLUE_PLATFORM_SWITCH ON CACHE BOOL "Build rexglue for Nintendo Switch/libounce")
++set(REXGLUE_ENABLE_TRACY OFF CACHE BOOL "Tracy is unavailable on Switch" FORCE)
++set(REXGLUE_ENABLE_PERF_COUNTERS OFF CACHE BOOL "No perf counters on Switch" FORCE)
++set(REXGLUE_USE_VULKAN ON CACHE BOOL "NVK" FORCE)
++set(REXGLUE_USE_D3D12 OFF CACHE BOOL "No D3D12 on Switch" FORCE)
++
++if(NOT DEFINED DEVKITPRO)
++    if(DEFINED ENV{DEVKITPRO})
++        set(DEVKITPRO "$ENV{DEVKITPRO}" CACHE PATH "devkitPro root")
++    elseif(CMAKE_HOST_WIN32 AND EXISTS "C:/devkitPro")
++        set(DEVKITPRO "C:/devkitPro" CACHE PATH "devkitPro root")
++    else()
++        set(DEVKITPRO "/opt/devkitpro" CACHE PATH "devkitPro root")
++    endif()
++endif()
++
++set(_DEVKITA64 "${DEVKITPRO}/devkitA64")
++set(_DEVKITA64_BIN "${_DEVKITA64}/bin")
++set(_DEVKITA64_PREFIX "aarch64-none-elf-")
++if(CMAKE_HOST_WIN32)
++    set(_DEVKITA64_SUFFIX ".exe")
++else()
++    set(_DEVKITA64_SUFFIX "")
++endif()
++
++set(CMAKE_C_COMPILER "${_DEVKITA64_BIN}/${_DEVKITA64_PREFIX}gcc${_DEVKITA64_SUFFIX}" CACHE FILEPATH "" FORCE)
++set(CMAKE_CXX_COMPILER "${_DEVKITA64_BIN}/${_DEVKITA64_PREFIX}g++${_DEVKITA64_SUFFIX}" CACHE FILEPATH "" FORCE)
++set(CMAKE_ASM_COMPILER "${_DEVKITA64_BIN}/${_DEVKITA64_PREFIX}gcc${_DEVKITA64_SUFFIX}" CACHE FILEPATH "" FORCE)
++set(CMAKE_AR "${_DEVKITA64_BIN}/${_DEVKITA64_PREFIX}gcc-ar${_DEVKITA64_SUFFIX}" CACHE FILEPATH "" FORCE)
++set(CMAKE_RANLIB "${_DEVKITA64_BIN}/${_DEVKITA64_PREFIX}gcc-ranlib${_DEVKITA64_SUFFIX}" CACHE FILEPATH "" FORCE)
++set(CMAKE_NM "${_DEVKITA64_BIN}/${_DEVKITA64_PREFIX}nm${_DEVKITA64_SUFFIX}" CACHE FILEPATH "" FORCE)
++set(CMAKE_OBJCOPY "${_DEVKITA64_BIN}/${_DEVKITA64_PREFIX}objcopy${_DEVKITA64_SUFFIX}" CACHE FILEPATH "" FORCE)
++set(CMAKE_STRIP "${_DEVKITA64_BIN}/${_DEVKITA64_PREFIX}strip${_DEVKITA64_SUFFIX}" CACHE FILEPATH "" FORCE)
++set(CMAKE_C_COMPILER_AR "${CMAKE_AR}" CACHE FILEPATH "" FORCE)
++set(CMAKE_C_COMPILER_RANLIB "${CMAKE_RANLIB}" CACHE FILEPATH "" FORCE)
++set(CMAKE_CXX_COMPILER_AR "${CMAKE_AR}" CACHE FILEPATH "" FORCE)
++set(CMAKE_CXX_COMPILER_RANLIB "${CMAKE_RANLIB}" CACHE FILEPATH "" FORCE)
++
++# Tegra X1 / libnx ABI. Local-exec TLS avoids the AArch64 linker relaxation
++# corruption skate3recomp-nx observed in this very large static PIE on
++# secondary threads.
++set(_SWITCH_ARCH_FLAGS "-mcpu=cortex-a78c+crypto -mtp=soft -ftls-model=local-exec -fPIE -D__SWITCH__ -D__SWITCH2__ -DNX -D_GNU_SOURCE -DSPDLOG_NO_TZ_OFFSET")
++set(CMAKE_C_FLAGS_INIT "-ffunction-sections -fdata-sections ${_SWITCH_ARCH_FLAGS} -Wno-psabi")
++set(CMAKE_CXX_FLAGS_INIT "-ffunction-sections -fdata-sections ${_SWITCH_ARCH_FLAGS} -Wno-psabi")
++set(CMAKE_ASM_FLAGS_INIT "${_SWITCH_ARCH_FLAGS}")
++
++# libnx's stock switch.specs resolves switch.ld through GCC's getenv spec
++# function, which fails at the final link when DEVKITPRO is not exported in the
++# shell (common on Windows). Write a build-local copy with the absolute path.
++set(_SWITCH_SPECS_SOURCE "${DEVKITPRO}/libounce/switch.specs")
++if(NOT EXISTS "${_SWITCH_SPECS_SOURCE}")
++    message(FATAL_ERROR "libnx linker specs not found: ${_SWITCH_SPECS_SOURCE}")
++endif()
++file(READ "${_SWITCH_SPECS_SOURCE}" _SWITCH_SPECS_CONTENT)
++string(REPLACE
++    "%:getenv(DEVKITPRO /libounce/switch.ld)"
++    "${DEVKITPRO}/libounce/switch.ld"
++    _SWITCH_SPECS_CONTENT
++    "${_SWITCH_SPECS_CONTENT}")
++set(_SWITCH_SPECS_CONFIGURED "${CMAKE_BINARY_DIR}/switch.specs")
++file(WRITE "${_SWITCH_SPECS_CONFIGURED}" "${_SWITCH_SPECS_CONTENT}")
++# --allow-multiple-definition: NVK's Rust static libraries each bundle the Rust
++# runtime.
++set(CMAKE_EXE_LINKER_FLAGS_INIT "-specs=${_SWITCH_SPECS_CONFIGURED} -Wl,--gc-sections -Wl,--allow-multiple-definition -Wl,--no-relax")
++set(CMAKE_DL_LIBS "")
++
++include_directories(SYSTEM
++    "${_DEVKITA64}/include"
++    "${DEVKITPRO}/libounce/include"
++    "${DEVKITPRO}/portlibs/switch2/include"
++    "${DEVKITPRO}/portlibs/switch/include")
++link_directories(
++    "${_DEVKITA64}/lib"
++    "${DEVKITPRO}/libounce/lib"
++    "${DEVKITPRO}/portlibs/switch2/lib"
++    "${DEVKITPRO}/portlibs/switch/lib")
++
++set(CMAKE_FIND_ROOT_PATH "${_DEVKITA64}" "${DEVKITPRO}/libounce" "${DEVKITPRO}/portlibs/switch")
++set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
++set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
++set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
++set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
