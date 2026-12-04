@@ -21,6 +21,8 @@ def main():
  assert old in fixture;fixture=fixture.replace(old,new)
  fixture=fixture.replace('static _Thread_local int slot=-1;', 'static _Thread_local int slot=-1; void set_slot(int n){slot=n;}')
  fixture+='\nunsigned thread_hits;void thread_shim(void){}void _shim_scePthreadGetthreadid(void){}void lift_terminal_indirect(){abort();}\n'
+ fixture='\n'.join(l for l in fixture.splitlines() if not l.startswith(('const Me1Import *me1_import_by_entry','const Me1Import me1_import_map[]','const size_t me1_import_map_count=')))+'\n'
+ (s/'import_map.c').write_bytes(Path('/mnt/v/masseffect/me1-sw2/out/codex-imports/final/import_map.c').read_bytes())
  (s/'support.c').write_text(fixture)
  shims=(s/'scripts/t2039/sw_libc_shims.c').read_text()
  # Keep the complete real body and route selection. Instrument only helper entry.
@@ -40,7 +42,7 @@ def main():
   commands.append(list(map(str,cmd)));r=subprocess.run(list(map(str,cmd)),capture_output=True,text=True,timeout=240);(out/log).write_text(r.stdout+r.stderr);assert r.returncode==0,(log,r.stderr[-5000:]);return r
  inc=['-I'+str(s),'-I'+str(s/'runtime/cpp'),'-I'+str(s/'runtime/bare'),'-I'+str(s/'runtime/switch/source'),'-I'+str(s/'scripts/t2039'),'-I'+str(s/'runtime/switch/savedata'),'-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final','-I/mnt/v/masseffect/me1-sw2/out/pd3-gen','-I/mnt/v/masseffect/me1-sw2/out/lift-gen']
  flags=['-O2','-pthread','-ffunction-sections','-fdata-sections','-fshort-wchar','-DLIFT_SYNC_CHECKS','-DME1_HOST_BENCH','-DME1_SERVICE_TEST','-DLIFT_VIDEOCORE','-DTEST_CANDIDATE']
- files=[s/'support.c',s/'shim.c',s/'math.c',s/'ctx.c',s/'wrapper.S',s/'tests/t2908/reference.S',s/'runtime/bare/trampoline.S',s/'runtime/bare/guest_context.S']+[s/'runtime/switch/source'/('lift_'+n+'.c') for n in ['dispatch','sync','heap','heap_core','equeue','videoout']]
+ files=[s/'import_map.c',s/'support.c',s/'shim.c',s/'math.c',s/'ctx.c',s/'wrapper.S',s/'tests/t2908/reference.S',s/'runtime/bare/trampoline.S',s/'runtime/bare/guest_context.S']+[s/'runtime/switch/source'/('lift_'+n+'.c') for n in ['dispatch','sync','heap','heap_core','equeue','videoout']]
  build=Path('/tmp/me1-build/t2908')/out.name;build.mkdir(parents=True,exist_ok=False)
  objs=[]
  for i,f in enumerate(files):
