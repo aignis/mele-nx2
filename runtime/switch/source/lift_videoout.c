@@ -146,7 +146,14 @@ static void put32(uint64_t p, uint32_t v) { memcpy(guest + p, &v, 4); }
 static void put64(uint64_t p, uint64_t v) { memcpy(guest + p, &v, 8); }
 static uint32_t get32(uint64_t p) { uint32_t v; memcpy(&v, guest + p, 4); return v; }
 static uint64_t get64(uint64_t p) { uint64_t v; memcpy(&v, guest + p, 8); return v; }
-static void label_set(int i, uint64_t v) { if (vo.labels) __atomic_store_n((uint64_t *)(void *)(guest+vo.labels+8u*(unsigned)i),v,__ATOMIC_RELEASE); }
+static void label_set(int i, uint64_t v) {
+    if (!vo.labels) return;
+    __atomic_store_n((uint64_t *)(void *)(guest+vo.labels+8u*(unsigned)i),v,__ATOMIC_RELEASE);
+#ifdef LIFT_VIDEOOUT_TEST
+    extern void lift_videoout_test_label_write(int,uint64_t) __attribute__((weak));
+    if(lift_videoout_test_label_write)lift_videoout_test_label_write(i,v);
+#endif
+}
 
 static int port_ok(uint64_t handle) { return vo.open && (int32_t)handle == 1; }
 int lift_videoout_port_ok(int32_t handle) {
@@ -299,6 +306,9 @@ static void vo_flip_done(const LiftVcFlip *flip,int success,uint64_t ticket,uint
     while (flip_head && flip_head->ready) {
         node=flip_head; flip_head=node->next; if (!flip_head) flip_tail=NULL;
         const LiftVcFlip completed=node->flip;
+#ifdef LIFT_VIDEOOUT_TEST
+        const uint64_t completed_ticket=node->ticket;
+#endif
         const int index=completed.index;
         if(index>=0) --slot_pending[index];
         --queued_flips; vo.flip_pending_num=(int32_t)queued_flips;
@@ -311,12 +321,18 @@ static void vo_flip_done(const LiftVcFlip *flip,int success,uint64_t ticket,uint
             vo.flip_tsc=vo_tsc(); vo.submit_tsc=node->submit_tsc;
             vo.flip_arg=completed.arg; vo.current_buffer=index;
             if(vo.prev_index>=0 && !slot_pending[vo.prev_index]) label_set(vo.prev_index,0);
-            if(index>=0 && !slot_pending[index]) label_set(index,0);
+            if(index>=0 && index!=vo.prev_index && !slot_pending[index]) label_set(index,0);
             vo.prev_index=index;
         }
         free(node);
         lift_mutex_unlock(&g_vo_lock);
-        if(publish) lift_equeue_trigger_flip(completed.handle,(uint64_t)completed.arg);
+        if(publish) {
+#ifdef LIFT_VIDEOOUT_TEST
+            extern void lift_videoout_test_flip_complete(const LiftVcFlip*,uint64_t) __attribute__((weak));
+            if(lift_videoout_test_flip_complete)lift_videoout_test_flip_complete(&completed,completed_ticket);
+#endif
+            lift_equeue_trigger_flip(completed.handle,(uint64_t)completed.arg);
+        }
         lift_mutex_lock(&g_vo_lock);
     }
 out:
