@@ -1,0 +1,134 @@
+{
+  "task": "T2980",
+  "status": "PASS_EIGHT_DIRECT_TREE_PAIRS",
+  "utc": "2026-12-04T10:24:21.473448+00:00",
+  "tree_delivery_commit": "363a7971a1c679952ed66a04ab7b805521b35c68",
+  "proof": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2981-v7\\receipt.json",
+    "sha256": "3f1ee0a42d00cdbfd06e5a808f776f7ad7f4d0073e04c4b3ff13e2ef1487fb20"
+  },
+  "native_parity": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2981-v7\\accepted-object-parity.json",
+    "sha256": "282a042bad7ed10a7cd6e6f7105ee7c40f960b2dcf1c1fc34b4e1044ad576fa3"
+  },
+  "binaries": {
+    "instruction": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2981-v7\\f4.elf",
+      "sha256": "9454b5cd6a5888a5799e73f749640b98a987f2579a5ac11a61a0ced3fceca063"
+    },
+    "block": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2981-v7\\block.elf",
+      "sha256": "bc58726ee6fea3b2704392138c20550e111f17df8e3cf52a2e6de0f43de451cb"
+    }
+  },
+  "manifest_sha256": "38d5ede83185b3030e26a0ec5c5b423fd35be176effc02939f93517fdb558b58",
+  "evaluation": {
+    "modes": {
+      "instruction": {
+        "values": [
+          367.101576063,
+          366.577382406,
+          370.015309652,
+          368.438920763,
+          379.608452691,
+          370.482170953,
+          379.795328776,
+          379.195051405
+        ],
+        "mean": 372.651774088625,
+        "median": 370.2487403025,
+        "sd": 5.847458750355641,
+        "cv_percent": 1.5691482389038576,
+        "mad": 3.409261067999978,
+        "minimum": 366.577382406,
+        "maximum": 379.795328776
+      },
+      "block": {
+        "values": [
+          1007.10317315,
+          1276.074150933,
+          992.105041504,
+          1137.104766846,
+          990.708177355,
+          999.159722222,
+          995.510996501,
+          993.080630832
+        ],
+        "mean": 1048.855832417875,
+        "median": 997.3353593615,
+        "sd": 104.32598177326197,
+        "cv_percent": 9.946646483603423,
+        "mad": 5.92874993199996,
+        "minimum": 990.708177355,
+        "maximum": 1276.074150933
+      }
+    },
+    "paired_percent": [
+      174.3391036210551,
+      248.1049874265548,
+      168.12540336157346,
+      208.62775422617412,
+      160.98159046037708,
+      169.69171543446694,
+      162.11775687429366,
+      161.89176972442561
+    ],
+    "paired_mean_percent": 181.73501014111508,
+    "paired_sd_points": 30.98951571798494,
+    "paired_95CI_percent": [
+      155.82712664962784,
+      207.64289363260232
+    ],
+    "scope": "Direct F4/T2592 corpus versus T2915 parent/child tree; includes one native context bridge per traversal; DVFS observed, no fixed clocks. Not whole-game, CP, GPU or physical Switch performance. Two clock reads per traversal included."
+  },
+  "paired_median_percent": 168.9085593980202,
+  "sessions": {
+    "accepted_original_legs": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "accepted_original_pairs": [
+      1,
+      2
+    ],
+    "unpaired_original_leg": 4,
+    "first_repeated_leg": 4,
+    "remaining_pairs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "original_output": "V:\\masseffect\\me1-sw2\\out\\t2980\\thor-tree",
+    "resume_output": "V:\\masseffect\\me1-sw2\\out\\t2980\\thor-tree-resume",
+    "original_windows_sha256": "7377fd78b33dd887a5ee2054b1adaeee2e1e7e5dfc3a0255d75998c04cd37154",
+    "same_binary_hashes": true,
+    "same_core": 0,
+    "same_repeats": 256,
+    "diagnostics": false,
+    "stabilization_seconds": 30,
+    "launcher_timeout_before": 240,
+    "launcher_timeout_after": 900,
+    "reason": "Preserve complete pairs; repeat unpaired leg with its missing partner; timeout only affects launcher, no timed code change",
+    "resume_start_utc": "2026-12-04T09:30:58.526603+00:00",
+    "resume_end_utc": "2026-12-04T10:22:02.121617+00:00"
+  },
+  "paths": [
+    "out/t2980/tree-pairs.csv",
+    "out/t2980/thor-tree-combined/windows.json",
+    "out/t2980/thor-tree-combined/evaluation.json",
+    "out/t2980/thor-tree-resume/adb.jsonl"
+  ],
+  "core": 0,
+  "cpu_mask": "1",
+  "limits": [
+    "Directed synthetic parent/child fixture of real F4 functions, not a physical tree capture.",
+    "1152 cases, 576 callbacks checked per execution; 256 repeats per case timed with diagnostics OFF.",
+    "Initial restoration and final comparison excluded; native register transport and flags extraction timed. No full-game, GPU, CP or physical Switch claim.",
+    "Eight pairs run after prefix session; no overlapping Thor measurements; DVFS observed not fixed."
+  ]
+}

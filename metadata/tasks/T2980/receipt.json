@@ -1,0 +1,129 @@
+{
+  "task": "T2980",
+  "status": "COMPLETE_TWO_DIRECT_EIGHT_PAIR_COMPARISONS",
+  "prefix_receipt": "out/t2980/prefix-receipt.json",
+  "tree_receipt": "out/t2980/tree-receipt.json",
+  "prefix": {
+    "mode_labels": {
+      "instruction": "F4/T2592 corpus prefix",
+      "block": "T2915 corrected quota"
+    },
+    "modes": {
+      "instruction": {
+        "values": [
+          4999.152,
+          4002.129,
+          4039.078,
+          3999.797,
+          4028.738,
+          4246.254,
+          4263.465,
+          3952.473
+        ],
+        "mean": 4191.38575,
+        "median": 4033.908,
+        "sd": 346.39941185357117,
+        "cv_percent": 8.26455574635599,
+        "mad": 57.77299999999991,
+        "minimum": 3952.473,
+        "maximum": 4999.152
+      },
+      "block": {
+        "values": [
+          12004.996,
+          10964.145,
+          11366.199,
+          11118.383,
+          11963.902,
+          11540.137,
+          11166.141,
+          11470.723
+        ],
+        "mean": 11449.32825,
+        "median": 11418.461,
+        "sd": 380.6554107869176,
+        "cv_percent": 3.3246964579508638,
+        "mad": 276.1989999999996,
+        "minimum": 10964.145,
+        "maximum": 12004.996
+      }
+    },
+    "paired_percent": [
+      140.14064785387598,
+      173.95781095511916,
+      181.40578122036763,
+      177.97368216436982,
+      196.96401205538808,
+      171.77217848955812,
+      161.902959212753,
+      190.21635315408858
+    ],
+    "paired_mean_percent": 174.29167813819004,
+    "paired_sd_points": 17.55818973664659,
+    "paired_95CI_percent": [
+      159.61266417236462,
+      188.97069210401546
+    ],
+    "scope": "Thor microbenchmark startup prefix 0x80->0x20 wall time; DVFS observed, no fixed clocks. Not whole-game, CP, GPU or physical Switch performance. Two clock reads per traversal included."
+  },
+  "tree": {
+    "modes": {
+      "instruction": {
+        "values": [
+          367.101576063,
+          366.577382406,
+          370.015309652,
+          368.438920763,
+          379.608452691,
+          370.482170953,
+          379.795328776,
+          379.195051405
+        ],
+        "mean": 372.651774088625,
+        "median": 370.2487403025,
+        "sd": 5.847458750355641,
+        "cv_percent": 1.5691482389038576,
+        "mad": 3.409261067999978,
+        "minimum": 366.577382406,
+        "maximum": 379.795328776
+      },
+      "block": {
+        "values": [
+          1007.10317315,
+          1276.074150933,
+          992.105041504,
+          1137.104766846,
+          990.708177355,
+          999.159722222,
+          995.510996501,
+          993.080630832
+        ],
+        "mean": 1048.855832417875,
+        "median": 997.3353593615,
+        "sd": 104.32598177326197,
+        "cv_percent": 9.946646483603423,
+        "mad": 5.92874993199996,
+        "minimum": 990.708177355,
+        "maximum": 1276.074150933
+      }
+    },
+    "paired_percent": [
+      174.3391036210551,
+      248.1049874265548,
+      168.12540336157346,
+      208.62775422617412,
+      160.98159046037708,
+      169.69171543446694,
+      162.11775687429366,
+      161.89176972442561
+    ],
+    "paired_mean_percent": 181.73501014111508,
+    "paired_sd_points": 30.98951571798494,
+    "paired_95CI_percent": [
+      155.82712664962784,
+      207.64289363260232
+    ],
+    "scope": "Direct F4/T2592 corpus versus T2915 parent/child tree; includes one native context bridge per traversal; DVFS observed, no fixed clocks. Not whole-game, CP, GPU or physical Switch performance. Two clock reads per traversal included."
+  },
+  "scope": "Two directed microbenchmarks only. Internal C++ pairs T2974 are separate and do not decide continuation under #850."
+}
