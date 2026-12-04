@@ -1,0 +1,88 @@
+{
+  "task": "T2982",
+  "nros": [
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2643\\F4-V1-T2592-ME1.nro",
+      "remote": "/switch/F4-V1-T2592-ME1.nro",
+      "sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+      "bytes": 122683448
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2766\\T2766-calibration-visible.nro",
+      "remote": "/switch/T2766-calibration-visible.nro",
+      "sha256": "fc046f06a57674f2e85a4d8e33879870cc204117433b0b86128865b3f4da585f",
+      "bytes": 122695736
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2753\\t2715\\T2745-t2715.nro",
+      "remote": "/switch/T2745-t2715.nro",
+      "sha256": "dbb813ab6d29c188c7fce5ed1c71a89c0f2ce8762e84802090138025d9af3346",
+      "bytes": 9560120
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2753\\t2731\\T2745-t2731.nro",
+      "remote": "/switch/T2745-t2731.nro",
+      "sha256": "0bbd2b8400ed60781344885775686ba6d05c4da8a64d28b69b49536fac678f69",
+      "bytes": 9576504
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2760-final\\T2760-CP-visible.nro",
+      "remote": "/switch/T2760-CP-visible.nro",
+      "sha256": "b9bfef7e0ce0d30be037f290450b5911a5b5fc0d1b57e7b7de0dea6f0a5dd277",
+      "bytes": 122699832
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2971\\t2957-probe.nro",
+      "remote": "/switch/t2957-probe.nro",
+      "sha256": "087d17b23e757c1dcc55b8eee4070e5632f16c512500a8232ca0bf87935b9fcc",
+      "bytes": 18935864
+    }
+  ],
+  "order": [
+    "F4-V1-T2592-ME1.nro",
+    "T2766-calibration-visible.nro",
+    "T2745-t2715.nro",
+    "T2745-t2731.nro",
+    "T2760-CP-visible.nro",
+    "T2957 Startup Crash Probe (t2957-probe.nro)"
+  ],
+  "common_steps": [
+    "Ejecutar una vez cada entrada en ese orden; volver al lanzador entre ellas. No cambiar configuracion ni repetir antes de recoger los registros.",
+    "Para control y calibracion: desde menu inicial, mismo guardado sin mover camara; Original1920x1080 y relojes998/1007/3200, GFX_DIAG OFF. Marcar una vez en el punto elegido; control ventanas35-55/55-75/75-95s y cierre100s; calibracion cierre normal.",
+    "DRV0 y timestamps: lanzar y esperar salida automatica, sin botones; watchdog50s. CP: lanzar, esperar captura/error y cerrar normalmente. T2957: observar resultado mantenido y pulsar + una vez para salir.",
+    "Al acabar los seis, confirmar fin de sesion y comunicar como maximo las cinco observaciones siguientes; no iniciar otra ejecucion antes de recogida."
+  ],
+  "observations": [
+    "Control: carga/estabilidad y si se marco el punto sin mover camara.",
+    "Calibracion: estado CAL/COMPLETE o error; COMPLETE acredita captura, no fidelidad.",
+    "DRV0 y timestamps: si ambos volvieron automaticamente o cual se quedo/crasheo; el dictamen lo daran los logs.",
+    "CP: captura de hasta3frames/256MiB terminada, parcial o error visible.",
+    "T2957: ultima linea visible, PASS/FAIL o SD_LOG_FAILURE con errno/phase y si + volvio al lanzador; offscreen960x544 no requiere un fotograma rojo presentado."
+  ],
+  "evidence": {
+    "local_identity": "out/t2982/stage.json",
+    "remote_staging": "out/t2982/staging/receipt.json",
+    "previous_inventory": "out/t2975/sd-inventory.json",
+    "original_backups": "out/t2779/correspondence.json",
+    "restore_tool": "out/t2779/sw2_ftp"
+  },
+  "collection": {
+    "confirmation_required": true,
+    "command": "python out/t2982/collect.py --finished --tool out/t2982/sw2_ftp --output out/t2982/collection",
+    "includes": "/me1/runs recursively, including calibration.jsonl and r0v3-*.bin/.partial, control logs, DRV0/timestamps trees and startup logs, T2957 probe log, rex exceptions",
+    "probe_analysis": "Separate final attempt by last run=<tick> with seq=0; check sequence continuity, latest persisted mark and first FAIL/SD_LOG_FAILURE/error. Absence retains exact FTP error; LIST/MDTM dates are not execution timestamps.",
+    "archive": "After download size/hash verification, identify completed runs belonging to this session from metadata/content, then tools/sw2_ftp archive-batch --finished --item /me1/runs/<build>/<run>=out/t2982/collection/runs/manifest.sha256.json --receipt out/t2982/archive-receipt.json (repeat --item). RNFR/RNTO only; unrelated runs stay pending.",
+    "tool_source": "Exact tools/sw2_ftp snapshot from T2982 delivery commit; SHA256 in out/t2982/delivery-receipt.json"
+  },
+  "restoration": {
+    "confirmation_required": true,
+    "only_after": "All six runs ended; logs collected/verified and completed matching runs archived. Inspect any partial receipt before retry.",
+    "commands": [
+      "python out/t2779/sw2_ftp probe-profile --cp --restore out/t2776/activation/receipt.json --output out/t2776/restoration",
+      "python out/t2779/sw2_ftp probe-profile --calibration --restore out/t2770/activation/receipt.json --output out/t2770/restoration",
+      "python out/t2779/sw2_ftp probe-profile --restore out/t2761/activation/receipt.json --output out/t2761/restoration"
+    ],
+    "verification": "Exact T2779 tool hash and activation receipt hashes checked offline; all original markers were absent. Restore revalidates applied hashes and empty retired destinations live, retires applied markers by RNFR/RNTO, verifies original absence; other configs must match staging snapshot. Do not restore now."
+  },
+  "status": "READY_SIX_NRO_CONFIG_UNCHANGED"
+}

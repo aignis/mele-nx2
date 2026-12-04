@@ -1,0 +1,207 @@
+{
+  "task": "T2982",
+  "nros": [
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2643\\F4-V1-T2592-ME1.nro",
+      "remote": "/switch/F4-V1-T2592-ME1.nro",
+      "sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+      "bytes": 122683448
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2766\\T2766-calibration-visible.nro",
+      "remote": "/switch/T2766-calibration-visible.nro",
+      "sha256": "fc046f06a57674f2e85a4d8e33879870cc204117433b0b86128865b3f4da585f",
+      "bytes": 122695736
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2753\\t2715\\T2745-t2715.nro",
+      "remote": "/switch/T2745-t2715.nro",
+      "sha256": "dbb813ab6d29c188c7fce5ed1c71a89c0f2ce8762e84802090138025d9af3346",
+      "bytes": 9560120
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2753\\t2731\\T2745-t2731.nro",
+      "remote": "/switch/T2745-t2731.nro",
+      "sha256": "0bbd2b8400ed60781344885775686ba6d05c4da8a64d28b69b49536fac678f69",
+      "bytes": 9576504
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2760-final\\T2760-CP-visible.nro",
+      "remote": "/switch/T2760-CP-visible.nro",
+      "sha256": "b9bfef7e0ce0d30be037f290450b5911a5b5fc0d1b57e7b7de0dea6f0a5dd277",
+      "bytes": 122699832
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2971\\t2957-probe.nro",
+      "remote": "/switch/t2957-probe.nro",
+      "sha256": "087d17b23e757c1dcc55b8eee4070e5632f16c512500a8232ca0bf87935b9fcc",
+      "bytes": 18935864
+    }
+  ],
+  "configs": [
+    {
+      "remote": "/me1/overlay.cfg",
+      "sha256": "4832be77321d6d47c327f600300a216184b240edabcc314b715db625038ecd64",
+      "bytes": 48
+    },
+    {
+      "remote": "/me1/overlay.cfg.bak",
+      "sha256": "2e967a6358630ad0eda49639db4180e2bb0a3df0e2622c497a388c290c67b616",
+      "bytes": 66
+    },
+    {
+      "remote": "/switch/CUSA19500-submit-draw-interval.cfg",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "remote": "/switch/me1-115-a.cfg",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "remote": "/switch/me1-115-b.cfg",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "remote": "/switch/me1-backing-probe.cfg",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "remote": "/switch/me1-breadcrumbs.enable",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "remote": "/switch/me1-cpu-memory-probe.cfg",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "remote": "/switch/me1-dispatch-capture.cfg",
+      "sha256": "c518500f5948ef4d196813567b58f13d2c0b10522b1e5a85ae67544985f369dd",
+      "bytes": 14
+    },
+    {
+      "remote": "/switch/me1-dispatch-isolate.enable",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "remote": "/switch/me1-imported-snapshot.cfg",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "remote": "/switch/me1-publication-return.cfg",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "remote": "/switch/me1-sparse-guard.cfg",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "remote": "/switch/me1-drv0.cfg",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "remote": "/switch/me1-gpu-timestamp.cfg",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "remote": "/me1/calibration.enable",
+      "sha256": "06f494107a7d84de28deca7ac299d210fc89f30b14e55f49ec3866a1c2e0c9d6",
+      "bytes": 23
+    },
+    {
+      "remote": "/switch/me1-r0v3.cfg",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    }
+  ],
+  "absent": [
+    "/me1/autobench.cfg",
+    "/me1/autobench.cfg.saved-T2770-applied",
+    "/me1/autobench.cfg.saved-T2770-original",
+    "/me1/calibration.enable.saved-T2770-applied",
+    "/me1/calibration.enable.saved-T2770-original",
+    "/switch/me1-drv0-interactive.cfg",
+    "/switch/me1-drv0-interactive.cfg.saved-T2761-applied",
+    "/switch/me1-drv0-interactive.cfg.saved-T2761-original",
+    "/switch/me1-drv0.cfg.saved-T2761-applied",
+    "/switch/me1-drv0.cfg.saved-T2761-original",
+    "/switch/me1-gpu-timestamp.cfg.saved-T2761-applied",
+    "/switch/me1-gpu-timestamp.cfg.saved-T2761-original",
+    "/switch/me1-r0v3.cfg.saved-T2776-applied",
+    "/switch/me1-r0v3.cfg.saved-T2776-original"
+  ],
+  "originals_evidence": [
+    {
+      "receipt": "out/t2761/activation/receipt.json",
+      "sha256": "37b5c699f56f7be280421101c6ca227940845e95be68843cef3e87bcb2231220",
+      "originals": [
+        {
+          "remote": "/switch/me1-drv0.cfg",
+          "exists": false,
+          "installed": true,
+          "saved": "/switch/me1-drv0.cfg.saved-T2761-original",
+          "retired": "/switch/me1-drv0.cfg.saved-T2761-applied"
+        },
+        {
+          "remote": "/switch/me1-gpu-timestamp.cfg",
+          "exists": false,
+          "installed": true,
+          "saved": "/switch/me1-gpu-timestamp.cfg.saved-T2761-original",
+          "retired": "/switch/me1-gpu-timestamp.cfg.saved-T2761-applied"
+        },
+        {
+          "remote": "/switch/me1-drv0-interactive.cfg",
+          "exists": false,
+          "installed": false,
+          "saved": "/switch/me1-drv0-interactive.cfg.saved-T2761-original",
+          "retired": "/switch/me1-drv0-interactive.cfg.saved-T2761-applied"
+        }
+      ]
+    },
+    {
+      "receipt": "out/t2770/activation/receipt.json",
+      "sha256": "e82f4a88bb63bd73ac6f9225c70b57ea6eaf4def8e1b1d7850f5d6e93ef05972",
+      "originals": [
+        {
+          "remote": "/me1/calibration.enable",
+          "exists": false,
+          "installed": true,
+          "saved": "/me1/calibration.enable.saved-T2770-original",
+          "retired": "/me1/calibration.enable.saved-T2770-applied"
+        },
+        {
+          "remote": "/me1/autobench.cfg",
+          "exists": false,
+          "installed": false,
+          "saved": "/me1/autobench.cfg.saved-T2770-original",
+          "retired": "/me1/autobench.cfg.saved-T2770-applied"
+        }
+      ]
+    },
+    {
+      "receipt": "out/t2776/activation/receipt.json",
+      "sha256": "6adc9afc06b7e717dbd3bc97cc9f24119aa3991d58eb621e6b01583cb9873860",
+      "originals": [
+        {
+          "remote": "/switch/me1-r0v3.cfg",
+          "exists": false,
+          "installed": true,
+          "saved": "/switch/me1-r0v3.cfg.saved-T2776-original",
+          "retired": "/switch/me1-r0v3.cfg.saved-T2776-applied"
+        }
+      ]
+    }
+  ],
+  "integrity": "Local SHA256; remote SIZE plus historical SHA256-verified upload and T2975 RNFR/RNTO lineage, no remote re-download"
+}

@@ -1017,6 +1017,62 @@ def cmd_self_test(_args):
     return 0
 
 
+def cmd_stage_session(args):
+    """Validate configuration and local identities; restore archived NROs without overwrites."""
+    manifest = json.loads(Path(args.manifest).read_text())
+    output = Path(args.output).resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    receipt = dict(complete=False, nros=[], configs=[], moves=[], connections=0)
+    def save(): write_json(output/'receipt.json', receipt)
+    try:
+        for entry in manifest['nros']:
+            local = Path(entry['local'])
+            if local.stat().st_size != entry['bytes'] or sha256_file(local) != entry['sha256']:
+                raise ValueError('Local NRO mismatch: '+str(local))
+            if entry['remote'] != '/switch/'+local.name:
+                raise ValueError('NRO destination/name mismatch')
+        with ftp_connect(args.host, args.port, args.timeout) as ftp:
+            receipt.update(connections=1, port=ftp.port)
+            inventories = {d:directory_entries(ftp,d) for d in ('/switch','/switch/old','/me1')}
+            receipt['inventory_before'] = inventories
+            save()
+            def exists(path):
+                parent, name = posixpath.split(path)
+                return any(e['name']==name for e in inventories[parent])
+            for path in manifest['absent']:
+                if exists(path): raise ValueError('Expected absent path exists: '+path)
+            for index, entry in enumerate(manifest['configs']):
+                rec = download_file(ftp, entry['remote'], output/'configs'/str(index), expected=entry)
+                receipt['configs'].append(rec); save()
+                if not rec['complete'] or not rec['verified']:
+                    raise ValueError('Configuration differs: '+entry['remote'])
+            for entry in manifest['nros']:
+                remote = entry['remote']
+                source = remote if exists(remote) else '/switch/old/'+posixpath.basename(remote)
+                if not exists(source): raise ValueError('Missing NRO: '+remote)
+                size = ftp_size(ftp,source)
+                if size != entry['bytes']: raise ValueError('NRO SIZE mismatch: '+source)
+                receipt['nros'].append(dict(**entry, source=source, remote_size=size))
+            save()
+            # All identities, configs, sources and empty destinations passed before any move.
+            for entry in receipt['nros']:
+                if entry['source'] != entry['remote']:
+                    move = dict(source=entry['source'], destination=entry['remote'], status='requested')
+                    receipt['moves'].append(move); save()
+                    ftp.rename(move['source'],move['destination'])
+                    move['status']='moved'; save()
+                if ftp_size(ftp,entry['remote']) != entry['bytes']:
+                    raise ValueError('Final SIZE mismatch: '+entry['remote'])
+            receipt['inventory_after'] = {d:directory_entries(ftp,d) for d in ('/switch','/switch/old','/me1')}
+            receipt.update(complete=True, configuration_modified=False)
+    except (OSError, EOFError, ftplib.Error, ValueError, KeyError) as exc:
+        receipt['error'] = f'{type(exc).__name__}: {exc}'
+        print(receipt['error'], file=sys.stderr)
+    finally:
+        save()
+    return 0 if receipt['complete'] else 3
+
+
 def cmd_read_batch(args):
     """Read-only inspection: optional trees, small files and SIZE, one connection."""
     output = Path(args.output)
@@ -1181,6 +1237,11 @@ def build_parser() -> argparse.ArgumentParser:
     pp.add_argument('--output', required=True)
     pp.set_defaults(func=cmd_probe_profile)
     sub.add_parser("self-test", help="Run offline regression checks").set_defaults(func=cmd_self_test)
+
+    p_stage = sub.add_parser('stage-session', help='Validate configs and recover exact archived NROs in one connection')
+    p_stage.add_argument('manifest')
+    p_stage.add_argument('--output', required=True)
+    p_stage.set_defaults(func=cmd_stage_session)
 
     p_read = sub.add_parser("read-batch", help="Read optional trees, files and SIZE in one connection; never modifies remote")
     p_read.add_argument("--tree", action="append", default=[])
