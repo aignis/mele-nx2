@@ -1,0 +1,353 @@
+{
+  "task": "T2903",
+  "code_commit": "1c684befecb6fb4a47bffb4bbfd1a252e86b4ae3",
+  "base": "3b5ac1ae",
+  "reference_commit": "3febcd8c",
+  "hooks_commit": "4863f9ef",
+  "result": "PASS_NATIVE_AND_ARM64_STATE_ORDERED_WRITES_INTERIOR_QUOTAS_CALLBACK_SENTINEL_FAULT",
+  "native": {
+    "emitter": {
+      "instructions": 212,
+      "linear_instructions": 156,
+      "grouped_entries": 106,
+      "max_run": 11
+    },
+    "task": "T2903",
+    "mode": "LINEAR_RUN_COMPARISON",
+    "commit": "1c684befecb6fb4a47bffb4bbfd1a252e86b4ae3",
+    "inputs": {
+      "tree.cpp": "4c9f86b6a711db7d6e766cc71cc0c4fb7d257d1607192d265ede4982b9c89df9",
+      "machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+      "recomp_context.h": "a3ad878ece8951ea3908c703c7d7c6278cd0cef7b1dea19429fb4a859ac1bebf",
+      "bank.cpp": "ce72f375a41e2eb1570afe2064857d47778ce60296d7dbdf1a82d02fcf855c3e"
+    },
+    "helpers_commit": "3b5ac1aef5bc6a381bb57ffbc78b8adba737698f",
+    "helper_blobs": {
+      "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+      "install.py": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156"
+    },
+    "resume_flags": true,
+    "blob_exports": {
+      "contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+      "self_candidate.cpp": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+      "compare.inc": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866",
+      "resume.inc": "37fed5dbac8d23f525696bff1d6c2c1c8ec655d76971f945b266dd156a4fe632"
+    },
+    "compiled_inputs": {
+      "/home/icasula/me1-build/t2903-final/resume.inc": "37fed5dbac8d23f525696bff1d6c2c1c8ec655d76971f945b266dd156a4fe632",
+      "/home/icasula/me1-build/t2903-final/contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+      "/home/icasula/me1-build/t2903-final/flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+      "/home/icasula/me1-build/t2903-final/self_candidate.cpp": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+      "/home/icasula/me1-build/t2903-final/compare.inc": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866",
+      "/home/icasula/me1-build/t2903-final/tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+      "/home/icasula/me1-build/t2903-final/candidate.cpp": "fc9950f66a0ebe0fcb0a2ba39066b8ad820e85a66da4376b291754f2e79273e4",
+      "/home/icasula/me1-build/t2903-final/bank.cpp": "4c2a0a87cf267866fc3ffbc43a2d65b2ab26374bd16d8ccc060c21f672873236",
+      "/home/icasula/me1-build/t2903-final/machine.h": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+      "/home/icasula/me1-build/t2903-final/directed.inc": "c24b670d7f10648fb5041f4af411749359ee0afb0f75998fc0c2da4db1ed26e0",
+      "/home/icasula/me1-build/t2903-final/recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba"
+    },
+    "commands": [
+      [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-fno-strict-aliasing",
+        "-I/home/icasula/me1-build/t2903-final",
+        "-Dtree_step=reference_step",
+        "-c",
+        "/home/icasula/me1-build/t2903-final/tree.cpp",
+        "-o",
+        "/home/icasula/me1-build/t2903-final/reference.o"
+      ],
+      [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-fno-strict-aliasing",
+        "-I/home/icasula/me1-build/t2903-final",
+        "/home/icasula/me1-build/t2903-final/bank.cpp",
+        "/home/icasula/me1-build/t2903-final/candidate.cpp",
+        "/home/icasula/me1-build/t2903-final/reference.o",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2903/final/native/comparison.elf"
+      ]
+    ],
+    "reference_object_sha256": "89c68935a31846df73265aae69a28803dd19baa7462d5cab304f7dd141e58470",
+    "toolchain": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "elf_sha256": "041c34c964510a89f3ae23d064f2748589a3dbcfd325f5ce46d26f2691da8f17",
+    "returncode": 0,
+    "result": "PASS cases=1152 callbacks=576 unique_pcs=110 parent_child_tree C++_only missing quota stack callee_saved list_result\nT2903 callback_surplus=1 sentinel_surplus=1 interior_fault=771940 PASS\nT2898 resume_flags cases=16512 zero_quota=49536 one_quota=33024 pcs=e90700,e90704,e90706 PASS\nT2893 reference_dispatches=120128 candidate_dispatches=75520 candidate_budget_calls=75520 zero_checks=75520 checkpoints=75520 writes=13504 interior_cuts=3072\nT2903 directed_entries=109 directed_checks=1635 avoided_dispatches=44608\n",
+    "seconds": 28.639004002999854,
+    "scope": "native differential semantic bank; no QEMU or NRO performance claim; original T2885 ELF unchanged; emitted source inherited by execution hash, partial provenance"
+  },
+  "packet": "out/t2903/final",
+  "source_manifest": {
+    "resume.inc": "37fed5dbac8d23f525696bff1d6c2c1c8ec655d76971f945b266dd156a4fe632",
+    "contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "self_candidate.cpp": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+    "compare.inc": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866",
+    "tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+    "candidate.cpp": "fc9950f66a0ebe0fcb0a2ba39066b8ad820e85a66da4376b291754f2e79273e4",
+    "bank.cpp": "4c2a0a87cf267866fc3ffbc43a2d65b2ab26374bd16d8ccc060c21f672873236",
+    "machine.h": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+    "directed.inc": "c24b670d7f10648fb5041f4af411749359ee0afb0f75998fc0c2da4db1ed26e0",
+    "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "emit.py": "c06590bf3c4d8768efeab0e4a5bafae41fce1677c93d7b837c7d2a03c98ee849"
+  },
+  "recipe": {
+    "task": "T2903",
+    "source_commit": "1c684befecb6fb4a47bffb4bbfd1a252e86b4ae3",
+    "base": "3b5ac1aef5bc6a381bb57ffbc78b8adba737698f",
+    "reference_commit": "3febcd8c6f94d0591b50424f4ca2b27e5de3316a",
+    "hooks_commit": "4863f9efac4227bf00e783199adf52ed0dfb2429",
+    "sources": "out/t2903/final/sources",
+    "native_recipe": "python3 scripts/t2903/run.py --repo . --inputs /mnt/v/masseffect/me1-sw2/out/t2885/inputs --out /mnt/v/masseffect/me1-sw2/out/t2903/repeat/native --build /home/icasula/me1-build/t2903-repeat --resume-flags --helpers-commit 3b5ac1ae",
+    "qemu_recipe": "python3 scripts/t2903/qemu.py /mnt/v/masseffect/me1-sw2/out/t2903/repeat",
+    "E2": [
+      "Compile tree.cpp with -Dtree_step=reference_step for baseline; candidate.cpp exposes candidate_budget and is self-contained instruction/block semantics.",
+      "Both use the exact same corrected recomp_context.h and machine.h. Do not mix the original uncorrected T2885 context.",
+      "Provide t2893_dispatch at actual dispatcher entry (candidate invokes once); t2893_write from hooked memory. Production-timing stubs or equivalent hooks must be identical across baseline/candidate.",
+      "Do not count directed-bank dispatches as workload dispatches: their counter is restored. 120128 guest transitions vs 75520 candidate dispatches, 44608 saved (37.133724%). No time gain claimed."
+    ],
+    "limits": [
+      "212 emitted PCs; 109 executed PCs plus external callback; only existing tree, not corpus-wide correctness proof.",
+      "Only statically verified single-successor instruction runs; branches/calls/returns remain instruction transitions. No local-register or native direct-call optimization.",
+      "Quota bounds are instruction counts; insufficient quota uses the identical individual instruction body. RIP stored after every instruction, including before interior memory faults.",
+      "No asynchronous yield ABI exists in T2893: caller can regain control after each selected run or quota-short individual instruction. No production scheduler integrated.",
+      "Semantic origins inherited T2894/D/SwARc attribution; no additional upstream code imported.",
+      "Generated original inputs inherited by T2885 execution hashes: partial source provenance, not integral NRO."
+    ]
+  },
+  "actual_dispatch": {
+    "reference": 120128,
+    "candidate": 75520,
+    "avoided": 44608,
+    "percent": 37.133724027703785
+  },
+  "identity": {
+    "scripts/t2893/compare.inc": {
+      "upstream_commit": "3febcd8c",
+      "sha256": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866",
+      "unchanged": true
+    },
+    "scripts/t2893/contract.h": {
+      "upstream_commit": "3febcd8c",
+      "sha256": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+      "unchanged": true
+    },
+    "scripts/t2893/run.py": {
+      "upstream_commit": "3febcd8c",
+      "sha256": "262177f2540a87cb7d283e018375499dd28fd316746ab4afe0390f8f70b8fd0b",
+      "unchanged": true
+    },
+    "scripts/t2893/self_candidate.cpp": {
+      "upstream_commit": "3febcd8c",
+      "sha256": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+      "unchanged": true
+    },
+    "scripts/t2893/test_negative.py": {
+      "upstream_commit": "3febcd8c",
+      "sha256": "2bdb047af782759f6cd91e9b540c6afa4306f31d7844d42787f3fb932f902386",
+      "unchanged": true
+    },
+    "scripts/t2898/resume.inc": {
+      "upstream_commit": "3febcd8c",
+      "sha256": "37fed5dbac8d23f525696bff1d6c2c1c8ec655d76971f945b266dd156a4fe632",
+      "unchanged": true
+    }
+  },
+  "limits": [
+    "212 emitted PCs; 109 executed PCs plus external callback; only existing tree, not corpus-wide correctness proof.",
+    "Only statically verified single-successor instruction runs; branches/calls/returns remain instruction transitions. No local-register or native direct-call optimization.",
+    "Quota bounds are instruction counts; insufficient quota uses the identical individual instruction body. RIP stored after every instruction, including before interior memory faults.",
+    "No asynchronous yield ABI exists in T2893: caller can regain control after each selected run or quota-short individual instruction. No production scheduler integrated.",
+    "Semantic origins inherited T2894/D/SwARc attribution; no additional upstream code imported.",
+    "Generated original inputs inherited by T2885 execution hashes: partial source provenance, not integral NRO."
+  ],
+  "utc": "2026-12-04T07:10:19.590863+00:00",
+  "arm64": {
+    "task": "T2903",
+    "native_commit": "1c684befecb6fb4a47bffb4bbfd1a252e86b4ae3",
+    "sources": {
+      "/home/icasula/me1-build/t2903-final/resume.inc": "37fed5dbac8d23f525696bff1d6c2c1c8ec655d76971f945b266dd156a4fe632",
+      "/home/icasula/me1-build/t2903-final/contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+      "/home/icasula/me1-build/t2903-final/flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+      "/home/icasula/me1-build/t2903-final/self_candidate.cpp": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+      "/home/icasula/me1-build/t2903-final/compare.inc": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866",
+      "/home/icasula/me1-build/t2903-final/tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+      "/home/icasula/me1-build/t2903-final/candidate.cpp": "fc9950f66a0ebe0fcb0a2ba39066b8ad820e85a66da4376b291754f2e79273e4",
+      "/home/icasula/me1-build/t2903-final/bank.cpp": "4c2a0a87cf267866fc3ffbc43a2d65b2ab26374bd16d8ccc060c21f672873236",
+      "/home/icasula/me1-build/t2903-final/machine.h": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+      "/home/icasula/me1-build/t2903-final/directed.inc": "c24b670d7f10648fb5041f4af411749359ee0afb0f75998fc0c2da4db1ed26e0",
+      "/home/icasula/me1-build/t2903-final/recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba"
+    },
+    "commands": [
+      [
+        "/usr/lib/llvm-19/bin/clang++",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-std=c++17",
+        "-O2",
+        "-fno-strict-aliasing",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-nostdinc++",
+        "-isystem",
+        "/usr/include/c++/13",
+        "-isystem",
+        "/usr/include/x86_64-linux-gnu/c++/13",
+        "-nostdlib++",
+        "-I/home/icasula/me1-build/t2903-final",
+        "-Dtree_step=reference_step",
+        "-c",
+        "/home/icasula/me1-build/t2903-final/tree.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2903/final/arm64/reference.o"
+      ],
+      [
+        "/usr/lib/llvm-19/bin/clang++",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-std=c++17",
+        "-O2",
+        "-fno-strict-aliasing",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-nostdinc++",
+        "-isystem",
+        "/usr/include/c++/13",
+        "-isystem",
+        "/usr/include/x86_64-linux-gnu/c++/13",
+        "-nostdlib++",
+        "-I/home/icasula/me1-build/t2903-final",
+        "/home/icasula/me1-build/t2903-final/bank.cpp",
+        "/home/icasula/me1-build/t2903-final/candidate.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2903/final/arm64/reference.o",
+        "/usr/aarch64-linux-gnu/lib/libstdc++.so.6",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2903/final/arm64/comparison.elf"
+      ]
+    ],
+    "run_command": [
+      "qemu-aarch64-static",
+      "-L",
+      "/usr/aarch64-linux-gnu",
+      "/mnt/v/masseffect/me1-sw2/out/t2903/final/arm64/comparison.elf"
+    ],
+    "toolchain": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-19/bin\n",
+    "target_libstdcpp_sha256": "00866ee20d5bfa56406e9e155acc2109aa8a7250006d5c7c5d86716794ef6d61",
+    "elf_sha256": "1e741f096d0742f325950f5686e0bdbd1c4bb050746368fdb0e48b5be88d8c20",
+    "reference_object_sha256": "1968db63d261a25d6de5adacaefccdce8a33b590777f9d06edcd3a1fb88f5033",
+    "result": "PASS cases=1152 callbacks=576 unique_pcs=110 parent_child_tree C++_only missing quota stack callee_saved list_result\nT2903 callback_surplus=1 sentinel_surplus=1 interior_fault=771940 PASS\nT2898 resume_flags cases=16512 zero_quota=49536 one_quota=33024 pcs=e90700,e90704,e90706 PASS\nT2893 reference_dispatches=120128 candidate_dispatches=75520 candidate_budget_calls=75520 zero_checks=75520 checkpoints=75520 writes=13504 interior_cuts=3072\nT2903 directed_entries=109 directed_checks=1635 avoided_dispatches=44608\n",
+    "returncode": 0,
+    "seconds": 135.136479603
+  },
+  "free_gb": {
+    "C": 241.314,
+    "V": 147.607
+  },
+  "wsl_vhdx_bytes": 233356394496,
+  "artifacts": {
+    "sources-sha256.json": {
+      "sha256": "4bc8ffd669845c42f7bb8775c1d2c90248d308b6dd51dd3ae6075fab63de3ec4",
+      "bytes": 1020
+    },
+    "recipe.json": {
+      "sha256": "bd86285412a641c8ed576891652b89d6ffd915b83b9c89589762605b426979fd",
+      "bytes": 2271
+    },
+    "native\\emitter.json": {
+      "sha256": "c9e993fd2a338d5f0608bb1cb6752ecfed6e2233161e07ae21164e64d9898779",
+      "bytes": 98
+    },
+    "native\\comparison.elf": {
+      "sha256": "041c34c964510a89f3ae23d064f2748589a3dbcfd325f5ce46d26f2691da8f17",
+      "bytes": 72624
+    },
+    "native\\build.log": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    "native\\run.log": {
+      "sha256": "d79e437cdbadaa5684967be8e2007b0a160caac905243901adcfb0d881cd727d",
+      "bytes": 513
+    },
+    "native\\receipt.json": {
+      "sha256": "df6cdd55f7d986c7fcec4cab6d069e94c5560ea74ddf369c8858159f251d46e8",
+      "bytes": 4567
+    },
+    "arm64\\reference.o": {
+      "sha256": "1968db63d261a25d6de5adacaefccdce8a33b590777f9d06edcd3a1fb88f5033",
+      "bytes": 14984
+    },
+    "arm64\\build-0.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "arm64\\comparison.elf": {
+      "sha256": "1e741f096d0742f325950f5686e0bdbd1c4bb050746368fdb0e48b5be88d8c20",
+      "bytes": 73576
+    },
+    "arm64\\build-1.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "arm64\\run.log": {
+      "sha256": "d79e437cdbadaa5684967be8e2007b0a160caac905243901adcfb0d881cd727d",
+      "bytes": 513
+    },
+    "arm64\\receipt.json": {
+      "sha256": "355727f270429dcc516cb82c99df1614b6ebc9f6ea7b9f5240b75234ebac275c",
+      "bytes": 3996
+    },
+    "sources\\resume.inc": {
+      "sha256": "37fed5dbac8d23f525696bff1d6c2c1c8ec655d76971f945b266dd156a4fe632",
+      "bytes": 1789
+    },
+    "sources\\contract.h": {
+      "sha256": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+      "bytes": 544
+    },
+    "sources\\flags.h": {
+      "sha256": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+      "bytes": 2096
+    },
+    "sources\\self_candidate.cpp": {
+      "sha256": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+      "bytes": 319
+    },
+    "sources\\compare.inc": {
+      "sha256": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866",
+      "bytes": 2648
+    },
+    "sources\\tree.cpp": {
+      "sha256": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+      "bytes": 35716
+    },
+    "sources\\candidate.cpp": {
+      "sha256": "fc9950f66a0ebe0fcb0a2ba39066b8ad820e85a66da4376b291754f2e79273e4",
+      "bytes": 69618
+    },
+    "sources\\bank.cpp": {
+      "sha256": "4c2a0a87cf267866fc3ffbc43a2d65b2ab26374bd16d8ccc060c21f672873236",
+      "bytes": 11918
+    },
+    "sources\\machine.h": {
+      "sha256": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+      "bytes": 1176
+    },
+    "sources\\directed.inc": {
+      "sha256": "c24b670d7f10648fb5041f4af411749359ee0afb0f75998fc0c2da4db1ed26e0",
+      "bytes": 3009
+    },
+    "sources\\recomp_context.h": {
+      "sha256": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+      "bytes": 8617
+    },
+    "sources\\emit.py": {
+      "sha256": "c06590bf3c4d8768efeab0e4a5bafae41fce1677c93d7b837c7d2a03c98ee849",
+      "bytes": 2368
+    }
+  }
+}
