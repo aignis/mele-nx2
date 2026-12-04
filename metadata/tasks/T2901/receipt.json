@@ -1,150 +1,653 @@
 {
   "task": "T2901",
-  "status": "REFERENCE_AND_THOR_RECIPE_READY_CANDIDATE_EQUIVALENCE_PENDING",
-  "instruction": {
-    "task": "T2901",
-    "commit": "bf688b6e4127ed32f85374574d7c759882dd42eb",
-    "helper_commit": "1c2111a58a32563a20630750528801e831cc821b",
-    "inputs": {
-      "tree.cpp": "4c9f86b6a711db7d6e766cc71cc0c4fb7d257d1607192d265ede4982b9c89df9",
-      "machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
-      "recomp_context.h": "a3ad878ece8951ea3908c703c7d7c6278cd0cef7b1dea19429fb4a859ac1bebf",
-      "bank.cpp": "ce72f375a41e2eb1570afe2064857d47778ce60296d7dbdf1a82d02fcf855c3e"
+  "status": "PASS_8_ALTERNATING_THOR_PAIRS",
+  "candidate_published_commit": "ea4521b6c009aa77974f900ed1e4bc7e48d8ac6d",
+  "candidate_code_commit": "1c684befecb6fb4a47bffb4bbfd1a252e86b4ae3",
+  "comparison_reference": "T2898 corrected instruction semantics with identical helper bytes",
+  "timing_builds": {
+    "instruction": {
+      "task": "T2901",
+      "commit": "53c4a1178a6734f947cc0c95e5f800d0f7f99f20",
+      "helper_commit": "3b5ac1aef5bc6a381bb57ffbc78b8adba737698f",
+      "inputs": {
+        "tree.cpp": "4c9f86b6a711db7d6e766cc71cc0c4fb7d257d1607192d265ede4982b9c89df9",
+        "machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+        "recomp_context.h": "a3ad878ece8951ea3908c703c7d7c6278cd0cef7b1dea19429fb4a859ac1bebf",
+        "bank.cpp": "ce72f375a41e2eb1570afe2064857d47778ce60296d7dbdf1a82d02fcf855c3e"
+      },
+      "exports": {
+        "tests/t2894/flags.h": {
+          "commit": "3b5ac1aef5bc6a381bb57ffbc78b8adba737698f",
+          "sha256": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171"
+        },
+        "tests/t2894/install.py": {
+          "commit": "3b5ac1aef5bc6a381bb57ffbc78b8adba737698f",
+          "sha256": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156"
+        },
+        "scripts/t2901/timing.inc": {
+          "commit": "53c4a1178a6734f947cc0c95e5f800d0f7f99f20",
+          "sha256": "c54e1abd5201dd72dec81389e76631f6ff6d37c125ecb7916d9dd11a51368d38"
+        },
+        "scripts/t2901/diagnostics_off.h": {
+          "commit": "53c4a1178a6734f947cc0c95e5f800d0f7f99f20",
+          "sha256": "19200131b6c0990d7073cda881bbbd356657715b9dbd2b38359e816d9805ce2e"
+        },
+        "scripts/t2893/contract.h": {
+          "commit": "53c4a1178a6734f947cc0c95e5f800d0f7f99f20",
+          "sha256": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433"
+        }
+      },
+      "compiled_inputs": {
+        "/home/icasula/me1-build/t2901-final-instruction/install.py": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156",
+        "/home/icasula/me1-build/t2901-final-instruction/diagnostics_off.h": "19200131b6c0990d7073cda881bbbd356657715b9dbd2b38359e816d9805ce2e",
+        "/home/icasula/me1-build/t2901-final-instruction/contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+        "/home/icasula/me1-build/t2901-final-instruction/flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+        "/home/icasula/me1-build/t2901-final-instruction/timing.inc": "c54e1abd5201dd72dec81389e76631f6ff6d37c125ecb7916d9dd11a51368d38",
+        "/home/icasula/me1-build/t2901-final-instruction/adapter.cpp": "8b39d603c79693e79ceab0f31da5837b3de41a85fe291638ea64ba2f2423857f",
+        "/home/icasula/me1-build/t2901-final-instruction/tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+        "/home/icasula/me1-build/t2901-final-instruction/bank.cpp": "525a82bc64edab565ec23db89cd3a5cd7d402e75940a8238dfa514ea6bc6a634",
+        "/home/icasula/me1-build/t2901-final-instruction/machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+        "/home/icasula/me1-build/t2901-final-instruction/recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba"
+      },
+      "command": [
+        "/usr/lib/llvm-19/bin/clang++",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-nostdinc++",
+        "-nostdlib++",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-static",
+        "-march=armv8-a",
+        "-std=c++17",
+        "-O2",
+        "-fno-strict-aliasing",
+        "-I/home/icasula/me1-build/t2901-final-instruction",
+        "-include",
+        "/home/icasula/me1-build/t2901-final-instruction/diagnostics_off.h",
+        "/home/icasula/me1-build/t2901-final-instruction/tree.cpp",
+        "/home/icasula/me1-build/t2901-final-instruction/bank.cpp",
+        "/home/icasula/me1-build/t2901-final-instruction/adapter.cpp",
+        "-Wl,-Map=/mnt/v/masseffect/me1-sw2/out/t2901/final-instruction/timing.map",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2901/final-instruction/timing.elf"
+      ],
+      "binary": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2901/final-instruction/timing.elf",
+        "sha256": "0ab0163af57d29e284cd640cbd1ddef3f0362566eb951f10f4894bf233e5b433"
+      },
+      "diagnostics": false,
+      "candidate_origin": null,
+      "candidate_source_sha256": "8b39d603c79693e79ceab0f31da5837b3de41a85fe291638ea64ba2f2423857f",
+      "backend": "instruction",
+      "scope": "Only tree execution timed; setup, dirty-page restoration, all state/write validation and warmup outside timing. Two clock reads per traversal included; no timer-overhead subtraction. Warmup captures final-different pages, repeat restores those pages, validates context/changed pages each repetition and complete memory at end. No LTO; candidate_budget call retained. Separate equivalence receipt required before Thor pairs."
     },
-    "exports": {
-      "tests/t2894/flags.h": {
-        "commit": "1c2111a58a32563a20630750528801e831cc821b",
-        "sha256": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171"
+    "block": {
+      "task": "T2901",
+      "commit": "53c4a1178a6734f947cc0c95e5f800d0f7f99f20",
+      "helper_commit": "3b5ac1aef5bc6a381bb57ffbc78b8adba737698f",
+      "inputs": {
+        "tree.cpp": "4c9f86b6a711db7d6e766cc71cc0c4fb7d257d1607192d265ede4982b9c89df9",
+        "machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+        "recomp_context.h": "a3ad878ece8951ea3908c703c7d7c6278cd0cef7b1dea19429fb4a859ac1bebf",
+        "bank.cpp": "ce72f375a41e2eb1570afe2064857d47778ce60296d7dbdf1a82d02fcf855c3e"
       },
-      "tests/t2894/install.py": {
-        "commit": "1c2111a58a32563a20630750528801e831cc821b",
-        "sha256": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156"
+      "exports": {
+        "tests/t2894/flags.h": {
+          "commit": "3b5ac1aef5bc6a381bb57ffbc78b8adba737698f",
+          "sha256": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171"
+        },
+        "tests/t2894/install.py": {
+          "commit": "3b5ac1aef5bc6a381bb57ffbc78b8adba737698f",
+          "sha256": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156"
+        },
+        "scripts/t2901/timing.inc": {
+          "commit": "53c4a1178a6734f947cc0c95e5f800d0f7f99f20",
+          "sha256": "c54e1abd5201dd72dec81389e76631f6ff6d37c125ecb7916d9dd11a51368d38"
+        },
+        "scripts/t2901/diagnostics_off.h": {
+          "commit": "53c4a1178a6734f947cc0c95e5f800d0f7f99f20",
+          "sha256": "19200131b6c0990d7073cda881bbbd356657715b9dbd2b38359e816d9805ce2e"
+        },
+        "scripts/t2893/contract.h": {
+          "commit": "53c4a1178a6734f947cc0c95e5f800d0f7f99f20",
+          "sha256": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433"
+        }
       },
-      "scripts/t2901/timing.inc": {
-        "commit": "bf688b6e4127ed32f85374574d7c759882dd42eb",
-        "sha256": "5277451811f0f8fc4fe89aa8e588ace28758961f9e3fdc4f28ecc4c4d3ad1201"
+      "compiled_inputs": {
+        "/home/icasula/me1-build/t2901-final-block/install.py": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156",
+        "/home/icasula/me1-build/t2901-final-block/diagnostics_off.h": "19200131b6c0990d7073cda881bbbd356657715b9dbd2b38359e816d9805ce2e",
+        "/home/icasula/me1-build/t2901-final-block/contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+        "/home/icasula/me1-build/t2901-final-block/flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+        "/home/icasula/me1-build/t2901-final-block/timing.inc": "c54e1abd5201dd72dec81389e76631f6ff6d37c125ecb7916d9dd11a51368d38",
+        "/home/icasula/me1-build/t2901-final-block/tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+        "/home/icasula/me1-build/t2901-final-block/candidate.cpp": "fc9950f66a0ebe0fcb0a2ba39066b8ad820e85a66da4376b291754f2e79273e4",
+        "/home/icasula/me1-build/t2901-final-block/bank.cpp": "525a82bc64edab565ec23db89cd3a5cd7d402e75940a8238dfa514ea6bc6a634",
+        "/home/icasula/me1-build/t2901-final-block/machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+        "/home/icasula/me1-build/t2901-final-block/recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba"
       },
-      "scripts/t2901/diagnostics_off.h": {
-        "commit": "bf688b6e4127ed32f85374574d7c759882dd42eb",
-        "sha256": "19200131b6c0990d7073cda881bbbd356657715b9dbd2b38359e816d9805ce2e"
+      "command": [
+        "/usr/lib/llvm-19/bin/clang++",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-nostdinc++",
+        "-nostdlib++",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-static",
+        "-march=armv8-a",
+        "-std=c++17",
+        "-O2",
+        "-fno-strict-aliasing",
+        "-I/home/icasula/me1-build/t2901-final-block",
+        "-include",
+        "/home/icasula/me1-build/t2901-final-block/diagnostics_off.h",
+        "/home/icasula/me1-build/t2901-final-block/tree.cpp",
+        "/home/icasula/me1-build/t2901-final-block/bank.cpp",
+        "/home/icasula/me1-build/t2901-final-block/candidate.cpp",
+        "-Wl,-Map=/mnt/v/masseffect/me1-sw2/out/t2901/final-block/timing.map",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2901/final-block/timing.elf"
+      ],
+      "binary": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2901/final-block/timing.elf",
+        "sha256": "7091b2fd7b11dc01f0ae7936e3a7e2441226eca5e8299831786e2b6dbffd5509"
+      },
+      "diagnostics": false,
+      "candidate_origin": "/mnt/v/masseffect/me1-sw2/out/t2903/final/sources/candidate.cpp",
+      "candidate_source_sha256": "fc9950f66a0ebe0fcb0a2ba39066b8ad820e85a66da4376b291754f2e79273e4",
+      "backend": "candidate",
+      "scope": "Only tree execution timed; setup, dirty-page restoration, all state/write validation and warmup outside timing. Two clock reads per traversal included; no timer-overhead subtraction. Warmup captures final-different pages, repeat restores those pages, validates context/changed pages each repetition and complete memory at end. No LTO; candidate_budget call retained. Separate equivalence receipt required before Thor pairs."
+    }
+  },
+  "equivalence_receipts": {
+    "receipt": "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\native\\receipt.json",
+    "sha256": "df6cdd55f7d986c7fcec4cab6d069e94c5560ea74ddf369c8858159f251d46e8"
+  },
+  "equivalence_arm64": {
+    "receipt": "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\arm64\\receipt.json",
+    "sha256": "355727f270429dcc516cb82c99df1614b6ebc9f6ea7b9f5240b75234ebac275c"
+  },
+  "measurement": {
+    "task": "T2901",
+    "status": "PASS_8_ALTERNATING_THOR_PAIRS",
+    "pairs": [
+      {
+        "pair": 1,
+        "instruction_ns": 508.8782213,
+        "block_ns": 268.261603461,
+        "delta_percent": -47.28373268250928
+      },
+      {
+        "pair": 2,
+        "instruction_ns": 509.440582275,
+        "block_ns": 268.596303304,
+        "delta_percent": -47.27622559935565
+      },
+      {
+        "pair": 3,
+        "instruction_ns": 511.1723565,
+        "block_ns": 268.949707031,
+        "delta_percent": -47.38570980784247
+      },
+      {
+        "pair": 4,
+        "instruction_ns": 509.346733941,
+        "block_ns": 270.10828654,
+        "delta_percent": -46.969663582590506
+      },
+      {
+        "pair": 5,
+        "instruction_ns": 512.028611925,
+        "block_ns": 269.065202501,
+        "delta_percent": -47.45113920696063
+      },
+      {
+        "pair": 6,
+        "instruction_ns": 510.460618761,
+        "block_ns": 268.940046522,
+        "delta_percent": -47.31424195371299
+      },
+      {
+        "pair": 7,
+        "instruction_ns": 511.499026828,
+        "block_ns": 267.757198758,
+        "delta_percent": -47.652451966826945
+      },
+      {
+        "pair": 8,
+        "instruction_ns": 513.441908095,
+        "block_ns": 270.516153971,
+        "delta_percent": -47.31319167640918
+      }
+    ],
+    "summary": {
+      "modes": {
+        "instruction": {
+          "values": [
+            508.8782213,
+            509.440582275,
+            511.1723565,
+            509.346733941,
+            512.028611925,
+            510.460618761,
+            511.499026828,
+            513.441908095
+          ],
+          "mean": 510.783507453125,
+          "median": 510.8164876305,
+          "sd": 1.5530012081524014,
+          "cv_percent": 0.3040429429477853,
+          "mad": 1.2940148249999766,
+          "minimum": 508.8782213,
+          "maximum": 513.441908095
+        },
+        "block": {
+          "values": [
+            268.261603461,
+            268.596303304,
+            268.949707031,
+            270.10828654,
+            269.065202501,
+            268.940046522,
+            267.757198758,
+            270.516153971
+          ],
+          "mean": 269.024312761,
+          "median": 268.9448767765,
+          "sd": 0.9091144515737484,
+          "cv_percent": 0.3379302198539214,
+          "mad": 0.5159233939999979,
+          "minimum": 267.757198758,
+          "maximum": 270.516153971
+        }
+      },
+      "paired_percent": [
+        -47.28373268250928,
+        -47.27622559935565,
+        -47.38570980784247,
+        -46.969663582590506,
+        -47.45113920696063,
+        -47.31424195371299,
+        -47.652451966826945,
+        -47.31319167640918
+      ],
+      "paired_mean_percent": -47.330794559525955,
+      "paired_sd_points": 0.1916671336209922,
+      "paired_95CI_percent": [
+        -47.49103229322239,
+        -47.17055682582952
+      ],
+      "scope": "Thor microbenchmark tree traversal wall time; DVFS observed, no fixed clocks. Not whole-game, CP, GPU or physical Switch performance. Two clock reads per traversal included."
+    },
+    "clock_cadence": [
+      {
+        "leg": 0,
+        "samples": 16,
+        "span_seconds": 52.375,
+        "max_gap_seconds": 3.6570000000065193
+      },
+      {
+        "leg": 1,
+        "samples": 16,
+        "span_seconds": 52.562000000005355,
+        "max_gap_seconds": 3.672000000005937
+      },
+      {
+        "leg": 2,
+        "samples": 16,
+        "span_seconds": 52.51600000000326,
+        "max_gap_seconds": 3.6560000000026776
+      },
+      {
+        "leg": 3,
+        "samples": 16,
+        "span_seconds": 52.35900000001129,
+        "max_gap_seconds": 3.6560000000026776
+      },
+      {
+        "leg": 4,
+        "samples": 16,
+        "span_seconds": 52.703000000008615,
+        "max_gap_seconds": 3.687999999994645
+      },
+      {
+        "leg": 5,
+        "samples": 17,
+        "span_seconds": 57.23399999999674,
+        "max_gap_seconds": 3.687999999994645
+      },
+      {
+        "leg": 6,
+        "samples": 17,
+        "span_seconds": 57.23500000000058,
+        "max_gap_seconds": 3.672000000005937
+      },
+      {
+        "leg": 7,
+        "samples": 17,
+        "span_seconds": 57.20299999999406,
+        "max_gap_seconds": 3.672000000005937
+      },
+      {
+        "leg": 8,
+        "samples": 17,
+        "span_seconds": 57.20299999999406,
+        "max_gap_seconds": 3.672000000005937
+      },
+      {
+        "leg": 9,
+        "samples": 17,
+        "span_seconds": 56.98399999999674,
+        "max_gap_seconds": 3.672000000005937
+      },
+      {
+        "leg": 10,
+        "samples": 17,
+        "span_seconds": 57.01600000000326,
+        "max_gap_seconds": 3.6410000000032596
+      },
+      {
+        "leg": 11,
+        "samples": 17,
+        "span_seconds": 56.95299999999406,
+        "max_gap_seconds": 3.6719999999913853
+      },
+      {
+        "leg": 12,
+        "samples": 17,
+        "span_seconds": 57.75,
+        "max_gap_seconds": 3.6719999999913853
+      },
+      {
+        "leg": 13,
+        "samples": 17,
+        "span_seconds": 59.5,
+        "max_gap_seconds": 5.843000000008033
+      },
+      {
+        "leg": 14,
+        "samples": 17,
+        "span_seconds": 57.312999999994645,
+        "max_gap_seconds": 3.6719999999913853
+      },
+      {
+        "leg": 15,
+        "samples": 17,
+        "span_seconds": 56.953000000008615,
+        "max_gap_seconds": 3.672000000005937
+      }
+    ],
+    "frequencies_khz": {
+      "/sys/devices/system/cpu/cpufreq/policy0": {
+        "minimum": 902400,
+        "maximum": 2016000,
+        "samples": 267
+      },
+      "/sys/devices/system/cpu/cpufreq/policy3": {
+        "minimum": 1651200,
+        "maximum": 2803200,
+        "samples": 267
+      },
+      "/sys/devices/system/cpu/cpufreq/policy7": {
+        "minimum": 1843200,
+        "maximum": 3187200,
+        "samples": 267
       }
     },
-    "compiled_inputs": {
-      "/home/icasula/me1-build/t2901-instruction/install.py": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156",
-      "/home/icasula/me1-build/t2901-instruction/diagnostics_off.h": "19200131b6c0990d7073cda881bbbd356657715b9dbd2b38359e816d9805ce2e",
-      "/home/icasula/me1-build/t2901-instruction/flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
-      "/home/icasula/me1-build/t2901-instruction/timing.inc": "5277451811f0f8fc4fe89aa8e588ace28758961f9e3fdc4f28ecc4c4d3ad1201",
-      "/home/icasula/me1-build/t2901-instruction/adapter.cpp": "8b39d603c79693e79ceab0f31da5837b3de41a85fe291638ea64ba2f2423857f",
-      "/home/icasula/me1-build/t2901-instruction/tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
-      "/home/icasula/me1-build/t2901-instruction/bank.cpp": "409f10d5efd8992e3d17144ab61bf459e00093c44c9fc8064b4ae03be75ada8d",
-      "/home/icasula/me1-build/t2901-instruction/machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
-      "/home/icasula/me1-build/t2901-instruction/recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba"
+    "evidence_sha256": {
+      "00-instruction\\stdout": "278fb94874473a40965180900fac6f7948da3f57d4444d7c827d581ca678bf52",
+      "00-instruction\\clocks.jsonl": "cedc70018f7ceb38ad7a2ae67138647cf35042617210ebfa1d02a282527ac169",
+      "01-block\\stdout": "89270a74d9b0f7996f49ad7e35306106fdddf03f969f6bc7870c25256dcefbe7",
+      "01-block\\clocks.jsonl": "7de9e9aee2c8b61b595ca7b0af4a14a70e3c2fe612c8770ae018305c8edefce6",
+      "02-instruction\\stdout": "9fe24a5cfcc2fb892cd45ea7e3d379d84c1b800d2df4dc2d9133ecda7bddba84",
+      "02-instruction\\clocks.jsonl": "c501d9f548219599a4fc6c972428cefafb868c085c0dea97178f83e4c2c6f87d",
+      "03-block\\stdout": "741ce584a9d914599877cd6e3ebbda8a17cabf6872e24322a18b20bba7e7ae27",
+      "03-block\\clocks.jsonl": "a178be611d27358b4fc0307836375ff44a11cc06459ee37ce729894fba3863c9",
+      "04-instruction\\stdout": "e3e89857317adefed5b03420bddd4570466b78a7583911391b95ebda8361aa73",
+      "04-instruction\\clocks.jsonl": "29067269abb5db2b654dc63e9b8739939df2cb4a951c807dadcc3e68bc0208d6",
+      "05-block\\stdout": "e6bf3ee2d858240eb7473951f65b523d175daa8ae287fe1828756f8536f775fc",
+      "05-block\\clocks.jsonl": "05d9c23caa1cc8f6fcd622c2c81fa4dbfae019fe4a06b5a0faeb1e0c8d13b20b",
+      "06-instruction\\stdout": "6eeca2d9b3d4b1b8683d04678362540703213e99667363993c60923ab433c6ed",
+      "06-instruction\\clocks.jsonl": "477e62493e85739651f7495012276ce74daecc4e401203868797e1247cec6133",
+      "07-block\\stdout": "8cda4a321e4f19d08681066ea46f2503b81df36cf42bb074dc1925edfa190664",
+      "07-block\\clocks.jsonl": "bd5a3235d23e9a50256cb0c7a46d375a4af06b77dc293c0e8d787bc5e0bc466b",
+      "08-instruction\\stdout": "00a60dd11e18c76ad72287b4a24c8fd788369d24bbb618508c33e4e6e56c75e9",
+      "08-instruction\\clocks.jsonl": "fe3e231914e426acda7e74177eaaea3339f95b8b1c649fd5c30fffbe454e62ad",
+      "09-block\\stdout": "ef1bb3232a8a32b040bf49411c98c5363612ba40060893013543130d43c4fd49",
+      "09-block\\clocks.jsonl": "f2e27e8103d46ea06f215cb036ac08e9e4c4ef2adbd965a6a9bc4ec2e7f1f96a",
+      "10-instruction\\stdout": "17854c646433ef85695f3eff49cafb1405be08f02d4ded9812394124292f55a7",
+      "10-instruction\\clocks.jsonl": "8fce0e9c9bf03f70df76725829afc091e28240c8e7db65f978615ce1c1d2d510",
+      "11-block\\stdout": "a2721f8f274bb0d96dd825c6bd17a4e234a9e421c0cbd3b00f24900e04a09bcf",
+      "11-block\\clocks.jsonl": "10e332b483214e7f00f4686f13ba743e8c5876c871111a42ce73b26e6784b193",
+      "12-instruction\\stdout": "4327f07f982c105d4b4e7f4c070053df634b8dbc00cef53aced96adb5086d151",
+      "12-instruction\\clocks.jsonl": "411fd7e5d57b685c0ea0d99790034c66bf247130c63a15f633cee3f9c3cc2a74",
+      "13-block\\stdout": "e90abba8494edf8a67c295ab66224443e4744b5bda4feb42894ce41919ea152d",
+      "13-block\\clocks.jsonl": "c3b7743fd7eaa5d09db1f805c4040f8b2ad4b99bec54ce1eeb3ff45c496fbd76",
+      "14-instruction\\stdout": "f872494addc023d17d151fd94756888bf5556fac6f2c5284f0446e04a674f2d8",
+      "14-instruction\\clocks.jsonl": "b36c794b90d8dce316cc0995d61bedac9bbfa5184c53b0aac4704ceea1efa31c",
+      "15-block\\stdout": "f07369b6c05c3829ada0a69b4dbd3dedb7b4c7aa81f7371debad26331f622810",
+      "15-block\\clocks.jsonl": "5274d7d81f18216ef507b415bc55e5bf6b8268d3539a2e394980f1dd86791f7d",
+      "windows.json": "8c2c54a8fc57cff4f351006cf333d7e0a7792eb3ffe04d461df63c5aeb88c7d2",
+      "evaluation.json": "f672513387e170bc9dfbbbae6b55a0abdfdea2a4432ad861b336124d50fa5057",
+      "adb.jsonl": "515ef10498bca713d1736fec57c35de36127031f35060baed40b37044d9f4b92",
+      "pairs.csv": "dcb2848c68d67e3524c4925d73f2d9b8f1adcbedf38970804a26fa36252a65e8"
     },
-    "command": [
-      "/usr/lib/llvm-19/bin/clang++",
-      "--target=aarch64-linux-gnu",
-      "--gcc-toolchain=/usr",
-      "-nostdinc++",
-      "-nostdlib++",
-      "-fno-exceptions",
-      "-fno-rtti",
-      "-static",
-      "-march=armv8-a",
-      "-std=c++17",
-      "-O2",
-      "-fno-strict-aliasing",
-      "-I/home/icasula/me1-build/t2901-instruction",
-      "-include",
-      "/home/icasula/me1-build/t2901-instruction/diagnostics_off.h",
-      "/home/icasula/me1-build/t2901-instruction/tree.cpp",
-      "/home/icasula/me1-build/t2901-instruction/bank.cpp",
-      "/home/icasula/me1-build/t2901-instruction/adapter.cpp",
-      "-Wl,-Map=/mnt/v/masseffect/me1-sw2/out/t2901/instruction/timing.map",
-      "-o",
-      "/mnt/v/masseffect/me1-sw2/out/t2901/instruction/timing.elf"
-    ],
-    "binary": {
-      "path": "/mnt/v/masseffect/me1-sw2/out/t2901/instruction/timing.elf",
-      "sha256": "d061f28f31cacb87eaad158a8c9d86658622c761c0bbb967b4329866683d7bac"
+    "manifest_sha256": "a851b10caf13dfa43e64f8278cc33c2ed4cc875a1ebc6277c8e3156cd8443136",
+    "total_timed_traversals": 4718592,
+    "limits": [
+      "DVFS observed, no fixed frequency or CPU affinity. CI is descriptive, not control of frequency/temperature.",
+      "Time includes two clock reads; setup, warmup, reference state/memory equivalence and validation excluded.",
+      "Ordered writes and interior quotas/callback equivalence anchored to T2903 native+ARM64 receipt with exact candidate source/helpers; actual OFF binaries check full final state/memory against instruction reference on Thor.",
+      "Only the same synthetic parent/child fixtures; no corpus-wide, whole-game, CP/GPU or physical Switch claim."
+    ]
+  },
+  "artifact_hashes": {
+    "final-manifest.json": "a851b10caf13dfa43e64f8278cc33c2ed4cc875a1ebc6277c8e3156cd8443136",
+    "thor-final-pairs\\verified-evaluation.json": "de7c142a315d1ee09df09701380fc96da46e0d3755c005778080cd9e06199bc5",
+    "thor-final-pairs\\pairs.csv": "dcb2848c68d67e3524c4925d73f2d9b8f1adcbedf38970804a26fa36252a65e8"
+  },
+  "retained_sources": {
+    "instruction": {
+      "install.py": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156",
+      "diagnostics_off.h": "19200131b6c0990d7073cda881bbbd356657715b9dbd2b38359e816d9805ce2e",
+      "contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+      "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+      "timing.inc": "c54e1abd5201dd72dec81389e76631f6ff6d37c125ecb7916d9dd11a51368d38",
+      "adapter.cpp": "8b39d603c79693e79ceab0f31da5837b3de41a85fe291638ea64ba2f2423857f",
+      "tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+      "bank.cpp": "525a82bc64edab565ec23db89cd3a5cd7d402e75940a8238dfa514ea6bc6a634",
+      "machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+      "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba"
     },
-    "diagnostics": false,
-    "backend": "instruction",
-    "scope": "Only tree execution timed; setup, dirty-page restoration, all state/write validation and warmup outside timing. Two clock reads per traversal included; no timer-overhead subtraction. Warmup captures final-different pages, repeat restores those pages, validates context/changed pages each repetition and complete memory at end. No LTO; candidate_budget call retained. Separate equivalence receipt required before Thor pairs."
+    "block": {
+      "install.py": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156",
+      "diagnostics_off.h": "19200131b6c0990d7073cda881bbbd356657715b9dbd2b38359e816d9805ce2e",
+      "contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+      "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+      "timing.inc": "c54e1abd5201dd72dec81389e76631f6ff6d37c125ecb7916d9dd11a51368d38",
+      "tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+      "candidate.cpp": "fc9950f66a0ebe0fcb0a2ba39066b8ad820e85a66da4376b291754f2e79273e4",
+      "bank.cpp": "525a82bc64edab565ec23db89cd3a5cd7d402e75940a8238dfa514ea6bc6a634",
+      "machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+      "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba"
+    }
   },
-  "artifacts": {
-    "instruction\\receipt.json": "fe99566de5ae90bbe8a1e4c1bb41042e8c3293b1a7fb4811eadada95b518d9e3",
-    "instruction\\timing.elf": "d061f28f31cacb87eaad158a8c9d86658622c761c0bbb967b4329866683d7bac",
-    "instruction\\timing.nm": "a00ad50568d00e7d528f85aa61427980eee9cfb8d685b354ad40dd7979fe302f",
-    "instruction\\timing.disassembly": "989589e4195a0be4480a94fa3affe88debcb9f788cd1f78dadfd475fc4058aa7",
-    "native-smoke\\receipt.json": "4a981963905048f43e7a6ab9f981867eaa69fb837cb833b79299d4062b4bf8a5",
-    "native-smoke\\run.log": "ee34e19effb81235eb919638170a6850380fb5fc63b0a17b8bd0ee7e743322ed",
-    "pending-manifest.json": "d364f830c9d4790e1b73306327bbc7ad77613f3fb42c50697d458ed5452a2339"
-  },
-  "source_artifacts": {
-    "install.py": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156",
-    "diagnostics_off.h": "19200131b6c0990d7073cda881bbbd356657715b9dbd2b38359e816d9805ce2e",
-    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
-    "timing.inc": "5277451811f0f8fc4fe89aa8e588ace28758961f9e3fdc4f28ecc4c4d3ad1201",
-    "adapter.cpp": "8b39d603c79693e79ceab0f31da5837b3de41a85fe291638ea64ba2f2423857f",
-    "tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
-    "bank.cpp": "409f10d5efd8992e3d17144ab61bf459e00093c44c9fc8064b4ae03be75ada8d",
-    "machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
-    "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba"
-  },
-  "native_smoke": {
-    "returncode": 0,
-    "result": "{\"kind\":\"timing\",\"traversals\":1152,\"ns\":5013545,\"ns_per_traversal\":4352.035590278,\"checksum\":191115072,\"diagnostics\":false}\nPASS cases=1152 callbacks=576 diagnostics=OFF parent_child_tree C++_only missing quota stack callee_saved list_result\n",
-    "scope": "Execution/path and diagnostics-OFF smoke only; native elapsed value is not a Thor performance result."
-  },
-  "validation": [
-    "Both binaries have actual call instruction to candidate_budget in disassembly, not merely an unused defined symbol.",
-    "No t2893_dispatch/t2893_write/candidate_dispatches symbols; timed execute_tree<false> removes callback/PC instrumentation.",
-    "Two unit tests cover 8-pair statistics and reject absent/wrong equivalence, quota test flag disabled and modified binary hashes.",
-    "T2894 final helper hashes unchanged from T2898/1c2111a5; publication commit differs but bytes identical."
-  ],
-  "protocol": {
-    "source_commit": "d00135afca2b3e5a61fb6f944d1cc5ffa9519cb0",
-    "evaluator_sha256": "6f301951c70c283162537e47861a24bc863ad3b1c9d49a7911e36d2d0130835b",
-    "clocks_source_sha256": "cdda147b90121def2182562311401df1bab5054ea8a87b64f5eab3b934475cd5",
-    "legs": 16,
-    "pairs": 8,
-    "order": "instruction,block repeated 8 times",
-    "stabilization_seconds": 30,
-    "clock_sampling_seconds": 2,
-    "clock_policy": "Observe scaling_cur_freq and thermal temps; no governor/frequency writes, as existing recipe.",
-    "repetitions_per_case": 256,
-    "cases_per_leg": 1152
-  },
-  "prepare": [
-    "python",
-    "scripts/t2901/prepare.py",
-    "--instruction",
-    "out/t2901/instruction/receipt.json",
-    "--candidate",
-    "<candidate build receipt>",
-    "--equivalence",
-    "<T2893 corrected candidate equivalence receipt>",
-    "--manifest",
-    "out/t2901/ready-manifest.json",
-    "--results",
-    "out/t2901/thor-pairs"
-  ],
-  "execute": [
+  "compiled_sources_after_run": "All recorded compiled inputs rehashed unchanged for both binaries",
+  "protocol_command": [
     "python",
     "scripts/t2901/pairs.py",
-    "out/t2901/ready-manifest.json",
+    "out/t2901/final-manifest.json",
     "--execute"
   ],
-  "limits": [
-    "No Thor device access or timed pairs performed; candidate block backend and corrected equivalence receipt not yet delivered.",
-    "No time-per-traversal or dispersion claim for Thor until 16 valid legs exist.",
-    "Tree microbenchmark excludes memory preparation, warmup and validation; includes two clock reads per traversal, with no subtraction. All case inputs/flags and external callback fixture identical.",
-    "Separate cold process per leg; setup and page restoration warm caches. DVFS raw observations retained with per-policy min/max; no automatic optimization acceptance.",
-    "No whole-game, CP, GPU, physical Switch or #148 completion claim."
+  "verify_command": [
+    "python",
+    "scripts/t2901/finalize.py",
+    "out/t2901/final-manifest.json"
   ],
-  "free_bytes": {
-    "C": 259177992192,
-    "V": 158601052160
+  "interpretation": "Same synthetic parent/child tree, corrected PF/AF, same 1152 fixtures. 256 repeats per case per leg. Difference exceeds observed leg dispersion; no fixed-clock causal or whole-game claim.",
+  "limits": [
+    "DVFS observed, no fixed frequency or CPU affinity. CI is descriptive, not control of frequency/temperature.",
+    "Time includes two clock reads; setup, warmup, reference state/memory equivalence and validation excluded.",
+    "Ordered writes and interior quotas/callback equivalence anchored to T2903 native+ARM64 receipt with exact candidate source/helpers; actual OFF binaries check full final state/memory against instruction reference on Thor.",
+    "Only the same synthetic parent/child fixtures; no corpus-wide, whole-game, CP/GPU or physical Switch claim.",
+    "Timing quota=2000 per complete traversal. T2903 diagnostic equivalence rotates short quotas; its 44608 saved dispatches must not be used as the exact dispatcher count of this counters-OFF timing run.",
+    "Frequency ranges are observations of device policies, not a measured frequency for each individual timed traversal. No CPU affinity forced.",
+    "Benchmark copies/restores/checks memory outside timer and measures warm repeated paths; cannot extrapolate to cold code, full corpus, HLE/video_core or NRO."
+  ],
+  "preparation": {
+    "task": "T2901",
+    "status": "REFERENCE_AND_THOR_RECIPE_READY_CANDIDATE_EQUIVALENCE_PENDING",
+    "instruction": {
+      "task": "T2901",
+      "commit": "bf688b6e4127ed32f85374574d7c759882dd42eb",
+      "helper_commit": "1c2111a58a32563a20630750528801e831cc821b",
+      "inputs": {
+        "tree.cpp": "4c9f86b6a711db7d6e766cc71cc0c4fb7d257d1607192d265ede4982b9c89df9",
+        "machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+        "recomp_context.h": "a3ad878ece8951ea3908c703c7d7c6278cd0cef7b1dea19429fb4a859ac1bebf",
+        "bank.cpp": "ce72f375a41e2eb1570afe2064857d47778ce60296d7dbdf1a82d02fcf855c3e"
+      },
+      "exports": {
+        "tests/t2894/flags.h": {
+          "commit": "1c2111a58a32563a20630750528801e831cc821b",
+          "sha256": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171"
+        },
+        "tests/t2894/install.py": {
+          "commit": "1c2111a58a32563a20630750528801e831cc821b",
+          "sha256": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156"
+        },
+        "scripts/t2901/timing.inc": {
+          "commit": "bf688b6e4127ed32f85374574d7c759882dd42eb",
+          "sha256": "5277451811f0f8fc4fe89aa8e588ace28758961f9e3fdc4f28ecc4c4d3ad1201"
+        },
+        "scripts/t2901/diagnostics_off.h": {
+          "commit": "bf688b6e4127ed32f85374574d7c759882dd42eb",
+          "sha256": "19200131b6c0990d7073cda881bbbd356657715b9dbd2b38359e816d9805ce2e"
+        }
+      },
+      "compiled_inputs": {
+        "/home/icasula/me1-build/t2901-instruction/install.py": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156",
+        "/home/icasula/me1-build/t2901-instruction/diagnostics_off.h": "19200131b6c0990d7073cda881bbbd356657715b9dbd2b38359e816d9805ce2e",
+        "/home/icasula/me1-build/t2901-instruction/flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+        "/home/icasula/me1-build/t2901-instruction/timing.inc": "5277451811f0f8fc4fe89aa8e588ace28758961f9e3fdc4f28ecc4c4d3ad1201",
+        "/home/icasula/me1-build/t2901-instruction/adapter.cpp": "8b39d603c79693e79ceab0f31da5837b3de41a85fe291638ea64ba2f2423857f",
+        "/home/icasula/me1-build/t2901-instruction/tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+        "/home/icasula/me1-build/t2901-instruction/bank.cpp": "409f10d5efd8992e3d17144ab61bf459e00093c44c9fc8064b4ae03be75ada8d",
+        "/home/icasula/me1-build/t2901-instruction/machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+        "/home/icasula/me1-build/t2901-instruction/recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba"
+      },
+      "command": [
+        "/usr/lib/llvm-19/bin/clang++",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-nostdinc++",
+        "-nostdlib++",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-static",
+        "-march=armv8-a",
+        "-std=c++17",
+        "-O2",
+        "-fno-strict-aliasing",
+        "-I/home/icasula/me1-build/t2901-instruction",
+        "-include",
+        "/home/icasula/me1-build/t2901-instruction/diagnostics_off.h",
+        "/home/icasula/me1-build/t2901-instruction/tree.cpp",
+        "/home/icasula/me1-build/t2901-instruction/bank.cpp",
+        "/home/icasula/me1-build/t2901-instruction/adapter.cpp",
+        "-Wl,-Map=/mnt/v/masseffect/me1-sw2/out/t2901/instruction/timing.map",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2901/instruction/timing.elf"
+      ],
+      "binary": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2901/instruction/timing.elf",
+        "sha256": "d061f28f31cacb87eaad158a8c9d86658622c761c0bbb967b4329866683d7bac"
+      },
+      "diagnostics": false,
+      "backend": "instruction",
+      "scope": "Only tree execution timed; setup, dirty-page restoration, all state/write validation and warmup outside timing. Two clock reads per traversal included; no timer-overhead subtraction. Warmup captures final-different pages, repeat restores those pages, validates context/changed pages each repetition and complete memory at end. No LTO; candidate_budget call retained. Separate equivalence receipt required before Thor pairs."
+    },
+    "artifacts": {
+      "instruction\\receipt.json": "fe99566de5ae90bbe8a1e4c1bb41042e8c3293b1a7fb4811eadada95b518d9e3",
+      "instruction\\timing.elf": "d061f28f31cacb87eaad158a8c9d86658622c761c0bbb967b4329866683d7bac",
+      "instruction\\timing.nm": "a00ad50568d00e7d528f85aa61427980eee9cfb8d685b354ad40dd7979fe302f",
+      "instruction\\timing.disassembly": "989589e4195a0be4480a94fa3affe88debcb9f788cd1f78dadfd475fc4058aa7",
+      "native-smoke\\receipt.json": "4a981963905048f43e7a6ab9f981867eaa69fb837cb833b79299d4062b4bf8a5",
+      "native-smoke\\run.log": "ee34e19effb81235eb919638170a6850380fb5fc63b0a17b8bd0ee7e743322ed",
+      "pending-manifest.json": "d364f830c9d4790e1b73306327bbc7ad77613f3fb42c50697d458ed5452a2339"
+    },
+    "source_artifacts": {
+      "install.py": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156",
+      "diagnostics_off.h": "19200131b6c0990d7073cda881bbbd356657715b9dbd2b38359e816d9805ce2e",
+      "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+      "timing.inc": "5277451811f0f8fc4fe89aa8e588ace28758961f9e3fdc4f28ecc4c4d3ad1201",
+      "adapter.cpp": "8b39d603c79693e79ceab0f31da5837b3de41a85fe291638ea64ba2f2423857f",
+      "tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+      "bank.cpp": "409f10d5efd8992e3d17144ab61bf459e00093c44c9fc8064b4ae03be75ada8d",
+      "machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+      "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba"
+    },
+    "native_smoke": {
+      "returncode": 0,
+      "result": "{\"kind\":\"timing\",\"traversals\":1152,\"ns\":5013545,\"ns_per_traversal\":4352.035590278,\"checksum\":191115072,\"diagnostics\":false}\nPASS cases=1152 callbacks=576 diagnostics=OFF parent_child_tree C++_only missing quota stack callee_saved list_result\n",
+      "scope": "Execution/path and diagnostics-OFF smoke only; native elapsed value is not a Thor performance result."
+    },
+    "validation": [
+      "Both binaries have actual call instruction to candidate_budget in disassembly, not merely an unused defined symbol.",
+      "No t2893_dispatch/t2893_write/candidate_dispatches symbols; timed execute_tree<false> removes callback/PC instrumentation.",
+      "Two unit tests cover 8-pair statistics and reject absent/wrong equivalence, quota test flag disabled and modified binary hashes.",
+      "T2894 final helper hashes unchanged from T2898/1c2111a5; publication commit differs but bytes identical."
+    ],
+    "protocol": {
+      "source_commit": "d00135afca2b3e5a61fb6f944d1cc5ffa9519cb0",
+      "evaluator_sha256": "6f301951c70c283162537e47861a24bc863ad3b1c9d49a7911e36d2d0130835b",
+      "clocks_source_sha256": "cdda147b90121def2182562311401df1bab5054ea8a87b64f5eab3b934475cd5",
+      "legs": 16,
+      "pairs": 8,
+      "order": "instruction,block repeated 8 times",
+      "stabilization_seconds": 30,
+      "clock_sampling_seconds": 2,
+      "clock_policy": "Observe scaling_cur_freq and thermal temps; no governor/frequency writes, as existing recipe.",
+      "repetitions_per_case": 256,
+      "cases_per_leg": 1152
+    },
+    "prepare": [
+      "python",
+      "scripts/t2901/prepare.py",
+      "--instruction",
+      "out/t2901/instruction/receipt.json",
+      "--candidate",
+      "<candidate build receipt>",
+      "--equivalence",
+      "<T2893 corrected candidate equivalence receipt>",
+      "--manifest",
+      "out/t2901/ready-manifest.json",
+      "--results",
+      "out/t2901/thor-pairs"
+    ],
+    "execute": [
+      "python",
+      "scripts/t2901/pairs.py",
+      "out/t2901/ready-manifest.json",
+      "--execute"
+    ],
+    "limits": [
+      "No Thor device access or timed pairs performed; candidate block backend and corrected equivalence receipt not yet delivered.",
+      "No time-per-traversal or dispersion claim for Thor until 16 valid legs exist.",
+      "Tree microbenchmark excludes memory preparation, warmup and validation; includes two clock reads per traversal, with no subtraction. All case inputs/flags and external callback fixture identical.",
+      "Separate cold process per leg; setup and page restoration warm caches. DVFS raw observations retained with per-policy min/max; no automatic optimization acceptance.",
+      "No whole-game, CP, GPU, physical Switch or #148 completion claim."
+    ],
+    "free_bytes": {
+      "C": 259177992192,
+      "V": 158601052160
+    },
+    "utc": "2026-12-04T07:04:21.628206+00:00"
   },
-  "utc": "2026-12-04T07:04:21.628206+00:00"
+  "free_bytes": {
+    "C": 247696261120,
+    "V": 157359538176
+  },
+  "utc": "2026-12-04T07:37:54.282437+00:00"
 }
