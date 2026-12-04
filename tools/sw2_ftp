@@ -1152,6 +1152,183 @@ def cmd_probe_profile(args):
     return 0 if receipt['complete'] else 3
 
 
+def cmd_put_tree(args):
+    """Upload a verified local tree into a fresh namespace; never adopt old files."""
+    import uuid
+    manifest = Path(args.manifest).resolve()
+    source = Path(args.source).resolve()
+    output = Path(args.output).resolve()
+    if output.exists():
+        raise ValueError('Refuse existing transfer output: '+str(output))
+    output.mkdir(parents=True)
+    entries = json.loads(manifest.read_text())
+    receipt = dict(complete=False, files_verified=0, bytes_verified=0,
+                   manifest=str(manifest), manifest_sha256=sha256_file(manifest),
+                   source=str(source), started=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                   space_queries=[], connections=0)
+    ftp = None
+    def save(): write_json(output/'receipt.json', receipt)
+    try:
+        seen = set()
+        for e in entries:
+            rel = e['path']
+            parts = rel.split('/')
+            if (not rel or any(p in ('', '.', '..') for p in parts) or
+                    any(c in rel for c in '\\\r\n:') or rel.casefold() in seen):
+                raise ValueError('Unsafe/duplicate tree path: '+repr(rel))
+            seen.add(rel.casefold())
+            local = source.joinpath(*parts).resolve()
+            if not local.is_relative_to(source) or local.stat().st_size != e['bytes'] or sha256_file(local) != e['sha256']:
+                raise ValueError('Local integrity mismatch: '+rel)
+        receipt.update(files_total=len(entries), bytes_total=sum(e['bytes'] for e in entries))
+        save()
+        ftp = ftp_connect(args.host, args.port, args.timeout)
+        receipt['connections'] = 1
+        receipt['port'] = ftp.port
+        for command in ('STAT', 'SITE FREE', 'AVBL /'):
+            try: response = ftp.sendcmd(command)
+            except ftplib.error_perm as exc: response = str(exc)
+            receipt['space_queries'].append(dict(command=command,response=response))
+            print('SPACE '+command+' '+repr(response),flush=True)
+            save()
+        requested = norm_remote(args.remote)
+        if posixpath.dirname(requested) != '/switch' or not posixpath.basename(requested):
+            raise ValueError('Tree namespace must be a direct child of /switch')
+        names = set(list_entries(ftp, '/switch'))
+        chosen = requested
+        if posixpath.basename(chosen) in names:
+            chosen = requested+'-'+uuid.uuid4().hex[:12]
+        if posixpath.basename(chosen) in names:
+            raise ValueError('Fresh namespace collision')
+        receipt.update(nro_directory=chosen, game_data_directory=chosen+'/game_root',
+                       prior_content_preserved=True, remote_namespace_fresh=True)
+        save()
+        # MKD must succeed; never silently enter an existing chosen namespace.
+        ftp.mkd(chosen)
+        directories = {'game_root'}
+        for e in entries:
+            p = posixpath.dirname('game_root/'+e['path'])
+            while p:
+                directories.add(p);p=posixpath.dirname(p)
+        for d in sorted(directories,key=lambda p:(p.count('/'),p)):
+            ftp.mkd(chosen+'/'+d)
+        with (output/'progress.jsonl').open('x',encoding='utf-8',buffering=1) as progress:
+            for index,e in enumerate(entries):
+                remote=chosen+'/game_root/'+e['path']
+                receipt['current']=dict(index=index,path=e['path'],bytes=e['bytes'],status='uploading')
+                save()
+                cwd_components(ftp,posixpath.dirname(remote))
+                def upload():
+                    with source.joinpath(*e['path'].split('/')).open('rb') as stream:
+                        ftp.storbinary('STOR '+posixpath.basename(remote),stream,blocksize=65536)
+                retry(upload)
+                # storbinary selected TYPE I. Avoid a redundant TYPE before SIZE.
+                size=retry(lambda:ftp.size(posixpath.basename(remote)))
+                if size != e['bytes']: raise ValueError('SIZE mismatch: '+remote+' expected='+str(e['bytes'])+' actual='+str(size))
+                record=dict(index=index,path=e['path'],remote=remote,bytes=e['bytes'],remote_size=size,
+                            local_sha256=e['sha256'],status='size_verified',time=datetime.datetime.now(datetime.timezone.utc).isoformat())
+                progress.write(json.dumps(record)+'\n');progress.flush();os.fsync(progress.fileno())
+                receipt['files_verified']+=1;receipt['bytes_verified']+=size
+                receipt['current']=record;save()
+                print('VERIFIED '+str(receipt['files_verified'])+'/'+str(len(entries))+' bytes='+str(receipt['bytes_verified'])+' '+e['path'],flush=True)
+        receipt['complete']=True
+    except Exception as exc:
+        receipt['error']=type(exc).__name__+': '+str(exc)
+        print('PUT-TREE '+receipt['error'],file=sys.stderr,flush=True)
+    finally:
+        if ftp is not None: ftp.close()
+        receipt['ended']=datetime.datetime.now(datetime.timezone.utc).isoformat();save()
+    return 0 if receipt['complete'] else 3
+
+
+def cmd_resume_tree(args):
+    """Reconcile a prior own prefix, then atomically replace only own partials."""
+    import uuid
+    prior_dir=Path(args.previous).resolve()
+    prior=json.loads((prior_dir/'receipt.json').read_text())
+    output=Path(args.output).resolve()
+    if output.exists(): raise ValueError('Refuse existing resume output')
+    output.mkdir(parents=True)
+    receipt=dict(complete=False,files_verified=0,bytes_verified=0,connections=0,
+                 previous=str(prior_dir),started=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                 manifest=prior['manifest'],manifest_sha256=prior['manifest_sha256'],source=prior['source'],
+                 nro_directory=prior['nro_directory'],game_data_directory=prior['game_data_directory'],
+                 space_queries=[],preserved_partials=[])
+    ftp=None
+    def save(): write_json(output/'receipt.json',receipt)
+    try:
+        manifest=Path(prior['manifest']);source=Path(prior['source'])
+        if sha256_file(manifest)!=prior['manifest_sha256']: raise ValueError('Manifest changed')
+        entries=json.loads(manifest.read_text());rows=[]
+        for line in (prior_dir/'progress.jsonl').read_text().splitlines():rows.append(json.loads(line))
+        if len(rows)!=prior['files_verified']:raise ValueError('Prior checkpoint count mismatch')
+        for i,row in enumerate(rows):
+            e=entries[i]
+            if (row['index']!=i or row['path']!=e['path'] or row['bytes']!=e['bytes'] or row['remote_size']!=e['bytes'] or row['local_sha256']!=e['sha256']):raise ValueError('Prior prefix integrity mismatch')
+        if sum(r['bytes'] for r in rows)!=prior['bytes_verified']:raise ValueError('Prior byte count mismatch')
+        for e in entries:
+            rel=e['path'];parts=rel.split('/')
+            if not rel or any(p in ('','.','..') for p in parts) or any(c in rel for c in '\\\r\n:'):raise ValueError('Unsafe manifest path')
+            local=source.joinpath(*parts).resolve()
+            if not local.is_relative_to(source.resolve()) or local.stat().st_size!=e['bytes'] or sha256_file(local)!=e['sha256']:raise ValueError('Local integrity mismatch: '+rel)
+        root=norm_remote(prior['game_data_directory'])
+        if not root.startswith('/switch/me-nx-ru-t3022') or root!=prior['nro_directory']+'/game_root':raise ValueError('Unexpected own namespace')
+        owned=set(range(len(rows)));current=prior.get('current',{})
+        if current.get('status') in ('uploading','publishing'):
+            i=current['index']
+            if i>=len(entries) or entries[i]['path']!=current['path']:raise ValueError('Prior current file mismatch')
+            owned.add(i)
+        receipt.update(files_total=len(entries),bytes_total=sum(e['bytes'] for e in entries),prior_prefix=len(rows))
+        save()
+        ftp=ftp_connect(args.host,args.port,args.timeout);receipt.update(connections=1,port=ftp.port)
+        for command in ('STAT','SITE FREE','AVBL /'):
+            try: response=ftp.sendcmd(command)
+            except ftplib.error_perm as exc:response=str(exc)
+            receipt['space_queries'].append(dict(command=command,response=response));save()
+            print('SPACE '+command+' '+repr(response),flush=True)
+        ftp.voidcmd('TYPE I');listings={};token=uuid.uuid4().hex
+        with (output/'progress.jsonl').open('x',encoding='utf-8',buffering=1) as progress:
+            for index,e in enumerate(entries):
+                remote=root+'/'+e['path'];directory=posixpath.dirname(remote);name=posixpath.basename(remote)
+                receipt['current']=dict(index=index,path=e['path'],bytes=e['bytes'],status='uploading');save()
+                if directory not in listings:listings[directory]=set(list_entries(ftp,directory))
+                names=listings[directory];cwd_components(ftp,directory)
+                exists=name in names
+                if exists and index not in owned:raise ValueError('Foreign existing target preserved: '+remote)
+                existing_size=retry(lambda:ftp.size(name)) if exists else None
+                action='reconciled_SIZE' if exists and existing_size==e['bytes'] else 'uploaded_SIZE'
+                if not(exists and existing_size==e['bytes']):
+                    temp=name+'.partial-resume-'+token
+                    backup=name+'.preserved-'+token
+                    if temp in names or backup in names:raise ValueError('Occupied resume temporary/backup')
+                    receipt['current'].update(temporary=directory+'/'+temp,prior_size=existing_size);save()
+                    def upload():
+                        with source.joinpath(*e['path'].split('/')).open('rb') as stream:ftp.storbinary('STOR '+temp,stream,blocksize=65536)
+                    retry(upload)
+                    size=retry(lambda:ftp.size(temp))
+                    if size!=e['bytes']:raise ValueError('SIZE mismatch: '+remote+' expected='+str(e['bytes'])+' actual='+str(size))
+                    # Only after replacement bytes are verified may an own old
+                    # partial move aside. Both copies survive any rename failure.
+                    receipt['current']['status']='publishing';save()
+                    if exists:
+                        ftp.rename(name,backup);names.remove(name);names.add(backup)
+                        receipt['preserved_partials'].append(dict(source=remote,preserved=directory+'/'+backup,prior_size=existing_size));save()
+                    ftp.rename(temp,name);names.add(name)
+                    existing_size=retry(lambda:ftp.size(name))
+                    if existing_size!=e['bytes']:raise ValueError('Published SIZE mismatch: '+remote)
+                rec=dict(index=index,path=e['path'],remote=remote,bytes=e['bytes'],remote_size=existing_size,local_sha256=e['sha256'],status='size_verified',action=action,time=datetime.datetime.now(datetime.timezone.utc).isoformat())
+                progress.write(json.dumps(rec)+'\n');progress.flush();os.fsync(progress.fileno())
+                receipt['files_verified']+=1;receipt['bytes_verified']+=e['bytes'];receipt['current']=rec;save()
+                print('VERIFIED '+str(index+1)+'/'+str(len(entries))+' bytes='+str(receipt['bytes_verified'])+' '+action+' '+e['path'],flush=True)
+        receipt['complete']=True
+    except Exception as exc:
+        receipt['error']=type(exc).__name__+': '+str(exc);print('RESUME-TREE '+receipt['error'],file=sys.stderr,flush=True)
+    finally:
+        if ftp is not None:ftp.close()
+        receipt['ended']=datetime.datetime.now(datetime.timezone.utc).isoformat();save()
+    return 0 if receipt['complete'] else 3
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sw2_ftp", description="Switch 2 (kaiHEN) FTP CLI (never deletes remote files)")
     p.add_argument("--host", default=DEFAULT_HOST, help=f"FTP host (default: {DEFAULT_HOST})")
@@ -1165,6 +1342,10 @@ def build_parser() -> argparse.ArgumentParser:
     pp.add_argument('--restore', help='Completed activation receipt to restore exactly')
     pp.add_argument('--output', required=True)
     pp.set_defaults(func=cmd_probe_profile)
+    resume=sub.add_parser('resume-tree',help='Reconcile own verified prefix by SIZE, preserve old partials, continue with checkpoints')
+    resume.add_argument('--previous',required=True)
+    resume.add_argument('--output',required=True)
+    resume.set_defaults(func=cmd_resume_tree)
     sub.add_parser("self-test", help="Run offline regression checks").set_defaults(func=cmd_self_test)
 
     p_read = sub.add_parser("read-batch", help="Read optional trees, files and SIZE in one connection; never modifies remote")
