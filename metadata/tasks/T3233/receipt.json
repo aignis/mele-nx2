@@ -1,0 +1,48 @@
+{
+  "task": "T3233",
+  "status": "PASS_INCREMENTAL_INPUT_AND_LINKED_ISA",
+  "nro_sha256": "6aa0dcba25e0b43d13c5fc94bda47e8355467a3472d1f1ed43674b5450fcb0e3",
+  "heap_object": "/mnt/v/masseffect/me1-sw2/out/t3226-build/lift_heap.o",
+  "heap_lock_coverage": "PASS_T3226_LINKED_HEAP_LOCK_CALLS",
+  "verdict": "out/t3233/verdict.json",
+  "verdict_sha256": "acda88f4fff17bbad9d4284ec8e667981ad576d3b803c6642523458af9880c61",
+  "changed_inputs": 3,
+  "audited_objects_members": 3,
+  "retained_archive_members": 0,
+  "unchanged_loads": 560,
+  "artifacts": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3232/switch.elf",
+      "sha256": "40d523ef1f8f585b535d8a40d9580b17eb5b11dfb8c907b0db740af5c9394b6d",
+      "bytes": 246003248
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3232/switch-nx2.elf",
+      "sha256": "c39013991aba4c79e6f34c410b831c61ce521af06002e418383f148479f59334",
+      "bytes": 246003248
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3232/switch.map",
+      "sha256": "7092cdca406777997ed226705f56a604f631cae09d77e9bd3555a281b7e4a929",
+      "bytes": 27148663
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3232/T3158-T3232-ME1.nro",
+      "sha256": "6aa0dcba25e0b43d13c5fc94bda47e8355467a3472d1f1ed43674b5450fcb0e3",
+      "bytes": 137322552
+    }
+  ],
+  "limits": [
+    "Unchanged LOADs and exact inherited archive members reuse the accepted 47722327/T3219 boundary, not new source provenance.",
+    "Changed objects/members audited at input and after replacing retained executable sections with linked ELF bytes; data and discarded sections are not linked execution claims.",
+    "PARTIAL_DIAGNOSTIC provenance remains; this ISA gate does not attest physical performance, full session or all-source provenance."
+  ],
+  "parent_nro_sha256": "47722327a62f933d04f7b3149614aadc62c4a0c50491a1191263503436fb313a",
+  "executable_contributions": 62,
+  "heap_verification": "out/t3233/heap-linked-check.json",
+  "heap_verification_sha256": "277fd578c6263efa462e47ca3dabd1d62f05451bf0ac9e6aebf77ce5d84fe59f",
+  "execution": {
+    "command": "python3 scripts/t3233/run.py 6aa0dcba25e0b43d13c5fc94bda47e8355467a3472d1f1ed43674b5450fcb0e3",
+    "source_sha256": "d5e2fd056cb605b5aa41c0a1aade2debb2597f501c035d14df5f155eb171b4d1"
+  }
+}
