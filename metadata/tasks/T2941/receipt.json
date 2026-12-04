@@ -1,0 +1,1368 @@
+{
+  "task": "T2941",
+  "commit": "9cd0c7e07c925a84febf79b8b715ebc3ba221952",
+  "result": "PASS_DIRECTED_INITIALIZER_TO_FIRST_CONSTRUCTOR_IMPORT",
+  "source_blobs": {
+    "tests/t2941/run.py": "7faca28549a2f285ae901324f265a6590f541c8242d5ed9b82b538059b3d25dd",
+    "tools/ps4elf.py": "6146fef17c3137a038c6d7714d583cfd1294859a083e0570d3fb773dd4c47e67",
+    "tests/t2873/corpus.go": "241150b061b7237e0440148b3b5603c29528ad6e4b6dbcb5b9d0be1b136a9361",
+    "tests/t2941/fixture.go": "35f40a3311ab0195706b33e54badcf712ac6fd7f0f4a5f07a65fd5720dbcba36",
+    "tests/t2873/corpus_test.go": "7aa976ca0df08a48f9a9e1b1b0cda80af4ea026ee6019ac802dd839df77a461e",
+    "tests/t2910/emit_test.go": "0da488b3015185a2619a238725d0c1fc7777b217df308b780cdc54d23da95a8a",
+    "tests/t2873/machine.h": "d84fde747781485868d44b3c17cdac56ca3160c988a8e87d0ded51af1ad96653",
+    "tests/t2873/clock.h": "1b7614bff8b31e089ac713f5fb29696a8e64af390c23d38122f0472d52397755",
+    "tests/t2941/bank.cpp": "8ecb4107acc0c68c89a36e8f2d71966fc9141bb9341fae71f5201593ff234711"
+  },
+  "compiled": {
+    "constructor.cpp": "2cac8349a65dbb0d78f84b2d4966aa228c31a1bfddba1ed488a9282c4ec88c5b",
+    "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "machine.h": "69defc7eb75244c97764b684ab7f3c6638bb461aead698f5575fd0dcaa7fc827",
+    "clock.h": "1b7614bff8b31e089ac713f5fb29696a8e64af390c23d38122f0472d52397755",
+    "bank.cpp": "8ecb4107acc0c68c89a36e8f2d71966fc9141bb9341fae71f5201593ff234711"
+  },
+  "commands": [
+    {
+      "label": "go-test",
+      "args": [
+        "C:/Program Files/Go/bin/go.exe",
+        "test",
+        "-mod=vendor",
+        "./cmd/t2941"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "generate",
+      "args": [
+        "C:/Program Files/Go/bin/go.exe",
+        "run",
+        "-mod=vendor",
+        "./cmd/t2941",
+        "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_image.bin",
+        "V:\\masseffect\\me1-sw2\\out\\t2941\\constructor.cpp"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "build",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "/usr/lib/llvm-19/bin/clang++",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-std=c++17",
+        "-O2",
+        "-static",
+        "-nostdinc++",
+        "-nostdlib++",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fno-strict-aliasing",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2941",
+        "/mnt/v/masseffect/me1-sw2/out/t2941/constructor.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2941/bank.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2941/paired.elf"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "qemu",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2941/paired.elf",
+        "/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin",
+        "/mnt/v/masseffect/me1-sw2/out/t2941/relocations.bin"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "qemu-repeat",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2941/paired.elf",
+        "/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin",
+        "/mnt/v/masseffect/me1-sw2/out/t2941/relocations.bin"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "negative",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2941/paired.elf",
+        "/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin",
+        "/mnt/v/masseffect/me1-sw2/out/t2941/bad-relocations.bin"
+      ],
+      "returncode": 2
+    }
+  ],
+  "elf": {
+    "path": "V:\\masseffect\\UP0006-CUSA19500_00-METR000000000000-A0100-V0100\\ME1\\LTCG-BioGame.elf",
+    "sha256": "e6e610e7d4497e9b7867e9ca8288394499fba9cf7a9aed3c7bbeeca06bfa978b",
+    "dynlibdata_displacement": 50224,
+    "relocations": [
+      {
+        "offset": 38837096,
+        "target": 40129848,
+        "type": 8,
+        "symbol": 0,
+        "addend": 150256
+      },
+      {
+        "offset": 38837360,
+        "target": 40129840,
+        "type": 8,
+        "symbol": 0,
+        "addend": 180448
+      },
+      {
+        "offset": 39411200,
+        "target": 40128512,
+        "type": 8,
+        "symbol": 0,
+        "addend": 6607728
+      },
+      {
+        "offset": 39411224,
+        "target": 40128520,
+        "type": 8,
+        "symbol": 0,
+        "addend": 6723136
+      },
+      {
+        "offset": 39411248,
+        "target": 40128528,
+        "type": 8,
+        "symbol": 0,
+        "addend": 6772816
+      },
+      {
+        "offset": 39411272,
+        "target": 40128536,
+        "type": 8,
+        "symbol": 0,
+        "addend": 6966352
+      },
+      {
+        "offset": 39411296,
+        "target": 40128544,
+        "type": 8,
+        "symbol": 0,
+        "addend": 7090368
+      },
+      {
+        "offset": 39411320,
+        "target": 40128552,
+        "type": 8,
+        "symbol": 0,
+        "addend": 7124960
+      },
+      {
+        "offset": 39411344,
+        "target": 40128560,
+        "type": 8,
+        "symbol": 0,
+        "addend": 7146432
+      },
+      {
+        "offset": 39411368,
+        "target": 40128568,
+        "type": 8,
+        "symbol": 0,
+        "addend": 7204544
+      },
+      {
+        "offset": 39411392,
+        "target": 40128576,
+        "type": 8,
+        "symbol": 0,
+        "addend": 7301920
+      },
+      {
+        "offset": 39411416,
+        "target": 40128584,
+        "type": 8,
+        "symbol": 0,
+        "addend": 7516768
+      },
+      {
+        "offset": 39411440,
+        "target": 40128592,
+        "type": 8,
+        "symbol": 0,
+        "addend": 7598288
+      },
+      {
+        "offset": 39411464,
+        "target": 40128600,
+        "type": 8,
+        "symbol": 0,
+        "addend": 7637616
+      },
+      {
+        "offset": 39411488,
+        "target": 40128608,
+        "type": 8,
+        "symbol": 0,
+        "addend": 7695264
+      },
+      {
+        "offset": 39411512,
+        "target": 40128616,
+        "type": 8,
+        "symbol": 0,
+        "addend": 7773904
+      },
+      {
+        "offset": 39411536,
+        "target": 40128624,
+        "type": 8,
+        "symbol": 0,
+        "addend": 7884976
+      },
+      {
+        "offset": 39411560,
+        "target": 40128632,
+        "type": 8,
+        "symbol": 0,
+        "addend": 7931424
+      },
+      {
+        "offset": 39411584,
+        "target": 40128640,
+        "type": 8,
+        "symbol": 0,
+        "addend": 8041440
+      },
+      {
+        "offset": 39411608,
+        "target": 40128648,
+        "type": 8,
+        "symbol": 0,
+        "addend": 8060352
+      },
+      {
+        "offset": 39411632,
+        "target": 40128656,
+        "type": 8,
+        "symbol": 0,
+        "addend": 8060560
+      },
+      {
+        "offset": 39411656,
+        "target": 40128664,
+        "type": 8,
+        "symbol": 0,
+        "addend": 8107456
+      },
+      {
+        "offset": 39411680,
+        "target": 40128672,
+        "type": 8,
+        "symbol": 0,
+        "addend": 8198464
+      },
+      {
+        "offset": 39411704,
+        "target": 40128680,
+        "type": 8,
+        "symbol": 0,
+        "addend": 8399648
+      },
+      {
+        "offset": 39411728,
+        "target": 40128688,
+        "type": 8,
+        "symbol": 0,
+        "addend": 8667824
+      },
+      {
+        "offset": 39411752,
+        "target": 40128696,
+        "type": 8,
+        "symbol": 0,
+        "addend": 8874848
+      },
+      {
+        "offset": 39411776,
+        "target": 40128704,
+        "type": 8,
+        "symbol": 0,
+        "addend": 8929920
+      },
+      {
+        "offset": 39411800,
+        "target": 40128712,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9053184
+      },
+      {
+        "offset": 39411824,
+        "target": 40128720,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9211776
+      },
+      {
+        "offset": 39411848,
+        "target": 40128728,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9398576
+      },
+      {
+        "offset": 39411872,
+        "target": 40128736,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9571424
+      },
+      {
+        "offset": 39411896,
+        "target": 40128744,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9879888
+      },
+      {
+        "offset": 39411920,
+        "target": 40128752,
+        "type": 8,
+        "symbol": 0,
+        "addend": 10490928
+      },
+      {
+        "offset": 39411944,
+        "target": 40128760,
+        "type": 8,
+        "symbol": 0,
+        "addend": 10648640
+      },
+      {
+        "offset": 39411968,
+        "target": 40128768,
+        "type": 8,
+        "symbol": 0,
+        "addend": 10734944
+      },
+      {
+        "offset": 39411992,
+        "target": 40128776,
+        "type": 8,
+        "symbol": 0,
+        "addend": 10932736
+      },
+      {
+        "offset": 39412016,
+        "target": 40128784,
+        "type": 8,
+        "symbol": 0,
+        "addend": 11042016
+      },
+      {
+        "offset": 39412040,
+        "target": 40128792,
+        "type": 8,
+        "symbol": 0,
+        "addend": 11097424
+      },
+      {
+        "offset": 39412064,
+        "target": 40128800,
+        "type": 8,
+        "symbol": 0,
+        "addend": 11762448
+      },
+      {
+        "offset": 39412088,
+        "target": 40128808,
+        "type": 8,
+        "symbol": 0,
+        "addend": 13356256
+      },
+      {
+        "offset": 39412112,
+        "target": 40128816,
+        "type": 8,
+        "symbol": 0,
+        "addend": 13369840
+      },
+      {
+        "offset": 39412136,
+        "target": 40128824,
+        "type": 8,
+        "symbol": 0,
+        "addend": 13647392
+      },
+      {
+        "offset": 39412160,
+        "target": 40128832,
+        "type": 8,
+        "symbol": 0,
+        "addend": 13685680
+      },
+      {
+        "offset": 39412184,
+        "target": 40128840,
+        "type": 8,
+        "symbol": 0,
+        "addend": 13839856
+      },
+      {
+        "offset": 39412208,
+        "target": 40128848,
+        "type": 8,
+        "symbol": 0,
+        "addend": 13969056
+      },
+      {
+        "offset": 39412232,
+        "target": 40128856,
+        "type": 8,
+        "symbol": 0,
+        "addend": 14075104
+      },
+      {
+        "offset": 39412256,
+        "target": 40128864,
+        "type": 8,
+        "symbol": 0,
+        "addend": 14134816
+      },
+      {
+        "offset": 39412280,
+        "target": 40128872,
+        "type": 8,
+        "symbol": 0,
+        "addend": 14203280
+      },
+      {
+        "offset": 39412304,
+        "target": 40128880,
+        "type": 8,
+        "symbol": 0,
+        "addend": 14320976
+      },
+      {
+        "offset": 39412328,
+        "target": 40128888,
+        "type": 8,
+        "symbol": 0,
+        "addend": 14568688
+      },
+      {
+        "offset": 39412352,
+        "target": 40128896,
+        "type": 8,
+        "symbol": 0,
+        "addend": 14693888
+      },
+      {
+        "offset": 39412376,
+        "target": 40128904,
+        "type": 8,
+        "symbol": 0,
+        "addend": 14794592
+      },
+      {
+        "offset": 39412400,
+        "target": 40128912,
+        "type": 8,
+        "symbol": 0,
+        "addend": 14842032
+      },
+      {
+        "offset": 39412424,
+        "target": 40128920,
+        "type": 8,
+        "symbol": 0,
+        "addend": 15027984
+      },
+      {
+        "offset": 39412448,
+        "target": 40128928,
+        "type": 8,
+        "symbol": 0,
+        "addend": 15093440
+      },
+      {
+        "offset": 39412472,
+        "target": 40128936,
+        "type": 8,
+        "symbol": 0,
+        "addend": 15238880
+      },
+      {
+        "offset": 39412496,
+        "target": 40128944,
+        "type": 8,
+        "symbol": 0,
+        "addend": 15680576
+      },
+      {
+        "offset": 39412520,
+        "target": 40128952,
+        "type": 8,
+        "symbol": 0,
+        "addend": 15883168
+      },
+      {
+        "offset": 39412544,
+        "target": 40128960,
+        "type": 8,
+        "symbol": 0,
+        "addend": 15960416
+      },
+      {
+        "offset": 39412568,
+        "target": 40128968,
+        "type": 8,
+        "symbol": 0,
+        "addend": 16087536
+      },
+      {
+        "offset": 39412592,
+        "target": 40128976,
+        "type": 8,
+        "symbol": 0,
+        "addend": 16293488
+      },
+      {
+        "offset": 39412616,
+        "target": 40128984,
+        "type": 8,
+        "symbol": 0,
+        "addend": 16358736
+      },
+      {
+        "offset": 39412640,
+        "target": 40128992,
+        "type": 8,
+        "symbol": 0,
+        "addend": 16514208
+      },
+      {
+        "offset": 39412664,
+        "target": 40129000,
+        "type": 8,
+        "symbol": 0,
+        "addend": 16591456
+      },
+      {
+        "offset": 39412688,
+        "target": 40129008,
+        "type": 8,
+        "symbol": 0,
+        "addend": 16711920
+      },
+      {
+        "offset": 39412712,
+        "target": 40129016,
+        "type": 8,
+        "symbol": 0,
+        "addend": 16805488
+      },
+      {
+        "offset": 39412736,
+        "target": 40129024,
+        "type": 8,
+        "symbol": 0,
+        "addend": 16918608
+      },
+      {
+        "offset": 39412760,
+        "target": 40129032,
+        "type": 8,
+        "symbol": 0,
+        "addend": 17034704
+      },
+      {
+        "offset": 39412784,
+        "target": 40129040,
+        "type": 8,
+        "symbol": 0,
+        "addend": 17076176
+      },
+      {
+        "offset": 39412808,
+        "target": 40129048,
+        "type": 8,
+        "symbol": 0,
+        "addend": 17092208
+      },
+      {
+        "offset": 39412832,
+        "target": 40129056,
+        "type": 8,
+        "symbol": 0,
+        "addend": 17243600
+      },
+      {
+        "offset": 39412856,
+        "target": 40129064,
+        "type": 8,
+        "symbol": 0,
+        "addend": 17302448
+      },
+      {
+        "offset": 39412880,
+        "target": 40129072,
+        "type": 8,
+        "symbol": 0,
+        "addend": 17439408
+      },
+      {
+        "offset": 39412904,
+        "target": 40129080,
+        "type": 8,
+        "symbol": 0,
+        "addend": 17570336
+      },
+      {
+        "offset": 39412928,
+        "target": 40129088,
+        "type": 8,
+        "symbol": 0,
+        "addend": 17980944
+      },
+      {
+        "offset": 39412952,
+        "target": 40129096,
+        "type": 8,
+        "symbol": 0,
+        "addend": 18108304
+      },
+      {
+        "offset": 39412976,
+        "target": 40129104,
+        "type": 8,
+        "symbol": 0,
+        "addend": 18376816
+      },
+      {
+        "offset": 39413000,
+        "target": 40129112,
+        "type": 8,
+        "symbol": 0,
+        "addend": 18507936
+      },
+      {
+        "offset": 39413024,
+        "target": 40129120,
+        "type": 8,
+        "symbol": 0,
+        "addend": 18664672
+      },
+      {
+        "offset": 39413048,
+        "target": 40129128,
+        "type": 8,
+        "symbol": 0,
+        "addend": 18773456
+      },
+      {
+        "offset": 39413072,
+        "target": 40129136,
+        "type": 8,
+        "symbol": 0,
+        "addend": 18954256
+      },
+      {
+        "offset": 39413096,
+        "target": 40129144,
+        "type": 8,
+        "symbol": 0,
+        "addend": 19051952
+      },
+      {
+        "offset": 39413120,
+        "target": 40129152,
+        "type": 8,
+        "symbol": 0,
+        "addend": 19247344
+      },
+      {
+        "offset": 39413144,
+        "target": 40129160,
+        "type": 8,
+        "symbol": 0,
+        "addend": 19432832
+      },
+      {
+        "offset": 39413168,
+        "target": 40129168,
+        "type": 8,
+        "symbol": 0,
+        "addend": 19712224
+      },
+      {
+        "offset": 39413192,
+        "target": 40129176,
+        "type": 8,
+        "symbol": 0,
+        "addend": 19821104
+      },
+      {
+        "offset": 39413216,
+        "target": 40129184,
+        "type": 8,
+        "symbol": 0,
+        "addend": 20292144
+      },
+      {
+        "offset": 39413240,
+        "target": 40129192,
+        "type": 8,
+        "symbol": 0,
+        "addend": 20326176
+      },
+      {
+        "offset": 39413264,
+        "target": 40129200,
+        "type": 8,
+        "symbol": 0,
+        "addend": 20352736
+      },
+      {
+        "offset": 39413288,
+        "target": 40129208,
+        "type": 8,
+        "symbol": 0,
+        "addend": 20367184
+      },
+      {
+        "offset": 39413312,
+        "target": 40129216,
+        "type": 8,
+        "symbol": 0,
+        "addend": 20508512
+      },
+      {
+        "offset": 39413336,
+        "target": 40129224,
+        "type": 8,
+        "symbol": 0,
+        "addend": 20680704
+      },
+      {
+        "offset": 39413360,
+        "target": 40129232,
+        "type": 8,
+        "symbol": 0,
+        "addend": 20885136
+      },
+      {
+        "offset": 39413384,
+        "target": 40129240,
+        "type": 8,
+        "symbol": 0,
+        "addend": 21022608
+      },
+      {
+        "offset": 39413408,
+        "target": 40129248,
+        "type": 8,
+        "symbol": 0,
+        "addend": 21094896
+      },
+      {
+        "offset": 39413432,
+        "target": 40129256,
+        "type": 8,
+        "symbol": 0,
+        "addend": 21174288
+      },
+      {
+        "offset": 39413456,
+        "target": 40129264,
+        "type": 8,
+        "symbol": 0,
+        "addend": 21195584
+      },
+      {
+        "offset": 39413480,
+        "target": 40129272,
+        "type": 8,
+        "symbol": 0,
+        "addend": 21287936
+      },
+      {
+        "offset": 39413504,
+        "target": 40129280,
+        "type": 8,
+        "symbol": 0,
+        "addend": 21356080
+      },
+      {
+        "offset": 39413528,
+        "target": 40129288,
+        "type": 8,
+        "symbol": 0,
+        "addend": 21508032
+      },
+      {
+        "offset": 39413552,
+        "target": 40129296,
+        "type": 8,
+        "symbol": 0,
+        "addend": 21617424
+      },
+      {
+        "offset": 39413576,
+        "target": 40129304,
+        "type": 8,
+        "symbol": 0,
+        "addend": 21708928
+      },
+      {
+        "offset": 39413600,
+        "target": 40129312,
+        "type": 8,
+        "symbol": 0,
+        "addend": 22027840
+      },
+      {
+        "offset": 39413624,
+        "target": 40129320,
+        "type": 8,
+        "symbol": 0,
+        "addend": 22093760
+      },
+      {
+        "offset": 39413648,
+        "target": 40129328,
+        "type": 8,
+        "symbol": 0,
+        "addend": 22178784
+      },
+      {
+        "offset": 39413672,
+        "target": 40129336,
+        "type": 8,
+        "symbol": 0,
+        "addend": 22272224
+      },
+      {
+        "offset": 39413696,
+        "target": 40129344,
+        "type": 8,
+        "symbol": 0,
+        "addend": 22441648
+      },
+      {
+        "offset": 39413720,
+        "target": 40129352,
+        "type": 8,
+        "symbol": 0,
+        "addend": 22585136
+      },
+      {
+        "offset": 39413744,
+        "target": 40129360,
+        "type": 8,
+        "symbol": 0,
+        "addend": 22765712
+      },
+      {
+        "offset": 39413768,
+        "target": 40129368,
+        "type": 8,
+        "symbol": 0,
+        "addend": 23062176
+      },
+      {
+        "offset": 39413792,
+        "target": 40129376,
+        "type": 8,
+        "symbol": 0,
+        "addend": 23149088
+      },
+      {
+        "offset": 39413816,
+        "target": 40129384,
+        "type": 8,
+        "symbol": 0,
+        "addend": 23211568
+      },
+      {
+        "offset": 39413840,
+        "target": 40129392,
+        "type": 8,
+        "symbol": 0,
+        "addend": 23243840
+      },
+      {
+        "offset": 39413864,
+        "target": 40129400,
+        "type": 8,
+        "symbol": 0,
+        "addend": 23271920
+      },
+      {
+        "offset": 39413888,
+        "target": 40129408,
+        "type": 8,
+        "symbol": 0,
+        "addend": 23349408
+      },
+      {
+        "offset": 39413912,
+        "target": 40129416,
+        "type": 8,
+        "symbol": 0,
+        "addend": 23369136
+      },
+      {
+        "offset": 39413936,
+        "target": 40129424,
+        "type": 8,
+        "symbol": 0,
+        "addend": 23369344
+      },
+      {
+        "offset": 39413960,
+        "target": 40129432,
+        "type": 8,
+        "symbol": 0,
+        "addend": 23530320
+      },
+      {
+        "offset": 39413984,
+        "target": 40129440,
+        "type": 8,
+        "symbol": 0,
+        "addend": 23637200
+      },
+      {
+        "offset": 39414008,
+        "target": 40129448,
+        "type": 8,
+        "symbol": 0,
+        "addend": 23781680
+      },
+      {
+        "offset": 39414032,
+        "target": 40129456,
+        "type": 8,
+        "symbol": 0,
+        "addend": 23908272
+      },
+      {
+        "offset": 39414056,
+        "target": 40129464,
+        "type": 8,
+        "symbol": 0,
+        "addend": 24343456
+      },
+      {
+        "offset": 39414080,
+        "target": 40129472,
+        "type": 8,
+        "symbol": 0,
+        "addend": 24440016
+      },
+      {
+        "offset": 39414104,
+        "target": 40129480,
+        "type": 8,
+        "symbol": 0,
+        "addend": 24511664
+      },
+      {
+        "offset": 39414128,
+        "target": 40129488,
+        "type": 8,
+        "symbol": 0,
+        "addend": 24682928
+      },
+      {
+        "offset": 39414152,
+        "target": 40129496,
+        "type": 8,
+        "symbol": 0,
+        "addend": 24856592
+      },
+      {
+        "offset": 39414176,
+        "target": 40129504,
+        "type": 8,
+        "symbol": 0,
+        "addend": 24867136
+      },
+      {
+        "offset": 39414200,
+        "target": 40129512,
+        "type": 8,
+        "symbol": 0,
+        "addend": 25127392
+      },
+      {
+        "offset": 39414224,
+        "target": 40129520,
+        "type": 8,
+        "symbol": 0,
+        "addend": 25215520
+      },
+      {
+        "offset": 39414248,
+        "target": 40129528,
+        "type": 8,
+        "symbol": 0,
+        "addend": 25290176
+      },
+      {
+        "offset": 39414272,
+        "target": 40129536,
+        "type": 8,
+        "symbol": 0,
+        "addend": 25438656
+      },
+      {
+        "offset": 39414296,
+        "target": 40129544,
+        "type": 8,
+        "symbol": 0,
+        "addend": 25685808
+      },
+      {
+        "offset": 39414320,
+        "target": 40129552,
+        "type": 8,
+        "symbol": 0,
+        "addend": 25855424
+      },
+      {
+        "offset": 39414344,
+        "target": 40129560,
+        "type": 8,
+        "symbol": 0,
+        "addend": 25963152
+      },
+      {
+        "offset": 39414368,
+        "target": 40129568,
+        "type": 8,
+        "symbol": 0,
+        "addend": 26067696
+      },
+      {
+        "offset": 39414392,
+        "target": 40129576,
+        "type": 8,
+        "symbol": 0,
+        "addend": 26299824
+      },
+      {
+        "offset": 39414416,
+        "target": 40129584,
+        "type": 8,
+        "symbol": 0,
+        "addend": 26454144
+      },
+      {
+        "offset": 39414440,
+        "target": 40129592,
+        "type": 8,
+        "symbol": 0,
+        "addend": 27136768
+      },
+      {
+        "offset": 39414464,
+        "target": 40129600,
+        "type": 8,
+        "symbol": 0,
+        "addend": 28225680
+      },
+      {
+        "offset": 39414488,
+        "target": 40129608,
+        "type": 8,
+        "symbol": 0,
+        "addend": 28327648
+      },
+      {
+        "offset": 39414512,
+        "target": 40129616,
+        "type": 8,
+        "symbol": 0,
+        "addend": 28456192
+      },
+      {
+        "offset": 39414536,
+        "target": 40129624,
+        "type": 8,
+        "symbol": 0,
+        "addend": 28584416
+      },
+      {
+        "offset": 39414560,
+        "target": 40129632,
+        "type": 8,
+        "symbol": 0,
+        "addend": 28690256
+      },
+      {
+        "offset": 39414584,
+        "target": 40129640,
+        "type": 8,
+        "symbol": 0,
+        "addend": 28845856
+      },
+      {
+        "offset": 39414608,
+        "target": 40129648,
+        "type": 8,
+        "symbol": 0,
+        "addend": 28999712
+      },
+      {
+        "offset": 39414632,
+        "target": 40129656,
+        "type": 8,
+        "symbol": 0,
+        "addend": 29086672
+      },
+      {
+        "offset": 39414656,
+        "target": 40129664,
+        "type": 8,
+        "symbol": 0,
+        "addend": 29167952
+      },
+      {
+        "offset": 39414680,
+        "target": 40129672,
+        "type": 8,
+        "symbol": 0,
+        "addend": 29309344
+      },
+      {
+        "offset": 39414704,
+        "target": 40129680,
+        "type": 8,
+        "symbol": 0,
+        "addend": 29399760
+      },
+      {
+        "offset": 39414728,
+        "target": 40129688,
+        "type": 8,
+        "symbol": 0,
+        "addend": 29556768
+      },
+      {
+        "offset": 39414752,
+        "target": 40129696,
+        "type": 8,
+        "symbol": 0,
+        "addend": 29639472
+      },
+      {
+        "offset": 39414776,
+        "target": 40129704,
+        "type": 8,
+        "symbol": 0,
+        "addend": 29659824
+      },
+      {
+        "offset": 39414800,
+        "target": 40129712,
+        "type": 8,
+        "symbol": 0,
+        "addend": 29748160
+      },
+      {
+        "offset": 39414824,
+        "target": 40129720,
+        "type": 8,
+        "symbol": 0,
+        "addend": 29834544
+      },
+      {
+        "offset": 39414848,
+        "target": 40129728,
+        "type": 8,
+        "symbol": 0,
+        "addend": 29927520
+      },
+      {
+        "offset": 39414872,
+        "target": 40129736,
+        "type": 8,
+        "symbol": 0,
+        "addend": 29949920
+      },
+      {
+        "offset": 39414896,
+        "target": 40129744,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9877200
+      },
+      {
+        "offset": 39414920,
+        "target": 40129752,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9877440
+      },
+      {
+        "offset": 39414944,
+        "target": 40129760,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9877680
+      },
+      {
+        "offset": 39414968,
+        "target": 40129768,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9877920
+      },
+      {
+        "offset": 39414992,
+        "target": 40129776,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9878160
+      },
+      {
+        "offset": 39415016,
+        "target": 40129784,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9878400
+      },
+      {
+        "offset": 39415040,
+        "target": 40129792,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9878640
+      },
+      {
+        "offset": 39415064,
+        "target": 40129800,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9878880
+      },
+      {
+        "offset": 39415088,
+        "target": 40129808,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9879120
+      },
+      {
+        "offset": 39415112,
+        "target": 40129816,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9879312
+      },
+      {
+        "offset": 39415136,
+        "target": 40129824,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9879504
+      },
+      {
+        "offset": 39415160,
+        "target": 40129832,
+        "type": 8,
+        "symbol": 0,
+        "addend": 9879696
+      },
+      {
+        "offset": 47975552,
+        "target": 39430896,
+        "type": 8,
+        "symbol": 0,
+        "addend": 40129880
+      }
+    ],
+    "guard_external": {
+      "offset": 47975600,
+      "target": 39430912,
+      "type": 1,
+      "symbol": 608,
+      "name": "f7uOxY9mM1U#3#F",
+      "addend": 0
+    }
+  },
+  "fixture": {
+    "guard_cell": "0x2f01000",
+    "guard_value": "0x1234fedc5678ba90",
+    "initial_pc": "0x20",
+    "initial_rsp": "0x2faffc8",
+    "return_pc": "0xb2"
+  },
+  "historical_commit": "3aaddf5876ceebf51df19b8449948d7ec2847fca",
+  "header_origin": "T2903 headers checked against 501ada9c T2910 receipt",
+  "transformations": [
+    "corpus main renamed; fixture generates explicit PC cases from real image",
+    "machine.h CheckedMemory store observes guest writes before memcpy; semantics otherwise unchanged"
+  ],
+  "limits": [
+    "Directed C++ run with valid stack and external guard fixture, separate from E3 continuous startup.",
+    "Stops before import 0x1cf49a0; no handler, scheduler, full boot, native/F4 equivalence or performance claim.",
+    "Applies relevant actual ELF RELATIVE records for initializer tables and GOT list-end; external guard object explicitly fixture-bound."
+  ],
+  "free_gb": {
+    "C": 215.66528701782227,
+    "V": 145.549560546875
+  },
+  "utc": "2026-12-04T08:07:05.817847+00:00",
+  "artifacts": {
+    "recipe.py": "7faca28549a2f285ae901324f265a6590f541c8242d5ed9b82b538059b3d25dd",
+    "ps4elf.py": "6146fef17c3137a038c6d7714d583cfd1294859a083e0570d3fb773dd4c47e67",
+    "relocations.bin": "7f535bd152075fbab2ec0cbc8a7e884c51112dfc5f4d191775d93bd76932e03c",
+    "go-test.stdout": "447f220e41e3e02d8945f0b1fd208192d51b2f4ea9805bd3f3b29d668a3d5a7b",
+    "go-test.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "constructor.cpp": "2cac8349a65dbb0d78f84b2d4966aa228c31a1bfddba1ed488a9282c4ec88c5b",
+    "generate.stdout": "fe0ecfbde7ce829122fe80e4ffee1fd2d1d746395fb529021613b2d5c02dcc5b",
+    "generate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "machine.h": "69defc7eb75244c97764b684ab7f3c6638bb461aead698f5575fd0dcaa7fc827",
+    "clock.h": "1b7614bff8b31e089ac713f5fb29696a8e64af390c23d38122f0472d52397755",
+    "bank.cpp": "8ecb4107acc0c68c89a36e8f2d71966fc9141bb9341fae71f5201593ff234711",
+    "paired.elf": "a60c64eefc2791583bb79442c0ce2cd6093eeb517a8d203404fd6c85dc7cb61e",
+    "build.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu.stdout": "4f5d2fc5a6cfd29f5e88a3d7d2095f33d8d255aef9d0dbc46ee077f03271b26d",
+    "qemu.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu-repeat.stdout": "4f5d2fc5a6cfd29f5e88a3d7d2095f33d8d255aef9d0dbc46ee077f03271b26d",
+    "qemu-repeat.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bad-relocations.bin": "0494d1bf6f88e20963d4f04e12ebc5ae7d841da94af1ad81994239fafa0c8968",
+    "negative.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "negative.stderr": "e7e1f67bd5eb03ae1c34247325cb8c714c5d3ba11a672c4efc5f6c6cf27033b2"
+  }
+}
