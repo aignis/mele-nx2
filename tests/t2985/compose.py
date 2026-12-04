@@ -1,11 +1,12 @@
 """Compose existing PC cases only; no decoding, new semantics, or native fallback."""
 from pathlib import Path
-import subprocess,re,hashlib
+import subprocess,re,hashlib,shutil
 
 def compose(pc,generated,arm,tree):
  marker=f'case 0x{pc:x}ULL:'
  if marker in tree:return None # an explicit semantic failure, not a missing composition
- r=subprocess.run(['rg','-l','-F',marker,str(generated),'-g','chunk_*.cpp'],capture_output=True,text=True)
+ command=['rg','-l','-F',marker,str(generated),'-g','chunk_*.cpp'] if shutil.which('rg') else ['grep','-r','-l','-F','--include=chunk_*.cpp',marker,str(generated)]
+ r=subprocess.run(command,capture_output=True,text=True)
  if r.returncode==1:return None
  assert r.returncode==0,r.stderr
  paths=r.stdout.splitlines();assert len(paths)==1,paths
