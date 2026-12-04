@@ -28,8 +28,16 @@ func check(e error){if e!=nil{panic(e)}}
 func lower(i disasm.Instruction,l *lifter.Lifter)(string,error){
  next:=i.Address+uint64(i.Inst.Len)
  if i.Inst.Op==x86asm.RET {
-  if i.Inst.Args[0]!=nil{return "",fmt.Errorf("RET immediate needs review")}
-  return "ctx->rip=MEM_U64(ctx->rsp);ctx->rsp+=8;return;",nil
+  adjustment:=uint64(8)
+  if i.Inst.Args[0]!=nil {
+   imm,ok:=i.Inst.Args[0].(x86asm.Imm)
+   if !ok{return "",fmt.Errorf("RET adjustment is not an immediate")}
+   adjustment+=uint64(uint16(imm)) // near RET imm16 zero-extends its byte count
+  }
+  return fmt.Sprintf("{uint64_t ret_target=MEM_U64(ctx->rsp);ctx->rsp+=0x%xULL;ctx->rip=ret_target;return;}",adjustment),nil
+ }
+ if i.Inst.Op==x86asm.PUSH && i.Inst.Args[0]==x86asm.RSP {
+  return fmt.Sprintf("{uint64_t original_rsp=ctx->rsp;ctx->rsp-=8;MEM_U64(ctx->rsp)=original_rsp;ctx->rip=0x%xULL;return;}",next),nil
  }
  fn:=&disasm.Function{Blocks:map[uint64]*disasm.BasicBlock{}}
  lines,e:=l.LiftInstruction(i,next,fn);if e!=nil{return "",e}
