@@ -1,4 +1,4 @@
-import json,importlib.util,tempfile
+﻿import json,importlib.util,tempfile
 from pathlib import Path
 p=Path(__file__).with_name('read.py');s=importlib.util.spec_from_file_location('reader',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 def row(**kw):
@@ -16,8 +16,9 @@ with tempfile.TemporaryDirectory() as td:
  p.joinpath('t8-telemetry.log').write_text('\n'.join(l.split(' presentation_valid=')[0] for l in lines));r=m.analyze(p);assert not r['new_metric_available'] and not r['guest_85ms_evaluable']
 print('PASS image denominator, blanks/failures, state/generation/identity/clock/CPU gates, three windows and historical fallback')
 
-spec=importlib.util.spec_from_file_location('gate',p.with_name('check_composition.py'));gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
+spec=importlib.util.spec_from_file_location('gate',Path(__file__).with_name('check_composition.py'));gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
 try:gate.check(dict(objects=[]),{})
 except ValueError:pass
 else:raise AssertionError('missing Snapshots rebuilds accepted')
 print('PASS composition rejects missing three-consumer rebuild')
+
