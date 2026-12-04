@@ -1,0 +1,330 @@
+{
+  "task": "T3038",
+  "status": "PASS_LOCAL_READER_WINDOWS",
+  "producer_receipt": "bdc54a7ee2cea9895b2446e918ada6c45fdd41c7:metadata/tasks/T3039/receipt.json",
+  "producer_result_sha256": "e1328bca92f247cd347f4b497f796fd036da247fcc99a9cddd00fa19290791eb",
+  "local_capture_evidence": [
+    {
+      "name": "blocking",
+      "profile_sha256": "ce36248e9e055e5f1f2a9304740309d3aab6b1cc8db16e957e99474068ddbc35",
+      "cpu_sha256": "7676e2d7bc75c75af0c40db0b28d4a9bed817f5dd9a4e4ce978c7f0ca69dfcdd",
+      "source_totals": {
+        "packets": 36,
+        "draws": 36,
+        "state_changes": 0,
+        "pipelines_created": 0
+      },
+      "window": {
+        "start_frame": 1,
+        "end_frame": 3,
+        "frames": 2,
+        "packets": 24,
+        "draws": 24,
+        "measured_cp_cpu_ns": null,
+        "observed_packet_cpu_ns": 458700.0,
+        "estimated_opcode_cpu_ns": 458700.0,
+        "opcode_elapsed_ns": 37120401,
+        "measured_cp_cpu_ns_per_draw": null,
+        "estimated_opcode_cpu_ns_per_draw": 19112.5,
+        "elapsed_ns_per_draw": 1546683.375,
+        "elapsed_detail_complete": true,
+        "observed_packet_fraction": 1.0,
+        "opcode_257_ns": 37120401,
+        "ticket_0_ns": 0,
+        "overlap_ns": 0,
+        "unattributed_union_ns": 37120401,
+        "by_opcode": [
+          {
+            "route": 0,
+            "opcode": 39,
+            "observations": 12,
+            "observed_cpu_ticks": 316000,
+            "observed_cpu_ns": 316000.0,
+            "estimated_cpu_ns": 316000.0,
+            "estimated_standard_error_ns": 0.0,
+            "elapsed_ns": 0
+          },
+          {
+            "route": 0,
+            "opcode": 105,
+            "observations": 12,
+            "observed_cpu_ticks": 142700,
+            "observed_cpu_ns": 142700.0,
+            "estimated_cpu_ns": 142700.0,
+            "estimated_standard_error_ns": 0.0,
+            "elapsed_ns": 0
+          },
+          {
+            "route": 0,
+            "opcode": 257,
+            "observations": 0,
+            "observed_cpu_ticks": 0,
+            "observed_cpu_ns": 0.0,
+            "estimated_cpu_ns": null,
+            "estimated_standard_error_ns": null,
+            "elapsed_ns": 37120401
+          }
+        ],
+        "measured_cpu_minus_estimate_ns": null
+      }
+    },
+    {
+      "name": "pair-0-known",
+      "profile_sha256": "73bf857eb6cbf29b3a6a5e1d0b252b88e4cd3a4e1df3569152ad22618527a753",
+      "cpu_sha256": "43cc0d4052ab7c697e60457040977990b0937c8370548e6bce67be63cd5c87e8",
+      "source_totals": {
+        "packets": 6000,
+        "draws": 6000,
+        "state_changes": 0,
+        "pipelines_created": 0
+      },
+      "window": {
+        "start_frame": 1,
+        "end_frame": 3,
+        "frames": 2,
+        "packets": 4000,
+        "draws": 4000,
+        "measured_cp_cpu_ns": null,
+        "observed_packet_cpu_ns": 4130300.0,
+        "estimated_opcode_cpu_ns": 264339200.0,
+        "opcode_elapsed_ns": 252097519,
+        "measured_cp_cpu_ns_per_draw": null,
+        "estimated_opcode_cpu_ns_per_draw": 66084.8,
+        "elapsed_ns_per_draw": 63024.37975,
+        "elapsed_detail_complete": true,
+        "observed_packet_fraction": 0.0165,
+        "opcode_257_ns": 252097519,
+        "ticket_0_ns": 0,
+        "overlap_ns": 0,
+        "unattributed_union_ns": 252097519,
+        "by_opcode": [
+          {
+            "route": 0,
+            "opcode": 39,
+            "observations": 35,
+            "observed_cpu_ticks": 937900,
+            "observed_cpu_ns": 937900.0,
+            "estimated_cpu_ns": 60025600.0,
+            "estimated_standard_error_ns": 10069384.41018119,
+            "elapsed_ns": 0
+          },
+          {
+            "route": 0,
+            "opcode": 105,
+            "observations": 31,
+            "observed_cpu_ticks": 3192400,
+            "observed_cpu_ns": 3192400.0,
+            "estimated_cpu_ns": 204313600.0,
+            "estimated_standard_error_ns": 36470169.412274465,
+            "elapsed_ns": 0
+          },
+          {
+            "route": 0,
+            "opcode": 257,
+            "observations": 0,
+            "observed_cpu_ticks": 0,
+            "observed_cpu_ns": 0.0,
+            "estimated_cpu_ns": null,
+            "estimated_standard_error_ns": null,
+            "elapsed_ns": 252097519
+          }
+        ],
+        "measured_cpu_minus_estimate_ns": null
+      }
+    },
+    {
+      "name": "failure",
+      "profile_sha256": "ddade784262c37fcb1b6b3f3f5e1f8ce94c07de70a13a76f2d2e6cc773119bd5",
+      "cpu_sha256": "132ec7f6a855186f78cc382020fd0fad4e77ded70e81b5cc073461d715d998b2",
+      "source_totals": {
+        "packets": 6000,
+        "draws": 6000,
+        "state_changes": 0,
+        "pipelines_created": 0
+      },
+      "window": {
+        "start_frame": 1,
+        "end_frame": 3,
+        "frames": 2,
+        "packets": 4000,
+        "draws": 4000,
+        "measured_cp_cpu_ns": null,
+        "observed_packet_cpu_ns": null,
+        "estimated_opcode_cpu_ns": null,
+        "opcode_elapsed_ns": 264556122,
+        "measured_cp_cpu_ns_per_draw": null,
+        "estimated_opcode_cpu_ns_per_draw": null,
+        "elapsed_ns_per_draw": 66139.0305,
+        "elapsed_detail_complete": true,
+        "observed_packet_fraction": 0.0,
+        "opcode_257_ns": 264556122,
+        "ticket_0_ns": 0,
+        "overlap_ns": 0,
+        "unattributed_union_ns": 264556122,
+        "by_opcode": [
+          {
+            "route": 0,
+            "opcode": 257,
+            "observations": 0,
+            "observed_cpu_ticks": 0,
+            "observed_cpu_ns": null,
+            "estimated_cpu_ns": null,
+            "estimated_standard_error_ns": null,
+            "elapsed_ns": 264556122
+          }
+        ],
+        "measured_cpu_minus_estimate_ns": null
+      }
+    },
+    {
+      "name": "regression",
+      "profile_sha256": "57c31304708125592cbb6a8d1f02c85fe4c984c95ea8c7192a477382a6895af2",
+      "cpu_sha256": "3cea28b08aea1a978ccbc83eb5820a90d618c211d22964966b42f6ad993b01e0",
+      "source_totals": {
+        "packets": 6000,
+        "draws": 6000,
+        "state_changes": 0,
+        "pipelines_created": 0
+      },
+      "window": {
+        "start_frame": 1,
+        "end_frame": 3,
+        "frames": 2,
+        "packets": 4000,
+        "draws": 4000,
+        "measured_cp_cpu_ns": null,
+        "observed_packet_cpu_ns": null,
+        "estimated_opcode_cpu_ns": null,
+        "opcode_elapsed_ns": 255259837,
+        "measured_cp_cpu_ns_per_draw": null,
+        "estimated_opcode_cpu_ns_per_draw": null,
+        "elapsed_ns_per_draw": 63814.95925,
+        "elapsed_detail_complete": true,
+        "observed_packet_fraction": 0.0,
+        "opcode_257_ns": 255259837,
+        "ticket_0_ns": 0,
+        "overlap_ns": 0,
+        "unattributed_union_ns": 255259837,
+        "by_opcode": [
+          {
+            "route": 0,
+            "opcode": 257,
+            "observations": 0,
+            "observed_cpu_ticks": 0,
+            "observed_cpu_ns": null,
+            "estimated_cpu_ns": null,
+            "estimated_standard_error_ns": null,
+            "elapsed_ns": 255259837
+          }
+        ],
+        "measured_cpu_minus_estimate_ns": null
+      }
+    },
+    {
+      "name": "crossframe",
+      "profile_sha256": "65362a308d9a428d0e62b2c3374013cebbf9947e528c517f87d1ce0090ff7061",
+      "cpu_sha256": "2ecb5f77441b674a8c4efca964d70c862345a0e73036a7b0503216e449a6b0d4",
+      "source_totals": {
+        "packets": 1,
+        "draws": 0,
+        "state_changes": 0,
+        "pipelines_created": 0
+      },
+      "window": {
+        "start_frame": 1,
+        "end_frame": 3,
+        "frames": 2,
+        "packets": 0,
+        "draws": 0,
+        "measured_cp_cpu_ns": null,
+        "observed_packet_cpu_ns": null,
+        "estimated_opcode_cpu_ns": null,
+        "opcode_elapsed_ns": 44159,
+        "measured_cp_cpu_ns_per_draw": null,
+        "estimated_opcode_cpu_ns_per_draw": null,
+        "elapsed_ns_per_draw": null,
+        "elapsed_detail_complete": true,
+        "observed_packet_fraction": null,
+        "opcode_257_ns": 44159,
+        "ticket_0_ns": 44159,
+        "overlap_ns": 44159,
+        "unattributed_union_ns": 44159,
+        "by_opcode": [
+          {
+            "route": 0,
+            "opcode": 257,
+            "observations": 0,
+            "observed_cpu_ticks": 0,
+            "observed_cpu_ns": null,
+            "estimated_cpu_ns": null,
+            "estimated_standard_error_ns": null,
+            "elapsed_ns": 44159
+          }
+        ],
+        "measured_cpu_minus_estimate_ns": null
+      }
+    },
+    {
+      "name": "overflow",
+      "profile_sha256": "8fadf2ce15035c7d60eb74492f78c10dc639b1a00b1c5c669c5e8ab774d4ae65",
+      "cpu_sha256": "3cf6634b178a5e97bf45cd1b87caf2fbb3381cd610c4514a6715724ef9faedc6",
+      "source_totals": {
+        "packets": 18000,
+        "draws": 18000,
+        "state_changes": 0,
+        "pipelines_created": 0
+      },
+      "window": {
+        "start_frame": 1,
+        "end_frame": 3,
+        "frames": 2,
+        "packets": 12000,
+        "draws": 12000,
+        "measured_cp_cpu_ns": null,
+        "observed_packet_cpu_ns": 0.0,
+        "estimated_opcode_cpu_ns": null,
+        "opcode_elapsed_ns": 33420832,
+        "measured_cp_cpu_ns_per_draw": null,
+        "estimated_opcode_cpu_ns_per_draw": null,
+        "elapsed_ns_per_draw": 2785.0693333333334,
+        "elapsed_detail_complete": true,
+        "observed_packet_fraction": 0.0,
+        "opcode_257_ns": 33420832,
+        "ticket_0_ns": 0,
+        "overlap_ns": 0,
+        "unattributed_union_ns": 33420832,
+        "by_opcode": [
+          {
+            "route": 0,
+            "opcode": 257,
+            "observations": 0,
+            "observed_cpu_ticks": 0,
+            "observed_cpu_ns": 0.0,
+            "estimated_cpu_ns": null,
+            "estimated_standard_error_ns": null,
+            "elapsed_ns": 33420832
+          }
+        ],
+        "measured_cpu_minus_estimate_ns": null
+      }
+    }
+  ],
+  "tests": [
+    "unchanged source counter totals",
+    "observed ticks conserved unless overflow declared",
+    "blocking wall remains distinct from packet CPU",
+    "separate synthetic aligned thread CPU brackets",
+    "first reading/failure/handle-change/tick-regression exclusions",
+    "opcode257 and ticket0 overlap counted once",
+    "no invented per-frame measured CPU"
+  ],
+  "limits": [
+    "No physical capture or NRO composition performed.",
+    "Local capture lacks frame-border CP ThreadTickCount readings: measured per-window CPU remains null.",
+    "Missing samples/overflow suppress per-opcode estimates; totals remain retained."
+  ],
+  "whole_run_blocking_thread_cpu_ns": 796900,
+  "whole_run_blocking_wall_ns": 70992327,
+  "unexplained_difference": "Whole-run CP thread CPU and three-frame resumed opcode elapsed time have different boundaries; no per-window reconciliation or attribution of residual without CP snapshots at the same borders.",
+  "clock_contract": "T3039/T3037: CP role ThreadTickCount Total with measured frequency, calling-thread handle equality and no wall-clock fallback; native capture uses CLOCK_THREAD_CPUTIME_ID, not Horizon validation."
+}
