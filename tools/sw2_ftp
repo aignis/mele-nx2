@@ -1152,12 +1152,76 @@ def cmd_probe_profile(args):
     return 0 if receipt['complete'] else 3
 
 
+def cmd_control_profile(args):
+    """Preserve and remove exactly four control/F1 opt-ins; restore without deletion."""
+    paths=['/me1/calibration.enable','/me1/autobench.cfg','/switch/me1-r0v3.cfg','/switch/me1-gpu-scale.cfg']
+    output=Path(args.output).resolve();output.mkdir(parents=True,exist_ok=False)
+    receipt=dict(task='T3078',mode='restore' if args.restore else 'control',complete=False,connections=0,originals=[],actions=[],started=datetime.datetime.now(datetime.timezone.utc).isoformat())
+    ftp=None
+    def save():write_json(output/'receipt.json',receipt)
+    def names():return {directory:set(list_entries(ftp,directory)) for directory in ['/me1','/switch']}
+    def verify(path,expected,label):
+        rec=download_file(ftp,path,output/label,expected=expected)
+        if not rec['complete'] or not rec['verified']:raise ValueError('Marker verification failed: '+path)
+        return rec
+    try:
+        prior=json.loads(Path(args.restore).read_text()) if args.restore else None
+        if prior and (not prior['complete'] or prior['mode']!='control' or [r['remote'] for r in prior['originals']]!=paths):raise ValueError('Unexpected control activation receipt')
+        save();ftp=ftp_connect(args.host,args.port,args.timeout);receipt.update(connections=1,port=ftp.port)
+        inventory=names();receipt['inventory_before']={k:sorted(v) for k,v in inventory.items()};save()
+        if prior:
+            receipt['originals']=prior['originals'];save()
+            # All original live paths must still be absent. Never replace a marker
+            # installed by another stage or user since control activation.
+            for i,r in enumerate(prior['originals']):
+                directory,name=posixpath.split(r['remote'])
+                if name in inventory[directory]:raise ValueError('Control marker changed since activation: '+r['remote'])
+                if r['exists']:verify(r['saved'],{'bytes':r['bytes'],'sha256':r['sha256']},'saved-'+str(i))
+            for r in prior['originals']:
+                if r['exists']:
+                    receipt['actions'].append(dict(source=r['saved'],destination=r['remote'],status='requested'));save()
+                    ftp.rename(r['saved'],r['remote']);receipt['actions'][-1]['status']='moved';save()
+        else:
+            # Bound and snapshot every original before any rename.
+            for i,path in enumerate(paths):
+                directory,name=posixpath.split(path);saved=path+'.saved-T3078-original'
+                if posixpath.basename(saved) in inventory[directory]:raise ValueError('Occupied original backup: '+saved)
+                rec=dict(remote=path,exists=name in inventory[directory],saved=saved)
+                if rec['exists']:
+                    size=ftp_size(ftp,path)
+                    if size is None or size>8192:raise ValueError('Unbounded control marker: '+path)
+                    original=verify(path,{'bytes':size},'original-'+str(i))
+                    rec.update(bytes=original['bytes'],sha256=original['sha256'],local=original['local'])
+                receipt['originals'].append(rec);save()
+            for r in receipt['originals']:
+                if r['exists']:
+                    receipt['actions'].append(dict(source=r['remote'],destination=r['saved'],status='requested'));save()
+                    ftp.rename(r['remote'],r['saved']);receipt['actions'][-1]['status']='moved';save()
+            for i,r in enumerate(receipt['originals']):
+                if r['exists']:verify(r['saved'],{'bytes':r['bytes'],'sha256':r['sha256']},'preserved-'+str(i))
+        final=names();receipt['inventory_after']={k:sorted(v) for k,v in final.items()}
+        for i,r in enumerate(receipt['originals']):
+            directory,name=posixpath.split(r['remote']);expected=r['exists'] if prior else False
+            if (name in final[directory])!=expected:raise ValueError('Final marker presence mismatch: '+r['remote'])
+            if prior and r['exists']:verify(r['remote'],{'bytes':r['bytes'],'sha256':r['sha256']},'restored-'+str(i))
+        receipt.update(complete=True,control_and_F1_ready=not bool(prior),expected_markers='all four absent' if not prior else 'exact original states')
+    except Exception as exc:
+        receipt['error']=type(exc).__name__+': '+str(exc);print(receipt['error'],file=sys.stderr)
+    finally:
+        if ftp is not None:ftp.close()
+        receipt['ended']=datetime.datetime.now(datetime.timezone.utc).isoformat();save()
+    return 0 if receipt['complete'] else 3
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sw2_ftp", description="Switch 2 (kaiHEN) FTP CLI (never deletes remote files)")
     p.add_argument("--host", default=DEFAULT_HOST, help=f"FTP host (default: {DEFAULT_HOST})")
     p.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"FTP port (default: {DEFAULT_PORT})")
     p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
     sub = p.add_subparsers(dest="cmd", required=True)
+    control=sub.add_parser('control-profile',help='Preserve four opt-ins and verify absence for control/F1, or restore exact originals')
+    control.add_argument('--output',required=True);control.add_argument('--restore')
+    control.set_defaults(func=cmd_control_profile)
     pp = sub.add_parser('probe-profile', help='Activate/restore exact independent probe markers with verified originals and no deletion')
     pp.add_argument('--cp', action='store_true', help='Use bounded CP capture opt-in only')
     pp.add_argument('--calibration', action='store_true', help='Use calibration opt-in and quarantine autobench instead of independent probes')
