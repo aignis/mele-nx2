@@ -62,7 +62,7 @@ public:
  void Publish(const LiftVcProfile& f){std::lock_guard lock(mutex);Add(f);}
  void PublishPresent(const LiftVcProfile& f,uint64_t generation,uint64_t id,uint64_t state){
   std::lock_guard lock(mutex);Add(f);
-  if(state==1 && ((publication.generation==generation && publication.state && (publication.state!=1 || id!=publication.present_id+1)) || f.frames!=1))state=8;
+  if(state==1 && (((publication.generation!=generation || !publication.state) ? id!=1 : (publication.state!=1 || id!=publication.present_id+1)) || f.frames!=1))state=8;
   publication={total,generation,id,state};
  }
  bool ReadPresent(LiftVcPresentSnapshot& out){std::lock_guard lock(mutex);out=publication;return out.state==1;}

@@ -16,4 +16,5 @@ int main(int argc,char** argv){assert(argc==2);Sample("unpublished-reject",0,0,0
  T8::Profile::snapshots.PublishPresent(delta,identity.generation+1,1,1);Sample("new-generation-endpoint",1,4,1);
  T8::Profile::snapshots.PublishPresent(delta,identity.generation+1,2,4);Sample("loss-reject",2,5,4);
  T8::Profile::snapshots.PublishPresent(delta,identity.generation+1,3,1);Sample("loss-sticky-reject",3,6,8);
+ T8::Profile::Snapshots missing;missing.PublishPresent(delta,9,2,1);LiftVcPresentSnapshot rejected{};assert(!missing.ReadPresent(rejected)&&rejected.state==8);
  puts("PASS coherent snapshots; interval requires same generation,state=1,delta-ID=delta-frames plus #834");}
