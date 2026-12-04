@@ -9,6 +9,8 @@ extern "C" {
 /* E3 begins once at admitted joint capture, with exact required stream count.
  * Do not enable until HUD actually calls presented after drawing final result. */
 int lift_capture_exit_begin(unsigned expected_streams);
+/* Register one required stream which cannot even attempt open (e.g. no path). */
+void lift_capture_io_fail(const char *stage,int cause);
 FILE *lift_capture_io_open(const char *,const char *);
 int lift_capture_io_close(FILE *);
 void lift_capture_io_report(const char *stage,int cause);
