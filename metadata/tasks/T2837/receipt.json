@@ -1,0 +1,63 @@
+{
+  "task": "T2837",
+  "status": "PASS_TARGETED",
+  "script_commit": "5eea8c852f8f3537c0b8f20eee13bed117e2b0b9",
+  "test": {
+    "run": "V:\\masseffect\\me1-sw2\\out\\t2837\\d4bf08e0a13f4b8593e1bfde3028f088",
+    "seconds": 3.2365421,
+    "identity": {
+      "supervisor_pid": 6308,
+      "completion_contract": "Child writes complete.json in evidence directory after durable final result; process must also exit with code zero.",
+      "stale_seconds": 2,
+      "auto_restart": false,
+      "child_started": "2026-12-04T01:58:36.5127355Z",
+      "started": "2026-12-04T01:58:36.4535762Z",
+      "child_executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "supervisor_executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "arguments": "-NoProfile -File V:\\masseffect\\me1-sw2\\out\\t2837\\d4bf08e0a13f4b8593e1bfde3028f088\\premature.ps1",
+      "child_pid": 16404
+    },
+    "source_sha256": "0B23A1F121F47EB48AA13F3D079D17C54BBC726F084092EB5FD64C03D54D9433",
+    "result": {
+      "supervisor_pid": 6308,
+      "note": "LOST means absent process and stale state without a successful finalization; it does not identify or prevent external termination.",
+      "exit_code": 7,
+      "stale_age_seconds": 2.0214611,
+      "stale_seconds": 2,
+      "utc": "2026-12-04T01:58:39.2521323Z",
+      "auto_restart": false,
+      "state": "LOST",
+      "child_executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "last_child_seen_utc": "2026-12-04T01:58:37.2306712Z",
+      "child_pid": 16404,
+      "child_absent": true
+    },
+    "status": "PASS",
+    "task": "T2837"
+  },
+  "reuse": {
+    "source": "V:\\masseffect\\me1-sw2\\out\\t1309\\supervise_windows.ps1",
+    "sha256": "53978eaa6f04db834fd4dc0b821ee01cdcff2b87e901763a85d4e27fb6ccdc07",
+    "component": "Save-Json same-directory tmp + Move-Item verbatim"
+  },
+  "recommendation_origin": "T2835 recommendation relayed in T2837 assignment; standalone T2835 artifact not found in out or repository.",
+  "command": "powershell.exe -NoProfile -File scripts/t2837/test.ps1",
+  "limits": [
+    "No active supervisor or T2825 edits.",
+    "Wrapper must remain alive to detect child loss; external watchdog would be needed to detect wrapper loss.",
+    "Tracks direct child handle only; wsl.exe PID does not identify Linux descendants.",
+    "Child must implement durable complete.json contract for successful finalization; no automatic restart or external termination prevention."
+  ],
+  "artifacts": {
+    "test.json": "1d4d6498eeebef505e7684ece3e12a8e06bbfe14091b5345a8dc4f8eb37683ba",
+    "result.json": "7f4ebe486a664dc18f4d840797517b9caba43b40a7cf58853a9ba2941c879350",
+    "started.json": "13b676fbeb2b815fe259fe5db78e73ff7be49aaf3ceafecacc13862eefc7f0bf",
+    "stdout.log": "a1b3fcefb6a430741e768981bfca947dc3eb4b637070ac1cef76fdb47756cbda",
+    "stderr.log": "f449b6e18341a52907c8f7d861fc766b0bced31e883989160962fc3b4d3ad316"
+  },
+  "disk": {
+    "utc": "2026-12-04T01:59:01.320771+00:00",
+    "C_free": 252751589376,
+    "V_free": 166404030464
+  }
+}
