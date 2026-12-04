@@ -1,0 +1,100 @@
+{
+  "task": "T2856",
+  "status": "BLOCKED_RUNTIME_BANK_BOTH_LTO_AND_NORMAL_SIGSEGV",
+  "candidate_commit": "3c7591a511e1ebcc94fed7a7be972afbf1586d0f",
+  "candidates": {
+    "thor": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2850/thor/thor.elf",
+      "sha256": "4daacd2c27df4fc0c592e5642d7df40061293d85d19b221b509b9f698220b9c9"
+    },
+    "switch": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2850/switch/switch.elf",
+      "sha256": "f0291cb740119839069c04bee242744bc01b6b8bbddc3bcfdf684172a91c9c13"
+    }
+  },
+  "ready_for_eight_pairs": false,
+  "runtime_bank": {
+    "source": "3c7591a5:scripts/t1987/cache-fixture.c",
+    "scope": "Intended full runtime/HLE 27200 paired contracts, eight threads, heap/equeue/videoout/mutexes, callback reentry; execution aborted before successful completion so none of these dynamic coverage claims are certified.",
+    "candidate_codegen": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2850/thor/hle-lto.o",
+      "sha256": "1338585c8b723de897edb0e308707c9bbe700c08bf21625354ad169d3635b45c"
+    },
+    "result": -11,
+    "normal_control_result": -11,
+    "normal_control": "Re-linked exact retained objects; no normal reconstruction repeated",
+    "fixture_adaptation": {
+      "source_sha256": "87f08b8fda4d17451bb1881e7a0741f62ea1bfc999a4d0e4e66d3ce477749724",
+      "adapted_sha256": "45fc40ad0bea597faab262227c894305ebbbd03abeaa10e33bc7450496883b4b",
+      "adaptation": "Use real tier2 counter from candidate; unexercised quota/terminal/patch-import boundaries abort rather than emulate success"
+    }
+  },
+  "abi": {
+    "status": "PASS_FINAL_SYMBOL_ABI_WEAK_ASSEMBLY_ROOTS",
+    "platforms": {
+      "thor": {
+        "roots": 62,
+        "weak_symbols": 33,
+        "assembly_dependencies": {
+          "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/guest_call.o": [],
+          "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/guest_context_asm.o": [],
+          "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_dispatch_support.o": [],
+          "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/sw_threads_asm.o": [],
+          "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/sw_trampoline.o": [
+            "host_shim_hit",
+            "lift_fast_diag_block",
+            "lift_fast_heap_stats_ptr",
+            "lift_fast_hle_enabled",
+            "lift_fast_plt_base",
+            "lift_fast_tbl",
+            "lift_fast_tbl_count",
+            "lift_fast_trace_left",
+            "lift_hle_limit",
+            "me1_dispatch_external_c"
+          ]
+        }
+      },
+      "switch": {
+        "roots": 48,
+        "weak_symbols": 36,
+        "assembly_dependencies": {
+          "/mnt/v/masseffect/me1-sw2/out/t2309-f3/guest_context_asm.o": [],
+          "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_dispatch_support.o": [],
+          "/mnt/v/masseffect/me1-sw2/out/t2309-f3/sw_trampoline.o": [
+            "host_shim_hit",
+            "lift_fast_diag_block",
+            "lift_fast_heap_stats_ptr",
+            "lift_fast_hle_enabled",
+            "lift_fast_plt_base",
+            "lift_fast_tbl",
+            "lift_fast_tbl_count",
+            "lift_fast_trace_left",
+            "lift_hle_limit",
+            "me1_dispatch_external_c"
+          ],
+          "/mnt/v/masseffect/me1-sw2/out/t2309-f3/bare_guest_call.o": [],
+          "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_threads_asm.o": []
+        }
+      }
+    },
+    "scope": "Static final-ELF symbol ABI, weak binding/resolution, roots and assembly dependencies; dynamic callback/register ABI gate incomplete"
+  },
+  "evidence": {
+    "receipt.json": "eacae0e5550b8a87c20cce548f3c72d133549dc50b4d7cc9b9ffe2634fc8c2f4",
+    "control.json": "6f6b65d189596e15053c3ca06d7fdd31ee6186ad7b6988164a85d87c245835c0",
+    "abi.json": "e78eaf445897b031439c8d71ccdb2f21cf167c2de10ee00e15bcb0c046d1e723",
+    "runtime-fixture.c": "45fc40ad0bea597faab262227c894305ebbbd03abeaa10e33bc7450496883b4b",
+    "runtime-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-qemu.log": "354ad20c5dd86b42b08bd20ed0044750cb3c8ee7a3b05171cb143171d62c5945",
+    "control-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "control-qemu.log": "354ad20c5dd86b42b08bd20ed0044750cb3c8ee7a3b05171cb143171d62c5945"
+  },
+  "scripts": {
+    "scripts/t2856/check.py": "b24d2f12af15f7176036c64e759dc685ca7b471496691e434cf4acb3bf4ca63d",
+    "scripts/t2856/control.py": "453de03b6cb0f327e6664adb9aa6dc92194e07afa46648964af08c235036a21a",
+    "scripts/t2856/abi.py": "3e43f6a97b6044dffa77537685c1eb862eea84ce3a02bf96cc42d42bae3f5faf"
+  },
+  "provenance_limit": "import_map.h has no historical source hash in original compilation receipt. T2850 recovered a persistent out/codex-imports/final/import_map.h, recorded its current hash and established normal object equivalence with T1223. That current hash is not a historical compile hash.",
+  "next": "Investigator diagnosis of full runtime fixture/base SIGSEGV required before further attempts or timing; no cause attributed to LTO.",
+  "constraints": "No integration, NRO, FTP, remote Thor access or normal HLE recompilation."
+}
