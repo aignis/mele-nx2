@@ -35,7 +35,8 @@ void lift_overlay_log(const char*fmt,...){char line[256];va_list ap;va_start(ap,
 static void press(unsigned b,uint64_t now){unsigned old=bank_menu.marker;lift_overlay_input(&bank_menu,b,now);lift_overlay_commit_mark(&bank_menu,old,now);}
 static unsigned elapsed,finalized;""")
 a=fixture.index(' lift_session_log_line("OVERLAY MARK');b=fixture.index(' for(elapsed=0;',a)
-fixture=fixture[:a]+""" lift_overlay_init(&bank_menu);bank_menu.open=1;bank_menu.selected=3;
+fixture=fixture[:a]+""" extern const char* lift_r0v3_status_text(void);assert(strstr(lift_r0v3_status_text(),"[A]"));
+ lift_overlay_init(&bank_menu);bank_menu.open=1;bank_menu.selected=3;
  press(OVERLAY_A,99000000000ull);assert(bank_menu.open&&bank_menu.marker==0&&!lift_off_bench_active());
  allow_prepare=1;press(0,100000000000ull);press(OVERLAY_A,100000000000ull);
  assert(bank_menu.marker==1&&!bank_menu.open&&bank_menu.capture_until_release&&lift_off_bench_active());
@@ -104,3 +105,14 @@ for case in ['normal','fail']:
 (O/'result.json').write_text(json.dumps(dict(commit=commit,fixture='current scripts/t3261/fixture.c with shared overlay admission and exact selected CP idle text',images=images,commands=commands,full_overlay_commands=full_commands,limits=__doc__),indent=2))
 print('PASS full overlay/native+Switch, one admitted mark, original timer, repeated input, exact CP prompt hidden, real writers, rasterized result and exit gates')
 
+
+# Written timer evidence, independent of the drawn wording.
+import importlib.util
+spec=importlib.util.spec_from_file_location('off_reader',W/'scripts/t2677/extract.py');reader=importlib.util.module_from_spec(spec);spec.loader.exec_module(reader)
+checks=[]
+for case in ['normal','fail']:
+ d=O/(version+'-'+case);log=(d/'bank.log').read_text();run=d/next(l[4:]for l in log.splitlines()if l.startswith('DIR='));events=[json.loads(l)for l in (run/'off-autobench.jsonl').read_text().splitlines()]if case=='normal'else []
+ if case=='normal':assert len(events)==2 and events[0]['mark_ms']==100000 and events[1]['elapsed_ms']==100000
+ r=reader.analyze(dict(run_dir=str(run),diagnostic='off'));assert r['eligible'],r['reasons'];assert all(w['seconds']==20 for w in r['windows'])
+ checks.append(dict(case=case,run=str(run),reader_eligible=True,events=events))
+result=json.loads((O/'result.json').read_text());result['timer_and_readers']=checks;result['cp_status_source']=sr;(O/'result.json').write_text(json.dumps(result,indent=2))
