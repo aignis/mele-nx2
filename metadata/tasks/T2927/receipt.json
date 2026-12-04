@@ -1,12 +1,12 @@
 {
   "task": "T2927",
-  "code_commit": "dc71a53f5b53ce792a896d7fe8853068843bad16",
+  "code_commit": "6d924009118ae2d19d0e3f926d68fb2c7d84d34d",
   "source_blobs": {
     "tests/t2873/corpus.go": "241150b061b7237e0440148b3b5603c29528ad6e4b6dbcb5b9d0be1b136a9361",
     "tests/t2927/fixture.go": "2631de8fe6872aabb9430b7491d36eb12752f0068db5af67dece22ba698de682",
     "tests/t2910/emit_test.go": "0da488b3015185a2619a238725d0c1fc7777b217df308b780cdc54d23da95a8a",
     "tests/t2873/corpus_test.go": "7aa976ca0df08a48f9a9e1b1b0cda80af4ea026ee6019ac802dd839df77a461e",
-    "tests/t2927/bank.cpp": "06e68c121465b8a8a1aaaee6a87a015dc873a0500ddc0ec7504852970eb49892",
+    "tests/t2927/bank.cpp": "9eb21dd32782e248abd80a45c8980dca61af1afe941acc5cca712190fa91ad84",
     "tests/t2927/bridge.S": "1edf555015eb966be47f7fed521d1286c4b854b3bd2ae6e17edff43ed076dd34",
     "tests/t2927/clock.h": "1b7614bff8b31e089ac713f5fb29696a8e64af390c23d38122f0472d52397755",
     "tests/t2927/SWARC-LICENSE": "491e32a380a9f9f38af26c0144ff28fdfae47273b3c76cab860173ef0c7c0367",
@@ -19,7 +19,7 @@
     "machine.h": "12130c785815e7e3d0a7f0c33175ea3939fbedc641d94bee8c0253b161af3c06",
     "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
     "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
-    "bank.cpp": "06e68c121465b8a8a1aaaee6a87a015dc873a0500ddc0ec7504852970eb49892",
+    "bank.cpp": "9eb21dd32782e248abd80a45c8980dca61af1afe941acc5cca712190fa91ad84",
     "bridge.S": "82d9b1309cd0a7e924a95ccf8d4311dfcb6ab3a9bb7f2497380c7768b02b1d6d",
     "clock.h": "1b7614bff8b31e089ac713f5fb29696a8e64af390c23d38122f0472d52397755",
     "guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
@@ -39,7 +39,7 @@
         "./cmd/t2927"
       ],
       "returncode": 0,
-      "seconds": 1.7639558000082616
+      "seconds": 2.4807933999982197
     },
     {
       "label": "generate",
@@ -52,7 +52,7 @@
         "V:\\masseffect\\me1-sw2\\out\\t2927\\clock.cpp"
       ],
       "returncode": 0,
-      "seconds": 0.39324910000141244
+      "seconds": 2.8547207999945385
     },
     {
       "label": "build-arm64",
@@ -84,7 +84,7 @@
         "/mnt/v/masseffect/me1-sw2/out/t2927/paired.elf"
       ],
       "returncode": 0,
-      "seconds": 1.118461499994737
+      "seconds": 1.3022888999985298
     },
     {
       "label": "build-production-clock",
@@ -112,7 +112,7 @@
         "/mnt/v/masseffect/me1-sw2/out/t2927/production-clock.o"
       ],
       "returncode": 0,
-      "seconds": 0.32595700000820216
+      "seconds": 0.3575911000079941
     },
     {
       "label": "qemu",
@@ -127,7 +127,7 @@
         "/mnt/v/masseffect/me1-sw2/out/t2927/paired.elf"
       ],
       "returncode": 0,
-      "seconds": 0.1699363999941852
+      "seconds": 0.18179000000236556
     },
     {
       "label": "qemu-repeat",
@@ -142,7 +142,7 @@
         "/mnt/v/masseffect/me1-sw2/out/t2927/paired.elf"
       ],
       "returncode": 0,
-      "seconds": 0.13129779999144375
+      "seconds": 0.17489760000898968
     }
   ],
   "upstream": {
@@ -155,8 +155,8 @@
     "reuse": "EDX:EAX split; provider adapted to F4 2.13GHz instead of upstream 3GHz"
   },
   "free_gb": {
-    "C": 226.7133026123047,
-    "V": 146.41162109375
+    "C": 224.44929885864258,
+    "V": 146.240478515625
   },
   "reference_source_sha256": "db81de80721e0867dc625f9350041c34e2cde8c5b02e4747eb6b3a339b89c6b5",
   "reference_transform": "extract 0x67850; replace only two counter scaling sequences with identical already-scaled stamps; capture after each read; MFENCE retained",
@@ -202,7 +202,8 @@
   "result": "PASS_DELTA48_F4_CF_TRANSPORT_DIVERGENCE_RETAINED",
   "limits": [
     "RDTSC flags all64 combinations isolated F4/CPP; full F4 comparison 16 incoming NZCV combinations PF=1 AF=0 due to historical SHL missing PF update.",
-    "At second RDTSC compare defined flags; OF/AF after SHL32 are undefined. No frequency/latency measurement, NRO or full corpus claim."
+    "At second RDTSC compare defined flags; OF/AF after SHL32 are undefined. No frequency/latency measurement, NRO or full corpus claim.",
+    "T2926 reports no CF reader before overwrite in explicit successors up to 24 instructions over 38092 SHL; game effect unproven."
   ],
   "artifacts": {
     "go-test.stdout": "725196e23c40e82fe737693b3f4830b7903ba18fc3f574481fa36f8990c057f7",
@@ -213,7 +214,7 @@
     "machine.h": "12130c785815e7e3d0a7f0c33175ea3939fbedc641d94bee8c0253b161af3c06",
     "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
     "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
-    "bank.cpp": "06e68c121465b8a8a1aaaee6a87a015dc873a0500ddc0ec7504852970eb49892",
+    "bank.cpp": "9eb21dd32782e248abd80a45c8980dca61af1afe941acc5cca712190fa91ad84",
     "bridge.S": "82d9b1309cd0a7e924a95ccf8d4311dfcb6ab3a9bb7f2497380c7768b02b1d6d",
     "clock.h": "1b7614bff8b31e089ac713f5fb29696a8e64af390c23d38122f0472d52397755",
     "SWARC-LICENSE": "491e32a380a9f9f38af26c0144ff28fdfae47273b3c76cab860173ef0c7c0367",
@@ -225,24 +226,30 @@
     "build-arm64.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "build-production-clock.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "build-production-clock.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "qemu.stdout": "578b4f95198eb683662c03eb17205294d909506727ba7f5de0dee1a8230c0eca",
+    "qemu.stdout": "9c26e5cdc3968ee3e83a1132c7c15de25dc4b53976c15eb22db7b9333a8bc0ef",
     "qemu.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "shift-step.cpp": "56a82a89a2b03b340857de7af46aa516c84d3cd7ee40226fdd7474d73ea35216",
     "flags-bank.cpp": "5fbf54331c5038bc990538a66a2cb99a08e13bba8329fd1275717b50345b397c",
-    "oracle.elf": "eb894532e960e947055fcffecbdf94bca04d958ce68f59612a5dd7c0706fd946",
     "unit-build-x86.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "unit-build-x86.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "oracle.bin": "1f839da102888e34886275f5e82fec71fb6da296cc27f3fd074d0902bf6087a7",
     "unit-x86.stdout": "020f49019af82a414ef520b82f18fbfb80e5be1c748e5cbf56de2aff2aa1d765",
     "unit-x86.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "unit-build-arm.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "unit-build-arm.stderr": "d69becf904e859038f7fdf0712519df7bcc7755c2a8f2b51d7aab0c65632039f",
-    "paired.elf": "77b0401d03be6fa8409b492d287f68d976c9cda48e23ac8267d5a25dfd9bb150",
-    "production-clock.o": "196c4174aa389ba13b8fb1d343d5b8339bd6a25ad4a9f69fbf682d4a2eaf3d46",
-    "qemu-repeat.stdout": "578b4f95198eb683662c03eb17205294d909506727ba7f5de0dee1a8230c0eca",
-    "qemu-repeat.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "unit-build-arm.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu-repeat.stdout": "9c26e5cdc3968ee3e83a1132c7c15de25dc4b53976c15eb22db7b9333a8bc0ef",
+    "qemu-repeat.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receipt.json": "8d1e508246c48201f9bfdb4c120a29e6214679744e104aca1792d3e0774ff2cd",
+    "oracle.elf": "eb894532e960e947055fcffecbdf94bca04d958ce68f59612a5dd7c0706fd946",
+    "flags.elf": "d1badfc760d438e35d437890e5c3662b3601ec9f7a32b333acc980bd6187dd62",
+    "unit-qemu-0.stdout": "b0540cf213a724ce4fd4e190e0e9dd0506db6dd6aa5145d33db1e7e4eb549ebf",
+    "unit-qemu-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "unit-qemu-1.stdout": "b0540cf213a724ce4fd4e190e0e9dd0506db6dd6aa5145d33db1e7e4eb549ebf",
+    "unit-qemu-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "paired.elf": "8c37f1a1de98db29a0a45f527b81e0589f8faa0f69df290d23a22b8e944d440b",
+    "production-clock.o": "196c4174aa389ba13b8fb1d343d5b8339bd6a25ad4a9f69fbf682d4a2eaf3d46"
   },
-  "utc": "2026-12-04T07:42:39.104938+00:00",
+  "utc": "2026-12-04T07:44:18.543019+00:00",
   "unit": {
     "cases": 96768,
     "effective_zero_preserved": 36864,
@@ -250,7 +257,23 @@
     "result": "PASS",
     "scope": "SHL 8/16/32/64; defined and preserved bits only; CF undefined at count >= width; OF undefined except count 1; AF undefined for nonzero count"
   },
-  "pending": "T2926 real CF consumer path not yet available",
+  "real_entry": {
+    "pc": "0x67862",
+    "cases": 128,
+    "inputs": [
+      "0",
+      "0x100000000"
+    ],
+    "results": [
+      0,
+      0
+    ],
+    "cf": [
+      0,
+      1
+    ],
+    "qemu_runs": 2
+  },
   "unit_sources": {
     "tests/t2927/unit.py": "625e570a1a3d5e22a1bb43f68785c22140a85f4693065c687cd04ac7f06549a2",
     "tests/t2927/flags-bank.cpp": "5fbf54331c5038bc990538a66a2cb99a08e13bba8329fd1275717b50345b397c",
@@ -267,10 +290,10 @@
     "unit-x86.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "unit-build-arm.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "unit-build-arm.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "flags.elf": "d1badfc760d438e35d437890e5c3662b3601ec9f7a32b333acc980bd6187dd62",
     "unit-qemu-0.stdout": "b0540cf213a724ce4fd4e190e0e9dd0506db6dd6aa5145d33db1e7e4eb549ebf",
     "unit-qemu-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "unit-qemu-1.stdout": "b0540cf213a724ce4fd4e190e0e9dd0506db6dd6aa5145d33db1e7e4eb549ebf",
-    "unit-qemu-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "unit-qemu-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "flags.elf": "d1badfc760d438e35d437890e5c3662b3601ec9f7a32b333acc980bd6187dd62"
   }
 }
