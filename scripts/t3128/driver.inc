@@ -74,5 +74,11 @@ int main(){
   if(external)assert((markers==std::vector<std::string>{"A003"}));
   puts("PASS unprotected submission waits effectively until CP completion");stop();
  }
- assert(T2538::registry.edges.empty());free(guest);
+ // An unknown indirect destination must not be dereferenced at API admission.
+ // Its original guest lifetime is protected by the synchronous CP wait instead.
+ uint32_t unresolved[]={0xc0023f00,0xdead0000,0,4};LiftVcSpan span{0x500000,unresolved,4};
+ auto captured=CapturedSubmit::Capture(&span,1,nullptr,0,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr);
+ assert(captured.live_indirect && T2538::registry.edges.empty());
+ puts("PASS unresolved indirect classified synchronous without speculative guest dereference");
+ free(guest);
 }

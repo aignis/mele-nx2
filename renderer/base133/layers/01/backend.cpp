@@ -314,25 +314,18 @@ struct CapturedSubmit {
   auto commands=std::make_shared<T2538::Commands>();
   commands->root_owner=out.owner;commands->bytes=out.bytes;
   commands->live=T2538::producer_seen.load(std::memory_order_acquire);
-  auto read=[](uint64_t address,size_t count)->std::span<const uint32_t>{
-   require(range(address,count*4),"indirect commands outside guest arena");
-#ifdef __SWITCH__
-   return {reinterpret_cast<const uint32_t*>(T8::GuestToHost(address,count*4)),count};
-#else
-   return {reinterpret_cast<const uint32_t*>(address),count};
-#endif
-  };
   for(auto& d:out.d)commands->Audit({d.words,d.dwords});
   for(auto& c:out.c)commands->Audit({c.words,c.dwords});
-  // CE may produce a DE indirect; classify its nested stream first.
-  for(auto& c:out.c)commands->Scan({c.words,c.dwords},read);
-  for(auto& d:out.d)commands->Scan({d.words,d.dwords},read);
+  // Only inline markers are admitted asynchronously. An unselected indirect
+  // graph remains live and the producer waits; do not dereference it here before
+  // its CP dependencies have executed on the accepted synchronous path.
+  commands->live=commands->live || commands->has_indirect;
   if(commands->live)T2538::producer_seen.store(true,std::memory_order_release);
   bool protected_inline=!commands->live;
   for(const auto& c:out.c)protected_inline=protected_inline && c.dwords==0;
   for(const auto& d:out.d)protected_inline=protected_inline && T3065::Protected({d.words,d.dwords});
   out.live_indirect=!protected_inline;
-  commands->Install();out.bytes=commands->bytes;out.owner=std::move(commands);
+  out.bytes=commands->bytes;out.owner=std::move(commands);
   return out;
  }
  static int Share(void* opaque,LiftVcSpan*,uint32_t,LiftVcSpan*,uint32_t,void** out){

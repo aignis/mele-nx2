@@ -13,7 +13,7 @@ import sys
 import tarfile
 
 R=Path('/mnt/v/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2]
-G=['git','--git-dir='+str(R/'.git')];PIN=sys.argv[1]
+G=['git','--git-dir='+str(R/'.git')];PIN=subprocess.check_output([*G,'rev-parse',sys.argv[1]],text=True).strip()
 B=Path('/tmp/me1-build/t3128');B.mkdir(parents=True,exist_ok=True)
 O=R/'out/t3128';O.mkdir(exist_ok=True)
 sources=[];checks=[]
@@ -75,9 +75,7 @@ def run(name,cmd,timeout=120):
     assert p.returncode==0,(name,p.stderr[-5000:],p.stdout[-2000:])
 flags=['-O1','-g','-pthread','-DLIFT_VIDEOCORE','-DLIFT_VIDEOOUT_TEST','-DT8B_SUBMIT_TEST','-D_POSIX_C_SOURCE=200809L','-I'+str(B/'runtime/switch/source'),'-I'+str(B/'runtime/bare'),'-I'+str(B/'renderer/base133/layers/01'),'-I'+str(B)]
 # Scaffolding's exact bit-field header is retained from the audited T3065 bank.
-bitfield=Path('/tmp/me1-build/t3065/bit_field.h')
-if bitfield.exists():(B/'bit_field.h').write_bytes(bitfield.read_bytes())
-else:(B/'bit_field.h').write_bytes(subprocess.check_output([*G,'show',PIN+':renderer/base133/base/common/bit_field.h']))
+(B/'bit_field.h').write_text(blob('renderer/base133/base/common/bit_field.h'))
 objects=[]
 for name in ['lift_videoout','lift_render_job','lift_videocore_bridge']:
     obj=B/(name+'.o');run(name,['aarch64-linux-gnu-gcc','-std=c11',*flags,'-c',str(B/'runtime/switch/source'/(name+'.c')),'-o',str(obj)]);objects.append(str(obj))
@@ -87,4 +85,12 @@ includes=[arg for p in [cxx,cxx/'aarch64-linux-gnu',cxx/'backward'] for arg in [
 run('compile',['clang++-19','--target=aarch64-linux-gnu','-std=c++23','-nostdinc++',*includes,*flags,'-c',str(B/'bank.cpp'),'-o',str(B/'bank.o')])
 run('link',['aarch64-linux-gnu-gcc','-pthread',str(B/'bank.o'),*objects,str(toolchain/'lib/gcc-cross/aarch64-linux-gnu/13/libstdc++.a'),'-lm','-o',str(O/'bank')])
 run('qemu',['qemu-aarch64-static','-cpu','cortex-a53','-L','/usr/aarch64-linux-gnu',str(O/'bank')])
+# Reuse the pre-existing runtime regression: out-of-order/duplicate completion,
+# failure, close/reopen generations and retained slot obligations.
+(B/'test_async_flip.c').write_text(blob('scripts/t3128/test_async_flip.c'))
+runtime=[str(B/'runtime/switch/source'/(n+'.c')) for n in ['lift_videoout','lift_render_job','lift_videocore_bridge']]
+run('runtime-regression-build',['gcc','-std=c11','-fsanitize=address,undefined',*flags,str(B/'test_async_flip.c'),*runtime,'-o',str(B/'runtime-regression')])
+run('runtime-regression',[str(B/'runtime-regression')])
+for path in ['runtime/switch/source/'+n+'.c' for n in ['lift_videoout','lift_render_job','lift_videocore_bridge']]+['renderer/base133/layers/01/'+n for n in ['t2004_owned_submit.h','t2538_indirect_owner.h','t2567_submit_measure.h','t2595_flip_completion.h','t2600_flip_measure.h','t3065_submit_class.h','t3059_present.h','lift_videocore_abi.h']]:
+    expected=hashlib.sha256(blob(path).encode()).hexdigest();assert expected==sha(B/path),path
 (O/'receipt.json').write_text(json.dumps(dict(task='T3128',commit=PIN,status='PASS_SELECTED_REAL_PATH_QEMU',sources=sources,commands=commands,exact_bodies=checks,scaffold_sha256=sha(scaffold),binary_sha256=sha(O/'bank'),generated_sha256=sha(O/'bank.cpp'),limits=['Selected inline marker batch; Vulkan output controlled, other PM4 arms abort. Diagnostic T3018 hooks stubbed; synchronization bodies unchanged. No Switch runtime or performance claim.']),indent=2)+'\n')
