@@ -1,0 +1,7 @@
+LOTE MATINAL - T3350 conjunta. No solicita prueba nocturna.
+Captura conjunta separada del control F4-V1+T2592 y variantes: estos se incorporaran solo con sus propias puertas; no ejecutar otras versiones para sustituirla.
+1. Abrir /switch/T3350-JOINT-ME1.nro, SHA d5d29563, SIZE 137355320; cargar el guardado de Normandy indicado y mantener camara, modo, alimentacion, ajustes y relojes efectivos.
+2. Abrir HUD con ZL+ZR+Minus 1 s; Opciones > Marcar tramo [A] UNA vez; cerrar HUD con B. No activar otras sondas ni volver a marcar; mantener personaje y camara inmoviles.
+3. Progreso automatico: OFF: MIDIENDO n/100 s; despues OFF->CP y transicion (limite 10 s), conjunta de tres tickets entre C0 y C3 (limite 30 s), y guardado/drenaje (limite 10 s). No son duraciones fijas sumadas.
+4. Esperar CP: CERRADO - resultado listo; salida automatica, o CP: ERROR E/S - fallo de captura; salida automatica. Resultado visible al menos 2 s antes de volver al lanzador tras cerrar escritores. Si siguen pendientes, conservar el estado/error mostrado; no repetir la marca.
+5. E4 recoge originales al terminar, verifica y archiva sin borrar. Se evaluan por separado adquisicion cerrada, imagen valida y contexto; SCENE desconocida no bloquea evidencia ni acredita contexto completo.
