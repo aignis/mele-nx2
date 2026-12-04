@@ -14,7 +14,7 @@ struct Gpu {
  bool IsSubmitComplete(uint64_t t){return t<=complete;}
  bool WaitSubmitTicket(uint64_t t){if(delay)std::this_thread::sleep_for(std::chrono::milliseconds(delay));if(fail)return false;complete=t;return true;}
 };
-int main(int argc,char** argv){assert(argc==2);T3059::Start(argv[1]);Gpu gpu;T2004::Queue<Gpu> q;uint32_t word=0xc0002700;LiftVcSpan d{&word,1,0x1000};bool faulted=false;
+int main(int argc,char** argv){assert(argc==2);T3059::Start(argv[1]);Gpu gpu;T2004::Queue<Gpu> q;uint32_t word=0xc0002700;LiftVcSpan d{0x1000,&word,1};bool faulted=false;
  for(unsigned f=0;f<4;++f){q.Enqueue(gpu,faulted,&d,1,nullptr,0,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr,[](auto,auto){return true;});
   gpu.delay=f==1?30:0;gpu.fail=f==3;auto frame=T3059::Begin(now);frame.stage=2;int rc=0;
   try {q.Wait(gpu,[&](auto& g,uint64_t t){return frame.WaitTicket(t,[&]{return g.WaitSubmitTicket(t);});});
