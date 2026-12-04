@@ -1,0 +1,28 @@
+{
+  "task": "T2900",
+  "status": "PASS_REAL_SLEEP_IMPORT",
+  "commit": "d44d15fbe49e3ea3884f399a7b17f15c914947fb",
+  "base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "binary_sha256": "d671c4be0fa7bcd5ab90a7667d033546012d3e95bc477ccf29e95d96720eb9a6",
+  "comparison": [
+    "RESULT rax=0 rsp=80000 resume=1753e30 hits=1",
+    "RESULT rax=0 rsp=80000 resume=1753e30 hits=1"
+  ],
+  "handler_hits_per_run": 1,
+  "limitations": [
+    "Directed emitted CALL/TEST slice 0x1753e2d -> 0x1753e30 -> 0x1753e32, not full game.",
+    "T1987 platform boundaries; complete existing host dispatcher, HLE body, route, sync and provider sources retained.",
+    "Instrumentation adds a counter/print at existing me1_sleep_ns entry; neither handler nor return is synthesized.",
+    "F4 reference uses BASE production trampoline and original synthetic wrapper."
+  ],
+  "blob_identity_manifest": "blob-identity.json",
+  "source_blob_checks": 278,
+  "logs_sha256": {
+    "cpp.log": "edc866da942fd04c1a27bc4eed9a2fe1f5e16c346aab32796db57977e322a952",
+    "f4.log": "117be1d5eefaf87f336051611bca99f66a80adcaba8b44191686ab99128087f0"
+  },
+  "canonical_out": "V:/masseffect/me1-sw2/out/t2900-v2",
+  "synthetic_source": "V:\\masseffect\\me1-sw2\\out\\t2354-f41\\sources\\guest_modules_synth.s",
+  "synthetic_source_sha256": "f745bffc87b22157276b3552d8636b5fa589f45cf3c7a2fa4bb8f7ea302e8038",
+  "objects_manifest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

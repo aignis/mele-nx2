@@ -1,0 +1,6 @@
+SLEEP ns=0
+HLE pc=2782100 rdi=0 rsp=7fff8 resume=1753e30 rax=0
+HOST_WAIT_TRACE n=1 name=sceKernelSleep site=0x2782100 slot=-1 guest_sp=0x7fff8 guest_ret=0x1753e30 arg0=0x0 ret=0x0
+HOST_SYNC_HLE n=1 slot=-1 name=sceKernelSleep ret=0x0
+HOST_HLE_CALL sceKernelSleep nid=? site=0x2782100 rdi=0x0 rsi=0x4b97c0 rdx=0x400000800280 -> 0x0
+RESULT rax=0 rsp=80000 resume=1753e30 hits=1
