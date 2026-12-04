@@ -1,14 +1,24 @@
 from collections import Counter
 import json
+import hashlib
 from pathlib import Path
 import subprocess
+import struct
 import sys
 from decode import samples,decode
 from elf_ranges import derive
 
-O=Path(sys.argv[1]);elf=O/'bank'
+O=Path(sys.argv[1]);elf=O/'native-bank' if (O/'native-bank').exists() else O/'bank'
 receipt=json.loads((O/'receipt.json').read_text())
-ranges,dis=derive(elf,receipt['binary_sha256'])
+def load_segments(path):
+    data=path.read_bytes();hdr=struct.unpack_from('<16sHHIQQQIHHHHHH',data);out=[]
+    for i in range(hdr[10]):
+        s=struct.unpack_from('<IIQQQQQQ',data,hdr[5]+i*hdr[9])
+        if s[0]==1:out.append(dict(vaddr=s[3],filesz=s[5],memsz=s[6],flags=s[1],sha256=hashlib.sha256(data[s[2]:s[2]+s[5]]).hexdigest()))
+    return out
+rebuilt=load_segments(O/'bank');native=load_segments(elf);assert rebuilt==native
+(O/'load-equivalence.json').write_text(json.dumps(dict(status='PASS_IDENTICAL_PT_LOAD',segments=native,limits=['ELF nonloaded symbol metadata can differ on rebuild; validation uses preserved native-bank SHA.']),indent=2)+'\n')
+ranges,dis=derive(elf,json.loads((O/'native-started.json').read_text())['sha256'])
 (O/'shim.dis').write_text(dis)
 cmd=['aarch64-linux-gnu-nm','-n',str(elf).replace('\\','/').replace('V:/','/mnt/v/')]
 if sys.platform=='win32':cmd=['wsl','-d','Ubuntu','--',*cmd]

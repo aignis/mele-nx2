@@ -1,0 +1,216 @@
+{
+  "task": "T3092",
+  "milestone": 144,
+  "status": "PASS_SAMPLING_WITH_PARTIAL_ATTRIBUTION",
+  "elf_sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
+  "native_validation": {
+    "status": "PASS_NATIVE_REENTRY_SAMPLES",
+    "known_phase_samples": {
+      "phase_a_after": 1680,
+      "phase_a_before": 1606,
+      "phase_b": 1779
+    },
+    "mismatches": [],
+    "bridge_samples": {
+      "stack_sp_plus": 71,
+      "x29_low63": 86,
+      "x1": 69,
+      "unknown:restored_identity": 4
+    },
+    "abi_log": "LIFT_HEAP_INIT base=0x10001000 end=0x40000000 size=805302272\nPASS A-B-A cycles=30431243 fast-return7 B-valid-minus1 fallback12345 registers/NZCV/Q0-Q31\nPASS seven routes, registers/NZCV/SP, exact negative result, heap effects, sentinel fallback and diagnostic vetoes\n",
+    "limits": [
+      "Only verified shim intervals and fixture phase PCs are decoded. Arbitrary game callees stay unknown; no heuristic stack scanning."
+    ]
+  },
+  "paired_cpu_median_pct": 0.35758736902236077,
+  "paired_wall_median_pct": 0.14016143845869689,
+  "paired_cpu_range": [
+    -0.8574770905424578,
+    1.3092818705180198
+  ],
+  "overhead_vs_controls": {
+    "raw": 1.5869622251172277,
+    "pc": 1.3251078941119099
+  },
+  "sample_coverage": 0.05658828839919572,
+  "period_coverage": 0.05658828839919572,
+  "raw_samples": 24369,
+  "all_losses": 0,
+  "destination_identified": null,
+  "interruption": {
+    "complete_pairs_preserved": 7,
+    "repeated_pair": 8,
+    "discarded_window": "V:\\masseffect\\me1-sw2\\out\\t3092\\batch-v2\\15-8-raw.interrupted.perf",
+    "reason": "Local collector ended while guest remained live; resume PC endpoint failed after guest termination without runner-close proof. Cause unestablished. Pair8 repeated in a fresh exact-ELF/save session after typed geometry validation; all three controls kept."
+  },
+  "limits": [
+    "Main TID only, Linux bank without renderer; no Switch performance claim.",
+    "Attribution restricted to verified bridge PC intervals. Arbitrary callees and restored identity remain unknown.",
+    "Sample periods estimate on-CPU user time; schedstat overhead includes bracket and kernel time.",
+    "Shared names remain separated by import entry. No destination inferred from frequency of calls or unknown samples.",
+    "Pair8 in second session; no single-session eight-pair claim.",
+    "DVFS endpoints recorded by mode; no clock-lock guarantee. No significant overhead or optimization claim inferred from near-zero paired median."
+  ],
+  "evidence": [
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/elf-ranges.json",
+      "bytes": 1485,
+      "sha256": "3bf91b33070a2ac00561f42184aff64736228305fd51257db356dadc5c0156dd"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/elf-imports.json",
+      "bytes": 144983,
+      "sha256": "07d61ba3768ab6988796ce596b6f58216a07dcead5634a6c211e55065d1db727"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/ranges-test.json",
+      "bytes": 211,
+      "sha256": "21eb8c7e3495d73bf58885e72fa37f4821f483aa96e1c9b8609e307fab95b97c"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/pilot/fields.json",
+      "bytes": 99,
+      "sha256": "8d3e8aee2cc142e76ad712ce02f0c95919d9be0df60a6780d86e1fe6acb601c1"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/pilot/raw.perf",
+      "bytes": 4257170,
+      "sha256": "06a6a6b9eb8ce4b09b22b39f9dfd5df76fd5fec3d369ff2d5beef3c48aa9ae5b"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/bank/receipt.json",
+      "bytes": 3569,
+      "sha256": "3d7051ab80d227b55deb9cb5af359f21f1fdf99b090fbde96bf37a77ae36fbd7"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/bank/validation.json",
+      "bytes": 756,
+      "sha256": "5489ca1e057c8009a80c93806b6ac6c12fd1d93b5fff478c5873e8eab817cbb8"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/bank/fields.json",
+      "bytes": 99,
+      "sha256": "e25e79a06b69c574fa16bd7bfc522d095f5455e8f68cec831baa61adfdca4f2a"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/bank/raw.perf",
+      "bytes": 8176526,
+      "sha256": "8ef9a162212c641aab7d4a8ab1598456f7212c322f0f596444935735b97430ab"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/combined/capture.json",
+      "bytes": 2646111,
+      "sha256": "707f8eb16d305c7b291d6b40636b9ece5f14ad09ec80b849cb1ba1bc2e8dc1cd"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/combined/summary.json",
+      "bytes": 51001,
+      "sha256": "5975b7242b5d9c9c4b2e5bf105cf3e42dcc0b0363727d13adbd0d11627fe17fa"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/pair8/startup-proof.json",
+      "bytes": 692400,
+      "sha256": "d3340a2f49c5d48986b9aa977511f23a8bd8c84e9b39faa3948dfa0dfd5de9ae"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/salvage/receipt.json",
+      "bytes": 7518,
+      "sha256": "3bf4fab6cc92f848324fd9cc398d033e0ec531704aaf1fa0c3bddb2a7cf5db4a"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/combined/cpu-by-import.csv",
+      "bytes": 3255,
+      "sha256": "2ca3b0e07c4aa1e1969c934455cecd6d0181da1c8a822174b09bda4c3eadb437"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/01-1-pc.perf",
+      "bytes": 208789,
+      "sha256": "697d11d8cdef473545052a053fc865db02c9c718fb14c40b5bc7b01a10774a15"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/02-1-raw.perf",
+      "bytes": 4214458,
+      "sha256": "8c1b3f4686d292cdafca9240bc5f5b3e60ed020834afc121372eaac1eafeb77a"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/03-2-raw.perf",
+      "bytes": 4185088,
+      "sha256": "08c4f465f2d46dea5cc5689c37566b71611779d33cd7ca353ba148cff62e9d4d"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/04-2-pc.perf",
+      "bytes": 210177,
+      "sha256": "53f8625dae1efb86e62fab9afc542d9ac0c4738e3f128441c545feda4dde1cda"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/05-3-pc.perf",
+      "bytes": 211093,
+      "sha256": "1d3748c4a7428d4370ade07b75060bea6e81a8ccff6a2781e42c7913d8089be4"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/06-3-raw.perf",
+      "bytes": 4162668,
+      "sha256": "56f2fd231fffeb21212c7851457692469ddf956590abe6096019d5807a4f953e"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/07-4-raw.perf",
+      "bytes": 4312889,
+      "sha256": "0b719859c32d4a627780ca3a18f7923900f6dc06fee307227fce1409f727cd0a"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/08-4-pc.perf",
+      "bytes": 216631,
+      "sha256": "2b74fdbb931882d0ebd992917997a0c0d8c8c319dfd45f71911944e9ba1ba1e1"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/09-5-pc.perf",
+      "bytes": 219288,
+      "sha256": "616101aeec3cdda1882902508e6682d4833e5eb843d9375d7e65e5cf5527fd48"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/10-5-raw.perf",
+      "bytes": 4246333,
+      "sha256": "1047fe38f3b891fdd49b62caf15176df14a7a625523cfedf269ad0da2b978a31"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/11-6-raw.perf",
+      "bytes": 4354986,
+      "sha256": "66f6deb0c3e1ef24815357013a858fc66355c8877b6c2eaee4cb87d7fb466db2"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/12-6-pc.perf",
+      "bytes": 220988,
+      "sha256": "5929f9f6522b68a62ffe00cac2e8f3016e65e38473eabc79464fa8de874bc9fc"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/13-7-pc.perf",
+      "bytes": 221764,
+      "sha256": "604ccd88b9e72be46289a4ee1f2f086a9998deed53d9150e50ab2f1a1e55e358"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/batch-v2/14-7-raw.perf",
+      "bytes": 4289921,
+      "sha256": "232e44e5440bdc3d9ba29fda860a410fe0f0ee29822f281d6775580a18fe988f"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/pair8/01-8-raw.perf",
+      "bytes": 4136279,
+      "sha256": "92429b66ff9fbe4613d7ac66d06a7d27fc1f924b75b9cd223a3af9b6c5204ca9"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/pair8/02-8-pc.perf",
+      "bytes": 212083,
+      "sha256": "836b16108473b2433de329562014f696a80f2f8a94b4d6e10de948cf1fc64cda"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/bank/native-bank",
+      "bytes": 707288,
+      "sha256": "89209afb4a3638371635dc68dc64a2966391bee269c5125004068632d4edaa15"
+    },
+    {
+      "path": "V:/masseffect/me1-sw2/out/t3092/bank/load-equivalence.json",
+      "bytes": 572,
+      "sha256": "448e237d97d5bda3ced6e18b8f4b9219e17887e857e63037f49b5a89dd565f67"
+    }
+  ]
+}
