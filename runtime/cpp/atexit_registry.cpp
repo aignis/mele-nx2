@@ -17,6 +17,11 @@ int32_t AtexitRegistry::add(uint64_t pc){
  // Publish only after successful allocation. Descriptor matches atexit: tag=1, fn=RDI, arg/dso=0.
  *n={head,nullptr,1,pc,0,0};if(head)head->newer=n;head=n;++pending;return 0;
 }
+bool AtexitRegistry::registered_callback(size_t ordinal,uint64_t &pc)const{
+ if(ordinal>=pending)return false;
+ const Node*n=head;for(size_t i=pending-1;i>ordinal;--i)n=n->older;
+ pc=n->pc;return true;
+}
 void AtexitRegistry::drain(Executor&e,uint64_t fs,uint64_t top){
  if(draining)return;draining=true;
  while(Node*n=take()){

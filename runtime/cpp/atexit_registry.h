@@ -19,6 +19,7 @@ public:
  AtexitRegistry&operator=(const AtexitRegistry&)=delete;
  int32_t add(uint64_t guest_pc);
  size_t size()const{return pending;}
+ bool registered_callback(size_t ordinal,uint64_t &pc)const; // Oldest registration first; does not consume nodes.
  // Directed consumer. Pop before invoke, so repeated/reentrant drains cannot rerun a node.
  // Uses current caller argument registers (unspecified by void(void)); never translates guest PC to a host pointer.
  void drain(Executor&,uint64_t fs,uint64_t stack_top);
