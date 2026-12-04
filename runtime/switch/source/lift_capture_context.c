@@ -1,0 +1,99 @@
+/* SPDX-License-Identifier: MIT */
+#include "lift_capture_context.h"
+#include "lift_capture_exit.h"
+#include "lift_session.h"
+#include "lift_off_bench.h"
+#include <stdatomic.h>
+#include <string.h>
+#include <errno.h>
+extern uint64_t r0seg_generation_value(void);
+extern void lift_r0v3_request_capture(void);
+extern int lift_scene_observe(unsigned,uint64_t,uint64_t,uint64_t,uint64_t);
+static atomic_flag scene_gate=ATOMIC_FLAG_INIT;
+static atomic_uint reserved,ready;static uint64_t mark_id,mark_ns,capture_id,generation;
+int lift_capture_mark_prepare(unsigned mark,uint64_t ns){
+ if(!mark||!ns)return 0;unsigned zero=0;if(!atomic_compare_exchange_strong(&reserved,&zero,1))return 0;
+ mark_id=mark;mark_ns=capture_id=ns;generation=r0seg_generation_value()+1;
+ if(!generation){atomic_store(&reserved,0);return 0;}return 1;
+}
+void lift_capture_mark_commit(void){
+ if(!atomic_load(&reserved)||atomic_load(&ready))return;
+ /* Synchronous bounded observation MUST finish before the request can admit B. */
+ if(atomic_flag_test_and_set_explicit(&scene_gate,memory_order_acquire)){lift_capture_io_report("scene_context_busy",EBUSY);return;}
+ if(atomic_load(&ready)){atomic_flag_clear_explicit(&scene_gate,memory_order_release);return;}
+ (void)lift_scene_observe(2,mark_id,mark_ns,capture_id,generation);
+ atomic_store_explicit(&ready,1,memory_order_release);
+ atomic_flag_clear_explicit(&scene_gate,memory_order_release);lift_off_bench_mark(mark_ns/1000000ull);
+}
+void lift_capture_observe_phase(unsigned phase,uint64_t ns){
+ if(phase>=2||atomic_load(&reserved))return;
+ if(atomic_flag_test_and_set_explicit(&scene_gate,memory_order_acquire))return;
+ if(!atomic_load(&reserved))(void)lift_scene_observe(phase,0,ns,0,0);
+ atomic_flag_clear_explicit(&scene_gate,memory_order_release);
+}
+uint64_t lift_capture_reserved_id(void){return atomic_load_explicit(&ready,memory_order_acquire)?capture_id:0;}
+uint64_t lift_capture_reserved_generation(void){return atomic_load_explicit(&ready,memory_order_acquire)?generation:0;}
+int lift_capture_mark_ready(void){return atomic_load_explicit(&ready,memory_order_acquire)!=0 && lift_capture_phase()==LIFT_CAPTURE_JOINT;}
+static int token(const char* p){return p&&strlen(p)==32&&strspn(p,"0123456789abcdef")==32;}
+int lift_capture_write_identity(FILE* f){
+ const char* build=lift_session_build();const char* run=lift_session_run();
+ if(!f||!atomic_load_explicit(&ready,memory_order_acquire)||!token(build)||!token(run)){lift_capture_io_report("capture_identity",EINVAL);return 0;}
+ return fprintf(f,"{\"kind\":\"identity\",\"schema\":1,\"build\":\"%s\",\"run\":\"%s\",\"marker\":{\"tramo\":%llu,\"timestamp_ns\":%llu},\"capture\":%llu,\"generation\":%llu}\n",build,run,(unsigned long long)mark_id,(unsigned long long)mark_ns,(unsigned long long)capture_id,(unsigned long long)generation)>0;
+}
+
+/* Coordinator hooks are mandatory for a composed candidate. Missing hooks fail
+ * visibly, never admit CP in OFF and never claim drained writers. */
+extern int lift_capture_cp_transition(uint64_t) __attribute__((weak));
+extern int lift_capture_cp_status(void) __attribute__((weak));
+extern void lift_capture_cp_cancel(const char*) __attribute__((weak));
+extern int lift_capture_cp_drained(void) __attribute__((weak));
+static atomic_uint phase,revision,cancelled;
+static uint64_t phase_ms,last_ms;
+static _Atomic(const char*) phase_reason="idle";
+unsigned lift_capture_phase(void){return atomic_load_explicit(&phase,memory_order_acquire);}
+const char *lift_capture_phase_reason(void){(void)lift_capture_phase();return phase_reason;}
+unsigned lift_capture_phase_revision(void){return atomic_load(&revision);}
+static void set_phase(unsigned value,uint64_t now,const char *reason){phase_ms=now;phase_reason=reason;atomic_fetch_add(&revision,1);atomic_store_explicit(&phase,value,memory_order_release);}
+void lift_capture_sequence_start(uint64_t now){
+ if(lift_capture_phase()!=LIFT_CAPTURE_IDLE)return;
+ last_ms=now;set_phase(LIFT_CAPTURE_OFF,now,"OFF_100s");
+}
+static void abort_capture(uint64_t now,const char *reason){
+ if(atomic_exchange(&cancelled,1))return;
+ lift_capture_io_report(reason,ETIMEDOUT);
+ if(lift_capture_cp_cancel)lift_capture_cp_cancel(reason);
+ set_phase(LIFT_CAPTURE_DRAIN,now,reason);
+}
+void lift_capture_sequence_abort(uint64_t now,const char *reason){
+ if(lift_capture_phase()==LIFT_CAPTURE_IDLE||lift_capture_phase()==LIFT_CAPTURE_CLOSED)return;
+ abort_capture(now,reason);
+}
+int lift_capture_joint_streams_begin(void){return lift_capture_mark_ready()&&lift_capture_exit_active();}
+void lift_capture_sequence_poll(uint64_t now){
+ unsigned state=lift_capture_phase();if(state==LIFT_CAPTURE_IDLE||state==LIFT_CAPTURE_CLOSED)return;
+ if(now<last_ms){abort_capture(last_ms,"sequence_clock_reversed");return;}last_ms=now;
+ if(state==LIFT_CAPTURE_OFF){
+  if(now-phase_ms<100000)return;
+  lift_off_bench_finish(now);
+  set_phase(LIFT_CAPTURE_TRANSITION,now,"discard_cross_phase_intervals");return;
+ }
+ if(state==LIFT_CAPTURE_TRANSITION){
+  if(now-phase_ms>=10000){abort_capture(now,"transition_timeout");return;}
+  if(!lift_capture_cp_transition){abort_capture(now,"transition_hook_missing");return;}
+  int result=lift_capture_cp_transition(generation);
+  if(result<0){abort_capture(now,"transition_failed");return;}
+  if(result){set_phase(LIFT_CAPTURE_JOINT,now,"joint_three_tickets_C0_C3");lift_r0v3_request_capture();}return;
+ }
+ if(state==LIFT_CAPTURE_JOINT){
+  int result=lift_capture_cp_status?lift_capture_cp_status():-1;
+  if(result<0){abort_capture(now,"joint_failed_or_status_missing");return;}
+  if(result){set_phase(LIFT_CAPTURE_DRAIN,now,"writers_draining");return;}
+  if(now-phase_ms>=30000)abort_capture(now,"joint_timeout_missing_tickets_or_C3");return;
+ }
+ if(state==LIFT_CAPTURE_DRAIN){
+  if(lift_capture_cp_drained&&lift_capture_cp_drained()&&lift_capture_exit_closed()){set_phase(LIFT_CAPTURE_CLOSED,now,atomic_load(&cancelled)?phase_reason:"complete");return;}
+  if(now-phase_ms>=10000){lift_capture_io_report("drain_timeout",ETIMEDOUT);set_phase(LIFT_CAPTURE_FAILED,now,"drain_timeout_writers_pending");}return;
+ }
+ /* After a timeout retain error but permit an eventual safe writer closure. */
+ if(state==LIFT_CAPTURE_FAILED&&lift_capture_cp_drained&&lift_capture_cp_drained()&&lift_capture_exit_closed())set_phase(LIFT_CAPTURE_CLOSED,now,"closed_after_drain_timeout");
+}

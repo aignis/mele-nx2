@@ -22,6 +22,8 @@
  * folder copied to  /me1/ME1/  (BIOGame/..., Binaries/...).  See PROGRESS.md. */
 #include <switch.h>
 #include "lift_capture_context.h"
+#include "lift_capture_exit.h"
+#include "lift_off_bench.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -288,7 +290,7 @@ static int stop_here(int n) {
     { extern void lift_profile_final(void); lift_profile_final(); }
     lift_terminal_record("main_return",NULL,0);
     lift_terminal_stop_heartbeat();
-    { extern void lift_session_end(void); lift_session_end(); }
+    { extern void lift_session_end(void); if(!lift_capture_exit_active())lift_session_end(); }
     lift_trace_tail_flush();
     mark("LIFT_EXIT");
     lift_trace_tail_flush();
@@ -298,7 +300,10 @@ static int stop_here(int n) {
 
 /* Run once while the render bridge is still alive. The normal epilogue below
  * remains idempotent; none of these closers reopens a failed SD destination. */
+static unsigned capture_finalized;
 void lift_capture_exit_finalize(void) {
+    if(lift_capture_exit_active()&&!lift_capture_exit_closed())return;
+    if(__atomic_exchange_n(&capture_finalized,1,__ATOMIC_ACQ_REL))return;
     lift_sampler_stop();
     { extern void lift_profile_final(void); lift_profile_final(); }
     { extern void lift_session_end(void); lift_session_end(); }
@@ -464,7 +469,12 @@ idle:
         }
         if (lift_exit_chord_update(hid, padGetButtonsDown(&pad),
                                    HidNpadButton_Plus, HidNpadButton_Minus,
-                                   padIsConnected(&pad))) break;
+                                   padIsConnected(&pad))) {
+            if(lift_capture_exit_active()&&!lift_capture_exit_closed()){
+                uint64_t now=armTicksToNs(armGetSystemTick())/1000000ull;
+                lift_off_bench_finish(now);lift_capture_sequence_abort(now,"premature_user_exit");
+            } else break;
+        }
         {
             HidAnalogStickState l = padGetStickPos(&pad, 0), r = padGetStickPos(&pad, 1);
             lift_overlay_runtime_filter_pad(&hid,&l.x,&l.y,&r.x,&r.y);
@@ -534,15 +544,20 @@ idle:
     mark("LIFT_TRACE_TAIL_BEGIN");
     lift_trace_tail_flush();
     mark("LIFT_TRACE_TAIL_END");
-    lift_sampler_stop();
+    if(lift_capture_exit_active()&&!lift_capture_exit_closed()){
+        uint64_t begin=armTicksToNs(armGetSystemTick())/1000000ull;
+        lift_off_bench_finish(begin);lift_capture_sequence_abort(begin,"premature_applet_exit");
+        /* Bounded wait: never publish RUN_END while a registered writer lives. */
+        while(!lift_capture_exit_closed()){
+            uint64_t now=armTicksToNs(armGetSystemTick())/1000000ull;
+            lift_capture_sequence_poll(now);
+            if(now<begin||now-begin>=10000)break;
+            svcSleepThread(8000000ll);
+        }
+    }
+    lift_capture_exit_finalize();
 #ifdef LIFT_VIDEOCORE
-    { extern void lift_vc_bridge_stop(void); lift_vc_bridge_stop(); }
+    if(!lift_capture_exit_active()||lift_capture_exit_closed()) { extern void lift_vc_bridge_stop(void); lift_vc_bridge_stop(); }
 #endif
-    { extern void lift_profile_final(void); lift_profile_final(); }
-    { extern void lift_session_end(void); lift_session_end(); }
-    lift_log_flush();
-    { extern void lift_overlay_shutdown(void) __attribute__((weak)); if(lift_overlay_shutdown)lift_overlay_shutdown(); }
-    { extern void lift_log_close(void) __attribute__((weak)); if(lift_log_close)lift_log_close(); }
-    { extern void lift_session_close_files(void) __attribute__((weak)); if(lift_session_close_files)lift_session_close_files(); }
     return 0;
 }
