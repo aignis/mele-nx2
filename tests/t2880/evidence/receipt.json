@@ -1,0 +1,73 @@
+{
+  "task": "T2880",
+  "pins": {
+    "f4": "78bccea1a44dcc4dace7dab085b6bc7b8483690f",
+    "t2592": "1327ce31232a0732fcbafe3d5c27363252d86aa6"
+  },
+  "runs": {
+    "f4": {
+      "archive_sha256": "bdcb61102ca371829491b22b40315982b2742feabcbf9d37ef2b87b6f9030ccb",
+      "transformations": [
+        "test-only JSONL trace hooks in contract.c; production runtime unchanged",
+        "common T2592 fixture invokes F4 string math entry; route provider remains synthetic test HLE"
+      ],
+      "harness_commit": "1327ce31232a0732fcbafe3d5c27363252d86aa6",
+      "context_source": "9939926b:scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context.c",
+      "context_sha256": "30f46fb21400660dd54f8a381abe975da86bebff7f34897e7c13fbb024f4871f",
+      "quota_source": "scripts/t2039/lift_threads.c (same T2592 bank recipe)",
+      "fixture_commit": "1327ce31232a0732fcbafe3d5c27363252d86aa6",
+      "status": "PASS",
+      "events": 16,
+      "command": [
+        "python3",
+        "/tmp/me1-build/t2880/t2880-reference-v5/f4/source/tests/hle_reentry/run.py",
+        "/tmp/me1-build/t2880/t2880-reference-v5/f4/bank",
+        "/mnt/v/masseffect/me1-sw2/out/codex-imports/final"
+      ],
+      "trace_sha256": "c3df921e18608ec247c502c8fb987c6120cbc490a9d87d06469b58f5a6dc5242",
+      "guard_environment": [
+        "T2592_CONTEXT_SOURCE",
+        "T2592_THREADS_SOURCE"
+      ],
+      "runtime_commit": "78bccea1a44dcc4dace7dab085b6bc7b8483690f"
+    },
+    "t2592": {
+      "archive_sha256": "c7d24814e9c907208c5824183525932e30c5453969794090f774b2a9af86abca",
+      "transformations": [
+        "test-only JSONL trace hooks in contract.c; production runtime unchanged"
+      ],
+      "harness_commit": "1327ce31232a0732fcbafe3d5c27363252d86aa6",
+      "context_source": "9939926b:scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context.c",
+      "context_sha256": "30f46fb21400660dd54f8a381abe975da86bebff7f34897e7c13fbb024f4871f",
+      "quota_source": "scripts/t2039/lift_threads.c (same T2592 bank recipe)",
+      "fixture_commit": "1327ce31232a0732fcbafe3d5c27363252d86aa6",
+      "status": "PASS",
+      "events": 16,
+      "command": [
+        "python3",
+        "/tmp/me1-build/t2880/t2880-reference-v5/t2592/source/tests/hle_reentry/run.py",
+        "/tmp/me1-build/t2880/t2880-reference-v5/t2592/bank",
+        "/mnt/v/masseffect/me1-sw2/out/codex-imports/final"
+      ],
+      "trace_sha256": "c3df921e18608ec247c502c8fb987c6120cbc490a9d87d06469b58f5a6dc5242",
+      "guard_environment": [
+        "T2592_CONTEXT_SOURCE",
+        "T2592_THREADS_SOURCE"
+      ],
+      "runtime_commit": "1327ce31232a0732fcbafe3d5c27363252d86aa6"
+    }
+  },
+  "limits": [
+    "Directed production bridge/dispatcher QEMU fixture, not full game or scheduler execution. HLE leaf provider and guest callback bodies are test supplied. C++ execution is pending until E1 supplies the same fixture entry; no ARM fallback.",
+    "Trace compares guest-visible entry/return order, saved RSP/FS, integer/FP bit channels and callback result. Existing 800-byte architectural snapshots assert actual caller register/stack restoration. Host pointers excluded.",
+    "FS is a seeded register pattern; no TLS dereference or real scheduler switch in this case."
+  ],
+  "f4_vs_t2592": {
+    "status": "MATCH",
+    "events": 16
+  },
+  "cpp": {
+    "status": "PENDING_E1_ENTRY"
+  },
+  "evidence_root": "V:/masseffect/me1-sw2/out/t2880-reference-v5"
+}
