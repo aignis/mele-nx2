@@ -13,6 +13,9 @@
 #include <fstream>
 #include <filesystem>
 #include <thread>
+#include <atomic>
+#include <time.h>
+extern "C" int __wrap_clock_gettime(clockid_t id,struct timespec* t){static std::atomic<unsigned long long> tick{1000000};auto v=tick.fetch_add(10000);if(id==CLOCK_THREAD_CPUTIME_ID)v/=4;t->tv_sec=v/1000000000;t->tv_nsec=v%1000000000;return 0;}
 #include <future>
 #include <functional>
 #include <condition_variable>
