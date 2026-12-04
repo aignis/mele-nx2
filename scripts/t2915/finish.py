@@ -13,7 +13,8 @@ old=json.loads(original.read_text())
 prior=Path('V:/masseffect/me1-sw2/out/t2903/final')
 for n,h in old['source_manifest'].items():assert sha(prior/'sources'/n)==h,n
 preserved={str(prior/'sources'/n):h for n,h in old['source_manifest'].items()}
-for n,h in old['artifacts'].items():
+snapshot=json.loads(subprocess.check_output(['git','-C',str(repo),'show','501ada9c:metadata/tasks/T2910/receipt.json']))
+for n,h in snapshot['t2903_artifacts_preserved'].items():
  path=prior/n
  assert sha(path)==h,n
  preserved[str(path)]=h
@@ -39,7 +40,7 @@ recipe=dict(task='T2915',code_commit=native['commit'],base='ea4521b6c009aa77974f
  'Original inputs inherited via T2885 execution hashes; partial source provenance. No additional upstream imports.'])
 (root/'recipe.json').write_text(json.dumps(recipe,indent=2)+'\n')
 receipt=dict(task='T2915',result='PASS_NATIVE_AND_QEMU',code_commit=native['commit'],base=recipe['base'],packet='out/t2915',
- sources=manifest,native=native,arm64=arm,counts=recipe['counts'],preserved_t2903=preserved,
+ preservation_snapshot='501ada9c:metadata/tasks/T2910/receipt.json',sources=manifest,native=native,arm64=arm,counts=recipe['counts'],preserved_t2903=preserved,
  free_bytes={drive:shutil.disk_usage(drive+':/').free for drive in ['C','V']},
  wsl_vhdx_bytes=Path('C:/Users/halco/AppData/Local/Packages/CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc/LocalState/ext4.vhdx').stat().st_size,
  time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
