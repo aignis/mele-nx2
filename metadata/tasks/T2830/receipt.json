@@ -1,0 +1,81 @@
+{
+  "task": "T2830",
+  "status": "ALREADY_APPLIED_WITH_LOCAL_CONFIG_ADAPTER",
+  "accepted_commit": "1322890a6d28708e1c55879b2825b3227c39711c",
+  "historical_source_commit": "23255a9d0fae916bcd74dd54248453f3d76b772d",
+  "upstream": "8a66adabf74072e24162b098d7bfd3156b475393",
+  "source_hashes": {
+    "renderer/base133/layers/01/vk_rasterizer.cpp": "bce8f72fc7f476a7c9a88d329ba3695e5dec6a43585d271c0831f4240478a2b5",
+    "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h": "dab7433555d725b6cc8268739a03f006692441cff2f9c07031ef59f2dd3221f5",
+    "renderer/base133/base/video_core/renderer_vulkan/submit_draw_config.h": "f0071a8e9300da868bafa297e9e48c6e62037af8f6df582fbfd467eabab75a94"
+  },
+  "helper_lines": [
+    478,
+    2139
+  ],
+  "entry_lines": {
+    "Draw": [
+      226,
+      1908
+    ],
+    "DrawIndirect": [
+      289,
+      1965
+    ],
+    "DispatchDirect": [
+      390,
+      2059
+    ],
+    "DispatchIndirect": [
+      433,
+      2098
+    ]
+  },
+  "checks": [
+    "Both platform helper bodies equal T2169 and upstream after Flush wrapper normalization.",
+    "Eight entry bodies call helper before preparation scopes and pending-operation processing.",
+    "Const interval loaded at construction for both platforms; three state fields present.",
+    "Configuration header byte-identical to historically tested T2169."
+  ],
+  "configuration": "Local per-game file adapter replaces upstream settings framework; uint32 interval, default/missing/malformed zero, frozen at construction and logged.",
+  "historical_bank": {
+    "receipt": "metadata/t2169/verification.json",
+    "receipt_sha256": "db9b685eebdc7ebed09a5fdc34555b66b0035d694ff663b3754fa9a491cdf6fe",
+    "result": {
+      "status": "PASS",
+      "cases": 1204,
+      "intervals": [
+        0,
+        1,
+        2,
+        50,
+        4294967295
+      ],
+      "literal_upstream_algorithm": true,
+      "eight_entry_bodies_off_identical": true,
+      "preparation_retirement": "real Candidate115/T1285 headers, mocked scheduler completion",
+      "config": "real parser/loader; missing/malformed OFF; const snapshot",
+      "sanitizers": [
+        "ASan",
+        "UBSan"
+      ],
+      "limits": [
+        "Fake scheduler and command outcomes; no Vulkan queue or graphics validation."
+      ]
+    },
+    "rerun": false,
+    "reusable_command": "scripts/t2169/bank.py <frozen-source-dir>"
+  },
+  "limits": [
+    "Static source evidence only; no new behavioral bank execution.",
+    "Historical bank uses fake scheduler and command outcomes; no physical correctness or performance claim.",
+    "No claim about deployed configuration or full 2.3 acceptance."
+  ],
+  "script_commit": "f03c5846452f6a7d90d627dbb746ba9d48ef0c05",
+  "script_sha256": "e361b9c6f1c3f6db76575210c219807263b79dda40aee156d334ad968c68106b",
+  "disk": {
+    "utc": "2026-12-04T01:32:14.295263+00:00",
+    "C_free": 254812188672,
+    "V_free": 166671155200
+  }
+}
