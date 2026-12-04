@@ -1,0 +1,79 @@
+{
+  "task": "T2983",
+  "compiled_commit": "3d0f4ad83520b0bea99b81e3d6b7825df95cbb02",
+  "artifact_root": "/mnt/v/masseffect/me1-sw2/out/t2983-v1",
+  "status": "CONTINUOUS_THIRD_VIRTUAL_CALL_BOUNDARY",
+  "binary_sha256": "7042ff8329236984601a211f57f3f47124c87a05d8e06e6e789e3786c59b2378",
+  "source_blob_checks": [
+    {
+      "path": "tests/t2983/run.py",
+      "sha256": "8128318e65cbe6d6fb65825a7d8e7e4f31143691bfe3c228a1cc187e00116794",
+      "match": true
+    },
+    {
+      "path": "tests/t2983/bank.cpp",
+      "sha256": "93e7d6e8ef10d18d8aaa6a82f1fd4fff1456bf4abc1e25feaa76d38f9144293d",
+      "match": true
+    },
+    {
+      "path": "runtime/cpp/atexit_registry.cpp",
+      "sha256": "8ca0c6e79d551c09e1c99b93a49454f0ebb29401463e915210ca5fdedb17854c",
+      "match": true
+    },
+    {
+      "path": "runtime/cpp/hle_reentry.cpp",
+      "sha256": "add76ef634c23ccec5b2f5de05b1d53c4ffd8d37f73db4ea3c64fc45d57120c4",
+      "match": true
+    }
+  ],
+  "traces": [
+    {
+      "name": "entry-16777219",
+      "boundary": "T2983_BOUNDARY reason=missing emitted PC pc=8e7e90 entered=3 returned=2 slot=2645528 target=96c090 pending=3 callbacks=0",
+      "cpu": "CPU rip=8e7e90 rax=224ab18 rbx=274f340 rcx=276fd98 rdx=2600080 rdi=274f340 rsi=2645c80 rsp=2faff80 rbp=2faffa8 r8=0 r9=0 r10=0 r11=0 r12=224ab18 r13=0 r14=1 r15=900 fs_base=2fef000 cf=0 zf=1 sf=0 of=0 pf=0 af=0 mxcsr=0",
+      "pending": [
+        "BOUNDARY_PENDING ordinal=0 type=1 pc=2f00040 arg=0 dso=0",
+        "BOUNDARY_PENDING ordinal=1 type=1 pc=1cf4860 arg=0 dso=0",
+        "BOUNDARY_PENDING ordinal=2 type=2 pc=248d0 arg=2645c80 dso=2600080"
+      ],
+      "steps": 58,
+      "changed_byte_writes": 58,
+      "post_helper_steps": [
+        "THIRD_STEP pc=96c0db rsp=2faff88 stacked=2645528 pending=3",
+        "THIRD_STEP pc=96c0e3 rsp=2faff88 stacked=2645528 pending=3",
+        "THIRD_STEP pc=96c0e6 rsp=2faff88 stacked=2645528 pending=3",
+        "THIRD_STEP pc=96c0c0 rsp=2faff88 stacked=2645528 pending=3",
+        "THIRD_STEP pc=96c0c3 rsp=2faff88 stacked=2645528 pending=3",
+        "THIRD_STEP pc=96c0c6 rsp=2faff88 stacked=2645528 pending=3",
+        "THIRD_STEP pc=8e7e90 rsp=2faff80 stacked=96c0c9 pending=3"
+      ]
+    },
+    {
+      "name": "entry-1000000000",
+      "boundary": "T2983_BOUNDARY reason=missing emitted PC pc=8e7e90 entered=3 returned=2 slot=2645528 target=96c090 pending=3 callbacks=0",
+      "cpu": "CPU rip=8e7e90 rax=224ab18 rbx=274f340 rcx=276fd98 rdx=2600080 rdi=274f340 rsi=2645c80 rsp=2faff80 rbp=2faffa8 r8=0 r9=0 r10=0 r11=0 r12=224ab18 r13=0 r14=1 r15=900 fs_base=2fef000 cf=0 zf=1 sf=0 of=0 pf=0 af=0 mxcsr=0",
+      "pending": [
+        "BOUNDARY_PENDING ordinal=0 type=1 pc=2f00040 arg=0 dso=0",
+        "BOUNDARY_PENDING ordinal=1 type=1 pc=1cf4860 arg=0 dso=0",
+        "BOUNDARY_PENDING ordinal=2 type=2 pc=248d0 arg=2645c80 dso=2600080"
+      ],
+      "steps": 58,
+      "changed_byte_writes": 58,
+      "post_helper_steps": [
+        "THIRD_STEP pc=96c0db rsp=2faff88 stacked=2645528 pending=3",
+        "THIRD_STEP pc=96c0e3 rsp=2faff88 stacked=2645528 pending=3",
+        "THIRD_STEP pc=96c0e6 rsp=2faff88 stacked=2645528 pending=3",
+        "THIRD_STEP pc=96c0c0 rsp=2faff88 stacked=2645528 pending=3",
+        "THIRD_STEP pc=96c0c3 rsp=2faff88 stacked=2645528 pending=3",
+        "THIRD_STEP pc=96c0c6 rsp=2faff88 stacked=2645528 pending=3",
+        "THIRD_STEP pc=8e7e90 rsp=2faff80 stacked=96c0c9 pending=3"
+      ]
+    }
+  ],
+  "trace_archive_sha256": "95147c609f3091b49d35895985ae01a43dc7c1c86bf2c7481ab033c1934dae4c",
+  "limits": [
+    "Missing emitted target 0x8e7e90 is a composition boundary, not unsupported ISA. No execution of that target.",
+    "Store observer covers CheckedMemory writes and generated memcpy guest stores. Changed-byte events only; identical-value stores omitted. No new HLE/provider executed after helper.",
+    "Inherited guard fixture, deferred scheduler; no complete boot or Switch validation. F4 parity remains limited to first constructor HLE slice."
+  ]
+}
