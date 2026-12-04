@@ -1,15 +1,17 @@
 ﻿#pragma once
+#define _Thread_local thread_local
 #include "recomp_context.h"
-#include <stdexcept>
-struct Missing { uint64_t pc; };
+#undef _Thread_local
+
+[[noreturn]] void fail(uint64_t);
 // The candidate owns only semantic state; ARM NZCV and register transport are absent.
 void tree_step(GuestContext*);
 
 template<class T> struct CheckedMemory {
  GuestContext*c;uint64_t address;
- T read() const {if(address>c->mem_size||sizeof(T)>c->mem_size-address)throw Missing{address};T value;memcpy(&value,c->mem_base+address,sizeof value);return value;}
+ T read() const {if(address>c->mem_size||sizeof(T)>c->mem_size-address)fail(address);T value;memcpy(&value,c->mem_base+address,sizeof value);return value;}
  operator T() const {return read();}
- CheckedMemory& operator=(T value){if(address>c->mem_size||sizeof(T)>c->mem_size-address)throw Missing{address};memcpy(c->mem_base+address,&value,sizeof value);return *this;}
+ CheckedMemory& operator=(T value){if(address>c->mem_size||sizeof(T)>c->mem_size-address)fail(address);memcpy(c->mem_base+address,&value,sizeof value);return *this;}
  CheckedMemory& operator=(const CheckedMemory&other){return *this=other.read();}
 };
 #undef MEM_U8

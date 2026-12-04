@@ -5,7 +5,7 @@ for n in ['machine.h','bank.cpp']:shutil.copyfile(W/'tests/t2873'/n,G/n)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 inputs={n:sha(G/n) for n in ['tree.cpp','machine.h','bank.cpp','recomp_context.h']}
 rows=[]
-for mode,cc,opts,runner in [('native','g++',['-O1','-g','-fsanitize=undefined,address'],[]),('qemu','aarch64-linux-gnu-g++',['-O2','-static','-march=armv8-a'],['qemu-aarch64-static','-cpu','max'])]:
+for mode,cc,opts,runner in [('native','g++',['-O1','-g','-fsanitize=undefined,address'],[]),('qemu','/usr/lib/llvm-19/bin/clang++',['--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-nostdinc++','-nostdlib++','-fno-exceptions','-fno-rtti','-O2','-static','-march=armv8-a'],['qemu-aarch64-static','-cpu','max'])]:
  binary=B/(mode+'.elf');cmd=[cc,'-std=c++17','-fno-strict-aliasing',*opts,'-I'+str(G),str(G/'tree.cpp'),str(G/'bank.cpp'),'-o',str(binary)]
  p=subprocess.run(cmd,capture_output=True,text=True);(O/(mode+'-compile.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr[-5000:]
  start=time.monotonic();p=subprocess.run([*runner,str(binary)],capture_output=True,text=True,timeout=120);(O/(mode+'-run.log')).write_text(p.stdout+p.stderr)

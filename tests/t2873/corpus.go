@@ -73,9 +73,9 @@ func main(){
    report.Generated++;fmt.Fprintf(w,"case 0x%xULL:{%s}\n",pc,body)
    if selected[current.Entry]{fmt.Fprintf(tree,"case 0x%xULL:{%s}\n",pc,body)}
   }
-  check(scanner.Err());check(input.Close());fmt.Fprintln(w,"default:throw Missing{ctx->rip};}}");check(w.Flush());check(generated.Close());report.Files++
+  check(scanner.Err());check(input.Close());fmt.Fprintln(w,"default:fail(ctx->rip);}}");check(w.Flush());check(generated.Close());report.Files++
  }
- fmt.Fprintln(tree,"default:throw Missing{ctx->rip};}}")
+ fmt.Fprintln(tree,"default:fail(ctx->rip);}}")
  data,e:=json.MarshalIndent(report,"","  ");check(e);check(os.WriteFile(filepath.Join(out,"coverage.json"),data,0644))
  fmt.Printf("files=%d functions=%d instructions=%d generated=%d rejected=%d decode_mismatch=%d\n",report.Files,len(report.Functions),report.Instructions,report.Generated,report.Rejected,report.DecodeMismatch)
 }
