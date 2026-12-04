@@ -6,7 +6,7 @@ def module(task):
 native=module('t3318');joint=module('t3299');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 results=[]
 for label,pattern in [('controlled','complete-*'),('natural','natural-complete-*')]:
- d=max((O/'producer').glob(pattern),key=lambda p:p.stat().st_mtime);j=d/'joint-main.jsonl';cp=next(d.glob('*.segments.json'));data=native.load(joint_trace=j,segments_trace=cp);expected=data['identity'];raw=[json.loads(l)for l in j.read_text().splitlines()];identity=raw[0]
+ d=max((p for p in (O/'producer').glob(pattern)if (p/'joint-main.jsonl').exists()),key=lambda p:p.stat().st_mtime);j=d/'joint-main.jsonl';cp=next(d.glob('*.segments.json'));data=native.load(joint_trace=j,segments_trace=cp);expected=data['identity'];raw=[json.loads(l)for l in j.read_text().splitlines()];identity=raw[0]
  frame=[json.loads(l)for l in (d/'frame-cpu-waits.jsonl').read_text().splitlines()if json.loads(l)['kind']=='cut'];cuts=[r for r in raw if r['kind']=='cut'];assert len(frame)==len(cuts)==4
  for a,b in zip(frame,cuts):
   p=next(x for x in a['threads']if x['slot']==-1);assert (p['handle'],p['ticks'],p['frequency'],p['wall_end'])==(b['handle'],b['ticks'],b['frequency'],b['wall_ns']);assert p['wall_begin']<=b['wall_ns']<=p['wall_end']
