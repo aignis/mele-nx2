@@ -248,6 +248,38 @@ def verify_remote_sha256(ftp, remote, expected_bytes, expected_sha):
                 sha256=actual, verified=True, local_copy_created=False)
 
 
+
+def prepare_joint_profile(ftp, output, receipt, save):
+    """Preserve all opt-ins before installing manual joint capture; never delete."""
+    output=Path(output); output.mkdir(parents=True,exist_ok=False)
+    token=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%f')
+    records=[]
+    for i,path in enumerate(OFF_PATHS):
+        entries={e['name']:e for e in directory_entries(ftp,posixpath.dirname(path))}
+        entry=entries.get(posixpath.basename(path));rec=dict(remote=path,exists=entry is not None,saved=path+'.saved-T3238-'+token)
+        if posixpath.basename(rec['saved']) in entries:raise ValueError('Occupied joint backup')
+        if entry:
+            if entry['directory'] or entry['bytes'] is None or entry['bytes']>1048576:raise ValueError('Unbounded joint opt-in')
+            backup=download_file(ftp,path,output/'originals'/str(i),{'bytes':entry['bytes']})
+            if not backup['complete'] or not backup['verified']:raise ValueError('Joint opt-in backup failed')
+            rec.update(bytes=backup['bytes'],sha256=backup['sha256'],local=backup['local'])
+        records.append(rec)
+    receipt['capture_configuration']=dict(originals=records,complete=False,actions=[]);save()
+    for rec in records:
+        if rec['exists']:
+            receipt['capture_configuration']['actions'].append(dict(source=rec['remote'],destination=rec['saved'],status='requested'));save()
+            ftp.rename(rec['remote'],rec['saved']);receipt['capture_configuration']['actions'][-1]['status']='moved';save()
+    payloads={'/switch/me1-r0v3.cfg':b'3\n','/switch/me1-r0v3.scene':b'MANUAL_JOINT_CAPTURE_T3238\n'}
+    for path,data in payloads.items():
+        ftp.storbinary('STOR '+path,io.BytesIO(data),blocksize=65536)
+        check=download_file(ftp,path,output/posixpath.basename(path),{'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+        if not check['complete'] or not check['verified']:raise ValueError('Joint opt-in readback failed')
+    for path in OFF_PATHS:
+        entries={e['name'] for e in directory_entries(ftp,posixpath.dirname(path))}
+        if (posixpath.basename(path) in entries)!=(path in payloads):raise ValueError('Joint opt-in presence mismatch')
+    receipt['capture_configuration'].update(complete=True,active=list(payloads),restore_policy='After capture collection prepare/check OFF for both controls, then restore OFF state followed by these originals via verified RNFR/RNTO; do not restore now');save()
+
+
 def cmd_put_batch(args):
     """Preflight the whole batch; publish each verified temporary with RNFR/RNTO."""
     import uuid
@@ -327,14 +359,26 @@ def cmd_put_batch(args):
             record.update(status='published', published=True)
             write_json(args.receipt, receipt)
         current = None
+        if batch.get('capture_profile'):
+            prepare_joint_profile(ftp,batch['capture_profile'],receipt,lambda:write_json(args.receipt,receipt))
+        receipt['verified_sizes']=[]
+        for item in batch.get('verify_sizes',[]):
+            actual=ftp_size(ftp,item['remote'])
+            receipt['verified_sizes'].append(dict(remote=item['remote'],expected=item['bytes'],actual=actual))
+            write_json(args.receipt,receipt)
+            if actual!=item['bytes']:raise ValueError('Final remote SIZE mismatch: '+item['remote'])
+        if batch.get('archive_inactive'):
+            keep=set(batch['archive_inactive'])
+            archives.extend(n for n in list_entries(ftp,'/switch') if n.lower().endswith('.nro') and n not in keep and not n.startswith('133'))
+            mkdir_components(ftp,'/switch/old')
         if archives:
             source = set(list_entries(ftp, '/switch'))
             destination = set(list_entries(ftp, '/switch/old'))
-            if any(n not in source or n in destination for n in archives):
+            if any(n not in source for n in archives):
                 raise ValueError('Archive source missing or destination occupied')
             receipt['archives'] = []
             for name in archives:
-                rec = dict(source='/switch/'+name, destination='/switch/old/'+name, status='requested')
+                rec = dict(source='/switch/'+name, destination='/switch/old/'+name+('.saved-T3238-'+token if name in destination else ''), status='requested')
                 receipt['archives'].append(rec)
                 write_json(args.receipt, receipt)
                 ftp.rename(rec['source'], rec['destination'])
