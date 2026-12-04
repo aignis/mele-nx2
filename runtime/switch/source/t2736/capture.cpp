@@ -95,7 +95,7 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
 }
 extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
  if(enabled.load()||calls.load())return -1;
- if(worker.joinable()){worker.join();r0p_end();}
+ if(worker.joinable())worker.join();r0p_end();
  if(!path||!run_epoch||budget<1024)return -1;
  if(r0p_mode()==1||r0p_mode()==2||r0p_mode()==3||r0p_mode()==5){
   head=tail=ids=calls=frames=lost_chunks=0;failure=0;closing=false;
