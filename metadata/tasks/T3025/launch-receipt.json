@@ -1,0 +1,17 @@
+{
+  "task": "T3025",
+  "status": "RUNNING_BACKGROUND_NOT_COMPLETE",
+  "utc": "2026-12-04T10:40:25.185250+00:00",
+  "launcher": "out/t3025/launch.json",
+  "log": "out/t3025/transfer.log",
+  "receipt": "out/t3025/transfer/receipt.json",
+  "progress": "out/t3025/transfer/progress.jsonl",
+  "namespace": "/switch/me-nx-ru-t3022/game_root",
+  "nro_directory": "/switch/me-nx-ru-t3022",
+  "files_verified_at_snapshot": 12,
+  "bytes_verified_at_snapshot": 13043712,
+  "ftp_connections": 1,
+  "space_available": "Not exposed: STAT, SITE FREE, AVBL / all returned 502 Command not implemented",
+  "nro_included": false,
+  "session_id": 66368
+}
