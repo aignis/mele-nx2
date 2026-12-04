@@ -89,7 +89,7 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
 }
 extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
  if(enabled.load()||calls.load())return -1;
- if(worker.joinable())worker.join();
+ if(worker.joinable()){worker.join();r0p_end();}
  if(!path||!run_epoch||budget<1024)return -1;
  partial=std::string(path)+".partial";file=fopen(partial.c_str(),"wbx");if(!file)return -1;
  epoch=run_epoch;disk_limit=budget;written_bytes=128;written=discarded=0;head=tail=ids=calls=frames=lost_chunks=0;failure=0;closing=false;

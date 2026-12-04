@@ -7,6 +7,8 @@
 #include <mutex>
 #include <string>
 #include <inttypes.h>
+#include <map>
+#include <thread>
 namespace {
 using Clock=std::chrono::steady_clock;
 uint64_t now(){return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now().time_since_epoch()).count();}
@@ -20,37 +22,39 @@ std::atomic<uint64_t> lost{},overflow_ns{},overhead{},calls{};
 std::array<std::array<std::atomic<uint64_t>,4>,4> counts;
 std::string path;
 struct Context {uint64_t ticket{},start{};unsigned frame{},route{},opcode=257;bool active{};};
-thread_local Context ctx;
-void flush(uint64_t t){
- if(!ctx.active)return;
- const uint64_t elapsed=t-ctx.start;
- size_t i=(ctx.ticket*131+ctx.frame*1031+ctx.route*259+ctx.opcode)%rows.size();
+std::map<std::thread::id,Context> contexts;
+Context& context(){return contexts[std::this_thread::get_id()];}
+#define ctx context()
+void flush_context(Context& c,uint64_t t){
+ if(!c.active)return;
+ const uint64_t elapsed=t-c.start;
+ size_t i=(c.ticket*131+c.frame*1031+c.route*259+c.opcode)%rows.size();
  for(size_t n=0;n<rows.size();++n,i=(i+1)%rows.size()){
   auto& r=rows[i];
-  if(!r.used){r={ctx.ticket,0,0,ctx.frame,ctx.route,ctx.opcode,true};}
-  if(r.ticket==ctx.ticket&&r.frame==ctx.frame&&r.route==ctx.route&&r.opcode==ctx.opcode){r.ns+=elapsed;++r.segments;return;}
+  if(!r.used){r={c.ticket,0,0,c.frame,c.route,c.opcode,true};}
+  if(r.ticket==c.ticket&&r.frame==c.frame&&r.route==c.route&&r.opcode==c.opcode){r.ns+=elapsed;++r.segments;return;}
  }
  overflow_ns+=elapsed;
 }
 struct Guard {
  uint64_t t;std::lock_guard<std::mutex> guard;
- Guard():t(now()),guard(lock){flush(t);}
+ Guard():t(now()),guard(lock){flush_context(ctx,t);ctx.start=t;}
  ~Guard(){auto end=now();overhead+=end-t;++calls;ctx.start=end;}
 };
 }
 extern "C" void r0p_begin(const char* p) noexcept {
  std::lock_guard<std::mutex> g(lock);path=std::string(p)+".profile.json";rows={};bindings={};
  for(auto& f:counts)for(auto& c:f)c=0;
- frame=0;lost=overflow_ns=overhead=calls=0;ctx={};started=true;enabled=true;
+ frame=0;lost=overflow_ns=overhead=calls=0;contexts.clear();ctx={};started=true;enabled=true;
 }
-extern "C" void r0p_active(unsigned active) noexcept {if(!enabled)return;Guard g;ctx.active=active;ctx.frame=frame.load();}
+extern "C" void r0p_active(unsigned active) noexcept {if(!enabled)return;Guard g;ctx.active=enabled.load()&&active;ctx.frame=frame.load();}
 extern "C" void r0p_select(uint64_t ticket,unsigned route,unsigned opcode) noexcept {if(!enabled)return;Guard g;ctx.ticket=ticket;ctx.route=route;ctx.opcode=opcode;ctx.frame=frame.load();}
 extern "C" void r0p_count(unsigned kind,uint64_t n) noexcept {if(enabled&&kind<4)counts[frame.load()<3?frame.load():3][kind]+=n;}
-extern "C" void r0p_frame() noexcept {if(!enabled)return;Guard g;if(frame.fetch_add(1)+1>=3){ctx.active=false;enabled=false;}ctx.frame=frame.load();}
+extern "C" void r0p_frame() noexcept {if(!enabled)return;Guard g;if(frame.fetch_add(1)+1>=3){for(auto& [id,c]:contexts){flush_context(c,g.t);c.active=false;}enabled=false;}ctx.frame=frame.load();}
 extern "C" void r0p_loss(uint64_t n) noexcept {lost+=n;}
 extern "C" void r0p_end() noexcept {
  if(!started.exchange(false))return;
- {Guard g;ctx.active=false;enabled=false;}
+ {Guard g;for(auto& [id,c]:contexts){flush_context(c,g.t);c.active=false;}enabled=false;}
  std::lock_guard<std::mutex> g(lock);FILE* f=fopen(path.c_str(),"wx");if(!f){fprintf(stderr,"T3018 PROFILE_WRITE_FAILED %s\n",path.c_str());return;}
  fprintf(f,"{\"schema\":1,\"clock\":\"steady_clock_nanoseconds\",\"scope\":\"CP active resume segments; no GPU duration\",\"lost_detail_chunks\":%" PRIu64 ",\"unattributed_table_ns\":%" PRIu64 ",\"instrumentation_ns\":%" PRIu64 ",\"instrumentation_calls\":%" PRIu64 ",\"rows\":[",lost.load(),overflow_ns.load(),overhead.load(),calls.load());
  bool comma=false;for(auto& r:rows)if(r.used){fprintf(f,"%s{\"ticket\":%" PRIu64 ",\"frame\":%u,\"route\":%u,\"opcode\":%u,\"ns\":%" PRIu64 ",\"segments\":%" PRIu64 "}",comma?",":"",r.ticket,r.frame,r.route,r.opcode,r.ns,r.segments);comma=true;}

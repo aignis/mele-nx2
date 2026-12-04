@@ -37,6 +37,9 @@ assert len(set(checksums))==1
 pairs=[]
 for off,on in zip(report['local'][2::2],report['local'][3::2]):pairs.append({'off_ns':off['ns'],'on_ns':on['ns'],'ratio':on['ns']/off['ns']})
 report['pairs']=pairs
+path=out/'crossframe';p=subprocess.run([str(exe),str(path),'crossframe'],capture_output=True,text=True,timeout=60);assert p.returncode==0,p.stderr
+data=json.loads(pathlib.Path(str(path)+'.profile.json').read_text());ns=sum(r['ns'] for r in data['rows']);assert 1_000_000<ns<25_000_000,ns
+report['cross_thread_frame_stop_ns']=ns
 report['limits']=['Controlled CPU producer, no real GPU or physical Switch timing.','State changes count executed Set*Reg commands, not register value differences.','Draws count emitted rasterizer draw calls, indirect commands count API calls.','Pipeline count covers graphics/compute guest pipelines, excludes helper pipelines.','Opcode 257 and ticket 0 remain explicitly unattributed; frame 3 is overflow bucket.','Measured instrumentation_ns covers aggregation hook internals; paired wall includes copies, writer, locking and shutdown.']
 (out/'result.json').write_text(json.dumps(report,indent=2)+'\n')
 print('PASS old partial 529 packets; local times, 3-frame saturation, counts, suspended time excluded, eight OFF/ON pairs')
