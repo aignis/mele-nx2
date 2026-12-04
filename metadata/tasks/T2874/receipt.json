@@ -1,0 +1,24 @@
+{
+  "task": "T2874",
+  "status": "ISOLATED_RECIPE_VALIDATED_NOT_BUILT",
+  "inventory_path": "out/t2874-inventory.json",
+  "inventory_sha256": "4ee2f69bda4eaa23c904648be34aa215e97e1ba69c848cfdc3fc2b4b442ca4f4",
+  "base_identity_sha256": "40103e1de28d698c72dd1afc42f2948250d32c7a428cb0c195f369eb13f6e970",
+  "counts": {
+    "corpus": 466,
+    "bridge": 8,
+    "runtime": 60,
+    "archive": 4
+  },
+  "checks": [
+    "All effective selected input hashes verified",
+    "466 generation input hashes plus image verified",
+    "Plan positive case and four rejection cases"
+  ],
+  "limits": [
+    "E1 C++ CLI/ABI pending; no full regeneration or compilation",
+    "No NRO, integration, Thor or FTP",
+    "Archive-member/semantic fallback audit still required for actual candidate",
+    "Inherited source-to-object provenance incomplete"
+  ]
+}
