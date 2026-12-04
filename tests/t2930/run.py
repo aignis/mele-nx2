@@ -40,7 +40,7 @@ def main():
  for i,f in enumerate(files):
   obj=build/('c'+str(i)+'.o');run(['aarch64-linux-gnu-gcc',*flags,*inc,'-c',f,'-o',obj],'compile-'+str(i)+'.log');objs.append(obj)
  binary=out/'qemu.elf';cxx='/usr/lib/llvm-19/bin/clang++'
- run([cxx,'--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-std=c++17','-static','-O2','-nostdinc++','-nostdlib++','-fno-exceptions','-fno-rtti','-fno-strict-aliasing',*inc,s/'runtime/cpp/hle_reentry.cpp',s/'runtime/cpp/import_ingress.cpp',s/'tree.cpp',s/'tests/t2930/bank.cpp',*objs,'-pthread','-lm','-Wl,--gc-sections,--wrap=host_shim_hit','-Wl,--wrap=pthread_mutex_lock,--wrap=pthread_cond_broadcast,--wrap=pthread_cond_wait','-o',binary],'link.log')
+ run([cxx,'--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-std=c++17','-static','-O2','-nostdinc++','-nostdlib++','-fno-exceptions','-fno-rtti','-fno-strict-aliasing',*inc,s/'runtime/cpp/hle_reentry.cpp',s/'runtime/cpp/import_ingress.cpp',s/'tree.cpp',s/'tests/t2930/bank.cpp',*objs,'-pthread','-lm','-Wl,--gc-sections','-Wl,--wrap=pthread_mutex_lock,--wrap=pthread_cond_broadcast,--wrap=pthread_cond_wait','-o',binary],'link.log')
  runs=[]
  with open('/home/icasula/qemu-bank.lock','a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX)
@@ -56,3 +56,4 @@ def main():
  receipt=dict(task='T2930',status='CONTRACT_BANK_READY_REAL_STUB_FAILS',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['Scripted positive is checker self-test only, not a registry implementation or normal process exit integration.','Two emitted function entries use fixture memory and unspecified argument registers; callback ABI is void(void), return values only distinguish executed paths.','Production sources and adapter reused. Inherited object provenance remains partial.'])
  (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'status':receipt['status'],'runs':runs}))
 if __name__=='__main__':main()
+
