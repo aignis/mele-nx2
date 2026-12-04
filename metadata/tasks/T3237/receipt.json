@@ -1,0 +1,2815 @@
+{
+  "task": "T3237",
+  "status": "PASS_APPROVED_6AA0_EIGHT_WRITER_BANK_VISUAL",
+  "nro": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t3232/T3158-T3232-ME1.nro",
+    "sha256": "6aa0dcba25e0b43d13c5fc94bda47e8355467a3472d1f1ed43674b5450fcb0e3",
+    "bytes": 137322552
+  },
+  "cases": [
+    {
+      "task": "T3237",
+      "status": "PASS_LEGIBLE_CLOSED_MENU_AND_2S",
+      "nro": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3232/T3158-T3232-ME1.nro",
+        "sha256": "6aa0dcba25e0b43d13c5fc94bda47e8355467a3472d1f1ed43674b5450fcb0e3",
+        "bytes": 137322552
+      },
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3232/switch-nx2.elf",
+        "sha256": "c39013991aba4c79e6f34c410b831c61ce521af06002e418383f148479f59334",
+        "bytes": 246003248
+      },
+      "bank": {
+        "execution": "bank_selected_code",
+        "nro_sha256": "6aa0dcba25e0b43d13c5fc94bda47e8355467a3472d1f1ed43674b5450fcb0e3",
+        "binary_sha256": "d5214a679b27f6cdb39f1942279b7a3c374f7aa3c5aa6e1d9c3a4151b1b9e29c",
+        "sources": "/mnt/v/masseffect/me1-sw2/out/t3237/visual-bank/visual-source-bindings.json",
+        "sources_sha256": "2bd6478c98b3c86636d301f43d43593d582a1a071bc46deca1401628d02ef64c",
+        "actual_nro_execution": false,
+        "mocked_components": [
+          "Synthetic scene/GPU, OS CPU endpoints and sensors",
+          "Native bank framebuffer publication replaces Vulkan presentation",
+          "Default HUD=1, menu closed; exact selected formatter and HUD rasterizer"
+        ]
+      },
+      "trace": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3237/visual-bank/run-complete-4e0217cced9f47288e454b86001dfa25/visual-trace.jsonl",
+        "sha256": "a9c699fa179073172a893d412214c7f209d7c4ed857c2cf194f42ab37ded6a96"
+      },
+      "dwell_ms": 2138,
+      "final_revision": 0,
+      "images": [
+        {
+          "phase": "progress",
+          "path": "/mnt/v/masseffect/me1-sw2/out/png/t3237-6aa0dcba25e0-progress.png",
+          "sha256": "38bd08279c27073aafdefde6ecf1c891b07e8df8c0672d807991c25c139cbc5b",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "sequence": 0,
+          "text": "FPS 0.0 0.0ms 1%LOW 0.0 SHADERS(0)\n\nCPU 0 GPU 0 EMC 0 MHZ RC 00000000\nSCENE: rechazada; CP manual continua\nCaptura en curso - 1/3\nclk_gpu_mhz 0\nAPM rc --\nPASE (escena sin identificar) sin medida\nSOLICITADA sin dato | SALIDA 1280x720\nGUEST principal CPU sin medida ms ultimo frame\nGUEST transcurrida sin medida ms ultimo frame\nCP CPU consumida sin medida ms ultimo frame\nCP transcurrida sin medida ms ultimo frame\nGPU transcurrida sin medida ms/submit\nCONFIG sin verificar | pase draw 0 edad 0 ms",
+          "status_text": "Captura en curso - 1/3",
+          "manual_legibility": "PASS: complete capture status and error 28 legible; basic HUD=1, menu closed, no clipping of capture text"
+        },
+        {
+          "phase": "result",
+          "path": "/mnt/v/masseffect/me1-sw2/out/png/t3237-6aa0dcba25e0-guardada.png",
+          "sha256": "26c746664bcb9e3a702c9efb3bae0c0c9236cbb7fb69ae56e59ee29897f28e88",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "sequence": 1,
+          "text": "FPS 0.0 0.0ms 1%LOW 0.0 SHADERS(0)\n\nCPU 0 GPU 0 EMC 0 MHZ RC 00000000\nSCENE: rechazada; CP manual continua\nCaptura guardada - 3/3\nclk_gpu_mhz 0\nAPM rc --\nPASE (escena sin identificar) sin medida\nSOLICITADA sin dato | SALIDA 1280x720\nGUEST principal CPU sin medida ms ultimo frame\nGUEST transcurrida sin medida ms ultimo frame\nCP CPU consumida sin medida ms ultimo frame\nCP transcurrida sin medida ms ultimo frame\nGPU transcurrida sin medida ms/submit\nCONFIG sin verificar | pase draw 0 edad 0 ms",
+          "status_text": "Captura guardada - 3/3",
+          "manual_legibility": "PASS: complete capture status and error 28 legible; basic HUD=1, menu closed, no clipping of capture text"
+        }
+      ],
+      "limits": "Bank-selected-code images do not attest execution of the NRO. Inspect full text in both PNGs before accepting legibility.",
+      "exit": {
+        "kind": "exit_decision",
+        "time_ms": 82954,
+        "revision": 0,
+        "allow_exit": true,
+        "writers_closed": true,
+        "expected_streams": 8,
+        "finished_streams": 8,
+        "open_streams": 0,
+        "error_code": 0
+      }
+    },
+    {
+      "task": "T3237",
+      "status": "PASS_LEGIBLE_CLOSED_MENU_AND_2S",
+      "nro": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3232/T3158-T3232-ME1.nro",
+        "sha256": "6aa0dcba25e0b43d13c5fc94bda47e8355467a3472d1f1ed43674b5450fcb0e3",
+        "bytes": 137322552
+      },
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3232/switch-nx2.elf",
+        "sha256": "c39013991aba4c79e6f34c410b831c61ce521af06002e418383f148479f59334",
+        "bytes": 246003248
+      },
+      "bank": {
+        "execution": "bank_selected_code",
+        "nro_sha256": "6aa0dcba25e0b43d13c5fc94bda47e8355467a3472d1f1ed43674b5450fcb0e3",
+        "binary_sha256": "d5214a679b27f6cdb39f1942279b7a3c374f7aa3c5aa6e1d9c3a4151b1b9e29c",
+        "sources": "/mnt/v/masseffect/me1-sw2/out/t3237/visual-bank/visual-source-bindings.json",
+        "sources_sha256": "2bd6478c98b3c86636d301f43d43593d582a1a071bc46deca1401628d02ef64c",
+        "actual_nro_execution": false,
+        "mocked_components": [
+          "Synthetic scene/GPU, OS CPU endpoints and sensors",
+          "Native bank framebuffer publication replaces Vulkan presentation",
+          "Default HUD=1, menu closed; exact selected formatter and HUD rasterizer"
+        ]
+      },
+      "trace": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3237/visual-bank/run-frame-failure-1796404789413208594/visual-trace.jsonl",
+        "sha256": "5aa2259a23bbd05a75b2773f698b8d694fd3c8f148af17b25290c19f03e1efc1"
+      },
+      "dwell_ms": 2137,
+      "final_revision": 1,
+      "images": [
+        {
+          "phase": "progress",
+          "path": "/mnt/v/masseffect/me1-sw2/out/png/t3237-6aa0dcba25e0-progress.png",
+          "sha256": "38bd08279c27073aafdefde6ecf1c891b07e8df8c0672d807991c25c139cbc5b",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "sequence": 0,
+          "text": "FPS 0.0 0.0ms 1%LOW 0.0 SHADERS(0)\n\nCPU 0 GPU 0 EMC 0 MHZ RC 00000000\nSCENE: rechazada; CP manual continua\nCaptura en curso - 1/3\nclk_gpu_mhz 0\nAPM rc --\nPASE (escena sin identificar) sin medida\nSOLICITADA sin dato | SALIDA 1280x720\nGUEST principal CPU sin medida ms ultimo frame\nGUEST transcurrida sin medida ms ultimo frame\nCP CPU consumida sin medida ms ultimo frame\nCP transcurrida sin medida ms ultimo frame\nGPU transcurrida sin medida ms/submit\nCONFIG sin verificar | pase draw 0 edad 0 ms",
+          "status_text": "Captura en curso - 1/3",
+          "manual_legibility": "PASS: complete capture status and error 28 legible; basic HUD=1, menu closed, no clipping of capture text"
+        },
+        {
+          "phase": "result",
+          "path": "/mnt/v/masseffect/me1-sw2/out/png/t3237-6aa0dcba25e0-incompleta.png",
+          "sha256": "76021f29058c119f2473a485b0d15f26b72283b865786562224997f99b227f13",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "sequence": 1,
+          "text": "FPS 0.0 0.0ms 1%LOW 0.0 SHADERS(0)\n\nCPU 0 GPU 0 EMC 0 MHZ RC 00000000\nSCENE: rechazada; CP manual continua\nCaptura incompleta - 3/3\nflush (error 28)\nclk_gpu_mhz 0\nAPM rc --\nPASE (escena sin identificar) sin medida\nSOLICITADA sin dato | SALIDA 1280x720\nGUEST principal CPU sin medida ms ultimo frame\nGUEST transcurrida sin medida ms ultimo frame\nCP CPU consumida sin medida ms ultimo frame\nCP transcurrida sin medida ms ultimo frame\nGPU transcurrida sin medida ms/submit\nCONFIG sin verificar | pase draw 0 edad 0 ms",
+          "status_text": "Captura incompleta - 3/3\nflush (error 28)",
+          "manual_legibility": "PASS: complete capture status and error 28 legible; basic HUD=1, menu closed, no clipping of capture text"
+        }
+      ],
+      "limits": "Bank-selected-code images do not attest execution of the NRO. Inspect full text in both PNGs before accepting legibility.",
+      "exit": {
+        "kind": "exit_decision",
+        "time_ms": 85476,
+        "revision": 1,
+        "allow_exit": true,
+        "writers_closed": true,
+        "expected_streams": 8,
+        "finished_streams": 8,
+        "open_streams": 0,
+        "error_code": 28
+      }
+    }
+  ],
+  "helper_source": {
+    "commit": "86a8de8bb173316ce733e4641f4ef556904bbbd3",
+    "templates": {
+      "visual_bank.py": "2a6447fef1f1f3cf3cabc5dd5f42726a89d4c2f6068ad0499dec72369d36d797",
+      "visual.cpp": "27990cd9fafc420484b49285b7ae05ca28cdae0c4fef48e329b21ac0946a0666",
+      "hud_facade.cpp": "571f4306d98cb0d8f02fd621aa1d3699e3bb873f0d56c47f7cfd1769f938283a",
+      "frame_fault.cpp": "aab532321e463969f30ab5e7db4fffea97bcc6d5109e5fc00991a1284af0f521",
+      "bind.py": "a5b8bc6e27015bcca344c0fed3f6883bafab7c4e54294570afd2758821743059"
+    },
+    "E2_bank_commit": "86ba09c3"
+  },
+  "source_bindings": [
+    {
+      "member": "t3039_cpu_sample.o",
+      "git_path": "runtime/switch/source/t2736/cpu_sample.cpp",
+      "source_commit": "c9c2285594cae4c1e9c90ceb191421e46f8eaadb",
+      "source_sha256": "b167785a199a4034f0a9b523214a235920d323fb56f85bd0b694fcfc1d4639f8",
+      "bank_source_sha256": "b167785a199a4034f0a9b523214a235920d323fb56f85bd0b694fcfc1d4639f8",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "t3018_profile.o",
+      "git_path": "runtime/switch/source/t2736/profile.cpp",
+      "source_commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+      "source_sha256": "32bff691f9d7ceff57cfa2a778fe121f9ab7e35eb4174495a086214842c9b281",
+      "bank_source_sha256": "32bff691f9d7ceff57cfa2a778fe121f9ab7e35eb4174495a086214842c9b281",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "t3161_joint.o",
+      "git_path": "runtime/switch/source/t3161_joint.cpp",
+      "source_commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+      "source_sha256": "4d86aadabd8879806adf0876aad158af9a6a241e7e4ab66f236556ed883e0c56",
+      "bank_source_sha256": "4d86aadabd8879806adf0876aad158af9a6a241e7e4ab66f236556ed883e0c56",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_capture_context.o",
+      "git_path": "runtime/switch/source/lift_capture_context.c",
+      "source_commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+      "source_sha256": "66fc3d546a3202a20f9e913294fd47c1f58b528ee61044efc80f1451cbcbd14d",
+      "bank_source_sha256": "66fc3d546a3202a20f9e913294fd47c1f58b528ee61044efc80f1451cbcbd14d",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_capture_exit.o",
+      "git_path": "runtime/switch/source/lift_capture_exit.c",
+      "source_commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+      "source_sha256": "43947e75433d2c33738a75055f57aacba6be842d9a5577763f70a9b643007fc9",
+      "bank_source_sha256": "3f02e9168aeb559bfbc0335c9979f512e9db55659cd748ed8938a00e59e39e70",
+      "matches_selected_source": true,
+      "append_only_test_accessors": true
+    },
+    {
+      "member": "lift_overlay.o",
+      "git_path": "runtime/switch/source/lift_overlay.c",
+      "source_commit": "332583aa19a1936a149e528866fcabd76f09f165",
+      "source_sha256": "aab1850d018d1435b957724f799025deda2e687a50ffe124db6a785e7ff9069e",
+      "bank_source_sha256": "aab1850d018d1435b957724f799025deda2e687a50ffe124db6a785e7ff9069e",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_session.o",
+      "git_path": "runtime/switch/source/lift_session.c",
+      "source_commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+      "source_sha256": "e2502961782fb58136ba1be5c124b96ac31689b11b72f36e5fb79031cdfbe318",
+      "bank_source_sha256": "e2502961782fb58136ba1be5c124b96ac31689b11b72f36e5fb79031cdfbe318",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_nro_io.o",
+      "git_path": "runtime/switch/source/lift_nro_io.c",
+      "source_commit": "e9841e3a677a15f4da451e5ab384046a37e8941e",
+      "source_sha256": "71be64ce9c5cc71e928afeefd21d400a18c068e229fe70f40ccf8dfba0e4ad5e",
+      "bank_source_sha256": "71be64ce9c5cc71e928afeefd21d400a18c068e229fe70f40ccf8dfba0e4ad5e",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "runtime_lift.o",
+      "git_path": "runtime/switch/source/runtime_lift.c",
+      "source_commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+      "source_sha256": "bf2810bf670bc249ad14f888991cd34d199983d949ea3b8f6501ae850ce18271",
+      "bank_source_sha256": "bf2810bf670bc249ad14f888991cd34d199983d949ea3b8f6501ae850ce18271",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_calibration.o",
+      "git_path": "runtime/switch/source/lift_calibration.c",
+      "source_commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+      "source_sha256": "88fa5beed81617f5402cdf21bb27be2744bb239ad2d996d31352b5b760714619",
+      "bank_source_sha256": "88fa5beed81617f5402cdf21bb27be2744bb239ad2d996d31352b5b760714619",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_scene_observe.o",
+      "git_path": "runtime/switch/source/lift_scene_observe.c",
+      "source_commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+      "source_sha256": "24dce4f9d5b968758b7980a67f80f2a5aa0fda837a2193966352264814b886f7",
+      "bank_source_sha256": "24dce4f9d5b968758b7980a67f80f2a5aa0fda837a2193966352264814b886f7",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_scene_switch.o",
+      "git_path": "runtime/switch/source/lift_scene_switch.c",
+      "source_commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+      "source_sha256": "867b9b48f9c40d04d65b6bde5357a3c26c544f299474887de49c034327d19812",
+      "bank_source_sha256": "867b9b48f9c40d04d65b6bde5357a3c26c544f299474887de49c034327d19812",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_threads.o",
+      "git_path": "runtime/switch/source/lift_threads.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "c602c947192706a8a080fc5fed24ec41b80ce5f8177dc752f15bda4af2cb9476",
+      "bank_source_sha256": "c602c947192706a8a080fc5fed24ec41b80ce5f8177dc752f15bda4af2cb9476",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_vc_pthread_stack.o",
+      "git_path": "runtime/switch/source/lift_vc_pthread_stack.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "bd7c6eba2cc9f6151ed4e62acf392432c19fe95dd5859187b011b3a6b11c5b79",
+      "bank_source_sha256": "bd7c6eba2cc9f6151ed4e62acf392432c19fe95dd5859187b011b3a6b11c5b79",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_2c0.o",
+      "git_path": "runtime/switch/source/lift_2c0.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "be4b7a6d2a5dcb90ab9973c5987fbe393eb4272609d6a84256ce4e816947173e",
+      "bank_source_sha256": "be4b7a6d2a5dcb90ab9973c5987fbe393eb4272609d6a84256ce4e816947173e",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_job_memory.o",
+      "git_path": "runtime/switch/source/lift_job_memory.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "7b5961471b6dfed7ec1e92cc06703d0a7dd23df3590871fc771546f758be1dbd",
+      "bank_source_sha256": "7b5961471b6dfed7ec1e92cc06703d0a7dd23df3590871fc771546f758be1dbd",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_audio_sw2.o",
+      "git_path": "runtime/switch/source/lift_audio_sw2.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "b99c9785635db3e3707b5e9dfdafdffc0b69eeb143b6b4fbdc7230cc3c9a9899",
+      "bank_source_sha256": "b99c9785635db3e3707b5e9dfdafdffc0b69eeb143b6b4fbdc7230cc3c9a9899",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_sync.o",
+      "git_path": "runtime/switch/source/lift_sync.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "4ef88f97c0fbdbe670feb4e33c9d21f20b6a4247731fbca7f4360d7c9af66157",
+      "bank_source_sha256": "4ef88f97c0fbdbe670feb4e33c9d21f20b6a4247731fbca7f4360d7c9af66157",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_terminal_record.o",
+      "git_path": "runtime/switch/source/lift_terminal_record.c",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_sha256": "914d6ba9a74fa9ce29c3e3706d8392554f24cd3a6e94e9f510a7e4091e6680e1",
+      "bank_source_sha256": "914d6ba9a74fa9ce29c3e3706d8392554f24cd3a6e94e9f510a7e4091e6680e1",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "r0v3_capture.o",
+      "git_path": "runtime/switch/source/t2736/capture.cpp",
+      "source_commit": "034781d134d53df15a88cfded2477379a4748428",
+      "source_sha256": "b047d742e04d7a9ac2dad8137a46d6194f309c02428924a3bcf021df1a5aade4",
+      "bank_source_sha256": "b047d742e04d7a9ac2dad8137a46d6194f309c02428924a3bcf021df1a5aade4",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "t3187_frame.o",
+      "git_path": "runtime/switch/source/t3187_frame.cpp",
+      "source_commit": "bbdcfd6ef2e023b0c0def34485dee47c5422ace9",
+      "source_sha256": "c555490ab63fbe4476710c44b8ec034afa3460ed7cd07e687c712b3b1321380b",
+      "bank_source_sha256": "c555490ab63fbe4476710c44b8ec034afa3460ed7cd07e687c712b3b1321380b",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    },
+    {
+      "member": "lift_heap.o",
+      "git_path": "runtime/switch/source/lift_heap.c",
+      "source_commit": "ce42006e286c92282e181d67fd50049ec153d56c",
+      "source_sha256": "b69cde17c860bf8b122aba9752b6a8c294c2a221b11ade3e781834b388573516",
+      "bank_source_sha256": "b69cde17c860bf8b122aba9752b6a8c294c2a221b11ade3e781834b388573516",
+      "matches_selected_source": true,
+      "append_only_test_accessors": false
+    }
+  ],
+  "fault": {
+    "status": "PASS_EIGHTH_WRITER_IO_FAILURE",
+    "run": "/mnt/v/masseffect/me1-sw2/out/t3237/visual-bank/run-frame-failure-1796404789413208594",
+    "fault": "--wrap=fopen redirects only frame-cpu-waits.jsonl to /dev/full; selected writer and close/error controller unchanged"
+  },
+  "scope": "Actual selected eight-writer control/formatter in QEMU; simulated hardware and native software framebuffer; NRO not executed.",
+  "approved_candidate_binding": {
+    "candidate-binding.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3237\\candidate-binding.json",
+      "sha256": "327785d1655a6748238b141edd14d8182c6db3a0b7eb96b0a360880b68cc46ee"
+    },
+    "candidate-binding-after.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3237\\candidate-binding-after.json",
+      "sha256": "327785d1655a6748238b141edd14d8182c6db3a0b7eb96b0a360880b68cc46ee"
+    }
+  },
+  "mapped_inputs": [
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/backend.cpp.o",
+      "sha256": "a67cc8518bb6baa59cd60989c03adf6a61976b30c9323e6e163198ab37c744e2",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/backend.cpp.o.receipt.json",
+      "receipt_sha256": "55cf7e608b9ae58d353a76203a1ab2fca53c6e0c828d0558550748011a22f306",
+      "map_origin": "/mnt/v/masseffect/me1-sw2/out/t3216/libvideocore-t3216.a(backend.cpp.o)",
+      "kept_executable_spans": [
+        {
+          "section": ".text.unlikely._ZN5T27364FailEj.part.0",
+          "address": 700,
+          "bytes": 52
+        },
+        {
+          "section": ".text.unlikely._ZNSt15__exception_ptr13exception_ptraSEOS0_.isra.0",
+          "address": 752,
+          "bytes": 48
+        },
+        {
+          "section": ".text.unlikely._ZN3fmt3v1212report_errorEPKc",
+          "address": 800,
+          "bytes": 92
+        },
+        {
+          "section": ".text.unlikely._ZZZN5T20045QueueIN6AmdGpu9LiverpoolEE7EnqueueIPFbmmEEEvRS2_RbPK10LiftVcSpanjSB_jPFiPvPS9_jSD_jPSC_EPFvSC_ESC_T_ENKUlRSA_bjE_clESK_bjENKUlPKcE_clESN_",
+          "address": 892,
+          "bytes": 540
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D_t488_present_requires_finish",
+          "address": 641568,
+          "bytes": 840
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I_t488_present_requires_finish",
+          "address": 671456,
+          "bytes": 212
+        },
+        {
+          "section": ".text._ZN2T87Profile3NowEv",
+          "address": 107570336,
+          "bytes": 12
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L5rangeEmm",
+          "address": 107570368,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_17Context5drainEvEUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107570432,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L19apply_invalidationsERNS6_7ContextEbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107570464,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZNS6_L13output_bufferERNS6_7ContextEjPKcbENKUlmE_clEmEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107570496,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107570528,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE0_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107570560,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ15lift_vc_presentENKUlvE_clEvEUlvE0_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107570592,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ25lift_vc_invalidate_memoryENKUlvE_clEvEUlvE_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107570624,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": 107570656,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": 107570688,
+          "bytes": 24
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": 107570720,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": 107570752,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": 107570784,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": 107570816,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_17Context5drainEvEUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107570848,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L19apply_invalidationsERNS6_7ContextEbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107570880,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZNS6_L13output_bufferERNS6_7ContextEjPKcbENKUlmE_clEmEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107570912,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107570944,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE0_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107570976,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ15lift_vc_presentENKUlvE_clEvEUlvE0_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107571008,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ25lift_vc_invalidate_memoryENKUlvE_clEvEUlvE_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107571040,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": 107571072,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": 107571104,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN3fmt3v1212format_errorD2Ev",
+          "address": 107571136,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZN3fmt3v1212format_errorD0Ev",
+          "address": 107571168,
+          "bytes": 52
+        },
+        {
+          "section": ".text.__tcf_ZZNSt8__detail18__waiter_pool_base6_S_forEPKvE3__w",
+          "address": 107571232,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L7requireEbPKc",
+          "address": 107571296,
+          "bytes": 88
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L11clear_arenaEv",
+          "address": 107571392,
+          "bytes": 208
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L9log_errorEPKcS1_",
+          "address": 107571616,
+          "bytes": 56
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L15videoout_formatEN9Libraries8VideoOut11PixelFormatE",
+          "address": 107571680,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15counting_bufferIcE4growERNS1_6bufferIcEEm",
+          "address": 107571872,
+          "bytes": 32
+        },
+        {
+          "section": ".text._ZN3fmt3v1219basic_memory_bufferIiLm500ENS0_6detail9allocatorIiEEE4growERNS2_6bufferIiEEm",
+          "address": 107571904,
+          "bytes": 204
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIZN12Candidate1156FreezeEPKcS4_EUlvE_JEEvRSt9once_flagOT_DpOT0_EUlvE_E10_M_managerERSt9_Any_dataRKSF_St18_Manager_operation",
+          "address": 107572128,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIZN6VA135411FreezeGuardEPKcEUlvE_JEEvRSt9once_flagOT_DpOT0_EUlvE_E10_M_managerERSt9_Any_dataRKSF_St18_Manager_operation",
+          "address": 107572192,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZN3fmt3v1219basic_memory_bufferIcLm500ENS0_6detail9allocatorIcEEE4growERNS2_6bufferIcEEm",
+          "address": 107572256,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZN3fmt3v1219basic_memory_bufferIjLm32ENS0_6detail9allocatorIjEEE4growERNS2_6bufferIjEEm",
+          "address": 107572448,
+          "bytes": 204
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": 107572672,
+          "bytes": 112
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": 107572800,
+          "bytes": 96
+        },
+        {
+          "section": ".text._ZN3fmt3v1219basic_memory_bufferIcLm250ENS0_6detail9allocatorIcEEE4growERNS2_6bufferIcEEm",
+          "address": 107572896,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZZZN12_GLOBAL__N_1L18start_cache_writerERNS_7ContextEENKUlSt10stop_tokenE_clES2_ENUlPvE_4_FUNES4_",
+          "address": 107573088,
+          "bytes": 32
+        },
+        {
+          "section": ".text._ZNSt6vectorI10LiftVcSpanSaIS0_EE13_M_assign_auxIPKS0_EEvT_S6_St20forward_iterator_tag.isra.0",
+          "address": 107573120,
+          "bytes": 348
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6bigintlSEi.isra.0",
+          "address": 107573472,
+          "bytes": 200
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEED2Ev",
+          "address": 107573696,
+          "bytes": 84
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN10Journal1155StartEPKcS5_EUlSt10stop_tokenE_S6_EEEEED2Ev",
+          "address": 107573792,
+          "bytes": 84
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEED0Ev",
+          "address": 107573888,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN10Journal1155StartEPKcS5_EUlSt10stop_tokenE_S6_EEEEED0Ev",
+          "address": 107574016,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN3fmt3v1212format_facetISt6localeED2Ev",
+          "address": 107574144,
+          "bytes": 132
+        },
+        {
+          "section": ".text._ZN3fmt3v1212format_facetISt6localeED0Ev",
+          "address": 107574304,
+          "bytes": 144
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZZN12_GLOBAL__N_17Context5drainEvENKUlvE_clEvEUlvE_EclEv",
+          "address": 107574464,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZNS6_L13output_bufferERNS6_7ContextEjPKcbENKUlmE_clEmEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107574688,
+          "bytes": 296
+        },
+        {
+          "section": ".text._ZNSt10stop_token13_Stop_state_t15_M_request_stopEv.isra.0",
+          "address": 107575008,
+          "bytes": 540
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L19apply_invalidationsERNS6_7ContextEbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107575552,
+          "bytes": 468
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIiSt4pairIKiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt10_Select1stIS8_ESt4lessIiESaIS8_EE8_M_eraseEPSt13_Rb_tree_nodeIS8_E.isra.0",
+          "address": 107576032,
+          "bytes": 640
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ25lift_vc_invalidate_memoryENKUlvE_clEvEUlvE_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107576672,
+          "bytes": 428
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_",
+          "address": 107577120,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZNSt7__cxx119to_stringEj",
+          "address": 107577248,
+          "bytes": 524
+        },
+        {
+          "section": ".text._ZN5T27364EmitEjPKvS1_S1_mS1_mmjmS1_m",
+          "address": 107577792,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZNSt10stop_token13_Stop_state_t20_M_release_ownershipEv",
+          "address": 107577984,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZNSt11stop_sourceD2Ev",
+          "address": 107578016,
+          "bytes": 56
+        },
+        {
+          "section": ".text._ZNSt7jthreadD2Ev",
+          "address": 107578080,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZNSt9once_flag18_Prepare_executionD2Ev",
+          "address": 107578272,
+          "bytes": 68
+        },
+        {
+          "section": ".text._ZN5T30594StopEv",
+          "address": 107578368,
+          "bytes": 624
+        },
+        {
+          "section": ".text._ZN6VA13544EmitERKNS_3RowEPKc",
+          "address": 107579008,
+          "bytes": 464
+        },
+        {
+          "section": ".text._ZN6VA13548GuardLogEPKc",
+          "address": 107579488,
+          "bytes": 380
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIZN6VA135411FreezeGuardEPKcEUlvE_JEEvRSt9once_flagOT_DpOT0_EUlvE_E9_M_invokeERKSt9_Any_data",
+          "address": 107579872,
+          "bytes": 268
+        },
+        {
+          "section": ".text._ZN10Journal1156RecordEiPKc",
+          "address": 107580160,
+          "bytes": 444
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN10Journal1155StartEPKcS5_EUlSt10stop_tokenE_S6_EEEEE6_M_runEv",
+          "address": 107580608,
+          "bytes": 256
+        },
+        {
+          "section": ".text._ZN12Candidate1158EvidenceEPKcz",
+          "address": 107580864,
+          "bytes": 264
+        },
+        {
+          "section": ".text._ZN2T87Profile9Snapshots5ErrorEPKcS3_",
+          "address": 107581152,
+          "bytes": 120
+        },
+        {
+          "section": ".text._ZN4T6334LineEP7__sFILEPKcz",
+          "address": 107581280,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN4T6335FlushEP7__sFILE",
+          "address": 107581504,
+          "bytes": 796
+        },
+        {
+          "section": ".text._ZN2T815HudMeasurements6FormatEPcmRK17T8HudMeasurementsjj",
+          "address": 107582304,
+          "bytes": 1160
+        },
+        {
+          "section": ".text.t8_hud_measurements_snapshot",
+          "address": 107583488,
+          "bytes": 412
+        },
+        {
+          "section": ".text._ZN4T5214SkipENS_6ReasonE",
+          "address": 107583904,
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail12needs_escapeEj",
+          "address": 107583968,
+          "bytes": 628
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6bigint8multiplyEj",
+          "address": 107584608,
+          "bytes": 152
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail11add_compareERKNS1_6bigintES4_S4_",
+          "address": 107584768,
+          "bytes": 340
+        },
+        {
+          "section": ".text._ZN6spdlog6logger8sink_it_ERKNS_7details7log_msgE",
+          "address": 107585120,
+          "bytes": 244
+        },
+        {
+          "section": ".text._ZN2T86FpsHud15RasterizeBannerEPhRKNS0_7HudRectEPKcbb",
+          "address": 107585376,
+          "bytes": 2508
+        },
+        {
+          "section": ".text._ZN2T86FpsHud5State18UpdateAndRasterizeEm10VkExtent2D8VkFormatPh",
+          "address": 107587904,
+          "bytes": 2292
+        },
+        {
+          "section": ".text.t488_present_requires_finish",
+          "address": 107590208,
+          "bytes": 16
+        },
+        {
+          "section": ".text.lift_vc_note_fast_invalidation",
+          "address": 107590240,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_vkpc_format",
+          "address": 107590272,
+          "bytes": 672
+        },
+        {
+          "section": ".text.lift_vc_profile_error_snapshot",
+          "address": 107590944,
+          "bytes": 168
+        },
+        {
+          "section": ".text.lift_capture_present_trace_adopt",
+          "address": 107591136,
+          "bytes": 104
+        },
+        {
+          "section": ".text.lift_vc_present_mark",
+          "address": 107591264,
+          "bytes": 240
+        },
+        {
+          "section": ".text.lift_vc_present_close",
+          "address": 107591520,
+          "bytes": 120
+        },
+        {
+          "section": ".text.lift_vc_present_boundary",
+          "address": 107591648,
+          "bytes": 204
+        },
+        {
+          "section": ".text.lift_vc_present_snapshot",
+          "address": 107591872,
+          "bytes": 148
+        },
+        {
+          "section": ".text.lift_vc_profile_snapshot",
+          "address": 107592032,
+          "bytes": 132
+        },
+        {
+          "section": ".text.lift_vc_shutdown_set_fatal_sink",
+          "address": 107592192,
+          "bytes": 80
+        },
+        {
+          "section": ".text.lift_vc_shutdown_snapshot",
+          "address": 107592288,
+          "bytes": 100
+        },
+        {
+          "section": ".text.lift_vc_gpu_hash_metrics",
+          "address": 107592416,
+          "bytes": 84
+        },
+        {
+          "section": ".text.lift_overlay_diagnostic_line",
+          "address": 107592512,
+          "bytes": 464
+        },
+        {
+          "section": ".text.lift_overlay_diagnostic_action",
+          "address": 107592992,
+          "bytes": 1088
+        },
+        {
+          "section": ".text.t8_phase0_counters",
+          "address": 107594080,
+          "bytes": 196
+        },
+        {
+          "section": ".text.t497_cp_counters",
+          "address": 107594304,
+          "bytes": 104
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EPKcmRKS3_",
+          "address": 107594432,
+          "bytes": 192
+        },
+        {
+          "section": ".text._ZNSt6vectorIhSaIhEE6resizeEm",
+          "address": 107594624,
+          "bytes": 412
+        },
+        {
+          "section": ".text._ZN5T30776RecordC2EPK10LiftVcSpanjS3_jm",
+          "address": 107595040,
+          "bytes": 1120
+        },
+        {
+          "section": ".text._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv",
+          "address": 107596160,
+          "bytes": 88
+        },
+        {
+          "section": ".text._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv",
+          "address": 107596256,
+          "bytes": 100
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZZN12_GLOBAL__N_17Context5drainEvENKUlvE_clEvEUlvE_ED2Ev",
+          "address": 107596384,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZZN12_GLOBAL__N_17Context5drainEvENKUlvE_clEvEUlvE_ED0Ev",
+          "address": 107596512,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_17ContextD2Ev",
+          "address": 107596704,
+          "bytes": 1760
+        },
+        {
+          "section": ".text._ZNSt6vectorIS_IjSaIjEESaIS1_EED2Ev",
+          "address": 107598464,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN5T200411CaptureCopyEPvP10LiftVcSpanjS2_jPS0_",
+          "address": 107598592,
+          "bytes": 612
+        },
+        {
+          "section": ".text._ZSt26__atomic_wait_address_bareIZNSt18__atomic_semaphore10_M_acquireEvEUlvE_EvPKmT_",
+          "address": 107599232,
+          "bytes": 376
+        },
+        {
+          "section": ".text._ZNSt11unique_lockISt5mutexE6unlockEv",
+          "address": 107599616,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZN6VA13544DumpEPKc",
+          "address": 107599680,
+          "bytes": 444
+        },
+        {
+          "section": ".text._ZN5T30593EndENS_5FrameEi",
+          "address": 107600128,
+          "bytes": 900
+        },
+        {
+          "section": ".text.lift_vc_register_buffers",
+          "address": 107601056,
+          "bytes": 1420
+        },
+        {
+          "section": ".text._ZSt9call_onceIZN6VA135411FreezeGuardEPKcEUlvE_JEEvRSt9once_flagOT_DpOT0_",
+          "address": 107602496,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZSt9call_onceIZN12Candidate1156FreezeEPKcS2_EUlvE_JEEvRSt9once_flagOT_DpOT0_",
+          "address": 107602784,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZNSt10unique_ptrINSt10filesystem7__cxx114path5_List5_ImplENS3_13_Impl_deleterEED2Ev",
+          "address": 107603072,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6bufferIcE9push_backERKc",
+          "address": 107603104,
+          "bytes": 96
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail13format_dragonENS1_8basic_fpIoEEjiRNS1_6bufferIcEERi.isra.0",
+          "address": 107603200,
+          "bytes": 8956
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18parse_dynamic_specIcEENS1_25parse_dynamic_spec_resultIT_EEPKS4_S7_RiRNS1_7arg_refIS4_EERNS0_13parse_contextIS4_EE",
+          "address": 107612160,
+          "bytes": 688
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeE",
+          "address": 107612864,
+          "bytes": 1316
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6bufferIcE6appendIcEEvPKT_S7_",
+          "address": 107614208,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm",
+          "address": 107614400,
+          "bytes": 372
+        },
+        {
+          "section": ".text._ZN2T85Cache14BuildComponentB5cxx11EPKc",
+          "address": 107614784,
+          "bytes": 816
+        },
+        {
+          "section": ".text._ZN2T85Cache9WriteImplERKNSt10filesystem7__cxx114pathEPKvmPFbPvES8_",
+          "address": 107615616,
+          "bytes": 3324
+        },
+        {
+          "section": ".text._ZN2T85Cache5WriteERKNSt10filesystem7__cxx114pathEPKvmPFbPvES8_",
+          "address": 107618944,
+          "bytes": 536
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEE6_M_runEv",
+          "address": 107619488,
+          "bytes": 2372
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIZNS_7Command9copyImageEN2vk5ImageENS2_11ImageLayoutES3_S4_NS2_10ArrayProxyIKNS2_9ImageCopyEEEE1PEEvmmmmmRKT_m",
+          "address": 107621888,
+          "bytes": 1244
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIZNS_7Command17copyBufferToImageEN2vk6BufferENS2_5ImageENS2_11ImageLayoutENS2_10ArrayProxyIKNS2_15BufferImageCopyEEEE1PEEvmmmmmRKT_m",
+          "address": 107623136,
+          "bytes": 1236
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIZNS_7Command9blitImageEN2vk5ImageENS2_11ImageLayoutES3_S4_NS2_10ArrayProxyIKNS2_9ImageBlitEEENS2_6FilterEE1PEEvmmmmmRKT_m",
+          "address": 107624384,
+          "bytes": 1252
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIN2vk19ImageMemoryBarrier2EEEvmmmmmRKT_m",
+          "address": 107625664,
+          "bytes": 1248
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIN2vk20BufferMemoryBarrier2EEEvmmmmmRKT_m",
+          "address": 107626912,
+          "bytes": 1244
+        },
+        {
+          "section": ".text._ZN11Blackbox1167Command16pipelineBarrier2ERKN2vk14DependencyInfoE",
+          "address": 107628160,
+          "bytes": 236
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L14prepare_outputERNS_7ContextERN9VideoCore5ImageEN2vk6FormatEm",
+          "address": 107628416,
+          "bytes": 1268
+        },
+        {
+          "section": ".text._ZZN12_GLOBAL__N_1L13output_bufferERNS_7ContextEjPKcbENKUlvE_clEv",
+          "address": 107629696,
+          "bytes": 320
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107630016,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_110HudStaging6recordEN2vk13CommandBufferENS1_5ImageENS1_8Extent2DENS1_6FormatEPKc",
+          "address": 107630304,
+          "bytes": 1864
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L16startup_progressEPvRKN4T7918ProgressEPKc",
+          "address": 107632192,
+          "bytes": 2164
+        },
+        {
+          "section": ".text._ZZN12_GLOBAL__N_1L13output_bufferERNS_7ContextEjPKcbENKUlvE0_clEv",
+          "address": 107634368,
+          "bytes": 1852
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE0_EEvS9_OT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107636224,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail17do_format_decimalIcjEEPT_S4_T0_i",
+          "address": 107636512,
+          "bytes": 136
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail17do_format_decimalIcmEEPT_S4_T0_i",
+          "address": 107636672,
+          "bytes": 152
+        },
+        {
+          "section": ".text._ZNSt8__detail9_Map_baseISt17basic_string_viewIcSt11char_traitsIcEESt4pairIKS4_St10shared_ptrIN6spdlog6loggerEEESaISB_ENS_10_Select1stESt8equal_toIS4_ESt4hashIS4_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixEOS4_",
+          "address": 107636832,
+          "bytes": 700
+        },
+        {
+          "section": ".text._ZN5T20045QueueIN6AmdGpu9LiverpoolEE6RetireERS2_",
+          "address": 107637536,
+          "bytes": 536
+        },
+        {
+          "section": ".text._ZNSt12_Vector_baseIN2vk21QueueFamilyPropertiesESaIS1_EED2Ev",
+          "address": 107638080,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZNSt6vectorIN2vk21QueueFamilyPropertiesESaIS1_EE6resizeEm",
+          "address": 107638112,
+          "bytes": 404
+        },
+        {
+          "section": ".text._ZNSt5dequeIN5T20045QueueIN6AmdGpu9LiverpoolEE5BatchESaIS5_EE8pop_backEv",
+          "address": 107638528,
+          "bytes": 328
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail13copy_noinlineIcPKcNS0_14basic_appenderIcEEEET1_T0_S8_S7_",
+          "address": 107638880,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZNSt3_V222condition_variable_any7_UnlockISt11unique_lockISt5mutexEED2Ev",
+          "address": 107639072,
+          "bytes": 184
+        },
+        {
+          "section": ".text._ZNSt3_V222condition_variable_any4waitISt11unique_lockISt5mutexEEEvRT_",
+          "address": 107639264,
+          "bytes": 524
+        },
+        {
+          "section": ".text._ZNSt6vectorISt4pairISt4spanIKjLm18446744073709551615EES3_ESaIS4_EE17_M_default_appendEm",
+          "address": 107639808,
+          "bytes": 320
+        },
+        {
+          "section": ".text._ZN10Journal1155StartEPKcS1_",
+          "address": 107640128,
+          "bytes": 460
+        },
+        {
+          "section": ".text._ZZN12Candidate1156FreezeEPKcS1_ENKUlvE_clEv",
+          "address": 107640608,
+          "bytes": 412
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIZN12Candidate1156FreezeEPKcS4_EUlvE_JEEvRSt9once_flagOT_DpOT0_EUlvE_E9_M_invokeERKSt9_Any_data",
+          "address": 107641024,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm",
+          "address": 107641056,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail7reserveIcEENS0_14basic_appenderIT_EES5_m",
+          "address": 107641184,
+          "bytes": 56
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9dragonbox10to_decimalIfEENS2_10decimal_fpIT_EES5_",
+          "address": 107641248,
+          "bytes": 940
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14write_exponentIcNS0_14basic_appenderIcEEEET0_iS5_",
+          "address": 107642208,
+          "bytes": 512
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9dragonbox10to_decimalIdEENS2_10decimal_fpIT_EES5_",
+          "address": 107642720,
+          "bytes": 1564
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_",
+          "address": 107644288,
+          "bytes": 592
+        },
+        {
+          "section": ".text._ZNSt5dequeIN6Vulkan9Scheduler9PendingOpESaIS2_EE17_M_reallocate_mapEmb",
+          "address": 107644896,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZZN12_GLOBAL__N_17Context5drainEvENKUlvE_clEv",
+          "address": 107645312,
+          "bytes": 512
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_17Context5drainEvEUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107645824,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZNK3fmt3v126detail14digit_groupingIcE5applyINS0_14basic_appenderIcEEcEET_S7_NS0_17basic_string_viewIT0_EE",
+          "address": 107646048,
+          "bytes": 584
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail13copy_noinlineIcPcNS0_14basic_appenderIcEEEET1_T0_S7_S6_",
+          "address": 107646656,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14format_decimalIcjNS0_14basic_appenderIcEELi0EEET1_S5_T0_i",
+          "address": 107646848,
+          "bytes": 376
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15format_hexfloatIdLi0EEEvT_NS0_12format_specsERNS1_6bufferIcEE.isra.0",
+          "address": 107647232,
+          "bytes": 1000
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEjLi0EEET0_S5_T1_.isra.0",
+          "address": 107648256,
+          "bytes": 268
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiLi0EEET0_S5_T1_.isra.0",
+          "address": 107648544,
+          "bytes": 380
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14format_decimalIcmNS0_14basic_appenderIcEELi0EEET1_S5_T0_i",
+          "address": 107648928,
+          "bytes": 400
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEyLi0EEET0_S5_T1_.isra.0",
+          "address": 107649344,
+          "bytes": 300
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEExLi0EEET0_S5_T1_.isra.0",
+          "address": 107649664,
+          "bytes": 392
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14format_decimalIcoNS0_14basic_appenderIcEELi0EEET1_S5_T0_i",
+          "address": 107650080,
+          "bytes": 552
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEoLi0EEET0_S5_T1_.isra.0",
+          "address": 107650656,
+          "bytes": 1016
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEnLi0EEET0_S5_T1_.isra.0",
+          "address": 107651680,
+          "bytes": 1116
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail12format_floatIdEEiT_iRKNS0_12format_specsEbRNS1_6bufferIcEE",
+          "address": 107652800,
+          "bytes": 2088
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6fill_nINS0_14basic_appenderIcEEicEET_S5_T0_RKT1_",
+          "address": 107654912,
+          "bytes": 132
+        },
+        {
+          "section": ".text._ZNSt5dequeIN6Common14UniqueFunctionIvJEEESaIS2_EE17_M_reallocate_mapEmb",
+          "address": 107655072,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_17Context5drainEv",
+          "address": 107655488,
+          "bytes": 1912
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L19apply_invalidationsERNS_7ContextEb",
+          "address": 107657408,
+          "bytes": 1156
+        },
+        {
+          "section": ".text.lift_vc_invalidate_memory",
+          "address": 107658592,
+          "bytes": 1772
+        },
+        {
+          "section": ".text.lift_vc_shutdown",
+          "address": 107660384,
+          "bytes": 2500
+        },
+        {
+          "section": ".text._ZNSt5dequeIN5T20045QueueIN6AmdGpu9LiverpoolEE5BatchESaIS5_EE17_M_reallocate_mapEmb",
+          "address": 107662912,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZNSt5dequeIN5T20045QueueIN6AmdGpu9LiverpoolEE5BatchESaIS5_EE16_M_push_back_auxIJEEEvDpOT_",
+          "address": 107663328,
+          "bytes": 260
+        },
+        {
+          "section": ".text._ZN5T20045QueueIN6AmdGpu9LiverpoolEE7EnqueueIPFbmmEEEvRS2_RbPK10LiftVcSpanjSB_jPFiPvPS9_jSD_jPSC_EPFvSC_ESC_T_",
+          "address": 107663616,
+          "bytes": 3328
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L6invokeIZ26lift_vc_submit_gfx_captureEUlvE_EEiPKcOT_.constprop.0",
+          "address": 107666944,
+          "bytes": 648
+        },
+        {
+          "section": ".text.lift_vc_submit_gfx_capture",
+          "address": 107667616,
+          "bytes": 96
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail4fillIcNS0_14basic_appenderIcEEEET0_S5_mRKNS0_11basic_specsE",
+          "address": 107667712,
+          "bytes": 376
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15write_nonfiniteIcNS0_14basic_appenderIcEEEET0_S5_bNS0_12format_specsENS0_4signE",
+          "address": 107668096,
+          "bytes": 572
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9write_ptrIcNS0_14basic_appenderIcEEmEET0_S5_T1_PKNS0_12format_specsE",
+          "address": 107668672,
+          "bytes": 844
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail21default_arg_formatterIcEclIbLi0EEEvT_",
+          "address": 107669536,
+          "bytes": 232
+        },
+        {
+          "section": ".text._ZZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIfEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refEENKUlS6_E_clES6_",
+          "address": 107669792,
+          "bytes": 740
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail12write_paddedIcLNS0_5alignE2ENS0_14basic_appenderIcEERZNS1_11write_fixedIcNS1_23fallback_digit_groupingIcEES5_NS1_9dragonbox10decimal_fpIfEEEET1_SC_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refEEUlS5_E_EESC_SC_SJ_mmOSD_",
+          "address": 107670560,
+          "bytes": 560
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEfLi0EEET0_S5_T1_.isra.0",
+          "address": 107671136,
+          "bytes": 1844
+        },
+        {
+          "section": ".text._ZZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIdEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refEENKUlS6_E_clES6_",
+          "address": 107672992,
+          "bytes": 800
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail12write_paddedIcLNS0_5alignE2ENS0_14basic_appenderIcEERZNS1_11write_fixedIcNS1_23fallback_digit_groupingIcEES5_NS1_9dragonbox10decimal_fpIdEEEET1_SC_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refEEUlS5_E_EESC_SC_SJ_mmOSD_",
+          "address": 107673792,
+          "bytes": 564
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEdLi0EEET0_S5_T1_.isra.0",
+          "address": 107674368,
+          "bytes": 1912
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15write_codepointILm2EcNS0_14basic_appenderIcEEEET1_S5_cj",
+          "address": 107676288,
+          "bytes": 340
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail16write_escaped_cpINS0_14basic_appenderIcEEcEET_S5_RKNS1_18find_escape_resultIT0_EE",
+          "address": 107676640,
+          "bytes": 688
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail10write_charIcNS0_14basic_appenderIcEEEET0_S5_T_RKNS0_12format_specsE",
+          "address": 107677344,
+          "bytes": 736
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18write_int_noinlineIcNS0_14basic_appenderIcEEjEET0_S5_NS1_13write_int_argIT1_EERKNS0_12format_specsE",
+          "address": 107678080,
+          "bytes": 1432
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18write_int_noinlineIcNS0_14basic_appenderIcEEoEET0_S5_NS1_13write_int_argIT1_EERKNS0_12format_specsE.isra.0",
+          "address": 107679520,
+          "bytes": 1524
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18write_int_noinlineIcNS0_14basic_appenderIcEEmEET0_S5_NS1_13write_int_argIT1_EERKNS0_12format_specsE.isra.0",
+          "address": 107681056,
+          "bytes": 1424
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9write_intINS0_14basic_appenderIcEEocEET_S5_T0_jRKNS0_12format_specsERKNS1_14digit_groupingIT1_EE.isra.0",
+          "address": 107682496,
+          "bytes": 1356
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9write_intINS0_14basic_appenderIcEEmcEET_S5_T0_jRKNS0_12format_specsERKNS1_14digit_groupingIT1_EE.isra.0",
+          "address": 107683872,
+          "bytes": 1148
+        },
+        {
+          "section": ".text._ZNK3fmt3v1212format_facetISt6localeE6do_putENS0_14basic_appenderIcEENS0_9loc_valueERKNS0_12format_specsE",
+          "address": 107685024,
+          "bytes": 2436
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9write_locENS0_14basic_appenderIcEENS0_9loc_valueERKNS0_12format_specsENS0_10locale_refE",
+          "address": 107687488,
+          "bytes": 980
+        },
+        {
+          "section": ".text._ZZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEELi0EEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsEENKUljNS6_IcEEE_clEjSC_",
+          "address": 107688480,
+          "bytes": 1052
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14digit_groupingIcEC2ENS0_10locale_refEb",
+          "address": 107689536,
+          "bytes": 904
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail11write_fixedIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_14big_decimal_fpEEET1_S8_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refE",
+          "address": 107690464,
+          "bytes": 2244
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_14big_decimal_fpEEET1_S8_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refE",
+          "address": 107692736,
+          "bytes": 1168
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEeLi0EEET0_S5_T1_NS0_12format_specsENS0_10locale_refE",
+          "address": 107693920,
+          "bytes": 2672
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail11write_fixedIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIfEEEET1_SA_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refE",
+          "address": 107696608,
+          "bytes": 2608
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIfEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refE",
+          "address": 107699232,
+          "bytes": 792
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail11write_fixedIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIdEEEET1_SA_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refE",
+          "address": 107700032,
+          "bytes": 2676
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIdEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refE",
+          "address": 107702720,
+          "bytes": 804
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail20write_escaped_stringIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EE",
+          "address": 107703552,
+          "bytes": 2732
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15write_codepointILm2EcZNS1_5writeIcNS0_14basic_appenderIcEELi0EEET0_S6_NS0_17basic_string_viewIT_EERKNS0_12format_specsEE23bounded_output_iteratorEET1_SE_cj",
+          "address": 107706304,
+          "bytes": 340
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail16write_escaped_cpIZNS1_5writeIcNS0_14basic_appenderIcEELi0EEET0_S6_NS0_17basic_string_viewIT_EERKNS0_12format_specsEE23bounded_output_iteratorcEES8_S8_RKNS1_18find_escape_resultIS6_EE",
+          "address": 107706656,
+          "bytes": 1000
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail20write_escaped_stringIcZNS1_5writeIcNS0_14basic_appenderIcEELi0EEET0_S6_NS0_17basic_string_viewIT_EERKNS0_12format_specsEE23bounded_output_iteratorEES6_S6_S9_",
+          "address": 107707680,
+          "bytes": 2668
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEELi0EEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsE",
+          "address": 107710368,
+          "bytes": 1608
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14format_handlerIcE15on_format_specsEiPKcS5_",
+          "address": 107712000,
+          "bytes": 3824
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail19parse_format_stringIcNS1_14format_handlerIcEEEEvNS0_17basic_string_viewIT_EEOT0_",
+          "address": 107715840,
+          "bytes": 2144
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE",
+          "address": 107717984,
+          "bytes": 576
+        },
+        {
+          "section": ".text._ZNK9VideoCore12DirtyScanner15AssertGpuThreadEPKc",
+          "address": 107718560,
+          "bytes": 756
+        },
+        {
+          "section": ".text._ZZN12_GLOBAL__N_1L10run_on_gpuIZZ15lift_vc_presentENKUlvE_clEvEUlvE0_EEvRNS_7ContextEOT_ENKUlvE_clEv",
+          "address": 107719328,
+          "bytes": 488
+        },
+        {
+          "section": ".text.lift_vc_present",
+          "address": 107719840,
+          "bytes": 7056
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ15lift_vc_presentENKUlvE_clEvEUlvE0_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107726912,
+          "bytes": 224
+        },
+        {
+          "section": ".text.lift_vc_init",
+          "address": 107727136,
+          "bytes": 6140
+        }
+      ],
+      "sources": [
+        {
+          "path": "renderer/base133/layers/01/backend.cpp",
+          "commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+          "sha256": "7500aeb52671bed8c6a51da205860d0ed4ceb238dbeafd6dd7bcd48e1c024bf1"
+        }
+      ],
+      "relevant_headers": [
+        {
+          "path": "runtime/switch/source/lift_joint_capture.h",
+          "commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+          "sha256": "3717cd7e5c4cf64d1df7287d576ae0e5ee164c06dac3020ee8abf3c035c7907c"
+        },
+        {
+          "path": "renderer/base133/layers/01/t3059_present.h",
+          "commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+          "sha256": "dbf05a19cc8090d6e58589e33c3f1d453dd84df083f51272bb342a7c66a2890e"
+        },
+        {
+          "path": "runtime/switch/source/lift_capture_exit.h",
+          "commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+          "sha256": "ef0bed001645379221be7f09abdf6a4406db7570b56ce5f81999eb3f9b700aff"
+        },
+        {
+          "path": "renderer/base133/layers/01/t8_hud_measurements.h",
+          "commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+          "sha256": "b2eea73a4a489ccdb75d3a28ce4c1ffeed9a332a1733a55798b7d3a7b7d6b379"
+        },
+        {
+          "path": "renderer/base133/layers/01/t8_fps_hud.h",
+          "commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+          "sha256": "6e0c386bd9da13c7f652b8e7c56ad0cef9a8d1eca995dced3c7b5beddece0600"
+        }
+      ]
+    },
+    {
+      "member": "r0v3_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3224/switch/r0v3_capture.o",
+      "sha256": "7f73db35735863ce2f128bae6a49c4678d5ffe5b6d0316035163767a8133c0e0",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3224/switch/r0v3_capture.o.receipt.json",
+      "receipt_sha256": "6f0da1bd8cb4a66198a3258d5183c8264c663f036b6a56c0355712cd907a8dcc",
+      "map_origin": "/mnt/v/masseffect/me1-sw2/out/t3224/switch/r0v3_capture.o",
+      "kept_executable_spans": [
+        {
+          "section": ".text.exit._GLOBAL__sub_D_lift_r0v3_ticket_capture",
+          "address": 640512,
+          "bytes": 128
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I_lift_r0v3_ticket_capture",
+          "address": 667744,
+          "bytes": 88
+        },
+        {
+          "section": ".text._ZL9fv2_blockP7Fv2HashPKh",
+          "address": 106045120,
+          "bytes": 564
+        },
+        {
+          "section": ".text._ZNSt6thread24_M_thread_deps_never_runEv",
+          "address": 106045696,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L6reasonEj",
+          "address": 106045728,
+          "bytes": 184
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvvEEEEEE6_M_runEv",
+          "address": 106045920,
+          "bytes": 12
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L15joint_cut_readyEv",
+          "address": 106045952,
+          "bytes": 68
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L19joint_begin_captureEv",
+          "address": 106046048,
+          "bytes": 96
+        },
+        {
+          "section": ".text._ZL12fv2_hash_addP7Fv2HashPKvm",
+          "address": 106046144,
+          "bytes": 172
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L17joint_end_captureEb",
+          "address": 106046336,
+          "bytes": 144
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvvEEEEEED2Ev",
+          "address": 106046496,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvvEEEEEED0Ev",
+          "address": 106046528,
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZL12fv2_hash_end7Fv2HashPh",
+          "address": 106046592,
+          "bytes": 432
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L12write_recordERK9R0V3EventmmmmPKvm",
+          "address": 106047040,
+          "bytes": 776
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L3runEv",
+          "address": 106047840,
+          "bytes": 1304
+        },
+        {
+          "section": ".text.lift_r0v3_ticket_capture",
+          "address": 106049152,
+          "bytes": 24
+        },
+        {
+          "section": ".text.lift_r0v3_done3_cut_count",
+          "address": 106049184,
+          "bytes": 16
+        },
+        {
+          "section": ".text.lift_r0v3_ticket_allowed",
+          "address": 106049216,
+          "bytes": 132
+        },
+        {
+          "section": ".text.lift_r0v3_admit",
+          "address": 106049376,
+          "bytes": 640
+        },
+        {
+          "section": ".text.lift_r0v3_status_revision",
+          "address": 106050016,
+          "bytes": 52
+        },
+        {
+          "section": ".text.lift_r0v3_status_text",
+          "address": 106050080,
+          "bytes": 976
+        },
+        {
+          "section": ".text.lift_r0v3_enabled",
+          "address": 106051072,
+          "bytes": 96
+        },
+        {
+          "section": ".text.lift_r0v3_fail",
+          "address": 106051168,
+          "bytes": 84
+        },
+        {
+          "section": ".text.lift_r0v3_event",
+          "address": 106051264,
+          "bytes": 1884
+        },
+        {
+          "section": ".text._ZN5T30779SceneFileEPKc",
+          "address": 106053152,
+          "bytes": 348
+        },
+        {
+          "section": ".text.lift_r0v3_stop",
+          "address": 106053504,
+          "bytes": 456
+        },
+        {
+          "section": ".text.lift_r0v3_request_capture",
+          "address": 106053984,
+          "bytes": 20
+        },
+        {
+          "section": ".text._ZNSt10unique_ptrINSt6thread6_StateESt14default_deleteIS1_EED2Ev",
+          "address": 106054016,
+          "bytes": 28
+        },
+        {
+          "section": ".text.r0v3_begin",
+          "address": 106054048,
+          "bytes": 3004
+        },
+        {
+          "section": ".text.lift_r0v3_arm",
+          "address": 106057056,
+          "bytes": 808
+        },
+        {
+          "section": ".text.lift_r0v3_poll_capture",
+          "address": 106057888,
+          "bytes": 100
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm",
+          "address": 106058016,
+          "bytes": 428
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L14finish_ticketsEv",
+          "address": 106058464,
+          "bytes": 1068
+        }
+      ],
+      "sources": [
+        {
+          "path": "runtime/switch/source/t2736/capture.cpp",
+          "commit": "034781d134d53df15a88cfded2477379a4748428",
+          "sha256": "b047d742e04d7a9ac2dad8137a46d6194f309c02428924a3bcf021df1a5aade4"
+        }
+      ],
+      "relevant_headers": [
+        {
+          "path": "renderer/base133/layers/01/t3018_profile.h",
+          "commit": "034781d134d53df15a88cfded2477379a4748428",
+          "sha256": "d104264da0229ab4696de9fd06bcbb61088bd4b72d78de8e7a2d8e71bc5f0f80"
+        },
+        {
+          "path": "renderer/base133/layers/01/t3039_sample.h",
+          "commit": "034781d134d53df15a88cfded2477379a4748428",
+          "sha256": "cb9efa132ed0dbe4e0beee7b702fd085be33443cf9649775f3dba1362fbc0151"
+        },
+        {
+          "path": "runtime/switch/source/lift_joint_capture.h",
+          "commit": "034781d134d53df15a88cfded2477379a4748428",
+          "sha256": "3717cd7e5c4cf64d1df7287d576ae0e5ee164c06dac3020ee8abf3c035c7907c"
+        },
+        {
+          "path": "runtime/switch/source/lift_capture_exit.h",
+          "commit": "034781d134d53df15a88cfded2477379a4748428",
+          "sha256": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+        }
+      ]
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3218/lift_overlay.o",
+      "sha256": "c2fc6e6b2f7c60c334af693bc9b88e512f4f90ff3b9e6802c01b4d015bc638cc",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3218/lift_overlay.o.receipt.json",
+      "receipt_sha256": "54847f3a313f3480bf38bd869b4132c6e19113219940ccf303201bb7b213577f",
+      "map_origin": "/mnt/v/masseffect/me1-sw2/out/t3218/lift_overlay.o",
+      "kept_executable_spans": [
+        {
+          "section": ".text.lift_overlay_input",
+          "address": 105717888,
+          "bytes": 896
+        },
+        {
+          "section": ".text.lift_overlay_low_ns",
+          "address": 105718784,
+          "bytes": 180
+        },
+        {
+          "section": ".text.lift_overlay_parse",
+          "address": 105718976,
+          "bytes": 456
+        },
+        {
+          "section": ".text.lift_overlay_shutdown",
+          "address": 105719456,
+          "bytes": 36
+        },
+        {
+          "section": ".text.lift_overlay_log",
+          "address": 105719520,
+          "bytes": 252
+        },
+        {
+          "section": ".text.config_remove",
+          "address": 105719776,
+          "bytes": 128
+        },
+        {
+          "section": ".text.config_read",
+          "address": 105719904,
+          "bytes": 580
+        },
+        {
+          "section": ".text.lift_overlay_load",
+          "address": 105720512,
+          "bytes": 240
+        },
+        {
+          "section": ".text.lift_overlay_save",
+          "address": 105720768,
+          "bytes": 1728
+        },
+        {
+          "section": ".text.runtime_save",
+          "address": 105722496,
+          "bytes": 220
+        },
+        {
+          "section": ".text.lift_overlay_runtime_filter_pad",
+          "address": 105722720,
+          "bytes": 96
+        },
+        {
+          "section": ".text.lift_overlay_refresh_ms",
+          "address": 105722816,
+          "bytes": 16
+        },
+        {
+          "section": ".text.lift_overlay_resolution_result",
+          "address": 105722848,
+          "bytes": 28
+        },
+        {
+          "section": ".text.lift_overlay_resolution_mode",
+          "address": 105722880,
+          "bytes": 12
+        },
+        {
+          "section": ".text.lift_overlay_runtime_init",
+          "address": 105722912,
+          "bytes": 392
+        },
+        {
+          "section": ".text.lift_overlay_runtime_input",
+          "address": 105723328,
+          "bytes": 1248
+        },
+        {
+          "section": ".text.lift_overlay_note_disk_read",
+          "address": 105724576,
+          "bytes": 28
+        },
+        {
+          "section": ".text.lift_overlay_is_open",
+          "address": 105724608,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_overlay_revision",
+          "address": 105724640,
+          "bytes": 88
+        },
+        {
+          "section": ".text.lift_overlay_apm_mode",
+          "address": 105724736,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_overlay_set_apm_result",
+          "address": 105724768,
+          "bytes": 36
+        },
+        {
+          "section": ".text.lift_overlay_present",
+          "address": 105724832,
+          "bytes": 500
+        },
+        {
+          "section": ".text.lift_overlay_get_hud_lines",
+          "address": 105725344,
+          "bytes": 2720
+        },
+        {
+          "section": ".text.lift_overlay_sample_system",
+          "address": 105728064,
+          "bytes": 284
+        }
+      ],
+      "sources": [
+        {
+          "path": "runtime/switch/source/lift_overlay.c",
+          "commit": "332583aa19a1936a149e528866fcabd76f09f165",
+          "sha256": "aab1850d018d1435b957724f799025deda2e687a50ffe124db6a785e7ff9069e"
+        }
+      ],
+      "relevant_headers": [
+        {
+          "path": "runtime/switch/source/lift_frame_accounting.h",
+          "commit": "332583aa19a1936a149e528866fcabd76f09f165",
+          "sha256": "420f633a47d7a17c98029a03767e84c58e24795eac37943bd8e77633680bd494"
+        },
+        {
+          "path": "runtime/switch/source/lift_capture_exit.h",
+          "commit": "332583aa19a1936a149e528866fcabd76f09f165",
+          "sha256": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+        }
+      ]
+    },
+    {
+      "member": "lift_capture_exit.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3216/lift_capture_exit.o",
+      "sha256": "c7258acd2b9236b43d79559fbd1a8fbbcd28f919c71a52f52d00da1e97ed03d8",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3216/lift_capture_exit.o.receipt.json",
+      "receipt_sha256": "d70f3dbf58c62765262aa0d0f340f2dfd57c13a6b1576cf71b00236c9464ef5a",
+      "map_origin": "/mnt/v/masseffect/me1-sw2/out/t3216/lift_capture_exit.o",
+      "kept_executable_spans": [
+        {
+          "section": ".text.lift_capture_exit_begin",
+          "address": 106070112,
+          "bytes": 128
+        },
+        {
+          "section": ".text.lift_capture_io_adopt",
+          "address": 106070240,
+          "bytes": 140
+        },
+        {
+          "section": ".text.lift_capture_io_open",
+          "address": 106070400,
+          "bytes": 188
+        },
+        {
+          "section": ".text.lift_capture_io_close_untracked",
+          "address": 106070592,
+          "bytes": 472
+        },
+        {
+          "section": ".text.lift_capture_exit_active",
+          "address": 106071072,
+          "bytes": 24
+        },
+        {
+          "section": ".text.lift_capture_exit_error",
+          "address": 106071104,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_capture_exit_error_stage",
+          "address": 106071136,
+          "bytes": 44
+        },
+        {
+          "section": ".text.lift_capture_exit_closed",
+          "address": 106071200,
+          "bytes": 76
+        },
+        {
+          "section": ".text.lift_capture_exit_revision",
+          "address": 106071296,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_capture_exit_presented_revision",
+          "address": 106071328,
+          "bytes": 124
+        },
+        {
+          "section": ".text.lift_capture_exit_poll",
+          "address": 106071456,
+          "bytes": 192
+        },
+        {
+          "section": ".text.lift_capture_io_report",
+          "address": 106071648,
+          "bytes": 76
+        },
+        {
+          "section": ".text.lift_capture_fd_close",
+          "address": 106071744,
+          "bytes": 260
+        },
+        {
+          "section": ".text.lift_capture_io_close",
+          "address": 106072032,
+          "bytes": 88
+        },
+        {
+          "section": ".text.lift_capture_io_fail",
+          "address": 106072128,
+          "bytes": 112
+        }
+      ],
+      "sources": [
+        {
+          "path": "runtime/switch/source/lift_capture_exit.c",
+          "commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+          "sha256": "43947e75433d2c33738a75055f57aacba6be842d9a5577763f70a9b643007fc9"
+        }
+      ],
+      "relevant_headers": [
+        {
+          "path": "runtime/switch/source/lift_capture_exit.h",
+          "commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+          "sha256": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+        }
+      ]
+    },
+    {
+      "member": "lift_capture_context.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_capture_context.o",
+      "sha256": "4d50b1fff41a82abb265b8b55525aa554630e8e985057d8dd35086a54eb43b6a",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_capture_context.o.receipt.json",
+      "receipt_sha256": "a079ffef49890d4f638e863cc172a2b2405307020073a4b26327ccadcd16c368",
+      "map_origin": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_capture_context.o",
+      "kept_executable_spans": [
+        {
+          "section": ".text.lift_capture_mark_prepare",
+          "address": 106069376,
+          "bytes": 96
+        },
+        {
+          "section": ".text.lift_capture_mark_commit",
+          "address": 106069472,
+          "bytes": 124
+        },
+        {
+          "section": ".text.lift_capture_observe_phase",
+          "address": 106069600,
+          "bytes": 120
+        },
+        {
+          "section": ".text.lift_capture_reserved_id",
+          "address": 106069728,
+          "bytes": 32
+        },
+        {
+          "section": ".text.lift_capture_reserved_generation",
+          "address": 106069760,
+          "bytes": 32
+        },
+        {
+          "section": ".text.lift_capture_mark_ready",
+          "address": 106069792,
+          "bytes": 28
+        },
+        {
+          "section": ".text.lift_capture_write_identity",
+          "address": 106069824,
+          "bytes": 260
+        }
+      ],
+      "sources": [
+        {
+          "path": "runtime/switch/source/lift_capture_context.c",
+          "commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+          "sha256": "66fc3d546a3202a20f9e913294fd47c1f58b528ee61044efc80f1451cbcbd14d"
+        }
+      ],
+      "relevant_headers": [
+        {
+          "path": "runtime/switch/source/lift_capture_exit.h",
+          "commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+          "sha256": "ef0bed001645379221be7f09abdf6a4406db7570b56ce5f81999eb3f9b700aff"
+        }
+      ]
+    },
+    {
+      "member": "t3161_joint.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3216/t3161_joint.o",
+      "sha256": "9d6487b519318879daef7bea515b05c274c79da4798c2ffe1e46ae5f48d14a2b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3216/t3161_joint.o.receipt.json",
+      "receipt_sha256": "0a071308fa1c57ac633f169b24fb1708a17e32a610504d16f375eb6963312cf3",
+      "map_origin": "/mnt/v/masseffect/me1-sw2/out/t3216/t3161_joint.o",
+      "kept_executable_spans": [
+        {
+          "section": ".text.exit._GLOBAL__sub_D_lift_joint_begin",
+          "address": 640800,
+          "bytes": 120
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L4ListEP7__sFILERKN5T31614ListE",
+          "address": 106066336,
+          "bytes": 160
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L6FinishEv",
+          "address": 106066496,
+          "bytes": 896
+        },
+        {
+          "section": ".text.lift_joint_begin",
+          "address": 106067392,
+          "bytes": 148
+        },
+        {
+          "section": ".text.lift_joint_admit",
+          "address": 106067552,
+          "bytes": 408
+        },
+        {
+          "section": ".text.lift_joint_present_begin",
+          "address": 106067968,
+          "bytes": 204
+        },
+        {
+          "section": ".text.lift_joint_wait",
+          "address": 106068192,
+          "bytes": 260
+        },
+        {
+          "section": ".text.lift_joint_present_end",
+          "address": 106068480,
+          "bytes": 352
+        },
+        {
+          "section": ".text.lift_joint_cut",
+          "address": 106068832,
+          "bytes": 376
+        },
+        {
+          "section": ".text.lift_joint_end",
+          "address": 106069216,
+          "bytes": 136
+        }
+      ],
+      "sources": [
+        {
+          "path": "runtime/switch/source/t3161_joint.cpp",
+          "commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+          "sha256": "4d86aadabd8879806adf0876aad158af9a6a241e7e4ab66f236556ed883e0c56"
+        }
+      ],
+      "relevant_headers": [
+        {
+          "path": "runtime/switch/source/lift_capture_exit.h",
+          "commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+          "sha256": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+        },
+        {
+          "path": "runtime/switch/source/lift_frame_accounting.h",
+          "commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+          "sha256": "bcb2eab0f347b04b13f4589d0c7ee649ae0c274215e0ba1ab853a057a25f421a"
+        },
+        {
+          "path": "runtime/switch/source/lift_joint_capture.h",
+          "commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+          "sha256": "3717cd7e5c4cf64d1df7287d576ae0e5ee164c06dac3020ee8abf3c035c7907c"
+        }
+      ]
+    },
+    {
+      "member": "t3187_frame.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3228/t3187_frame.o",
+      "sha256": "809be764097254c0ec46e8913ea3852318f55562f0a81d18d2ea3f5f3f3c381d",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3228/t3187_frame.o.receipt.json",
+      "receipt_sha256": "59bb2549df62534574faca36f39afc8114308f700e4b2a3494e2d64ff5fe4068",
+      "map_origin": "/mnt/v/masseffect/me1-sw2/out/t3228/t3187_frame.o",
+      "kept_executable_spans": [
+        {
+          "section": ".text.exit._GLOBAL__sub_D_lift_frame_begin",
+          "address": 640928,
+          "bytes": 120
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I_lift_frame_begin",
+          "address": 667872,
+          "bytes": 76
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L4NoteEjjmRK15LiftFrameThreadm",
+          "address": 106084000,
+          "bytes": 132
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L5PointEP7__sFILERK15LiftFrameThread",
+          "address": 106084160,
+          "bytes": 96
+        },
+        {
+          "section": ".text.lift_frame_begin",
+          "address": 106084256,
+          "bytes": 240
+        },
+        {
+          "section": ".text.lift_frame_wait_begin_detail",
+          "address": 106084512,
+          "bytes": 668
+        },
+        {
+          "section": ".text.lift_frame_wait_begin",
+          "address": 106085184,
+          "bytes": 8
+        },
+        {
+          "section": ".text.lift_frame_wait_end",
+          "address": 106085216,
+          "bytes": 748
+        },
+        {
+          "section": ".text.lift_frame_cut",
+          "address": 106085984,
+          "bytes": 776
+        },
+        {
+          "section": ".text.lift_frame_lifetime_result",
+          "address": 106086784,
+          "bytes": 356
+        },
+        {
+          "section": ".text.lift_frame_lifetime_role",
+          "address": 106087168,
+          "bytes": 8
+        },
+        {
+          "section": ".text.lift_frame_lifetime",
+          "address": 106087200,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_frame_end",
+          "address": 106087232,
+          "bytes": 1612
+        }
+      ],
+      "sources": [
+        {
+          "path": "runtime/switch/source/t3187_frame.cpp",
+          "commit": "bbdcfd6ef2e023b0c0def34485dee47c5422ace9",
+          "sha256": "c555490ab63fbe4476710c44b8ec034afa3460ed7cd07e687c712b3b1321380b"
+        }
+      ],
+      "relevant_headers": [
+        {
+          "path": "runtime/switch/source/lift_capture_exit.h",
+          "commit": "bbdcfd6ef2e023b0c0def34485dee47c5422ace9",
+          "sha256": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+        },
+        {
+          "path": "runtime/switch/source/t3187_ledger.h",
+          "commit": "bbdcfd6ef2e023b0c0def34485dee47c5422ace9",
+          "sha256": "36a9023e7b83896a682613e77c15f99550e10f26a34214ba354146137ce8031e"
+        },
+        {
+          "path": "runtime/switch/source/lift_frame_accounting.h",
+          "commit": "bbdcfd6ef2e023b0c0def34485dee47c5422ace9",
+          "sha256": "420f633a47d7a17c98029a03767e84c58e24795eac37943bd8e77633680bd494"
+        }
+      ]
+    },
+    {
+      "member": "runtime_lift.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/runtime_lift.o",
+      "sha256": "809115cb1f472fe836f26356dab800f4ab83473f9d3e3c46e6cf43d39c9d3871",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/runtime_lift.o.receipt.json",
+      "receipt_sha256": "689d430f972ca97ededeca491188a5abb20f610edab738042ed37839f8ad38ab",
+      "map_origin": "/mnt/v/masseffect/me1-sw2/out/t3179/runtime_lift.o",
+      "kept_executable_spans": [
+        {
+          "section": ".text.startup.main",
+          "address": 664640,
+          "bytes": 1820
+        },
+        {
+          "section": ".text.name_keyboard_cancel",
+          "address": 105610016,
+          "bytes": 16
+        },
+        {
+          "section": ".text.name_keyboard_accept",
+          "address": 105610048,
+          "bytes": 112
+        },
+        {
+          "section": ".text.nro_pad_sampler",
+          "address": 105610176,
+          "bytes": 76
+        },
+        {
+          "section": ".text.mark",
+          "address": 105610272,
+          "bytes": 148
+        },
+        {
+          "section": ".text.runtime_thread",
+          "address": 105610432,
+          "bytes": 452
+        },
+        {
+          "section": ".text.markf.constprop.0",
+          "address": 105610912,
+          "bytes": 80
+        },
+        {
+          "section": ".text.me1_swkbd_open",
+          "address": 105611008,
+          "bytes": 428
+        },
+        {
+          "section": ".text.me1_swkbd_poll",
+          "address": 105611456,
+          "bytes": 460
+        },
+        {
+          "section": ".text.me1_swkbd_close",
+          "address": 105611936,
+          "bytes": 92
+        },
+        {
+          "section": ".text.userAppInit",
+          "address": 105612032,
+          "bytes": 12
+        },
+        {
+          "section": ".text.lift_capture_exit_finalize",
+          "address": 105612064,
+          "bytes": 84
+        }
+      ],
+      "sources": [
+        {
+          "path": "runtime/switch/source/runtime_lift.c",
+          "commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+          "sha256": "bf2810bf670bc249ad14f888991cd34d199983d949ea3b8f6501ae850ce18271"
+        }
+      ],
+      "relevant_headers": []
+    },
+    {
+      "member": "lift_session.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_session.o",
+      "sha256": "e44d57c3f134c325304d839b80152790670e41d5d18e87e8c73a563993b784d4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_session.o.receipt.json",
+      "receipt_sha256": "d5924360027c996c7c9b1e37496eebef910bfba10a21e4ed0610ebbee79b9e3a",
+      "map_origin": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_session.o",
+      "kept_executable_spans": [
+        {
+          "section": ".text.em_text",
+          "address": 105865312,
+          "bytes": 104
+        },
+        {
+          "section": ".text.raw_record",
+          "address": 105865440,
+          "bytes": 220
+        },
+        {
+          "section": ".text.telemetry_report",
+          "address": 105865664,
+          "bytes": 232
+        },
+        {
+          "section": ".text.lift_profile_mark",
+          "address": 105865920,
+          "bytes": 64
+        },
+        {
+          "section": ".text.lift_session_boot_trace",
+          "address": 105865984,
+          "bytes": 2900
+        },
+        {
+          "section": ".text.session_write_all",
+          "address": 105868896,
+          "bytes": 276
+        },
+        {
+          "section": ".text.telemetry_write",
+          "address": 105869184,
+          "bytes": 256
+        },
+        {
+          "section": ".text.fixed720_drain.constprop.0",
+          "address": 105869440,
+          "bytes": 900
+        },
+        {
+          "section": ".text.session_line",
+          "address": 105870368,
+          "bytes": 204
+        },
+        {
+          "section": ".text.sync_dir",
+          "address": 105870592,
+          "bytes": 212
+        },
+        {
+          "section": ".text.directory",
+          "address": 105870816,
+          "bytes": 196
+        },
+        {
+          "section": ".text.session_path_line.constprop.0",
+          "address": 105871040,
+          "bytes": 736
+        },
+        {
+          "section": ".text.lift_session_end",
+          "address": 105871776,
+          "bytes": 640
+        },
+        {
+          "section": ".text.lift_t633_enqueue",
+          "address": 105872416,
+          "bytes": 216
+        },
+        {
+          "section": ".text.lift_t633_sample",
+          "address": 105872640,
+          "bytes": 384
+        },
+        {
+          "section": ".text.lift_session_log_line",
+          "address": 105873024,
+          "bytes": 224
+        },
+        {
+          "section": ".text.lift_session_build",
+          "address": 105873248,
+          "bytes": 32
+        },
+        {
+          "section": ".text.lift_session_run",
+          "address": 105873280,
+          "bytes": 32
+        },
+        {
+          "section": ".text.lift_session_append_audio",
+          "address": 105873312,
+          "bytes": 192
+        },
+        {
+          "section": ".text.lift_session_append_profile",
+          "address": 105873504,
+          "bytes": 368
+        },
+        {
+          "section": ".text.lift_profile_register",
+          "address": 105873888,
+          "bytes": 64
+        },
+        {
+          "section": ".text.lift_profile_sample",
+          "address": 105873952,
+          "bytes": 1132
+        },
+        {
+          "section": ".text.lift_session_start",
+          "address": 105875104,
+          "bytes": 572
+        },
+        {
+          "section": ".text.lift_session_attach_log",
+          "address": 105875680,
+          "bytes": 72
+        },
+        {
+          "section": ".text.lift_session_directory",
+          "address": 105875776,
+          "bytes": 28
+        },
+        {
+          "section": ".text.lift_session_path",
+          "address": 105875808,
+          "bytes": 260
+        },
+        {
+          "section": ".text.lift_session_attach_path",
+          "address": 105876096,
+          "bytes": 480
+        },
+        {
+          "section": ".text.lift_session_emergency_fd",
+          "address": 105876576,
+          "bytes": 12
+        },
+        {
+          "section": ".text.lift_session_fatal_write",
+          "address": 105876608,
+          "bytes": 108
+        },
+        {
+          "section": ".text.lift_session_failure",
+          "address": 105876736,
+          "bytes": 2348
+        },
+        {
+          "section": ".text.lift_session_phase",
+          "address": 105879104,
+          "bytes": 728
+        },
+        {
+          "section": ".text.lift_session_mark",
+          "address": 105879840,
+          "bytes": 732
+        },
+        {
+          "section": ".text.lift_session_reserve",
+          "address": 105880576,
+          "bytes": 1392
+        },
+        {
+          "section": ".text.lift_session_detach_log",
+          "address": 105881984,
+          "bytes": 36
+        },
+        {
+          "section": ".text.lift_session_close_files",
+          "address": 105882048,
+          "bytes": 132
+        }
+      ],
+      "sources": [
+        {
+          "path": "runtime/switch/source/lift_session.c",
+          "commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+          "sha256": "e2502961782fb58136ba1be5c124b96ac31689b11b72f36e5fb79031cdfbe318"
+        }
+      ],
+      "relevant_headers": [
+        {
+          "path": "runtime/switch/source/lift_capture_exit.h",
+          "commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+          "sha256": "ef0bed001645379221be7f09abdf6a4406db7570b56ce5f81999eb3f9b700aff"
+        }
+      ]
+    },
+    {
+      "member": "lift_nro_io.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3208/lift_nro_io.o",
+      "sha256": "1eedecacf5dece623fcb1076b3a0893cd0b143ab0c4505f4496c01d0451914d0",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3208/lift_nro_io.o.receipt.json",
+      "receipt_sha256": "558f0559fbf36bbe3938259fe82cb6dac049e2da14818c6f7bbdedfd525be201",
+      "map_origin": "/mnt/v/masseffect/me1-sw2/out/t3208/lift_nro_io.o",
+      "kept_executable_spans": [
+        {
+          "section": ".text.ring_lock",
+          "address": 105853504,
+          "bytes": 136
+        },
+        {
+          "section": ".text.flush_lock",
+          "address": 105853664,
+          "bytes": 144
+        },
+        {
+          "section": ".text.ring_append.part.0",
+          "address": 105853824,
+          "bytes": 184
+        },
+        {
+          "section": ".text.tee_error",
+          "address": 105854016,
+          "bytes": 212
+        },
+        {
+          "section": ".text.phase",
+          "address": 105854240,
+          "bytes": 96
+        },
+        {
+          "section": ".text.tee_write",
+          "address": 105854336,
+          "bytes": 132
+        },
+        {
+          "section": ".text.pm4_number",
+          "address": 105854496,
+          "bytes": 236
+        },
+        {
+          "section": ".text.format_pm4",
+          "address": 105854752,
+          "bytes": 504
+        },
+        {
+          "section": ".text.lift_diag_enabled",
+          "address": 105855264,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_log_flush",
+          "address": 105855296,
+          "bytes": 304
+        },
+        {
+          "section": ".text.nolog_crumb",
+          "address": 105855616,
+          "bytes": 164
+        },
+        {
+          "section": ".text.sampler_main",
+          "address": 105855808,
+          "bytes": 1436
+        },
+        {
+          "section": ".text.lift_log_close",
+          "address": 105857248,
+          "bytes": 96
+        },
+        {
+          "section": ".text.lift_early_mark",
+          "address": 105857344,
+          "bytes": 76
+        },
+        {
+          "section": ".text.lift_incident_note",
+          "address": 105857440,
+          "bytes": 204
+        },
+        {
+          "section": ".text.lift_incident_dump",
+          "address": 105857664,
+          "bytes": 1404
+        },
+        {
+          "section": ".text.lift_perf_dump",
+          "address": 105859072,
+          "bytes": 1616
+        },
+        {
+          "section": ".text.lift_boot_debug",
+          "address": 105860704,
+          "bytes": 4
+        },
+        {
+          "section": ".text.lift_log_open_sd",
+          "address": 105860736,
+          "bytes": 760
+        },
+        {
+          "section": ".text.lift_diag_toggle",
+          "address": 105861504,
+          "bytes": 228
+        },
+        {
+          "section": ".text.lift_log_attach_nxlink",
+          "address": 105861760,
+          "bytes": 320
+        },
+        {
+          "section": ".text.lift_log_early",
+          "address": 105862080,
+          "bytes": 224
+        },
+        {
+          "section": ".text.lift_gnm_submit_hook",
+          "address": 105862304,
+          "bytes": 32
+        },
+        {
+          "section": ".text.nro_sh_call",
+          "address": 105862336,
+          "bytes": 1448
+        },
+        {
+          "section": ".text.lift_trace_open",
+          "address": 105863808,
+          "bytes": 28
+        },
+        {
+          "section": ".text.lift_trace",
+          "address": 105863840,
+          "bytes": 328
+        },
+        {
+          "section": ".text.lift_trace_hle",
+          "address": 105864192,
+          "bytes": 4
+        },
+        {
+          "section": ".text.lift_trace_tail_flush",
+          "address": 105864224,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_diag_block",
+          "address": 105864256,
+          "bytes": 376
+        },
+        {
+          "section": ".text.lift_profile_final",
+          "address": 105864640,
+          "bytes": 40
+        },
+        {
+          "section": ".text.lift_sampler_stop",
+          "address": 105864704,
+          "bytes": 84
+        },
+        {
+          "section": ".text.lift_sampler_start",
+          "address": 105864800,
+          "bytes": 144
+        },
+        {
+          "section": ".text.lift_fios_selfcheck",
+          "address": 105864960,
+          "bytes": 236
+        },
+        {
+          "section": ".text.lift_usleep_pause",
+          "address": 105865216,
+          "bytes": 92
+        }
+      ],
+      "sources": [
+        {
+          "path": "runtime/switch/source/lift_nro_io.c",
+          "commit": "e9841e3a677a15f4da451e5ab384046a37e8941e",
+          "sha256": "71be64ce9c5cc71e928afeefd21d400a18c068e229fe70f40ccf8dfba0e4ad5e"
+        }
+      ],
+      "relevant_headers": [
+        {
+          "path": "runtime/switch/source/lift_frame_accounting.h",
+          "commit": "e9841e3a677a15f4da451e5ab384046a37e8941e",
+          "sha256": "bcb2eab0f347b04b13f4589d0c7ee649ae0c274215e0ba1ab853a057a25f421a"
+        }
+      ]
+    }
+  ],
+  "preserved_artifacts": {
+    "status": "PASS",
+    "checked_files": 475,
+    "new_files": 0,
+    "changed_or_missing": []
+  },
+  "header_contracts": {
+    "variants": {
+      "runtime/switch/source/lift_capture_exit.h": [
+        "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c",
+        "ef0bed001645379221be7f09abdf6a4406db7570b56ce5f81999eb3f9b700aff"
+      ],
+      "runtime/switch/source/lift_frame_accounting.h": [
+        "420f633a47d7a17c98029a03767e84c58e24795eac37943bd8e77633680bd494",
+        "bcb2eab0f347b04b13f4589d0c7ee649ae0c274215e0ba1ab853a057a25f421a"
+      ],
+      "renderer/base133/layers/01/t3018_profile.h": [
+        "24d1295a2d36d56ad0b33b68dbc817e04ca2adb4517cf6bc59f8749dd305bf64",
+        "d104264da0229ab4696de9fd06bcbb61088bd4b72d78de8e7a2d8e71bc5f0f80"
+      ],
+      "renderer/base133/layers/01/t3039_sample.h": [
+        "cb9efa132ed0dbe4e0beee7b702fd085be33443cf9649775f3dba1362fbc0151",
+        "ee8d5807f637b641b4c5c643218e69511ab95e3611769d0ffe256b269235d8e3"
+      ],
+      "runtime/switch/source/lift_sync.h": [
+        "bd9540bcbbb1eec2ddb5961193bb56463dcb66089c02869fa778fcea33b9f29a",
+        "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+      ]
+    },
+    "overlays": {
+      "/tmp/me1-build/t3237-visual/bank-source/runtime/switch/source/t2736/cpu_sample.cpp": "/tmp/me1-build/t3237-visual/bank-source/overlay-cpu_sample.cpp.json",
+      "/tmp/me1-build/t3237-visual/bank-source/runtime/switch/source/t2736/profile.cpp": "/tmp/me1-build/t3237-visual/bank-source/overlay-profile.cpp.json",
+      "/tmp/me1-build/t3237-visual/bank-source/runtime/switch/source/t3161_joint.cpp": "/tmp/me1-build/t3237-visual/bank-source/overlay-t3161_joint.cpp.json",
+      "/tmp/me1-build/t3237-visual/bank-source/runtime/switch/source/t2736/capture.cpp": "/tmp/me1-build/t3237-visual/bank-source/overlay-capture.cpp.json",
+      "/tmp/me1-build/t3237-visual/bank-source/runtime/switch/source/t3187_frame.cpp": "/tmp/me1-build/t3237-visual/bank-source/overlay-t3187_frame.cpp.json"
+    },
+    "global_fixture_contract": "T3018/R0CpuSample from selected CP reader, matching packet producer; frame endpoints use selected frame collector header"
+  },
+  "preserved_previous_png": {
+    "status": "PASS",
+    "checked_files": 5,
+    "files": {
+      "/mnt/v/masseffect/me1-sw2/out/png/t3217-47722327a62f-progress.png": "38bd08279c27073aafdefde6ecf1c891b07e8df8c0672d807991c25c139cbc5b",
+      "/mnt/v/masseffect/me1-sw2/out/png/t3217-47722327a62f-result.png": "26c746664bcb9e3a702c9efb3bae0c0c9236cbb7fb69ae56e59ee29897f28e88",
+      "/mnt/v/masseffect/me1-sw2/out/png/t3231-d8864ad25754-progress.png": "38bd08279c27073aafdefde6ecf1c891b07e8df8c0672d807991c25c139cbc5b",
+      "/mnt/v/masseffect/me1-sw2/out/png/t3231-d8864ad25754-guardada.png": "26c746664bcb9e3a702c9efb3bae0c0c9236cbb7fb69ae56e59ee29897f28e88",
+      "/mnt/v/masseffect/me1-sw2/out/png/t3231-d8864ad25754-incompleta.png": "76021f29058c119f2473a485b0d15f26b72283b865786562224997f99b227f13"
+    }
+  },
+  "compiled_scope": "Approved NRO bytes checked before and after the assay; selected source/receipt/object inputs linked to kept executable map spans. QEMU bank uses selected control/formatter/close code, with simulated CPU endpoints, sensors, scene/GPU and software framebuffer publication; NRO itself is not executed."
+}
