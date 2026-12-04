@@ -1,0 +1,63 @@
+{
+  "task": "T3278",
+  "parent": "f02dac4a76ffc16971c03976842f54bd77e4d5cc",
+  "source_commit": "c248fe101c4dbc376560a0f9dc6efd9ff7556d89",
+  "contract_commit": "04641327ca2dcd28ed4d7cc62e6ddc1e568d543b",
+  "fields": [
+    "presentation_available",
+    "presentation_valid",
+    "presentation_generation",
+    "presentation_sequence",
+    "presentation_completed",
+    "presentation_images",
+    "presentation_blanks",
+    "presentation_failed",
+    "presentation_host_sequence",
+    "presentation_state",
+    "cpu_snapshot_coherent",
+    "cpu_snapshot_generation",
+    "cpu_snapshot_sequence",
+    "cpu_snapshot_after_generation",
+    "cpu_snapshot_after_sequence"
+  ],
+  "objects": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3278\\lift_session.o",
+      "sha256": "576cacd57b5642f4f9ca25086cf89af4356620eb1101259cd4b9198d0ef29d44",
+      "receipt": "V:\\masseffect\\me1-sw2\\out\\t3278\\lift_session.receipt.json",
+      "receipt_sha256": "e7b9267361527dc5c6d9a4bc92cb56408334bdade47cee2c478dd9e6e2b30f75"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3278\\lift_profile_integration.o",
+      "sha256": "b326631c63159246d788450d187a8140eba0e63aa8af041d4b8cf139c48f3ad0",
+      "receipt": "V:\\masseffect\\me1-sw2\\out\\t3278\\lift_profile_integration.receipt.json",
+      "receipt_sha256": "d91aa426e57b3f81f7e0a74d7584d479866a957032c0fb04f06c06304e28d869"
+    }
+  ],
+  "bank": {
+    "command": "wsl -d Ubuntu -- bash /mnt/v/masseffect/wt-e1-plan-runtime/scripts/t3278/test.sh",
+    "result": "PASS",
+    "cases": [
+      "legacy weak API absent retains historical PROFILE fields",
+      "coherent renderer profile and outcomes from one getter",
+      "interleaved terminal publication invalidates CPU bracket",
+      "missing CPU invalidates CPU bracket",
+      "concurrent sampler rejected while snapshot callback active",
+      "eight concurrent final samples and eight closers publish once before RUN_END",
+      "missing destination and attachment error rejected"
+    ]
+  },
+  "limits": [
+    "CPU read bracketed, not atomic with renderer; coherent requires complete snapshot unchanged including profile and CPU payload present. It does not assert no activity outside that bracket.",
+    "Generation/state/monotonicity and nonzero image delta must still be checked by interval consumer. Failed/gap state is exported unchanged, not silently accepted as a valid interval.",
+    "No CP ticket association, guest FPS, scanout or physical performance established.",
+    "Renderer getter absent: presentation_available=0; historical getter preserved. Legacy data lacking new keys remain unknown, never assume zero.",
+    "Compose with T3273 full renderer archive including all rebuilt Snapshots consumers. Weak API requires backend selected through existing renderer references.",
+    "Old fault/trunc session tests contain preexisting persistence assumptions and are excluded; three adapted session modes passed."
+  ],
+  "handoff": "Replace lift_session.o and lift_profile_integration.o only; keep remainder of runtime archive. Header includes identical T3273 ABI.",
+  "free_bytes": {
+    "C": 250421989376,
+    "V": 116196638720
+  }
+}
