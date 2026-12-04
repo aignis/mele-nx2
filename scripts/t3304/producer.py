@@ -13,6 +13,11 @@ for row in selected['objects']:
  for x in rec['sources']+rec['headers']:
   if x.get('origin')!='git':continue
   gp=x['git_path'];dest=S/gp;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(subprocess.check_output(G+['show',x['commit']+':'+gp]));pins[gp]=x['commit']
+# Use the selected CPU ABI header last; older receipts contain the pre-scope shape.
+row=next(x for x in selected['objects']if x['member']=='t3039_cpu_sample.o')
+for x in json.loads(Path(row['receipt']).read_text())['headers']:
+ if x.get('git_path','').endswith('t3039_sample.h'):
+  gp=x['git_path'];(S/gp).write_bytes(subprocess.check_output(G+['show',x['commit']+':'+gp]));pins[gp]=x['commit']
 for gp in ['runtime/switch/source/lift_capture_exit.c','runtime/switch/source/lift_capture_exit.h','runtime/switch/source/lift_session.h']:
  dest=S/gp;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(subprocess.check_output(G+['show','entrega/3298-switch-readback:'+gp]));pins[gp]='entrega/3298-switch-readback'
 for gp in ['runtime/switch/source/t2736/capture.cpp','runtime/switch/source/lift_capture_context.c','runtime/switch/source/lift_capture_context.h','runtime/switch/source/lift_off_bench.c','runtime/switch/source/lift_off_bench.h','runtime/switch/source/lift_autobench.c','runtime/switch/source/lift_autobench.h','tests/t3304/producer.cpp']:
