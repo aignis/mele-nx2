@@ -69,6 +69,12 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
  if(!enabled.load(std::memory_order_acquire)){calls.fetch_sub(1);return;}
  if(e&&e->kind==RV_BIND&&e->ticket)r0p_bind(e->task,e->ticket);
  if(!e||n>MaxSource||(n&&!bytes)){fail(5);calls.fetch_sub(1);return;}
+ const unsigned mode=r0p_mode();
+ if(mode==1||mode==2||mode==3||mode==5){
+  r0p_omit(n);lost_chunks+=n?(n+Chunk-1)/Chunk:1;
+  if(e->kind==RV_FRAME){r0p_frame();if(frames.fetch_add(1)+1>=3){enabled=0;closing=true;}}
+  calls.fetch_sub(1);return;
+ }
  const uint64_t id=ids.fetch_add(1)+1;size_t offset=0;
  do{
   uint64_t pos=tail.load();Cell* slot=nullptr;
@@ -105,7 +111,8 @@ extern "C" void lift_r0v3_stop(){
  closing=true;if(worker.joinable())worker.join();r0p_end();
 }
 extern "C" void lift_r0v3_arm(){
- FILE* marker=fopen("sdmc:/switch/me1-r0v3.cfg","rb");if(!marker)return;char b[3]{};size_t n=fread(b,1,3,marker);bool good=n==2&&b[0]=='1'&&b[1]=='\n'&&!ferror(marker);if(fclose(marker))good=false;if(!good)return;
+ FILE* marker=fopen("sdmc:/switch/me1-r0v3.cfg","rb");if(!marker)return;char b[3]{};size_t n=fread(b,1,3,marker);bool good=n==2&&(b[0]=='1'||b[0]=='2')&&b[1]=='\n'&&!ferror(marker);if(fclose(marker))good=false;if(!good)return;
+ r0p_configure(b[0]=='2'?5:0);
  const auto tick=uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
  char path[512],name[96];snprintf(name,sizeof name,"r0v3-%llu.bin",(unsigned long long)tick);
  if(!lift_session_path||!lift_session_path(path,sizeof path,name))snprintf(path,sizeof path,"sdmc:/switch/%s",name);

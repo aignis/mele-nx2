@@ -2,6 +2,11 @@
 #pragma once
 #include <stdint.h>
 extern "C" {
+// 0 full, 1 clock-only, 2 aggregation-only (untimed), 3 profile-only,
+// 4 detail-only, 5 low-cost totals (no opcode timing or detail).
+void r0p_configure(unsigned) noexcept;
+unsigned r0p_mode() noexcept;
+void r0p_omit(uint64_t) noexcept;
 void r0p_begin(const char*) noexcept;
 void r0p_end() noexcept;
 void r0p_active(unsigned) noexcept;
