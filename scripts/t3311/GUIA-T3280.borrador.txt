@@ -1,0 +1,12 @@
+﻿BORRADOR LOCAL - T3311 / entrega T3287. FTP SUSPENDIDO por T3294 y #863.
+Pendiente de validacion del coordinador final T3304 y de las puertas del mismo SHA. No es una peticion de prueba.
+Candidato unico: [NOMBRE_NRO_PENDIENTE_E2]; SHA256 [PENDIENTE_E2]; SIZE [PENDIENTE_E2].
+Cargar el guardado de Normandy indicado para el diagnostico; mantener camara, modo dock/portatil, alimentacion, ajustes y relojes efectivos. No mover personaje ni camara.
+Abrir HUD con ZL+ZR+Minus 1 s. Opciones > Marcar tramo [A] UNA sola vez al inicio; cerrar el HUD con B.
+Esa unica marca inicia el coordinador: fase OFF y despues fase conjunta automaticamente. No volver a marcar ni activar sondas manualmente.
+Duracion de OFF: [PENDIENTE_T3304]. Duracion o criterio de fin de conjunta y sus transiciones: [PENDIENTE_T3304].
+Con el menu cerrado, seguir el progreso automatico. Mensajes exactos de OFF, transicion, conjunta y guardado: [PENDIENTES_T3304].
+El candidato guarda los datos y vuelve automaticamente al lanzador. Mensaje de resultado, tiempo de presentacion y condiciones de salida: [PENDIENTES_T3304].
+Ante un error, conservar imagen y estado mostrado; no repetir la marca. Mensajes exactos y comportamiento automatico ante error: [PENDIENTES_T3304].
+Tras terminar, E4 recoge los originales, verifica tamanos o hashes y los archiva sin borrar conforme a #739.
+Antes de publicar esta guia, sustituir todos los pendientes por valores acreditados del coordinador final y su banco; acreditar cobertura completa #863. Mantener la suspension hasta autorizacion de entrega del orquestador.
