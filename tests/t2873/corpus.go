@@ -27,6 +27,14 @@ func check(e error){if e!=nil{panic(e)}}
 // RET reads it. No C recursion, host unwinding or assembly fallback is involved.
 func lower(i disasm.Instruction,l *lifter.Lifter)(string,error){
  next:=i.Address+uint64(i.Inst.Len)
+ // RDTSC split adapted from SwARc 9170ecc1, tools/lifter_x86/emit.cpp.
+ // MIT, Copyright (c) 2026 JT; provider keeps F4's 2.13 GHz guest clock.
+ if i.Inst.Op==x86asm.RDTSC {
+  return fmt.Sprintf("{uint64_t t=cpp_guest_tsc();ctx->rax=(uint32_t)t;ctx->rdx=(uint32_t)(t>>32);ctx->rip=0x%xULL;return;}",next),nil
+ }
+ if i.Inst.Op==x86asm.MFENCE {
+  return fmt.Sprintf("__atomic_thread_fence(__ATOMIC_SEQ_CST);ctx->rip=0x%xULL;return;",next),nil
+ }
  if i.Inst.Op==x86asm.RET {
   adjustment:=uint64(8)
   if i.Inst.Args[0]!=nil {

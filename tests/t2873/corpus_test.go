@@ -6,7 +6,7 @@ func TestResumableControl(t *testing.T){
   if !strings.Contains(s,c.want)||strings.Contains(s,"recomp_dispatch")||strings.Contains(s,"goto "){t.Fatalf("invalid state transfer %s",s)}
  }
 }
-func TestRejectRuntimeDependencies(t *testing.T){
+func TestClockProvider(t *testing.T){
  i,e:=x86asm.Decode([]byte{0x0f,0x31},64);if e!=nil{t.Fatal(e)}
- _,e=lower(disasm.Instruction{Address:0x1000,Inst:i},lifter.NewLifter(nil));if e==nil{t.Fatal("RDTSC helper must not silently enter old runtime")}
+ s,e:=lower(disasm.Instruction{Address:0x1000,Inst:i},lifter.NewLifter(nil));if e!=nil||!strings.Contains(s,"cpp_guest_tsc()")||strings.Contains(s,"recomp_"){t.Fatal(s,e)}
 }
