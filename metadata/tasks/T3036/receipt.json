@@ -1,0 +1,12 @@
+{
+  "task": "T3036",
+  "status": "GUIDE_PREPARED_UPLOAD_QUEUED",
+  "sha256": "54403c9511ee634879e92efc6a73b82d5a0d06165a4f6268e40cfd7c0bbe5c0f",
+  "bytes": 9670712,
+  "frequency_physical_hz": null,
+  "conversion": "PENDING",
+  "guide": "out/t3036/session.json",
+  "ftp_connections_opened": 0,
+  "active_data_transfer": "out/t3025/transfer/receipt.json",
+  "priority_preserved": "Game NRO before this probe"
+}
