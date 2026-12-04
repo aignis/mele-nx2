@@ -1,5 +1,5 @@
 """Complete T3367 header consumer closure; no archive composition or NRO."""
-import io,tarfile,json,subprocess,hashlib,sys,shutil,time
+import io,tarfile,json,subprocess,hashlib,sys,shutil,time,re
 from pathlib import Path
 R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3376';O.mkdir(exist_ok=True);B=Path('/tmp/me1-build/t3376');S=B/'source';S.mkdir(parents=True,exist_ok=True)
 G=['git','--git-dir='+str(R/'.git')];C='107e14a7d4ef601ca6347480cc0597949577a852';BASE='506238816c9fae32768354fa0b1a5591f562cff0';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -18,6 +18,17 @@ for p in (R/'out/t2181-f2').glob('*.receipt.json'):
  r=json.loads(p.read_text());latest[p.name[:-len('.receipt.json')]]=r
 prefix=next(iter(latest.values()));old=prefix['sources'][0];oldroot=old['local_path'][:-len(old['git_path'])].rstrip('/')
 includes=list(dict.fromkeys(x.replace(oldroot,str(S)) for x in prefix['command'] if x.startswith('-I'+oldroot)))
+# The modified include family is closed within the changed headers: every
+# other include site in renderer is a translation unit, so there is no hidden
+# propagation through an unchanged header. Assert this before excluding units.
+names={Path(p).name for p in changed};direct={}
+for f in (S/'renderer').rglob('*'):
+ if f.suffix not in ['.h','.cpp','.hpp']:continue
+ hits=set(re.findall(r'#\s*include\s*[<"]([^>"]+)',f.read_text(errors='replace')))&names
+ if hits:
+  gp=f.relative_to(S).as_posix();direct[gp]=sorted(hits)
+  assert f.suffix=='.cpp' or gp in changed,('unaccounted transitive consumer',gp)
+(O/'include-inventory.json').write_text(json.dumps(direct,indent=2))
 closure=[];rows=[];inventory=[]
 for member,original in units.items():
  if member in latest:
@@ -28,7 +39,9 @@ for member,original in units.items():
   cmd[1:1]=includes
  cmd=[x for x in cmd if not x.startswith('-fdump-')];src=Path(cmd[cmd.index('-c')+1])
  if not src.is_relative_to(S):inventory.append(dict(member=member,affected=False,reason='external source unit, no project source'));continue
- gp=src.relative_to(S).as_posix();dep=B/(member+'.d');obj=B/member
+ gp=src.relative_to(S).as_posix()
+ if gp not in direct:inventory.append(dict(member=member,source=gp,affected=False,reason='no include of modified family; header include closure asserted'));continue
+ dep=B/(member+'.d');obj=B/member
  for flag,val in [('-o',str(obj)),('-MF',str(dep))]:
   if flag in cmd:cmd[cmd.index(flag)+1]=val
   else:cmd.extend([flag,val])
