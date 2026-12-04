@@ -11,10 +11,15 @@ extern void tree_step(GuestContext*);
 namespace atexit_contract {
 static unsigned count,phase,violations,steps;
 static uint64_t observed[8];
-static bool step(Executor&e,GuestContext&c){++steps;return dispatch_emitted(e,c,tree_step);}
+static bool step(Executor&e,GuestContext&c){
+ if(c.rip==first||c.rip==second){
+  if(phase!=2)++violations;
+  assert(count<8);observed[count++]=c.rip;
+  printf("ENTER_CALLBACK phase=%u pc=%llx\n",phase,(unsigned long long)c.rip);
+ }
+ ++steps;return dispatch_emitted(e,c,tree_step);
+}
 void invoke_guest(Executor&e,uint64_t pc){
- if(phase!=2)++violations;
- assert(count<8);observed[count++]=pc;
  GuestContext before=e.context;
  auto r=e.invoke(pc,e.context.fs_base,0x80000,0x10000,0,0);
  assert(!memcmp(&before,&e.context,sizeof before));
