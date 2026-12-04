@@ -1,0 +1,22 @@
+{
+  "task": "T3052",
+  "status": "PREPARED_FINAL_INPUTS_PENDING",
+  "script": "scripts/t3052/isa.py",
+  "script_sha256": "750172cccb26da4ea2faf512855ada8f8b1ecefeb373cb487282266fa244c9e0",
+  "auditor": "V:\\masseffect\\me1-sw2\\out\\133-savedata-names-isa\\audit.py",
+  "auditor_sha256": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c",
+  "input_check": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3049-build\\src__video_core__amdgpu__liverpool.cpp.o",
+    "sha256": "8b6ce1fe90a26ace51a286a593443bc7643762ff5ad1d08bb0c1b2f620fc5d90",
+    "result": "out/t3052/liverpool.input-isa.json",
+    "result_sha256": "f704b3153fff638c79ac4c81ef61747b8ef6dae96ed7b89670935d9e346394be",
+    "prohibited": 0,
+    "sme_sve": 0
+  },
+  "pending": [
+    "E2 final ELF/map/NRO/check_nro PASS",
+    "Pin exact audited PS4 baseline and complete selected-input census",
+    "Audit remaining changed inputs and final linked sections; bind ELF to NRO"
+  ],
+  "limits": "Input Liverpool only; no final incremental ISA PASS or physical execution claim."
+}
