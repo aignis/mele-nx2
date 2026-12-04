@@ -1,0 +1,304 @@
+{
+  "task": "T2931",
+  "status": "PASS_8_ALTERNATING_THOR_PAIRS",
+  "pairs": [
+    {
+      "pair": 1,
+      "t2903_ns": 268.122226291,
+      "t2915_ns": 196.723941379,
+      "delta_percent": -26.62900644219983
+    },
+    {
+      "pair": 2,
+      "t2903_ns": 268.010216607,
+      "t2915_ns": 197.344736735,
+      "delta_percent": -26.366711227139973
+    },
+    {
+      "pair": 3,
+      "t2903_ns": 268.475189209,
+      "t2915_ns": 197.299431695,
+      "delta_percent": -26.511111780460194
+    },
+    {
+      "pair": 4,
+      "t2903_ns": 267.333828396,
+      "t2915_ns": 196.79908922,
+      "delta_percent": -26.38451691624949
+    },
+    {
+      "pair": 5,
+      "t2903_ns": 268.457587348,
+      "t2915_ns": 196.763770209,
+      "delta_percent": -26.705826364320163
+    },
+    {
+      "pair": 6,
+      "t2903_ns": 270.31362576,
+      "t2915_ns": 196.701931424,
+      "delta_percent": -27.231958481203854
+    },
+    {
+      "pair": 7,
+      "t2903_ns": 268.724477132,
+      "t2915_ns": 199.222744412,
+      "delta_percent": -25.863566081425514
+    },
+    {
+      "pair": 8,
+      "t2903_ns": 267.106909858,
+      "t2915_ns": 197.471991645,
+      "delta_percent": -26.07005496414131
+    }
+  ],
+  "summary": {
+    "modes": {
+      "instruction": {
+        "values": [
+          268.122226291,
+          268.010216607,
+          268.475189209,
+          267.333828396,
+          268.457587348,
+          270.31362576,
+          268.724477132,
+          267.106909858
+        ],
+        "mean": 268.318007575125,
+        "median": 268.2899068195,
+        "sd": 0.9827316119451962,
+        "cv_percent": 0.3662563019256343,
+        "mad": 0.357130262499993,
+        "minimum": 267.106909858,
+        "maximum": 270.31362576
+      },
+      "block": {
+        "values": [
+          196.723941379,
+          197.344736735,
+          197.299431695,
+          196.79908922,
+          196.763770209,
+          196.701931424,
+          199.222744412,
+          197.471991645
+        ],
+        "mean": 197.290954589875,
+        "median": 197.0492604575,
+        "sd": 0.841415295575989,
+        "cv_percent": 0.42648447686063884,
+        "mad": 0.31039767800000106,
+        "minimum": 196.701931424,
+        "maximum": 199.222744412
+      }
+    },
+    "paired_percent": [
+      -26.62900644219983,
+      -26.366711227139973,
+      -26.511111780460194,
+      -26.38451691624949,
+      -26.705826364320163,
+      -27.231958481203854,
+      -25.863566081425514,
+      -26.07005496414131
+    ],
+    "paired_mean_percent": -26.470344032142542,
+    "paired_sd_points": 0.41556521561220483,
+    "paired_95CI_percent": [
+      -26.81776524669697,
+      -26.122922817588115
+    ],
+    "scope": "Thor microbenchmark tree traversal wall time; DVFS observed, no fixed clocks. Not whole-game, CP, GPU or physical Switch performance. Two clock reads per traversal included."
+  },
+  "clock_cadence": [
+    {
+      "leg": 0,
+      "samples": 17,
+      "span_seconds": 56.63999999999942,
+      "max_gap_seconds": 3.797000000005937
+    },
+    {
+      "leg": 1,
+      "samples": 17,
+      "span_seconds": 56.70299999999406,
+      "max_gap_seconds": 3.9839999999967404
+    },
+    {
+      "leg": 2,
+      "samples": 17,
+      "span_seconds": 56.51600000000326,
+      "max_gap_seconds": 3.7030000000086147
+    },
+    {
+      "leg": 3,
+      "samples": 17,
+      "span_seconds": 56.25,
+      "max_gap_seconds": 3.6559999999881256
+    },
+    {
+      "leg": 4,
+      "samples": 17,
+      "span_seconds": 56.25,
+      "max_gap_seconds": 3.6410000000032596
+    },
+    {
+      "leg": 5,
+      "samples": 17,
+      "span_seconds": 56.26599999998871,
+      "max_gap_seconds": 3.6560000000026776
+    },
+    {
+      "leg": 6,
+      "samples": 17,
+      "span_seconds": 56.79700000000594,
+      "max_gap_seconds": 3.6569999999919673
+    },
+    {
+      "leg": 7,
+      "samples": 17,
+      "span_seconds": 56.82799999999406,
+      "max_gap_seconds": 3.7030000000086147
+    },
+    {
+      "leg": 8,
+      "samples": 17,
+      "span_seconds": 56.09399999999732,
+      "max_gap_seconds": 3.75
+    },
+    {
+      "leg": 9,
+      "samples": 17,
+      "span_seconds": 55.85899999999674,
+      "max_gap_seconds": 3.6560000000026776
+    },
+    {
+      "leg": 10,
+      "samples": 17,
+      "span_seconds": 55.76600000000326,
+      "max_gap_seconds": 3.6410000000032596
+    },
+    {
+      "leg": 11,
+      "samples": 17,
+      "span_seconds": 55.89100000000326,
+      "max_gap_seconds": 3.6569999999919673
+    },
+    {
+      "leg": 12,
+      "samples": 17,
+      "span_seconds": 55.8119999999908,
+      "max_gap_seconds": 3.6410000000032596
+    },
+    {
+      "leg": 13,
+      "samples": 17,
+      "span_seconds": 56.15699999999197,
+      "max_gap_seconds": 3.6719999999913853
+    },
+    {
+      "leg": 14,
+      "samples": 17,
+      "span_seconds": 55.96899999999732,
+      "max_gap_seconds": 3.6410000000032596
+    },
+    {
+      "leg": 15,
+      "samples": 17,
+      "span_seconds": 56.13999999999942,
+      "max_gap_seconds": 3.6560000000026776
+    }
+  ],
+  "frequencies_khz": {
+    "/sys/devices/system/cpu/cpufreq/policy0": {
+      "minimum": 902400,
+      "maximum": 2016000,
+      "samples": 272
+    },
+    "/sys/devices/system/cpu/cpufreq/policy3": {
+      "minimum": 1651200,
+      "maximum": 2803200,
+      "samples": 272
+    },
+    "/sys/devices/system/cpu/cpufreq/policy7": {
+      "minimum": 1843200,
+      "maximum": 3187200,
+      "samples": 272
+    }
+  },
+  "evidence_sha256": {
+    "00-instruction\\stdout": "2ab295c2559acdebd2e63701356560f1be59d66e182094ad6d19274f1f4c5add",
+    "00-instruction\\clocks.jsonl": "dd90f7a76492cb5600514190f0e13cfdff105f13710e8db9200431b429ac6b3e",
+    "01-block\\stdout": "7bf9702fd6aedec701eaa032bbdeb0f151964425e9eeff99edbc568d04511de0",
+    "01-block\\clocks.jsonl": "742587a5d455bbfff1ae6bc0f4aad152e88872affff928e0d54b9066e61a6c4c",
+    "02-instruction\\stdout": "0f62c57fa3091977d8893784b03523cffc02646d8b398e85a0827e6fdee144ae",
+    "02-instruction\\clocks.jsonl": "6d7a3a171a32e66dae5c6c909e7f951d68d254b4c0144a3a808fd4cf222c029e",
+    "03-block\\stdout": "7450ce3cb08d14ce72a12eb55f346a895e163bc4776ff83e7ccdb302db26a5cb",
+    "03-block\\clocks.jsonl": "02b5f0cb087f82f5e7149831086de068df07d9978543cbc0b97019953fd17339",
+    "04-instruction\\stdout": "0d76f47b1629f73b32be58dd87f42e040b42837f0e27745a8333a03c25502f6f",
+    "04-instruction\\clocks.jsonl": "0d788673819c2eb5d25a3b916f84ea44b8a7b6cd6340424b7241e6e384bbf204",
+    "05-block\\stdout": "de1523244beb7e2cc5bd6152d9a6b24ff30fd8015db1446ce6f2b50ef24171c5",
+    "05-block\\clocks.jsonl": "db6d9ca079f8eda14d244a23bc0ef4bc12cbb919b0d2f7ca243cc67517ec361c",
+    "06-instruction\\stdout": "075df8435c9a0ef0aaf97b5f8f3bfe2d5d47f0791e45523c9cdd68e64839647f",
+    "06-instruction\\clocks.jsonl": "3eee7c6f41a6d55cc46ea5f04b6e7c529a065e68a893569b9930ba7e44aad25e",
+    "07-block\\stdout": "e5772a8e70a3b7ad6ff4aebde6a0e806cdb1d86a82b4562ea6d89b25021f9c54",
+    "07-block\\clocks.jsonl": "14ae7144645306f0505b84d19989f46e47e9132ce9c4e6f963b506bd483f04c2",
+    "08-instruction\\stdout": "f398137d90f891059bb8f3d28ab3557b890f76386a2126fb5fbc2db5f4e822d5",
+    "08-instruction\\clocks.jsonl": "6f37aca16ffc1d0592c3ab71dd97d41209b87c57887411a40bc6eb4a43873f83",
+    "09-block\\stdout": "5c04ecbeb5a2e76f803b80eb6ee5987f0c1b3cfbc189f6681be1d2338f198f3f",
+    "09-block\\clocks.jsonl": "baa8f56d85ae836224edf1e25c0ed78d586ffd49607fc1b081cd5514ddfa1608",
+    "10-instruction\\stdout": "6ec14d67e7b5d861e492470143297cde6ffad374e36ebac23aac08d3e8b5921a",
+    "10-instruction\\clocks.jsonl": "15d8d2073cd173a3b4d613446c19dff43172346f2db8099af07c24e619b61382",
+    "11-block\\stdout": "665f2666af542bec591c27e18f23b015801a93c2d52aa983658f50bed524cbea",
+    "11-block\\clocks.jsonl": "19cf0b61c1e7239b72b2c161075743ea99e32e693d5245a821aecd6544021b3a",
+    "12-instruction\\stdout": "ee2a8a70ef5a06c2bcf2e16e02b4578d0e1e2b96ab4ac31966e9c61f602023cf",
+    "12-instruction\\clocks.jsonl": "de3ef045b43574ce5e1ece0849e38ba61483fab44735b1d2ed73644189471b48",
+    "13-block\\stdout": "04d3a4603616ea2028b7f5800f670cc2aebe0443cba9c7cc0ab53482fbe09361",
+    "13-block\\clocks.jsonl": "5c36b43992863b890072493780194c86a7791c66be81da86a85c877bdcc27369",
+    "14-instruction\\stdout": "8d6a276d29b3eb8d0bf4b8b24d3c4c914ebb9b42f325ed88233e22e21177c376",
+    "14-instruction\\clocks.jsonl": "59573f749704ca6820be463510fadfcbe59f4215c6a4addc3b86ddb0785c95a2",
+    "15-block\\stdout": "1b66de365b19d60c998f4aac14993989feb1e9b785c0aa4f8af690996ea34124",
+    "15-block\\clocks.jsonl": "e71109d4767da4c8688e8b85eed3b427ce682736b40266d10269c2b565062790",
+    "windows.json": "20681dcab608d22b66c7285fa3c288ff4c22071b657accad596a7240bd9aa955",
+    "evaluation.json": "f6244d32a2ad807fdc2d6ac71d81300ce55dbf4f34208ddc370afe17a1a3b61f",
+    "adb.jsonl": "e505c7d345b51ed112f36df399606dd97cbf7ae97dc88e94500f190822de8cf8",
+    "pairs.csv": "ab753dd9d4226bd09b5d8f1e0333026ac453f963639a034b7c0d86448055e315"
+  },
+  "manifest_sha256": "88be1d9ef8b3c59cfb136abf126de9d9a99840d87606bb3792262268d29a3973",
+  "total_timed_traversals": 4718592,
+  "limits": [
+    "DVFS observed, no fixed frequency or CPU affinity. CI is descriptive, not control of frequency/temperature.",
+    "Time includes two clock reads; setup, warmup, reference state/memory equivalence and validation excluded.",
+    "Ordered writes and interior quotas/callback equivalence anchored to T2903 and T2915 native+ARM64 receipts with exact candidate source/helpers; actual OFF binaries check full final state/memory against instruction reference on Thor.",
+    "Only the same synthetic parent/child fixtures; no corpus-wide, whole-game, CP/GPU or physical Switch claim."
+  ],
+  "labels": {
+    "instruction": "T2903",
+    "block": "T2915"
+  },
+  "identity": [
+    {
+      "variant": "T2903",
+      "binary_sha256": "7091b2fd7b11dc01f0ae7936e3a7e2441226eca5e8299831786e2b6dbffd5509",
+      "candidate_source_sha256": "fc9950f66a0ebe0fcb0a2ba39066b8ad820e85a66da4376b291754f2e79273e4",
+      "disassembly_sha256": "ceb7046a0802314655b94c7c3be4c574f8d27dbd3d6ad6acca72748bc23ca89c",
+      "nm_sha256": "ff6e48fc90ea5831870680f6b7b571239e9f1d01a067af6e9c16e1331a57df53",
+      "diagnostics": false
+    },
+    {
+      "variant": "T2915",
+      "binary_sha256": "c343df197a8c458896267e731cc0bed814d01617ee2340147be2422fb2986107",
+      "candidate_source_sha256": "a57cc82613d151c2b695cfd7f2eaa0d53c2e0ae866302ef0b281822bdb7de3ce",
+      "disassembly_sha256": "a53f93d1593fe65ebfb46c3bd970c036b9ae1645992e99fc8b25e0832a63f403",
+      "nm_sha256": "24ff21b66fe61d02e119c7c3ef44a223f36d0441318a34612f43393e0389c50c",
+      "diagnostics": false
+    }
+  ],
+  "source_recheck": "T2915 compiled source/header SHA256 unchanged after run; published source packet equals T2915/4f43876f receipt",
+  "manifest": "out/t2931/manifest.json",
+  "originals": "out/t2931/thor-pairs",
+  "utc": "2026-12-04T08:07:13.095401+00:00",
+  "disk_free_bytes": {
+    "C": 231568838656,
+    "V": 156281864192
+  }
+}

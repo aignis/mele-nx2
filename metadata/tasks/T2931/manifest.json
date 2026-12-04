@@ -1,0 +1,63 @@
+{
+  "task": "T2931",
+  "pairs": 8,
+  "repetitions": 256,
+  "stabilize_seconds": 30,
+  "adb": "C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+  "serial": "ff1a3e43",
+  "output": "V:\\masseffect\\me1-sw2\\out\\t2931\\thor-pairs",
+  "instruction": {
+    "receipt": "V:\\masseffect\\me1-sw2\\out\\t2901\\final-block\\receipt.json",
+    "receipt_sha256": "6734ee9f7b7d6cf13097d9d42b5686dad357adc6a41f15a9a757cea9a5ab2bad",
+    "binary": "V:\\masseffect\\me1-sw2\\out\\t2901\\final-block\\timing.elf",
+    "binary_sha256": "7091b2fd7b11dc01f0ae7936e3a7e2441226eca5e8299831786e2b6dbffd5509"
+  },
+  "protocol_origin": "T2864: instruction/block alternating, 8 pairs, 30s stabilization, observed frequency/temperature every 2s; clocks not forced",
+  "status": "READY_FOR_EXPLICIT_EXECUTE",
+  "block": {
+    "receipt": "V:\\masseffect\\me1-sw2\\out\\t2931\\block\\receipt.json",
+    "receipt_sha256": "a836956e2861cd82734cb22d0c406406ac0f74e00b01aa44a883a3f8d4fd563b",
+    "binary": "V:\\masseffect\\me1-sw2\\out\\t2931\\block\\timing.elf",
+    "binary_sha256": "c343df197a8c458896267e731cc0bed814d01617ee2340147be2422fb2986107"
+  },
+  "equivalence": {
+    "receipt": "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\native\\receipt.json",
+    "sha256": "df6cdd55f7d986c7fcec4cab6d069e94c5560ea74ddf369c8858159f251d46e8"
+  },
+  "equivalence_arm64": {
+    "receipt": "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\arm64\\receipt.json",
+    "sha256": "355727f270429dcc516cb82c99df1614b6ebc9f6ea7b9f5240b75234ebac275c"
+  },
+  "reference_instruction": {
+    "receipt": "V:\\masseffect\\me1-sw2\\out\\t2901\\final-instruction\\receipt.json",
+    "receipt_sha256": "19696e9e9f600bc28d657e5ddbe99eca885fb257ee2d69be2c00f0b04588ee3f",
+    "binary": "V:\\masseffect\\me1-sw2\\out\\t2901\\final-instruction\\timing.elf",
+    "binary_sha256": "0ab0163af57d29e284cd640cbd1ddef3f0362566eb951f10f4894bf233e5b433"
+  },
+  "labels": {
+    "instruction": "T2903",
+    "block": "T2915"
+  },
+  "equivalences": {
+    "instruction": {
+      "native": {
+        "receipt": "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\native\\receipt.json",
+        "sha256": "df6cdd55f7d986c7fcec4cab6d069e94c5560ea74ddf369c8858159f251d46e8"
+      },
+      "arm64": {
+        "receipt": "V:\\masseffect\\me1-sw2\\out\\t2903\\final\\arm64\\receipt.json",
+        "sha256": "355727f270429dcc516cb82c99df1614b6ebc9f6ea7b9f5240b75234ebac275c"
+      }
+    },
+    "block": {
+      "native": {
+        "receipt": "V:\\masseffect\\me1-sw2\\out\\t2915\\native\\receipt.json",
+        "sha256": "7e7aeac1529d6309a08e0245f3c73b54ca055ee62aef6192796fe7e74d555ad9"
+      },
+      "arm64": {
+        "receipt": "V:\\masseffect\\me1-sw2\\out\\t2915\\arm64\\receipt.json",
+        "sha256": "381c1de0967f6b1b226f2fd5bea2a8c1a616654285c9fac543e52ada8117a74c"
+      }
+    }
+  }
+}

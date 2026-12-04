@@ -1,0 +1,13 @@
+{
+  "task": "T2931",
+  "remote_verified": "ea4521b6c009aa77974f900ed1e4bc7e48d8ac6d\trefs/heads/entrega/2903-linear-runs\n4f43876f68250e3485cb58fd06a3aa5a433d0fde\trefs/heads/entrega/2915-terminal-runs\n",
+  "manifest_sha256": "88be1d9ef8b3c59cfb136abf126de9d9a99840d87606bb3792262268d29a3973",
+  "labels": {
+    "instruction": "T2903",
+    "block": "T2915"
+  },
+  "baseline_reused_exactly": "out/t2901/final-block/timing.elf",
+  "candidate_publication": "4f43876f68250e3485cb58fd06a3aa5a433d0fde",
+  "candidate_source_sha256": "a57cc82613d151c2b695cfd7f2eaa0d53c2e0ae866302ef0b281822bdb7de3ce",
+  "scope": "Same T2901 bank and 2000 instruction quota, 256 repeats; mixed short quota dispatch counts are not this timing workload"
+}
