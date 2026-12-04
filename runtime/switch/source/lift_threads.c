@@ -1039,7 +1039,8 @@ void me1_wg_dump_threads(void){
 /* Independent absolute reading: never touches SAMPLER prev_main. */
 #include "lift_joint_capture.h"
 int lift_threads_main_absolute(LiftMainAbsolute* out) {
- if(!out)return 0;memset(out,0,sizeof(*out));out->rc=-1;
+ if(!out)return 0;
+ memset(out,0,sizeof(*out));out->rc=-1;
 #ifdef __SWITCH__
  const uint32_t h=__atomic_load_n(&g_main_os_handle,__ATOMIC_ACQUIRE);
  out->handle=h;out->frequency=armGetSystemTickFreq();u64 ticks=0;

@@ -5,7 +5,7 @@
 #include <span>
 #include <utility>
 #include <cstring>
-static char output[1024];static uint64_t wall=1000,cpu=100;static LiftMainAbsolute raw{7,100,1000,1000,0};
+static char output[1024];static uint64_t wall=1000,cpu=100;static LiftMainAbsolute raw{7,100,1000000000,1000,0};
 extern "C" int lift_session_path(char* p,size_t n,const char*){snprintf(p,n,"%s",output);return 1;}
 extern "C" int lift_threads_main_absolute(LiftMainAbsolute* p){*p=raw;return p->rc==0;}
 extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot* p){return T8::Profile::snapshots.ReadPresent(*p);}
