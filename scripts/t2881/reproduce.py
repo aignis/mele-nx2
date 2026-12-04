@@ -1,4 +1,4 @@
-﻿"""Reproduce isolated PoC tooling from immutable Git blobs, without any other worktree.
+"""Reproduce isolated PoC tooling from immutable Git blobs, without any other worktree.
 Run in WSL. This checks tooling/control inputs only; never generates a game corpus/NRO.
 """
 import argparse
@@ -6,6 +6,8 @@ import datetime
 import hashlib
 import io
 import json
+import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -26,7 +28,16 @@ def main():
     p.add_argument('--commit',required=True)
     p.add_argument('--out',required=True,type=Path)
     a=p.parse_args()
-    def git(*args):return subprocess.check_output(['git','-C',str(a.repo),*args])
+    env=os.environ.copy()
+    marker=a.repo/'.git'
+    if marker.is_file():
+        raw=marker.read_text().strip().removeprefix('gitdir: ')
+        if re.match(r'^[A-Za-z]:/',raw):raw='/mnt/'+raw[0].lower()+raw[2:]
+        gd=Path(raw)
+        if not gd.is_absolute():gd=a.repo/gd
+        common=(gd/(gd/'commondir').read_text().strip()).resolve()
+        env.update(GIT_DIR=str(gd),GIT_COMMON_DIR=str(common),GIT_WORK_TREE=str(a.repo))
+    def git(*args):return subprocess.check_output(['git','-C',str(a.repo),*args],env=env)
     commit=git('rev-parse',a.commit+'^{commit}').decode().strip()
     if git('rev-parse','HEAD').decode().strip()!=commit:raise ValueError('Checkout must be at requested commit')
     if git('status','--porcelain'):raise ValueError('Checkout is not clean')
