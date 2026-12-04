@@ -449,9 +449,8 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);const u64 submit_tick=scheduler.CurrentTick();scheduler.Flush(submit);c.presents.Submitted(submit_tick);
   if(t488_present_requires_finish(swapchain.GetImageCount(),T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH)){ T8::Profile::FinishScope site{T8::Profile::FinishSite::Present}; scheduler.Finish(); c.presents.Drained(); }
  });
- {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
+ {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};const bool success=swapchain.Present();c.presents.Presented(success);require(success,"swapchain presentation failed");}
  if(c.hud_slots[slot])c.hud_slots[slot]->state.Presented(T8::FpsHud::State::NowNs());
- c.presents.Presented();
  c.startup_hud.reset(); // last startup image remains displayed until this first guest frame
 }
 } // namespace
@@ -564,12 +563,22 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
  return lift_vc_submit_gfx_capture(dcbs,nd,ccbs,nc,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr);
 }
 #ifndef T8B_SUBMIT_TEST
-extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
+static std::mutex presentation_mutex;
+static uint64_t presentation_generation=1,presentation_sequence=0,presentation_host_sequence=0;
+static int present_impl(uint32_t index,uint64_t flip_arg,const LiftVcFlip* flip){
+ std::lock_guard serial(presentation_mutex);
+ const uint64_t generation=flip?flip->generation:presentation_generation;
+ const uint64_t sequence=flip?flip->sequence:++presentation_sequence;
+ if(!T8::Profile::snapshots.CanPresent(generation,sequence))return -EALREADY;
+ if(flip){presentation_generation=generation;presentation_sequence=sequence;}
+ const bool blank=flip && flip->index==-1;
+ bool image_presented=false;
+
  auto measurement=T3059::Begin(T8::Profile::Now);measurement.stage=1;
  LiftVcProfile delta{};
  lift_joint_present_begin(measurement.generation,measurement.frame);
- const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
-  output_buffer(c,index,"present",true);
+ const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);if(blank){c.wait_pending(measurement);measurement.stage=5;return;}require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
+  output_buffer(c,index,"present",true);image_presented=true;presentation_host_sequence=c.presents.sequence;
   T3077::Frame();
   T2736::Emit(RV_FRAME);
   VideoCore::DirtyScanner::Counters dc{};
@@ -622,8 +631,20 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
    c.cache_boundary=true;measurement.stage=5;
  });
  auto identity=T3059::End(measurement,present_result);
- T8::Profile::snapshots.PublishPresent(delta,identity.generation,identity.id,identity.state);
+ T8::Profile::snapshots.PublishOutcome(delta,identity.generation,identity.id,identity.state,generation,sequence,blank,blank?present_result==0:image_presented,presentation_host_sequence);
  lift_joint_present_end(identity.generation,identity.id,identity.state);return present_result;
+}
+extern "C" int lift_vc_present(uint32_t index,uint64_t arg){return present_impl(index,arg,nullptr);}
+extern "C" int lift_vc_present_flip(uint32_t index,uint64_t arg,const LiftVcFlip* flip,LiftVcFlipDone done){
+ if(!flip || !done)return -EINVAL;
+ const auto value=*flip;
+ const int rc=present_impl(index,arg,&value);
+ done(&value,rc==0,0,0); // no fabricated CP ticket or wait association
+ return rc;
+}
+extern "C" int lift_vc_presentation_snapshot(LiftVcPresentationSnapshot* out){
+ if(!out || out->size!=sizeof(*out) || out->version!=1)return 0;
+ return T8::Profile::snapshots.ReadPresentation(*out);
 }
 extern "C" void lift_vc_note_fast_invalidation(void){ ++T400::fast; }
 extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
