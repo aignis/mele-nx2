@@ -40,7 +40,7 @@ def main():
  def run(cmd,log):
   commands.append(list(map(str,cmd)));r=subprocess.run(list(map(str,cmd)),capture_output=True,text=True,timeout=240);(out/log).write_text(r.stdout+r.stderr);assert r.returncode==0,(log,r.stderr[-5000:]);return r
  inc=['-I'+str(s),'-I'+str(s/'runtime/cpp'),'-I'+str(s/'runtime/bare'),'-I'+str(s/'runtime/switch/source'),'-I'+str(s/'scripts/t2039'),'-I'+str(s/'runtime/switch/savedata'),'-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final','-I/mnt/v/masseffect/me1-sw2/out/pd3-gen','-I/mnt/v/masseffect/me1-sw2/out/lift-gen']
- flags=['-O2','-pthread','-ffunction-sections','-fdata-sections','-fshort-wchar','-DLIFT_SYNC_CHECKS','-DME1_HOST_BENCH','-DME1_SERVICE_TEST','-DLIFT_VIDEOCORE','-DTEST_CANDIDATE']
+ flags=['-march=armv8.4-a','-O2','-pthread','-ffunction-sections','-fdata-sections','-fshort-wchar','-DLIFT_SYNC_CHECKS','-DME1_HOST_BENCH','-DME1_SERVICE_TEST','-DLIFT_VIDEOCORE','-DTEST_CANDIDATE']
  files=[s/'import_map.c',s/'support.c',s/'shim.c',s/'math.c',s/'ctx.c',s/'arena.c',s/'wrappers.S',s/'tests/t2944/reference.S',s/'runtime/bare/trampoline.S',s/'runtime/bare/guest_context.S']+[s/'runtime/switch/source'/('lift_'+n+'.c') for n in ['dispatch','sync','heap','heap_core','equeue','videoout']]
  build=Path('/tmp/me1-build/t2944')/out.name;build.mkdir(parents=True,exist_ok=False)
  objs=[]
@@ -64,5 +64,6 @@ def main():
  receipt=dict(task='T2944',status='DIRECTED_CPP_F4_SIX_CALLS_MATCH',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. Ends after Destroy at 0x2cae5; T2941 pending for real stack/caller and continuation to __cxa_atexit. Scheduler deferred; source-object provenance partial.'])
  (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'status':receipt['status'],'runs':runs}))
 if __name__=='__main__':main()
+
 
 
