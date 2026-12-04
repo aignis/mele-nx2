@@ -1,0 +1,259 @@
+{
+  "task": "T2951",
+  "commit": "8f9a62040791492737d5306ba9a696467fa9662d",
+  "result": "PASS_VDIVSS_TWO_FREQUENCIES_X86_QEMU_REPEAT_OLD_NEGATIVE",
+  "source_blobs": {
+    "tests/t2951/run.py": "e5b4bf302b7918a3ad96e87af934b24aa82ae271cb0980a66c050540e78167eb",
+    "tests/t2873/corpus.go": "c2488d5abfdfd25774f58678c3f321fe23e2ee36ada5ad34e382aec0f243d10e",
+    "tests/t2951/fixture.go": "5a3b7d4cdc7d11541afc7c49a3349360be9d464f03889b2a5f99f877da5150f4",
+    "tests/t2951/emit_test.go": "4ec4654cef276b077987d108438512cd026be33d8a7a9caa20176de27a2269c2",
+    "tests/t2873/corpus_test.go": "7aa976ca0df08a48f9a9e1b1b0cda80af4ea026ee6019ac802dd839df77a461e",
+    "tests/t2873/machine.h": "d84fde747781485868d44b3c17cdac56ca3160c988a8e87d0ded51af1ad96653",
+    "tests/t2873/clock.h": "1b7614bff8b31e089ac713f5fb29696a8e64af390c23d38122f0472d52397755",
+    "tests/t2951/bank.cpp": "88ee39d3f5936bda6a206c942865c511d79292cf8179b259652d4a1f4fd0e74a"
+  },
+  "compiled": {
+    "candidate.cpp": "d206be5d4c9fca8bc6f8bb97c8f04cf9d7ea760dd6f46db38ce86fb2b32a90c6",
+    "reference.cpp": "f96021f7af467d74471dafade3f2dedc811ca9b13b8b57094274f7763ff21e22",
+    "old.cpp": "25d413ee6e2e5d91e79c62467e5e70cbc6497cd6a43ab32c06748b8d2ae1c2a1",
+    "old-reference.cpp": "f96021f7af467d74471dafade3f2dedc811ca9b13b8b57094274f7763ff21e22",
+    "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "machine.h": "d84fde747781485868d44b3c17cdac56ca3160c988a8e87d0ded51af1ad96653",
+    "clock.h": "1b7614bff8b31e089ac713f5fb29696a8e64af390c23d38122f0472d52397755",
+    "bank.cpp": "88ee39d3f5936bda6a206c942865c511d79292cf8179b259652d4a1f4fd0e74a"
+  },
+  "commands": [
+    {
+      "label": "go-test",
+      "args": [
+        "C:/Program Files/Go/bin/go.exe",
+        "test",
+        "-mod=vendor",
+        "./cmd/t2951"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "generate",
+      "args": [
+        "C:/Program Files/Go/bin/go.exe",
+        "run",
+        "-mod=vendor",
+        "./cmd/t2951",
+        "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_image.bin",
+        "V:\\masseffect\\me1-sw2\\out\\t2951\\candidate.cpp",
+        "V:\\masseffect\\me1-sw2\\out\\t2951\\reference.cpp"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "generate-old",
+      "args": [
+        "C:/Program Files/Go/bin/go.exe",
+        "run",
+        "-mod=vendor",
+        "./cmd/t2951",
+        "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_image.bin",
+        "V:\\masseffect\\me1-sw2\\out\\t2951\\old.cpp",
+        "V:\\masseffect\\me1-sw2\\out\\t2951\\old-reference.cpp"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "build-x86",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-mavx",
+        "-DGENERATE_ORACLE",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2951",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/reference.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/bank.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/oracle.elf"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "x86",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/oracle.elf",
+        "/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/oracle.bin"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "build",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "/usr/lib/llvm-19/bin/clang++",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-std=c++17",
+        "-O2",
+        "-static",
+        "-nostdinc++",
+        "-nostdlib++",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fno-strict-aliasing",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2951",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/candidate.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/bank.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/paired.elf"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "qemu",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/old.elf",
+        "/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/oracle.bin"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "qemu-repeat",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/old.elf",
+        "/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/oracle.bin"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "build-old",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "/usr/lib/llvm-19/bin/clang++",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-std=c++17",
+        "-O2",
+        "-static",
+        "-nostdinc++",
+        "-nostdlib++",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fno-strict-aliasing",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2951",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/old.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/bank.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/old.elf"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "old-negative",
+      "args": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/old.elf",
+        "/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin",
+        "/mnt/v/masseffect/me1-sw2/out/t2951/oracle.bin"
+      ],
+      "returncode": 2
+    }
+  ],
+  "old_emitter": {
+    "commit": "115174abf4b83f64c2ea4d55a522522474b12e6e",
+    "blob_sha256": "241150b061b7237e0440148b3b5603c29528ad6e4b6dbcb5b9d0be1b136a9361"
+  },
+  "historical_commit": "3aaddf5876ceebf51df19b8449948d7ec2847fca",
+  "rounding": "FE_TONEAREST; native MXCSR=0x1f80; ARM64 FPCR=0",
+  "reuse": "SwARc 9170ecc1 alias source temporary precedent, MIT Copyright 2026 JT; existing PS4Recomp/D lifter retained for other operations.",
+  "scope": "Only VDIVSS XMM register/memory operands corrected; T2949 shared XMM operations and 816 separate YMM sites are not certified or changed.",
+  "coverage": "Every PC 0x2c11f..0x2c18e for both frequencies, native x86 instruction bytes for conversion/divides; native stores rebased to fixture memory; all 16 XMM and YMMH registers, ten DWORD stores, two QWORD frequencies; flags and guest MXCSR preserved.",
+  "limits": [
+    "No general MXCSR rounding/exceptions emulation, NaN or denormal validation, F4 equivalence, full startup or performance claim.",
+    "Synthetic upper lanes deliberately nonzero at entry, unlike VMOVSS loads before this directed segment."
+  ],
+  "free_gb": {
+    "C": 215.61647033691406,
+    "V": 145.0830078125
+  },
+  "utc": "2026-12-04T08:14:14.022706+00:00",
+  "artifacts": {
+    "recipe.py": "e5b4bf302b7918a3ad96e87af934b24aa82ae271cb0980a66c050540e78167eb",
+    "go-test.stdout": "28ab3ba7992fd067c08cece25f10fc7bef2cbe7212cf98e77b964fa7c2c92a5f",
+    "go-test.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate.cpp": "d206be5d4c9fca8bc6f8bb97c8f04cf9d7ea760dd6f46db38ce86fb2b32a90c6",
+    "reference.cpp": "f96021f7af467d74471dafade3f2dedc811ca9b13b8b57094274f7763ff21e22",
+    "generate.stdout": "b6ec04c9149752320047079711807d1dde5768b6e82efaa8e043a18bd253007d",
+    "generate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "old.cpp": "25d413ee6e2e5d91e79c62467e5e70cbc6497cd6a43ab32c06748b8d2ae1c2a1",
+    "old-reference.cpp": "f96021f7af467d74471dafade3f2dedc811ca9b13b8b57094274f7763ff21e22",
+    "generate-old.stdout": "b6ec04c9149752320047079711807d1dde5768b6e82efaa8e043a18bd253007d",
+    "generate-old.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "machine.h": "d84fde747781485868d44b3c17cdac56ca3160c988a8e87d0ded51af1ad96653",
+    "clock.h": "1b7614bff8b31e089ac713f5fb29696a8e64af390c23d38122f0472d52397755",
+    "bank.cpp": "88ee39d3f5936bda6a206c942865c511d79292cf8179b259652d4a1f4fd0e74a",
+    "oracle.elf": "ef0a8f8b11e9b23b741d9fd7b10d3adc5c70ef6220dd768920ace5c64b506fb7",
+    "build-x86.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-x86.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "oracle.bin": "0792e9260accbaeda45d9389dd3c2513ec0fff91a956e82efc8f52e0127a4002",
+    "x86.stdout": "0c4d5a14367adbb98b9ff46bd1efc1371d627a839ff3509e7e33bee7bd1dfbc2",
+    "x86.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "paired.elf": "8a112ac35bd99574782088183068b2d0c011092ecf3a3b2fd7047e07d98d793e",
+    "build.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu.stdout": "0c4d5a14367adbb98b9ff46bd1efc1371d627a839ff3509e7e33bee7bd1dfbc2",
+    "qemu.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu-repeat.stdout": "0c4d5a14367adbb98b9ff46bd1efc1371d627a839ff3509e7e33bee7bd1dfbc2",
+    "qemu-repeat.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "old.elf": "5180d1a915f80ddf4a394201859caad8814fe3d843ba7e7ff81dd9686609d475",
+    "build-old.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-old.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "old-negative.stdout": "e43b5571f6183956f835ec5a1065fd374a007d3058ba673a5719507cec33f54c",
+    "old-negative.stderr": "8be74530c31a04465cda6b57954909dfcfc982b03a9ea4a118371008423b5a2a"
+  },
+  "disk_check": {
+    "utc": "2026-12-04T08:15:13.968740+00:00",
+    "vhdx": {
+      "FullName": "C:\\Users\\halco\\AppData\\Local\\Packages\\CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc\\LocalState\\ext4.vhdx",
+      "Length": 233356394496
+    },
+    "wsl_df": "Filesystem         1B-blocks         Used    Available Use% Mounted on\n/dev/sdc       1081101176832 220386693120 805722128384  22% /\n"
+  }
+}
