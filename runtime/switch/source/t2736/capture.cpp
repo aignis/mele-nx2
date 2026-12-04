@@ -81,7 +81,7 @@ extern "C" const char* lift_r0v3_status_text(){
  case 2:return "CP: CERRANDO - cierre aun no acreditado";
  case 7:return "CP: TOTALES detenidos - verificar JSON/log\nMarcar tramo [A]: reconocer";
  case 3:return "CP: PREFIJO CERRADO 3f - NO Vulkan/Owners\nMarcar tramo [A]: reconocer";
- case 4:return "CP: reconocida - Marcar tramo [A]: nueva captura";
+ case 4:return "";
  case 5:return "CP: ERROR config (requiere 1/2/3 y LF)";
  case 6:return "CP: ERROR inicio archivo/hilo";
  case 257:return "CP: ERROR limite cola";
