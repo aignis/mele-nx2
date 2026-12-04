@@ -11,6 +11,7 @@ cpp=(W/'scripts/t3080/allocator.inc').read_text(encoding='utf-8-sig')+allocator.
 cpp=cpp.replace(' uint32_t words[]=', ' T2004::Queue<Gpu> q;Gpu gpu;\n uint32_t words[]=')
 cpp=cpp.replace('{T3077::Record r(&d,1,nullptr,0);r.Publish(101);}', 'bool fault=false;q.Enqueue(gpu,fault,&d,1,nullptr,0,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr,[](uint64_t,size_t){return true;});')
 cpp=cpp.replace('{T3077::Record r(&d,1,nullptr,0);r.Publish(102);}', 'q.Enqueue(gpu,fault,&d,1,nullptr,0,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr,[](uint64_t,size_t){return true;});assert(gpu.cp_submit_requested==102);')
+cpp=cpp.replace(' bank_init();',' lift_r0v3_arm();assert(!lift_r0v3_enabled());assert(strstr(lift_r0v3_status_text(),"OFF"));bank_init();')
 overlay=(W/'runtime/switch/source/lift_overlay.c').read_text()
 facade=block(overlay,'uint32_t lift_overlay_runtime_input(')
 prefix='''#include "lift_overlay.h"
@@ -36,6 +37,8 @@ for i,src in enumerate([B/'trigger.cpp',*[W/'runtime/switch/source/t2736'/p for 
  c=cmd[:cmd.index(str(B/'trigger.cpp'))]+['-I'+str(W/'runtime/switch/source'),'-c',str(src),'-o',str(B/(str(i)+'.o'))]
  p=subprocess.run(c,capture_output=True,text=True);(O/(str(i)+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr;objects.append(str(B/(str(i)+'.o')))
 subprocess.run(['aarch64-linux-gnu-gcc','-pthread',*objects,'/home/icasula/e3-t235-arm-toolchain/root/usr/lib/gcc-cross/aarch64-linux-gnu/13/libstdc++.a','-lm','-o',str(B/'trigger')],check=True)
-p=subprocess.run(['qemu-aarch64-static','-cpu','cortex-a53','-L','/usr/aarch64-linux-gnu',str(B/'trigger')],cwd=B,capture_output=True,text=True,timeout=60);(O/'trigger.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
+import uuid
+run_dir=B/('run-'+uuid.uuid4().hex);run_dir.mkdir()
+p=subprocess.run(['qemu-aarch64-static','-cpu','cortex-a53','-L','/usr/aarch64-linux-gnu',str(B/'trigger')],cwd=run_dir,capture_output=True,text=True,timeout=60);(O/'trigger.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
 spec=importlib.util.spec_from_file_location('r',W/'scripts/t3077/read.py');r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)
-f=max((B/'sdmc:/switch').glob('*.partial'),key=lambda p:p.stat().st_mtime_ns);x=r.read(f);assert x['submits']==2 and {p['frame'] for p in x['rows']}=={8} and [p['ticket'] for p in x['rows']]==[101,102];(O/'trigger-analysis.json').write_text(json.dumps(x,indent=2));print('PASS HUD chord/navigation/A: READY to active, duplicate preserves tickets101/102 epoch, closed acknowledgment remains hidden without restart')
+f=max((run_dir/'sdmc:/switch').glob('*.partial'),key=lambda p:p.stat().st_mtime_ns);x=r.read(f);assert x['submits']==2 and {p['frame'] for p in x['rows']}=={8} and [p['ticket'] for p in x['rows']]==[101,102];(O/'trigger-analysis.json').write_text(json.dumps(x,indent=2));print('PASS HUD chord/navigation/A: READY to active, duplicate preserves tickets101/102 epoch, closed acknowledgment remains hidden without restart')
