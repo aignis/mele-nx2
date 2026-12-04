@@ -1,0 +1,26 @@
+{
+  "task": "T3045",
+  "fork_commit": "5bd85acef67c85cb336d4b54bfa34ed938af6bc6",
+  "fork_parent": "463bfb5084db7699bd6c4360bcee8ed7acbabc1b",
+  "fork_branch": "entrega/3045-eden-selfcheck",
+  "fork_delivery": "out/t2889/fork-delivery.git",
+  "delta": "out/t3045/delta.patch",
+  "activation": "masseffect_native_eden_frames=true before ring start; false remains default",
+  "visible_state": "Existing debug overlay: L+R+Up on Switch, F3 on PC; persistent while open; auto-resizes to show coverage. Open overlay for physical measurement. No new overlay or input binding.",
+  "selfcheck": [
+    "capture OFF / ON",
+    "complete window only from second XE_SWAP boundary",
+    "CPU VALID / FAILED with failure latched until restart",
+    "state and coverage also logged at startup, swaps and ring stop"
+  ],
+  "exclusions": [
+    "BindCombinedSet",
+    "other renderer/SDK command sites",
+    "GPU timings",
+    "game-thread CPU"
+  ],
+  "validation": "shared state/strings tested using injected initial/later CPU failure, OFF/ON, first/second swap, failure latch and restart; T3043 CPU/wait regression passes",
+  "artifacts": "out/t3045",
+  "baseline_sha256": "ef4795e938edb6a43bccadd17e4ecec69f6233ad7c7d6add9324abf2fe3e0000",
+  "delivery_scope": "delta only; separate from T3044; no NRO changed or linked; no physical UI validation or Switch overhead measurement claimed"
+}
