@@ -27,8 +27,11 @@ def main():
   host=a.repo/'sdk/out/host/rexglue';assert host.is_file()
   # Stage on Linux: the upstream recipe creates symlinks unsupported by V:.
   run(['bash','tools/edition.sh','ru','stage'],'ru-stage.log')
-  stage=a.repo/'out/edition-ru';data=stage/'assets/game_root/default.xex'
-  if not data.exists():data.symlink_to(a.xex)
+  stage=a.repo/'out/edition-ru';game_root=stage/'assets/game_root';data=game_root/'default.xex'
+  if not game_root.is_symlink():
+   if data.is_symlink():
+    assert data.resolve()==a.xex.resolve();data.unlink()
+   assert not list(game_root.iterdir());game_root.rmdir();game_root.symlink_to(a.xex.parent)
   assert sha(data)==XEX
   generated=stage/'app/generated';target=a.output/'generated';target.mkdir(exist_ok=True)
   if not generated.exists():generated.symlink_to(target)
