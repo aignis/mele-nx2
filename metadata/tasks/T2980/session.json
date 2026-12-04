@@ -1,0 +1,11 @@
+{
+  "task": "T2980",
+  "status": "PREFIX_COMPLETE_TREE_RUNNING",
+  "utc": "2026-12-04T09:05:51.293456+00:00",
+  "prefix_receipt": "out/t2980/prefix-receipt.json",
+  "tree_manifest": "out/t2980/tree-manifest.json",
+  "tree_output": "out/t2980/thor-tree",
+  "tree_delivery_commit": "363a7971a1c679952ed66a04ab7b805521b35c68",
+  "finalize": "python scripts/t2980/final_tree.py",
+  "limits": "Do not launch another Thor measurement while tree_pairs.py is active. Core0 fixed for both tree modes; full 1152-case verification outside timer."
+}

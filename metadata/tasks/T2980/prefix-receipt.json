@@ -1,0 +1,102 @@
+{
+  "task": "T2980",
+  "status": "PREFIX_EIGHT_PAIRS_PASS_TREE_PENDING",
+  "utc": "2026-12-04T08:58:13.987548+00:00",
+  "base_commit": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "adapter_commit": "35ddf70cbe1817813716b89419d0d031b28e0135",
+  "adapter_delivery_commit": "500737d1ba97d9a69cf71e8cead74feb809b23a3",
+  "header_sha256": "a561afe035e3a1c269434d4438fce6b42f81cfd69c2c99f3ab0de9f2c2e06bff",
+  "binaries": {
+    "instruction": {
+      "path": "V:/masseffect/me1-sw2/out/t2980/direct-v1/instruction.elf",
+      "sha256": "9117166c6451bcf00061444b5fd7c68eb4375533771d74f7e6e7e4933b9dadb4"
+    },
+    "block": {
+      "path": "V:/masseffect/me1-sw2/out/t2980/direct-v1/block.elf",
+      "sha256": "63993d52cd14b50d1a337e719df85eacf1807431a4c08ad5ac94b39423eb25a9"
+    }
+  },
+  "manifest_sha256": "95cab6b8a05ce25fc6bd3c648f6fa343564074db0c8eabcecc6d27b7a232e155",
+  "quota_receipt_sha256": "ea87e1f14201745e0157dfec5c63ce35d299553c6d7929e8c099491c869d983d",
+  "evaluation": {
+    "mode_labels": {
+      "instruction": "F4/T2592 corpus prefix",
+      "block": "T2915 corrected quota"
+    },
+    "modes": {
+      "instruction": {
+        "values": [
+          4999.152,
+          4002.129,
+          4039.078,
+          3999.797,
+          4028.738,
+          4246.254,
+          4263.465,
+          3952.473
+        ],
+        "mean": 4191.38575,
+        "median": 4033.908,
+        "sd": 346.39941185357117,
+        "cv_percent": 8.26455574635599,
+        "mad": 57.77299999999991,
+        "minimum": 3952.473,
+        "maximum": 4999.152
+      },
+      "block": {
+        "values": [
+          12004.996,
+          10964.145,
+          11366.199,
+          11118.383,
+          11963.902,
+          11540.137,
+          11166.141,
+          11470.723
+        ],
+        "mean": 11449.32825,
+        "median": 11418.461,
+        "sd": 380.6554107869176,
+        "cv_percent": 3.3246964579508638,
+        "mad": 276.1989999999996,
+        "minimum": 10964.145,
+        "maximum": 12004.996
+      }
+    },
+    "paired_percent": [
+      140.14064785387598,
+      173.95781095511916,
+      181.40578122036763,
+      177.97368216436982,
+      196.96401205538808,
+      171.77217848955812,
+      161.902959212753,
+      190.21635315408858
+    ],
+    "paired_mean_percent": 174.29167813819004,
+    "paired_sd_points": 17.55818973664659,
+    "paired_95CI_percent": [
+      159.61266417236462,
+      188.97069210401546
+    ],
+    "scope": "Thor microbenchmark startup prefix 0x80->0x20 wall time; DVFS observed, no fixed clocks. Not whole-game, CP, GPU or physical Switch performance. Two clock reads per traversal included."
+  },
+  "paired_median_percent": 175.9657465597445,
+  "paths": [
+    "out/t2980/prefix-pairs.csv",
+    "out/t2980/thor-prefix/windows.json",
+    "out/t2980/thor-prefix/evaluation.json",
+    "out/t2980/thor-prefix/adb.jsonl",
+    "out/t2980/direct-v1/receipt.json",
+    "out/t2980/direct-v1/corpus-binding.json"
+  ],
+  "core": 0,
+  "cpu_mask": "1",
+  "limits": [
+    "Only real prefix 0x80->0x20, two real registrations during timed region, no constructor/callback execution. No whole-game or physical Switch claim.",
+    "Common provider, F4 inherited HLE bridge; init_env same no-op guest RET semantics. Not untouched end-to-end F4 runtime.",
+    "Wall time includes dispatch, providers, boundary register transport and two clock reads. Initial restoration and final comparison excluded.",
+    "ASLR host mem_base verified against arena then normalized only in final comparison; guest registers and 64MiB remain compared.",
+    "DVFS observed, not fixed; no frequency-normalized causality claim."
+  ]
+}
