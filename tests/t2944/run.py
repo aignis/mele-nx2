@@ -12,6 +12,17 @@ def main():
  for name in ['recomp_context.h']:(s/name).write_bytes((generated/name).read_bytes())
  chunk=(generated/'chunk_002.cpp').read_text();begin=chunk.index('case 0x2ca80ULL:');end=chunk.index('case 0x2cb01ULL:',begin)
  (s/'tree.cpp').write_text('#include "machine.h"\nvoid tree_step(GuestContext*ctx){switch(ctx->rip){\n'+chunk[begin:end]+chunk[chunk.index('case 0x2ca1dULL:'):chunk.index('case 0x2ca30ULL:')]+chunk[chunk.index('case 0x24b0cULL:'):chunk.index('case 0x24b30ULL:')]+'default:fail(ctx->rip);}}\n')
+ prior=Path('/mnt/v/masseffect/me1-sw2/out/t2941');proof=json.loads((prior/'receipt.json').read_text())
+ raw=(prior/'constructor.cpp').read_bytes();assert hashlib.sha256(raw).hexdigest()==proof['compiled']['constructor.cpp']
+ ctor=raw.decode();ctor=ctor[ctor.index('case 0x20ULL:'):ctor.index('default:fail(ctx->rip);')]
+ reloc=(prior/'relocations.bin').read_bytes();assert hashlib.sha256(reloc).hexdigest()==proof['artifacts']['relocations.bin']
+ (out/'relocations.bin').write_bytes(reloc);(out/'t2941-receipt.json').write_bytes((prior/'receipt.json').read_bytes())
+ old=Path('/mnt/v/masseffect/me1-sw2/out/t2935');proof35=json.loads((old/'receipt.json').read_text())
+ raw=(old/'startup.cpp').read_bytes();assert hashlib.sha256(raw).hexdigest()==proof35['compiled']['startup.cpp']
+ provider=raw.decode();provider=provider[provider.index('case 0x400a71b0ULL:'):provider.index('default:fail(ctx->rip);',provider.index('case 0x400a71b0ULL:'))]
+ startup=(generated/'chunk_000.cpp').read_text();startup=startup[startup.index('case 0x80ULL:'):startup.index('case 0xb2ULL:')]
+ tree=(s/'tree.cpp').read_text();(s/'tree.cpp').write_text(tree.replace('default:fail(ctx->rip);',ctor+startup+provider+'default:fail(ctx->rip);'))
+ (s/'runtime/cpp/guest_provider.h').write_bytes(blob('4737d21285d5fdb3fb984362e83d282ef0bc419b','runtime/cpp/guest_provider.h'))
  root=Path('/mnt/v/masseffect/me1-sw2/out/t2354-f41/sources')
  arm=(root/'code_002.s').read_text();begin=arm.index('    // 0x2ca80:');end=arm.index('    // 0x2cae5:',begin)
  template=(s/'tests/t2944/reference.S').read_text();(s/'tests/t2944/reference.S').write_text(template.replace('// SLICE',' bl _fn_0x1cf49a0\n'+arm[begin:end]))
@@ -51,8 +62,8 @@ def main():
  runs=[]
  with open('/home/icasula/qemu-bank.lock','a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX)
-  for name,expected in [('cpp',0),('f4',0),('tail',0)]:
-   cmd=['qemu-aarch64-static','-cpu','max',str(binary),name]
+  for name,expected in [('cpp',0),('f4',0),('tail',0),('entry',0)]:
+   cmd=['qemu-aarch64-static','-cpu','max',str(binary),name]+([str(out/'relocations.bin')] if name=='entry' else [])
    proc=subprocess.run(cmd,capture_output=True,text=True,timeout=60)
    (out/(name+'.log')).write_text(proc.stdout+proc.stderr)
    assert proc.returncode==expected,(name,proc.returncode,proc.stdout,proc.stderr)
@@ -61,7 +72,7 @@ def main():
  selected=[[l for l in text.splitlines() if l.startswith(('CALL ','STATE '))] for text in logs]
  assert selected[0]==selected[1] and len(selected[0])==7
  for path,h in inputs.items():assert sha(s/path)==h
- receipt=dict(task='T2944',status='DIRECTED_SIX_CALLS_MATCH_AND_CPP_TAIL_TO_CXA_ENTRY',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. F4 comparison ends after Destroy at 0x2cae5. C++ tail uses explicit fixture frames to __cxa_atexit; T2941 pending for real stack/caller. Scheduler deferred; source-object provenance partial.'])
+ receipt=dict(task='T2944',status='DIRECTED_AND_CONTINUOUS_ELF_ENTRY_TO_CXA',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. F4 comparison ends after Destroy at 0x2cae5. C++ tail uses explicit fixture frames to __cxa_atexit; Continuous ELF entry reuses T2941 emission and relocations with live stack. External guard fixture installed before boot; scheduler deferred. Scheduler deferred; source-object provenance partial.'])
  (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'status':receipt['status'],'runs':runs}))
 if __name__=='__main__':main()
 
