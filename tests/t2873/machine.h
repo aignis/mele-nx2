@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "clock.h"
 #define _Thread_local thread_local
 #include "recomp_context.h"
 #undef _Thread_local

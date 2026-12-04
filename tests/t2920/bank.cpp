@@ -12,6 +12,8 @@ LiftGuestContext reference_state;
 thread_local LiftGuestContext*lift_host_active_context_v2=&reference_state;
 thread_local LiftGuestContext lift_host_main_context_v2;
 void reference_run(LiftGuestContext*,uint8_t*);
+void reference_single0(LiftGuestContext*,uint8_t*);
+void reference_single1(LiftGuestContext*,uint8_t*);
 void t2893_write(uint64_t,const void*,size_t){}
 }
 static unsigned tick;
@@ -38,7 +40,15 @@ int main(){
   uint8_t mem[4096]={};GuestContext c{};c.mem_base=mem;c.mem_size=4096;c.rip=site?0x6789d:0x67860;
   c.rax=c.rdx=~0ULL;c.cf=flags&1;c.zf=(flags>>1)&1;c.sf=(flags>>2)&1;c.of=(flags>>3)&1;c.pf=(flags>>4)&1;c.af=(flags>>5)&1;
   GuestContext want=c;uint64_t t=site?0x100000020ULL:0xfffffff0ULL;want.rax=uint32_t(t);want.rdx=uint32_t(t>>32);want.rip+=2;
-  tick=site;clock_step(&c);assert(!memcmp(&c,&want,sizeof c));for(auto v:mem)assert(v==0);
+  reference_state={};
+#define COPY_SINGLE(n) reference_state.n=c.n;
+ GPRS(COPY_SINGLE) FLAGS(COPY_SINGLE)
+#undef COPY_SINGLE
+ reference_state.arm_nzcv=(uint64_t(c.sf)<<31)|(uint64_t(c.zf)<<30)|(uint64_t(!c.cf)<<29)|(uint64_t(c.of)<<28);
+ memcpy(refmem,mem,4096);event=0;
+ if(site)reference_single1(&reference_state,refmem);else reference_single0(&reference_state,refmem);
+ assert(event==1);
+  tick=site;clock_step(&c);assert(!memcmp(&c,&want,sizeof c));compare(c,0);assert(differences==0);for(auto v:mem)assert(v==0);
  }
  for(unsigned flags=0;flags<16;flags++){
   uint8_t mem[4096]={};GuestContext c{};c.mem_base=mem;c.mem_size=4096;c.rip=0x67850;c.rsp=2048;c.rdi=64;c.rax=c.rdx=~0ULL;

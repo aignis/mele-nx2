@@ -21,7 +21,7 @@ assert sha(image)=='f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6
 sources=R/'out/t2354-f41/sources'
 p=subprocess.run([str(O/'corpus.exe'),str(image),str(sources),str(O/'generated')],capture_output=True,text=True)
 (O/'generation.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
-for name in ['machine.h','bank.cpp']:shutil.copyfile(W/'tests/t2873'/name,O/'generated'/name)
+for name in ['machine.h','bank.cpp','clock.h']:shutil.copyfile(W/'tests/t2873'/name,O/'generated'/name)
 shutil.copyfile(M/'pkg/runtime/core/recomp_context.h',O/'generated/recomp_context.h')
 (O/'identity.json').write_text(json.dumps(dict(base=subprocess.check_output(['git','rev-parse','HEAD'],cwd=W,text=True).strip(),historical_commit=PIN,image_sha256=sha(image),corpus={p.name:sha(p) for p in sorted(sources.glob('code_*.s'))},sources={p.name:sha(p) for p in (W/'tests/t2873').glob('*') if p.is_file()}),indent=2))
 print(p.stdout)

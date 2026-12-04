@@ -1,7 +1,7 @@
 ﻿from pathlib import Path
 import subprocess,json,hashlib,time,shutil
 W=Path(__file__).resolve().parents[2];O=Path('/mnt/v/masseffect/me1-sw2/out/t2873');G=O/'generated';B=Path('/home/icasula/me1-build/t2873');B.mkdir(parents=True,exist_ok=True)
-for n in ['machine.h','bank.cpp']:shutil.copyfile(W/'tests/t2873'/n,G/n)
+for n in ['machine.h','bank.cpp','clock.h']:shutil.copyfile(W/'tests/t2873'/n,G/n)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 inputs={n:sha(G/n) for n in ['tree.cpp','machine.h','bank.cpp','recomp_context.h']}
 rows=[]

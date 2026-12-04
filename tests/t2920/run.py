@@ -34,6 +34,16 @@ for pc,t,nextpc in [(0x67860,0xfffffff0,0x67862),(0x6789d,0x100000020,0x6789f)]:
  body=body[:start]+inject+body[end:]
  marker=f'    // 0x{nextpc:x}:';idx=body.index(marker)
  body=body[:idx]+f'    mov x16, #{nextpc&65535}\n    movk x16, #{nextpc>>16}, lsl #16\n    bl capture\n'+body[idx:]
+# Independent RDTSC-only entries use the same split copied from F4, no SHL.
+bridge=(O/'bridge.S').read_text();prefix=bridge[:bridge.index('.global capture')]
+extra=''
+for j,t in enumerate([0xfffffff0,0x100000020]):
+ extra+=prefix.replace('reference_run','reference_single'+str(j)).replace('_fn_0x67850','_read'+str(j))
+ extra+=f'.global _read{j}\n_read{j}:\n'
+ extra+=''.join(f'    mov{("z" if k==0 else "k")} x16, #{(t>>(16*k))&65535}, lsl #{16*k}\n' for k in range(4))
+ extra+='    mov w19,w16\n    lsr x16,x16,#32\n    mov w22,w16\n'
+ nextpc=[0x67862,0x6789f][j];extra+=f'    mov x16, #{nextpc&65535}\n    movk x16, #{nextpc>>16}, lsl #16\n    ret\n'
+(O/'bridge.S').write_text(bridge+extra)
 assert body.count('dmb ish')==2
 (O/'reference.S').write_text('.arch armv8.4-a\n.text\n.global _fn_0x67850\n'+body)
 compiled={p.name:sha(p) for p in O.iterdir() if p.suffix in ('.h','.cpp','.S')}
@@ -46,5 +56,5 @@ for task,ref,key in [('t2903','501ada9c:metadata/tasks/T2910/receipt.json','t290
  old=json.loads(subprocess.check_output(['git','show',ref],cwd=W))
  base=Path('V:/masseffect/me1-sw2/out')/task/('final' if task=='t2903' else 'sources')
  for n,h in old[key].items():assert sha(base/n)==h;preserved[str(base/n)]=h
-receipt=dict(task='T2920',code_commit=commit,source_blobs=blobs,compiled=compiled,commands=commands,reference_source_sha256=sha(src),reference_transform='extract 0x67850; replace only two counter scaling sequences with identical already-scaled stamps; capture after each read; MFENCE retained',preserved=preserved,result='PASS_QEMU_REPEAT',limits=['RDTSC flags all64 combinations isolated C++; full F4 comparison 16 incoming NZCV combinations PF=1 AF=0 due to historical SHL missing PF update.','At second RDTSC compare all defined flags; OF/AF after SHL32 are undefined. No frequency/latency measurement, NRO or full corpus claim.'],artifacts={p.name:sha(p) for p in O.iterdir() if p.is_file()},utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+receipt=dict(task='T2920',code_commit=commit,source_blobs=blobs,compiled=compiled,commands=commands,reference_source_sha256=sha(src),reference_transform='extract 0x67850; replace only two counter scaling sequences with identical already-scaled stamps; capture after each read; MFENCE retained',preserved=preserved,result='RDTSC_PASS_FULL_CHAIN_CF_DIVERGENCE_RECORDED',limits=['RDTSC flags all64 combinations isolated C++; full F4 comparison 16 incoming NZCV combinations PF=1 AF=0 due to historical SHL missing PF update.','At second RDTSC compare all defined flags; OF/AF after SHL32 are undefined. No frequency/latency measurement, NRO or full corpus claim.'],artifacts={p.name:sha(p) for p in O.iterdir() if p.is_file()},utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
 (O/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');meta=W/'metadata/tasks/T2920';meta.mkdir(parents=True,exist_ok=True);(meta/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(receipt['result'])
