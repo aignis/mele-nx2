@@ -68,6 +68,7 @@ void finish_tickets(){
  while(!closing.load()||calls.load())std::this_thread::sleep_for(std::chrono::milliseconds(1));
  if(sequence_cancelled&&!ticket_capture.started){settled.store(true,std::memory_order_release);return;}
  while(ticket_capture.started&&!failure.load()&&!sequence_cancelled&&!joint_cut_ready())std::this_thread::sleep_for(std::chrono::milliseconds(1));
+ while(calls.load())std::this_thread::sleep_for(std::chrono::milliseconds(1));
  enabled=false;joint_end_capture();if(failure.load()||ticket_capture.completed!=3)r0seg_abort();r0p_end();r0seg_end();r0x_export(ticket_capture.path.c_str(),failure.load()||ticket_capture.completed!=3);
  bool ok=!failure.load()&&ticket_capture.completed==3&&ticket_capture.selected==3&&r0p_closed_ok()&&r0s_closed_ok()&&r0seg_closed_ok()&&r0x_closed_ok();
  FILE* receipt=lift_capture_io_open((ticket_capture.path+".tickets.json").c_str(),"wx");bool io_ok=receipt;
@@ -187,8 +188,9 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
  if(sequence_cancelled)return;
  if(!enabled.load(std::memory_order_acquire)){
   if(e&&e->kind==RV_FRAME&&joint_started&&closing&&!joint_end_requested){
-   joint_cut_capture();r0seg_frame();r0p_frame();
+   calls.fetch_add(1);joint_cut_capture();r0seg_frame();r0p_frame();
    if(joint_cut_ready()){joint_tail_seen=true;joint_end_capture();}
+   calls.fetch_sub(1);
   }
   return;
  }
