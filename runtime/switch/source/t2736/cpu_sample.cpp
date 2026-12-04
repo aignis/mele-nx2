@@ -1,3 +1,4 @@
+#include "../t3318_clock.h"
 #include "../lift_capture_exit.h"
 // SPDX-License-Identifier: MIT
 #include "t3039_sample.h"
@@ -33,7 +34,13 @@ thread_local uint64_t rng{},local_generation{};
 #ifdef R0V3_TEST
 std::atomic<unsigned> test_reader{};
 #endif
-uint64_t wall(){return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
+uint64_t wall(){return uint64_t((__uint128_t(lift_clock_tick())*1000000000)/
+#ifdef __SWITCH__
+ armGetSystemTickFreq()
+#else
+ 1000000000
+#endif
+ );}
 Reading read_cpu(){
  Reading r;auto before=wall();
 #ifdef R0V3_TEST

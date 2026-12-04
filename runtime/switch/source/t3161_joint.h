@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include "lift_joint_capture.h"
+#include "t3318_clock.h"
 #include <array>
 #include <mutex>
 namespace T3161 {
 constexpr unsigned MaxTickets=256,MaxPresents=16,MaxCuts=16;
 struct List {std::array<uint64_t,MaxTickets> ids{};uint64_t count{},overflow{};bool Has(uint64_t id)const{for(uint64_t i=0;i<count;++i)if(ids[i]==id)return true;return false;}void Add(uint64_t id){if(count<ids.size())ids[count++]=id;else ++overflow;}};
 struct Present {uint64_t generation{},id{},state{};List admitted{},waited{};};
-struct Cut {uint64_t capture{},cut{},generation{},present_id{},state{},pending_generation{},pending_id{},pending{};LiftMainAbsolute main{};};
+struct Cut {uint64_t capture{},cut{},generation{},present_id{},state{},pending_generation{},pending_id{},pending{};LiftMainAbsolute main{};LiftClockPoint clock{};};
 class Recorder {
 public:
  std::mutex mutex;bool active{};uint64_t capture{},loss{},present_count{},cut_count{};List admissions{};Present current{};bool pending{};

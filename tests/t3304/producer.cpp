@@ -1,0 +1,67 @@
+#include "lift_capture_context.h"
+#include "lift_capture_exit.h"
+#include "lift_off_bench.h"
+#include "lift_joint_capture.h"
+#include "lift_vc_profile.h"
+#include "lift_frame_accounting.h"
+#include "t2736_hooks.h"
+#include "t3018_profile.h"
+#include "t3147_capture.h"
+#include <cassert>
+#include <cstdio>
+#include <cstring>
+#include <fstream>
+#include <filesystem>
+#include <thread>
+extern "C" void bank_counts(unsigned*,unsigned*,unsigned*,unsigned*);
+static unsigned final_count;
+extern "C" void lift_capture_exit_finalize(){++final_count;}
+extern "C" int lift_session_path(char *p,size_t n,const char *name){snprintf(p,n,"%s",name);return 1;}
+extern "C" const char* lift_session_build(){return "11111111111111111111111111111111";}
+extern "C" const char* lift_session_run(){return "22222222222222222222222222222222";}
+extern "C" int lift_scene_observe(unsigned,uint64_t,uint64_t,uint64_t,uint64_t){return 1;}
+extern "C" int lift_telemetry_errno(){return 0;}
+extern "C" int lift_diag_enabled(){return 0;}
+static FILE *present_file;
+extern "C" int lift_capture_present_trace_adopt(){present_file=fopen("present-waits.jsonl","w");assert(present_file);return lift_capture_io_adopt(present_file);}
+extern "C" void lift_vc_present_close(){if(present_file){fputs("{}\n",present_file);lift_capture_io_close(present_file);present_file=nullptr;}}
+extern "C" int lift_threads_main_absolute(LiftMainAbsolute*p){static uint64_t ticks=10;*p={7,ticks,1000000000,ticks*100,0};ticks+=10;return 1;}
+extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot*p){*p={};p->generation=1;p->state=1;return 1;}
+extern "C" int lift_threads_frame_main(LiftFrameThread*p,int){static uint64_t ticks=10;*p={7,7,1,ticks,1000000000,ticks*100,ticks*100,-1,0,0};ticks+=10;return 1;}
+extern "C" int lift_threads_frame_all(LiftFrameThread*p,size_t){return lift_threads_frame_main(p,0);}
+extern "C" int lift_threads_frame_one(uint32_t,int32_t,int32_t,uint64_t,LiftFrameThread*p){return lift_threads_frame_main(p,0);}
+static void count(unsigned want_e,unsigned want_s,unsigned want_f,unsigned want_o){unsigned e,s,f,o;bank_counts(&e,&s,&f,&o);assert(e==want_e&&s==want_s&&f==want_f&&o==want_o);}
+static void event(unsigned kind,uint64_t ticket=0,uint64_t task=0){R0V3Event e{};e.kind=kind;e.ticket=ticket;e.task=task;lift_r0v3_event(&e,nullptr,0);}
+int main(int argc,char**argv){
+ std::filesystem::create_directories("sdmc:/switch");std::ofstream("sdmc:/switch/me1-r0v3.cfg")<<"3\n";
+ assert(lift_capture_mark_prepare(1,1000000000));assert(!lift_capture_mark_prepare(2,2000000000));lift_capture_mark_commit();lift_capture_mark_commit();
+ count(11,1,0,1);assert(!lift_capture_image_arm(999));uint64_t mark=0;assert(!lift_capture_image_claim(&mark));
+ lift_r0v3_admit(99,1);assert(!lift_r0v3_ticket_capture());lift_off_bench_poll(100999);assert(lift_capture_phase()==LIFT_CAPTURE_OFF);
+ bool early=!strcmp(argv[1],"early"),missing=!strcmp(argv[1],"missing-C3"),drain=!strcmp(argv[1],"drain-timeout");
+ if(early){lift_off_bench_finish(100999);lift_capture_sequence_abort(100999,"premature_user_exit");}
+ else if(!strcmp(argv[1],"transition-timeout")){lift_off_bench_poll(101000);lift_off_bench_poll(111000);assert(lift_capture_exit_error());}
+ else{
+  lift_off_bench_poll(101000);assert(lift_capture_phase()==LIFT_CAPTURE_TRANSITION);assert(!lift_capture_image_claim(&mark));
+  lift_off_bench_poll(101001);assert(lift_capture_phase()==LIFT_CAPTURE_JOINT);lift_r0v3_poll_capture();
+  // Old sample belongs to an earlier generation and must be discarded.
+  R0CpuSample stale{};stale.flags=1;stale.generation=0;stale.ticket=99;
+  for(uint64_t t=101;t<=103;++t){
+   lift_r0v3_admit(t,1);r0s_stop(&stale);assert(lift_r0v3_ticket_allowed(t));lift_joint_admit(t);
+   lift_joint_present_begin(1,t);lift_joint_wait(t);
+   if(t==101)event(RV_FRAME); // C0
+   event(RV_BIND,t,t+1000);T3018::Enter(t,t+1000);{T3018::Packet p(0,0xc0001000);}T3018::Leave();event(RV_CP_DONE,t);
+   if(t<103)event(RV_FRAME); // C1,C2
+   if(!drain||t!=103)lift_joint_present_end(1,t,1);
+  }
+  assert(lift_capture_cp_status()==0);assert(!lift_capture_image_claim(&mark));
+  if(missing){lift_off_bench_poll(131001);assert(lift_capture_exit_error());}
+  else{event(RV_FRAME);}
+ }
+ for(unsigned i=0;i<2000&&!lift_capture_image_claim(&mark);++i)std::this_thread::sleep_for(std::chrono::milliseconds(1));assert(mark==1000000000);
+ assert(!lift_capture_exit_closed());unsigned char pixels[4]={1,2,3,255};assert(lift_capture_image_save(pixels,1,1,0,mark,2000000000,4));
+ if(drain){assert(!lift_capture_exit_closed());lift_off_bench_poll(101002);lift_off_bench_poll(111003);assert(lift_capture_phase()==LIFT_CAPTURE_FAILED);lift_joint_present_end(1,103,1);}
+ for(unsigned i=0;i<2000&&!lift_capture_exit_closed();++i)std::this_thread::sleep_for(std::chrono::milliseconds(1));
+ count(11,11,11,0);assert(lift_capture_exit_closed());assert(!!lift_capture_exit_error()==(early||missing||drain||!strcmp(argv[1],"transition-timeout")));
+ lift_off_bench_poll(132000);lift_r0v3_stop();assert(!lift_capture_exit_poll(132000));assert(final_count==1);lift_capture_exit_presented(132000);assert(lift_capture_exit_poll(134000)&&lift_capture_exit_poll(134001)&&final_count==1);
+ FILE*f=fopen("counters.json","w");fprintf(f,"{\"expected\":11,\"started\":11,\"finished\":11,\"opened\":0,\"finalize\":%u,\"error\":%d}\n",final_count,lift_capture_exit_error());fclose(f);puts("PASS real producer: expected=11 started=11 finished=11 opened=0 finalize=1");
+}
