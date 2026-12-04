@@ -1,6 +1,7 @@
 #include "t2736_hooks.h"
 #include "t3077_admission.h"
 #pragma once
+#include "../../../../runtime/switch/source/lift_frame_accounting.h"
 #include "../../../../runtime/switch/source/lift_joint_capture.h"
 #include <deque>
 #include <memory>
@@ -39,7 +40,7 @@ public:
             batches.pop_front();
         }
     }
-    void Wait(Gpu& gpu) { Wait(gpu,[](Gpu& g,uint64_t t){return g.WaitSubmitTicket(t);}); }
+    void Wait(Gpu& gpu) { Wait(gpu,[](Gpu& g,uint64_t t){LiftFrameWaitScope wait(LF_TICKET);return g.WaitSubmitTicket(t);}); }
     template<class Waiter> void Wait(Gpu& gpu,Waiter&& wait) {
         while (!batches.empty()) {
             const auto ticket = batches.front().ticket;
@@ -73,6 +74,7 @@ public:
         Retire(gpu);
         while (batches.size()>=MaxBatches || total>MaxQueuedBytes-bytes) {
             const auto ticket=batches.front().ticket;
+            LiftFrameWaitScope wait_scope(LF_TICKET);
             if (!ticket || !gpu.WaitSubmitTicket(ticket))
                 throw std::runtime_error("CP admission failed; retain command owners");
             Retire(gpu);

@@ -1,3 +1,4 @@
+#include "../../../../runtime/switch/source/lift_frame_accounting.h"
 #include "t2736_hooks.h"
 #include "t2004_owned_submit.h"
 #include "t3059_present.h"
@@ -15,7 +16,7 @@ T8HudMeasurements hud_measurement_cache;
 uint64_t hud_sample_ns{}, hud_publish_ns{};
 void PublishHudPass() {
  const auto& c=T633::collector;
- std::lock_guard lock(hud_measurement_mutex);
+ LiftFrameLock lock(hud_measurement_mutex);
  if(c.count && c.samples[0].views) {
   const auto& p=c.samples[0]; const auto& v=p.viewport[0];
   hud_measurement_cache.scene_width=uint32_t(v.effective_w);
@@ -28,7 +29,7 @@ void PublishHudPass() {
 }
 extern "C" int t8_hud_measurements_snapshot(T8HudMeasurements* out) {
  if(!out || out->size!=sizeof(*out) || out->version!=1)return 0;
- std::lock_guard lock(hud_measurement_mutex); *out=hud_measurement_cache;
+ LiftFrameLock lock(hud_measurement_mutex); *out=hud_measurement_cache;
  const auto now=T8::Profile::Now();
  out->sample_age_ms=hud_sample_ns?(now-hud_sample_ns)/1000000:0;
  if(!hud_sample_ns || now-hud_sample_ns>15000000000ull)out->valid&=~T8HudScene;
@@ -231,7 +232,7 @@ struct Context {
  std::jthread cache_writer;
  T2004::Queue<AmdGpu::Liverpool> pending;
  void wait_pending(){pending.Wait(*gpu);}
- void wait_pending(T3059::Frame& frame){frame.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t ticket){lift_joint_wait(ticket);return frame.WaitTicket(ticket,[&]{return g.WaitSubmitTicket(ticket);});});}
+ void wait_pending(T3059::Frame& frame){frame.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t ticket){lift_joint_wait(ticket);return frame.WaitTicket(ticket,[&]{LiftFrameWaitScope wait(LF_TICKET);return g.WaitSubmitTicket(ticket);});});}
  void drain(){
   wait_pending();
   if(gpu){gpu->SubmitDone();
@@ -239,7 +240,7 @@ struct Context {
    std::optional<std::jthread> concurrent_done;
    if(std::getenv("T8_CONCURRENT_SUBMIT_DONE")) concurrent_done.emplace([p=gpu.get()]{std::this_thread::sleep_for(std::chrono::milliseconds(5));p->SubmitDone();});
 #endif
-   {T8::Profile::Scope timer{wait_gpu_idle_ns}; gpu->WaitGpuIdle();}
+   {T8::Profile::Scope timer{wait_gpu_idle_ns}; {LiftFrameWaitScope wait(LF_GPU);gpu->WaitGpuIdle();}}
 #ifdef T8_DRAIN_TEST
    if(concurrent_done) concurrent_done->join();
    if(gpu->DrainEarlyForTest()){std::fprintf(stderr,"T8_DRAIN_EARLY_RETURN\n");throw std::runtime_error("CP tail still active after WaitGpuIdle");}
@@ -251,7 +252,7 @@ struct Context {
     rasterizer->Flush();
    });
    callbacks_done->acquire();
-   gpu->WaitGpuIdle();
+   {LiftFrameWaitScope wait(LF_GPU);gpu->WaitGpuIdle();}
    T8::Profile::Scope timer{finish_ns};rasterizer->Finish();
    presents.Drained();
   }
@@ -295,7 +296,7 @@ struct ApiLock {
  explicit ApiLock(std::mutex& mutex):lock(mutex,std::defer_lock){
   if(lock.try_lock())return;
   const auto t=T8::Profile::Now();api_fail.fetch_add(1,std::memory_order_relaxed);
-  lock.lock();api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
+  {LiftFrameWaitScope wait(LF_LOCK);lock.lock();}api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
  }
 };
 std::mutex api_mutex;
@@ -565,7 +566,7 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  auto measurement=T3059::Begin(T8::Profile::Now);measurement.stage=1;
  LiftVcProfile delta{};
  lift_joint_present_begin(measurement.generation,measurement.frame);
- const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
+ const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{{LiftFrameWaitScope wait(LF_GPU);c.gpu->WaitGpuIdle();}});measurement.stage=4;
   output_buffer(c,index,"present",true);
   T3077::Frame();
   T2736::Emit(RV_FRAME);
@@ -592,7 +593,7 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
   cp_frame_ns=T8::Profile::cp.exchange(0);
 #endif
   {
-   std::lock_guard lock(hud_measurement_mutex);
+   LiftFrameLock lock(hud_measurement_mutex);
    auto& h=hud_measurement_cache; h.frames=1; h.valid&=~31u;
 #ifdef __SWITCH__
    if(cp_handle && previous_handle==cp_handle && cp_frame_ns) {h.cp_cpu_ns=cp_frame_ns;h.valid|=T8HudCpCpu;}

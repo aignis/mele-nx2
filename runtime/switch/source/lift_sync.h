@@ -6,6 +6,7 @@
 #ifndef LIFT_SYNC_H
 #define LIFT_SYNC_H
 #include <stdint.h>
+#include "lift_frame_accounting.h"
 #include "lift_service_owner.h"
 #include "lift_wait_graph.h"
 #include <errno.h>
@@ -108,11 +109,13 @@ static inline int lift_mutex_init(LiftMutex *m,unsigned rank) {
 }
 static inline void lift_mutex_lock(LiftMutex *m) {
     lift_sync_before_lock(m);
+    uint64_t frame_wait=lf_enter(LF_LOCK);
 #ifdef __SWITCH__
     mutexLock(&m->native);
 #else
     if (pthread_mutex_lock(&m->native)) abort();
 #endif
+    lf_leave(frame_wait);
     lift_sync_acquired(m);
     lift_mutex_service_enter(m);
     LIFT_WG_LOCK(m,1);
@@ -168,7 +171,7 @@ static inline int lift_cond_wait_ns(LiftCond *c,LiftMutex *m,uint64_t ns) {
     lift_sync_released(m);
     lift_sync_assert_unlocked();
     LIFT_WG_WAIT(1); LIFT_WG_LOCK(m,0);
-    int rc;
+    int rc;uint64_t frame_wait=lf_enter(LF_CONDITION);
 #ifdef __SWITCH__
     Result res=condvarWaitTimeout(&c->native,&m->native,ns);
     rc=res==0xEA01 ? ETIMEDOUT : (int)res;
@@ -182,6 +185,7 @@ static inline int lift_cond_wait_ns(LiftCond *c,LiftMutex *m,uint64_t ns) {
         rc=pthread_cond_timedwait(&c->native,&m->native,&until);
     }
 #endif
+    lf_leave(frame_wait);
     lift_sync_acquired(m);
     lift_mutex_service_enter(m);lift_mutex_restore_depth(m,saved_depth);
     LIFT_WG_LOCK(m,1); LIFT_WG_WAIT(0);

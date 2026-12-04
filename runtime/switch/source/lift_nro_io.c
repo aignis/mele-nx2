@@ -1,3 +1,4 @@
+#include "lift_frame_accounting.h"
 #include "partial-mode.h"
 #include "lift_terminal_runtime.h"
 /* Platform layer of runtime-lift.nro (Switch 2): everything the bare runtime gets from QEMU
@@ -87,9 +88,9 @@ int lift_diag_enabled(void) {
 }
 #endif
 
-static void ring_lock(void) { while (__atomic_test_and_set(&g_ring_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000); }
+static void ring_lock(void) { uint64_t token=lf_enter(LF_LOCK);while (__atomic_test_and_set(&g_ring_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000);lf_leave(token); }
 static void ring_unlock(void) { __atomic_clear(&g_ring_lock, __ATOMIC_RELEASE); }
-static void flush_lock(void) { while (__atomic_test_and_set(&g_flush_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000); }
+static void flush_lock(void) { uint64_t token=lf_enter(LF_LOCK);while (__atomic_test_and_set(&g_flush_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000);lf_leave(token); }
 static void flush_unlock(void) { __atomic_clear(&g_flush_lock, __ATOMIC_RELEASE); }
 static unsigned long long ring_dropped(void) {
     ring_lock(); unsigned long long n = g_dropped; ring_unlock(); return n;
@@ -662,7 +663,7 @@ static int64_t nro_sh_call_locked(uint64_t op,uint64_t *block) {
 
 int64_t nro_sh_call(uint64_t op,uint64_t *block) {
  if(op!=1 && op!=2 && op!=6 && op!=0x0a && op!=0x0c) return -1;
- lift_mutex_lock(&fd_lock);int64_t ret=nro_sh_call_locked(op,block);lift_mutex_unlock(&fd_lock);return ret;
+ uint64_t token=lf_enter(LF_IO);lift_mutex_lock(&fd_lock);int64_t ret=nro_sh_call_locked(op,block);lift_mutex_unlock(&fd_lock);lf_leave(token);return ret;
 }
 
 /* ---------------------------------------------------------------- guest trace (crash breadcrumbs)
@@ -978,4 +979,4 @@ void lift_fios_selfcheck(void) {
 
 /* Real pause for polling sleeps (sceKernelUsleep with a tiny argument): the guest thread would otherwise
  * spin a core at the same priority as the host main thread. Called from lift_dispatch.c (weak). */
-void lift_usleep_pause(void) { svcSleepThread(100000ll); }
+void lift_usleep_pause(void) { uint64_t token=lf_enter(LF_TIMER);svcSleepThread(100000ll);lf_leave(token); }
