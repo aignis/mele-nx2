@@ -39,6 +39,7 @@ int main(int argc,char**argv){
  {
  AtexitRegistry list{reserve,release};registry=&list;phase=1;
  for(unsigned i=0;i<64&&i<expected;i++)assert(add(e,i%2?B:A)==0);
+ assert(allocs==0); // First 64 registrations must use only the static pool.
  if(expected==65){
   unsigned before=allocs;fail_alloc=failure;
   int32_t rc=add(e,A);assert(rc==(failure?-1:0));assert(allocs==before+1);
