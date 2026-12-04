@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import subprocess,tarfile,io,json,hashlib,fcntl,resource,argparse,re
 BASE='d756acd9ad3ba0cab0877cafb0dec3c987e0f774'
 def main():
@@ -18,7 +18,7 @@ def main():
  old='void lift_trace_hle(const char *n,uint64_t s,const uint64_t *a,uint64_t r){(void)n;(void)s;(void)a;(void)r;}'
  new='void lift_trace_hle(const char *n,uint64_t s,const uint64_t *a,uint64_t r){uint64_t pc;memcpy(&pc,guest+a[7],8);printf("HLE pc=%llx rdi=%llx rsp=%llx resume=%llx rax=%llx\\n",(unsigned long long)s,(unsigned long long)a[5],(unsigned long long)a[7],(unsigned long long)pc,(unsigned long long)r);}'
  assert old in fixture;fixture=fixture.replace(old,new)
- fixture+='\nunsigned sleep_hits;void sleep_shim(void){}void _shim_sceKernelSleep(void){}\n'
+ fixture+='\nunsigned sleep_hits;void sleep_shim(void){}void _shim_sceKernelSleep(void){}void lift_terminal_indirect(){abort();}\n'
  (s/'support.c').write_text(fixture)
  shims=(s/'scripts/t2039/sw_libc_shims.c').read_text()
  # Keep the complete real body and route selection. Instrument only helper entry.
@@ -36,9 +36,10 @@ def main():
  inc=['-I'+str(s),'-I'+str(s/'runtime/cpp'),'-I'+str(s/'runtime/bare'),'-I'+str(s/'runtime/switch/source'),'-I'+str(s/'scripts/t2039'),'-I'+str(s/'runtime/switch/savedata'),'-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final','-I/mnt/v/masseffect/me1-sw2/out/pd3-gen','-I/mnt/v/masseffect/me1-sw2/out/lift-gen']
  flags=['-O2','-pthread','-ffunction-sections','-fdata-sections','-fshort-wchar','-DLIFT_SYNC_CHECKS','-DME1_HOST_BENCH','-DME1_SERVICE_TEST','-DLIFT_VIDEOCORE','-DTEST_CANDIDATE']
  files=[s/'support.c',s/'shim.c',s/'math.c',s/'ctx.c',s/'wrapper.S',s/'tests/t2900/reference.S',s/'runtime/bare/trampoline.S',s/'runtime/bare/guest_context.S']+[s/'runtime/switch/source'/('lift_'+n+'.c') for n in ['dispatch','sync','heap','heap_core','equeue','videoout']]
+ build=Path('/tmp/me1-build/t2900')/out.name;build.mkdir(parents=True,exist_ok=False)
  objs=[]
  for i,f in enumerate(files):
-  obj=out/('c'+str(i)+'.o');run(['aarch64-linux-gnu-gcc',*flags,*inc,'-c',f,'-o',obj],'compile-'+str(i)+'.log');objs.append(obj)
+  obj=build/('c'+str(i)+'.o');run(['aarch64-linux-gnu-gcc',*flags,*inc,'-c',f,'-o',obj],'compile-'+str(i)+'.log');objs.append(obj)
  binary=out/'qemu.elf';cxx='/usr/lib/llvm-19/bin/clang++'
  run([cxx,'--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-std=c++17','-static','-O2','-nostdinc++','-nostdlib++','-fno-exceptions','-fno-rtti','-fno-strict-aliasing',*inc,s/'runtime/cpp/hle_reentry.cpp',s/'runtime/cpp/import_ingress.cpp',s/'tree.cpp',s/'tests/t2900/bank.cpp',*objs,'-pthread','-lm','-Wl,--gc-sections','-Wl,--wrap=pthread_mutex_lock,--wrap=pthread_cond_broadcast,--wrap=pthread_cond_wait','-o',binary],'link.log')
  with open('/home/icasula/qemu-bank.lock','a') as lock:
