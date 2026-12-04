@@ -1,0 +1,485 @@
+{
+  "task": "T3192",
+  "status": "COMPONENT_PASS_NOT_FINAL_NRO",
+  "parent": "1eb47b8ec0ad11ad19d7a985e8c31b433c181ecf",
+  "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+  "objects": [
+    {
+      "member": "t3187_frame.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3192-build/t3187_frame.o",
+      "sha256": "b489181d63eb0eedb8b3bbaf112d1b09951765f651b260ae4b5aa2c89c6a10a4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3192-build/t3187_frame.o.receipt.json",
+      "receipt_sha256": "efa1be7b53c34e39def66cae263aba0371ae2ce2cc1cef57ca1eb33b4bfddfff",
+      "source": "/tmp/me1-build/t3192-switch/source/runtime/switch/source/t3187_frame.cpp",
+      "source_sha256": "b6710ab5eefdcf6ed583b988bccdad5ff94d8a1a0f6dd3158498d3060c721a07"
+    },
+    {
+      "member": "lift_threads.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_threads.o",
+      "sha256": "c0425e75da7b55de36765777824cdb61a7dc782a53a560d73a7e74d64b45e713",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_threads.o.receipt.json",
+      "receipt_sha256": "ecb1989036382f255359ca5dc92bc4e5b273f4ac6eedf589445fce9294f25d41",
+      "source": "/tmp/me1-build/t3192-switch/source/runtime/switch/source/lift_threads.c",
+      "source_sha256": "c602c947192706a8a080fc5fed24ec41b80ce5f8177dc752f15bda4af2cb9476"
+    },
+    {
+      "member": "lift_vc_pthread_stack.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_vc_pthread_stack.o",
+      "sha256": "1b6a60b038b4f3732ea70bd12915d6e6d0d35e5d98057882ab7b550469655e6e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_vc_pthread_stack.o.receipt.json",
+      "receipt_sha256": "d25f835c3a99aa525d6d5d6e9e2d02914d406793c02cbe6ad6cc77418f509f60",
+      "source": "/tmp/me1-build/t3192-switch/source/runtime/switch/source/lift_vc_pthread_stack.c",
+      "source_sha256": "bd7c6eba2cc9f6151ed4e62acf392432c19fe95dd5859187b011b3a6b11c5b79"
+    },
+    {
+      "member": "lift_2c0.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_2c0.o",
+      "sha256": "aa519aae0d55d45675e5f412a0ca1933592ccaa13e6aa2efc618f6a8738d65f5",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_2c0.o.receipt.json",
+      "receipt_sha256": "7b65049bedf0aa3026d5eb929900a3ea6986fd475df1db5e3ce1463040e4f8b0",
+      "source": "/tmp/me1-build/t3192-switch/source/runtime/switch/source/lift_2c0.c",
+      "source_sha256": "be4b7a6d2a5dcb90ab9973c5987fbe393eb4272609d6a84256ce4e816947173e"
+    },
+    {
+      "member": "lift_job_memory.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_job_memory.o",
+      "sha256": "4d62d16613245552c56541fe643afc94ddef539a4e21eb9ca44023822c3ac958",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_job_memory.o.receipt.json",
+      "receipt_sha256": "452989b5a7eb45aa946066be005d672235e72e7c1b065b99e7647239fb6110ae",
+      "source": "/tmp/me1-build/t3192-switch/source/runtime/switch/source/lift_job_memory.c",
+      "source_sha256": "7b5961471b6dfed7ec1e92cc06703d0a7dd23df3590871fc771546f758be1dbd"
+    },
+    {
+      "member": "lift_audio_sw2.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_audio_sw2.o",
+      "sha256": "d1e668b216efdf5b3d3a97dbd37c28f7b811dd7105b89757b673a08f93cea638",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_audio_sw2.o.receipt.json",
+      "receipt_sha256": "e2c7b8ed72c1eb825d465b3d6d77db219f94f58db71afd410ab465db3820c1e3",
+      "source": "/tmp/me1-build/t3192-switch/source/runtime/switch/source/lift_audio_sw2.c",
+      "source_sha256": "b99c9785635db3e3707b5e9dfdafdffc0b69eeb143b6b4fbdc7230cc3c9a9899"
+    },
+    {
+      "member": "lift_sync.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_sync.o",
+      "sha256": "8fea288df643a8d77d8ebc3acca6cb9bf0f406678e914879a480b7df07b44d0a",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_sync.o.receipt.json",
+      "receipt_sha256": "27a12d9e4726d2e9e9fbff70fdd23a890f7f1b31b932b342795029cb050db7ab",
+      "source": "/tmp/me1-build/t3192-switch/source/runtime/switch/source/lift_sync.c",
+      "source_sha256": "4ef88f97c0fbdbe670feb4e33c9d21f20b6a4247731fbca7f4360d7c9af66157"
+    },
+    {
+      "member": "lift_terminal_record.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_terminal_record.o",
+      "sha256": "7aa6959da73d5d8ecbae80eb07ff12f621245363cf62bcc3253da4a46540cd0b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_terminal_record.o.receipt.json",
+      "receipt_sha256": "a8cef37f22d80059cc759af97e9c2643be6599980e166fd54d36e2bb782c1d7a",
+      "source": "/tmp/me1-build/t3192-switch/source/runtime/switch/source/lift_terminal_record.c",
+      "source_sha256": "914d6ba9a74fa9ce29c3e3706d8392554f24cd3a6e94e9f510a7e4091e6680e1"
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_overlay.o",
+      "sha256": "01feece2c0e7c36dd27bb8380743989a3cea06f9d116e3d5f3d65209a129588b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_overlay.o.receipt.json",
+      "receipt_sha256": "7074e94ff382f4687691d36cb324772fcda27e96c9440f5c388965248dbe29cc",
+      "source": "/tmp/me1-build/t3192-switch/source/runtime/switch/source/lift_overlay.c",
+      "source_sha256": "050c933be3bd2ad98337824e4bb226d809bc94baba7a9d36343cbd48efe26b33"
+    },
+    {
+      "member": "lift_nro_io.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_nro_io.o",
+      "sha256": "a966c81327b093cf41b58074207c0b3b28af8d4eec6e7bd2f9edf3740dfe41b6",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_nro_io.o.receipt.json",
+      "receipt_sha256": "7ed104db7cd3799fb7b0cfab188e9b6b55a46db99f8a4e669a2bbfea3525b906",
+      "source": "/tmp/me1-build/t3192-switch/source/runtime/switch/source/lift_nro_io.c",
+      "source_sha256": "7ca8178e1d6722ca0b2e01e42a8ad997aa1d96af63b65848077e41e8966e9967"
+    }
+  ],
+  "bank": [
+    {
+      "case": "ticks",
+      "status": "PASS_QEMU",
+      "raw": "/mnt/v/masseffect/me1-sw2/out/t3192/ticks-1796400608155505180.jsonl",
+      "sha256": "e825f8669d8ad1762ef1cadd94c1d41a11d0a325f1d315ea4acbed289ab72b50",
+      "scope": "Actual collector, auxiliary registry and join helper; mocked SDK ticks/handles and join rc. Real std::thread in lifetime case; no Horizon or physical claim."
+    },
+    {
+      "case": "depth",
+      "status": "PASS_QEMU",
+      "raw": "/mnt/v/masseffect/me1-sw2/out/t3192/depth-1796400608279757056.jsonl",
+      "sha256": "e81a156ca7ed2fe0a36f4787ca73d743e1fdead5c9b6a72760be51971861e3be",
+      "scope": "Actual collector, auxiliary registry and join helper; mocked SDK ticks/handles and join rc. Real std::thread in lifetime case; no Horizon or physical claim."
+    },
+    {
+      "case": "join",
+      "status": "PASS_QEMU",
+      "raw": "/mnt/v/masseffect/me1-sw2/out/t3192/join-1796400608407882604.jsonl",
+      "sha256": "bfbd83191e5410d9f5eb19c84fccd802a0d1d31287eb09c7d3115f916b516215",
+      "scope": "Actual collector, auxiliary registry and join helper; mocked SDK ticks/handles and join rc. Real std::thread in lifetime case; no Horizon or physical claim."
+    },
+    {
+      "case": "lifetime",
+      "status": "PASS_QEMU",
+      "raw": "/mnt/v/masseffect/me1-sw2/out/t3192/lifetime-1796400608533628986.jsonl",
+      "sha256": "a3a8da2649cbd40b9f071e8f5d52097e2f99c0aaace45f10958945add03baf4b",
+      "scope": "Actual collector, auxiliary registry and join helper; mocked SDK ticks/handles and join rc. Real std::thread in lifetime case; no Horizon or physical claim."
+    },
+    {
+      "case": "guest_lifetime",
+      "status": "PASS_QEMU",
+      "raw": "/mnt/v/masseffect/me1-sw2/out/t3192/guest_lifetime-1796400608668695728.jsonl",
+      "sha256": "37888664d12c34e6adfd0f387b3bfd1d397ef51ad5e6982f70c5e443b793c9fe",
+      "scope": "Actual collector, auxiliary registry and join helper; mocked SDK ticks/handles and join rc. Real std::thread in lifetime case; no Horizon or physical claim."
+    },
+    {
+      "case": "diagnostic",
+      "status": "PASS_QEMU",
+      "raw": "/mnt/v/masseffect/me1-sw2/out/t3192/diagnostic-1796400608784978229.jsonl",
+      "sha256": "443fa36d407f6f68dd645e3cb033acc96bc34f400110a970e64efbc5fa4fc5b1",
+      "scope": "Actual collector, auxiliary registry and join helper; mocked SDK ticks/handles and join rc. Real std::thread in lifetime case; no Horizon or physical claim."
+    },
+    {
+      "case": "ticks",
+      "status": "PASS_ASAN_UBSAN",
+      "raw": "/mnt/v/masseffect/me1-sw2/out/t3192/native-ticks-1796400612122731538.jsonl",
+      "sha256": "e825f8669d8ad1762ef1cadd94c1d41a11d0a325f1d315ea4acbed289ab72b50"
+    },
+    {
+      "case": "depth",
+      "status": "PASS_ASAN_UBSAN",
+      "raw": "/mnt/v/masseffect/me1-sw2/out/t3192/native-depth-1796400612142819965.jsonl",
+      "sha256": "e81a156ca7ed2fe0a36f4787ca73d743e1fdead5c9b6a72760be51971861e3be"
+    },
+    {
+      "case": "join",
+      "status": "PASS_ASAN_UBSAN",
+      "raw": "/mnt/v/masseffect/me1-sw2/out/t3192/native-join-1796400612175653724.jsonl",
+      "sha256": "bfbd83191e5410d9f5eb19c84fccd802a0d1d31287eb09c7d3115f916b516215"
+    },
+    {
+      "case": "lifetime",
+      "status": "PASS_ASAN_UBSAN",
+      "raw": "/mnt/v/masseffect/me1-sw2/out/t3192/native-lifetime-1796400612196828229.jsonl",
+      "sha256": "a3a8da2649cbd40b9f071e8f5d52097e2f99c0aaace45f10958945add03baf4b"
+    },
+    {
+      "case": "guest_lifetime",
+      "status": "PASS_ASAN_UBSAN",
+      "raw": "/mnt/v/masseffect/me1-sw2/out/t3192/native-guest_lifetime-1796400612218043417.jsonl",
+      "sha256": "37888664d12c34e6adfd0f387b3bfd1d397ef51ad5e6982f70c5e443b793c9fe"
+    },
+    {
+      "case": "diagnostic",
+      "status": "PASS_ASAN_UBSAN",
+      "raw": "/mnt/v/masseffect/me1-sw2/out/t3192/native-diagnostic-1796400612238339733.jsonl",
+      "sha256": "443fa36d407f6f68dd645e3cb033acc96bc34f400110a970e64efbc5fa4fc5b1"
+    }
+  ],
+  "regression": {
+    "status": "PASS_QEMU",
+    "trace": "/mnt/v/masseffect/me1-sw2/out/t3192-regression/frame-1796400697528073592.jsonl",
+    "result": {
+      "session": {
+        "kind": "session",
+        "schema": 1,
+        "build": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "run": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "capture": 99
+      },
+      "joint_session_eligible": false,
+      "complete": true,
+      "frames": [
+        {
+          "unattributed_main_cpu_ticks": 2,
+          "unattributed_main_wall_ns": 10,
+          "begin": 0,
+          "end": 1,
+          "errors": [],
+          "threads": [
+            {
+              "identity": [
+                100,
+                1,
+                -1,
+                0
+              ],
+              "scope": "whole_frame",
+              "valid": true,
+              "reasons": [],
+              "cpu_ticks": 4,
+              "cpu_ns": 4,
+              "wall_ns": 50,
+              "query_uncertainty_ns": 0
+            },
+            {
+              "identity": [
+                200,
+                1,
+                1,
+                0
+              ],
+              "scope": "whole_frame",
+              "valid": true,
+              "reasons": [],
+              "cpu_ticks": 40,
+              "cpu_ns": 40,
+              "wall_ns": 50,
+              "query_uncertainty_ns": 0
+            }
+          ],
+          "waits_valid": true,
+          "wait_errors": 0,
+          "waits": [
+            {
+              "type": "unattributed",
+              "exclusive_wall_ns": 10,
+              "exclusive_cpu_ticks": 2
+            },
+            {
+              "type": "ticket",
+              "exclusive_wall_ns": 10,
+              "exclusive_cpu_ticks": 2
+            },
+            {
+              "type": "gpu",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "lock",
+              "exclusive_wall_ns": 30,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "condition",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "semaphore",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "timer",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "spin",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "event",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "flip",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "join",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "io",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            }
+          ],
+          "known_thread_cpu_ns": 44,
+          "observed_thread_coverage_complete": true
+        },
+        {
+          "unattributed_main_cpu_ticks": 3,
+          "unattributed_main_wall_ns": 10,
+          "begin": 1,
+          "end": 2,
+          "errors": [],
+          "threads": [
+            {
+              "identity": [
+                100,
+                1,
+                -1,
+                0
+              ],
+              "scope": "whole_frame",
+              "valid": true,
+              "reasons": [],
+              "cpu_ticks": 8,
+              "cpu_ns": 8,
+              "wall_ns": 50,
+              "query_uncertainty_ns": 0
+            },
+            {
+              "identity": [
+                200,
+                1,
+                1,
+                0
+              ],
+              "scope": "exited_between_cuts",
+              "valid": true,
+              "reasons": [],
+              "cpu_ticks": 20,
+              "cpu_ns": 20,
+              "wall_ns": 30,
+              "query_uncertainty_ns": 0
+            },
+            {
+              "identity": [
+                300,
+                2,
+                2,
+                0
+              ],
+              "scope": "born_between_cuts",
+              "valid": true,
+              "reasons": [],
+              "cpu_ticks": 15,
+              "cpu_ns": 15,
+              "wall_ns": 35,
+              "query_uncertainty_ns": 0
+            }
+          ],
+          "waits_valid": true,
+          "wait_errors": 0,
+          "waits": [
+            {
+              "type": "unattributed",
+              "exclusive_wall_ns": 10,
+              "exclusive_cpu_ticks": 3
+            },
+            {
+              "type": "ticket",
+              "exclusive_wall_ns": 20,
+              "exclusive_cpu_ticks": 5
+            },
+            {
+              "type": "gpu",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "lock",
+              "exclusive_wall_ns": 20,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "condition",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "semaphore",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "timer",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "spin",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "event",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "flip",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "join",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "io",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            }
+          ],
+          "known_thread_cpu_ns": 43,
+          "observed_thread_coverage_complete": true
+        }
+      ],
+      "closed": true,
+      "loss": 0,
+      "open_waits": 0,
+      "coverage": "main + native guest thread slots + registered CP/pending/audio/input/aux roles. Unregistered driver/OS threads and uninstrumented waits are not accredited; non-wait or uncovered main time remains unattributed.",
+      "sampling": "Same cut IDs, sequential kernel reads with per-thread wall bounds; no interpolation or simultaneous-snapshot claim.",
+      "wall_cpu_warning": "Wait-call CPU and wall overlap thread/frame totals. Exclusive innermost wait categories only; inclusive durations remain in raw wait_boundary events."
+    },
+    "scope": "Actual collector and ledger on AArch64 QEMU; real concurrent worker, injected absolute CPU/clock/provider. No Horizon/SVC/physical claim.",
+    "native_sanitizers": {
+      "status": "PASS",
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t3192-regression/native-1796400697714216028.jsonl",
+      "compile": [
+        "g++",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fsanitize=address,undefined",
+        "-I/mnt/v/masseffect/wt-e1-plan-runtime/runtime/switch/source",
+        "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t3187/fixture.cpp",
+        "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/switch/source/t3187_frame.cpp",
+        "-o",
+        "/tmp/me1-build/t3192-regression/native"
+      ]
+    }
+  },
+  "case_coverage": {
+    "ticks": "Actual collector rejects a mocked main tick read rc=77 at wait opening; raw op=4 and cut errors. C0/C1 main CPU endpoints remain valid; wait attribution invalid and remainder unattributed. Not a real Horizon SVC fault.",
+    "depth": "Actual ledger accepts 32 scopes, rejects the 33rd with raw op=5/token=0 and cut errors; attribution remains broken, main endpoint CPU is retained.",
+    "join": "Actual production SDK join helper with injected failing wait rc=55: no close, same handle, lifetime exit=4/rc=55; retry succeeds with final exit=2. Mock SDK, not a real Horizon join failure.",
+    "lifetime": "Actual auxiliary registry on a real std::thread under QEMU: born/return/failed-join/final endpoint entirely between C0/C1; identity and generation stay fixed; failed join retains registry; successful join removes it. Mock ticks 10 to 30. Guest scheduler is not exercised by this case.",
+    "guest_lifetime": "Actual collector and production join helper receive guest birth/return/final hooks for slot=7,generation=9 between cuts. Provider and guest scheduler injected; validates rows/endpoints, not actual guest creation in QEMU.",
+    "diagnostic": "Actual auxiliary registry marks diagnostic metadata on stable auxiliary identity; birth/return/final all diagnostic=1. Marker may be set after wrapper birth for wait-graph thread; reader must apply any diagnostic=true to the full identity."
+  },
+  "raw_contract": {
+    "wait_op": {
+      "1": "enter",
+      "2": "leave",
+      "3": "cut",
+      "4": "read_error",
+      "5": "rejected_depth_or_kind"
+    },
+    "lifetime_exit": {
+      "0": "birth before guest threadStart, or first auxiliary trampoline entry",
+      "1": "guest/user return, not final OS CPU",
+      "2": "successful OS wait before handle close; final CPU",
+      "4": "failed OS wait; handle retained, rc is wait failure"
+    },
+    "aux_identity": "slot=-3,role=-10,generation=monotonic registry generation,tid=kernel TID; diagnostic and binding_role are metadata, not identity",
+    "join_requirement": "Successful threadWaitForExit proves finality. Missing final row or detached thread without successful wait remains partial, never synthesize zero."
+  },
+  "integration": [
+    "Port only T3192 changes from parent 1eb47b8e, never merge entire component ancestry over final E3/E4 sources.",
+    "E3: lift_overlay.c overlay_present pacing sleep must use lf_enter(LF_TIMER)/lf_leave; carry this small delta onto final overlay, compile there.",
+    "E4: port sampler native diagnostic start/end and failed-join handle retention into final lift_nro_io.c; supplied writer object is comparison-only, not replacement for final writer fixes.",
+    "E2: replace collector/threads/wrapper/2c0/memory/audio and rebuilt changed consumers. Link --wrap=pthread_create AND --wrap=threadWaitForExit; verify final map calls wrappers. SDK libnx newlib.o references threadWaitForExit (nm evidence).",
+    "PriorityPendingOpsThread is std::jthread, caught by pthread_create trampoline; CP/pending/audio binding roles are reported as metadata and role aliases deduplicated after auxiliary inventory.",
+    "Reader E2: wait read/depth errors invalidate wait breakdown only. Retain independently valid main endpoint CPU and unattributed remainder. Exclude diagnostic identities from game sum; missing birth/final CPU remains unknown.",
+    "Require C0..C3 for three complete frames; close requires four real cuts. Existing two-frame regression remains a component test only."
+  ],
+  "limits": [
+    "No physical performance or complete global CPU coverage claim.",
+    "Auxiliary birth is first trampoline/user entry: pre-entry OS startup CPU is outside that lifecycle span. Guest birth is before threadStart.",
+    "Wrapper coverage requires final link flags. SDK/native threads outside pthread wrapper and explicit audio/sampler/heartbeat hooks, driver threads, detached threads lacking final join, and abrupt pthread_exit paths outside cleanup remain unaccredited.",
+    "Auxiliary registry capacity=64; exhaustion returns registry_result=-7 persistently, never a complete sum. Sequential kernel reads have wall bounds; no atomic snapshot claim.",
+    "All ten objects compile with generated receipts, but IO/overlay must be recomposed over final peers. Final NRO/map/reader/image/physical verification is pending."
+  ]
+}
