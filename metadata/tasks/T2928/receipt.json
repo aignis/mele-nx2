@@ -1,0 +1,103 @@
+{
+  "task": "T2928",
+  "utc": "2026-12-04T07:40:49.528862+00:00",
+  "status": "COMPOSED_UNCHANGED_READY_FOR_E4_UPLOAD_PHYSICAL_PENDING",
+  "repository": "V:/masseffect/me1-sw2",
+  "base_commit": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "source_delivery_commit": "d1e4410dda51aefbef248344b60ac975c22bdd3b",
+  "fork_commit": "75fb6cf7361d33e715be8bbee06dae44b26843a0",
+  "recipes": [
+    {
+      "path": "scripts/t2905/relink.py",
+      "sha256": "231636a1ea636517ffab0651d671896ecb7eb2a180b1f61ff7ab8e271afaa537",
+      "source_commit": "d1e4410dda51aefbef248344b60ac975c22bdd3b"
+    },
+    {
+      "path": "scripts/t2905/final_audit.py",
+      "sha256": "a07f4f19eddec053d6208fcb7cab87cc5fb3c496e66146150500dd02bd62182d",
+      "source_commit": "d1e4410dda51aefbef248344b60ac975c22bdd3b"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "out/t2905/t2905-unwind-abort.nro",
+      "bytes": 18931768,
+      "sha256": "6a1d7151bb2fde84d2cd8943774a12d726625fa18cf6b88f21260ffb86c592a9"
+    },
+    {
+      "path": "out/t2905/t2905-unwind-abort.elf",
+      "bytes": 28187192,
+      "sha256": "43ba299c19021a070f90a941305a14f192c9bfdf1b56891f5b372cc1f9accfb5"
+    },
+    {
+      "path": "out/t2905/t2905-relinked.map",
+      "bytes": 21291953,
+      "sha256": "2934f54f6ff5f4357ed67c37d6a52ed3dfa90f151788f213aceb6d5130956af9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "out/t2917/session-entry.json",
+      "sha256": "2599d516b55ca0bfaa51c71a0b83d167b9708adceff020c79eaa37f9c1e23353",
+      "bytes": 3902
+    },
+    {
+      "path": "out/t2905/final-receipt.json",
+      "sha256": "9715ee74591e2471757adec1829068ba042ed60591fb1c0ba1aebf80e7fe45a4",
+      "bytes": 17298
+    },
+    {
+      "path": "out/t2905/relink-receipt.json",
+      "sha256": "2761c45abba842f69072aa4f49575c5b66becc1897b40be81b7d28d600862ba1",
+      "bytes": 17480
+    },
+    {
+      "path": "out/t2905/check_nro-final.log",
+      "sha256": "a362802d11dd508449ce3e2de5f07cccf4355099fcd9454c213137574b012cd1",
+      "bytes": 1324
+    },
+    {
+      "path": "out/t2905/isa-final.json",
+      "sha256": "2e3d204abe9015ca9b6020fff2d406971292675076869cb7bb8c50367594abfb",
+      "bytes": 2446
+    },
+    {
+      "path": "out/t2905/exception-qemu.log",
+      "sha256": "f5c388e58357d2d3db2f8ff752ca3adf81dcff060832cf936c8043fed350e28c",
+      "bytes": 302256
+    },
+    {
+      "path": "out/t2905/qemu-repeat.log",
+      "sha256": "a984eca8ef924368c54996d6715c2cf07a143d43845a800034bb88be41ce1cbf",
+      "bytes": 86
+    },
+    {
+      "path": "out/t2905/package-final.log",
+      "sha256": "bd07e835ae54b6888f543ee46cea1b3c6c53bbb48ab73acfbf940837638df806",
+      "bytes": 47
+    }
+  ],
+  "session_entry": "out/t2928/session-entry.json",
+  "rebuild": false,
+  "relink": false,
+  "binary_changed": false,
+  "ftp_connections": 0,
+  "review_basis": "T2922 review confirmed by orchestrator task assignment; exact original binary retained",
+  "gates": {
+    "check_nro": "existing PASS, exact NRO retained",
+    "isa": "existing audit: prohibited=0; inherited guarded SME documented",
+    "qemu": "existing exception/fiber PASS; not rerun"
+  },
+  "limitations": [
+    "Screen is text console; red image is offscreen clear/readback, not a presented frame.",
+    "No game data, guest execution, shader rendering, scene FPS or full-game boot tested.",
+    "SD fopen failure is not explicitly reported by this binary; require recovered fresh log.",
+    "Text intentionally retains T2889 identifiers; NACP title identifies T2905.",
+    "Physical execution remains pending; QEMU does not validate Horizon/Vulkan.",
+    "Inherited SDK/platform archives conserved by hash without global source-to-object accreditation."
+  ],
+  "disk_free_bytes": {
+    "C": 243632291840,
+    "V": 157356392448
+  }
+}

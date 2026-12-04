@@ -1,0 +1,68 @@
+{
+  "task": "T2928",
+  "prepared_utc": "2026-12-04T07:23:42.657311+00:00",
+  "recipient": "Ejecutor 4 / T2919",
+  "status": "COMPOSED_UNCHANGED_READY_FOR_E4_UPLOAD_PHYSICAL_PENDING",
+  "source_delivery_commit": "d1e4410dda51aefbef248344b60ac975c22bdd3b",
+  "source_delivery_branch": "entrega/2905-runtime-gates",
+  "fork_commit": "75fb6cf7361d33e715be8bbee06dae44b26843a0",
+  "nro": {
+    "path": "out/t2905/t2905-unwind-abort.nro",
+    "sha256": "6a1d7151bb2fde84d2cd8943774a12d726625fa18cf6b88f21260ffb86c592a9",
+    "bytes": 18931768
+  },
+  "nacp_title": "T2905 SDK Runtime Probe",
+  "proposed_sd_nro": "sdmc:/switch/t2905-unwind-abort.nro",
+  "sd_log": "sdmc:/switch/t2889-probe.log",
+  "ftp_log": "/switch/t2889-probe.log",
+  "log_mode": "w: overwritten on each launch; collect after exit before rerun",
+  "expected_visible": [
+    "T2889 START: standalone runtime/backend; no game data; press + after result",
+    "PASS upstream fibers 1000 switches x 2 threads, clock, Xenos ALU metadata",
+    "GPU=<device> api=<version> driver=<version>",
+    "PASS Vulkan offscreen clear/readback 960x544; NOT game renderer or scene FPS",
+    "PASS T2889 standalone; full game NOT tested"
+  ],
+  "success_criterion": "All PASS lines visible and present in newly collected SD log; no FAIL T2889, exception text, hang or crash; Plus returns cleanly to launcher. Missing SD log means incomplete verification even if screen says PASS.",
+  "failure_visible": "Exception text then FAIL T2889; result remains visible until Plus/applet exit",
+  "limitations": [
+    "Screen is text console; red image is offscreen clear/readback, not a presented frame.",
+    "No game data, guest execution, shader rendering, scene FPS or full-game boot tested.",
+    "SD fopen failure is not explicitly reported by this binary; require recovered fresh log.",
+    "Text intentionally retains T2889 identifiers; NACP title identifies T2905.",
+    "Physical execution remains pending; QEMU does not validate Horizon/Vulkan.",
+    "Inherited SDK/platform archives conserved by hash without global source-to-object accreditation."
+  ],
+  "e2_composition_recipe": [
+    "Start from integration/me1 and port only the required recipe changes from d1e4410dda51aefbef248344b60ac975c22bdd3b; do not merge unrelated ancestry.",
+    "For this independent probe include the existing canonical NRO unchanged; assert size 18931768 and full SHA256 from nro. Do not link it into the game executable.",
+    "Canonical final-receipt: out/t2905/final-receipt.json; link/object commands: out/t2905/relink-receipt.json; existing packaging trace: out/t2905/package-final.log.",
+    "Source recipes at delivery commit: scripts/t2905/relink.py and final_audit.py; fork source recipe tools/t2905 and tools/switch2 at fork_commit. No rebuild required to include unchanged probe.",
+    "If composing a changed ELF/NRO, previous binary gates do not transfer: repeat applicable link/check_nro/ISA/hash review before upload.",
+    "Preserve original NRO, ELF, objects and logs; upload only after composition and final candidate review. Collect SD log through tools/sw2_ftp after confirmed completion."
+  ],
+  "elf": {
+    "path": "out/t2905/t2905-unwind-abort.elf",
+    "sha256": "43ba299c19021a070f90a941305a14f192c9bfdf1b56891f5b372cc1f9accfb5",
+    "bytes": 28187192
+  },
+  "map": {
+    "path": "out/t2905/t2905-relinked.map",
+    "sha256": "2934f54f6ff5f4357ed67c37d6a52ed3dfa90f151788f213aceb6d5130956af9",
+    "bytes": 21291953
+  },
+  "unwind_sha256": "8b7b6f2d815037b77f57807b8773ccc2e025a2477e9d4c75fbb704665139026b",
+  "technical_evidence": [
+    "out/t2905/check_nro-final.log",
+    "out/t2905/isa-final.json",
+    "out/t2905/exception-qemu.log",
+    "out/t2905/qemu-repeat.log"
+  ],
+  "local_physical_log_destination": "out/t2917/console/t2889-probe.log",
+  "ftp_operations": 0,
+  "source_session_entry": "out/t2917/session-entry.json",
+  "composition_base_commit": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "composition_branch": "e2/t2928-probe-composition",
+  "review": "T2922 review confirmed by orchestrator task assignment; exact original binary retained",
+  "composition_receipt": "out/t2928/receipt.json"
+}
