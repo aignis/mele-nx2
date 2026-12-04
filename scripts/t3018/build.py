@@ -15,7 +15,7 @@ for name,path in paths:
  cmd=[s.replace('/tmp/me1-build/t2538',str(b)) for s in templates[1 if 'liverpool' in path else 0]['command']]
  for flag,val in [('-c',str(r/path)),('-o',str(b/'objects'/name)),('-MF',str(b/'objects'/(name+'.d')))]:cmd[cmd.index(flag)+1]=val
  for flag in ['-o','-MF']:Path(cmd[cmd.index(flag)+1]).parent.mkdir(parents=True,exist_ok=True)
- cmd.insert(1,'-I/home/icasula/e3-t5-f952-20261123/upstream/src');cmd.insert(1,'-DR0V3_SOURCE_COMMIT="'+c+'"');units.append(dict(unit=name,command=cmd))
+ cmd.insert(cmd.index('-c'),'-I'+str(r/'renderer/base133/layers/00'));cmd.insert(cmd.index('-c'),'-I'+str(r/'renderer/base133/layers/07'));cmd.insert(cmd.index('-c'),'-I/home/icasula/e3-t5-f952-20261123/upstream/src');cmd.insert(1,'-DR0V3_SOURCE_COMMIT="'+c+'"');units.append(dict(unit=name,command=cmd))
 recipe.update(task='T3018',source_commit=c,source_repo=str(repo),units=units,remote=remote)
 (o/'recipe.json').write_text(json.dumps(recipe,indent=2))
 s=(r/'scripts/t2538/build.py').read_text().replace('out/t2538','out/t3018-build').replace('/tmp/me1-build/t2538',str(b));exec(compile(s,'t3018-build','exec'))
