@@ -33,7 +33,7 @@ for i,src in enumerate(C+CPP):
  obj=B/(str(i)+'.o');objects.append(str(obj))
  cmd=['aarch64-linux-gnu-gcc','-std=c11','-D_GNU_SOURCE']if src in C else ['clang++-19','--target=aarch64-linux-gnu','-std=c++23','-nostdinc++','-isystem','/home/icasula/e3-t235-arm-toolchain/root/usr/aarch64-linux-gnu/include/c++/13','-isystem','/home/icasula/e3-t235-arm-toolchain/root/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu']
  p=subprocess.run(cmd+['-O1','-g','-pthread']+inc+['-c',str(src),'-o',str(obj)],capture_output=True,text=True);(O/(str(i)+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr[-3000:]
-elf=B/'producer.elf';subprocess.run(['aarch64-linux-gnu-gcc','-pthread',*objects,'/home/icasula/e3-t235-arm-toolchain/root/usr/lib/gcc-cross/aarch64-linux-gnu/13/libstdc++.a','-lm','-o',str(elf)],check=True)
+elf=B/'producer.elf';subprocess.run(['aarch64-linux-gnu-gcc','-pthread','-Wl,--wrap=clock_gettime',*objects,'/home/icasula/e3-t235-arm-toolchain/root/usr/lib/gcc-cross/aarch64-linux-gnu/13/libstdc++.a','-lm','-o',str(elf)],check=True)
 for case in ['complete','early','transition-timeout','missing-C3','drain-timeout']:
  import time
  d=O/(case+'-'+str(time.time_ns()));d.mkdir(exist_ok=True)
