@@ -30,14 +30,18 @@ def main():
     a=p.parse_args()
     env=os.environ.copy()
     marker=a.repo/'.git'
+    git_config=[]
     if marker.is_file():
         raw=marker.read_text().strip().removeprefix('gitdir: ')
-        if re.match(r'^[A-Za-z]:/',raw):raw='/mnt/'+raw[0].lower()+raw[2:]
+        if re.match(r'^[A-Za-z]:/',raw):
+            # Match Git for Windows checkout normalization without changing config.
+            git_config=['-c','core.autocrlf=true']
+            raw='/mnt/'+raw[0].lower()+raw[2:]
         gd=Path(raw)
         if not gd.is_absolute():gd=a.repo/gd
         common=(gd/(gd/'commondir').read_text().strip()).resolve()
         env.update(GIT_DIR=str(gd),GIT_COMMON_DIR=str(common),GIT_WORK_TREE=str(a.repo))
-    def git(*args):return subprocess.check_output(['git','-C',str(a.repo),*args],env=env)
+    def git(*args):return subprocess.check_output(['git',*git_config,'-C',str(a.repo),*args],env=env)
     commit=git('rev-parse',a.commit+'^{commit}').decode().strip()
     if git('rev-parse','HEAD').decode().strip()!=commit:raise ValueError('Checkout must be at requested commit')
     if git('status','--porcelain'):raise ValueError('Checkout is not clean')
