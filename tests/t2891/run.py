@@ -10,7 +10,7 @@ def main():
  def blob(pin,path):return subprocess.check_output([*git,'show',pin+':'+path])
  out=a.out;out.mkdir(parents=True,exist_ok=False)
  source=out/'source';source.mkdir()
- paths=['runtime/cpp','tests/t2891','runtime/bare/hle_call.h','runtime/bare/libm_shims.c','runtime/switch/source/lift_hle_route.h','runtime/switch/source/lift_sync.h']
+ paths=['runtime/cpp','tests/t2891','runtime/bare/hle_call.h','runtime/bare/libm_shims.c','runtime/switch/source/lift_hle_route.h','runtime/switch/source/lift_sync.h','runtime/switch/source/lift_service_owner.h','runtime/switch/source/lift_wait_graph.h']
  archive=subprocess.check_output([*git,'archive',a.commit,*paths])
  with tarfile.open(fileobj=io.BytesIO(archive)) as t:t.extractall(source,filter='data')
  context_path='tests/t2548/historical/pkg/runtime/core/recomp_context.h'
@@ -54,3 +54,4 @@ def main():
  receipt=dict(task='T2891',status='PASS_DIRECTED_CPP_REENTRY',commit=a.commit,context_commit=PIN,reference_commit=REF,comparison=result,sources=provenance,commands=commands,runs=runs,binary_sha256=sha(binary),trace_sha256=sha(out/'cpp-trace.jsonl'),limits=['Directed C++ guest fixture mirroring T2880, not emitted game corpus or Switch runtime integration.','Test outer/inner HLE providers perform actual synchronous C++ callback execution; leaf uses existing production libm_shims.','FS is a transported pattern, not dereferenced TLS; no real fiber/thread switch.','Observer is an integration hook; production video capture/invalidation hooks are not yet wired. Slot8 carries guest return PC, not legacy ARM host LR.','No ARM fallback, emitter modifications or T2887 changes.'],attribution=['GuestContext from PS4Recomp historical snapshot GPL-2.0-or-later; existing HLE frame/math code reused from project. New cooperative adapter GPL-3.0-or-later.'])
  (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(dict(status=receipt['status'],comparison=result,runs=runs)))
 if __name__=='__main__':main()
+
