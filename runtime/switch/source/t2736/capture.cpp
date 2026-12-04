@@ -204,7 +204,7 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
   if(e->kind==RV_CP_DONE){int i=slot_for(e->ticket);if(i<0){calls.fetch_sub(1);return;}auto& slot=ticket_capture.slots[i];
    if(!slot.done&& !r0seg_ticket_ok(e->ticket)){fail(13);calls.fetch_sub(1);return;}
    if(slot.bound!=slot.expected){fail(12);calls.fetch_sub(1);return;}
-   if(!slot.done.exchange(true)&&ticket_capture.completed.fetch_add(1)+1==3){joint_done3_cuts=joint_cuts.load();enabled=false;visible=2;closing=true;}
+   if(!slot.done.exchange(true)){lift_joint_event_done(e->ticket);if(ticket_capture.completed.fetch_add(1)+1==3){joint_done3_cuts=joint_cuts.load();enabled=false;visible=2;closing=true;}}
   }
  }
  if(e&&e->kind==RV_BIND&&e->ticket)r0p_bind(e->task,e->ticket);
