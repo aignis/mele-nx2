@@ -62,3 +62,5 @@ int main(int argc,char** argv){assert(argc==2);Publications();T3059::Start(argv[
  }
  assert(q.Size()==1);gpu.fail=false;q.Wait(gpu);assert(q.empty());T3059::Stop();
 }
+
+extern "C" void lift_joint_admit(uint64_t) {} // Standalone queue fixture; joint recorder tested in T3306.

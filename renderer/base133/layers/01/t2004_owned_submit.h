@@ -1,6 +1,8 @@
 #include "t2736_hooks.h"
 #include "t3077_admission.h"
 #pragma once
+#include "lift_frame_accounting.h"
+#include "lift_joint_capture.h"
 #include <deque>
 #include <memory>
 #include <span>
@@ -40,7 +42,7 @@ public:
             batches.pop_front();
         }
     }
-    void Wait(Gpu& gpu) { Wait(gpu,[](Gpu& g,uint64_t t){return g.WaitSubmitTicket(t);}); }
+    void Wait(Gpu& gpu) { Wait(gpu,[](Gpu& g,uint64_t t){LiftFrameWaitScope wait(LF_TICKET,t);return g.WaitSubmitTicket(t);}); }
     template<class Waiter> void Wait(Gpu& gpu,Waiter&& wait) {
         while (!batches.empty()) {
             const auto ticket = batches.front().ticket;
@@ -74,7 +76,9 @@ public:
         Retire(gpu);
         while (batches.size()>=MaxBatches || total>MaxQueuedBytes-bytes) {
             const auto ticket=batches.front().ticket;
-            if (!ticket || !gpu.WaitSubmitTicket(ticket))
+            bool ticket_done=false;
+            {LiftFrameWaitScope wait(LF_TICKET,ticket);ticket_done=ticket&&gpu.WaitSubmitTicket(ticket);}
+            if (!ticket_done)
                 throw std::runtime_error("CP admission failed; retain command owners");
             Retire(gpu);
         }
@@ -108,6 +112,7 @@ public:
             batch.ticket=gpu.SubmitOwnedGfx(batch.pairs,published);
             latest_ticket=batch.ticket;
             admission.Publish(batch.ticket);
+            lift_joint_admit(batch.ticket);
         } catch (...) {
             if(published)faulted=true; // Ticketless partial publication: never release live spans.
             else {bytes-=batch.bytes;batches.pop_back();}

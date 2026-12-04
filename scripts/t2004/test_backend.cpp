@@ -62,3 +62,5 @@ int main(){
  assert(allocated==released);
  puts("PASS real bridge/backend: one copy, source mutation, two stopped-CP batches, independent retirement, aggregate cap, capture OOM, partial publication and DeviceLost retention");
 }
+
+extern "C" void lift_joint_admit(uint64_t) {} // Standalone queue fixture; joint recorder tested in T3306.
