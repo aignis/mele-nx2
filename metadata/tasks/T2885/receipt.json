@@ -1,0 +1,75 @@
+{
+  "task": "T2885",
+  "status": "PARTIAL_TREE_STATIC_AND_QEMU_AUDITED_NOT_FULL_CORPUS_PASS",
+  "e1_published_commit": "97d32e7dcedee9f8e0f36807e3376b13b533e35a",
+  "e1_source_receipt_commit": "9369fa992c16afd9cc6c6cc32bc7ab7aabb0fca1",
+  "base": "F4-V1+T2592 accepted; first tree is standalone Linux, not integrated base",
+  "elf_sha256": "e64866030db8bdcfc8301d12245446a45d3b28e3f6ff9e4878221c5d7c6b74b9",
+  "map_replay_identical": true,
+  "objects": [
+    {
+      "name": "tree",
+      "selected_object": "/home/icasula/me1-build/t2885/tree.o",
+      "selected_sha256": "9269c4b9d036bce338b1efbda5a3cad4ad1b4e5c6e6074d57fd570dbd1b38c13",
+      "receipt_object": "/home/icasula/me1-build/t2885/tree.receipt.o",
+      "receipt_sha256": "9269c4b9d036bce338b1efbda5a3cad4ad1b4e5c6e6074d57fd570dbd1b38c13",
+      "identical": true
+    },
+    {
+      "name": "bank",
+      "selected_object": "/home/icasula/me1-build/t2885/bank.o",
+      "selected_sha256": "249656e456a8a2f8d9ba627e5f96b9fa8a3ff4954721d93599f280aa6b863dfc",
+      "receipt_object": "/home/icasula/me1-build/t2885/bank.receipt.o",
+      "receipt_sha256": "249656e456a8a2f8d9ba627e5f96b9fa8a3ff4954721d93599f280aa6b863dfc",
+      "identical": true
+    }
+  ],
+  "archive_members_inspected": 3025,
+  "members_mentioned_in_map": 379,
+  "native_static_rejections": [],
+  "qemu_returncode": 0,
+  "qemu_result": "PASS cases=1152 callbacks=576 unique_pcs=110 parent_child_tree C++_only missing quota stack callee_saved list_result\n",
+  "qemu_tb_records": 1891741,
+  "cpp_symbol_tb_records": {
+    "main": 988662,
+    "_Z9tree_stepP12GuestContext": 759044,
+    "_Z4failm": 1
+  },
+  "present_function_symbols": 1190,
+  "symbols_with_trace_coverage": 184,
+  "unmapped_tb_records": 1201,
+  "evidence_sha256": {
+    "audit.json": "c862c6b63c30d641cb59755d6fba71db5f6fae434086b69905aa2c45e4e15caf",
+    "publication-check.json": "cb4e986fd70e875f6ef9892666ee291ed1a569ba192b9bbda56d1d58b86ab520",
+    "published-e1-receipt.json": "6a7a3828988b7aa90ee7bd051e7b26eb73a43071c9a2d687b3aa8a8c22873400",
+    "relink.json": "abbf24608f9b94febc18f0a41e247acab32888cb158b103e4e77b0f526900d0a",
+    "qemu-relinked.map": "037b3ab9b14e547690a5457e916f0df51ddbd7b6757043e1c7928e6e80245954",
+    "trace-command.json": "24aa878a6d4a0cbd1e0e8f3b52ad346e8eff6fdaa349703d1c0df98a43bf0e61",
+    "qemu-trace-run.log": "5ca08d70f9d76b3db50f56a819421bc3604e4038a2d470a3daecde5676706a3b",
+    "qemu-exec-complete.log.gz": "2b6189feff120b272d88b8e6ab6347950cfdedbd9080ee40039ba20e81a55d78",
+    "tree.compile-receipt.json": "46b1c102c20d8a6fdb297d8bdfc3609f357331339b6e3016de9746b05b49c505",
+    "bank.compile-receipt.json": "185d8c5ef1ca2c5e2ea482ee1425a2852b63071e14bbd0637c398876432d6c14",
+    "object-provenance.json": "c79c584e18757d09014d889b671803c288a2b9ba4aa36d6294ae3645997d6a1e"
+  },
+  "full_corpus_auditor": "NOT_PASS: not a 466+8 replacement plan; no per-object compile receipts or generator semantic-report contract",
+  "limits": [
+    "Only two C++ translation units plus Linux CRT/static libraries linked; emitted chunk_*.cpp not compiled here",
+    "Host TB execution proves function activity, not every instruction or exact guest RIP path",
+    "Bank output declares 110 unique guest PCs; no per-guest-PC list, so not independently enumerated from trace",
+    "No global semantic-fallback proof or F4 equivalence; report only observed paths",
+    "Library provenance retained by hash; no source-to-object claim for inherited CRT/libc/libgcc",
+    "Source inputs verified against execution hashes; original compile provenance remains partial"
+  ],
+  "scope": [
+    "No old ARM guest/bridge fingerprints or denied symbols in the inspected inputs/final ELF; not a universal semantic absence proof",
+    "tree_step dispatches by GuestContext.rip per instruction; bank provides callback fixture, not current HLE/video_core",
+    "E1 declares parent 0x1753e10 and child 0xe90700 executed, 0x771910 compiled only; trace independently proves tree_step activity, not the exact guest-PC list",
+    "Original recipe tests/t2873/run.py writes ELF but no map or PC trace; independent replay produced identical ELF/map and complete QEMU exec,nochain trace",
+    "No #148 completion, full corpus parity, emulator boot, NRO or performance claim"
+  ],
+  "free_bytes": {
+    "C:/": 257033904128,
+    "V:/": 159263752192
+  },
+  "utc": "2026-12-04T06:41:27.142059+00:00"
+}
