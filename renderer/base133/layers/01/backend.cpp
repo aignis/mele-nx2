@@ -554,7 +554,16 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 }
 #ifndef T8B_SUBMIT_TEST
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
- return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();c.gpu->WaitGpuIdle();
+ return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();
+#ifndef T3352_PRESENT_TICKET_ONLY
+#define T3352_PRESENT_TICKET_ONLY 0
+#endif
+#if !T3352_PRESENT_TICKET_ONLY
+  c.gpu->WaitGpuIdle();
+#endif
+  // Ticket completion includes CP OnSubmit/Flush and retains DCB/CCB owners.
+  // output_buffer keeps synchronous CP callbacks and per-slot scheduler waits.
+  // This switch does not remove any GPU, cache, readback or teardown wait.
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
