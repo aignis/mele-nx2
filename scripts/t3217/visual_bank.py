@@ -17,10 +17,10 @@ s=s.replace("capture_commit='542d52a7'","capture_commit='5422f6d2'")
 selection=json.loads((R/'out/t3216/link-selection.json').read_text());backend=selection['archive']['backend'];rec=json.loads(Path(backend['receipt']).read_text());h=next(h for h in rec['headers']if h['git_path'].endswith('/t8_fps_hud.h'));assert hashlib.sha256(subprocess.check_output(G+['show',h['commit']+':'+h['git_path']])).hexdigest()==h['sha256_after']
 extra=r"""
 (S/'renderer/base133/layers/01/t8_fps_hud.h').write_bytes(subprocess.check_output(G+['show','c9c22855:renderer/base133/layers/01/t8_fps_hud.h']))
-(S/'scripts/t3213/visual.cpp').write_bytes((W/'scripts/t3217/visual.cpp').read_bytes())
+(S/'scripts/t3213/visual.cpp').write_bytes(subprocess.check_output(G+['show',own+':scripts/t3217/visual.cpp']))
 selection=json.loads((R/'out/t3216/link-selection.json').read_text());overlay=next(r for r in selection['objects']if r['member']=='lift_overlay.o');receipt=json.loads(Path(overlay['receipt']).read_text());src=receipt['sources'][0];body=subprocess.check_output(G+['show',src['commit']+':'+src['git_path']],text=True);a=body.index('void lift_overlay_get_hud_lines(');b=body.index('{',a);depth=1;i=b+1
 while depth:depth+=(body[i]=='{')-(body[i]=='}');i+=1
-(S/'scripts/t3213/hud-facade.cpp').write_text((W/'scripts/t3217/hud_facade.cpp').read_text()+body[a:i]+'\n}\n')
+(S/'scripts/t3213/hud-facade.cpp').write_text(subprocess.check_output(G+['show',own+':scripts/t3217/hud_facade.cpp'],text=True)+body[a:i]+'\n}\n')
 
 f=S/'scripts/t3213/fixture.cpp';t=f.read_text();t=t.replace('extern "C" void bank_trace_start();','extern "C" void bank_visual_present(const char*);extern "C" void bank_visual_result();extern "C" void bank_trace_start();');t=t.replace('  gpu.Drain(t);','  gpu.Drain(t);if(t==102)bank_visual_present("progress");')
 a=t.index(' if(mode=="complete"){unsigned rev=');t=t[:a]+' bank_visual_result();\n}\n';f.write_text(t)
@@ -38,4 +38,4 @@ for row in selection['objects']:
  bindings.append(dict(member=row['member'],git_path=gp,source_commit=source['commit'],source_sha256=source['sha256_after'],bank_source_sha256=__import__('hashlib').sha256(local.read_bytes()).hexdigest(),matches_selected_source=same,append_only_test_accessors=gp.endswith('/lift_capture_exit.c')))
 (O/'visual-source-bindings.json').write_text(json.dumps(bindings,indent=2))
 """
-s=s.replace('VISUAL_HOOKS',extra);env={'__file__':str(W/'scripts/t3217/visual_bank.py'),'W':W};exec(compile(s,'E2-bank-with-visual-capture','exec'),env)
+s=s.replace('VISUAL_HOOKS',extra);env={'__file__':str(W/'scripts/t3217/visual_bank.py'),'W':W,'own':own};exec(compile(s,'E2-bank-with-visual-capture','exec'),env)
