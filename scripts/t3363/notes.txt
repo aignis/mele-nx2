@@ -1,0 +1,7 @@
+T3363 scope: accepted archive identity and concrete callsites, not a physical trace.
+GFX_DIAG only controls lift_nro_io g_diag_on and sink/fast-block state. It does not guard the renderer GC log or Blackbox registry instrumentation.
+GC: Rasterizer::OnSubmit calls BufferCache::RunGarbageCollector; GC fprintf guarded by eviction count, not GFX_DIAG. Atomic registry operations occur in reachable Blackbox recording functions. Source and selected object excerpts are in out/t3363.
+VA1354 Add/Guest/Retire use diagnostic mutexes without lift_diag_enabled. UniqueBuffer::Create obtains vmaGetAllocationInfo for metadata and records VA1354 Add. VMA metadata queries are not equivalent to a Vulkan driver query.
+getBufferAddress is guarded by with_bda and supplies the functional address; it must not be deleted as diagnostic overhead. No claim that all per-object driver queries are eliminated. This audit does not classify VMA internals as pure diagnostics.
+Variant T3363_SKIP_GC_LOG defaults to 0; setting 1 removes only the two source branches of GC fprintf. Retirement, count/budget and tick calculations remain. OFF/ON compilation receipts and disassembly verify the call disappears from GC. Other diagnostic costs remain outside this minimal variant.
+No R0 run, no dirty/cache PASS on this variant, no NRO eligibility or performance claim. T2765 is not rerun.
