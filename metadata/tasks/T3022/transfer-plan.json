@@ -1,0 +1,23 @@
+{
+  "task": "T3022",
+  "status": "STAGED_ONLY_WAIT_FINAL_NRO_AND_LIVE_EMPTY_DIRECTORY_CHECK",
+  "nro_directory": "/switch/me-nx-ru-t3022",
+  "game_data_directory": "/switch/me-nx-ru-t3022/game_root",
+  "coordinate_with": "E2 through T3022 delivery contract; final NRO must be next to this game_root directory or effective game_data_root must be explicit",
+  "preserve_previous_sd_content": true,
+  "preconditions": [
+    "Use tools/sw2_ftp only; NRO identity gates belong to T3017.",
+    "List proposed NRO directory and game_root live before mutation in the transfer connection. If ANY existing content is present, select a fresh versioned directory for both NRO and game_root; do not overwrite, delete or move that content.",
+    "Verify SD free space >= game-data bytes + final NRO + safety reserve before data transfer; no SD free space claim yet.",
+    "One connection per batch, sequential commands paced at least1s. Verify SIZE after each transfer and keep receipts.",
+    "Do not execute files.json directly: it is a local integrity inventory, not an authorized overwriting FTP manifest.",
+    "Publish matching config/NRO next to complete game_root after data checks; do not launch a partially transferred tree."
+  ],
+  "files": 4508,
+  "directories": 12,
+  "bytes": 7292869458,
+  "manifest": "out/t3022/files.json",
+  "manifest_sha256": "ee0361bee0716e576de60c80559f38675106ec8b74822bf219ec64f6fb51490a",
+  "timing_note": "4508 files: even one FTP operation per file exceeds75min; binary STOR plus SIZE and setup takes several hours under #747. No transfer started.",
+  "ftp_connections": 0
+}

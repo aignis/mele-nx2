@@ -1,0 +1,32 @@
+{
+  "task": "T3022",
+  "status": "ALL_FILES_BYTE_VERIFIED_AGAINST_ISO",
+  "iso": "C:\\Users\\halco\\Desktop\\MassEffect.iso",
+  "iso_bytes": 7835492352,
+  "iso_open_mode": "rb",
+  "iso_stat_unchanged": true,
+  "extractor_commit": "650e14ef109fb0d39bd68ba8d7af61fe459265b8",
+  "extractor_sha256": "008393787465a133aa903c8dc28c2f89984ff68a4bd450ac290715f53308bc9f",
+  "files": 4508,
+  "directories": 12,
+  "bytes": 7292869458,
+  "xex_sha256": "4beb582540010b25032e3a51e4ce84a6fb1a9f381adddd8b2def0dc5d6bf715d",
+  "manifest": "out/t3022/files.json",
+  "manifest_sha256": "ee0361bee0716e576de60c80559f38675106ec8b74822bf219ec64f6fb51490a",
+  "inventory": "out/t3022/iso-inventory.json",
+  "inventory_sha256": "c96e92293ae73101f5e2390d384d065b39de208661f009ac90ddc39d71b36222",
+  "local_root": "out/t3022/game_root",
+  "remote_root_proposed": "/switch/me-nx-ru-t3022/game_root",
+  "remote_nro_directory_proposed": "/switch/me-nx-ru-t3022",
+  "remote_precondition": "Inspect live path before transfer; never replace existing content. On conflict choose a fresh directory for BOTH NRO and game_root.",
+  "elapsed_s": 117.795485496521,
+  "free_before": {
+    "C:/": 241083912192,
+    "V:\\": 150625583104
+  },
+  "free_after": {
+    "C:/": 240143740928,
+    "V:\\": 142439088128
+  },
+  "ftp_connections": 0
+}
