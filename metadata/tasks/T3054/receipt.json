@@ -1,0 +1,162 @@
+{
+  "task": "T3054",
+  "status": "PASS_PORTED_EXACT_T3050",
+  "integration_ancestor": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "base_commit": "7df1cbf5f096b45ddbb4755783bb3ac12a44200d",
+  "code_tip_commit": "02732c225e97abc317eefb5544d2be1547a6e95b",
+  "original_delivery": "e0377205bd3bafd5b74d64483f9901d31f115e8e",
+  "diff_sha256": "02fa6fe89fb1f16009736145a292459957dcf5c9e1d5f9e61ecf26a7298a3537",
+  "diff_paths": [
+    "runtime/switch/source/t2736/cpu_sample.cpp",
+    "runtime/switch/source/t2736/profile.cpp",
+    "scripts/t3050/analyze.py",
+    "scripts/t3050/build.py",
+    "scripts/t3050/fixture.cpp",
+    "scripts/t3050/test.py"
+  ],
+  "unchanged_hud_blobs": {
+    "renderer/base133/layers/01/backend.cpp": "303ea3a0950cd19c29eade38af975a07391f6fae",
+    "runtime/switch/source/t2736/capture.cpp": "3930f02615c785b3452c5b809b74522912833051",
+    "renderer/base133/layers/01/t2736_hooks.h": "494147e130645b20dcfafaec3118fae77f119f89",
+    "runtime/switch/source/lift_overlay.c": "1f1e4e26a736bdea7b22c70b3a990b075f8d3a9d"
+  },
+  "original_deliveries_preserved": true,
+  "evidence": "out/t3054/result.json",
+  "evidence_sha256": "0016ef18c0baa57d065b0c9107cafe5f436912131795d57fbb82f26c1aeeb3cb",
+  "cases": {
+    "reconciled": {
+      "start_frame": 1,
+      "end_frame": 3,
+      "frames": 2,
+      "packets": 64,
+      "draws": 64,
+      "measured_cp_cpu_ns": 2296800.0,
+      "observed_packet_cpu_ns": 1661700.0,
+      "estimated_opcode_cpu_ns": 1661700.0,
+      "opcode_elapsed_ns": 18798456,
+      "measured_cp_cpu_ns_per_draw": 35887.5,
+      "estimated_opcode_cpu_ns_per_draw": 25964.0625,
+      "elapsed_ns_per_draw": 293725.875,
+      "elapsed_detail_complete": true,
+      "observed_packet_fraction": 1.0,
+      "opcode_257_ns": 18798456,
+      "ticket_0_ns": 18798456,
+      "overlap_ns": 18798456,
+      "unattributed_union_ns": 18798456,
+      "by_opcode": [
+        {
+          "route": 0,
+          "opcode": 39,
+          "observations": 64,
+          "observed_cpu_ticks": 1661700,
+          "observed_cpu_ns": 1661700.0,
+          "estimated_cpu_ns": 1661700.0,
+          "estimated_standard_error_ns": 0.0,
+          "elapsed_ns": 0
+        },
+        {
+          "route": 0,
+          "opcode": 257,
+          "observations": 0,
+          "observed_cpu_ticks": 0,
+          "observed_cpu_ns": 0.0,
+          "estimated_cpu_ns": null,
+          "estimated_standard_error_ns": null,
+          "elapsed_ns": 18798456
+        }
+      ],
+      "measured_cpu_minus_estimate_ns": 635100.0
+    },
+    "failed": {
+      "start_frame": 1,
+      "end_frame": 3,
+      "frames": 2,
+      "packets": 64,
+      "draws": 64,
+      "measured_cp_cpu_ns": null,
+      "observed_packet_cpu_ns": 1625000.0,
+      "estimated_opcode_cpu_ns": null,
+      "opcode_elapsed_ns": 18282179,
+      "measured_cp_cpu_ns_per_draw": null,
+      "estimated_opcode_cpu_ns_per_draw": null,
+      "elapsed_ns_per_draw": 285659.046875,
+      "elapsed_detail_complete": true,
+      "observed_packet_fraction": 1.0,
+      "opcode_257_ns": 18282179,
+      "ticket_0_ns": 18282179,
+      "overlap_ns": 18282179,
+      "unattributed_union_ns": 18282179,
+      "by_opcode": [
+        {
+          "route": 0,
+          "opcode": 39,
+          "observations": 64,
+          "observed_cpu_ticks": 1625000,
+          "observed_cpu_ns": 1625000.0,
+          "estimated_cpu_ns": null,
+          "estimated_standard_error_ns": null,
+          "elapsed_ns": 0
+        },
+        {
+          "route": 0,
+          "opcode": 257,
+          "observations": 0,
+          "observed_cpu_ticks": 0,
+          "observed_cpu_ns": 0.0,
+          "estimated_cpu_ns": null,
+          "estimated_standard_error_ns": null,
+          "elapsed_ns": 18282179
+        }
+      ],
+      "measured_cpu_minus_estimate_ns": null
+    },
+    "handle-change": {
+      "start_frame": 1,
+      "end_frame": 3,
+      "frames": 2,
+      "packets": 64,
+      "draws": 64,
+      "measured_cp_cpu_ns": null,
+      "observed_packet_cpu_ns": 1681100.0,
+      "estimated_opcode_cpu_ns": 1681100.0,
+      "opcode_elapsed_ns": 18339767,
+      "measured_cp_cpu_ns_per_draw": null,
+      "estimated_opcode_cpu_ns_per_draw": 26267.1875,
+      "elapsed_ns_per_draw": 286558.859375,
+      "elapsed_detail_complete": true,
+      "observed_packet_fraction": 1.0,
+      "opcode_257_ns": 18339767,
+      "ticket_0_ns": 18339767,
+      "overlap_ns": 18339767,
+      "unattributed_union_ns": 18339767,
+      "by_opcode": [
+        {
+          "route": 0,
+          "opcode": 39,
+          "observations": 64,
+          "observed_cpu_ticks": 1681100,
+          "observed_cpu_ns": 1681100.0,
+          "estimated_cpu_ns": 1681100.0,
+          "estimated_standard_error_ns": 0.0,
+          "elapsed_ns": 0
+        },
+        {
+          "route": 0,
+          "opcode": 257,
+          "observations": 0,
+          "observed_cpu_ticks": 0,
+          "observed_cpu_ns": 0.0,
+          "estimated_cpu_ns": null,
+          "estimated_standard_error_ns": null,
+          "elapsed_ns": 18339767
+        }
+      ],
+      "measured_cpu_minus_estimate_ns": null
+    }
+  },
+  "limits": [
+    "Local Linux bank only; no Horizon runtime validation, NRO or integration mutation.",
+    "T3050 build.py is preserved as the original delivery recipe; use T3049 integration recipes for this new base.",
+    "Receipt commit adds only metadata/tasks/T3054/receipt.json to the functional delta."
+  ]
+}
