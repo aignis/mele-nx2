@@ -9,10 +9,12 @@
 #ifndef T8B_SUBMIT_TEST
 #include "t633_resolution_measure.h"
 #include "t8_hud_measurements.h"
+#include "t3312_settings.h"
 extern "C" unsigned lift_resolution_hud_status(void) __attribute__((weak));
 namespace {
 std::mutex hud_measurement_mutex;
 T8HudMeasurements hud_measurement_cache;
+T3312::Observed settings_observed;
 uint64_t hud_sample_ns{}, hud_publish_ns{};
 void PublishHudPass() {
  const auto& c=T633::collector;
@@ -24,8 +26,15 @@ void PublishHudPass() {
   hud_measurement_cache.scene_origin=3; // bounded first pass, never inferred scene
   hud_measurement_cache.draw_ordinal=p.ordinal; hud_sample_ns=p.ns;
   hud_measurement_cache.valid|=T8HudScene;
+  settings_observed.pass_width=hud_measurement_cache.scene_width;settings_observed.pass_height=hud_measurement_cache.scene_height;
+  settings_observed.pass_origin=3;settings_observed.pass_ns=p.ns;
  }
 }
+}
+extern "C" int lift_vc_renderer_settings_snapshot(LiftRendererSettings* out){
+ return T3312::Read(out,T8::Profile::Now(),t8_diag_settings_snapshot,
+ [](LiftRendererRuntimeSettings* r){return lift_runtime_renderer_settings_snapshot?lift_runtime_renderer_settings_snapshot(r):0;},
+ []{std::lock_guard lock(hud_measurement_mutex);return settings_observed;});
 }
 extern "C" int t8_hud_measurements_snapshot(T8HudMeasurements* out) {
  if(!out || out->size!=sizeof(*out) || out->version!=1)return 0;
@@ -427,6 +436,7 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   VideoCore::TextureCache::ImageDesc desc(r.group,r.address);auto& cache=c.rasterizer->GetTextureCache();auto id=cache.FindImage(desc);cache.UpdateImage(id);auto& image=cache.GetImage(id);
   auto& out=prepare_output(c,image,videoout_format(r.group.attrib.pixel_format),slot);auto& scheduler=*c.scheduler;
   out_ptr=&out;
+  {std::lock_guard lock(hud_measurement_mutex);settings_observed.output_width=out.width;settings_observed.output_height=out.height;settings_observed.output_ns=T8::Profile::Now();}
 #ifdef __SWITCH__
   if(display)switch_scene_readback(*c.instance,scheduler,vk::Image(out.image),out.format,out.width,out.height,c.presents.sequence+1,T8::FpsHud::State::NowNs());
 #endif

@@ -8,6 +8,9 @@ extern "C" {
 #include "lift_wait_profile.h"
 }
 #include <algorithm>
+#include <mutex>
+#include "lift_renderer_settings.h"
+namespace {std::mutex settings_mutex;uint64_t settings_revision=1;}
 #include <cerrno>
 #include <cstdio>
 #include <filesystem>
@@ -20,6 +23,7 @@ uint64_t t33_cached_vma(void) __attribute__((weak));
 const char* lift_session_build(void) __attribute__((weak));
 void t8_diag_capture_pm4_one_frame(void) __attribute__((weak));
 void t8_diag_reset(void) {
+ std::lock_guard guard(settings_mutex);++settings_revision;
  static_assert(T537_BINK_FINISH_DEFAULT == 0, "Global submit wait must boot Off");
  T662::mode.store(T662::Immediate,std::memory_order_release);
  if(T8::Diag::Get(T8_DIAG_BINK_FINISH)!=T537_BINK_FINISH_DEFAULT)++T63::changes;
@@ -33,12 +37,20 @@ void t8_diag_reset(void) {
 int t8_diag_set(uint32_t option,uint32_t value) {
  constexpr uint32_t counts[]={2,5,2,3,2,2};
  if(option>=6 || value>=counts[option]) return -1;
+ std::lock_guard guard(settings_mutex);
  auto old=T8::Diag::options[option].exchange(value,std::memory_order_relaxed);
+ if(old!=value)++settings_revision;
  if(option==T8_DIAG_BINK_FINISH && old!=value)++T63::changes;
  if(option==T8_DIAG_HASH && old!=value) T8::Diag::hash_revision.fetch_add(1,std::memory_order_release);
  return 0;
 }
 uint32_t t8_diag_get(uint32_t option) { return option<6?T8::Diag::Get(option):UINT32_MAX; }
+int t8_diag_settings_snapshot(LiftRendererDiagSettings* out){
+ if(!out)return 0;std::lock_guard guard(settings_mutex);*out={};out->revision=settings_revision;
+ for(unsigned i=0;i<6;i++)out->option[i]=t8_diag_get(i);
+ out->known_mask=63;out->effective_mask=31;auto shader=t8_diag_shader_options();
+ out->mrt_remap=shader.mrt_remap;out->lds_barriers=shader.lds_barriers;out->requires_restart=shader.requires_restart;return 1;
+}
 T8DiagShaderOptions t8_diag_shader_options(void) { return {1,1,1}; }
 int t8_diag_get_breakdown(T8DiagBreakdown* out) {
  if(!out) return -EINVAL;
