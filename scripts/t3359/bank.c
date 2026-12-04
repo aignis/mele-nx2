@@ -2,6 +2,7 @@
 #include <assert.h>
 #include <sys/mman.h>
 uint8_t *guest;
+void lift_2c0_bind(const char *name,int main){(void)name;(void)main;}
 void *recomp_lookup_guest(uint64_t rip){return (void*)(uintptr_t)rip;}
 uint64_t call_guest_thread(uint64_t fn,uint64_t base,uint64_t sp,uint64_t fs,uint64_t arg){(void)base;(void)sp;(void)fs;return ((uint64_t(*)(uint64_t))fn)(arg);}
 static int sem,other,order[8],norder,rc[8];

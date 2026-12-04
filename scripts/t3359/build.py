@@ -9,7 +9,7 @@ def includes(name):
  return ['-I'+str(S/'scripts/t3359')]+['-I'+str(h/x)for x in ['scripts/t2039','runtime/switch/source','runtime/switch/savedata','runtime/bare']]+['-I'+str(R/'out/codex-imports/final')]
 def run(name,cmd,timeout=60):
  p=subprocess.run(list(map(str,cmd)),capture_output=True,text=True,timeout=timeout);(O/(name+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,(name,(p.stdout+p.stderr)[-3500:]);print(name,'PASS',p.stdout[-500:],flush=True)
-for n in ['lift_threads','sw_libc_shims']:
+for n in ([] if '--bank-only' in sys.argv else ['lift_threads','sw_libc_shims']):
  incs=includes('threads' if n=='lift_threads' else 'shim');obj=B/(n+'.o');src=S/('scripts/t3359/'+n+'.c');dep=B/(n+'.d')
  cmd=['aarch64-linux-gnu-gcc','-g','-O2','-pthread','-fshort-wchar','-DME1_HOST_BENCH',*incs,'-c',src,'-o',obj,'-MMD','-MF',dep]
  wrap=['python3',S/'scripts/t1987/compile_with_receipt.py','--object',obj,'--output-receipt',O/(n+'.receipt.json'),'--source-repo',R,'--source-commit',C,'--source','scripts/t3359/'+n+'.c='+str(src),'--depfile',dep,'--depfile-repo-root',S,'--',*cmd]
