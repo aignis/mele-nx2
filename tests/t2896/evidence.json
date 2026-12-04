@@ -1,0 +1,152 @@
+{
+  "task": "T2896",
+  "status": "PASS_EMITTED_CALLBACK_TO_HLE",
+  "source_commit": "cb0f07e1",
+  "adapter_origin": "0fa5558172bba6ef1a037911864c285a897b1481",
+  "emitter_commit": "97d32e7dcedee9f8e0f36807e3376b13b533e35a",
+  "generated_artifact": "/mnt/v/masseffect/me1-sw2/out/t2873/generated/tree.cpp",
+  "generated_inputs": {
+    "tree.cpp": "4c9f86b6a711db7d6e766cc71cc0c4fb7d257d1607192d265ede4982b9c89df9",
+    "recomp_context.h": "a3ad878ece8951ea3908c703c7d7c6278cd0cef7b1dea19429fb4a859ac1bebf"
+  },
+  "source_blob_checks": [
+    {
+      "path": "runtime/bare/hle_call.h",
+      "commit": "cb0f07e1",
+      "source_sha256": "7c73fc37226087aac0cb1bdda19e7b374f62aae2f49bf2c87510387dc94ef6ae",
+      "blob_sha256": "7c73fc37226087aac0cb1bdda19e7b374f62aae2f49bf2c87510387dc94ef6ae"
+    },
+    {
+      "path": "runtime/cpp/emitted_step.h",
+      "commit": "cb0f07e1",
+      "source_sha256": "49735532d0b6fdb3aeea13a5a9a9d484362f9913797f11b38e95657d6facd733",
+      "blob_sha256": "49735532d0b6fdb3aeea13a5a9a9d484362f9913797f11b38e95657d6facd733"
+    },
+    {
+      "path": "runtime/cpp/hle_reentry.cpp",
+      "commit": "cb0f07e1",
+      "source_sha256": "add76ef634c23ccec5b2f5de05b1d53c4ffd8d37f73db4ea3c64fc45d57120c4",
+      "blob_sha256": "add76ef634c23ccec5b2f5de05b1d53c4ffd8d37f73db4ea3c64fc45d57120c4"
+    },
+    {
+      "path": "runtime/cpp/hle_reentry.h",
+      "commit": "cb0f07e1",
+      "source_sha256": "b20c0888700e4a539d008cf8869a1c9fb73b8c1bc24e7cfb11f3f48afc8b966c",
+      "blob_sha256": "b20c0888700e4a539d008cf8869a1c9fb73b8c1bc24e7cfb11f3f48afc8b966c"
+    },
+    {
+      "path": "tests/t2896/bank.cpp",
+      "commit": "cb0f07e1",
+      "source_sha256": "f108ff06404f1bc9aa42067ff73d84e5853698bddcc789546689116d07fc4139",
+      "blob_sha256": "f108ff06404f1bc9aa42067ff73d84e5853698bddcc789546689116d07fc4139"
+    },
+    {
+      "path": "tests/t2896/run.py",
+      "commit": "cb0f07e1",
+      "source_sha256": "eedf20b9a44b3c2547a623326d57cbc0494d104a1843a6e8cb340a8568064ba4",
+      "blob_sha256": "eedf20b9a44b3c2547a623326d57cbc0494d104a1843a6e8cb340a8568064ba4"
+    }
+  ],
+  "compiled_inputs_before_after": {
+    "tree.cpp": "4c9f86b6a711db7d6e766cc71cc0c4fb7d257d1607192d265ede4982b9c89df9",
+    "recomp_context.h": "a3ad878ece8951ea3908c703c7d7c6278cd0cef7b1dea19429fb4a859ac1bebf",
+    "machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+    "runtime/bare/hle_call.h": "7c73fc37226087aac0cb1bdda19e7b374f62aae2f49bf2c87510387dc94ef6ae",
+    "runtime/cpp/emitted_step.h": "49735532d0b6fdb3aeea13a5a9a9d484362f9913797f11b38e95657d6facd733",
+    "runtime/cpp/hle_reentry.cpp": "add76ef634c23ccec5b2f5de05b1d53c4ffd8d37f73db4ea3c64fc45d57120c4",
+    "runtime/cpp/hle_reentry.h": "b20c0888700e4a539d008cf8869a1c9fb73b8c1bc24e7cfb11f3f48afc8b966c",
+    "tests/t2896/bank.cpp": "f108ff06404f1bc9aa42067ff73d84e5853698bddcc789546689116d07fc4139",
+    "tests/t2896/run.py": "eedf20b9a44b3c2547a623326d57cbc0494d104a1843a6e8cb340a8568064ba4"
+  },
+  "context_transform": "Generated T2873 header is CRLF, historical blob LF; normalized contents equal, raw hashes recorded separately.",
+  "context_blob_sha256": "362b4ac7d920cb27f4970075115d22def7443ff31341b1313a40874f80e00b2d",
+  "machine_header_sha256": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+  "build_command": [
+    "/usr/lib/llvm-19/bin/clang++",
+    "--target=aarch64-linux-gnu",
+    "--gcc-toolchain=/usr",
+    "-std=c++17",
+    "-O2",
+    "-static",
+    "-march=armv8-a",
+    "-nostdinc++",
+    "-nostdlib++",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-fno-strict-aliasing",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2896-v1/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2896-v1/source/runtime/bare",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2896-v1/source/runtime/cpp",
+    "/mnt/v/masseffect/me1-sw2/out/t2896-v1/source/runtime/cpp/hle_reentry.cpp",
+    "/mnt/v/masseffect/me1-sw2/out/t2896-v1/source/tree.cpp",
+    "/mnt/v/masseffect/me1-sw2/out/t2896-v1/source/tests/t2896/bank.cpp",
+    "-lm",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2896-v1/qemu.elf"
+  ],
+  "toolchain": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-19/bin\n",
+  "runs": [
+    {
+      "name": "positive",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2896-v1/qemu.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.08099250899999788
+    },
+    {
+      "name": "negative-unresolved",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2896-v1/qemu.elf",
+        "missing"
+      ],
+      "returncode": -6,
+      "seconds": 1.605938157999958
+    }
+  ],
+  "events": 45,
+  "guest_steps": 36,
+  "callbacks": 2,
+  "callback_returns": [
+    {
+      "seq": 34,
+      "event": "callback-return-to-hle",
+      "pc": "0000000000300000",
+      "next": "0000000000300000",
+      "rsp": "000000000007fbc8",
+      "fs": "441b331b221b111b",
+      "value": "0000000000006543",
+      "callback_depth": 1,
+      "hle_depth": 2
+    },
+    {
+      "seq": 42,
+      "event": "callback-return-to-hle",
+      "pc": "0000000000400000",
+      "next": "0000000000400000",
+      "rsp": "000000000007fff8",
+      "fs": "441b331b221b111b",
+      "value": "0000000000000001",
+      "callback_depth": 0,
+      "hle_depth": 1
+    }
+  ],
+  "binary_sha256": "6de91bad78c41ea2905d62784fc6651a1d2c9ea4b8cddc4345a6784bc4d036a3",
+  "trace_sha256": "e0863d4c29bed6d9e489248ab5d3b53eb43121dbda96357d3aafcd2aedd381e4",
+  "limits": [
+    "Original T2873 emitter and flags unchanged; test shows connection, not full ISA or flag parity.",
+    "Emitted parent takes nonzero HLE-return epilogue path; selected tree contains other unexercised instructions.",
+    "Synthetic HLE providers, real generated guest CALL/RET and dispatcher; no ARM fallback.",
+    "FS is a preserved pattern, no dereferenced TLS, fibers or Switch execution.",
+    "Production renderer capture/invalidation hooks remain outside this integration bank."
+  ],
+  "canonical_out": "V:/masseffect/me1-sw2/out/t2896-v1",
+  "integration_base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "dependency": "T2891 copied by changes from 0fa55581, without merging task ancestry"
+}
