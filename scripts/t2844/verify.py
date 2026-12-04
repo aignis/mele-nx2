@@ -10,7 +10,9 @@ for x in d['objects']:
  assert sha(x['path'])==x['sha256'] and sha(x['receipt'])==x['receipt_sha256']
  rec=json.loads(Path(x['receipt']).read_text())
  assert all(v['git_blob_sha256']==v['sha256_before']==v['sha256_after'] for v in rec['sources']+rec['headers'])
- assert any(v['path'].endswith('vk_rasterizer.h') for v in rec['headers']) if rec['headers'] and 'path' in rec['headers'][0] else True
+ assert rec['compile_returncode']==0
+ assert all(v['commit']==subprocess.check_output(['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git','rev-parse',r['source_commit']],text=True).strip() for v in rec['sources']+rec['headers'])
+ assert any(v['git_path'].endswith('vk_rasterizer.h') for v in rec['headers'])
 old=Path('/mnt/v/masseffect/me1-sw2/out/t2793/result.json')
 t=json.loads(old.read_text());assert t['status']=='HEADER_DECODED_SEMANTIC_REPLAY_REJECTED' and not t['receipt']['backend_executed']
 result=dict(task='T2844',status='PASS_FOUR_TARGETED_OBJECTS_FUNCTIONAL_REPLAY_BLOCKED',source_commit=r['source_commit'],base=r['baseline'],utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),recipe_sha256=sha(O/'recipe.json'),objects=d['objects'],functional_test=dict(status='BLOCKED_NOT_EXECUTED',evidence=str(old),sha256=sha(old),missing=['Physical CP capture b9bfef7e assigned to paused T2794','Queue initial register/CE state; versioned shader/descriptor/buffer/image resources; synchronization and allocation lifetime','Coherent executable R0 Liverpool/Vulkan closure exercising this exact candidate'],excluded=['T2842 storage fixture is not the renderer','T2538 controlled CP replaces ProcessGraphics and cannot validate BindTextures','T2115 historical replay uses another source/renderer closure; no equivalence to aa42b15a']),limits=['No complete renderer PASS','No NRO, integration or performance claim'],disk={p:shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v','/']})
