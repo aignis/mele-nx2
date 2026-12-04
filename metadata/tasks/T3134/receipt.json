@@ -1,0 +1,109 @@
+{
+  "task": "T3134",
+  "status": "PASS_QEMU_MANUAL_LIFECYCLE",
+  "nro_sha256": "c429284870254fef524a92a92bb680b39904ff3a07eab875f0727cb6eec9118f",
+  "producer": "5edb68584a966be4ddebc0a66acf605886b4d23c",
+  "source_binding_sha256": "182ad66e6bc4822fd28832b9d168fec0e6678d3f977db584536f0e8fbe029a16",
+  "reader_commit": "0d723356a447c3f9260a60d7b20e5f5036c1c203",
+  "reader_sha256": "d18d1734901132e5481706e6d053d3bffb3d8539a27bf666b27c13c7d97bef8d",
+  "premark_frames": 9,
+  "postmark_frames": 3,
+  "tickets": [
+    110,
+    111,
+    112
+  ],
+  "admission_frames": [
+    10,
+    11,
+    12
+  ],
+  "resumed_segments": 6,
+  "reader_status": "COMPLETE",
+  "loss": false,
+  "issues": [],
+  "binary_sha256": "13ef756de10f35e26dce8c4f01a695f0353220c4f8fce63ec18abf6049a810ef",
+  "preserved_run": "/mnt/v/masseffect/me1-sw2/out/t3134/run-65696a632b8944bc9168b7e9787fc2fb",
+  "evidence": {
+    "admission-analysis.json": "6d8bcc5b6422bef75463f037644653cac520473aeaac23d284291bc3a1d896ec",
+    "reader-result.json": "9420e51a007d282c8f552426079906c4655914131baa3bd286adc04a1c81ba7a",
+    "preserved-reader-result.json": "9807b805bb16ba38b9c376eb93a0eecdfc3b5eef7dc731f273c657ee3c40f1d7",
+    "trigger.log": "14b138387ea28caf0027c65917b945128a96a1023f64f46a217c9f5fd1270ba5"
+  },
+  "simulated": [
+    "Menus/loading/scene are synthetic; no game save or real Normandy scene",
+    "Synthetic graphics coroutine and controlled frame/presentation poll boundaries; no GPU or Owners replay",
+    "Actual overlay input facade; persistence callback is stubbed",
+    "AArch64 Linux QEMU with CLOCK_THREAD_CPUTIME_ID; no Horizon ThreadTickCount permission or physical performance validation"
+  ],
+  "real": [
+    "Config bytes31 0a and scene file gate present before startup arm",
+    "Overlay chord/navigation/A calls real runtime_input and ack_status",
+    "Actual owned queue and SubmitOwnedGfx ticket allocator, capture/profile/segments code from pinned source",
+    "Actual CP resume boundary sequence and unchanged T3129 reader"
+  ],
+  "compile_template": [
+    "clang++-19",
+    "--target=aarch64-linux-gnu",
+    "-std=c++23",
+    "-O1",
+    "-g",
+    "-pthread",
+    "-nostdinc++",
+    "-isystem",
+    "/home/icasula/e3-t235-arm-toolchain/root/usr/aarch64-linux-gnu/include/c++/13",
+    "-isystem",
+    "/home/icasula/e3-t235-arm-toolchain/root/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+    "-I/tmp/me1-build/t3134/source/renderer/base133/layers/01",
+    "/tmp/me1-build/t3134/trigger.cpp",
+    "/tmp/me1-build/t3134/overlay.o",
+    "/tmp/me1-build/t3134/facade.o",
+    "-I/tmp/me1-build/t3134/source/runtime/switch/source",
+    "/tmp/me1-build/t3134/source/runtime/switch/source/t2736/capture.cpp",
+    "/tmp/me1-build/t3134/source/runtime/switch/source/t2736/profile.cpp",
+    "/tmp/me1-build/t3134/source/runtime/switch/source/t2736/cpu_sample.cpp",
+    "-o",
+    "/tmp/me1-build/t3134/trigger"
+  ],
+  "selected_objects": [
+    {
+      "member": "t3039_cpu_sample.o",
+      "sha256": "87f3b5a55bcce2e9296c7823d6b6b79c7ccb7225afb1707e643113263caa3067",
+      "receipt_sha256": "5d8886995548ce5388a732dd8b2065e7eb4d598d85d45832b77116162134dccb"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "c875edb2dcf4b1a531fc8ebf3d23410ea03da5c34ac6799f625e12c0b3fe8ebb",
+      "receipt_sha256": "3288140f3bad890e88992efac0701ef12e32e125b66da406afb5b41deadb9a78"
+    },
+    {
+      "member": "r0v3_capture.o",
+      "sha256": "8879b02068c7e36536b2c1b0ee43654a767c307eafce3b48b27a4a43d8cc4ccf",
+      "receipt_sha256": "afcad25f9b681a35df27b6f00ff1633d5eb658659b21d3e7fa3a249d52bc98ba"
+    },
+    {
+      "member": "lift_overlay.o",
+      "sha256": "041dc220be64187700e12b5151b35a3fcc9b1f9310d9f14bc3daee27b390adb0",
+      "receipt_sha256": "ac1506d6b3c146695526a415189901cd0a80dde33baeda6dd72c6bcf81a03294"
+    },
+    {
+      "member": "t3018_profile.o",
+      "sha256": "3342468bb5f1ea9f69252a3a8fa18da216db7d9fd55acbd46c7688fad5bb848d",
+      "receipt_sha256": "e419c11d81b6e702f5abe1f5de15d0b54d963ccb7d3d81b986cb4b12a301c5b0"
+    }
+  ],
+  "isa_receipt_sha256": "d2515b258f0dd525716d66347a50cba8b985cae89a2e8ddbc121c5be3c064123",
+  "preserved_reader_result_sha256": "9807b805bb16ba38b9c376eb93a0eecdfc3b5eef7dc731f273c657ee3c40f1d7",
+  "capture_footer_status": "SEALED_ADMISSION_PREFIX_ONLY",
+  "generated_sources": {
+    "bank-trigger.cpp": "9c21b847d24066e1d5876f67c87012e0e314cfba72abd91ee7156466eeeacc0e",
+    "bank-facade.c": "be2eb941e93257628537cfc253a6368f461a1fc9b75c95b0690bb87d1ebbe9cb"
+  },
+  "preserved_bank_elf_sha256": "13ef756de10f35e26dce8c4f01a695f0353220c4f8fce63ec18abf6049a810ef",
+  "reproduction": "python3 scripts/t3134/test.py && python3 scripts/t3134/finalize.py",
+  "disk": {
+    "utc": "2026-12-04T13:41:12.064257+00:00",
+    "C_free": 246423220224,
+    "V_free": 125100883968
+  }
+}
