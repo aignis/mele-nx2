@@ -9,6 +9,8 @@
 #endif
 extern void lift_vc_present_mark(void) __attribute__((weak));
 extern void lift_profile_mark(uint64_t);
+extern unsigned lift_r0v3_status_revision(void) __attribute__((weak));
+extern const char* lift_r0v3_status_text(void) __attribute__((weak));
 extern void lift_r0v3_ack_status(void) __attribute__((weak));
 extern void t8_diag_reset(void) __attribute__((weak));
 extern unsigned lift_overlay_diagnostic_count(void) __attribute__((weak));
@@ -275,7 +277,7 @@ void lift_overlay_note_disk_read(size_t bytes) { if(bytes) __atomic_fetch_add(&g
 uint64_t lift_overlay_disk_read_bytes(void) { return __atomic_load_n(&g_io_bytes,__ATOMIC_RELAXED); }
 unsigned lift_overlay_selected_row(void) { return __atomic_load_n(&g_open,__ATOMIC_ACQUIRE) ? __atomic_load_n(&g_selected,__ATOMIC_RELAXED) : (unsigned)-1; }
 unsigned lift_overlay_is_open(void) {return __atomic_load_n(&g_open,__ATOMIC_ACQUIRE);}
-unsigned lift_overlay_revision(void) { return __atomic_load_n(&g_revision,__ATOMIC_ACQUIRE); }
+unsigned lift_overlay_revision(void) { return __atomic_load_n(&g_revision,__ATOMIC_ACQUIRE) ^ (lift_r0v3_status_revision?lift_r0v3_status_revision():0); }
 unsigned lift_overlay_hud_mode(void) { return __atomic_load_n(&g_hud,__ATOMIC_ACQUIRE); }
 unsigned lift_overlay_apm_mode(void) { return __atomic_load_n(&g_apm,__ATOMIC_ACQUIRE); }
 void lift_overlay_set_apm_result(int active,unsigned rc) { __atomic_store_n(&g_apm_active,(unsigned)active,__ATOMIC_RELAXED); __atomic_store_n(&g_apm_rc,rc,__ATOMIC_RELEASE); }
@@ -306,7 +308,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   gpu_clock=lift_overlay_clk_gpu_mhz();
  }
  unsigned mode=lift_overlay_hud_mode(),open=__atomic_load_n(&g_open,__ATOMIC_ACQUIRE);
- if(!mode && !open) { *dst=0; return; }
+ if(!mode && !open) { snprintf(dst,n,"%s",lift_r0v3_status_text?lift_r0v3_status_text():""); return; }
  unsigned fps=__atomic_load_n(&g_fps,__ATOMIC_RELAXED), apm=lift_overlay_apm_mode(),rc=__atomic_load_n(&g_apm_rc,__ATOMIC_ACQUIRE),active=__atomic_load_n(&g_apm_active,__ATOMIC_RELAXED);
  char bat[24],temp[24];
  if(b<0) snprintf(bat,sizeof(bat),"--"); else snprintf(bat,sizeof(bat),"%d%%",b);
@@ -331,7 +333,9 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR config no guardada; reintente cambio");}
   if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR perfil rechazado; ver log");}
  }
+ {const char* capture=lift_r0v3_status_text?lift_r0v3_status_text():"";size_t used=strlen(dst);if(*capture&&used<n)snprintf(dst+used,n-used,"\n%s",capture);}
 }
+
 void lift_overlay_sample_system(void) {
  static uint64_t last; uint64_t now=runtime_now(); if(last && now-last<1000000000ull)return;last=now;
  int dock=appletGetOperationMode()==AppletOperationMode_Console; __atomic_store_n(&g_docked,dock,__ATOMIC_RELAXED);

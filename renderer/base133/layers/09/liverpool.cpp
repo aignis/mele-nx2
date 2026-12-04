@@ -1,4 +1,5 @@
 #include "t3077_admission.h"
+#include "t3147_capture.h"
 #include "t3018_profile.h"
 #include "t2736_hooks.h"
 #include "candidate115.h"
@@ -1434,6 +1435,7 @@ u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& publishe
         } catch (...) { submit_cv.notify_all(); throw; }
         const u64 ticket = ++cp_submit_requested;
         prepared.back().promise().completion_ticket = ticket;
+        lift_r0v3_admit(ticket,prepared.size()); // Both admission locks still held; generation precedes RV_BIND.
         for(size_t i=0;i<prepared.size();++i){
             T2736::Emit(RV_BIND,this,prepared[i].address(),nullptr,ticket);
             if(i<buffers.size()){const auto& [d,c]=buffers[i];
@@ -2803,6 +2805,7 @@ u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& publishe
         } catch (...) { submit_cv.notify_all(); throw; }
         const u64 ticket = ++cp_submit_requested;
         prepared.back().promise().completion_ticket = ticket;
+        lift_r0v3_admit(ticket,prepared.size()); // Both admission locks still held; generation precedes RV_BIND.
         submit_cv.notify_all();
         return ticket;
     } catch (...) {

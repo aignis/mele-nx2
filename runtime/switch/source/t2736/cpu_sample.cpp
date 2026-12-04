@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "t3039_sample.h"
+#include "t3147_capture.h"
 #include <array>
 #include <atomic>
 #include <mutex>
@@ -23,7 +24,7 @@ struct Observation {uint64_t ticket{},ticks{};unsigned key{},frame{},handle{};};
 std::array<Bin,Keys> bins;
 std::array<Observation,Capacity> observations;
 std::mutex mutex;
-std::atomic<bool> accepting{},sampling_open{};
+std::atomic<bool> accepting{},sampling_open{},cpu_closed_ok{};
 std::atomic<uint64_t> generation{},outstanding{},read_calls{},read_failures{},read_wall{},reader_max{},reader_min{},dropped{};
 std::atomic<unsigned> frame{},last_rc{};
 uint64_t frequency{},seed=0x3039;unsigned log_period=6,used{};
@@ -72,10 +73,10 @@ extern "C" void r0s_configure(unsigned log,uint64_t value) noexcept {if(!samplin
 extern "C" void r0s_begin_capture(const char* p,unsigned enabled) noexcept {
  std::lock_guard<std::mutex> g(mutex);path=std::string(p)+".cpu.json";
  for(auto& b:bins){b.seen=0;b.selected=0;b.valid=b.bad=b.boundary=b.ticks=0;b.squares=0;}
- used=0;frequency=0;outstanding=read_calls=read_failures=read_wall=reader_max=dropped=0;reader_min=UINT64_MAX;frame=0;last_rc=0;++generation;sampling_open=enabled;accepting=enabled;
+ cpu_closed_ok=false;used=0;frequency=0;outstanding=read_calls=read_failures=read_wall=reader_max=dropped=0;reader_min=UINT64_MAX;frame=0;last_rc=0;++generation;sampling_open=enabled;accepting=enabled;
 }
 extern "C" void r0s_start(R0CpuSample* s,unsigned route,unsigned opcode,uint64_t ticket) noexcept {
- if(!accepting||!s||route>=4||opcode>=258)return;
+ if(!lift_r0v3_ticket_allowed(ticket)||!accepting||!s||route>=4||opcode>=258)return;
  s->generation=generation.load();s->ticket=ticket;s->key=route*258+opcode;s->frame=frame.load();++bins[s->key].seen;
  if(!selected())return;
  ++bins[s->key].selected;++outstanding;s->flags=1;r0s_resume(s);
@@ -104,7 +105,8 @@ extern "C" void r0s_stop(R0CpuSample* s) noexcept {
  }
  s->flags=0;
 }
-extern "C" void r0s_frame() noexcept {if(sampling_open&&frame.fetch_add(1)+1>=3)accepting=false;}
+extern "C" void r0s_frame() noexcept {if(sampling_open&&frame.fetch_add(1)+1>=3&&!lift_r0v3_ticket_capture())accepting=false;}
+extern "C" int r0s_closed_ok() noexcept {return cpu_closed_ok;}
 extern "C" void r0s_end_capture() noexcept {
  accepting=false;std::lock_guard<std::mutex> g(mutex);if(!sampling_open.exchange(false))return;
  FILE* f=fopen(path.c_str(),"wx");if(!f){fprintf(stderr,"T3039 CPU_WRITE_FAILED %s\n",path.c_str());return;}
@@ -119,7 +121,8 @@ extern "C" void r0s_end_capture() noexcept {
  fprintf(f,"%s{\"route\":%u,\"opcode\":%u,\"packets\":%" PRIu64 ",\"selected\":%" PRIu64 ",\"valid\":%" PRIu64 ",\"failed\":%" PRIu64 ",\"cross_frame\":%" PRIu64 ",\"observed_cpu_ticks\":%" PRIu64 ",\"sum_squared_cpu_ticks\":%.17g}",comma?",":"",i/258,i%258,b.seen.load(),b.selected.load(),b.valid,b.bad,b.boundary,b.ticks,b.squares);comma=true;}
  fprintf(f,"],\"observations\":[");for(unsigned i=0;i<used;++i){auto& r=observations[i];fprintf(f,"%s{\"ticket\":%" PRIu64 ",\"frame\":%u,\"route\":%u,\"opcode\":%u,\"cpu_ticks\":%" PRIu64 ",\"thread_handle\":%u}",i?",":"",r.ticket,r.frame,r.key/258,r.key%258,r.ticks,r.handle);}
  fprintf(f,"],\"limits\":[\"Raw observed deltas include reader and instrumentation costs; never subtract a global correction.\",\"Unselected packets have unknown CPU duration; sampled packets crossing a frame are excluded from attributed time.\",\"Opcode counts cover packet hooks, not arbitrary CPU activity or presentation waits.\",\"Observation-buffer overflow preserves per-opcode aggregates but loses individual records.\",\"Reader wall cost includes API and clock scaffolding, excluding subsequent statistics updates; not isolated SVC CPU latency.\"]}\n");
- if(fclose(f))fprintf(stderr,"T3039 CPU_CLOSE_FAILED\n");else fprintf(stderr,"T3039 CPU_CLOSED %s reads=%" PRIu64 " failures=%" PRIu64 "\n",path.c_str(),read_calls.load(),read_failures.load());
+ bool io_ok=!ferror(f);if(fflush(f)||fsync(fileno(f)))io_ok=false;if(fclose(f))io_ok=false;cpu_closed_ok=io_ok&&!outstanding&&!dropped&&!read_failures;
+ if(!io_ok)fprintf(stderr,"T3039 CPU_CLOSE_FAILED\n");else fprintf(stderr,"T3039 CPU_CLOSED %s reads=%" PRIu64 " failures=%" PRIu64 "\n",path.c_str(),read_calls.load(),read_failures.load());
 }
 #ifdef R0V3_TEST
 extern "C" void r0s_test_reader(unsigned mode){test_reader=mode;}

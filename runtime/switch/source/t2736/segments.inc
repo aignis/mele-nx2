@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Included by cpu_sample.cpp to use the exact T3049 CP reader. CP never writes files.
 #include "t3116_segments.h"
+#include "t3147_capture.h"
 #include <map>
 #include <thread>
 namespace T3116 {
@@ -9,7 +10,7 @@ struct Segment {uint64_t generation{},ticket{},task{},sequence{};unsigned kind{}
 constexpr unsigned Capacity=32768;
 std::array<Segment,Capacity> records;
 std::atomic_flag gate=ATOMIC_FLAG_INIT;
-std::atomic<bool> accepting{},cut{},loss{};
+std::atomic<bool> accepting{},cut{},loss{},closed_ok{};
 std::atomic<unsigned> frame{};
 unsigned used{};uint64_t generation{},sequence{};int active=-1;
 bool previous_valid{},first_valid{};Point previous{},first{},last{};
@@ -43,16 +44,23 @@ void point(FILE* f,const Point& p){fprintf(f,"{\"cpu_ticks\":%llu,\"wall_ns\":%l
 extern "C" void r0seg_begin(const char* p,unsigned manual) noexcept {
 
  while(gate.test_and_set(std::memory_order_acquire))std::this_thread::yield();
- accepting=false;used=0;active=-1;sequence=0;++generation;frame=0;cut=false;loss=false;first_valid=previous_valid=false;path=std::string(p)+".segments.json";accepting=manual!=0;
+ closed_ok=false;accepting=false;used=0;active=-1;sequence=0;++generation;frame=0;cut=false;loss=false;first_valid=previous_valid=false;path=std::string(p)+".segments.json";accepting=manual!=0;
  gate.clear(std::memory_order_release);
 }
-extern "C" void r0seg_frame() noexcept {if(T3116::accepting&&++T3116::frame>=3)T3116::cut=true;}
+extern "C" void r0seg_frame() noexcept {if(T3116::accepting){++T3116::frame;if(T3116::frame>=3&&!lift_r0v3_ticket_capture())T3116::cut=true;}}
 extern "C" void r0seg_switch(uint64_t ticket,uint64_t task,unsigned running) noexcept {
 if(!accepting)return;
+ if(!lift_r0v3_ticket_allowed(ticket))return;
  if(gate.test_and_set(std::memory_order_acquire)){if(accepting)loss=true;return;}
  if(accepting){boundary(ticket,task,running!=0);if(cut)accepting=false;}
  gate.clear(std::memory_order_release);
 }
+extern "C" int r0seg_ticket_ok(uint64_t t) noexcept {
+ if(gate.test_and_set(std::memory_order_acquire)){loss=true;return 0;}
+ bool seen=false,ok=!loss;for(unsigned i=0;i<used;++i){auto& r=records[i];if(r.kind==0&&r.ticket==t){seen=true;ok=ok&&r.closed&&!r.partial&&valid(r.begin,r.end);}}
+ gate.clear(std::memory_order_release);return seen&&ok;
+}
+extern "C" int r0seg_closed_ok() noexcept {return closed_ok;}
 extern "C" void r0seg_end() noexcept {
 
  while(gate.test_and_set(std::memory_order_acquire))std::this_thread::yield();
@@ -73,7 +81,8 @@ extern "C" void r0seg_end() noexcept {
  uint64_t global_cpu=global_valid?ns(first,last):0;
  // Rounding is per interval; expose residual instead of silently changing a ticket sum.
  fprintf(f,"],\"global\":{\"complete\":%s,\"cpu_valid\":%s,\"delta_cpu_ns\":%llu,\"resumed_cpu_ns\":%llu,\"gap_cpu_ns\":%llu,\"instrumentation_cpu_ns\":%llu,\"wall_ns\":%llu,\"interval_wall_ns\":%llu,\"begin\":",global_ok?"true":"false",global_valid?"true":"false",(unsigned long long)global_cpu,(unsigned long long)resumed,(unsigned long long)gaps,(unsigned long long)instrument,(unsigned long long)(last.wall-first.wall),(unsigned long long)wall_sum);point(f,first);fprintf(f,",\"end\":");point(f,last);fprintf(f,"},\"limits\":[\"kind 0 resumed, 1 gap, 2 measured boundary instrumentation; raw CPU includes reader costs\",\"Unknown ticket remains unattributed; partial/open or invalid intervals invalidate affected totals\",\"Per-interval integer ns conversion can leave rounding residual below interval count\",\"CP prefix only; no Owners replay, physical validation or GPU coverage\"]}\n");
- if(fclose(f))fprintf(stderr,"T3116 SEGMENTS_CLOSE_FAILED\n");else fprintf(stderr,"T3116 SEGMENTS_CLOSED complete=%u intervals=%u\n",global_ok,used);
+ bool io_ok=!ferror(f);if(fflush(f)||fsync(fileno(f)))io_ok=false;if(fclose(f))io_ok=false;closed_ok=io_ok&&global_ok;
+ if(!io_ok)fprintf(stderr,"T3116 SEGMENTS_CLOSE_FAILED\n");else fprintf(stderr,"T3116 SEGMENTS_CLOSED complete=%u intervals=%u\n",global_ok,used);
  first_valid=false;gate.clear(std::memory_order_release);
 }
 
