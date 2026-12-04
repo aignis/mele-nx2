@@ -29,24 +29,56 @@
   "expected_rev1_sha256": "db14a72a5a24a57309b8c51bd0311c676b7018ca6524e3eb85fbc891c2dfc70b",
   "rev1_match": false,
   "identified_edition": "Mass Effect (Russia) (Ru)",
-  "status": "REV1_IDENTITY_MISMATCH_GENERATION_NOT_RUN",
+  "status": "RU_STAGED_HOST_CONFIGURE_FAILED",
   "prepared_recipe": [
-    "python3 tools/extract_iso.py ISO --xex-only",
+    "python3 tools/extract_iso.py ISO --xex-only --output PERSISTENT_GAME_ROOT",
     "tools/build_host.sh",
-    "tools/codegen.sh"
+    "EDITION_XEX=PERSISTENT_GAME_ROOT/default.xex tools/edition.sh ru codegen"
   ],
-  "game_content_written": false,
+  "game_content_written": true,
   "thor_used": false,
   "limits": [
-    "Identity is based on default.xex and XEX header, not a full-disc hash or package integrity scan.",
-    "Generation is conditional on Rev 1 identity; Russian edition generation is outside this recipe."
+    "No generated game C++ output, NRO or functional game validation.",
+    "No whole-disc hash or game package integrity scan.",
+    "Missing x11-xcb is the first configure error; later dependencies remain unchecked."
   ],
-  "source_commit": "00852390",
-  "script_sha256": "443a1ac76959770ef269305d0559c9b586c6d6d4b6de608314812158de920642",
+  "source_commit": "f268fa73",
+  "script_sha256": "cd68308b93bcce801b7f7010e138c9a77e606261ad13a71a6abd5f1ddacdd706",
   "source_matches_blob": true,
-  "command": "python out/t3004/identify.py --iso C:/Users/halco/Desktop/MassEffect.iso --output V:/masseffect/me1-sw2/out/t3004/identity.json",
+  "correction": "The Russian executable is supported by existing edition.env and overlays. Rev 1 mismatch does not prevent Russian generation.",
+  "fork_worktree": "/home/icasula/e3-masseffect-nx",
+  "fork_branch": "entrega/3004-me-nx-ru",
+  "fork_commit": "650e14ef109fb0d39bd68ba8d7af61fe459265b8",
+  "fork_remote": "out/t2889/fork-delivery.git",
+  "fork_push_verified": true,
+  "xex_extracted_path": "V:\\masseffect\\me1-sw2\\out\\t3004\\game_root\\default.xex",
+  "xex_extracted_sha256": "4beb582540010b25032e3a51e4ce84a6fb1a9f381adddd8b2def0dc5d6bf715d",
+  "dependencies": "18904 missing files copied from E4 existing SDK dependencies; 6 fork files retained.",
+  "host_build_command": "CC=/usr/lib/llvm-19/bin/clang CXX=/usr/lib/llvm-19/bin/clang++ JOBS=2 BUILD_DIR=/tmp/me1-build/t3004/host bash tools/build_host.sh",
+  "staging_command": "bash tools/edition.sh ru stage",
+  "generation_command": "EDITION_XEX=/mnt/v/masseffect/me1-sw2/out/t3004/game_root/default.xex tools/edition.sh ru codegen",
+  "last_verified_step": "Russian edition staging and overlay equality checks succeeded.",
+  "error": "CMake: required package x11-xcb not found; sdk/src/ui/CMakeLists.txt:173",
+  "generation_started": false,
+  "game_content_location": "out/t3004 only; excluded from Git",
+  "environment_issue_recovered": "Staging on V failed creating sdk symlink; repeated staging on Linux worktree succeeded.",
+  "system_packages_installed": false,
   "artifacts": {
-    "iso-identity.json": "974f65a646a8382a9bcb71068f29280b33ff5214521a0b41fce6f293addc058e",
-    "identity.json": "83c61354e02edafaf3fead159ceebd7b36e4712e73276d4e75e0d2e550b61874"
+    "dependencies.log": {
+      "bytes": 97,
+      "sha256": "63986bc60404b45e827c5104b5be132b5ca1115729f38ccb4cc1bb0f6945e145"
+    },
+    "host-build.log": {
+      "bytes": 24872,
+      "sha256": "daa74c573cb423913f58016045d866cc7fe7e556d3863daaa8a5e0cebd155f77"
+    },
+    "ru-stage.log": {
+      "bytes": 17760,
+      "sha256": "b5e323a80cfe563ae201eaacf99eb54d9be0022b449ac7a6e78098afa3de8665"
+    },
+    "ru-stage-local.log": {
+      "bytes": 17648,
+      "sha256": "79a349ba5e12679b13f06bb2f4019aaa9f5b179800f0d0dbd10f2f67d7c50eb8"
+    }
   }
 }
