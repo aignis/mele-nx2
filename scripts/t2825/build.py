@@ -57,4 +57,33 @@ for mode,cc in [('native','aarch64-linux-gnu-gcc'),('switch','/opt/devkitpro/dev
   if not active:
    for p,target in [(obj,B/(name+'.text')),(R/('out/t2806/baseline-'+mode+'.o'),B/(name+'-base.text'))]:run(['aarch64-linux-gnu-objcopy','-O','binary','--only-section=.text',p,target],name+'-objcopy.log')
    assert (B/(name+'.text')).read_bytes()==(B/(name+'-base.text')).read_bytes()
+# Execute the real retained Thor wrapper, not just the adversarial ABI fixture.
+real=text.replace('extern uint64_t lift_fast_threadid(uint8_t*,uint64_t,uint64_t,uint64_t) __attribute__((alias("fast")));','extern uint64_t lift_fast_threadid(uint8_t*,uint64_t,uint64_t,uint64_t);')
+real=real.replace('int main(int argc,char**argv){','int fixture_main(int argc,char**argv){')
+real += r'''
+extern unsigned long long lift_tier2_counts[7];
+#ifndef TEST_MISSING_SLOT
+int me1_current_slot(void){return (int)fast_value-0x100;}
+#endif
+int main(int argc,char **argv){
+ fixture_main(argc,argv);external_entry=0;lift_fast_tbl[0]=(uintptr_t)lift_fast_threadid|1;
+ lift_tier2_counts[0]=0;
+#ifdef TEST_MISSING_SLOT
+ expected_site=0x1000;fp_return=0;rebind=1;nest=1;
+ for(unsigned n=0;n<16;n++)once(n,n&3);
+ assert(lift_tier2_counts[0]==0);
+#else
+ pthread_t ts[8];for(uintptr_t t=0;t<8;t++)assert(!pthread_create(&ts[t],0,pilot_worker,(void*)t));
+ for(unsigned t=0;t<8;t++)pthread_join(ts[t],0);
+ assert(lift_tier2_counts[0]==512);
+#endif
+ puts("PASS real retained wrapper: TLS slots/counter or missing-slot tagged nested fallback");return 0;
+}
+'''
+(B/'real-bank.c').write_text(real)
+wrapper=next(p for p in json.loads((R/'out/t2814/control/receipt.json').read_text())['selected'] if p.endswith('/lift_fast_libc.o'))
+for missing in [False,True]:
+ name='real-missing' if missing else 'real-slots'
+ cmd=['aarch64-linux-gnu-gcc','-static','-O2','-g','-pthread',*incs,'-DT2825_CERTIFIED',*(['-DTEST_MISSING_SLOT'] if missing else []),'-ffunction-sections','-fdata-sections',B/'real-bank.c',B/'registers.S',O/'bridge.S',W/'runtime/bare/guest_context.S',wrapper,'-Wl,--gc-sections','-o',B/name]
+ run(cmd,name+'-build.log');tests[name]=run(['qemu-aarch64-static',B/name],name+'-qemu.log');print('QEMU_PASS',name,flush=True)
 (O/'build.json').write_text(json.dumps(dict(commit=C,baseline_sha256=sha(base),generator_sha256=sha(W/'scripts/t2825/transform.py'),generated_sha256=sha(O/'bridge.S'),qemu=tests,OFF_text_identical=True,status='PASS_DIRECTED_PARTIAL_DIAGNOSTIC',limits=['Inherited runtime objects retained by hash; no full provenance.','Synthetic slot/return fixture for adversarial ABI; actual wrapper closure and counter checked independently.']),indent=2)+'\n')

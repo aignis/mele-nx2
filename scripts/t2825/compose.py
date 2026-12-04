@@ -11,7 +11,7 @@ for mode in ['on']:
  d=O/mode;d.mkdir(exist_ok=True)
  if mode=='off':
   for n in ['thor-manifest.json','symbols.json','probe-proof.json']:shutil.copyfile(base/n,d/n)
-  manifest=read(d/'thor-manifest.json');manifest['binary']['path']=str(base/'thor.elf');manifest['task']='T2819';save(d/'thor-manifest.json',manifest);save(d/'receipt.json',dict(prior,task='T2819',mode=mode));continue
+  manifest=read(d/'thor-manifest.json');manifest['binary']['path']=str(base/'thor.elf');manifest['task']='T2825';save(d/'thor-manifest.json',manifest);save(d/'receipt.json',dict(prior,task='T2825',mode=mode));continue
  obj=str(O/'native-pilot.o');cmd=[obj if x==old else x.replace(str(base),str(d)) for x in prior['command']]
  selected={obj if p==old else p:sha(obj) if p==old else h for p,h in prior['selected'].items()}
  assert all(sha(p)==h for p,h in prior['selected'].items())
@@ -34,6 +34,6 @@ for mode in ['on']:
  for row in manifest['application_probes']+manifest['task_probes']+[manifest['ret_probe']]:
   original=row.get('host_pc');row['host_pc']=relocate(original);assert word(int(row['host_pc'],16))==int(row['original'],16);proof.append(dict(old=original,new=row['host_pc'],word=row['original']))
  manifest['ret_probe']['success_host_pc']=hex(syms[manifest['ret_probe']['success_symbol']])
- manifest.update(task='T2819',binary=dict(path=str(d/'thor.elf'),sha256=sha(d/'thor.elf'),bytes=(d/'thor.elf').stat().st_size),link_command=cmd,retained_inputs=[dict(path=p,sha256=h) for p,h in selected.items()])
- save(d/'thor-manifest.json',manifest);save(d/'symbols.json',{k:syms[k] for k in ['g_threads','vo_flips']});save(d/'probe-proof.json',proof);save(d/'receipt.json',dict(task='T2819',mode=mode,selected=selected,changes={old:obj},command=cmd,sha256=sha(d/'thor.elf')))
+ manifest.update(task='T2825',binary=dict(path=str(d/'thor.elf'),sha256=sha(d/'thor.elf'),bytes=(d/'thor.elf').stat().st_size),link_command=cmd,retained_inputs=[dict(path=p,sha256=h) for p,h in selected.items()])
+ save(d/'thor-manifest.json',manifest);save(d/'symbols.json',{k:syms[k] for k in ['g_threads','vo_flips']});save(d/'probe-proof.json',proof);save(d/'receipt.json',dict(task='T2825',mode=mode,selected=selected,changes={old:obj},command=cmd,sha256=sha(d/'thor.elf')))
 print('PASS_DIAG_COMPOSE')

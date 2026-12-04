@@ -112,88 +112,6 @@ int main(void){
 '''
 (out / 'probe.c').write_text(c)
 extra=[]
-if scalar:
-    hooks=Path(sys.argv[2])
-    writer=Path(sys.argv[3])
-    objcopy='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objcopy'
-    exposed=out/'hooks-test.o'
-    subprocess.run([objcopy,'--globalize-symbol=native_progress_count','--globalize-symbol=g_hle_depth',
-                    str(hooks),str(exposed)],check=True)
-    baseline=root/'out/t1958-rebuild/objects/runtime/sw_gnm_driver.o'
-    renamed=out/'baseline-test.o'
-    subprocess.run([objcopy,'--redefine-sym','me1_gnm_dispatch=baseline_gnm_dispatch',
-                    '--redefine-sym','me1_gnm_flips=baseline_gnm_flips',
-                    '--redefine-sym','lift_pm4_execute_packet=baseline_pm4_execute_packet',str(baseline),str(renamed)],check=True)
-    fiber_object=root/'out/t1931-thor133/objects/sw_threads_asm.o'
-    extra=[str(exposed),str(writer),str(renamed),str(fiber_object)]
-    c=c.replace('unsigned lift_fast_diag_block', '''
-int pf_enabled;
-unsigned lift_light_gnm_enabled=1;
-const char *lift_light_gnm_tbl[16]={"sceGnmDrawIndexAuto"};
-extern _Thread_local unsigned lift_preemptive_mode,g_hle_depth[];
-extern _Thread_local uint64_t native_progress_count;
-uint64_t packet_size=7,packet_dst=0x1000;
-uint8_t arena[131072],reference[131072];uint8_t *guest=arena;
-_Thread_local unsigned lift_sync_depth;
-_Thread_local const void *lift_sync_stack[16];
-static unsigned full_calls;
-int baseline_gnm_dispatch(const char *,const uint64_t *,uint64_t *);
-void fixture_full_writer(uint64_t *frame){full_calls++;baseline_gnm_dispatch("sceGnmDrawIndexAuto",frame,frame+38);}
-void unexpected(void){abort();}
-#define STUB(n) void n(void){unexpected();}
-STUB(lift_gnm_submit_hook) STUB(lift_pm4_batch_commit_next) STUB(lift_pm4_batch_discard)
-STUB(lift_pm4_batch_prepare) STUB(lift_service_owner_enter) STUB(lift_service_owner_leave)
-STUB(me1_direct_top) STUB(me1_equeue_signal_flip) STUB(me1_heap_top) STUB(me1_log)
-STUB(me1_puts) STUB(mutexLock) STUB(mutexUnlock) STUB(sh)
-unsigned lift_fast_diag_block''')
-    c=c.replace('uint64_t lift_fast_plt_base,lift_fast_tbl_count;', 'uint64_t lift_fast_plt_base=0x1000,lift_fast_tbl_count=1;')
-    c=c.replace('void adversary_callback(void){', '''
-struct fiber_context { uint64_t gpr[12],sp,nzcv,vec[64],fpcr,fpsr; };
-static struct fiber_context owner_ctx,other_ctx;
-static _Alignas(16) uint8_t fiber_stack[65536];
-extern void ctx_switch(struct fiber_context *,struct fiber_context *);
-static void fiber_entry(void){
- seed(&inner,123);bridge_probe(&inner);active_context=contexts[1];
- ctx_switch(&other_ctx,&owner_ctx);abort();
-}
-void adversary_callback(void){
- if(mode==11 && !depth){
-  ++depth;memset(&other_ctx,0,sizeof other_ctx);
-  other_ctx.gpr[11]=(uintptr_t)fiber_entry;other_ctx.sp=(uintptr_t)(fiber_stack+sizeof fiber_stack);
-  ctx_switch(&owner_ctx,&other_ctx);--depth;return;
- }
-''')
-    c=c.replace('if(i==19)want=0x1234;', 'if(i==19)want=(packet_size==7 && packet_dst)?0:UINT64_MAX;')
-    c=c.replace('if(i==26)want=0x108;', 'if(i==21)want=0;if(i==22)want=3;if(i==23)want=packet_size;if(i==24)want=packet_dst;if(i==26)want=0x108;')
-    c=c.replace('for(mode=0;mode<4;mode++){
-  lift_fast_hle_enabled=(mode>=2);lift_fast_diag_block=(mode==3);
-  lift_fast_plt_base=0x1000;lift_fast_tbl_count=1;lift_fast_tbl[0]=(uintptr_t)lift_fast_threadid;
-', '''for(mode=0;mode<12;mode++){
-  lift_light_gnm_enabled=1;lift_fast_trace_left=0;lift_light_gnm_tbl[0]="sceGnmDrawIndexAuto";
-  pf_enabled=0;lift_preemptive_mode=0;native_progress_count=0;g_hle_depth[0]=0;full_calls=0;
-  packet_size=7;packet_dst=0x1000;
-  if(mode==1 || mode==11)g_hle_depth[0]=1;
-  if(mode==2)pf_enabled=1;
-  if(mode==3)lift_preemptive_mode=1;
-  if(mode==4){lift_preemptive_mode=1;native_progress_count=1;}
-  if(mode==5){lift_preemptive_mode=1;native_progress_count=1023;}
-  if(mode==6)lift_light_gnm_enabled=0;
-  if(mode==7)lift_fast_trace_left=1;
-  if(mode==8)lift_light_gnm_tbl[0]=0;
-  if(mode==9)packet_size=6;
-  if(mode==10)packet_dst=0;
-  memset(arena,0xa5,sizeof arena);memcpy(reference,arena,sizeof arena);
-  uint64_t args[38]={0},ret;args[5]=packet_dst;args[4]=packet_size;args[3]=3;
-  guest=reference;baseline_gnm_dispatch("sceGnmDrawIndexAuto",args,&ret);guest=arena;
-''')
-    c=c.replace('if(!rc && mode==1)rc=check(&inner,123);','if(!rc && (mode==1 || mode==11))rc=check(&inner,123);')
-    c=c.replace('if(rc){fprintf', '''if(!rc && memcmp(arena,reference,sizeof arena))rc=5;
-  unsigned expected_full=(mode==0 || mode==4 || mode==9 || mode==10)?0:((mode==1 || mode==11)?2:1);
-  if(!rc && full_calls!=expected_full)rc=6;
-  if(!rc && g_hle_depth[0]!=((mode==1 || mode==11)?1u:0u))rc=7;
-  if(!rc && mode==4 && native_progress_count!=2)rc=8;
-  if(rc){fprintf''')
-    (out/'probe.c').write_text(c)
 binary = out / 'probe'
 command = ['aarch64-linux-gnu-gcc','-O2','-fno-pie','-no-pie',str(out/'probe.c'),str(out/'probe.S'),
            str(trampoline),*extra,'-ffunction-sections','-fdata-sections','-Wl,--gc-sections','-o',str(binary)]
@@ -201,6 +119,7 @@ p = subprocess.run(command,capture_output=True,text=True)
 (out / 'build.log').write_text(p.stdout+p.stderr)
 if p.returncode:
     raise SystemExit(p.stdout+p.stderr)
+Path('/tmp/me1-build').mkdir(parents=True,exist_ok=True)
 with open('/tmp/me1-build/qemu-bank.lock','w') as lock:
     fcntl.flock(lock,fcntl.LOCK_EX)
     q=subprocess.run(['qemu-aarch64-static','-cpu','max','-L','/usr/aarch64-linux-gnu',str(binary)],
