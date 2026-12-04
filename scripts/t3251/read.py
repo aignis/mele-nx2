@@ -33,6 +33,7 @@ def read(receipt):
         fields['sample_tick'] = int(re.search(r' tick=(\d+) SAMPLER', line).group(1))
         rows[int(fields['seq'])] = fields
     rows = sorted(rows.values(), key=lambda r:r['sample_tick'])
+    result['error_history'] = [dict(seq=int(r['seq']),tick=r['sample_tick'],errno=int(r.get('errno',0)),before_mark=r['sample_tick'] < result['anchor']['tick_ms']) for r in rows if int(r.get('errno',0)) != 0]
     result['rejected_observations_only'] = []
     for w in result['windows']:
         pairs = [(a,b) for a,b in zip(rows,rows[1:]) if w['start_tick'] <= a['sample_tick'] < b['sample_tick'] <= w['end_tick']]
@@ -50,8 +51,13 @@ if __name__ == '__main__':
         result['cpu_comparison'] = reader.compare(dict(v1=sessions['f4'], t2592=sessions['t3143']))
         result['wall_comparison'] = [dict(window=f'{35+20*i}-{55+20*i}s', f4_ms=b['wall_ms_frame'], t3143_ms=c['wall_ms_frame'], difference_ms=c['wall_ms_frame']-b['wall_ms_frame'] if None not in (c['wall_ms_frame'], b['wall_ms_frame']) else None) for i,(b,c) in enumerate(zip(sessions['f4']['windows'], sessions['t3143']['windows']))]
         result['descriptive_comparison_only'] = [dict(window=f'{35+20*i}-{55+20*i}s', f4_ms=b['wall_ms_frame'],t3143_ms=c['wall_ms_frame'],difference_ms=c['wall_ms_frame']-b['wall_ms_frame'] if None not in (b['wall_ms_frame'],c['wall_ms_frame']) else None,comparable=False) for i,(b,c) in enumerate(zip(sessions['f4']['rejected_observations_only'],sessions['t3143']['rejected_observations_only']))]
-        result['le85ms_accredited'] = False
+        candidate = sessions['t3143']
+        result['absolute_threshold'] = dict(threshold_ms=85,metric='SAMPLER elapsed milliseconds per frame counter increment',eligible=candidate['eligible'],weighted_ms=candidate['wall_ms_frame'],window_ms=[w['wall_ms_frame'] for w in candidate['windows']],passes=bool(candidate['eligible'] and candidate['wall_ms_frame'] is not None and candidate['wall_ms_frame']<=85 and all(w['wall_ms_frame'] is not None and w['wall_ms_frame']<=85 for w in candidate['windows'])),limits='Independent of paired comparison; scene/camera and rendered FPS are not established.')
+        result['paired_comparison'] = dict(eligible=sessions['f4']['eligible'] and candidate['eligible'],improvement_accredited=False,reason='F4 has zero accepted seconds in every window: persistent errno preceding mark. Scene/camera equivalence also unestablished.')
+        result['le85ms_accredited'] = result['absolute_threshold']['passes']
+        result['team_findings'] = dict(tasks=['T3250','T3253'],source='Orchestrator instruction T3255',finding='F4: zero accepted seconds in all windows, persistent error before mark; preserve descriptive values and independent T3143 eligibility.')
     dest=path(a.output);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:dict(eligible=v['eligible'],reasons=v['reasons'],wall_ms_frame=v['wall_ms_frame'],windows=[dict(frames=w['frames'],seconds=w['seconds'],wall_ms_frame=w['wall_ms_frame'],main_ms_frame=w['main_ms_frame'],cp_ms_frame=w['cp_ms_frame']) for w in v['windows']]) for k,v in sessions.items()},indent=2))
+
 
 
