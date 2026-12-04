@@ -1,0 +1,172 @@
+CONTINUOUS_ELF_ENTRY_80_LIVE_CONTEXT
+BOUNDARY scheduler initialization deferred; pre-HLE slice only
+CONTINUOUS_BOOT relocations=169 guard_fixture_before_boot=1
+LINK pc=1cf6380 target=400a71b0
+STARTUP_REGISTER ordinal=0 pc=2f00040 return=0
+STARTUP_REGISTER ordinal=1 pc=1cf4860 return=0
+LIVE_CONSTRUCTOR_ENTRY pc=20 rsp=2faffd0 stacked=b2
+CTOR_ENTER ordinal=1 slot=2645538 target=24af0 caller_rsp=2faffb8 pending=2
+LIVE_CAPTURE pc=1cf49a0 rsp=2fafe70 rbp=2fafed8 rax=1234fedc5678ba90 rbx=2fafef0 r12=2f01000 r14=2645c80 r15=2fafe80 rdi=2fafe80 rsi=2fafef0 rdx=1 stacked=2ca80 attr=2fafe80 desc=2fafef0
+LIVE_STACK address=2fafe70 value=2ca80
+LIVE_STACK address=2fafe78 value=0
+LIVE_STACK address=2fafe80 value=0
+LIVE_STACK address=2fafe88 value=0
+LIVE_STACK address=2fafe90 value=0
+LIVE_STACK address=2fafe98 value=0
+LIVE_STACK address=2fafea0 value=0
+LIVE_STACK address=2fafea8 value=0
+LIVE_STACK address=2fafeb0 value=1234fedc5678ba90
+LIVE_STACK address=2fafeb8 value=2f01000
+LIVE_STACK address=2fafec0 value=0
+LIVE_STACK address=2fafec8 value=1
+LIVE_STACK address=2fafed0 value=2f00008
+LIVE_STACK address=2fafed8 value=2faff88
+LIVE_STACK address=2fafee0 value=2ca1d
+LIVE_STACK address=2fafee8 value=0
+LIVE_STACK address=2fafef0 value=1
+LIVE_STACK address=2fafef8 value=0
+LIVE_STACK address=2faff00 value=0
+LIVE_STACK address=2faff08 value=0
+LIVE_STACK address=2faff10 value=0
+LIVE_STACK address=2faff18 value=0
+LIVE_STACK address=2faff20 value=0
+LIVE_STACK address=2faff28 value=0
+LIVE_STACK address=2faff30 value=0
+LIVE_STACK address=2faff38 value=0
+LIVE_STACK address=2faff40 value=0
+LIVE_STACK address=2faff48 value=0
+LIVE_STACK address=2faff50 value=0
+LIVE_STACK address=2faff58 value=0
+LIVE_STACK address=2faff60 value=0
+LIVE_STACK address=2faff68 value=0
+LIVE_STACK address=2faff70 value=0
+LIVE_STACK address=2faff78 value=1234fedc5678ba90
+LIVE_STACK address=2faff80 value=2645c80
+LIVE_STACK address=2faff88 value=2faffa8
+LIVE_STACK address=2faff90 value=24b0c
+LIVE_STACK address=2faff98 value=24af0
+LIVE_STACK address=2faffa0 value=2645538
+LIVE_STACK address=2faffa8 value=2faffc8
+LIVE_STACK address=2faffb0 value=74
+LIVE_STACK address=2faffb8 value=2f00040
+HLE pc=1cf49a0 rdi=2fafe80 rsp=2fafe70 resume=2ca80 rax=0
+HOST_SYNC_HLE n=1 slot=-1 name=scePthreadMutexattrInit ret=0x0
+HOST_HLE_CALL scePthreadMutexattrInit nid=F8bUHwAG284 site=0x1cf49a0 rdi=0x2fafe80 rsi=0x2fafef0 rdx=0x1 -> 0x0
+CALL ordinal=0 site=1cf49a0 rdi=2fafe80 return=0 resume=2ca80 attr=41545452 handle=0
+TAIL_STEP pc=2ca80 rsp=2fafe78
+TAIL_STEP pc=2ca83 rsp=2fafe78
+TAIL_STEP pc=2ca88 rsp=2fafe78
+HLE pc=1cf4a20 rdi=2fafe80 rsp=2fafe70 resume=2ca8d rax=0
+HOST_SYNC_HLE n=2 slot=-1 name=scePthreadMutexattrSettype ret=0x0
+HOST_HLE_CALL scePthreadMutexattrSettype nid=iMp8QpE+XO4 site=0x1cf4a20 rdi=0x2fafe80 rsi=0x2 rdx=0x1 -> 0x0
+CALL ordinal=1 site=1cf4a20 rdi=2fafe80 rsi=2 return=0 resume=2ca8d attr=41545452 handle=0
+TAIL_STEP pc=2ca8d rsp=2fafe78
+TAIL_STEP pc=2ca90 rsp=2fafe78
+TAIL_STEP pc=2ca92 rsp=2fafe78
+HLE pc=1cf4a20 rdi=2fafe80 rsp=2fafe70 resume=2ca97 rax=0
+HOST_SYNC_HLE n=3 slot=-1 name=scePthreadMutexattrSettype ret=0x0
+HOST_HLE_CALL scePthreadMutexattrSettype nid=iMp8QpE+XO4 site=0x1cf4a20 rdi=0x2fafe80 rsi=0x0 rdx=0x1 -> 0x0
+CALL ordinal=2 site=1cf4a20 rdi=2fafe80 rsi=0 return=0 resume=2ca97 attr=41545452 handle=0
+TAIL_STEP pc=2ca97 rsp=2fafe78
+TAIL_STEP pc=2ca9b rsp=2fafe78
+TAIL_STEP pc=2ca9f rsp=2fafe78
+TAIL_STEP pc=2caa4 rsp=2fafe78
+HLE pc=1cf4d80 rdi=2fafe88 rsp=2fafe70 resume=2caa9 rax=2fafe88
+HOST_HLE_CALL strncpy nid=6sJWiWSRuqk site=0x1cf4d80 rdi=0x2fafe88 rsi=0x2fafef1 rdx=0x1f -> 0x2fafe88
+CALL ordinal=3 site=1cf4d80 rdi=2fafe88 rsi=2fafef1 rdx=1f return=2fafe88 resume=2caa9 attr=41545452 handle=0
+TAIL_STEP pc=2caa9 rsp=2fafe78
+TAIL_STEP pc=2caad rsp=2fafe78
+TAIL_STEP pc=2cab1 rsp=2fafe78
+TAIL_STEP pc=2cacc rsp=2fafe78
+TAIL_STEP pc=2cad0 rsp=2fafe78
+TAIL_STEP pc=2cad3 rsp=2fafe78
+TAIL_STEP pc=2cad5 rsp=2fafe78
+HLE pc=1cf4a50 rdi=2645c80 rsp=2fafe70 resume=2cada rax=0
+HOST_SYNC_HLE n=4 slot=-1 name=scePthreadMutexInit ret=0x0
+HOST_HLE_CALL scePthreadMutexInit nid=cmo1RIYva9o site=0x1cf4a50 rdi=0x2645c80 rsi=0x2fafe80 rdx=0x0 -> 0x0
+CALL ordinal=4 site=1cf4a50 rdi=2645c80 rsi=2fafe80 rdx=0 return=0 resume=2cada attr=41545452 handle=5359000000000001
+TAIL_STEP pc=2cada rsp=2fafe78
+TAIL_STEP pc=2cadc rsp=2fafe78
+TAIL_STEP pc=2cae0 rsp=2fafe78
+HLE pc=1cf4a10 rdi=2fafe80 rsp=2fafe70 resume=2cae5 rax=0
+HOST_SYNC_HLE n=5 slot=-1 name=scePthreadMutexattrDestroy ret=0x0
+HOST_HLE_CALL scePthreadMutexattrDestroy nid=smWEktiyyG0 site=0x1cf4a10 rdi=0x2fafe80 rsi=0x2fafe80 rdx=0x0 -> 0x0
+CALL ordinal=5 site=1cf4a10 rdi=2fafe80 return=0 resume=2cae5 attr=41545452 handle=5359000000000001
+TAIL_STEP pc=2cae5 rsp=2fafe78
+TAIL_STEP pc=2cae7 rsp=2fafe78
+TAIL_STEP pc=2caea rsp=2fafe78
+TAIL_STEP pc=2caee rsp=2fafe78
+TAIL_STEP pc=2caf2 rsp=2fafe78
+TAIL_STEP pc=2caf4 rsp=2fafe78
+TAIL_STEP pc=2caf8 rsp=2fafeb8
+TAIL_STEP pc=2caf9 rsp=2fafec0
+TAIL_STEP pc=2cafb rsp=2fafec8
+TAIL_STEP pc=2cafd rsp=2fafed0
+TAIL_STEP pc=2caff rsp=2fafed8
+TAIL_STEP pc=2cb00 rsp=2fafee0
+TAIL_STEP pc=2ca1d rsp=2fafee8
+TAIL_STEP pc=2ca20 rsp=2fafee8
+TAIL_STEP pc=2ca24 rsp=2fafee8
+TAIL_STEP pc=2ca26 rsp=2fafee8
+TAIL_STEP pc=2ca2d rsp=2faff80
+TAIL_STEP pc=2ca2e rsp=2faff88
+TAIL_STEP pc=2ca2f rsp=2faff90
+TAIL_STEP pc=24b0c rsp=2faff98
+TAIL_STEP pc=24b13 rsp=2faff98
+TAIL_STEP pc=24b1a rsp=2faff98
+TAIL_STEP pc=24b1d rsp=2faff98
+TAIL_STEP pc=24b21 rsp=2faffa0
+TAIL_STEP pc=24b22 rsp=2faffa8
+TAIL_STEP pc=24b23 rsp=2faffb0
+CONTINUOUS_PASS entry=80 stop=1cf4a40 rdi=248d0 rsi=2645c80 rdx=2600080 rsp=2faffb0 stacked=74 registrations=2 callbacks=0
+CXA_REGISTER type=2 pc=248d0 arg=2645c80 dso=2600080 return=0
+PENDING ordinal=0 type=1 pc=2f00040 arg=0 dso=0
+PENDING ordinal=1 type=1 pc=1cf4860 arg=0 dso=0
+PENDING ordinal=2 type=2 pc=248d0 arg=2645c80 dso=2600080
+RETURN_FIRST pc=74 rsp=2faffb8 rax=0 rbx=2645538
+CTOR_RETURN ordinal=1 slot=2645538 target=24af0 pc=74 rsp=2faffb8 rax=0 pending=3 new_callbacks=1
+CTOR_ENTER ordinal=2 slot=2645530 target=2c0e0 caller_rsp=2faffb8 pending=3
+T2960_PASS entry=80 stop=2c0e0 rsp=2faffb0 stacked=74 table=2645530 pending=3 callbacks=0
+FREQUENCY_FIXTURE site=1cf6760 hz=1000000000
+FACTORS hz=1000000000 2d929a00 3089705f 358637bd 3a83126f 3f800000 2d929a00 3089705f 358637bd 3a83126f 3f800000
+T2966_PASS entry=80 second_return=74 rsp=2faffb8 pending=3 callbacks=0
+CTOR_RETURN ordinal=2 slot=2645530 target=2c0e0 pc=74 rsp=2faffb8 rax=3b9aca00 pending=3 new_callbacks=0
+CTOR_ENTER ordinal=3 slot=2645528 target=96c090 caller_rsp=2faffb8 pending=3
+T2970_BOUNDARY reason=missing emitted PC pc=1488830 entered=3 returned=2 slot=2645528 target=96c090 pending=3 callbacks=0
+CPU rip=1488830 rax=96c090 rbx=274f340 rcx=1234fedc5678ba90 rdx=2600080 rdi=274f340 rsi=2645c80 rsp=2faff80 rbp=2faffa8 r8=0 r9=0 r10=0 r11=0 r12=224ab18 r13=0 r14=1 r15=900 fs_base=2fef000 cf=0 zf=1 sf=0 of=0 pf=0 af=0 mxcsr=0
+BOUNDARY_PENDING ordinal=0 type=1 pc=2f00040 arg=0 dso=0
+BOUNDARY_PENDING ordinal=1 type=1 pc=1cf4860 arg=0 dso=0
+BOUNDARY_PENDING ordinal=2 type=2 pc=248d0 arg=2645c80 dso=2600080
+BOUNDARY_STACK address=2faff80 value=96c0db
+BOUNDARY_STACK address=2faff88 value=2645528
+BOUNDARY_STACK address=2faff90 value=0
+BOUNDARY_STACK address=2faff98 value=1
+BOUNDARY_STACK address=2faffa0 value=2f00008
+BOUNDARY_STACK address=2faffa8 value=2faffc8
+BOUNDARY_STACK address=2faffb0 value=74
+BOUNDARY_STACK address=2faffb8 value=2f00040
+BOUNDARY_STACK address=2faffc0 value=1
+BOUNDARY_STACK address=2faffc8 value=2fafff8
+BOUNDARY_STACK address=2faffd0 value=b2
+BOUNDARY_STACK address=2faffd8 value=0
+BOUNDARY_STACK address=2faffe0 value=0
+BOUNDARY_STACK address=2faffe8 value=0
+BOUNDARY_STACK address=2fafff0 value=0
+BOUNDARY_STACK address=2fafff8 value=0
+BOUNDARY_STACK address=2fb0000 value=0
+BOUNDARY_STACK address=2fb0008 value=0
+BOUNDARY_STACK address=2fb0010 value=0
+BOUNDARY_STACK address=2fb0018 value=0
+BOUNDARY_STACK address=2fb0020 value=0
+BOUNDARY_STACK address=2fb0028 value=0
+BOUNDARY_STACK address=2fb0030 value=0
+BOUNDARY_STACK address=2fb0038 value=0
+BOUNDARY_STACK address=2fb0040 value=0
+BOUNDARY_STACK address=2fb0048 value=0
+BOUNDARY_STACK address=2fb0050 value=0
+BOUNDARY_STACK address=2fb0058 value=0
+BOUNDARY_STACK address=2fb0060 value=0
+BOUNDARY_STACK address=2fb0068 value=0
+BOUNDARY_STACK address=2fb0070 value=0
+BOUNDARY_STACK address=2fb0078 value=0
+BOUNDARY_MEMORY arena_list=1 arena_handle=0 first_object=5359000000000001 frequency=1000000000

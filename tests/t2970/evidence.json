@@ -1,0 +1,107 @@
+{
+  "task": "T2970",
+  "compiled_commit": "227440e79c42bf7e2a1dbd2a8539f6b663cffeb2",
+  "artifact_root": "V:\\masseffect\\me1-sw2\\out\\t2970-v4",
+  "status": "CONTINUOUS_CONSTRUCTOR_LOOP_UNCOMPOSED_GUEST_TARGET",
+  "binary_sha256": "870e8cab0722fa05a34566c7e560245685511be7fd0fdd3dcab2fca841bc81c4",
+  "source_blob_checks": [
+    {
+      "path": "tests/t2970/bank.cpp",
+      "sha256": "eaa44a8fc7804c99add2e9796bc40202d1fdf9c0458f0b38679cc3f34b11f034",
+      "match": true
+    },
+    {
+      "path": "tests/t2970/run.py",
+      "sha256": "f66adc314929aba62f860958430986328fdcda85523e7d8acc602c3676339a89",
+      "match": true
+    },
+    {
+      "path": "runtime/cpp/atexit_registry.cpp",
+      "sha256": "8ca0c6e79d551c09e1c99b93a49454f0ebb29401463e915210ca5fdedb17854c",
+      "match": true
+    },
+    {
+      "path": "runtime/cpp/atexit_registry.h",
+      "sha256": "0f1f12091a5ecf82302080b33327471a08b04fe0f29ee0fda8c57941ae8d2c47",
+      "match": true
+    }
+  ],
+  "runs": [
+    {
+      "name": "cpp",
+      "returncode": 0
+    },
+    {
+      "name": "f4",
+      "returncode": 0
+    },
+    {
+      "name": "tail",
+      "returncode": 0
+    },
+    {
+      "name": "entry-16777219",
+      "returncode": 3
+    },
+    {
+      "name": "entry-1000000000",
+      "returncode": 3
+    }
+  ],
+  "traces": {
+    "16777219": {
+      "constructors": [
+        "CTOR_ENTER ordinal=1 slot=2645538 target=24af0 caller_rsp=2faffb8 pending=2",
+        "CTOR_RETURN ordinal=1 slot=2645538 target=24af0 pc=74 rsp=2faffb8 rax=0 pending=3 new_callbacks=1",
+        "CTOR_ENTER ordinal=2 slot=2645530 target=2c0e0 caller_rsp=2faffb8 pending=3",
+        "CTOR_RETURN ordinal=2 slot=2645530 target=2c0e0 pc=74 rsp=2faffb8 rax=1000003 pending=3 new_callbacks=0",
+        "CTOR_ENTER ordinal=3 slot=2645528 target=96c090 caller_rsp=2faffb8 pending=3"
+      ],
+      "boundary": [
+        "T2970_BOUNDARY reason=missing emitted PC pc=1488830 entered=3 returned=2 slot=2645528 target=96c090 pending=3 callbacks=0",
+        "CPU rip=1488830 rax=96c090 rbx=274f340 rcx=1234fedc5678ba90 rdx=2600080 rdi=274f340 rsi=2645c80 rsp=2faff80 rbp=2faffa8 r8=0 r9=0 r10=0 r11=0 r12=224ab18 r13=0 r14=1 r15=900 fs_base=2fef000 cf=0 zf=1 sf=0 of=0 pf=0 af=0 mxcsr=0",
+        "BOUNDARY_PENDING ordinal=0 type=1 pc=2f00040 arg=0 dso=0",
+        "BOUNDARY_PENDING ordinal=1 type=1 pc=1cf4860 arg=0 dso=0",
+        "BOUNDARY_PENDING ordinal=2 type=2 pc=248d0 arg=2645c80 dso=2600080",
+        "BOUNDARY_MEMORY arena_list=1 arena_handle=0 first_object=5359000000000001 frequency=16777219"
+      ]
+    },
+    "1000000000": {
+      "constructors": [
+        "CTOR_ENTER ordinal=1 slot=2645538 target=24af0 caller_rsp=2faffb8 pending=2",
+        "CTOR_RETURN ordinal=1 slot=2645538 target=24af0 pc=74 rsp=2faffb8 rax=0 pending=3 new_callbacks=1",
+        "CTOR_ENTER ordinal=2 slot=2645530 target=2c0e0 caller_rsp=2faffb8 pending=3",
+        "CTOR_RETURN ordinal=2 slot=2645530 target=2c0e0 pc=74 rsp=2faffb8 rax=3b9aca00 pending=3 new_callbacks=0",
+        "CTOR_ENTER ordinal=3 slot=2645528 target=96c090 caller_rsp=2faffb8 pending=3"
+      ],
+      "boundary": [
+        "T2970_BOUNDARY reason=missing emitted PC pc=1488830 entered=3 returned=2 slot=2645528 target=96c090 pending=3 callbacks=0",
+        "CPU rip=1488830 rax=96c090 rbx=274f340 rcx=1234fedc5678ba90 rdx=2600080 rdi=274f340 rsi=2645c80 rsp=2faff80 rbp=2faffa8 r8=0 r9=0 r10=0 r11=0 r12=224ab18 r13=0 r14=1 r15=900 fs_base=2fef000 cf=0 zf=1 sf=0 of=0 pf=0 af=0 mxcsr=0",
+        "BOUNDARY_PENDING ordinal=0 type=1 pc=2f00040 arg=0 dso=0",
+        "BOUNDARY_PENDING ordinal=1 type=1 pc=1cf4860 arg=0 dso=0",
+        "BOUNDARY_PENDING ordinal=2 type=2 pc=248d0 arg=2645c80 dso=2600080",
+        "BOUNDARY_MEMORY arena_list=1 arena_handle=0 first_object=5359000000000001 frequency=1000000000"
+      ]
+    }
+  },
+  "artifacts": {
+    "qemu.elf": "870e8cab0722fa05a34566c7e560245685511be7fd0fdd3dcab2fca841bc81c4",
+    "receipt.json": "8e85b445cba1ef4cf781ed079bc55ed271dc0d1f97e2f80db8c297f4ee935fbd",
+    "entry-16777219.log": "8a5bf81dd3e2a125abe1bc860b2b877e07bfb88754b25f55cc2e2e67a7ffd284",
+    "entry-1000000000.log": "32da75d7d58f2e360e1cdfdc9ebc93733990328d5825db9c8081ff9c54df9188"
+  },
+  "next_requirement": {
+    "call_pc": "0x96c0d6",
+    "target": "0x1488830",
+    "stacked_return": "0x96c0db",
+    "historical_emission": "out/t2873/generated/chunk_341.cpp",
+    "classification": "Guest helper not composed in bank; no claim of unsupported ISA or missing F4 service."
+  },
+  "limits": [
+    "Two completed constructors and third entered, not full constructor loop exit.",
+    "Continuous ELF startup: context, memory, stack and three registrations remain live; no callbacks invoked.",
+    "Provider allowlist restricted to T2966 accredited paths; none newly invoked after second return.",
+    "Frequency fixtures 16777219/1000000000 supplied only at actual HLE boundary.",
+    "External guard fixture before boot, scheduler deferred, partial inherited F4 source-object provenance. No full boot or Switch validation."
+  ]
+}
