@@ -6,7 +6,8 @@ o=Path(sys.argv[2]);o.mkdir(parents=True,exist_ok=True);b=Path('/tmp/me1-build/t
 paths=['scripts/t3050','runtime/switch/source/t2736/cpu_sample.cpp','runtime/switch/source/t2736/profile.cpp','renderer/base133/layers/01/t3018_profile.h','renderer/base133/layers/01/t3039_sample.h']
 with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(g+['archive',c,*paths]))) as t:t.extractall(r,filter='data')
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
-inputs={p.relative_to(r).as_posix():sha(p) for p in r.rglob('*') if p.is_file()}
+input_paths=subprocess.check_output(g+['ls-tree','-r','--name-only',c,*paths],text=True).splitlines()
+inputs={p:sha(r/p) for p in input_paths}
 for p,h in inputs.items():assert hashlib.sha256(subprocess.check_output(g+['show',c+':'+p])).hexdigest()==h
 cmd=['clang++-19','-std=c++23','-O2','-pthread','-DR0V3_TEST','-I'+str(r/'renderer/base133/layers/01'),*[str(r/p) for p in ['scripts/t3050/fixture.cpp','runtime/switch/source/t2736/cpu_sample.cpp','runtime/switch/source/t2736/profile.cpp']],'-o',str(b/'fixture')]
 p=subprocess.run(cmd,capture_output=True,text=True);(o/'compile.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
