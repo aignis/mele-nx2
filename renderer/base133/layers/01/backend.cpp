@@ -638,6 +638,7 @@ static int present_impl(uint32_t index,uint64_t flip_arg,const LiftVcFlip* flip)
 extern "C" int lift_vc_present(uint32_t index,uint64_t arg){return present_impl(index,arg,nullptr);}
 extern "C" int lift_vc_present_flip(uint32_t index,uint64_t arg,const LiftVcFlip* flip,LiftVcFlipDone done){
  if(!flip || !done)return -EINVAL;
+ if(index!=(uint32_t)flip->index || arg!=(uint64_t)flip->arg){done(flip,0,0,0);return -EINVAL;}
  const auto value=*flip;
  const int rc=present_impl(index,arg,&value);
  done(&value,rc==0,0,0); // no fabricated CP ticket or wait association

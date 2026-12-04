@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,sys,json,tarfile,io,hashlib,shutil,os
 repo=Path('/mnt/v/masseffect/me1-sw2');g=['git','--git-dir='+str(repo/'.git')];c=subprocess.check_output(g+['rev-parse',sys.argv[1]],text=True).strip();o=Path(sys.argv[2]);o.mkdir(parents=True,exist_ok=True);b=Path('/tmp/me1-build')/('t3059-'+o.name);r=b/'inputs';r.mkdir(parents=True,exist_ok=True)
-paths=['renderer/base133/layers/01/t3077_admission.h','scripts/t3059','renderer/base133/layers/01/t2736_hooks.h','renderer/base133/layers/01/t3059_present.h','renderer/base133/layers/01/t2004_owned_submit.h','renderer/base133/layers/01/lift_videocore_abi.h','renderer/base133/layers/01/backend.cpp','renderer/base133/layers/01/t488_present_slots.h','renderer/base133/layers/01/t8_frame_profile.h','runtime/switch/source/lift_vc_profile.h','runtime/switch/source/lift_capture_exit.h']
+paths=['runtime/switch/source/lift_joint_capture.h','renderer/base133/layers/01/lift_vc_profile.h','renderer/base133/layers/01/t3077_admission.h','scripts/t3059','renderer/base133/layers/01/t2736_hooks.h','renderer/base133/layers/01/t3059_present.h','renderer/base133/layers/01/t2004_owned_submit.h','renderer/base133/layers/01/lift_videocore_abi.h','renderer/base133/layers/01/backend.cpp','renderer/base133/layers/01/t488_present_slots.h','renderer/base133/layers/01/t8_frame_profile.h','runtime/switch/source/lift_vc_profile.h','runtime/switch/source/lift_capture_exit.h']
 with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(g+['archive',c,*paths]))) as t:t.extractall(r,filter='data')
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 inputs={p:sha(r/p) for p in subprocess.check_output(g+['ls-tree','-r','--name-only',c,*paths],text=True).splitlines()}
