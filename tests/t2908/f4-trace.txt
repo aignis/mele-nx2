@@ -1,0 +1,6 @@
+THREAD slot=-1
+HLE pc=1cf48f0 rdi=2 rsp=7fff8 resume=2042c4 rax=ff
+RESULT slot=-1 rax=ff rsp=80000 resume=2042c4 store=ff hits=1
+THREAD slot=21
+HLE pc=1cf48f0 rdi=a5a5a5a5a5a5a5a5 rsp=7fff8 resume=2042c4 rax=115
+RESULT slot=21 rax=115 rsp=80000 resume=2042c4 store=115 hits=1

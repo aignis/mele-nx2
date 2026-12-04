@@ -1,0 +1,27 @@
+{
+  "task": "T2908",
+  "status": "PASS_REAL_THREADID_IMPORT",
+  "commit": "b2f9c8ec39bf426808ad7deeda5ae9a86fe89158",
+  "base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "binary_sha256": "523c46eddaaad103c0c6e7e26ed544c4949788df9f35238dc1547b90327cd3ec",
+  "comparison": [
+    [
+      "RESULT slot=-1 rax=ff rsp=80000 resume=2042c4 store=ff hits=1",
+      "RESULT slot=21 rax=115 rsp=80000 resume=2042c4 store=115 hits=1"
+    ],
+    [
+      "RESULT slot=-1 rax=ff rsp=80000 resume=2042c4 store=ff hits=1",
+      "RESULT slot=21 rax=115 rsp=80000 resume=2042c4 store=115 hits=1"
+    ]
+  ],
+  "limitations": [
+    "Directed emitted six-instruction slice, not complete function or boot.",
+    "Platform boundaries T1987; source transformations recorded by recipe.",
+    "Object provenance not globally accredited."
+  ],
+  "artifact_directory": "V:/masseffect/me1-sw2/out/t2908-v3",
+  "stop_pc": "0x2042d2",
+  "entry_pc": "0x2042bf",
+  "handler_pc": "0x1cf48f0",
+  "handler_hits_per_slot_per_backend": 1
+}
