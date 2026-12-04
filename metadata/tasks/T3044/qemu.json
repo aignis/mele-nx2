@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "command": [
+    "qemu-aarch64-static",
+    "-cpu",
+    "cortex-a53",
+    "-L",
+    "/usr/aarch64-linux-gnu",
+    "-E",
+    "LD_DEBUG=bindings",
+    "/mnt/v/masseffect/me1-sw2/out/t2905/exception-qemu.elf"
+  ],
+  "stdout": "PASS throw/catch 42, destructor unwound exactly once on each of two ARM64 threads\n",
+  "bank_sha256": "190446b37c9ab746f55170df14a39c975500784f61e5c007df36fe06fe000ed7",
+  "selected_object_sha256": "8b7b6f2d815037b77f57807b8773ccc2e025a2477e9d4c75fbb704665139026b",
+  "export_sha256": "1d32138c170b8e1046cca8011ec1d571a5605d55ce5d32c03c9305d69dcb3024",
+  "export_diff": "ELF visibility bits only; executable bytes unchanged",
+  "bindings": [
+    "       781:\tbinding file /lib/libstdc++.so.6 [0] to /mnt/v/masseffect/me1-sw2/out/t2905/exception-qemu.elf [0]: normal symbol `_Unwind_RaiseException'       781:\tbinding file /lib/libstdc++.so.6 [0] to /mnt/v/masseffect/me1-sw2/out/t2905/exception-qemu.elf [0]: normal symbol `_Unwind_RaiseException' [GCC_3.0]"
+  ],
+  "scope": "Actual devkit GCC15 object in retained Linux exception harness; FDE discovery from Linux libgcc_s, not Horizon loader validation"
+}
