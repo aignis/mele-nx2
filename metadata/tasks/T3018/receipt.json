@@ -1,0 +1,113 @@
+{
+  "task": "T3018",
+  "delta_base": "4f24f9fb271aae7539153882e0a60f7cb537c613",
+  "accepted_parent": "1322890a6d28708e1c55879b2825b3227c39711c",
+  "source_commit": "9a785f0759b11efd0809cdd6e1922c32e9ca612b",
+  "objects": [
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3018-build/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "20875c00c0bd5eac89472d96aa8cf685f45c5b76601758630aa156dfe071af2e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3018-build/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "087ad249d41368c1be17ab4608bdef079973104e9d639d87333fadea96c23009",
+      "source": "/tmp/me1-build/t3018-switch/source/renderer/base133/layers/09/liverpool.cpp",
+      "source_sha256": "dcbc5d546a2a2d9874acec7387fdae7cefc26882d0b84dc78103919506ca3062",
+      "compiled_source_commit": "8f25675a328d778660d8e74c3fa895fc35e7489a",
+      "matches_delivery_commit": "9a785f0759b11efd0809cdd6e1922c32e9ca612b"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3018-build/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "e95c1df8e3c7769a45ed2f6df9480cfb2a175ab7e12a71e3c3a57c9cd40e1e02",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3018-build/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "361be8f56617fc8b97a780b8daa2df4914e4b420f16b5d5a03d9331f473acfb2",
+      "source": "/tmp/me1-build/t3018-switch/source/renderer/base133/layers/01/vk_rasterizer.cpp",
+      "source_sha256": "8a84f11dcb511d1e58044494cc17b21ab8123f60fd95cfd45f6724e7e80dfe59",
+      "compiled_source_commit": "8f25675a328d778660d8e74c3fa895fc35e7489a",
+      "matches_delivery_commit": "9a785f0759b11efd0809cdd6e1922c32e9ca612b"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3018-build/src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o",
+      "sha256": "994d20b9b41b3eba849a03bf78b429d972a10b2c0c2d5f6a76647a6db530aef0",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3018-build/src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o.receipt.json",
+      "receipt_sha256": "a439903f036f34e5b6a9f3e9aa470c9eb49051940e85dfd3b3905c52f8d8b4d3",
+      "source": "/tmp/me1-build/t3018-switch/source/renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.cpp",
+      "source_sha256": "7b120792f2972a5b54917e61c41da0f70bdb5fee9c876115b5aab9c3879f9965",
+      "compiled_source_commit": "8f25675a328d778660d8e74c3fa895fc35e7489a",
+      "matches_delivery_commit": "9a785f0759b11efd0809cdd6e1922c32e9ca612b"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3018-build/src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o",
+      "sha256": "02f797b6cbe84f58d778b099df7591d0e9d7ba2d081e414adc13afebae988ac1",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3018-build/src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o.receipt.json",
+      "receipt_sha256": "8112490eadacfd40f816926f3319cc7f9895951f6abe5ab10b143ecd3a7af0e8",
+      "source": "/tmp/me1-build/t3018-switch/source/renderer/base133/base/video_core/renderer_vulkan/vk_compute_pipeline.cpp",
+      "source_sha256": "6b330860e2794be7b31613f906178ac466c0f643394f30b88b48f347a418a19e",
+      "compiled_source_commit": "8f25675a328d778660d8e74c3fa895fc35e7489a",
+      "matches_delivery_commit": "9a785f0759b11efd0809cdd6e1922c32e9ca612b"
+    },
+    {
+      "member": "r0v3_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3018-build-final/r0v3_capture.o",
+      "sha256": "25c8a3df24888d71eeb572272c0334c46fe58c52e237100019a147e455e27458",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3018-build-final/r0v3_capture.o.receipt.json",
+      "receipt_sha256": "709d2ff2a175f1e31188b91148c5c600331da90669fa7b070526dd0baf95664e",
+      "source": "/tmp/me1-build/t3018-switch-final/source/runtime/switch/source/t2736/capture.cpp",
+      "source_sha256": "cf8efd529171c73882c339c78afa25c871c1803c23616e1c0da801d069df32b4",
+      "compiled_source_commit": "9a785f0759b11efd0809cdd6e1922c32e9ca612b",
+      "matches_delivery_commit": "9a785f0759b11efd0809cdd6e1922c32e9ca612b"
+    },
+    {
+      "member": "t3018_profile.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3018-build-final/t3018_profile.o",
+      "sha256": "8f5da0b5d213a797227b4b1c2ce271e08dd53e85879b03abe35bb7cb3888e3e1",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3018-build-final/t3018_profile.o.receipt.json",
+      "receipt_sha256": "2867d7aee56cf8e5416214cfffd236479f2c7e719fa741bf313a714190f6b801",
+      "source": "/tmp/me1-build/t3018-switch-final/source/runtime/switch/source/t2736/profile.cpp",
+      "source_sha256": "9cd3e7729ed41dfd9f9d3d3571dc6ceba8b044d5292afe3572dbb223ae25908a",
+      "compiled_source_commit": "9a785f0759b11efd0809cdd6e1922c32e9ca612b",
+      "matches_delivery_commit": "9a785f0759b11efd0809cdd6e1922c32e9ca612b"
+    }
+  ],
+  "source_header_entries_equal_delivery_blobs": 232,
+  "tests": {
+    "command": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-plan-runtime/scripts/t3018/test.py /mnt/v/masseffect/wt-e1-plan-runtime /mnt/v/masseffect/me1-sw2/out/t3018-v4",
+    "result": "out/t3018-v4/result.json",
+    "sha256": "ca8554ef1e109f3763ca6adcfdf4776790951527ef7ef9809ae718f0eac54fc9",
+    "old_partial_packets": 529,
+    "saturation_frames": 3,
+    "saturation_draws": 3000,
+    "saturation_state_commands": 1500,
+    "saturation_pipelines": 3,
+    "saturation_lost_detail_chunks": 2750,
+    "saturation_active_ns_per_draw": 1359.891,
+    "saturation_unattributed_table_ns": 0,
+    "cross_thread_frame_stop_ns": 5185901,
+    "paired_wall_overhead_pct": {
+      "median": 851.8833948809057,
+      "min": 753.6142504970009,
+      "max": 998.0923509286741
+    }
+  },
+  "integration": [
+    "Port only the delta from delta_base to source_commit; do not merge historical ancestry. Preserve E2 visible capture/HUD changes.",
+    "Replace four named renderer archive members with supplied objects; retain current backend, HLE, corpus and F4-V1+T2592 driver.",
+    "Link r0v3_capture.o and t3018_profile.o directly; remove the previous r0v3_capture object to avoid duplicate symbols.",
+    "Capture still writes .partial with explicit dropped chunks in END; strict old consumers continue rejecting loss. Totals/times are in <capture path>.profile.json, summarized by scripts/t3018/summarize.py.",
+    "Use final sink objects from out/t3018-build-final, not superseded sink objects in out/t3018-build."
+  ],
+  "limits": [
+    "Controlled CPU producer, no real GPU or physical Switch timing.",
+    "State changes count executed Set*Reg commands, not register value differences.",
+    "Draws count emitted rasterizer draw calls, indirect commands count API calls.",
+    "Pipeline count covers graphics/compute guest pipelines, excludes helper pipelines.",
+    "Opcode 257 and ticket 0 remain explicitly unattributed; frame 3 is overflow bucket.",
+    "Measured instrumentation_ns covers aggregation internals after lock acquisition (lower bound); paired wall includes copies, writer, locking and shutdown.",
+    "No NRO link, check_nro, FTP, QEMU or physical Switch measurement performed by this task.",
+    "Frame buckets follow existing RV_FRAME/Flip hook; first frame may be partial. Instrumentation_ns is a lower bound excluding lock acquisition and detail copying/hashing/writer.",
+    "Only targeted objects have generated source-to-object receipts; all inherited objects remain unaccredited.",
+    "Packet/ticket timing includes capture work on the CP thread. OFF/ON overhead cannot be subtracted as a universal correction."
+  ]
+}
