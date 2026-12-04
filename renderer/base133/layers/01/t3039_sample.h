@@ -2,7 +2,7 @@
 #pragma once
 #include <stdint.h>
 struct R0CpuSample {
- uint64_t generation{},ticket{},ticks{},start{},frequency{};
+ uint64_t scope{},generation{},ticket{},ticks{},start{},frequency{};
  uint32_t key{},frame{},handle{},flags{};
 };
 extern "C" {

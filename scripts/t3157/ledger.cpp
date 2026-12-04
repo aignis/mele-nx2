@@ -12,6 +12,7 @@ int main(){ledger.reset(77);for(uint64_t t:{101,102,103})assert(ledger.select(t)
  // Nested packet is exclusive; the parent context is restored, not re-counted.
  ledger.begin(read());auto child=packet;child.opcode=0x10;child.packet=ledger.packet(child);ledger.end(read(),child);transition(packet);
  ledger.begin(read());auto drawing=packet;drawing.kind=Draw;drawing.draw=ledger.draw(drawing,7,true);ledger.end(read(),drawing);ledger.begin(read());ledger.draw_result(drawing,true);ledger.end(read(),packet);
+ for(unsigned k:{Pipeline,State,Textures,Upload,Detile,QueueFlush,SchedulerWait,WaitRegMem,Driver}){ledger.begin(read());auto sub=drawing;sub.kind=k;ledger.end(read(),sub);transition(drawing);}
  // Omitted Draw still has an identity and its preparation CPU cost.
  ledger.begin(read());drawing.draw=ledger.draw(drawing,1,false);ledger.end(read(),drawing);ledger.begin(read());ledger.draw_result(drawing,false);ledger.end(read(),packet);
  transition({});auto b=root;b.ticket=102;transition(b);transition({});transition(packet); // suspend A, B, resume A

@@ -1,3 +1,4 @@
+#include "t3157_hooks.h"
 #include "terminal_gpu.h"
 #include "blackbox116.h"
 #include "journal115.h"
@@ -329,11 +330,13 @@ void Scheduler::EndRendering() {
 }
 
 void Scheduler::Flush(SubmitInfo& info) {
+ T3157::Scope scope(T3157::Flush);
     // When flushing, we only send data to the driver; no waiting is necessary.
     SubmitExecution(info);
 }
 
 void Scheduler::Flush() {
+ T3157::Scope scope(T3157::Flush);
     SubmitInfo info{};
     Flush(info);
 }
@@ -349,6 +352,7 @@ void Scheduler::Finish() {
 }
 
 void Scheduler::Wait(u64 tick) {
+ T3157::Scope scope(T3157::SchedulerWait);
     if (tick >= master_semaphore.CurrentTick()) {
         // Make sure we are not waiting for the current tick without signalling
         SubmitInfo info{};
@@ -453,7 +457,7 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     ASSERT_MSG(T351::FlushPending(flushed_ranges),"host arena batch flush failed");
 #endif
     vk::Result submit_result;
-    { T8::Profile::CpScope timer{T8::Profile::cp_submit_ns}; submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence); }
+    { T8::Profile::CpScope timer{T8::Profile::cp_submit_ns}; submit_result = [&]{T3157::Scope driver(T3157::Driver);auto result=instance.GetGraphicsQueue().submit(submit_info, info.fence);driver.Result(int(result));return result;}(); }
 #if ME1_HOST_IMPORT_BUFFERS
     TerminalGPU::Error("gpu.submit",int(submit_result));
     if (submit_result == vk::Result::eSuccess) T351::Submitted();
@@ -871,11 +875,13 @@ void Scheduler::EndRendering() {
 }
 
 void Scheduler::Flush(SubmitInfo& info) {
+ T3157::Scope scope(T3157::Flush);
     // When flushing, we only send data to the driver; no waiting is necessary.
     SubmitExecution(info);
 }
 
 void Scheduler::Flush() {
+ T3157::Scope scope(T3157::Flush);
     SubmitInfo info{};
     Flush(info);
 }
@@ -891,6 +897,7 @@ void Scheduler::Finish() {
 }
 
 void Scheduler::Wait(u64 tick) {
+ T3157::Scope scope(T3157::SchedulerWait);
     if (tick >= master_semaphore.CurrentTick()) {
         // Make sure we are not waiting for the current tick without signalling
         SubmitInfo info{};
@@ -984,7 +991,7 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     std::vector<T351::Range> flushed_ranges;
     ASSERT_MSG(T351::FlushPending(flushed_ranges),"host arena batch flush failed");
 #endif
-    auto submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence);
+    auto submit_result = [&]{T3157::Scope driver(T3157::Driver);auto result=instance.GetGraphicsQueue().submit(submit_info, info.fence);driver.Result(int(result));return result;}();
 #if ME1_HOST_IMPORT_BUFFERS
     if (submit_result == vk::Result::eSuccess) T351::Submitted();
     else T351::SubmitFailed(flushed_ranges);

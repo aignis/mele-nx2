@@ -196,7 +196,7 @@ void Liverpool::Process(std::stop_token stoken) {
                     }
 #endif
                     VideoCore::EndCapture(); capture_open = false;
-                    if (rasterizer) { rasterizer->OnSubmit(); rasterizer->Flush(); }
+                    if (rasterizer) { {T3157::Scope scope(T3157::OnSubmit,0,257,0,completed_ticket);rasterizer->OnSubmit();} {T3157::Scope scope(T3157::Flush,0,257,0,completed_ticket);rasterizer->Flush();} }
                 }
 
                 std::scoped_lock lock{queue.m_access};
@@ -936,6 +936,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 break;
             }
             case PM4ItOpcode::WaitRegMem: {
+                T3157::Scope wait_scope(T3157::WaitRegMem);
                 const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
                 // ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
                 // Optimization: VO label waits are special because the emulator
@@ -1272,7 +1273,8 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             break;
         }
         case PM4ItOpcode::WaitRegMem: {
-            const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
+            T3157::Scope wait_scope(T3157::WaitRegMem);
+                const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
             ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
             while (!wait_reg_mem->Test(regs.reg_array)) {
                 YIELD_ASC(vqid);
@@ -1670,7 +1672,7 @@ void Liverpool::Process(std::stop_token stoken) {
                     }
 #endif
                     VideoCore::EndCapture(); capture_open = false;
-                    if (rasterizer) { rasterizer->OnSubmit(); rasterizer->Flush(); }
+                    if (rasterizer) { {T3157::Scope scope(T3157::OnSubmit,0,257,0,completed_ticket);rasterizer->OnSubmit();} {T3157::Scope scope(T3157::Flush,0,257,0,completed_ticket);rasterizer->Flush();} }
                 }
 
                 std::scoped_lock lock{queue.m_access};
@@ -2372,6 +2374,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 break;
             }
             case PM4ItOpcode::WaitRegMem: {
+                T3157::Scope wait_scope(T3157::WaitRegMem);
                 const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
                 // ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
                 // Optimization: VO label waits are special because the emulator
@@ -2701,7 +2704,8 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             break;
         }
         case PM4ItOpcode::WaitRegMem: {
-            const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
+            T3157::Scope wait_scope(T3157::WaitRegMem);
+                const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
             ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
             while (!wait_reg_mem->Test(regs.reg_array)) {
                 YIELD_ASC(vqid);

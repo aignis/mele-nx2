@@ -5,7 +5,9 @@
 #include <map>
 #include <thread>
 namespace T3116 {
+
 struct Point {uint64_t cpu{},wall{},frequency{};uint32_t handle{},rc{};};
+void breakdown_boundary(Point,Point,uint64_t,bool);
 struct Segment {uint64_t generation{},ticket{},task{},sequence{};unsigned kind{},first_frame{},last_frame{};Point begin{},end{};bool closed{},partial{};};
 constexpr unsigned Capacity=32768;
 std::array<Segment,Capacity> records;
@@ -36,7 +38,7 @@ void boundary(uint64_t ticket,uint64_t task,bool running){
  if(active>=0){close(active,a);active=-1;}
  else if(previous_valid){int i=append(1,0,0,previous);close(i,a);}
  int overhead=append(2,0,0,a);
- auto b=read();close(overhead,b);previous=b;previous_valid=true;last=b;
+ auto b=read();breakdown_boundary(a,b,ticket,running);close(overhead,b);previous=b;previous_valid=true;last=b;
  if(running&&!cut)active=append(0,ticket,task,b);
 }
 struct Total {uint64_t cpu{},wall{},count{},first=UINT64_MAX,last{};bool complete=true;};
@@ -88,3 +90,5 @@ extern "C" void r0seg_end() noexcept {
 }
 
 }
+
+#include "breakdown.inc"

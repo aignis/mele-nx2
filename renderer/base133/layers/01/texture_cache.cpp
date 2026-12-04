@@ -1,3 +1,4 @@
+#include "t3157_hooks.h"
 #include "gc1403.h"
 #include "t514_budget_snapshot.h"
 #include "blackbox116.h"
@@ -752,6 +753,7 @@ bool TextureCache::HasGpuModifiedImageInRegion(VAddr addr, size_t size) {
 }
 
 void TextureCache::RefreshImage(Image& image) {
+    T3157::Scope scope(T3157::Textures);
     // Stencil is tracked by a proxy image because guest depth and stencil have
     // separate allocations. Buffer writes must refresh only its associated aspect.
     if (image.depth_id) {
@@ -783,7 +785,7 @@ void TextureCache::RefreshImage(Image& image) {
         stencil_info.mips_layout[0].offset = 0;
         T487::EndCategory(scheduler);
         const auto [buffer, offset] =
-            [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
+            [&] { T3157::Scope scope(T3157::Detile); T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
             return tile_manager.DetileImage(source->Handle(), source_offset, stencil_info, true); }();
         T487::BeginCategory(scheduler, T487::Category::StencilCopy);
         const vk::BufferMemoryBarrier2 barrier{
@@ -938,13 +940,13 @@ void TextureCache::RefreshImage(Image& image) {
     }
 #endif
     const auto [buffer, offset] =
-        [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
+        [&] { T3157::Scope scope(T3157::Detile); T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
             return tile_manager.DetileImage(in_buffer->Handle(), in_offset, image.info); }();
     for (auto& copy : image_copies) {
         copy.bufferOffset += offset;
     }
 
-    image.Upload(image_copies, buffer, offset);
+    {T3157::Scope scope(T3157::Upload);image.Upload(image_copies, buffer, offset);}
     T487::EndCategory(scheduler);
 }
 
@@ -2009,6 +2011,7 @@ bool TextureCache::HasGpuModifiedImageInRegion(VAddr addr, size_t size) {
 }
 
 void TextureCache::RefreshImage(Image& image) {
+    T3157::Scope scope(T3157::Textures);
     // Stencil is tracked by a proxy image because guest depth and stencil have
     // separate allocations. Buffer writes must refresh only its associated aspect.
     if (image.depth_id) {
@@ -2040,7 +2043,7 @@ void TextureCache::RefreshImage(Image& image) {
         stencil_info.mips_layout[0].offset = 0;
         T487::EndCategory(scheduler);
         const auto [buffer, offset] =
-            [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
+            [&] { T3157::Scope scope(T3157::Detile); T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
             return tile_manager.DetileImage(source->Handle(), source_offset, stencil_info, true); }();
         T487::BeginCategory(scheduler, T487::Category::StencilCopy);
         const vk::BufferMemoryBarrier2 barrier{
@@ -2195,13 +2198,13 @@ void TextureCache::RefreshImage(Image& image) {
     }
 #endif
     const auto [buffer, offset] =
-        [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
+        [&] { T3157::Scope scope(T3157::Detile); T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
             return tile_manager.DetileImage(in_buffer->Handle(), in_offset, image.info); }();
     for (auto& copy : image_copies) {
         copy.bufferOffset += offset;
     }
 
-    image.Upload(image_copies, buffer, offset);
+    {T3157::Scope scope(T3157::Upload);image.Upload(image_copies, buffer, offset);}
     T487::EndCategory(scheduler);
 }
 

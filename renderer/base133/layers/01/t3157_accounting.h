@@ -4,11 +4,11 @@
 #include <cstdint>
 #include <limits>
 namespace T3157 {
-enum Kind:unsigned {Gap,Rest,Packet,Draw,OnSubmit,Flush,Instrumentation,Kinds};
+enum Kind:unsigned {Gap,Rest,Packet,Draw,OnSubmit,Flush,Instrumentation,Pipeline,State,Textures,Upload,Detile,QueueFlush,SchedulerWait,WaitRegMem,Driver,Kinds};
 struct Point {uint64_t ticks{},wall{},frequency{},handle{};unsigned result{};};
 struct Context {uint64_t ticket{},packet{},draw{};unsigned route{},opcode=257,kind=Gap;};
-struct Bin {uint64_t ticks{},wall{},intervals{};};
-struct Opcode {std::array<Bin,Kinds> exclusive{};uint64_t packets{},draw_calls{},emitted_calls{},omitted_calls{},command_capacity{};bool dynamic_count{};};
+struct Bin {uint64_t ticks{},wall{},intervals{},calls{};};
+struct Opcode {std::array<Bin,Kinds> exclusive{};uint64_t suspensions{},suspended_wall_ns{},packets{},draw_calls{},emitted_calls{},omitted_calls{},command_capacity{};bool dynamic_count{};};
 struct Ticket {uint64_t id{};std::array<Opcode,4*258> opcodes{};};
 struct Identity {uint64_t packet{},draw{},ticket{};unsigned route{},opcode{};uint64_t capacity{};bool emitted{},dynamic{},resolved{};};
 // Timing is aggregated, never limited to the old 4096 sampled observations.
@@ -33,7 +33,7 @@ template<unsigned IdCapacity=262144> struct Ledger {
   last=p;
  }
  // Caller reads CP once at each boundary. No nanosecond rounding enters the sums.
- void begin(Point p){if(in_transition)invalid=true;charge(p);in_transition=true;context.kind=Instrumentation;}
+ void begin(Point p){if(in_transition)invalid=true;charge(p);in_transition=true;context.kind=Instrumentation;add(scope[Instrumentation].calls,1);if(auto* b=bin(context))add(b->exclusive[Instrumentation].calls,1);}
  void end(Point p,Context next){if(!in_transition)invalid=true;charge(p);context=next;in_transition=false;}
  uint64_t packet(Context c){if(!bin(c)){invalid=true;return 0;}if(next_packet==UINT64_MAX){overflow=true;return 0;}uint64_t id=++next_packet;auto* b=bin(c);add(b->packets,1);identity({id,0,c.ticket,c.route,c.opcode,0,false,false});return id;}
  uint64_t draw(Context c,uint64_t capacity,bool dynamic){auto* b=bin(c);if(!b||!c.packet){invalid=true;return 0;}if(next_draw==UINT64_MAX){overflow=true;return 0;}uint64_t id=++next_draw;add(b->draw_calls,1);add(b->command_capacity,capacity);b->dynamic_count|=dynamic;identity({c.packet,id,c.ticket,c.route,c.opcode,capacity,false,dynamic});return id;}

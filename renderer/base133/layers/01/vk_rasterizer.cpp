@@ -143,6 +143,7 @@ bool Rasterizer::FilterDraw() {
 }
 
 void Rasterizer::PrepareRenderState(const GraphicsPipeline* pipeline) {
+    T3157::Scope scope(T3157::State);
     // Prefetch render targets to handle overlaps with bound textures (e.g. mipgen)
     const auto& key = pipeline->GetGraphicsKey();
     const auto& regs = liverpool->regs;
@@ -225,6 +226,7 @@ void Rasterizer::EliminateFastClear() {
 }
 
 void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
+    T3157::Scope draw_scope(T3157::Draw,0,257,1);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -238,7 +240,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     }
 
     const auto& regs = liverpool->regs;
-    const GraphicsPipeline* pipeline = pipeline_cache.GetGraphicsPipeline();
+    const GraphicsPipeline* pipeline = [&]{T3157::Scope scope(T3157::Pipeline);return pipeline_cache.GetGraphicsPipeline();}();
     if (!pipeline) {
         return;
     }
@@ -254,7 +256,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
         buffer_cache.BindIndexBuffer(index_offset, buffer_barriers);
     }
 
-    pipeline->BindResources(set_writes, buffer_barriers, push_data);
+    {T3157::Scope scope(T3157::Textures);pipeline->BindResources(set_writes, buffer_barriers, push_data);}
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
     if (T487::Active()) {
@@ -272,12 +274,12 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     if (is_indexed) {
         cmdbuf.drawIndexed(regs.num_indices, regs.num_instances.NumInstances(), 0,
                            s32(vertex_offset), instance_offset);
-    preparation115.Consumed(scheduler.CurrentTick());
+    draw_scope.Emitted(); preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
     } else {
         cmdbuf.draw(regs.num_indices, regs.num_instances.NumInstances(), vertex_offset,
                     instance_offset);
-    preparation115.Consumed(scheduler.CurrentTick());
+    draw_scope.Emitted(); preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
     }
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
@@ -289,6 +291,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
 
 void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u32 stride,
                               u32 max_count, VAddr count_address) {
+    T3157::Scope draw_scope(T3157::Draw,0,257,max_count,0,count_address!=0);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -301,7 +304,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         return;
     }
 
-    const GraphicsPipeline* pipeline = pipeline_cache.GetGraphicsPipeline();
+    const GraphicsPipeline* pipeline = [&]{T3157::Scope scope(T3157::Pipeline);return pipeline_cache.GetGraphicsPipeline();}();
     if (!pipeline) {
         return;
     }
@@ -337,7 +340,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         }
     }
 
-    pipeline->BindResources(set_writes, buffer_barriers, push_data);
+    {T3157::Scope scope(T3157::Textures);pipeline->BindResources(set_writes, buffer_barriers, push_data);}
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
     if (T487::Active()) {
@@ -357,11 +360,11 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         if (count_address != 0) {
             cmdbuf.drawIndexedIndirectCount(buffer->Handle(), base, count_buffer->Handle(),
                                             count_base, max_count, stride);
-    preparation115.Consumed(scheduler.CurrentTick());
+    draw_scope.Emitted(); preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         } else {
             cmdbuf.drawIndexedIndirect(buffer->Handle(), base, max_count, stride);
-    preparation115.Consumed(scheduler.CurrentTick());
+    draw_scope.Emitted(); preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         }
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
@@ -373,11 +376,11 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         if (count_address != 0) {
             cmdbuf.drawIndirectCount(buffer->Handle(), base, count_buffer->Handle(), count_base,
                                      max_count, stride);
-    preparation115.Consumed(scheduler.CurrentTick());
+    draw_scope.Emitted(); preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         } else {
             cmdbuf.drawIndirect(buffer->Handle(), base, max_count, stride);
-    preparation115.Consumed(scheduler.CurrentTick());
+    draw_scope.Emitted(); preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         }
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
@@ -398,7 +401,7 @@ void Rasterizer::DispatchDirect() {
     scheduler.PopPendingOperationsCached();
 
     const auto& cs_program = liverpool->GetCsRegs();
-    const ComputePipeline* pipeline = pipeline_cache.GetComputePipeline();
+    const ComputePipeline* pipeline = [&]{T3157::Scope scope(T3157::Pipeline);return pipeline_cache.GetComputePipeline();}();
     if (!pipeline) {
         return;
     }
@@ -413,7 +416,7 @@ void Rasterizer::DispatchDirect() {
     }
 
     scheduler.EndRendering();
-    pipeline->BindResources(set_writes, buffer_barriers, push_data);
+    {T3157::Scope scope(T3157::Textures);pipeline->BindResources(set_writes, buffer_barriers, push_data);}
 
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, pipeline->Handle());
@@ -441,7 +444,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     scheduler.PopPendingOperationsCached();
 
     const auto& cs_program = liverpool->GetCsRegs();
-    const ComputePipeline* pipeline = pipeline_cache.GetComputePipeline();
+    const ComputePipeline* pipeline = [&]{T3157::Scope scope(T3157::Pipeline);return pipeline_cache.GetComputePipeline();}();
     if (!pipeline) {
         return;
     }
@@ -458,7 +461,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     }
 
     scheduler.EndRendering();
-    pipeline->BindResources(set_writes, buffer_barriers, push_data);
+    {T3157::Scope scope(T3157::Textures);pipeline->BindResources(set_writes, buffer_barriers, push_data);}
 
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, pipeline->Handle());
@@ -477,6 +480,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
 }
 
 void Rasterizer::FlushPeriodically() {
+    T3157::Scope scope(T3157::Flush);
     if (submit_draw_interval == 0) {
         return;
     }
@@ -530,6 +534,7 @@ void Rasterizer::OnSubmit() {
 }
 
 bool Rasterizer::BindResources(const Pipeline* pipeline) {
+    T3157::Scope scope(T3157::Textures);
     T1285::consumer=false;
     if (IsComputeImageCopy(pipeline) || IsComputeMetaClear(pipeline) ||
         IsComputeImageClear(pipeline)) {
@@ -1368,6 +1373,7 @@ void Rasterizer::UnmapMemory(VAddr addr, u64 size) {
 }
 
 void Rasterizer::UpdateDynamicState(const GraphicsPipeline* pipeline, const bool is_indexed) const {
+    T3157::Scope scope(T3157::State);
     UpdateViewportScissorState();
     UpdateDepthStencilState();
     UpdatePrimitiveState(is_indexed);
@@ -1825,6 +1831,7 @@ bool Rasterizer::FilterDraw() {
 }
 
 void Rasterizer::PrepareRenderState(const GraphicsPipeline* pipeline) {
+    T3157::Scope scope(T3157::State);
     // Prefetch render targets to handle overlaps with bound textures (e.g. mipgen)
     const auto& key = pipeline->GetGraphicsKey();
     const auto& regs = liverpool->regs;
@@ -1907,6 +1914,7 @@ void Rasterizer::EliminateFastClear() {
 }
 
 void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
+    T3157::Scope draw_scope(T3157::Draw,0,257,1);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -1919,7 +1927,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     }
 
     const auto& regs = liverpool->regs;
-    const GraphicsPipeline* pipeline = pipeline_cache.GetGraphicsPipeline();
+    const GraphicsPipeline* pipeline = [&]{T3157::Scope scope(T3157::Pipeline);return pipeline_cache.GetGraphicsPipeline();}();
     if (!pipeline) {
         return;
     }
@@ -1935,7 +1943,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
         buffer_cache.BindIndexBuffer(index_offset, buffer_barriers);
     }
 
-    pipeline->BindResources(set_writes, buffer_barriers, push_data);
+    {T3157::Scope scope(T3157::Textures);pipeline->BindResources(set_writes, buffer_barriers, push_data);}
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
 
@@ -1949,12 +1957,12 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     if (is_indexed) {
         cmdbuf.drawIndexed(regs.num_indices, regs.num_instances.NumInstances(), 0,
                            s32(vertex_offset), instance_offset);
-    preparation115.Consumed(scheduler.CurrentTick());
+    draw_scope.Emitted(); preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
     } else {
         cmdbuf.draw(regs.num_indices, regs.num_instances.NumInstances(), vertex_offset,
                     instance_offset);
-    preparation115.Consumed(scheduler.CurrentTick());
+    draw_scope.Emitted(); preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
     }
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
@@ -1965,6 +1973,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
 
 void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u32 stride,
                               u32 max_count, VAddr count_address) {
+    T3157::Scope draw_scope(T3157::Draw,0,257,max_count,0,count_address!=0);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -1976,7 +1985,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         return;
     }
 
-    const GraphicsPipeline* pipeline = pipeline_cache.GetGraphicsPipeline();
+    const GraphicsPipeline* pipeline = [&]{T3157::Scope scope(T3157::Pipeline);return pipeline_cache.GetGraphicsPipeline();}();
     if (!pipeline) {
         return;
     }
@@ -2012,7 +2021,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         }
     }
 
-    pipeline->BindResources(set_writes, buffer_barriers, push_data);
+    {T3157::Scope scope(T3157::Textures);pipeline->BindResources(set_writes, buffer_barriers, push_data);}
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
 
@@ -2028,11 +2037,11 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         if (count_address != 0) {
             cmdbuf.drawIndexedIndirectCount(buffer->Handle(), base, count_buffer->Handle(),
                                             count_base, max_count, stride);
-    preparation115.Consumed(scheduler.CurrentTick());
+    draw_scope.Emitted(); preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         } else {
             cmdbuf.drawIndexedIndirect(buffer->Handle(), base, max_count, stride);
-    preparation115.Consumed(scheduler.CurrentTick());
+    draw_scope.Emitted(); preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         }
         if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
@@ -2043,11 +2052,11 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         if (count_address != 0) {
             cmdbuf.drawIndirectCount(buffer->Handle(), base, count_buffer->Handle(), count_base,
                                      max_count, stride);
-    preparation115.Consumed(scheduler.CurrentTick());
+    draw_scope.Emitted(); preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         } else {
             cmdbuf.drawIndirect(buffer->Handle(), base, max_count, stride);
-    preparation115.Consumed(scheduler.CurrentTick());
+    draw_scope.Emitted(); preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         }
         if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
@@ -2066,7 +2075,7 @@ void Rasterizer::DispatchDirect() {
     scheduler.PopPendingOperationsCached();
 
     const auto& cs_program = liverpool->GetCsRegs();
-    const ComputePipeline* pipeline = pipeline_cache.GetComputePipeline();
+    const ComputePipeline* pipeline = [&]{T3157::Scope scope(T3157::Pipeline);return pipeline_cache.GetComputePipeline();}();
     if (!pipeline) {
         return;
     }
@@ -2081,7 +2090,7 @@ void Rasterizer::DispatchDirect() {
     }
 
     scheduler.EndRendering();
-    pipeline->BindResources(set_writes, buffer_barriers, push_data);
+    {T3157::Scope scope(T3157::Textures);pipeline->BindResources(set_writes, buffer_barriers, push_data);}
 
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, pipeline->Handle());
@@ -2105,7 +2114,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     scheduler.PopPendingOperationsCached();
 
     const auto& cs_program = liverpool->GetCsRegs();
-    const ComputePipeline* pipeline = pipeline_cache.GetComputePipeline();
+    const ComputePipeline* pipeline = [&]{T3157::Scope scope(T3157::Pipeline);return pipeline_cache.GetComputePipeline();}();
     if (!pipeline) {
         return;
     }
@@ -2122,7 +2131,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     }
 
     scheduler.EndRendering();
-    pipeline->BindResources(set_writes, buffer_barriers, push_data);
+    {T3157::Scope scope(T3157::Textures);pipeline->BindResources(set_writes, buffer_barriers, push_data);}
 
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, pipeline->Handle());
@@ -2138,6 +2147,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
 }
 
 void Rasterizer::FlushPeriodically() {
+    T3157::Scope scope(T3157::Flush);
     if (submit_draw_interval == 0) {
         return;
     }
@@ -2191,6 +2201,7 @@ void Rasterizer::OnSubmit() {
 }
 
 bool Rasterizer::BindResources(const Pipeline* pipeline) {
+    T3157::Scope scope(T3157::Textures);
     T1285::consumer=false;
     if (IsComputeImageCopy(pipeline) || IsComputeMetaClear(pipeline) ||
         IsComputeImageClear(pipeline)) {
@@ -3029,6 +3040,7 @@ void Rasterizer::UnmapMemory(VAddr addr, u64 size) {
 }
 
 void Rasterizer::UpdateDynamicState(const GraphicsPipeline* pipeline, const bool is_indexed) const {
+    T3157::Scope scope(T3157::State);
     UpdateViewportScissorState();
     UpdateDepthStencilState();
     UpdatePrimitiveState(is_indexed);
