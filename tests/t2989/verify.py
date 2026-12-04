@@ -17,16 +17,22 @@ for name in ['entry-16777219','entry-1000000000']:
   if l.startswith('CTOR_RETURN '):
    f=fields(l);assert int(f['ordinal'])==len(returns)+1;entry=enters[len(returns)];assert f['slot']==entry['slot'] and f['target']==entry['target'] and f['pc']=='74' and f['rsp']=='2faffb8';assert int(f['new_callbacks'])==int(f['pending'])-int(entry['pending']);returns.append(f)
  boundary=next(l for l in lines if l.startswith('T2989_BOUNDARY'));cpu=next(l for l in lines if l.startswith('CPU '));pending=[l for l in lines if l.startswith('BOUNDARY_PENDING')]
- assert len(returns)==20 and len(enters)==21
- assert 'reason=unresolved real import pc=1cf4900' in boundary and len(pending)==19
- assert 'rsp=2faf8a0' in cpu
- assert any(l.startswith('BOUNDARY_STACK address=2faf8a0 value=6bbb60') for l in lines)
- unresolved=next(l for l in lines if l.startswith('UNRESOLVED_IMPORT'));assert 'nid=WkkeywLJcgU name=wcslen binding=1 slot=259ab90' in unresolved
+ assert len(returns)>=20 and len(enters)>=21
+ inputs=[l for l in lines if l.startswith('WCSLEN_INPUT ')];results=[l for l in lines if l.startswith('WCSLEN_RESULT ')];resumes=[l for l in lines if l.startswith('WCSLEN_RETURN_PASS ')]
+ assert inputs and len(inputs)==len(results)==len(resumes)
+ for inp,res in zip(inputs,results):
+  f=fields(inp);v=fields(res);raw=bytes.fromhex(f['bytes']);units=struct.unpack('<'+'H'*(len(raw)//2),raw)
+  assert units[-1]==0 and all(units[:-1]);assert len(units)-1==int(f['units'])==int(v['units'])==int(v['result'])
+  assert f['resume']==v['resume']=='6bbb60' and f['pending']==v['pending']=='19'
+ assert 'address=1e3276e' in inputs[0]
+ unresolved=next((l for l in lines if l.startswith('UNRESOLVED_IMPORT')),None)
  assert len(pending)==int(fields(boundary)['pending'])
  assert int(returns[1]['rax'],16)==int(name.split('-')[1])
  assert int(fields(boundary)['returned'])==len(returns) and int(fields(boundary)['entered'])==len(enters)
  assert len(pending)>=int(returns[-1]['pending'])
- traces.append(dict(name=name,boundary=boundary,unresolved_import=unresolved,cpu=cpu,pending=pending,constructors_entered=enters,constructors_returned=returns,changed_byte_writes=sum(l.startswith('MEM_CHANGE') for l in lines)))
+ traces.append(dict(name=name,boundary=boundary,unresolved_import=unresolved,wcslen_inputs=inputs,wcslen_results=results,wcslen_resumes=resumes,cpu=cpu,pending=pending,constructors_entered=enters,constructors_returned=returns,changed_byte_writes=sum(l.startswith('MEM_CHANGE') for l in lines)))
+assert traces[0]['wcslen_inputs']==traces[1]['wcslen_inputs']
+assert traces[0]['wcslen_results']==traces[1]['wcslen_results']
 assert traces[0]['constructors_entered']==traces[1]['constructors_entered']
 # Second constructor returns the selected frequency; compare other RAX values exactly.
 def comparable(rows):return [{k:v for k,v in row.items() if not(k=='rax' and row['ordinal']=='2')} for row in rows]

@@ -3,6 +3,9 @@
 #include "atexit_registry.h"
 #include "guest_provider.h"
 extern "C" {
+#include "lift_hle_route.h"
+}
+extern "C" {
 #include "lift_guest_arena.h"
 #include "import_map.h"
 void __real_host_shim_hit(const void*,uint64_t,LiftHleCall*);
@@ -50,6 +53,7 @@ void trace_guest_write(uint64_t a,const void*src,size_t n){if(!batch_trace)retur
 void* traced_memcpy(void*dst,const void*src,size_t n){uintptr_t a=(uintptr_t)dst,base=(uintptr_t)guest;if(a>=base&&a-base<LIFT_GUEST_SIZE&&n<=LIFT_GUEST_SIZE-(a-base))trace_guest_write(a-base,src,n);return memcpy(dst,src,n);}
 static GuestContext helper_entry;static uint64_t old_head;static uint8_t old_flags;
 static bool step(Executor&e,GuestContext&c){
+ if(continuous&&c.rip==0x6bbb60){assert(c.rsp==0x2faf8a8&&pending_count()==19);puts("WCSLEN_RETURN_PASS pc=6bbb60 rsp=2faf8a8 pending=19");}
  if(continuous&&c.rip==0x72)batch_trace=true;
  if(batch_trace)printf("BATCH_STEP pc=%llx rsp=%llx stacked=%llx pending=%zu\n",(unsigned long long)c.rip,(unsigned long long)c.rsp,(unsigned long long)word(c.rsp),pending_count());
  if(c.rip==0x96c090){third_trace=true;third_entry=c;}
@@ -99,7 +103,7 @@ static void capture_wcslen(){
  printf(" units=%zu unit_bytes=2 terminator_included=1\n",n);
 }
 static bool resolve(uint64_t pc,Route&r){
- if(pc==0x1cf4900)capture_wcslen();
+ if(pc==0x1cf4900){capture_wcslen();const auto *i=me1_import_by_entry(pc);assert(i&&i->slot_vaddr==0x259ab90&&!strcmp(i->nid,"WkkeywLJcgU")&&!strcmp(i->resolved_name,"wcslen"));r={"wcslen",pc,LIFT_OP_wcslen};return true;}
  if(pc==0x1cf6380)return false;
  if(resolve_atexit(pc,r))return true;
  const auto *imp=me1_import_by_entry(pc);
@@ -109,6 +113,9 @@ static bool resolve(uint64_t pc,Route&r){
  return true;
 }
 static uint64_t provider(Executor&e,const Route&r,const uint64_t*a,LiftHleResult&out){
+ if(r.site==0x1cf4900){assert(r.operation==LIFT_OP_wcslen);size_t n=0;uint16_t u;do{assert(a[5]+2*n+2<=LIFT_GUEST_SIZE);memcpy(&u,guest+a[5]+2*n,2);if(u)n++;}while(u);
+ LiftHleCall frame{};memcpy(frame.args,a,sizeof frame.args);__real_host_shim_hit(nullptr,r.site,&frame);out=frame.result;assert(out.value==n);printf("WCSLEN_RESULT units=%zu result=%llu resume=%llx pending=%zu\n",n,(unsigned long long)out.value,(unsigned long long)word(a[7]),pending_count());return out.value;}
+
  if(r.site==0x1cf6760){assert(!strcmp(r.name,"sceKernelGetProcessTimeCounterFrequency"));++frequency_calls;printf("FREQUENCY_FIXTURE site=1cf6760 hz=%llu\n",(unsigned long long)frequency);return frequency;}
  if(r.site==0x1cf4a40){size_t before=registry.size();auto rc=dispatch_atexit(registry,r,a);if(rc!=0)stop("atexit registration capacity or rejection",r.site);assert(registry.size()==before+1);printf("CXA_REGISTER type=2 pc=%llx arg=%llx dso=%llx return=0 resume=%llx pending=%zu\n",(unsigned long long)a[5],(unsigned long long)a[4],(unsigned long long)a[3],(unsigned long long)word(a[7]),registry.size());return rc;}
  if(r.site==0x1cf6390){const uint64_t pcs[]={0x2f00040,0x1cf4860};if(registrations<2)assert(a[5]==pcs[registrations]);uint64_t rc=dispatch_atexit(registry,r,a);if(rc!=0)stop("atexit registration capacity or rejection",r.site);printf("STARTUP_REGISTER ordinal=%u pc=%llx return=0 pending=%zu\n",registrations,(unsigned long long)a[5],registry.size());registrations++;return rc;}
