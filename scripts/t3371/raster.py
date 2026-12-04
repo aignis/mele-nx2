@@ -1,0 +1,14 @@
+import json,hashlib,subprocess,re,struct,zlib
+from pathlib import Path
+R=Path('/mnt/v/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2];O=R/'out/t3371';O.mkdir(exist_ok=True);B=Path('/tmp/me1-build/t3371');B.mkdir(parents=True,exist_ok=True)
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+expected='d5d29563c641d1551f4bbf018ad3fe69e37783a2a28827657a6d774a11b61f16';nro=R/'out/t3350/T3350-JOINT-ME1.nro';assert sha(nro)==expected
+texts=re.findall(r'return "(SCENE:[^"]+)"', (W/'runtime/switch/source/lift_scene_observe.c').read_text());assert len(texts)==5
+code='#define VK_NO_PROTOTYPES\n#include "t8_fps_hud.h"\n#include <vector>\n#include <cstdio>\nint main(){const char* texts[]={'+','.join(json.dumps(t)for t in texts)+'};for(unsigned i=0;i<5;i++){auto r=T8::FpsHud::ComputeRect({1280,720},strlen(texts[i]),1);std::vector<uint8_t> p(T8::FpsHud::kStagingBytes);T8::FpsHud::RasterizeBanner(p.data(),r,texts[i],false,false);char name[32];sprintf(name,"scene-%u.rgb",i);FILE*f=fopen(name,"wb");for(unsigned y=0;y<720;y++)for(unsigned x=0;x<1280;x++){unsigned char rgb[3]={35,35,35};if(x<r.w&&y<r.h)for(unsigned c=0;c<3;c++)rgb[c]=p[(y*r.w+x)*4+c];fwrite(rgb,1,3,f);}fclose(f);printf("%u %u %u %s\\n",i,r.w,r.h,texts[i]);}}'
+(B/'raster.cpp').write_text(code);cmd=['g++','-std=c++23','-O1','-I'+str(W/'renderer/base133/layers/01'),'-I'+str(W/'runtime/switch/source'),str(B/'raster.cpp'),'-o',str(B/'raster')];p=subprocess.run(cmd,capture_output=True,text=True);assert p.returncode==0,p.stderr
+p=subprocess.run([str(B/'raster')],cwd=B,capture_output=True,text=True);assert p.returncode==0;pictures=[]
+def chunk(t,b):return struct.pack('>I',len(b))+t+b+struct.pack('>I',zlib.crc32(t+b)&0xffffffff)
+for i,t in enumerate(texts):
+ rgb=(B/f'scene-{i}.rgb').read_bytes();raw=b''.join(b'\0'+rgb[y*3840:(y+1)*3840]for y in range(720));png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',1280,720,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(raw))+chunk(b'IEND',b'');out=R/f'out/png/t3371-scene-{i}.png';out.write_bytes(png);pictures.append(dict(text=t,path=str(out),sha256=sha(out)))
+assert sha(nro)==expected
+(O/'receipt.json').write_text(json.dumps(dict(task='T3371',nro_sha256=expected,status='RASTERIZED_PENDING_INSPECTION',menu_open=False,monitor_enabled=False,images=pictures,raster_header_sha256=sha(W/'renderer/base133/layers/01/t8_fps_hud.h'),scene_source_sha256=sha(W/'runtime/switch/source/lift_scene_observe.c'),retained_visual_receipt_sha256=sha(R/'out/t3369/visual-receipt.json'),limits=['Linux rasterizer with exact scene literals; isolated auxiliary text, not NRO/physical execution.','Capture HUD returns before scene text: auxiliary scene messages do not replace accredited capture progress/status.','Existing six phase images retained without rerunning.']),indent=2));print(p.stdout)
