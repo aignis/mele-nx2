@@ -19,7 +19,7 @@ assert (a.strict_out/'source/bank.cpp').read_bytes()==blob('scripts/t2958/bank.c
 for row in strict['runs']:assert sha((a.strict_out/row['log']).read_bytes())==row['sha256']
 a.out.mkdir(parents=True,exist_ok=False)
 bank=a.out/'bank.cpp';bank.write_bytes(blob('scripts/t2969/bank.cpp'))
-assert bank.read_bytes()==Path(__file__).with_name('bank.cpp').read_bytes()
+assert bank.read_bytes()==Path(__file__).with_name('bank.cpp').read_bytes().replace(b'\r\n',b'\n')
 cmd=[x for x in strict['command'] if not x.endswith(('/tree.cpp','/candidate.cpp'))]
 cmd=[str(bank) if x.endswith('/bank.cpp') else x for x in cmd]
 cmd[cmd.index('-o')+1]=str(a.out/'boundary.elf')
