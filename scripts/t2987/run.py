@@ -44,7 +44,7 @@ for m in ['f4','block']:
  run(['aarch64-linux-gnu-objdump','-d','-C',str(out/(m+'.elf'))],m+'.dis')
  with open('/home/icasula/qemu-bank.lock','a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX)
-  r=run(['qemu-aarch64-static','-cpu','max',str(out/(m+'.elf'))],m+'.log') if False else subprocess.run(['qemu-aarch64-static','-cpu','max',str(out/(m+'.elf'))],env={**os.environ,'ME1_TIMING_REPEATS':'1'},capture_output=True,text=True,timeout=600)
+  r=subprocess.run(['qemu-aarch64-static','-cpu','max',str(out/(m+'.elf'))],env={**os.environ,'ME1_TIMING_REPEATS':'1'},capture_output=True,text=True,timeout=600)
  (out/(m+'.log')).write_text(r.stdout+r.stderr);assert r.returncode==0,(m,r.stdout,r.stderr);results.append(r.stdout)
 (out/'receipt.json').write_text(json.dumps(dict(task='T2987',source_parent='363a7971',original_hashes=proof['binaries'],inputs={q.name:sha(q) for q in src.iterdir() if q.is_file()},binaries={m:sha(out/(m+'.elf')) for m in ['f4','block']},results=results,units='CNTVCT ticks, not nanoseconds; QEMU functional only'),indent=2))
 print('PASS',results)
