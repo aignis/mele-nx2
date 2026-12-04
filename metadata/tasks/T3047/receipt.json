@@ -1,0 +1,253 @@
+{
+  "task": "T3047",
+  "status": "PASS_FULL_ISA_ELF_NRO_WITH_GUARDED_LIBGCC_EXCEPTION",
+  "NRO_sha256": "e92cadd2689add198e43722d38f802210a0d186717ec03675d5ab685976fc30a",
+  "ELF_sha256": "090500e4c4d436d191731432e3a969d138a098d2a2f3bd8cca6e7894aeaf1d48",
+  "auditor": "out/t3047/audit.json",
+  "auditor_sha256": "df0376dc8728b060cabd8613ea1740080809c0280c6d9c2aef91d7775b1750cc",
+  "parameterization_sha256": "8a5efa5887b2306c4ba235732bef09e6ab2fbc03a0a8e8b41346bda5cd69ca91",
+  "coverage": {
+    "scanned_words": 11077730,
+    "executable_bytes": 44310920,
+    "segments": [
+      {
+        "address": "0x0",
+        "bytes": 44310920,
+        "section_bytes": 44310920
+      }
+    ],
+    "all_executable_segments_covered": true,
+    "loaded_sections_bound_to_NRO": 21
+  },
+  "five_fixed": [
+    {
+      "old_address": "0x2a0a664",
+      "function": "execute_stack_op",
+      "new_function_address": "0x33d6c0",
+      "new_function_size": 2008,
+      "CNTD_absent": true
+    },
+    {
+      "old_address": "0x2a0a670",
+      "function": "execute_stack_op",
+      "new_function_address": "0x33d6c0",
+      "new_function_size": 2008,
+      "CNTD_absent": true
+    },
+    {
+      "old_address": "0x2a0ab18",
+      "function": "uw_update_context_1",
+      "new_function_address": "0x33dea0",
+      "new_function_size": 792,
+      "CNTD_absent": true
+    },
+    {
+      "old_address": "0x2a0ab7c",
+      "function": "uw_update_context_1",
+      "new_function_address": "0x33dea0",
+      "new_function_size": 792,
+      "CNTD_absent": true
+    },
+    {
+      "old_address": "0x2a0aca0",
+      "function": "uw_update_context",
+      "new_function_address": "0x33e1c0",
+      "new_function_size": 272,
+      "CNTD_absent": true
+    }
+  ],
+  "helper": {
+    "guard": [
+      {
+        "function": "__libgcc_arm_tpidr2_save",
+        "flag": "0x30c0310",
+        "flag_zero_readonly": true,
+        "branch_to_ret": "0x2a0e974"
+      },
+      {
+        "function": "__libgcc_arm_za_disable",
+        "flag": "0x30c0310",
+        "flag_zero_readonly": true,
+        "branch_to_ret": "0x2a0e87c"
+      }
+    ],
+    "direct_external_entries": [
+      {
+        "source": "0x2a0e86c",
+        "function": "__libgcc_arm_za_disable",
+        "target": "0x2a0e8f0",
+        "asm": "bl\t0x2a0e8f0 <__libgcc_arm_tpidr2_save>"
+      }
+    ],
+    "direct_internal_entries": [
+      {
+        "source": "0x2a0e8f8",
+        "function": "__libgcc_arm_tpidr2_save",
+        "target": "0x2a0e974",
+        "asm": "cbz\tw14, 0x2a0e974 <__libgcc_arm_tpidr2_save+0x84>"
+      },
+      {
+        "source": "0x2a0e900",
+        "function": "__libgcc_arm_tpidr2_save",
+        "target": "0x2a0e974",
+        "asm": "cbz\tx14, 0x2a0e974 <__libgcc_arm_tpidr2_save+0x84>"
+      },
+      {
+        "source": "0x2a0e910",
+        "function": "__libgcc_arm_tpidr2_save",
+        "target": "0x2a0e978",
+        "asm": "cbnz\tw15, 0x2a0e978 <__libgcc_arm_tpidr2_save+0x88>"
+      },
+      {
+        "source": "0x2a0e918",
+        "function": "__libgcc_arm_tpidr2_save",
+        "target": "0x2a0e974",
+        "asm": "cbz\tx16, 0x2a0e974 <__libgcc_arm_tpidr2_save+0x84>"
+      },
+      {
+        "source": "0x2a0e920",
+        "function": "__libgcc_arm_tpidr2_save",
+        "target": "0x2a0e974",
+        "asm": "cbz\tw17, 0x2a0e974 <__libgcc_arm_tpidr2_save+0x84>"
+      },
+      {
+        "source": "0x2a0e970",
+        "function": "__libgcc_arm_tpidr2_save",
+        "target": "0x2a0e924",
+        "asm": "b.hi\t0x2a0e924 <__libgcc_arm_tpidr2_save+0x34>"
+      }
+    ],
+    "relocated_pointers": [],
+    "interior_exported_symbols": []
+  },
+  "exceptions": [
+    {
+      "function": "__libgcc_arm_za_disable",
+      "address": "0x2a0e874",
+      "opcode": "d503447f",
+      "asm": "smstop\tza"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e924",
+      "opcode": "e1206200",
+      "asm": "str\tza[w15, 0], [x16]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e928",
+      "opcode": "e1206201",
+      "asm": "str\tza[w15, 1], [x16, #0x1, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e92c",
+      "opcode": "e1206202",
+      "asm": "str\tza[w15, 2], [x16, #0x2, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e930",
+      "opcode": "e1206203",
+      "asm": "str\tza[w15, 3], [x16, #0x3, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e934",
+      "opcode": "e1206204",
+      "asm": "str\tza[w15, 4], [x16, #0x4, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e938",
+      "opcode": "e1206205",
+      "asm": "str\tza[w15, 5], [x16, #0x5, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e93c",
+      "opcode": "e1206206",
+      "asm": "str\tza[w15, 6], [x16, #0x6, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e940",
+      "opcode": "e1206207",
+      "asm": "str\tza[w15, 7], [x16, #0x7, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e944",
+      "opcode": "e1206208",
+      "asm": "str\tza[w15, 8], [x16, #0x8, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e948",
+      "opcode": "e1206209",
+      "asm": "str\tza[w15, 9], [x16, #0x9, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e94c",
+      "opcode": "e120620a",
+      "asm": "str\tza[w15, 10], [x16, #0xa, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e950",
+      "opcode": "e120620b",
+      "asm": "str\tza[w15, 11], [x16, #0xb, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e954",
+      "opcode": "e120620c",
+      "asm": "str\tza[w15, 12], [x16, #0xc, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e958",
+      "opcode": "e120620d",
+      "asm": "str\tza[w15, 13], [x16, #0xd, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e95c",
+      "opcode": "e120620e",
+      "asm": "str\tza[w15, 14], [x16, #0xe, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e960",
+      "opcode": "e120620f",
+      "asm": "str\tza[w15, 15], [x16, #0xf, mul vl]"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e968",
+      "opcode": "04305a10",
+      "asm": "addsvl\tx16, x16, #0x10"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e980",
+      "opcode": "04e0e3f0",
+      "asm": "cntd\tx16"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "address": "0x2a0e988",
+      "opcode": "d503467f",
+      "asm": "smstop"
+    }
+  ],
+  "prohibited": 0,
+  "unknown": 0,
+  "unproved_sve": 0,
+  "limits": [
+    "Static direct branches, relocated pointers and exported-symbol entry census; cannot prove arbitrary computed runtime jump targets.",
+    "Guarded libgcc SME body retained; no SVE instruction in replacement unwinder.",
+    "No physical boot or gameplay correctness; source-object provenance remains partial."
+  ]
+}

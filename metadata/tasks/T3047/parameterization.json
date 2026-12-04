@@ -1,0 +1,10 @@
+{
+  "source_commit": "d251c3b564850c14ed777cab0c638838c5e121c2",
+  "source_sha256": "c0538b09a3c880610d219db7545ec8e04c00805e48883cbab8a01407e798ecb8",
+  "adapted_sha256": "9b4effe45d54ef67e142399ca496026daa57c472e38a0a1723f9407ae821def3",
+  "changes": [
+    "Candidate/output/task/hash parameters",
+    "Selected-input census remapped to restored T3019 objects plus explicit unwinder",
+    "Record direct branches into remaining helper; original ISA patterns and checks unchanged"
+  ]
+}
