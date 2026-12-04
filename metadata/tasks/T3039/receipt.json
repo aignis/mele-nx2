@@ -1,0 +1,140 @@
+{
+  "task": "T3039",
+  "delta_base": "50e039ae076d790431681088d545e9be8efe9bbe",
+  "source_commit": "1779fd577f6264f0bd7a296372ae0ee84745adf4",
+  "source_repo": "/mnt/v/masseffect/me1-sw2",
+  "objects": [
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3039-build/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "c6b2c9f2c3c0e373a032700062434fb05adad4492af3e0035824f77effd99bd8",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3039-build/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "86e483557c04dcb97b96a607b62fdafb08c40b3eec2924366bbc8ee0f2be8c5c",
+      "source": "/tmp/me1-build/t3039-switch/source/renderer/base133/layers/09/liverpool.cpp",
+      "source_sha256": "538b4351f289d96d93cba8e61eb7aecdc851514566bcf29bb0b34bea72aaf7d9"
+    },
+    {
+      "member": "r0v3_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3039-build/r0v3_capture.o",
+      "sha256": "8e1c5cd88b38601234ec1246ae912d38eae16eba29a11365bf5bc85c9d2fc514",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3039-build/r0v3_capture.o.receipt.json",
+      "receipt_sha256": "f90d387ce7e5de2b6a9b2be9c36bec40df413a5b1a125f2125769e4c97ae66fd",
+      "source": "/tmp/me1-build/t3039-switch/source/runtime/switch/source/t2736/capture.cpp",
+      "source_sha256": "19f0bc5dae89311d26ecc86d473d8bffa407e5bc930589bebd9f81323cee7a88"
+    },
+    {
+      "member": "t3018_profile.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3039-build/t3018_profile.o",
+      "sha256": "3342468bb5f1ea9f69252a3a8fa18da216db7d9fd55acbd46c7688fad5bb848d",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3039-build/t3018_profile.o.receipt.json",
+      "receipt_sha256": "eed3e0aed35a23f2c50e55b6c3dfc25e57d5d6798e24fb36fdf214b659b9d026",
+      "source": "/tmp/me1-build/t3039-switch/source/runtime/switch/source/t2736/profile.cpp",
+      "source_sha256": "be6d1285923a5e774abdb25d63f9682ab537d97bb2f21c1be021b4c9bcf5eff4"
+    },
+    {
+      "member": "t3039_cpu_sample.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3039-build/t3039_cpu_sample.o",
+      "sha256": "e98fae15c20c4deb318d78e9621393eddee19ae71bbb974ff1284f69f40a094b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3039-build/t3039_cpu_sample.o.receipt.json",
+      "receipt_sha256": "b5389d1ae10dd20ec9b1294a09d69b4b97a48f945cb29b8ff5574ad4f90d399b",
+      "source": "/tmp/me1-build/t3039-switch/source/runtime/switch/source/t2736/cpu_sample.cpp",
+      "source_sha256": "4fc73f7fa0116e1abb99d612775133167331315dae80677a4924f566bcad8c82"
+    }
+  ],
+  "verified_source_header_entries": 38,
+  "objects_compiled_commit": "1779fd577f6264f0bd7a296372ae0ee84745adf4",
+  "native_fixture_compiled_commit": "a7a1f0878643c35e2564d1a14b709ba53d171d9f",
+  "native_inputs_equal_final_commit": true,
+  "native_fixture": {
+    "path": "out/t3039-v2/fixture.elf",
+    "sha256": "2a4f56bc27db200eab1436bfdf2158d8090ce9c813af68b9bdbb19147c05edd7"
+  },
+  "result": {
+    "path": "out/t3039-v2/result.json",
+    "sha256": "e1328bca92f247cd347f4b497f796fd036da247fcc99a9cddd00fa19290791eb",
+    "command": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-plan-runtime/scripts/t3039/test.py a7a1f0878643c35e2564d1a14b709ba53d171d9f /mnt/v/masseffect/me1-sw2/out/t3039-v2"
+  },
+  "clock_contract": {
+    "requested": "T3037 CP executed time through ThreadTickCount",
+    "independently_checked": [
+      "Installed libounce switch/kernel/svc.h: InfoType_ThreadTickCount=25 and TickCountInfo_Total=UINT64_MAX",
+      "Installed libounce switch/kernel/thread.h: threadGetCurHandle",
+      "runtime/switch/source/lift_threads.c:1039-1054 already uses CP role handle and armGetSystemTickFreq with ThreadTickCount Total"
+    ],
+    "implementation": "Reads only registered LIFT_2C0_CP handle, verifies that it equals the calling thread handle; no wall-clock or alternate-thread fallback. Rejects zero frequency, API errors, handle/frequency changes and decreasing ticks.",
+    "frequency": "armGetSystemTickFreq without fallback; actual frequency recorded after valid samples. Linux tests use CLOCK_THREAD_CPUTIME_ID at 1 GHz units, not Horizon or SVC validation."
+  },
+  "sampling": {
+    "default_period_packets": 64,
+    "probability": 0.015625,
+    "selection": "Recorded-seed xorshift64 pseudo-random packet selection; Bernoulli approximation, not fixed-time Hz or every 64th packet.",
+    "observed_coverage_by_opcode": [
+      {
+        "opcode": 39,
+        "packets": 24000,
+        "selected": 371,
+        "valid": 371,
+        "fraction": 0.015458333333333333
+      },
+      {
+        "opcode": 105,
+        "packets": 24000,
+        "selected": 356,
+        "valid": 356,
+        "fraction": 0.014833333333333334
+      }
+    ],
+    "observed_vs_estimated": "Raw per-opcode ticks and per-packet observations in .cpu.json. Separate analyze.py produces HT estimates and heuristic standard errors/normal intervals; invalid/cross-frame/incomplete samples suppress estimates. No global overhead correction is subtracted.",
+    "opcode_estimate_vs_body_truth_ratios": [
+      1.03481012759664,
+      0.9652804043529434
+    ],
+    "normal_interval_body_truth_coverage": "16/16 (diagnostic, not an acceptance proof)",
+    "reader_mean_wall_ns_range": [
+      819.1505376344086,
+      1153.266304347826
+    ],
+    "producer_cpu_overhead_pct": {
+      "median": -0.4080603108298997,
+      "min": -3.4768922736677976,
+      "max": 8.268512087710512
+    },
+    "overhead_interpretation": "Not resolved above paired variability; last bank ran alongside targeted compilation. Earlier frozen run df623bb2/out/t3039-v1 had median +0.46%, range -1.00..+0.98%. Neither is a physical Switch performance claim."
+  },
+  "tests": {
+    "full_known_load": "6000/6000 packet CPU deltas observed; separate body CPU controls checked per opcode (two loads, 1:4 work ratio).",
+    "blocking": "PASS: Linux thread CPU excludes sleep while resumed wall includes it; yielded sleep also exercised.",
+    "reader_failure": "PASS: all failed samples remain unknown, no estimate or zero substitution.",
+    "counter_regression": "PASS: decreasing tick deltas rejected.",
+    "cross_frame": "PASS: sample crossing frame boundary excluded from attribution/estimate.",
+    "saturation": {
+      "valid_packets": 18000,
+      "individual_record_capacity": 4096,
+      "lost_individual_records": 13904,
+      "opcode_aggregates_preserved": true,
+      "counts_and_frame_ticket_totals": "18000 packets/draws retained; capture reaches third frame."
+    },
+    "T3018_regression": "PASS: old partial has 529 packets; full detail queue saturation still reaches three frames; counts, yields and cross-thread frame cutoff preserved.",
+    "compute_effective_header": "Source inspection and actual Liverpool Switch compilation; scope moved after ring reconstruction/completeness test. Partial fragments are not completed packets. No physical compute execution claim."
+  },
+  "integration": [
+    "Port only the T3031 delta; preserve E2 T2764 HUD/status APIs, acknowledgment behavior and current capture bookkeeping. Supplied baseline capture object must not replace a later HUD-aware object wholesale.",
+    "Config me1-r0v3.cfg bytes 33 0a enables low totals plus CPU packet sampling. 32 0a retains low totals, 31 0a full detail, absent/invalid OFF. Keep visible status and failure reason in E2 composition.",
+    "Replace Liverpool renderer member only with a rebuilt/ported unit as appropriate; link r0v3_capture.o, t3018_profile.o and t3039_cpu_sample.o directly. Existing corpus/HLE/driver preserved.",
+    "New header hooks are in Packet lifetime, pause/resume and nested packet transitions; never infer opcode from a buffered compute fragment before reconstruction.",
+    "At stop, serialize <path>.profile.json plus <path>.cpu.json. Run scripts/t3039/analyze.py <cpu.json> <analysis.json> for explicitly labeled estimates.",
+    "Stop/serialize after CP quiescence. Outstanding/incomplete samples are reported and make estimates unavailable. Individual observation overflow preserves aggregate opcode data, not a complete ticket/frame sample record list.",
+    "Per-ticket/frame counters and resumed wall totals stay exact within existing bounded capture scope; sample CPU is not an exact whole-thread CPU total. Unknown ticket 0, unselected CPU and frame-boundary CPU are not redistributed.",
+    "E2/E4 still own clean NRO link, provenance/ISA/HUD gates and physical validation of SVC permissions, counter scale, sampling cost and correctness."
+  ],
+  "limits": [
+    "Four targeted Switch objects have generated source-to-object receipts; all inherited objects remain conserved by hash, not globally accredited.",
+    "Local CLOCK_THREAD_CPUTIME_ID semantics demonstrate load/blocking separation, not the Horizon counter implementation or permissions.",
+    "CPU observed deltas contain reader/instrumentation CPU cost; reader_wall_ns measures API/clock scaffolding in wall time, excludes later statistics updates, and must not be subtracted from CPU ticks.",
+    "Coverage is a fraction of packets, not of true CPU time. Sparse/heavy-tailed opcodes and pseudo-random correlation can invalidate a normal approximation; intervals are not guaranteed bounds.",
+    "Zero/few observations do not imply zero cost. Failed, cross-frame and incomplete selections have unknown CPU; no fallback to resumed wall time.",
+    "Ticket/frame sample records may be truncated when 4096 records fill; global opcode aggregates and the pre-existing ticket/frame totals remain available.",
+    "Sampling captures resumed packet segments and excludes nested-child segments from the parent; CPU outside packet hooks and presentation waits is unattributed, not estimated by these totals.",
+    "No NRO link, check_nro, FTP, QEMU or physical Switch run performed in T3039."
+  ]
+}
