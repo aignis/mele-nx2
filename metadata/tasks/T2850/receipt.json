@@ -1,6 +1,6 @@
 {
   "task": "T2850",
-  "status": "THOR_LINKED_NOT_RUN_SWITCH_BLOCKED_MISSING_T2846_RECIPE",
+  "status": "THOR_AND_SWITCH_LTO_LINKED_NOT_RUN",
   "base": "F4-V1+T2592: Thor CPU recipe out/t2592-thor-01/recipe.json; no renderer linked on Thor",
   "normal_gate": {
     "path": "out/t2850/normal-reconstruction.json",
@@ -26,13 +26,35 @@
   "scripts": {
     "scripts/t2850/prepare.py": "7b8263687a3c1ea0e2b27a969353d408c9ae8215684469f041bae29eb7924409",
     "scripts/t2850/lto.py": "3a7550764a6928564989328668b8529fe1487d3173c2acf0248f8984fa6dafb4",
-    "scripts/t2850/link.py": "b0f46f201e897a52c79f3d8f7ccf92152f2f75462a5d43b1fb78fda919d4341e"
+    "scripts/t2850/link.py": "b0f46f201e897a52c79f3d8f7ccf92152f2f75462a5d43b1fb78fda919d4341e",
+    "scripts/t2850/switch.py": "aa32ade60fa1a061da601784a237f0896440805d86d0e2b23d3c39c4cc34254f",
+    "scripts/t2850/switch_lto.py": "8a68ebaedf12398630397c1c0ec95197ce81cae7c2444726c763b3edb3ff591f"
   },
-  "blocker": "T2846 recipe/report unavailable in local refs and out/t2846. Need its exact persistent path/commit and accepted Switch composition to select platform-specific effective sources; no Switch IR generated from Thor sources.",
   "limits": [
-    "Thor binary linked, never run; ABI roots retained but no new functional/callback bank executed.",
-    "No T2847 source/commit or active E1 checkout used.",
-    "No integration, NRO, FTP or remote Thor access.",
-    "Historical source/object and transform provenance gaps outside reconstruction remain partial."
-  ]
+    "No functional banks, target execution, timing or performance claim. ABI symbols/roots, sections and relocations checked mechanically.",
+    "No T2847 source/commit or active E1 checkout used; no integration, NRO or FTP.",
+    "Historical provenance gaps remain: import_map.h absent from original receipt hash inventory, recovered from out/codex-imports/final and validated by normal object equivalence. Generated shims preserved by original receipt hash; original transformation provenance inherited.",
+    "Thor base does not link physical renderer; Switch preserves exact V1 driver and original video_core archive, with no new renderer IR."
+  ],
+  "switch": {
+    "normal_gate": {
+      "path": "out/t2850/switch/receipt.json",
+      "sha256": "9a25df50817f9896a7536c4e6c980d9c282ef752d01d07f522b73964b67dc3b8",
+      "status": "NORMAL_FOUR_EQUIVALENT",
+      "comparator": "6dae7ba97f9144484bb92f9070078e0dc2371f0f:scripts/t1223_elf_compare.py"
+    },
+    "lto_receipt": {
+      "path": "out/t2850/switch/lto-receipt.json",
+      "sha256": "68e0a0cb93f047001dc8a32bc873e5a3f6f8a5cdc7de862dd5374c2157f30134"
+    },
+    "binary": {
+      "path": "out/t2850/switch/switch.elf",
+      "sha256": "f0291cb740119839069c04bee242744bc01b6b8bbddc3bcfdf684172a91c9c13"
+    },
+    "roots": 48,
+    "native_ltrans": 0,
+    "base": "out/t2643/run-link.sh: F4-V1+T2592; selected input hashes and map LOAD assertions preserved",
+    "ir": "Independent devkitA64 GCC15.2 IR; Thor GCC13 IR never passed to Switch",
+    "root_policy": "Intersection of definitions from the four effective objects and retained base ELF global symbols; a44e778c:scripts/t1223_compose106.py policy"
+  }
 }
