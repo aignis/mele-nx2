@@ -1,0 +1,16 @@
+{
+  "task": "T2992",
+  "summary": "out/t2992/summary.json",
+  "summary_sha256": "50d7ba6a9df52ccca55c4608eb45ff2797b8b2ed6c5d06dc3bdf526008e44947",
+  "reproduce": "python scripts/t2992/analyze.py V:/masseffect/me1-sw2",
+  "evidence": "Source paths, SHA256 and supporting line numbers per result in summary.json",
+  "control": "Windows pass: main71.8423 ms/frame; CP75.8192 ms/frame; no scene-equivalence/gain claim",
+  "calibration": "Complete input capture, incomplete geometric point: read budget16384 exhausted; point_found0, pawn0, no transform/signature",
+  "drv0": "Bounded1MiB copy/import PASS; global arena/reservation unproven",
+  "timestamps": "Three completed query tickets PASS; real guest-reader integration unproven",
+  "disk_free": {
+    "C:/": 254686371840,
+    "V:/": 152586158080
+  },
+  "time": "2026-12-04T09:19:24.756156+00:00"
+}
