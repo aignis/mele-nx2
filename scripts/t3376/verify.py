@@ -1,6 +1,6 @@
 """Read-only validation of both complete consumer replacement sets."""
 from pathlib import Path
-import json,hashlib,subprocess
+import json,hashlib,subprocess,shutil,datetime
 R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3376';G=['git','--git-dir='+str(R/'.git')]
 h=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 d=json.loads((O/'objects.json').read_text());C=d['source_commit'];checked=0;blobs={};proof=[];toolchains=set()
@@ -32,4 +32,7 @@ for enabled in [0,1]:
 assert len(toolchains)==1
 assert any(p['enabled']==1 and p['provider_referenced'] for p in proof)
 d.update(include_inventory_sha256=h(O/'include-inventory.json'),compiler_sha256=next(iter(toolchains)),status='PASS_COHERENT_OFF_ON_OBJECT_SETS_R0_PENDING',verified_git_entries=checked,unique_git_blobs=len(blobs),objects_manifest_sha256=h(O/'objects.json'),provider_references=proof,prior_bank=dict(path='out/t3367/bank.json',sha256=h(R/'out/t3367/bank.json'),repeated=False))
+d['finished_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+d['disk_free_bytes']={p:shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v','/']}
+vhd=Path('/mnt/c/Users/halco/AppData/Local/Packages/CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc/LocalState/ext4.vhdx');d['vhdx_bytes']=vhd.stat().st_size
 (O/'receipt.json').write_text(json.dumps(d,indent=2)+'\n');print('PASS',len(d['consumer_closure']),'consumers OFF/ON;',checked,'Git entries; R0 pending')
