@@ -12,12 +12,12 @@
 #define T3367_BLACKBOX_GUARD 0
 #endif
 #if T3367_BLACKBOX_GUARD
-extern "C" int lift_diag_enabled(void) __attribute__((weak));
+extern "C" int lift_diag_enabled(void);
 #endif
 namespace Blackbox116 {
 inline bool Recording() {
 #if T3367_BLACKBOX_GUARD
- return !lift_diag_enabled || lift_diag_enabled()!=0;
+ return lift_diag_enabled()!=0;
 #else
  return true;
 #endif
