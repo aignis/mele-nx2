@@ -1,0 +1,10 @@
+MODE T2918_F4_FALLBACK_CAPTURE_AT_99_NOT_FULL_BOOT
+BOUNDARY scheduler initialization deferred; pre-HLE slice only
+STEP pc=99 rsp=2faffd8 rdi=2f00000
+STEP pc=9c rsp=2faffd8 rdi=2f00040
+REGISTER ordinal=0 site=1cf6390 rdi=2f00040 rc=0 resume=a1 stored=2f00040
+STEP pc=a1 rsp=2faffd8 rdi=2f00040
+STEP pc=a8 rsp=2faffd8 rdi=1cf4860
+REGISTER ordinal=1 site=1cf6390 rdi=1cf4860 rc=0 resume=ad stored=1cf4860
+STEP pc=ad rsp=2faffd8 rdi=1cf4860
+PASS stopped_before_constructors pc=20 rsp=2faffd0 registrations=2 callbacks=0 order=2f00040,1cf4860 steps=5

@@ -1,0 +1,52 @@
+{
+  "task": "T2938",
+  "status": "BOTH_STARTUP_PATHS_TWO_REGISTRATIONS_BEFORE_CONSTRUCTORS",
+  "commit": "00c5528b",
+  "base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "binary_sha256": "ac54cafd285baf062279802700d0babb1306988fbb17a1c4bd7846031e74c473",
+  "runs": [
+    {
+      "name": "capture",
+      "returncode": 0
+    },
+    {
+      "name": "entry",
+      "returncode": 0
+    }
+  ],
+  "limitations": [
+    "Capture continuation is not full boot. Entry uses T2935 verified guest provider; no intermediate capture injected. Stops at constructor entry 0x20 before executing it. No drain or callbacks executed."
+  ],
+  "artifact_directory": "V:/masseffect/me1-sw2/out/t2938-v2",
+  "dependencies": {
+    "atexit": "c1d06fcdeeb3c8923c61c0712efe7ff914bf2ddf",
+    "guest_linker": "4737d21285d5fdb3fb984362e83d282ef0bc419b:runtime/cpp/guest_provider.h",
+    "provider": "T2935 out/t2935/startup.cpp emitted RET case, SHA256 checked against T2935 receipt"
+  },
+  "paths": {
+    "capture": "Starts 0x99 with T2918 fallback capture; explicitly not full boot.",
+    "entry": "Starts ELF 0x80 with production arena args/stack initialization. Real guest init_env RET linked by NID bzQExy189ZI, module libc, library libc, version1. No intermediate state injection. Scheduler deferred."
+  },
+  "registrations": [
+    {
+      "ordinal": 0,
+      "callback": "0x2f00040",
+      "return": 0,
+      "resume": "0xa1"
+    },
+    {
+      "ordinal": 1,
+      "callback": "0x1cf4860",
+      "return": 0,
+      "resume": "0xad"
+    }
+  ],
+  "stop": {
+    "pc": "0x20",
+    "rsp": "0x2faffd0",
+    "callbacks_invoked": 0,
+    "registry_size": 2,
+    "reason": "Before first constructor-dispatch instruction; caller CALL at 0xad already executed."
+  },
+  "negative_baseline": "out/t2938-v1/entry.log retains pre-T2935 explicit rejection at 0x1cf6380. Superseded for continuous positive, preserved as historical negative."
+}

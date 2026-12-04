@@ -1,0 +1,22 @@
+MODE ELF_ENTRY_80_NO_INTERMEDIATE_INJECTION
+BOUNDARY scheduler initialization deferred; pre-HLE slice only
+STEP pc=80 rsp=2fb0000 rdi=2f00000
+STEP pc=81 rsp=2fafff8 rdi=2f00000
+STEP pc=84 rsp=2fafff8 rdi=2f00000
+STEP pc=86 rsp=2fafff0 rdi=2f00000
+STEP pc=88 rsp=2faffe8 rdi=2f00000
+STEP pc=89 rsp=2faffe0 rdi=2f00000
+STEP pc=8a rsp=2faffd8 rdi=2f00000
+STEP pc=8d rsp=2faffd8 rdi=2f00000
+STEP pc=90 rsp=2faffd8 rdi=2f00000
+STEP pc=94 rsp=2faffd8 rdi=2f00000
+LINK from=1cf6380 to=400a71b0
+STEP pc=400a71b0 rsp=2faffd0 rdi=2f00000
+STEP pc=99 rsp=2faffd8 rdi=2f00000
+STEP pc=9c rsp=2faffd8 rdi=2f00040
+REGISTER ordinal=0 site=1cf6390 rdi=2f00040 rc=0 resume=a1 stored=2f00040
+STEP pc=a1 rsp=2faffd8 rdi=2f00040
+STEP pc=a8 rsp=2faffd8 rdi=1cf4860
+REGISTER ordinal=1 site=1cf6390 rdi=1cf4860 rc=0 resume=ad stored=1cf4860
+STEP pc=ad rsp=2faffd8 rdi=1cf4860
+PASS stopped_before_constructors pc=20 rsp=2faffd0 registrations=2 callbacks=0 order=2f00040,1cf4860 steps=16
