@@ -28,7 +28,7 @@
     "scripts/t2850/lto.py": "3a7550764a6928564989328668b8529fe1487d3173c2acf0248f8984fa6dafb4",
     "scripts/t2850/link.py": "b0f46f201e897a52c79f3d8f7ccf92152f2f75462a5d43b1fb78fda919d4341e",
     "scripts/t2850/switch.py": "aa32ade60fa1a061da601784a237f0896440805d86d0e2b23d3c39c4cc34254f",
-    "scripts/t2850/switch_lto.py": "8a68ebaedf12398630397c1c0ec95197ce81cae7c2444726c763b3edb3ff591f"
+    "scripts/t2850/switch_lto.py": "67e0589c1c234f91eb6e33b792dc31092ce5b14587a5fed25fd2d6262caa7fa9"
   },
   "limits": [
     "No functional banks, target execution, timing or performance claim. ABI symbols/roots, sections and relocations checked mechanically.",
@@ -45,16 +45,16 @@
     },
     "lto_receipt": {
       "path": "out/t2850/switch/lto-receipt.json",
-      "sha256": "68e0a0cb93f047001dc8a32bc873e5a3f6f8a5cdc7de862dd5374c2157f30134"
+      "sha256": "fe9da8fd41ded95e2b0bfcd2647fba19dc86393b09fe7c20b131cfeb3982f4cb"
     },
     "binary": {
       "path": "out/t2850/switch/switch.elf",
       "sha256": "f0291cb740119839069c04bee242744bc01b6b8bbddc3bcfdf684172a91c9c13"
     },
     "roots": 48,
-    "native_ltrans": 0,
     "base": "out/t2643/run-link.sh: F4-V1+T2592; selected input hashes and map LOAD assertions preserved",
     "ir": "Independent devkitA64 GCC15.2 IR; Thor GCC13 IR never passed to Switch",
-    "root_policy": "Intersection of definitions from the four effective objects and retained base ELF global symbols; a44e778c:scripts/t1223_compose106.py policy"
+    "root_policy": "Intersection of definitions from the four effective objects and retained base ELF global symbols; a44e778c:scripts/t1223_compose106.py policy",
+    "native_ltrans_assembly": 2
   }
 }

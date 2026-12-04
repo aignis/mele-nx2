@@ -32,7 +32,8 @@ try:
   assert sha(path)==h,path
   if path not in replacement:assert path in loads,path
  assert roots<=defs(T/'lto.elf'),sorted(roots-defs(T/'lto.elf'))
- codegen=list(T.glob('lto.elf*ltrans*.o'));assert codegen,'No LTRANS objects'
+ codegen=list(T.glob('lto.elf*ltrans*.s'));assert codegen,'No LTRANS native assembly'
+ log=(O/'link.log').read_text();assert '/15.2.0/lto1 ' in log and 'aarch64-none-elf/bin/as ' in log
  r['codegen']=[]
  for p in codegen:
   dest=O/'codegen'/p.name;dest.parent.mkdir(exist_ok=True);shutil.copyfile(p,dest);r['codegen'].append(dict(path=str(dest),sha256=sha(dest)))
