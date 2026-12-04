@@ -1,0 +1,250 @@
+{
+  "task": "T3050",
+  "status": "PASS_LOCAL_CP_WINDOW_BORDERS",
+  "base_commit": "bdc54a7ee2cea9895b2446e918ada6c45fdd41c7",
+  "tested_commit": "1d77d241f2cf979c4a10120dad1c8af39b864f8d",
+  "source_objects_commit": "870d8340f7f8e4b738906bc460e2c217d3b63c55",
+  "native_result": "out/t3050-v3/result.json",
+  "native_result_sha256": "efba5960f6f2c69eba976f0c36484968a7be33a0927e6e97e80b05d4fb19da8c",
+  "regression_result": "out/t3050-regression-v2/result.json",
+  "regression_result_sha256": "2adef3c03f30b0a31c94a1aff1c98e39253c380544e7ee775d88a8a40d3889be",
+  "regression_compiled_commit": "870d8340f7f8e4b738906bc460e2c217d3b63c55",
+  "regression_cpu_overhead_pct": {
+    "median": 1.0136517211354612,
+    "min": -3.5826153611778655,
+    "max": 3.3161533992469128
+  },
+  "switch_objects": [
+    {
+      "member": "t3018_profile.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3050-build/t3018_profile.o",
+      "sha256": "2322249f93a2a92adf29f5c7ffbb8a957dcd0efa0990375efa8c95e248b7505e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3050-build/t3018_profile.o.receipt.json",
+      "receipt_sha256": "3f78be2aa663520b408c39cc3bbb2aaa139252ef8ada101a321cf5240d836e74",
+      "source": "/tmp/me1-build/t3050-switch/source/runtime/switch/source/t2736/profile.cpp",
+      "source_sha256": "e31d4c3222330545ae3965f35631a1c701e1d3c3459ada3610e6c5c07e325e10"
+    },
+    {
+      "member": "t3050_cpu_sample.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3050-build/t3050_cpu_sample.o",
+      "sha256": "f1851351499b90a3cca335c82359aef2bdfb09a652ef8cd894ff260d11239e70",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3050-build/t3050_cpu_sample.o.receipt.json",
+      "receipt_sha256": "fe45295a6526cfd1e2e8a46dfbf1d6bbe206f3eb908951ceac372507d33fad43",
+      "source": "/tmp/me1-build/t3050-switch/source/runtime/switch/source/t2736/cpu_sample.cpp",
+      "source_sha256": "20eabfbd66203aa7521128d3c0d9b7889bc4b8e22612ebfd0504559c9ab65d9f"
+    }
+  ],
+  "verified_switch_inputs": [
+    {
+      "path": "runtime/switch/source/t2736/profile.cpp",
+      "sha256": "e31d4c3222330545ae3965f35631a1c701e1d3c3459ada3610e6c5c07e325e10",
+      "compiled_commit": "870d8340f7f8e4b738906bc460e2c217d3b63c55"
+    },
+    {
+      "path": "renderer/base133/layers/02/t8_guest_memory.h",
+      "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+      "compiled_commit": "870d8340f7f8e4b738906bc460e2c217d3b63c55"
+    },
+    {
+      "path": "renderer/base133/layers/01/t3018_profile.h",
+      "sha256": "5ded1710294d8c3cd4eae5292d49a78e16d7b3228d88a4c7cda80d7a16b99b55",
+      "compiled_commit": "870d8340f7f8e4b738906bc460e2c217d3b63c55"
+    },
+    {
+      "path": "renderer/base133/layers/01/t3039_sample.h",
+      "sha256": "cb9efa132ed0dbe4e0beee7b702fd085be33443cf9649775f3dba1362fbc0151",
+      "compiled_commit": "870d8340f7f8e4b738906bc460e2c217d3b63c55"
+    },
+    {
+      "path": "runtime/switch/source/t2736/cpu_sample.cpp",
+      "sha256": "20eabfbd66203aa7521128d3c0d9b7889bc4b8e22612ebfd0504559c9ab65d9f",
+      "compiled_commit": "870d8340f7f8e4b738906bc460e2c217d3b63c55"
+    },
+    {
+      "path": "renderer/base133/layers/02/t8_guest_memory.h",
+      "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+      "compiled_commit": "870d8340f7f8e4b738906bc460e2c217d3b63c55"
+    },
+    {
+      "path": "renderer/base133/layers/01/t3039_sample.h",
+      "sha256": "cb9efa132ed0dbe4e0beee7b702fd085be33443cf9649775f3dba1362fbc0151",
+      "compiled_commit": "870d8340f7f8e4b738906bc460e2c217d3b63c55"
+    },
+    {
+      "path": "renderer/base133/layers/01/lift_2c0.h",
+      "sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890",
+      "compiled_commit": "870d8340f7f8e4b738906bc460e2c217d3b63c55"
+    }
+  ],
+  "format": {
+    "origin": "12095be71306d3a017b193b380a03955bdeb5b6d:scripts/t3038/analyze.py",
+    "sidecar": "<capture>.cpu-snapshots.json",
+    "consumer": "scripts/t3038/analyze.py --cpu-snapshots <sidecar>",
+    "borders": [
+      1,
+      2,
+      3
+    ],
+    "first_partial_frame_excluded": true,
+    "mode": 3,
+    "internal_profile_mode": 6,
+    "reader": "T3039 svcGetInfo ThreadTickCount Total using registered CP role and armGetSystemTickFreq; packet reader still requires current CP handle; border reader rechecks role after SVC",
+    "reader_cost": "Each border has wall_before_ns and wall_after_ns; costs/failures also included in CPU read totals; no cost subtraction"
+  },
+  "cases": {
+    "reconciled": {
+      "window": {
+        "start_frame": 1,
+        "end_frame": 3,
+        "frames": 2,
+        "packets": 64,
+        "draws": 64,
+        "measured_cp_cpu_ns": 2257000.0,
+        "observed_packet_cpu_ns": 1623200.0,
+        "estimated_opcode_cpu_ns": 1623200.0,
+        "opcode_elapsed_ns": 18320204,
+        "measured_cp_cpu_ns_per_draw": 35265.625,
+        "estimated_opcode_cpu_ns_per_draw": 25362.5,
+        "elapsed_ns_per_draw": 286253.1875,
+        "elapsed_detail_complete": true,
+        "observed_packet_fraction": 1.0,
+        "opcode_257_ns": 18320204,
+        "ticket_0_ns": 18320204,
+        "overlap_ns": 18320204,
+        "unattributed_union_ns": 18320204,
+        "by_opcode": [
+          {
+            "route": 0,
+            "opcode": 39,
+            "observations": 64,
+            "observed_cpu_ticks": 1623200,
+            "observed_cpu_ns": 1623200.0,
+            "estimated_cpu_ns": 1623200.0,
+            "estimated_standard_error_ns": 0.0,
+            "elapsed_ns": 0
+          },
+          {
+            "route": 0,
+            "opcode": 257,
+            "observations": 0,
+            "observed_cpu_ticks": 0,
+            "observed_cpu_ns": 0.0,
+            "estimated_cpu_ns": null,
+            "estimated_standard_error_ns": null,
+            "elapsed_ns": 18320204
+          }
+        ],
+        "measured_cpu_minus_estimate_ns": 633800.0
+      },
+      "excluded": {
+        "first_reading": 1
+      }
+    },
+    "failed": {
+      "window": {
+        "start_frame": 1,
+        "end_frame": 3,
+        "frames": 2,
+        "packets": 64,
+        "draws": 64,
+        "measured_cp_cpu_ns": null,
+        "observed_packet_cpu_ns": 1607900.0,
+        "estimated_opcode_cpu_ns": null,
+        "opcode_elapsed_ns": 18343316,
+        "measured_cp_cpu_ns_per_draw": null,
+        "estimated_opcode_cpu_ns_per_draw": null,
+        "elapsed_ns_per_draw": 286614.3125,
+        "elapsed_detail_complete": true,
+        "observed_packet_fraction": 1.0,
+        "opcode_257_ns": 18343316,
+        "ticket_0_ns": 18343316,
+        "overlap_ns": 18343316,
+        "unattributed_union_ns": 18343316,
+        "by_opcode": [
+          {
+            "route": 0,
+            "opcode": 39,
+            "observations": 64,
+            "observed_cpu_ticks": 1607900,
+            "observed_cpu_ns": 1607900.0,
+            "estimated_cpu_ns": null,
+            "estimated_standard_error_ns": null,
+            "elapsed_ns": 0
+          },
+          {
+            "route": 0,
+            "opcode": 257,
+            "observations": 0,
+            "observed_cpu_ticks": 0,
+            "observed_cpu_ns": 0.0,
+            "estimated_cpu_ns": null,
+            "estimated_standard_error_ns": null,
+            "elapsed_ns": 18343316
+          }
+        ],
+        "measured_cpu_minus_estimate_ns": null
+      },
+      "excluded": {
+        "first_reading": 2,
+        "read_failure": 1
+      }
+    },
+    "handle-change": {
+      "window": {
+        "start_frame": 1,
+        "end_frame": 3,
+        "frames": 2,
+        "packets": 64,
+        "draws": 64,
+        "measured_cp_cpu_ns": null,
+        "observed_packet_cpu_ns": 1655200.0,
+        "estimated_opcode_cpu_ns": 1655200.0,
+        "opcode_elapsed_ns": 18372813,
+        "measured_cp_cpu_ns_per_draw": null,
+        "estimated_opcode_cpu_ns_per_draw": 25862.5,
+        "elapsed_ns_per_draw": 287075.203125,
+        "elapsed_detail_complete": true,
+        "observed_packet_fraction": 1.0,
+        "opcode_257_ns": 18372813,
+        "ticket_0_ns": 18372813,
+        "overlap_ns": 18372813,
+        "unattributed_union_ns": 18372813,
+        "by_opcode": [
+          {
+            "route": 0,
+            "opcode": 39,
+            "observations": 64,
+            "observed_cpu_ticks": 1655200,
+            "observed_cpu_ns": 1655200.0,
+            "estimated_cpu_ns": 1655200.0,
+            "estimated_standard_error_ns": 0.0,
+            "elapsed_ns": 0
+          },
+          {
+            "route": 0,
+            "opcode": 257,
+            "observations": 0,
+            "observed_cpu_ticks": 0,
+            "observed_cpu_ns": 0.0,
+            "estimated_cpu_ns": null,
+            "estimated_standard_error_ns": null,
+            "elapsed_ns": 18372813
+          }
+        ],
+        "measured_cpu_minus_estimate_ns": null
+      },
+      "excluded": {
+        "first_reading": 1,
+        "handle_change": 2
+      }
+    }
+  },
+  "limits": [
+    "Native Linux cross-thread clock, not Horizon SVC validation.",
+    "Sequential frame CPU read has explicit wall bracket; counters are not an atomic kernel snapshot.",
+    "Residual includes all CP activity and instrumentation outside packet samples; no subroute attribution.",
+    "No NRO, physical capture or HUD replacement."
+  ],
+  "integration": "Port only this delta onto current capture preserving T2764 HUD/APIs. No integration merge, NRO or FTP performed.",
+  "created_utc": "2026-12-04T11:29:38.012672+00:00"
+}
