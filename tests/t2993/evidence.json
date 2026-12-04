@@ -1,0 +1,83 @@
+{
+  "task": "T2993",
+  "status": "PASS",
+  "compiled_commit": "3b070505",
+  "binary_sha256": "57e160e52037ef2693ce8304e54dbb854a469910ebaa475d7d1b3f80374a6c06",
+  "source_checks": [
+    {
+      "path": "tests/t2993/run.py",
+      "sha256": "f969a947c5b5af142c2f657f49d441e23356bbb740b7832be3b15cff9a318d92"
+    },
+    {
+      "path": "tests/t2993/bank.cpp",
+      "sha256": "225c784eaffc5cb94f63c132b88ed08bfdaee33e3b1c22b7c440caa67c84d4bc"
+    },
+    {
+      "path": "tests/t2993/compose.py",
+      "sha256": "cfbdea34abee382d50d409b332bbfb73d1b4ecf221c1f1e9f74b23c1c878e72f"
+    },
+    {
+      "path": "runtime/cpp/atexit_registry.cpp",
+      "sha256": "8ca0c6e79d551c09e1c99b93a49454f0ebb29401463e915210ca5fdedb17854c"
+    },
+    {
+      "path": "runtime/cpp/hle_reentry.cpp",
+      "sha256": "add76ef634c23ccec5b2f5de05b1d53c4ffd8d37f73db4ea3c64fc45d57120c4"
+    }
+  ],
+  "allocator_identical_to_T2989": [
+    {
+      "path": "runtime/switch/source/lift_heap.c",
+      "sha256": "ab01c97ad9f03e4a43d51f1eea3c3a412cf3626481777374d9aaa8529b63ef01"
+    },
+    {
+      "path": "runtime/switch/source/lift_heap_core.c",
+      "sha256": "aae75017d716715d91bf63952c02ed8401b7d05a6190bd4197391f13691e00dd"
+    },
+    {
+      "path": "runtime/switch/source/lift_heap_core.h",
+      "sha256": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c"
+    },
+    {
+      "path": "runtime/switch/source/lift_guest_arena.h",
+      "sha256": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac"
+    },
+    {
+      "path": "shim.c",
+      "sha256": "0f4391892d060051cf03df6595bcd7baafe6574715db9bdb72eeb987c09273be"
+    }
+  ],
+  "traces": [
+    {
+      "name": "entry-16777219",
+      "request": "MALLOC_REQUEST nid=gQX+4GDQjpM size=8 resume=6bbb89 rsp=2faf8a0 inherited_top=10001000 ready_top=0 pending=19",
+      "result": "MALLOC_RESULT pointer=10001010 heap_top=10001020 same_allocator=1 heap_reset=0",
+      "resume": "MALLOC_RESUME pc=6bbb89 rax=10001010 rsp=2faf8a8 pending=19",
+      "first_use": "MALLOC_FIRST_USE store_pc=6bbb93 address=10001010 value=23dadc8",
+      "publish": "MALLOC_PUBLISH pc=6bbb96 slot=267e520 pointer=10001010 pending=19",
+      "boundary": "T2993_BOUNDARY reason=malloc first use verified pc=6bbb9d entered=21 returned=20 slot=2645498 target=1c30020 pending=19 callbacks=0",
+      "heap_init": "LIFT_HEAP_INIT base=0x10001000 end=0x40000000 size=805302272"
+    },
+    {
+      "name": "entry-1000000000",
+      "request": "MALLOC_REQUEST nid=gQX+4GDQjpM size=8 resume=6bbb89 rsp=2faf8a0 inherited_top=10001000 ready_top=0 pending=19",
+      "result": "MALLOC_RESULT pointer=10001010 heap_top=10001020 same_allocator=1 heap_reset=0",
+      "resume": "MALLOC_RESUME pc=6bbb89 rax=10001010 rsp=2faf8a8 pending=19",
+      "first_use": "MALLOC_FIRST_USE store_pc=6bbb93 address=10001010 value=23dadc8",
+      "publish": "MALLOC_PUBLISH pc=6bbb96 slot=267e520 pointer=10001010 pending=19",
+      "boundary": "T2993_BOUNDARY reason=malloc first use verified pc=6bbb9d entered=21 returned=20 slot=2645498 target=1c30020 pending=19 callbacks=0",
+      "heap_init": "LIFT_HEAP_INIT base=0x10001000 end=0x40000000 size=805302272"
+    }
+  ],
+  "limits": [
+    "Same live context and heap from ELF entry 0x80; no reset, injected pointer or heap substitute. Existing allocator lazy initialization retained.",
+    "20 constructors returned; constructor21 continues only through first malloc store and publication, no complete boot or timing claim.",
+    "Inherited guard fixture, deferred scheduler and F4 parity limited to prior first-constructor slice."
+  ],
+  "artifact_root": "/mnt/v/masseffect/me1-sw2/out/t2993-v1",
+  "trace_archive_sha256": "d911bdcd06e48e48e92d949ac304ea3beca2ba3789fdae345013cb1c6a265bac",
+  "commands": [
+    "python3 tests/t2993/run.py --commit 3b070505 --composition-seed /mnt/v/masseffect/me1-sw2/out/t2989-v3/composition.json --out /mnt/v/masseffect/me1-sw2/out/t2993-v1",
+    "python3 tests/t2993/verify.py /mnt/v/masseffect/me1-sw2/out/t2993-v1"
+  ]
+}
