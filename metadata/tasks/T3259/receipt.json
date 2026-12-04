@@ -1,0 +1,43 @@
+{
+  "task": "T3259",
+  "hito": 158,
+  "commit": "e74ba1e1587f22e2b4553951ea11f52be4380070",
+  "base": "427746e10808616c51526c62a866e5449bdd06f9",
+  "status": "PASS_QEMU_RUNTIME_NOT_PHYSICAL_NRO",
+  "producer_files": [
+    "runtime/switch/source/lift_session.c",
+    "runtime/switch/source/lift_sampler_pending.h"
+  ],
+  "producer_delta": "out/t3259/producer-integration.patch",
+  "F4_delta": "out/t3259/F4-db8e7046.patch plus new lift_sampler_pending.h",
+  "coordination": "E2 owns OFF integration/HUD paths; apply only the two producer files, preserving E2 changes. Sampler queue replaces the marked sampler writer block as well as ordinary sampler submission; no lift_nro_io, mark/HUD, extractor or capture tracker changes.",
+  "tests": 15,
+  "evidence": "out/t3259/result.json",
+  "recipe": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-plan-runtime/scripts/t3259/run.py",
+  "limits": [
+    "32 slots of 8192 bytes; finite 160s at 5s cadence, overflow explicitly fails ENOBUFS",
+    "Samples retain original ticks; delayed flush cannot repair true sample scheduling delays",
+    "No new SDK thread; sampler and final shutdown reuse original writer, write/fsync and budgets",
+    "pf_switch_stop and capture tracker callbacks stubbed; no Horizon NRO execution",
+    "Audio/fatal direct append retains its existing nonblocking rejection semantics"
+  ],
+  "extractor_sha256": "4d677c8d71a72724d938bf5a4027c1fab07bcfa8085b5cc87dc0b17d05367d3d",
+  "artifacts": [
+    {
+      "path": "result.json",
+      "sha256": "49984150d4a34db6bd6c7a80b1e0ce58ff1c1ebdc337447cfedf19816ad9cff5"
+    },
+    {
+      "path": "producer-integration.patch",
+      "sha256": "abc71fc61578ef0d0a38175e630e1602400aadbaddd85777fc7c1fa115f5e0c9"
+    },
+    {
+      "path": "F4-db8e7046.patch",
+      "sha256": "e18c13514175823eb1d3f150c0d897954ab01f184a1bd0ce2b4fd9b81089c486"
+    }
+  ],
+  "disk_free": {
+    "C": 247373303808,
+    "V": 117986820096
+  }
+}
