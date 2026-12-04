@@ -29,7 +29,7 @@ def read(spec):
    require((t['handle'],t['ticks'],t['frequency'])==(b['handle'],b['ticks'],b['frequency']),'joint/frame main endpoint mismatch')
    require(t['wall_begin']<=b['wall_ns']<=t['wall_end'],'joint/frame wall endpoint outside query bounds')
   frame=frame_reader.read(source('frame_trace'));result['thread_wait_report']=frame
-  events=json.loads(source('event_trace').read_text());require(events['identity']==identity,'event identity mismatch');result['tail']=tail_reader.tail(events)
+  events=module('t3334').extract(source('joint_trace'),source('tickets_trace'))if 'tickets_trace'in spec else json.loads(source('event_trace').read_text());require(events['identity']==identity,'event identity mismatch');result['tail']=tail_reader.tail(events)
   require([e['cut'] for e in events['events'] if e['kind']=='RV_FRAME']==[c['cut'] for c in cuts],'event/cpu cuts mismatch')
   require([r['cut'] for r in cuts]==[0,1,2,3],'three intervals require real C0..C3')
   footer=rows(spec['joint_trace'])[-1];require(footer.get('post_done_cut') is True and footer.get('required_cuts')==4,'joint final-cut contract not attested')
