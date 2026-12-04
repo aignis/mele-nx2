@@ -1,0 +1,59 @@
+--- a/runtime/switch/source/lift_session.c
++++ b/runtime/switch/source/lift_session.c
+@@ -19,6 +19,8 @@
+ static int telemetry_fd = -1, telemetry_errno;
+ static uint64_t telemetry_seq, telemetry_tick;
+ static unsigned error_reports, writer_busy;
++/* Persistent cause counters: errno alone cannot identify a recovered write. */
++static unsigned sampler_lock_busy, sampler_write_failures, sampler_callback_failures;
+ static unsigned session_ending;
+ /* Per-session budget; reserve 64 KiB for the final batch. Markers are separate. */
+ enum { AUDIO_LIMIT = 1024 * 1024, AUDIO_FINAL_RESERVE = 64 * 1024 };
+@@ -102,7 +104,7 @@
+ #else
+     if (__atomic_exchange_n(&writer_busy, 0, __ATOMIC_RELAXED)) telemetry_error("writer_busy", EBUSY);
+     if (telemetry_fd < 0) { telemetry_error("destination", ENOENT); return 0; }
+-    if (!session_write_all(telemetry_fd, data, size)) { telemetry_error("write", errno); return 0; }
++    if (!session_write_all(telemetry_fd, data, size)) { __atomic_fetch_add(&sampler_write_failures, 1, __ATOMIC_RELAXED); telemetry_error("write", errno); return 0; }
+     if (fsync(telemetry_fd) != 0) { telemetry_error("fsync", errno); return 0; }
+     return 1;
+ #endif
+@@ -148,6 +150,7 @@
+ int lift_session_append_audio(const char *data, unsigned long size, int final) {
+     unsigned long limit = final ? AUDIO_LIMIT : AUDIO_LIMIT - AUDIO_FINAL_RESERVE;
+     if (__atomic_exchange_n(&profile_lock, 1, __ATOMIC_ACQUIRE)) {
++        __atomic_fetch_add(&sampler_lock_busy, 1, __ATOMIC_RELAXED);
+         __atomic_store_n(&writer_busy, 1, __ATOMIC_RELAXED);
+         __atomic_store_n(&telemetry_errno, EBUSY, __ATOMIC_RELEASE);
+         __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE); return 0;
+@@ -162,6 +165,7 @@
+     enum { MARKER_RESERVE = 160 };
+     unsigned long limit = (final ? PROFILE_LIMIT : PROFILE_LIMIT - PROFILE_FINAL_RESERVE) - MARKER_RESERVE;
+     if (__atomic_exchange_n(&profile_lock, 1, __ATOMIC_ACQUIRE)) {
++        __atomic_fetch_add(&sampler_lock_busy, 1, __ATOMIC_RELAXED);
+         __atomic_store_n(&writer_busy, 1, __ATOMIC_RELAXED);
+         __atomic_store_n(&telemetry_errno, EBUSY, __ATOMIC_RELEASE);
+         __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE); return 0;
+@@ -210,16 +214,19 @@
+     uint64_t seq = ++telemetry_seq;
+     int n = profile_source ? profile_source(payload, sizeof payload, profile_context) : 0;
+     int ok = 0;
+-    if (n < 0) payload[0] = 0;
++    if (n < 0) { payload[0] = 0; __atomic_fetch_add(&sampler_callback_failures, 1, __ATOMIC_RELAXED); }
+     if (n >= 0 && (size_t)n >= sizeof payload) (void)lift_session_append_profile("", PROFILE_LIMIT, final);
+     else {
+         for (int i = 0; i < n; i++) if (payload[i] == '\r' || payload[i] == '\n' || !payload[i]) payload[i] = ' ';
+         if (n > 0) payload[n] = 0;
+         int cn = lift_threads_sample_cpu(cpu_buf, sizeof cpu_buf, final);
+         if (cn <= 0 || (size_t)cn >= sizeof cpu_buf) cpu_buf[0] = 0;
+-        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s%s%s%s%s\n",
++        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d producer_lock_busy=%u producer_write_failures=%u producer_callback_failures=%u final=%d %s%s%s %s%s%s%s%s\n",
+                            session_build, session_run, (unsigned long long)tick, (unsigned long long)seq,
+-                           lift_telemetry_errno(), 0, n < 0, final, payload,
++                           lift_telemetry_errno(), 0, n < 0,
++                           __atomic_load_n(&sampler_lock_busy, __ATOMIC_RELAXED),
++                           __atomic_load_n(&sampler_write_failures, __ATOMIC_RELAXED),
++                           __atomic_load_n(&sampler_callback_failures, __ATOMIC_RELAXED), final, payload,
+                            cpu_buf[0] ? " " : "", cpu_buf, clocks, vkpc[0] ? " " : "", vkpc, gate[0] ? " " : "", gate);
+         if (len > 0 && (size_t)len < sizeof line) ok = lift_session_append_profile(line, (unsigned long)len, final);
+     }
