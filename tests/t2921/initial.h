@@ -1,0 +1,2 @@
+#pragma once
+static const uint64_t captured[8]={0x2faffd8ULL,0x2fafff8ULL,0x2f00040ULL,0x1ULL,0x2f00008ULL,0x2f00000ULL,0x2f00040ULL,0x0ULL};

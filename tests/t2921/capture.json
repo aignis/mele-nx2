@@ -1,0 +1,31 @@
+{
+  "source_commit": "1b484542399d14c40816454e2feecc5c69c2254b",
+  "source": "tests/t2918/f4-trace.txt",
+  "source_sha256": "280927b10291b09f8332ee527ee4bcf4c5e39a462b2c228233846d29c79f8d20",
+  "initial_pc": "0x99",
+  "state_fields": [
+    "rsp",
+    "rbp",
+    "rbx",
+    "r14",
+    "r15",
+    "rdi",
+    "rsi",
+    "rax"
+  ],
+  "state": [
+    "0x2faffd8",
+    "0x2fafff8",
+    "0x2f00040",
+    "0x1",
+    "0x2f00008",
+    "0x2f00000",
+    "0x2f00040",
+    "0x0"
+  ],
+  "consumed": [
+    "RBX=0x2f00040 by MOV RDI,RBX",
+    "RSP=0x2faffd8 by CALL stack push"
+  ],
+  "memory": "Original T2918 image and arena memory initialization; stack at 0x2faffd0=0x99, other saved words zero; T2918 handler had no guest writes."
+}
