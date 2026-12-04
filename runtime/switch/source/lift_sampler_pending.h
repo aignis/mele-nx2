@@ -41,6 +41,11 @@ static int sampler_flush_locked(void) {
     return ok;
 }
 static int sampler_submit(const char *data,unsigned long size,int final) {
+    if(sampler_pending_count==SAMPLER_PENDING_CAP &&
+       !__atomic_exchange_n(&profile_lock,1,__ATOMIC_ACQUIRE)) {
+        int ok=sampler_flush_locked();unlock(&profile_lock);
+        if(!ok)return 0;
+    }
     if(size>=SAMPLER_PENDING_LINE || sampler_pending_count==SAMPLER_PENDING_CAP) {
         /* No profile_lock held: only atomic status, no formatter/SD recursion. */
         __atomic_store_n(&telemetry_errno,ENOBUFS,__ATOMIC_RELEASE);

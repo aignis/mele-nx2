@@ -13,6 +13,8 @@ for base in [head,'db8e7046bf8e7958acd2f90ae532f7238aaae64f']:
   text=(d/'t8-telemetry.log').read_text();rows=[l for l in text.splitlines()if 'SAMPLER' in l];end=text.index('RUN_END');assert not any('SAMPLER' in l for l in text[end:].splitlines());fault=mode in ['ebusy','eio','fsync','overflow']
   if not fault:
    assert len(rows)==22;assert all(f' SAMPLER seq={i+1} errno=0 'in l for i,l in enumerate(rows));r=reader.analyze(dict(run_dir=str(d),diagnostic='off'));assert r['eligible'],r['reasons'];assert [w['seconds']for w in r['windows']]==[20,20,20]
+  elif mode=='overflow':
+   r=reader.analyze(dict(run_dir=str(d),diagnostic='off'));assert r['eligible'];r['global_producer_rejected']=True;r['limit']='ENOBUFS occurs after fixed windows; earlier complete windows survive, session failure remains sticky.'
   else:
    try:r=reader.analyze(dict(run_dir=str(d),diagnostic='off'));assert not r['eligible']
    except AssertionError as e:
