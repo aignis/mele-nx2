@@ -2,6 +2,7 @@
 #include "lift_frame_accounting.h"
 #include "lift_overlay.h"
 #include "lift_capture_context.h"
+#include "lift_off_bench.h"
 #include "lift_capture_exit.h"
 #include <stdio.h>
 #include <string.h>
@@ -105,6 +106,22 @@ int lift_overlay_format(const LiftOverlayConfig *c,char *dst,size_t n) { return 
 /* Single writer (overlay input thread). Never replace a destination with rename:
  * Horizon rejects that operation. .bak remains the recovery copy across commit
  * and readback, including a boot which itself recovered from .bak. */
+/* T3317: coordinator state takes priority over CP prompts and monitor mode.
+ * Disk closure is evidence saved, never a comparability decision. */
+int lift_overlay_capture_lines(char *out,size_t cap,uint64_t now_ns){
+ unsigned phase=lift_capture_phase();if(phase==LIFT_CAPTURE_IDLE)return 0;
+ const char *reason=lift_capture_phase_reason();char progress[128]={0};
+ switch(phase){
+ case LIFT_CAPTURE_OFF:lift_off_bench_text(progress,sizeof progress,now_ns/1000000ull);break;
+ case LIFT_CAPTURE_TRANSITION:snprintf(progress,sizeof progress,"Transicion OFF -> conjunta");break;
+ case LIFT_CAPTURE_JOINT:snprintf(progress,sizeof progress,"Captura conjunta en curso");break;
+ case LIFT_CAPTURE_DRAIN:snprintf(progress,sizeof progress,"Guardando - esperando imagen y archivos");break;
+ case LIFT_CAPTURE_CLOSED:snprintf(progress,sizeof progress,"%s",lift_capture_exit_error()?"Captura incompleta - ERROR":"Datos guardados - validez por verificar");break;
+ default:snprintf(progress,sizeof progress,"ERROR - captura incompleta");break;
+ }
+ snprintf(out,cap,"%s\n%.60s%s\n%s",progress,reason?reason:"estado desconocido",lift_capture_exit_error()?" - ERROR":"",lift_capture_exit_error()?lift_capture_exit_error_stage():phase==LIFT_CAPTURE_CLOSED?"Salida automatica":"Una marca - secuencia automatica");
+ return 1;
+}
 /* T3260: optional T3258 provider; mark/poll belong to the session/timer.
  * Weak imports preserve overlays linked without the automatic OFF producer. */
 extern int lift_off_bench_active(void) __attribute__((weak));
@@ -346,6 +363,7 @@ void lift_overlay_present(uint64_t now) {
     __atomic_store_n(&g_present_lock,0,__ATOMIC_RELEASE);
 }
 void lift_overlay_get_hud_lines(char *dst,size_t n) {
+ if(lift_overlay_capture_lines(dst,n,runtime_now()))return;
  if(!dst||!n)return;
  static uint64_t last_sample, low, frame, gpu_clock;
  static unsigned shaders, cpu, gpu, emc, clkrc;
