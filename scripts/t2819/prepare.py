@@ -6,7 +6,7 @@ on=O/'on';syms={l.split()[-1]:int(l.split()[0],16) for l in subprocess.check_out
 (on/'symbols.json').write_text(json.dumps({k:syms[k] for k in ['g_threads','vo_flips','t2819_rows','t2819_overflow','t2819_completed','t2819_frequency']}))
 old=json.loads((src/'thor-manifest.json').read_text())['binary']['sha256']
 for i,mode in enumerate(['off','on','off']):
- d=O/('run-'+str(i)+'-'+mode);d.mkdir(exist_ok=True)
+ d=O/('run-a1-'+str(i)+'-'+mode);d.mkdir(exist_ok=True)
  control=on if mode=='on' else R/'out/t2814/control'
  for n in ['save-inventory.json','heap-test.json','task-test.json','analyze.py']:shutil.copyfile(src/n,d/n)
  for n in ['thor-manifest.json','symbols.json']:shutil.copyfile(control/n,d/n)
@@ -16,5 +16,5 @@ for i,mode in enumerate(['off','on','off']):
   t=t.replace("lift-host|pad-input|pad-absent","thor.elf|lift-host|pad-input|pad-absent|simpleperf")
   if n=='launch.py':t=t.replace("env['ME1_GFX_DIAG']='0'","env['ME1_BRIDGE_DIAG']='"+('1' if mode=='on' else '0')+"';env['ME1_GFX_DIAG']='0'")
   (d/n).write_text(t)
- t=(W/'scripts/t2819/capture.py').read_text().replace('RUN_DIRECTORY',str(d));(d/'capture.py').write_text(t)
+ t=(W/'scripts/t2819/capture.py').read_text().replace('RUN_DIRECTORY',d.as_posix());(d/'capture.py').write_text(t)
 print('PREPARED_SERIAL_3_LEGS')
