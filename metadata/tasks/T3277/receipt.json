@@ -1,0 +1,249 @@
+{
+  "commit": "b117c2981bdc7e33716a746efe2b915244cc02ad",
+  "fixture": "current scripts/t3261/fixture.c with shared overlay admission and exact selected CP idle text",
+  "images": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3277-b117c2981bdc-normal-progress.png",
+      "sha256": "868d3b484228584e44588e259689a7c593a8e28d8451f0d4bd6a2938aab23e57"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3277-b117c2981bdc-normal-saved.png",
+      "sha256": "35c75bda564151d04c91fabdd1db9d9a4d7c34501606181fb55953bb3044d0be"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3277-b117c2981bdc-normal-saved-hidden.png",
+      "sha256": "31e54a0e029ab2bf6dfd773215fc1b030a402246226a70e11f3a7fa8ccfef39b"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3277-b117c2981bdc-fail-progress.png",
+      "sha256": "868d3b484228584e44588e259689a7c593a8e28d8451f0d4bd6a2938aab23e57"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3277-b117c2981bdc-fail-failure.png",
+      "sha256": "e6f69329db811cf1b3f5c131f81ade263043c3b098800f84b2f62c90392bbcd6"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3277-b117c2981bdc-fail-failure-hidden.png",
+      "sha256": "dfdcab0058595936e0e8b919b7a6324884209bf21c1cfbc3c69486f7a94b6302"
+    }
+  ],
+  "commands": [
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-DLIFT_OVERLAY_MARK_TEST",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3277",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3277/fixture.c",
+      "-o",
+      "/tmp/me1-build/t3277/fixture.o"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-DLIFT_OVERLAY_MARK_TEST",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3277",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3277/lift_autobench.c",
+      "-o",
+      "/tmp/me1-build/t3277/lift_autobench.o"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-DLIFT_OVERLAY_MARK_TEST",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3277",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3277/lift_capture_exit.c",
+      "-o",
+      "/tmp/me1-build/t3277/lift_capture_exit.o"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-DLIFT_OVERLAY_MARK_TEST",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3277",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3277/lift_off_bench.c",
+      "-o",
+      "/tmp/me1-build/t3277/lift_off_bench.o"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-DLIFT_OVERLAY_MARK_TEST",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3277",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3277/lift_session.c",
+      "-o",
+      "/tmp/me1-build/t3277/lift_session.o"
+    ],
+    [
+      "g++",
+      "-std=c++20",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-DLIFT_OVERLAY_MARK_TEST",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3277",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3277/facade.cpp",
+      "-o",
+      "/tmp/me1-build/t3277/facade.o"
+    ],
+    [
+      "g++",
+      "-std=c++20",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-DLIFT_OVERLAY_MARK_TEST",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3277",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3277/visual.cpp",
+      "-o",
+      "/tmp/me1-build/t3277/visual.o"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-DLIFT_OVERLAY_MARK_TEST",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/profiler",
+      "-I/tmp/me1-build/t3277",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source/lift_overlay.c",
+      "-o",
+      "/tmp/me1-build/t3277/lift_overlay.o"
+    ]
+  ],
+  "full_overlay_commands": [
+    [
+      "gcc",
+      "-std=gnu11",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-c",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source/lift_overlay.c",
+      "-o",
+      "/tmp/me1-build/t3277/full-overlay-native.o"
+    ],
+    [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-std=gnu11",
+      "-D__SWITCH__",
+      "-march=armv8-a",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-c",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source/lift_overlay.c",
+      "-o",
+      "/tmp/me1-build/t3277/full-overlay-switch.o"
+    ]
+  ],
+  "limits": "T3256 timer/IO fixture + production overlay body + T3237 rasterizer path.\nSynthetic clock, telemetry, scene and launcher. No NRO or physical execution.\n",
+  "timer_and_readers": [
+    {
+      "case": "normal",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3277/b117c2981bdc-normal/runs/32583258325832583258325832583258/00000000000000010000000000000002",
+      "reader_eligible": true,
+      "events": [
+        {
+          "event": "MARK",
+          "mark_ms": 100000,
+          "duration_ms": 100000
+        },
+        {
+          "event": "DONE",
+          "elapsed_ms": 100000
+        }
+      ]
+    },
+    {
+      "case": "fail",
+      "run": "/mnt/v/masseffect/me1-sw2/out/t3277/b117c2981bdc-fail/runs/32583258325832583258325832583258/00000000000000010000000000000002",
+      "reader_eligible": true,
+      "events": []
+    }
+  ],
+  "cp_status_source": {
+    "origin": "git",
+    "repo": "/mnt/v/masseffect/me1-sw2",
+    "commit": "034781d134d53df15a88cfded2477379a4748428",
+    "git_path": "runtime/switch/source/t2736/capture.cpp",
+    "git_blob_oid": "b9036cf112533ef89eef0ee2c67c69b7c1ba68e6",
+    "git_blob_sha256": "b047d742e04d7a9ac2dad8137a46d6194f309c02428924a3bcf021df1a5aade4",
+    "local_path": "/tmp/me1-build/t3224/source/runtime/switch/source/t2736/capture.cpp",
+    "sha256_before": "b047d742e04d7a9ac2dad8137a46d6194f309c02428924a3bcf021df1a5aade4",
+    "sha256_after": "b047d742e04d7a9ac2dad8137a46d6194f309c02428924a3bcf021df1a5aade4"
+  },
+  "task": "T3277",
+  "status": "PASS_FULL_OVERLAY_ADMISSION_TIMER_VISUAL_AND_SWITCH_RECEIPT",
+  "switch_build": {
+    "commit": "b117c2981bdc7e33716a746efe2b915244cc02ad",
+    "objects": [
+      {
+        "member": "lift_overlay.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3277-build/lift_overlay.o",
+        "sha256": "cef5003ac1a8d1adf78330ee87eda6e88c75d21a81e2b2f7a91c371e1261deb6",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t3277-build/lift_overlay.o.receipt.json",
+        "receipt_sha256": "e58a7d2994bc6bdabc708aa0109a66bc0b0ab956a2ce6e46dc5c10a18176f4d1",
+        "source_commit": "b117c2981bdc7e33716a746efe2b915244cc02ad"
+      }
+    ],
+    "archive": "/mnt/v/masseffect/me1-sw2/out/t3277-build/libt3277-overlay.a",
+    "archive_sha256": "da8c120399b1ac61de5d7255165e3c7ca6c5e640ddd6f878ade2d0287c24e195",
+    "nro": false
+  },
+  "switch_receipt": "V:\\masseffect\\me1-sw2\\out\\t3277-build\\lift_overlay.o.receipt.json",
+  "switch_receipt_sha256": "e58a7d2994bc6bdabc708aa0109a66bc0b0ab956a2ce6e46dc5c10a18176f4d1",
+  "legibility": "Inspected final progress, saved and error PNGs at 1280x720; menu closed, complete capture wording and progress visible, no CP A invitation.",
+  "tested_input": [
+    "rejected preparation retains open menu and no timer",
+    "accepted mark closes menu and captures A until release",
+    "held A does not admit a second mark",
+    "reopen and press A at 20s and 75s: menu closes and mark count unchanged",
+    "one MARK at 100000ms, DONE elapsed100000ms; OFF reader eligible",
+    "successful/failing writer, final presented revision, 2s exit gates"
+  ],
+  "execution_limit": "Native bank executes complete overlay input source and shared mark-admission function; Switch runtime_input is compiled with actual SDK but not executed. Time, GPU, sensor data and launcher mocked. No NRO/physical run."
+}
