@@ -12,5 +12,7 @@ if combined.exists():
  for obj in ready['objects']:
   assert sha(obj['path'])==obj['sha256'] and sha(obj['receipt'])==obj['receipt_sha256'];rows=[r for r in rows if r['member']!=obj['member']];rows.append(dict(obj,selection='COMBINED_T3208_READY'))
 result=dict(task='T3207',T3192_commit=d['source_commit'],objects=rows,required_link_flag='-Wl,--wrap=threadWaitForExit',pending=['Preserve E4 ring/overlay epilogue closure while merging T3192 and final E3 HUD; recompile shared objects','Revalidate writer dependency lift_frame_accounting.h (T3192 adds diagnostic field and auxiliary APIs)','Select final HUD/runtime objects then run-link/check_nro; no link claimed'],archive_status='PASS_REAL_TEN_MEMBERS_UNIQUE')
-(O/'runtime-selection.json').write_text(json.dumps(result,indent=2)+'\n');print('Verified T3192 inputs:',len(rows),'shared IO/overlay deferred')
+if combined.exists():result['pending']=['Final E3 overlay/HUD source and compiled object; retain E4 shutdown and T3192 timer waits','Run-link/check_nro after final affected objects are revalidated']
+(O/'runtime-selection.json').write_text(json.dumps(result,indent=2)+'\n');print('Verified runtime inputs:',len(rows),'deferred:',[r['member'] for r in rows if r['selection']=='DEFER_COMBINE_E4_AND_FINAL_E3'])
+
 
