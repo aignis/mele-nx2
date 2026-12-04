@@ -1,0 +1,135 @@
+{
+  "task": "T3059",
+  "status": "PASS_LOCAL_AND_SWITCH_OBJECTS",
+  "base_commit": "066e7c20250f696e261d3f3d16c09e23a7d1577b",
+  "tested_commit": "f1803d5b1902df934163850b34111cb99ecc9f57",
+  "compiled_switch_commit": "2b5e8942b202327e5039c410ff1a83606ea1430d",
+  "evidence": "out/t3059-v2/result.json",
+  "evidence_sha256": "aa7fd27d3fe1361fe22520a0cc1ed9a9c1ea52fb17d3eb02c9874e19f5b5d88a",
+  "switch_objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3059-build/backend.cpp.o",
+      "sha256": "be838be663b76165bed781defdf45ba4a95b58bd5f5ab3bad0404f32e6136d52",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3059-build/backend.cpp.o.receipt.json",
+      "receipt_sha256": "27d2c5c0fea1cf0358d03e7d4c012c3544a5268f187d438526f85eb2c76edf0f",
+      "source": "/tmp/me1-build/t3059-switch/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "175ba8702dfc742bbd4f0036ff06dbc8797c4b62b687cead659183f40881d3ff"
+    }
+  ],
+  "identity": [
+    {
+      "object": "backend.cpp.o",
+      "verified_inputs": 131,
+      "source": [
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "2b5e8942b202327e5039c410ff1a83606ea1430d",
+          "git_path": "renderer/base133/layers/01/backend.cpp",
+          "git_blob_oid": "67e9b199b070065c082a9e8d2a212ecfa1a125f8",
+          "git_blob_sha256": "175ba8702dfc742bbd4f0036ff06dbc8797c4b62b687cead659183f40881d3ff",
+          "local_path": "/tmp/me1-build/t3059-switch/source/renderer/base133/layers/01/backend.cpp",
+          "sha256_before": "175ba8702dfc742bbd4f0036ff06dbc8797c4b62b687cead659183f40881d3ff",
+          "sha256_after": "175ba8702dfc742bbd4f0036ff06dbc8797c4b62b687cead659183f40881d3ff"
+        }
+      ],
+      "receipt_sha256": "27d2c5c0fea1cf0358d03e7d4c012c3544a5268f187d438526f85eb2c76edf0f"
+    }
+  ],
+  "tests": [
+    "30ms ticket delay attributed only to ticket",
+    "30ms WaitGpuIdle delay attributed only to idle",
+    "failed ticket retains queue owners and does not invoke idle",
+    "per-frame totals reconcile",
+    "GFX_DIAG=0"
+  ],
+  "frames": [
+    {
+      "frame": 1,
+      "present_ns": 4428,
+      "ticket_wait_ns": 38,
+      "wait_gpu_idle_ns": 28,
+      "other_ns": 4362,
+      "stage": 5,
+      "result": 0,
+      "ticket_overflow": 0,
+      "tickets": [
+        {
+          "ticket": 1,
+          "wait_ns": 38
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "present_ns": 30095955,
+      "ticket_wait_ns": 30093294,
+      "wait_gpu_idle_ns": 48,
+      "other_ns": 2613,
+      "stage": 5,
+      "result": 0,
+      "ticket_overflow": 0,
+      "tickets": [
+        {
+          "ticket": 2,
+          "wait_ns": 30093294
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "present_ns": 30082658,
+      "ticket_wait_ns": 29,
+      "wait_gpu_idle_ns": 30082440,
+      "other_ns": 189,
+      "stage": 5,
+      "result": 0,
+      "ticket_overflow": 0,
+      "tickets": [
+        {
+          "ticket": 3,
+          "wait_ns": 29
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "present_ns": 134088,
+      "ticket_wait_ns": 38,
+      "wait_gpu_idle_ns": 0,
+      "other_ns": 134050,
+      "stage": 2,
+      "result": -5,
+      "ticket_overflow": 0,
+      "tickets": [
+        {
+          "ticket": 4,
+          "wait_ns": 38
+        }
+      ]
+    }
+  ],
+  "format": {
+    "path": "<session>/present-waits.jsonl",
+    "gfx_diag": "Independent of GFX_DIAG, no new configuration; default OFF unchanged.",
+    "frame": "1-based invocation ordinal, including failed calls",
+    "present_ns": "Entry to lift_vc_present through return from invoke including API lock; excludes storing the row",
+    "ticket_wait_ns": "Sum of actual WaitSubmitTicket calls; per-ticket identities and durations recorded; same Queue::Wait retention/retirement behavior",
+    "wait_gpu_idle_ns": "Wall time of upstream Liverpool::WaitGpuIdle, not GPU timestamp execution duration",
+    "other_ns": "present minus disjoint ticket and WaitGpuIdle spans",
+    "stage": "1 admission, 2 ticket queue, 3 WaitGpuIdle, 4 output, 5 completed",
+    "storage": "40000 rows (~5 MB BSS), summaries retain all totals and losses; row file emitted on orderly shutdown",
+    "visible_state": "Startup cache banner appends trace ON/OPEN FAILED; initial state logged immediately; shutdown logs final state."
+  },
+  "limits": [
+    "Wall duration, not GPU execution time.",
+    "Production queue and timing header with fake GPU waits; no native full Vulkan backend.",
+    "Only first 40000 frame records retained; totals and drop count survive overflow.",
+    "Rows flushed on orderly lift_vc_shutdown; abrupt crash loses unflushed rows.",
+    "No physical run, no NRO link or ISA audit; E2 owns composition.",
+    "Measured values retain timer overhead; no subtraction.",
+    "Startup status is visible before guest rendering; no new steady-state HUD layout."
+  ],
+  "created_utc": "2026-12-04T11:39:24.907161+00:00"
+}
