@@ -71,11 +71,11 @@ extern "C" void r0x_pop(uint64_t token,unsigned emitted,int64_t result) noexcept
 extern "C" int r0x_closed_ok() noexcept {return T3157Runtime::written;}
 extern "C" void r0x_export(const char* path,unsigned aborted) noexcept {
  using namespace T3157Runtime;
- if(!epoch)return;
+ if(epoch!=T3116::generation)reset();if(!ledger.started){ledger.invalid=true;lift_capture_io_report("breakdown_no_observations",ENODATA);}
  ledger.cut|=aborted!=0;for(auto& f:frames)if(f.token)ledger.invalid=true;
  auto unattributed=ledger.scope;for(auto& t:ledger.tickets)if(t.id)for(auto& row:t.opcodes)for(unsigned k=0;k<Kinds;++k){auto& a=unattributed[k];auto& b=row.exclusive[k];if(a.ticks<b.ticks||a.wall<b.wall||a.intervals<b.intervals||a.calls<b.calls)ledger.invalid=true;else {a.ticks-=b.ticks;a.wall-=b.wall;a.intervals-=b.intervals;a.calls-=b.calls;}}
  bool complete=ledger.reconciled()&&!T3116::loss&&!T3116::cut&&!foreign_untracked;
- FILE* out=fopen((std::string(path)+".breakdown.json").c_str(),"wx");if(!out){written=false;return;}
+ FILE* out=lift_capture_io_open((std::string(path)+".breakdown.json").c_str(),"wx");if(!out){written=false;return;}
  fprintf(out,"{\"schema\":2,\"generation\":%llu,\"complete\":%s,\"invalid\":%s,\"overflow\":%s,\"cut\":%s,\"loss\":%s,\"frequency_hz\":%llu,\"handle\":%llu,\"first_ticks\":%llu,\"last_ticks\":%llu,\"first_wall_ns\":%llu,\"last_wall_ns\":%llu,\"scope\":[",(unsigned long long)ledger.generation,complete?"true":"false",ledger.invalid?"true":"false",ledger.overflow?"true":"false",ledger.cut?"true":"false",(T3116::loss||foreign_untracked)?"true":"false",(unsigned long long)ledger.first.frequency,(unsigned long long)owner,(unsigned long long)ledger.first.ticks,(unsigned long long)ledger.last.ticks,(unsigned long long)ledger.first.wall,(unsigned long long)ledger.last.wall);
  auto bin=[&](const T3157::Bin& b){fprintf(out,"{\"ticks\":%llu,\"wall_ns\":%llu,\"intervals\":%llu,\"calls\":%llu}",(unsigned long long)b.ticks,(unsigned long long)b.wall,(unsigned long long)b.intervals,(unsigned long long)b.calls);};
  for(unsigned k=0;k<Kinds;++k){if(k)fputc(',',out);bin(ledger.scope[k]);}
@@ -86,5 +86,5 @@ extern "C" void r0x_export(const char* path,unsigned aborted) noexcept {
  fprintf(out,"],\"driver_results\":[");for(unsigned i=0;i<driver_used;++i){auto& row=driver_results[i];fprintf(out,"%s{\"ticket\":%llu,\"packet\":%llu,\"draw\":%llu,\"result\":%lld}",i?",":"",(unsigned long long)row.context.ticket,(unsigned long long)row.context.packet,(unsigned long long)row.context.draw,(long long)row.result);}
  fprintf(out,"],\"foreign_threads\":[");comma=false;for(unsigned i=0;i<32;++i)if(foreign_handles[i]){fprintf(out,"%s{\"handle\":%llu,\"calls\":%llu,\"cpu_ticks\":null}",comma?",":"",(unsigned long long)foreign_handles[i].load(),(unsigned long long)foreign_counts[i].load());comma=true;}
  fprintf(out,"],\"limits\":[\"All CP intervals exclusive; raw ticks; existing cp_*_ns are wall time, not this CPU clock\",\"Foreign thread calls keep identity but are untimed and excluded from CP\",\"Indirect capacity is a bound, not observed GPU primitives\"]}\n");
- bool ok=!ferror(out);if(fflush(out)||fsync(fileno(out)))ok=false;if(fclose(out))ok=false;written=ok&&complete;
+ bool ok=lift_capture_io_close(out)==0;written=ok&&complete;
 }

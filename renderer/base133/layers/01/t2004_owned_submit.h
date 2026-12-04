@@ -1,6 +1,7 @@
 #include "t2736_hooks.h"
 #include "t3077_admission.h"
 #pragma once
+#include "../../../../runtime/switch/source/lift_joint_capture.h"
 #include <deque>
 #include <memory>
 #include <span>
@@ -27,9 +28,7 @@ template<class Gpu> class Queue {
     };
     std::deque<Batch> batches;
     size_t bytes{};
-    uint64_t latest_ticket{};
 public:
-    uint64_t LastTicket() const { return latest_ticket; }
     bool empty() const { return batches.empty(); }
     size_t Size() const { return batches.size(); }
     size_t Bytes() const { return bytes; }
@@ -106,8 +105,8 @@ public:
             }
             T3077::Record admission(batch.dcb.data(),nd,batch.ccb.data(),nc);
             batch.ticket=gpu.SubmitOwnedGfx(batch.pairs,published);
-            latest_ticket=batch.ticket;
             admission.Publish(batch.ticket);
+            lift_joint_admit(batch.ticket);
         } catch (...) {
             if(published)faulted=true; // Ticketless partial publication: never release live spans.
             else {bytes-=batch.bytes;batches.pop_back();}

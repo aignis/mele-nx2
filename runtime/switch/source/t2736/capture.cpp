@@ -3,6 +3,11 @@
 #include "t3147_capture.h"
 #include "t3157_hooks.h"
 #include "../lift_joint_capture.h"
+#include "../lift_capture_context.h"
+#include "../lift_capture_exit.h"
+extern "C" int lift_capture_present_trace_adopt(void);
+extern "C" void lift_vc_present_close(void);
+extern "C" uint64_t r0seg_generation_value(void);
 // SPDX-License-Identifier: MIT
 #include "t2736_hooks.h"
 #include "v2_primitives.h"
@@ -52,13 +57,13 @@ std::thread worker;FILE* file{};std::string partial;uint64_t epoch{},disk_limit{
 void fail(unsigned why){unsigned zero=0;if(failure.compare_exchange_strong(zero,why))visible.store(256+why,std::memory_order_release);enabled.store(0,std::memory_order_release);closing=true;}
 void joint_begin_capture(){joint_cuts=0;joint_end_requested=false;joint_tail_seen=false;lift_joint_begin(epoch);joint_started=true;}
 void joint_cut_capture(){if(joint_started)lift_joint_cut(epoch,joint_cuts.fetch_add(1));}
-void joint_end_capture(){if(joint_started&&!joint_end_requested.exchange(true))lift_joint_end();}
+void joint_end_capture(){if(joint_started&&!joint_end_requested.exchange(true)){lift_joint_end();lift_vc_present_close();}}
 void finish_tickets(){
  while(!closing.load()||calls.load())std::this_thread::sleep_for(std::chrono::milliseconds(1));
  enabled=false;joint_end_capture();if(failure.load()||ticket_capture.completed!=3)r0seg_abort();r0p_end();r0seg_end();r0x_export(ticket_capture.path.c_str(),failure.load()||ticket_capture.completed!=3);
  bool ok=!failure.load()&&ticket_capture.completed==3&&ticket_capture.selected==3&&r0p_closed_ok()&&r0s_closed_ok()&&r0seg_closed_ok()&&r0x_closed_ok();
- FILE* receipt=fopen((ticket_capture.path+".tickets.json").c_str(),"wx");bool io_ok=receipt;
- if(receipt){fprintf(receipt,"{\"schema\":1,\"capture_id\":%llu,\"completed\":%u,\"tickets\":[",(unsigned long long)epoch,ticket_capture.completed.load());for(unsigned i=0;i<ticket_capture.selected;++i){auto& slot=ticket_capture.slots[i];fprintf(receipt,"%s{\"ticket\":%llu,\"expected_bindings\":%u,\"bindings\":%u,\"done\":%s}",i?",":"",(unsigned long long)slot.ticket.load(),slot.expected,slot.bound,slot.done?"true":"false");}fprintf(receipt,"]}\n");io_ok=!ferror(receipt);if(fflush(receipt)||fsync(fileno(receipt)))io_ok=false;if(fclose(receipt))io_ok=false;}
+ FILE* receipt=lift_capture_io_open((ticket_capture.path+".tickets.json").c_str(),"wx");bool io_ok=receipt;
+ if(receipt){fprintf(receipt,"{\"schema\":1,\"capture_id\":%llu,\"completed\":%u,\"tickets\":[",(unsigned long long)epoch,ticket_capture.completed.load());for(unsigned i=0;i<ticket_capture.selected;++i){auto& slot=ticket_capture.slots[i];fprintf(receipt,"%s{\"ticket\":%llu,\"expected_bindings\":%u,\"bindings\":%u,\"done\":%s}",i?",":"",(unsigned long long)slot.ticket.load(),slot.expected,slot.bound,slot.done?"true":"false");}fprintf(receipt,"]}\n");io_ok=lift_capture_io_close(receipt)==0;}
  ok=ok&&io_ok;
  if(!ok){unsigned zero=0;failure.compare_exchange_strong(zero,11);}
  visible=ok?9:256+failure.load();settled.store(true,std::memory_order_release);
@@ -109,12 +114,16 @@ extern "C" void lift_r0v3_admit(uint64_t t,unsigned expected) noexcept {
  const unsigned i=ticket_capture.selected.load();if(i>=3)return;
  if(!t||!expected||expected>256||slot_for(t)>=0){fail(12);return;}
  if(ticket_capture.waiting.exchange(false)){
-  joint_begin_capture();r0p_begin(ticket_capture.path.c_str());r0seg_begin(ticket_capture.path.c_str(),1);ticket_capture.started=true;enabled.store(1,std::memory_order_release);visible=1;
+  if(!lift_capture_mark_ready()||!lift_capture_exit_begin(7)){fail(15);return;}lift_capture_present_trace_adopt();
+  joint_begin_capture();r0p_begin(ticket_capture.path.c_str());r0seg_begin(ticket_capture.path.c_str(),1);if(r0seg_generation_value()!=lift_capture_reserved_generation()){fail(15);return;}ticket_capture.started=true;enabled.store(1,std::memory_order_release);visible=1;
  }
  auto& slot=ticket_capture.slots[i];slot.expected=expected;slot.bound=0;slot.done=false;slot.ticket.store(t,std::memory_order_release);ticket_capture.selected.store(i+1,std::memory_order_release);
 }
 extern "C" unsigned lift_r0v3_status_revision(){return (visible.load()<<16)^(ticket_capture.completed.load()<<8)^failure.load();}
 extern "C" const char* lift_r0v3_status_text(){
+ if(lift_capture_exit_active()&&lift_capture_exit_error())return "Captura incompleta - fallo de escritor; ver registro";
+ if(visible==9&&lift_capture_exit_active()&&!lift_capture_exit_closed())return "Captura en curso - 3/3 - escritores pendientes";
+
  if(ticket_capture.manual){
   thread_local char text[160];unsigned n=ticket_capture.completed.load(),v=visible.load();
   if(v==10)return "Captura ARMADA - esperando admision";
@@ -241,7 +250,7 @@ extern "C" void lift_r0v3_arm(){
  if(!explicit_admission_arm){FILE* scene=fopen("sdmc:/switch/me1-r0v3.scene","rb");if(scene){fclose(scene);visible=8;std::fprintf(stderr,"T3080 admission READY; explicit mark required after scene load\n");return;}}
  FILE* marker=fopen("sdmc:/switch/me1-r0v3.cfg","rb");if(!marker){visible.store(errno==ENOENT?0:260);std::fprintf(stderr,"R0V3 OFF config=%s\n",errno==ENOENT?"absent":"IO_error");return;}char b[3]{};size_t n=fread(b,1,3,marker);bool good=n==2&&(b[0]=='1'||b[0]=='2'||b[0]=='3')&&b[1]=='\n'&&!ferror(marker);if(fclose(marker))good=false;if(!good){visible.store(5);std::fprintf(stderr,"R0V3 OFF invalid_config\n");return;}
  r0p_configure(b[0]=='3'?6:b[0]=='2'?5:0);
- const auto tick=uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
+ const auto tick=lift_capture_reserved_id()?lift_capture_reserved_id():uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
  char path[512],name[96];snprintf(name,sizeof name,"r0v3-%llu.bin",(unsigned long long)tick);
  if(!lift_session_path||!lift_session_path(path,sizeof path,name))snprintf(path,sizeof path,"sdmc:/switch/%s",name);
  const int rc=r0v3_begin(path,tick,256ull*1024*1024);if(!rc && r0p_mode()==0)T3077::SceneFile("sdmc:/switch/me1-r0v3.scene");std::fprintf(stderr,"R0V3 %s path=%s%s epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,(r0p_mode()==5||r0p_mode()==6)?".profile.json":".partial",(unsigned long long)tick);

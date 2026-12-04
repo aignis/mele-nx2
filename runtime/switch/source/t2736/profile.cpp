@@ -1,3 +1,4 @@
+#include "../lift_capture_exit.h"
 // SPDX-License-Identifier: MIT
 #include "t3018_profile.h"
 #include "t3147_capture.h"
@@ -68,14 +69,14 @@ extern "C" int r0p_closed_ok() noexcept {return profile_closed_ok;}
 extern "C" void r0p_end() noexcept {
  if(!started.exchange(false))return;r0s_end_capture();
  {Guard g;for(auto& [id,c]:contexts){flush_context(c,g.t);c.active=false;}enabled=false;}
- std::lock_guard<std::mutex> g(lock);FILE* f=fopen(path.c_str(),"wx");if(!f){fprintf(stderr,"T3018 PROFILE_WRITE_FAILED %s\n",path.c_str());return;}
+ std::lock_guard<std::mutex> g(lock);FILE* f=lift_capture_io_open(path.c_str(),"wx");if(!f){fprintf(stderr,"T3018 PROFILE_WRITE_FAILED %s\n",path.c_str());return;}
  fprintf(f,"{\"schema\":2,\"clock\":\"steady_clock_nanoseconds\",\"scope\":\"CP resumed wall time; includes blocking; not executed CPU or GPU time\",\"lost_detail_chunks\":%" PRIu64 ",\"unattributed_table_ns\":%" PRIu64 ",\"instrumentation_ns\":%" PRIu64 ",\"instrumentation_calls\":%" PRIu64 ",\"rows\":[",lost.load(),overflow_ns.load(),overhead.load(),calls.load());
  bool comma=false;for(auto& r:rows)if(r.used){fprintf(f,"%s{\"ticket\":%" PRIu64 ",\"frame\":%u,\"route\":%u,\"opcode\":%u,\"ns\":%" PRIu64 ",\"segments\":%" PRIu64 "}",comma?",":"",r.ticket,r.frame,r.route,r.opcode,r.ns,r.segments);comma=true;}
  fprintf(f,"],\"frames\":[");for(unsigned i=0;i<4;++i)fprintf(f,"%s{\"frame\":%u,\"packets\":%" PRIu64 ",\"draws\":%" PRIu64 ",\"state_changes\":%" PRIu64 ",\"pipelines_created\":%" PRIu64 "}",i?",":"",i,counts[i][0].load(),counts[i][1].load(),counts[i][2].load(),counts[i][3].load());
  fprintf(f,"],\"ticket_counts\":[");bool tc_comma=false;for(auto& t:ticket_counts)for(unsigned frame=0;frame<4;++frame){bool used=false;for(auto& c:t.values[frame])used|=c.load()!=0;if(!used)continue;fprintf(f,"%s{\"ticket\":%" PRIu64 ",\"frame\":%u,\"packets\":%" PRIu64 ",\"draws\":%" PRIu64 ",\"state_changes\":%" PRIu64 ",\"pipelines_created\":%" PRIu64 "}",tc_comma?",":"",t.ticket,frame,t.values[frame][0].load(),t.values[frame][1].load(),t.values[frame][2].load(),t.values[frame][3].load());tc_comma=true;}fprintf(f,"]");
  uint64_t total_ns=overflow_ns.load(),opcode_ns=0;for(auto& r:rows)if(r.used){total_ns+=r.ns;if(r.opcode!=257)opcode_ns+=r.ns;}
  fprintf(f,",\"metadata\":{\"completed_frame_marks\":%u,\"mode\":%u,\"opcode_time_coverage\":%u,\"clock_reads\":%" PRIu64 ",\"omitted_detail_events\":%" PRIu64 ",\"omitted_detail_bytes\":%" PRIu64 ",\"thread_cpu_ns\":null,\"presentation_wait_ns\":null}",frame.load(),mode,(mode==0||mode==3)&&total_ns?unsigned(100.0*opcode_ns/total_ns):0,clock_reads.load(),omitted_events.load(),omitted_bytes.load());
- fprintf(f,"}\n");bool io_ok=!ferror(f);if(fflush(f)||fsync(fileno(f)))io_ok=false;if(fclose(f))io_ok=false;profile_closed_ok=io_ok&&!lost&&!overflow_ns;
+ fprintf(f,"}\n");bool io_ok=lift_capture_io_close(f)==0;profile_closed_ok=io_ok&&!lost&&!overflow_ns;
  if(!io_ok)fprintf(stderr,"T3018 PROFILE_CLOSE_FAILED\n");else fprintf(stderr,"T3018 PROFILE_CLOSED %s lost=%" PRIu64 "\n",path.c_str(),lost.load());
 }
 

@@ -1,12 +1,6 @@
 #include "t2736_hooks.h"
 #include "t2004_owned_submit.h"
 #include "t3059_present.h"
-#include "t2004_owned_submit.h"
-#include "t2538_indirect_owner.h"
-#include "t3065_submit_class.h"
-#include "t2567_submit_measure.h"
-#include "t2600_flip_measure.h"
-#include "t2595_flip_completion.h"
 #include "blackbox116.h"
 #include "candidate115.h"
 #include "t1285_snapshot.h"
@@ -70,8 +64,6 @@ extern "C" int t8_hud_measurements_snapshot(T8HudMeasurements* out) {
 #include <semaphore>
 #include <vector>
 #include <deque>
-#include <functional>
-#include <condition_variable>
 #include <unistd.h>
 #include "lift_videocore_abi.h"
 #include "t8_guest_memory.h"
@@ -213,127 +205,6 @@ static vk::Format videoout_format(Libraries::VideoOut::PixelFormat f){
  }
 }
 std::atomic<uint64_t> wait_gpu_idle_ns{}, finish_ns{}, wait_idle_ns{};
-bool range(u64,u64);
-
-
-// One FIFO for API operations, distinct from Liverpool's priority command queue.
-// API admission never holds execution_mutex while CP processes an older frame.
-class ApiFifo {
- struct Completion {bool done=false;std::exception_ptr error;};
- struct Job {std::function<void()> run;size_t bytes;
-             std::shared_ptr<Completion> completion;};
- std::mutex mutex;
- std::condition_variable changed;
- std::deque<Job> jobs;
- size_t count=0,bytes=0;
- bool closing=false;
- std::exception_ptr failure;
- std::jthread worker;
- void process(){
-#ifdef __SWITCH__
-  lift_2c0_bind("vc-api",0);
-#endif
-  for(;;){
-   Job job;
-   {std::unique_lock lock(mutex);changed.wait(lock,[this]{return closing || !jobs.empty();});
-    if(jobs.empty())return;
-    job=std::move(jobs.front());jobs.pop_front();}
-   std::exception_ptr error;
-   {std::unique_lock execution(execution_mutex);
-    {std::lock_guard lock(mutex);error=failure;}
-    if(!error)try{job.run();}catch(...){error=std::current_exception();}
-   }
-   // Destroy unsubmitted captures before exposing the freed admission budget.
-   job.run={};
-   {std::lock_guard lock(mutex);
-    if(error && !failure)failure=error;
-    --count;bytes-=job.bytes;
-    if(job.completion){job.completion->error=error;job.completion->done=true;}
-    changed.notify_all();}
-  }
- }
- void put(std::function<void()> fn,size_t n,std::shared_ptr<Completion> completion){
-  std::unique_lock lock(mutex);
-  changed.wait(lock,[&]{return closing || failure || (count<4 && n<=T2004::MaxQueuedBytes-bytes);});
-  if(failure)std::rethrow_exception(failure);
-  require(!closing,"renderer FIFO closed");
-  // The job owns all asynchronous captures before it becomes visible to worker.
-  jobs.push_back(Job{std::move(fn),n,std::move(completion)});
-  ++count;bytes+=n;changed.notify_all();
- }
-public:
- std::mutex execution_mutex;
- ApiFifo():worker([this]{process();}){}
- ~ApiFifo(){Close();}
- void Check(){std::lock_guard lock(mutex);if(failure)std::rethrow_exception(failure);require(!closing,"renderer FIFO closed");}
- void Post(std::function<void()> fn,size_t n=0){put(std::move(fn),n,{});}
- void Run(std::function<void()> fn){
-  auto completion=std::make_shared<Completion>();put(std::move(fn),0,completion);
-  std::unique_lock lock(mutex);
-  changed.wait(lock,[&]{return completion->done;});
-  if(completion->error)std::rethrow_exception(completion->error);
- }
- void Close(){
-  {std::lock_guard lock(mutex);closing=true;changed.notify_all();}
-  if(worker.joinable())worker.join();
- }
-};
-// Capture callbacks can refer to bridge stack/staging storage. Invoke them on
-// the caller, then transfer only descriptors and a shared owner to the FIFO.
-struct CapturedSubmit {
- std::vector<LiftVcSpan> d,c;
- std::shared_ptr<void> owner;
- size_t bytes=0;
- bool live_indirect=false;
- static CapturedSubmit Capture(const LiftVcSpan* ds,uint32_t nd,const LiftVcSpan* cs,uint32_t nc,
-                               LiftVcCapture capture,LiftVcRelease release,void* opaque){
-  require(nd<=T2004::MaxSpans && (!nd || ds) && (!nc || (cs && nc==nd)) && capture && release,"invalid submit arrays/capture");
-  CapturedSubmit out;
-  if(nd)out.d.assign(ds,ds+nd);if(nc)out.c.assign(cs,cs+nc);
-  auto validate=[&](const LiftVcSpan& span,bool constant){
-   if(!span.dwords){require(constant,"Submitting a null DCB");return;}
-   const size_t n=size_t(span.dwords)*4;
-   require(span.dwords<=0xfffff && span.words &&
-           (capture!=T2004::CaptureCopy || !(reinterpret_cast<uintptr_t>(span.words)&3)) &&
-           range(span.guest_addr,n) && n<=T2004::MaxBatchBytes-out.bytes,"invalid PM4 span");
-   out.bytes+=n;
-  };
-  for(const auto& span:out.d)validate(span,false);
-  for(const auto& span:out.c)validate(span,true);
-  if(!nd)return out;
-  void* owner=nullptr;
-  const int result=capture(opaque,out.d.data(),nd,out.c.data(),nc,&owner);
-  out.owner=std::shared_ptr<void>(owner,release);
-  require(!result && owner,"PM4 capture failed");
-  auto same=[](const LiftVcSpan& a,const LiftVcSpan& b){
-   return a.dwords==b.dwords && a.guest_addr==b.guest_addr &&
-          (!a.dwords || (a.words && !(reinterpret_cast<uintptr_t>(a.words)&3)));
-  };
-  for(size_t i=0;i<nd;++i)require(same(out.d[i],ds[i]),"capture changed DCB metadata");
-  for(size_t i=0;i<nc;++i)require(same(out.c[i],cs[i]),"capture changed CCB metadata");
-  auto commands=std::make_shared<T2538::Commands>();
-  commands->root_owner=out.owner;commands->bytes=out.bytes;
-  commands->live=T2538::producer_seen.load(std::memory_order_acquire);
-  for(auto& d:out.d)commands->Audit({d.words,d.dwords});
-  for(auto& c:out.c)commands->Audit({c.words,c.dwords});
-  // Only inline markers are admitted asynchronously. An unselected indirect
-  // graph remains live and the producer waits; do not dereference it here before
-  // its CP dependencies have executed on the accepted synchronous path.
-  commands->live=commands->live || commands->has_indirect;
-  if(commands->live)T2538::producer_seen.store(true,std::memory_order_release);
-  bool protected_inline=!commands->live;
-  for(const auto& c:out.c)protected_inline=protected_inline && c.dwords==0;
-  for(const auto& d:out.d)protected_inline=protected_inline && T3065::Protected({d.words,d.dwords});
-  out.live_indirect=!protected_inline;
-  out.bytes=commands->bytes;out.owner=std::move(commands);
-  return out;
- }
- static int Share(void* opaque,LiftVcSpan*,uint32_t,LiftVcSpan*,uint32_t,void** out){
-  *out=new std::shared_ptr<void>(*static_cast<std::shared_ptr<void>*>(opaque));return 0;
- }
- static void Release(void* p){delete static_cast<std::shared_ptr<void>*>(p);}
-};
-
 struct Context {
 #ifdef __SWITCH__
  Frontend::WindowSDL window;
@@ -357,12 +228,10 @@ struct Context {
  bool startup_final=false;
  bool faulted=false;
  bool cache_boundary=false;
- bool frame_has_submit=false,inline_frame=true;
  std::jthread cache_writer;
  T2004::Queue<AmdGpu::Liverpool> pending;
- std::unique_ptr<ApiFifo> work;
  void wait_pending(){pending.Wait(*gpu);}
- void wait_pending(T3059::Frame& frame){frame.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t ticket){return frame.WaitTicket(ticket,[&]{return g.WaitSubmitTicket(ticket);});});}
+ void wait_pending(T3059::Frame& frame){frame.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t ticket){lift_joint_wait(ticket);return frame.WaitTicket(ticket,[&]{return g.WaitSubmitTicket(ticket);});});}
  void drain(){
   wait_pending();
   if(gpu){gpu->SubmitDone();
@@ -390,7 +259,7 @@ struct Context {
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
  }
- ~Context(){if(work)work->Close();if(cache_writer.joinable()){cache_writer.request_stop();cache_writer.join();}gpu.reset();startup_hud.reset();for(auto& h:hud_slots)h.reset();for(auto& o:output_slots)o.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
+ ~Context(){if(cache_writer.joinable()){cache_writer.request_stop();cache_writer.join();}gpu.reset();startup_hud.reset();for(auto& h:hud_slots)h.reset();for(auto& o:output_slots)o.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
 };
 // Constructor-thread only: no guest work has been released, no public ABI reentry.
 static void startup_progress(void* opaque,const T791::Progress& progress,const char* phase) noexcept {
@@ -451,8 +320,7 @@ void start_cache_writer(Context& owner){
     vk::PipelineCache handle{};vk::Device device{};size_t size=0;
     {
      std::unique_lock lock(api_mutex,std::try_to_lock);
-     std::unique_lock execution(ptr->work->execution_mutex,std::try_to_lock);
-     if(!lock || !execution || stop.stop_requested() || context.get()!=ptr || ptr->faulted || !ptr->cache_boundary || !ptr->pending.empty()){T521::Skip(T521::Reason::Busy);continue;}
+     if(!lock || stop.stop_requested() || context.get()!=ptr || ptr->faulted || !ptr->cache_boundary || !ptr->pending.empty()){T521::Skip(T521::Reason::Busy);continue;}
      const auto dir=Storage::DataBase::Instance().Directory();
      if(dir.empty()){T521::Skip(T521::Reason::EmptyDirectory);continue;}dst=dir/"vkpc.bin";
      if(!cadence.Due(now,generation)){T521::Skip(generation<=cadence.saved_generation?T521::Reason::NoNewPipelines:T521::Reason::Interval);continue;}
@@ -464,8 +332,7 @@ void start_cache_writer(Context& owner){
     blob.resize(size); // allocation/zero-fill outside api_mutex
     {
      std::unique_lock lock(api_mutex,std::try_to_lock);
-     std::unique_lock execution(ptr->work->execution_mutex,std::try_to_lock);
-     if(!lock || !execution || stop.stop_requested() || context.get()!=ptr || ptr->faulted || !ptr->cache_boundary || !ptr->pending.empty()){T521::Skip(T521::Reason::Busy);continue;}
+     if(!lock || stop.stop_requested() || context.get()!=ptr || ptr->faulted || !ptr->cache_boundary || !ptr->pending.empty()){T521::Skip(T521::Reason::Busy);continue;}
      ptr->cache_boundary=false;
      const auto rc=device.getPipelineCacheData(handle,&size,blob.data());
      if(rc!=vk::Result::eSuccess || size<32 || size>blob.size()){T521::Skip(T521::Reason::BlobError);continue;}
@@ -496,7 +363,7 @@ Context& active(){require(context && !context->faulted,"backend absent or faulte
 template<class F> int invoke(const char* operation,F&& function){
  char message[256]{};
  {ApiLock lock(api_mutex);
-  try {require(context && context->work,"backend absent");context->work->Run(std::forward<F>(function));return 0;}catch(const std::exception& error){std::snprintf(message,sizeof(message),"%s",error.what());}
+  try {function();return 0;}catch(const std::exception& error){std::snprintf(message,sizeof(message),"%s",error.what());}
  }
  T2736::Emit(RV_ERROR,nullptr,nullptr,nullptr,0,nullptr,0,0,0,8,message,std::strlen(message));T2736::Fail(8);
  T8::Profile::snapshots.Error(operation,message);return -EIO;
@@ -543,7 +410,9 @@ static void apply_invalidations(Context& c,bool close=false){
 
  }); } catch(...) { c.faulted=true; throw; }
 }
+extern "C" void lift_capture_observe_phase(unsigned,uint64_t);
 static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display){
+ static bool menu_witness=false;if(!menu_witness){menu_witness=true;lift_capture_observe_phase(0,T8::FpsHud::State::NowNs());}
  require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
  const auto& r=*c.buffers[index];
  const size_t slot=c.presents.Slot();
@@ -581,6 +450,7 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   if(t488_present_requires_finish(swapchain.GetImageCount(),T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH)){ T8::Profile::FinishScope site{T8::Profile::FinishSite::Present}; scheduler.Finish(); c.presents.Drained(); }
  });
  {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
+ if(c.hud_slots[slot])c.hud_slots[slot]->state.Presented(T8::FpsHud::State::NowNs());
  c.presents.Presented();
  c.startup_hud.reset(); // last startup image remains displayed until this first guest frame
 }
@@ -607,10 +477,8 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
 #ifdef __SWITCH__
   Common::PSFAttributes attributes{};attributes.raw=545259552;
   Common::ElfInfo::Instance().InitializeForReplay(0x08008011,0x08008000,attributes,"CUSA19500","Mass Effect","01.00");
-  T2538::producer_seen.store(false,std::memory_order_release);
   auto next=std::make_unique<Context>();next->window.width=width;next->window.height=height;next->window.nwindow=static_cast<NWindow*>(native_window);
 #else
-  T2538::producer_seen.store(false,std::memory_order_release);
   auto next=std::make_unique<Context>(*static_cast<Frontend::WindowSDL*>(native_window));
 #endif
   T1285::Freeze("sdmc:/switch/me1-imported-snapshot.cfg");
@@ -654,7 +522,6 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
   next->rasterizer->MapMemory(Core::MemoryManager::ManagedMinimum,guest_size-Core::MemoryManager::ManagedMinimum);
 #endif
   next->gpu->SubmitGfx(Libraries::GnmDriver::InitSequence350,{});next->drain();
-  next->work=std::make_unique<ApiFifo>();
   context=std::move(next);
   T2736::Arm();
   try{start_cache_writer(*context);}catch(const std::exception& error){log_error("vkpc_worker",error.what());}
@@ -664,7 +531,6 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
   invalidations.Open(0,UINT64_MAX);
 #endif
   T8::Profile::snapshots.Reset();
-  T2567::api={};T2567::cp={};
   last_flip_ns=0;std::fprintf(stderr,"T8B_INIT arena_backing=%zu bounded_async=1 InitSequence350=complete\n",guest_size);return 0;
  }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
 }
@@ -682,69 +548,34 @@ extern "C" int lift_vc_register_buffers(uint32_t start,uint32_t count,const uint
 #endif // T8B_SUBMIT_TEST: the real entry point below is shared with the host fixture.
 extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,const LiftVcSpan* ccbs,uint32_t nc,
                                              LiftVcCapture capture,LiftVcRelease release,void* opaque){
- ApiLock lock(api_mutex);
- try{
-  require(context && context->work,"backend absent");
-  context->work->Check();
-  auto batch=CapturedSubmit::Capture(dcbs,nd,ccbs,nc,capture,release,opaque);
-  const auto bytes=batch.bytes;const bool live_indirect=batch.live_indirect;auto* c=context.get();
-  c->frame_has_submit=true;c->inline_frame=c->inline_frame && !live_indirect;
-  c->work->Post([c,batch=std::move(batch)]() mutable {
-   try{
-    require(!c->faulted,"backend faulted");
+ return invoke("submit_gfx",[&]{
+  auto& c=active();
 #ifndef T8B_SUBMIT_TEST
-    apply_invalidations(*c);
+  apply_invalidations(c);
 #endif
-    c->cache_boundary=false;
-    c->pending.Enqueue(*c->gpu,c->faulted,batch.d.data(),batch.d.size(),batch.c.data(),batch.c.size(),
-                       CapturedSubmit::Share,CapturedSubmit::Release,&batch.owner,range);
+  c.cache_boundary=false;
+  c.pending.Enqueue(*c.gpu,c.faulted,dcbs,nd,ccbs,nc,capture,release,opaque,range);
 #ifdef T413_REPLAY_TEST
-    if(std::getenv("T413_REPLAY_DRAIN")){c->wait_pending();c->rasterizer->Finish();}
+  if(std::getenv("T413_REPLAY_DRAIN")){c.wait_pending();c.rasterizer->Finish();}
 #endif
-   }catch(const std::exception& error){
-    c->faulted=true;T8::Profile::snapshots.Error("submit_gfx",error.what());throw;
-   }
-  },bytes);
-  T2567::Submitted(live_indirect);
-  if(live_indirect)c->work->Run([c]{c->wait_pending();});
-  return 0;
- }catch(const std::exception& error){T8::Profile::snapshots.Error("submit_gfx",error.what());return -EIO;}
-
+ });
 }
 extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftVcSpan* ccbs,uint32_t nc){
  return lift_vc_submit_gfx_capture(dcbs,nd,ccbs,nc,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr);
 }
 #ifndef T8B_SUBMIT_TEST
-extern "C" int lift_vc_present_flip(uint32_t index,uint64_t flip_arg,const LiftVcFlip* flip,LiftVcFlipDone done){
- std::shared_ptr<T2595::FlipCompletion> completion;
- try{completion=std::make_shared<T2595::FlipCompletion>(flip,done);}
- catch(const std::bad_alloc&){if(done){const LiftVcFlip rejected=flip?*flip:LiftVcFlip{};done(&rejected,0,0,0);}return -ENOMEM;}
- ApiLock lock(api_mutex);
- try{
-  require(context && context->work,"backend absent");context->work->Check();
-  require((flip && flip->index==-1) || (index<context->buffers.size() && context->buffers[index].has_value()),"unregistered present index");
-  require(!done || (flip && uint32_t(flip->index)==index && uint64_t(flip->arg)==flip_arg),"flip descriptor mismatch");
- auto* ptr=context.get();
- const bool protected_frame=ptr->frame_has_submit && ptr->inline_frame;
- const auto submit_counts=T2567::Presented();const auto submit_ns=T8::Profile::Now();
- ptr->work->Post([ptr,index,flip_arg,submit_counts,submit_ns,completion]{auto measurement=T3059::Begin(T8::Profile::Now);measurement.stage=1;try{auto& c=*ptr;require(!c.faulted,"backend faulted");if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);
-  const bool blank=completion->done && completion->flip.index==-1;
-  require(blank || (index<c.buffers.size() && c.buffers[index].has_value()),"unregistered present index");
-  // Read after preceding FIFO Enqueue calls assigned their tickets. This waits
-  // only on vc-api; CP/priority GPU callbacks remain free to make progress.
-  completion->ticket=c.pending.LastTicket();const auto wait_begin=T8::Profile::Now();
-  c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
-  if(!blank)output_buffer(c,index,"present",true);
-  completion->wait_ns=T8::Profile::Now()-wait_begin;
-#ifndef T8B_SUBMIT_TEST
-  T3077::Frame();T2736::Emit(RV_FRAME);
+extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
+ auto measurement=T3059::Begin(T8::Profile::Now);measurement.stage=1;
+ LiftVcProfile delta{};
+ lift_joint_present_begin(measurement.generation,measurement.frame);
+ const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
+  output_buffer(c,index,"present",true);
+  T3077::Frame();
+  T2736::Emit(RV_FRAME);
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
-   if(completion->done)T2600::cp.Frame(completion->flip,completion->ticket,completion->wait_ns,
-    [](const char* p,size_t n){return lift_t633_enqueue && lift_t633_enqueue(p,n);});
    PublishHudPass();
    T633::Flush();
-   T2567::cp.Publish(submit_ns,submit_counts,[](const char* p,size_t n){return lift_t633_enqueue && lift_t633_enqueue(p,n);});
 #ifdef __SWITCH__
    T487::FrameBoundary(*c.scheduler,*c.instance);
 #endif
@@ -784,24 +615,15 @@ extern "C" int lift_vc_present_flip(uint32_t index,uint64_t flip_arg,const LiftV
    if(h.gpu_submits)h.valid|=T8HudGpuElapsed;
    old_gpu=gn;old_submits=gs;hud_publish_ns=now;
   }
-  T8::Profile::snapshots.Publish(LiftVcProfile{1,f,cp_frame_ns,
+  delta=LiftVcProfile{1,f,cp_frame_ns,
    T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),wait_gpu_idle_ns.exchange(0)+finish_ns.exchange(0)+wait_idle_ns.exchange(0),
    T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),
-   dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned});
-#endif
+   dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned};
    c.cache_boundary=true;measurement.stage=5;
-   T3059::End(measurement,0);
-   completion->Complete(true);
- }catch(const std::exception& error){T3059::End(measurement,-EIO);ptr->faulted=true;T8::Profile::snapshots.Error("present",error.what());throw;}
  });
- ptr->frame_has_submit=false;ptr->inline_frame=true;
- if(!protected_frame)ptr->work->Run([]{}); // Preserve synchronous present for unproven guest lifetimes.
- return 0;
- }catch(const std::exception& error){T8::Profile::snapshots.Error("present",error.what());return -EIO;}
-
-}
-extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
- return lift_vc_present_flip(index,flip_arg,nullptr,nullptr);
+ auto identity=T3059::End(measurement,present_result);
+ T8::Profile::snapshots.PublishPresent(delta,identity.generation,identity.id,identity.state);
+ lift_joint_present_end(identity.generation,identity.id,identity.state);return present_result;
 }
 extern "C" void lift_vc_note_fast_invalidation(void){ ++T400::fast; }
 extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
@@ -837,9 +659,11 @@ extern "C" void lift_vkpc_format(char* out,size_t cap){
 extern "C" int lift_vc_profile_error_snapshot(LiftVcProfileError* out){
  return out && T8::Profile::snapshots.ReadError(*out);
 }
+extern "C" int lift_capture_present_trace_adopt(){std::lock_guard g(T3059::mutex);T3059::capture_tracked=true;return lift_capture_io_adopt(T3059::file);}
 extern "C" void lift_vc_present_mark(){T3059::Mark();}
 extern "C" void lift_vc_present_close(){T3059::Close();}
 extern "C" int lift_vc_present_boundary(uint64_t* id){return id && T3059::Boundary(id);}
+extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot* out){return out && T8::Profile::snapshots.ReadPresent(*out);}
 extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
  return out && T8::Profile::snapshots.Read(*out);
 }
@@ -852,7 +676,6 @@ extern "C" void lift_vc_shutdown(){
  {ApiLock lock(api_mutex);
  if(context){
   if(context->cache_writer.joinable()){context->cache_writer.request_stop();context->cache_writer.join();}
-  if(context->work)context->work->Close(); // Finish FIFO before CP drain or owner teardown.
   shutdown=T8::PrepareShutdown([&]{apply_invalidations(*context,true);},[&]{
    context->drain();
    T8::Profile::Scope timer{wait_idle_ns};

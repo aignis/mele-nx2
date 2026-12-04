@@ -236,6 +236,9 @@ inline int Percent(uint64_t active, uint64_t elapsed) {
 
 extern "C" int t8_diag_monitor_breakdown(T8DiagBreakdown*) __attribute__((weak));
 extern "C" unsigned lift_overlay_refresh_ms(void) __attribute__((weak));
+extern "C" unsigned lift_capture_exit_revision(void) __attribute__((weak));
+extern "C" int lift_capture_exit_closed(void) __attribute__((weak));
+extern "C" void lift_capture_exit_presented_revision(uint64_t,unsigned) __attribute__((weak));
 struct State {
     uint64_t window_start_ns = 0;
     uint32_t frames_in_window = 0;
@@ -247,6 +250,12 @@ struct State {
     VkFormat last_format = VK_FORMAT_UNDEFINED;
     HudRect cached_rect{};
     unsigned revision = ~0u;
+    unsigned drawn_exit_revision = 0;
+    bool drawn_exit_ready = false;
+    void Presented(uint64_t now_ns) const {
+        if(cached_rect.valid && drawn_exit_ready && lift_capture_exit_presented_revision)
+            lift_capture_exit_presented_revision(now_ns/1000000ull,drawn_exit_revision);
+    }
     char text[kMaxLines * (kMaxChars + 1) + 1] = "FPS --.- | CORE --% | GPUwait --% | VMA --M";
     int cpu_percent = -1, gpu_percent = -1;
     uint64_t vma_mib = 0;
@@ -312,6 +321,9 @@ struct State {
         const unsigned current_revision = lift_overlay_revision ? lift_overlay_revision() : 0;
         if (current_revision != revision) { revision = current_revision; dirty = true; }
         if (dirty) {
+            // Snapshot before reading text; never acknowledge a newer revision.
+            drawn_exit_revision = lift_capture_exit_revision ? lift_capture_exit_revision() : 0;
+            drawn_exit_ready = lift_capture_exit_closed && lift_capture_exit_closed();
             if (char* previous = std::strstr(text, "\nINTERNA ")) *previous = 0;
             if (measurements_due) { measurements = T8::HudMeasurements::Read(); measurements_due = false; }
             if (lift_overlay_get_hud_lines) {

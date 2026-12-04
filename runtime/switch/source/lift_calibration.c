@@ -97,11 +97,11 @@ static int field(Reader *r,uint64_t obj,const char *wanted,const char *kind,unsi
    if(owner!=cls)BAD("property_owner");
    if(!strcmp(nm,wanted)){
     uint32_t off=0,bytes=0,dim=0;
-    if(strcmp(type,kind))BAD("property_type");
+    if(kind&&strcmp(type,kind))BAD("property_type");
     if(!get(r,p+0x8c,&off,4)||!get(r,p+0x7c,&bytes,4)||!get(r,p+0x78,&dim,4))BAD("property_layout_read");
     if(d){d->offset=off;d->bytes=bytes;d->dimension=dim;}
-    if(dim!=1||bytes!=size)BAD("property_shape");
-    if(!off||off>total||size>total-off)BAD("property_offset");
+    if(dim!=1||(size&&bytes!=size))BAD("property_shape");
+    if(!off||off>total||(size?size:bytes)>total-off)BAD("property_offset");
     *offset=off;return 1;
    }
    if(!q(r,p+0x70,&p))BAD("metadata_read_or_walk_limit");
@@ -183,4 +183,52 @@ LiftCalPoint lift_cal_point(LiftCalRead fn,void *arg,const LiftCalLayout *l){
  int budget=p.identity.reads>=LIFT_CAL_READS||p.identity.bytes>=LIFT_CAL_BYTES;
  if(!stable||budget){p.found=0;for(unsigned i=0;i<7;i++)strcpy(p.errors[i],budget?"read_budget_exhausted":"changed_during_snapshot");}
  return p;
+}
+
+/* T3170: use only current validated reflection; a save map is not a loaded map. */
+static int derived(Reader* r,uint64_t obj,const char* expected){
+ uint64_t cls=0,seen[16];if(!q(r,obj+0x58,&cls))return -1;
+ for(unsigned i=0;cls&&i<16;i++){char type[96];for(unsigned j=0;j<i;j++)if(seen[j]==cls)return -1;seen[i]=cls;if(!class_type(r,cls,type))return -1;if(!strcmp(type,expected))return 1;if(!q(r,cls+0x68,&cls))return -1;}return cls?-1:0;
+}
+LiftSceneWitness lift_cal_scene(LiftCalRead fn,void* arg,const LiftCalLayout* l){
+ LiftSceneWitness s={0};s.point=lift_cal_point(fn,arg,l);Reader r={.read=fn,.arg=arg,.l=l,.w=&s.point.identity};strcpy(s.world_info_reason,"world_or_level_unavailable");
+ const char* names[]={"bBegunPlay","bWorldStartup","TimeSeconds","bIgnoreMoveInput","bIgnoreLookInput","PlayerInput"};
+ for(unsigned i=0;i<LIFT_SCENE_PROPERTIES;i++){strcpy(s.properties[i].requested_name,names[i]);strcpy(s.properties[i].reason,"object_unavailable");}
+ if(!(s.point.found&CAL_WORLD))return s;
+ uint64_t obj=s.point.identity.world,seen[16];
+ for(unsigned i=0;obj&&i<16;i++){char type[96];uint64_t outer=0;int cycle=0;for(unsigned j=0;j<i;j++)if(seen[j]==obj)cycle=1;if(cycle||!typed(&r,obj,type)||!q(&r,obj+0x48,&outer))break;seen[i]=obj;if(!outer){if(!strcmp(type,"Package"))s.package_object=obj;break;}obj=outer;}
+ unsigned found=0,enumerated=0;
+ uint32_t actor_capacity=0;char level_type[96];
+ if(s.point.level&&typed(&r,s.point.level,level_type)&&!strcmp(level_type,"Level")&&s.point.actors&&get(&r,s.point.level+0x74,&actor_capacity,4)&&s.point.actor_count<=4096&&actor_capacity>=s.point.actor_count&&actor_capacity<=4096){
+  strcpy(s.world_info_reason,"unique_typed_WorldInfo_not_found");
+  for(unsigned i=0;i<s.point.actor_count;i++){uint64_t actor=0;if(!q(&r,s.point.actors+8ull*i,&actor))break;if(actor){int is=derived(&r,actor,"WorldInfo");if(is<0)break;if(is==1){++found;s.world_info=actor;if(!typed(&r,actor,s.world_info_type))break;}}enumerated++;}
+  if(found==1&&enumerated==s.point.actor_count)s.world_info_reason[0]=0;else s.world_info=0;
+ }
+ for(unsigned i=0;i<LIFT_SCENE_PROPERTIES;i++){
+  LiftSceneProperty* p=&s.properties[i];p->object=i<3?s.world_info:((s.point.found&CAL_CONTROLLER)?s.point.controller:0);if(!p->object)continue;
+  uint32_t off=0;r.diag=&p->metadata;
+  if(!field(&r,p->object,names[i],0,0,&off)){strcpy(p->reason,p->metadata.reason[0]?p->metadata.reason:"metadata_rejected");r.diag=0;continue;}r.diag=0;
+  const char* t=p->metadata.property_type;unsigned n=p->metadata.bytes;
+  if(!((!strcmp(t,"IntProperty")&&n==4)||(!strcmp(t,"FloatProperty")&&n==4)||(!strcmp(t,"ByteProperty")&&n==1)||(!strcmp(t,"ObjectProperty")&&n==8))){strcpy(p->reason,!strcmp(t,"BoolProperty")?"bool_mask_representation_unaccredited":"value_representation_unaccredited");continue;}
+  if(!get(&r,p->object+off,p->raw,n)){strcpy(p->reason,"value_read_failed");continue;}
+  unsigned char again[16];if(!get(&r,p->object+off,again,n)||memcmp(again,p->raw,n)){strcpy(p->reason,"value_changed_during_snapshot");continue;}
+  p->valid=1;strcpy(p->reason,"typed_raw_LE_value_only_no_ready_semantics");
+ }
+ uint64_t world=0,engine=0,level=0,actors=0,pawn=0,controller=0;uint32_t count=0;
+ char package_again[96];
+ int stable=(!(s.point.found&CAL_PACKAGE)||(point_package(&r,s.point.identity.world,package_again)&&!strcmp(package_again,s.point.package)))&&q(&r,l->world_slot,&world)&&world==s.point.identity.world&&q(&r,l->engine_slot,&engine)&&engine==s.point.identity.engine;
+ if(s.point.level)stable=stable&&q(&r,world+0x90,&level)&&level==s.point.level&&q(&r,level+0x68,&actors)&&actors==s.point.actors&&get(&r,level+0x70,&count,4)&&count==s.point.actor_count;
+ if(s.point.found&CAL_PAWN)stable=stable&&q(&r,s.point.controller+s.point.pawn_offset,&pawn)&&pawn==s.point.pawn&&q(&r,pawn+s.point.controller_offset,&controller)&&controller==s.point.controller;
+ stable=stable&&(!s.world_info||derived(&r,s.world_info,"WorldInfo")==1)&&types_stable(&r)&&r.w->reads<LIFT_CAL_READS&&r.w->bytes<LIFT_CAL_BYTES;
+ if(!stable){s.point.found=0;s.world_info=0;strcpy(s.world_info_reason,"changed_or_budget_exhausted");for(unsigned i=0;i<LIFT_SCENE_PROPERTIES;i++){s.properties[i].valid=0;strcpy(s.properties[i].reason,"changed_or_budget_exhausted");}}
+ const unsigned required=CAL_WORLD|CAL_PACKAGE|CAL_CONTROLLER|CAL_PAWN;
+ s.valid=stable&&(s.point.found&required)==required&&s.package_object&&s.world_info;return s;
+}
+int lift_scene_json(char* out,size_t cap,const LiftSceneWitness* s){
+ const LiftCalPoint* p=&s->point;size_t used=0;int n=snprintf(out,cap,"{\"valid\":%u,\"world\":%llu,\"world_type\":\"%s\",\"world_name\":\"%s\",\"package_object\":%llu,\"loaded_world_package\":\"%s\",\"save_map_observation\":\"%s\",\"save_map_is_loaded_map_proof\":false,\"level\":%llu,\"world_info\":%llu,\"world_info_type\":\"%s\",\"world_info_reason\":\"%s\",\"controller\":%llu,\"pawn\":%llu,\"controller_pawn_offset\":%u,\"pawn_controller_offset\":%u,\"reciprocal\":%s,\"reads\":%u,\"bytes\":%u,\"point_found\":%u,\"identity_reason\":\"%s\",\"rejections\":[",s->valid,(unsigned long long)p->identity.world,p->identity.world_type,p->identity.world_name,(unsigned long long)s->package_object,p->package,p->map,(unsigned long long)p->level,(unsigned long long)s->world_info,s->world_info_type,s->world_info_reason,(unsigned long long)p->controller,(unsigned long long)p->pawn,p->pawn_offset,p->controller_offset,(p->found&CAL_PAWN)?"true":"false",p->identity.reads,p->identity.bytes,p->found,p->identity.reason);
+ if(n<0||(size_t)n>=cap)return -1;used=(size_t)n;
+ for(unsigned i=0;i<7;i++){n=snprintf(out+used,cap-used,"%s\"%s\"",i?",":"",p->errors[i]);if(n<0||(size_t)n>=cap-used)return -1;used+=(size_t)n;}
+ n=snprintf(out+used,cap-used,"],\"properties\":[");if(n<0||(size_t)n>=cap-used)return -1;used+=(size_t)n;
+ for(unsigned i=0;i<LIFT_SCENE_PROPERTIES;i++){const LiftSceneProperty* v=&s->properties[i];char metadata[1024],raw[33]={0};lift_cal_pawn_diagnostic_json(metadata,sizeof metadata,&v->metadata);if(v->valid)for(unsigned j=0;j<v->metadata.bytes&&j<16;j++)snprintf(raw+2*j,3,"%02x",v->raw[j]);n=snprintf(out+used,cap-used,"%s{\"requested_name\":\"%s\",\"object\":%llu,\"valid\":%u,\"reason\":\"%s\",\"raw_LE_hex\":\"%s\",\"metadata\":%s}",i?",":"",v->requested_name,(unsigned long long)v->object,v->valid,v->reason,raw,metadata);if(n<0||(size_t)n>=cap-used)return -1;used+=(size_t)n;}
+ n=snprintf(out+used,cap-used,"],\"scene_ready\":null}");return n<0||(size_t)n>=cap-used?-1:(int)(used+(size_t)n);
 }

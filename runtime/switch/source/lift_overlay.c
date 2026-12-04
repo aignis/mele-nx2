@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "lift_overlay.h"
+#include "lift_capture_context.h"
+#include "lift_capture_exit.h"
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -207,8 +209,12 @@ int lift_overlay_format_mark(char *dst,size_t n,unsigned marker,uint64_t timesta
 #include <time.h>
 #include <unistd.h>
 #include <errno.h>
+#include "lift_capture_exit.h"
+static unsigned g_overlay_closed;
 static FILE *g_overlay_log;
+void lift_overlay_shutdown(void){g_overlay_closed=1;FILE *f=g_overlay_log;g_overlay_log=0;if(f)lift_capture_io_close_untracked(f);}
 void lift_overlay_log(const char *fmt, ...) {
+ if(g_overlay_closed)return;
  char text[512]; va_list ap; va_start(ap,fmt); int n=vsnprintf(text,sizeof(text),fmt,ap); va_end(ap); if(n<0)return;
  printf("%s\n",text); fflush(stdout);
  lift_session_log_line(text);
@@ -270,14 +276,15 @@ uint32_t lift_overlay_runtime_input(uint32_t b,uint64_t now) {
  }
  if(was_open && was_submenu && (selected<4 || selected==8 || selected==9) && (down&(OVERLAY_LEFT|OVERLAY_RIGHT)) && lift_overlay_diagnostic_line) {char newdiag[128]={0};lift_overlay_diagnostic_line(selected,newdiag,sizeof newdiag);lift_overlay_log("OVERLAY CHANGE ts=%llu option=Avanzado_%u old=%s new=%s",(unsigned long long)now,selected,olddiag,newdiag);}
  if(was_open && !was_submenu && selected==5 && (down&OVERLAY_A)) {lift_overlay_log("OVERLAY RESET_DEFAULTS ts=%llu",(unsigned long long)now); runtime_save();}
- if(marker!=g_ui.marker) { char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); if(lift_vc_present_mark)lift_vc_present_mark(); lift_profile_mark(now/1000000ull); if(lift_r0v3_ack_status)lift_r0v3_ack_status(); }
+ if(marker!=g_ui.marker && !lift_capture_mark_prepare(g_ui.marker,now)){g_ui.marker=marker;__atomic_store_n(&g_marker,marker,__ATOMIC_RELEASE);}
+ if(marker!=g_ui.marker) { char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); if(lift_vc_present_mark)lift_vc_present_mark(); lift_profile_mark(now/1000000ull); lift_capture_mark_commit(); }
  return out;
 }
 void lift_overlay_note_disk_read(size_t bytes) { if(bytes) __atomic_fetch_add(&g_io_bytes,bytes,__ATOMIC_RELAXED); }
 uint64_t lift_overlay_disk_read_bytes(void) { return __atomic_load_n(&g_io_bytes,__ATOMIC_RELAXED); }
 unsigned lift_overlay_selected_row(void) { return __atomic_load_n(&g_open,__ATOMIC_ACQUIRE) ? __atomic_load_n(&g_selected,__ATOMIC_RELAXED) : (unsigned)-1; }
 unsigned lift_overlay_is_open(void) {return __atomic_load_n(&g_open,__ATOMIC_ACQUIRE);}
-unsigned lift_overlay_revision(void) { return __atomic_load_n(&g_revision,__ATOMIC_ACQUIRE) ^ (lift_r0v3_status_revision?lift_r0v3_status_revision():0); }
+unsigned lift_overlay_revision(void) { return __atomic_load_n(&g_revision,__ATOMIC_ACQUIRE) ^ (lift_capture_exit_revision()<<24) ^ (lift_capture_exit_closed()?0x40000000u:0) ^ (lift_r0v3_status_revision?lift_r0v3_status_revision():0); }
 unsigned lift_overlay_hud_mode(void) { return __atomic_load_n(&g_hud,__ATOMIC_ACQUIRE); }
 unsigned lift_overlay_apm_mode(void) { return __atomic_load_n(&g_apm,__ATOMIC_ACQUIRE); }
 void lift_overlay_set_apm_result(int active,unsigned rc) { __atomic_store_n(&g_apm_active,(unsigned)active,__ATOMIC_RELAXED); __atomic_store_n(&g_apm_rc,rc,__ATOMIC_RELEASE); }

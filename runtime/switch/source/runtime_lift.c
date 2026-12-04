@@ -21,6 +21,7 @@
  * Run: SD card needs  /me1/guest_image.bin  (out/lift/guest_image.bin) and the dump's ME1
  * folder copied to  /me1/ME1/  (BIOGame/..., Binaries/...).  See PROGRESS.md. */
 #include <switch.h>
+#include "lift_capture_context.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -295,6 +296,18 @@ static int stop_here(int n) {
     return 1;
 }
 
+/* Run once while the render bridge is still alive. The normal epilogue below
+ * remains idempotent; none of these closers reopens a failed SD destination. */
+void lift_capture_exit_finalize(void) {
+    lift_sampler_stop();
+    { extern void lift_profile_final(void); lift_profile_final(); }
+    { extern void lift_session_end(void); lift_session_end(); }
+    lift_log_flush();
+    { extern void lift_overlay_shutdown(void) __attribute__((weak)); if(lift_overlay_shutdown)lift_overlay_shutdown(); }
+    { extern void lift_log_close(void) __attribute__((weak)); if(lift_log_close)lift_log_close(); }
+    { extern void lift_session_close_files(void) __attribute__((weak)); if(lift_session_close_files)lift_session_close_files(); }
+}
+
 int main(void) {
     lift_session_boot_trace("main.enter",0,0,NULL);
     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log");
@@ -434,9 +447,19 @@ idle:
         {
             const uint64_t masks[] = {HidNpadButton_ZL,HidNpadButton_ZR,HidNpadButton_Minus,HidNpadButton_Up,HidNpadButton_Down,HidNpadButton_Left,HidNpadButton_Right,HidNpadButton_A,HidNpadButton_B};
             uint32_t bits=0; for(unsigned i=0;i<9;i++) if(hid&masks[i]) bits|=1u<<i;
+            /* Input witness for the loading request, not proof of guest readiness. */
+            if(padGetButtonsDown(&pad)&HidNpadButton_A) {
+                extern unsigned lift_overlay_is_open(void);
+                if(!lift_overlay_is_open())lift_capture_observe_phase(1,armTicksToNs(armGetSystemTick()));
+            }
             (void)lift_overlay_runtime_input(bits,armTicksToNs(armGetSystemTick()));
             extern void lift_perf_overlay_tick(void); extern void lift_overlay_sample_system(void);
             lift_perf_overlay_tick(); lift_overlay_sample_system();
+        }
+        /* Joint capture opts in only after admission. The HUD must confirm an
+         * actual final-result draw; all registered streams must be closed. */
+        { extern int lift_capture_exit_poll(uint64_t) __attribute__((weak));
+          if (lift_capture_exit_poll && lift_capture_exit_poll(armTicksToNs(armGetSystemTick())/1000000ull)) break;
         }
         if (lift_exit_chord_update(hid, padGetButtonsDown(&pad),
                                    HidNpadButton_Plus, HidNpadButton_Minus,
@@ -517,5 +540,8 @@ idle:
     { extern void lift_profile_final(void); lift_profile_final(); }
     { extern void lift_session_end(void); lift_session_end(); }
     lift_log_flush();
+    { extern void lift_overlay_shutdown(void) __attribute__((weak)); if(lift_overlay_shutdown)lift_overlay_shutdown(); }
+    { extern void lift_log_close(void) __attribute__((weak)); if(lift_log_close)lift_log_close(); }
+    { extern void lift_session_close_files(void) __attribute__((weak)); if(lift_session_close_files)lift_session_close_files(); }
     return 0;
 }
