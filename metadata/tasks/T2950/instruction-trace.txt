@@ -1,0 +1,43 @@
+MODE ELF_ENTRY_80_NO_INTERMEDIATE_INJECTION
+BOUNDARY scheduler initialization deferred; pre-HLE slice only
+STEP pc=80 rsp=2fb0000 rdi=2f00000
+WRITE pc=80 address=2fafff8 size=8 value=0
+STEP pc=81 rsp=2fafff8 rdi=2f00000
+STEP pc=84 rsp=2fafff8 rdi=2f00000
+WRITE pc=84 address=2fafff0 size=8 value=0
+STEP pc=86 rsp=2fafff0 rdi=2f00000
+WRITE pc=86 address=2faffe8 size=8 value=0
+STEP pc=88 rsp=2faffe8 rdi=2f00000
+WRITE pc=88 address=2faffe0 size=8 value=0
+STEP pc=89 rsp=2faffe0 rdi=2f00000
+WRITE pc=89 address=2faffd8 size=8 value=0
+STEP pc=8a rsp=2faffd8 rdi=2f00000
+STEP pc=8d rsp=2faffd8 rdi=2f00000
+STEP pc=90 rsp=2faffd8 rdi=2f00000
+STEP pc=94 rsp=2faffd8 rdi=2f00000
+WRITE pc=94 address=2faffd0 size=8 value=99
+LINK from=1cf6380 to=400a71b0
+STEP pc=400a71b0 rsp=2faffd0 rdi=2f00000
+STEP pc=99 rsp=2faffd8 rdi=2f00000
+STEP pc=9c rsp=2faffd8 rdi=2f00040
+WRITE pc=9c address=2faffd0 size=8 value=a1
+IMPORT enter site=1cf6390 name=atexit
+STATE hle-enter rip=1cf6390 rax=0 rbx=2f00040 rcx=0 rdx=0 rsi=2f00040 rdi=2f00040 rbp=2fafff8 rsp=2faffd0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=0 sf=0 of=0
+STATE import-enter rip=1cf6390 rax=0 rbx=2f00040 rcx=0 rdx=0 rsi=2f00040 rdi=2f00040 rbp=2fafff8 rsp=2faffd0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=0 sf=0 of=0
+REGISTER ordinal=0 site=1cf6390 rdi=2f00040 rc=0 resume=a1 stored=2f00040
+IMPORT exit site=1cf6390 name=atexit
+STATE hle-exit rip=1cf6390 rax=0 rbx=2f00040 rcx=0 rdx=0 rsi=2f00040 rdi=2f00040 rbp=2fafff8 rsp=2faffd0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=0 sf=0 of=0
+STEP pc=a1 rsp=2faffd8 rdi=2f00040
+STEP pc=a8 rsp=2faffd8 rdi=1cf4860
+WRITE pc=a8 address=2faffd0 size=8 value=ad
+IMPORT enter site=1cf6390 name=atexit
+STATE hle-enter rip=1cf6390 rax=0 rbx=2f00040 rcx=0 rdx=0 rsi=2f00040 rdi=1cf4860 rbp=2fafff8 rsp=2faffd0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=0 sf=0 of=0
+STATE import-enter rip=1cf6390 rax=0 rbx=2f00040 rcx=0 rdx=0 rsi=2f00040 rdi=1cf4860 rbp=2fafff8 rsp=2faffd0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=0 sf=0 of=0
+REGISTER ordinal=1 site=1cf6390 rdi=1cf4860 rc=0 resume=ad stored=1cf4860
+IMPORT exit site=1cf6390 name=atexit
+STATE hle-exit rip=1cf6390 rax=0 rbx=2f00040 rcx=0 rdx=0 rsi=2f00040 rdi=1cf4860 rbp=2fafff8 rsp=2faffd0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=0 sf=0 of=0
+STEP pc=ad rsp=2faffd8 rdi=1cf4860
+WRITE pc=ad address=2faffd0 size=8 value=b2
+STATE final rip=20 rax=0 rbx=2f00040 rcx=0 rdx=0 rsi=2f00040 rdi=1cf4860 rbp=2fafff8 rsp=2faffd0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=0 sf=0 of=0
+QUOTA remaining=48
+PASS stopped_before_constructors pc=20 rsp=2faffd0 registrations=2 callbacks=0 order=2f00040,1cf4860 steps=16
