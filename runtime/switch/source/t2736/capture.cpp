@@ -189,6 +189,7 @@ extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
  if(enabled.load()||calls.load())return -1;
  T3077::armed=false;
  if(worker.joinable())worker.join();r0p_end();r0seg_end();
+ ticket_capture.manual=false;ticket_capture.waiting=false;
  if(!path||!run_epoch||budget<1024){visible.store(6);return -1;}
  visible.store(6);settled.store(true);
  if(r0p_mode()==1||r0p_mode()==2||r0p_mode()==3||r0p_mode()==5||r0p_mode()==6){
