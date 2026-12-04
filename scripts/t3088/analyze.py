@@ -14,9 +14,13 @@ def invocation(path):
 
 def recorded(spec, output_dir, label):
     run=Path(spec['run_dir']);points=[]
+    telemetry=m.windows834.analyze(dict(run_dir=str(run),diagnostic='off'))
+    m.require(telemetry['eligible'], '; '.join(telemetry['reasons']))
+    needed={s for w in telemetry['windows'] for i in w['intervals'] for s in (i['seq']-1,i['seq'])}
     for line in (run/'t8-telemetry.log').read_text().splitlines():
         if 'SAMPLER seq=' not in line:continue
         f=dict(re.findall(r'(\w+)=([^ ]+)',line))
+        if int(f['seq']) not in needed:continue
         m.require(f.get('present_bridge_valid')=='1', 'missing/invalid recorded present bridge')
         m.require(f['present_before']==f['present_after'], 'present crossed snapshot')
         points.append(dict(seq=int(f['seq']),present_frame=int(f['present_before'])))

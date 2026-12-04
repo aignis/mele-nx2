@@ -26,11 +26,18 @@ static unsigned long audio_bytes;
 enum { PROFILE_LIMIT = 256 * 1024, PROFILE_FINAL_RESERVE = 16 * 1024 };
 static unsigned long profile_bytes;
 static unsigned profile_lock, sample_lock;
+static uint64_t marked_until;
+static unsigned long marked_bytes;
+static int marked_done;
+/* Independent 1 MiB SAMPLER reserve, inaccessible to general PROFILE. */
+void lift_profile_mark(uint64_t tick);
+
 static int profile_truncated, profile_io_error, profile_final;
 static lift_profile_source profile_source;
 static void *profile_context;
 static void lock(unsigned *p) { while (__atomic_exchange_n(p, 1, __ATOMIC_ACQUIRE)) {} }
 static void unlock(unsigned *p) { __atomic_store_n(p, 0, __ATOMIC_RELEASE); }
+void lift_profile_mark(uint64_t tick){lock(&sample_lock);if(!marked_until){marked_until=tick+95000;marked_bytes=0;marked_done=0;}unlock(&sample_lock);}
 static int session_write_all(int fd, const char *p, size_t n);
 static int session_line(const char *kind, int fd);
 static void sync_dir(const char *path);
@@ -225,7 +232,15 @@ int lift_profile_sample(uint64_t tick, int final) {
                            session_build, session_run, (unsigned long long)tick, (unsigned long long)seq,
                            lift_telemetry_errno(), 0, n < 0, final, payload,
                            cpu_buf[0] ? " " : "", cpu_buf, clocks, vkpc[0] ? " " : "", vkpc, gate[0] ? " " : "", gate, present_bridge);
-        if (len > 0 && (size_t)len < sizeof line) ok = lift_session_append_profile(line, (unsigned long)len, final);
+        if (len > 0 && (size_t)len < sizeof line) {
+            if(marked_until && !marked_done){
+                lock(&profile_lock);
+                if(marked_bytes+(unsigned)len<=1024*1024){marked_bytes+=(unsigned)len;ok=telemetry_write(line,(size_t)len);}
+                else telemetry_error("marked_sampler_reserve",ENOSPC);
+                unlock(&profile_lock);
+                if(tick>marked_until && ok){marked_done=1;extern void lift_vc_present_close(void) __attribute__((weak));if(lift_vc_present_close)lift_vc_present_close();}
+            }else ok = lift_session_append_profile(line, (unsigned long)len, final);
+        }
     }
     unlock(&sample_lock); return ok;
 }
