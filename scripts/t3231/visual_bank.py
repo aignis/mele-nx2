@@ -16,17 +16,28 @@ s=s.replace("capture_commit='542d52a7'","capture_commit='5422f6d2'")
 # Freeze production HUD and overlay path actually selected in the NRO.
 selection=json.loads((R/'out/t3228/link-selection.json').read_text());backend=selection['archive']['backend'];rec=json.loads(Path(backend['receipt']).read_text());h=next(h for h in rec['headers']if h['git_path'].endswith('/t8_fps_hud.h'));assert hashlib.sha256(subprocess.check_output(G+['show',h['commit']+':'+h['git_path']])).hexdigest()==h['sha256_after']
 extra=r"""
-selection=json.loads((R/'out/t3228/link-selection.json').read_text());material={}
+selection=json.loads((R/'out/t3228/link-selection.json').read_text());material={};unit_receipts={};variants={}
 for row in selection['objects']:
- receipt=json.loads(Path(row['receipt']).read_text())
+ receipt=json.loads(Path(row['receipt']).read_text());unit_receipts[receipt['sources'][0]['git_path']]=receipt
  for dependency in receipt['sources']+receipt['headers']:
   gp=dependency['git_path']
   if not gp.startswith(('runtime/','renderer/')):continue
   previous=material.get(gp)
-  if previous and previous['sha256_after']!=dependency['sha256_after']:raise RuntimeError('Conflicting selected bank dependency: '+gp)
-  material[gp]=dependency
+  if previous and previous['sha256_after']!=dependency['sha256_after']:variants.setdefault(gp,set()).update([previous['sha256_after'],dependency['sha256_after']])
+  if not previous or row['member']=='t3187_frame.o' and gp=='runtime/switch/source/lift_frame_accounting.h':material[gp]=dependency
 for gp,dependency in material.items():
  target=S/gp;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(subprocess.check_output(G+['show',dependency['commit']+':'+gp]))
+overlays={}
+for gp,receipt in unit_receipts.items():
+ if not gp.endswith('.cpp'):continue
+ roots=[]
+ for dependency in receipt['headers']:
+  hp=dependency['git_path']
+  if hp not in variants:continue
+  content=S/'receipt-headers'/dependency['sha256_after']/Path(hp).name;content.parent.mkdir(parents=True,exist_ok=True);content.write_bytes(subprocess.check_output(G+['show',dependency['commit']+':'+hp]));roots.append(dict(type='file',name=str(S/hp),**{'external-contents':str(content)}))
+ if roots:
+  path=S/('overlay-'+Path(gp).name+'.json');path.write_text(json.dumps(dict(version=0,**{'use-external-names':False},roots=roots)));overlays[str(S/gp)]=str(path)
+(O/'bank-header-contracts.json').write_text(json.dumps(dict(variants={k:sorted(v)for k,v in variants.items()},overlays=overlays,global_fixture_contract='T3018/R0CpuSample from selected CP reader, matching packet producer; frame endpoints use selected frame collector header'),indent=2))
 (S/'renderer/base133/layers/01/t8_fps_hud.h').write_bytes(subprocess.check_output(G+['show','c9c22855:renderer/base133/layers/01/t8_fps_hud.h']))
 (S/'scripts/t3213/frame-fault.cpp').write_bytes(subprocess.check_output(G+['show',own+':scripts/t3231/frame_fault.cpp']))
 (S/'scripts/t3213/visual.cpp').write_bytes(subprocess.check_output(G+['show',own+':scripts/t3231/visual.cpp']))
@@ -40,6 +51,10 @@ a=t.index(' if(mode=="complete"){unsigned rev=');t=t[:a]+' bank_visual_result();
 f=S/'runtime/switch/source/lift_capture_exit.c';t=f.read_text();t+='\nunsigned bank_exit_expected(void){return atomic_load(&expected);}\nunsigned bank_exit_finished(void){return atomic_load(&finished);}\nunsigned bank_exit_opened(void){return atomic_load(&opened);}\n';f.write_text(t)
 f=S/'scripts/t3213/test.py';t=f.read_text();t=t.replace("['complete','late-tail','missing-C3']","['complete']");t=t.replace("(W/'runtime/switch/source/t3187_frame.cpp','E1-collector')","(W/'runtime/switch/source/t3187_frame.cpp','E1-collector'),(S/'scripts/t3213/visual.cpp','visual'),(S/'scripts/t3213/hud-facade.cpp','hud-facade'),(S/'scripts/t3213/frame-fault.cpp','frame-fault')".replace("S/'scripts", "TASK/'scripts"));t=t.replace("c=cmd[:cmd.index(str(B/'trigger.cpp'))]+", "c=cmd[:cmd.index(str(B/'trigger.cpp'))]+['-I/usr/include']+")
 t=t.replace("exec(compile(s,", "s=s.replace(\"['aarch64-linux-gnu-gcc','-pthread',*objects\",\"['aarch64-linux-gnu-gcc','-pthread','-Wl,--wrap=fopen',*objects\")\nexec(compile(s,")
+native_patch="overlays="+repr(overlays)+"\n for_source=str(src)\n if for_source in overlays:c[1:1]=['-ivfsoverlay',overlays[for_source]]\n "
+t=t.replace("p=subprocess.run(c,capture_output=True,text=True)",native_patch+"p=subprocess.run(c,capture_output=True,text=True)")
+# Some staged module compiles use result instead of p; their source variable is src.
+t=t.replace("result=subprocess.run(c,capture_output=True,text=True)",native_patch+"result=subprocess.run(c,capture_output=True,text=True)")
 t=t.replace('out/t3216','out/t3231/visual-bank').replace('out/t3228','out/t3231/visual-bank').replace('/tmp/me1-build/t3216/bank','/tmp/me1-build/t3231-visual/bank');assert 'out/t3216'not in t and 'out/t3217'not in t and 'out/t3228'not in t
 f.write_text(t)
 """
