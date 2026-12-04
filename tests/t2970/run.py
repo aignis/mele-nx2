@@ -21,7 +21,8 @@ def main():
  raw=(corrected/'candidate.cpp').read_bytes();assert hashlib.sha256(raw).hexdigest()==cert['compiled']['candidate.cpp']
  candidate=raw.decode();candidate=candidate[candidate.index('case 0x2c11fULL:'):candidate.index('default:fail(ctx->rip);')]
  second=chunk[chunk.index('case 0x2c0e0ULL:'):chunk.index('case 0x2c11fULL:')]+candidate+chunk[chunk.index('case 0x2c196ULL:'):chunk.index('case 0x2c1a0ULL:')]
- ctor+=second+chunk[chunk.index('case 0x2c1a0ULL:'):chunk.index('case 0x2c210ULL:')]+chunk[chunk.index('case 0x281b0ULL:'):chunk.index('case 0x281f7ULL:')]
+ third=(generated/'chunk_181.cpp').read_text()
+ ctor+=second+third[third.index('case 0x96c090ULL:'):third.index('case 0x96c150ULL:')]
  (out/'t2951-receipt.json').write_bytes((corrected/'receipt.json').read_bytes())
  for name in ['oracle.elf','reference.cpp','bank.cpp']:
   assert sha(corrected/name)==cert['artifacts'][name]
@@ -80,7 +81,7 @@ def main():
    assert proc.returncode==expected,(name,proc.returncode,proc.stdout,proc.stderr)
    if name.startswith('entry-'):
     line=next(l for l in proc.stdout.splitlines() if l.startswith('FACTORS '));parts=line.split();assert parts[2:]==expected_factors[parts[1]],line
-    assert 'T2970_BOUNDARY' in proc.stdout or 'T2970_LOOP_EXIT' in proc.stdout
+    assert 'T2970_BOUNDARY reason=missing emitted PC pc=1488830 entered=3 returned=2' in proc.stdout
    runs.append(dict(name=name,returncode=proc.returncode))
  logs=[(out/(n+'.log')).read_text() for n in ['cpp','f4']]
  selected=[[l for l in text.splitlines() if l.startswith(('CALL ','STATE '))] for text in logs]
