@@ -1,0 +1,52 @@
+{
+  "task": "T3004",
+  "iso": "C:\\Users\\halco\\Desktop\\MassEffect.iso",
+  "iso_bytes": 7835492352,
+  "iso_read_only": true,
+  "iso_stat_unchanged": true,
+  "layout": "XGD2 (most Xbox 360 discs)",
+  "partition_base": 265879552,
+  "directory_entries": 4520,
+  "xex_sector": 168816,
+  "xex_bytes": 5586944,
+  "xex_sha256": "4beb582540010b25032e3a51e4ce84a6fb1a9f381adddd8b2def0dc5d6bf715d",
+  "title_id": "4D5307E8",
+  "media_id": "572BA75D",
+  "version": "0.0.0.5",
+  "base_version": "00000005",
+  "image_base": "82000000",
+  "entry_point": "82812A00",
+  "image_size": 16515072,
+  "upstream_repository": "/home/icasula/investigador-masseffect-nx",
+  "upstream_commit": "650e14ef109fb0d39bd68ba8d7af61fe459265b8",
+  "source_hashes": {
+    "tools/extract_iso.py": "008393787465a133aa903c8dc28c2f89984ff68a4bd450ac290715f53308bc9f",
+    "docs/editions.md": "90131423ea77d5d73138bb8efd0816c088b0b00c8427c3348b83f64f63dd87e0",
+    "tools/build_host.sh": "7db6cc0524b2654ddcae650953c8c9496117a07e46fceeff694b5cf4bc59f81e",
+    "tools/codegen.sh": "b5284fa5e43a660d0ac82a28f6fee9e70152a271acb8999d10f0d5ac6f635945",
+    "app/masseffect_manifest.toml": "d2dbb30cb7e292808e01e5ae4a6eb76f6271db51eb038284e4fa3a654b73eb6e"
+  },
+  "expected_rev1_sha256": "db14a72a5a24a57309b8c51bd0311c676b7018ca6524e3eb85fbc891c2dfc70b",
+  "rev1_match": false,
+  "identified_edition": "Mass Effect (Russia) (Ru)",
+  "status": "REV1_IDENTITY_MISMATCH_GENERATION_NOT_RUN",
+  "prepared_recipe": [
+    "python3 tools/extract_iso.py ISO --xex-only",
+    "tools/build_host.sh",
+    "tools/codegen.sh"
+  ],
+  "game_content_written": false,
+  "thor_used": false,
+  "limits": [
+    "Identity is based on default.xex and XEX header, not a full-disc hash or package integrity scan.",
+    "Generation is conditional on Rev 1 identity; Russian edition generation is outside this recipe."
+  ],
+  "source_commit": "00852390",
+  "script_sha256": "443a1ac76959770ef269305d0559c9b586c6d6d4b6de608314812158de920642",
+  "source_matches_blob": true,
+  "command": "python out/t3004/identify.py --iso C:/Users/halco/Desktop/MassEffect.iso --output V:/masseffect/me1-sw2/out/t3004/identity.json",
+  "artifacts": {
+    "iso-identity.json": "974f65a646a8382a9bcb71068f29280b33ff5214521a0b41fce6f293addc058e",
+    "identity.json": "83c61354e02edafaf3fead159ceebd7b36e4712e73276d4e75e0d2e550b61874"
+  }
+}
