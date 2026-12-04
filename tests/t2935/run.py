@@ -6,7 +6,7 @@ commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=W,text=True).strip
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def export(rel,dst):
  b=subprocess.check_output(['git','show',commit+':'+rel],cwd=W);assert b==(W/rel).read_bytes().replace(b'\r\n',b'\n'),rel;dst.write_bytes(b);blobs[rel]=hashlib.sha256(b).hexdigest()
-export('tools/ps4elf.py',O/'ps4elf.py');sys.path.insert(0,str(O));from ps4elf import PS4Executable
+export('tests/t2935/run.py',O/'recipe.py');export('runtime/cpp/guest_provider.h',O/'guest_provider.h');export('tools/ps4elf.py',O/'ps4elf.py');sys.path.insert(0,str(O));from ps4elf import PS4Executable
 root=Path('V:/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100')
 game=PS4Executable(root/'ME1/LTCG-BioGame.elf');lib=PS4Executable(root/'sce_module/libc.prx')
 assert game.rep.sha256=='e6e610e7d4497e9b7867e9ca8288394499fba9cf7a9aed3c7bbeeca06bfa978b' and game.rep.e_entry==0x80
@@ -48,7 +48,9 @@ image=Path('V:/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin');assert
 run('go-test',['C:/Program Files/Go/bin/go.exe','test','-mod=vendor','./cmd/t2935'],M)
 run('generate',['C:/Program Files/Go/bin/go.exe','run','-mod=vendor','./cmd/t2935',str(image),str(O/'provider.bin'),str(O/'startup.cpp')],M)
 prior=Path('V:/masseffect/me1-sw2/out/t2903/final/sources')
-for name in ['recomp_context.h','flags.h']:(O/name).write_bytes((prior/name).read_bytes())
+old=json.loads(subprocess.check_output(['git','show','501ada9c:metadata/tasks/T2910/receipt.json'],cwd=W))['t2903_artifacts_preserved']
+for name in ['recomp_context.h','flags.h']:
+ assert sha(prior/name)==old[name];(O/name).write_bytes((prior/name).read_bytes())
 for src,name in [('tests/t2873/machine.h','machine.h'),('tests/t2873/clock.h','clock.h'),('runtime/cpp/guest_provider.h','guest_provider.h'),('tests/t2935/bank.cpp','bank.cpp')]:export(src,O/name)
 compiled={p.name:sha(p) for p in O.iterdir() if p.suffix in ['.h','.cpp']}
 linux=lambda p:'/mnt/v/'+str(p.resolve()).replace('\\','/')[3:]

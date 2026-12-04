@@ -28,10 +28,11 @@ int main(int argc,char**argv){
  puts("RET_PASS cases=128 rax=123456789abcdef0 rsp_delta=8 pc=99 all_context=equal memory=unchanged");
  // Negative identity cases cannot bind merely by NID or by the import site.
  uint64_t entry=0;GuestSymbol wrong=imports[0].identity;wrong.module="other";assert(!resolve_guest_export(wrong,exports,1,entry));wrong=imports[0].identity;wrong.library="other";assert(!resolve_guest_export(wrong,exports,1,entry));wrong=imports[0].identity;wrong.version++;assert(!resolve_guest_export(wrong,exports,1,entry));wrong=imports[0].identity;wrong.nid="missing";assert(!resolve_guest_export(wrong,exports,1,entry));GuestExport duplicate[]={exports[0],exports[0]};assert(!resolve_guest_export(imports[0].identity,duplicate,2,entry));
+ puts("IDENTITY_PASS missing_nid wrong_module wrong_library wrong_version duplicate_export");
  const size_t size=0x3000000;auto mem=(uint8_t*)calloc(1,size);assert(mem);GuestContext c{};c.mem_base=mem;c.mem_size=size;c.rip=0x80;c.rsp=0x2fb0000;c.rdi=0x2f00000;c.rsi=0x2f00040;c.rax=0x123456789abcdef0ULL;
  uint32_t count=1;memcpy(mem+c.rdi,&count,4);unsigned n=0;bool provider=false,resumed=false;
  while(c.rip!=0x1cf6390){assert(n++<32);uint64_t pc=c.rip;printf("STEP pc=%llx rsp=%llx rax=%llx\n",(unsigned long long)pc,(unsigned long long)c.rsp,(unsigned long long)c.rax);if(pc==exports[0].entry)provider=true;if(pc==0x99)resumed=true;step(c,negative);}
- uint64_t ret;memcpy(&ret,mem+c.rsp,8);assert(provider&&resumed&&ret==0xa1&&c.rsp==0x2faffd0&&c.rax==0x123456789abcdef0ULL&&c.rdi==0x2f00040&&c.r14==1&&c.r15==0x2f00008);
- printf("CONTINUOUS_PASS entry=80 provider=%llx resume=99 stop=1cf6390 stacked=a1 instructions=%u rax=preserved\n",(unsigned long long)exports[0].entry,n);
+ uint64_t ret;memcpy(&ret,mem+c.rsp,8);assert(n==14&&provider&&resumed&&ret==0xa1&&c.rsp==0x2faffd0&&c.rax==0x123456789abcdef0ULL&&c.rdi==0x2f00040&&c.r14==1&&c.r15==0x2f00008);
+ printf("CONTINUOUS_PASS entry=80 provider=%llx resume=99 stop=1cf6390 stacked=a1 transitions=%u guest_instructions=13 rax=preserved\n",(unsigned long long)exports[0].entry,n);
  free(mem);
 }
