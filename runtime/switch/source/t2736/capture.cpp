@@ -1,3 +1,4 @@
+#include "t3018_profile.h"
 // SPDX-License-Identifier: MIT
 #include "t2736_hooks.h"
 #include "v2_primitives.h"
@@ -18,7 +19,7 @@ namespace {
 constexpr size_t Cells=256,Chunk=65536,MaxSource=16*1024*1024;
 struct Cell {std::atomic<uint64_t> seq{};R0V3Event e{};uint64_t id{},offset{},total{};size_t n{};unsigned char bytes[Chunk];};
 std::array<Cell,Cells> cells;
-std::atomic<uint64_t> head{},tail{},ids{},calls{},frames{};
+std::atomic<uint64_t> head{},tail{},ids{},calls{},frames{},lost_chunks{};
 std::atomic<unsigned> enabled{},failure{};
 std::atomic<bool> closing{};
 #ifdef R0V3_TEST
@@ -52,7 +53,7 @@ void run(){
   if(closing.load()&&!calls.load()&&head.load()==tail.load())break;
   std::this_thread::sleep_for(std::chrono::milliseconds(1));
  }
- unsigned char end[128]{};fv2_hash_end(prefix,end+96);fv2_put(end,failure.load(),8);fv2_put(end+8,tail.load(),8);fv2_put(end+16,written,8);fv2_put(end+24,discarded,8);fv2_put(end+32,ids.load(),8);fv2_put(end+40,frames.load(),8);std::snprintf((char*)end+48,48,"%s",reason(failure.load()));
+ unsigned char end[128]{};fv2_hash_end(prefix,end+96);fv2_put(end,failure.load(),8);fv2_put(end+8,tail.load(),8);fv2_put(end+16,written,8);fv2_put(end+24,discarded+lost_chunks.load(),8);fv2_put(end+32,ids.load(),8);fv2_put(end+40,frames.load(),8);std::snprintf((char*)end+48,48,"%s",reason(failure.load()));
  R0V3Event e{};e.kind=RV_END;write_record(e,head.load()+1,0,0,sizeof end,end,sizeof end);
  if(fflush(file)||fsync(fileno(file)))failure.store(4);
  if(fclose(file))failure.store(4);file=nullptr;
@@ -66,21 +67,23 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
  if(!enabled.load(std::memory_order_acquire))return;
  calls.fetch_add(1);
  if(!enabled.load(std::memory_order_acquire)){calls.fetch_sub(1);return;}
+ if(e&&e->kind==RV_BIND&&e->ticket)r0p_bind(e->task,e->ticket);
  if(!e||n>MaxSource||(n&&!bytes)){fail(5);calls.fetch_sub(1);return;}
  const uint64_t id=ids.fetch_add(1)+1;size_t offset=0;
  do{
   uint64_t pos=tail.load();Cell* slot=nullptr;
   for(unsigned attempt=0;attempt<4;++attempt){auto& c=cells[pos%Cells];const auto seq=c.seq.load(std::memory_order_acquire);
-   if(seq<pos){fail(1);break;}
+   if(seq<pos){break;}
    if(seq==pos&&tail.compare_exchange_weak(pos,pos+1)){slot=&c;break;}
    pos=tail.load();
   }
-  if(!slot){if(!failure.load())fail(2);break;}
+  if(!slot){auto missing=n>offset?(n-offset+Chunk-1)/Chunk:1;lost_chunks+=missing;r0p_loss(missing);break;}
   const size_t count=n-offset<Chunk?n-offset:Chunk;
   slot->e=*e;slot->id=id;slot->offset=offset;slot->total=n;slot->n=count;
   if(count)std::memcpy(slot->bytes,static_cast<const unsigned char*>(bytes)+offset,count);
   slot->seq.store(pos+1,std::memory_order_release);offset+=count;
  }while(offset<n);
+ if(e->kind==RV_FRAME)r0p_frame();
  if(e->kind==RV_FRAME&&frames.fetch_add(1)+1>=3){enabled.store(0,std::memory_order_release);closing=true;}
  calls.fetch_sub(1);
 }
@@ -89,17 +92,17 @@ extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
  if(worker.joinable())worker.join();
  if(!path||!run_epoch||budget<1024)return -1;
  partial=std::string(path)+".partial";file=fopen(partial.c_str(),"wbx");if(!file)return -1;
- epoch=run_epoch;disk_limit=budget;written_bytes=128;written=discarded=0;head=tail=ids=calls=frames=0;failure=0;closing=false;
+ epoch=run_epoch;disk_limit=budget;written_bytes=128;written=discarded=0;head=tail=ids=calls=frames=lost_chunks=0;failure=0;closing=false;
  for(size_t i=0;i<Cells;++i)cells[i].seq=i;
  unsigned char h[128]{};memcpy(h,"ME1CPv3",7);fv2_put(h+8,3,4);fv2_put(h+12,128,4);fv2_put(h+16,160,8);fv2_put(h+24,run_epoch,8);fv2_put(h+32,budget,8);fv2_put(h+40,Cells,8);memcpy(h+48,R0V3_SOURCE_COMMIT,strlen(R0V3_SOURCE_COMMIT)<40?strlen(R0V3_SOURCE_COMMIT):40);memcpy(h+88,"OPEN_INCOMPLETE_NO_VULKAN_COVERAGE",33);
  fv2_hash_init(&prefix);fv2_hash_add(&prefix,h,sizeof h);
  if(fwrite(h,1,sizeof h,file)!=sizeof h||fflush(file)||fsync(fileno(file))){fclose(file);file=nullptr;return -1;}
  try{worker=std::thread(run);}catch(...){fclose(file);file=nullptr;return -1;}
- enabled.store(1,std::memory_order_release);return 0;
+ r0p_begin(path);enabled.store(1,std::memory_order_release);return 0;
 }
 extern "C" void lift_r0v3_stop(){
  if(enabled.exchange(0)){unsigned zero=0;failure.compare_exchange_strong(zero,10);}
- closing=true;if(worker.joinable())worker.join();
+ closing=true;if(worker.joinable())worker.join();r0p_end();
 }
 extern "C" void lift_r0v3_arm(){
  FILE* marker=fopen("sdmc:/switch/me1-r0v3.cfg","rb");if(!marker)return;char b[3]{};size_t n=fread(b,1,3,marker);bool good=n==2&&b[0]=='1'&&b[1]=='\n'&&!ferror(marker);if(fclose(marker))good=false;if(!good)return;

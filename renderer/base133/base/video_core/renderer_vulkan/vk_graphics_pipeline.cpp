@@ -1,3 +1,4 @@
+#include "t3018_profile.h"
 // SPDX-FileCopyrightText: Copyright 2024 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -393,6 +394,7 @@ GraphicsPipeline::GraphicsPipeline(
     ASSERT_MSG(pipeline_result == vk::Result::eSuccess, "Failed to create graphics pipeline: {}",
                vk::to_string(pipeline_result));
     pipeline = std::move(pipe);
+    r0p_count(3,1);
     SetObjectName(device, *pipeline, "Graphics Pipeline {}", debug_str);
 }
 

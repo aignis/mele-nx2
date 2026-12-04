@@ -1,3 +1,4 @@
+#include "t3018_profile.h"
 #include "video_core/renderer_vulkan/renderer_object_diagnostics.h"
 #include "common/elf_info.h"
 #include "video_core/renderer_vulkan/submit_draw_config.h"
@@ -281,7 +282,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     }
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
-    DebugState.IncDrawCall();
+    r0p_count(1,1); DebugState.IncDrawCall();
 
     ResetBindings();
 }
@@ -365,7 +366,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         }
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
         if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
-        DebugState.IncDrawCall();
+        r0p_count(1,1); DebugState.IncDrawCall();
     } else {
         ASSERT(sizeof(VkDrawIndirectCommand) == stride);
 
@@ -381,7 +382,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         }
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
         if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
-        DebugState.IncDrawCall();
+        r0p_count(1,1); DebugState.IncDrawCall();
     }
 
     ResetBindings();
@@ -1957,7 +1958,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
         snapshot_preparation.Consumed(scheduler.CurrentTick());
     }
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
-    DebugState.IncDrawCall();
+    r0p_count(1,1); DebugState.IncDrawCall();
 
     ResetBindings();
 }
@@ -2035,7 +2036,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         }
         if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
-        DebugState.IncDrawCall();
+        r0p_count(1,1); DebugState.IncDrawCall();
     } else {
         ASSERT(sizeof(VkDrawIndirectCommand) == stride);
 
@@ -2050,7 +2051,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         }
         if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
-        DebugState.IncDrawCall();
+        r0p_count(1,1); DebugState.IncDrawCall();
     }
 
     ResetBindings();
