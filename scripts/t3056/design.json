@@ -1,0 +1,109 @@
+{
+  "task": "T3056",
+  "status": "DESIGN_AND_LOCAL_BANK_ONLY",
+  "accepted_renderer": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "reuse_fix": "7ef80ab78f452bf27c7e87fd7157eae975d463a1 (T2595/T2600); port delta only, not ancestry",
+  "failure_T2594": "Returning from an asynchronous sink is admission, not presentation completion. Caller-side success publication releases labels/events while CP can still read guest memory.",
+  "T3014": "Submit is asynchronous; lift_vc_present waits pending CP ticket, WaitGpuIdle and output slot/timeline. Ticket follows OnSubmit/Flush, not GPU completion.",
+  "identity": [
+    "port generation",
+    "flip sequence",
+    "buffer index",
+    "flip arg",
+    "last preceding CP ticket (read on API FIFO after Enqueue assigned tickets)",
+    "GPU timeline/slot generation where applicable"
+  ],
+  "publications": [
+    {
+      "what": "submit ownership",
+      "publisher": "producer captures, API FIFO transfers owner to T2004::Queue",
+      "boundary": "before visibility to CP",
+      "ticket": "SubmitOwnedGfx FIFO marker after nested CE/DE consumers",
+      "source": "t2004_owned_submit.h; backend CapturedSubmit"
+    },
+    {
+      "what": "CP completion",
+      "publisher": "Liverpool CP thread under submit_mutex after marker, OnSubmit/Flush",
+      "boundary": "release/condition variable; waiter reacquires mutex",
+      "ticket": "completion_ticket, monotonic cp_submit_completed",
+      "meaning": "CP no longer reads retained command spans; GPU may still execute"
+    },
+    {
+      "what": "flip label pending=1",
+      "publisher": "VideoOut admission under VO lock",
+      "boundary": "slot_pending increment before asynchronous callback possible",
+      "ticket": "generation/sequence initially; CP ticket bound later on API FIFO",
+      "meaning": "not success"
+    },
+    {
+      "what": "flip label release and flip status",
+      "publisher": "vo_flip_done, only accepted generation, ordered ready prefix",
+      "boundary": "successful output callback; slot_pending must reach zero before label=0",
+      "ticket": "descriptor carries bound last preceding CP ticket",
+      "source": "T2595 lift_videoout.c"
+    },
+    {
+      "what": "flip equeue event",
+      "publisher": "vo_flip_done after status/label stores, lifecycle serialized",
+      "boundary": "one success per generation/sequence; duplicate and stale callbacks ignored",
+      "ticket": "same descriptor as status/labels",
+      "meaning": "failed/cancelled admission never publishes success"
+    },
+    {
+      "what": "EOP fence and GfxEop IRQ",
+      "publisher": "scheduler priority operation created by CP; captured packet by value",
+      "boundary": "existing renderer scheduler order; backing write/release then IRQ; do not move to producer",
+      "ticket": "PM4 packet of its submitting stream, not equivalent to flip or CP marker",
+      "source": "Liverpool EventWriteEop"
+    },
+    {
+      "what": "EOS and RELEASE_MEM fences",
+      "publisher": "existing Liverpool packet paths",
+      "boundary": "original packet order preserved; no synthetic producer callback",
+      "ticket": "packet stream (including ASC), not global flip completion",
+      "source": "Liverpool EventWriteEos/ReleaseMem"
+    },
+    {
+      "what": "GpuIdle IRQ",
+      "publisher": "CP after queue loop",
+      "boundary": "existing idle processing predicate",
+      "ticket": "no per-flip identity; not substitute for GPU timeline or resource lifetime"
+    }
+  ],
+  "memory_contract": [
+    "Root DCB/CCB immutable capture retained by FIFO closure then queue owner until its completed CP marker.",
+    "Pure nested IB graph uses existing T2538::Commands snapshots/registry; owner removes edges only after last CP consumption. Root-only copying is insufficient.",
+    "Potential CE/DE producer, unknown packet or unowned ASC dependency keeps live interpretation and synchronous drain fallback; never snapshot a generated command before its dependency.",
+    "Textures, shaders, descriptors, vertex/index data and indirect arguments are not covered by PM4 root ownership. Lease generation until last CP read; upload/device backing may additionally require GPU timeline.",
+    "Guest CPU mutation/free/remap cannot be prevented by keeping a shared_ptr to the arena. Require enforced write/COW/admission dependency or retain existing wait; do not claim a lease from allocation lifetime alone.",
+    "Leases with multiple ticket readers release only at max completed reader ticket; reject reuse before that boundary. PM4 writes/atomics and resource aliasing require true dependency ordering, not blanket immutable snapshots.",
+    "Post-publication failure retains ticketless owners until CP stopped/joined; cancelled flip cannot release a success label. Close/reopen generation fences stale callbacks."
+  ],
+  "proposal": [
+    "Reuse T2595 deferred flip completion as first separable prerequisite; producer returns after bounded admission while vc-api retains CP/output waits.",
+    "Preserve CP packet/fence scheduling and independent CP/GPU/output completion domains. Keep existing four-job/64MiB budget/backpressure.",
+    "Do not remove global present/guest memory waits until all mutable reader classes have a proven lease or immutable version. Current local bank proves only selected ownership paths.",
+    "Next implementation must bind real ticket/flip/generation for each observed access and verify runtime resource interception or keep fallback; no console proposal in this task."
+  ],
+  "validation": {
+    "reproduce": "python3 scripts/t3056/reuse.py (WSL; canonical Git and existing out/t2567/bank/bank.cpp required)",
+    "banks": [
+      "real VideoOut/render-job/bridge with controlled asynchronous renderer; ASan/UBSan",
+      "same runtime with LIFT_SYNC_CHECKS, including 100 completion/close/reopen races",
+      "real backend FIFO/submit/present prefix and worker fixture; ASan/UBSan, controlled Vulkan tail",
+      "real T2004 Queue/T2538 Commands with stopped fake CP, three ticket reuse and negative shallow-copy control",
+      "resource lease prototype, two readers, reject reuse until last ticket"
+    ],
+    "result_paths": [
+      "out/t3056/reuse.json",
+      "out/t3056/ownership.json",
+      "out/t3056/backend-asan.log"
+    ]
+  },
+  "limits": [
+    "No production sources changed, linked NRO or console request",
+    "Not proof of every guest memory consumer or complete GPU event equivalence",
+    "No local timing extrapolation to physical ms",
+    "F1 acceptance remains <=85ms/frame Normandy vs F4-V1+T2592 with same save/camera/clocks and diagnostics OFF (#855)"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "task": "T3056",
+  "status": "PASS_DESIGN_AND_DIRECTED_LOCAL_BANK",
+  "source_pin": "7ef80ab78f452bf27c7e87fd7157eae975d463a1",
+  "accepted_renderer": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "sources": {
+    "scripts/t3056/design.json": "3faf502205a7cff7eb67a1ee709bb940806d6d81a993417820d7e3e0a6d62153",
+    "scripts/t3056/reuse.py": "0e50822d19e403a5e4e0ee85fdb2f9a399e291f7c1ccad8c8ab06d3f49ab34a6",
+    "scripts/t3056/ownership.cpp": "a92bbee933a2207108a97d2b40bc31da5dd849436b9dd2b4d0987c29e4f4c441"
+  },
+  "artifacts": {
+    "V:\\masseffect\\me1-sw2\\out\\t3056\\reuse.json": "a4cdf5cd7697136865130fbaf36d3ee4d52d3cf25fe49dfdd6b749286c141dfd",
+    "V:\\masseffect\\me1-sw2\\out\\t3056\\ownership.json": "5e94eff28e07561ae55faf22a694e2d97c99c13b80e938533e017709b2bf9342",
+    "V:\\masseffect\\me1-sw2\\out\\t3056\\reuse.log": "7053edce1de89cbbf63a90e15b7afd63e60ee8aeb3f8c11a9b1bdae2fed92f04",
+    "V:\\masseffect\\me1-sw2\\out\\t3056\\ownership.log": "500f4013da6d9d39aa1f71a5177c19e103838ab0fd3d9afed49420b8668fad3e",
+    "V:\\masseffect\\me1-sw2\\out\\t3056\\backend-asan.log": "139b20e0f2a76aa4928fe38cf2231e845ea824080c09bac24b6a17328f6e71c9",
+    "V:\\masseffect\\me1-sw2\\out\\t3056\\runtime-asan.log": "49b050f8f02a7cee24c60fbd497903df761519d5e8643acb4ed05d8b202bd821",
+    "V:\\masseffect\\me1-sw2\\out\\t3056\\runtime-locks.log": "49b050f8f02a7cee24c60fbd497903df761519d5e8643acb4ed05d8b202bd821"
+  },
+  "results": {
+    "host_asan_ubsan": "PASS runtime and controlled backend",
+    "runtime_sync_checks": "PASS including 100 completion/close/reopen races",
+    "delayed_cp_tickets": 3,
+    "expected_data": [
+      11,
+      22,
+      33
+    ],
+    "per_ticket_retirement": "PASS",
+    "negative_shallow_copy": "Corruption detected as expected",
+    "resource_lease": "PASS MODEL ONLY; last reader gate",
+    "live_dependency": "Speculative copy forbidden; retain fallback"
+  },
+  "production_changes": false,
+  "console_proposed": false,
+  "limits": [
+    "Resource lifetime model does not intercept actual guest stores/free/remap; cannot certify complete overlap safety",
+    "Controlled Vulkan tail; real GPU and final NRO untested",
+    "No performance gain claimed; F1 <=85ms criterion requires matched physical OFF session"
+  ],
+  "reproduce": "wsl -d Ubuntu -- python3 PATH/scripts/t3056/reuse.py"
+}
