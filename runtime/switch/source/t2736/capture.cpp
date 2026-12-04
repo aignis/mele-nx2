@@ -128,13 +128,19 @@ extern "C" void lift_r0v3_admit(uint64_t t,unsigned expected) noexcept {
 extern "C" unsigned lift_r0v3_status_revision(){return (visible.load()<<16)^(ticket_capture.completed.load()<<8)^failure.load();}
 extern "C" const char* lift_r0v3_status_text(){
  if(lift_capture_exit_active()&&lift_capture_exit_error()){thread_local char failure_text[192];snprintf(failure_text,sizeof failure_text,"Captura incompleta - %u/3\n%s (error %d)",ticket_capture.completed.load(),lift_capture_exit_error_stage(),lift_capture_exit_error());return failure_text;}
- if(visible==9&&lift_capture_exit_active()&&!lift_capture_exit_closed())return "Captura en curso - 3/3 - escritores pendientes";
+
 
  if(ticket_capture.manual){
   thread_local char text[160];unsigned n=ticket_capture.completed.load(),v=visible.load();
   if(v==10)return "Captura ARMADA - esperando admision";
+  if(n==3&&(v==1||v==2||v==9)&&!joint_cut_ready())return "Guardando - 3/3 - esperando corte final";
+  if(n==3&&(v==1||v==2||v==9)&&!lift_capture_exit_closed())return "Guardando - 3/3 - escritores pendientes";
   if(v==1||v==2){snprintf(text,sizeof text,"Captura en curso - %u/3%s",n,v==2?" - guardando":"");return text;}
-  if(v==9)return "Captura guardada - 3/3";
+  if(v==9){
+   if(n!=3||ticket_capture.selected!=3||failure.load()||!r0p_closed_ok()||!r0s_closed_ok()||!r0seg_closed_ok()||!r0x_closed_ok())return "Captura incompleta - totales no validos";
+   if(!joint_cut_ready()||!lift_capture_exit_closed())return "Guardando - cierre conjunto pendiente";
+   return "Captura guardada - 3/3";
+  }
   if(v>=256){snprintf(text,sizeof text,"Captura incompleta - %u/3 - %s",n,failure==10?"corte antes del cierre":failure==12?"binding invalido":failure==13?"lectura CPU invalida":failure==11?"escritura o intervalos invalidos":"perdida o error");return text;}
  }
 

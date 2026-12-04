@@ -35,14 +35,14 @@ int main(int argc,char** argv){assert(argc==2);std::string mode=argv[1];bank_mod
   if(mode=="writefail"&&t==104){signal(SIGXFSZ,SIG_IGN);rlimit r{512,512};assert(!setrlimit(RLIMIT_FSIZE,&r));}
   if(mode=="cut"&&t==104){lift_r0v3_stop();T2736::Emit(RV_FRAME);bank_present_end();break;}
   gpu.Drain(t);
-  if(t==104){std::this_thread::sleep_for(std::chrono::milliseconds(100));assert(!std::filesystem::exists("sdmc:/switch/joint-main.jsonl"));assert(!lift_capture_exit_closed());}
+  if(t==104){std::this_thread::sleep_for(std::chrono::milliseconds(100));assert(!std::filesystem::exists("sdmc:/switch/joint-main.jsonl"));assert(!lift_capture_exit_closed());if(mode!="writefail")assert(strstr(lift_r0v3_status_text(),"Guardando"));}
 
   // Final RV_FRAME occurs after DONE(3): the hook must keep this cut, not reopen CP capture.
   if(mode!="missing-C3"||t!=102){T3077::Frame();T2736::Emit(RV_FRAME);}
   if(mode=="five-cuts"&&t==102){T3077::Frame();T2736::Emit(RV_FRAME);}
   bank_present_end();
  }
- if(mode=="late-tail"){assert(!lift_capture_exit_closed());bank_present_begin(5);T3077::Frame();T2736::Emit(RV_FRAME);bank_present_end();}
+ if(mode=="late-tail"){assert(!lift_capture_exit_closed());assert(strstr(lift_r0v3_status_text(),"Guardando"));bank_present_begin(5);T3077::Frame();T2736::Emit(RV_FRAME);bank_present_end();}
  lift_r0v3_stop();assert(!bank_open());puts(lift_r0v3_status_text());assert(lift_capture_exit_closed());
  if(mode=="complete"||mode=="late-tail"||mode=="five-cuts"||mode=="cpuerror")assert(strstr(lift_r0v3_status_text(),"guardada - 3/3"));else assert(strstr(lift_r0v3_status_text(),"incompleta"));
  if(mode=="complete"){unsigned rev=lift_capture_exit_revision();lift_capture_exit_presented_revision(100,rev);lift_capture_io_report("late-finalize",5);assert(!lift_capture_exit_poll(5000));lift_capture_exit_presented_revision(5000,rev);assert(!lift_capture_exit_poll(8000));lift_capture_exit_presented_revision(8000,lift_capture_exit_revision());assert(!lift_capture_exit_poll(9999));assert(lift_capture_exit_poll(10000));}

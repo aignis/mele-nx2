@@ -20,6 +20,10 @@ for name,path in paths:
  for flag,val in [('-c',str(r/path)),('-o',str(b/'objects'/name)),('-MF',str(b/'objects'/(name+'.d')))]:cmd[cmd.index(flag)+1]=val
  for flag in ['-o','-MF']:Path(cmd[cmd.index(flag)+1]).parent.mkdir(parents=True,exist_ok=True)
  cmd.insert(cmd.index('-c'),'-I'+str(r/'runtime/switch/source'));cmd.insert(cmd.index('-c'),'-I'+str(r/'renderer/switch_videocore/diagnostics'));cmd.insert(cmd.index('-c'),'-I'+str(r/'renderer/base133/layers/00'));cmd.insert(cmd.index('-c'),'-I'+str(r/'renderer/base133/layers/07'));cmd.insert(cmd.index('-c'),'-I/home/icasula/e3-t5-f952-20261123/upstream/src');cmd.insert(1,'-DR0V3_SOURCE_COMMIT="'+c+'"');units.append(dict(unit=name,command=cmd))
+path='runtime/switch/source/lift_overlay.c';obj='lift_overlay.o';paths.append((obj,path))
+cmd=[v.replace('/mnt/v/masseffect/me1-sw2/out/t2278-menu/source',str(r))for v in json.loads((repo/'out/t2278-menu/lift_overlay.compile.json').read_text())['command']]
+for flag,val in [('-c',str(r/path)),('-o',str(b/'objects'/obj)),('-MF',str(b/'objects'/(obj+'.d')))]:cmd[cmd.index(flag)+1]=val
+units.append(dict(unit=obj,command=cmd))
 resume='--remaining' in sys.argv
 oldrows=[]
 if resume:
