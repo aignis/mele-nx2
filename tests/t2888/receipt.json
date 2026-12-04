@@ -1,0 +1,47 @@
+{
+  "task": "T2888",
+  "status": "MISSING_NESTED_HLE_CALLBACK_ENTRY",
+  "candidate_commit": "97d32e7dcedee9f8e0f36807e3376b13b533e35a",
+  "reference_commit": "f2197141720469ad3fc16bffb274e3daa0db806d",
+  "observed_entry": {
+    "function": "static bool run(GuestContext&, unsigned quota) in tests/t2873/bank.cpp",
+    "callback_target": "0x300000",
+    "behavior": "test-only interception sets RAX=1, pops guest RIP, increments RSP by8; no HLE invocation",
+    "tree_step": "Single instruction transition; CALL/RET support alone does not provide external HLE routing or nested host continuation"
+  },
+  "missing_symbols_in_entry_sources": [
+    "host_shim_hit",
+    "LiftHleCall",
+    "call_guest_cb",
+    "hle_dispatch_frame",
+    "lift_guest_context_activate"
+  ],
+  "first_missing_call": {
+    "reference": "outer_shim -> host_shim_hit -> hle_dispatch_frame(outer) -> call_guest_cb(inner_guest) -> HLE inner -> callback leaf -> HLE leaf",
+    "candidate": "RIP=0x300000 external branch returns synthetic1 immediately instead of calling outer HLE provider",
+    "required_operation": "Typed HLE ingress plus synchronous reentrant guest invocation until its own return sentinel, then resume suspended HLE activation",
+    "contract": [
+      "Use same existing HLE route identity and site with per-activation LiftHleCall; preserve capture/invalidation/observer hooks. Marshal args[7]=RSP, args[18]=FS; integer and FP result channels owned by invocation.",
+      "Expose one E1 typed guest invoke/resume entry for callbacks using current context, arena, target, FS, callback_gsp and RDI/RSI/RDX; do not call old ARM function pointers.",
+      "Callback entry pushes its sentinel once; nested CALL/RET consumes its own return words; return to its suspended HLE frame before continuing guest caller. Preserve per-depth frames, caller GPR/vector/flags and host FP environment.",
+      "T2880 callback stack: (saved_RSP-1024)&~15 then push8; C/B/A HLE RSP0x7f7d0/0x7fbe0/0x7fff8. FS pattern0x441b331b221b111b must survive. No TLS memory read or scheduler switch in this fixture.",
+      "Return values C=0 with FP bits0x4008000000000000, B=0x6543 with FP bits0x4023000000000000, A=0x123456789abcdef0 with mode-selected FP bits0x400a000000000000. Match all16 events across two modes.",
+      "Define fieldwise context adapter or coherent single context type: historical GuestContext contains mem_base/mem_size/platform fields; no reinterpret_cast to LiftGuestContext. Preserve x87/MMX/control-state behavior specified in T2876.",
+      "Unresolved operation/target terminates explicitly; no synthesized matching trace or ARM fallback."
+    ]
+  },
+  "cpp_events_captured": 0,
+  "comparison": "NOT_RUN: absence of entry is not an observed trace divergence. Synthetic RAX=1 is observed source behavior, not a measured nested callback return.",
+  "next_command": "python tests/t2880/run.py --compare-reference tests/t2880/evidence/t2592-trace.jsonl --cpp-trace <E1-executed-16-event-trace.jsonl>",
+  "reused_attribution": "T2873 architecture attributes its emitter/runtime to PS4Recomp GPL-2.0-or-later and vendored x/arch BSD; this task reuses that pinned candidate for inspection, not a new SwARc import. Known license does not exclude any technical route.",
+  "evidence": {
+    "tests/t2873/bank.cpp": "ce72f375a41e2eb1570afe2064857d47778ce60296d7dbdf1a82d02fcf855c3e",
+    "tests/t2873/machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+    "tests/t2873/corpus.go": "b11a5a7d64e8d48e68ca016ed870b0633fe32140df991eac82459adcee40fdbd",
+    "metadata/tasks/T2873/architecture.json": "9b5c57c4b4cacb3f810f3075366b5edcc30de50f6bce7cafd57d7ef126dfb132"
+  },
+  "limits": [
+    "Source capability check only; no QEMU candidate execution or C++ equivalence claimed.",
+    "Only test files changed; emitter/runtime/renderer/pipeline untouched."
+  ]
+}
