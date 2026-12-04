@@ -1,3 +1,4 @@
+#include "../lift_capture_exit.h"
 // SPDX-License-Identifier: MIT
 #include "t3039_sample.h"
 #include <array>
@@ -107,7 +108,7 @@ extern "C" void r0s_stop(R0CpuSample* s) noexcept {
 extern "C" void r0s_frame() noexcept {if(sampling_open&&frame.fetch_add(1)+1>=3)accepting=false;}
 extern "C" void r0s_end_capture() noexcept {
  accepting=false;std::lock_guard<std::mutex> g(mutex);if(!sampling_open.exchange(false))return;
- FILE* f=fopen(path.c_str(),"wx");if(!f){fprintf(stderr,"T3039 CPU_WRITE_FAILED %s\n",path.c_str());return;}
+ FILE* f=lift_capture_io_open(path.c_str(),"wx");if(!f){fprintf(stderr,"T3039 CPU_WRITE_FAILED %s\n",path.c_str());return;}
  fprintf(f,"{\"schema\":1,\"provider\":\"%s\",\"frequency_hz\":%" PRIu64 ",\"period_packets\":%u,\"selection\":\"Bernoulli xorshift64 p=1/period; not a fixed-time sampler\",\"seed\":%" PRIu64 ",\"read_calls\":%" PRIu64 ",\"read_failures\":%" PRIu64 ",\"last_result\":%u,\"reader_wall_ns\":%" PRIu64 ",\"reader_wall_min_ns\":%" PRIu64 ",\"reader_wall_max_ns\":%" PRIu64 ",\"outstanding_samples\":%" PRIu64 ",\"dropped_observation_records\":%" PRIu64 ",\"opcodes\":[",
 #ifdef __SWITCH__
  "Horizon svcGetInfo ThreadTickCount CP role all cores",
@@ -119,7 +120,7 @@ extern "C" void r0s_end_capture() noexcept {
  fprintf(f,"%s{\"route\":%u,\"opcode\":%u,\"packets\":%" PRIu64 ",\"selected\":%" PRIu64 ",\"valid\":%" PRIu64 ",\"failed\":%" PRIu64 ",\"cross_frame\":%" PRIu64 ",\"observed_cpu_ticks\":%" PRIu64 ",\"sum_squared_cpu_ticks\":%.17g}",comma?",":"",i/258,i%258,b.seen.load(),b.selected.load(),b.valid,b.bad,b.boundary,b.ticks,b.squares);comma=true;}
  fprintf(f,"],\"observations\":[");for(unsigned i=0;i<used;++i){auto& r=observations[i];fprintf(f,"%s{\"ticket\":%" PRIu64 ",\"frame\":%u,\"route\":%u,\"opcode\":%u,\"cpu_ticks\":%" PRIu64 ",\"thread_handle\":%u}",i?",":"",r.ticket,r.frame,r.key/258,r.key%258,r.ticks,r.handle);}
  fprintf(f,"],\"limits\":[\"Raw observed deltas include reader and instrumentation costs; never subtract a global correction.\",\"Unselected packets have unknown CPU duration; sampled packets crossing a frame are excluded from attributed time.\",\"Opcode counts cover packet hooks, not arbitrary CPU activity or presentation waits.\",\"Observation-buffer overflow preserves per-opcode aggregates but loses individual records.\",\"Reader wall cost includes API and clock scaffolding, excluding subsequent statistics updates; not isolated SVC CPU latency.\"]}\n");
- if(fclose(f))fprintf(stderr,"T3039 CPU_CLOSE_FAILED\n");else fprintf(stderr,"T3039 CPU_CLOSED %s reads=%" PRIu64 " failures=%" PRIu64 "\n",path.c_str(),read_calls.load(),read_failures.load());
+ if(lift_capture_io_close(f))fprintf(stderr,"T3039 CPU_CLOSE_FAILED\n");else fprintf(stderr,"T3039 CPU_CLOSED %s reads=%" PRIu64 " failures=%" PRIu64 "\n",path.c_str(),read_calls.load(),read_failures.load());
 }
 #ifdef R0V3_TEST
 extern "C" void r0s_test_reader(unsigned mode){test_reader=mode;}
