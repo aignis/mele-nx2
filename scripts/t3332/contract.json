@@ -18,5 +18,9 @@
   "scene_receipt": "unclassified_pass_fixture; origin=3; physical_scene_verified=false; never scene_ready",
   "output": "evidence_valid means bank artifact integrity only; scene_coverage and physical_scene_verified remain false",
   "consumer_integration": "joint reader may call read(spec) as extension; existing shared T3299 reader does not consume these contracts yet",
-  "image_run": "scene.ppm/scene.json do not replace T3279 image_run telemetry intervals; that coverage remains separate"
+  "image_run": "scene.ppm/scene.json do not replace T3279 image_run telemetry intervals; that coverage remains separate",
+  "image_adapter": "scripts/t3332/image_adapter.py:connect(identity,image_run,image,receipt)",
+  "image_adapter_outputs": "accepted only when original T3279 intervals are eligible and match build/run/marker, plus original T3298 visual receipt and payload validation",
+  "phase_adapter": "spec_patch.off_image_run is for T3303; spec_patch.image_run is for T3299. Both reference OFF interval telemetry, never joint CP per-cut outcomes.",
+  "prohibition": "Never graft demonstration telemetry from another run into candidate spec or rewrite its identity; no inferred scene_ready."
 }
