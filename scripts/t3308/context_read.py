@@ -13,7 +13,7 @@ def read(directory):
   if point['scene_ready']is None:out['gaps'].append('T3296 scene readiness unknown; no root/phase/cut identity in point-status JSON')
  except (KeyError,ValueError,OSError)as e:out['gaps'].append('scene: '+str(e))
  try:
-  r=json.loads((d/'scene.json').read_text());data=(d/'scene.ppm').read_bytes();head,payload=data.split(b'\n255\n',1);magic,dimensions=head.split(b'\n');w,h=map(int,dimensions.split())
+  r=json.loads((d/'scene.json').read_text());identity=json.loads((d/'off-autobench.jsonl').read_text().splitlines()[0]);assert r['build']==identity['build'] and r['run']==identity['run'] and r['mark']==identity['marker']['tramo'];out['image_root_identity_valid']=True;data=(d/'scene.ppm').read_bytes();head,payload=data.split(b'\n255\n',1);magic,dimensions=head.split(b'\n');w,h=map(int,dimensions.split())
   assert magic==b'P6' and (w,h)==(r['width'],r['height']) and len(payload)==w*h*3
   hash_=14695981039346656037
   for v in payload:hash_=((hash_^v)*1099511628211)&((1<<64)-1)
@@ -22,3 +22,4 @@ def read(directory):
   out['gaps'].append('T3298 image receipt has no phase/epoch/generation or RV_FRAME cut; ordinal before present is not completed presentation')
  except (KeyError,ValueError,OSError,AssertionError)as e:out['image_payload_valid']=False;out['gaps'].append('image invalid: '+str(e))
  return out
+
