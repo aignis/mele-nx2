@@ -1,0 +1,48 @@
+{
+  "task": "T2881",
+  "status": "ISOLATED_TOOLING_PASS_CPP_CANDIDATE_PENDING",
+  "checkout": "/home/icasula/t2881-clean-3ac799c4",
+  "tested_head": "3ac799c4076e396d1bea21c45256d87843668568",
+  "clean_checkout": true,
+  "recipe": "scripts/t2881/linux-recipe.json",
+  "source_files_verified": 20,
+  "checks": [
+    {
+      "label": "plan-gates",
+      "returncode": 0
+    },
+    {
+      "label": "native-archive-gates",
+      "returncode": 0
+    },
+    {
+      "label": "inventory",
+      "returncode": 0
+    },
+    {
+      "label": "baseline",
+      "returncode": 0
+    },
+    {
+      "label": "audit-cli",
+      "returncode": 0
+    }
+  ],
+  "evidence_sha256": {
+    "linux-checkout-run.json": "daef8cbe4ab1ab0ffe585fff57d0629116a601f7d597ffc4bbb0b761cc786b25",
+    "linux-aligned-run.json": "83b2bdf9f4dbf7c39b1b5e71f4855ead325721bb05fe2d44f9df57fa7f864ade",
+    "clean-run\\receipt.json": "5c2a1a4952db75ce53ca2de6b685357550b817fba3e3624fbdde440a34c3e8f4",
+    "aligned-recipe.log": "ace9d48fd82268b75fef0c67dbb3c18f9c37abe0e258cbce4b331334632737dc"
+  },
+  "candidate_elf_map": "NOT_DELIVERED_NOT_AUDITED",
+  "limits": [
+    "No candidate ELF/map delivered; candidate audit remains pending",
+    "No whole-program semantic proof",
+    "Accepted runtime/archive provenance remains inherited by hash",
+    "No emitter changes, game regeneration, NRO, Thor or FTP"
+  ],
+  "free_bytes": {
+    "C:/": 257130795008,
+    "V:/": 160558481408
+  }
+}

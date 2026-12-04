@@ -1,0 +1,33 @@
+{
+  "task": "T2881",
+  "checkout": "/home/icasula/t2881-clean-3ac799c4",
+  "required_head": "3ac799c4076e396d1bea21c45256d87843668568",
+  "preconditions": [
+    "Git Linux checkout exists at required_head",
+    "git status --porcelain is empty",
+    "Output directory must not exist before starting; use a fresh task output path to repeat"
+  ],
+  "windows_command": [
+    "wsl",
+    "-d",
+    "Ubuntu",
+    "--",
+    "python3",
+    "/home/icasula/t2881-clean-3ac799c4/scripts/t2881/reproduce.py",
+    "--repo",
+    "/home/icasula/t2881-clean-3ac799c4",
+    "--assets",
+    "/mnt/v/masseffect/me1-sw2",
+    "--commit",
+    "3ac799c4076e396d1bea21c45256d87843668568",
+    "--out",
+    "/mnt/v/masseffect/me1-sw2/out/t2881/clean-run"
+  ],
+  "change_from_first_linux_run": "Only --commit changed from d7b13d23afe27b5061d205ab4aa0c4578e9e005b to authorized HEAD; HEAD check remains enabled",
+  "result": "PASS",
+  "returncode": 0,
+  "evidence": "out/t2881/linux-aligned-run.json",
+  "receipt": "out/t2881/clean-run/receipt.json",
+  "source_export": "out/t2881/clean-run/source",
+  "previous_failure": "out/t2881/linux-checkout-run.json"
+}
