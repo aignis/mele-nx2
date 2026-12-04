@@ -15,7 +15,7 @@ for mismatch in (False,True):
     with tempfile.TemporaryDirectory() as temp:
         d=pathlib.Path(temp);source=d/'source';source.mkdir();entries=[]
         for name,data in [('default.xex',b'XEX2'),('Layer0/Maps/a.xxx',b'123')]:
-            p=source/name;p.parent.mkdir(exist_ok=True);p.write_bytes(data)
+            p=source/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
             entries.append(dict(path=name,bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
         manifest=d/'files.json';manifest.write_text(json.dumps(entries));fake=Fake(mismatch);connections=[]
         m.ftp_connect=lambda *a:connections.append(a) or fake
@@ -23,7 +23,7 @@ for mismatch in (False,True):
         args=m.build_parser().parse_args(['put-tree','--manifest',str(manifest),'--source',str(source),'--remote','/switch/me-nx-ru-t3022','--output',str(d/'output')])
         result=m.cmd_put_tree(args);r=json.loads((d/'output/receipt.json').read_text())
         assert len(connections)==1 and r['nro_directory'].startswith('/switch/me-nx-ru-t3022-')
-        assert all(p.startswith(r['nro_directory']+'/') for p in fake.dirs+list(fake.files))
+        assert all((p==r['nro_directory'] or p.startswith(r['nro_directory']+'/')) for p in fake.dirs+list(fake.files))
         assert result==(3 if mismatch else 0)
         assert r['files_verified']==(0 if mismatch else 2)
         assert r['bytes_verified']==(0 if mismatch else 7)
