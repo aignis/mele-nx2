@@ -26,7 +26,10 @@ def read(path,expected_frames=3):
   if len(main)!=1 or not main[0]['valid'] or len(main[0]['frequency_hz'])!=1:out['issues'].append('missing/invalid main endpoints')
   else:
    t=main[0];freq=t['frequency_hz'][0];original=next(t for t in frame['threads'] if t['identity'][2]==-1);out['wall_ns']=original['wall_ns'];out['main_cpu_ns']=t['cpu_ns'];out['frequency_hz']=freq
-   if frame['waits_valid'] and not frame['wait_errors']:
+   out['unattributed_nonexecuting_ns']=out['wall_ns']-out['main_cpu_ns']
+   out['unattributed_reason']='all main nonexecuting time; wait breakdown unavailable'
+   if out['unattributed_nonexecuting_ns']<0:raise ValueError('main CPU exceeds frame wall')
+   if frame['waits_valid'] and not frame['wait_errors'] and base['closed'] and not base['loss'] and not base['open_waits']:
     for w in frame['waits']:
      off=w['exclusive_wall_ns']-w['exclusive_cpu_ticks']*1000000000//freq
      if off<0:raise ValueError('wait CPU exceeds wall')
@@ -34,11 +37,20 @@ def read(path,expected_frames=3):
     rest=out['wall_ns']-out['main_cpu_ns']-sum(out['wait_nonexecuting_ns'].values())
     if rest<0:raise ValueError('CPU/wait double counting')
     out['unattributed_nonexecuting_ns']=rest
-   else:out['issues'].append('invalid exclusive wait ledger')
+    out['unattributed_reason']='residual after covered exclusive waits'
+   else:
+    out['wait_nonexecuting_ns']=None
+    out['issues'].append('invalid/lost exclusive wait ledger')
   if not base['closed'] or base['loss'] or base['open_waits']:out['issues'].append('capture incomplete/lost/open waits')
+  thread_valid=all(t['valid'] for t in out['thread_cpu']) and bool(out['thread_cpu']) and base['closed'] and not base['loss']
+  out['coverage']=dict(main=out['main_cpu_ns'] is not None,waits=out['wait_nonexecuting_ns'] is not None and out['main_cpu_ns'] is not None,threads=thread_valid,thread_scope='observed game registry only; unregistered threads not accredited')
+  out['known_thread_cpu_ns']=sum(t['cpu_ns'] for t in out['thread_cpu'] if t['valid'])
+  out['total_thread_cpu_ns']=out['known_thread_cpu_ns'] if thread_valid else None
+  out['unknown_threads']=[t['identity'] for t in out['thread_cpu'] if not t['valid']]
   out['complete']=not out['issues'];rows.append(out)
  for i in range(expected_frames):
-  if not any(r['begin_cut']==i and r['end_cut']==i+1 for r in rows):rows.append(dict(frame=i,begin_cut=i,end_cut=i+1,complete=False,issues=['missing real RV_FRAME endpoint or interval; no ticket-end substitution']))
+  if not any(r['begin_cut']==i and r['end_cut']==i+1 for r in rows):rows.append(dict(frame=i,begin_cut=i,end_cut=i+1,complete=False,coverage=dict(main=False,waits=False,threads=False),main_cpu_ns=None,wait_nonexecuting_ns=None,unattributed_nonexecuting_ns=None,total_thread_cpu_ns=None,issues=['missing real RV_FRAME endpoint or interval; no ticket-end substitution']))
  return dict(complete=bool(rows) and all(r['complete'] for r in rows),frames=rows,trace_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),source_raw=str(path),clock_origin='T3187 QEMU injected absolute CPU/clock/provider, not Horizon SVC',original_coverage=base['coverage'],sampling=base['sampling'],CP_identity='Preserve raw slot/role identities; this fixture uses role0 and does not attest CP role mapping. No duplicate tid/generation is counted.',limits=['born/exited_between_cuts reports measured lifetime CPU, not an invented whole-frame delta.','Thread CPU may overlap main and is not added to frame wall.','Three measured frames require C0...C3. This original two-frame trial lacks C3.'])
 if __name__=='__main__':
  r=read(sys.argv[1]);Path(sys.argv[2]).write_text(json.dumps(r,indent=2)+'\n');print('complete',r['complete'])
+
