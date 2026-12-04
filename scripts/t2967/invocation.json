@@ -1,0 +1,51 @@
+{
+  "prepare": [
+    "wsl",
+    "-d",
+    "Ubuntu",
+    "--",
+    "python3",
+    "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/scripts/t2967/prepare.py",
+    "--out",
+    "/mnt/v/masseffect/me1-sw2/out/t2967/corrected",
+    "--adapter-commit",
+    "E1_CORRECTED_COMMIT"
+  ],
+  "pairs": [
+    "python",
+    "scripts/t2967/pairs.py",
+    "out/t2967/manifest.json",
+    "--execute"
+  ],
+  "gate": "Populate manifest with corrected binaries/receipt and exact T2958 PASS receipt SHA; same adapter commit required; no Thor now",
+  "manifest_fields": [
+    "receipt",
+    "quota_receipt",
+    "quota_receipt_sha256",
+    "instruction",
+    "block"
+  ],
+  "protocol": {
+    "pairs": 8,
+    "repetitions": 256,
+    "stabilize_seconds": 30,
+    "diagnostics": false,
+    "frequency_sample_seconds": 2,
+    "adb": "C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "serial": "ff1a3e43",
+    "output": "V:/masseffect/me1-sw2/out/t2967/thor-pairs"
+  },
+  "scope": "dispatch and common providers; each initial snapshot restored outside timer; final full-memory/context checked outside timer; two clock reads per traversal included",
+  "bind_manifest": [
+    "python",
+    "scripts/t2967/manifest.py",
+    "V:/masseffect/me1-sw2/out/t2967/corrected/receipt.json",
+    "T2958_CORRECTED_PASS_RECEIPT",
+    "V:/masseffect/me1-sw2/out/t2967/manifest.json"
+  ],
+  "limits": [
+    "Isolated visible GuestContext memory 64MiB; inherited arena provider objects retain original mapping implementation",
+    "Both modes retain identical provider assertions inside timed region; final registers and 64MiB checked outside",
+    "Corrected adapter API assumed dispatch_emitted(Executor&,GuestContext&,uint64_t(*)(GuestContext*,uint64_t)); adapt harness only if E1 changes interface"
+  ]
+}
