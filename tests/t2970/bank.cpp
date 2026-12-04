@@ -40,10 +40,11 @@ extern "C" void __wrap_host_shim_hit(const void*shim,uint64_t site,LiftHleCall*f
  if(i==3||i==4)printf(" rdx=%llx",(unsigned long long)a[3]);
  printf(" return=%llx resume=%llx attr=%llx handle=%llx\n",(unsigned long long)frame->result.value,(unsigned long long)returns[i],(unsigned long long)word(attr),(unsigned long long)word(object));
 }
+static size_t pending_count();
 static unsigned constructor_entries,constructor_returns;static uint64_t active_slot,active_target;static size_t active_pending;
 static bool step(Executor&e,GuestContext&c){
- if(continuous&&c.rip==0x72){active_slot=c.rbx;active_target=c.rax;active_pending=0;printf("CTOR_ENTER ordinal=%u slot=%llx target=%llx caller_rsp=%llx\n",++constructor_entries,(unsigned long long)c.rbx,(unsigned long long)c.rax,(unsigned long long)c.rsp);}
- if(continuous&&c.rip==0x74){++constructor_returns;printf("CTOR_RETURN ordinal=%u slot=%llx target=%llx pc=74 rsp=%llx rax=%llx\n",constructor_returns,(unsigned long long)active_slot,(unsigned long long)active_target,(unsigned long long)c.rsp,(unsigned long long)c.rax);}
+ if(continuous&&c.rip==0x72){active_slot=c.rbx;active_target=c.rax;active_pending=pending_count();printf("CTOR_ENTER ordinal=%u slot=%llx target=%llx caller_rsp=%llx pending=%zu\n",++constructor_entries,(unsigned long long)c.rbx,(unsigned long long)c.rax,(unsigned long long)c.rsp,active_pending);}
+ if(continuous&&c.rip==0x74){++constructor_returns;printf("CTOR_RETURN ordinal=%u slot=%llx target=%llx pc=74 rsp=%llx rax=%llx pending=%zu new_callbacks=%zu\n",constructor_returns,(unsigned long long)active_slot,(unsigned long long)active_target,(unsigned long long)c.rsp,(unsigned long long)c.rax,pending_count(),pending_count()-active_pending);}
  if(continuous){
   static const GuestImport imports[]={{0x1cf6380,{"bzQExy189ZI","libc","libc",1}}};
   static const GuestExport exports[]={{{"bzQExy189ZI","libc","libc",1},0x400a71b0}};
@@ -59,6 +60,7 @@ static bool step(Executor&e,GuestContext&c){
  return ok;
 }
 static AtexitRegistry registry;static unsigned registrations;
+static size_t pending_count(){return registry.size();}
 [[noreturn]] static void stop(const char *reason,uint64_t pc){
  printf("T2970_BOUNDARY reason=%s pc=%llx entered=%u returned=%u slot=%llx target=%llx pending=%zu callbacks=0\n",reason,(unsigned long long)pc,constructor_entries,constructor_returns,(unsigned long long)active_slot,(unsigned long long)active_target,registry.size());
  auto &c=*live;
