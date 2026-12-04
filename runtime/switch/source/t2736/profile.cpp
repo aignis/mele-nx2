@@ -75,4 +75,4 @@ extern "C" void r0p_end() noexcept {
 }
 
 extern "C" void r0p_bind(uint64_t task,uint64_t ticket) noexcept {if(!enabled)return;std::lock_guard<std::mutex> g(lock);for(auto& b:bindings)if(!b.first||b.first==task){b={task,ticket};return;}}
-extern "C" uint64_t r0p_ticket(uint64_t task) noexcept {if(!enabled)return 0;std::lock_guard<std::mutex> g(lock);for(auto& b:bindings)if(b.first==task){if(mode==5){ctx.ticket=b.second;ctx.opcode=257;}return b.second;}return 0;}
+extern "C" uint64_t r0p_ticket(uint64_t task) noexcept {if(!enabled)return 0;std::lock_guard<std::mutex> g(lock);if(mode==5){ctx.ticket=0;ctx.opcode=257;}for(auto& b:bindings)if(b.first==task){if(mode==5){ctx.ticket=b.second;ctx.opcode=257;}return b.second;}return 0;}

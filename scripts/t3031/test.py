@@ -16,6 +16,7 @@ def run(mode,name):
    assert sum(f[field] for f in data['frames'])==total,(mode,field)
    assert sum(t[field] for t in data['ticket_counts'])==total,(mode,field,'ticket')
   if mode.startswith('low'):
+   assert not Path(str(path)+'.partial').exists()
    assert {t['ticket'] for t in data['ticket_counts']}=={1,2,3}
    assert {x['ticket'] for x in data['rows']}=={1,2,3}
    assert all(x['opcode']==257 for x in data['rows'])
@@ -31,7 +32,7 @@ for mode in ['clock','aggregate','profile','detail','on','low']:
   order=['off',mode] if i%2==0 else [mode,'off'];rows={m:run(m,f'{mode}-{i}-{m}') for m in order}
   off,on=rows['off'],rows[mode];checksums.extend([off['checksum'],on['checksum']])
   pairs.append({'off':off,'on':on,'wall_pct':100*(on['ns']/off['ns']-1),'work_pct':100*(on['work_ns']/off['work_ns']-1),'thread_cpu_pct':100*(on['thread_cpu_ns']/off['thread_cpu_ns']-1)})
- report['variants'][mode]={'pairs':pairs,'wall_pct':{'median':statistics.median(p['wall_pct'] for p in pairs),'min':min(p['wall_pct'] for p in pairs),'max':max(p['wall_pct'] for p in pairs)},'thread_cpu_pct_median':statistics.median(p['thread_cpu_pct'] for p in pairs)}
+ report['variants'][mode]={'pairs':pairs,'wall_pct':{'median':statistics.median(p['wall_pct'] for p in pairs),'min':min(p['wall_pct'] for p in pairs),'max':max(p['wall_pct'] for p in pairs)},'thread_cpu_pct_median':statistics.median(p['thread_cpu_pct'] for p in pairs),'work_pct_median':statistics.median(p['work_pct'] for p in pairs)}
 report['saturation']=run('low-saturation','low-saturation');report['suspended']=run('low-timing','low-timing')
 s=report['suspended'];active=sum(x['ns'] for x in s['profile']['rows']);assert s['work_ns']-active>=60_000_000
 assert active>=12_000_000 and s['work_ns']-s['thread_cpu_ns']>=60_000_000

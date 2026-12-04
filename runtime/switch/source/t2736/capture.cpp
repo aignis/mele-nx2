@@ -97,6 +97,10 @@ extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
  if(enabled.load()||calls.load())return -1;
  if(worker.joinable()){worker.join();r0p_end();}
  if(!path||!run_epoch||budget<1024)return -1;
+ if(r0p_mode()==1||r0p_mode()==2||r0p_mode()==3||r0p_mode()==5){
+  head=tail=ids=calls=frames=lost_chunks=0;failure=0;closing=false;
+  r0p_begin(path);enabled=1;std::fprintf(stderr,"R0V3 TOTALS_ONLY path=%s.profile.json detail_coverage=0\n",path);return 0;
+ }
  partial=std::string(path)+".partial";file=fopen(partial.c_str(),"wbx");if(!file)return -1;
  epoch=run_epoch;disk_limit=budget;written_bytes=128;written=discarded=0;head=tail=ids=calls=frames=lost_chunks=0;failure=0;closing=false;
  for(size_t i=0;i<Cells;++i)cells[i].seq=i;
