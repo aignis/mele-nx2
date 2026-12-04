@@ -1,0 +1,158 @@
+{
+  "task": "T3254",
+  "hito": 158,
+  "producer": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
+  "bank_commit": "6c197656d7bf1ed4ef85a840e0bb5092bea7ad07",
+  "status": "PASS_RUNTIME_BANK_NOT_PHYSICAL_NRO",
+  "evidence": "out/t3254/result.json",
+  "proposal_evidence": "out/t3254/proposal/result.json",
+  "extractor_changed": false,
+  "originals": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3247/collection/6d00ead4a844989a73ea90b9cd00a6d9/9cad78c3ab51126618e11bc593de4f4b/t8-telemetry.log",
+      "sha256": "92ffb1fd7ab0782c7de1f64dc444c84dbd443d215a3acdf58ebfde24b8744925",
+      "sampler": 39,
+      "errno16": 35,
+      "snapshot_error1": 0,
+      "stages": []
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3247/collection/6d00ead4a844989a73ea90b9cd00a6d9/9cad78c3ab51126618e11bc593de4f4b/terminal.log",
+      "sha256": "d5d74d3b448ff5bb231b6795cc3e98fc5b904121aa7e826ff6183c932ed87c1d",
+      "sampler": 0,
+      "errno16": 0,
+      "snapshot_error1": 0,
+      "stages": [
+        "TERMINAL schema=1 build=6d00ead4a844989a73ea90b9cd00a6d9 run=9cad78c3ab51126618e11bc593de4f4b anchor=0x000000000e50b9e0 seq=23 ns=269026060640672 tid=6987 slot=-1 generation=0 event=stderr_critical io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=none site=0x0000000000000000 caller=0x0000000000000000 arg0=0x0000000000000000 result=0x0000000000000000 returned=0 payload_length=22 truncated=0 payload=TELEMETRY_ERROR build="
+      ]
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3247/collection/6d00ead4a844989a73ea90b9cd00a6d9/9cad78c3ab51126618e11bc593de4f4b/emergency.log",
+      "sha256": "90f5aec387371c78b4831afeccc9f225a44819ecd1f4c70e5389e8f00946e362",
+      "sampler": 0,
+      "errno16": 0,
+      "snapshot_error1": 0,
+      "stages": []
+    }
+  ],
+  "proposal": "scripts/t3254/proposal.patch",
+  "limitations": [
+    "Linux AArch64 QEMU; no Switch NRO or physical performance test",
+    "pf_switch_stop stubbed; profiler lifecycle outside bank",
+    "write failure injected before syscall; pthread lock held by actual second thread"
+  ],
+  "artifacts": [
+    {
+      "path": "build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result.json",
+      "sha256": "67f2bff91224fad16a4abef156d798614c15edd8580b7d33cd93b9c4c1306c79"
+    },
+    {
+      "path": "lock\\session.partial",
+      "sha256": "652f47bf90f5dfce373c0f9f451914aff5ea1f8d57f6b1e3ab246a64e631a008"
+    },
+    {
+      "path": "lock\\telemetry.log",
+      "sha256": "a03c816d96be12402c5695c36e62a61f6c267155fd1e33fa2521ab1bb4b28b6d"
+    },
+    {
+      "path": "lock\\stdout",
+      "sha256": "8200d83b05c0b99e8f7efbe85eb8037c95e71e426e254d9368a4d7f0980e152e"
+    },
+    {
+      "path": "lock\\stderr",
+      "sha256": "08872166ec127fc82fd5d46f1184fe0f7c4eb33d06ac90ee45b342933b0b531c"
+    },
+    {
+      "path": "write\\session.partial",
+      "sha256": "dcb9fb4b99093e30b3ba127100e59c374f70715dbcb83cdd345387797ed23022"
+    },
+    {
+      "path": "write\\telemetry.log",
+      "sha256": "792e05701c92bf47780733c40efababf9326fa84d2bb22a6b9aa530993746ca5"
+    },
+    {
+      "path": "write\\stdout",
+      "sha256": "8200d83b05c0b99e8f7efbe85eb8037c95e71e426e254d9368a4d7f0980e152e"
+    },
+    {
+      "path": "write\\stderr",
+      "sha256": "3e9d2a96237fa8ded5bf3c0b5aca286ec5eb8ac649392536ec0a34071d73d37d"
+    },
+    {
+      "path": "callback\\session.partial",
+      "sha256": "dcb9fb4b99093e30b3ba127100e59c374f70715dbcb83cdd345387797ed23022"
+    },
+    {
+      "path": "callback\\telemetry.log",
+      "sha256": "e799e79d9cf361f433aeef8d9630550f021afa91ce0f442a8ce524f30eaf8232"
+    },
+    {
+      "path": "callback\\stdout",
+      "sha256": "475e7a31eb877745a7c206ae5d4103bdbf6e98797e5c3852566ea47e24dc3d34"
+    },
+    {
+      "path": "callback\\stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proposal\\build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proposal\\result.json",
+      "sha256": "b6fafb2fe1f95a411f2b5b77644a643e5bd09aa9573c0700d4228a486294f05b"
+    },
+    {
+      "path": "proposal\\lock\\session.partial",
+      "sha256": "dcb9fb4b99093e30b3ba127100e59c374f70715dbcb83cdd345387797ed23022"
+    },
+    {
+      "path": "proposal\\lock\\telemetry.log",
+      "sha256": "4220ebd128293de5ab17c52e47551a5760a91d68d516c9f06fab5ddb70ae1bc0"
+    },
+    {
+      "path": "proposal\\lock\\stdout",
+      "sha256": "8200d83b05c0b99e8f7efbe85eb8037c95e71e426e254d9368a4d7f0980e152e"
+    },
+    {
+      "path": "proposal\\lock\\stderr",
+      "sha256": "08872166ec127fc82fd5d46f1184fe0f7c4eb33d06ac90ee45b342933b0b531c"
+    },
+    {
+      "path": "proposal\\write\\session.partial",
+      "sha256": "dcb9fb4b99093e30b3ba127100e59c374f70715dbcb83cdd345387797ed23022"
+    },
+    {
+      "path": "proposal\\write\\telemetry.log",
+      "sha256": "cdda3aa4fd43959e7f55784809f82140bfd0e737bef81f3b7d781cd0a547093e"
+    },
+    {
+      "path": "proposal\\write\\stdout",
+      "sha256": "8200d83b05c0b99e8f7efbe85eb8037c95e71e426e254d9368a4d7f0980e152e"
+    },
+    {
+      "path": "proposal\\write\\stderr",
+      "sha256": "3e9d2a96237fa8ded5bf3c0b5aca286ec5eb8ac649392536ec0a34071d73d37d"
+    },
+    {
+      "path": "proposal\\callback\\session.partial",
+      "sha256": "dcb9fb4b99093e30b3ba127100e59c374f70715dbcb83cdd345387797ed23022"
+    },
+    {
+      "path": "proposal\\callback\\telemetry.log",
+      "sha256": "8d3811d5395b464e0868164bdff583ff748f2f296e1ce88566c59739c3fcbe23"
+    },
+    {
+      "path": "proposal\\callback\\stdout",
+      "sha256": "475e7a31eb877745a7c206ae5d4103bdbf6e98797e5c3852566ea47e24dc3d34"
+    },
+    {
+      "path": "proposal\\callback\\stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
