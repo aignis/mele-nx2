@@ -1,0 +1,91 @@
+{
+  "task": "T2893",
+  "mode": "REFERENCE_SELF_CHECK_ONLY",
+  "commit": "584531360d1c1ae6192d3949e2b1bd9dc788045f",
+  "inputs": {
+    "tree.cpp": "4c9f86b6a711db7d6e766cc71cc0c4fb7d257d1607192d265ede4982b9c89df9",
+    "machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+    "recomp_context.h": "a3ad878ece8951ea3908c703c7d7c6278cd0cef7b1dea19429fb4a859ac1bebf",
+    "bank.cpp": "ce72f375a41e2eb1570afe2064857d47778ce60296d7dbdf1a82d02fcf855c3e"
+  },
+  "blob_exports": {
+    "contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+    "self_candidate.cpp": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+    "compare.inc": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866"
+  },
+  "compiled_inputs": {
+    "/home/icasula/me1-build/t2893-final/contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+    "/home/icasula/me1-build/t2893-final/self_candidate.cpp": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+    "/home/icasula/me1-build/t2893-final/compare.inc": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866",
+    "/home/icasula/me1-build/t2893-final/tree.cpp": "4c9f86b6a711db7d6e766cc71cc0c4fb7d257d1607192d265ede4982b9c89df9",
+    "/home/icasula/me1-build/t2893-final/bank.cpp": "549d6eda15b29071630736120951877da82344abe183e7e6fe733ac2a285c7be",
+    "/home/icasula/me1-build/t2893-final/machine.h": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+    "/home/icasula/me1-build/t2893-final/recomp_context.h": "a3ad878ece8951ea3908c703c7d7c6278cd0cef7b1dea19429fb4a859ac1bebf"
+  },
+  "commands": [
+    [
+      "g++",
+      "-std=c++17",
+      "-O2",
+      "-fno-strict-aliasing",
+      "-I/home/icasula/me1-build/t2893-final",
+      "-Dtree_step=reference_step",
+      "-c",
+      "/home/icasula/me1-build/t2893-final/tree.cpp",
+      "-o",
+      "/home/icasula/me1-build/t2893-final/reference.o"
+    ],
+    [
+      "g++",
+      "-std=c++17",
+      "-O2",
+      "-fno-strict-aliasing",
+      "-I/home/icasula/me1-build/t2893-final",
+      "/home/icasula/me1-build/t2893-final/bank.cpp",
+      "/home/icasula/me1-build/t2893-final/self_candidate.cpp",
+      "/home/icasula/me1-build/t2893-final/reference.o",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t2893/reference-final/comparison.elf"
+    ]
+  ],
+  "elf_sha256": "00b01c6998fa14aab616f97d269733285f68b777b9e6081afd2e524ff66b152e",
+  "returncode": 0,
+  "result": "PASS cases=1152 callbacks=576 unique_pcs=110 parent_child_tree C++_only missing quota stack callee_saved list_result\nT2893 reference_dispatches=120128 candidate_dispatches=120128 candidate_budget_calls=120128 zero_checks=120128 checkpoints=120128 writes=13504 interior_cuts=2176\n",
+  "seconds": 11.440345155000045,
+  "scope": "native differential semantic bank; no QEMU or NRO performance claim; original T2885 ELF unchanged; emitted source inherited by execution hash, partial provenance",
+  "status": "REFERENCE_READY_CANDIDATE_PENDING",
+  "negative_tests": [
+    {
+      "defect": "resume_pc",
+      "returncode": -6,
+      "source_sha256": "c15ff36906d3d2cfc9f55fccae9e8be6bed128df70baf33820112d968996bca4",
+      "rejected": true
+    },
+    {
+      "defect": "guest_write",
+      "returncode": -6,
+      "source_sha256": "8ecf4feb3bd0ca958e0cef059325c7f799c15c55f864195b0f2a0ba86d2b02fd",
+      "rejected": true
+    },
+    {
+      "defect": "quota",
+      "returncode": -6,
+      "source_sha256": "f9ccb029adbb45b283a5c5a6425be59d2248be413599eb2aedfe76c5f1260bf5",
+      "rejected": true
+    }
+  ],
+  "artifact_hashes": {
+    "V:\\masseffect\\me1-sw2\\out\\t2893\\reference-final\\receipt.json": "fb3eb11cf98c92e605a2b504c48f4e1985d2e83e0c275a9fad592ff5c947b911",
+    "V:\\masseffect\\me1-sw2\\out\\t2893\\reference-final\\run.log": "a1fe64376fb2295a34e874296bf4e9a23b80be226b8a301703811cd23787e20d",
+    "V:\\masseffect\\me1-sw2\\out\\t2893\\negative\\negative-tests.json": "a0faeea306b071f7a95255a8c4d53d5547ccc19c82325b5c6b6fa40692bc3148"
+  },
+  "runner_command": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/scripts/t2893/run.py --repo /mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector --git '/mnt/c/Program Files/Git/cmd/git.exe' --git-repo V:/masseffect/me1-sw2/.relevo/worktrees/t2432-collector --inputs /mnt/v/masseffect/me1-sw2/out/t2885/inputs --out /mnt/v/masseffect/me1-sw2/out/t2893/reference-final --build /home/icasula/me1-build/t2893-final",
+  "candidate_instructions": "Same command with fresh --out/--build and --candidate /absolute/path/adapter.cpp. Implement contract.h candidate_budget(ctx,quota); instrument each actual dispatch with t2893_dispatch(); guest stores via instrumented machine.h/t2893_write. Stop before external callback/sentinel; zero quota no effects. Candidate comparison remains pending E1; self adapter proves harness, not block implementation.",
+  "checks": "1152 identical fixtures; all GuestContext bytes except relocated mem_base; ordered guest writes address/bytes; complete final guest memory; quotas 1/2/3/7/31 plus zero, exact intermediate RIP and continued execution. Instrumented native run, not original ELF re-execution.",
+  "utc": "2026-12-04T06:50:57.570827+00:00",
+  "original_elf_sha256": "e64866030db8bdcfc8301d12245446a45d3b28e3f6ff9e4878221c5d7c6b74b9",
+  "free_bytes": {
+    "C": 255615197184,
+    "V": 159124553728
+  }
+}
