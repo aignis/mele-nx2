@@ -48,6 +48,8 @@ def read(spec):
   result['core_complete']=False;result['issues'].append(str(e))
  # Existing image interval reader keeps its independent interval and unit.
  try:
+  if 'image_adapter'in spec:
+   _p=BASE/'t3339/images.py';_s=importlib.util.spec_from_file_location('strict_images',_p);_m=importlib.util.module_from_spec(_s);_s.loader.exec_module(_m);a=_m.read(spec);result['image_adapter']=a;require(a['accepted'],'T3338 adapter: '+str(a['issues']));spec=dict(spec,**a['spec_patch'])
   result['image_intervals']=image_reader.analyze(spec['image_run']);result['image_interval_complete']=result['image_intervals'].get('eligible',False)
   require(result['image_intervals'].get('identity')==[spec['build'],spec['run']],'image interval identity mismatch')
  except (ValueError,KeyError,TypeError,OSError) as e:result['image_interval_complete']=False;result['issues'].append('images: '+str(e))
@@ -72,6 +74,7 @@ def read(spec):
  return result
 if __name__=='__main__':
  spec=json.loads(Path(sys.argv[1]).read_text());r=read(spec);Path(sys.argv[2]).write_text(json.dumps(r,indent=2)+'\n');print('core_complete',r['core_complete'],'complete',r['complete'])
+
 
 
 
