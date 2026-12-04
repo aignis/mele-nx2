@@ -21,7 +21,9 @@ def main():
   with (a.output/name).open('w') as f:r=subprocess.run(cmd,cwd=a.repo,env=env,stdout=f,stderr=subprocess.STDOUT)
   if r.returncode:raise RuntimeError(name+': exit '+str(r.returncode))
  try:
-  if not a.skip_host:run(['bash','tools/build_host.sh'],'host-build.log')
+  if not a.skip_host:
+   run(['cmake','-S','sdk','-B',env['BUILD_DIR'],'-G','Ninja','-DCMAKE_BUILD_TYPE=Release','-DCMAKE_C_COMPILER='+env['CC'],'-DCMAKE_CXX_COMPILER='+env['CXX'],'-DCMAKE_CXX_FLAGS=-mssse3'],'host-configure.log')
+   run(['bash','tools/build_host.sh'],'host-build.log')
   host=a.repo/'sdk/out/host/rexglue';assert host.is_file()
   # Stage on Linux: the upstream recipe creates symlinks unsupported by V:.
   run(['bash','tools/edition.sh','ru','stage'],'ru-stage.log')
@@ -32,8 +34,8 @@ def main():
   if not generated.exists():generated.symlink_to(target)
   assert generated.resolve()==target.resolve()
   run(['bash','tools/edition.sh','ru','codegen'],'ru-codegen.log')
-  files=[p for p in (generated/'default').rglob('*') if p.is_file()];assert files
-  assert list((generated/'default').glob('masseffect_recomp.*.cpp')) and (generated/'default/rexglue.cmake').is_file()
+  files=[p for p in generated.rglob('*') if p.is_file()];assert files
+  assert list((generated/'default').glob('masseffect_recomp.*.cpp')) and (generated/'rexglue.cmake').is_file()
   artifacts=[dict(path=str(p.relative_to(generated)),bytes=p.stat().st_size,sha256=sha(p)) for p in files]
   (a.output/'generated-files.json').write_text(json.dumps(artifacts,indent=2)+'\n');status='RUSSIAN_CODEGEN_SUCCEEDED'
  except (RuntimeError,AssertionError,OSError) as exc:status='FAILED';error=str(exc)
