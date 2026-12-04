@@ -1,0 +1,21 @@
+{
+  "task": "T3141",
+  "reader_commit": "2b4e97e22a7c13137de8ae206149a1fe40376708",
+  "reader_sha256": "d18d1734901132e5481706e6d053d3bffb3d8539a27bf666b27c13c7d97bef8d",
+  "run": "V:\\masseffect\\me1-sw2\\out\\t3125\\physical\\collection\\ad6ab0049229c5f2deeef4d2f07a4160\\ce44fdc86c7f5a5e396a7d1679f085ec",
+  "collection_receipt": "V:\\masseffect\\me1-sw2\\out\\t3125\\physical\\collection\\manifest.sha256.json",
+  "collection_receipt_sha256": "5278b9d55890a1a7f1d847391775a395b8ef5c9e040f78903c2a6c630ddf42e7",
+  "analysis_sha256": "11852cc1131dda0bec65e8558d1d43b8496a1799e2ecfbfb5c63b6255483675f",
+  "status": "INCOMPLETE",
+  "verified_collection_files": 20,
+  "manual_mark": "overlay.log line40 OVERLAY MARK tramo=1",
+  "mode": 6,
+  "frame_marks": 3,
+  "omitted_detail_events": 116823,
+  "omitted_detail_bytes": 3595460,
+  "interpretation": "INCOMPLETE: ticket0 unknown/in-flight at arm; complete attributed tickets1857/1858 only; frame3 is tail/gaps, not a fourth captured game frame",
+  "evidence": {
+    "analysis.json": "11852cc1131dda0bec65e8558d1d43b8496a1799e2ecfbfb5c63b6255483675f",
+    "summary.txt": "ef4b351f1a5c04c3c2c787cb44d130de3cc38ec34a32c198e3bb0d4928c008d2"
+  }
+}
