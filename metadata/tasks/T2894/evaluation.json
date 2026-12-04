@@ -1,0 +1,155 @@
+{
+  "task": "T2894",
+  "status": "PASS_DIRECTED_FLAGS_AND_PAIRED_TREE",
+  "compiled_source_commit": "1c2111a58a32563a20630750528801e831cc821b",
+  "unit": {
+    "result": "PASS",
+    "cases": 497664,
+    "effective_zero_count_preserved": 110592,
+    "defined_0_to_1_mask": 2261,
+    "defined_1_to_0_mask": 2261
+  },
+  "paired_runs": [
+    {
+      "trace": "V:\\masseffect\\me1-sw2\\out\\t2894\\qemu-paired-0.stdout",
+      "trace_sha256": "251d20e2847488068877e7bc0695a746acd47d8d3beb98faac1c5094cb63af4c",
+      "checkpoints": 2048,
+      "cases": 1024
+    },
+    {
+      "trace": "V:\\masseffect\\me1-sw2\\out\\t2894\\qemu-paired-1.stdout",
+      "trace_sha256": "251d20e2847488068877e7bc0695a746acd47d8d3beb98faac1c5094cb63af4c",
+      "checkpoints": 2048,
+      "cases": 1024
+    }
+  ],
+  "checkpoint_counts": [
+    {
+      "child_return": 1024,
+      "parent_return": 1024
+    },
+    {
+      "child_return": 1024,
+      "parent_return": 1024
+    }
+  ],
+  "unchanged_instruction_dispatch_sha256": "4c9f86b6a711db7d6e766cc71cc0c4fb7d257d1607192d265ede4982b9c89df9",
+  "native_object_audit": [
+    {
+      "object": "code_245",
+      "function": "_fn_0xe90700",
+      "reference_symbol": "_fn_0xe90700_body",
+      "instructions": 296,
+      "non_call_instruction_bytes_identical": true,
+      "relocated_bl_operands_excluded": 9,
+      "normalized_instruction_sha256": "8fade26460a2bab172720ae19b76540e309b6497b47171ddc879124818a7a1de"
+    },
+    {
+      "object": "code_386",
+      "function": "_fn_0x1753e10",
+      "reference_symbol": "_fn_0x1753e10",
+      "instructions": 122,
+      "non_call_instruction_bytes_identical": true,
+      "relocated_bl_operands_excluded": 6,
+      "normalized_instruction_sha256": "8b37c8f8d4b903bbe8a251eb869c1782df20474ec7cd85c11593646f50328900"
+    }
+  ],
+  "corrected": "PF for all 20 scalar helpers; AF for ADD/SUB/INC/DEC widths 8/16/32/64; TEST/logic AF stays undefined; masked-zero scalar shifts preserve all flags",
+  "integration": {
+    "helper": "tests/t2894/flags.h",
+    "context_install": "tests/t2894/install.py:patch_context",
+    "shift_install": "tests/t2894/install.py:patch_shifts",
+    "example_pipeline": "tests/t2894/prepare.py",
+    "dispatch": "out/t2894/tree.cpp is byte-identical to T2873 tree.cpp; instruction-step reference preserved",
+    "scope": "Installer corrects staging outputs; original T2873 artifacts remain unchanged"
+  },
+  "attribution": {
+    "project": "JTM-rootstorm/SwARc",
+    "author": "JT",
+    "commit": "9170ecc1",
+    "license": "MIT",
+    "semantics": [
+      "Parity/SetSZP low-byte even parity",
+      "Add/Sub auxiliary carry bit4(a^b^r)",
+      "Raw count mask 31/63 and early return when effective count is zero"
+    ],
+    "known_origins": {
+      "tools/lifter_x86/emit.cpp": {
+        "url": "https://raw.githubusercontent.com/JTM-rootstorm/SwARc/9170ecc1/tools/lifter_x86/emit.cpp",
+        "sha256": "a229964c67f3c82f8dbe8ef46a5565aeb1e6c5c456260a2159ce5ea034bdd443",
+        "bytes": 169890
+      },
+      "src/x86/lifted.h": {
+        "url": "https://raw.githubusercontent.com/JTM-rootstorm/SwARc/9170ecc1/src/x86/lifted.h",
+        "sha256": "59de197685c09de9cdea320a5051e50fd3ce0da5c0c9eec8a53466c54975fbf5",
+        "bytes": 24233
+      },
+      "LICENSE": {
+        "url": "https://raw.githubusercontent.com/JTM-rootstorm/SwARc/9170ecc1/LICENSE",
+        "sha256": "491e32a380a9f9f38af26c0144ff28fdfae47273b3c76cab860173ef0c7c0367",
+        "bytes": 1059
+      }
+    },
+    "header": "tests/t2894/flags.h",
+    "historical": "PS4Recomp D preserved 3aaddf5876ceebf51df19b8449948d7ec2847fca; GPL-2.0-or-later"
+  },
+  "limits": [
+    "1024 parent/child fixtures, not full game/corpus parity",
+    "Scalar flags directed oracle includes six arithmetic flag transitions each width and DF preservation; no SIMD/x87 execution",
+    "Guest memory comparison covers full 40 MiB arena at checkpoints, including stack; net writes rather than transient store-event trace",
+    "Test callback only; imports/fibers remain unresolved",
+    "Mixed diagnostic ELF intentionally contains accepted ARM reference plus C++ candidate; not an integration ELF or NRO"
+  ],
+  "artifacts": {
+    "recomp_context.h": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\recomp_context.h",
+      "sha256": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+      "bytes": 8617
+    },
+    "flags.h": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\flags.h",
+      "sha256": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+      "bytes": 2096
+    },
+    "shift-step.cpp": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\shift-step.cpp",
+      "sha256": "2bd3db135ac8a66342fec2b139b2f21bc779059f68773cb5513e1f513882175c",
+      "bytes": 3456
+    },
+    "oracle.elf": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\oracle.elf",
+      "sha256": "89a2474dc0dd1b2a7395ba1208ef2238061bfd8e6cd1a5f367ac2ea40d094046",
+      "bytes": 41816
+    },
+    "oracle.bin": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\oracle.bin",
+      "sha256": "e24f6482b9f0d5c376f4789beca505fb229b0b775ddf3096720f6cc5bcc6762e",
+      "bytes": 35831808
+    },
+    "flags.elf": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\flags.elf",
+      "sha256": "6dc8b45423a5182c94527a7131d0955a451ec116115b6ad0c46d9bb70cc71769",
+      "bytes": 727952
+    },
+    "paired.map": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\paired.map",
+      "sha256": "78c02c75869783c1bd91304b8ee098df2383ff54dc13dbdf4b5c9e44da4ac9f2",
+      "bytes": 544296
+    },
+    "paired.elf": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\paired.elf",
+      "sha256": "91c9b04e6ae457f61526a5f2cbc74c0dd54914a774d328ffaa8f3987295bd620",
+      "bytes": 762248
+    },
+    "qemu-paired-0.stdout": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\qemu-paired-0.stdout",
+      "sha256": "251d20e2847488068877e7bc0695a746acd47d8d3beb98faac1c5094cb63af4c",
+      "bytes": 1091897
+    },
+    "qemu-paired-1.stdout": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\qemu-paired-1.stdout",
+      "sha256": "251d20e2847488068877e7bc0695a746acd47d8d3beb98faac1c5094cb63af4c",
+      "bytes": 1091897
+    }
+  }
+}

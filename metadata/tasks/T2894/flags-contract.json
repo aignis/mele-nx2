@@ -1,0 +1,687 @@
+{
+  "contracts": {
+    "ADD/SUB/CMP": {
+      "defined": [
+        "cf",
+        "pf",
+        "af",
+        "zf",
+        "sf",
+        "of"
+      ],
+      "preserved": [
+        "df"
+      ],
+      "undefined": []
+    },
+    "INC/DEC": {
+      "defined": [
+        "pf",
+        "af",
+        "zf",
+        "sf",
+        "of"
+      ],
+      "preserved": [
+        "cf",
+        "df"
+      ],
+      "undefined": []
+    },
+    "TEST/AND/OR/XOR": {
+      "defined": [
+        "cf",
+        "pf",
+        "zf",
+        "sf",
+        "of"
+      ],
+      "preserved": [
+        "df"
+      ],
+      "undefined": [
+        "af"
+      ]
+    },
+    "SHL/SHR/SAR count_effective=0": {
+      "defined": [],
+      "preserved": [
+        "cf",
+        "pf",
+        "af",
+        "zf",
+        "sf",
+        "of",
+        "df"
+      ],
+      "undefined": []
+    },
+    "SHL/SHR/SAR count_effective=1": {
+      "defined": [
+        "cf",
+        "pf",
+        "zf",
+        "sf",
+        "of"
+      ],
+      "preserved": [
+        "df"
+      ],
+      "undefined": [
+        "af"
+      ]
+    },
+    "SHL/SHR 1<count_effective<width": {
+      "defined": [
+        "cf",
+        "pf",
+        "zf",
+        "sf"
+      ],
+      "preserved": [
+        "df"
+      ],
+      "undefined": [
+        "af",
+        "of"
+      ]
+    },
+    "SHL/SHR count_effective>=width": {
+      "defined": [
+        "pf",
+        "zf",
+        "sf"
+      ],
+      "preserved": [
+        "df"
+      ],
+      "undefined": [
+        "af",
+        "of",
+        "cf"
+      ]
+    },
+    "SAR count_effective>1": {
+      "defined": [
+        "cf",
+        "pf",
+        "zf",
+        "sf"
+      ],
+      "preserved": [
+        "df"
+      ],
+      "undefined": [
+        "af",
+        "of"
+      ]
+    },
+    "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH": {
+      "defined": [],
+      "preserved": [
+        "cf",
+        "pf",
+        "af",
+        "zf",
+        "sf",
+        "of",
+        "df"
+      ],
+      "undefined": []
+    }
+  },
+  "raw_shift_count": "raw CL/imm8 & (width==64 ? 63 : 31)",
+  "undefined_implementation_choice": "Retain previous storage, but never treat it as defined or guaranteed preserved",
+  "call_note": "CALL/RET instruction preserves flags; callee effects are accounted separately",
+  "instructions": [
+    {
+      "pc": "0xe90700",
+      "instruction": "CMP [RDI+0x8], 0x0",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0xe90704",
+      "instruction": "MOV EAX, [RDI]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90706",
+      "instruction": "JE .+7",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90708",
+      "instruction": "XOR ECX, ECX",
+      "contract": "TEST/AND/OR/XOR"
+    },
+    {
+      "pc": "0xe9070a",
+      "instruction": "JMP .+295",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe9070f",
+      "instruction": "MOV R9, [RIP+0x18ca16a]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90716",
+      "instruction": "MOVSXD RDX, [RDI+0x4]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe9071a",
+      "instruction": "CMP [RIP+0x180d707], 0x0",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0xe90721",
+      "instruction": "MOV R8, [R9+0x80]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90728",
+      "instruction": "MOV R11, [R8+8*RDX]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe9072c",
+      "instruction": "MOV R10L, [R11+0x70]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90730",
+      "instruction": "JE .+126",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90732",
+      "instruction": "DATA16 DATA16 DATA16 DATA16 CS NOP [RAX+RAX]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90740",
+      "instruction": "INC EAX",
+      "contract": "INC/DEC"
+    },
+    {
+      "pc": "0xe90742",
+      "instruction": "CMP EAX, R10L",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0xe90745",
+      "instruction": "JL .+41",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90747",
+      "instruction": "INC EDX",
+      "contract": "INC/DEC"
+    },
+    {
+      "pc": "0xe90749",
+      "instruction": "MOV [RDI+0x4], EDX",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe9074c",
+      "instruction": "CMP EDX, [R9+0x88]",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0xe90753",
+      "instruction": "JGE .+203",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90759",
+      "instruction": "MOVSXD RAX, EDX",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe9075c",
+      "instruction": "MOV R11, [R8+8*RAX]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90760",
+      "instruction": "MOV R10L, [R11+0x70]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90764",
+      "instruction": "MOV EAX, [R11+0x1a4]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe9076b",
+      "instruction": "CMP EAX, R10L",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0xe9076e",
+      "instruction": "JGE .-48",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90770",
+      "instruction": "INC [RDI+0xc]",
+      "contract": "INC/DEC"
+    },
+    {
+      "pc": "0xe90773",
+      "instruction": "LEA ESI, [RAX+0x2]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90776",
+      "instruction": "MOV RCX, [R11+0x68]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe9077a",
+      "instruction": "CMP ESI, R10L",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0xe9077d",
+      "instruction": "JGE .+14",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe9077f",
+      "instruction": "MOVSXD RSI, ESI",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90782",
+      "instruction": "MOV RSI, [RCX+8*RSI]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90786",
+      "instruction": "PREFETCHT0 [RSI]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90789",
+      "instruction": "PREFETCHT0 [RSI+0x40]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe9078d",
+      "instruction": "MOVSXD RSI, EAX",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90790",
+      "instruction": "MOV RCX, [RCX+8*RSI]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90794",
+      "instruction": "TEST RCX, RCX",
+      "contract": "TEST/AND/OR/XOR"
+    },
+    {
+      "pc": "0xe90797",
+      "instruction": "JE .-89",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90799",
+      "instruction": "MOV RSI, [RCX+0x27c]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907a0",
+      "instruction": "TEST SIB, 0x1",
+      "contract": "TEST/AND/OR/XOR"
+    },
+    {
+      "pc": "0xe907a4",
+      "instruction": "JNE .-102",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907a6",
+      "instruction": "JMP .+139",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907b0",
+      "instruction": "CMP [R11+0x328], 0x0",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0xe907b8",
+      "instruction": "JNE .+7",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907ba",
+      "instruction": "INC EAX",
+      "contract": "INC/DEC"
+    },
+    {
+      "pc": "0xe907bc",
+      "instruction": "CMP EAX, R10L",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0xe907bf",
+      "instruction": "JL .+47",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907c1",
+      "instruction": "INC EDX",
+      "contract": "INC/DEC"
+    },
+    {
+      "pc": "0xe907c3",
+      "instruction": "MOV [RDI+0x4], EDX",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907c6",
+      "instruction": "CMP EDX, [R9+0x88]",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0xe907cd",
+      "instruction": "JGE .+85",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907cf",
+      "instruction": "MOVSXD RCX, EDX",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907d2",
+      "instruction": "MOV R11, [R8+8*RCX]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907d6",
+      "instruction": "CMP [R11+0x328], 0x0",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0xe907de",
+      "instruction": "MOV R10L, [R11+0x70]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907e2",
+      "instruction": "JNE .-52",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907e4",
+      "instruction": "MOV EAX, [R11+0x1a4]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907eb",
+      "instruction": "CMP EAX, R10L",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0xe907ee",
+      "instruction": "JGE .-64",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907f0",
+      "instruction": "INC [RDI+0xc]",
+      "contract": "INC/DEC"
+    },
+    {
+      "pc": "0xe907f3",
+      "instruction": "LEA ESI, [RAX+0x2]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907f6",
+      "instruction": "MOV RCX, [R11+0x68]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907fa",
+      "instruction": "CMP ESI, R10L",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0xe907fd",
+      "instruction": "JGE .+14",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe907ff",
+      "instruction": "MOVSXD RSI, ESI",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90802",
+      "instruction": "MOV RSI, [RCX+8*RSI]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90806",
+      "instruction": "PREFETCHT0 [RSI]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90809",
+      "instruction": "PREFETCHT0 [RSI+0x40]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe9080d",
+      "instruction": "MOVSXD RSI, EAX",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90810",
+      "instruction": "MOV RCX, [RCX+8*RSI]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90814",
+      "instruction": "TEST RCX, RCX",
+      "contract": "TEST/AND/OR/XOR"
+    },
+    {
+      "pc": "0xe90817",
+      "instruction": "JE .-105",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90819",
+      "instruction": "TEST [RCX+0x27c], 0x1",
+      "contract": "TEST/AND/OR/XOR"
+    },
+    {
+      "pc": "0xe90820",
+      "instruction": "JNE .-114",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90822",
+      "instruction": "JMP .+18",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90824",
+      "instruction": "MOV RAX, 0x100000000",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe9082e",
+      "instruction": "XOR ECX, ECX",
+      "contract": "TEST/AND/OR/XOR"
+    },
+    {
+      "pc": "0xe90830",
+      "instruction": "MOV [RDI+0x4], RAX",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe90834",
+      "instruction": "XOR EAX, EAX",
+      "contract": "TEST/AND/OR/XOR"
+    },
+    {
+      "pc": "0xe90836",
+      "instruction": "MOV [RDI+0x10], RCX",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe9083a",
+      "instruction": "MOV [RDI], EAX",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0xe9083c",
+      "instruction": "RET",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e10",
+      "instruction": "PUSH RBP",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e11",
+      "instruction": "MOV RBP, RSP",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e14",
+      "instruction": "PUSH RBX",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e15",
+      "instruction": "PUSH RAX",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e16",
+      "instruction": "TEST [RDI+0x10], 0x1",
+      "contract": "TEST/AND/OR/XOR"
+    },
+    {
+      "pc": "0x1753e1a",
+      "instruction": "MOV RBX, RDI",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e1d",
+      "instruction": "JNE .+21",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e1f",
+      "instruction": "MOV RCX, [RBX+0x18]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e23",
+      "instruction": "MOV RAX, [RBX]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e26",
+      "instruction": "MOV RSI, [RCX+0x10]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e2a",
+      "instruction": "MOV RDI, RBX",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e2d",
+      "instruction": "CALL [RAX+0x10]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e30",
+      "instruction": "TEST EAX, EAX",
+      "contract": "TEST/AND/OR/XOR"
+    },
+    {
+      "pc": "0x1753e32",
+      "instruction": "JNE .+28",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e34",
+      "instruction": "MOV RDI, [RBX+0x18]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e38",
+      "instruction": "CALL .-9189181",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e3d",
+      "instruction": "MOV RAX, [RBX+0x18]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e41",
+      "instruction": "CMP [RAX+0x8], 0x0",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0x1753e45",
+      "instruction": "JNE .+9",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e47",
+      "instruction": "MOV RSI, [RAX+0x10]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e4b",
+      "instruction": "MOV RAX, [RBX]",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e4e",
+      "instruction": "JMP .-38",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e50",
+      "instruction": "ADD RSP, 0x8",
+      "contract": "ADD/SUB/CMP"
+    },
+    {
+      "pc": "0x1753e54",
+      "instruction": "POP RBX",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e55",
+      "instruction": "POP RBP",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    },
+    {
+      "pc": "0x1753e56",
+      "instruction": "RET",
+      "contract": "MOV/MOVSXD/LEA/PUSH/POP/CALL/RET/Jcc/JMP/NOP/PREFETCH"
+    }
+  ],
+  "limitations": [
+    "ADC/SBB and rotations/double shifts are not validated by this directed bank",
+    "SIMD/x87/TSO/threading remain outside this task"
+  ]
+}

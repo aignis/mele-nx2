@@ -1,0 +1,348 @@
+{
+  "task": "T2894",
+  "source_commit": "1c2111a58a32563a20630750528801e831cc821b",
+  "source_blobs": {
+    "tests/t2894/.gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "tests/t2894/flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "tests/t2894/install.py": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156",
+    "tests/t2894/flags-bank.cpp": "4fa8a1117a9ee817d3995c62b10d4b38f1440d8c36b2d8001ae5f313a6312d2a",
+    "tests/t2894/shiftgen.go": "86363a0e5091b588d10fb5f0f670be20ab4b8d4e26ed4ddceb7fde3697780d7c",
+    "tests/t2894/prepare.py": "fd32208175d8164cbb3660856cf7217e2eaaf3ea1fa92e9c9b6cbba267c92b68",
+    "tests/t2894/run.py": "316d704772e5a92f6f5b39a6c21b3e54b9c88004fb54a7cff393840d5d4ef60a",
+    "tests/t2887/prepare.py": "61d4490c7bdc471949a910b3b263f32c1c962d5316b6d2c08068fb9604397249",
+    "tests/t2887/bridge.S": "caaba9ed9ea358a409e3a10826f0eed6e5d1119ce476a77be55e832c8c7b4d24",
+    "tests/t2887/bank.cpp": "ef5959845efc8ca49f5ab4e80734b046f051d3dcd199cd9814edc946aff17234",
+    "tests/t2887/.gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "tests/t2887/run.py": "654c8ff73ac5264c1f46539e31b0a7289c1ad25be47c4303e5b5fbc86f8d6823",
+    "tests/t2887/audit.py": "607f1fb7fa28e434144b537faf66e0ecc565948b6d5c522d00e83bcf7c977949",
+    "runtime/bare/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+    "runtime/bare/guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+    "runtime/bare/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+  },
+  "commands": [
+    {
+      "label": "build-oracle",
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-g",
+        "-DGENERATE_ORACLE",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2894",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/flags-bank.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/oracle.elf"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "run-oracle",
+      "command": [
+        "/mnt/v/masseffect/me1-sw2/out/t2894/oracle.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/oracle.bin"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "8e31e1d5d86f7c914c6819eeb65f423c87dd71359631d1376d2a625ded54de6f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "build-flags",
+      "command": [
+        "/usr/lib/llvm-19/bin/clang++",
+        "-std=c++17",
+        "-fno-strict-aliasing",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-nostdinc++",
+        "-nostdlib++",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-O2",
+        "-g",
+        "-static",
+        "-march=armv8.4-a",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2894",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2894/accepted-context",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/flags-bank.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/shift-step.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/flags.elf"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "qemu-flags",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/flags.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/oracle.bin"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "f54ed9f5be95d8017a2bc4496cf8ba380d3646909994b325136115984a1ee737",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "build-paired",
+      "command": [
+        "/usr/lib/llvm-19/bin/clang++",
+        "-std=c++17",
+        "-fno-strict-aliasing",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-nostdinc++",
+        "-nostdlib++",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-O2",
+        "-g",
+        "-static",
+        "-march=armv8.4-a",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2894",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2894/accepted-context",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/tree.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/bank.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/reference.S",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/bridge.S",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/accepted-context/guest_context.S",
+        "-Wl,-Map,/mnt/v/masseffect/me1-sw2/out/t2894/paired.map",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/paired.elf"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "qemu-paired-0",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/paired.elf"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "251d20e2847488068877e7bc0695a746acd47d8d3beb98faac1c5094cb63af4c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "qemu-paired-1",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2894/paired.elf"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "251d20e2847488068877e7bc0695a746acd47d8d3beb98faac1c5094cb63af4c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "flag_bank": {
+    "result": "PASS",
+    "cases": 497664,
+    "effective_zero_count_preserved": 110592,
+    "defined_0_to_1_mask": 2261,
+    "defined_1_to_0_mask": 2261
+  },
+  "paired_runs": [
+    {
+      "trace": "V:\\masseffect\\me1-sw2\\out\\t2894\\qemu-paired-0.stdout",
+      "trace_sha256": "251d20e2847488068877e7bc0695a746acd47d8d3beb98faac1c5094cb63af4c",
+      "checkpoints": 2048,
+      "cases": 1024
+    },
+    {
+      "trace": "V:\\masseffect\\me1-sw2\\out\\t2894\\qemu-paired-1.stdout",
+      "trace_sha256": "251d20e2847488068877e7bc0695a746acd47d8d3beb98faac1c5094cb63af4c",
+      "checkpoints": 2048,
+      "cases": 1024
+    }
+  ],
+  "elapsed_seconds": 293.5258227000013,
+  "utc": "2026-12-04T06:58:55.316720+00:00",
+  "kind": "DIFFERENTIAL_DIAGNOSTIC_WITH_NATIVE_REFERENCE_NOT_PRODUCT",
+  "result": "PASS_DIRECTED_FLAGS_AND_1024_PAIRED_CASES",
+  "artifacts": {
+    "tree.cpp": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\tree.cpp",
+      "sha256": "4c9f86b6a711db7d6e766cc71cc0c4fb7d257d1607192d265ede4982b9c89df9",
+      "bytes": 35828
+    },
+    "machine.h": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\machine.h",
+      "sha256": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+      "bytes": 1077
+    },
+    "recomp_context.h": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\recomp_context.h",
+      "sha256": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+      "bytes": 8617
+    },
+    "flags.h": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\flags.h",
+      "sha256": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+      "bytes": 2096
+    },
+    "flags-bank.cpp": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\flags-bank.cpp",
+      "sha256": "4fa8a1117a9ee817d3995c62b10d4b38f1440d8c36b2d8001ae5f313a6312d2a",
+      "bytes": 6330
+    },
+    "bridge.S": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\bridge.S",
+      "sha256": "caaba9ed9ea358a409e3a10826f0eed6e5d1119ce476a77be55e832c8c7b4d24",
+      "bytes": 2963
+    },
+    "reference.S": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\reference.S",
+      "sha256": "89aa1bbb8e2e645335e09d75240c9b349779fc023057e90de0909a7da9a9af78",
+      "bytes": 14627
+    },
+    "fixture.inc": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\fixture.inc",
+      "sha256": "305fe4c19d6a45d26b2874acf2c39ca79ea661576b615ca0d3661c943ce4c4d1",
+      "bytes": 1010
+    },
+    "bank.cpp": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\bank.cpp",
+      "sha256": "21e3fc37b8ee0f46626de6d70dcf2449e1fc49473e103f5681385cd0cb76ea23",
+      "bytes": 5425
+    },
+    "go-test.log": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\go-test.log",
+      "sha256": "a50ad9d7c03ae4321aa217359589442ae630425130a4291dae6a528756088767",
+      "bytes": 39
+    },
+    "shift-original.cpp": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\shift-original.cpp",
+      "sha256": "fffd628cb2d7b25a6c88bcee7f188a749f3e1b0f05fa78da5389f027495f622b",
+      "bytes": 3882
+    },
+    "go-run.log": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\go-run.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "shift-step.cpp": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\shift-step.cpp",
+      "sha256": "2bd3db135ac8a66342fec2b139b2f21bc779059f68773cb5513e1f513882175c",
+      "bytes": 3456
+    },
+    "inputs.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\inputs.json",
+      "sha256": "1f0fa00d75f43cddfa9df50141a9c9ab6bc2e4ef3f47ff86589f8632f0ceae23",
+      "bytes": 1896
+    },
+    "build-oracle.stdout": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\build-oracle.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build-oracle.stderr": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\build-oracle.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "oracle.elf": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\oracle.elf",
+      "sha256": "89a2474dc0dd1b2a7395ba1208ef2238061bfd8e6cd1a5f367ac2ea40d094046",
+      "bytes": 41816
+    },
+    "run-oracle.stdout": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\run-oracle.stdout",
+      "sha256": "8e31e1d5d86f7c914c6819eeb65f423c87dd71359631d1376d2a625ded54de6f",
+      "bytes": 24
+    },
+    "run-oracle.stderr": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\run-oracle.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "oracle.bin": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\oracle.bin",
+      "sha256": "e24f6482b9f0d5c376f4789beca505fb229b0b775ddf3096720f6cc5bcc6762e",
+      "bytes": 35831808
+    },
+    "build-flags.stdout": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\build-flags.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build-flags.stderr": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\build-flags.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "flags.elf": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\flags.elf",
+      "sha256": "6dc8b45423a5182c94527a7131d0955a451ec116115b6ad0c46d9bb70cc71769",
+      "bytes": 727952
+    },
+    "qemu-flags.stdout": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\qemu-flags.stdout",
+      "sha256": "f54ed9f5be95d8017a2bc4496cf8ba380d3646909994b325136115984a1ee737",
+      "bytes": 127
+    },
+    "qemu-flags.stderr": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\qemu-flags.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build-paired.stdout": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\build-paired.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build-paired.stderr": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\build-paired.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "paired.map": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\paired.map",
+      "sha256": "78c02c75869783c1bd91304b8ee098df2383ff54dc13dbdf4b5c9e44da4ac9f2",
+      "bytes": 544296
+    },
+    "paired.elf": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\paired.elf",
+      "sha256": "91c9b04e6ae457f61526a5f2cbc74c0dd54914a774d328ffaa8f3987295bd620",
+      "bytes": 762248
+    },
+    "qemu-paired-0.stdout": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\qemu-paired-0.stdout",
+      "sha256": "251d20e2847488068877e7bc0695a746acd47d8d3beb98faac1c5094cb63af4c",
+      "bytes": 1091897
+    },
+    "qemu-paired-0.stderr": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\qemu-paired-0.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "transition-coverage.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\transition-coverage.json",
+      "sha256": "ac4a26ac9f84e91bd0fbc7d613aa1f5ac3d4472c17b65c828cf2fdfee3b0f179",
+      "bytes": 919
+    },
+    "qemu-paired-1.stdout": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\qemu-paired-1.stdout",
+      "sha256": "251d20e2847488068877e7bc0695a746acd47d8d3beb98faac1c5094cb63af4c",
+      "bytes": 1091897
+    },
+    "qemu-paired-1.stderr": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\qemu-paired-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-object-audit.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2894\\native-object-audit.json",
+      "sha256": "2817c8e589d81d9c215be3b5018883806fc4a0f3a8039b1276ce150da5de3c8c",
+      "bytes": 684
+    }
+  }
+}

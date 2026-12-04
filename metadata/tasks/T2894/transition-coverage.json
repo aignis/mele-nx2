@@ -1,0 +1,59 @@
+{
+  "8": {
+    "up": 2261,
+    "down": 2261,
+    "cases": 124416,
+    "zero_cases": 27648,
+    "zero_input_states": 128,
+    "raw_zero_counts": [
+      0,
+      32,
+      64,
+      96,
+      128
+    ]
+  },
+  "16": {
+    "up": 2261,
+    "down": 2261,
+    "cases": 124416,
+    "zero_cases": 27648,
+    "zero_input_states": 128,
+    "raw_zero_counts": [
+      0,
+      32,
+      64,
+      96,
+      128,
+      32768
+    ]
+  },
+  "32": {
+    "up": 2261,
+    "down": 2261,
+    "cases": 124416,
+    "zero_cases": 31104,
+    "zero_input_states": 128,
+    "raw_zero_counts": [
+      0,
+      32,
+      64,
+      96,
+      128,
+      2147483648
+    ]
+  },
+  "64": {
+    "up": 2261,
+    "down": 2261,
+    "cases": 124416,
+    "zero_cases": 24192,
+    "zero_input_states": 128,
+    "raw_zero_counts": [
+      0,
+      64,
+      128,
+      9223372036854775808
+    ]
+  }
+}
