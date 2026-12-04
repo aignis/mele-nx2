@@ -13,7 +13,7 @@
 #include <sys/syscall.h>
 #endif
 struct LiftClockPoint {
- uint64_t before{},after{},cpu{},frequency{},handle{},tid{},generation{},epoch{}; unsigned phase{},rc{};
+ uint64_t marker{},capture{},before{},after{},cpu{},frequency{},handle{},tid{},generation{},epoch{}; unsigned phase{},rc{};
 };
 inline uint64_t lift_clock_tick(){
 #ifdef __SWITCH__
@@ -23,7 +23,7 @@ inline uint64_t lift_clock_tick(){
 #endif
 }
 inline LiftClockPoint lift_clock_read(bool cp){
- LiftClockPoint p{};p.phase=lift_capture_phase();p.epoch=lift_capture_phase_revision();p.generation=lift_capture_reserved_generation();
+ LiftClockPoint p{};p.marker=lift_capture_marker_tramo();p.capture=lift_capture_reserved_id();p.phase=lift_capture_phase();p.epoch=lift_capture_phase_revision();p.generation=lift_capture_reserved_generation();
 #ifdef __SWITCH__
  p.frequency=armGetSystemTickFreq();p.handle=lift_2c0_role_handle(cp?LIFT_2C0_CP:LIFT_2C0_GUEST);
  p.before=armGetSystemTick();
@@ -38,7 +38,7 @@ inline LiftClockPoint lift_clock_read(bool cp){
  return p;
 }
 inline void lift_clock_identity(FILE* f,const LiftClockPoint& p){
- fprintf(f,"{\"build\":\"%s\",\"run\":\"%s\",\"marker\":%llu,\"phase\":\"%s\",\"epoch\":%llu,\"generation\":%llu}",lift_session_build(),lift_session_run(),(unsigned long long)lift_capture_reserved_id(),p.phase==LIFT_CAPTURE_OFF?"OFF":p.phase==LIFT_CAPTURE_JOINT?"joint":"incomplete",(unsigned long long)p.epoch,(unsigned long long)p.generation);
+ fprintf(f,"{\"build\":\"%s\",\"run\":\"%s\",\"marker\":{\"tramo\":%llu,\"timestamp_ns\":%llu},\"phase\":\"%s\",\"epoch\":%llu,\"generation\":%llu}",lift_session_build(),lift_session_run(),(unsigned long long)p.marker,(unsigned long long)p.capture,p.phase==LIFT_CAPTURE_OFF?"OFF":p.phase==LIFT_CAPTURE_JOINT?"joint":"incomplete",(unsigned long long)p.epoch,(unsigned long long)p.generation);
 }
 inline void lift_clock_json(FILE* f,const LiftClockPoint& p){
  fprintf(f,"{\"identity\":");lift_clock_identity(f,p);
@@ -50,3 +50,6 @@ inline void lift_clock_json(FILE* f,const LiftClockPoint& p){
 #endif
  (unsigned long long)p.before,(unsigned long long)p.after,(unsigned long long)p.cpu,(unsigned long long)p.frequency,p.rc,(unsigned long long)p.handle,(unsigned long long)p.tid,(unsigned long long)p.generation);
 }
+
+/* Same main endpoint is published once by the frame ledger and reused by joint. */
+extern "C" int lift_frame_clock_endpoint(uint64_t,uint64_t,LiftClockPoint*);

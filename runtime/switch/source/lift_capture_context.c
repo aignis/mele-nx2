@@ -31,6 +31,7 @@ void lift_capture_observe_phase(unsigned phase,uint64_t ns){
  if(!atomic_load(&reserved))(void)lift_scene_observe(phase,0,ns,0,0);
  atomic_flag_clear_explicit(&scene_gate,memory_order_release);
 }
+uint64_t lift_capture_marker_tramo(void){return atomic_load_explicit(&ready,memory_order_acquire)?mark_id:0;}
 uint64_t lift_capture_reserved_id(void){return atomic_load_explicit(&ready,memory_order_acquire)?capture_id:0;}
 uint64_t lift_capture_reserved_generation(void){return atomic_load_explicit(&ready,memory_order_acquire)?generation:0;}
 int lift_capture_mark_ready(void){return atomic_load_explicit(&ready,memory_order_acquire)!=0 && lift_capture_phase()==LIFT_CAPTURE_JOINT;}
