@@ -1,6 +1,7 @@
 #include "t2736_hooks.h"
 #include "t2004_owned_submit.h"
 #include "t3059_present.h"
+#include "lift_joint_capture.h"
 #include "blackbox116.h"
 #include "candidate115.h"
 #include "t1285_snapshot.h"
