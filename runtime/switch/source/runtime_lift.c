@@ -438,6 +438,11 @@ idle:
             extern void lift_perf_overlay_tick(void); extern void lift_overlay_sample_system(void);
             lift_perf_overlay_tick(); lift_overlay_sample_system();
         }
+        /* Joint capture opts in only after admission. The HUD must confirm an
+         * actual final-result draw; all registered streams must be closed. */
+        { extern int lift_capture_exit_poll(uint64_t) __attribute__((weak));
+          if (lift_capture_exit_poll && lift_capture_exit_poll(armTicksToNs(armGetSystemTick())/1000000ull)) break;
+        }
         if (lift_exit_chord_update(hid, padGetButtonsDown(&pad),
                                    HidNpadButton_Plus, HidNpadButton_Minus,
                                    padIsConnected(&pad))) break;

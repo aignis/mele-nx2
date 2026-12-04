@@ -1,3 +1,4 @@
+#include "../lift_capture_exit.h"
 // SPDX-License-Identifier: MIT
 // Included by cpu_sample.cpp to use the exact T3049 CP reader. CP never writes files.
 #include "t3116_segments.h"
@@ -59,7 +60,7 @@ extern "C" void r0seg_end() noexcept {
  accepting=false;
  if(!first_valid){gate.clear(std::memory_order_release);return;}
  if(active>=0){records[active].partial=true;active=-1;} // foreign-thread close: no CP reading fabricated
- FILE* f=fopen(path.c_str(),"wx");if(!f){fprintf(stderr,"T3116 SEGMENTS_WRITE_FAILED\n");first_valid=false;gate.clear(std::memory_order_release);return;}
+ FILE* f=lift_capture_io_open(path.c_str(),"wx");if(!f){fprintf(stderr,"T3116 SEGMENTS_WRITE_FAILED\n");first_valid=false;gate.clear(std::memory_order_release);return;}
  std::map<uint64_t,Total> totals;uint64_t resumed=0,gaps=0,instrument=0,wall_sum=0;bool complete=!loss;
  fprintf(f,"{\"schema\":1,\"generation\":%llu,\"loss\":%s,\"segments\":[",(unsigned long long)generation,loss?"true":"false");
  for(unsigned i=0;i<used;++i){auto& r=records[i];bool ok=r.closed&&!r.partial&&valid(r.begin,r.end);complete&=ok;
@@ -73,7 +74,7 @@ extern "C" void r0seg_end() noexcept {
  uint64_t global_cpu=global_valid?ns(first,last):0;
  // Rounding is per interval; expose residual instead of silently changing a ticket sum.
  fprintf(f,"],\"global\":{\"complete\":%s,\"cpu_valid\":%s,\"delta_cpu_ns\":%llu,\"resumed_cpu_ns\":%llu,\"gap_cpu_ns\":%llu,\"instrumentation_cpu_ns\":%llu,\"wall_ns\":%llu,\"interval_wall_ns\":%llu,\"begin\":",global_ok?"true":"false",global_valid?"true":"false",(unsigned long long)global_cpu,(unsigned long long)resumed,(unsigned long long)gaps,(unsigned long long)instrument,(unsigned long long)(last.wall-first.wall),(unsigned long long)wall_sum);point(f,first);fprintf(f,",\"end\":");point(f,last);fprintf(f,"},\"limits\":[\"kind 0 resumed, 1 gap, 2 measured boundary instrumentation; raw CPU includes reader costs\",\"Unknown ticket remains unattributed; partial/open or invalid intervals invalidate affected totals\",\"Per-interval integer ns conversion can leave rounding residual below interval count\",\"CP prefix only; no Owners replay, physical validation or GPU coverage\"]}\n");
- if(fclose(f))fprintf(stderr,"T3116 SEGMENTS_CLOSE_FAILED\n");else fprintf(stderr,"T3116 SEGMENTS_CLOSED complete=%u intervals=%u\n",global_ok,used);
+ if(lift_capture_io_close(f))fprintf(stderr,"T3116 SEGMENTS_CLOSE_FAILED\n");else fprintf(stderr,"T3116 SEGMENTS_CLOSED complete=%u intervals=%u\n",global_ok,used);
  first_valid=false;gate.clear(std::memory_order_release);
 }
 
