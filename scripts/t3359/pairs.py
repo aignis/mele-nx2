@@ -1,7 +1,8 @@
 from pathlib import Path
 import subprocess,sys,json,time,statistics as st,hashlib
 R=Path('V:/masseffect/me1-sw2');O=R/'out/t3359';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
-assert json.loads((O/'game-qemu.json').read_text())['status']=='PASS_IME','QEMU IME required before Thor'
+# Orchestrator explicitly authorized Thor pairs while Switch and IME remain pending.
+assert json.loads((O/'bank-verification.json').read_text())['status']=='PASS_DIRECTED_QEMU_NOT_GAME_IME'
 A=O/'pair-0-off/analyze.py';scope={};exec(compile(A.read_text().split('if __name__')[0],str(A),'exec'),scope)
 results=[]
 for i in range(16):
