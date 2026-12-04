@@ -1,0 +1,41 @@
+{
+  "task": "T2838",
+  "closes_pending_review": "T2828",
+  "status": "PASS_LIMITED_REVIEW_NULL_RESULT",
+  "reviewed_commit": "cecbdb05ef9b9d63850befefc18b30138f6f7d5f",
+  "remote": [
+    "cecbdb05ef9b9d63850befefc18b30138f6f7d5f\trefs/heads/e1/t2825-threadid-pilot",
+    "cecbdb05ef9b9d63850befefc18b30138f6f7d5f\trefs/heads/entrega/2825-threadid-pilot"
+  ],
+  "evaluation_sha256": "97b7442c8056ed9d7e0824dd27728d68403b2f6f91969fda84ea7ca28e32daed",
+  "identity_sha256": "d20e9f747adb0d84ab7335b8ca115e99129fdb012385e36acb62ae49545b2d6f",
+  "published_evaluation_blob_sha256": "b06aed904b06e921f5742bb78605ec3404f93f5d8afcbccc35228d33d3966104",
+  "published_comparison": "evaluation/identity equal published blobs after CRLF-to-LF normalization; artifact checks use exact raw bytes",
+  "artifacts_verified": 445,
+  "recovery_sha256": "a08eda8ebf4a56ea41523057d84b42eae3d2d6f35773cacd43744e8e648761bf",
+  "recovery_preserved_hashes_verified": 270,
+  "recovery": "Runs 0..8 unchanged; incomplete run9 preserved separately; completed run9..15 included. No synthetic window used.",
+  "windows": 16,
+  "pairs": 8,
+  "seconds_range": [
+    60.60524419999274,
+    60.743920400003844
+  ],
+  "principal_paired_mean_percent": -0.4272399424535278,
+  "principal_paired_95CI_percent": [
+    -1.9820099196445633,
+    1.1275300347375077
+  ],
+  "principal_paired_sd_points": 1.8597261587131986,
+  "conclusion": "NULL: effect does not exceed variation; no candidate composition or NRO.",
+  "limits": [
+    "CPU ms per SubmitFlip request, not rendered frame",
+    "Thor renderer and GPU/physical CP not linked; slot15 is submission thread CPU",
+    "DVFS; paired CI is descriptive and cannot remove thermal or frequency confounding",
+    "Corrected T2816 direct math dispatch; original T2592 libm retained. Thor CPU only; not a Switch performance result.",
+    "No simpleperf; GFX_DIAG=0; typed state and exact transform invariant",
+    "Artifact integrity and existing reductions reviewed; no measurements, functional banks or new certifications executed. Inherited source/object provenance remains partial."
+  ],
+  "pending_gates": "Conditional SIMD negative exclusivity, both Thor atomic branches and Switch ELF bridge certification are not newly certified by this review and are not requested after null result.",
+  "integration": "None; runtime/renderer untouched."
+}
