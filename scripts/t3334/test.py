@@ -10,7 +10,7 @@ for label,pattern in [('controlled','complete-*')]:
  frame=[json.loads(l)for l in (d/'frame-cpu-waits.jsonl').read_text().splitlines()if json.loads(l)['kind']=='cut'];cuts=[r for r in raw if r['kind']=='cut'];assert len(frame)==len(cuts)==4
  for a,b in zip(frame,cuts):
   p=next(x for x in a['threads']if x['slot']==-1);assert (p['handle'],p['ticks'],p['frequency'],p['wall_end'])==(b['handle'],b['ticks'],b['frequency'],b['wall_ns']);assert p['wall_begin']<=b['wall_ns']<=p['wall_end']
- # External session/image/event fixtures are deliberately incomplete. They
+ # External session/image witnesses are deliberately incomplete. They
  # cannot turn clock coverage into whole-diagnostic coverage.
  header=bytearray(96);header[16:20]=b'NRO0';header[64:80]=bytes.fromhex(identity['build']);h=d/'identity-header.bin';h.write_bytes(header)
  (d/'session.log').write_text('RUN_BEGIN build='+identity['build']+' run='+identity['run']+'\n');(d/'overlay.log').write_text('OVERLAY MARK tramo='+str(identity['marker']['tramo'])+' ts='+str(identity['marker']['timestamp_ns'])+'\n')
@@ -27,7 +27,7 @@ for label,pattern in [('controlled','complete-*')]:
  assert q['identity']==expected and not q['cpu_prorated'];assert q['sources']['segments_trace']['sha256']==sha(cp)
 positive_spec=spec
 positive_dir=d
-(O/'joint-tests.json').write_text(json.dumps(dict(status='PASS',cases=results,scope='Real main/CP/frame-ledger writers; real OS natural case plus controlled OS case. External session header/logs are fixtures; missing renderer/event/image/scene coverage stays incomplete.'),indent=2));print('PASS joint reader: original ledger endpoints match, controlled accepted, natural rejected intact')
+(O/'joint-tests.json').write_text(json.dumps(dict(status='PASS',cases=results,scope='Real main/CP/frame-ledger writers; real OS natural case plus controlled OS case. External session header/logs are fixtures; renderer/image/scene coverage stays incomplete.'),indent=2));print('PASS joint reader: original ledger endpoints match, controlled clock and original tail accepted')
 
 original_rows=[json.loads(l)for l in Path(positive_spec['joint_trace']).read_text().splitlines()];negatives=[]
 for case in ['missing-DONE','missing-RV_FRAME','duplicate-sequence','reorder','loss','open','missing-footer','ticket-mismatch']:
@@ -42,4 +42,4 @@ for case in ['missing-DONE','missing-RV_FRAME','duplicate-sequence','reorder','l
  else:ticket['tickets'][0]['ticket']=999
  jp=d/'joint-main.jsonl';jp.write_text(''.join(json.dumps(r)+'\n'for r in rows));tp=d/'tickets.json';tp.write_text(json.dumps(ticket));bad=dict(positive_spec,joint_trace=str(jp),tickets_trace=str(tp));r=joint.read(bad);assert not r.get('tail',{}).get('valid')and not r['core_complete'],(case,r)
  (d/'result.json').write_text(json.dumps(r,indent=2));negatives.append(dict(case=case,issues=r['issues']))
-(O/'event-tests.json').write_text(json.dumps(dict(status='PASS',positive_sources=r.get('sources'),source_joint=positive_spec['joint_trace'],source_tickets=positive_spec['tickets_trace'],negative_cases=negatives,scope='Real runtime event publication and writer; bank supplies callback dispatch, OS queries, scene and presentation inputs. No generated or reconstructed event records; overall diagnostic remains incomplete.'),indent=2));print('PASS original events and eight event-loss/identity/ordering rejections')
+(O/'event-tests.json').write_text(json.dumps(dict(status='PASS',positive_sources=json.loads((O/'controlled-result.json').read_text())['sources'],source_joint=positive_spec['joint_trace'],source_tickets=positive_spec['tickets_trace'],negative_cases=negatives,scope='Real runtime event publication and writer; bank supplies callback dispatch, OS queries, scene and presentation inputs. No generated or reconstructed event records; overall diagnostic remains incomplete.'),indent=2));print('PASS original events and eight event-loss/identity/ordering rejections')
