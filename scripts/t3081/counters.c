@@ -11,8 +11,8 @@ typedef struct { uint64_t tid,overflow; Row rows[ENTRIES]; } Thread;
 Thread t3081_threads[THREADS];
 _Atomic unsigned t3081_count;
 _Atomic unsigned t3081_enabled,t3081_active;
-static void control(int sig){atomic_store(&t3081_enabled,sig==SIGUSR1);}
-__attribute__((constructor)) static void init_control(void){struct sigaction a={0};a.sa_handler=control;sigemptyset(&a.sa_mask);sigaction(SIGUSR1,&a,0);sigaction(SIGUSR2,&a,0);}
+static void control(int sig){atomic_store(&t3081_enabled,sig==SIGRTMIN+6);}
+__attribute__((constructor)) static void init_control(void){struct sigaction a={0};a.sa_handler=control;sigemptyset(&a.sa_mask);sigaction(SIGRTMIN+6,&a,0);sigaction(SIGRTMIN+7,&a,0);}
 _Atomic uint64_t t3081_thread_overflow;
 static _Thread_local Thread *local;
 static Thread *thread(void){
