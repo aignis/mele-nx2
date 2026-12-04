@@ -1,0 +1,96 @@
+{
+  "task": "T3147",
+  "status": "OBJECTS_AND_QEMU_READY_WAITING_NRO_IMAGES",
+  "source_commit": "2016f487ee1193994669796be512998c90a74a78",
+  "base_commit": "559670f15eab2800920526769594d2b10e9e2bca",
+  "branch": "entrega/3147-cp-status",
+  "objects": [
+    {
+      "member": "t3039_cpu_sample.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3147/t3039_cpu_sample.o",
+      "sha256": "e2be7b433542524c589d1dc4076b3ac0a5e55f7ae2608d04f4ec474b0f2a8059",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3147/t3039_cpu_sample.o.receipt.json",
+      "receipt_sha256": "42b08f5ef4fd82d4f129df7d8bcb5f9e0ecaed7934b3c8782ca945d4add872e9"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3147/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "cab82e1a2e12a6462b5d7ea7ec36b4caf24a68a55c70dc0b98a6bc8041741f99",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3147/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "a869b77327de0b9a1b76e5a5c38ab4a65a07b5dc3bee4b78f258613bf886ecb1"
+    },
+    {
+      "member": "r0v3_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3147/r0v3_capture.o",
+      "sha256": "5576c2a08e5069f5ae0e8e9160c93984620d89921737e8942c5362cf1cda2eb6",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3147/r0v3_capture.o.receipt.json",
+      "receipt_sha256": "550593fd0594b0ba543a4a0ed429adcf2fc6284c07f155da1f3d24b2dc28140d"
+    },
+    {
+      "member": "t3018_profile.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3147/t3018_profile.o",
+      "sha256": "8a8de0860d4cad1eee286002cdbe4561912ea12b920aa3bff8ffe55d89cfae27",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3147/t3018_profile.o.receipt.json",
+      "receipt_sha256": "93163613510a8c0ec4b78d7760406c018817246199a5e35495098fe88cb538c0"
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3147/lift_overlay.o",
+      "sha256": "9097e9f73cb80c0e038817734d9e3456cce4a7ea2ed4c0f512d3d621d11991a0",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3147/lift_overlay.o.receipt.json",
+      "receipt_sha256": "9420400a08297f81b90c244b6d2b2cff42280d4da236a3e2fe14e4bc3d743c14"
+    }
+  ],
+  "recipe": "out/t3147/recipe.json",
+  "recipe_sha256": "5345ac3d13114641299f5eccc251e6ff2919ddccd53d9d981c799add7773b7f5",
+  "objects_manifest_sha256": "2027751e0f77a1b0448e38408c763bc770333c483e1625e650baee07af726d91",
+  "tests": {
+    "path": "out/t3147/test.json",
+    "sha256": "75ce498eb026ea93be1e61155168d6da4f6dd21dcec74616526bc535511b445d",
+    "cases": [
+      {
+        "mode": "complete",
+        "result": "PASS",
+        "run": "/mnt/v/masseffect/me1-sw2/out/t3147/run-complete-88b6244357184606b365be10e04b5776"
+      },
+      {
+        "mode": "cut",
+        "result": "PASS",
+        "run": "/mnt/v/masseffect/me1-sw2/out/t3147/run-cut-2f017e9cfc9140d5b2ab5d48b0d55225"
+      },
+      {
+        "mode": "writefail",
+        "result": "PASS",
+        "run": "/mnt/v/masseffect/me1-sw2/out/t3147/run-writefail-2802e14f88904489b492adde0ae7b0b0"
+      }
+    ]
+  },
+  "isa_inputs": {
+    "t3039_cpu_sample.o": "cb8832c815dcb51c10f29031e347dc16fd2bfac0a7e01730254c123ce9dd1bd5",
+    "src__video_core__amdgpu__liverpool.cpp.o": "fe243855140eceb7fe9227d630de6ffb8773edcc6f2031bde8706f84c8d4b3a9",
+    "r0v3_capture.o": "9a73557060e3cd35318b92580f03bb857649cdce45f00bb7e26149bb5708f8b5",
+    "t3018_profile.o": "cf636fe79780f4b23f71dfd12f1913c76a2ac8768606bba0047b3567e77db422",
+    "lift_overlay.o": "4784da26abb5b811c0026691fb53ec359ac7ba05f146cf7ecdc97509bde2a998"
+  },
+  "semantics": [
+    "A arms; first new SubmitOwnedGfx starts generation before RV_BIND under admission locks",
+    "First three new tickets only; pre-existing A excluded; canonical bindings bounded and validated",
+    "DONE counted once after per-ticket segment validation; third DONE drains writer",
+    "profile/cpu/segments and ticket receipt checked through fflush/fsync/fclose before saved state",
+    "Premature cut invalidates global.complete in persisted segments; B/C remain observations with their identities",
+    "HUD source publishes state with menu closed/HUD hidden and invalidates renderer cache on status changes"
+  ],
+  "pending": [
+    "E2 clean composition and check_nro",
+    "Final candidate-bound scene bank images under out/png and legibility inspection"
+  ],
+  "limits": [
+    "Local AArch64 QEMU bank uses synthetic graphics, controlled CP boundaries, Linux thread CPU clock; no physical/SVC/GPU validation",
+    "No final NRO/image claim; T3147 remains open"
+  ],
+  "disk": {
+    "utc": "2026-12-04T14:28:16.538379+00:00",
+    "C_free": 245756526592,
+    "V_free": 124044705792
+  }
+}
