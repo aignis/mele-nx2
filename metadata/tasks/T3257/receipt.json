@@ -1,0 +1,146 @@
+{
+  "commit": "fbe5fb2a8af600ccbccc3dfe0707d66b03caec1e",
+  "fixture": "ac61485c",
+  "images": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3257-fbe5fb2a8af6-normal-progress.png",
+      "sha256": "64976e26260d67483956f084533d9cdbf97d2644483418f5922985a8b2da009a"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3257-fbe5fb2a8af6-normal-saving.png",
+      "sha256": "a03b0ca105767b0fd7d0a17245f4a9887845087c4dd711bba3f9c2f5086924e7"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3257-fbe5fb2a8af6-normal-saved.png",
+      "sha256": "ad7d41c948d1cdd57079920cc8cede44b26e881019dfaf971b050e4f73a1ef5b"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3257-fbe5fb2a8af6-normal-saved-hidden.png",
+      "sha256": "b2ec92bb2181b5efc7f779c7d27ad7732a5a6385cfffef29f75b1eeecdcd8ba7"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3257-fbe5fb2a8af6-fail-progress.png",
+      "sha256": "64976e26260d67483956f084533d9cdbf97d2644483418f5922985a8b2da009a"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3257-fbe5fb2a8af6-fail-saving.png",
+      "sha256": "a03b0ca105767b0fd7d0a17245f4a9887845087c4dd711bba3f9c2f5086924e7"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3257-fbe5fb2a8af6-fail-failure.png",
+      "sha256": "b0ad5d5e16c38a8fbc8f9ffdd9eae6407e333a6c706701b32b48ea95be232689"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3257-fbe5fb2a8af6-fail-failure-hidden.png",
+      "sha256": "8f880aac9f8f922ce6c42db22ba643e7f07c4aa1908fcf7b3c9774561cc8410a"
+    }
+  ],
+  "commands": [
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-I/tmp/me1-build/t3257",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3257/fixture.c",
+      "-o",
+      "/tmp/me1-build/t3257/fixture.o"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-I/tmp/me1-build/t3257",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3257/lift_autobench.c",
+      "-o",
+      "/tmp/me1-build/t3257/lift_autobench.o"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-I/tmp/me1-build/t3257",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source/lift_capture_exit.c",
+      "-o",
+      "/tmp/me1-build/t3257/lift_capture_exit.o"
+    ],
+    [
+      "g++",
+      "-std=c++20",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-I/tmp/me1-build/t3257",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3257/facade.cpp",
+      "-o",
+      "/tmp/me1-build/t3257/facade.o"
+    ],
+    [
+      "g++",
+      "-std=c++20",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-I/tmp/me1-build/t3257",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "-c",
+      "/tmp/me1-build/t3257/visual.cpp",
+      "-o",
+      "/tmp/me1-build/t3257/visual.o"
+    ]
+  ],
+  "limits": "T3256 timer/IO fixture + production overlay body + T3237 rasterizer path.\nSynthetic clock, telemetry, scene and launcher. No NRO or physical execution.\n",
+  "legibility": "Inspected progress, saving, saved, failure and hidden-monitor failure: complete OFF text visible at 1280x720, menu closed.",
+  "interface": {
+    "function": "lift_overlay_autobench_status(state,elapsed_s,total_s)",
+    "states": {
+      "0": "inactive",
+      "1": "measuring",
+      "2": "saving",
+      "3": "saved only after shared writers close",
+      "4": "failed"
+    },
+    "integration": "E2 must publish timer transitions; production timer wiring outside E3 overlay scope."
+  },
+  "source_bindings": [
+    {
+      "path": "runtime/switch/source/lift_overlay.c",
+      "commit": "fbe5fb2a8af600ccbccc3dfe0707d66b03caec1e",
+      "sha256": "b83765c4dcb55dfada1d47d8e2c34e1f228422cc2ab80f8e90fb08019b608b1a",
+      "blob_matches": true
+    },
+    {
+      "path": "runtime/switch/source/lift_overlay.h",
+      "commit": "fbe5fb2a8af600ccbccc3dfe0707d66b03caec1e",
+      "sha256": "681cf2a372bbe09c93620a7b63a36c76b19fa8bebaaf799e9be3b5e4ab112526",
+      "blob_matches": true
+    },
+    {
+      "path": "runtime/switch/source/lift_capture_exit.c",
+      "commit": "fbe5fb2a8af600ccbccc3dfe0707d66b03caec1e",
+      "sha256": "9767aa361ca4b019f159d03f98e79ba4743c244c594ca79e3cccf3a0a3869049",
+      "blob_matches": true
+    },
+    {
+      "path": "renderer/base133/layers/01/t8_fps_hud.h",
+      "commit": "fbe5fb2a8af600ccbccc3dfe0707d66b03caec1e",
+      "sha256": "6e0c386bd9da13c7f652b8e7c56ad0cef9a8d1eca995dced3c7b5beddece0600",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t3257/bank.py",
+      "commit": "fbe5fb2a8af600ccbccc3dfe0707d66b03caec1e",
+      "sha256": "0d0088a01052dcf63055bfdc2842c4eecd566d7b19676bd0d501331a86d2cd3d",
+      "blob_matches": true
+    }
+  ],
+  "status": "PASS_BANK_LEGIBILITY"
+}
