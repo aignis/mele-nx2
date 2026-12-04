@@ -40,7 +40,7 @@ public:
             batches.pop_front();
         }
     }
-    void Wait(Gpu& gpu) { Wait(gpu,[](Gpu& g,uint64_t t){LiftFrameWaitScope wait(LF_TICKET);return g.WaitSubmitTicket(t);}); }
+    void Wait(Gpu& gpu) { Wait(gpu,[](Gpu& g,uint64_t t){LiftFrameWaitScope wait(LF_TICKET,t);return g.WaitSubmitTicket(t);}); }
     template<class Waiter> void Wait(Gpu& gpu,Waiter&& wait) {
         while (!batches.empty()) {
             const auto ticket = batches.front().ticket;
@@ -74,8 +74,9 @@ public:
         Retire(gpu);
         while (batches.size()>=MaxBatches || total>MaxQueuedBytes-bytes) {
             const auto ticket=batches.front().ticket;
-            LiftFrameWaitScope wait_scope(LF_TICKET);
-            if (!ticket || !gpu.WaitSubmitTicket(ticket))
+            bool ticket_done=false;
+            {LiftFrameWaitScope wait_scope(LF_TICKET,ticket);ticket_done=ticket&&gpu.WaitSubmitTicket(ticket);}
+            if (!ticket_done)
                 throw std::runtime_error("CP admission failed; retain command owners");
             Retire(gpu);
         }

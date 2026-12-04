@@ -232,7 +232,7 @@ struct Context {
  std::jthread cache_writer;
  T2004::Queue<AmdGpu::Liverpool> pending;
  void wait_pending(){pending.Wait(*gpu);}
- void wait_pending(T3059::Frame& frame){frame.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t ticket){lift_joint_wait(ticket);return frame.WaitTicket(ticket,[&]{LiftFrameWaitScope wait(LF_TICKET);return g.WaitSubmitTicket(ticket);});});}
+ void wait_pending(T3059::Frame& frame){frame.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t ticket){lift_joint_wait(ticket);return frame.WaitTicket(ticket,[&]{LiftFrameWaitScope wait(LF_TICKET,ticket);return g.WaitSubmitTicket(ticket);});});}
  void drain(){
   wait_pending();
   if(gpu){gpu->SubmitDone();
@@ -296,7 +296,7 @@ struct ApiLock {
  explicit ApiLock(std::mutex& mutex):lock(mutex,std::defer_lock){
   if(lock.try_lock())return;
   const auto t=T8::Profile::Now();api_fail.fetch_add(1,std::memory_order_relaxed);
-  {LiftFrameWaitScope wait(LF_LOCK);lock.lock();}api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
+  {LiftFrameWaitScope wait(LF_LOCK,(uintptr_t)&mutex);lock.lock();}api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
  }
 };
 std::mutex api_mutex;

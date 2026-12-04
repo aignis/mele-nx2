@@ -1,3 +1,4 @@
+#include "lift_frame_accounting.h"
 #include "lift_hle_route.h"
 #include "lift_diag.h"
 #include "lift_sync.h"
@@ -293,7 +294,7 @@ static int equeue_dispatch_locked(const char *name, const uint64_t *a, uint64_t 
         else if ((operation==LIFT_OP_sceKernelWaitEqueue)) {
             qi=qidx(RDI); int video=0;
             if(qi>=0) for(int j=0;j<q[qi].n;j++) if(q[qi].ev[j].filter==F_VIDEOOUT) {video=1;break;}
-            uint64_t wt=video?lift_wait_enter(LIFT_WAIT_EQUEUE_FLIP):0; r=wait_equeue(a); lift_wait_leave(LIFT_WAIT_EQUEUE_FLIP,wt);
+            uint64_t frame_event=lf_enter(LF_EVENT);uint64_t wt=video?lift_wait_enter(LIFT_WAIT_EQUEUE_FLIP):0; r=wait_equeue(a); lift_wait_leave(LIFT_WAIT_EQUEUE_FLIP,wt);lf_leave(frame_event);
         }
         else if ((operation==LIFT_OP_sceKernelAddUserEvent) || (operation==LIFT_OP_sceKernelAddUserEventEdge)) {
             qi = qidx(RDI);

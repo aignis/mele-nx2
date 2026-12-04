@@ -109,13 +109,13 @@ static inline int lift_mutex_init(LiftMutex *m,unsigned rank) {
 }
 static inline void lift_mutex_lock(LiftMutex *m) {
     lift_sync_before_lock(m);
-    uint64_t frame_wait=lf_enter(LF_LOCK);
 #ifdef __SWITCH__
-    mutexLock(&m->native);
+    if(!mutexTryLock(&m->native)){uint64_t frame_wait=lf_enter_detail(LF_LOCK,(uintptr_t)m);mutexLock(&m->native);lf_leave(frame_wait);}
 #else
-    if (pthread_mutex_lock(&m->native)) abort();
+    int try_rc=pthread_mutex_trylock(&m->native);
+    if(try_rc==EBUSY){uint64_t frame_wait=lf_enter_detail(LF_LOCK,(uintptr_t)m);int lock_rc=pthread_mutex_lock(&m->native);lf_leave(frame_wait);if(lock_rc)abort();}
+    else if(try_rc)abort();
 #endif
-    lf_leave(frame_wait);
     lift_sync_acquired(m);
     lift_mutex_service_enter(m);
     LIFT_WG_LOCK(m,1);
@@ -171,7 +171,7 @@ static inline int lift_cond_wait_ns(LiftCond *c,LiftMutex *m,uint64_t ns) {
     lift_sync_released(m);
     lift_sync_assert_unlocked();
     LIFT_WG_WAIT(1); LIFT_WG_LOCK(m,0);
-    int rc;uint64_t frame_wait=lf_enter(LF_CONDITION);
+    int rc;uint64_t frame_wait=lf_enter_detail(LF_CONDITION,(uintptr_t)c);
 #ifdef __SWITCH__
     Result res=condvarWaitTimeout(&c->native,&m->native,ns);
     rc=res==0xEA01 ? ETIMEDOUT : (int)res;

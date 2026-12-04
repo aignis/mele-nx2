@@ -371,7 +371,7 @@ static int native_join_result_impl(int idx,uint64_t ns,uint64_t *value) {
  __atomic_store_n(&t->state,TH_FREE,__ATOMIC_RELEASE);
  lift_mutex_unlock(&thread_lock);*value=result;return 0;
 }
-static int native_join_result(int idx,uint64_t ns,uint64_t *value) {uint64_t token=lf_enter(LF_JOIN);int rc=native_join_result_impl(idx,ns,value);lf_leave(token);return rc;}
+static int native_join_result(int idx,uint64_t ns,uint64_t *value) {uint64_t token=lf_enter_detail(LF_JOIN,(uint64_t)(idx+1));int rc=native_join_result_impl(idx,ns,value);lf_leave(token);return rc;}
 int me1_thread_join_ns(int idx,uint64_t ns) {uint64_t value=0;int rc=native_join_result(idx,ns,&value);return rc?rc:(int)value;}
 int me1_thread_join_value(int idx,uint64_t *value) {return native_join_result(idx,UINT64_MAX,value);}
 
@@ -746,6 +746,7 @@ static int sema_wait_core_impl(int id,int need,int can_block,uint64_t ns,int coo
  if(g_semas[id].count>=need){g_semas[id].count-=need;thread_event("sema_wait_ok",me1_current_slot(),id);lift_mutex_unlock(&sema_lock);return SCE_SEMA_OK;}
  if(!can_block){lift_mutex_unlock(&sema_lock);return SCE_SEMA_EBUSY;}
  if(lift_preemptive_mode && ns==0){lift_mutex_unlock(&sema_lock);return SCE_SEMA_ETIMEDOUT;}
+ uint64_t sema_token=lf_enter_detail(LF_SEMAPHORE,(uint64_t)id);
  SemaWaiter w={NULL,need,g_semas[id].fifo?0:priority,SEMA_PENDING};
 #ifdef LIFT_WG_ENABLED
  w.diag_slot=me1_current_slot();w.diag_deadline=until;
@@ -768,9 +769,9 @@ static int sema_wait_core_impl(int id,int need,int can_block,uint64_t ns,int coo
  /* Still pending means still linked in this slot's list: Cancel/Delete would have resolved it. */
  if(w.result==SEMA_PENDING){sema_remove_waiter(id,&w);w.result=SCE_SEMA_ETIMEDOUT;thread_event("sema_wait_timeout",me1_current_slot(),id);}
  if(elapsed_ns)*elapsed_ns=wait_now_ns()-start;
- lift_mutex_unlock(&sema_lock);return w.result;
+ lift_mutex_unlock(&sema_lock);lf_leave(sema_token);return w.result;
 }
-static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tries,uint64_t *elapsed_ns) {uint64_t token=lf_enter(LF_SEMAPHORE);int rc=sema_wait_core_impl(id,need,can_block,ns,coop_tries,elapsed_ns);lf_leave(token);return rc;}
+static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tries,uint64_t *elapsed_ns) {return sema_wait_core_impl(id,need,can_block,ns,coop_tries,elapsed_ns);}
 /* sceKernelWaitSema: timeout_us NULL = infinite; remaining time written back like OrbisSem::WaitingThread::Wait. */
 int me1_sema_wait_full(int id,int need,uint32_t *timeout_us,int coop_tries) {
  if(!lift_preemptive_mode)return sema_wait_core(id,need,1,UINT64_MAX,coop_tries,NULL);
@@ -1066,7 +1067,7 @@ int lift_threads_frame_one(uint32_t h,int32_t slot,int32_t role,uint64_t generat
 #ifdef __SWITCH__
  out->wall_begin=armTicksToNs(armGetSystemTick());out->frequency=armGetSystemTickFreq();u64 ticks=0,tid=0;
  out->rc=h?(int32_t)svcGetInfo(&ticks,InfoType_ThreadTickCount,(Handle)h,TickCountInfo_Total):-1;
- if(!out->rc)out->rc=(int32_t)svcGetThreadId(&tid,(Handle)h);out->ticks=ticks;out->tid=tid;if(!generation)out->generation=tid;out->wall_end=armTicksToNs(armGetSystemTick());
+ if(!out->rc)out->rc=(int32_t)svcGetThreadId(&tid,(Handle)h);out->ticks=ticks;out->tid=tid;if(!generation&&role>0)out->generation=tid;if(slot>=0&&!generation)out->rc=-6;out->wall_end=armTicksToNs(armGetSystemTick());
 #endif
  return out->rc==0;
 }
@@ -1081,6 +1082,9 @@ int lift_threads_frame_main(LiftFrameThread* out,int require_self){
 int lift_threads_frame_all(LiftFrameThread* out,size_t cap){
 #ifdef __SWITCH__
  if(cap<1)return -1;size_t n=0;uint32_t handles[THREAD_MAX];uint64_t generations[THREAD_MAX];int states[THREAD_MAX];
+ #ifdef LIFT_SYNC_CHECKS
+ if(lift_sync_depth&&lift_sync_stack[lift_sync_depth-1]->rank>=thread_lock.rank)return -5;
+#endif
  if(!lift_mutex_try_lock(&thread_lock))return -2;
  for(int i=0;i<THREAD_MAX;i++){handles[i]=__atomic_load_n(&g_thread_os_handles[i],__ATOMIC_ACQUIRE);generations[i]=g_threads[i].generation;states[i]=g_threads[i].state;}
  lift_mutex_unlock(&thread_lock);lift_threads_frame_main(&out[n++],0);

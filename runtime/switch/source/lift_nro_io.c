@@ -88,9 +88,9 @@ int lift_diag_enabled(void) {
 }
 #endif
 
-static void ring_lock(void) { uint64_t token=lf_enter(LF_LOCK);while (__atomic_test_and_set(&g_ring_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000);lf_leave(token); }
+static void ring_lock(void) { if(!__atomic_test_and_set(&g_ring_lock,__ATOMIC_ACQUIRE))return;uint64_t token=lf_enter(LF_LOCK);do{svcSleepThread(1000);}while(__atomic_test_and_set(&g_ring_lock,__ATOMIC_ACQUIRE));lf_leave(token); }
 static void ring_unlock(void) { __atomic_clear(&g_ring_lock, __ATOMIC_RELEASE); }
-static void flush_lock(void) { uint64_t token=lf_enter(LF_LOCK);while (__atomic_test_and_set(&g_flush_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000);lf_leave(token); }
+static void flush_lock(void) { if(!__atomic_test_and_set(&g_flush_lock,__ATOMIC_ACQUIRE))return;uint64_t token=lf_enter(LF_LOCK);do{svcSleepThread(1000);}while(__atomic_test_and_set(&g_flush_lock,__ATOMIC_ACQUIRE));lf_leave(token); }
 static void flush_unlock(void) { __atomic_clear(&g_flush_lock, __ATOMIC_RELEASE); }
 static unsigned long long ring_dropped(void) {
     ring_lock(); unsigned long long n = g_dropped; ring_unlock(); return n;
