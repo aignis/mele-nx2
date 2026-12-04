@@ -1,0 +1,205 @@
+{
+  "task": "T2862",
+  "previous": "96fe96e19258d70d889ea980921f88c56f159623",
+  "candidate": "3c7591a511e1ebcc94fed7a7be972afbf1586d0f",
+  "fixture_sha256": "ecb4d55576c2ebd72cc1588d54b13a5e90f2868f83fbf700f57a0276910bc711",
+  "changes": [
+    "map 4096 MiB",
+    "wcsncpy source edge 0xffffffff"
+  ],
+  "selector": "LIFT_HLE_INDEX133 undefined; on/off are same dispatch route; compare separate normal/LTO binaries",
+  "runs": {
+    "control": {
+      "build_command": [
+        "aarch64-linux-gnu-gcc",
+        "-g",
+        "-static",
+        "-O2",
+        "-pthread",
+        "-fshort-wchar",
+        "-DME1_HOST_BENCH",
+        "-DME1_SERVICE_TEST",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2856/source/runtime/switch/source",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2856/source/runtime/bare",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2856/source/runtime/switch/savedata",
+        "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+        "/mnt/v/masseffect/me1-sw2/out/t2862/runtime-fixture.c",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_dispatch.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_fast_libc.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/sw_libc_shims.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/sw_libm_shims.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_sync.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/lift_heap.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_heap_core.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_equeue.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_videoout.o",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-Wl,--wrap=pthread_mutex_lock,--wrap=pthread_cond_broadcast,--wrap=pthread_cond_wait",
+        "-o",
+        "/home/icasula/me1-build/t2862/control"
+      ],
+      "build_rc": 0,
+      "inputs": {
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_dispatch.o": "6452539442ab45127fabc16a96d0da8b2d61ae4dad96d9d06cb25a00e55f2cff",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_fast_libc.o": "7e5e2af86954e0f8b008fa7c5ccbbc9b60784b7bc084973aa8bd78c1417f0bc9",
+        "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/sw_libc_shims.o": "730ee9ebafc1b8854a71e1a34bbf0bb341af63782e39457c43b8cfd78f1cecbf",
+        "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/sw_libm_shims.o": "980ae3d81a810b0795f27aedccee3781e6d3bc42be074ddc408c2176b58993c0",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_sync.o": "409cb32109f9da640cb05a5697e554f53a6381cc276b4e7dcc33c424171ac2da",
+        "/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/lift_heap.o": "262064b2f10d859be8fc44be6ef6f6e2574046c2906bb0ffffed7df8cfafad5f",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_heap_core.o": "bee8d4f36f7eef86997854a881caf3938a1e34212bdac3c65b4c1d4c7f31d393",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_equeue.o": "d2333056750d44fdd93a0f6ffdb2b2853cf73181f2ffce74da5a68fb19c3747b",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_videoout.o": "79ce409ac8a1105fe2d200a57152e74d1cc7822547bdd387943ee3dfc185ff1b"
+      },
+      "elf_sha256": "f7318f788277a0086e8a3f6a43782f688b59b6ac55301cd16a076d2a278cd176",
+      "gdb_rc": 0,
+      "qemu_rc": 0,
+      "qemu_command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "-g",
+        "12862",
+        "/mnt/v/masseffect/me1-sw2/out/t2862/control.elf"
+      ],
+      "gdb_command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gdb",
+        "-q",
+        "-batch",
+        "/mnt/v/masseffect/me1-sw2/out/t2862/control.elf",
+        "-ex",
+        "set pagination off",
+        "-ex",
+        "target remote :12862",
+        "-ex",
+        "continue",
+        "-ex",
+        "info registers pc",
+        "-ex",
+        "p $_siginfo",
+        "-ex",
+        "x/8i $pc-16",
+        "-ex",
+        "thread apply all bt"
+      ],
+      "inputs_unchanged": true
+    },
+    "candidate": {
+      "build_command": [
+        "aarch64-linux-gnu-gcc",
+        "-g",
+        "-static",
+        "-O2",
+        "-pthread",
+        "-fshort-wchar",
+        "-DME1_HOST_BENCH",
+        "-DME1_SERVICE_TEST",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2856/source/runtime/switch/source",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2856/source/runtime/bare",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2856/source/runtime/switch/savedata",
+        "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+        "/mnt/v/masseffect/me1-sw2/out/t2862/runtime-fixture.c",
+        "/mnt/v/masseffect/me1-sw2/out/t2850/thor/hle-lto.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_sync.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/lift_heap.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_heap_core.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_equeue.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_videoout.o",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-Wl,--wrap=pthread_mutex_lock,--wrap=pthread_cond_broadcast,--wrap=pthread_cond_wait",
+        "-o",
+        "/home/icasula/me1-build/t2862/candidate"
+      ],
+      "build_rc": 0,
+      "inputs": {
+        "/mnt/v/masseffect/me1-sw2/out/t2850/thor/hle-lto.o": "1338585c8b723de897edb0e308707c9bbe700c08bf21625354ad169d3635b45c",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_sync.o": "409cb32109f9da640cb05a5697e554f53a6381cc276b4e7dcc33c424171ac2da",
+        "/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/lift_heap.o": "262064b2f10d859be8fc44be6ef6f6e2574046c2906bb0ffffed7df8cfafad5f",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_heap_core.o": "bee8d4f36f7eef86997854a881caf3938a1e34212bdac3c65b4c1d4c7f31d393",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_equeue.o": "d2333056750d44fdd93a0f6ffdb2b2853cf73181f2ffce74da5a68fb19c3747b",
+        "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_videoout.o": "79ce409ac8a1105fe2d200a57152e74d1cc7822547bdd387943ee3dfc185ff1b"
+      },
+      "elf_sha256": "3e277a3ead73411192cbb6f1bdecd64d329c3cede9c4554cad22f77b2d0d448c",
+      "gdb_rc": 0,
+      "qemu_rc": 0,
+      "qemu_command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "-g",
+        "12863",
+        "/mnt/v/masseffect/me1-sw2/out/t2862/candidate.elf"
+      ],
+      "gdb_command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gdb",
+        "-q",
+        "-batch",
+        "/mnt/v/masseffect/me1-sw2/out/t2862/candidate.elf",
+        "-ex",
+        "set pagination off",
+        "-ex",
+        "target remote :12863",
+        "-ex",
+        "continue",
+        "-ex",
+        "info registers pc",
+        "-ex",
+        "p $_siginfo",
+        "-ex",
+        "x/8i $pc-16",
+        "-ex",
+        "thread apply all bt"
+      ],
+      "inputs_unchanged": true
+    }
+  },
+  "comparison": {
+    "stdout_equal": true,
+    "normal_exit": 0,
+    "candidate_exit": 0,
+    "both_contracts_pass": true
+  },
+  "evidence_sha256": {
+    "runtime-fixture.c": "ecb4d55576c2ebd72cc1588d54b13a5e90f2868f83fbf700f57a0276910bc711",
+    "control-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "control.elf": "f7318f788277a0086e8a3f6a43782f688b59b6ac55301cd16a076d2a278cd176",
+    "control-qemu.log": "764fa585d4882081cbb744f2b81a2e045442582fc95b2b59ad16648f5b447264",
+    "control-gdb.log": "3b299c832789da0a7608cfd2e0143bf3de2bc0ed8420072f6eaaffb671ab76dd",
+    "candidate-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate.elf": "3e277a3ead73411192cbb6f1bdecd64d329c3cede9c4554cad22f77b2d0d448c",
+    "candidate-qemu.log": "764fa585d4882081cbb744f2b81a2e045442582fc95b2b59ad16648f5b447264",
+    "candidate-gdb.log": "1047663659e32adcbb939bdbabad46531f27aefd99fccd469520283f6bef26aa"
+  },
+  "source_identity": {
+    "commit": "df6ba7e88b3639b24cbc097f467b2094e12d9b5c",
+    "sources": {
+      "scripts/t2862/runtime-fixture.c": {
+        "blob_sha256": "ecb4d55576c2ebd72cc1588d54b13a5e90f2868f83fbf700f57a0276910bc711",
+        "file_sha256": "ecb4d55576c2ebd72cc1588d54b13a5e90f2868f83fbf700f57a0276910bc711",
+        "equal": true
+      },
+      "scripts/t2862/run.py": {
+        "blob_sha256": "ed52d282e2a28171d502d80281d0667d79acea3dff2f319877ab9b63183059c5",
+        "file_sha256": "ed52d282e2a28171d502d80281d0667d79acea3dff2f319877ab9b63183059c5",
+        "equal": true
+      }
+    }
+  },
+  "status": "PASS_QEMU_NORMAL_LTO_EQUIVALENCE",
+  "limits": [
+    "Inherited objects conserved by hash, source-to-object provenance not newly accredited.",
+    "GDB devkitA64 lacks GNU/Linux OSABI handler; remote continuation succeeded and both inferiors exited normally. Post-exit register requests report no registers; no crash PC/backtrace exists.",
+    "No LIFT_HLE_INDEX133 route distinction. Contract pairing is internal repeatability; normal versus LTO comparison uses separate binaries.",
+    "No Thor, Switch runtime, integration or NRO. Static ABI/weak/assembler-root gate remains previous T2856 abi.json.",
+    "Recovered import_map.h lacks original historical hash as recorded in T2856."
+  ],
+  "disk_free_bytes": {
+    "C:/": 257482518528,
+    "V:/": 164499292160
+  }
+}
