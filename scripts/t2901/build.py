@@ -17,6 +17,7 @@ bank=bank.replace('int main(){','int main(){\n repetitions=getenv("ME1_TIMING_RE
 bank=bank.replace('unique_pcs=%u','diagnostics=OFF').replace('cases,callbacks,unique_pcs','cases,callbacks')
 bank=bank.replace(' printf("PASS cases=', ' printf("{\\"kind\\":\\"timing\\",\\"traversals\\":%llu,\\"ns\\":%llu,\\"ns_per_traversal\\":%.9f,\\"checksum\\":%llu,\\"diagnostics\\":false}\\n",(unsigned long long)timing_traversals,(unsigned long long)timing_ns,double(timing_ns)/timing_traversals,(unsigned long long)timing_checksum);\n printf("PASS cases=')
 (a.build/'bank.cpp').write_text(bank)
+is_candidate=bool(a.candidate)
 if not a.candidate:
  (a.build/'adapter.cpp').write_text('#include "machine.h"\nextern "C" uint64_t candidate_budget(GuestContext*c,uint64_t q){if(!q||c->rip==0x300000||c->rip==0x1234cafe)return 0;tree_step(c);return 1;}\n');a.candidate=a.build/'adapter.cpp'
 # No LTO: keep real external calls to the selected backend observable in disassembly.
@@ -27,5 +28,5 @@ nm=subprocess.check_output(['nm',str(a.out/'timing.elf')],text=True);assert 't28
 objdump='objdump' if a.native_smoke else 'aarch64-linux-gnu-objdump';dis=subprocess.check_output([objdump,'-d',str(a.out/'timing.elf')],text=True);assert '<candidate_budget>' in dis;assert 'candidate_budget>' in dis
 (a.out/'timing.nm').write_text(nm);(a.out/'timing.disassembly').write_text(dis)
 assert all(sha(Path(n))==h for n,h in compiled.items())
-receipt=dict(task='T2901',commit=commit,helper_commit=a.helper_commit,inputs=inputs,exports=exports,compiled_inputs=compiled,command=cmd,binary=dict(path=str(a.out/'timing.elf'),sha256=sha(a.out/'timing.elf')),diagnostics=False,backend='candidate' if a.candidate.name!='adapter.cpp' else 'instruction',scope='Only tree execution timed; setup, dirty-page restoration, all state/write validation and warmup outside timing. Two clock reads per traversal included; no timer-overhead subtraction. Warmup captures final-different pages, repeat restores those pages, validates context/changed pages each repetition and complete memory at end. No LTO; candidate_budget call retained. Separate equivalence receipt required before Thor pairs.')
+receipt=dict(task='T2901',commit=commit,helper_commit=a.helper_commit,inputs=inputs,exports=exports,compiled_inputs=compiled,command=cmd,binary=dict(path=str(a.out/'timing.elf'),sha256=sha(a.out/'timing.elf')),diagnostics=False,backend='candidate' if is_candidate else 'instruction',scope='Only tree execution timed; setup, dirty-page restoration, all state/write validation and warmup outside timing. Two clock reads per traversal included; no timer-overhead subtraction. Warmup captures final-different pages, repeat restores those pages, validates context/changed pages each repetition and complete memory at end. No LTO; candidate_budget call retained. Separate equivalence receipt required before Thor pairs.')
 (a.out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt['binary']))

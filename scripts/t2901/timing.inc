@@ -30,7 +30,7 @@ static bool run(GuestContext&c,unsigned quota){
   assert(done);timing_ns+=t1-t0;timing_traversals++;
   assert(!memcmp(&c,&expected,sizeof c));
   for(size_t j=0;j<changed;j++){size_t p=dirty[j];assert(!memcmp(c.mem_base+p,after+p,n-p<page?n-p:page));}
-  timing_checksum^=c.rax+c.rsp+c.pf+c.af;
+  timing_checksum+=c.rax+c.rsp+c.pf+c.af;
  }
  assert(!memcmp(c.mem_base,after,n));free(dirty);free(after);free(before);return true;
 }
