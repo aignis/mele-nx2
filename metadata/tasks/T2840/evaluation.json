@@ -1,0 +1,451 @@
+{
+  "task": "T2840",
+  "status": "JUSTIFIED_FOR_PORT_NOT_IMPLEMENTED",
+  "milestone": 144,
+  "base_commit": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "reference": {
+    "task": "T2816",
+    "base": "T2592 corrected Thor control",
+    "candidate_NZCV": false,
+    "candidate_parity": false,
+    "candidate_semaphore": false,
+    "binary": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2814/control/thor.elf",
+      "sha256": "54e717849ec2961565b1b67ed13e7a2d68f77ebe0ec4a7c023c560ff5c2952f7",
+      "bytes": 168353296
+    },
+    "map_sha256": "efa74c189822908dd68856fece3b472434cbd0231fdf8a0fde6083e673a4282f",
+    "native_symbols_sha256": "f4cd671da5a6981ce0c92edda97ae6563e3ea1365bf576cff1a99986ac7ed941",
+    "scope": "Main TID self CPU-clock:u 99Hz 185s; same typed Normandy stationary; no physical GPU/CP",
+    "limits": [
+      "Thor corrected mathematical opcode route; correction is not a Switch gain.",
+      "Thor-only sceSaveData strncmp not common cost.",
+      "Native TLS differs from Switch TLS; compare complete HLE wrapper, no isolated-label gain attribution."
+    ]
+  },
+  "ranking": {
+    "total_samples": 9559,
+    "self_samples": {
+      "_recomp_indirect_call": 525,
+      "_recomp_indirect_jump": 47,
+      "recomp_lookup_guest": 75
+    },
+    "second_sequence_load": [
+      {
+        "symbol": "_recomp_indirect_call",
+        "pc": "0x404268",
+        "samples": 222
+      },
+      {
+        "symbol": "_recomp_indirect_jump",
+        "pc": "0x4044c4",
+        "samples": 20
+      }
+    ],
+    "second_sequence_load_percent_all": 2.5316455696202533,
+    "indirect_bridge_percent_all": 5.983889528193326,
+    "lookup_percent_all": 0.7846008996756983
+  },
+  "switch_reference": {
+    "sha256": "a7560d92cb6b665c592f2e8fb32ad5c32f91a46b4c6bff2f3d6ed299dd8ddd89",
+    "same_sequence_recheck": true,
+    "disasm_sha256": "2ea73d8407c98bc5b2550ccd89e2938062c4b4a362dce5c697e1328d573dd8d8"
+  },
+  "historical_evidence": {
+    "delivery.json": {
+      "sha256": "5be31617e5e942e116076970416f8fa1fbe9b2b978a76d4db565542824922122",
+      "content": {
+        "base": "3e9e0ba6",
+        "branch": "e3/t805-indirect75",
+        "task": "T805 variant75",
+        "objects": "/home/icasula/e3-t805-indirect75/out/t793/switch/objects.json",
+        "runtime_inputs": "/home/icasula/e3-t805-indirect75/out/t793/switch/table-preservation.json",
+        "sampler_link_proof": "/home/icasula/e3-t805-indirect75/out/t793/switch/sampler-contract.json",
+        "bank": "/home/icasula/e3-t805-indirect75/out/t793/counters-exact/result.json",
+        "slow_and_hle": "/home/icasula/e3-t805-indirect75/out/t793/abi-results.json",
+        "session": "CPU5_SESSION_PASS; base70 audio sources unchanged",
+        "integration": "Both variants link common lift_session.o/lift_threads.o and exactly one bare_dispatch_guest.o/dispatch_gen.o pair. Control uses legacy cache+same counters; candidate uses INDIRECT_CACHE_FLAGS=-DLIFT_INDIRECT_ROW_CACHE for both dispatch TUs. Header depfiles generated. No corpus object changes. E2 must clean-link/check_nro its final NRO.",
+        "behavior": "Atomic pointers to immutable16-byte rows,32KiB cache vs128KiB legacy. C ABI, fallback, quota, diagnostics and hit/slow accounting retained. Mixed pairs fail link.",
+        "measurement": "Existing SAMPLER5s line: cpu5_span_ms, guest_flip frames, hit/slow/C-lookup/HLE deltas, main/guest CPU ns and per-frame us with explicit validity/guest completeness. C lookup includes direct entries: never label it indirect slow. Guest CPU sum excludes duplicate main handle; lifecycle/generation/read failures mark guest coverage partial without hiding main CPU.",
+        "limits": [
+          "No Switch physical performance or correctness validation; E2 must clean-link/check_nro75 and compare instrumented control vs candidate in same scene.",
+          "QEMU stress is empirical, not hardware-order proof. Immutable static rows and release/acquire establish lifetime/order contract.",
+          "Only sealed static dispatch table: dynamic code unloading would need new invalidation/lifetime handling.",
+          "No flags/TSO/clocks/audio changes; no NRO or FTP."
+        ],
+        "test_dependencies": [
+          "464e9db8",
+          "299440d0"
+        ],
+        "source_sha256": {
+          "runtime/bare/dispatch_guest.S": "d9f126fe55b1fffe6540773a0dd0c57b2b1a6f667663a076232f388d84a6aba1",
+          "runtime/switch/Makefile.runtime-lift": "1f0f1d28fe3e71e340a8d0f870eaf4fe8d31ae9a27df5ed9e25bfa70787f7e67",
+          "runtime/switch/source/lift_session.c": "2bf46c968c0be6cc1eba4acf12fc9c27d9ad8a4d5f37d73a8caffa20111027b9",
+          "runtime/switch/source/lift_threads.c": "340df6b29a5eeef0da015da77072aa50fe1643dcd49611af80e2278cd6a522fb",
+          "runtime/switch/source/lift_cpu_window.h": "57fef04e0ab7feb6c61fee09322726320bdb8dd4ca50b93a0644087eaaafb1c2",
+          "tools/gen_dispatch_table.py": "34775e5c5d66c3d9674c4df6bfb05aba2c17095bec26f3a16925777296ad87cd",
+          "scripts/patch_dispatch_counter.py": "6434c8e79c4b1e15e88274c4cac60ffca937fa899730f79c7af0cecc2bdc47e9"
+        },
+        "HLE_current_functions_match_executed_fixture": {
+          "lift_hle_enter": "bbe40e3dbf5a0d0cced987c6150729a140df39b180605d9e85f6f2561ca1517b",
+          "lift_hle_leave": "cbdb56d02627a913fa02c04f77b10f6acbad6a2f13405ea76f91d499d1978cf6",
+          "lift_quota_tick": "f50d4493598725671d9dd0bc4e44033d5eed4b81f4a766ba0a18bf43b12bee8d",
+          "lift_spin_yield_c": "2b4355531353ec18777605580cc324a491363042618260fb09b1dcc3284e5509"
+        },
+        "variant": 75,
+        "origin_commit": "18c73fca578c01d4125ad9f5c13045ac240c5b6d",
+        "commit": "65fc9087c8ef2619f1ff482ea7b9b3be1dd1063e",
+        "diagnostic": "Preserved: base70 lift_diag_block is NOT empty, even disabled it calls lift_quota_tick. No diagnostic removal is justified.",
+        "ABI": "299440d0 banks rerun: fast hit preserves FPCR/FPSR, NZCV, live registers and SIMD; only32-byte scratch save before hit branch, no608-byte SAVE or helper call. Slow legal clobber and hostile FP environment observation match baseline (no stronger FPCR/FPSR restore claim).",
+        "uniformity": "All six delivered Switch objects compiled on ext4 using devkitA64 and one source tree, with depfiles. No shared video_core ABI headers changed. Unmodified70 provider objects used only in relocatable link proof, not supplied as replacements."
+      }
+    },
+    "abi-results.json": {
+      "sha256": "529fa464f1e6a1b2ac097fc2b1243de99db8867f122aaed65bf2e9e0b08aa278",
+      "content": [
+        {
+          "suite": "slow-none",
+          "rc": 0
+        },
+        {
+          "suite": "slow-legacy",
+          "rc": 0
+        },
+        {
+          "suite": "slow-row",
+          "rc": 0
+        },
+        {
+          "suite": "hle-reentry",
+          "rc": 0
+        }
+      ]
+    },
+    "counters-exact/result.json": {
+      "sha256": "7cc2ddea168944937a7b9e62e5ba163ad1c0e6d92df4e45cdb5940929f336dc9",
+      "content": {
+        "cases": [
+          {
+            "case": "cache-row0-stats0",
+            "result": "INDIRECT_CACHE_CONTRACT_PASS"
+          },
+          {
+            "case": "routes-row0-stats0",
+            "result": "ROUTES_PASS invalid=8 host=2 concurrent=160000 lookups=95126"
+          },
+          {
+            "case": "cache-row0-stats1",
+            "result": "INDIRECT_CACHE_CONTRACT_PASS"
+          },
+          {
+            "case": "routes-row0-stats1",
+            "result": "ROUTES_PASS invalid=8 host=2 concurrent=160000 lookups=91335"
+          },
+          {
+            "case": "cache-row1-stats0",
+            "result": "INDIRECT_CACHE_CONTRACT_PASS"
+          },
+          {
+            "case": "routes-row1-stats0",
+            "result": "ROUTES_PASS invalid=8 host=2 concurrent=160000 lookups=74837"
+          },
+          {
+            "case": "cache-row1-stats1",
+            "result": "INDIRECT_CACHE_CONTRACT_PASS"
+          },
+          {
+            "case": "routes-row1-stats1",
+            "result": "ROUTES_PASS invalid=8 host=2 concurrent=160000 lookups=75880"
+          }
+        ],
+        "source_sha256": {
+          "runtime/bare/dispatch_guest.S": "d9f126fe55b1fffe6540773a0dd0c57b2b1a6f667663a076232f388d84a6aba1",
+          "tools/gen_dispatch_table.py": "34775e5c5d66c3d9674c4df6bfb05aba2c17095bec26f3a16925777296ad87cd",
+          "runtime/switch/source/lift_cpu_window.h": "57fef04e0ab7feb6c61fee09322726320bdb8dd4ca50b93a0644087eaaafb1c2"
+        },
+        "physical_validation": false
+      }
+    },
+    "switch/table-preservation.json": {
+      "sha256": "28e19b730dd4efa49942e1fc657619d194efebb89ca097c6254bf1655a3b35e1",
+      "content": {
+        "sha256": "83842c8941e8530a5ae96ded06a860d800dfbb3224debde2b30c90a7c064bc01",
+        "entries_unchanged": true,
+        "inputs": {
+          "/home/icasula/e2-t735-nro70-audio-observable/out/lift-gen/dispatch_gen.c": "a5487af87b7b565df5729a7880f7bff267db773e7a9e91a05007fab314048d73",
+          "/home/icasula/e2-t735-nro70-audio-observable/out/codex-imports/final/import_map.h": "8d840033e0bd09a2394277c543f897f0e4f4341067faba9fcdd1021333710f84"
+        }
+      }
+    }
+  },
+  "existing_table": {
+    "rows": 75320,
+    "bytes": 1205120,
+    "strictly_sorted": true,
+    "all_targets_nonzero": true,
+    "elf_section_writable": true,
+    "captured_mapping_readonly": true,
+    "cache_bytes": 131072
+  },
+  "candidate": {
+    "name": "Port immutable-row shared cache from T793/T805b onto accepted T2592",
+    "prior_commits": [
+      "87e1a543ca910144f95c03ba0faeb044d257ce5b",
+      "23d5be4f9b72d1ae416fb2052b294827f1866c82"
+    ],
+    "changes": [
+      "4096 aligned atomic row pointers (32768 bytes), same target hash and slow fallback.",
+      "Acquire-load pointer, validate immutable guest key, load immutable target; remove reader sequence recheck and DMB ISHLD.",
+      "Slow lookup publishes exact sealed-table row with release store; preserve lookup return ABI and null behavior.",
+      "Port only dispatch_guest.S and generated-lookup transformation; retain current preemptive TLS bypass, quota, diagnostics, context and counters."
+    ],
+    "avoidable": "Second sequence validation and reader barrier, writer exclusive loop/full barrier; 98304 fewer cache bytes.",
+    "equivalence_argument": "Each acquire observes null or one complete permanent row. Collision/replacement can produce a miss or the same exact-key target, never a mixed pair. No row mutation/free; racing release writers need no sequence/ABA protocol.",
+    "not_per_site": true,
+    "not_wrapper_pilot": true
+  },
+  "rejected_alternatives": {
+    "counter": "OFF path already skips per-thread counter increment in linked lookup; no unconditional global increment remains.",
+    "hash": {
+      "prior_commit": "bd2ec70231bc7a0dbfdda8c8d2020e6524f189b8",
+      "decision": {
+        "calibration": {
+          "status": "COMPLETE",
+          "ratios": [
+            1.0161468406465723,
+            0.9716386154201255,
+            0.9956179968633054,
+            1.0271567266241257
+          ],
+          "geometric_mean": 1.0024152675017017,
+          "CI95": [
+            0.9641134848175783,
+            1.0422386828358023
+          ],
+          "noise": 0.042238682835802344,
+          "threshold": 0.15
+        },
+        "candidate": {
+          "status": "COMPLETE",
+          "ratios": [
+            1.0185341405957498,
+            0.992634116062889,
+            1.0041615375492847,
+            1.012895540473673,
+            1.008516302027315,
+            1.0215661656082522,
+            0.9834064012102329,
+            0.9870085816150236
+          ],
+          "geometric_mean": 1.003499248527416,
+          "CI95": [
+            0.9914811502874541,
+            1.0156630224418608
+          ],
+          "noise": 0.021566165608252197,
+          "threshold": 0.15
+        },
+        "functional": true,
+        "native_selected": false,
+        "Switch_validated": false,
+        "identical_work_certified": false
+      },
+      "reason": "Historical pilot did not select native candidate or certify identical work; only 75/9559 current self samples in lookup. Do not repeat this bank or combine with cache."
+    },
+    "per_site": "Current profile has no callsite/target or miss distribution; defer corpus-wide site regeneration until shared-row candidate measured."
+  },
+  "gates": [
+    "Use prior T793/T805b and indirect acceptance fixtures; historical source/fixtures are reusable, historical PASS is not certification of the port.",
+    "Prove all 75320 immutable rows and exact guest->target mapping preserved on Thor and Switch; full-domain membership/null equivalence, boundary/absent/high/unaligned RIP and host/external routes.",
+    "Mixed bridge/lookup objects must fail closed via row-cache alias/link contract; verify selected objects, source receipts and final ELF identities.",
+    "QEMU CALL/JMP hit/miss/collision, zero/null host/external, recursion/callbacks, full GPR/NZCV/SP/LR/RSP and SIMD/FP/context state; current TLS quota/preemptive and diagnostics gating.",
+    "Publication stress and ARM64 memory-model argument for same-slot writers; no LSE2 pair-atomic assumption; no reclamation, mutable row, or unvalidated pointer.",
+    "Full corpus QEMU gate (466 objects), not only directed fixtures; preserve baseline artifacts and report inherited provenance limits.",
+    "Only after port gates: eight alternating OFF/ON Thor pairs with same restore/view, diagnostic OFF, clocks/DVFS, dispersion and principal/draw-submit costs; gain above noise.",
+    "Physical validation on F4-V1+T2592 after accepted CPU evidence; Thor does not certify Switch CP/GPU/FPS."
+  ],
+  "limits": [
+    "Self PC samples are not cycles or hit/miss counts; skid and stalls prevent attributing exact barrier latency.",
+    "242 samples (2.532% of main CPU samples) identify the second-load locus, not an expected 2.532% speedup.",
+    "No new compilation, QEMU, Thor session, NRO or production modification in this task.",
+    "Legacy T793/T805b preemptive/quota code is older; copying their full files would regress accepted semantics.",
+    "T2816 is corrected Linux reference; source/ABI/layout parity with selected Switch dispatch objects remains a port gate."
+  ],
+  "evidence": {
+    "out\\t2814\\control\\thor.elf": "54e717849ec2961565b1b67ed13e7a2d68f77ebe0ec4a7c023c560ff5c2952f7",
+    "out\\t2814\\profile\\pc-samples.txt": "dd12209445fca307abbfdba19091b66fa422bbd120c1fdaa25e279761ebc8585",
+    "out\\t2814\\profile\\self-report.csv": "7901677723817c028852ef9fd4356343c70a0ac2e115f459672c94e9c1134746",
+    "out\\t2814\\profile\\perf.stderr": "01927e7813d1a9f46e7e3dc413a2bcde18ee7dd72862d4466c7f5633dabdf9a4",
+    "out\\t2814\\profile\\maps-before.txt": "1683c1a53bab520d6ed944a26b398cc791ab14f25a0c490be8818082454bda49",
+    "out\\t1086\\decision.json": "eb6f371f1aa09b6f7e72d566bf17677f52e416ac486dac37d1adb00c931b5010"
+  },
+  "disassembly": {
+    "_recomp_indirect_call": "1291fda51b64a197085dc08da65bfd7bb8ee80fd9ad38f2ba715d6dca38de187",
+    "_recomp_indirect_jump": "2fe6b40919acd5a9f66d89a4291bc5d645de794f8b8f68ce7cb904296e171b47",
+    "recomp_lookup_guest": "14d5dddc80f048edaa190c7184a78f323ea611aae51e59878058a2859e2322b6"
+  },
+  "hot_pcs": [
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x404268",
+      "samples": 222,
+      "instruction": [
+        "ldr",
+        "x3, [x1]"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x404250",
+      "samples": 189,
+      "instruction": [
+        "tbnz",
+        "w2, #0, 4042b8 <_recomp_indirect_call+0xac>"
+      ]
+    },
+    {
+      "symbol": "recomp_lookup_guest",
+      "pc": "0x4373a4",
+      "samples": 68,
+      "instruction": [
+        "cmp",
+        "x4, x19"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_jump",
+      "pc": "0x4044c4",
+      "samples": 20,
+      "instruction": [
+        "ldr",
+        "x3, [x1]"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_jump",
+      "pc": "0x4044ac",
+      "samples": 17,
+      "instruction": [
+        "tbnz",
+        "w2, #0, 404514 <_recomp_indirect_jump+0xac>"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x404254",
+      "samples": 16,
+      "instruction": [
+        "ldr",
+        "x3, [x17]"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x404220",
+      "samples": 12,
+      "instruction": [
+        "cbnz",
+        "w2, 4042b8 <_recomp_indirect_call+0xac>"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x404230",
+      "samples": 7,
+      "instruction": [
+        "cbnz",
+        "w2, 4042b8 <_recomp_indirect_call+0xac>"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x404264",
+      "samples": 7,
+      "instruction": [
+        "dmb",
+        "ishld"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x40420c",
+      "samples": 5,
+      "instruction": [
+        "stp",
+        "x1, x2, [sp, #-32]!"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x40425c",
+      "samples": 5,
+      "instruction": [
+        "cbnz",
+        "x3, 4042b8 <_recomp_indirect_call+0xac>"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x4043a4",
+      "samples": 5,
+      "instruction": [
+        "dmb",
+        "ish"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x404234",
+      "samples": 4,
+      "instruction": [
+        "eor",
+        "x17, x0, x0, lsr #12"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x404214",
+      "samples": 4,
+      "instruction": [
+        "adrp",
+        "x1, f912000 <lift_cpu_first_fault+0xd8>"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x404260",
+      "samples": 4,
+      "instruction": [
+        "ldr",
+        "x16, [x17, #8]"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x4042b0",
+      "samples": 4,
+      "instruction": [
+        "ldp",
+        "x1, x2, [sp], #32"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x404210",
+      "samples": 4,
+      "instruction": [
+        "stp",
+        "x3, x17, [sp, #16]"
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_call",
+      "pc": "0x404258",
+      "samples": 3,
+      "instruction": [
+        "eor",
+        "x3, x3, x0"
+      ]
+    }
+  ]
+}
