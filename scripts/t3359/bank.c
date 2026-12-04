@@ -22,6 +22,7 @@ static void await_queue(int id,int count){
   if(n==count)return;sched_yield();
  }assert(!"queue publication timeout");
 }
+static uint64_t sleeping_worker(uint64_t arg){(void)arg;me1_coop_sleep_ns(10000000);return 0xabc;}
 static int native_bank(void){
  setenv("ME1_COOP_SEMA_PARK","1",1);me1_threads_init(0);lift_preemptive_mode=1;
  sem=me1_sema_create_ex(0,8,1);other=me1_sema_create(0);
@@ -63,6 +64,11 @@ int main(int argc,char **argv){
  if(coop_wait_enabled){
   uint32_t us=1500;uint64_t start=wait_now_ns();assert(me1_sema_wait_full(sem,1,&us,100)==SCE_SEMA_ETIMEDOUT);assert(us==0&&wait_now_ns()-start>=1500000);
   start=wait_now_ns();assert(me1_coop_sleep_ns(1200000)==1&&wait_now_ns()-start>=1200000);assert(lift_coop_idle>0);
+  // A sleeping fiber cannot pause a runnable main owner.
+  int sleeper=me1_thread_create((uint64_t)sleeping_worker,0);me1_switch_to(sleeper);
+  unsigned long long idle=lift_coop_idle;
+  for(int j=0;j<20;j++)me1_yield();
+  assert(lift_coop_idle==idle);drain(sleeper);
   // Signal before scheduling cannot be overwritten by park publication.
   for(int i=0;i<50;i++){assert(me1_sema_signal(sem)==0);us=10;assert(me1_sema_wait_full(sem,1,&us,100)==0);}
  }
