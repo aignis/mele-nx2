@@ -3,6 +3,7 @@
 // Included by cpu_sample.cpp to use the exact T3049 CP reader. CP never writes files.
 #include "t3116_segments.h"
 #include <map>
+#include <cerrno>
 #include <thread>
 namespace T3116 {
 struct Point {uint64_t cpu{},wall{},frequency{};uint32_t handle{},rc{};};
@@ -13,7 +14,7 @@ std::atomic_flag gate=ATOMIC_FLAG_INIT;
 std::atomic<bool> accepting{},cut{},loss{};
 std::atomic<unsigned> frame{};
 unsigned used{};uint64_t generation{},sequence{};int active=-1;
-bool previous_valid{},first_valid{};Point previous{},first{},last{};
+bool previous_valid{},first_valid{},export_pending{};Point previous{},first{},last{};
 std::string path;
 #ifdef R0V3_TEST
 Point (*injected)(){};
@@ -44,7 +45,7 @@ void point(FILE* f,const Point& p){fprintf(f,"{\"cpu_ticks\":%llu,\"wall_ns\":%l
 extern "C" void r0seg_begin(const char* p,unsigned manual) noexcept {
 
  while(gate.test_and_set(std::memory_order_acquire))std::this_thread::yield();
- accepting=false;used=0;active=-1;sequence=0;++generation;frame=0;cut=false;loss=false;first_valid=previous_valid=false;path=std::string(p)+".segments.json";accepting=manual!=0;
+ export_pending=true;accepting=false;used=0;active=-1;sequence=0;++generation;frame=0;cut=false;loss=false;first_valid=previous_valid=false;path=std::string(p)+".segments.json";accepting=manual!=0;
  gate.clear(std::memory_order_release);
 }
 extern "C" void r0seg_frame() noexcept {if(T3116::accepting&&++T3116::frame>=3)T3116::cut=true;}
@@ -57,8 +58,14 @@ if(!accepting)return;
 extern "C" void r0seg_end() noexcept {
 
  while(gate.test_and_set(std::memory_order_acquire))std::this_thread::yield();
+ if(!export_pending){gate.clear(std::memory_order_release);return;}export_pending=false;
  accepting=false;
- if(!first_valid){gate.clear(std::memory_order_release);return;}
+ if(!first_valid){
+  FILE* f=lift_capture_io_open(path.c_str(),"wx");
+  if(f){fprintf(f,"{\"schema\":1,\"loss\":true,\"reason\":\"no_CP_observations\",\"segments\":[]}\n");lift_capture_io_close(f);}
+  lift_capture_io_report("segments_no_observation",ENODATA);
+  gate.clear(std::memory_order_release);return;
+ }
  if(active>=0){records[active].partial=true;active=-1;} // foreign-thread close: no CP reading fabricated
  FILE* f=lift_capture_io_open(path.c_str(),"wx");if(!f){fprintf(stderr,"T3116 SEGMENTS_WRITE_FAILED\n");first_valid=false;gate.clear(std::memory_order_release);return;}
  std::map<uint64_t,Total> totals;uint64_t resumed=0,gaps=0,instrument=0,wall_sum=0;bool complete=!loss;

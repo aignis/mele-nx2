@@ -112,8 +112,21 @@ void lift_log_flush(void) {
     memcpy(tmp, g_ring, n);
     g_ring_len = 0;
     ring_unlock();
-    if (n) { ssize_t w = write(fd, tmp, n); (void)w; fsync(fd); }
+    if (n) {
+        extern void lift_capture_io_report(const char*,int);
+        ssize_t w=write(fd,tmp,n);
+        if(w!=(ssize_t)n)lift_capture_io_report("ring_write",w<0?errno:EIO);
+        if(fsync(fd))lift_capture_io_report("ring_flush",errno);
+    }
     flush_unlock();
+}
+
+/* Called after the final flush; no writer can retain the old ring alias. */
+void lift_log_close(void){
+ extern void lift_session_detach_log(int);
+ extern int lift_capture_fd_close(int,const char*);
+ lift_log_flush();flush_lock();ring_lock();int fd=g_sd_fd;g_sd_fd=-1;ring_unlock();
+ lift_session_detach_log(fd);lift_capture_fd_close(fd,"ring_log_close");flush_unlock();
 }
 
 extern void overlay_log_append(const char *, size_t) __attribute__((weak));
