@@ -1,0 +1,95 @@
+{
+  "task": "T3072",
+  "status": "DONE_CAPTURE_COVERAGE_LIMIT_IDENTIFIED",
+  "summary": {
+    "task": "T3072",
+    "status": "INSUFFICIENT_COMPLETE_NORMANDY_SUBMIT_CAPTURE",
+    "capture_files": 56,
+    "parsed_containers": 55,
+    "root_streams": 54,
+    "root_streams_syntactically_eligible": 0,
+    "root_wait_reasons": {
+      "opcode_outside_inline_markers:0x58": 54
+    },
+    "root_opcode_packets": {
+      "0x10": 16597,
+      "0x11": 30,
+      "0x12": 7,
+      "0x15": 1083,
+      "0x16": 30,
+      "0x27": 1345,
+      "0x28": 7,
+      "0x2a": 72,
+      "0x2d": 262,
+      "0x2f": 61,
+      "0x3c": 1816,
+      "0x46": 2390,
+      "0x47": 355,
+      "0x48": 1629,
+      "0x50": 2453,
+      "0x58": 2217,
+      "0x68": 54,
+      "0x69": 16922,
+      "0x76": 16931,
+      "0x79": 386
+    },
+    "root_streams_with_opcode": {
+      "0x10": 54,
+      "0x11": 15,
+      "0x12": 7,
+      "0x15": 54,
+      "0x16": 15,
+      "0x27": 20,
+      "0x28": 7,
+      "0x2a": 54,
+      "0x2d": 54,
+      "0x2f": 54,
+      "0x3c": 54,
+      "0x46": 54,
+      "0x47": 54,
+      "0x48": 54,
+      "0x50": 54,
+      "0x58": 54,
+      "0x68": 54,
+      "0x69": 54,
+      "0x76": 54,
+      "0x79": 54
+    },
+    "raw_dcb_files": 12,
+    "raw_dcb_eligible": 0,
+    "normandy_verified_complete_submits": null,
+    "normandy_verified_eligible_submits": null,
+    "patch_expanded": false,
+    "missing": [
+      "Normandy save/camera/scene witness linked to capture interval",
+      "Original submit-call ID, original count and complete DCB/CCB arrays with pairing; declaration that count was not clamped",
+      "No-loss/drop/truncation evidence and start/end boundaries; per-frame collected spans are not original calls",
+      "Snapshot at admission and global dependency state including CE/ASC/external producer history; flip-time memory is potentially post-consumption"
+    ],
+    "limits": [
+      "Counts describe snapshot roots, not original complete submit calls or frequency in Normandy",
+      "Hashes cover headers/descriptors/root streams; multi-GB capture files not fully hashed",
+      "No new frequent protected class selected or bank extension without complete capture evidence"
+    ],
+    "distinct_root_hashes": 39,
+    "files_not_independent": "Historical captures, backups and replay copies; no frequency inference from file count."
+  },
+  "artifacts": {
+    "V:\\masseffect\\me1-sw2\\out\\t3072\\inventory.json": "bda24c39d7bb2fe6e764f8ed2a5b3957262adda8ce2bdaf234f4785be81569e6",
+    "V:\\masseffect\\me1-sw2\\out\\t3072\\capture-contract.json": "ab6f9d0b17011d6c746800249fa40337161893d1faf2e62b8631b60566e6f2c1"
+  },
+  "script_sha256": "e8cd7065c598ec655a671fe696a37b62bbb8f156bc31c321b10af220676d61d3",
+  "reference": {
+    "task": "T3065",
+    "commit": "e0bbf1194cd731c5d4cba36b5a017d716d8d5b5b",
+    "criterion": "Inline marker NOP/type2, no nonempty CCB and no live dependency; this analysis gives necessary byte-level eligibility only."
+  },
+  "selection": "None: no complete eligible class established. Do not select SET_REG or NOP based on packet frequency inside mixed submissions.",
+  "executed": "Read-only local capture inventory/header/range/root parsing; no game run, physical capture, bank rerun or patch expansion.",
+  "missing_before_bank_extension": [
+    "Normandy save/camera/scene witness linked to capture interval",
+    "Original submit-call ID, original count and complete DCB/CCB arrays with pairing; declaration that count was not clamped",
+    "No-loss/drop/truncation evidence and start/end boundaries; per-frame collected spans are not original calls",
+    "Snapshot at admission and global dependency state including CE/ASC/external producer history; flip-time memory is potentially post-consumption"
+  ]
+}
