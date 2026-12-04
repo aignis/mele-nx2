@@ -1,0 +1,125 @@
+{
+  "task": "T2887",
+  "source_commit": "82d548ba56e18bf3aeca7916de0552278a8bda4b",
+  "source_blobs": {
+    "tests/t2887/.gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "tests/t2887/bank.cpp": "ef5959845efc8ca49f5ab4e80734b046f051d3dcd199cd9814edc946aff17234",
+    "tests/t2887/bridge.S": "caaba9ed9ea358a409e3a10826f0eed6e5d1119ce476a77be55e832c8c7b4d24",
+    "tests/t2887/prepare.py": "61d4490c7bdc471949a910b3b263f32c1c962d5316b6d2c08068fb9604397249",
+    "tests/t2887/run.py": "654c8ff73ac5264c1f46539e31b0a7289c1ad25be47c4303e5b5fbc86f8d6823",
+    "runtime/bare/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+    "runtime/bare/guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+    "runtime/bare/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+  },
+  "worktree_normalization": {
+    "runtime/bare/guest_context.S": {
+      "worktree_sha256": "5f918b82b88366322130495be0a0101a3d766eeceea4eafe5651b41206baa3b2",
+      "compiled_blob_sha256": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c"
+    },
+    "runtime/bare/guest_context.h": {
+      "worktree_sha256": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+      "compiled_blob_sha256": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270"
+    },
+    "runtime/bare/guest_context_abi.h": {
+      "worktree_sha256": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+      "compiled_blob_sha256": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+    }
+  },
+  "accepted_selection": {
+    "code_245": {
+      "source_sha256": "e3559af3b5c50a248d351c52de949418f38030d2b4fb349fe775116d44c0eacc",
+      "selected_object_sha256": "fbd655c27a420c2fa654a4f6f3205a0c3be1f322465654097012068f9e939d23",
+      "accepted_identity_sha256": "40103e1de28d698c72dd1afc42f2948250d32c7a428cb0c195f369eb13f6e970"
+    },
+    "code_386": {
+      "source_sha256": "a425f0dacdaff4a2d4a6a17d6d27b2a23d3c751b6c3114224d0b9cf5d55c3d91",
+      "selected_object_sha256": "ef12ad69533a518e3308a61f6e96e736c69c8e386ba83e90b7a457546547d1ee",
+      "accepted_identity_sha256": "40103e1de28d698c72dd1afc42f2948250d32c7a428cb0c195f369eb13f6e970"
+    }
+  },
+  "build_command": [
+    "/usr/lib/llvm-19/bin/clang++",
+    "-std=c++17",
+    "-fno-strict-aliasing",
+    "--target=aarch64-linux-gnu",
+    "--gcc-toolchain=/usr",
+    "-nostdinc++",
+    "-nostdlib++",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-O2",
+    "-g",
+    "-static",
+    "-march=armv8.4-a",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2887",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2887/accepted-context",
+    "/mnt/v/masseffect/me1-sw2/out/t2887/tree.cpp",
+    "/mnt/v/masseffect/me1-sw2/out/t2887/bank.cpp",
+    "/mnt/v/masseffect/me1-sw2/out/t2887/reference.S",
+    "/mnt/v/masseffect/me1-sw2/out/t2887/bridge.S",
+    "/mnt/v/masseffect/me1-sw2/out/t2887/accepted-context/guest_context.S",
+    "-Wl,-Map,/mnt/v/masseffect/me1-sw2/out/t2887/paired.map",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2887/paired.elf"
+  ],
+  "runs": [
+    {
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2887/paired.elf"
+      ],
+      "returncode": 2,
+      "trace_sha256": "bc2ad67fbaeb7db02457db57144e41b61516fcd12da3e8511b76e5c35a7aa644",
+      "stderr_sha256": "91100b14b6db3aa7eb333e8dcdf8980dc409dda2b0dafb5a7aad04b85c78289e"
+    },
+    {
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2887/paired.elf"
+      ],
+      "returncode": 2,
+      "trace_sha256": "bc2ad67fbaeb7db02457db57144e41b61516fcd12da3e8511b76e5c35a7aa644",
+      "stderr_sha256": "91100b14b6db3aa7eb333e8dcdf8980dc409dda2b0dafb5a7aad04b85c78289e"
+    }
+  ],
+  "elapsed_seconds": 3.6679697999934433,
+  "utc": "2026-12-04T06:45:20.597881+00:00",
+  "kind": "DIFFERENTIAL_DIAGNOSTIC_MIXED_NATIVE_REFERENCE_AND_CPP_NOT_PRODUCT",
+  "result": "FIRST_CHECKPOINT_DIVERGENCE_CASE_0",
+  "artifacts": {
+    "paired.elf": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2887\\paired.elf",
+      "sha256": "4299d4d72576b0ab685081d09dd63a8b79ad3d2e6abfabdfeec62dfc095d67ea",
+      "bytes": 757056
+    },
+    "paired.map": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2887\\paired.map",
+      "sha256": "e09ce196e973e97be61297551450d0a96c7d462198b42d4496f9cee6b005ecfe",
+      "bytes": 544296
+    },
+    "trace.jsonl": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2887\\trace.jsonl",
+      "sha256": "bc2ad67fbaeb7db02457db57144e41b61516fcd12da3e8511b76e5c35a7aa644",
+      "bytes": 5479
+    },
+    "trace-repeat.jsonl": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2887\\trace-repeat.jsonl",
+      "sha256": "bc2ad67fbaeb7db02457db57144e41b61516fcd12da3e8511b76e5c35a7aa644",
+      "bytes": 5479
+    },
+    "inputs.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2887\\inputs.json",
+      "sha256": "40b77fd868c61d99908504a7d6ac756f5994e9039d6a3972863019f1fa1f1255",
+      "bytes": 956
+    },
+    "build.log": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2887\\build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

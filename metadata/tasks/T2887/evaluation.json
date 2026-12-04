@@ -1,0 +1,147 @@
+{
+  "task": "T2887",
+  "result": "FIRST_REPRODUCIBLE_CHECKPOINT_DIVERGENCE",
+  "starting_commit": "97d32e7dcedee9f8e0f36807e3376b13b533e35a",
+  "compiled_source_commit": "82d548ba56e18bf3aeca7916de0552278a8bda4b",
+  "entry": "0x1753e10",
+  "child": "0xe90700",
+  "fixture": {
+    "mode": 0,
+    "variant": 0,
+    "input_flags": 0,
+    "initial_rsp": "0x20000"
+  },
+  "first_checkpoint": {
+    "pc": "0x1753e3d",
+    "last_flag_instruction": "0xe90819 TEST byte ptr [RCX+0x27c],1",
+    "field": "pf",
+    "accepted": 1,
+    "cpp": 0,
+    "defined": true
+  },
+  "parent_checkpoint": {
+    "pc": "0x1234cafe",
+    "last_flag_instruction": "0x1753e50 ADD RSP,8",
+    "before_rsp": "0x1ffe8",
+    "after_add_rsp": "0x1fff0",
+    "flags": {
+      "pf": [
+        1,
+        0
+      ],
+      "af": [
+        1,
+        0
+      ]
+    }
+  },
+  "equal": [
+    "All 16 GPR, FS/GS bases and actual RET targets at child/parent checkpoints",
+    "CF ZF SF OF DF at both checkpoints",
+    "Complete 41943040-byte guest arena, including stack and all changed bytes, at both checkpoints"
+  ],
+  "undefined": [
+    "AF at child return is excluded because its last TEST leaves AF undefined"
+  ],
+  "cause": "Historical recomp_context.h set_flags_logic_u8 and set_flags_add_u64 omit PF; add helper also omits AF. T2873 calls those helpers, retaining initial zero.",
+  "external_reference": {
+    "project": "JTM-rootstorm/SwARc",
+    "commit": "9170ecc1",
+    "author": "JT",
+    "license": "MIT",
+    "paths": [
+      "src/x86/lifted.h:159 Parity",
+      "src/x86/lifted.h:164 SetSZP",
+      "src/x86/lifted.h:175 Add",
+      "tools/lifter_x86/emit.cpp"
+    ],
+    "use": "Consulted for parity/auxiliary carry semantics; no SwARc source is compiled or copied into the bank",
+    "origin": {
+      "tools/lifter_x86/emit.cpp": {
+        "url": "https://raw.githubusercontent.com/JTM-rootstorm/SwARc/9170ecc1/tools/lifter_x86/emit.cpp",
+        "sha256": "a229964c67f3c82f8dbe8ef46a5565aeb1e6c5c456260a2159ce5ea034bdd443",
+        "bytes": 169890
+      },
+      "src/x86/lifted.h": {
+        "url": "https://raw.githubusercontent.com/JTM-rootstorm/SwARc/9170ecc1/src/x86/lifted.h",
+        "sha256": "59de197685c09de9cdea320a5051e50fd3ce0da5c0c9eec8a53466c54975fbf5",
+        "bytes": 24233
+      },
+      "LICENSE": {
+        "url": "https://raw.githubusercontent.com/JTM-rootstorm/SwARc/9170ecc1/LICENSE",
+        "sha256": "491e32a380a9f9f38af26c0144ff28fdfae47273b3c76cab860173ef0c7c0367",
+        "bytes": 1059
+      }
+    }
+  },
+  "provenance": {
+    "historical_project": "PS4Recomp preserved D frontend/lifter/emitter, commit 3aaddf5876ceebf51df19b8449948d7ec2847fca",
+    "historical_license": "GPL-2.0-or-later",
+    "accepted_identity": "out/t2643/identity.json",
+    "native_object_audit": [
+      {
+        "object": "code_245",
+        "function": "_fn_0xe90700",
+        "reference_symbol": "_fn_0xe90700_body",
+        "instructions": 296,
+        "non_call_instruction_bytes_identical": true,
+        "relocated_bl_operands_excluded": 9,
+        "normalized_instruction_sha256": "8fade26460a2bab172720ae19b76540e309b6497b47171ddc879124818a7a1de"
+      },
+      {
+        "object": "code_386",
+        "function": "_fn_0x1753e10",
+        "reference_symbol": "_fn_0x1753e10",
+        "instructions": 122,
+        "non_call_instruction_bytes_identical": true,
+        "relocated_bl_operands_excluded": 6,
+        "normalized_instruction_sha256": "8b37c8f8d4b903bbe8a251eb869c1782df20474ec7cd85c11593646f50328900"
+      }
+    ]
+  },
+  "proof": {
+    "command": "python tests/t2887/run.py; python tests/t2887/audit.py",
+    "qemu_runs": 2,
+    "expected_process_exit": 2,
+    "trace_bytes_identical": true
+  },
+  "limits": [
+    "Stops after first fixture: no full 1152-case/corpus parity claim",
+    "Test-only callback at 0x300000 returns RAX=1 and pops guest return; no imports/fibers resolved",
+    "Diagnostic ELF intentionally contains native reference plus C++ candidate; not an integration ELF or NRO",
+    "Checkpoint byte differences report net writes; transient overwritten store events are not logged",
+    "No runtime semantic fix or performance claim"
+  ],
+  "artifacts": {
+    "paired.elf": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2887\\paired.elf",
+      "sha256": "4299d4d72576b0ab685081d09dd63a8b79ad3d2e6abfabdfeec62dfc095d67ea",
+      "bytes": 757056
+    },
+    "paired.map": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2887\\paired.map",
+      "sha256": "e09ce196e973e97be61297551450d0a96c7d462198b42d4496f9cee6b005ecfe",
+      "bytes": 544296
+    },
+    "trace.jsonl": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2887\\trace.jsonl",
+      "sha256": "bc2ad67fbaeb7db02457db57144e41b61516fcd12da3e8511b76e5c35a7aa644",
+      "bytes": 5479
+    },
+    "trace-repeat.jsonl": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2887\\trace-repeat.jsonl",
+      "sha256": "bc2ad67fbaeb7db02457db57144e41b61516fcd12da3e8511b76e5c35a7aa644",
+      "bytes": 5479
+    },
+    "inputs.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2887\\inputs.json",
+      "sha256": "40b77fd868c61d99908504a7d6ac756f5994e9039d6a3972863019f1fa1f1255",
+      "bytes": 956
+    },
+    "build.log": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2887\\build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

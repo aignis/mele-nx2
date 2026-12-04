@@ -1,0 +1,269 @@
+{
+  "sizes": {
+    "GuestContext_size": 2992,
+    "LiftGuestContext_size": 832,
+    "historical_mem_base": 816,
+    "accepted_arm_nzcv": 816
+  },
+  "fields": [
+    {
+      "abi_field": "rax",
+      "historical_offset": 0,
+      "accepted_offset": 0,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "rcx",
+      "historical_offset": 8,
+      "accepted_offset": 8,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "rdx",
+      "historical_offset": 16,
+      "accepted_offset": 16,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "rbx",
+      "historical_offset": 24,
+      "accepted_offset": 24,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "rsp",
+      "historical_offset": 32,
+      "accepted_offset": 32,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "rbp",
+      "historical_offset": 40,
+      "accepted_offset": 40,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "rsi",
+      "historical_offset": 48,
+      "accepted_offset": 48,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "rdi",
+      "historical_offset": 56,
+      "accepted_offset": 56,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "r8",
+      "historical_offset": 64,
+      "accepted_offset": 64,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "r9",
+      "historical_offset": 72,
+      "accepted_offset": 72,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "r10",
+      "historical_offset": 80,
+      "accepted_offset": 80,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "r11",
+      "historical_offset": 88,
+      "accepted_offset": 88,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "r12",
+      "historical_offset": 96,
+      "accepted_offset": 96,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "r13",
+      "historical_offset": 104,
+      "accepted_offset": 104,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "r14",
+      "historical_offset": 112,
+      "accepted_offset": 112,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "r15",
+      "historical_offset": 120,
+      "accepted_offset": 120,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "rip",
+      "historical_offset": 128,
+      "accepted_offset": 128,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "fs_base",
+      "historical_offset": 136,
+      "accepted_offset": 136,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "gs_base",
+      "historical_offset": 144,
+      "accepted_offset": 144,
+      "historical_bytes": 8,
+      "accepted_bytes": 8
+    },
+    {
+      "abi_field": "cf",
+      "historical_offset": 152,
+      "accepted_offset": 152,
+      "historical_bytes": 1,
+      "accepted_bytes": 1
+    },
+    {
+      "abi_field": "zf",
+      "historical_offset": 153,
+      "accepted_offset": 153,
+      "historical_bytes": 1,
+      "accepted_bytes": 1
+    },
+    {
+      "abi_field": "sf",
+      "historical_offset": 154,
+      "accepted_offset": 154,
+      "historical_bytes": 1,
+      "accepted_bytes": 1
+    },
+    {
+      "abi_field": "of",
+      "historical_offset": 155,
+      "accepted_offset": 155,
+      "historical_bytes": 1,
+      "accepted_bytes": 1
+    },
+    {
+      "abi_field": "pf",
+      "historical_offset": 156,
+      "accepted_offset": 156,
+      "historical_bytes": 1,
+      "accepted_bytes": 1
+    },
+    {
+      "abi_field": "af",
+      "historical_offset": 157,
+      "accepted_offset": 157,
+      "historical_bytes": 1,
+      "accepted_bytes": 1
+    },
+    {
+      "abi_field": "df",
+      "historical_offset": 158,
+      "accepted_offset": 158,
+      "historical_bytes": 1,
+      "accepted_bytes": 1
+    },
+    {
+      "abi_field": "xmm",
+      "historical_offset": 160,
+      "accepted_offset": 160,
+      "historical_bytes": 256,
+      "accepted_bytes": 256
+    },
+    {
+      "abi_field": "ymmh",
+      "historical_offset": 416,
+      "accepted_offset": 416,
+      "historical_bytes": 256,
+      "accepted_bytes": 256
+    },
+    {
+      "abi_field": "fpu_stack",
+      "historical_offset": 672,
+      "accepted_offset": 672,
+      "historical_bytes": 64,
+      "accepted_bytes": 64
+    },
+    {
+      "abi_field": "fpu_top",
+      "historical_offset": 736,
+      "accepted_offset": 736,
+      "historical_bytes": 4,
+      "accepted_bytes": 4
+    },
+    {
+      "abi_field": "fpu_cw",
+      "historical_offset": 740,
+      "accepted_offset": 740,
+      "historical_bytes": 2,
+      "accepted_bytes": 2
+    },
+    {
+      "abi_field": "fpu_sw",
+      "historical_offset": 742,
+      "accepted_offset": 742,
+      "historical_bytes": 2,
+      "accepted_bytes": 2
+    },
+    {
+      "abi_field": "mxcsr",
+      "historical_offset": 744,
+      "accepted_offset": 744,
+      "historical_bytes": 4,
+      "accepted_bytes": 4
+    },
+    {
+      "abi_field": "mmx",
+      "historical_offset": 752,
+      "accepted_offset": 752,
+      "historical_bytes": 64,
+      "accepted_bytes": 64
+    }
+  ],
+  "prefix": "Common CPU fields have equal offsets; initialize by field, never memcpy entire contexts",
+  "historical_only": [
+    "mem_base",
+    "mem_size",
+    "heap_ptr",
+    "vm_extents",
+    "vm_mutex",
+    "thread_id",
+    "stack_base",
+    "stack_alloc_size",
+    "tls_keys",
+    "tls_destructors",
+    "process_ctx",
+    "proc_param_addr",
+    "unwind_frame"
+  ],
+  "accepted_only": [
+    "arm_nzcv"
+  ],
+  "transport": "C=!CF at snapshot boundaries; PF/AF/DF use accepted context mirrors",
+  "scope": "Tree uses scalar GPR only; SIMD/x87/MMX/FP environment and threading equivalence not executed"
+}
