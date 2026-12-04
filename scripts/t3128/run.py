@@ -44,10 +44,13 @@ for key in ['void Liverpool::Process(std::stop_token','u64 Liverpool::SubmitOwne
 for key in ['class ApiFifo {','struct CapturedSubmit {','extern "C" int lift_vc_submit_gfx_capture(','extern "C" int lift_vc_present_flip(']:
     s=s.replace(block(s,key),block(backend,key));checks.append(key)
 s=s.replace('void wait_pending(){pending.Wait(*gpu);}', 'void wait_pending(){pending.Wait(*gpu);}\n void wait_pending(T3059::Frame& f){f.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t t){return f.WaitTicket(t,[&]{return g.WaitSubmitTicket(t);});});}')
+s=s.replace('bool faulted=false,cache_boundary=false;', 'bool faulted=false,cache_boundary=false;bool frame_has_submit=false,inline_frame=true;')
 # Output hook is the only substituted operation inside production present.
 pos=s.index('extern "C" int lift_vc_present_flip(')
-s=s[:pos]+'''static void output_buffer(Context&,uint32_t,const char*,bool){
+s=s[:pos]+'''std::atomic<bool> hold_output{},output_entered{};
+static void output_buffer(Context&,uint32_t,const char*,bool){
  auto n=++presented;std::printf("TRACE tid=%llu role=vc-api output=%u\\n",(unsigned long long)tid(),unsigned(n));
+ output_entered=true;while(hold_output)std::this_thread::yield();
  if(n==2)while(!allow_second)std::this_thread::yield();
  if(fail_present)throw std::runtime_error("controlled output failure");
 }

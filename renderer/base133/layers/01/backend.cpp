@@ -357,6 +357,7 @@ struct Context {
  bool startup_final=false;
  bool faulted=false;
  bool cache_boundary=false;
+ bool frame_has_submit=false,inline_frame=true;
  std::jthread cache_writer;
  T2004::Queue<AmdGpu::Liverpool> pending;
  std::unique_ptr<ApiFifo> work;
@@ -687,6 +688,7 @@ extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,con
   context->work->Check();
   auto batch=CapturedSubmit::Capture(dcbs,nd,ccbs,nc,capture,release,opaque);
   const auto bytes=batch.bytes;const bool live_indirect=batch.live_indirect;auto* c=context.get();
+  c->frame_has_submit=true;c->inline_frame=c->inline_frame && !live_indirect;
   c->work->Post([c,batch=std::move(batch)]() mutable {
    try{
     require(!c->faulted,"backend faulted");
@@ -723,6 +725,7 @@ extern "C" int lift_vc_present_flip(uint32_t index,uint64_t flip_arg,const LiftV
   require((flip && flip->index==-1) || (index<context->buffers.size() && context->buffers[index].has_value()),"unregistered present index");
   require(!done || (flip && uint32_t(flip->index)==index && uint64_t(flip->arg)==flip_arg),"flip descriptor mismatch");
  auto* ptr=context.get();
+ const bool protected_frame=ptr->frame_has_submit && ptr->inline_frame;
  const auto submit_counts=T2567::Presented();const auto submit_ns=T8::Profile::Now();
  ptr->work->Post([ptr,index,flip_arg,submit_counts,submit_ns,completion]{auto measurement=T3059::Begin(T8::Profile::Now);measurement.stage=1;try{auto& c=*ptr;require(!c.faulted,"backend faulted");if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);
   const bool blank=completion->done && completion->flip.index==-1;
@@ -791,6 +794,8 @@ extern "C" int lift_vc_present_flip(uint32_t index,uint64_t flip_arg,const LiftV
    completion->Complete(true);
  }catch(const std::exception& error){T3059::End(measurement,-EIO);ptr->faulted=true;T8::Profile::snapshots.Error("present",error.what());throw;}
  });
+ ptr->frame_has_submit=false;ptr->inline_frame=true;
+ if(!protected_frame)ptr->work->Run([]{}); // Preserve synchronous present for unproven guest lifetimes.
  return 0;
  }catch(const std::exception& error){T8::Profile::snapshots.Error("present",error.what());return -EIO;}
 

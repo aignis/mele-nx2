@@ -72,7 +72,13 @@ int main(){
   printf("TRACE tid=%llu role=principal unprotected=%s CP=stopped producer_returned=0\n",(unsigned long long)tid(),external?"external-live":mode==2?"AcquireMem":"unknown-direct");
   gate=true;assert(waiting.get()==1);drain();assert(context->gpu->IsSubmitComplete(external?2:1));
   if(external)assert((markers==std::vector<std::string>{"A003"}));
-  puts("PASS unprotected submission waits effectively until CP completion");stop();
+  puts("PASS unprotected submission waits effectively until CP completion");
+  hold_output=true;output_entered=false;
+  auto present=std::async(std::launch::async,[mode]{return call("sceVideoOutSubmitFlip",1,0,0,201+mode);});
+  until([]{return output_entered.load();});assert(present.wait_for(40ms)==std::future_status::timeout);
+  printf("TRACE tid=%llu role=principal unprotected_present=%u output=held producer_returned=0\n",(unsigned long long)tid(),mode);
+  hold_output=false;assert(present.get()==0);drain();
+  puts("PASS unprotected present preserves original wait through output consumption");stop();
  }
  // An unknown indirect destination must not be dereferenced at API admission.
  // Its original guest lifetime is protected by the synchronous CP wait instead.
