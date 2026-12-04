@@ -74,7 +74,7 @@ static const char* acb_task_name[] = NAME_ARRAY(ACB_TASK, MAX_NAMES);
 
 #define YIELD(name)                                                                                \
     FIBER_EXIT;                                                                                    \
-    { auto* r0p_saved = T3018::Pause();                                                          \
+    { auto r0p_saved = T3018::Pause();                                                          \
     co_yield {};                                                                                   \
     T3018::Resume(r0p_saved); }                                                                                   \
     FIBER_ENTER(name);
@@ -85,10 +85,10 @@ static const char* acb_task_name[] = NAME_ARRAY(ACB_TASK, MAX_NAMES);
 
 #define RESUME(task, name)                                                                         \
     FIBER_EXIT;                                                                                    \
-    { auto* r0p_parent = T3018::Pause();                                                         \
-    T3018::Resume(nullptr);                                                                        \
+    { auto r0p_parent = T3018::Pause();                                                         \
+    T3018::Enter(r0p_parent.ticket,T2736::Id(task.handle.address()));                                                                        \
     task.handle.resume();                                                                          \
-    T3018::Resume(r0p_parent); }                                                                          \
+    T3018::Leave(); T3018::Resume(r0p_parent); }                                                                          \
     FIBER_ENTER(name);
 
 #define RESUME_CE(task) RESUME(task, ccb_task_name)
@@ -176,7 +176,8 @@ void Liverpool::Process(std::stop_token stoken) {
                 task = queue.submits.front();
             }
             if (!capture_open) { VideoCore::StartCapture(); capture_open = true; }
-            T3018::Enter(r0p_ticket(T2736::Id(task.address())));
+            T3018::Leave(); // Close before r0p_ticket mutates the profiling context.
+            T3018::Enter(r0p_ticket(T2736::Id(task.address())),T2736::Id(task.address()));
             T2736::Enter(this,task.address(),static_cast<unsigned>(curr_qid));
             task.resume();
             T2736::Leave(this,task.address());
@@ -1548,7 +1549,7 @@ static const char* acb_task_name[] = NAME_ARRAY(ACB_TASK, MAX_NAMES);
 
 #define YIELD(name)                                                                                \
     FIBER_EXIT;                                                                                    \
-    { auto* r0p_saved = T3018::Pause();                                                          \
+    { auto r0p_saved = T3018::Pause();                                                          \
     co_yield {};                                                                                   \
     T3018::Resume(r0p_saved); }                                                                                   \
     FIBER_ENTER(name);
@@ -1559,10 +1560,10 @@ static const char* acb_task_name[] = NAME_ARRAY(ACB_TASK, MAX_NAMES);
 
 #define RESUME(task, name)                                                                         \
     FIBER_EXIT;                                                                                    \
-    { auto* r0p_parent = T3018::Pause();                                                         \
-    T3018::Resume(nullptr);                                                                        \
+    { auto r0p_parent = T3018::Pause();                                                         \
+    T3018::Enter(r0p_parent.ticket,T2736::Id(task.handle.address()));                                                                        \
     task.handle.resume();                                                                          \
-    T3018::Resume(r0p_parent); }                                                                          \
+    T3018::Leave(); T3018::Resume(r0p_parent); }                                                                          \
     FIBER_ENTER(name);
 
 #define RESUME_CE(task) RESUME(task, ccb_task_name)
@@ -1650,7 +1651,8 @@ void Liverpool::Process(std::stop_token stoken) {
                 task = queue.submits.front();
             }
             if (!capture_open) { VideoCore::StartCapture(); capture_open = true; }
-            T3018::Enter(r0p_ticket(T2736::Id(task.address())));
+            T3018::Leave(); // Close before r0p_ticket mutates the profiling context.
+            T3018::Enter(r0p_ticket(T2736::Id(task.address())),T2736::Id(task.address()));
             task.resume();
             T3018::Leave();
 

@@ -124,3 +124,5 @@ extern "C" void r0s_end_capture() noexcept {
 #ifdef R0V3_TEST
 extern "C" void r0s_test_reader(unsigned mode){test_reader=mode;}
 #endif
+
+#include "segments.inc"
