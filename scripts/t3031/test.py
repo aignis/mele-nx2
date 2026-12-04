@@ -1,10 +1,17 @@
 """Paired component ablations and low-cost CP totals, not a game benchmark."""
 from pathlib import Path
-import subprocess,sys,json,statistics,hashlib,tarfile,io
+import subprocess,sys,json,statistics,hashlib,tarfile,io,shutil
 r=Path(sys.argv[1]);o=Path(sys.argv[2]);o.mkdir(parents=True,exist_ok=True)
 b=Path('/tmp/me1-build/t3031');b.mkdir(parents=True,exist_ok=True)
 cmd=['clang++-19','-std=c++23','-O2','-pthread','-DR0V3_TEST','-I'+str(r/'renderer/base133/layers/01'),str(r/'scripts/t3031/fixture.cpp'),str(r/'runtime/switch/source/t2736/capture.cpp'),str(r/'runtime/switch/source/t2736/profile.cpp'),'-o',str(b/'fixture')]
+commit=subprocess.check_output(['git','-C',str(r),'rev-parse','HEAD'],text=True).strip()
+inputs=['scripts/t3031/fixture.cpp','runtime/switch/source/t2736/capture.cpp','runtime/switch/source/t2736/profile.cpp','runtime/switch/source/t2736/v2_primitives.h','renderer/base133/layers/01/t3018_profile.h','renderer/base133/layers/01/t2736_hooks.h']
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+before={p:sha(r/p) for p in inputs}
+for path,h in before.items():assert hashlib.sha256(subprocess.check_output(['git','-C',str(r),'show',commit+':'+path],stderr=subprocess.DEVNULL)).hexdigest()==h,path
 p=subprocess.run(cmd,capture_output=True,text=True);(o/'compile.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
+assert before=={p:sha(r/p) for p in inputs}
+shutil.copyfile(b/'fixture',o/'fixture.elf')
 subprocess.run(['python3',str(r/'scripts/t3018/test.py'),str(r),str(o/'regression')],check=True)
 def run(mode,name):
  path=o/name;p=subprocess.run([str(b/'fixture'),str(path),mode],capture_output=True,text=True,timeout=60)
@@ -24,7 +31,7 @@ def run(mode,name):
    assert data['metadata']['omitted_detail_events']==3006
    assert data['lost_detail_chunks']==0
  return row
-report={'task':'T3031','compile_command':cmd,'variants':{},'limits':['Component ablations are non-additive: contention, buffering and shutdown interact.','Clock mode replaces aggregation with equivalent clock calls; aggregate mode uses zero timestamps and cannot measure execution.','Low mode preserves counts and resumed wall totals per bound ticket/frame, but has zero opcode time and detail coverage.','Resumed wall time includes blocking inside task.resume; it is not thread CPU or presentation wait.','Benchmark thread_cpu_ns is Linux CLOCK_THREAD_CPUTIME_ID on the producer thread, excludes writer CPU and includes profiler work on that thread.','No physical console performance, presentation-wait duration or GPU timing is inferred.']}
+report={'task':'T3031','compiled_commit':commit,'compiled_source_hashes':before,'native_binary_sha256':sha(o/'fixture.elf'),'compile_command':cmd,'variants':{},'limits':['Component ablations are non-additive: contention, buffering and shutdown interact.','Clock mode replaces aggregation with equivalent clock calls; aggregate mode uses zero timestamps and cannot measure execution.','Low mode preserves counts and resumed wall totals per bound ticket/frame, but has zero opcode time and detail coverage.','Resumed wall time includes blocking inside task.resume; it is not thread CPU or presentation wait.','Benchmark thread_cpu_ns is Linux CLOCK_THREAD_CPUTIME_ID on the producer thread, excludes writer CPU and includes profiler work on that thread.','No physical console performance, presentation-wait duration or GPU timing is inferred.']}
 checksums=[]
 for mode in ['clock','aggregate','profile','detail','on','low']:
  pairs=[]
