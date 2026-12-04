@@ -1,6 +1,13 @@
-#include "../lift_capture_exit.h"
 #include "t3077_admission.h"
 #include "t3018_profile.h"
+#include "t3147_capture.h"
+#include "t3157_hooks.h"
+#include "../lift_joint_capture.h"
+#include "../lift_capture_context.h"
+#include "../lift_capture_exit.h"
+extern "C" int lift_capture_present_trace_adopt(void);
+extern "C" void lift_vc_present_close(void);
+extern "C" uint64_t r0seg_generation_value(void);
 // SPDX-License-Identifier: MIT
 #include "t2736_hooks.h"
 #include "v2_primitives.h"
@@ -31,12 +38,41 @@ std::atomic<unsigned> visible{};
 std::atomic<bool> settled{true};
 std::atomic<bool> admission_request{};
 bool explicit_admission_arm=false;
+std::atomic<bool> joint_started{},joint_end_requested{},joint_tail_seen{};
+std::atomic<uint64_t> joint_cuts{};
+std::atomic<uint64_t> joint_done3_cuts{UINT64_MAX};
+
+struct TicketCapture {
+ std::atomic<bool> manual{},waiting{},started{};
+ std::atomic<unsigned> selected{},completed{};
+ struct Slot {std::atomic<uint64_t> ticket{};unsigned expected{},bound{};uint64_t tasks[256]{};std::atomic<bool> done{};} slots[3];
+ std::string path;
+} ticket_capture;
+int slot_for(uint64_t t){if(!t)return -1;for(unsigned i=0;i<ticket_capture.selected.load(std::memory_order_acquire);++i)if(ticket_capture.slots[i].ticket.load(std::memory_order_acquire)==t)return i;return -1;}
+
 #ifdef R0V3_TEST
 std::atomic<bool> hold{};
 #endif
 Fv2Hash prefix;
 std::thread worker;FILE* file{};std::string partial;uint64_t epoch{},disk_limit{},written_bytes{},written{},discarded{};
 void fail(unsigned why){unsigned zero=0;if(failure.compare_exchange_strong(zero,why))visible.store(256+why,std::memory_order_release);enabled.store(0,std::memory_order_release);closing=true;}
+void joint_begin_capture(){joint_cuts=0;joint_done3_cuts=UINT64_MAX;joint_end_requested=false;joint_tail_seen=false;lift_joint_begin(epoch);joint_started=true;}
+void joint_cut_capture(){if(joint_started)lift_joint_cut(epoch,joint_cuts.fetch_add(1));}
+bool joint_cut_ready(){return joint_cuts.load()>=4&&joint_done3_cuts.load()!=UINT64_MAX&&joint_cuts.load()>joint_done3_cuts.load();}
+void joint_end_capture(bool force=false){
+ if(!force&&ticket_capture.manual&&!failure.load()&&ticket_capture.completed==3&&!joint_cut_ready())return;
+ if(joint_started&&!joint_end_requested.exchange(true)){lift_joint_end();lift_vc_present_close();}
+}
+void finish_tickets(){
+ while(!closing.load()||calls.load())std::this_thread::sleep_for(std::chrono::milliseconds(1));
+ enabled=false;joint_end_capture();if(failure.load()||ticket_capture.completed!=3)r0seg_abort();r0p_end();r0seg_end();r0x_export(ticket_capture.path.c_str(),failure.load()||ticket_capture.completed!=3);
+ bool ok=!failure.load()&&ticket_capture.completed==3&&ticket_capture.selected==3&&r0p_closed_ok()&&r0s_closed_ok()&&r0seg_closed_ok()&&r0x_closed_ok();
+ FILE* receipt=lift_capture_io_open((ticket_capture.path+".tickets.json").c_str(),"wx");bool io_ok=receipt;
+ if(receipt){fprintf(receipt,"{\"schema\":1,\"capture_id\":%llu,\"completed\":%u,\"tickets\":[",(unsigned long long)epoch,ticket_capture.completed.load());for(unsigned i=0;i<ticket_capture.selected;++i){auto& slot=ticket_capture.slots[i];fprintf(receipt,"%s{\"ticket\":%llu,\"expected_bindings\":%u,\"bindings\":%u,\"done\":%s}",i?",":"",(unsigned long long)slot.ticket.load(),slot.expected,slot.bound,slot.done?"true":"false");}fprintf(receipt,"]}\n");io_ok=lift_capture_io_close(receipt)==0;}
+ ok=ok&&io_ok;
+ if(!ok){unsigned zero=0;failure.compare_exchange_strong(zero,11);}
+ visible=ok?9:256+failure.load();settled.store(true,std::memory_order_release);
+}
 const char* reason(unsigned n){switch(n){case 0:return "frame3_CP_prefix_only";case 1:return "queue_capacity";case 2:return "producer_contention";case 3:return "SD_budget";case 4:return "SD_IO";case 5:return "source_bound";case 6:return "invalid_PM4_header";case 7:return "truncated_PM4";case 8:return "backend_error";case 10:return "shutdown_before_frame3";default:return "unknown_error";}}
 bool write_record(const R0V3Event& e,uint64_t seq,uint64_t id,uint64_t offset,uint64_t total,const void* bytes,size_t n){
  unsigned char h[160]{};fv2_put(h,e.kind,4);fv2_put(h+4,e.route,4);
@@ -62,6 +98,7 @@ void run(){
   if(closing.load()&&!calls.load()&&head.load()==tail.load())break;
   std::this_thread::sleep_for(std::chrono::milliseconds(1));
  }
+ joint_end_capture();
  unsigned char end[128]{};fv2_hash_end(prefix,end+96);fv2_put(end,failure.load(),8);fv2_put(end+8,tail.load(),8);fv2_put(end+16,written,8);fv2_put(end+24,discarded+lost_chunks.load(),8);fv2_put(end+32,ids.load(),8);fv2_put(end+40,frames.load(),8);std::snprintf((char*)end+48,48,"%s",reason(failure.load()));
  R0V3Event e{};e.kind=RV_END;bool footer_ok=write_record(e,head.load()+1,0,0,sizeof end,end,sizeof end);
  if(fflush(file)||fsync(fileno(file)))failure.store(4);
@@ -75,7 +112,38 @@ void run(){
  std::fprintf(stderr,"R0V3 CLOSED %s reason=%s chunks=%llu dropped=%llu\n",partial.c_str(),reason(failure.load()),(unsigned long long)written,(unsigned long long)discarded);
 }
 }
+extern "C" int lift_r0v3_ticket_capture() noexcept {return ticket_capture.manual;}
+extern "C" uint64_t lift_r0v3_done3_cut_count() noexcept {return joint_done3_cuts.load();}
+extern "C" int lift_r0v3_ticket_allowed(uint64_t t) noexcept {return !ticket_capture.manual||(enabled.load(std::memory_order_acquire)&&slot_for(t)>=0);}
+extern "C" void lift_r0v3_admit(uint64_t t,unsigned expected) noexcept {
+ if(!ticket_capture.manual||closing||(!ticket_capture.waiting&&!enabled))return;
+ const unsigned i=ticket_capture.selected.load();if(i>=3)return;
+ if(!t||!expected||expected>256||slot_for(t)>=0){fail(12);return;}
+ if(ticket_capture.waiting.exchange(false)){
+  if(!lift_capture_mark_ready()||!lift_capture_exit_begin(7)){fail(15);return;}lift_capture_present_trace_adopt();
+  joint_begin_capture();r0p_begin(ticket_capture.path.c_str());r0seg_begin(ticket_capture.path.c_str(),1);if(r0seg_generation_value()!=lift_capture_reserved_generation()){fail(15);return;}ticket_capture.started=true;enabled.store(1,std::memory_order_release);visible=1;
+ }
+ auto& slot=ticket_capture.slots[i];slot.expected=expected;slot.bound=0;slot.done=false;slot.ticket.store(t,std::memory_order_release);ticket_capture.selected.store(i+1,std::memory_order_release);
+}
+extern "C" unsigned lift_r0v3_status_revision(){return (visible.load()<<16)^(ticket_capture.completed.load()<<8)^failure.load();}
 extern "C" const char* lift_r0v3_status_text(){
+ if(lift_capture_exit_active()&&lift_capture_exit_error()){thread_local char failure_text[192];snprintf(failure_text,sizeof failure_text,"Captura incompleta - %u/3\n%s (error %d)",ticket_capture.completed.load(),lift_capture_exit_error_stage(),lift_capture_exit_error());return failure_text;}
+
+
+ if(ticket_capture.manual){
+  thread_local char text[160];unsigned n=ticket_capture.completed.load(),v=visible.load();
+  if(v==10)return "Captura ARMADA - esperando admision";
+  if(n==3&&(v==1||v==2||v==9)&&!joint_cut_ready())return "Guardando - 3/3 - esperando corte final";
+  if(n==3&&(v==1||v==2||v==9)&&!lift_capture_exit_closed())return "Guardando - 3/3 - escritores pendientes";
+  if(v==1||v==2){snprintf(text,sizeof text,"Captura en curso - %u/3%s",n,v==2?" - guardando":"");return text;}
+  if(v==9){
+   if(n!=3||ticket_capture.selected!=3||failure.load()||!r0p_closed_ok()||!r0s_closed_ok()||!r0seg_closed_ok()||!r0x_closed_ok())return "Captura incompleta - totales no validos";
+   if(!joint_cut_ready()||!lift_capture_exit_closed())return "Guardando - cierre conjunto pendiente";
+   return "Captura guardada - 3/3";
+  }
+  if(v>=256){snprintf(text,sizeof text,"Captura incompleta - %u/3 - %s",n,failure==10?"corte antes del cierre":failure==12?"binding invalido":failure==13?"lectura CPU invalida":failure==11?"escritura o intervalos invalidos":"perdida o error");return text;}
+ }
+
  switch(visible.load(std::memory_order_acquire)){
  case 0:return "CP: OFF - Marcar tramo [A]: solicitar captura";
  case 8:return "CP: ADMISION LISTA - cargar Normandy \nMarcar tramo [A]: iniciar con JSON de escena";
@@ -101,21 +169,42 @@ extern "C" void lift_r0v3_ack_status(){
  if(!settled.load(std::memory_order_acquire))return;
  unsigned value=visible.load(std::memory_order_acquire);
  if(value==0||value==4||value==8){admission_request=true;return;}
- if(value==3||value==7||value==5||value==6||value>=256)
+ if(value==9||value==3||value==7||value==5||value==6||value>=256)
   visible.compare_exchange_strong(value,4,std::memory_order_acq_rel);
 }
-extern "C" int lift_r0v3_enabled(){return enabled.load(std::memory_order_acquire);}
+extern "C" int lift_r0v3_enabled(){
+ // Keep actual frame cuts until C0..C3 and one cut after DONE(3) exist.
+ // Non-frame events are still excluded after the selected CP work completes.
+ return enabled.load(std::memory_order_acquire)||(joint_started&&closing&&!joint_end_requested);
+}
 extern "C" void lift_r0v3_fail(uint32_t why) noexcept {if(enabled.load())fail(why);}
 extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) noexcept {
- if(!enabled.load(std::memory_order_acquire))return;
+ if(!enabled.load(std::memory_order_acquire)){
+  if(e&&e->kind==RV_FRAME&&joint_started&&closing&&!joint_end_requested){
+   joint_cut_capture();r0seg_frame();r0p_frame();
+   if(joint_cut_ready()){joint_tail_seen=true;joint_end_capture();}
+  }
+  return;
+ }
  calls.fetch_add(1);
  if(!enabled.load(std::memory_order_acquire)){calls.fetch_sub(1);return;}
+ if(ticket_capture.manual&&e){
+  if(e->kind==RV_BIND){int i=slot_for(e->ticket);if(i<0){calls.fetch_sub(1);return;}auto& slot=ticket_capture.slots[i];
+   if(!e->address){bool duplicate=false;for(unsigned k=0;k<slot.bound;++k)duplicate|=slot.tasks[k]==e->task;
+    if(!e->task||duplicate||slot.bound>=slot.expected){fail(12);calls.fetch_sub(1);return;}slot.tasks[slot.bound++]=e->task;}
+  }
+  if(e->kind==RV_CP_DONE){int i=slot_for(e->ticket);if(i<0){calls.fetch_sub(1);return;}auto& slot=ticket_capture.slots[i];
+   if(!slot.done&& !r0seg_ticket_ok(e->ticket)){fail(13);calls.fetch_sub(1);return;}
+   if(slot.bound!=slot.expected){fail(12);calls.fetch_sub(1);return;}
+   if(!slot.done.exchange(true)&&ticket_capture.completed.fetch_add(1)+1==3){joint_done3_cuts=joint_cuts.load();enabled=false;visible=2;closing=true;}
+  }
+ }
  if(e&&e->kind==RV_BIND&&e->ticket)r0p_bind(e->task,e->ticket);
  if(!e||n>MaxSource||(n&&!bytes)){fail(5);calls.fetch_sub(1);return;}
  const unsigned mode=r0p_mode();
  if(mode==1||mode==2||mode==3||mode==5||mode==6){
   r0p_omit(n);lost_chunks+=n?(n+Chunk-1)/Chunk:1;
-  if(e->kind==RV_FRAME){r0seg_frame();r0p_frame();if(frames.fetch_add(1)+1>=3){enabled=0;visible=2;closing=true;}}
+  if(e->kind==RV_FRAME){joint_cut_capture();r0seg_frame();r0p_frame();if(frames.fetch_add(1)+1>=3&&!ticket_capture.manual){enabled=0;visible=2;closing=true;}}
   calls.fetch_sub(1);return;
  }
  const uint64_t id=ids.fetch_add(1)+1;size_t offset=0;
@@ -132,7 +221,7 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
   if(count)std::memcpy(slot->bytes,static_cast<const unsigned char*>(bytes)+offset,count);
   slot->seq.store(pos+1,std::memory_order_release);offset+=count;
  }while(offset<n);
- if(e->kind==RV_FRAME){r0seg_frame();r0p_frame();}
+ if(e->kind==RV_FRAME){joint_cut_capture();r0seg_frame();r0p_frame();}
  if(e->kind==RV_FRAME&&frames.fetch_add(1)+1>=3){enabled.store(0,std::memory_order_release);{unsigned active=1;visible.compare_exchange_strong(active,2,std::memory_order_release);}closing=true;}
  calls.fetch_sub(1);
 }
@@ -140,11 +229,19 @@ extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
  if(enabled.load()||calls.load())return -1;
  T3077::armed=false;
  if(worker.joinable())worker.join();r0p_end();r0seg_end();
+ joint_end_capture();joint_started=false;joint_end_requested=false;joint_tail_seen=false;epoch=run_epoch;
+ ticket_capture.manual=false;ticket_capture.waiting=false;
  if(!path||!run_epoch||budget<1024){visible.store(6);return -1;}
  visible.store(6);settled.store(true);
  if(r0p_mode()==1||r0p_mode()==2||r0p_mode()==3||r0p_mode()==5||r0p_mode()==6){
   head=tail=ids=calls=frames=lost_chunks=0;failure=0;closing=false;
-  settled=false;visible=1;if(r0p_mode()==6 && explicit_admission_arm)lift_capture_exit_begin(3);r0p_begin(path);r0seg_begin(path,explicit_admission_arm);enabled=1;std::fprintf(stderr,"R0V3 TOTALS_ONLY path=%s.profile.json detail_coverage=0\n",path);return 0;
+  if(explicit_admission_arm&&r0p_mode()==6){
+   ticket_capture.manual=true;ticket_capture.waiting=true;ticket_capture.started=false;ticket_capture.selected=0;ticket_capture.completed=0;ticket_capture.path=path;
+   for(auto& slot:ticket_capture.slots){slot.ticket=0;slot.done=false;slot.bound=slot.expected=0;}
+   settled=false;visible=10;enabled=false;
+   try{worker=std::thread(finish_tickets);}catch(...){ticket_capture.waiting=false;failure=6;visible=262;settled=true;return -1;}return 0;
+  }
+  ticket_capture.manual=false;settled=false;visible=1;joint_begin_capture();r0p_begin(path);r0seg_begin(path,explicit_admission_arm);enabled=1;std::fprintf(stderr,"R0V3 TOTALS_ONLY path=%s.profile.json detail_coverage=0\n",path);return 0;
  }
  partial=std::string(path)+".partial";file=fopen(partial.c_str(),"wbx");if(!file)return -1;
  epoch=run_epoch;disk_limit=budget;written_bytes=128;written=discarded=0;head=tail=ids=calls=frames=lost_chunks=0;failure=0;closing=false;
@@ -154,18 +251,23 @@ extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
  if(fwrite(h,1,sizeof h,file)!=sizeof h||fflush(file)||fsync(fileno(file))){fclose(file);file=nullptr;return -1;}
  settled.store(false);
  try{worker=std::thread(run);}catch(...){fclose(file);file=nullptr;settled.store(true);return -1;}
- r0p_begin(path);r0seg_begin(path,explicit_admission_arm);visible.store(1,std::memory_order_release);enabled.store(1,std::memory_order_release);return 0;
+ joint_begin_capture();r0p_begin(path);r0seg_begin(path,explicit_admission_arm);visible.store(1,std::memory_order_release);enabled.store(1,std::memory_order_release);return 0;
 }
 extern "C" void lift_r0v3_stop(){
+ if(ticket_capture.manual&&ticket_capture.started&&!joint_cut_ready()){
+  lift_capture_io_report("joint_missing_C3_or_post_DONE_cut",EINVAL);
+  unsigned zero=0;failure.compare_exchange_strong(zero,16);visible=256+failure.load();
+ }
+ if(ticket_capture.manual&&!settled){ticket_capture.waiting=false;unsigned zero=0;failure.compare_exchange_strong(zero,10);}
  if(enabled.exchange(0)){unsigned zero=0;if(failure.compare_exchange_strong(zero,10))visible.store(266,std::memory_order_release);}
- closing=true;if(worker.joinable())worker.join();r0p_end();r0seg_end();if(r0p_mode()!=0){visible.store(failure.load()?256+failure.load():7);settled=true;}
+ closing=true;if(worker.joinable())worker.join();joint_end_capture(true);r0p_end();r0seg_end();if(!ticket_capture.manual&&r0p_mode()!=0){visible.store(failure.load()?256+failure.load():7);settled=true;}
 }
 extern "C" void lift_r0v3_arm(){
  if(enabled.load()||!settled.load())return;
  if(!explicit_admission_arm){FILE* scene=fopen("sdmc:/switch/me1-r0v3.scene","rb");if(scene){fclose(scene);visible=8;std::fprintf(stderr,"T3080 admission READY; explicit mark required after scene load\n");return;}}
  FILE* marker=fopen("sdmc:/switch/me1-r0v3.cfg","rb");if(!marker){visible.store(errno==ENOENT?0:260);std::fprintf(stderr,"R0V3 OFF config=%s\n",errno==ENOENT?"absent":"IO_error");return;}char b[3]{};size_t n=fread(b,1,3,marker);bool good=n==2&&(b[0]=='1'||b[0]=='2'||b[0]=='3')&&b[1]=='\n'&&!ferror(marker);if(fclose(marker))good=false;if(!good){visible.store(5);std::fprintf(stderr,"R0V3 OFF invalid_config\n");return;}
  r0p_configure(b[0]=='3'?6:b[0]=='2'?5:0);
- const auto tick=uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
+ const auto tick=lift_capture_reserved_id()?lift_capture_reserved_id():uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
  char path[512],name[96];snprintf(name,sizeof name,"r0v3-%llu.bin",(unsigned long long)tick);
  if(!lift_session_path||!lift_session_path(path,sizeof path,name))snprintf(path,sizeof path,"sdmc:/switch/%s",name);
  const int rc=r0v3_begin(path,tick,256ull*1024*1024);if(!rc && r0p_mode()==0)T3077::SceneFile("sdmc:/switch/me1-r0v3.scene");std::fprintf(stderr,"R0V3 %s path=%s%s epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,(r0p_mode()==5||r0p_mode()==6)?".profile.json":".partial",(unsigned long long)tick);
