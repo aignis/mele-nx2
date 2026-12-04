@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess,json,hashlib,struct,zlib
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3257';O.mkdir(exist_ok=True);B=Path('/tmp/me1-build/t3257');B.mkdir(parents=True,exist_ok=True)
 G=['git','--git-dir='+str(R/'.git')]
-commit=subprocess.check_output(G+['rev-parse','HEAD'],text=True).strip()
+commit=subprocess.check_output(G+['rev-parse','refs/heads/entrega/3257-autobench-hud'],text=True).strip()
 def blob(c,p):return subprocess.check_output(G+['show',c+':'+p]).decode('utf-8-sig')
 def function(s,name):
  a=s.index(name);a=s.rfind('\n',0,a)+1;b=s.index('{',a);i=b+1;depth=1
@@ -65,3 +65,4 @@ for case in ['normal','fail']:
   target=R/'out/png'/('t3257-'+version+'-'+case+'-'+phase+'.png');target.write_bytes(png);images.append(dict(path=str(target),sha256=hashlib.sha256(png).hexdigest()))
 (O/'result.json').write_text(json.dumps(dict(commit=commit,fixture='ac61485c',images=images,commands=commands,limits=__doc__),indent=2))
 print('PASS normal/fail, timer, real writers and rasterized production overlay, visible and hidden monitor')
+
