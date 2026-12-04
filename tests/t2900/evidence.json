@@ -24,5 +24,5 @@
   "canonical_out": "V:/masseffect/me1-sw2/out/t2900-v2",
   "synthetic_source": "V:\\masseffect\\me1-sw2\\out\\t2354-f41\\sources\\guest_modules_synth.s",
   "synthetic_source_sha256": "f745bffc87b22157276b3552d8636b5fa589f45cf3c7a2fa4bb8f7ea302e8038",
-  "objects_manifest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  "object_provenance": "Temporary objects were no longer present when collecting hashes; no object-level provenance PASS claimed. Complete sources, commands, ELF and functional logs retained."
 }
