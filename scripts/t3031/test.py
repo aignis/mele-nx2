@@ -6,7 +6,7 @@ b=Path('/tmp/me1-build/t3031');b.mkdir(parents=True,exist_ok=True)
 git=['git','-C','/mnt/v/masseffect/me1-sw2']
 commit=subprocess.check_output(git+['rev-parse',sys.argv[3]],text=True).strip()
 r=b/'inputs';r.mkdir(parents=True,exist_ok=True)
-paths=['scripts/t3018','scripts/t3031','runtime/switch/source/t2736','renderer/base133/layers/01']
+paths=['scripts/t2736','scripts/t3018','scripts/t3031','runtime/switch/source/t2736','renderer/base133/layers/01']
 with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(git+['archive',commit,*paths]))) as t:t.extractall(r,filter='data')
 cmd=['clang++-19','-std=c++23','-O2','-pthread','-DR0V3_TEST','-I'+str(r/'renderer/base133/layers/01'),str(r/'scripts/t3031/fixture.cpp'),str(r/'runtime/switch/source/t2736/capture.cpp'),str(r/'runtime/switch/source/t2736/profile.cpp'),'-o',str(b/'fixture')]
 inputs=['scripts/t3031/fixture.cpp','runtime/switch/source/t2736/capture.cpp','runtime/switch/source/t2736/profile.cpp','runtime/switch/source/t2736/v2_primitives.h','renderer/base133/layers/01/t3018_profile.h','renderer/base133/layers/01/t2736_hooks.h']
