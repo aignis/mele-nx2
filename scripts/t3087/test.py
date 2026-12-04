@@ -17,7 +17,7 @@ for label, cost in [('control', 10), ('f1', 8)]:
     (run/'t8-telemetry.log').write_text('\n'.join(lines)+'\n')
     records = [dict(schema=1, state='recording', capacity=40000)]
     for frame in range(1,2101):
-        records.append(dict(frame=frame, present_ns=cost*1000000, ticket_wait_ns=3000000, wait_gpu_idle_ns=4000000, other_ns=(cost-7)*1000000, stage=3, result=0, ticket_overflow=0, tickets=[dict(ticket=frame, wait_ns=3000000)]))
+        records.append(dict(frame=frame, present_ns=cost*1000000, ticket_wait_ns=3000000, wait_gpu_idle_ns=4000000, other_ns=(cost-7)*1000000, stage=5, result=0, ticket_overflow=0, tickets=[dict(ticket=frame, wait_ns=3000000)]))
     records.append(dict(state='closed',frames=2100,retained=2100,dropped=0, **{k:sum(r[k] for r in records[1:]) for k in m.KEYS[:3]}))
     trace = run/'present-waits.jsonl'
     def write(rs):
