@@ -8,6 +8,7 @@
 extern uint64_t r0seg_generation_value(void);
 extern void lift_r0v3_request_capture(void);
 extern int lift_scene_observe(unsigned,uint64_t,uint64_t,uint64_t,uint64_t);
+static atomic_flag scene_gate=ATOMIC_FLAG_INIT;
 static atomic_uint reserved,ready;static uint64_t mark_id,mark_ns,capture_id,generation;
 int lift_capture_mark_prepare(unsigned mark,uint64_t ns){
  if(!mark||!ns)return 0;unsigned zero=0;if(!atomic_compare_exchange_strong(&reserved,&zero,1))return 0;
@@ -17,10 +18,18 @@ int lift_capture_mark_prepare(unsigned mark,uint64_t ns){
 void lift_capture_mark_commit(void){
  if(!atomic_load(&reserved)||atomic_load(&ready))return;
  /* Synchronous bounded observation MUST finish before the request can admit B. */
+ while(atomic_flag_test_and_set_explicit(&scene_gate,memory_order_acquire)){}
+ if(atomic_load(&ready)){atomic_flag_clear_explicit(&scene_gate,memory_order_release);return;}
  (void)lift_scene_observe(2,mark_id,mark_ns,capture_id,generation);
- atomic_store_explicit(&ready,1,memory_order_release);lift_r0v3_request_capture();
+ atomic_store_explicit(&ready,1,memory_order_release);
+ atomic_flag_clear_explicit(&scene_gate,memory_order_release);lift_r0v3_request_capture();
 }
-void lift_capture_observe_phase(unsigned phase,uint64_t ns){if(phase<2&&!atomic_load(&reserved))(void)lift_scene_observe(phase,0,ns,0,0);}
+void lift_capture_observe_phase(unsigned phase,uint64_t ns){
+ if(phase>=2||atomic_load(&reserved))return;
+ while(atomic_flag_test_and_set_explicit(&scene_gate,memory_order_acquire)){}
+ if(!atomic_load(&reserved))(void)lift_scene_observe(phase,0,ns,0,0);
+ atomic_flag_clear_explicit(&scene_gate,memory_order_release);
+}
 uint64_t lift_capture_reserved_id(void){return atomic_load_explicit(&ready,memory_order_acquire)?capture_id:0;}
 uint64_t lift_capture_reserved_generation(void){return atomic_load_explicit(&ready,memory_order_acquire)?generation:0;}
 int lift_capture_mark_ready(void){return atomic_load_explicit(&ready,memory_order_acquire)!=0;}

@@ -13,7 +13,7 @@
 #include <thread>
 #include <sys/resource.h>
 #include <signal.h>
-extern "C" void bank_mode(const char*);extern "C" void bank_init();extern "C" unsigned bank_open();extern "C" const char* lift_r0v3_status_text();
+extern "C" void bank_trace_start();extern "C" void bank_mode(const char*);extern "C" void bank_init();extern "C" unsigned bank_open();extern "C" const char* lift_r0v3_status_text();
 extern "C" void bank_present_begin(uint64_t);extern "C" void bank_present_end();
 static uint64_t now=100;static void key(uint32_t b){lift_overlay_runtime_input(b,now++);}static void tap(uint32_t b){key(b);key(0);}
 extern "C" int lift_session_path(char* out,size_t size,const char* name){snprintf(out,size,"sdmc:/switch/%s",strcmp(name,"joint-main.jsonl")==0||strncmp(name,"scene-",6)==0?name:"capture.bin");return 1;}
@@ -23,11 +23,12 @@ void Gpu::Drain(unsigned stop){auto& tasks=mapped_queues[0].submits;while(!tasks
 }}
 int main(int argc,char** argv){assert(argc==2);std::string mode=argv[1];bank_mode(argv[1]);
  std::filesystem::create_directories("sdmc:/switch");std::ofstream("sdmc:/switch/me1-r0v3.cfg")<<"3\n";std::ofstream("sdmc:/switch/me1-r0v3.scene")<<"manual\n";
- lift_r0v3_arm();T2004::Queue<Gpu> q;Gpu gpu;bool fault=false;uint32_t words[]={0xc0021000,0x68750001,0x31303041,0};LiftVcSpan d{0x500000,words,4};
+ bank_trace_start();lift_r0v3_arm();T2004::Queue<Gpu> q;Gpu gpu;bool fault=false;uint32_t words[]={0xc0021000,0x68750001,0x31303041,0};LiftVcSpan d{0x500000,words,4};
  auto submit=[&]{q.Enqueue(gpu,fault,&d,1,nullptr,0,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr,[](uint64_t,size_t){return true;});assert(!fault);lift_joint_admit(gpu.cp_submit_requested);};
  submit();if(mode=="inflight")bank_present_begin(1);assert(gpu.cp_submit_requested==101); // old A, before generation
  lift_capture_observe_phase(0,20);lift_capture_observe_phase(1,30);bank_init();key(OVERLAY_ZL|OVERLAY_ZR|OVERLAY_MINUS);now+=1000000000ull;key(OVERLAY_ZL|OVERLAY_ZR|OVERLAY_MINUS);key(0);for(int i=0;i<3;i++)tap(OVERLAY_DOWN);tap(OVERLAY_A);lift_r0v3_poll_capture();tap(OVERLAY_B);assert(!bank_open());
  assert(std::filesystem::exists("sdmc:/switch/scene-mark.json"));
+ if(mode=="noobs"){submit();bank_present_begin(2);lift_joint_wait(102);lift_r0v3_stop();bank_present_end();assert(lift_capture_exit_closed());assert(lift_capture_exit_error());assert(strstr(lift_r0v3_status_text(),"incompleta"));puts("PASS no observations - all seven writers retired");return 0;}
  for(uint64_t t=102;t<=104;++t){
   submit();if(mode=="inflight"&&t==102)bank_present_end();bank_present_begin(t-100);lift_joint_wait(t);
   if(mode=="writefail"&&t==104){signal(SIGXFSZ,SIG_IGN);rlimit r{512,512};assert(!setrlimit(RLIMIT_FSIZE,&r));}

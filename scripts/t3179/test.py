@@ -3,7 +3,7 @@ import subprocess,json,importlib.util
 W=Path(__file__).resolve().parents[2];G=['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git']
 # Reuse the production CP bank; alter only mocked presentation/GPU boundaries.
 source=(W/'scripts/t3157/integration.py').read_text();source=source[:source.rindex('exec(compile(')];ctx={'__file__':str(__file__),'__name__':'build_template'};exec(compile(source,'CP-template','exec'),ctx);s=ctx['s']
-s=s.replace("['complete','cut','writefail']","['complete','two-cuts','five-cuts','cpuerror','cut','writefail','inflight']")
+s=s.replace("['complete','cut','writefail']","['complete','two-cuts','five-cuts','cpuerror','noobs','cut','writefail','inflight']")
 s=s.replace('out/t3157','out/t3179').replace('/tmp/me1-build/t3157','/tmp/me1-build/t3179')
 a="subprocess.check_output(['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git','show','3b6aef24:scripts/t3147/fixture.cpp'],text=True)"
 s=s.replace(a,"(TASK/'scripts/t3179/fixture.cpp').read_text()")
@@ -30,8 +30,8 @@ cp_spec=importlib.util.spec_from_file_location('cp_reader',W/'scripts/t3157/read
 reports=[]
 for row in tests['results']:
  run=Path(row['run']);mode=row['mode'];trace=run/'sdmc:/switch/joint-main.jsonl'
- if mode=='writefail':
-  assert 'WRITE FAILED' in (run/'bank.log').read_text();reports.append(dict(mode=mode,status='INCOMPLETE_IO'));continue
+ if mode in ['writefail','noobs']:
+  assert mode=='noobs' or 'WRITE FAILED' in (run/'bank.log').read_text();reports.append(dict(mode=mode,status='INCOMPLETE_IO'));continue
  rows=[json.loads(line)for line in trace.read_text().splitlines()];assert rows[0]['kind']=='identity';identity=rows[0];scene=json.loads((run/'sdmc:/switch/scene-mark.json').read_text());assert all(identity[k]==scene[k] for k in ['build','run','marker','capture','generation'])
  assert scene['memory_anchors_match']==0 and scene['not_performance_data']
  cuts=[r for r in rows if r['kind']=='cut'];expected={'two-cuts':2,'five-cuts':5}.get(mode,3);assert len(cuts)==expected

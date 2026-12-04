@@ -41,7 +41,7 @@ if resume:
   if not all(sha(x['local_path'])==x['sha256_after']==x['git_blob_sha256'] for x in rec['sources']+rec['headers']):continue
   oldrows.append(dict(member=name,path=str(obj),sha256=sha(obj),receipt=str(receipt),receipt_sha256=sha(receipt),source=str(r/path),source_sha256=sha(r/path)))
  units=[u for u in units if u['unit'] not in {x['member'] for x in oldrows}]
-recipe.update(task='T3169',source_commit=c,source_repo=str(repo),units=units,remote=remote)
+recipe.update(task='T3179',source_commit=c,source_repo=str(repo),units=units,remote=remote)
 (o/'recipe.json').write_text(json.dumps(recipe,indent=2))
 s=(r/'scripts/t2538/build.py').read_text().replace('out/t2538',o.relative_to(repo).as_posix()).replace('/tmp/me1-build/t2538',str(b));exec(compile(s,'t3018-build','exec'))
 
