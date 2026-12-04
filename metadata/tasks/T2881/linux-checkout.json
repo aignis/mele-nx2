@@ -1,0 +1,101 @@
+{
+  "task": "T2881",
+  "authorized_head": "3ac799c4076e396d1bea21c45256d87843668568",
+  "checkout": "/home/icasula/t2881-clean-3ac799c4",
+  "commands": [
+    {
+      "label": "linux-clone",
+      "argv": [
+        "git",
+        "clone",
+        "--shared",
+        "--no-checkout",
+        "/mnt/v/masseffect/me1-sw2",
+        "/home/icasula/t2881-clean-3ac799c4"
+      ],
+      "cwd": null,
+      "returncode": 0,
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2881/linux-clone.log"
+    },
+    {
+      "label": "linux-checkout",
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "3ac799c4076e396d1bea21c45256d87843668568"
+      ],
+      "cwd": "/home/icasula/t2881-clean-3ac799c4",
+      "returncode": 0,
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2881/linux-checkout.log"
+    },
+    {
+      "label": "linux-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/icasula/t2881-clean-3ac799c4",
+      "returncode": 0,
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2881/linux-head.log"
+    },
+    {
+      "label": "linux-clean-before",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/home/icasula/t2881-clean-3ac799c4",
+      "returncode": 0,
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2881/linux-clean-before.log"
+    },
+    {
+      "label": "linux-recipe",
+      "argv": [
+        "python3",
+        "scripts/t2881/reproduce.py",
+        "--repo",
+        "/home/icasula/t2881-clean-3ac799c4",
+        "--assets",
+        "/mnt/v/masseffect/me1-sw2",
+        "--commit",
+        "d7b13d23afe27b5061d205ab4aa0c4578e9e005b",
+        "--out",
+        "/mnt/v/masseffect/me1-sw2/out/t2881/clean-run"
+      ],
+      "cwd": "/home/icasula/t2881-clean-3ac799c4",
+      "returncode": 1,
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2881/linux-recipe.log"
+    },
+    {
+      "label": "linux-clean-after",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/home/icasula/t2881-clean-3ac799c4",
+      "returncode": 0,
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2881/linux-clean-after.log"
+    }
+  ],
+  "utc": "2026-12-04T06:30:13.540395+00:00",
+  "recipe_returncode": 1,
+  "first_error": "Traceback (most recent call last):\n  File \"/home/icasula/t2881-clean-3ac799c4/scripts/t2881/reproduce.py\", line 79, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/home/icasula/t2881-clean-3ac799c4/scripts/t2881/reproduce.py\", line 46, in main\n    if git('rev-parse','HEAD').decode().strip()!=commit:raise ValueError('Checkout must be at requested commit')\n                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Checkout must be at requested commit\n",
+  "git_distinct_paths": [],
+  "status": "RECIPE_FAILED_FIRST_ERROR_PRESERVED",
+  "evidence_sha256": {
+    "linux-clone.log": "28512a71515ecafc9b8e07424db806ba50d349a8fe231392bebb0ca74128e537",
+    "linux-checkout.log": "b46f44c6f91c791124906c10aa7bee18497be6a840197b03ba38d25c880d8f69",
+    "linux-head.log": "826a73d9b768d59ed67b4a5f928d191e3a886d7ac155f52247b0dc3134f12e18",
+    "linux-clean-before.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "linux-recipe.log": "84520265c2d45ddf9ef748c24bdac76c9ac4b361a3940aba7bad66eca455ccd3",
+    "linux-clean-after.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "free_bytes": {
+    "C:/": 257149460480,
+    "V:/": 160743292928
+  }
+}
