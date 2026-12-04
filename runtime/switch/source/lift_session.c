@@ -103,7 +103,6 @@ void lift_session_boot_trace(const char *operation, int64_t result, int error,
 static int boot_observing;
 /* Caller owns profile_lock. Errors are sticky and independent of the failed write. */
 static void telemetry_report(const char *stage, int code, int profile_error) {
-    if (!code) code = EIO;
     lift_capture_io_report(stage,code);
     __atomic_store_n(&telemetry_errno, code, __ATOMIC_RELEASE);
     if (profile_error) __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE);
@@ -279,17 +278,25 @@ static int session_path_line(const char *path, const char *kind) {
     if(partial_fd>=0 && !strcmp(path,reserved_partial_path)) {
         if(boot_observing)lift_session_boot_trace("begin.reuse",partial_fd,0,path);
         int ok=session_line(kind,partial_fd);
+        int first=ok?0:errno;
         int rc=fsync(partial_fd);
-        if(boot_observing)lift_session_boot_trace("begin.fsync",rc,rc?errno:0,path);
+        int error=rc?errno:0;if(rc && ok)first=error;
+        if(boot_observing)lift_session_boot_trace("begin.fsync",rc,error,path);
+        if(!ok || rc)errno=first;
         return ok && rc==0;
     }
     if(boot_observing)lift_session_boot_trace("begin.open.enter",0,0,path);
     int fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
     if(boot_observing)lift_session_boot_trace("begin.open",fd,fd<0?errno:0,path);
     if(fd<0) return 0;
-    int ok=session_line(kind,fd);
-    int rc=fsync(fd);if(boot_observing)lift_session_boot_trace("begin.fsync",rc,rc?errno:0,path);if(rc)ok=0;
-    rc=close(fd);if(boot_observing)lift_session_boot_trace("begin.close",rc,rc?errno:0,path);if(rc)ok=0;
+    int ok=session_line(kind,fd), first=ok?0:errno;
+    int rc=fsync(fd), error=rc?errno:0;
+    if(boot_observing)lift_session_boot_trace("begin.fsync",rc,error,path);
+    if(rc){if(ok)first=error;ok=0;}
+    rc=close(fd);error=rc?errno:0;
+    if(boot_observing)lift_session_boot_trace("begin.close",rc,error,path);
+    if(rc){if(ok)first=error;ok=0;}
+    if(!ok)errno=first;
     return ok;
 #endif
 }
@@ -372,13 +379,21 @@ void lift_session_attach_log(int fd) {
 }
 
 static void sync_dir(const char *path) {
- int fd=open(path,O_RDONLY); int rc=-1, err=0;
- if(fd>=0) {rc=fsync(fd); if(rc)err=errno; close(fd);} else err=errno;
- lift_session_boot_trace("dir.fsync",rc,err,path);
+ int saved=errno, first=0, failed=0;
+ int fd=open(path,O_RDONLY);
+ if(fd<0){failed=1;first=errno;lift_session_boot_trace("dir.open",fd,first,path);}
+ else {
+  int rc=fsync(fd), error=rc?errno:0;
+  if(rc){failed=1;first=error;}
+  lift_session_boot_trace("dir.fsync",rc,error,path);
+  rc=close(fd);error=rc?errno:0;
+  if(rc){if(!failed)first=error;failed=1;lift_session_boot_trace("dir.close",rc,error,path);}
+ }
 #ifdef __SWITCH__
  Result commit=fsdevCommitDevice("sdmc");
  if(R_FAILED(commit))lift_session_boot_trace("dir.commit",(int64_t)commit,0,path);
 #endif
+ errno=failed?first:saved;
 }
 /* Only this startup path creates directories. mkdir is the collision test and
  * reservation in one operation; stat-before-create would allow two starters. */
@@ -521,10 +536,14 @@ int lift_pf_write(const void*data,size_t n,void*ctx){
  return ok;
 }
 void lift_pf_close(int complete){
- int ok=1;
- if(pf_fd>=0){if(fsync(pf_fd))ok=0;if(close(pf_fd))ok=0;pf_fd=-1;}
- if(complete&&ok){if(rename(pf_partial,pf_complete))ok=0;else sync_dir(pf_complete);}
- if(!complete||!ok)lift_session_boot_trace("profiler.partial",-1,ok?0:errno,pf_partial);
+ int ok=1, first=0;
+ if(pf_fd>=0){
+  if(fsync(pf_fd)){first=errno;ok=0;}
+  if(close(pf_fd)){if(ok)first=errno;ok=0;}pf_fd=-1;
+ }
+ if(complete&&ok){if(rename(pf_partial,pf_complete)){first=errno;ok=0;}else sync_dir(pf_complete);}
+ if(!complete||!ok)lift_session_boot_trace("profiler.partial",-1,ok?0:first,pf_partial);
+ if(!ok)errno=first;
 }
 
 /* After final log flush: all aliases are invalidated before closing. */

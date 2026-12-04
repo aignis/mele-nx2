@@ -104,10 +104,33 @@ void lift_terminal_indirect(const char *event,uint64_t rip,uint64_t from,uint64_
 }
 void lift_terminal_fault(uint64_t pc,uint64_t lr,uint64_t far,uint64_t esr){Text t={{0},0};xfield(&t,"pc",pc);xfield(&t,"lr",lr);xfield(&t,"far",far);xfield(&t,"esr",esr);lift_terminal_record("cpu_exception",t.data,t.n);}
 static int contains(const char *p,size_t n,const char *needle){size_t m=strlen(needle);for(size_t i=0;m<=n && i<=n-m;i++)if(!memcmp(p+i,needle,m))return 1;return 0;}
+/* Stdio may deliver the tag, operation and numeric value in separate writes.
+ * Accumulate per thread, without allocation or recursive stderr logging. */
+static _Thread_local struct { char data[PAYLOAD_SIZE]; size_t n; unsigned busy, continued; } stderr_line;
+static int critical_line(const char *p,size_t n){
+ static const char *keys[]={"ERROR","Error","error","FATAL","fatal","abort","terminate","what():","assert","ASSERT","NO_ENTRY","HLE_LIMIT","UNMAPPED","STACK_CHK","DeviceLost","device lost","OutOf","OOM"};
+ for(unsigned i=0;i<sizeof(keys)/sizeof(keys[0]);i++)if(contains(p,n,keys[i]))return 1;
+ return 0;
+}
 void lift_terminal_stderr(const char *p,size_t n){
- int saved=errno;static const char *keys[]={"ERROR","Error","error","FATAL","fatal","abort","terminate","what():","assert","ASSERT","NO_ENTRY","HLE_LIMIT","UNMAPPED","STACK_CHK","DeviceLost","device lost","OutOf","OOM"};
- for(unsigned i=0;i<sizeof(keys)/sizeof(keys[0]);i++)if(contains(p,n,keys[i])){lift_terminal_record("stderr_critical",p,n);break;}
- errno=saved;
+ int saved=errno;
+ if(!p || stderr_line.busy){errno=saved;return;}
+ stderr_line.busy=1;
+ for(size_t i=0;i<n;i++){
+  if(p[i]=='\n'){
+   if(stderr_line.continued || critical_line(stderr_line.data,stderr_line.n))
+    lift_terminal_record(stderr_line.continued?"stderr_line_continuation":"stderr_critical",stderr_line.data,stderr_line.n);
+   stderr_line.n=0;stderr_line.continued=0;
+  }else{
+   if(stderr_line.n==sizeof(stderr_line.data)){
+    /* Explicit chunks preserve every byte of oversized lines; never silently truncate. */
+    lift_terminal_record("stderr_line_overflow",stderr_line.data,stderr_line.n);
+    stderr_line.n=0;stderr_line.continued=1;
+   }
+   stderr_line.data[stderr_line.n++]=p[i];
+  }
+ }
+ stderr_line.busy=0;errno=saved;
 }
 static uint64_t caller(const uint64_t *a,const unsigned char *g,uint64_t size){uint64_t v=0;if(g && a[7]<=size && size-a[7]>=8)memcpy(&v,g+a[7],8);return v;}
 static int selected(const char *name){return name && (!strncmp(name,"sceSaveData",11)||strstr(name,"Dialog")!=NULL);}
