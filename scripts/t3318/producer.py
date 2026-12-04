@@ -22,6 +22,9 @@ for gp in ['runtime/switch/source/lift_capture_exit.c','runtime/switch/source/li
  dest=S/gp;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(subprocess.check_output(G+['show','entrega/3298-switch-readback:'+gp]));pins[gp]='entrega/3298-switch-readback'
 for gp in ['runtime/switch/source/t2736/capture.cpp','runtime/switch/source/lift_capture_context.c','runtime/switch/source/lift_capture_context.h','runtime/switch/source/lift_off_bench.c','runtime/switch/source/lift_off_bench.h','runtime/switch/source/lift_autobench.c','runtime/switch/source/lift_autobench.h','tests/t3304/producer.cpp','runtime/switch/source/t3318_clock.h','runtime/switch/source/t3161_joint.cpp','runtime/switch/source/t3161_joint.h','runtime/switch/source/t2736/cpu_sample.cpp','runtime/switch/source/t2736/segments.inc']:
  dest=S/gp;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(subprocess.check_output(G+['show',c+':'+gp]));pins[gp]=c
+# Coordinator source dependencies pinned to its accredited producer test.
+for gp in ['runtime/switch/source/t2736/capture.cpp','runtime/switch/source/lift_capture_context.c','runtime/switch/source/lift_capture_context.h','runtime/switch/source/lift_off_bench.c','runtime/switch/source/lift_off_bench.h']:
+ (S/gp).write_bytes(subprocess.check_output(G+['show','78aeba31:'+gp]));pins[gp]='78aeba31'
 probe=B/'exit_probe.c';probe.write_text('#include "'+str(S/'runtime/switch/source/lift_capture_exit.c')+'"\nvoid bank_counts(unsigned *e,unsigned*s,unsigned*f,unsigned*o){*e=atomic_load(&expected);*s=atomic_load(&started);*f=atomic_load(&finished);*o=atomic_load(&opened);}' )
 C=[S/'runtime/switch/source'/(n+'.c')for n in ['lift_capture_context','lift_off_bench','lift_autobench']]+[probe]
 CPP=[S/'runtime/switch/source/t2736'/n for n in ['capture.cpp','profile.cpp','cpu_sample.cpp']]+[S/'runtime/switch/source'/n for n in ['t3161_joint.cpp','t3187_frame.cpp']]+[S/'tests/t3304/producer.cpp']
