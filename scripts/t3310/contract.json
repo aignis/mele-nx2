@@ -1,0 +1,16 @@
+﻿{
+  "schema": "T3305-system-tick-v1",
+  "status": "Reader contract implemented; runtime producer binding pending",
+  "identity_fields": ["build", "run", "marker", "phase", "epoch", "generation"],
+  "clock_fields": ["source=system_tick", "frequency_hz>0", "origin", "origin_verified=true", "origin_evidence", "offset_ticks=0"],
+  "phase_bounds": "Two original system ticks delimiting one phase, never converted from a different unaccredited clock",
+  "interval_fields": ["unique id", "role=main|cp", "identity", "begin", "end"],
+  "endpoint_fields": ["identity", "clock", "before_tick", "after_tick", "cpu_ticks", "cpu_frequency_hz equal to system tick frequency", "cpu_rc=0", "thread{handle,tid,generation}"],
+  "query_bounds": "before_tick <= CPU query instant <= after_tick; begin.after <= end.before. Retain all original values.",
+  "closure": ["closed=true", "loss=0"],
+  "native_join": "T3299 spec common_clock_trace plus phase/epoch; T3303 spec common_clock_traces maps OFF/joint to original files registered as common_clock_trace artifacts in their own phase ledger.",
+  "concurrency_bounds_ticks": "Pair lower=max(0,min(end.before)-max(begin.after)); upper=max(0,min(end.after)-max(begin.before)). Total is union length of complete intersections, not sum of overlapping pairs.",
+  "CPU": "Retain original whole interval delta and frequency. No interpolation, prorating or allocation to clipped/intersection windows. Cross-phase/cross-boundary segment is incomplete and excluded.",
+  "interpretation": ["Outstanding work is ticket state, not CPU consumed.", "Scope concurrency includes sleeping/blocked time.", "Exact simultaneous execution duration unknown without scheduler events.", "Query uncertainty preserved as endpoint bounds and concurrency range.", "Accredited common clock requires evidence; matching numeric timestamps is insufficient."],
+  "interfaces_pending": ["Runtime producers must emit this contract or an explicit lossless adapter must be agreed; legacy wall_ns fields alone are insufficient.", "Scene/image coverage remains independently gated."]
+}
