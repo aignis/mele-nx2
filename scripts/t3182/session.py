@@ -1,4 +1,4 @@
-﻿"""T3137 lifecycle with available current CP writers. Final joint runner pending.
+"""T3137 lifecycle with available current CP writers. Final joint runner pending.
 python scripts/t3182/session.py OUTPUT_DIR
 Writes original producer files and a manifest for T3181, always incomplete until
 joint hooks/exporter/session identity/HUD are supplied by the final producers.
@@ -35,5 +35,9 @@ def session(out):
  report=dict(task='T3182',status='AVAILABLE_CP_PATH_PASS_JOINT_DEPENDENCY_MISSING',reused='T3137 f717aeeb fixture; regenerated overlay facade and current CP writer sources',harness_sha256={n:sha(old/n) for n in ('bank-trigger.cpp','bank-facade.c')},steps=['synthetic menu/load:9 premark frames','real overlay mark','three tickets110/111/112','ordered CP writer stop'],first_dependency=dict(stage='mark/capture begin',missing='E3 joint begin/cut/end + exclusive exporter in current capture producer; no main/present identity stream emitted'),not_executed=['joint-session finalization','revision-carrying final HUD present','launcher return'],source_hashes={p:sha(src/p) for p in ('t2736/capture.cpp','t2736/profile.cpp','t2736/cpu_sample.cpp','t2736/segments.inc','lift_overlay.c','lift_capture_exit.c')},producer_files={str(p.relative_to(run)):sha(p) for p in run.rglob('*') if p.is_file()},segments_run=str(run),nro_sha256=None,limitations=['Harness graphics/menus/scene and main sampler marker sink simulated; no physical Normandy or NRO execution','Current source CP writers compiled, but not yet bound to final joint NRO objects','No stitching of separate T3161/T3157 traces into a supposed single session'])
  (out/'manifest.json').write_text(json.dumps(report,indent=2)+'\n');print(report['status']);return report
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('output',type=Path);a=p.parse_args();session(a.output);raise SystemExit(2)
+ p=argparse.ArgumentParser();p.add_argument('output',type=Path);p.add_argument('--candidate-report',type=Path);a=p.parse_args()
+ if a.candidate_report:
+  report=json.loads(a.candidate_report.read_text());assert sha(report['nro'])==report['nro_sha256'];assert report['NRO_executed'] is False;print(report['status']);print('Producer session only; no NRO boot, graphics or Horizon return accredited');raise SystemExit(2)
+ session(a.output);raise SystemExit(2)
+
 
