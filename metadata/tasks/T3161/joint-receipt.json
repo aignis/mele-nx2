@@ -1,0 +1,230 @@
+{
+  "task": "T3161",
+  "status": "OBJECTS_READY_CAPTURE_HOOKS_PENDING",
+  "control": {
+    "path": "out/t2643/F4-V1-T2592-ME1.nro",
+    "sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+    "identity_path": "out/t2643/identity.json",
+    "identity_sha256": "40103e1de28d698c72dd1afc42f2948250d32c7a428cb0c195f369eb13f6e970",
+    "selected_inputs": 538,
+    "driver": [
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2602/driver/lib/libouncevk.a",
+        "sha256": "64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568"
+      }
+    ]
+  },
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3161-joint-build/backend.cpp.o",
+      "sha256": "c1b974dd8e2b15f9c18d82fc2f6a1249ae5b138aea0802dcb74ff2b7bd7dc3e2",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3161-joint-build/backend.cpp.o.receipt.json",
+      "receipt_sha256": "680051f905e9d6e8bd992bc70500681a63d143b7fe94cafaa13ff081be9f8897",
+      "source": "/tmp/me1-build/t3161-joint-switch/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "ba6cf5c148f0dd04ff5407bfe40b2a9c0359a4f27e87ba8114c11ee28d4bd3e1",
+      "source_commit": "06e20d19e3931d36bc84654e01fae35483e42b85"
+    },
+    {
+      "member": "t3161_joint.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3161-joint-build/t3161_joint.o",
+      "sha256": "a005b21334a434e65e7b5dea9f88aa67d8942234251405fd65c39eec9ee02920",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3161-joint-build/t3161_joint.o.receipt.json",
+      "receipt_sha256": "0517dc794a2c7395d75d236e7799b1a86de630abae8dee3946f34f0ae1c10e50",
+      "source": "/tmp/me1-build/t3161-joint-switch/source/runtime/switch/source/t3161_joint.cpp",
+      "source_sha256": "4ec22775493176ccb9a6be18a3bbbf9f30ebf6de8ea6509c4f23731dc4937512",
+      "source_commit": "06e20d19e3931d36bc84654e01fae35483e42b85"
+    },
+    {
+      "member": "lift_threads.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3161-joint-build/lift_threads.o",
+      "sha256": "614526bbc71c363f164576d7167e61ee36035b8a22892754496a99253a8d05c6",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3161-joint-build/lift_threads.o.receipt.json",
+      "receipt_sha256": "ba5db6b0edbec21ba9447cab328b7a20bf73236ea65df314f32c339a399c9e8a",
+      "source": "/tmp/me1-build/t3161-joint-switch/source/runtime/switch/source/lift_threads.c",
+      "source_sha256": "c1a703da09770930c3e8f3255ed9874234c998533cb32e8990bad282f4070609",
+      "source_commit": "6a5852dbca289134217cfbc695b12ddb936abf5e"
+    },
+    {
+      "member": "lift_session.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3161-build/lift_session.o",
+      "sha256": "a70021df7c6f790057698ff88a37418b7fade174902208f77b106880719d39ef",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3161-build/lift_session.o.receipt.json",
+      "receipt_sha256": "44e9940da23546c0b0160b6d3e5779e96586d851aadc5b968d96220b9057880b",
+      "source": "/tmp/me1-build/t3161-switch/source/runtime/switch/source/lift_session.c",
+      "source_sha256": "a3d595a3d26867a85b0b5eaa64b9b6e121b986f1985a2615ce7820830ef182e2",
+      "source_commit": "466f35cf037135321a98f3b4fd7eecb88f8cd0a0"
+    },
+    {
+      "member": "lift_profile_integration.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3161-build/lift_profile_integration.o",
+      "sha256": "8f5db883e08fd63d55150dd9df5b21018e2ef32085c8d0a6a0866ad0da755029",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3161-build/lift_profile_integration.o.receipt.json",
+      "receipt_sha256": "1e18f19073be4ff2d0f2e61a27d1e553f000256f4dfdc649c11f191d2b703fd1",
+      "source": "/tmp/me1-build/t3161-switch/source/runtime/switch/source/lift_profile_integration.c",
+      "source_sha256": "5f4c375b4372bd0f32bc73b9386f3fc9dc448fb675b8c59e07cd52934cd82c9d",
+      "source_commit": "466f35cf037135321a98f3b4fd7eecb88f8cd0a0"
+    }
+  ],
+  "substitutions": [
+    {
+      "archive": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/libvideocore-f2.a",
+      "archive_sha256": "c39c5846ddac01e902a4a15c75c0e75d1e44a327c702003aa2bdfd1dbb838579",
+      "member": "backend.cpp.o",
+      "old_member_sha256": "d6ac50747396f082091d43dbff7a8088ec630b8a3a4228312d8e537e491eaf0d",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3161-joint-build/backend.cpp.o",
+      "new_sha256": "c1b974dd8e2b15f9c18d82fc2f6a1249ae5b138aea0802dcb74ff2b7bd7dc3e2"
+    },
+    {
+      "add": "/mnt/v/masseffect/me1-sw2/out/t3161-joint-build/t3161_joint.o",
+      "sha256": "a005b21334a434e65e7b5dea9f88aa67d8942234251405fd65c39eec9ee02920"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_threads.o",
+      "old_sha256": "045ae5d26de0607a3e6fa25c38e3b1e7f77751531fcec146b9585292872ac55f",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3161-joint-build/lift_threads.o",
+      "new_sha256": "614526bbc71c363f164576d7167e61ee36035b8a22892754496a99253a8d05c6"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_session.o",
+      "old_sha256": "e876adeb343bd9df3ee3fcd85b9249d0a42f99d290fe7164495e2e3189211f80",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3161-build/lift_session.o",
+      "new_sha256": "a70021df7c6f790057698ff88a37418b7fade174902208f77b106880719d39ef"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_profile_integration.o",
+      "old_sha256": "14c58435734e36d8ad1b873983a71444c33bcf417bf9129d22d10ea7d42c0dab",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3161-build/lift_profile_integration.o",
+      "new_sha256": "8f5db883e08fd63d55150dd9df5b21018e2ef32085c8d0a6a0866ad0da755029"
+    }
+  ],
+  "replace_partial_backend": true,
+  "output": "joint-main.jsonl via lift_session_path",
+  "hooks": [
+    "lift_joint_begin(capture_id) at actual capture begin",
+    "lift_joint_cut(capture_id,zero_based_cut_id) next to both r0seg_frame/r0p_frame RV_FRAME paths",
+    "lift_joint_end() at final capture drain/stop; deferred until active presentation completes"
+  ],
+  "reader": "python scripts/t3161/analyze_joint.py <joint-main.jsonl> <result.json>",
+  "qemu": "out/t3161-joint/result.json",
+  "limits": [
+    "Capture hooks must be composed with final E3 source, not alternate ancestry",
+    "ABI T3150 retained; inherited input source-object coverage partial",
+    "Mark-inflight and ambiguous first edge remain explicitly incomplete; main intervals still report raw deltas",
+    "No final NRO, reader boot-to-exit or gameplay status legibility attested"
+  ],
+  "qemu_result": {
+    "status": "PASS",
+    "trace": "/mnt/v/masseffect/me1-sw2/out/t3161-joint/joint-1796394484924199222.jsonl",
+    "deltas": [
+      {
+        "cpu_ticks": 0,
+        "wall_ns": 1000
+      },
+      {
+        "cpu_ticks": 50,
+        "wall_ns": 1000
+      }
+    ],
+    "tickets": [
+      {
+        "kind": "present",
+        "generation": 1,
+        "present_id": 2,
+        "state": 1,
+        "admitted": [
+          1,
+          2
+        ],
+        "waited": [
+          2
+        ],
+        "admitted_overflow": 0,
+        "waited_overflow": 0
+      },
+      {
+        "kind": "present",
+        "generation": 1,
+        "present_id": 3,
+        "state": 1,
+        "admitted": [
+          3,
+          4
+        ],
+        "waited": [
+          3,
+          4
+        ],
+        "admitted_overflow": 0,
+        "waited_overflow": 0
+      }
+    ]
+  },
+  "reader_result": {
+    "status": "INCOMPLETE_OR_AMBIGUOUS",
+    "trace_sha256": "9aae68cbc99521c24b6a3e28fdb0ff2aced702a5ce51086ef684552d3817f945",
+    "errors": [],
+    "intervals": [
+      {
+        "begin_cut": 0,
+        "end_cut": 1,
+        "handle": 7,
+        "frequency": 1000000000,
+        "cpu_ticks": 0,
+        "cpu_ns": 0,
+        "wall_ns": 1000,
+        "eligible": true,
+        "reasons": [],
+        "association_eligible": false,
+        "association_reasons": [
+          "open_present_edge"
+        ]
+      },
+      {
+        "begin_cut": 1,
+        "end_cut": 2,
+        "handle": 7,
+        "frequency": 1000000000,
+        "cpu_ticks": 50,
+        "cpu_ns": 50,
+        "wall_ns": 1000,
+        "eligible": true,
+        "reasons": [],
+        "association_eligible": true,
+        "association_reasons": []
+      }
+    ],
+    "presentations": [
+      {
+        "generation": 1,
+        "present_id": 2,
+        "admitted": [
+          1,
+          2
+        ],
+        "waited": [
+          2
+        ],
+        "eligible": true,
+        "reasons": []
+      },
+      {
+        "generation": 1,
+        "present_id": 3,
+        "admitted": [
+          3,
+          4
+        ],
+        "waited": [
+          3,
+          4
+        ],
+        "eligible": true,
+        "reasons": []
+      }
+    ],
+    "scope": "Main thread CPU between actual consecutive RV_FRAME cuts. Wall/CP/waits overlap; do not sum. No integer-ID equivalence inferred."
+  },
+  "e3_observed_commit": "2016f487",
+  "e3_observation": "No overlapping changed source with compiled backend/session/integration/threads/joint; capture.cpp needs begin/cut/end hooks. Final E3 commit not confirmed."
+}

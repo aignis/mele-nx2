@@ -1,6 +1,11 @@
 from pathlib import Path
 import json,hashlib,subprocess
-R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3161-joint-build';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();j=lambda p:json.loads(Path(p).read_text());old=j(R/'out/t3161-build/handoff.json');new=j(O/'objects.json');rows=new['objects']+[r for r in old['objects'] if r['member']!='backend.cpp.o'];identity=j(R/'out/t2643/identity.json')['selected']['switch'];subs=[]
+R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3161-joint-build';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();j=lambda p:json.loads(Path(p).read_text());old=j(R/'out/t3161-build/handoff.json');new=j(O/'objects.json');rows=[]
+for directory,names in [(O,['backend.cpp.o','t3161_joint.o','lift_threads.o']),(R/'out/t3161-build',['lift_session.o','lift_profile_integration.o'])]:
+ for name in names:
+  recpath=directory/(name+'.receipt.json');rec=j(recpath);src=rec['sources'][0];obj=directory/name
+  rows.append(dict(member=name,path=str(obj),sha256=sha(obj),receipt=str(recpath),receipt_sha256=sha(recpath),source=src['local_path'],source_sha256=src['sha256_after']))
+identity=j(R/'out/t2643/identity.json')['selected']['switch'];subs=[]
 for row in rows:
  assert sha(row['path'])==row['sha256'];rec=j(row['receipt']);assert rec['compile_returncode']==0 and rec['object']['sha256']==row['sha256'];assert all(e['git_blob_sha256']==e['sha256_before']==e['sha256_after'] for e in rec['sources']+rec['headers']);row['source_commit']=rec['sources'][0]['commit']
  name=row['member']
