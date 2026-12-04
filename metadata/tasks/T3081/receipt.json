@@ -1,0 +1,154 @@
+{
+  "task": "T3081",
+  "status": "MEASURED_THREE_WINDOWS_ATTRIBUTION_LIMITED",
+  "identity": {
+    "task": "T3081",
+    "base": "F4-V1+T2592 corrected",
+    "source_commit": "f02b43f03d01698643ab9891af895961c943cfaf",
+    "binary": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3081/measured/thor.elf",
+      "sha256": "0b64d084c4673620b882f61b4b8b541043ec8b787c5a20ebc7e53a66ae2ca9d3",
+      "bytes": 168354400
+    },
+    "map_sha256": "2a5474624306aca6e927d01ee455ee66cf5ab1f1e04e7165515518e6803c6a2a",
+    "native_symbols_sha256": "87442b4f208ab9b3c4278ba922cb2b5c47ec2d91de1ba0421037419a05765911",
+    "windows": 3,
+    "seconds_per_window": 60,
+    "antecedent": "out/t3057",
+    "scope": "Linux CPU bank, renderer absent; no Switch timings"
+  },
+  "control_identity": {
+    "task": "T3074",
+    "base": "F4-V1+T2592 corrected",
+    "source_commit": "0e1b4628555d1ba58d5368683e42ab6fc09f0ed2",
+    "binary": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3074/thor.elf",
+      "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
+      "bytes": 168353344
+    },
+    "map_sha256": "ef15dc5609f288bcf32b4c305b3af55a763f94ffa25a6195bbeae0eb8c5aefef",
+    "native_symbols_sha256": "670bac4eb58f325a3338ff5edeed9a078ec7f24ed59211aa76b7a21afd34a183",
+    "windows": 3,
+    "seconds_per_window": 60,
+    "antecedent": "out/t3057",
+    "scope": "Linux CPU bank, renderer absent; no Switch timings"
+  },
+  "all_thread_totals_by_route": {
+    "fast": {
+      "entries": 294978357,
+      "returns": 294978357,
+      "uint64_max": 5693
+    },
+    "generic": {
+      "entries": 166948194,
+      "returns": 166948202,
+      "uint64_max": 3675
+    }
+  },
+  "fast_uint64_max_by_import": {
+    "memcmp": 5693
+  },
+  "generic_zero_target_fallback_entries": 0,
+  "control": [
+    {
+      "window": 1,
+      "cpu_ms_per_flip": 21.820601248008497,
+      "wall_ms_per_flip": 33.27509293679871,
+      "flips": 1883,
+      "cpu_seconds": 41.08819215,
+      "begin_core": 3,
+      "end_core": 3
+    },
+    {
+      "window": 2,
+      "cpu_ms_per_flip": 21.806990880851064,
+      "wall_ms_per_flip": 33.303191489362014,
+      "flips": 1880,
+      "cpu_seconds": 40.997142856,
+      "begin_core": 3,
+      "end_core": 3
+    },
+    {
+      "window": 3,
+      "cpu_ms_per_flip": 21.765416767961682,
+      "wall_ms_per_flip": 33.278871740288814,
+      "flips": 1879,
+      "cpu_seconds": 40.897218107,
+      "begin_core": 3,
+      "end_core": 6
+    }
+  ],
+  "measured": [
+    {
+      "window": 1,
+      "cpu_ms_per_flip": 25.25302361584997,
+      "wall_ms_per_flip": 37.89534180277599,
+      "flips": 1653,
+      "cpu_seconds": 41.743248037,
+      "begin_core": 3,
+      "end_core": 4
+    },
+    {
+      "window": 2,
+      "cpu_ms_per_flip": 25.284598514984708,
+      "wall_ms_per_flip": 38.39816513761632,
+      "flips": 1635,
+      "cpu_seconds": 41.340318572,
+      "begin_core": 3,
+      "end_core": 7
+    },
+    {
+      "window": 3,
+      "cpu_ms_per_flip": 25.233722330091187,
+      "wall_ms_per_flip": 38.0984802431647,
+      "flips": 1645,
+      "cpu_seconds": 41.509473233,
+      "begin_core": 5,
+      "end_core": 5
+    }
+  ],
+  "observed_overhead_percent": 15.802422048174014,
+  "descriptive_overhead_extremes_percent": [
+    15.641737105636322,
+    16.16868532562721
+  ],
+  "fresh_control_samples": {
+    "total": 9208,
+    "bridge": 543
+  },
+  "single_optimization_target": null,
+  "missing_attribution": "Counts establish traffic per import and actual fast destination; self CPU samples in the shared bridge lack caller/import stacks or per-import service times. No defensible single CPU-saving target from frequency alone.",
+  "limits": [
+    "Fresh original control then instrumented block; not alternating pairs or locked clocks. Overhead is observed block difference, not isolated causal cost.",
+    "Counts enabled envelope surrounds simpleperf recording and extends by ADB startup/stop latency; recorded observer boundaries retained. No interpolation.",
+    "Boundary entry/return imbalance retained for in-flight calls; thread exits such as pthread_exit may not return.",
+    "Generic destination is emitted shim or site-based host dispatch; no per-service CPU attribution.",
+    "Atomic counter activity and extra C calls perturb execution; dumps occur disabled outside windows. Atomic/libc helpers shared with other code cannot be fully charged to the counter from self PCs.",
+    "Native pthread TIDs, not guest logical fibers. No kernel CPU samples or Switch/GPU conclusions."
+  ],
+  "samples": {
+    "total": 9849,
+    "windows": [
+      3306,
+      3264,
+      3279
+    ],
+    "bridge": 452,
+    "counter": 350,
+    "generic_hook": 84
+  },
+  "artifacts": {
+    "receipt.json": "d91b360796fb8369c8b73c3a434260f00b3a1bdf3c15a6f0010078940bac19a0",
+    "counts-by-thread-import.csv": "27a9c3c4654cbe000b59eed2670e917b2d46ed1b00f64724a31d04262657d20b",
+    "main-destinations.csv": "e9455e55b607aaa1580d1ae2ce01b738081281351c260121fcd11a1bfa1820b6",
+    "bank\\receipt.json": "d74425f863b3e63d51c8766219f01794a6ddc360182392335635d3826e40b798",
+    "bank\\native-counter.json": "493965363e262be415ca874d45b5563104a4a5d6b53ce86034b3125c0011914b",
+    "measured\\counters.o.receipt.json": "c4df3be6aae4435003e2ef21024d8291168f674e57684fc0e3bec21fa1471e1b",
+    "measured\\sw_trampoline.o.receipt.json": "d249866822cf4b2354750870137dbdc289384a31402d22a1bb5e1d18f5649ce1"
+  },
+  "disk": {
+    "utc": "2026-12-04T12:42:59.334785+00:00",
+    "C_free": 247520923648,
+    "V_free": 128895156224
+  }
+}
