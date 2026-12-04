@@ -33,17 +33,21 @@ def read(spec):
   require([e['cut'] for e in events['events'] if e['kind']=='RV_FRAME']==[c['cut'] for c in cuts],'event/cpu cuts mismatch')
   require([r['cut'] for r in cuts]==[0,1,2,3],'three intervals require real C0..C3')
   footer=rows(spec['joint_trace'])[-1];require(footer.get('post_done_cut') is True and footer.get('required_cuts')==4,'joint final-cut contract not attested')
+  if 'renderer_evidence'in spec:
+   _p=BASE/'t3336/contracts.py';_s=importlib.util.spec_from_file_location('renderer_contract',_p);_m=importlib.util.module_from_spec(_s);_s.loader.exec_module(_m);_m.integrate(spec,result,module,require)
   for f in frame['frames']:
    q=dict(begin_cut=f['begin_cut'],end_cut=f['end_cut'],complete=f['complete'],main_cpu_ns=f['main_cpu_ns'],wall_ns=f.get('wall_ns'),waits=f['wait_nonexecuting_ns'],unattributed_ns=f['unattributed_nonexecuting_ns'],threads=f.get('thread_cpu'),cp_cpu_ns=None,presentation=None,issues=list(f['issues']))
    cpkeys={(p['tid'],p['generation']) for c in cuts if c['cut'] in (q['begin_cut'],q['end_cut']) for p in c['threads'] if p.get('binding_role')==spec['cp_binding_role']}
    require(len(cpkeys)==1,'CP binding absent/ambiguous')
    cp=[t for t in f['thread_cpu'] if tuple(t['identity'][:2]) in cpkeys];require(len(cp)==1 and cp[0]['valid'] and cp[0]['whole_frame'],'CP whole-cut endpoints unavailable')
    q['cp_cpu_ns']=cp[0]['cpu_ns']
-   ps=[p for p in joint['intervals'] if str(p['start_cut'])==str(q['begin_cut']) and str(p['end_cut'])==str(q['end_cut'])]
+   explicit=result.get('presentation_cut_coverage',False)
+   candidates=result['renderer_report']['presentation_intervals']if explicit else joint['intervals']
+   ps=[p for p in candidates if str(p['start_cut'])==str(q['begin_cut']) and str(p['end_cut'])==str(q['end_cut'])]
    require(len(ps)==1,'ambiguous or missing presentation/cut association');q['presentation']=ps[0]
-   require(q['main_cpu_ns']==ps[0]['main_cpu_ns'] and q['wall_ns']==ps[0]['wall_ns'],'reader main deltas disagree')
+   if not explicit:require(q['main_cpu_ns']==ps[0]['main_cpu_ns'] and q['wall_ns']==ps[0]['wall_ns'],'reader main deltas disagree')
    result['frames'].append(q)
-  result['core_complete']=frame['complete'] and len(result['frames'])==3 and not joint['ambiguous_edges']
+  result['core_complete']=frame['complete'] and len(result['frames'])==3 and (result.get('presentation_cut_coverage',False)or not joint['ambiguous_edges'])
  except (ValueError,KeyError,TypeError,OSError,AssertionError) as e:
   result['core_complete']=False;result['issues'].append(str(e))
  # Existing image interval reader keeps its independent interval and unit.
@@ -55,7 +59,8 @@ def read(spec):
  except (ValueError,KeyError,TypeError,OSError) as e:result['image_interval_complete']=False;result['issues'].append('images: '+str(e))
  # T3332/T3333 validate native endpoint-bound originals without scene claims.
  import importlib.util as _iu
- _p=BASE/'t3336/contracts.py';_s=_iu.spec_from_file_location('renderer_contract',_p);_m=_iu.module_from_spec(_s);_s.loader.exec_module(_m);_m.integrate(spec,result,module,require)
+ if 'renderer_report'not in result:
+  _p=BASE/'t3336/contracts.py';_s=_iu.spec_from_file_location('renderer_contract',_p);_m=_iu.module_from_spec(_s);_s.loader.exec_module(_m);_m.integrate(spec,result,module,require)
  result['clock_coverage']=False
  try:
   clock=module('t3310');expected=dict(build=spec['build'],run=spec['run'],marker=spec['marker'],phase=spec['phase'],epoch=spec['epoch'],generation=spec['generation'])
@@ -74,6 +79,7 @@ def read(spec):
  return result
 if __name__=='__main__':
  spec=json.loads(Path(sys.argv[1]).read_text());r=read(spec);Path(sys.argv[2]).write_text(json.dumps(r,indent=2)+'\n');print('core_complete',r['core_complete'],'complete',r['complete'])
+
 
 
 

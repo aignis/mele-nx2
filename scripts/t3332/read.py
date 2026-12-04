@@ -1,4 +1,4 @@
-"""T3332 evidence extension for joint-reader callers; no shared reader mutation.
+﻿"""T3332 evidence extension for joint-reader callers; no shared reader mutation.
 read(spec) validates originals. evidence_valid is NOT joint complete/scene_ready.
 """
 import json,hashlib
@@ -31,6 +31,7 @@ def read(spec):
   scene=json.loads(get('scene_receipt').read_text());assert scene['identity']==identity,'foreign scene identity'
   assert scene['origin']==3 and scene['physical_scene_verified'] is False,'unaccredited scene claim'
   assert scene['scope']=='unclassified_pass_fixture','unknown scene scope'
+  r['presentation_intervals']=[dict(start_cut=a['cut'],end_cut=b['cut'],images=b['images']-a['images'],blanks=b['blanks']-a['blanks'],failed=b['failed']-a['failed'],completed=b['completed']-a['completed'],unit='observed host outcomes between native cuts; not guest frames')for a,b in zip(present,present[1:])]
   r.update(evidence_valid=True,cut_count=4,image_nonwhite=True,context_scope=scene['scope'],limits=['Bank-only controlled cut/presentation inputs; no NRO run.','Unclassified pass is not scene_ready or camera/save identity.','Shared T3299 reader still needs explicit contract integration.'])
  except (AssertionError,KeyError,ValueError,TypeError,OSError)as e:r['issues'].append(str(e))
  return r
@@ -47,3 +48,4 @@ def image_witness(identity,image_path,receipt,after_ns=0,minimum_sequence=0):
  for b in payload:hv=((hv^b)*1099511628211)&((1<<64)-1)
  assert image['hash']==f'{hv:016x}','image payload hash'
  return dict(identity=identity,image_nonwhite=True,physical_scene_verified=False,scope="visual_image_only")
+
