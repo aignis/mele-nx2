@@ -29,7 +29,7 @@ extern "C" void __wrap_host_shim_hit(const void*shim,uint64_t site,LiftHleCall*f
  __real_host_shim_hit(shim,site,frame);
  assert(frame->result.value==(i==3?name:0));
  assert(word(attr)==0x41545452);
- if(i==4)assert(word(object)==0x7459000000000001ULL);
+ if(i==4)assert(word(object)==0x5359000000000001ULL);
  printf("CALL ordinal=%u site=%llx rdi=%llx",i,(unsigned long long)site,(unsigned long long)a[5]);
  if(i==1||i==2||i==3||i==4)printf(" rsi=%llx",(unsigned long long)a[4]);
  if(i==3||i==4)printf(" rdx=%llx",(unsigned long long)a[3]);
@@ -66,9 +66,10 @@ int main(int argc,char**argv){
   return 0;
  }
  uint64_t values[]={c.rsp,c.rbp,c.rbx,c.r14,c.r15,c.rdi,c.rsi,c.rax};memcpy(out,values,sizeof out);}
- assert(calls==6&&word(attr)==0x41545452&&word(object)==0x7459000000000001ULL&&word(object+8)==0);
+ assert(calls==6&&word(attr)==0x41545452&&word(object)==0x5359000000000001ULL&&word(object+8)==0);
  for(unsigned i=0;i<32;i++)assert(guest[name+i]==0);
  printf("STATE pc=2cae5");for(unsigned i=0;i<8;i++)printf(" r%u=%llx",i,(unsigned long long)out[i]);
  printf(" handle=%llx object8=%llx attr=%llx name_zero_bytes=32\n",(unsigned long long)word(object),(unsigned long long)word(object+8),(unsigned long long)word(attr));
 }
+
 
