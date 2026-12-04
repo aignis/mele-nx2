@@ -19,7 +19,7 @@ c=(W/'scripts/t2847/routes.c').read_text().replace('__thread unsigned lift_quota
 c=c.replace('static _Atomic unsigned lookups;','extern _Thread_local unsigned long directed_lookups;\n#define lookups directed_lookups')
 c=re.sub(r'void \*recomp_lookup_guest\(uint64_t rip\)\{.*?\n\}','void recomp_note_target(uint64_t rip,unsigned long n){(void)rip;(void)n;}',c,flags=re.S).replace('lookups=%u','lookups=%lu')
 (B/'routes.c').write_text(c);(B/'alias-routes.S').write_text('.text\n.global _fn_0x100,_fn_0x1000100\n_fn_0x100: b target_a\n_fn_0x1000100: b target_b\n')
-with open('/tmp/me1-build/qemu-bank.lock','a') as lock:
+with open('/home/icasula/qemu-bank.lock','a') as lock:
  fcntl.flock(lock,fcntl.LOCK_EX)
  for row in [0,1]:
   for stats in [0,1]:
