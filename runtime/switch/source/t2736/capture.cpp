@@ -1,3 +1,4 @@
+#include "t3077_admission.h"
 #include "t3018_profile.h"
 // SPDX-License-Identifier: MIT
 #include "t2736_hooks.h"
@@ -131,6 +132,7 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
 }
 extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
  if(enabled.load()||calls.load())return -1;
+ T3077::armed=false;
  if(worker.joinable())worker.join();r0p_end();
  if(!path||!run_epoch||budget<1024){visible.store(6);return -1;}
  visible.store(6);settled.store(true);
@@ -158,7 +160,7 @@ extern "C" void lift_r0v3_arm(){
  const auto tick=uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
  char path[512],name[96];snprintf(name,sizeof name,"r0v3-%llu.bin",(unsigned long long)tick);
  if(!lift_session_path||!lift_session_path(path,sizeof path,name))snprintf(path,sizeof path,"sdmc:/switch/%s",name);
- const int rc=r0v3_begin(path,tick,256ull*1024*1024);std::fprintf(stderr,"R0V3 %s path=%s%s epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,(r0p_mode()==5||r0p_mode()==6)?".profile.json":".partial",(unsigned long long)tick);
+ const int rc=r0v3_begin(path,tick,256ull*1024*1024);if(!rc && r0p_mode()==0)T3077::SceneFile("sdmc:/switch/me1-r0v3.scene");std::fprintf(stderr,"R0V3 %s path=%s%s epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,(r0p_mode()==5||r0p_mode()==6)?".profile.json":".partial",(unsigned long long)tick);
 }
 
 #ifdef R0V3_TEST

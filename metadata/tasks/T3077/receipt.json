@@ -1,0 +1,109 @@
+{
+  "task": "T3077",
+  "status": "PASS_LOCAL_ADMISSION_CAPTURE_AND_STRICT_READER",
+  "base_commit": "a3991c81ea144db753e7d533e472be3fbdf80e6d",
+  "changed_source_hashes": {
+    "renderer/base133/layers/01/t3077_admission.h": "7c0eae54bbe768120444bd98eb2954a253134fe9b0be1f58cb11bfcc5d7e061f",
+    "renderer/base133/layers/01/t2004_owned_submit.h": "44505f69528be3135b38adc294110f63f2658a34b3aab6af0c241ec093710fe1",
+    "renderer/base133/layers/01/backend.cpp": "8068be7174bef0f29bf2ea3d651fd7e40332289fd2680121dace7ac1505e00f4",
+    "renderer/base133/layers/09/liverpool.cpp": "27256b27e004c2ee0101b02df2c828dd77a4db3ce5eaff7d320884fce8cf58a1",
+    "runtime/switch/source/t2736/capture.cpp": "4b30ef41b8a60c44875441f3c2a0a179e77274c02ead62a89730a390235dd8e6",
+    "scripts/t3077/read.py": "fad168a94e4c5a2b89ca187edc368598d5c4f5ed4fd0ec90ae3fefbe22a3ca62",
+    "scripts/t3077/fixture.cpp": "b7900afcfad79fdf1d0420152e1e3883312c2244c0a3f6cf26281c90601df278",
+    "scripts/t3077/test.py": "86b6857429bb99f3e18263b364dfe415b14871c61d7c0b02b39cb73b17367533"
+  },
+  "test": {
+    "task": "T3077",
+    "status": "PASS_LOCAL_CAPTURE_AND_READER",
+    "directory": "/mnt/v/masseffect/me1-sw2/out/t3077/1796385723894903961",
+    "compile": [
+      "clang++-19",
+      "-std=c++23",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-DR0V3_TEST",
+      "-fsanitize=address,undefined",
+      "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t3077/fixture.cpp",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source/t2736/capture.cpp",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source/t2736/profile.cpp",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source/t2736/cpu_sample.cpp",
+      "-o",
+      "/tmp/me1-build/t3077/fixture"
+    ],
+    "submits": 4,
+    "eligible": 2,
+    "scope": "Real T2004 queue and R0V3 writer; controlled CP ticket allocator, not Horizon or GPU",
+    "capture_sha256": "bff5c123f22e374f7293f499bf602168602345bfa89746955491bbe4ab93cb34",
+    "cut_and_corrupt_rejected": true,
+    "missing_scene_rejected": true,
+    "lossy_transport_rejected": true
+  },
+  "evidence": {
+    "V:\\masseffect\\me1-sw2\\out\\t3077\\1796385723894903961\\analysis.json": "7dd699d9ec84025246a1bef0dc1fbd73e9e04ae6a24530f679613a1fbb72cc29",
+    "V:\\masseffect\\me1-sw2\\out\\t3077\\1796385723894903961\\bank.log": "ee397d11033a6682340b61f6aa7c9153ac063da3e69a4a92271374a6163190a6",
+    "V:\\masseffect\\me1-sw2\\out\\t3077\\1796385723894903961\\admission.bin.partial": "bff5c123f22e374f7293f499bf602168602345bfa89746955491bbe4ab93cb34",
+    "V:\\masseffect\\me1-sw2\\out\\t3077\\1796385723894903961\\loss.bin.partial": "d1f55c83503ee2d01ed727eea48b5024f8a7dea136b3ffc19a7653536d9d4ab5",
+    "V:\\masseffect\\me1-sw2\\out\\t3077\\1796385723894903961\\loss-cli.json": "04251bb0531bb39d2065a9be5a92045585c8097a8263439c4835e48517452851",
+    "V:\\masseffect\\me1-sw2\\out\\t3077\\1796385723894903961\\missing-scene.log": "25640499fd02a5f612f2340b8ec75349d24ede723fc8eef836c27d7909bc18f5"
+  },
+  "wire": {
+    "transport": "Existing R0V3 binary chunk ring/writer, per-chunk SHA256, sequence/epoch and sealed END prefix hash/loss census",
+    "session_kind": 30771,
+    "admission_kind": 30772,
+    "payload": "12 little-endian uint64 header fields, then nd+nc descriptors of 6 uint64, then owned admission bytes",
+    "header_fields": [
+      "version",
+      "call_id",
+      "frame_interval",
+      "nd",
+      "nc",
+      "admitted_bytes",
+      "captured_bytes",
+      "flags",
+      "ASC_seen",
+      "external_GFX_seen",
+      "nonempty_CCB",
+      "descriptor_count"
+    ],
+    "descriptor_fields": [
+      "route 0 DCB/1 CCB",
+      "array_index",
+      "guest_address",
+      "admitted_bytes",
+      "captured_bytes",
+      "payload_offset"
+    ],
+    "flags": {
+      "1": "byte cap/clipping",
+      "2": "unknown or non-inline memory dependencies",
+      "4": "CE/ASC/external producer possible"
+    },
+    "byte_cap": 65536
+  },
+  "scene": {
+    "file": "sdmc:/switch/me1-r0v3.scene",
+    "format": "UTF-8 JSON object <=4096 bytes; nonempty scene/save/camera/build and lowercase 64-hex witness_sha256",
+    "capture": "Scene file bytes copied into epoch-bound, hashed session event. Missing/invalid witness prevents offline eligibility.",
+    "attribution": "Declared provenance; independently confirm Normandy scene/save/camera before using measured results."
+  },
+  "activation": "Future diagnostic full-detail R0V3 only (me1-r0v3.cfg=1+LF); totals/OFF do not snapshot admissions. No current NRO/cfg/todays batch touched.",
+  "reader": "python scripts/t3077/read.py CAPTURE.partial OUTPUT.json; corrupt/lossy transport returns INELIGIBLE_TRACE, eligible=null, exit1; clipped complete records return per-submit reasons.",
+  "checks": [
+    "Real T2004 owner queue and existing R0V3 writer under ASan/UBSan",
+    "Two complete calls in frame1 retain nd/nc pairing and distinct IDs/tickets1/2; root bytes remain A001/A002 after guest overwrite",
+    "Capped third record preserves total vs captured and cannot be eligible",
+    "ASC/external dependency record cannot be eligible",
+    "Missing scene rejects all four eligibility decisions",
+    "Truncated/corrupt bytes and real ring saturation/lost chunks reject transport"
+  ],
+  "limits": [
+    "Controlled CP ticket allocator; backend/Liverpool full translation units not Switch-compiled in this task",
+    "No NRO, link, FTP or physical capture; production base remains untouched outside delivery branch",
+    "Frame denotes intervals between existing successful present marks; not rendered GPU frame identity",
+    "Admission roots only; indirect/resources remain unknown, no transitive lifetime proof",
+    "Counters report possible producer history, not resolved cross-thread dependency edges",
+    "Header consumers require coherent rebuild and a visible scene/capture self-check before any later console delivery"
+  ]
+}
