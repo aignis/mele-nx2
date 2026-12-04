@@ -37,7 +37,8 @@ int main(void){
  fixture();calls=0;fail_at=2;p=lift_cal_point(failing_read,0,&layout);record("read.json",p,"read_failed");
  dense();p=point();
  u32(LEVEL+0x70,4096);u32(LEVEL+0x74,4096);
- for(unsigned i=1;i<4096;i++)u64(0x30000+8ull*i,0x17000);
+ u64(LEVEL+0x68,0xa0000);u64(0xa0000,PC);
+ for(unsigned i=1;i<4096;i++)u64(0xa0000+8ull*i,0x17000);
  p=point();assert(p.found==63);record("large.json",p,"complete");
  fixture();calls=0;fail_at=0;p=lift_cal_point(failing_read,0,&layout);unsigned last=calls;
  fixture();calls=0;fail_at=last;p=lift_cal_point(failing_read,0,&layout);record("final-read.json",p,"read_failed");
