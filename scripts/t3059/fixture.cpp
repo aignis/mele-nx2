@@ -40,6 +40,13 @@ static void Publications(){
  // An exact duplicate at the publisher itself cannot add historical delta twice.
  LiftVcProfile extra{};extra.frames=999;assert(!snapshots.PublishOutcome(extra,1,3,1,2,3,false,true,999));
  snapshots.ReadPresentation(s);assert(s.profile.frames==3&&s.completed==5&&s.images==3&&s.blanks==2&&s.failed==1&&s.host_sequence==3);
+ // Independent submissions are not presentations: two CP sends, one flip.
+ Gpu g;T2004::Queue<Gpu> queue;uint32_t word=0xc0002700;LiftVcSpan d{0x1000,&word,1};bool fault=false;
+ for(int n=0;n<2;++n)queue.Enqueue(g,fault,&d,1,nullptr,0,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr,[](auto,auto){return true;});
+ queue.Wait(g);LiftVcPresentationSnapshot before{};snapshots.ReadPresentation(before);assert(before.completed==s.completed);
+ assert(outcome(2,4,false,true));snapshots.ReadPresentation(s);assert(s.images==4&&s.profile.frames==4&&g.next==2);
+ // Successful host Present survives failure of later profile bookkeeping.
+ LiftVcProfile none{};assert(snapshots.PublishOutcome(none,1,5,2,2,5,false,true,5));snapshots.ReadPresentation(s);assert(s.images==5&&s.profile.frames==4);
  snapshots.Reset();std::atomic<bool> done=false;
  std::thread reader([&]{while(!done){LiftVcPresentationSnapshot r{};snapshots.ReadPresentation(r);assert(r.completed==r.images+r.blanks);assert(r.profile.frames==r.images);assert(r.last_sequence==r.completed+r.failed);}});
  for(uint64_t id=1;id<=10000;++id){LiftVcProfile d{};bool blank=id%3==0,ok=id%7!=0;d.frames=!blank&&ok;assert(snapshots.PublishOutcome(d,1,id,ok?1:2,1,id,blank,ok,0));}
