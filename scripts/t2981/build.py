@@ -35,7 +35,7 @@ replace='''
  return true;
 #endif
  while(c.rip!=0x1234cafe){'''
-assert bank.count(needle)==1;bank=bank.replace(needle,replace)
+assert bank.count(needle)==2;bank=bank.replace(needle,replace,1)
 # Print the first complete architectural mismatch before the original strict gate.
 bank=bank.replace(' assert(!memcmp(&c,&expected,sizeof c));', ''' if(memcmp(&c,&expected,sizeof c)){printf("FIRST_CONTEXT");const unsigned char*l=(const unsigned char*)&c,*r=(const unsigned char*)&expected;for(size_t i=0;i<sizeof c;i++)if(l[i]!=r[i])printf(" offset=%zx cpp=%02x f4=%02x",i,l[i],r[i]);puts("");fflush(stdout);}assert(!memcmp(&c,&expected,sizeof c));''',1)
 (s/'bank.cpp').write_text(bank)
@@ -51,4 +51,5 @@ with open('/home/icasula/qemu-bank.lock','a') as lock:
   (out/(mode+'.log')).write_text(r.stdout+r.stderr);runs.append(dict(mode=mode,returncode=r.returncode,output=r.stdout+r.stderr))
 receipt=dict(task='T2981',commit=a.commit,status='PASS' if all(not r['returncode'] for r in runs) else 'FIRST_DISAGREEMENT',origins=origins,commands=commands,compiled={p.name:sha(p) for p in s.iterdir() if p.is_file()},runs=runs,binaries={m:sha(out/(m+'.elf')) for m in ['block','f4']},limits=['Fixture callback at 300000 implemented identically; native callback count instrumentation remains enabled, not ready for timing unless gates pass and it is removed.','Native bridge decodes final carry using F4 inverted convention; no guest instruction body edits.'])
 (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(dict(status=receipt['status'],runs=runs)))
+
 
