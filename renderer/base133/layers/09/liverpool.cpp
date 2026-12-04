@@ -85,6 +85,7 @@ static const char* acb_task_name[] = NAME_ARRAY(ACB_TASK, MAX_NAMES);
 #define RESUME(task, name)                                                                         \
     FIBER_EXIT;                                                                                    \
     { auto* r0p_parent = T3018::Pause();                                                         \
+    T3018::Resume(nullptr);                                                                        \
     task.handle.resume();                                                                          \
     T3018::Resume(r0p_parent); }                                                                          \
     FIBER_ENTER(name);
@@ -386,7 +387,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 break;
             }
             case PM4ItOpcode::ClearState: {
-                regs.SetDefaults();
+                r0p_count(2,1); regs.SetDefaults();
                 break;
             }
             case PM4ItOpcode::SetConfigReg: {
@@ -1555,6 +1556,7 @@ static const char* acb_task_name[] = NAME_ARRAY(ACB_TASK, MAX_NAMES);
 #define RESUME(task, name)                                                                         \
     FIBER_EXIT;                                                                                    \
     { auto* r0p_parent = T3018::Pause();                                                         \
+    T3018::Resume(nullptr);                                                                        \
     task.handle.resume();                                                                          \
     T3018::Resume(r0p_parent); }                                                                          \
     FIBER_ENTER(name);
@@ -1844,7 +1846,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 break;
             }
             case PM4ItOpcode::ClearState: {
-                regs.SetDefaults();
+                r0p_count(2,1); regs.SetDefaults();
                 break;
             }
             case PM4ItOpcode::SetConfigReg: {
