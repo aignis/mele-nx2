@@ -11,6 +11,8 @@ void lift_r0v3_event(const R0V3Event*,const void*,size_t) noexcept __attribute__
 void lift_r0v3_fail(uint32_t) noexcept __attribute__((weak));
 void lift_r0v3_arm() __attribute__((weak));
 void lift_r0v3_stop() __attribute__((weak));
+void lift_r0v3_request_capture() __attribute__((weak));
+void lift_r0v3_poll_capture() __attribute__((weak));
 }
 namespace T2736 {
 inline bool On(){return lift_r0v3_enabled&&lift_r0v3_event&&lift_r0v3_enabled();}
