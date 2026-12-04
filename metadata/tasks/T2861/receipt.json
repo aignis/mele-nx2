@@ -1,0 +1,51 @@
+{
+  "task": "T2861",
+  "status": "PASS_PERSISTENT_RECIPE_FIXTURE",
+  "pins": [
+    {
+      "commit": "8e1f10bc62e931bb9433061c13a9f5a9298c1dd7",
+      "git_path": "scripts/t2854/analyze.py",
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2859\\morning\\analyze.py",
+      "sha256": "0077efb3514517b59e5585193753c688622e8d8cb2a8a8008152f1f314bdb05e"
+    },
+    {
+      "commit": "710b2a0c03224c1e6bd57237045fe48040d547df",
+      "git_path": "scripts/t2851/consume.py",
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2859\\morning\\scripts\\t2851\\consume.py",
+      "sha256": "2e49b3c09c77d3b5f75ec7675fb3cc58f74dac4193b7996f46de730f6f24910d"
+    },
+    {
+      "commit": "457f3ad12d79bcc46aa586ec118d6768219f74ec",
+      "git_path": "scripts/t2793/consume.py",
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2859\\morning\\scripts\\t2793\\consume.py",
+      "sha256": "64b88622f16d01b8a3e31ae57925ad43376f547b2e2472e946bffd28431f7d42"
+    },
+    {
+      "commit": "ed998905c36d247f1493672285308a901796c195",
+      "git_path": "scripts/t2736/read.py",
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2859\\morning\\scripts\\t2736\\read.py",
+      "sha256": "ecc7c76870c4fa29d28a08b54fc96c33315af98a476576817ecc5b64afad9325"
+    }
+  ],
+  "repo": "/mnt/v/masseffect/me1-sw2",
+  "command": "sh /mnt/v/masseffect/me1-sw2/out/t2859/morning/run.sh CAPTURE OUTPUT_JSON",
+  "fixture_command": "sh /mnt/v/masseffect/me1-sw2/out/t2859/morning/run.sh /mnt/v/masseffect/me1-sw2/out/t2851/gds-7.partial /mnt/v/masseffect/me1-sw2/out/t2859/morning/fixture-result.json",
+  "artifacts": {
+    "V:\\masseffect\\me1-sw2\\out\\t2859\\morning\\analyze.py": "0077efb3514517b59e5585193753c688622e8d8cb2a8a8008152f1f314bdb05e",
+    "V:\\masseffect\\me1-sw2\\out\\t2859\\morning\\run.sh": "29391321f44e244e4e094426075ec090772910e4d3a0f30716abcd2b8f5a5c98",
+    "V:\\masseffect\\me1-sw2\\out\\t2859\\morning\\pins.json": "f603b4f5de33f94f8c4c597569c5a38d1d54bc5911770790b1ce15e24d88b840",
+    "V:\\masseffect\\me1-sw2\\out\\t2859\\morning\\fixture-result.json": "0fa01be6ecec2b8bafaea369fcaa826c4247c7776eae707c378e20301ac71a9f",
+    "V:\\masseffect\\me1-sw2\\out\\t2793\\native\\decode": "533790672f02dc85017a8c8752a3e13853b31a797dbe7afc05514b331341c8fc",
+    "V:\\masseffect\\me1-sw2\\out\\t2851\\gds-7.partial": "0cee636dfa049f0b6fe1144e75f8f418290cc899392283724ebef82e4b4a9c7b"
+  },
+  "fixture_status": "HEADER_DECODED_SEMANTIC_REPLAY_REJECTED",
+  "selection": {
+    "consumer_commit": "710b2a0c03224c1e6bd57237045fe48040d547df",
+    "consumer_sha256": "2e49b3c09c77d3b5f75ec7675fb3cc58f74dac4193b7996f46de730f6f24910d",
+    "decoder_commit": "457f3ad12d79bcc46aa586ec118d6768219f74ec",
+    "decoder_sha256": "64b88622f16d01b8a3e31ae57925ad43376f547b2e2472e946bffd28431f7d42",
+    "executable_sha256": "533790672f02dc85017a8c8752a3e13853b31a797dbe7afc05514b331341c8fc",
+    "capture_sha256": "0cee636dfa049f0b6fe1144e75f8f418290cc899392283724ebef82e4b4a9c7b"
+  },
+  "scope": "Fixture only; expected semantic replay rejection, native header decoding succeeds. Persistent script executed outside E3 worktree; pinned dependencies read with git show from principal --repo. No real capture, FTP or batch/configuration modification; T2856 remains blocked."
+}
