@@ -60,7 +60,7 @@ extern "C" void r0p_begin(const char* p) noexcept {
 extern "C" void r0p_active(unsigned active) noexcept {if(!enabled||mode==4)return;if(mode==1){now();now();return;}Guard g;ctx.active=enabled.load()&&active;ctx.frame=frame.load();local_generation=generation.load();local_counts=active?ticket_slot(ctx.ticket):nullptr;}
 extern "C" void r0p_select(uint64_t ticket,unsigned route,unsigned opcode) noexcept {if(!enabled||mode==4||(mode==5||mode==6))return;if(mode==1){now();now();return;}Guard g;ctx.ticket=ticket;ctx.route=route;ctx.opcode=opcode;ctx.frame=frame.load();}
 extern "C" void r0p_count(unsigned kind,uint64_t n) noexcept {if(enabled&&kind<4){unsigned f=frame.load();if(f>3)f=3;counts[f][kind]+=n;auto* c=(local_generation==generation.load()&&local_counts)?local_counts:&ticket_counts[0];c->values[f][kind]+=n;}}
-extern "C" void r0p_frame() noexcept {if(!enabled)return;r0s_frame();Guard g;const unsigned next=frame.fetch_add(1)+1;for(auto& [id,c]:contexts){flush_context(c,g.t);c.start=g.t;c.frame=next;if(next>=3)c.active=false;}if(next>=3)enabled=false;}
+extern "C" void r0p_frame() noexcept {if(!enabled)return;Guard g;r0s_frame();const unsigned next=frame.fetch_add(1)+1;for(auto& [id,c]:contexts){flush_context(c,g.t);c.start=g.t;c.frame=next;if(next>=3)c.active=false;}if(next>=3)enabled=false;}
 extern "C" void r0p_loss(uint64_t n) noexcept {lost+=n;}
 extern "C" void r0p_end() noexcept {
  if(!started.exchange(false))return;r0s_end_capture();
