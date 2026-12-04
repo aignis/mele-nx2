@@ -1,0 +1,414 @@
+{
+  "tb_successor_validation_mismatches": [],
+  "task": "T2892",
+  "elf_sha256": "e64866030db8bdcfc8301d12245446a45d3b28e3f6ff9e4878221c5d7c6b74b9",
+  "trace_sha256": "2b6189feff120b272d88b8e6ab6347950cfdedbd9080ee40039ba20e81a55d78",
+  "disassembly_sha256": "c1b51ea94424d099d11ded0c3b9b3102d8c42392b34744b60928fb374a16f466",
+  "tree_start": "0x4007f0",
+  "tree_size": 9268,
+  "trace_records": 1891741,
+  "tree_tb_records": 759044,
+  "tree_entry_hits": 120129,
+  "dispatch_br_hits": {
+    "0x400894": 22144,
+    "0x400834": 97984
+  },
+  "reconstructed": {
+    "instructions": 4128851,
+    "dispatch_prefix_instructions": 2273041,
+    "rip_load": 120129,
+    "context_memory_instructions_x0": 533120,
+    "returns": 120128,
+    "common_rip_store": 30400
+  },
+  "guest_transition_observations": 114496,
+  "conservative_straight_edge_candidates": [
+    {
+      "source": "0x1753e16",
+      "target": "0x1753e1a",
+      "observed": 1152
+    },
+    {
+      "source": "0x1753e1a",
+      "target": "0x1753e1d",
+      "observed": 1152
+    },
+    {
+      "source": "0x1753e34",
+      "target": "0x1753e38",
+      "observed": 1088
+    },
+    {
+      "source": "0xe90700",
+      "target": "0xe90704",
+      "observed": 1088
+    },
+    {
+      "source": "0xe90704",
+      "target": "0xe90706",
+      "observed": 1088
+    },
+    {
+      "source": "0xe9070f",
+      "target": "0xe90716",
+      "observed": 1024
+    },
+    {
+      "source": "0xe90716",
+      "target": "0xe9071a",
+      "observed": 1024
+    },
+    {
+      "source": "0xe9071a",
+      "target": "0xe90721",
+      "observed": 1024
+    },
+    {
+      "source": "0xe90721",
+      "target": "0xe90728",
+      "observed": 1024
+    },
+    {
+      "source": "0xe90728",
+      "target": "0xe9072c",
+      "observed": 1024
+    },
+    {
+      "source": "0xe9072c",
+      "target": "0xe90730",
+      "observed": 1024
+    },
+    {
+      "source": "0xe907b0",
+      "target": "0xe907b8",
+      "observed": 2496
+    },
+    {
+      "source": "0xe907ba",
+      "target": "0xe907bc",
+      "observed": 2304
+    },
+    {
+      "source": "0xe907bc",
+      "target": "0xe907bf",
+      "observed": 2304
+    },
+    {
+      "source": "0xe907f0",
+      "target": "0xe907f3",
+      "observed": 1920
+    },
+    {
+      "source": "0xe907f3",
+      "target": "0xe907f6",
+      "observed": 1920
+    },
+    {
+      "source": "0xe907f6",
+      "target": "0xe907fa",
+      "observed": 1920
+    },
+    {
+      "source": "0xe907fa",
+      "target": "0xe907fd",
+      "observed": 1920
+    },
+    {
+      "source": "0xe907ff",
+      "target": "0xe90802",
+      "observed": 1088
+    },
+    {
+      "source": "0xe90802",
+      "target": "0xe90806",
+      "observed": 1088
+    },
+    {
+      "source": "0xe90806",
+      "target": "0xe90809",
+      "observed": 1088
+    },
+    {
+      "source": "0xe90809",
+      "target": "0xe9080d",
+      "observed": 1088
+    },
+    {
+      "source": "0xe9080d",
+      "target": "0xe90810",
+      "observed": 1920
+    },
+    {
+      "source": "0xe90810",
+      "target": "0xe90814",
+      "observed": 1920
+    },
+    {
+      "source": "0xe90814",
+      "target": "0xe90817",
+      "observed": 1920
+    },
+    {
+      "source": "0xe90819",
+      "target": "0xe90820",
+      "observed": 384
+    },
+    {
+      "source": "0xe90836",
+      "target": "0xe9083a",
+      "observed": 1088
+    },
+    {
+      "source": "0x1753e3d",
+      "target": "0x1753e41",
+      "observed": 1088
+    },
+    {
+      "source": "0x1753e41",
+      "target": "0x1753e45",
+      "observed": 1088
+    },
+    {
+      "source": "0x1753e47",
+      "target": "0x1753e4b",
+      "observed": 512
+    },
+    {
+      "source": "0x1753e4b",
+      "target": "0x1753e4e",
+      "observed": 512
+    },
+    {
+      "source": "0x1753e2a",
+      "target": "0x1753e2d",
+      "observed": 576
+    },
+    {
+      "source": "0x1753e30",
+      "target": "0x1753e32",
+      "observed": 576
+    },
+    {
+      "source": "0xe907c1",
+      "target": "0xe907c3",
+      "observed": 960
+    },
+    {
+      "source": "0xe907c3",
+      "target": "0xe907c6",
+      "observed": 960
+    },
+    {
+      "source": "0xe907c6",
+      "target": "0xe907cd",
+      "observed": 960
+    },
+    {
+      "source": "0xe907cf",
+      "target": "0xe907d2",
+      "observed": 704
+    },
+    {
+      "source": "0xe907d2",
+      "target": "0xe907d6",
+      "observed": 704
+    },
+    {
+      "source": "0xe907d6",
+      "target": "0xe907de",
+      "observed": 704
+    },
+    {
+      "source": "0xe907de",
+      "target": "0xe907e2",
+      "observed": 704
+    },
+    {
+      "source": "0xe907e4",
+      "target": "0xe907eb",
+      "observed": 640
+    },
+    {
+      "source": "0xe907eb",
+      "target": "0xe907ee",
+      "observed": 640
+    },
+    {
+      "source": "0xe90824",
+      "target": "0xe9082e",
+      "observed": 512
+    },
+    {
+      "source": "0xe9082e",
+      "target": "0xe90830",
+      "observed": 512
+    },
+    {
+      "source": "0xe90830",
+      "target": "0xe90834",
+      "observed": 512
+    },
+    {
+      "source": "0xe90834",
+      "target": "0xe90836",
+      "observed": 512
+    },
+    {
+      "source": "0xe90732",
+      "target": "0xe90740",
+      "observed": 512
+    },
+    {
+      "source": "0xe90740",
+      "target": "0xe90742",
+      "observed": 2432
+    },
+    {
+      "source": "0xe90742",
+      "target": "0xe90745",
+      "observed": 2432
+    },
+    {
+      "source": "0xe90770",
+      "target": "0xe90773",
+      "observed": 1920
+    },
+    {
+      "source": "0xe90773",
+      "target": "0xe90776",
+      "observed": 1920
+    },
+    {
+      "source": "0xe90776",
+      "target": "0xe9077a",
+      "observed": 1920
+    },
+    {
+      "source": "0xe9077a",
+      "target": "0xe9077d",
+      "observed": 1920
+    },
+    {
+      "source": "0xe9077f",
+      "target": "0xe90782",
+      "observed": 1088
+    },
+    {
+      "source": "0xe90782",
+      "target": "0xe90786",
+      "observed": 1088
+    },
+    {
+      "source": "0xe90786",
+      "target": "0xe90789",
+      "observed": 1088
+    },
+    {
+      "source": "0xe90789",
+      "target": "0xe9078d",
+      "observed": 1088
+    },
+    {
+      "source": "0xe9078d",
+      "target": "0xe90790",
+      "observed": 1920
+    },
+    {
+      "source": "0xe90790",
+      "target": "0xe90794",
+      "observed": 1920
+    },
+    {
+      "source": "0xe90794",
+      "target": "0xe90797",
+      "observed": 1920
+    },
+    {
+      "source": "0xe90799",
+      "target": "0xe907a0",
+      "observed": 384
+    },
+    {
+      "source": "0xe907a0",
+      "target": "0xe907a4",
+      "observed": 384
+    },
+    {
+      "source": "0xe90747",
+      "target": "0xe90749",
+      "observed": 896
+    },
+    {
+      "source": "0xe90749",
+      "target": "0xe9074c",
+      "observed": 896
+    },
+    {
+      "source": "0xe9074c",
+      "target": "0xe90753",
+      "observed": 896
+    },
+    {
+      "source": "0xe90759",
+      "target": "0xe9075c",
+      "observed": 640
+    },
+    {
+      "source": "0xe9075c",
+      "target": "0xe90760",
+      "observed": 640
+    },
+    {
+      "source": "0xe90760",
+      "target": "0xe90764",
+      "observed": 640
+    },
+    {
+      "source": "0xe90764",
+      "target": "0xe9076b",
+      "observed": 640
+    },
+    {
+      "source": "0xe9076b",
+      "target": "0xe9076e",
+      "observed": 640
+    },
+    {
+      "source": "0x1753e1f",
+      "target": "0x1753e23",
+      "observed": 64
+    },
+    {
+      "source": "0x1753e23",
+      "target": "0x1753e26",
+      "observed": 64
+    },
+    {
+      "source": "0x1753e26",
+      "target": "0x1753e2a",
+      "observed": 64
+    }
+  ],
+  "estimated_dispatch_roundtrips_avoidable": 81472,
+  "method": [
+    "Trace target PC is second bracket slash field. Exact entry and TB/BR counts from existing exec,nochain stream.",
+    "Instruction and x0 memory counts reconstructed by scanning disassembly from each TB start through first AArch64 control transfer or page boundary; not a new instruction trace. x0 is context in normal tree path; failure path excluded from context total claim.",
+    "Dispatch tables read from ELF PT_LOAD; map destination to unique emitted source case. Track consecutive dispatches across the caller loop; ambiguous destinations excluded. Candidate filtering excludes guest stack/call/return transport and requires literal successor equality.",
+    "Avoidable roundtrips is structural estimate only for observed adjacent uniquely mapped cases with single literal successor, no rsp use and no conditional. Each could eliminate one tree return/caller loop/entry/dispatch; quota, coverage, failure semantics must be preserved.",
+    "No cycle, wall-time, speedup or full-corpus claim. Context memory instructions count instructions, not bytes or bus transactions."
+  ],
+  "artifacts": {
+    "V:\\masseffect\\me1-sw2\\out\\t2892\\counts.json": "59a09845f5785aa096b7cc014e871d687edd255d07608f4415f2203dbd74749a",
+    "V:\\masseffect\\me1-sw2\\out\\t2892\\disassembly.txt": "c1b51ea94424d099d11ded0c3b9b3102d8c42392b34744b60928fb374a16f466"
+  },
+  "command": "python scripts/t2892/analyze.py --root V:/masseffect/me1-sw2/out/t2885 --out V:/masseffect/me1-sw2/out/t2892",
+  "source_evidence_commit": "37279767c3868d3d6fcfdc28e8eabb917accf132",
+  "original_preserved": true,
+  "limitations": [
+    "533120 x0-based context memory instructions is a subset, excluding other aliases; plus 120129 RIP loads through x10 and 30400 common RIP stores identified separately.",
+    "Host TB boundaries are not guest basic-block boundaries. Source cases have one-instruction returns; guest edges inferred only through unique ELF switch destinations.",
+    "Estimated avoidable transitions are not measured speedup; regrouping must preserve quota, coverage, callback and explicit failures.",
+    "No new build, QEMU run, NRO or functional tests. Existing trace reused."
+  ],
+  "utc": "2026-12-04T06:46:04.552992+00:00"
+}
