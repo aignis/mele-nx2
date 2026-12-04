@@ -25,6 +25,7 @@ cmd=[str(O/'sw_trampoline.o') if x==old else x.replace(str(R/'out/t3074'),str(O)
 with (O/'prototype-link.log').open('w') as f:subprocess.run(cmd,check=True,stdout=f,stderr=subprocess.STDOUT)
 (O/'prototype.json').write_text(json.dumps(dict(status='PROTOTYPE_LINK_ONLY_NOT_MEASURED',command=cmd,limits=['No new object provenance receipts yet.','No window controller or readout yet.','Full bridge ABI/reentry and conservation not tested.','No candidate attribution or overhead measurement.']),indent=2));print('PROTOTYPE_LINK_ONLY',flush=True)
 
+commit=C
 # Relocate the unchanged semantic probes by common symbols, then verify every instruction.
 tail=subprocess.check_output(['git','--git-dir='+str(R/'.git'),'show','e2/t3074-thor-control:scripts/t3074/compose.py'],text=True).split('nm=subprocess.check_output',1)[1]
 tail='nm=subprocess.check_output'+tail;tail=tail.replace("task='T3074'","task='T3081'")
