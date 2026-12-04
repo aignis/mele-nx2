@@ -11,7 +11,7 @@ cpp=(W/'scripts/t3080/allocator.inc').read_text(encoding='utf-8-sig')+allocator.
 cpp=cpp.replace(' uint32_t words[]=', ' T2004::Queue<Gpu> q;Gpu gpu;\n uint32_t words[]=')
 cpp=cpp.replace('{T3077::Record r(&d,1,nullptr,0);r.Publish(101);}', 'bool fault=false;q.Enqueue(gpu,fault,&d,1,nullptr,0,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr,[](uint64_t,size_t){return true;});')
 cpp=cpp.replace('{T3077::Record r(&d,1,nullptr,0);r.Publish(102);}', 'q.Enqueue(gpu,fault,&d,1,nullptr,0,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr,[](uint64_t,size_t){return true;});assert(gpu.cp_submit_requested==102);')
-cpp=cpp.replace(' bank_init();',' lift_r0v3_arm();assert(!lift_r0v3_enabled());assert(strstr(lift_r0v3_status_text(),"OFF"));bank_init();')
+cpp=cpp.replace('\n bank_init();','\n lift_r0v3_arm();assert(!lift_r0v3_enabled());assert(strstr(lift_r0v3_status_text(),"OFF"));bank_init();')
 overlay=(W/'runtime/switch/source/lift_overlay.c').read_text()
 facade=block(overlay,'uint32_t lift_overlay_runtime_input(')
 prefix='''#include "lift_overlay.h"
