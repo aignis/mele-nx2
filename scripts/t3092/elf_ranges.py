@@ -13,11 +13,11 @@ import sys
 EXPECTED = '7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c'
 
 
-def derive(elf):
+def derive(elf, expected=EXPECTED):
     digest = hashlib.file_digest(Path(elf).open('rb'), 'sha256').hexdigest()
-    if digest != EXPECTED:
+    if digest != expected:
         raise ValueError('ELF identity mismatch')
-    target = str(elf).replace('V:/', '/mnt/v/').replace('\\', '/')
+    target = str(elf).replace('\\', '/').replace('V:/', '/mnt/v/')
     cmd = ['aarch64-linux-gnu-objdump', '-d', '--disassemble=_recomp_call_shim', target]
     if sys.platform == 'win32':
         cmd = ['wsl', '-d', 'Ubuntu', '--', *cmd]
