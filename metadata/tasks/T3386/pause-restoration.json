@@ -1,0 +1,51 @@
+{
+  "task": "T3386",
+  "all_owned_guests_stopped": true,
+  "process_check": "STOPPED:25261\nSTOPPED:31822\nSTOPPED:1822\nSTOPPED:4956\nSTOPPED:29721\nSTOPPED:27266\n",
+  "runs": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3386\\pair-0-off",
+      "pid": "25261",
+      "remote": "/data/local/tmp/me1-t1943-33f46fa634b543548784c74fc1a8317a",
+      "failure": null,
+      "result_sha256": "b2d4ddf40afa11062f13921d3118d4d6c5f7493560dc2fa49eb7e0f892fcb89d"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3386\\pair-2-off",
+      "pid": "31822",
+      "remote": "/data/local/tmp/me1-t1943-c6038ae0756f4295985904968efcaa97",
+      "failure": null,
+      "result_sha256": "f8bc2e283d8c702f616d1ac82e163885e7a78ac278a6b61260576c5aeb0aba7a"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3386\\pair-3-on",
+      "pid": "1822",
+      "remote": "/data/local/tmp/me1-t1943-f59f9e6515e843e68773b091afe241dc",
+      "failure": null,
+      "result_sha256": "700f0f84710485e67172f4909cb4999657d2d796adb45f72a3aab5830d342cdd"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3386\\pair-4-off",
+      "pid": "4956",
+      "remote": "/data/local/tmp/me1-t1943-a02dd306b0294291a908eb9b1e868252",
+      "failure": "RuntimeError(\"Guest stopped before typed restoration: {'elapsed': 34.972567799995886, 'rc': 3, 'stdout': '', 'stderr': ''}\")",
+      "result_sha256": "38f0d1e77854b1e6e0f0bff821e7f1f6296772bb0c400aa8a59d3451f8afe8bc"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3386\\pair-1-on",
+      "pid": "29721",
+      "remote": "/data/local/tmp/me1-t1943-10944ab8ab9a4b3f8d13ed1a0a845677",
+      "failure": null,
+      "result_sha256": "19d771778b3336b5a797a7486f2e7af62a37a607a0e2de6c8aa1e0476d41ac36"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3386\\rejected-name-on",
+      "pid": "27266",
+      "remote": "/data/local/tmp/me1-t1943-2bcbdb44d87d4e359dabebad8ace3ce1",
+      "failure": null,
+      "result_sha256": "6018ceb337cf6b5a8ca452556e3b69d3f8aa17f785e4ee0089d9843482ef598d"
+    }
+  ],
+  "configuration_changes": "None; no clocks or system settings changed. Original saves read-only; working copies and logs retained.",
+  "physical_candidate": false
+}

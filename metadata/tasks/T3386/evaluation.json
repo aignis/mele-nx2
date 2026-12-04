@@ -1,0 +1,146 @@
+{
+  "task": "T3386",
+  "valid_pairs": 2,
+  "status": "PAUSED_BY_ORCHESTRATOR",
+  "summary": {
+    "cooperative_host_cpu_ms_frame": {
+      "off": {
+        "median": 72.95695506635121,
+        "mean": 72.95695506635121,
+        "sd": 5.443778849716499
+      },
+      "on": {
+        "median": 69.15300633742555,
+        "mean": 69.15300633742555,
+        "sd": 2.4343556530014454
+      },
+      "paired": [
+        -12.205551527412029,
+        2.556496008231268
+      ],
+      "paired_stats": {
+        "median": -4.82452775959038,
+        "mean": -4.82452775959038,
+        "sd": 10.438343916651538
+      }
+    },
+    "submitflip_s": {
+      "off": {
+        "median": 13.657588325149948,
+        "mean": 13.657588325149948,
+        "sd": 0.9783770980655376
+      },
+      "on": {
+        "median": 14.412953266176377,
+        "mean": 14.412953266176377,
+        "sd": 0.5181959056548479
+      },
+      "paired": [
+        13.987612663304795,
+        -2.1106935784504177
+      ],
+      "paired_stats": {
+        "median": 5.938459542427188,
+        "mean": 5.938459542427188,
+        "sd": 11.383221509162835
+      }
+    }
+  },
+  "runs": [
+    {
+      "run": 0,
+      "pid": "25261",
+      "remote": "/data/local/tmp/me1-t1943-33f46fa634b543548784c74fc1a8317a",
+      "result_sha256": "b2d4ddf40afa11062f13921d3118d4d6c5f7493560dc2fa49eb7e0f892fcb89d",
+      "snapshots_sha256": "a7ca6d71edbb39906c4fbabfe5e7f2d328c18b7c6a230b1eef7f6de751c9aebe",
+      "variant_start": {
+        "native_enabled": 0,
+        "lift_thread_switches": 4895610
+      },
+      "variant_end": {
+        "native_enabled": 0,
+        "lift_thread_switches": 6236908
+      }
+    },
+    {
+      "run": 1,
+      "pid": "29721",
+      "remote": "/data/local/tmp/me1-t1943-10944ab8ab9a4b3f8d13ed1a0a845677",
+      "result_sha256": "19d771778b3336b5a797a7486f2e7af62a37a607a0e2de6c8aa1e0476d41ac36",
+      "snapshots_sha256": "25d1a6fb84c4f468fe803c67f8a870cdf66acf2f851897d0b7fd62d5ed439767",
+      "variant_start": {
+        "native_enabled": 0,
+        "lift_thread_switches": 7679554,
+        "draw_priority_enabled": 1,
+        "lift_draw_priority_turns": 3452587,
+        "lift_draw_priority_matches": 2,
+        "lift_draw_priority_normal": 4226968
+      },
+      "variant_end": {
+        "native_enabled": 0,
+        "lift_thread_switches": 9563395,
+        "draw_priority_enabled": 1,
+        "lift_draw_priority_turns": 4358279,
+        "lift_draw_priority_matches": 2,
+        "lift_draw_priority_normal": 5205116
+      }
+    },
+    {
+      "run": 2,
+      "pid": "31822",
+      "remote": "/data/local/tmp/me1-t1943-c6038ae0756f4295985904968efcaa97",
+      "result_sha256": "f8bc2e283d8c702f616d1ac82e163885e7a78ac278a6b61260576c5aeb0aba7a",
+      "snapshots_sha256": "4d72a7c2c58d414d1ba7256c0fafeba58f376c1289018cbd4e6fd1bd42baaa08",
+      "variant_start": {
+        "native_enabled": 0,
+        "lift_thread_switches": 5074612
+      },
+      "variant_end": {
+        "native_enabled": 0,
+        "lift_thread_switches": 6538784
+      }
+    },
+    {
+      "run": 3,
+      "pid": "1822",
+      "remote": "/data/local/tmp/me1-t1943-f59f9e6515e843e68773b091afe241dc",
+      "result_sha256": "700f0f84710485e67172f4909cb4999657d2d796adb45f72a3aab5830d342cdd",
+      "snapshots_sha256": "4cf477974948f96693584e38c91c1c976747235b19e0a7f93cf3720f915e1a4a",
+      "variant_start": {
+        "native_enabled": 0,
+        "lift_thread_switches": 7671049,
+        "draw_priority_enabled": 1,
+        "lift_draw_priority_turns": 3427784,
+        "lift_draw_priority_matches": 2,
+        "lift_draw_priority_normal": 4243265
+      },
+      "variant_end": {
+        "native_enabled": 0,
+        "lift_thread_switches": 9461186,
+        "draw_priority_enabled": 1,
+        "lift_draw_priority_turns": 4288426,
+        "lift_draw_priority_matches": 2,
+        "lift_draw_priority_normal": 5172760
+      }
+    }
+  ],
+  "base_sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
+  "candidate_sha256": "201cbb4d231d6bf23a2fb5aa31b1a822717812b8561a3ddcb329c4d115d79f89",
+  "limits": [
+    "Both sides use ME1_NATIVE_THREADS=0 and quota4096; comparison is within cooperative mode, not against historical native Thor results.",
+    "Common host main CPU includes all guest fibers; no per-fiber CPU attribution.",
+    "SubmitFlip requests are not rendered FPS.",
+    "Switch inherited native flags retain an inactive cooperative route; no physical improvement or IME claim."
+  ],
+  "pause": {
+    "task": "T3386",
+    "reason": "Orchestrator pause: #868 / T3394 native forced in Switch; no physical candidate",
+    "driver_pid_stopped": 14588,
+    "current_run": 4,
+    "remote": "/data/local/tmp/me1-t1943-a02dd306b0294291a908eb9b1e868252",
+    "guest_pid": "4956",
+    "signal": "SIGINT",
+    "utc": 1796426343.8555772
+  },
+  "physical_candidate": false
+}
