@@ -1,0 +1,50 @@
+{
+  "task": "T2842",
+  "base": "a5906b3a6d4a005ef88d998ab764057b5d122b71",
+  "source_commit": "c71ae499c713842fa34e75b88c0c6474e85fa229",
+  "reuse": "entrega/2531-bindings5219@40f1c79a; delta 5f93d751",
+  "status": "PASS_TARGETED_SNIPPET_BANKS",
+  "checked_utc": "2026-12-04T02:33:18.741224+00:00",
+  "presence": {
+    "5240": "MatchAddress first-page selector and two callers present; T2040 historical bank not rerun",
+    "5112": "Partial parser present per T2095/T2138; SharpFetch/ConstructSharpFetch/BarrierTracker absent in base shader subtree, full coupled port blocked",
+    "5219": "stateless dedup present; fixed binding storage absent before this delta"
+  },
+  "delta_equal_T2531": true,
+  "renderer_paths": [
+    "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+    "renderer/base133/layers/01/vk_rasterizer.cpp"
+  ],
+  "dependencies": "Existing ImageId/ImageDesc, std::array and construct_at; no BucketEntry/LRU/locking/format package dependency. Same two-pass binding, per-call descriptor fetch, null type reset and capacity guards as T2531.",
+  "tests": {
+    "quick-test.log": {
+      "sha256": "e8a8994aaeaa0a48414c67e82c386988b31d23ea1d8e7c59c6a8411eb985f60c",
+      "output": "PASS 1000 reuse cycles, null-after-storage, variable counts/capacity64 checksum=465244\n"
+    },
+    "qemu-test.log": {
+      "sha256": "e8a8994aaeaa0a48414c67e82c386988b31d23ea1d8e7c59c6a8411eb985f60c",
+      "output": "PASS 1000 reuse cycles, null-after-storage, variable counts/capacity64 checksum=465244\n"
+    },
+    "quick-test-command.json": {
+      "sha256": "fa6d8d3ffac3b1caaaaebb6a043ff1f0fbd8c1d39963f2d1a043e0a623a663a1",
+      "output": null
+    }
+  },
+  "source_hashes": {
+    "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h": "6c420954114e437a89c1cdca855ee598883d7cd7751fa67ce864c9ecc9bbcc46",
+    "renderer/base133/layers/01/vk_rasterizer.cpp": "67d95a525c356d211bd4019cdf84b5670591c7ebf63d424ed80635ab9307ec93"
+  },
+  "limits": [
+    "Descriptor test double; not actual Vulkan/resource lifecycle replay",
+    "QEMU fixture uses minimal containers, not production C++ library",
+    "No renderer consumer rebuild, NRO, integration, Switch or physical CP gain; future coherent build must rebuild all four T2531 header consumers",
+    "Full #5219 and 2.3 remain incomplete"
+  ],
+  "disk": {
+    "C_free": 252815962112,
+    "V_free": 166392496128,
+    "Ubuntu_vhdx_bytes": 233356394496,
+    "WSL_root_available": "752G"
+  },
+  "reproduce": "wsl -d Ubuntu -- python3 /mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2842/test.py /mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869"
+}
