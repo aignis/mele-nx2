@@ -17,7 +17,12 @@
 #endif
 namespace {
 constexpr unsigned Keys=4*258,Capacity=4096;
-struct Reading {uint64_t ticks{},frequency{};uint32_t handle{},rc{};};
+struct Reading {uint64_t ticks{},frequency{},wall_before{},wall_after{};uint32_t handle{},rc{};};
+struct Border {Reading reading;unsigned frame;};
+std::array<Border,3> borders;unsigned border_count{};
+#ifndef __SWITCH__
+std::atomic<uint32_t> native_cp_handle{};
+#endif
 struct Bin {std::atomic<uint64_t> seen{},selected{};uint64_t valid{},bad{},boundary{},ticks{};double squares{};};
 struct Observation {uint64_t ticket{},ticks{};unsigned key{},frame{},handle{};};
 std::array<Bin,Keys> bins;
@@ -30,11 +35,11 @@ uint64_t frequency{},seed=0x3039;unsigned log_period=6,used{};
 std::string path;
 thread_local uint64_t rng{},local_generation{};
 #ifdef R0V3_TEST
-std::atomic<unsigned> test_reader{};
+std::atomic<unsigned> test_reader{},test_packet_reads{};
 #endif
 uint64_t wall(){return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
-Reading read_cpu(){
- Reading r;auto before=wall();
+Reading read_cpu(bool border=false){
+ Reading r;auto before=wall();r.wall_before=before;
 #ifdef R0V3_TEST
  if(test_reader.load()==1)r.rc=0xffff3039;
  else
@@ -44,19 +49,27 @@ Reading read_cpu(){
   r.handle=lift_2c0_role_handle(LIFT_2C0_CP);
   r.frequency=armGetSystemTickFreq();
   // Never substitute a different thread or a wall-clock frequency on failure.
-  if(!r.handle||r.handle!=threadGetCurHandle())r.rc=0xffff303a;
+  if(!r.handle||(!border&&r.handle!=threadGetCurHandle()))r.rc=0xffff303a;
   else if(!r.frequency)r.rc=0xffff303b;
-  else r.rc=svcGetInfo(&r.ticks,InfoType_ThreadTickCount,r.handle,TickCountInfo_Total);
+  else {r.rc=svcGetInfo(&r.ticks,InfoType_ThreadTickCount,r.handle,TickCountInfo_Total);
+   if(border&&r.handle!=lift_2c0_role_handle(LIFT_2C0_CP))r.rc=0xffff3050;
+  }
 #else
-  timespec t{};r.handle=uint32_t(syscall(SYS_gettid));r.frequency=1000000000;
-  if(clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t))r.rc=0xffff303c;
+  timespec t{};r.frequency=1000000000;
+  if(!border)native_cp_handle=uint32_t(syscall(SYS_gettid));
+  r.handle=native_cp_handle.load();
+  // Linux test equivalent: query the registered CP, even from a presenter thread.
+  const clockid_t clock=clockid_t((~r.handle<<3)|6u);
+  if(!r.handle||clock_gettime(clock,&t))r.rc=0xffff303c;
   else r.ticks=uint64_t(t.tv_sec)*1000000000+t.tv_nsec;
 #endif
  }
 #ifdef R0V3_TEST
- if(test_reader.load()==2&&(read_calls.load()&1))r.ticks=0;
+ // Border queries must not change the packet-pair fault injection phase.
+ if(!border&&test_reader.load()==2&&(test_packet_reads.fetch_add(1)&1))r.ticks=0;
+ if(test_reader.load()==3)++r.handle;
 #endif
- auto cost=wall()-before;read_calls.fetch_add(1);read_wall.fetch_add(cost);
+ r.wall_after=wall();auto cost=r.wall_after-before;read_calls.fetch_add(1);read_wall.fetch_add(cost);
  auto lo=reader_min.load();while(cost<lo&&!reader_min.compare_exchange_weak(lo,cost)){}
  auto hi=reader_max.load();while(cost>hi&&!reader_max.compare_exchange_weak(hi,cost)){}
  if(r.rc){++read_failures;last_rc=r.rc;}
@@ -72,6 +85,13 @@ extern "C" void r0s_configure(unsigned log,uint64_t value) noexcept {if(!samplin
 extern "C" void r0s_begin_capture(const char* p,unsigned enabled) noexcept {
  std::lock_guard<std::mutex> g(mutex);path=std::string(p)+".cpu.json";
  for(auto& b:bins){b.seen=0;b.selected=0;b.valid=b.bad=b.boundary=b.ticks=0;b.squares=0;}
+ border_count=0;
+#ifdef R0V3_TEST
+ test_packet_reads=0;
+#endif
+#ifndef __SWITCH__
+ native_cp_handle=0;
+#endif
  used=0;frequency=0;outstanding=read_calls=read_failures=read_wall=reader_max=dropped=0;reader_min=UINT64_MAX;frame=0;last_rc=0;++generation;sampling_open=enabled;accepting=enabled;
 }
 extern "C" void r0s_start(R0CpuSample* s,unsigned route,unsigned opcode,uint64_t ticket) noexcept {
@@ -104,9 +124,23 @@ extern "C" void r0s_stop(R0CpuSample* s) noexcept {
  }
  s->flags=0;
 }
-extern "C" void r0s_frame() noexcept {if(sampling_open&&frame.fetch_add(1)+1>=3)accepting=false;}
+extern "C" void r0s_frame() noexcept {
+ std::lock_guard<std::mutex> g(mutex);if(!sampling_open)return;
+ const auto next=frame.fetch_add(1)+1;
+ if(border_count<borders.size())borders[border_count++]={read_cpu(true),next};
+ if(next>=3)accepting=false;
+}
 extern "C" void r0s_end_capture() noexcept {
  accepting=false;std::lock_guard<std::mutex> g(mutex);if(!sampling_open.exchange(false))return;
+ // Separate array is directly consumable by T3038 --cpu-snapshots.
+ const auto border_path=path.substr(0,path.size()-9)+".cpu-snapshots.json";
+ FILE* bf=fopen(border_path.c_str(),"wx");
+ if(!bf)fprintf(stderr,"T3050 CPU_BORDERS_WRITE_FAILED %s\n",border_path.c_str());
+ else {
+  fprintf(bf,"[");for(unsigned i=0;i<border_count;++i){const auto& b=borders[i];const auto& r=b.reading;
+   fprintf(bf,"%s{\"frame\":%u,\"handle\":%u,\"frequency_hz\":%" PRIu64 ",\"cp_ticks\":%" PRIu64 ",\"rc\":%u,\"wall_before_ns\":%" PRIu64 ",\"wall_after_ns\":%" PRIu64 "}",i?",":"",b.frame,r.handle,r.frequency,r.ticks,r.rc,r.wall_before,r.wall_after);
+  }fprintf(bf,"]\n");if(fclose(bf))fprintf(stderr,"T3050 CPU_BORDERS_CLOSE_FAILED\n");
+ }
  FILE* f=fopen(path.c_str(),"wx");if(!f){fprintf(stderr,"T3039 CPU_WRITE_FAILED %s\n",path.c_str());return;}
  fprintf(f,"{\"schema\":1,\"provider\":\"%s\",\"frequency_hz\":%" PRIu64 ",\"period_packets\":%u,\"selection\":\"Bernoulli xorshift64 p=1/period; not a fixed-time sampler\",\"seed\":%" PRIu64 ",\"read_calls\":%" PRIu64 ",\"read_failures\":%" PRIu64 ",\"last_result\":%u,\"reader_wall_ns\":%" PRIu64 ",\"reader_wall_min_ns\":%" PRIu64 ",\"reader_wall_max_ns\":%" PRIu64 ",\"outstanding_samples\":%" PRIu64 ",\"dropped_observation_records\":%" PRIu64 ",\"opcodes\":[",
 #ifdef __SWITCH__
