@@ -20,6 +20,6 @@ static void switch_scene_readback(const Vulkan::Instance& instance,Vulkan::Sched
   Blackbox116::Command(cmd).pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});scheduler.Finish();
   if(vmaInvalidateAllocation(allocator,allocation,0,bytes)!=VK_SUCCESS||!mapped.pMappedData)throw std::runtime_error("image_invalidate");
   lift_capture_image_save(static_cast<const unsigned char*>(mapped.pMappedData),width,height,format==vk::Format::eB8G8R8A8Srgb,mark,ns,sequence);
- }catch(const std::exception& e){lift_capture_image_fail(e.what(),EIO);}
+ }catch(const std::exception& e){std::fprintf(stderr,"SCENE_READBACK_GPU_ERROR %s\n",e.what());lift_capture_image_fail("image_gpu",EIO);}
  if(buffer)vmaDestroyBuffer(allocator,buffer,allocation);
 }
