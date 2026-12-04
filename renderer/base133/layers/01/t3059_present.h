@@ -24,20 +24,22 @@ inline std::array<Frame,Capacity> rows;
 inline std::mutex mutex;
 inline std::atomic<uint64_t> sequence{};
 inline FILE* file{};inline size_t used{};inline uint64_t dropped{},total_frames{},total_ns{},ticket_ns{},gpu_ns{};
+inline uint64_t active{},completed{},failed{};
 inline const char* status="PRESENT TRACE INACTIVE";
 inline void Start(const char* path){
  std::lock_guard g(mutex);if(file)return;
  file=path?std::fopen(path,"wx"):nullptr;used=0;dropped=total_frames=total_ns=ticket_ns=gpu_ns=0;sequence=0;
- status=file?"PRESENT TRACE ON":"PRESENT TRACE OPEN FAILED";
+ active=completed=failed=0;status=file?"PRESENT TRACE ON":"PRESENT TRACE OPEN FAILED";
  if(file){std::fprintf(file,"{\"schema\":1,\"state\":\"recording\",\"capacity\":%zu,\"gfx_diag_required\":false,\"scope\":\"host wall lift_vc_present including API lock; ticket ends after CP OnSubmit/Flush, not GPU completion; WaitGpuIdle is upstream wait, not GPU execution time\"}\n",Capacity);std::fflush(file);}
  std::fprintf(stderr,"T3059 %s\n",status);
 }
-inline Frame Begin(Clock clock){Frame r{};r.clock=clock;r.start=clock();r.frame=sequence.fetch_add(1)+1;return r;}
+inline Frame Begin(Clock clock){std::lock_guard g(mutex);++active;Frame r{};r.clock=clock;r.start=clock();r.frame=sequence.fetch_add(1)+1;return r;}
 inline void End(Frame r,int rc){r.total_ns=r.clock()-r.start;r.result=rc;
- std::lock_guard g(mutex);++total_frames;total_ns+=r.total_ns;ticket_ns+=r.ticket_ns;gpu_ns+=r.gpu_idle_ns;
+ std::lock_guard g(mutex);--active;completed=r.frame;if(rc || r.stage!=5)++failed;++total_frames;total_ns+=r.total_ns;ticket_ns+=r.ticket_ns;gpu_ns+=r.gpu_idle_ns;
  if(file&&used<Capacity)rows[used++]=r;else ++dropped;
  if(dropped)status=file?"PRESENT TRACE FULL":"PRESENT TRACE OPEN FAILED";
 }
+inline int Boundary(uint64_t* id){std::lock_guard g(mutex);*id=completed;return file && !active && !failed && !dropped && completed==sequence.load() ? 1:0;}
 inline void Stop(){std::lock_guard g(mutex);if(!file)return;
  bool failed=false;
  for(size_t i=0;i<used;++i){const auto& r=rows[i];

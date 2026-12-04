@@ -29,7 +29,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def trace(path):
+def trace(path, successful=True):
     records = [json.loads(line) for line in path.read_text().splitlines()]
     require(len(records) >= 2, 'missing trace header/footer')
     header, footer = records[0], records[-1]
@@ -43,7 +43,7 @@ def trace(path):
         require(type(r['frame']) is int and r['frame'] > 0 and r['frame'] not in by_id, 'duplicate/invalid frame')
         require(all(type(r[k]) is int and r[k] >= 0 for k in KEYS), 'invalid duration')
         require(r['present_ns'] == sum(r[k] for k in KEYS[1:]), 'unreconciled present')
-        require(r['result'] == 0 and r['stage'] == 3, 'failed/incomplete present')
+        if successful: require(r['result'] == 0 and r['stage'] == 5, 'failed/incomplete present')
         require(r['ticket_overflow'] == 0, 'ticket losses')
         require(all(type(t['ticket']) is int and t['ticket'] > 0 and type(t['wait_ns']) is int and t['wait_ns'] >= 0 for t in r['tickets']), 'invalid ticket')
         require(sum(t['wait_ns'] for t in r['tickets']) == r['ticket_wait_ns'], 'unreconciled tickets')

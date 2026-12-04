@@ -652,6 +652,7 @@ extern "C" void lift_vkpc_format(char* out,size_t cap){
 extern "C" int lift_vc_profile_error_snapshot(LiftVcProfileError* out){
  return out && T8::Profile::snapshots.ReadError(*out);
 }
+extern "C" int lift_vc_present_boundary(uint64_t* id){return id && T3059::Boundary(id);}
 extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
  return out && T8::Profile::snapshots.Read(*out);
 }
