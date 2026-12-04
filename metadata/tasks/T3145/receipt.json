@@ -1,0 +1,1617 @@
+{
+  "task": "T3145",
+  "status": "PASS_INCREMENTAL_ISA_AND_EFFECTIVE_INPUT_DELTA",
+  "artifacts": {
+    "switch.elf": "9066ccf46f533af53cdd7fdef9f803ff8138b938d3dabf5ebee8ad03327bb9e3",
+    "switch-nx2.elf": "e3028ae12e36265e113c39cbcb2d834adabd36e454f25f4dc753c627a81d8126",
+    "switch.map": "398141774a4fd4311cbc6f244946f07be75019b07481cd93ff98a96a59729eb3",
+    "T3143-overlap.nro": "db461d742327c1176b8264eb5e7f322ff66e85ca63bba8ee981c0209ca815412"
+  },
+  "load_count": 552,
+  "retained_loads": 548,
+  "archive_members": 187,
+  "changed_archive_members": [
+    "backend.cpp.o"
+  ],
+  "isa": [
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t3140-build/backend.cpp.o",
+      "sha256": "0c701c4e9d22a032f440221a01ec9bf1ead68a72340e0783963f4a9ba97ba87d",
+      "linked_sha256": "aab072eab44af214a4fa2727073d17b4fb81e1705bc27d090368ed97138331f1",
+      "spans": [
+        {
+          "section": ".text._ZNSt6thread24_M_thread_deps_never_runEv",
+          "address": 107498304,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN2T87Profile3NowEv",
+          "address": 107498336,
+          "bytes": 12
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L5rangeEmm",
+          "address": 107498368,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZ20lift_vc_present_flipEUlvE0_E9_M_invokeERKSt9_Any_data",
+          "address": 107498432,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZ20lift_vc_present_flipEUlvE0_E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation",
+          "address": 107498464,
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_17Context5drainEvEUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107498528,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L19apply_invalidationsERNS6_7ContextEbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107498560,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZNS6_L13output_bufferERNS6_7ContextEjPKcbENKUlmE_clEmEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107498592,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107498624,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE0_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107498656,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ20lift_vc_present_flipENKUlvE_clEvEUlvE0_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107498688,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ25lift_vc_invalidate_memoryENKUlvE_clEvEUlvE_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107498720,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN5T259514FlipCompletionESaIvELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": 107498752,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": 107498784,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": 107498816,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN5T25388CommandsESaIvELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": 107498848,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": 107498880,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": 107498912,
+          "bytes": 24
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12_GLOBAL__N_17ApiFifo10CompletionESaIvELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": 107498944,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN5T259514FlipCompletionESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": 107498976,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": 107499008,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN5T25388CommandsESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": 107499040,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": 107499072,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12_GLOBAL__N_17ApiFifo10CompletionESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": 107499104,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_17Context5drainEvEUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107499136,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L19apply_invalidationsERNS6_7ContextEbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107499168,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZNS6_L13output_bufferERNS6_7ContextEjPKcbENKUlmE_clEmEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107499200,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107499232,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE0_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107499264,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ20lift_vc_present_flipENKUlvE_clEvEUlvE0_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107499296,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ25lift_vc_invalidate_memoryENKUlvE_clEvEUlvE_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107499328,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": 107499360,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": 107499392,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN5T259514FlipCompletionESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": 107499424,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN3fmt3v1212format_errorD2Ev",
+          "address": 107499456,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZN3fmt3v1212format_errorD0Ev",
+          "address": 107499488,
+          "bytes": 52
+        },
+        {
+          "section": ".text.__tcf_ZZNSt8__detail18__waiter_pool_base6_S_forEPKvE3__w",
+          "address": 107499552,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_17ApiFifoC4EvEUlvE_EEEEED2Ev",
+          "address": 107499616,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_17ApiFifoC4EvEUlvE_EEEEED0Ev",
+          "address": 107499648,
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L7requireEbPKc",
+          "address": 107499712,
+          "bytes": 88
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12_GLOBAL__N_17ApiFifo10CompletionESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": 107499808,
+          "bytes": 20
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L11clear_arenaEv",
+          "address": 107499840,
+          "bytes": 208
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L9log_errorEPKcS1_",
+          "address": 107500064,
+          "bytes": 56
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L15videoout_formatEN9Libraries8VideoOut11PixelFormatE",
+          "address": 107500128,
+          "bytes": 168
+        },
+        {
+          "section": ".text.unlikely._ZN5T27364FailEj.part.0",
+          "address": 700,
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15counting_bufferIcE4growERNS1_6bufferIcEEm",
+          "address": 107500320,
+          "bytes": 32
+        },
+        {
+          "section": ".text._ZN5T25678Reporter7PublishIZZZ20lift_vc_present_flipENKUlvE_clEvENKUlvE0_clEvEUlPKcmE0_EEbmNS_6CountsET_.constprop.0.isra.0",
+          "address": 107500352,
+          "bytes": 344
+        },
+        {
+          "section": ".text._ZN3fmt3v1219basic_memory_bufferIiLm500ENS0_6detail9allocatorIiEEE4growERNS2_6bufferIiEEm",
+          "address": 107500704,
+          "bytes": 204
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIZN12Candidate1156FreezeEPKcS4_EUlvE_JEEvRSt9once_flagOT_DpOT0_EUlvE_E10_M_managerERSt9_Any_dataRKSF_St18_Manager_operation",
+          "address": 107500928,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIZN6VA135411FreezeGuardEPKcEUlvE_JEEvRSt9once_flagOT_DpOT0_EUlvE_E10_M_managerERSt9_Any_dataRKSF_St18_Manager_operation",
+          "address": 107500992,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12_GLOBAL__N_17ApiFifo10CompletionESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": 107501056,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZ25lift_vc_invalidate_memoryEUlvE_E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation",
+          "address": 107501088,
+          "bytes": 152
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZ24lift_vc_register_buffersEUlvE_E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation",
+          "address": 107501248,
+          "bytes": 148
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZ26lift_vc_submit_gfx_captureEUlvE0_E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation",
+          "address": 107501408,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZN3fmt3v1219basic_memory_bufferIcLm500ENS0_6detail9allocatorIcEEE4growERNS2_6bufferIcEEm",
+          "address": 107501472,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZN3fmt3v1219basic_memory_bufferIjLm32ENS0_6detail9allocatorIjEEE4growERNS2_6bufferIjEEm",
+          "address": 107501664,
+          "bytes": 204
+        },
+        {
+          "section": ".text.unlikely._ZNSt15__exception_ptr13exception_ptraSEOS0_.isra.0",
+          "address": 752,
+          "bytes": 48
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN5T259514FlipCompletionESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": 107501888,
+          "bytes": 112
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN5T25388CommandsESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": 107502016,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN5T259514FlipCompletionESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": 107502048,
+          "bytes": 48
+        },
+        {
+          "section": ".text._ZN3fmt3v1219basic_memory_bufferIcLm250ENS0_6detail9allocatorIcEEE4growERNS2_6bufferIcEEm",
+          "address": 107502112,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZZZN12_GLOBAL__N_1L18start_cache_writerERNS_7ContextEENKUlSt10stop_tokenE_clES2_ENUlPvE_4_FUNES4_",
+          "address": 107502304,
+          "bytes": 32
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_114CapturedSubmit5ShareEPvP10LiftVcSpanjS3_jPS1_",
+          "address": 107502336,
+          "bytes": 72
+        },
+        {
+          "section": ".text._ZNSt6vectorI10LiftVcSpanSaIS0_EE13_M_assign_auxIPKS0_EEvT_S6_St20forward_iterator_tag.isra.0",
+          "address": 107502432,
+          "bytes": 348
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": 107502784,
+          "bytes": 96
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12_GLOBAL__N_17ApiFifo10CompletionESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": 107502880,
+          "bytes": 112
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN5T25388CommandsESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": 107503008,
+          "bytes": 112
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": 107503136,
+          "bytes": 112
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6bigintlSEi.isra.0",
+          "address": 107503264,
+          "bytes": 200
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEED2Ev",
+          "address": 107503488,
+          "bytes": 84
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN10Journal1155StartEPKcS5_EUlSt10stop_tokenE_S6_EEEEED2Ev",
+          "address": 107503584,
+          "bytes": 84
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEED0Ev",
+          "address": 107503680,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN10Journal1155StartEPKcS5_EUlSt10stop_tokenE_S6_EEEEED0Ev",
+          "address": 107503808,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIPKjSt4pairIKS1_St4spanIS0_Lm18446744073709551615EEESt10_Select1stIS6_ESt4lessIS1_ESaIS6_EE8_M_eraseEPSt13_Rb_tree_nodeIS6_E.isra.0",
+          "address": 107503936,
+          "bytes": 384
+        },
+        {
+          "section": ".text._ZN3fmt3v1212format_facetISt6localeED2Ev",
+          "address": 107504320,
+          "bytes": 132
+        },
+        {
+          "section": ".text._ZN3fmt3v1212format_facetISt6localeED0Ev",
+          "address": 107504480,
+          "bytes": 144
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZZN12_GLOBAL__N_17Context5drainEvENKUlvE_clEvEUlvE_EclEv",
+          "address": 107504640,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZNS6_L13output_bufferERNS6_7ContextEjPKcbENKUlmE_clEmEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107504864,
+          "bytes": 296
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ25lift_vc_invalidate_memoryENKUlvE_clEvEUlvE_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107505184,
+          "bytes": 372
+        },
+        {
+          "section": ".text._ZNSt10stop_token13_Stop_state_t15_M_request_stopEv.isra.0",
+          "address": 107505568,
+          "bytes": 540
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L19apply_invalidationsERNS6_7ContextEbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107506112,
+          "bytes": 468
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIiSt4pairIKiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt10_Select1stIS8_ESt4lessIiESaIS8_EE8_M_eraseEPSt13_Rb_tree_nodeIS8_E.isra.0",
+          "address": 107506592,
+          "bytes": 640
+        },
+        {
+          "section": ".text._ZZ24lift_vc_register_buffersENKUlvE_clEv",
+          "address": 107507232,
+          "bytes": 892
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZ24lift_vc_register_buffersEUlvE_E9_M_invokeERKSt9_Any_data",
+          "address": 107508128,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_",
+          "address": 107508160,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZNSt7__cxx119to_stringEj",
+          "address": 107508288,
+          "bytes": 524
+        },
+        {
+          "section": ".text._ZNSt5mutex4lockEv",
+          "address": 107508832,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZNSt10stop_token13_Stop_state_t20_M_release_ownershipEv",
+          "address": 107508864,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZNSt11stop_sourceD2Ev",
+          "address": 107508896,
+          "bytes": 56
+        },
+        {
+          "section": ".text._ZNSt7jthreadD2Ev",
+          "address": 107508960,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZNSt14_Function_baseD2Ev",
+          "address": 107509152,
+          "bytes": 40
+        },
+        {
+          "section": ".text._ZNSt9once_flag18_Prepare_executionD2Ev",
+          "address": 107509216,
+          "bytes": 68
+        },
+        {
+          "section": ".text._ZN5T30594StopEv",
+          "address": 107509312,
+          "bytes": 560
+        },
+        {
+          "section": ".text._ZN5T25388Commands5AuditESt4spanIKjLm18446744073709551615EE",
+          "address": 107509888,
+          "bytes": 368
+        },
+        {
+          "section": ".text._ZN6VA13544EmitERKNS_3RowEPKc",
+          "address": 107510272,
+          "bytes": 464
+        },
+        {
+          "section": ".text._ZN6VA13548GuardLogEPKc",
+          "address": 107510752,
+          "bytes": 380
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIZN6VA135411FreezeGuardEPKcEUlvE_JEEvRSt9once_flagOT_DpOT0_EUlvE_E9_M_invokeERKSt9_Any_data",
+          "address": 107511136,
+          "bytes": 268
+        },
+        {
+          "section": ".text._ZN10Journal1156RecordEiPKc",
+          "address": 107511424,
+          "bytes": 444
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN10Journal1155StartEPKcS5_EUlSt10stop_tokenE_S6_EEEEE6_M_runEv",
+          "address": 107511872,
+          "bytes": 256
+        },
+        {
+          "section": ".text._ZN12Candidate1158EvidenceEPKcz",
+          "address": 107512128,
+          "bytes": 264
+        },
+        {
+          "section": ".text._ZN2T87Profile9Snapshots5ErrorEPKcS3_",
+          "address": 107512416,
+          "bytes": 120
+        },
+        {
+          "section": ".text._ZN4T6334LineEP7__sFILEPKcz",
+          "address": 107512544,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN4T6335FlushEP7__sFILE",
+          "address": 107512768,
+          "bytes": 796
+        },
+        {
+          "section": ".text._ZN2T815HudMeasurements6FormatEPcmRK17T8HudMeasurementsjj",
+          "address": 107513568,
+          "bytes": 1160
+        },
+        {
+          "section": ".text.t8_hud_measurements_snapshot",
+          "address": 107514752,
+          "bytes": 412
+        },
+        {
+          "section": ".text._ZN4T5214SkipENS_6ReasonE",
+          "address": 107515168,
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail12needs_escapeEj",
+          "address": 107515232,
+          "bytes": 628
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6bigint8multiplyEj",
+          "address": 107515872,
+          "bytes": 152
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail11add_compareERKNS1_6bigintES4_S4_",
+          "address": 107516032,
+          "bytes": 340
+        },
+        {
+          "section": ".text.unlikely._ZN3fmt3v1212report_errorEPKc",
+          "address": 800,
+          "bytes": 92
+        },
+        {
+          "section": ".text._ZN6spdlog6logger8sink_it_ERKNS_7details7log_msgE",
+          "address": 107516384,
+          "bytes": 244
+        },
+        {
+          "section": ".text._ZN2T86FpsHud15RasterizeBannerEPhRKNS0_7HudRectEPKcbb",
+          "address": 107516640,
+          "bytes": 2508
+        },
+        {
+          "section": ".text._ZN2T86FpsHud5State18UpdateAndRasterizeEm10VkExtent2D8VkFormatPh",
+          "address": 107519168,
+          "bytes": 2192
+        },
+        {
+          "section": ".text.t488_present_requires_finish",
+          "address": 107521376,
+          "bytes": 16
+        },
+        {
+          "section": ".text.lift_vc_note_fast_invalidation",
+          "address": 107521408,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_vkpc_format",
+          "address": 107521440,
+          "bytes": 672
+        },
+        {
+          "section": ".text.lift_vc_profile_error_snapshot",
+          "address": 107522112,
+          "bytes": 172
+        },
+        {
+          "section": ".text.lift_vc_profile_snapshot",
+          "address": 107522304,
+          "bytes": 132
+        },
+        {
+          "section": ".text.lift_vc_shutdown_set_fatal_sink",
+          "address": 107522464,
+          "bytes": 80
+        },
+        {
+          "section": ".text.lift_vc_shutdown_snapshot",
+          "address": 107522560,
+          "bytes": 100
+        },
+        {
+          "section": ".text.lift_vc_gpu_hash_metrics",
+          "address": 107522688,
+          "bytes": 84
+        },
+        {
+          "section": ".text.lift_overlay_diagnostic_line",
+          "address": 107522784,
+          "bytes": 464
+        },
+        {
+          "section": ".text.lift_overlay_diagnostic_action",
+          "address": 107523264,
+          "bytes": 1088
+        },
+        {
+          "section": ".text.t8_phase0_counters",
+          "address": 107524352,
+          "bytes": 196
+        },
+        {
+          "section": ".text.t497_cp_counters",
+          "address": 107524576,
+          "bytes": 104
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EPKcmRKS3_",
+          "address": 107524704,
+          "bytes": 192
+        },
+        {
+          "section": ".text._ZNSt12_Vector_baseIN2T85RangeESaIS1_EED2Ev",
+          "address": 107524896,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZNSt6vectorIhSaIhEE6resizeEm",
+          "address": 107524928,
+          "bytes": 412
+        },
+        {
+          "section": ".text._ZN5T30776RecordC2EPK10LiftVcSpanjS3_jm",
+          "address": 107525344,
+          "bytes": 1120
+        },
+        {
+          "section": ".text._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv",
+          "address": 107526464,
+          "bytes": 88
+        },
+        {
+          "section": ".text._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv",
+          "address": 107526560,
+          "bytes": 100
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN5T25388CommandsESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": 107526688,
+          "bytes": 840
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZ20lift_vc_present_flipEUlvE_E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation",
+          "address": 107527552,
+          "bytes": 228
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZ26lift_vc_submit_gfx_captureEUlvE_E10_M_managerERSt9_Any_dataRKS3_St18_Manager_operation",
+          "address": 107527808,
+          "bytes": 636
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZZN12_GLOBAL__N_17Context5drainEvENKUlvE_clEvEUlvE_ED2Ev",
+          "address": 107528448,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZZN12_GLOBAL__N_17Context5drainEvENKUlvE_clEvEUlvE_ED0Ev",
+          "address": 107528576,
+          "bytes": 168
+        },
+        {
+          "section": ".text.unlikely._ZN12_GLOBAL__N_17ApiFifo3JobD2Ev",
+          "address": 892,
+          "bytes": 140
+        },
+        {
+          "section": ".text.unlikely._ZN12_GLOBAL__N_114CapturedSubmitD2Ev",
+          "address": 1032,
+          "bytes": 164
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_114CapturedSubmit7ReleaseEPv",
+          "address": 107528768,
+          "bytes": 164
+        },
+        {
+          "section": ".text._ZNSt5dequeIN12_GLOBAL__N_17ApiFifo3JobESaIS2_EED2Ev",
+          "address": 107528960,
+          "bytes": 784
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_17ContextD2Ev",
+          "address": 107529760,
+          "bytes": 2020
+        },
+        {
+          "section": ".text._ZNSt6vectorIS_IjSaIjEESaIS1_EED2Ev",
+          "address": 107531808,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN5T200411CaptureCopyEPvP10LiftVcSpanjS2_jPS0_",
+          "address": 107531936,
+          "bytes": 612
+        },
+        {
+          "section": ".text._ZSt26__atomic_wait_address_bareIZNSt18__atomic_semaphore10_M_acquireEvEUlvE_EvPKmT_",
+          "address": 107532576,
+          "bytes": 376
+        },
+        {
+          "section": ".text._ZNSt11unique_lockISt5mutexE6unlockEv",
+          "address": 107532960,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZN6VA13544DumpEPKc",
+          "address": 107533024,
+          "bytes": 444
+        },
+        {
+          "section": ".text._ZN5T30593EndENS_5FrameEi",
+          "address": 107533472,
+          "bytes": 776
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_17ApiFifo3putESt8functionIFvvEEmSt10shared_ptrINS0_10CompletionEE",
+          "address": 107534272,
+          "bytes": 1188
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_17ApiFifoC4EvEUlvE_EEEEE6_M_runEv",
+          "address": 107535488,
+          "bytes": 1440
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_17ApiFifo3RunESt8functionIFvvEE",
+          "address": 107536928,
+          "bytes": 604
+        },
+        {
+          "section": ".text.lift_vc_register_buffers",
+          "address": 107537536,
+          "bytes": 812
+        },
+        {
+          "section": ".text.lift_vc_invalidate_memory",
+          "address": 107538368,
+          "bytes": 944
+        },
+        {
+          "section": ".text.lift_vc_present_flip",
+          "address": 107539328,
+          "bytes": 1408
+        },
+        {
+          "section": ".text.lift_vc_present",
+          "address": 107540736,
+          "bytes": 12
+        },
+        {
+          "section": ".text._ZSt9call_onceIZN6VA135411FreezeGuardEPKcEUlvE_JEEvRSt9once_flagOT_DpOT0_",
+          "address": 107540768,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZSt9call_onceIZN12Candidate1156FreezeEPKcS2_EUlvE_JEEvRSt9once_flagOT_DpOT0_",
+          "address": 107541056,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZNSt10unique_ptrINSt10filesystem7__cxx114path5_List5_ImplENS3_13_Impl_deleterEED2Ev",
+          "address": 107541344,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6bufferIcE9push_backERKc",
+          "address": 107541376,
+          "bytes": 96
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail13format_dragonENS1_8basic_fpIoEEjiRNS1_6bufferIcEERi.isra.0",
+          "address": 107541472,
+          "bytes": 8956
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18parse_dynamic_specIcEENS1_25parse_dynamic_spec_resultIT_EEPKS4_S7_RiRNS1_7arg_refIS4_EERNS0_13parse_contextIS4_EE",
+          "address": 107550432,
+          "bytes": 688
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeE",
+          "address": 107551136,
+          "bytes": 1316
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6bufferIcE6appendIcEEvPKT_S7_",
+          "address": 107552480,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm",
+          "address": 107552672,
+          "bytes": 428
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm",
+          "address": 107553120,
+          "bytes": 372
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc",
+          "address": 107553504,
+          "bytes": 248
+        },
+        {
+          "section": ".text._ZN2T85Cache14BuildComponentB5cxx11EPKc",
+          "address": 107553760,
+          "bytes": 816
+        },
+        {
+          "section": ".text._ZN2T85Cache9WriteImplERKNSt10filesystem7__cxx114pathEPKvmPFbPvES8_",
+          "address": 107554592,
+          "bytes": 3324
+        },
+        {
+          "section": ".text._ZN2T85Cache5WriteERKNSt10filesystem7__cxx114pathEPKvmPFbPvES8_",
+          "address": 107557920,
+          "bytes": 536
+        },
+        {
+          "section": ".text._ZZN12_GLOBAL__N_1L18start_cache_writerERNS_7ContextEENKUlSt10stop_tokenE_clES2_",
+          "address": 107558464,
+          "bytes": 2436
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEE6_M_runEv",
+          "address": 107560928,
+          "bytes": 108
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIZNS_7Command9copyImageEN2vk5ImageENS2_11ImageLayoutES3_S4_NS2_10ArrayProxyIKNS2_9ImageCopyEEEE1PEEvmmmmmRKT_m",
+          "address": 107561056,
+          "bytes": 1244
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIZNS_7Command17copyBufferToImageEN2vk6BufferENS2_5ImageENS2_11ImageLayoutENS2_10ArrayProxyIKNS2_15BufferImageCopyEEEE1PEEvmmmmmRKT_m",
+          "address": 107562304,
+          "bytes": 1236
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIZNS_7Command9blitImageEN2vk5ImageENS2_11ImageLayoutES3_S4_NS2_10ArrayProxyIKNS2_9ImageBlitEEENS2_6FilterEE1PEEvmmmmmRKT_m",
+          "address": 107563552,
+          "bytes": 1252
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIN2vk19ImageMemoryBarrier2EEEvmmmmmRKT_m",
+          "address": 107564832,
+          "bytes": 1248
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIN2vk20BufferMemoryBarrier2EEEvmmmmmRKT_m",
+          "address": 107566080,
+          "bytes": 1244
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L14prepare_outputERNS_7ContextERN9VideoCore5ImageEN2vk6FormatEm",
+          "address": 107567328,
+          "bytes": 1268
+        },
+        {
+          "section": ".text._ZZN12_GLOBAL__N_1L13output_bufferERNS_7ContextEjPKcbENKUlvE_clEv",
+          "address": 107568608,
+          "bytes": 320
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107568928,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_110HudStaging6recordEN2vk13CommandBufferENS1_5ImageENS1_8Extent2DENS1_6FormatEPKc",
+          "address": 107569216,
+          "bytes": 1864
+        },
+        {
+          "section": ".text._ZZN12_GLOBAL__N_1L13output_bufferERNS_7ContextEjPKcbENKUlvE0_clEv",
+          "address": 107571104,
+          "bytes": 1848
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE0_EEvS9_OT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107572960,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L16startup_progressEPvRKN4T7918ProgressEPKc",
+          "address": 107573248,
+          "bytes": 2528
+        },
+        {
+          "section": ".text.unlikely._ZZZN5T20045QueueIN6AmdGpu9LiverpoolEE7EnqueueIPFbmmEEEvRS2_RbPK10LiftVcSpanjSB_jPFiPvPS9_jSD_jPSC_EPFvSC_ESC_T_ENKUlRSA_bjE_clESK_bjENKUlPKcE_clESN_",
+          "address": 1196,
+          "bytes": 540
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail17do_format_decimalIcjEEPT_S4_T0_i",
+          "address": 107575776,
+          "bytes": 136
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail17do_format_decimalIcmEEPT_S4_T0_i",
+          "address": 107575936,
+          "bytes": 152
+        },
+        {
+          "section": ".text._ZNSt8__detail9_Map_baseISt17basic_string_viewIcSt11char_traitsIcEESt4pairIKS4_St10shared_ptrIN6spdlog6loggerEEESaISB_ENS_10_Select1stESt8equal_toIS4_ESt4hashIS4_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixEOS4_",
+          "address": 107576096,
+          "bytes": 700
+        },
+        {
+          "section": ".text._ZNSt10shared_ptrIN5T25388CommandsEEC2ISaIvEJEEESt20_Sp_alloc_shared_tagIT_EDpOT0_",
+          "address": 107576800,
+          "bytes": 308
+        },
+        {
+          "section": ".text.lift_vc_submit_gfx_capture",
+          "address": 107577120,
+          "bytes": 2868
+        },
+        {
+          "section": ".text._ZN5T20045QueueIN6AmdGpu9LiverpoolEE6RetireERS2_",
+          "address": 107580000,
+          "bytes": 536
+        },
+        {
+          "section": ".text._ZNSt12_Vector_baseIN2vk21QueueFamilyPropertiesESaIS1_EED2Ev",
+          "address": 107580544,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZNSt6vectorIN2vk21QueueFamilyPropertiesESaIS1_EE6resizeEm",
+          "address": 107580576,
+          "bytes": 404
+        },
+        {
+          "section": ".text._ZNSt5dequeIN5T20045QueueIN6AmdGpu9LiverpoolEE5BatchESaIS5_EE8pop_backEv",
+          "address": 107580992,
+          "bytes": 328
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail13copy_noinlineIcPKcNS0_14basic_appenderIcEEEET1_T0_S8_S7_",
+          "address": 107581344,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZNSt3_V222condition_variable_any7_UnlockISt11unique_lockISt5mutexEED2Ev",
+          "address": 107581536,
+          "bytes": 184
+        },
+        {
+          "section": ".text._ZNSt3_V222condition_variable_any4waitISt11unique_lockISt5mutexEEEvRT_",
+          "address": 107581728,
+          "bytes": 524
+        },
+        {
+          "section": ".text._ZN5T20045QueueIN6AmdGpu9LiverpoolEE4WaitIZNS3_4WaitERS2_EUlS5_mE_EEvS5_OT_.isra.0",
+          "address": 107582272,
+          "bytes": 812
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZ26lift_vc_submit_gfx_captureEUlvE0_E9_M_invokeERKSt9_Any_data",
+          "address": 107583104,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZNSt6vectorISt4pairISt4spanIKjLm18446744073709551615EES3_ESaIS4_EE17_M_default_appendEm",
+          "address": 107583136,
+          "bytes": 320
+        },
+        {
+          "section": ".text._ZNSt10unique_ptrINSt6thread6_StateESt14default_deleteIS1_EED2Ev",
+          "address": 107583456,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZN10Journal1155StartEPKcS1_",
+          "address": 107583488,
+          "bytes": 460
+        },
+        {
+          "section": ".text._ZZN12Candidate1156FreezeEPKcS1_ENKUlvE_clEv",
+          "address": 107583968,
+          "bytes": 412
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIZN12Candidate1156FreezeEPKcS4_EUlvE_JEEvRSt9once_flagOT_DpOT0_EUlvE_E9_M_invokeERKSt9_Any_data",
+          "address": 107584384,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm",
+          "address": 107584416,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail7reserveIcEENS0_14basic_appenderIT_EES5_m",
+          "address": 107584544,
+          "bytes": 56
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9dragonbox10to_decimalIfEENS2_10decimal_fpIT_EES5_",
+          "address": 107584608,
+          "bytes": 940
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14write_exponentIcNS0_14basic_appenderIcEEEET0_iS5_",
+          "address": 107585568,
+          "bytes": 512
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9dragonbox10to_decimalIdEENS2_10decimal_fpIT_EES5_",
+          "address": 107586080,
+          "bytes": 1564
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_",
+          "address": 107587648,
+          "bytes": 592
+        },
+        {
+          "section": ".text._ZNSt5dequeIN6Vulkan9Scheduler9PendingOpESaIS2_EE17_M_reallocate_mapEmb",
+          "address": 107588256,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZZN12_GLOBAL__N_17Context5drainEvENKUlvE_clEv",
+          "address": 107588672,
+          "bytes": 512
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_17Context5drainEvEUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107589184,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZNK3fmt3v126detail14digit_groupingIcE5applyINS0_14basic_appenderIcEEcEET_S7_NS0_17basic_string_viewIT0_EE",
+          "address": 107589408,
+          "bytes": 584
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail13copy_noinlineIcPcNS0_14basic_appenderIcEEEET1_T0_S7_S6_",
+          "address": 107590016,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14format_decimalIcjNS0_14basic_appenderIcEELi0EEET1_S5_T0_i",
+          "address": 107590208,
+          "bytes": 376
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15format_hexfloatIdLi0EEEvT_NS0_12format_specsERNS1_6bufferIcEE.isra.0",
+          "address": 107590592,
+          "bytes": 1000
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEjLi0EEET0_S5_T1_.isra.0",
+          "address": 107591616,
+          "bytes": 268
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiLi0EEET0_S5_T1_.isra.0",
+          "address": 107591904,
+          "bytes": 380
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14format_decimalIcmNS0_14basic_appenderIcEELi0EEET1_S5_T0_i",
+          "address": 107592288,
+          "bytes": 400
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEyLi0EEET0_S5_T1_.isra.0",
+          "address": 107592704,
+          "bytes": 300
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEExLi0EEET0_S5_T1_.isra.0",
+          "address": 107593024,
+          "bytes": 392
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14format_decimalIcoNS0_14basic_appenderIcEELi0EEET1_S5_T0_i",
+          "address": 107593440,
+          "bytes": 552
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEoLi0EEET0_S5_T1_.isra.0",
+          "address": 107594016,
+          "bytes": 1016
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEnLi0EEET0_S5_T1_.isra.0",
+          "address": 107595040,
+          "bytes": 1116
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail12format_floatIdEEiT_iRKNS0_12format_specsEbRNS1_6bufferIcEE",
+          "address": 107596160,
+          "bytes": 2120
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6fill_nINS0_14basic_appenderIcEEicEET_S5_T0_RKT1_",
+          "address": 107598304,
+          "bytes": 132
+        },
+        {
+          "section": ".text._ZNSt5dequeIN6Common14UniqueFunctionIvJEEESaIS2_EE17_M_reallocate_mapEmb",
+          "address": 107598464,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_17Context5drainEv",
+          "address": 107598880,
+          "bytes": 1200
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L19apply_invalidationsERNS_7ContextEb",
+          "address": 107600096,
+          "bytes": 1156
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZ25lift_vc_invalidate_memoryEUlvE_E9_M_invokeERKSt9_Any_data",
+          "address": 107601280,
+          "bytes": 1020
+        },
+        {
+          "section": ".text.lift_vc_shutdown",
+          "address": 107602304,
+          "bytes": 2500
+        },
+        {
+          "section": ".text._ZNSt5dequeIN5T20045QueueIN6AmdGpu9LiverpoolEE5BatchESaIS5_EE17_M_reallocate_mapEmb",
+          "address": 107604832,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZNSt5dequeIN5T20045QueueIN6AmdGpu9LiverpoolEE5BatchESaIS5_EE16_M_push_back_auxIJEEEvDpOT_",
+          "address": 107605248,
+          "bytes": 260
+        },
+        {
+          "section": ".text._ZN5T20045QueueIN6AmdGpu9LiverpoolEE7EnqueueIPFbmmEEEvRS2_RbPK10LiftVcSpanjSB_jPFiPvPS9_jSD_jPSC_EPFvSC_ESC_T_",
+          "address": 107605536,
+          "bytes": 3348
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZ26lift_vc_submit_gfx_captureEUlvE_E9_M_invokeERKSt9_Any_data",
+          "address": 107608896,
+          "bytes": 332
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail4fillIcNS0_14basic_appenderIcEEEET0_S5_mRKNS0_11basic_specsE",
+          "address": 107609248,
+          "bytes": 376
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15write_nonfiniteIcNS0_14basic_appenderIcEEEET0_S5_bNS0_12format_specsENS0_4signE",
+          "address": 107609632,
+          "bytes": 572
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9write_ptrIcNS0_14basic_appenderIcEEmEET0_S5_T1_PKNS0_12format_specsE",
+          "address": 107610208,
+          "bytes": 844
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail21default_arg_formatterIcEclIbLi0EEEvT_",
+          "address": 107611072,
+          "bytes": 232
+        },
+        {
+          "section": ".text._ZZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIfEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refEENKUlS6_E_clES6_",
+          "address": 107611328,
+          "bytes": 740
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail12write_paddedIcLNS0_5alignE2ENS0_14basic_appenderIcEERZNS1_11write_fixedIcNS1_23fallback_digit_groupingIcEES5_NS1_9dragonbox10decimal_fpIfEEEET1_SC_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refEEUlS5_E_EESC_SC_SJ_mmOSD_",
+          "address": 107612096,
+          "bytes": 560
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEfLi0EEET0_S5_T1_.isra.0",
+          "address": 107612672,
+          "bytes": 1844
+        },
+        {
+          "section": ".text._ZZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIdEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refEENKUlS6_E_clES6_",
+          "address": 107614528,
+          "bytes": 800
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail12write_paddedIcLNS0_5alignE2ENS0_14basic_appenderIcEERZNS1_11write_fixedIcNS1_23fallback_digit_groupingIcEES5_NS1_9dragonbox10decimal_fpIdEEEET1_SC_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refEEUlS5_E_EESC_SC_SJ_mmOSD_",
+          "address": 107615328,
+          "bytes": 564
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEdLi0EEET0_S5_T1_.isra.0",
+          "address": 107615904,
+          "bytes": 1912
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15write_codepointILm2EcNS0_14basic_appenderIcEEEET1_S5_cj",
+          "address": 107617824,
+          "bytes": 340
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail16write_escaped_cpINS0_14basic_appenderIcEEcEET_S5_RKNS1_18find_escape_resultIT0_EE",
+          "address": 107618176,
+          "bytes": 688
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail10write_charIcNS0_14basic_appenderIcEEEET0_S5_T_RKNS0_12format_specsE",
+          "address": 107618880,
+          "bytes": 736
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18write_int_noinlineIcNS0_14basic_appenderIcEEjEET0_S5_NS1_13write_int_argIT1_EERKNS0_12format_specsE",
+          "address": 107619616,
+          "bytes": 1432
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18write_int_noinlineIcNS0_14basic_appenderIcEEoEET0_S5_NS1_13write_int_argIT1_EERKNS0_12format_specsE.isra.0",
+          "address": 107621056,
+          "bytes": 1524
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18write_int_noinlineIcNS0_14basic_appenderIcEEmEET0_S5_NS1_13write_int_argIT1_EERKNS0_12format_specsE.isra.0",
+          "address": 107622592,
+          "bytes": 1424
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9write_intINS0_14basic_appenderIcEEocEET_S5_T0_jRKNS0_12format_specsERKNS1_14digit_groupingIT1_EE.isra.0",
+          "address": 107624032,
+          "bytes": 1356
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9write_intINS0_14basic_appenderIcEEmcEET_S5_T0_jRKNS0_12format_specsERKNS1_14digit_groupingIT1_EE.isra.0",
+          "address": 107625408,
+          "bytes": 1148
+        },
+        {
+          "section": ".text._ZNK3fmt3v1212format_facetISt6localeE6do_putENS0_14basic_appenderIcEENS0_9loc_valueERKNS0_12format_specsE",
+          "address": 107626560,
+          "bytes": 2436
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9write_locENS0_14basic_appenderIcEENS0_9loc_valueERKNS0_12format_specsENS0_10locale_refE",
+          "address": 107629024,
+          "bytes": 980
+        },
+        {
+          "section": ".text._ZZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEELi0EEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsEENKUljNS6_IcEEE_clEjSC_",
+          "address": 107630016,
+          "bytes": 1052
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14digit_groupingIcEC2ENS0_10locale_refEb",
+          "address": 107631072,
+          "bytes": 900
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail11write_fixedIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_14big_decimal_fpEEET1_S8_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refE",
+          "address": 107632000,
+          "bytes": 2244
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_14big_decimal_fpEEET1_S8_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refE",
+          "address": 107634272,
+          "bytes": 1168
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEeLi0EEET0_S5_T1_NS0_12format_specsENS0_10locale_refE",
+          "address": 107635456,
+          "bytes": 2672
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail11write_fixedIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIfEEEET1_SA_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refE",
+          "address": 107638144,
+          "bytes": 2608
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIfEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refE",
+          "address": 107640768,
+          "bytes": 792
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail11write_fixedIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIdEEEET1_SA_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refE",
+          "address": 107641568,
+          "bytes": 2676
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIdEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refE",
+          "address": 107644256,
+          "bytes": 804
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail20write_escaped_stringIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EE",
+          "address": 107645088,
+          "bytes": 2732
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15write_codepointILm2EcZNS1_5writeIcNS0_14basic_appenderIcEELi0EEET0_S6_NS0_17basic_string_viewIT_EERKNS0_12format_specsEE23bounded_output_iteratorEET1_SE_cj",
+          "address": 107647840,
+          "bytes": 340
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail16write_escaped_cpIZNS1_5writeIcNS0_14basic_appenderIcEELi0EEET0_S6_NS0_17basic_string_viewIT_EERKNS0_12format_specsEE23bounded_output_iteratorcEES8_S8_RKNS1_18find_escape_resultIS6_EE",
+          "address": 107648192,
+          "bytes": 1000
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail20write_escaped_stringIcZNS1_5writeIcNS0_14basic_appenderIcEELi0EEET0_S6_NS0_17basic_string_viewIT_EERKNS0_12format_specsEE23bounded_output_iteratorEES6_S6_S9_",
+          "address": 107649216,
+          "bytes": 2668
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEELi0EEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsE",
+          "address": 107651904,
+          "bytes": 1608
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14format_handlerIcE15on_format_specsEiPKcS5_",
+          "address": 107653536,
+          "bytes": 3864
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail19parse_format_stringIcNS1_14format_handlerIcEEEEvNS0_17basic_string_viewIT_EEOT0_",
+          "address": 107657408,
+          "bytes": 2144
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE",
+          "address": 107659552,
+          "bytes": 576
+        },
+        {
+          "section": ".text._ZNK9VideoCore12DirtyScanner15AssertGpuThreadEPKc",
+          "address": 107660128,
+          "bytes": 756
+        },
+        {
+          "section": ".text._ZZZ20lift_vc_present_flipENKUlvE_clEvENKUlvE0_clEv",
+          "address": 107660896,
+          "bytes": 676
+        },
+        {
+          "section": ".text._ZZ20lift_vc_present_flipENKUlvE_clEv",
+          "address": 107661600,
+          "bytes": 6436
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZ20lift_vc_present_flipEUlvE_E9_M_invokeERKSt9_Any_data",
+          "address": 107668064,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ20lift_vc_present_flipENKUlvE_clEvEUlvE0_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107668096,
+          "bytes": 284
+        },
+        {
+          "section": ".text.lift_vc_init",
+          "address": 107668384,
+          "bytes": 6780
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I_t488_present_requires_finish",
+          "address": 670720,
+          "bytes": 264
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D_t488_present_requires_finish",
+          "address": 641216,
+          "bytes": 876
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t3140-build/lift_videoout.o",
+      "sha256": "47f66cb1cc6857df91242ad313dd69bde17eeaf2d0d48c765e2f80d4b44d121f",
+      "linked_sha256": "14634d6637b1e1a1f184e52a021f68e61a63538326ece1053f6850b727086f15",
+      "spans": [
+        {
+          "section": ".text.lift_mutex_lock",
+          "address": 105621184,
+          "bytes": 144
+        },
+        {
+          "section": ".text.lift_mutex_unlock",
+          "address": 105621344,
+          "bytes": 104
+        },
+        {
+          "section": ".text.vo_now_ns",
+          "address": 105621472,
+          "bytes": 44
+        },
+        {
+          "section": ".text.reset_port",
+          "address": 105621536,
+          "bytes": 220
+        },
+        {
+          "section": ".text.vo_open",
+          "address": 105621760,
+          "bytes": 332
+        },
+        {
+          "section": ".text.vo_gnm_unlocked",
+          "address": 105622112,
+          "bytes": 280
+        },
+        {
+          "section": ".text.vo_flip_done",
+          "address": 105622400,
+          "bytes": 1068
+        },
+        {
+          "section": ".text.vo_flip.part.0",
+          "address": 105623488,
+          "bytes": 1572
+        },
+        {
+          "section": ".text.gnm_submit_and_flip",
+          "address": 105625088,
+          "bytes": 576
+        },
+        {
+          "section": ".text.lift_videoout_dispatch_op.part.0",
+          "address": 105625664,
+          "bytes": 4004
+        },
+        {
+          "section": ".text.lift_videoout_tsc",
+          "address": 105629696,
+          "bytes": 8
+        },
+        {
+          "section": ".text.lift_videoout_port_ok",
+          "address": 105629728,
+          "bytes": 252
+        },
+        {
+          "section": ".text.lift_videoout_vblank_count",
+          "address": 105629984,
+          "bytes": 328
+        },
+        {
+          "section": ".text.lift_videoout_label_pending",
+          "address": 105630336,
+          "bytes": 416
+        },
+        {
+          "section": ".text.lift_videoout_resolve",
+          "address": 105630752,
+          "bytes": 504
+        },
+        {
+          "section": ".text.lift_videoout_dispatch_op",
+          "address": 105631264,
+          "bytes": 12
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t3140-build/lift_render_job.o",
+      "sha256": "dc724541805cc9e6f1badae01cfc876c68d3455f5a320f9bc400d34190c6cec4",
+      "linked_sha256": "20f2893503a1ab820b62792d214749b221aafd94179ea574ba976ce12eb01301",
+      "spans": [
+        {
+          "section": ".text.count_pm4",
+          "address": 105892800,
+          "bytes": 492
+        },
+        {
+          "section": ".text.render_flip",
+          "address": 105893312,
+          "bytes": 852
+        },
+        {
+          "section": ".text.lift_render_set_sink",
+          "address": 105894176,
+          "bytes": 244
+        },
+        {
+          "section": ".text.lift_render_set_guest",
+          "address": 105894432,
+          "bytes": 248
+        },
+        {
+          "section": ".text.lift_render_note_pm4",
+          "address": 105894688,
+          "bytes": 332
+        },
+        {
+          "section": ".text.lift_render_set_flip_addr",
+          "address": 105895040,
+          "bytes": 232
+        },
+        {
+          "section": ".text.lift_render_flip",
+          "address": 105895296,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_render_flip_at",
+          "address": 105895328,
+          "bytes": 16
+        },
+        {
+          "section": ".text.lift_render_flip_signal",
+          "address": 105895360,
+          "bytes": 28
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t3140-build/lift_videocore_bridge.o",
+      "sha256": "a5e5f191305551847c9c29a8c32dfefb8c05fea097d556c42ec7c04b2d60b52f",
+      "linked_sha256": "1739eb88ffe045bb9b43058790d77f1dd136316129bb9ebf6b9939a33c2041e6",
+      "spans": [
+        {
+          "section": ".text.bridge_capture_words",
+          "address": 105895392,
+          "bytes": 208
+        },
+        {
+          "section": ".text.bridge_acquire",
+          "address": 105895616,
+          "bytes": 340
+        },
+        {
+          "section": ".text.bridge_sink",
+          "address": 105895968,
+          "bytes": 284
+        },
+        {
+          "section": ".text.lift_vc_bridge_stop",
+          "address": 105896256,
+          "bytes": 268
+        },
+        {
+          "section": ".text.lift_vc_bridge_start",
+          "address": 105896544,
+          "bytes": 280
+        },
+        {
+          "section": ".text.lift_vc_bridge_capture_submit",
+          "address": 105896832,
+          "bytes": 1220
+        },
+        {
+          "section": ".text.lift_vc_bridge_submit_failed",
+          "address": 105898080,
+          "bytes": 40
+        },
+        {
+          "section": ".text.lift_vc_bridge_profile_snapshot",
+          "address": 105898144,
+          "bytes": 48
+        },
+        {
+          "section": ".text.lift_gfx_log_config",
+          "address": 105898208,
+          "bytes": 40
+        },
+        {
+          "section": ".text.lift_gfx_install",
+          "address": 105898272,
+          "bytes": 320
+        }
+      ]
+    }
+  ],
+  "limitations": "Inherited control ISA accepted by exact input hashes. No physical performance claim; inherited source-object coverage remains partial."
+}
