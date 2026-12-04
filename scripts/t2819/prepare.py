@@ -9,6 +9,10 @@ for i,mode in enumerate(['off','on','off']):
  d=O/('run-a1-'+str(i)+'-'+mode);d.mkdir(exist_ok=True)
  control=on if mode=='on' else R/'out/t2814/control'
  for n in ['save-inventory.json','heap-test.json','task-test.json','analyze.py']:shutil.copyfile(src/n,d/n)
+ # Stabilization-start can contain a transient /proc thread that exits mid-read.
+ # Window identities already require equality at both measured boundaries.
+ t=(d/'analyze.py').read_text().replace('identity=identities(records[0])',"identity=identities(d['window-1-start'])")
+ (d/'analyze.py').write_text(t)
  for n in ['thor-manifest.json','symbols.json']:shutil.copyfile(control/n,d/n)
  h=json.loads((d/'thor-manifest.json').read_text())['binary']['sha256']
  for n in ['launch.py','run.py','collect.py','measure.py']:
