@@ -1,0 +1,119 @@
+#include "emitted_step.h"
+#include "import_ingress.h"
+#include "atexit_registry.h"
+#include "guest_provider.h"
+extern "C" {
+#include "lift_guest_arena.h"
+void __real_host_shim_hit(const void*,uint64_t,LiftHleCall*);
+void run_reference(uint8_t*,uint64_t*,const uint64_t*);
+void _shim_unresolved_stub(){}
+void _shim_scePthreadMutexattrInit(){}
+void _shim_scePthreadMutexattrSettype(){}
+void _shim_strncpy(){}
+void _shim_scePthreadMutexInit(){}
+void _shim_scePthreadMutexattrDestroy(){}
+}
+#include <assert.h>
+using namespace lift_cpp;
+extern void tree_step(GuestContext*);
+[[noreturn]] void fail(uint64_t pc){Executor::reject("generated PC",pc);}
+static unsigned calls;static bool tracing_tail;static bool saw_tail;
+static uint64_t attr=0x80010,desc=0x110000,name=0x80018;static constexpr uint64_t object=0x2645c80;static bool continuous;static uint64_t tail_rsp=0x80140;
+static uint64_t word(uint64_t p){uint64_t x;memcpy(&x,guest+p,8);return x;}
+extern "C" void __wrap_host_shim_hit(const void*shim,uint64_t site,LiftHleCall*frame){
+ static const uint64_t pcs[]={0x1cf49a0,0x1cf4a20,0x1cf4a20,0x1cf4d80,0x1cf4a50,0x1cf4a10};
+ static const uint64_t returns[]={0x2ca80,0x2ca8d,0x2ca97,0x2caa9,0x2cada,0x2cae5};
+ auto a=frame->args;unsigned i=calls++;assert(i<6&&site==pcs[i]&&word(a[7])==returns[i]);
+ uint64_t di=i==3?name:i==4?object:attr;assert(a[5]==di);
+ if(i==1)assert(a[4]==2);if(i==2)assert(a[4]==0);
+ if(i==3)assert(a[4]==desc+1&&a[3]==31);
+ if(i==4)assert(a[4]==attr&&a[3]==0);
+ __real_host_shim_hit(shim,site,frame);
+ assert(frame->result.value==(i==3?name:0));
+ assert(word(attr)==0x41545452);
+ if(i==4)assert(word(object)==0x5359000000000001ULL);
+ printf("CALL ordinal=%u site=%llx rdi=%llx",i,(unsigned long long)site,(unsigned long long)a[5]);
+ if(i==1||i==2||i==3||i==4)printf(" rsi=%llx",(unsigned long long)a[4]);
+ if(i==3||i==4)printf(" rdx=%llx",(unsigned long long)a[3]);
+ printf(" return=%llx resume=%llx attr=%llx handle=%llx\n",(unsigned long long)frame->result.value,(unsigned long long)returns[i],(unsigned long long)word(attr),(unsigned long long)word(object));
+}
+static bool step(Executor&e,GuestContext&c){
+ if(continuous){
+  static const GuestImport imports[]={{0x1cf6380,{"bzQExy189ZI","libc","libc",1}}};
+  static const GuestExport exports[]={{{"bzQExy189ZI","libc","libc",1},0x400a71b0}};
+  uint64_t old=c.rip;auto link=link_guest_import(c.rip,imports,1,exports,1);
+  if(link==GuestLinkResult::Unresolved)Executor::reject("unresolved provider",old);
+  if(link==GuestLinkResult::Resolved){printf("LINK pc=%llx target=%llx\n",(unsigned long long)old,(unsigned long long)c.rip);return true;}
+  if(c.rip==0x24b23)tail_rsp=c.rsp;
+ }
+ if(tracing_tail){printf("TAIL_STEP pc=%llx rsp=%llx\n",(unsigned long long)c.rip,(unsigned long long)c.rsp);
+ if(c.rip==0x24b23){saw_tail=true;assert(c.rsp==tail_rsp&&word(c.rsp)==0x74);}}
+ bool ok=dispatch_emitted(e,c,tree_step);
+ if(tracing_tail&&saw_tail){assert(c.rip==0x1cf4a40&&c.rsp==tail_rsp&&word(c.rsp)==0x74);}
+ return ok;
+}
+static AtexitRegistry registry;static unsigned registrations;
+static bool resolve(uint64_t pc,Route&r){if(pc==0x1cf6380)return false;return resolve_atexit(pc,r)||resolve_import(pc,r);}
+static uint64_t provider(Executor&e,const Route&r,const uint64_t*a,LiftHleResult&out){
+ if(r.site==0x1cf4a40){assert(a[5]==0x248d0&&a[4]==object&&a[3]==0x2600080);auto rc=dispatch_atexit(registry,r,a);assert(rc==0);printf("CXA_REGISTER type=2 pc=248d0 arg=2645c80 dso=2600080 return=0\n");return rc;}
+ if(r.site==0x1cf6390){const uint64_t pcs[]={0x2f00040,0x1cf4860};assert(registrations<2&&a[5]==pcs[registrations]);uint64_t rc=dispatch_atexit(registry,r,a);assert(rc==0);printf("STARTUP_REGISTER ordinal=%u pc=%llx return=0\n",registrations,(unsigned long long)a[5]);registrations++;return rc;}
+ return dispatch_import(e,r,a,out);
+}
+static int run_continuous(const char*relocations){
+ FILE*f=fopen(relocations,"rb");assert(f);uint64_t record[2];unsigned n=0;
+ while(fread(record,sizeof record,1,f)==1){assert(record[0]+8<=LIFT_GUEST_SIZE);memcpy(guest+record[0],record+1,8);++n;}fclose(f);
+ uint64_t guard=0x2f01000,stamp=0x1234fedc5678ba90ULL;memcpy(guest+0x259ab00,&guard,8);memcpy(guest+guard,&stamp,8);
+ printf("CONTINUOUS_BOOT relocations=%u guard_fixture_before_boot=1\n",n);
+ GuestContext c{};c.mem_base=guest;c.mem_size=LIFT_GUEST_SIZE;c.fs_base=LIFT_TLS_OFF;c.rip=0x80;c.rsp=LIFT_STACK_OFF;c.rdi=LIFT_ARGS_OFF;c.rsi=LIFT_ARGS_OFF+0x40;
+ continuous=true;Executor e{c,step,resolve,provider,nullptr};e.quota=1024;
+ e.run_until(0x20,0x2faffd0);assert(word(c.rsp)==0xb2&&registrations==2);
+ printf("LIVE_CONSTRUCTOR_ENTRY pc=20 rsp=%llx stacked=%llx\n",(unsigned long long)c.rsp,(unsigned long long)word(c.rsp));
+ // T2941 fixture differs by 8 bytes; continue this live context instead of copying it.
+ e.run_until(0x1cf49a0,0x2fafe70);attr=c.rbp-0x58;name=c.rbp-0x50;desc=c.rbx;
+ assert(c.rdi==attr&&word(c.rsp)==0x2ca80&&word(object)==0&&word(object+8)==0);
+ printf("LIVE_CAPTURE pc=%llx rsp=%llx rbp=%llx rax=%llx rbx=%llx r12=%llx r14=%llx r15=%llx rdi=%llx rsi=%llx rdx=%llx stacked=%llx attr=%llx desc=%llx\n",(unsigned long long)c.rip,(unsigned long long)c.rsp,(unsigned long long)c.rbp,(unsigned long long)c.rax,(unsigned long long)c.rbx,(unsigned long long)c.r12,(unsigned long long)c.r14,(unsigned long long)c.r15,(unsigned long long)c.rdi,(unsigned long long)c.rsi,(unsigned long long)c.rdx,(unsigned long long)word(c.rsp),(unsigned long long)attr,(unsigned long long)desc);
+ for(uint64_t p=c.rsp;p<c.rsp+0x150;p+=8)printf("LIVE_STACK address=%llx value=%llx\n",(unsigned long long)p,(unsigned long long)word(p));
+ tracing_tail=true;e.run_until(0x1cf4a40,0x2faffb0);
+ assert(saw_tail&&calls==6&&c.rdi==0x248d0&&c.rsi==object&&c.rdx==0x2600080&&word(c.rsp)==0x74);
+ assert(word(object)==0x5359000000000001ULL&&word(object+8)==0&&word(attr)==0x41545452);
+ printf("CONTINUOUS_PASS entry=80 stop=1cf4a40 rdi=%llx rsi=%llx rdx=%llx rsp=%llx stacked=%llx registrations=%u callbacks=0\n",(unsigned long long)c.rdi,(unsigned long long)c.rsi,(unsigned long long)c.rdx,(unsigned long long)c.rsp,(unsigned long long)word(c.rsp),registrations);
+ tracing_tail=false;
+ e.run_until(0x74,0x2faffb8);assert(c.rax==0&&registry.size()==3&&registrations==2);
+ const uint64_t pcs[]={0x2f00040,0x1cf4860,0x248d0};
+ for(size_t i=0;i<3;i++){AtexitRegistry::Entry row{};assert(registry.registered_entry(i,row));assert(row.pc==pcs[i]&&row.type==(i==2?2:1)&&row.arg==(i==2?object:0)&&row.dso==(i==2?0x2600080:0));printf("PENDING ordinal=%zu type=%llu pc=%llx arg=%llx dso=%llx\n",i,(unsigned long long)row.type,(unsigned long long)row.pc,(unsigned long long)row.arg,(unsigned long long)row.dso);}
+ printf("RETURN_FIRST pc=74 rsp=%llx rax=0 rbx=%llx\n",(unsigned long long)c.rsp,(unsigned long long)c.rbx);
+ e.run_until(0x2c0e0,0x2faffb0);assert(c.rbx==0x2645530&&word(c.rbx)==0x2c0e0&&word(c.rsp)==0x74&&registry.size()==3&&e.callback_depth==0);
+ printf("T2960_PASS entry=80 stop=2c0e0 rsp=%llx stacked=74 table=2645530 pending=3 callbacks=0\n",(unsigned long long)c.rsp);return 0;
+}
+int main(int argc,char**argv){
+ setbuf(stdout,nullptr);assert(argc>=2);bool f4=!strcmp(argv[1],"f4");
+ puts(!strcmp(argv[1],"entry")?"CONTINUOUS_ELF_ENTRY_80_LIVE_CONTEXT":"DIRECTED_FIXTURE_NOT_CAPTURE_NOT_ELF_BOOT");assert(!lift_arena_map());assert(lift_arena_load_image("/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin")>0);lift_arena_init_state();
+ if(!strcmp(argv[1],"entry")){assert(argc==3);return run_continuous(argv[2]);}
+ memset(guest+0x80000,0xa5,0x80);memset(guest+object,0,16);guest[desc]=1;guest[desc+1]=0;
+ uint64_t ret=0x2ca80;memcpy(guest+0x80000,&ret,8);
+ uint64_t initial[]={0x80000,0x80068,desc,object,attr,attr,0,0},out[8]{};
+ if(f4)run_reference(guest,out,initial);
+ else{GuestContext c{};c.mem_base=guest;c.mem_size=LIFT_GUEST_SIZE;c.fs_base=LIFT_TLS_OFF;c.rip=0x1cf49a0;c.rsp=initial[0];c.rbp=initial[1];c.rbx=desc;c.r14=object;c.r15=attr;c.rdi=attr;
+ Executor e{c,step,resolve_import,dispatch_import,nullptr};e.quota=128;e.run_until(0x2cae5,0x80008);
+ if(!strcmp(argv[1],"tail")){
+  // Extra fixture frames are explicit test input, not a T2941 capture.
+  auto put=[](uint64_t p,uint64_t v){memcpy(guest+p,&v,8);};
+  constexpr uint64_t guard=0x12345678abcdef00ULL;
+  c.r12=0x120000;put(0x120000,guard);put(0x80040,guard);
+  put(0x80048,0x120000);put(0x80050,0x120000);put(0x80058,0);put(0x80060,0);
+  put(0x80068,0x80118);put(0x80070,0x2ca1d);
+  put(0x80108,guard);put(0x80110,object);put(0x80118,0x80138);put(0x80120,0x24b0c);
+  put(0x80130,0x777);put(0x80138,0x888);put(0x80140,0x74);
+  tracing_tail=true;e.run_until(0x1cf4a40,0x80140);
+  assert(saw_tail&&c.rdi==0x248d0&&c.rsi==object&&c.rdx==0x2600080&&word(c.rsp)==0x74&&calls==6);
+  printf("TAIL_PASS pc=1cf4a40 rdi=%llx rsi=%llx rdx=%llx rsp=%llx stacked=%llx no_cxa_execution=1\n",(unsigned long long)c.rdi,(unsigned long long)c.rsi,(unsigned long long)c.rdx,(unsigned long long)c.rsp,(unsigned long long)word(c.rsp));
+  return 0;
+ }
+ uint64_t values[]={c.rsp,c.rbp,c.rbx,c.r14,c.r15,c.rdi,c.rsi,c.rax};memcpy(out,values,sizeof out);}
+ assert(calls==6&&word(attr)==0x41545452&&word(object)==0x5359000000000001ULL&&word(object+8)==0);
+ for(unsigned i=0;i<32;i++)assert(guest[name+i]==0);
+ printf("STATE pc=2cae5");for(unsigned i=0;i<8;i++)printf(" r%u=%llx",i,(unsigned long long)out[i]);
+ printf(" handle=%llx object8=%llx attr=%llx name_zero_bytes=32\n",(unsigned long long)word(object),(unsigned long long)word(object+8),(unsigned long long)word(attr));
+}
+
+

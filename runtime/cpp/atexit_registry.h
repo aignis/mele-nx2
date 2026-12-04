@@ -12,12 +12,16 @@ class AtexitRegistry {
  void *(*reserve)(size_t);void (*release)(void*);
  bool pooled(Node*)const;
  Node *take();
+ int32_t insert(uint64_t type,uint64_t pc,uint64_t arg,uint64_t dso);
 public:
  explicit AtexitRegistry(void *(*allocate)(size_t)=malloc,void (*deallocate)(void*)=free):reserve(allocate),release(deallocate){}
  ~AtexitRegistry();
  AtexitRegistry(const AtexitRegistry&)=delete;
  AtexitRegistry&operator=(const AtexitRegistry&)=delete;
  int32_t add(uint64_t guest_pc);
+ int32_t add_cxa(uint64_t guest_pc,uint64_t argument,uint64_t dso);
+ struct Entry {uint64_t type,pc,arg,dso;};
+ bool registered_entry(size_t ordinal,Entry&)const;
  size_t size()const{return pending;}
  bool registered_callback(size_t ordinal,uint64_t &pc)const; // Oldest registration first; does not consume nodes.
  // Directed consumer. Pop before invoke, so repeated/reentrant drains cannot rerun a node.
