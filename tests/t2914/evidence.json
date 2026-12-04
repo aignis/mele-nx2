@@ -1,0 +1,34 @@
+{
+  "task": "T2914",
+  "status": "MATCH_ENTRY_TO_FIRST_CALL_BOUNDARY",
+  "commit": "0a82177bf8e8ca2288297690eaabe0b85e6a0364",
+  "base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "binary_sha256": "9ab6e7eebc46f8076faf80defa6b6b9ffd60d3656c53f9e431c29649f441c7d8",
+  "comparison": [
+    [
+      "STATE pc=1cf6380 r0=2faffd0 r1=2fafff8 r2=2f00040 r3=1 r4=2f00008 r5=2f00000 r6=2f00040 r7=0 stack0=99 stack1=0 stack2=0 stack3=0 stack4=0 stack5=0"
+    ],
+    [
+      "STATE pc=1cf6380 r0=2faffd0 r1=2fafff8 r2=2f00040 r3=1 r4=2f00008 r5=2f00000 r6=2f00040 r7=0 stack0=99 stack1=0 stack2=0 stack3=0 stack4=0 stack5=0"
+    ]
+  ],
+  "limitations": [
+    "Ten emitted entry instructions through CALL stack push; no first HLE executed.",
+    "Production arena map/load and memory initialization; scheduler initialization explicitly deferred. Initial guest GPRs zero except prescribed RSP/RDI/RSI/FS; legacy trampoline leaves R14/R15 unspecified.",
+    "Object provenance not globally accredited."
+  ],
+  "artifact_directory": "V:\\masseffect\\me1-sw2\\out\\t2914-v1",
+  "state_fields": [
+    "rsp",
+    "rbp",
+    "rbx",
+    "r14",
+    "r15",
+    "rdi",
+    "rsi",
+    "rax"
+  ],
+  "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "negative": "BOUNDARY scheduler initialization deferred; pre-HLE slice only\nCPP_REENTRY_REJECT unresolved real import pc=1cf6380\nqemu: uncaught target signal 6 (Aborted) - core dumped\n",
+  "scope": "Matching prefix only; first call unimplemented, scheduler and import patches not executed; no boot parity."
+}

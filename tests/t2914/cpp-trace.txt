@@ -1,0 +1,2 @@
+BOUNDARY scheduler initialization deferred; pre-HLE slice only
+STATE pc=1cf6380 r0=2faffd0 r1=2fafff8 r2=2f00040 r3=1 r4=2f00008 r5=2f00000 r6=2f00040 r7=0 stack0=99 stack1=0 stack2=0 stack3=0 stack4=0 stack5=0
