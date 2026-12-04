@@ -10,6 +10,10 @@ selected={};origins={}
 for task,manifest in [('E1','out/t3183-build/handoff.json'),('helpers','out/t3177/handoff.json'),('E3','out/t3169/receipt.json')]:
  d=json.loads((R/manifest).read_text());objects=d.get('objects',d.get('rebuilt_helpers',[]))
  for obj in objects:selected[obj['member']]=obj;origins[obj['member']]=manifest
+ready=R/'out/t3204/objects.json'
+if ready.exists():
+ for obj in json.loads(ready.read_text())['objects']:
+  if obj.get('status')=='PASS_COMPILED_SNAPSHOTS952':selected[obj['member']]=obj;origins[obj['member']]='out/t3204/objects.json'
 backend=json.loads((R/'out/t3161-joint-build/handoff.json').read_text())['objects'][0];assert backend['member']=='backend.cpp.o';selected[backend['member']]=backend;origins[backend['member']]='out/t3161-joint-build/handoff.json'
 member='src__video_core__buffer_cache__buffer_cache.cpp.o';selected[member]=dict(member=member,path=buf['object'],sha256=buf['sha256'],receipt=str(R/'out/t3199/buffer_cache.receipt.json'),receipt_sha256=buf['receipt_sha256']);origins[member]='out/t3199/verification.json'
 contract=json.loads((R/'out/t3177/handoff.json').read_text())['contract'];rows=[]
@@ -21,4 +25,5 @@ for name in contract['mandatory_members']:
  rows.append(row)
 report=dict(task='T3203',status='SUBSTITUTIONS_PREPARED_PRELINK_BLOCKED',buffer_substitution=selected[member],writer_delta=dict(commit='b2866f62',base_module_commit=pin,patch=str(O/'joint-writer.patch'),preview=str(preview),preview_sha256=sha(preview),object_pending=True),joint_main_inventory=dict(path='joint-main.jsonl',required_stream_count=1,open='lift_capture_io_open once',close='lift_capture_io_close once',path_failure='lift_capture_io_fail once',deferred='wait for pending PresentEnd before Finish',whole_mode_total='Must be set from final E3 stream inventory, not assumed3'),snapshots=rows,run_link_allowed=all(r['status']=='HEADER_MATCH' for r in rows) and False,missing=['E1/E3 final generated receipts for every consumer','Compile final writer source with E4 delta and register its single stream','Final archive check.py pass before run-link'],ELF=None,check_nro='NOT_RUN')
 (O/'prelink.json').write_text(json.dumps(report,indent=2)+'\n');print('Prepared buffer + E4 writer delta; joint-main counted once');print([(r['member'],r['status']) for r in rows])
+
 
