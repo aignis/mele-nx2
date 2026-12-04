@@ -1,0 +1,92 @@
+{
+  "task": "T2960",
+  "compiled_commit": "d437835c9340dea7af9d17c733cec80e58f9bd9c",
+  "artifact_root": "V:\\masseffect\\me1-sw2\\out\\t2960-v2",
+  "status": "CONTINUOUS_CXA_SUCCESS_SECOND_CONSTRUCTOR",
+  "binary_sha256": "cf679d0e7a0de21be71aac263520f4f0b6d8eb2d711ee904aba0eb808511c6a2",
+  "runs": [
+    {
+      "name": "cpp",
+      "returncode": 0
+    },
+    {
+      "name": "f4",
+      "returncode": 0
+    },
+    {
+      "name": "tail",
+      "returncode": 0
+    },
+    {
+      "name": "entry",
+      "returncode": 0
+    }
+  ],
+  "regression_receipt": "V:\\masseffect\\me1-sw2\\out\\t2960-regression\\receipt.json",
+  "regression_runs": [
+    {
+      "name": "two",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2960-regression/qemu.elf",
+        "two"
+      ],
+      "returncode": 0,
+      "seconds": 0.050157802000001084
+    },
+    {
+      "name": "boundary",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2960-regression/qemu.elf",
+        "boundary"
+      ],
+      "returncode": 0,
+      "seconds": 0.050349258999972335
+    },
+    {
+      "name": "failure",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2960-regression/qemu.elf",
+        "failure"
+      ],
+      "returncode": 0,
+      "seconds": 0.04942106400000057
+    }
+  ],
+  "source_blob_checks": [
+    {
+      "path": "runtime/cpp/atexit_registry.cpp",
+      "sha256": "8ca0c6e79d551c09e1c99b93a49454f0ebb29401463e915210ca5fdedb17854c",
+      "match": true
+    },
+    {
+      "path": "runtime/cpp/atexit_registry.h",
+      "sha256": "0f1f12091a5ecf82302080b33327471a08b04fe0f29ee0fda8c57941ae8d2c47",
+      "match": true
+    },
+    {
+      "path": "tests/t2960/bank.cpp",
+      "sha256": "ce5d0c89c680bf5c65289ade70a08963f6f5bb0a20c8ac8742c8275db166293c",
+      "match": true
+    },
+    {
+      "path": "tests/t2960/run.py",
+      "sha256": "97fa1509c7cf0d5b0608325ad08264a55a3fc6a3b986c6062bf300f8a8d5ad42",
+      "match": true
+    }
+  ],
+  "limits": [
+    "No callback invoked in continuous startup; scheduler initialization deferred; external guard fixture installed before boot; no full boot or Switch validation.",
+    "No DSO-filtered finalize implemented; drain is unfiltered.",
+    "Base F4 C object provenance remains partial, as in T2944."
+  ],
+  "reuse": "T2943 behavioral description of private libc.prx 0b0cd7be2ac6715ecc59d71ce191bf42d30e6aa38e9f979c61a7fb650536318d VA a7390/a7290; original license unknown; runtime adaptation GPL-3.0-or-later."
+}
