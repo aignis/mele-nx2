@@ -1,0 +1,84 @@
+{
+  "task": "T3359",
+  "status": "DIRECTED_QEMU_PASS_AWAITING_EXACT_BASE_NRO_IME",
+  "implementation_commit": "52d4af7ee13b4f708d76349bf00d3b5202aeb599",
+  "base": "F4-V1+T2592",
+  "base_thor_sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
+  "candidate_thor_sha256": "858cbc84c4f9afa184693249a189428926e089c1cd0bc670b8a23a3f2380355f",
+  "default": "OFF; ME1_COOP_SEMA_PARK=1 opts in",
+  "directed_bank": {
+    "task": "T3359",
+    "status": "PASS_DIRECTED_QEMU_NOT_GAME_IME",
+    "commit": "52d4af7ee13b4f708d76349bf00d3b5202aeb599",
+    "bank_source_sha256": "b72ed2e26a7538cb34cd8b6b874edbe67a8c9d6e31ba3e35116e78994efc966a",
+    "objects": [
+      {
+        "name": "lift_threads",
+        "object_sha256": "5f0f360f01260192d207de4590ffc0bcd746bf3e25026c6e5b70f4857b26fb75",
+        "receipt_sha256": "69520a961f766135ab07b705a4f174a1fc261deab077037aa425c722634eb7f4",
+        "sources_and_headers": 15,
+        "compiled_commit": "1e84ab38945dea75e2e78dd46202cb2f2dcb166e",
+        "current_commit_identical_source": "52d4af7ee13b4f708d76349bf00d3b5202aeb599"
+      },
+      {
+        "name": "sw_libc_shims",
+        "object_sha256": "419299158a3047001ef1b50a12fe0c4f8203cf60b7266efc09bcaff1b7a2c7d0",
+        "receipt_sha256": "bf4bb98887b00e3b068d4587c6cc3284535a130973a961efc248775a0c999eb9",
+        "sources_and_headers": 11,
+        "compiled_commit": "1e84ab38945dea75e2e78dd46202cb2f2dcb166e",
+        "current_commit_identical_source": "52d4af7ee13b4f708d76349bf00d3b5202aeb599"
+      }
+    ],
+    "banks": {
+      "off": {
+        "log_sha256": "f5304ea77516517c5c951c839088247a1481b0f7bfd627b5c571e968abfa9012",
+        "summary": "PASS park=0 switches=33 parks=0 skips=0 idle=0"
+      },
+      "on": {
+        "log_sha256": "9c2587b0f03a5b8c3c0afb5dfe9cb6675b9af5c9daa1b546e5ce02815267bf3e",
+        "summary": "PASS park=1 switches=19 parks=7 skips=1966 idle=20"
+      },
+      "native": {
+        "log_sha256": "68297ff83b6b06d971cf5b72e1eda82b9d6d2bf124b546afb566a71ce9c810dc",
+        "summary": "PASS native per-ID conditions 300 contended waits, cancel, delete/reuse, timeout, priority"
+      }
+    },
+    "limits": [
+      "Real scheduler/queue/runtime bodies and ARM64 context switch; bank substitutes guest function boundary and affinity binding.",
+      "Native per-ID concurrent waits exercise pthread conditions under QEMU; no weak-memory or physical timing claim.",
+      "Historical single semaphore queue lock retained per T1875/T1876; this does not close whole #117 hito.",
+      "Whole-game IME and Thor pairs remain separate gates."
+    ]
+  },
+  "whole_thor_qemu": {
+    "status": "STOPPED_WITHOUT_IME",
+    "seconds": 488.970176153,
+    "sha256": "a115b71eddd60bbf33104d838a0516d055d48d57f83fc37aa6eb4803c1e816de",
+    "scope": "Real assets read and semaphore operations; BIOA_PRO00 route, no IME reached. Stopped deliberately, no regression verdict."
+  },
+  "thor_pairs": {
+    "prepared": 8,
+    "executed": 0,
+    "native_threads": 1,
+    "reason": "Preserve historical base native mode; this measures per-ID conditions only, cooperative parks are separately gated."
+  },
+  "remaining": [
+    "Identify exact F4-V1+T2592 NRO and manifest for IME gate and isolated variant composition.",
+    "Run IME gate, then eight Thor pairs.",
+    "Existing global semaphore queue lock remains; full hito 5.1 is not closed."
+  ],
+  "recipe": [
+    "python3 scripts/t3359/build.py <commit>",
+    "python3 scripts/t3359/compose.py",
+    "python scripts/t3359/prepare_thor.py",
+    "python scripts/t3359/pairs.py requires PASS_IME"
+  ],
+  "receipts": [
+    "out/t3359/lift_threads.receipt.json",
+    "out/t3359/sw_libc_shims.receipt.json"
+  ],
+  "limits": [
+    "No NRO, Switch archive, ISA or physical Switch claim.",
+    "Historical inherited provenance gaps retained; no global provenance PASS."
+  ]
+}
