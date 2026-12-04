@@ -1,0 +1,26 @@
+{
+  "task": "T2980",
+  "status": "WAITING_PROVIDER_PARITY_DECISION_NO_MEASUREMENT",
+  "internal_task_preserved": {
+    "commit": "c01d425481c9a5ecc0aadb1b44b2b07a5b030889",
+    "completed_legs": 7,
+    "path": "out/t2974/thor-normalized/windows.json"
+  },
+  "corpus_source": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2354-f41\\sources\\code_000.s",
+    "sha256": "c6f4c03f10ffbfcefa58c5716f029cff7e02a071e2eb37cf468393a02cf211d6",
+    "prefix": "out/t2980/f4-prefix-original.s",
+    "frontier": "0x80 through CALL at 0xad to 0x20, no instruction at 0x20"
+  },
+  "baseline_elf": {
+    "path": "out/t2592-thor-01/thor.elf",
+    "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+  },
+  "provider_difference": {
+    "F4/T2592": "_init_env unresolved returns 0; atexit returns 0 with no registration",
+    "T2950/T2915": "_init_env resolved guest RET; atexit performs two actual registry additions"
+  },
+  "pending": "Align providers explicitly or accept end-to-end paths with distinct work; cannot attribute existing comparison to dispatch alone",
+  "thor_measurement_active": false,
+  "tree_bank": "Await E1 direct F4/tree bank; one active session only"
+}
