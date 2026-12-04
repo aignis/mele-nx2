@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-04T04:00:02.379444+00:00",
+  "free_bytes": {
+    "C": 257463332864,
+    "V": 164310286336
+  },
+  "df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  205G  752G  22% /\n",
+  "vhdx_status": "Not located by this task; no VHDX operations."
+}

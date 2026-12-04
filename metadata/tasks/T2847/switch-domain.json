@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "reference_sha256": "a7560d92cb6b665c592f2e8fb32ad5c32f91a46b4c6bff2f3d6ed299dd8ddd89",
+  "rows": 75320,
+  "all_keys_and_exact_symbol_targets_preserved": true,
+  "scope": "Generated Switch lookup mapping equals accepted ELF; no candidate Switch ELF/NRO or physical run"
+}

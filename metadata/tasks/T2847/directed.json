@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "cache-row0-stats0",
+      "result": "INDIRECT_CACHE_CONTRACT_PASS\n"
+    },
+    {
+      "case": "routes-row0-stats0",
+      "result": "ROUTES_PASS invalid=8 host=2 concurrent=160000 lookups=10\n"
+    },
+    {
+      "case": "cache-row0-stats1",
+      "result": "INDIRECT_CACHE_CONTRACT_PASS\n"
+    },
+    {
+      "case": "routes-row0-stats1",
+      "result": "ROUTES_PASS invalid=8 host=2 concurrent=160000 lookups=10\n"
+    },
+    {
+      "case": "cache-row1-stats0",
+      "result": "INDIRECT_CACHE_CONTRACT_PASS\n"
+    },
+    {
+      "case": "routes-row1-stats0",
+      "result": "ROUTES_PASS invalid=8 host=2 concurrent=160000 lookups=10\n"
+    },
+    {
+      "case": "cache-row1-stats1",
+      "result": "INDIRECT_CACHE_CONTRACT_PASS\n"
+    },
+    {
+      "case": "routes-row1-stats1",
+      "result": "ROUTES_PASS invalid=8 host=2 concurrent=160000 lookups=10\n"
+    }
+  ],
+  "scope": "Current real generated lookup; colliding same-slot publication by four threads; live state, TLS quota/preemptive, sampler/diag guards, host/external and negative ABI controls"
+}

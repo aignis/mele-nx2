@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "mode": "off",
+      "result": "ROUTES_PASS invalid=8 host=2 concurrent=160000 lookups=0"
+    },
+    {
+      "mode": "on",
+      "result": "ROUTES_PASS invalid=8 host=2 concurrent=160000 lookups=0"
+    }
+  ],
+  "scope": "Four concurrent threads; each target_b recursively CALLs and JMPs target_a, replacing its colliding row; context/LR nesting and outer return value verified"
+}

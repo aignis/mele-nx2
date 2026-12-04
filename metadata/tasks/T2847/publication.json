@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "reports": [
+    {
+      "platform": "thor",
+      "mode": "off",
+      "bridge_sha256": "d26381704d9ef34017a3af464a7ccca00035375e4020ea11d6cff013314f5cd0",
+      "lookup_sha256": "9728639a830cd73532a3c4db1841fef7a69da590208273d60ccc20b1b45a18ca",
+      "row_relocation_count": 75320
+    },
+    {
+      "platform": "thor",
+      "mode": "on",
+      "bridge_sha256": "f74189c8ccc0e3d8ce5230bdeca7d001668b0444e7d5479ce912a72c57b7150c",
+      "lookup_sha256": "c64f2d695d730ac3e11dfb7ef3305b83bc565a361668717942956aec5e711545",
+      "row_relocation_count": 75320
+    },
+    {
+      "platform": "switch",
+      "mode": "off",
+      "bridge_sha256": "bccafea28de65023de6952d6594ddf78e8f0fe2a0182f50e6022cb60629d701f",
+      "lookup_sha256": "225879d1347c7b7d16b0e28bbdbef78623e767d398be8d25260ccec7e9e82523",
+      "row_relocation_count": 75320
+    },
+    {
+      "platform": "switch",
+      "mode": "on",
+      "bridge_sha256": "6f468c25928f6500547d0f0a0602356b7655973a86a41f07a8d2d34b813fa632",
+      "lookup_sha256": "03dbdef7388b7bef1d7769b9aae7c953f75c2cc5e65acf0de7a18b3a39de001f",
+      "row_relocation_count": 75320
+    }
+  ],
+  "argument": [
+    "Each slot is an aligned 64-bit pointer initially null, written only by release atomic stores to exact rows in a permanent const dispatch table.",
+    "Acquire LDAR reads null or one complete row pointer. Row key and function are never written after loader relocation; table lies wholly in GNU_RELRO and is never unloaded.",
+    "A competing writer changes only the slot pointer; an acquired row remains valid forever. Exact-key validation makes replacement a miss or the exact target. No pair-atomic/LSE2 or sequence/ABA assumption.",
+    "Hash, lookup ABI, return/null routes, TLS preemptive and quota guards are unchanged. Existing slow-path ABI FP environment behavior is retained."
+  ],
+  "dynamic_unloading_supported": false
+}

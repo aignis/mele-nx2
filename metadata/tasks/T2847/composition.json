@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "rows": 75320,
+  "all_keys_and_exact_symbol_targets_preserved": true,
+  "mixed_pairs_fail_closed": true,
+  "corpus_objects": "retained unchanged in original command/map",
+  "provenance": "New dispatch objects have compile receipts; inherited runtime/corpus retained by hash, no global provenance PASS"
+}
