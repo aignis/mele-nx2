@@ -22,7 +22,18 @@
 #include "lift_heap_core.h"
 #include "lift_videocore_invalidate.h"
 #include "lift_sync.h"
+#include "lift_frame_accounting.h"
 static LiftMutex g_heap_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_HEAP);
+/* T3226: observe only real contention; the collector is inactive until a capture.
+ * No allocation, logging or guest dispatch is permitted in these callbacks.
+ * Use the ordinary LiftMutex adapters so ranks, ownership and wait graph stay intact. */
+static __attribute__((noinline)) void lift_heap_lock_wait(void) {
+    if (lift_mutex_try_lock(&g_heap_lock)) return;
+    uint64_t token=lf_enter_detail(LF_LOCK,(uintptr_t)&g_heap_lock);
+    lift_mutex_lock(&g_heap_lock);
+    lf_leave(token);
+}
+
 #ifdef __SWITCH__
 #include <switch.h>
 #else
@@ -332,7 +343,7 @@ uint64_t lift_heap_top(void) {
 }
 
 uint64_t lift_fast_heap_malloc(uint8_t *base, uint64_t n, uint64_t unused1, uint64_t unused2) {
- lift_mutex_lock(&g_heap_lock);
+ lift_heap_lock_wait();
  uint64_t result=lift_fast_heap_malloc_locked(base,n,unused1,unused2);
  __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
  lift_mutex_unlock(&g_heap_lock);
@@ -341,7 +352,7 @@ uint64_t lift_fast_heap_malloc(uint8_t *base, uint64_t n, uint64_t unused1, uint
 
 uint64_t lift_fast_heap_free(uint8_t *base, uint64_t p, uint64_t unused1, uint64_t unused2) {
  HeapNotifications notes={0};
- lift_mutex_lock(&g_heap_lock);
+ lift_heap_lock_wait();
  uint64_t result=lift_fast_heap_free_locked(base,p,unused1,unused2,&notes);
  __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
  lift_mutex_unlock(&g_heap_lock);
@@ -372,7 +383,7 @@ int lift_heap_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {return
 int lift_heap_dispatch_op(unsigned operation,const char *name, const uint64_t *a, uint64_t *ret) {
  if(!operation)return 0;
  HeapNotifications notes={0};
- lift_mutex_lock(&g_heap_lock);
+ lift_heap_lock_wait();
  int result=lift_heap_dispatch_locked(name,a,ret,&notes,operation);
  __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
  lift_mutex_unlock(&g_heap_lock);
@@ -381,7 +392,7 @@ int lift_heap_dispatch_op(unsigned operation,const char *name, const uint64_t *a
 }
 
 void lift_heap_observe(const char *name, const uint64_t *a, uint64_t ret) {
- lift_mutex_lock(&g_heap_lock);
+ lift_heap_lock_wait();
  lift_heap_observe_locked(name,a,ret);
  lift_mutex_unlock(&g_heap_lock);
 
@@ -389,7 +400,7 @@ void lift_heap_observe(const char *name, const uint64_t *a, uint64_t ret) {
 
 uint64_t lift_fast_heap_realloc(uint8_t *base,uint64_t a,uint64_t b,uint64_t unused) {
  HeapNotifications notes={0};
- lift_mutex_lock(&g_heap_lock);
+ lift_heap_lock_wait();
  uint64_t result=lift_fast_heap_realloc_locked(base,a,b,unused,&notes);
  __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
  lift_mutex_unlock(&g_heap_lock);
@@ -399,7 +410,7 @@ uint64_t lift_fast_heap_realloc(uint8_t *base,uint64_t a,uint64_t b,uint64_t unu
 
 uint64_t lift_fast_heap_calloc(uint8_t *base,uint64_t a,uint64_t b,uint64_t unused) {
  HeapNotifications notes={0};
- lift_mutex_lock(&g_heap_lock);
+ lift_heap_lock_wait();
  uint64_t result=lift_fast_heap_calloc_locked(base,a,b,unused,&notes);
  __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
  lift_mutex_unlock(&g_heap_lock);
