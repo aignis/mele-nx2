@@ -29,7 +29,7 @@ assert blob[:4]==new[0][2][:4]
 full_audit=None
 if not identical:
  source=subprocess.check_output(['git','-C',str(ROOT),'show','e904298f:scripts/t2963/audit.py'],text=True)
- source=source.replace("OUT=ROOT/'out/t2963'","OUT=ROOT/'out/t2972/full'").replace("'out/t2961/","'out/t2971/").replace("task='T2963'","task='T2972'")
+ source=source.replace("OUT=ROOT/'out/t2963'","OUT=ROOT/'out/t2972/full'").replace("'out/t2961/","'out/t2971/").replace("task='T2963'","task='T2972'").replace("out/t2963/inherited-inputs.json","out/t2972/full/inherited-inputs.json")
  path=OUT/'full_audit.py';path.write_text(source)
  subprocess.run([sys.executable,str(path)],check=True)
  full_audit=json.loads((OUT/'full/audit.json').read_text());assert full_audit['nro_sha256']==sha(nro)
