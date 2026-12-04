@@ -20,5 +20,22 @@
     "Existing decoder executable reused; no compilation",
     "No capture copy/rewrite, FTP, NRO or semantic renderer replay",
     "T2755/T2793 originals and embedded pins unchanged"
-  ]
+  ],
+  "consumer_provenance": {
+    "source_pin": "710b2a0c03224c1e6bd57237045fe48040d547df",
+    "published_delivery": "9e67ff965782d109f59493dc05dc1f72964408da",
+    "remote_ref": "refs/heads/entrega/2851-gds-consumer",
+    "remote_hash_verified": "9e67ff965782d109f59493dc05dc1f72964408da",
+    "repository_url": "https://github.com/aignis/mele-nx2.git",
+    "blob_oid": "2cda9225e70e243efff5268369fae3a5060b2498",
+    "sha256": "2e49b3c09c77d3b5f75ec7675fb3cc58f74dac4193b7996f46de730f6f24910d",
+    "identical_at_delivery": true,
+    "ancestry": "source_pin is parent of published_delivery; delivery adds only metadata/tasks/T2851/receipt.json and tests.json",
+    "recover": [
+      "git fetch origin refs/heads/entrega/2851-gds-consumer",
+      "git show 710b2a0c03224c1e6bd57237045fe48040d547df:scripts/t2851/consume.py",
+      "git show 9e67ff965782d109f59493dc05dc1f72964408da:scripts/t2851/consume.py"
+    ],
+    "validation": "Blob equality and remote ancestry only; previous functional tests not repeated"
+  }
 }
