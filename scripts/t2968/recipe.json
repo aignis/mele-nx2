@@ -1,0 +1,35 @@
+{
+  "task": "T2968",
+  "fork": "/home/icasula/e4-t2889-masseffect-nx",
+  "fork_base": "f361e8ce96dec9e0e03cbf26cebdba3ccc540392",
+  "fork_commit": "44a545c5da9a5e7be7218850d79cf246fee1dd94",
+  "fork_delivery": "entrega/2968-probe-optin",
+  "fork_remote": "out/t2889/fork-delivery.git",
+  "delta": "out/t2968/fork-delta.patch",
+  "delta_sha256": "6eef06600fd889c43b16f0b12236a45c71c863766f8d51415560bafef3cb5739",
+  "compile_macro": "REXGLUE_T2957_PROBE=1",
+  "normal_target": "rexglue_switch_startup: macro absent, no T2957 symbols",
+  "diagnostic_target": "rexglue_t2957_startup: separate OBJECT compilation, private macro=1; t2889-full also private macro=1",
+  "recipe": "tools/t2968/prepare.py in committed fork; run from fork root",
+  "receipt": "out/t2968/receipt.json",
+  "log": "out/t2968/build.log",
+  "e2_steps": [
+    "Port this recipe from integration/me1 without merging unrelated task ancestry.",
+    "Use fork delivery commit or apply fork-delta.patch ONLY atop fork f361e8ce; fork remote is local bare and not public GitHub.",
+    "Use generated CMake-derived compile commands: 7 OFF normal startup objects and 9 ON probe/startup objects. Retire the obsolete tools/t2957/prepare.py recipe for this composition; it omits the opt-in.",
+    "For composition use only the 9 ON objects and the link_command from receipt.json, from link_cwd. It includes the preserved unwind-dw2.o 8b7b6f2d and __libc_init_array wrapper; no OFF startup objects.",
+    "Verify final map, package, run check_nro and new incremental ISA audit tied to final NRO SHA, plus final review. No existing NRO approval transfers."
+  ],
+  "local_gates": {
+    "compile": "PASS 7 OFF + 9 ON",
+    "symbols": "PASS 7 OFF contain no T2957; 3 instrumented ON startup objects retain U T2957Mark",
+    "source_blob": "PASS all 16 objects",
+    "link": "PENDING E2",
+    "nro": "NOT BUILT",
+    "ftp": "NONE"
+  },
+  "preserved_failed_nro": {
+    "path": "out/t2905/t2905-unwind-abort.nro",
+    "sha256": "6a1d7151bb2fde84d2cd8943774a12d726625fa18cf6b88f21260ffb86c592a9"
+  }
+}
