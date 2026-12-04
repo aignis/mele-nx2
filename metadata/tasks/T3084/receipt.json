@@ -1,0 +1,132 @@
+{
+  "task": "T3084",
+  "status": "LINK_QEMU_CHECK_NRO_PASS_REVIEW_ISA_PENDING",
+  "commit": "6f78746a1b07d843b6eff14f9a496d1db68ee87a",
+  "base": "integration/me1 a3991c81; capture support link T3049, four replacements T3080/T3082",
+  "verification": {
+    "status": "LINK_CHECK_NRO_PASS_REVIEW_ISA_PENDING",
+    "artifacts": {
+      "switch.elf": {
+        "sha256": "f53b9ff3ddbcc57b6e81a15edd5e396a4333f1223755552c82c855e21f3f41cf",
+        "bytes": 231230720
+      },
+      "switch-nx2.elf": {
+        "sha256": "637092bb0cca006062d9bcb6ba84825f186e5f258e790ba9040e123961fc5f02",
+        "bytes": 231230720
+      },
+      "T3084-manual-capture.nro": {
+        "sha256": "049f7ae138955f3c2c8ed833c2527bc8826339da5df62c38fb78737fef507cb9",
+        "bytes": 122720312
+      }
+    }
+  },
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "sha256": "d874b64948442f902843f963de9bc162032f7dabd137006e1ec2303032d51f7f",
+      "receipt_sha256": "bbf77e124a709185c4b8034b200171615b5c4a7cfea6020fc6cfefd413a39fbf",
+      "entries": 132
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "e24e683c9be44c0c46cf8e04c9f8aedd9319bcc6f7ff5ed9029b1f8a2ff13f71",
+      "receipt_sha256": "45c78e15786c79ff06e545a0c7e5cd0243f7a20f245e0abc93ee7dc3c19e653b",
+      "entries": 26
+    },
+    {
+      "member": "r0v3_capture.o",
+      "sha256": "cb980e153353d5ec5f7fe4f238a3f86e2f2eff9a62d02f1cf46a45fd1f5cb20d",
+      "receipt_sha256": "396e59eb14df2bda463d84abcd501246bdbbff828686be90ffab6931d77d7b05",
+      "entries": 8
+    },
+    {
+      "member": "lift_overlay.o",
+      "sha256": "041dc220be64187700e12b5151b35a3fcc9b1f9310d9f14bc3daee27b390adb0",
+      "receipt_sha256": "ac1506d6b3c146695526a415189901cd0a80dde33baeda6dd72c6bcf81a03294",
+      "entries": 3
+    }
+  ],
+  "qemu": {
+    "status": "PASS_QEMU_CORTEX_A53",
+    "scope": "Actual HUD facade, owned queue/allocator and capture/profile/sample; controlled CP/GPU boundaries, no Horizon or physical claim",
+    "off_default": true,
+    "duplicate_preserves_epoch": true,
+    "tickets": [
+      101,
+      102
+    ],
+    "analysis_sha256": "7dab9b91444628ffefb14fe4cc04d44db2eec35019b26ccb717065b41d35284c",
+    "binary_sha256": "df6029d3b3523a141e67b5eaa9dc8850606ee72d433b3767f58966ab0e99f0bf",
+    "sources": {
+      "runtime/switch/source/lift_overlay.c": "64f0df30678a9537fe718dd45449af6a06fd87cfad291a4cd67c454a3626b092",
+      "runtime/switch/source/t2736/capture.cpp": "cacb2a6743444d89c1558e7ea66a0cbb639fbeaaaf86a5e3dfd84fb7e17ce050",
+      "renderer/base133/layers/09/liverpool.cpp": "60b4b9ff11ec36062a72cf969f5eff3d8e27b2d5643f5f654c5e9eb653c4369d",
+      "scripts/t3082/trigger.cpp": "f4e4ec7d9f3564ec6f67d8679e2ee9b390ed6c723316e12eb568053a188346a9"
+    },
+    "generated_sources": {
+      "trigger.cpp": "db3914ccb8d8b525fa0630c9caf877de7ebffd9331703ee4dd606e0eb54c6b16",
+      "facade.c": "be2eb941e93257628537cfc253a6368f461a1fc9b75c95b0690bb87d1ebbe9cb"
+    },
+    "compile_template": [
+      "clang++-19",
+      "--target=aarch64-linux-gnu",
+      "-std=c++23",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-nostdinc++",
+      "-isystem",
+      "/home/icasula/e3-t235-arm-toolchain/root/usr/aarch64-linux-gnu/include/c++/13",
+      "-isystem",
+      "/home/icasula/e3-t235-arm-toolchain/root/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+      "-I/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/renderer/base133/layers/01",
+      "/tmp/me1-build/t3084-qemu/trigger.cpp",
+      "/tmp/me1-build/t3084-qemu/overlay.o",
+      "/tmp/me1-build/t3084-qemu/facade.o",
+      "-I/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/runtime/switch/source",
+      "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/runtime/switch/source/t2736/capture.cpp",
+      "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/runtime/switch/source/t2736/profile.cpp",
+      "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/runtime/switch/source/t2736/cpu_sample.cpp",
+      "-o",
+      "/tmp/me1-build/t3084-qemu/trigger"
+    ],
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "cortex-a53",
+      "-L",
+      "/usr/aarch64-linux-gnu",
+      "/tmp/me1-build/t3084-qemu/trigger"
+    ],
+    "cwd": "/tmp/me1-build/t3084-qemu/run-4344f11461c148f6baa6a760de035ba5"
+  },
+  "hud_path_sha256": "07968a33d1cd76ea5eedf3f4cae74d8ea6b588585c727b63651ca5b0c858b95d",
+  "configuration": "Capture OFF without cfg; scene presence READY requires explicit HUD mark. GFX_DIAG inherited BSS zero. No FTP performed.",
+  "artifacts": {
+    "switch-nx2.elf": {
+      "sha256": "637092bb0cca006062d9bcb6ba84825f186e5f258e790ba9040e123961fc5f02",
+      "bytes": 231230720
+    },
+    "switch.elf": {
+      "sha256": "f53b9ff3ddbcc57b6e81a15edd5e396a4333f1223755552c82c855e21f3f41cf",
+      "bytes": 231230720
+    },
+    "switch.map": {
+      "sha256": "d2b35caea0fe861f686cffe948156ea82d23a84f2401f4353b14faa8c399d81c",
+      "bytes": 27069255
+    },
+    "T3084-manual-capture.nro": {
+      "sha256": "049f7ae138955f3c2c8ed833c2527bc8826339da5df62c38fb78737fef507cb9",
+      "bytes": 122720312
+    }
+  },
+  "coverage": "PARTIAL_DIAGNOSTIC; inherited retained by hash only",
+  "limits": [
+    "Physical controller, SD/SVC and timing not executed.",
+    "ISA audit pending; local QEMU has controlled GPU boundaries.",
+    "Scene JSON is a declaration, not independent Normandy proof."
+  ],
+  "configuration_verified_symbols": [
+    "0000000009605f40 b g_diag_on"
+  ]
+}
