@@ -1,0 +1,38 @@
+{
+  "task": "T2850",
+  "status": "THOR_LINKED_NOT_RUN_SWITCH_BLOCKED_MISSING_T2846_RECIPE",
+  "base": "F4-V1+T2592: Thor CPU recipe out/t2592-thor-01/recipe.json; no renderer linked on Thor",
+  "normal_gate": {
+    "path": "out/t2850/normal-reconstruction.json",
+    "sha256": "811199ce8b5aefeb78d77ea643fa858bf15bd689fcdbb0343a2cf6914dcd9f1a",
+    "equivalent_units": [
+      "lift_dispatch",
+      "lift_fast_libc",
+      "sw_libc_shims",
+      "sw_libm_shims"
+    ],
+    "comparison": "Exact instruction+code relocation disassembly; allocated data+relocations; debug paths excluded"
+  },
+  "lto_receipt": {
+    "path": "out/t2850/thor/receipt.json",
+    "sha256": "7fcd828fa6088ee910e13c62d40eb7bf038ba8263d68ed0c31a464513a5f5bb6"
+  },
+  "candidate": {
+    "path": "out/t2850/thor/thor.elf",
+    "sha256": "4daacd2c27df4fc0c592e5642d7df40061293d85d19b221b509b9f698220b9c9"
+  },
+  "roots": 62,
+  "ltrans_objects": 4,
+  "scripts": {
+    "scripts/t2850/prepare.py": "7b8263687a3c1ea0e2b27a969353d408c9ae8215684469f041bae29eb7924409",
+    "scripts/t2850/lto.py": "3a7550764a6928564989328668b8529fe1487d3173c2acf0248f8984fa6dafb4",
+    "scripts/t2850/link.py": "b0f46f201e897a52c79f3d8f7ccf92152f2f75462a5d43b1fb78fda919d4341e"
+  },
+  "blocker": "T2846 recipe/report unavailable in local refs and out/t2846. Need its exact persistent path/commit and accepted Switch composition to select platform-specific effective sources; no Switch IR generated from Thor sources.",
+  "limits": [
+    "Thor binary linked, never run; ABI roots retained but no new functional/callback bank executed.",
+    "No T2847 source/commit or active E1 checkout used.",
+    "No integration, NRO, FTP or remote Thor access.",
+    "Historical source/object and transform provenance gaps outside reconstruction remain partial."
+  ]
+}
