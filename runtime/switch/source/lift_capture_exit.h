@@ -14,10 +14,14 @@ int lift_capture_io_close(FILE *);
 void lift_capture_io_report(const char *stage,int cause);
 int lift_capture_fd_close(int fd,const char *stage);
 int lift_capture_io_close_untracked(FILE *);
+int lift_capture_exit_active(void);
 int lift_capture_exit_error(void);
 const char *lift_capture_exit_error_stage(void);
 int lift_capture_exit_closed(void);
 const char *lift_capture_exit_text(void);
+unsigned lift_capture_exit_revision(void);
+/* Snapshot revision BEFORE reading final text; ack only that rendered revision. */
+void lift_capture_exit_presented_revision(uint64_t now_ms,unsigned revision);
 void lift_capture_exit_presented(uint64_t now_ms);
 int lift_capture_exit_poll(uint64_t now_ms);
 #ifdef __cplusplus

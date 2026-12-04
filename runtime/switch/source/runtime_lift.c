@@ -295,6 +295,18 @@ static int stop_here(int n) {
     return 1;
 }
 
+/* Run once while the render bridge is still alive. The normal epilogue below
+ * remains idempotent; none of these closers reopens a failed SD destination. */
+void lift_capture_exit_finalize(void) {
+    lift_sampler_stop();
+    { extern void lift_profile_final(void); lift_profile_final(); }
+    { extern void lift_session_end(void); lift_session_end(); }
+    lift_log_flush();
+    { extern void lift_overlay_shutdown(void) __attribute__((weak)); if(lift_overlay_shutdown)lift_overlay_shutdown(); }
+    { extern void lift_log_close(void) __attribute__((weak)); if(lift_log_close)lift_log_close(); }
+    { extern void lift_session_close_files(void) __attribute__((weak)); if(lift_session_close_files)lift_session_close_files(); }
+}
+
 int main(void) {
     lift_session_boot_trace("main.enter",0,0,NULL);
     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log");
