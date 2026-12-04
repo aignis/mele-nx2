@@ -1,0 +1,44 @@
+{
+  "task": "T3013",
+  "status": "READ_ONLY_PHASE_A_COMPLETE",
+  "snapshots": {
+    "upstream": "650e14ef109fb0d39bd68ba8d7af61fe459265b8",
+    "fork": "36da2d50b1f87aea0d88e16c25155397ad1affb4",
+    "ps4": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774"
+  },
+  "prior_receipt_commit": "dbb4ed3cb51ec7420282fc0a535e15854b88fbc4",
+  "artifacts": [
+    {
+      "path": "out/t3013/comparison.md",
+      "sha256": "ec34bce1fb5cb78581a25e5619960b97043dc3e5caeaa23cd4091845e05ae3cf",
+      "bytes": 13601
+    },
+    {
+      "path": "out/t3013/comparison.json",
+      "sha256": "934a9985c1c07b67a2022cb6bb916dd611bab8476e9722d95e4193ca523b710e",
+      "bytes": 11788
+    },
+    {
+      "path": "out/t3013/source-evidence.json",
+      "sha256": "65453379711657dac3de96967e5f56ef8fcd97ea789c4f04583ffa3bdfb9a02e",
+      "bytes": 379427
+    },
+    {
+      "path": "out/t3013/fork.diff",
+      "sha256": "197aeceae992915070726aad3c1dc28fd8d6e60df7c706b158dc7b096d6224f7",
+      "bytes": 305725
+    }
+  ],
+  "limits": [
+    "No ISO, console or FTP",
+    "Source configuration is not measured behavior",
+    "No renderer equivalence or PS4 gain demonstrated",
+    "No implementation proposed or performed"
+  ],
+  "checks": [
+    "six categories with source/function pairs",
+    "fork merge-base equals pinned upstream",
+    "separate requested configuration and measured behavior per category",
+    "T2980 final receipts preserved and remotely published"
+  ]
+}
