@@ -1,0 +1,13 @@
+{
+  "status": "PASS_DIRECTED",
+  "OFF_text_equal": true,
+  "text_sha256": "7cf06110aa91cb44c5ef5fb0d2c3b81b2a9bd5671866cad4e508c63c44dc7915",
+  "counter_checks": {
+    "default": "PASS full bank unless --extra; 64 external and 96 heap-stats NULL/zero fast cases; 640 guard/bounds/fallback x NZCV/FP cases; 16 nested+rebound contexts; 8 native threads x16 flags; 48 fast calls; GPR/SIMD/RSP+8/FP state canaries\nROUTE_COUNTS fast=0 reject=0 fallback=0 overflow=0\n",
+    "enabled": "PASS full bank unless --extra; 64 external and 96 heap-stats NULL/zero fast cases; 640 guard/bounds/fallback x NZCV/FP cases; 16 nested+rebound contexts; 8 native threads x16 flags; 48 fast calls; GPR/SIMD/RSP+8/FP state canaries\nROUTE_COUNTS fast=96 reject=608 fallback=64 overflow=0\n"
+  },
+  "limits": [
+    "Thor adapters; not Horizon execution.",
+    "Main native thread counts only; child threads exercised for ABI but excluded from aggregation."
+  ]
+}
