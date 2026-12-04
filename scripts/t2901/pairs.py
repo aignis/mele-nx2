@@ -7,6 +7,7 @@ def spread(v):
  m=statistics.mean(v);med=statistics.median(v);sd=statistics.stdev(v)
  return dict(values=v,mean=m,median=med,sd=sd,cv_percent=100*sd/m,mad=statistics.median(abs(x-med)for x in v),minimum=min(v),maximum=max(v))
 def gate(m):
+ assert 'block' in m and 'equivalence' in m,'Candidate/equivalence not supplied; Thor execution disabled'
  assert m['pairs']==8 and 0<m['repetitions']<=4096 and m['stabilize_seconds']>=30
  builds={}
  for mode in ('instruction','block'):
