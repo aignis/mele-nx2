@@ -47,7 +47,7 @@ std::thread worker;FILE* file{};std::string partial;uint64_t epoch{},disk_limit{
 void fail(unsigned why){unsigned zero=0;if(failure.compare_exchange_strong(zero,why))visible.store(256+why,std::memory_order_release);enabled.store(0,std::memory_order_release);closing=true;}
 void finish_tickets(){
  while(!closing.load()||calls.load())std::this_thread::sleep_for(std::chrono::milliseconds(1));
- enabled=false;r0p_end();r0seg_end();
+ enabled=false;if(failure.load()||ticket_capture.completed!=3)r0seg_abort();r0p_end();r0seg_end();
  bool ok=!failure.load()&&ticket_capture.completed==3&&ticket_capture.selected==3&&r0p_closed_ok()&&r0s_closed_ok()&&r0seg_closed_ok();
  FILE* receipt=fopen((ticket_capture.path+".tickets.json").c_str(),"wx");bool io_ok=receipt;
  if(receipt){fprintf(receipt,"{\"schema\":1,\"completed\":%u,\"tickets\":[",ticket_capture.completed.load());for(unsigned i=0;i<ticket_capture.selected;++i){auto& slot=ticket_capture.slots[i];fprintf(receipt,"%s{\"ticket\":%llu,\"expected_bindings\":%u,\"bindings\":%u,\"done\":%s}",i?",":"",(unsigned long long)slot.ticket.load(),slot.expected,slot.bound,slot.done?"true":"false");}fprintf(receipt,"]}\n");io_ok=!ferror(receipt);if(fflush(receipt)||fsync(fileno(receipt)))io_ok=false;if(fclose(receipt))io_ok=false;}

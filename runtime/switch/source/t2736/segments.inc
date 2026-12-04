@@ -55,6 +55,7 @@ if(!accepting)return;
  if(accepting){boundary(ticket,task,running!=0);if(cut)accepting=false;}
  gate.clear(std::memory_order_release);
 }
+extern "C" void r0seg_abort() noexcept {cut=true;}
 extern "C" int r0seg_ticket_ok(uint64_t t) noexcept {
  if(gate.test_and_set(std::memory_order_acquire)){loss=true;return 0;}
  bool seen=false,ok=!loss;for(unsigned i=0;i<used;++i){auto& r=records[i];if(r.kind==0&&r.ticket==t){seen=true;ok=ok&&r.closed&&!r.partial&&valid(r.begin,r.end);}}
@@ -68,7 +69,7 @@ extern "C" void r0seg_end() noexcept {
  if(!first_valid){gate.clear(std::memory_order_release);return;}
  if(active>=0){records[active].partial=true;active=-1;} // foreign-thread close: no CP reading fabricated
  FILE* f=fopen(path.c_str(),"wx");if(!f){fprintf(stderr,"T3116 SEGMENTS_WRITE_FAILED\n");first_valid=false;gate.clear(std::memory_order_release);return;}
- std::map<uint64_t,Total> totals;uint64_t resumed=0,gaps=0,instrument=0,wall_sum=0;bool complete=!loss;
+ std::map<uint64_t,Total> totals;uint64_t resumed=0,gaps=0,instrument=0,wall_sum=0;bool complete=!loss&&!cut;
  fprintf(f,"{\"schema\":1,\"generation\":%llu,\"loss\":%s,\"segments\":[",(unsigned long long)generation,loss?"true":"false");
  for(unsigned i=0;i<used;++i){auto& r=records[i];bool ok=r.closed&&!r.partial&&valid(r.begin,r.end);complete&=ok;
  uint64_t cpu=ok?ns(r.begin,r.end):0,w=r.closed&&r.end.wall>=r.begin.wall?r.end.wall-r.begin.wall:0;wall_sum+=w;

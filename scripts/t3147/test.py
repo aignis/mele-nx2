@@ -48,8 +48,10 @@ results=[]
 for mode in ['complete','cut','writefail']:
  run_dir=O/('run-'+mode+'-'+uuid.uuid4().hex);run_dir.mkdir()
  p=subprocess.run(['qemu-aarch64-static','-cpu','cortex-a53','-L','/usr/aarch64-linux-gnu',str(B/'trigger'),mode],cwd=run_dir,capture_output=True,text=True,timeout=60);(run_dir/'bank.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
- if mode=='complete':
-  spec=importlib.util.spec_from_file_location('reader',reader);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);d=mod.run(run_dir);(run_dir/'analysis.json').write_text(json.dumps(d,indent=2));assert d['status']=='COMPLETE',d
-  assert {t['ticket'] for t in d['captures'][0]['tickets']}=={102,103,104}
+ if mode in ('complete','cut'):
+  spec=importlib.util.spec_from_file_location('reader',reader);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);d=mod.run(run_dir);(run_dir/'analysis.json').write_text(json.dumps(d,indent=2));assert d['status']==('COMPLETE' if mode=='complete' else 'INCOMPLETE'),d
+  assert {t['ticket'] for t in d['captures'][0]['tickets']}==({102,103,104} if mode=='complete' else {102,103})
+  receipt=json.loads(next(run_dir.rglob('*.tickets.json')).read_text());assert receipt['completed']==(3 if mode=='complete' else 2)
+  assert all(t['bindings']==t['expected_bindings']==2 for t in receipt['tickets'])
  results.append(dict(mode=mode,result='PASS',run=str(run_dir)));print('PASS',mode,flush=True)
 (O/'test.json').write_text(json.dumps(dict(results=results,binary_sha256=sha(B/'trigger'),limits='Local development QEMU bank; no final NRO/image claim'),indent=2))
