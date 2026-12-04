@@ -1,0 +1,3 @@
+from pathlib import Path
+import json,subprocess
+R=Path('/mnt/v/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2];O=R/'out/t3049/qemu-final';r=json.loads((O/'receipt.json').read_text());cmd=r['compile']+['-c',str(W/'scripts/t3049/hud.cpp'),'-o','/tmp/me1-build/t3049-qemu/hud.o'];subprocess.run(cmd,check=True);link=[x.replace('/fixture.o','/hud.o').replace('/fixture.elf','/hud.elf') for x in r['link']];subprocess.run(link,check=True);p=subprocess.run(['qemu-aarch64-static','-cpu','cortex-a53','-L','/usr/aarch64-linux-gnu',str(O/'hud.elf'),str(O/'hud-output')],capture_output=True,text=True);(O/'hud.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr;print(p.stdout)

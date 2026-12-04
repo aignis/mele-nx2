@@ -18,7 +18,7 @@ def finish(D,cmd,selected,name):
 
 
 base=read(R/'out/t2760-final/identity.json');selected=base['selected'].copy();cmd=base['command'].copy()
-rows=read(R/'out/t3049-build/objects.json')['objects'];changes={};members={}
+rows=read(R/'out/t3049-build/objects.json')['objects'];final=read(R/'out/t3049-capture-final/objects.json')['objects'][0];rows=[final if r['member']=='r0v3_capture.o' else r for r in rows];changes={};members={}
 ar='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar'
 libold=next(p for p in selected if p.endswith('/libvideocore-t2760.a'));lib=O/'libvideocore-t3049.a';shutil.copy2(libold,lib)
 for row in rows:
