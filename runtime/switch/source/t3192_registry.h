@@ -16,8 +16,9 @@ void lift_frame_aux_start(int diagnostic){
 void lift_frame_aux_diagnostic(void){if(frame_aux_slot<0){lift_frame_aux_start(1);return;}mutexLock(&frame_aux_lock);frame_aux[frame_aux_slot].diagnostic=1;mutexUnlock(&frame_aux_lock);}
 void lift_frame_aux_end(void){if(frame_aux_slot<0)return;mutexLock(&frame_aux_lock);int i=frame_aux_slot;uint32_t h=frame_aux[i].handle;uint64_t g=frame_aux[i].generation;int role=-10;mutexUnlock(&frame_aux_lock);lift_frame_lifetime_role(1,-3,role,g,h);frame_aux_slot=-1;}
 void lift_frame_aux_join(uint32_t h,int rc){
- if(rc)return;mutexLock(&frame_aux_lock);int i;for(i=0;i<64;i++)if(frame_aux[i].handle==h)break;
+ mutexLock(&frame_aux_lock);int i;for(i=0;i<64;i++)if(frame_aux[i].handle==h)break;
  uint64_t gen=i<64?frame_aux[i].generation:0;int role=-10;mutexUnlock(&frame_aux_lock);
+ if(rc){if(gen)lift_frame_lifetime_result(4,-3,role,gen,h,rc);return;}
  if(gen){lift_frame_lifetime_role(2,-3,role,gen,h);mutexLock(&frame_aux_lock);if(frame_aux[i].generation==gen)frame_aux[i].handle=0;mutexUnlock(&frame_aux_lock);}
 }
 int lift_frame_aux_class(uint32_t h){int result=0;mutexLock(&frame_aux_lock);for(int i=0;i<64;i++)if(frame_aux[i].handle==h){result=frame_aux[i].diagnostic;break;}mutexUnlock(&frame_aux_lock);return result;}

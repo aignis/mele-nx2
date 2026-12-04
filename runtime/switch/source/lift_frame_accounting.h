@@ -16,6 +16,7 @@ void lift_frame_end(void);
 const char* lift_frame_status_text(void);
 void lift_frame_lifetime(int,int,uint64_t,uint32_t);
 void lift_frame_lifetime_role(int,int,int,uint64_t,uint32_t);
+void lift_frame_lifetime_result(int,int,int,uint64_t,uint32_t,int);
 /* Auxiliary endpoints: exit=1 is last self read; exit=2 requires successful OS join.
  * role=-10 auxiliary; diagnostic metadata separates probes; slot=-3; generation never reused. */
 void lift_frame_aux_start(int diagnostic);
