@@ -1,0 +1,48 @@
+{
+  "task": "T3126",
+  "status": "PASS_ISA_ONLY",
+  "nro_sha256": "c429284870254fef524a92a92bb680b39904ff3a07eab875f0727cb6eec9118f",
+  "elf_sha256": "7da6b0160b3810e45e4fe3de594daa6c4dc67640c081a0bea5a8dd6c40d8829c",
+  "map_sha256": "4261f2d23b4e5aed8cbeca932af384e077654ae4b33f5c443ddb5cefcda9ab1f",
+  "auditor_sha256": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c",
+  "inherited_inputs": 552,
+  "unbacked_inputs_full_final_scan": 3,
+  "changed_objects": 3,
+  "evidence": {
+    "final-isa.json": "3657d8f84a3d617b688b6dde78b2e53631f759597c7c08d2c809973cfea0cb98",
+    "inheritance.json": "c141b8af83a8ba0b33a68c7624e3f7bec249135388d1f205830d5bdc94018ad4",
+    "0-input.json": "60fef240b33e30b1a65b8431a945b0bcd8912fc659bc0a3622e533bf06e8548c",
+    "0-linked.json": "6513f54946c2b87553d7488ac2d1309960d1997fd97d7467dd81de03e2bf5546",
+    "1-input.json": "5b25a68a00b7aa86eb2f8a6fd572ba1e29775d67dce05f8312c8f6605168e702",
+    "1-linked.json": "f60317799d2bc7defd636e5fedb43a6d196fd1fe29799abc0c8770cadf470a8c",
+    "2-input.json": "db088b801b4a70bf7aff6ca46080505aed659c351b1ebc5ad1188f1954899872",
+    "2-linked.json": "f1febd1c38e5e281be9d1e4c085703db58f5302309550db77a43cf246bc1d0f1",
+    "changed.json": "a3eaf00cd10047301fa448154769db23bc2cceb77dbc71ba28ddb055b940defe",
+    "isa.json": "3657d8f84a3d617b688b6dde78b2e53631f759597c7c08d2c809973cfea0cb98",
+    "verification.json": "ac5f39186918db3379337c34f5ae16b89a4100d91dde87296c91433dd9e0956e",
+    "coverage.json": "9513c577967c62e77f23c3a946f79190efb077996ac09cebb00f81c78df30994",
+    "raw-word-scan.json": "c6ebafec933f67a19d864abf7ba0873193b11bfc62cd03c06904f49ac47bcc27",
+    "guards.json": "f4324111704c60e94a12663d06866b678244540925ee2a60fdf2a9552cd124f6",
+    "nro-elf-binding.json": "f9e2baddbe05f524240859a8df74e2d152d3fcbd03fcfe440c2eb1ac2b0f90f3",
+    "segment-coverage.json": "ed22a19db53ebc0c2521321a400ad547d74ee1e3132dc31f92d6506151fbabfa",
+    "libgcc-final.json": "d04571b6fcd01919b74b48e70eba1859cf4a8d0788284027392c86abd2cf60b3"
+  },
+  "limits": [
+    "Directed prohibited ISA scan and accredited raw masks, not exhaustive architecture proof",
+    "No source provenance, physical execution, performance or full replay claim",
+    "All unbacked linked executable bytes covered by full final scan; discarded code cannot execute",
+    "NRO generated header 0x10..0x80 excluded via verified branch; assets outside executable coverage"
+  ],
+  "reproduction": "wsl -d Ubuntu -- python3 scripts/t3126/run.py /mnt/v/masseffect/me1-sw2/out/t3125",
+  "candidate_root": "V:/masseffect/me1-sw2/out/t3125",
+  "evidence_root": "V:\\masseffect\\me1-sw2\\out\\t3126",
+  "baseline": "T3084/T3086",
+  "baseline_receipt_sha256": "8be5a97d5e9c346aed3f0fcf595b656b172625562a26bd89ad3c8a62047572fd",
+  "archive_members": 187,
+  "archive_members_preserved": 186,
+  "disk": {
+    "utc": "2026-12-04T13:33:02.833634+00:00",
+    "C_free": 246492225536,
+    "V_free": 125164847104
+  }
+}
