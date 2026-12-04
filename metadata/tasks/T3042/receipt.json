@@ -1,6 +1,6 @@
 {
   "task": "T3042",
-  "status": "PASS_APPLICABLE_BANK_AND_EXACT_ENTRY_TO_HORIZON_BOUNDARY",
+  "status": "PASS_EXACT_ENTRY_TO_HORIZON_BOUNDARY",
   "candidate": "out/t3021/masseffect-nx2.nro",
   "NRO_sha256": "ef4795e938edb6a43bccadd17e4ecec69f6233ad7c7d6add9324abf2fe3e0000",
   "ELF_sha256": "6ebc90dc8dfaabacd41077f8b529a190705363cd9a60b5cb39a527f719cda7b0",
