@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+﻿ï»¿from pathlib import Path
 import subprocess,json,hashlib,argparse,shutil,fcntl,re,os,resource
 p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--commit',required=True);a=p.parse_args();resource.setrlimit(resource.RLIMIT_CORE,(0,0));out=a.out;out.mkdir(parents=True,exist_ok=False);s=out/'source';s.mkdir()
 root=Path('/mnt/v/masseffect/me1-sw2');prior=root/'out/t2901/final-block';proof=json.loads((prior/'receipt.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
@@ -40,8 +40,9 @@ assert bank.count(needle)==2;bank=bank.replace(needle,replace,1)
 bank=bank.replace(' assert(!memcmp(&c,&expected,sizeof c));', ''' if(memcmp(&c,&expected,sizeof c)){printf("FIRST_CONTEXT");const unsigned char*l=(const unsigned char*)&c,*r=(const unsigned char*)&expected;for(size_t i=0;i<sizeof c;i++)if(l[i]!=r[i])printf(" offset=%zx cpp=%02x f4=%02x",i,l[i],r[i]);puts("");fflush(stdout);}assert(!memcmp(&c,&expected,sizeof c));''',1)
 (s/'bank.cpp').write_text(bank)
 commands=[]
+r=subprocess.run(cc+['-c',str(s/'native.S'),'-o',str(out/'native.o')],capture_output=True,text=True);(out/'native-build.log').write_text(r.stdout+r.stderr);assert not r.returncode,r.stderr
 for mode in ['block','f4']:
- cmd=cc+(['-DF4_BACKEND'] if mode=='f4' else [])+['-include',str(s/'diagnostics_off.h'),str(s/'tree.cpp'),str(s/'candidate.cpp'),str(s/'bank.cpp'),str(s/'native.S'),'-o',str(out/(mode+'.elf'))];commands.append(cmd)
+ cmd=cc+(['-DF4_BACKEND'] if mode=='f4' else [])+['-include',str(s/'diagnostics_off.h'),str(s/'tree.cpp'),str(s/'candidate.cpp'),str(s/'bank.cpp'),str(out/'native.o'),'-o',str(out/(mode+'.elf'))];commands.append(cmd)
  r=subprocess.run(cmd,capture_output=True,text=True);(out/(mode+'-build.log')).write_text(r.stdout+r.stderr);assert not r.returncode,r.stderr
 runs=[]
 with open('/home/icasula/qemu-bank.lock','a') as lock:
