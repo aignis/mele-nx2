@@ -27,6 +27,15 @@ int lift_vc_submit_gfx(const LiftVcSpan *dcb_spans, uint32_t dcb_count, const Li
  int lift_vc_submit_gfx_capture(const LiftVcSpan*, uint32_t, const LiftVcSpan*, uint32_t,
                               LiftVcCapture, LiftVcRelease, void*);
 int lift_vc_present(uint32_t buffer_index, uint64_t flip_arg);
+/* Value descriptor copied before admission. Callback runs exactly once, including
+ * rejection/skipped FIFO work (success=0). No borrowed runtime/job pointers. */
+typedef struct {
+    uint64_t generation, sequence, submitted_ns;
+    int32_t handle, index;
+    int64_t arg;
+} LiftVcFlip;
+typedef void (*LiftVcFlipDone)(const LiftVcFlip*, int success, uint64_t cp_ticket, uint64_t wait_ns);
+int lift_vc_present_flip(uint32_t index, uint64_t arg, const LiftVcFlip*, LiftVcFlipDone);
 void lift_vc_invalidate_memory(uint64_t guest_addr, size_t size);
 void lift_vc_shutdown(void);
 #ifdef __cplusplus
