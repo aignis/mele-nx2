@@ -23,7 +23,10 @@ accepted={h:dict(input=p,proof='Exact object hash accepted by T3290 boundary')fo
 archives={}
 for path,h in base.items():
  if not path.endswith('.a'):continue
- assert sha(path)==h;members=archive(path);archives[path]=members
+ assert sha(path)==h
+ with Path(path).open('rb')as f:magic=f.read(8)
+ if magic!=b'!<arch>\n':continue # hashed linker INPUT scripts are not archives
+ members=archive(path)
  for member,payload in members.items():accepted[hashlib.sha256(payload).hexdigest()]=dict(input=path+'('+member+')',archive_sha256=h,proof='Exact archive member bytes accepted by T3290 boundary')
 C=R/'out/t3325';loads,spans=parse(C/'switch.map');candidates={p:sha(p)for p in loads};cachepath=O/'input-cache.json';cache=json.loads(cachepath.read_text())if cachepath.exists()else {};rows=[]
 for logical,h in sorted(candidates.items()):
@@ -39,5 +42,5 @@ for logical,h in sorted(candidates.items()):
   result=json.loads(report.read_text());assert not result['prohibited']and not result['observed_sme_sve'];proof=dict(report=str(report),report_sha256=sha(report),decoded_words=result['decoded_words'],auditor_sha256=sha(auditor));cache[digest]=proof;cachepath.write_text(json.dumps(cache,indent=2));rows.append(dict(input=full,sha256=digest,status='PASS_INPUT_ONLY',proof=proof));print('PASS INPUT',member,digest[:8],flush=True)
 # Cache remains reusable if E2 changes the map or selection. Only a stable map snapshot is summarized.
 for p,h in candidates.items():assert sha(p)==h,('candidate changed while preparing',p)
-result=dict(task='T3331',status='INPUT_ONLY_FINAL_ELF_REQUIRED',reference_commit='466cf3c7',reference_verdict=str(p),reference_verdict_sha256=sha(R/'out/t3290/verdict.json'),reference_nro_sha256=v['nro_sha256'],excluded_intermediate_nro_sha256='40d64be4ab2fa6d615a639696dbafabee7993deff4382f5bcd2ed6bf7339d1a9',candidate_map_sha256=sha(C/'switch.map'),candidate_inputs=candidates,baseline=base,rows=rows,limits=['No candidate ELF/NRO ISA verdict, no runtime review and no selection changes.','Input proofs reusable only by exact SHA256. Linked executable bytes and linker stubs must be audited against final ELF/map/NRO; input PASS alone cannot authorize candidate.'])
+result=dict(task='T3331',status='INPUT_ONLY_FINAL_ELF_REQUIRED',reference_commit='466cf3c7',reference_verdict=str(R/'out/t3290/verdict.json'),reference_verdict_sha256=sha(R/'out/t3290/verdict.json'),reference_nro_sha256=v['nro_sha256'],excluded_intermediate_nro_sha256='40d64be4ab2fa6d615a639696dbafabee7993deff4382f5bcd2ed6bf7339d1a9',candidate_map_sha256=sha(C/'switch.map'),candidate_inputs=candidates,baseline=base,rows=rows,limits=['No candidate ELF/NRO ISA verdict, no runtime review and no selection changes.','Input proofs reusable only by exact SHA256. Linked executable bytes and linker stubs must be audited against final ELF/map/NRO; input PASS alone cannot authorize candidate.'])
 (O/'preparation.json').write_text(json.dumps(result,indent=2));print('PREPARED',len(rows),'objects/members;',len(cache),'cached new input hashes; FINAL ELF REQUIRED')
