@@ -1,0 +1,72 @@
+"""T3256 timer/IO fixture + production overlay body + T3237 rasterizer path.
+Synthetic clock, telemetry, scene and launcher. No NRO or physical execution.
+"""
+from pathlib import Path
+import subprocess,json,hashlib,struct,zlib
+W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3260';O.mkdir(exist_ok=True);B=Path('/tmp/me1-build/t3260');B.mkdir(parents=True,exist_ok=True)
+G=['git','--git-dir='+str(R/'.git')]
+commit=subprocess.check_output(G+['rev-parse','refs/heads/entrega/3260-off-hud-contract'],text=True).strip()
+def blob(c,p):return subprocess.check_output(G+['show',c+':'+p]).decode('utf-8-sig')
+def function(s,name):
+ a=s.index(name);a=s.rfind('\n',0,a)+1;b=s.index('{',a);i=b+1;depth=1
+ while depth:depth+=(s[i]=='{')-(s[i]=='}');i+=1
+ return s[a:i]
+source=blob(commit,'runtime/switch/source/lift_overlay.c');assert source== (W/'runtime/switch/source/lift_overlay.c').read_text(encoding='utf-8-sig')
+a=source.index('/* T3260:');b=source.index('#ifdef __SWITCH__',a)
+facade=blob('019bf319','scripts/t3237/hud_facade.cpp');facade=facade.replace('static unsigned g_open,','static unsigned g_open,');facade=facade.replace('return 1;}','return bank_mode();}')
+facade=facade.replace('extern "C" {','extern "C" {\nunsigned bank_mode();\n#include "lift_capture_exit.h"')
+facade+=source[a:b]+function(source,'void lift_overlay_get_hud_lines(')+'\n}\n';(B/'facade.cpp').write_text(facade)
+fixture=blob('97315d84','scripts/t3258/fixture.c')
+fixture=fixture.replace('static unsigned elapsed,finalized;','static unsigned elapsed,finalized;\nuint64_t bank_clock_ms;\nvoid bank_draw(const char*,unsigned);')
+fixture=fixture.replace('  lift_off_bench_poll(100000+elapsed);','  bank_clock_ms=100000+elapsed;lift_off_bench_poll(bank_clock_ms);\n  if(elapsed==99000)bank_draw("progress",1);\n  if(elapsed==100000)bank_draw("saving",1);')
+fixture=fixture.replace(' lift_capture_exit_presented_revision(200000,revision);',' bank_clock_ms=200000;bank_draw(fail?"failure":"saved",1);bank_draw(fail?"failure-hidden":"saved-hidden",0);')
+(B/'fixture.c').write_text(fixture)
+for name in ['lift_autobench.c','lift_autobench.h','lift_off_bench.c','lift_off_bench.h','lift_session.c','lift_session.h','lift_capture_exit.c','lift_capture_exit.h']:
+ (B/name).write_text(blob('97315d84','runtime/switch/source/'+name))
+visual=r'''
+#define VK_NO_PROTOTYPES
+#include "t8_fps_hud.h"
+#include "lift_capture_exit.h"
+#include <cassert>
+#include <vector>
+extern "C" {
+static unsigned mode=1;
+unsigned bank_mode(){return mode;}
+unsigned bank_open(){return 0;}
+extern uint64_t bank_clock_ms;
+uint64_t bank_visual_now_ns(){return bank_clock_ms*1000000ull;}
+const char* lift_r0v3_status_text(){return "";}
+const char* lift_scene_status_text(){return "";}
+unsigned lift_overlay_is_open(){return 0;}
+unsigned lift_overlay_revision(){static unsigned r;return ++r;}
+int t8_diag_get_breakdown(T8DiagBreakdown*p){*p={};return 1;}
+void bank_draw(const char* label,unsigned m){
+ mode=m;T8::FpsHud::State hud;std::vector<uint8_t> pixels(T8::FpsHud::kStagingBytes);
+ assert(hud.UpdateAndRasterize(bank_visual_now_ns(),{1280,720},VK_FORMAT_R8G8B8A8_UNORM,pixels.data()));
+ assert(strstr(hud.text,"OFF:"));assert(!strstr(hud.text,"Menu rapido"));
+ auto r=hud.cached_rect;assert(r.w&&r.h);std::vector<unsigned char> frame(1280*720*3,35);
+ for(unsigned y=0;y<r.h;++y)for(unsigned x=0;x<r.w;++x)for(unsigned c=0;c<3;++c)frame[((y+r.y)*1280+x+r.x)*3+c]=pixels[(y*r.w+x)*4+c];
+ char path[80];snprintf(path,sizeof path,"%s.ppm",label);FILE*f=fopen(path,"wb");assert(f);fprintf(f,"P6\n1280 720\n255\n");assert(fwrite(frame.data(),1,frame.size(),f)==frame.size());assert(!fclose(f));
+ hud.Presented(bank_visual_now_ns());
+ printf("DRAW %s menu=0 mode=%u text=%s\n",label,m,hud.text);
+}
+}
+'''
+(B/'visual.cpp').write_text(visual)
+inc=['-I'+str(B),'-I'+str(W/'runtime/switch/source'),'-I'+str(W/'renderer/base133/layers/01')]
+objects=[];commands=[]
+for src in [B/'fixture.c',B/'lift_autobench.c',B/'lift_capture_exit.c',B/'lift_off_bench.c',B/'lift_session.c',B/'facade.cpp',B/'visual.cpp']:
+ obj=B/(src.stem+'.o');cpp=src.suffix=='.cpp';cmd=['g++' if cpp else 'gcc','-std=c++20' if cpp else '-std=c11','-D_POSIX_C_SOURCE=200809L','-ffunction-sections','-fdata-sections',*inc,'-c',str(src),'-o',str(obj)];commands.append(cmd);subprocess.run(cmd,check=True);objects.append(str(obj))
+subprocess.run(['g++','-Wl,--gc-sections','-Wl,--wrap=fopen',*objects,'-o',str(B/'bank')],check=True)
+images=[]
+version=commit[:12]
+for case in ['normal','fail']:
+ d=O/(version+'-'+case);d.mkdir(exist_ok=True);p=subprocess.run([str(B/'bank'),case],cwd=d,capture_output=True,text=True);(d/'bank.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
+ for phase in ['progress','saving','failure' if case=='fail' else 'saved','failure-hidden' if case=='fail' else 'saved-hidden']:
+  raw=(d/(phase+'.ppm')).read_bytes().split(b'\n',3)[3];scan=b''.join(b'\0'+raw[y*3840:(y+1)*3840]for y in range(720))
+  def chunk(k,v):return struct.pack('>I',len(v))+k+v+struct.pack('>I',zlib.crc32(k+v)&0xffffffff)
+  png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',1280,720,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(scan))+chunk(b'IEND',b'')
+  target=R/'out/png'/('t3260-'+version+'-'+case+'-'+phase+'.png');target.write_bytes(png);images.append(dict(path=str(target),sha256=hashlib.sha256(png).hexdigest()))
+(O/'result.json').write_text(json.dumps(dict(commit=commit,fixture='97315d84',images=images,commands=commands,limits=__doc__),indent=2))
+print('PASS normal/fail, timer, real writers and rasterized production overlay, visible and hidden monitor')
+

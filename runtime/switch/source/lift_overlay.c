@@ -106,31 +106,24 @@ int lift_overlay_format(const LiftOverlayConfig *c,char *dst,size_t n) { return 
  * and readback, including a boot which itself recovered from .bak. */
 static int config_error(const char *stage,int error,unsigned rc) {
  if(!error)error=EIO;
-/* T3257: one atomic snapshot, published by the automatic OFF timer. */
-static uint64_t g_autobench_snapshot;
-void lift_overlay_autobench_status(unsigned state,unsigned elapsed_s,unsigned total_s) {
- if(state>4)state=4;
- if(total_s>0xffffff)total_s=0xffffff;
- if(elapsed_s>total_s)elapsed_s=total_s;
- uint64_t v=(uint64_t)state|((uint64_t)elapsed_s<<8)|((uint64_t)total_s<<32);
- __atomic_store_n(&g_autobench_snapshot,v,__ATOMIC_RELEASE);
-}
+/* T3260: optional T3258 provider; mark/poll belong to the session/timer.
+ * Weak imports preserve overlays linked without the automatic OFF producer. */
+extern int lift_off_bench_active(void) __attribute__((weak));
+extern unsigned lift_off_bench_revision(void) __attribute__((weak));
+extern void lift_off_bench_text(char *,size_t,uint64_t) __attribute__((weak));
 static unsigned autobench_revision(void) {
- uint64_t v=__atomic_load_n(&g_autobench_snapshot,__ATOMIC_ACQUIRE);
- return (unsigned)v^(unsigned)(v>>32);
+ return lift_off_bench_active && lift_off_bench_active() && lift_off_bench_revision
+  ? lift_off_bench_revision() : 0;
 }
-static void autobench_line(char *dst,size_t n) {
- uint64_t v=__atomic_load_n(&g_autobench_snapshot,__ATOMIC_ACQUIRE);
- unsigned state=v&255,elapsed=(v>>8)&0xffffff,total=(v>>32)&0xffffff;
- if(!state){if(n)*dst=0;return;}
- int error=lift_capture_exit_error();
- if(error||state==4)snprintf(dst,n,"OFF Incompleta - ERROR E/S %d",error);
- else if(state>=2 && lift_capture_exit_closed())snprintf(dst,n,"OFF Guardada - %u/%u s",elapsed,total);
- else snprintf(dst,n,"OFF %s - %u/%u s",state>=2?"Guardando":"Midiendo",elapsed,total);
-}
-static void autobench_append(char *dst,size_t n) {
- char line[96];autobench_line(line,sizeof line);size_t used=strlen(dst);
+static void autobench_append(char *dst,size_t n,uint64_t now_ns) {
+ if(!lift_off_bench_active || !lift_off_bench_active() || !lift_off_bench_text)return;
+ char line[160]={0};lift_off_bench_text(line,sizeof line,now_ns/1000000ull);
+ size_t used=strlen(dst);
  if(*line && used<n)snprintf(dst+used,n-used,"%s%s",used?"\n":"",line);
+ /* Producer completion precedes session/telemetry flush. Only shared closure
+  * certifies the final result; the renderer acks its pre-draw revision. */
+ used=strlen(dst);
+ if(used<n && (autobench_revision() || lift_capture_exit_error()))snprintf(dst+used,n-used,"\nOFF %s",lift_capture_exit_error()?"Incompleta - ERROR E/S":lift_capture_exit_closed()?"Guardada":"Guardando");
 }
 
 #ifdef __SWITCH__
@@ -343,7 +336,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   gpu_clock=lift_overlay_clk_gpu_mhz();
  }
  unsigned mode=lift_overlay_hud_mode(),open=__atomic_load_n(&g_open,__ATOMIC_ACQUIRE);
- if(!mode && !open) { snprintf(dst,n,"%s\n%s",lift_r0v3_status_text?lift_r0v3_status_text():"",lift_scene_status_text?lift_scene_status_text():""); autobench_append(dst,n); return; }
+ if(!mode && !open) { snprintf(dst,n,"%s\n%s",lift_r0v3_status_text?lift_r0v3_status_text():"",lift_scene_status_text?lift_scene_status_text():""); autobench_append(dst,n,now); return; }
  unsigned fps=__atomic_load_n(&g_fps,__ATOMIC_RELAXED), apm=lift_overlay_apm_mode(),rc=__atomic_load_n(&g_apm_rc,__ATOMIC_ACQUIRE),active=__atomic_load_n(&g_apm_active,__ATOMIC_RELAXED);
  char bat[24],temp[24];
  if(b<0) snprintf(bat,sizeof(bat),"--"); else snprintf(bat,sizeof(bat),"%d%%",b);
@@ -370,7 +363,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
  }
  {const char* scene=lift_scene_status_text?lift_scene_status_text():"";size_t used=strlen(dst);if(*scene&&used<n)snprintf(dst+used,n-used,"\n%s",scene);}
  {const char* capture=lift_r0v3_status_text?lift_r0v3_status_text():"";size_t used=strlen(dst);if(*capture&&used<n)snprintf(dst+used,n-used,"\n%s",capture);}
- autobench_append(dst,n);
+ autobench_append(dst,n,now);
 }
 
 void lift_overlay_sample_system(void) {
