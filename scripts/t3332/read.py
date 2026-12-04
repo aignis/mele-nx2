@@ -10,8 +10,15 @@ def read(spec):
   identity=spec['identity']
   def get(key):
    x=spec[key];p=Path(x['path']);assert digest(p)==x['sha256'],key+' digest mismatch';r['sources'][key]=x;return p
-  cuts=[json.loads(l)for l in get('cuts').read_text().splitlines()];assert [x['cut']for x in cuts]==[0,1,2,3],'missing/foreign cuts'
-  present=[json.loads(l)for l in get('presentation_cuts').read_text().splitlines()];assert len(present)==4,'missing presentation cuts'
+  raw_cuts=[json.loads(l)for l in get('cuts').read_text().splitlines()];cuts=[dict(cut=x['cut'],identity=x['endpoint']['identity'],time_ns=x['endpoint']['after_tick']*1000000000//x['endpoint']['clock']['frequency_hz']) for x in raw_cuts if x.get('kind')=='common_endpoint'] if any(x.get('kind')=='common_endpoint' for x in raw_cuts) else raw_cuts;assert [x['cut']for x in cuts]==[0,1,2,3],'missing/foreign cuts'
+  present_raw=[json.loads(l)for l in get('presentation_cuts').read_text().splitlines()];present=[]
+  for x in present_raw:
+   if x.get('kind')=='presentation_cuts_closed':
+    assert x['loss']==0 and x['count']==4,'cut loss/count';continue
+   if x.get('kind')=='presentation_cut':
+    e=x['endpoint'];assert not e['cpu_rc'],'failed endpoint';x=dict(x,identity=e['identity'],time_ns=e['after_tick']*1000000000//e['clock']['frequency_hz'])
+   present.append(x)
+  assert len(present)==4,'missing presentation cuts'
   for a,b in zip(cuts,present):
    assert a['identity']==b['identity']==identity,'foreign cut identity'
    assert (a['cut'],a['time_ns'])==(b['cut'],b['time_ns']),'foreign cut endpoint'
