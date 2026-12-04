@@ -23,7 +23,7 @@ def run(nro,expected,out,evidence=None,command=None):
   data=json.loads(evidence.read_text());files['manifest']=dict(path=str(evidence),sha256=sha(evidence))
   if data.get('nro_sha256')!=expected:missing.append('foreign NRO evidence')
  else:data={};missing.append('final producer session evidence manifest')
- for key in ('identity_spec','segments_run','breakdown','closure','hud_images','session_receipt'):
+ for key in ('identity_spec','segments_run','breakdown','closure','hud_images','session_receipt','whole_frames'):
   if key not in data:missing.append(key);continue
   try:
    if key=='segments_run':
@@ -36,6 +36,10 @@ def run(nro,expected,out,evidence=None,command=None):
    elif key=='breakdown':
     r=load('t3184').run(data[key]);results[key]=r
     if not r['eligible']:missing.append('exclusive breakdown reconciliation')
+   elif key=='whole_frames':
+    r=load('t3188').analyze(json.loads(Path(data[key]).read_text()));results[key]=r
+    if not r['complete']:missing.append('whole-frame endpoints/thread/wait coverage')
+    missing.append('T3188 real producer adapter and final cut verification pending')
    elif key=='hud_images':
     images=data[key];assert images and all(Path(i).is_file() for i in images),'missing HUD image files';files[key]=[dict(path=i,sha256=sha(i)) for i in images]
     missing.append('E3 final HUD legibility and presented_revision review')
@@ -50,4 +54,5 @@ def run(nro,expected,out,evidence=None,command=None):
  report['missing']=list(dict.fromkeys(missing));(out/'result.json').write_text(json.dumps(report,indent=2)+'\n');print(report['status'],len(report['missing']),'missing requirements');return report
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('nro',type=Path);p.add_argument('sha256');p.add_argument('output',type=Path);p.add_argument('--evidence',type=Path);p.add_argument('--session-command',type=Path);a=p.parse_args();r=run(a.nro,a.sha256,a.output,a.evidence,a.session_command);raise SystemExit(0 if r['eligible'] else 2)
+
 
