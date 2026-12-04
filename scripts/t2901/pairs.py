@@ -15,9 +15,13 @@ def gate(m):
   exe=Path(x['binary']);assert sha(exe)==x['binary_sha256']==b['binary']['sha256'];builds[mode]=b
  assert builds['instruction']['inputs']==builds['block']['inputs'];assert builds['instruction']['exports']['tests/t2894/flags.h']['sha256']==builds['block']['exports']['tests/t2894/flags.h']['sha256']
  ep=Path(m['equivalence']['receipt']);assert sha(ep)==m['equivalence']['sha256'];e=json.loads(ep.read_text())
- assert e['mode']=='CANDIDATE_COMPARISON' and e['returncode']==0 and e['resume_flags'] is True
+ assert e['mode'] in ('CANDIDATE_COMPARISON','LINEAR_RUN_COMPARISON') and e['returncode']==0 and e['resume_flags'] is True
  assert e['helper_blobs']['flags.h']==builds['block']['exports']['tests/t2894/flags.h']['sha256'];assert e['inputs']==builds['instruction']['inputs']
  assert 'PASS cases=1152 callbacks=576 unique_pcs=110' in e['result'] and 'T2898 resume_flags cases=16512' in e['result']
+ if e['mode']=='LINEAR_RUN_COMPARISON':
+  assert 'callback_surplus=1 sentinel_surplus=1 interior_fault=771940 PASS' in e['result'] and 'directed_checks=1635' in e['result']
+  arm=m['equivalence_arm64'];p=Path(arm['receipt']);assert sha(p)==arm['sha256'];q=json.loads(p.read_text());assert q['returncode']==0 and q['result']==e['result'];assert q['sources']==e['compiled_inputs']
+  assert sha(p.parent/'comparison.elf')==q['elf_sha256']
  # Candidate source passed to build.py must be the same source exercised by equivalence.
  candidate_hash=builds['block']['candidate_source_sha256'];assert candidate_hash in e['compiled_inputs'].values()
  assert builds['instruction']['backend']=='instruction' and builds['block']['backend']=='candidate'

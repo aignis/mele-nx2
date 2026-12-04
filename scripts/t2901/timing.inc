@@ -21,6 +21,10 @@ static bool run(GuestContext&c,unsigned quota){
  const size_t page=4096,n=c.mem_size;GuestContext initial=c;
  uint8_t*before=(uint8_t*)malloc(n),*after=(uint8_t*)malloc(n);assert(before&&after);memcpy(before,c.mem_base,n);
  assert(execute_tree<true>(c,quota));GuestContext expected=c;memcpy(after,c.mem_base,n);
+ // Check the actual diagnostics-OFF candidate against instruction semantics before timing.
+ memcpy(c.mem_base,before,n);c=initial;unsigned reference_quota=quota;
+ while(c.rip!=0x1234cafe){assert(reference_quota--);if(c.rip==0x300000){c.rax=1;memcpy(&c.rip,c.mem_base+c.rsp,8);c.rsp+=8;}else tree_step(&c);}
+ assert(!memcmp(&c,&expected,sizeof c));assert(!memcmp(c.mem_base,after,n));
  size_t*dirty=(size_t*)malloc((n/page+1)*sizeof(size_t));assert(dirty);size_t changed=0;
  for(size_t p=0;p<n;p+=page)if(memcmp(before+p,after+p,n-p<page?n-p:page))dirty[changed++]=p;
  for(unsigned repeat=0;repeat<repetitions;repeat++){
