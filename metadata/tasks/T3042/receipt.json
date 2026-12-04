@@ -1,0 +1,62 @@
+{
+  "task": "T3042",
+  "status": "PASS_APPLICABLE_BANK_AND_EXACT_ENTRY_TO_HORIZON_BOUNDARY",
+  "candidate": "out/t3021/masseffect-nx2.nro",
+  "NRO_sha256": "ef4795e938edb6a43bccadd17e4ecec69f6233ad7c7d6add9324abf2fe3e0000",
+  "ELF_sha256": "6ebc90dc8dfaabacd41077f8b529a190705363cd9a60b5cb39a527f719cda7b0",
+  "entry": {
+    "task": "T3042",
+    "NRO_sha256": "ef4795e938edb6a43bccadd17e4ecec69f6233ad7c7d6add9324abf2fe3e0000",
+    "ELF_sha256": "6ebc90dc8dfaabacd41077f8b529a190705363cd9a60b5cb39a527f719cda7b0",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "-singlestep",
+      "-d",
+      "in_asm",
+      "-D",
+      "/mnt/v/masseffect/me1-sw2/out/t3042/entry.trace",
+      "-strace",
+      "/mnt/v/masseffect/me1-sw2/out/t3021/masseffect-nx2.elf"
+    ],
+    "returncode": -4,
+    "stdout": "",
+    "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n",
+    "trace_sha256": "10ad8454882ea4760be5de5d372a83d6fb6b2419e3d9a7beb19903a4c8f8b453",
+    "limits": "Exact candidate ELF entry under Linux user-mode QEMU; no hbloader ABI, Horizon SVC, relocator or GPU emulation. Not a game boot PASS."
+  },
+  "executed": {
+    "entry": true,
+    "dynamic_relocator": true,
+    "first_Horizon_SVC": {
+      "symbol": "svcSetMemoryPermission",
+      "address": "0x29e9804",
+      "svc": 2
+    },
+    "abort_after_unimplemented_service": true,
+    "main": false,
+    "guest_russian_startup": false
+  },
+  "fiber": {
+    "applicable": false,
+    "reason": "Reuse requires function-byte identity; absent candidate symbol means bank is not applicable",
+    "candidate_body_sha256": null
+  },
+  "static_only": {
+    "map_sha256": "a2184a35c2e671663dba2ed0c6691cab428b6958b6d0451117da7dc925beb21f",
+    "entries": [
+      "src/main.cpp.obj",
+      "windowed_app_main_switch.cpp.obj",
+      "masseffect_init.cpp.obj",
+      "masseffect_register.cpp.obj"
+    ],
+    "russian_generated_receipt": "out/t3019/full-receipt.json"
+  },
+  "limits": [
+    "QEMU Linux cannot implement Horizon svcSetMemoryPermission; signal4 follows diagnostic abort, not game execution.",
+    "No guest startup, HLE/game-data SD access or Vulkan execution credited.",
+    "Retained exception bank not reused: selected full SDK/unwinder equivalence not accredited.",
+    "Local boundary gate closed; playable physical boot remains unverified."
+  ]
+}
