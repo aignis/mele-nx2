@@ -1,9 +1,9 @@
 {
   "task": "T2944",
-  "status": "DIRECTED_CPP_F4_SIX_CALLS_MATCH",
-  "commit": "bffc6eb6",
+  "status": "DIRECTED_SIX_CALLS_MATCH_AND_CPP_TAIL_TO_CXA_ENTRY",
+  "commit": "332b4d8b",
   "base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
-  "binary_sha256": "263087bfabd79ad981f56cffa54de1a834691a95dda71ec9fedc92d0ae9d8a43",
+  "binary_sha256": "61796cc595cc03237e352d83f0c5af619b13bae4fd0d2096e4dd9bc6bde7f068",
   "runs": [
     {
       "name": "cpp",
@@ -12,30 +12,35 @@
     {
       "name": "f4",
       "returncode": 0
+    },
+    {
+      "name": "tail",
+      "returncode": 0
     }
   ],
   "limitations": [
-    "Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. Ends after Destroy at 0x2cae5; T2941 pending for real stack/caller and continuation to __cxa_atexit. Scheduler deferred; source-object provenance partial."
+    "Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. F4 comparison ends after Destroy at 0x2cae5. C++ tail uses explicit fixture frames to __cxa_atexit; T2941 pending for real stack/caller. Scheduler deferred; source-object provenance partial."
   ],
-  "artifact_directory": "V:/masseffect/me1-sw2/out/t2944-v4",
-  "scope": "PARTIAL_DIRECTED_FIXTURE_ONLY: first MutexattrInit entry to return of Destroy at 0x2cae5, not yet __cxa_atexit or ELF entry.",
-  "fixture": {
-    "rsp": "0x80000",
-    "rbp": "0x80068",
-    "attribute_slot": "0x80010",
-    "name_buffer": "0x80018",
-    "descriptor": "0x110000",
-    "descriptor_name": "empty",
-    "object": "0x2645c80",
-    "object8_initial": 0,
-    "import_return": "0x2ca80"
+  "artifact_directory": "V:/masseffect/me1-sw2/out/t2944-v7",
+  "scope": "DIRECTED_ONLY. Six imports compare C++ and F4 to 0x2cae5. C++ then continues emitted epilogues and caller to __cxa_atexit entry; no cxa handler executed.",
+  "tail_fixture": "After matched Destroy state, explicitly seed canary pointer/value and saved frames for RET->0x2ca1d->0x24b0c. These frame bytes are test input, not a T2941 capture.",
+  "tail_result": {
+    "jump_pc": "0x24b23",
+    "target": "0x1cf4a40",
+    "rdi": "0x248d0",
+    "rsi": "0x2645c80",
+    "rdx": "0x2600080",
+    "rsp_before_and_after_jump": "0x80140",
+    "stacked_return": "0x74",
+    "return_origin": "Fixture uses CALL 0x72 continuation 0x74 verified by T2941."
   },
-  "assertions": [
-    "Six imports: Init, Settype(2), Settype(0), strncpy(31), MutexInit(null name), Destroy.",
-    "Defined arguments, integer returns and stacked resume PCs equal between C++ and F4.",
-    "First sync handle=0x5359000000000001; object+8 remains zero.",
-    "Attribute slot=0x41545452 after Init and after Destroy; copied name has 32 zero bytes including emitted terminator.",
-    "Eight selected final registers match."
-  ],
-  "pending": "T2941 captured stack/register/memory state required to replace fixture and continue through real caller/canary to __cxa_atexit; then compose with T2938 for 0x80 run."
+  "continuity_gate": {
+    "status": "NOT_MATCHED_NOT_EXECUTED_FROM_80",
+    "T2938_entry_20_rsp": "0x2faffd0",
+    "T2941_fixture_entry_20_rsp": "0x2faffc8",
+    "delta_bytes": 8,
+    "T2941_commit": "115174abf4b83f64c2ea4d55a522522474b12e6e",
+    "T2941_observed_import_rsp": "0x2fafe68",
+    "note": "T2941 fixture initial 0x20 RSP differs from T2938 actual constructor entry. Re-execute earlier segment from matching entry state before claiming continuity."
+  }
 }
