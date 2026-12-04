@@ -1,0 +1,152 @@
+{
+  "task": "T3006",
+  "status": "RUSSIAN_CODEGEN_SUCCEEDED",
+  "error": null,
+  "source_commit": "650e14ef109fb0d39bd68ba8d7af61fe459265b8",
+  "sources": [
+    {
+      "path": "tools/build_host.sh",
+      "sha256": "7db6cc0524b2654ddcae650953c8c9496117a07e46fceeff694b5cf4bc59f81e",
+      "source_matches_blob": true
+    },
+    {
+      "path": "tools/edition.sh",
+      "sha256": "477d9b12b82b5209aa649c65d086efdac31bfdaf66df9b16ccfb23a444d085e3",
+      "source_matches_blob": true
+    },
+    {
+      "path": "tools/codegen.sh",
+      "sha256": "b5284fa5e43a660d0ac82a28f6fee9e70152a271acb8999d10f0d5ac6f635945",
+      "source_matches_blob": true
+    },
+    {
+      "path": "editions/ru/edition.env",
+      "sha256": "bb2e5554c2cd5462c7b499cae7cf9bf5a85f199b0db522a4644f32fd59385e96",
+      "source_matches_blob": true
+    }
+  ],
+  "xex_sha256": "4beb582540010b25032e3a51e4ce84a6fb1a9f381adddd8b2def0dc5d6bf715d",
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "tools/edition.sh",
+        "ru",
+        "stage"
+      ],
+      "log": "ru-stage.log"
+    },
+    {
+      "command": [
+        "bash",
+        "tools/edition.sh",
+        "ru",
+        "codegen"
+      ],
+      "log": "ru-codegen.log"
+    }
+  ],
+  "elapsed_seconds": 221.69443273544312,
+  "host_sha256": "977c0489b3a8c8d89370218797ed7ce090ec389987d16d4a5b9b79e45a589d12",
+  "host_build_skipped": true,
+  "thor_used": false,
+  "limits": [
+    "Generation and upstream patch checks only; generated game code is never committed.",
+    "No NRO build or game execution; dependency source-to-object provenance is not globally accredited."
+  ],
+  "recipe_commit": "b3044955",
+  "recipe_sha256": "98e69f9a04c127cb5a4f298f219accd81f6af0aaf043101a72bc2677f0cdd50b",
+  "recipe_matches_blob": true,
+  "fork_branch": "entrega/3006-me-nx-ru",
+  "fork_push_verified": true,
+  "fork_remote": "out/t2889/fork-delivery.git",
+  "fork_remote_hash": "650e14ef109fb0d39bd68ba8d7af61fe459265b8",
+  "origin": "https://github.com/nebadasSwifty/masseffect-nx",
+  "license": "GPL-3.0; project attribution NebadasSwifty / ReXGlue / Xenia as upstream notices",
+  "stage": "/home/icasula/e3-masseffect-nx/out/edition-ru",
+  "generated_root": "V:\\masseffect\\me1-sw2\\out\\t3006\\generated",
+  "generated_files": 419,
+  "generated_bytes": 199223290,
+  "cpp_files": 229,
+  "direct_calls": 144294,
+  "hooked_addresses_respected": 541,
+  "remaining_convertible_calls": 0,
+  "checks": [
+    "direct_calls --check: 144294 direct calls present, 0 still convertible",
+    "verify_pch: all post-codegen patches present",
+    "non_volatile_as_local: ok",
+    "non_argument_as_local: ok"
+  ],
+  "host_built": true,
+  "host_build_command": "PKG_CONFIG_PATH=/home/icasula/e3-masseffect-nx-host-deps/usr/lib/x86_64-linux-gnu/pkgconfig LIBRARY_PATH=/home/icasula/e3-masseffect-nx-host-deps/usr/lib/x86_64-linux-gnu CC=/usr/lib/llvm-19/bin/clang CXX=/usr/lib/llvm-19/bin/clang++ CXXFLAGS=-mssse3 JOBS=3 BUILD_DIR=/home/icasula/me1-build/t3006/host bash tools/build_host.sh",
+  "private_dependency": "Ubuntu libx11-xcb-dev 2:1.8.7-1ubuntu0.1 downloaded via apt download and unpacked with dpkg-deb --extract, not installed; pkg-config prefix rewritten to private WSL root.",
+  "system_packages_installed": false,
+  "cleanup": {
+    "scope": "Own host build objects before cleanup; no complete header/source-to-object accreditation",
+    "objects": "Detailed object hashes in host-objects.json; 800 own objects removed, 298074544 bytes.",
+    "removed": 800,
+    "bytes": 298074544
+  },
+  "core_codegen_seconds": 95.0,
+  "artifacts": {
+    "host-build.log": {
+      "bytes": 94014,
+      "sha256": "63e8ca14a54ab16a368ca0d5ba91e74b7c0e228940f95c1603b1f371729def33"
+    },
+    "host-build-initial.log": {
+      "bytes": 94014,
+      "sha256": "63e8ca14a54ab16a368ca0d5ba91e74b7c0e228940f95c1603b1f371729def33"
+    },
+    "ssse3-configure.log": {
+      "bytes": 24831,
+      "sha256": "c057a8e80e74dd14f60bbdb9b5044304f3f40467464c37e13a00d70bbd76c30d"
+    },
+    "ssse3-configure-persistent.log": {
+      "bytes": 9888,
+      "sha256": "a37d19b70667624d88c1d1d5f9711d10cc817284233813842946c20eb4fd2cd1"
+    },
+    "host-build-resumed.log": {
+      "bytes": 243,
+      "sha256": "8e5d45887f3afc101fb17c7e0225d6db7005ac1150b67078510609768eafa008"
+    },
+    "host-build-persistent.log": {
+      "bytes": 246358,
+      "sha256": "7a0fd89dd73eaae5d1083f52db5380bd1bae9eaf3ff293d8d635c9ff6cb3877e"
+    },
+    "generate.py": {
+      "bytes": 4039,
+      "sha256": "98e69f9a04c127cb5a4f298f219accd81f6af0aaf043101a72bc2677f0cdd50b"
+    },
+    "ru-stage.log": {
+      "bytes": 17648,
+      "sha256": "79a349ba5e12679b13f06bb2f4019aaa9f5b179800f0d0dbd10f2f67d7c50eb8"
+    },
+    "ru-codegen.log": {
+      "bytes": 20089,
+      "sha256": "ad7ea66a65ac58c2d9161004fcbb6767de3103b4396cd784786e02d7cc1c58c6"
+    },
+    "generation-receipt.json": {
+      "bytes": 1618,
+      "sha256": "7e8d0416126fa0f12709da9112b9fcd7bd2f9b60d22d702fcf26164b33a1baac"
+    },
+    "ru-codegen-path-rejected.log": {
+      "bytes": 18380,
+      "sha256": "86edc37b36e60cb88302bf143c2ea40f372f2bb6d224c08dd79a70c077d9400a"
+    },
+    "generated-files.json": {
+      "bytes": 66443,
+      "sha256": "cbff66e856b4512738be3b910b31a2af70d219f80010b95e0b5c0d30f23c9e6e"
+    },
+    "host-compdb.json": {
+      "bytes": 1667880,
+      "sha256": "8eefe3003251932843c3a703bc852443849f4f5baa8892cb68e2eb2375f40be4"
+    },
+    "host-objects.json": {
+      "bytes": 190882,
+      "sha256": "5400171f146e9a59004cfb942b37cb5bf8c18641acfdf8247da74d5e2b739e5f"
+    }
+  },
+  "dependency_packages": {
+    "libx11-xcb-dev_2%3a1.8.7-1ubuntu0.1_amd64.deb": "466b007445b569a120ac33f68a1200d9013978b153e563a7970b57b23bb9ba0e"
+  }
+}
