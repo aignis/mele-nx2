@@ -1152,12 +1152,82 @@ def cmd_probe_profile(args):
     return 0 if receipt['complete'] else 3
 
 
+def cmd_collect_prepare_cp(args):
+    """Collect finished runs and prepare exact CP config in one paced connection."""
+    if not args.finished: raise ValueError('Explicit --finished required')
+    spec=json.loads(Path(args.manifest).read_text())
+    output=Path(args.output).resolve();output.mkdir(parents=True,exist_ok=False)
+    receipt=dict(task='T3097',complete=False,connections=0,closed=False,runs=[],originals=[],actions=[])
+    ftp=None
+    def save():write_json(output/'receipt.json',receipt)
+    try:
+        for b in spec['builds']:
+            p=Path(b['local'])
+            if p.stat().st_size!=b['bytes'] or sha256_file(p)!=b['sha256']:raise ValueError('NRO identity mismatch')
+            b['build']=p.read_bytes()[64:80].hex()
+        save()
+        ftp=ftp_connect(args.host,args.port,args.timeout);receipt.update(connections=1,port=ftp.port);save()
+        pending=[]
+        for b in spec['builds']:
+            root='/me1/runs/'+b['build']
+            sessions=[e for e in directory_entries(ftp,root) if e['directory']]
+            if not sessions:raise ValueError('No pending runs: '+root)
+            for session in sessions:
+                remote=root+'/'+session['name'];local=output/b['label']/b['build']/session['name']
+                run=dict(remote=remote,local=str(local),files=[],verified=False,archived=False)
+                receipt['runs'].append(run);save()
+                download_tree(ftp,remote,local,run['files'])
+                save()
+                if not run['files'] or not all(f['complete'] and f['verified'] and Path(f['local']).stat().st_size==f['bytes'] and sha256_file(Path(f['local']))==f['sha256'] for f in run['files']):raise ValueError('Unverified run: '+remote)
+                tokens=set((local/'session.partial').read_text(errors='replace').split())
+                if not {'build='+b['build'],'run='+session['name']}<=tokens:raise ValueError('Run identity mismatch')
+                verify_inventory(ftp,remote,run['files']);run['verified']=True;pending.append(run);save()
+        for run in pending:
+            run['destination']=archive_run(ftp,run['remote']);run['archived']=True;save()
+        paths=['/me1/calibration.enable','/me1/autobench.cfg','/switch/me1-r0v3.cfg','/switch/me1-gpu-scale.cfg']
+        inventories={d:set(list_entries(ftp,d)) for d in ['/me1','/switch']}
+        for i,path in enumerate(paths):
+            names=inventories[posixpath.dirname(path)];name=posixpath.basename(path)
+            rec=dict(remote=path,exists=name in names,saved=path+'.saved-T3097-original')
+            if posixpath.basename(rec['saved']) in names:raise ValueError('Occupied backup')
+            if rec['exists']:
+                backup=download_file(ftp,path,output/('config-original-'+str(i)))
+                if not backup['complete']:raise ValueError('Config backup failed')
+                rec.update(bytes=backup['bytes'],sha256=backup['sha256'])
+            receipt['originals'].append(rec);save()
+        for rec in receipt['originals']:
+            if rec['exists']:
+                receipt['actions'].append(dict(source=rec['remote'],destination=rec['saved'],status='requested'));save()
+                cwd_components(ftp,posixpath.dirname(rec['remote']));ftp.rename(posixpath.basename(rec['remote']),rec['saved'])
+                receipt['actions'][-1]['status']='moved';save()
+        payload=b'3\n';remote='/switch/me1-r0v3.cfg'
+        cwd_components(ftp,'/switch');ftp.storbinary('STOR me1-r0v3.cfg',io.BytesIO(payload))
+        rec=download_file(ftp,remote,output/'me1-r0v3.cfg',{'bytes':2,'sha256':hashlib.sha256(payload).hexdigest()})
+        receipt['cp_config']=rec;save()
+        if not rec['complete'] or not rec['verified']:raise ValueError('CP bytes mismatch')
+        final={d:set(list_entries(ftp,d)) for d in ['/me1','/switch']}
+        for path in paths:
+            if (posixpath.basename(path) in final[posixpath.dirname(path)]) != (path==remote):raise ValueError('Final config mismatch')
+        receipt['complete']=True
+    except (OSError,EOFError,ftplib.Error,ValueError,KeyError) as exc:
+        receipt['error']=f'{type(exc).__name__}: {exc}';print(receipt['error'],file=sys.stderr)
+    finally:
+        if ftp is not None:
+            try:ftp.quit()
+            finally:ftp.close();receipt['closed']=True
+        receipt['ended']=datetime.datetime.now(datetime.timezone.utc).isoformat();save()
+    return 0 if receipt['complete'] and receipt['closed'] else 3
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sw2_ftp", description="Switch 2 (kaiHEN) FTP CLI (never deletes remote files)")
     p.add_argument("--host", default=DEFAULT_HOST, help=f"FTP host (default: {DEFAULT_HOST})")
     p.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"FTP port (default: {DEFAULT_PORT})")
     p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
     sub = p.add_subparsers(dest="cmd", required=True)
+    c=sub.add_parser('collect-prepare-cp',help='Collect and archive finished builds, prepare exact CP marker, one connection')
+    c.add_argument('manifest');c.add_argument('--output',required=True);c.add_argument('--finished',action='store_true')
+    c.set_defaults(func=cmd_collect_prepare_cp)
     pp = sub.add_parser('probe-profile', help='Activate/restore exact independent probe markers with verified originals and no deletion')
     pp.add_argument('--cp', action='store_true', help='Use bounded CP capture opt-in only')
     pp.add_argument('--calibration', action='store_true', help='Use calibration opt-in and quarantine autobench instead of independent probes')
