@@ -10,6 +10,7 @@
 #include "t633_resolution_measure.h"
 #include "t8_hud_measurements.h"
 #include "t3312_settings.h"
+#include "t3333_present_cuts.h"
 extern "C" unsigned lift_resolution_hud_status(void) __attribute__((weak));
 namespace {
 std::mutex hud_measurement_mutex;
@@ -700,9 +701,9 @@ extern "C" int lift_vc_profile_error_snapshot(LiftVcProfileError* out){
 }
 extern "C" int lift_capture_present_trace_adopt(){std::lock_guard g(T3059::mutex);T3059::capture_tracked=true;return lift_capture_io_adopt(T3059::file);}
 extern "C" void lift_vc_present_mark(){T3059::Mark();}
-extern "C" void lift_vc_present_close(){T3059::Close();}
+extern "C" void lift_vc_present_close(){{std::lock_guard g(T3059::mutex);if(T3059::file)T3333::Write(T3059::file);}T3059::Close();}
 extern "C" int lift_vc_present_boundary(uint64_t* id){return id && T3059::Boundary(id);}
-extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot* out){return out && T8::Profile::snapshots.ReadPresent(*out);}
+extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot* out){if(!out)return 0;T3333::Observe();return T8::Profile::snapshots.ReadPresent(*out);}
 extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
  return out && T8::Profile::snapshots.Read(*out);
 }
