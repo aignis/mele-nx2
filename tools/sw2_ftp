@@ -1172,6 +1172,15 @@ def cmd_f1_ready(args):
         if any(posixpath.basename(p) in r['inventory'][posixpath.dirname(p)] for p in paths):raise ValueError('Marker still present')
         r['sizes']={p:ftp_size(ftp,p) for p in ['/switch/T3103-mark-capture.nro','/switch/T3125-manual-ticket-cpu.nro']}
         if list(r['sizes'].values())!=[122687544,122724408]:raise ValueError('NRO SIZE mismatch')
+        obsolete=['F4-V1-T2592-ME1.nro','T3024-calibration.nro','T3030-gpu-scale.nro','T3049-CP-capture.nro','T3064-present-waits.nro','t2994-profiler.nro']
+        mkdir_components(ftp,'/switch/old');old=set(list_entries(ftp,'/switch/old'))
+        r['archives']=[]
+        for name in obsolete:
+            if name not in r['inventory']['/switch']:continue
+            target=name if name not in old else name+'.T3135'
+            if target in old:raise ValueError('Archive collision')
+            cwd_components(ftp,'/switch');ftp.rename(name,'/switch/old/'+target);r['archives'].append(dict(source='/switch/'+name,destination='/switch/old/'+target));save()
+        r['sd_inventory']=list_entries(ftp,'/switch')
         r['complete']=True
     finally:
         if ftp:
