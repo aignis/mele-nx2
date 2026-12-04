@@ -12,6 +12,13 @@ def main():
  for name in ['recomp_context.h']:(s/name).write_bytes((generated/name).read_bytes())
  chunk=(generated/'chunk_000.cpp').read_text();begin=chunk.index('case 0x80ULL:');end=chunk.index('case 0xb2ULL:',begin)
  (s/'tree.cpp').write_text('#include \"machine.h\"\nvoid tree_step(GuestContext*ctx){switch(ctx->rip){\n'+chunk[begin:end]+'default:fail(ctx->rip);}}\n')
+ provider_pin='4737d21285d5fdb3fb984362e83d282ef0bc419b'
+ (s/'runtime/cpp/guest_provider.h').write_bytes(blob(provider_pin,'runtime/cpp/guest_provider.h'))
+ prior=Path('/mnt/v/masseffect/me1-sw2/out/t2935');proof=json.loads((prior/'receipt.json').read_text())
+ raw=(prior/'startup.cpp').read_bytes();assert hashlib.sha256(raw).hexdigest()==proof['compiled']['startup.cpp']
+ text=raw.decode();case=text[text.index('case 0x400a71b0ULL:'):text.index('default:fail(ctx->rip);',text.index('case 0x400a71b0ULL:'))]
+ tree=(s/'tree.cpp').read_text();(s/'tree.cpp').write_text(tree.replace('default:fail(ctx->rip);',case+'default:fail(ctx->rip);'))
+ (out/'t2935-receipt.json').write_bytes((prior/'receipt.json').read_bytes())
  (s/'machine.h').write_bytes(blob('97d32e7d','tests/t2873/machine.h'))
  fixture=(s/'scripts/t1987/cache-fixture.c').read_text().split('int main(void){')[0]
  begin=fixture.index('const char *me1_name_for(');end=fixture.index('\n',begin)
@@ -44,15 +51,14 @@ def main():
  runs=[]
  with open('/home/icasula/qemu-bank.lock','a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX)
-  for name,expected in [('capture',0),('entry',-6)]:
+  for name,expected in [('capture',0),('entry',0)]:
    cmd=['qemu-aarch64-static','-cpu','max',str(binary),name]
    proc=subprocess.run(cmd,capture_output=True,text=True,timeout=60)
    (out/(name+'.log')).write_text(proc.stdout+proc.stderr)
    assert proc.returncode==expected,(name,proc.returncode,proc.stdout,proc.stderr)
-   if name=='entry':assert 'pc=1cf6380' in proc.stderr
    runs.append(dict(name=name,returncode=proc.returncode))
  for path,h in inputs.items():assert sha(s/path)==h
- receipt=dict(task='T2938',status='CAPTURE_STARTUP_TWO_REGISTRATIONS_ENTRY_PENDING_INIT_ENV',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['Capture continuation is not full boot. Entry without init_env provider rejects explicitly; T2935 pending. Stops at constructor entry 0x20 before executing it. No drain or callbacks executed.'])
+ receipt=dict(task='T2938',status='BOTH_STARTUP_PATHS_TWO_REGISTRATIONS_BEFORE_CONSTRUCTORS',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['Capture continuation is not full boot. Entry uses T2935 verified guest provider; no intermediate capture injected. Stops at constructor entry 0x20 before executing it. No drain or callbacks executed.'])
  (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'status':receipt['status'],'runs':runs}))
 if __name__=='__main__':main()
 

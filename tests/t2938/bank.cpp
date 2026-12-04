@@ -1,6 +1,7 @@
 #include "emitted_step.h"
 #include "atexit_registry.h"
 #include "import_ingress.h"
+#include "guest_provider.h"
 extern "C" {
 #include "lift_guest_arena.h"
 void _shim_unresolved_stub(){}
@@ -11,12 +12,17 @@ using namespace lift_cpp;
 extern void tree_step(GuestContext*);
 [[noreturn]] void fail(uint64_t pc){Executor::reject("generated PC",pc);}
 static AtexitRegistry registry;static unsigned highs,steps;
+static const GuestImport imports[]={{0x1cf6380,{"bzQExy189ZI","libc","libc",1}}};
+static const GuestExport exports[]={{{"bzQExy189ZI","libc","libc",1},0x400a71b0}};
 static bool step(Executor&e,GuestContext&c){
- assert(c.rip>=0x80&&c.rip<=0xad);++steps;
+ uint64_t before=c.rip;auto link=link_guest_import(c.rip,imports,1,exports,1);
+ if(link==GuestLinkResult::Unresolved)Executor::reject("unresolved provider",before);
+ if(link==GuestLinkResult::Resolved){printf("LINK from=%llx to=%llx\n",(unsigned long long)before,(unsigned long long)c.rip);return true;}
+ assert((c.rip>=0x80&&c.rip<=0xad)||c.rip==0x400a71b0);++steps;
  printf("STEP pc=%llx rsp=%llx rdi=%llx\n",(unsigned long long)c.rip,(unsigned long long)c.rsp,(unsigned long long)c.rdi);
  return dispatch_emitted(e,c,tree_step);
 }
-static bool resolve(uint64_t pc,Route&r){return resolve_atexit(pc,r)||resolve_import(pc,r);}
+static bool resolve(uint64_t pc,Route&r){if(pc==0x1cf6380)return false;return resolve_atexit(pc,r)||resolve_import(pc,r);}
 static uint64_t provider(Executor&,const Route&r,const uint64_t*a,LiftHleResult&){
  const uint64_t expected[]={0x2f00040,0x1cf4860},returns[]={0xa1,0xad};
  assert(highs<2&&a[5]==expected[highs]&&a[7]==0x2faffd0);
