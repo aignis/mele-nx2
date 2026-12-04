@@ -1,0 +1,17 @@
+{
+  "valid": "presentation_valid",
+  "generation": "presentation_generation",
+  "last_sequence": "presentation_sequence",
+  "completed": "presentation_completed",
+  "images": "presentation_images",
+  "blanks": "presentation_blanks",
+  "failed": "presentation_failed",
+  "host_sequence": "presentation_host_sequence",
+  "state": "presentation_state",
+  "available": "presentation_available",
+  "cpu_coherent": "cpu_snapshot_coherent",
+  "cpu_generation": "cpu_snapshot_generation",
+  "cpu_sequence": "cpu_snapshot_sequence",
+  "cpu_after_generation": "cpu_snapshot_after_generation",
+  "cpu_after_sequence": "cpu_snapshot_after_sequence"
+}
