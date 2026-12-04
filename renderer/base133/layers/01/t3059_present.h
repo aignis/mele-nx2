@@ -9,7 +9,10 @@ namespace T3059 {
 using Clock=uint64_t(*)();
 struct Span {uint64_t& value;Clock clock;uint64_t start;Span(uint64_t& v,Clock c):value(v),clock(c),start(c()){}~Span(){value+=clock()-start;}};
 struct Ticket {uint64_t id{},ns{};};
+struct Identity {uint64_t generation{},id{},state{};};
+inline uint64_t generation{};
 struct Frame {
+ uint64_t generation{};
  uint64_t frame{},start{},total_ns{},ticket_ns{},gpu_idle_ns{};Clock clock{};bool recorded{};
  std::array<Ticket,4> tickets{};unsigned ticket_count{},ticket_overflow{},stage{};int result{};
  template<class F> bool WaitTicket(uint64_t id,F&& f){
@@ -27,7 +30,7 @@ inline FILE* file{};inline size_t used{};inline uint64_t dropped{},total_frames{
 inline uint64_t active{},completed{},failed{};
 inline bool armed{},pending{},closing{},closed{};
 inline const char* status="PRESENT TRACE INACTIVE";
-inline void Activate(){if(pending&&!active){pending=false;armed=true;sequence=0;completed=failed=0;used=0;dropped=total_frames=total_ns=ticket_ns=gpu_ns=0;status="PRESENT TRACE ON";}}
+inline void Activate(){if(pending&&!active){pending=false;armed=true;++generation;sequence=0;completed=failed=0;used=0;dropped=total_frames=total_ns=ticket_ns=gpu_ns=0;status="PRESENT TRACE ON";}}
 inline void Start(const char* path){
  std::lock_guard g(mutex);if(file)return;
  file=path?std::fopen(path,"wx"):nullptr;used=0;dropped=total_frames=total_ns=ticket_ns=gpu_ns=0;sequence=0;
@@ -37,12 +40,14 @@ inline void Start(const char* path){
 }
 inline void Mark(){std::lock_guard g(mutex);if(file&&!armed&&!pending&&!closed){pending=true;Activate();}}
 inline void Stop();
-inline Frame Begin(Clock clock){std::lock_guard g(mutex);Activate();++active;Frame r{};r.clock=clock;r.start=clock();r.recorded=armed&&!closing;r.frame=r.recorded?sequence.fetch_add(1)+1:0;return r;}
-inline void End(Frame r,int rc){r.total_ns=r.clock()-r.start;r.result=rc;
- std::unique_lock g(mutex);--active;if(!r.recorded){Activate();if(closing&&!active&&file){g.unlock();Stop();}return;}completed=r.frame;if(rc || r.stage!=5)++failed;++total_frames;total_ns+=r.total_ns;ticket_ns+=r.ticket_ns;gpu_ns+=r.gpu_idle_ns;
+inline Frame Begin(Clock clock){std::lock_guard g(mutex);Activate();++active;Frame r{};r.generation=generation;r.clock=clock;r.start=clock();r.recorded=armed&&!closing;r.frame=r.recorded?sequence.fetch_add(1)+1:0;return r;}
+inline Identity End(Frame r,int rc){r.total_ns=r.clock()-r.start;r.result=rc;
+ std::unique_lock g(mutex);--active;if(!r.recorded){Activate();if(closing&&!active&&file){g.unlock();Stop();}return {};}completed=r.frame;if(rc || r.stage!=5)++failed;++total_frames;total_ns+=r.total_ns;ticket_ns+=r.ticket_ns;gpu_ns+=r.gpu_idle_ns;
  if(file&&used<Capacity)rows[used++]=r;else ++dropped;
  if(dropped)status=file?"PRESENT TRACE FULL":"PRESENT TRACE OPEN FAILED";
+ Identity identity{r.generation,r.frame,failed?2u:dropped?4u:1u};
  if(closing&&!active&&file){g.unlock();Stop();}
+ return identity;
 }
 inline int Boundary(uint64_t* id){std::lock_guard g(mutex);*id=completed;return (file||closed) && armed && !active && !failed && !dropped && completed==sequence.load() ? 1:0;}
 inline void Stop(){std::lock_guard g(mutex);if(!file)return;closing=true;

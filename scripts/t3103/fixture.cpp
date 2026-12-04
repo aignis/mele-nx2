@@ -1,3 +1,6 @@
+#ifdef T3150_COHERENT_BANK
+#include "../t3150/fixture.cpp"
+#else
 #include "t3059_present.h"
 extern "C" {
 #include "lift_session.h"
@@ -22,3 +25,5 @@ int main(int argc,char** argv){
  assert(T3059::closed&&!T3059::dropped&&T3059::used==2000+(argv[4][0]=='1'));
  auto retained=T3059::used;Present();assert(T3059::used==retained&&!T3059::dropped);lift_session_end();puts("PASS exhausted PROFILE,40001 premark,mark inflight,first sample after95 closes,postclose present ignored");
 }
+
+#endif

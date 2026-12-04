@@ -220,6 +220,7 @@ int lift_profile_sample(uint64_t tick, int final) {
     int n = profile_source ? profile_source(payload, sizeof payload, profile_context) : 0;
     int av=lift_vc_present_boundary?lift_vc_present_boundary(&after):0;
     char present_bridge[160]; snprintf(present_bridge,sizeof present_bridge," present_bridge_valid=%d present_before=%llu present_after=%llu",bv && av && before==after,(unsigned long long)before,(unsigned long long)after);
+    if(strstr(payload,"present_snapshot_state="))present_bridge[0]=0;
     int ok = 0;
     if (n < 0) payload[0] = 0;
     if (n >= 0 && (size_t)n >= sizeof payload) (void)lift_session_append_profile("", PROFILE_LIMIT, final);

@@ -563,6 +563,7 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 #ifndef T8B_SUBMIT_TEST
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  auto measurement=T3059::Begin(T8::Profile::Now);measurement.stage=1;
+ LiftVcProfile delta{};
  const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
   output_buffer(c,index,"present",true);
   T3077::Frame();
@@ -610,13 +611,14 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
    if(h.gpu_submits)h.valid|=T8HudGpuElapsed;
    old_gpu=gn;old_submits=gs;hud_publish_ns=now;
   }
-  T8::Profile::snapshots.Publish(LiftVcProfile{1,f,cp_frame_ns,
+  delta=LiftVcProfile{1,f,cp_frame_ns,
    T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),wait_gpu_idle_ns.exchange(0)+finish_ns.exchange(0)+wait_idle_ns.exchange(0),
    T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),
-   dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned});
+   dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned};
    c.cache_boundary=true;measurement.stage=5;
  });
- T3059::End(measurement,present_result);return present_result;
+ auto identity=T3059::End(measurement,present_result);
+ T8::Profile::snapshots.PublishPresent(delta,identity.generation,identity.id,identity.state);return present_result;
 }
 extern "C" void lift_vc_note_fast_invalidation(void){ ++T400::fast; }
 extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
@@ -655,6 +657,7 @@ extern "C" int lift_vc_profile_error_snapshot(LiftVcProfileError* out){
 extern "C" void lift_vc_present_mark(){T3059::Mark();}
 extern "C" void lift_vc_present_close(){T3059::Close();}
 extern "C" int lift_vc_present_boundary(uint64_t* id){return id && T3059::Boundary(id);}
+extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot* out){return out && T8::Profile::snapshots.ReadPresent(*out);}
 extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
  return out && T8::Profile::snapshots.Read(*out);
 }
