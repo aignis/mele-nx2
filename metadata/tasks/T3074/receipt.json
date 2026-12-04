@@ -1,0 +1,87 @@
+{
+  "task": "T3074",
+  "status": "PASS_CORRECTED_CONTROL_THREE_WINDOWS",
+  "identity": {
+    "task": "T3074",
+    "base": "F4-V1+T2592 corrected",
+    "source_commit": "0e1b4628555d1ba58d5368683e42ab6fc09f0ed2",
+    "binary": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3074/thor.elf",
+      "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
+      "bytes": 168353344
+    },
+    "map_sha256": "ef15dc5609f288bcf32b4c305b3af55a763f94ffa25a6195bbeae0eb8c5aefef",
+    "native_symbols_sha256": "670bac4eb58f325a3338ff5edeed9a078ec7f24ed59211aa76b7a21afd34a183",
+    "windows": 3,
+    "seconds_per_window": 60,
+    "antecedent": "out/t3057",
+    "scope": "Linux CPU bank, renderer absent; no Switch timings"
+  },
+  "inputs_conserved": 512,
+  "equivalence": "PASS_FOCUSED_MATH_CACHE",
+  "extra_reentry_failures": [
+    "Current integration harness dropped frozen-context adapters: compile error missing profiler.h and thread helpers.",
+    "Original harness with current contract: TLS lift_quota_left mismatch. No successful new reentry claimed."
+  ],
+  "profile": {
+    "path": "out/t3074/guest-profile.json",
+    "sha256": "9932a3d49502a4104b79724f3434516bfb0d1a3f57d8bf40eadb42904cd3cbce",
+    "total_samples": 9257,
+    "categories": {
+      "guest": {
+        "functions": 892,
+        "samples": 5326,
+        "percent_total_thread": 57.53483850059415
+      },
+      "bridge": {
+        "functions": 4,
+        "samples": 1399,
+        "percent_total_thread": 15.112887544560873
+      },
+      "lookup": {
+        "functions": 1,
+        "samples": 54,
+        "percent_total_thread": 0.5833423355298692
+      },
+      "HLE": {
+        "functions": 22,
+        "samples": 703,
+        "percent_total_thread": 7.594252997731447
+      },
+      "other_native": {
+        "functions": 103,
+        "samples": 1775,
+        "percent_total_thread": 19.174678621583666
+      },
+      "unknown": {
+        "functions": 0,
+        "samples": 0,
+        "percent_total_thread": 0.0
+      }
+    },
+    "top50_percent_total_thread": 28.562169169277304
+  },
+  "limits": [
+    "Linux Thor bank without renderer; no Switch or GPU claim.",
+    "Blocked waits/kernel CPU excluded; no callchains or causal attribution to individual guest callers.",
+    "Boundary clocks/thermal only, no frequency lock; no performance gain inferred against old captures.",
+    "Inherited objects retained by hash: no renewed full source-to-object provenance claim. Two changed T2592 native objects retain original compile receipts."
+  ],
+  "artifacts": {
+    "receipt.json": "7ce09f87c011fcb5f5cd9d76862268739f40bbccb16dbb0dc3a8ca71b4d8204e",
+    "thor.elf": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
+    "thor.map": "ef15dc5609f288bcf32b4c305b3af55a763f94ffa25a6195bbeae0eb8c5aefef",
+    "guest-profile.json": "9932a3d49502a4104b79724f3434516bfb0d1a3f57d8bf40eadb42904cd3cbce",
+    "guest-top50.csv": "ce4cb3464cf40159d0cde8819833f47fb04f623126cfedd0a1d59a327a691bd8",
+    "bridge-top50.csv": "ec84c06d977a02b7a0832e822f7517a02147f1bc365fe0e81fb95a159c80d041",
+    "hle-top50.csv": "fee1414b79cdc6f326dba31119de033dd8fbda0d6d7b0b14ba0104ffcd08e796",
+    "capture.json": "f2933d3cc29c68cd4d4d2d854f3ec367da59625ecb5588960b3aefc07cdfa817",
+    "equivalence/receipt.json": "dc817c2c6feed1cd3668001bfe9776150db0f599cfabb6c3cd89139357e31ac2"
+  },
+  "disk": {
+    "utc": "2026-12-04T12:02:30.922965+00:00",
+    "C_free": 238403829760,
+    "V_free": 131710320640,
+    "Ubuntu_vhdx_bytes": 233356394496
+  }
+}
