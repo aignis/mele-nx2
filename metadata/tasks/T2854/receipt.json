@@ -1,0 +1,24 @@
+{
+  "task": "T2854",
+  "status": "PASS_EXPLICIT_CORRECTED_CONSUMER_THEN_NATIVE_HEADER",
+  "selection": {
+    "consumer_commit": "710b2a0c03224c1e6bd57237045fe48040d547df",
+    "consumer_sha256": "2e49b3c09c77d3b5f75ec7675fb3cc58f74dac4193b7996f46de730f6f24910d",
+    "decoder_commit": "457f3ad12d79bcc46aa586ec118d6768219f74ec",
+    "decoder_sha256": "64b88622f16d01b8a3e31ae57925ad43376f547b2e2472e946bffd28431f7d42",
+    "executable_sha256": "533790672f02dc85017a8c8752a3e13853b31a797dbe7afc05514b331341c8fc",
+    "capture_sha256": "0cee636dfa049f0b6fe1144e75f8f418290cc899392283724ebef82e4b4a9c7b"
+  },
+  "fixture": "out/t2851/gds-7.partial",
+  "fixture_unchanged": true,
+  "semantic_count": 7,
+  "physical_bytes": 24,
+  "result_sha256": "0fa01be6ecec2b8bafaea369fcaa826c4247c7776eae707c378e20301ac71a9f",
+  "result_status": "HEADER_DECODED_SEMANTIC_REPLAY_REJECTED",
+  "command": "wsl -d Ubuntu -- python3 /mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2854/analyze.py --repo /mnt/v/masseffect/me1-sw2 --capture CAPTURE --decoder /mnt/v/masseffect/me1-sw2/out/t2793/native/decode --output OUTPUT.json",
+  "limits": [
+    "Existing decoder executable reused; no compilation",
+    "No capture copy/rewrite, FTP, NRO or semantic renderer replay",
+    "T2755/T2793 originals and embedded pins unchanged"
+  ]
+}
