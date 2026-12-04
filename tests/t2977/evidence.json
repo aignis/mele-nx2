@@ -1,0 +1,63 @@
+{
+  "task": "T2977",
+  "compiled_commit": "9e3a04a028a6651306eab6615a3a26605fcb604f",
+  "artifact_root": "V:\\masseffect\\me1-sw2\\out\\t2977-v1",
+  "status": "CONTINUOUS_HELPER_RETURN_VERIFIED",
+  "binary_sha256": "65b3682992b97bfd58a441a876aba500714a31af78819116dbd18f7320c92dad",
+  "source_blob_checks": [
+    {
+      "path": "tests/t2977/bank.cpp",
+      "sha256": "878cbb213840d0f9eb9e8c7e15e22f482d6fb746a9cf5f2cd0205a4270272475",
+      "match": true
+    },
+    {
+      "path": "tests/t2977/run.py",
+      "sha256": "31223ae261769e5fae04f821427009e085e40714c131fd2ec17262983fdfcac8",
+      "match": true
+    }
+  ],
+  "helper_identity": {
+    "task": "T2977",
+    "elf_sha256": "e6e610e7d4497e9b7867e9ca8288394499fba9cf7a9aed3c7bbeeca06bfa978b",
+    "start": "0x1488830",
+    "end": "0x1488bb0",
+    "bytes": 896,
+    "elf_image_equal": true,
+    "actual_elf_offset": "0x1499960",
+    "nominal_elf_offset": "0x148c830",
+    "unique_full_function_match": true,
+    "bytes_sha256": "2ac5037609f5b65f3229342a9f6875ce068861a0283e00ae7f899ad25c60803c",
+    "emitted_slice_sha256": "bbdfe0952b911b5b77b0cd69fd94fe2149e9acc5b7b7280d600e29efa46c1da0",
+    "emitted_slice_identical": true,
+    "origin": "T2873 existing C++ emitter; PS4Recomp frontend / SwAR semantics lineage as recorded in T2873; game ELF proprietary, unpublished"
+  },
+  "runs": [
+    {
+      "name": "cpp",
+      "returncode": 0
+    },
+    {
+      "name": "f4",
+      "returncode": 0
+    },
+    {
+      "name": "tail",
+      "returncode": 0
+    },
+    {
+      "name": "entry-16777219",
+      "returncode": 3
+    },
+    {
+      "name": "entry-1000000000",
+      "returncode": 3
+    }
+  ],
+  "result": "Continuous 0x80 reaches helper return 0x96c0db, RSP 0x2faff88, three callbacks pending; none executed. Head 0x276fd98 changes 0 to 0x274f370. Object vtable 0x23ab5c8; fields +0x10/+0x18/+0x28/+0x38 zero, +0x30 self, +0x40 list-head address. Preserved RBX/RBP/R12-R15; stack advances by 8.",
+  "limits": [
+    "Only naturally reached zero-head / zero-provider branch exercised; alternative helper paths emitted but not dynamically accredited.",
+    "Inherited guard fixture and deferred scheduler; no full boot or Switch validation.",
+    "No execution beyond helper return; game ELF and generated artifacts kept outside publication.",
+    "reference.S transformed by recipe insertion of historical F4 slice; not identical to template blob."
+  ]
+}
