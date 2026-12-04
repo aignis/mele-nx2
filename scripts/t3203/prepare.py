@@ -24,6 +24,10 @@ for name in contract['mandatory_members']:
   rec=json.loads(Path(obj['receipt']).read_text());headers={h['git_path']:h['git_blob_sha256'] for h in rec['headers'] if h.get('git_path') in contract['headers']};bad={k:dict(actual=v,expected=contract['headers'][k]) for k,v in headers.items() if v!=contract['headers'][k]};row.update(status='HEADER_MATCH' if headers and not bad else 'HEADER_INCOMPATIBLE',snapshot_headers=headers,header_mismatch=bad)
  rows.append(row)
 report=dict(task='T3203',status='SUBSTITUTIONS_PREPARED_PRELINK_BLOCKED',buffer_substitution=selected[member],writer_delta=dict(commit='b2866f62',base_module_commit=pin,patch=str(O/'joint-writer.patch'),preview=str(preview),preview_sha256=sha(preview),object_pending=True),joint_main_inventory=dict(path='joint-main.jsonl',required_stream_count=1,open='lift_capture_io_open once',close='lift_capture_io_close once',path_failure='lift_capture_io_fail once',deferred='wait for pending PresentEnd before Finish',whole_mode_total='Must be set from final E3 stream inventory, not assumed3'),snapshots=rows,run_link_allowed=all(r['status']=='HEADER_MATCH' for r in rows) and False,missing=['E1/E3 final generated receipts for every consumer','Compile final writer source with E4 delta and register its single stream','Final archive check.py pass before run-link'],ELF=None,check_nro='NOT_RUN')
+parity=R/'out/t3206/receipt.json'
+if parity.exists():
+ proof=json.loads(parity.read_text());chosen=proof['selected_object'];assert proof['result']=='PASS_INPUT_PARITY' and all(r['match'] for r in proof['checks']) and sha(chosen['path'])==chosen['sha256'];report['writer_delta'].update(object_pending=False,object=chosen,parity_receipt=str(parity),parity_sha256=sha(parity),final_T3192_revalidation_pending=True)
 (O/'prelink.json').write_text(json.dumps(report,indent=2)+'\n');print('Prepared buffer + E4 writer delta; joint-main counted once');print([(r['member'],r['status']) for r in rows])
+
 
 
