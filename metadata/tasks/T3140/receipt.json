@@ -1,0 +1,91 @@
+{
+  "task": "T3140",
+  "source_commit": "060ee105ea0927d27b45ac4db4e06f0606c6d8dd",
+  "patch_base": "66dc315d7d8813cd52d76548df449c5b78cbbdfc",
+  "delta_sha256": "2340b9318e28c332c9cb58716d819bc1a76956b00971c521c0c25f235756ae14",
+  "exact_delta_verified": true,
+  "control": {
+    "path": "out/t2643/F4-V1-T2592-ME1.nro",
+    "sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+    "identity_path": "out/t2643/identity.json",
+    "identity_sha256": "40103e1de28d698c72dd1afc42f2948250d32c7a428cb0c195f369eb13f6e970",
+    "selected_inputs": 538,
+    "driver": [
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2602/driver/lib/libouncevk.a",
+        "sha256": "64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568"
+      }
+    ]
+  },
+  "control_link": "out/t2643/run-link.sh",
+  "control_inputs_verified": 538,
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3140-build/backend.cpp.o",
+      "sha256": "0c701c4e9d22a032f440221a01ec9bf1ead68a72340e0783963f4a9ba97ba87d",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3140-build/backend.cpp.o.receipt.json",
+      "receipt_sha256": "5f9f9a7fcd94e16267449a9ec3d8893e7888626750594dccdc2a3b21a00c88bd",
+      "source": "/tmp/me1-build/t3140-switch/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "a568224ec823e6041ba08366f623271c6fd2e8dc9c555e7a20ec73d131ddea6b"
+    },
+    {
+      "member": "lift_videoout.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3140-build/lift_videoout.o",
+      "sha256": "47f66cb1cc6857df91242ad313dd69bde17eeaf2d0d48c765e2f80d4b44d121f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3140-build/lift_videoout.o.receipt.json",
+      "receipt_sha256": "f407032ffbe435eb31cf3fbd28a6997964845ce9338720070bbba1d5971e747a",
+      "source": "/tmp/me1-build/t3140-switch/source/runtime/switch/source/lift_videoout.c",
+      "source_sha256": "8ed6685492424e5be604148f9731e3df5110324a59405deb62d0bfa4e61d3f40"
+    },
+    {
+      "member": "lift_render_job.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3140-build/lift_render_job.o",
+      "sha256": "dc724541805cc9e6f1badae01cfc876c68d3455f5a320f9bc400d34190c6cec4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3140-build/lift_render_job.o.receipt.json",
+      "receipt_sha256": "58482b960850d3561778d58b75390d61c0451ba5a15226d89ec42b84c0e4e6d6",
+      "source": "/tmp/me1-build/t3140-switch/source/runtime/switch/source/lift_render_job.c",
+      "source_sha256": "3302de529c3dabda7ce970ffe0e4e182f4f23adb4aa2d998215eb2a041da2671"
+    },
+    {
+      "member": "lift_videocore_bridge.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3140-build/lift_videocore_bridge.o",
+      "sha256": "a5e5f191305551847c9c29a8c32dfefb8c05fea097d556c42ec7c04b2d60b52f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3140-build/lift_videocore_bridge.o.receipt.json",
+      "receipt_sha256": "92503a5d12f2763b96770220ff1ec446bcb803e97650c11b0a97987523e30236",
+      "source": "/tmp/me1-build/t3140-switch/source/runtime/switch/source/lift_videocore_bridge.c",
+      "source_sha256": "a014de85e26a587e931413e995516a011fb5be50002e6da8a742a50c803b7dc4"
+    }
+  ],
+  "substitutions": [
+    {
+      "archive": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/libvideocore-f2.a",
+      "archive_sha256": "c39c5846ddac01e902a4a15c75c0e75d1e44a327c702003aa2bdfd1dbb838579",
+      "member": "backend.cpp.o",
+      "old_member_sha256": "d6ac50747396f082091d43dbff7a8088ec630b8a3a4228312d8e537e491eaf0d",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3140-build/backend.cpp.o",
+      "new_sha256": "0c701c4e9d22a032f440221a01ec9bf1ead68a72340e0783963f4a9ba97ba87d"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_videoout.o",
+      "old_sha256": "6e023d5a183ab398d0535015094f71f9ce9d63bc7886fb47389fea4d54232a5e",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3140-build/lift_videoout.o",
+      "new_sha256": "47f66cb1cc6857df91242ad313dd69bde17eeaf2d0d48c765e2f80d4b44d121f"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_render_job.o",
+      "old_sha256": "7c31606a4ee643366e21d3a6fc8c9f56452be1d5486b6266f570f14a170eee7a",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3140-build/lift_render_job.o",
+      "new_sha256": "dc724541805cc9e6f1badae01cfc876c68d3455f5a320f9bc400d34190c6cec4"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_videocore_bridge.o",
+      "old_sha256": "c833edee63030290bb7fd39e35a2c4d2c91c89044db0288ffb9e4811b9ab93ba",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3140-build/lift_videocore_bridge.o",
+      "new_sha256": "a5e5f191305551847c9c29a8c32dfefb8c05fea097d556c42ec7c04b2d60b52f"
+    }
+  ],
+  "configuration": "GFX_DIAG OFF; inherit all other physical control inputs. Do not select T3064/T3089 archive or sampler.",
+  "validation": "T3128 real-path QEMU and ASan/UBSan reused; generated Switch compilation receipts verified. No link/NRO/physical performance assertion.",
+  "inherited": "Conserved control inputs by hash; not recompiled, source-to-object provenance incomplete for inherited objects."
+}

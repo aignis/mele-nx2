@@ -31,6 +31,7 @@ static LiftMutex g_vo_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_VO);
  * feeds its log and VRAM dump size, never our return value. */
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <time.h>
 #ifdef LIFT_VIDEOCORE
@@ -54,6 +55,21 @@ extern void lift_pm4_resume(void) __attribute__((weak));
 extern void lift_render_flip(int32_t buffer_index, int64_t flip_arg) __attribute__((weak));   /* lift_render_job.c */
 extern void lift_render_set_flip_addr(uint64_t addr) __attribute__((weak));
 extern void lift_render_flip_at(int32_t index,int64_t arg,uint64_t addr) __attribute__((weak));
+#ifdef LIFT_VIDEOCORE
+extern void lift_render_flip_signal(const LiftVcFlip*,uint64_t,LiftVcFlipDone) __attribute__((weak));
+/* Serialize port lifetime against event publication without nesting VO -> EQ. */
+static LiftMutex g_flip_events=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_EQ-1);
+typedef struct PendingFlip {
+    LiftVcFlip flip;
+    uint64_t submit_tsc, ticket, wait_ns;
+    int ready, success;
+    struct PendingFlip *next;
+} PendingFlip;
+static PendingFlip *flip_head, *flip_tail;
+static uint64_t port_generation, flip_sequence;
+static unsigned slot_pending[16], queued_flips;
+static int flip_failed;
+#endif
 
 /* shim_args layout (trampoline.S): a[0..7] = RAX RBX RCX RDX RSI RDI RBP RSP, a[10]/a[11] = R8/R9 */
 #define RDI (a[5])
@@ -130,7 +146,14 @@ static void put32(uint64_t p, uint32_t v) { memcpy(guest + p, &v, 4); }
 static void put64(uint64_t p, uint64_t v) { memcpy(guest + p, &v, 8); }
 static uint32_t get32(uint64_t p) { uint32_t v; memcpy(&v, guest + p, 4); return v; }
 static uint64_t get64(uint64_t p) { uint64_t v; memcpy(&v, guest + p, 8); return v; }
-static void label_set(int i, uint64_t v) { if (vo.labels) __atomic_store_n((uint64_t *)(void *)(guest+vo.labels+8u*(unsigned)i),v,__ATOMIC_RELEASE); }
+static void label_set(int i, uint64_t v) {
+    if (!vo.labels) return;
+    __atomic_store_n((uint64_t *)(void *)(guest+vo.labels+8u*(unsigned)i),v,__ATOMIC_RELEASE);
+#ifdef LIFT_VIDEOOUT_TEST
+    extern void lift_videoout_test_label_write(int,uint64_t) __attribute__((weak));
+    if(lift_videoout_test_label_write)lift_videoout_test_label_write(i,v);
+#endif
+}
 
 static int port_ok(uint64_t handle) { return vo.open && (int32_t)handle == 1; }
 int lift_videoout_port_ok(int32_t handle) {
@@ -144,10 +167,20 @@ uint64_t lift_videoout_vblank_count(void) {
 int lift_videoout_label_pending(uint64_t addr) {
     lift_mutex_lock(&g_vo_lock);
     int pending=vo.open && vo.prev_index >= 0 && addr == vo.labels + 8u * (unsigned)vo.prev_index && __atomic_load_n((uint64_t *)(void *)(guest+addr),__ATOMIC_ACQUIRE) != 0;
+#ifdef LIFT_VIDEOCORE
+    if(vo.open && addr>=vo.labels && addr-vo.labels<8u*VO_BUFFERS && !((addr-vo.labels)&7u))
+        pending=pending || slot_pending[(addr-vo.labels)/8u]!=0;
+#endif
     lift_mutex_unlock(&g_vo_lock); return pending;
 }
 
 static void reset_port(void) {
+#ifdef LIFT_VIDEOCORE
+    ++port_generation;
+    while (flip_head) { PendingFlip *next=flip_head->next; free(flip_head); flip_head=next; }
+    flip_tail=NULL; queued_flips=0; flip_failed=0;
+    memset(slot_pending,0,sizeof slot_pending);
+#endif
     uint64_t labels = vo.labels;
     memset(&vo, 0, sizeof vo);
     vo.labels = labels;                  /* the guest block is reused on the next Open */
@@ -260,11 +293,83 @@ static uint64_t vo_change_attr(const uint64_t *a) {
     return VO_OK;
 }
 
-/* Synchronous flip (driver.cpp SubmitFlip + Flip): status, then release the previous label. */
+#ifdef LIFT_VIDEOCORE
+/* Backend owns a value copy; no completion can dereference a closed port/node. */
+static void vo_flip_done(const LiftVcFlip *flip,int success,uint64_t ticket,uint64_t wait_ns) {
+    lift_mutex_lock(&g_flip_events);
+    lift_mutex_lock(&g_vo_lock);
+    if (!vo.open || flip->generation!=port_generation) goto out;
+    PendingFlip *node=flip_head;
+    while (node && node->flip.sequence!=flip->sequence) node=node->next;
+    if (!node || node->ready) goto out; /* stale or duplicate */
+    node->ready=1; node->success=success; node->ticket=ticket; node->wait_ns=wait_ns;
+    while (flip_head && flip_head->ready) {
+        node=flip_head; flip_head=node->next; if (!flip_head) flip_tail=NULL;
+        const LiftVcFlip completed=node->flip;
+#ifdef LIFT_VIDEOOUT_TEST
+        const uint64_t completed_ticket=node->ticket;
+#endif
+        const int index=completed.index;
+        if(index>=0) --slot_pending[index];
+        --queued_flips; vo.flip_pending_num=(int32_t)queued_flips;
+        vo.gc_queue_num=(int32_t)queued_flips;
+        const int publish=node->success && !flip_failed;
+        if (!node->success) flip_failed=1;
+        if (publish) {
+            ++vo.flip_count;
+            vo.flip_process_time=vo_now_ns()/1000u;
+            vo.flip_tsc=vo_tsc(); vo.submit_tsc=node->submit_tsc;
+            vo.flip_arg=completed.arg; vo.current_buffer=index;
+            if(vo.prev_index>=0 && !slot_pending[vo.prev_index]) label_set(vo.prev_index,0);
+            if(index>=0 && index!=vo.prev_index && !slot_pending[index]) label_set(index,0);
+            vo.prev_index=index;
+        }
+        free(node);
+        lift_mutex_unlock(&g_vo_lock);
+        if(publish) {
+#ifdef LIFT_VIDEOOUT_TEST
+            extern void lift_videoout_test_flip_complete(const LiftVcFlip*,uint64_t) __attribute__((weak));
+            if(lift_videoout_test_flip_complete)lift_videoout_test_flip_complete(&completed,completed_ticket);
+#endif
+            lift_equeue_trigger_flip(completed.handle,(uint64_t)completed.arg);
+        }
+        lift_mutex_lock(&g_vo_lock);
+    }
+out:
+    lift_mutex_unlock(&g_vo_lock);
+    lift_mutex_unlock(&g_flip_events);
+}
+#endif
+
+/* Legacy sinks are synchronous; the videcore sink completes on its API FIFO. */
 static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     if (!port_ok((uint64_t)(uint32_t)handle)) return VO_E_INVALID_HANDLE;
     if (index < -1 || index >= VO_BUFFERS) return VO_E_INVALID_INDEX;
     if (index != -1 && vo.slot_group[index] < 0) return VO_E_INVALID_INDEX;
+#ifdef LIFT_VIDEOCORE
+    if (__atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE)) {
+        if (!lift_render_flip_signal || flip_failed) return VO_E_INVALID_VALUE;
+        if (queued_flips>=64) return VO_E_RESOURCE_BUSY;
+        PendingFlip *node=calloc(1,sizeof *node);
+        if (!node) return VO_E_ENOMEM;
+        node->flip=(LiftVcFlip){port_generation,++flip_sequence,vo_now_ns(),handle,index,arg};
+        node->submit_tsc=vo_tsc();
+        const LiftVcFlip descriptor=node->flip;
+        if(flip_tail)flip_tail->next=node;else flip_head=node;flip_tail=node;
+        ++queued_flips;vo.flip_pending_num=(int32_t)queued_flips;vo.gc_queue_num=(int32_t)queued_flips;
+        if(index>=0){++slot_pending[index];label_set(index,1);}
+        const uint64_t frame_addr=index>=0?vo.slot_addr[index]:0;
+        lift_mutex_unlock(&g_vo_lock);
+        lift_sync_assert_unlocked();
+#ifdef __SWITCH__
+        { extern void lift_overlay_present(uint64_t); lift_overlay_present(vo_now_ns()); }
+#endif
+        if(lift_pm4_resume)lift_pm4_resume();
+        lift_render_flip_signal(&descriptor,frame_addr,vo_flip_done);
+        lift_mutex_lock(&g_vo_lock);
+        (void)eop;return flip_failed ? VO_E_INVALID_VALUE : VO_OK;
+    }
+#endif
     vo.submit_tsc = vo_tsc();
     vo.flip_count++;
 #ifdef LIFT_WG_ENABLED
@@ -499,7 +604,15 @@ unsigned lift_videoout_resolve(const char *name) {
 int lift_videoout_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {return lift_videoout_dispatch_op(lift_videoout_resolve(name),name,a,ret);}
 int lift_videoout_dispatch_op(unsigned operation,const char *name,const uint64_t *a,uint64_t *ret) {
  if(!operation)return 0;
+#ifdef LIFT_VIDEOCORE
+ const int lifetime=operation==LIFT_OP_sceVideoOutOpen || operation==LIFT_OP_sceVideoOutClose;
+ if(lifetime)lift_mutex_lock(&g_flip_events);
+#endif
  lift_mutex_lock(&g_vo_lock);
  int handled=videoout_dispatch_locked(name,a,ret,operation);
- lift_mutex_unlock(&g_vo_lock); return handled;
+ lift_mutex_unlock(&g_vo_lock);
+#ifdef LIFT_VIDEOCORE
+ if(lifetime)lift_mutex_unlock(&g_flip_events);
+#endif
+ return handled;
 }

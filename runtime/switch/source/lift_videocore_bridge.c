@@ -138,7 +138,12 @@ void lift_vc_bridge_submit_failed(void) { fprintf(stderr,"LIFT_VC_HLE_FAILED_AFT
 static void bridge_sink(const LiftRenderJob *job,void *unused) {
     (void)unused;
     LOCK();
-    int failed=started && job->buffer_index!=-1 &&
+    int failed;
+    if (job->flip_done) {
+        if (!started) { job->flip_done(&job->flip,0,0,0); failed=1; }
+        else failed=lift_vc_present_flip((uint32_t)job->buffer_index,(uint64_t)job->flip_arg,
+                                        &job->flip,job->flip_done);
+    } else failed=started && job->buffer_index!=-1 &&
         (job->buffer_index<0 || lift_vc_present((uint32_t)job->buffer_index,(uint64_t)job->flip_arg));
     UNLOCK();
     if(failed) __atomic_fetch_add(&bridge_errors,1,__ATOMIC_RELAXED);
