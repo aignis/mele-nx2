@@ -94,3 +94,31 @@ int lift_capture_io_close(FILE *f){
 }
 
 void lift_capture_io_fail(const char *stage,int cause){record_error(stage,cause);if(atomic_load(&expected)){atomic_fetch_add(&started,1);atomic_fetch_add(&finished,1);}}
+
+/* T3298: separate image gate; calibration owns the end-of-windows signal. */
+#include "lift_session.h"
+static atomic_uint image_state;
+static uint64_t image_mark;
+int lift_capture_image_arm(uint64_t mark){
+ unsigned zero=0;
+ if(!lift_capture_exit_active() || atomic_load(&finished) || !atomic_compare_exchange_strong(&image_state,&zero,1))return 0;
+ image_mark=mark;atomic_fetch_add(&expected,2);return 1;
+}
+void lift_capture_image_ready(void){unsigned one=1;atomic_compare_exchange_strong(&image_state,&one,2);}
+int lift_capture_image_claim(uint64_t *mark){unsigned two=2;if(!atomic_compare_exchange_strong(&image_state,&two,3))return 0;*mark=image_mark;return 1;}
+void lift_capture_image_fail(const char *stage,int cause){lift_capture_io_fail(stage,cause);lift_capture_io_fail(stage,cause);}
+int lift_capture_image_save(const unsigned char *pixels,unsigned w,unsigned h,int bgra,uint64_t mark,uint64_t ns,uint64_t seq){
+ if(!pixels||!w||!h||w>8192||h>8192){lift_capture_image_fail("image_dimensions",EINVAL);return 0;}
+ size_t n=(size_t)w*h;int white=1;uint64_t hash=14695981039346656037ull;
+ /* Hash stored PPM RGB payload with FNV-1a64 (not a cryptographic digest). */
+ for(size_t i=0;i<n;i++)for(unsigned c=0;c<3;c++){unsigned char b=pixels[i*4+(bgra?2-c:c)];if(b!=255)white=0;hash=(hash^b)*1099511628211ull;}
+ if(white){lift_capture_image_fail("image_white",EINVAL);return 0;}
+ char path[512];if(!lift_session_path(path,sizeof path,"scene.ppm")){lift_capture_image_fail("image_path",EINVAL);return 0;}
+ FILE*f=lift_capture_io_open(path,"wb");int ok=f!=0;
+ if(f){if(fprintf(f,"P6\n%u %u\n255\n",w,h)<0)ok=0;for(size_t i=0;i<n;i++){unsigned char rgb[3]={pixels[i*4+(bgra?2:0)],pixels[i*4+1],pixels[i*4+(bgra?0:2)]};if(fwrite(rgb,1,3,f)!=3){ok=0;break;}}if(!ok)lift_capture_io_report("image_write",errno);if(lift_capture_io_close(f))ok=0;}
+ if(!lift_session_path(path,sizeof path,"scene.json")){lift_capture_io_fail("image_receipt_path",EINVAL);return 0;}
+ f=lift_capture_io_open(path,"w");if(!f)return 0;
+ int rc=fprintf(f,"{\"build\":\"%s\",\"run\":\"%s\",\"mark\":%llu,\"time_ns\":%llu,\"sequence\":%llu,\"width\":%u,\"height\":%u,\"source_format\":\"%s_SRGB\",\"format\":\"PPM_RGB8\",\"hash_algorithm\":\"fnv1a64_rgb_payload\",\"hash\":\"%016llx\",\"image_closed\":%s}\n",lift_session_build(),lift_session_run(),(unsigned long long)mark,(unsigned long long)ns,(unsigned long long)seq,w,h,bgra?"BGRA8":"RGBA8",(unsigned long long)hash,ok?"true":"false");
+ if(rc<0)lift_capture_io_report("image_receipt_write",errno);
+ int closed=lift_capture_io_close(f);return ok&&rc>=0&&!closed;
+}
