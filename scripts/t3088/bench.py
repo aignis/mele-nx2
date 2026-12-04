@@ -7,7 +7,7 @@ commit,out=sys.argv[1],Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
 repo=Path('/mnt/v/masseffect/me1-sw2');g=['git','--git-dir='+str(repo/'.git')]
 commit=subprocess.check_output(g+['rev-parse',commit],text=True).strip()
 root=Path('/tmp/me1-build/t3088');root.mkdir(parents=True,exist_ok=True)
-paths=['scripts/t3088','scripts/t3087','scripts/t2677','renderer/base133/layers/01/t3059_present.h','runtime/switch/source/lift_session.c','runtime/switch/source/lift_session.h']
+paths=['scripts/t3088','scripts/t3087','scripts/t2677','renderer/base133/layers/01/t3059_present.h','runtime/switch/source']
 with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(g+['archive',commit,*paths]))) as f:f.extractall(root,filter='data')
 def run(cmd):
     r=subprocess.run(cmd,capture_output=True,text=True);assert r.returncode==0,r.stdout+r.stderr;return r.stdout+r.stderr
