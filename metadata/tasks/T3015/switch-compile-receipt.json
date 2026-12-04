@@ -1,0 +1,48 @@
+{
+  "commit": "04d4c65e3e0c68a6857b703539b314a1b7c02dcc",
+  "files": [
+    {
+      "path": "runtime/switch/source/lift_calibration.c",
+      "sha256": "33286ce8b662688069dca20944f421c6651189fcf7f3d059823126b32e2cb320"
+    },
+    {
+      "path": "runtime/switch/source/lift_calibration.h",
+      "sha256": "c0cdb41a4085af5da72c176dfbbcf1b9193bded7371389ce6b15964f8c808b93"
+    }
+  ],
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-std=gnu11",
+    "-O3",
+    "-g",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-ftls-model=local-exec",
+    "-fPIE",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fstack-usage",
+    "-MMD",
+    "-MF",
+    "/mnt/v/masseffect/me1-sw2/out/t3015/lift_calibration.d",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-misleading-indentation",
+    "-I/mnt/v/masseffect/me1-sw2/out/t3015/source",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/t3015/source/lift_calibration.c",
+    "-o",
+    "/tmp/me1-build/t3015/lift_calibration.o"
+  ],
+  "archive_command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar",
+    "rcs",
+    "/mnt/v/masseffect/me1-sw2/out/t3015/libcalibration-delta.a",
+    "/mnt/v/masseffect/me1-sw2/out/t3015/lift_calibration.o"
+  ],
+  "elapsed_s": 0.8839633200000208,
+  "object_sha256": "4c3178b14190032540f4f76e4413a09ade8785ab2c8f07015f50304a4cd2fe79",
+  "archive_sha256": "f204472068127572b7e99f964fd531b0a2dd0065afdd8630d8e91114858ae580",
+  "scope": "Standalone Switch compile/archive delta only; E2 must compile in final recipe or verify selected object; no link or NRO claim"
+}

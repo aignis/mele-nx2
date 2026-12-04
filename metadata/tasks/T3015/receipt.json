@@ -1,0 +1,100 @@
+{
+  "task": "T3015",
+  "source_commit": "04d4c65e3e0c68a6857b703539b314a1b7c02dcc",
+  "status": "LOCAL_DELTA_PASS_PENDING_E2_FINAL_COMPOSITION",
+  "evidence": {
+    "path": "out\\t2797\\console\\me1\\runs\\6bb1f22da124876487837ae4eed08c37\\9f7deaf39a77575dc34c37ba756fc404\\calibration.jsonl",
+    "line": 15,
+    "sha256": "ecfd4a2cd80a0e17985bb06395563106482a261b620e20b3fc3bcb610ace1013",
+    "reads": 16384,
+    "bytes": 41421,
+    "controller": 743445840,
+    "pawn": 0,
+    "point_found": 0
+  },
+  "diagnosis": [
+    "Physical log proves global read-budget exhaustion, controller pointer already observed, no pawn field offset obtained; capture is complete, not truncated.",
+    "typed() revalidated and read Class/name strings character by character for every actor, every engine candidate and every property. Actor enumeration continues after a controller is found to exclude duplicates.",
+    "The physical capture does not contain actor_count, per-stage counters or guest-memory snapshot. It cannot prove the exact actor/field where the budget ran out; synthetic reproduction demonstrates the same mechanism, not a replay of console memory."
+  ],
+  "fix": [
+    "Cache at most 64 successful class-type checks within one Reader/snapshot, keyed by class pointer. Read each object class pointer afresh; no persistence across captures.",
+    "Verify all cached class metadata/types again at snapshot end using the same unchanged global budget; reject changes. Remove redundant name(meta) lookup after self==meta.",
+    "Keep actor enumeration and unique-controller requirement, reflected Pawn/Controller reciprocity, field sizes/dimensions/bounds, finite XYZ and final byte-identical transform recheck. No gameplay offsets introduced."
+  ],
+  "reproduction": {
+    "graph": "400 synthetic actors, unique controller first, 399 distinct actors sharing one long class name",
+    "before_reads": 16384,
+    "before_bytes": 29879,
+    "before_pawn": 0,
+    "after_reads": 1992,
+    "after_bytes": 10197,
+    "after_found": 63,
+    "after_location_offset": 576,
+    "after_rotation_offset": 588
+  },
+  "transform_contract": [
+    "World/Engine typed plus complete actor enumeration and unique controller; Pawn exact SFXPawn_Player and reciprocal Controller link.",
+    "Location/Rotation fields obtained via bounded live Class/super/property traversal: correct name, StructProperty, dimension1, size12 and in-class bounds; finite XYZ.",
+    "Read exact 24 bytes twice with stable roots, array header and relationships; NaN/Inf, bad field metadata, mutation or exhausted budget reject.",
+    "point_found63 is a reflected snapshot, not proof of loaded scene, coordinate semantics or equality with historical saved transform. CAL_SAVE_TRANSFORM remains absent; source_transform_validated=false and scene_ready=null unchanged."
+  ],
+  "tests": {
+    "legacy": {
+      "output": "PASS SYNTHETIC point extraction plus19 rejections; bounded reads; no readiness or saved-transform equivalence claimed\nLEGACY exhaustion reads=16384 bytes=29879 controller=77824 pawn=0\n",
+      "command": [
+        "cc",
+        "-DLEGACY=1",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-Wno-unused-function",
+        "-fsanitize=address,undefined",
+        "-g",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/runtime/switch/source",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/tests/t3015/walk.c",
+        "/tmp/me1-build/t3015/legacy.c",
+        "-o",
+        "/tmp/me1-build/t3015/legacy"
+      ],
+      "source_sha256": "288cfbc36735dfcc51e3b3ec6ed0f5258d88f54405676a6fd792a875ab8e1e6e"
+    },
+    "fixed": {
+      "output": "PASS SYNTHETIC point extraction plus19 rejections; bounded reads; no readiness or saved-transform equivalence claimed\nFIXED full point reads=1992 bytes=10197 reflected_xyz=576 rotation=588\nPASS snapshot-local class cache revalidation rejects late metadata mutation\nPASS reflected transform: rejects Inf, wrong rotation kind/dimension/bounds; accepts finite origin without guessing world bounds\nPASS uncached metadata pressure still stops at 16384 and invalidates the point\n",
+      "command": [
+        "cc",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-Wno-unused-function",
+        "-fsanitize=address,undefined",
+        "-g",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/runtime/switch/source",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/tests/t3015/walk.c",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e4-fixed/runtime/switch/source/lift_calibration.c",
+        "-o",
+        "/tmp/me1-build/t3015/fixed"
+      ],
+      "source_sha256": "5af08b7194b8e743f145ada925c090c818505c00b139dbe4d649e9333a6966d1"
+    }
+  },
+  "compile_receipt": "out/t3015/switch-compile-receipt.json",
+  "stack_bytes": {
+    "lift_cal_point": 8880,
+    "lift_cal_witness": 7168,
+    "note": "Nested peak additionally includes callers; E2 must retain sufficient marker-thread stack."
+  },
+  "e2_steps": [
+    "Apply source delta 04d4c65e from entrega/3015-calibration-walk onto accepted F4/T2592 calibration composition; do not merge unrelated ancestry.",
+    "Only runtime/switch/source/lift_calibration.c changes in runtime; header/adapter/log schema and enable marker stay unchanged.",
+    "Rebuild/select lift_calibration.o in the actual runtime archive using final source-object receipt; supplied standalone object and one-member .a are local compile evidence, not a replacement for the full runtime archive.",
+    "Use out/t3015/session.json as sole next-batch guide and resolve candidate identity only after final link; retain existing T2994 probe entry.",
+    "Before E4 upload: final NRO/ELF hashes, check_nro, matching ISA and independent review, appropriate QEMU/local gates, visible status and fresh configuration snapshot/restore plan. No session request or FTP by T3015."
+  ],
+  "ftp_connections": 0,
+  "physical": false
+}
