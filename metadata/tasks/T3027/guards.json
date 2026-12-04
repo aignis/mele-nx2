@@ -1,0 +1,15 @@
+{
+  "readonly_zero": true,
+  "proofs": [
+    {
+      "symbol": "__arm_za_disable",
+      "guard": 115653704,
+      "branch_to_ret": 106029116
+    },
+    {
+      "symbol": "__arm_tpidr2_save",
+      "guard": 115653704,
+      "branch_to_ret": 106029252
+    }
+  ]
+}

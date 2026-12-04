@@ -1,0 +1,146 @@
+{
+  "task": "T3027",
+  "status": "PASS_FINAL_ISA_WITH_GUARDED_LIBGCC_EXCEPTIONS",
+  "NRO_sha256": "3ba67506d4b537e469e15c99c0d92189c471909a084e30e2a711b47acaf80600",
+  "artifacts": {
+    "switch.elf": {
+      "sha256": "51413afa45a1c0b5a05c5eb232e16c278bc3b7e68ed7077753e6551ac3ac7c04",
+      "bytes": 231267424
+    },
+    "switch-nx2.elf": {
+      "sha256": "99abd259a43b88c8284204742e69b56995a15b789d58832faa9deb455de3c6c5",
+      "bytes": 231267424
+    },
+    "switch.map": {
+      "sha256": "459084fed42b005c894d1cff3bea27c97aa0faeaad804b4bf6c73bbad0064d8d",
+      "bytes": 27034325
+    },
+    "T3024-calibration.nro": {
+      "sha256": "3ba67506d4b537e469e15c99c0d92189c471909a084e30e2a711b47acaf80600",
+      "bytes": 122699832
+    }
+  },
+  "coverage": {
+    "final_executable_segments": [
+      {
+        "address": 0,
+        "bytes": 114347752,
+        "section_bytes": 114347752,
+        "sections": [
+          ".text",
+          ".init",
+          ".fini"
+        ]
+      }
+    ],
+    "all_executable_segments_covered": true,
+    "decoded_words": 28515948,
+    "raw_words": 28586938,
+    "selected_inputs": 554,
+    "identical_T2766": 553,
+    "changed_inputs": 1,
+    "input_and_relocated_changed_object": "PASS",
+    "other_inputs": "All retained executable bytes examined in full final-image scan; no inherited full ISA PASS assumed."
+  },
+  "exceptions": {
+    "guarded_SME_observations": [
+      [
+        "__libgcc_arm_za_disable",
+        "651e034: d503447f     \tsmstop\tza"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e074: e1206200     \tstr\tza[w15, 0], [x16]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e078: e1206201     \tstr\tza[w15, 1], [x16, #0x1, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e07c: e1206202     \tstr\tza[w15, 2], [x16, #0x2, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e080: e1206203     \tstr\tza[w15, 3], [x16, #0x3, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e084: e1206204     \tstr\tza[w15, 4], [x16, #0x4, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e088: e1206205     \tstr\tza[w15, 5], [x16, #0x5, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e08c: e1206206     \tstr\tza[w15, 6], [x16, #0x6, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e090: e1206207     \tstr\tza[w15, 7], [x16, #0x7, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e094: e1206208     \tstr\tza[w15, 8], [x16, #0x8, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e098: e1206209     \tstr\tza[w15, 9], [x16, #0x9, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e09c: e120620a     \tstr\tza[w15, 10], [x16, #0xa, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e0a0: e120620b     \tstr\tza[w15, 11], [x16, #0xb, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e0a4: e120620c     \tstr\tza[w15, 12], [x16, #0xc, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e0a8: e120620d     \tstr\tza[w15, 13], [x16, #0xd, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e0ac: e120620e     \tstr\tza[w15, 14], [x16, #0xe, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e0b0: e120620f     \tstr\tza[w15, 15], [x16, #0xf, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e0b8: 04305a10     \taddsvl\tx16, x16, #0x10"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e0d0: 04e0e3f0     \tcntd\tx16"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "651e0d8: d503467f     \tsmstop"
+      ]
+    ],
+    "proof": "out/t3027/guards.json",
+    "unguarded": 0
+  },
+  "prohibited": 0,
+  "evidence": {
+    "input-coverage.json": "8c7dc17cdb600c654ecc3a30a82aa9137b2862e9abcfd1aad01c8daf0dcd42da",
+    "changed-input.json": "9d6db27d231c9a1a51d3079f6966d39618396fd76b229ecb0d2725a51cd14229",
+    "changed-linked.json": "feb50dd5d1e7d9c334c4be429df6ff07d5cd8c859f87820fc596d5211fdaa122",
+    "raw-word-scan.json": "09c47587738c314b33a9979cdf6766640bba884aab3e6779df9b0ca2e891cc98",
+    "guards.json": "df658bc9e7060234904a2cc8c68527c425b38a135ff8b963114ba8ff007a8b1e",
+    "local-checks.json": "341cbe085bc128dee5b46d981a39bffee438eed4dcee236b8ac1116e3cd30d89",
+    "full-final.json": "4ecc8ff8735e2332a36a9b98b34dfdfc891654006ef6f2dbff6a35dd4e4cb830"
+  },
+  "limits": [
+    "Static ISA gate only; not Horizon execution or scene readiness.",
+    "Source-object provenance remains PARTIAL_DIAGNOSTIC, independent of final ISA coverage.",
+    "Raw sweep uses established forbidden-register/flag/SME masks; objdump follows ELF mapping symbols."
+  ]
+}

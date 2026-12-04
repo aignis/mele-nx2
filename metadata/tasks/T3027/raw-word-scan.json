@@ -1,0 +1,130 @@
+{
+  "sections": [
+    {
+      "name": ".text",
+      "bytes": 114347640,
+      "words": 28586910
+    },
+    {
+      "name": ".init",
+      "bytes": 56,
+      "words": 14
+    },
+    {
+      "name": ".plt",
+      "bytes": 0,
+      "words": 0
+    },
+    {
+      "name": ".fini",
+      "bytes": 56,
+      "words": 14
+    }
+  ],
+  "words": 28586938,
+  "pattern_counts": {
+    "0xd500401f": 541587,
+    "0xd503447f": 1,
+    "0xe1206200": 1,
+    "0xe1206201": 1,
+    "0xe1206202": 1,
+    "0xe1206203": 1,
+    "0xe1206204": 1,
+    "0xe1206205": 1,
+    "0xe1206206": 1,
+    "0xe1206207": 1,
+    "0xe1206208": 1,
+    "0xe1206209": 1,
+    "0xe120620a": 1,
+    "0xe120620b": 1,
+    "0xe120620c": 1,
+    "0xe120620d": 1,
+    "0xe120620e": 1,
+    "0xe120620f": 1,
+    "0x4305a10": 1,
+    "0x4e0e3f0": 1,
+    "0xd503467f": 1
+  },
+  "hits": [
+    {
+      "address": "0x651e034",
+      "word": "0xd503447f"
+    },
+    {
+      "address": "0x651e074",
+      "word": "0xe1206200"
+    },
+    {
+      "address": "0x651e078",
+      "word": "0xe1206201"
+    },
+    {
+      "address": "0x651e07c",
+      "word": "0xe1206202"
+    },
+    {
+      "address": "0x651e080",
+      "word": "0xe1206203"
+    },
+    {
+      "address": "0x651e084",
+      "word": "0xe1206204"
+    },
+    {
+      "address": "0x651e088",
+      "word": "0xe1206205"
+    },
+    {
+      "address": "0x651e08c",
+      "word": "0xe1206206"
+    },
+    {
+      "address": "0x651e090",
+      "word": "0xe1206207"
+    },
+    {
+      "address": "0x651e094",
+      "word": "0xe1206208"
+    },
+    {
+      "address": "0x651e098",
+      "word": "0xe1206209"
+    },
+    {
+      "address": "0x651e09c",
+      "word": "0xe120620a"
+    },
+    {
+      "address": "0x651e0a0",
+      "word": "0xe120620b"
+    },
+    {
+      "address": "0x651e0a4",
+      "word": "0xe120620c"
+    },
+    {
+      "address": "0x651e0a8",
+      "word": "0xe120620d"
+    },
+    {
+      "address": "0x651e0ac",
+      "word": "0xe120620e"
+    },
+    {
+      "address": "0x651e0b0",
+      "word": "0xe120620f"
+    },
+    {
+      "address": "0x651e0b8",
+      "word": "0x4305a10"
+    },
+    {
+      "address": "0x651e0d0",
+      "word": "0x4e0e3f0"
+    },
+    {
+      "address": "0x651e0d8",
+      "word": "0xd503467f"
+    }
+  ]
+}
