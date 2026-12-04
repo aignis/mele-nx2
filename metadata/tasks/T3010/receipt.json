@@ -1,0 +1,62 @@
+{
+  "task": "T3010",
+  "status": "FIRST_REPRODUCIBLE_PREBUILD_ERROR",
+  "first_error": "error: docker not found in PATH",
+  "build_command": "EDITION_XEX=/mnt/v/masseffect/me1-sw2/out/t3004/game_root/default.xex SDK_DIR=/home/icasula/e4-t2889-masseffect-nx/sdk MESA_SDK=/home/icasula/e3-masseffect-nx-mesa-sdk-t3010 JOBS=2 bash tools/edition.sh ru build",
+  "source_commit": "650e14ef109fb0d39bd68ba8d7af61fe459265b8",
+  "fork_commit": "36da2d50b1f87aea0d88e16c25155397ad1affb4",
+  "integration_commit": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "t3006_generation_reused": true,
+  "generated_files_verified": 419,
+  "generated_bytes_verified": 199223290,
+  "xex_sha256": "4beb582540010b25032e3a51e4ce84a6fb1a9f381adddd8b2def0dc5d6bf715d",
+  "generated_units": 229,
+  "application_units": 31,
+  "cpp_compilation_started": false,
+  "new_game_objects": 0,
+  "new_nro": false,
+  "thor_used": false,
+  "system_packages_installed": false,
+  "generated_and_game_binary_committed": false,
+  "compatibility_findings": [
+    "Upstream ru build hardcodes Switch 1 Cortex-A57/libnx toolchain; SDK_DIR and MESA_SDK alone do not select the fork Switch 2 toolchain.",
+    "Installed libvulkan.a is a linker script to OunceVK, not an archive; upstream nm/required nvk_switch_draw guard is incompatible with this installed driver. No guard was bypassed.",
+    "Reference t2889-full link is a runtime/probe closure; it does not contain the 229 generated game units.",
+    "integration/me1 was inspected read-only; E2 link and runtime integration were not performed."
+  ],
+  "limits": [
+    "Static CMake source inventory and reference link closure, not a configured Russian game target link command.",
+    "No NRO, generated object compilation, functional game validation, or renderer modification."
+  ],
+  "artifacts": {
+    "ru-build.log": {
+      "bytes": 17785,
+      "sha256": "c1ceb794ea12281f24214673f8b31fb3b0695c5f0489a0ff74d025c76aa5fa84"
+    },
+    "audit.py": {
+      "bytes": 6329,
+      "sha256": "494dadfc5918841befc8495dd66b78c700b1550bcd0c1e98459c00ea46062e3b"
+    },
+    "reference-link-command.txt": {
+      "bytes": 4089,
+      "sha256": "c3b0ef4ec3627670523e8895f72351ad4fb15526705107d027290cd06516aa13"
+    },
+    "upstream-nm-wrapper-error.log": {
+      "bytes": 126,
+      "sha256": "eac6c5f6c6589a22230bd77e776bc3d441df163b5ce399ef9e2751e7ad64ebf2"
+    },
+    "link-inventory.json": {
+      "bytes": 14155,
+      "sha256": "ef0343633ef22997808d498a55765eeaf34d58ed504c20aeb2a323412d842f62"
+    }
+  },
+  "audit_commit": "d12bf6c2",
+  "audit_sha256": "494dadfc5918841befc8495dd66b78c700b1550bcd0c1e98459c00ea46062e3b",
+  "audit_source_matches_blob": true,
+  "t3006_dependency_commit": "8f28095a22be431136ab5cca98433a5236065754",
+  "fork_branch": "entrega/3010-me-nx-ru",
+  "fork_remote": "out/t2889/fork-delivery.git",
+  "fork_remote_hash": "650e14ef109fb0d39bd68ba8d7af61fe459265b8",
+  "fork_push_verified": true,
+  "reproduce_audit": "python3 out/t3010/audit.py --repo /home/icasula/e3-masseffect-nx --fork /home/icasula/e4-t2889-masseffect-nx --main-repo /mnt/v/masseffect/me1-sw2 --generated-receipt /mnt/v/masseffect/me1-sw2/out/t3006/generation-receipt.json --output /mnt/v/masseffect/me1-sw2/out/t3010"
+}
