@@ -31,7 +31,11 @@ reports=[]
 for row in tests['results']:
  run=Path(row['run']);mode=row['mode'];trace=run/'sdmc:/switch/joint-main.jsonl'
  if mode in ['writefail','noobs']:
-  assert mode=='noobs' or 'WRITE FAILED' in (run/'bank.log').read_text();reports.append(dict(mode=mode,status='INCOMPLETE_IO'));continue
+  assert mode=='noobs' or 'WRITE FAILED' in (run/'bank.log').read_text()
+  if mode=='noobs':
+   empty=cp.run(run);assert empty[0]['status']=='INCOMPLETE';segments=json.loads(next(run.rglob('*.segments.json')).read_text());assert not segments['global']['complete'] and segments['segments']==[]
+   (run/'breakdown-analysis.json').write_text(json.dumps(empty,indent=2))
+  reports.append(dict(mode=mode,status='INCOMPLETE_NO_OBSERVATIONS' if mode=='noobs' else 'INCOMPLETE_IO',writers_closed=True));continue
  rows=[json.loads(line)for line in trace.read_text().splitlines()];assert rows[0]['kind']=='identity';identity=rows[0];scene=json.loads((run/'sdmc:/switch/scene-mark.json').read_text());assert all(identity[k]==scene[k] for k in ['build','run','marker','capture','generation'])
  assert scene['memory_anchors_match']==0 and scene['not_performance_data']
  cuts=[r for r in rows if r['kind']=='cut'];expected={'two-cuts':2,'five-cuts':5}.get(mode,3);assert len(cuts)==expected

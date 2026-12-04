@@ -26,7 +26,7 @@ for name in ['lift_capture_context','lift_capture_exit','lift_overlay','lift_ses
  path='runtime/switch/source/'+name+'.c';obj=name+'.o';paths.append((obj,path))
  cmd=[v.replace('/mnt/v/masseffect/me1-sw2/out/t2278-menu/source',str(r)) for v in ctemplate]
  for flag,val in [('-c',str(r/path)),('-o',str(b/'objects'/obj)),('-MF',str(b/'objects'/(obj+'.d')))]:cmd[cmd.index(flag)+1]=val
- cmd.insert(1,'-I'+str(repo/'out/t2734'));cmd.insert(1,'-I'+str(r/'runtime/switch/source'))
+ cmd.insert(1,'-I'+str(r/'runtime/switch/source/t2736'));cmd.insert(1,'-I'+str(repo/'out/t2734'));cmd.insert(1,'-I'+str(r/'runtime/switch/source'))
  units.append(dict(unit=obj,command=cmd))
 resume='--remaining' in sys.argv
 oldrows=[]
