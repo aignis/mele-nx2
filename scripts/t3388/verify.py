@@ -1,0 +1,25 @@
+"""Bind hardware writes and binary layouts without a rebuild or inferior patch."""
+from pathlib import Path
+import subprocess,json,hashlib,re,gzip
+R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3388';G=['git','--git-dir='+str(R/'.git')];h=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+run=json.loads((O/'run.json').read_text());old=json.loads((R/'out/t2765/result.json').read_text());assert run['rc']==0;assert h(run['command'][0])==old['binary_sha256']==run['binary_sha256'];assert h(run['command'][1])==old['capture_sha256']==run['capture_sha256']
+s=(O/'watch.log').read_text(errors='replace');events=[json.loads(line.split(' ',1)[1])for line in s.splitlines()if line.startswith('T3388_EVENT ')];assert 'Hardware assisted breakpoint' in s and 'Hardware watchpoint' in s
+base=int(events[0]['pc'],16)-0x342e380
+for e in events:e['pc_rva']=hex(int(e['pc'],16)-base)
+zero=next(e for e in events if e['pc_rva']=='0x342e583');assert zero['fields']['0xd0']==zero['fields']['0xd8']=='0x0'
+writes=[e for e in events if e.get('offset')=='0xd0'];assert len(writes)==1 and writes[0]['pc_rva']=='0x309ee53';pointer=writes[0]['fields']['0xd0'];assert int(pointer,16)!=0;assert events[-1]['tag']=='at_abort' and events[-1]['fields']['0xd0']==pointer
+assert all(x in s for x in ['in free ()','Sirit::Module::~Module()','EmitContext::EmitContext','free(): invalid pointer'])
+a=(O/'context-constructor.asm').read_text();assert 'mov    %rdx,%r12' in a and '309ee4c:' in a and 'mov    %r12,0xd0(%rbx)' in a and 'mov    %r15,0xc8(%rbx)' in a
+c=(O/'constructor.asm').read_text();assert 'vmovups %xmm0,0xd0(%rbx)' in c and 'movq   $0x0,0xe0(%rbx)' in c
+assert '0xd0(' in (O/'phi-0.asm').read_text() and '0xd0(' in (O/'phi-1.asm').read_text()
+# Retain sources as references, distinguishing observation from historical build provenance.
+P=Path('/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit');rows=[];gp='renderer/base133/base/sirit/sirit.h';data=subprocess.check_output(G+['show',old['source_revision']+':'+gp]);(O/'renderer-sirit.h').write_bytes(data);rows.append(dict(path=gp,commit=old['source_revision'],copy='renderer-sirit.h',sha256=h(O/'renderer-sirit.h'),scope='Git blob at revision reported by historical replay; not complete compile provenance'))
+refs=[P/'include/sirit/sirit.h',P/'src/sirit.cpp',P/'src/instructions/flow.cpp',Path('/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/spirv_emit_context.h')]
+for i,p in enumerate(refs):
+ target=O/('reference-'+str(i)+p.suffix);target.write_bytes(p.read_bytes());rows.append(dict(path=str(p),copy=target.name,sha256=h(target),scope='Observed source reference; historical source-to-object provenance not claimed'))
+assert b'std::set<std::string> extensions' in data;assert 'std::unordered_set<std::string> extensions' in refs[0].read_text();assert 'std::vector<std::uint32_t> deferred_phi_nodes' in refs[0].read_text();assert 'deferred_phi_nodes.push_back' in refs[2].read_text()
+(O/'references.json').write_text(json.dumps(rows,indent=2)+'\n')
+with (O/'watch.log.gz').open('wb')as f:
+ with gzip.GzipFile(fileobj=f,mode='wb',mtime=0)as z:z.write((O/'watch.log').read_bytes())
+d=dict(task='T3388',status='PASS_DYNAMIC_MODULE_CONTEXT_LAYOUT_OVERLAP',member='Sirit::Module::deferred_phi_nodes begin pointer at +0xd0; end +0xd8, capacity +0xe0',proof='named DeferredOpPhi/PatchDeferredPhi binary vector operations at these offsets, constructor and destructor plus retained source references',binary=dict(path=run['command'][0],sha256=run['binary_sha256']),capture=dict(path=run['command'][1],sha256=run['capture_sha256']),events=events,writer=dict(instruction_rva='0x309ee4c',stopped_after_rva='0x309ee53',function='EmitContext constructor',value=pointer,source='RuntimeInfo reference: entry rdx copied to r12, then r12 stored at this+0xd0'),layout=dict(native_module_end='0xe8',emit_context_first_member='0xc8',overlap_bytes=32,overwritten_native_fields=['code at +0xc8','deferred_phi_nodes at +0xd0..+0xe7'],source_reference_difference='renderer uses std::set; native Sirit reference uses std::unordered_set'),allocation='Vector initialized empty; no allocation observed for this vector before RuntimeInfo reference overwrites begin. One d0 write after zero initialization, unchanged through invalid delete.',references=rows,run=run,limits=['Concrete incompatible layouts and offending write established for historical replay only','Observed headers explain the layout difference, but complete historical external-header build provenance remains unavailable','No binary/source patch or rebuild; only hardware break/watchpoints; no repair implemented','No EOP causality or GPU lifetime inference; F4 equivalence and versioned resources remain independent R0 gates'],artifacts=[dict(path=str(p.relative_to(R)),sha256=h(p),bytes=p.stat().st_size)for p in sorted(O.iterdir())if p.is_file()and p.name!='receipt.json'])
+(O/'receipt.json').write_text(json.dumps(d,indent=2)+'\n');print('PASS vector +d0 initialized zero then overwritten by RuntimeInfo in EmitContext; unchanged through invalid delete',pointer,flush=True)
