@@ -9,6 +9,13 @@ extern "C" {
 /* E3 begins once at admitted joint capture, with exact required stream count.
  * Do not enable until HUD actually calls presented after drawing final result. */
 int lift_capture_exit_begin(unsigned expected_streams);
+/* Call arm after begin, BEFORE streams close. Adds image+receipt to exit gate.
+ * ready only after ALL measurement windows end; claim is one-shot. */
+int lift_capture_image_arm(uint64_t mark);
+void lift_capture_image_ready(void);
+int lift_capture_image_claim(uint64_t *mark);
+void lift_capture_image_fail(const char *stage,int cause);
+int lift_capture_image_save(const unsigned char*,unsigned,unsigned,int,uint64_t,uint64_t,uint64_t);
 int lift_capture_io_adopt(FILE*);
 void lift_capture_io_fail(const char*,int);
 FILE *lift_capture_io_open(const char *,const char *);

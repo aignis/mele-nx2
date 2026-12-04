@@ -86,6 +86,9 @@ extern "C" int t8_hud_measurements_snapshot(T8HudMeasurements* out) {
 #include <vk_mem_alloc.h>
 #include "t8_fps_hud.h"
 #include "t961_progress.h"
+#ifdef __SWITCH__
+#include "t3298_readback.h"
+#endif
 #include "t488_present_slots.h"
 // Strong entry point allows archive verification of the T488 present policy.
 extern "C" __attribute__((noinline)) bool t488_present_requires_finish(unsigned images, bool eop_finish) {
@@ -424,6 +427,9 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   VideoCore::TextureCache::ImageDesc desc(r.group,r.address);auto& cache=c.rasterizer->GetTextureCache();auto id=cache.FindImage(desc);cache.UpdateImage(id);auto& image=cache.GetImage(id);
   auto& out=prepare_output(c,image,videoout_format(r.group.attrib.pixel_format),slot);auto& scheduler=*c.scheduler;
   out_ptr=&out;
+#ifdef __SWITCH__
+  if(display)switch_scene_readback(*c.instance,scheduler,vk::Image(out.image),out.format,out.width,out.height,c.presents.sequence+1,T8::FpsHud::State::NowNs());
+#endif
 #ifdef T8B_NATIVE_DIAGNOSTICS
   std::fprintf(stderr,"T8_DRAIN_IMAGE op=%s image_id=%u uid=%llu guest=%llx src_fmt=%u out_fmt=%u image=%llx cmdbuf=%llx\n",diagnostic,id.index,(unsigned long long)image.image_uid,(unsigned long long)r.address,unsigned(image.info.pixel_format),unsigned(out.format),(unsigned long long)std::bit_cast<uint64_t>(VkImage(image.GetImage())),(unsigned long long)std::bit_cast<uint64_t>(VkCommandBuffer(scheduler.CommandBuffer())));
 #endif
