@@ -1,0 +1,43 @@
+{
+  "task": "T3226",
+  "status": "PASS_SWITCH_OBJECT_QEMU_ASAN_UBSAN_NOT_LINKED",
+  "source_commit": "ce42006e286c92282e181d67fd50049ec153d56c",
+  "objects": [
+    {
+      "member": "lift_heap.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3226-build/lift_heap.o",
+      "sha256": "59a4786983f8960b6660e6580106197ec7c5b53799215f011379ecad3bc16a83",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3226-build/lift_heap.o.receipt.json",
+      "receipt_sha256": "7784b7cfe7841af5a1f0d92c88d7527964772fabeb167a0d706725f095c58e81",
+      "source": "/tmp/me1-build/t3226-switch/source/runtime/switch/source/lift_heap.c",
+      "source_sha256": "b69cde17c860bf8b122aba9752b6a8c294c2a221b11ade3e781834b388573516"
+    }
+  ],
+  "replace": {
+    "old": "out/t2309-f3/lift_heap.o",
+    "old_sha256": "66501d5d10b1df235306ae00d17597642be98fcd02d3fd27d3691f1e45409202",
+    "new": "/mnt/v/masseffect/me1-sw2/out/t3226-build/lift_heap.o",
+    "new_sha256": "59a4786983f8960b6660e6580106197ec7c5b53799215f011379ecad3bc16a83"
+  },
+  "bank": "/mnt/v/masseffect/me1-sw2/out/t3226/test.json",
+  "bank_sha256": "5f88c52b0e28f401b7d500d374b22087dfd15f9550f5c6e256fd40d5fccf82b4",
+  "raw_traces": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3226/qemu-on-1796403260137331566.jsonl",
+      "sha256": "53577b794f82ffa58ef8f6384c3acb6292873690f6dc84c6f81052fb4a7f571b"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3226/native-on-1796403262485991538.jsonl",
+      "sha256": "e06f970af5ac4b319be6fd700ef6004c313b8b4bda5f79211f9470c0c45f1874"
+    }
+  ],
+  "coverage": "All six g_heap_lock entry sites in the accepted heap source use one noinline helper: fast malloc/free/realloc/calloc, dispatch and observe. Only a failed try-lock opens LF_LOCK, resource=&g_heap_lock. Original LiftMutex adapters retain rank/ownership/waitgraph; callbacks use existing T3192 collector and no new allocation.",
+  "default": "Collector remains OFF until an explicit capture begins. Uncontended path never calls it; contention while OFF emits no rows.",
+  "verification": "python3 scripts/t3226/verify_elf.py NEXT_ELF NEXT_MAP; requires selected delivered object and helper executable contribution, mutexTryLock/mutexLock and collector entry/end symbols.",
+  "limits": [
+    "47722327a62f933d04f7b3149614aadc62c4a0c50491a1191263503436fb313a remains unchanged and partially covered; this object belongs only in the next candidate.",
+    "No NRO, next-ELF or physical claim. Main CPU provider is injected monotonic time in the bank; actual mutex blocking is real.",
+    "Host mimalloc/driver/internal waits and other inherited inline LiftMutex consumers remain unaccredited.",
+    "No recursive malloc/calloc/realloc observed in actual collector callbacks under the bank; not a universal proof for all SDK implementations."
+  ]
+}
