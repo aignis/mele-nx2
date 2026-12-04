@@ -1,0 +1,72 @@
+{
+  "task": "T2871",
+  "verdict": "DISCARD_LTO_NO_GAIN_SUBMISSION_REGRESSION_DESCRIPTIVE_DVFS",
+  "source_commit": "d00135afca2b3e5a61fb6f944d1cc5ffa9519cb0",
+  "remote": "d00135afca2b3e5a61fb6f944d1cc5ffa9519cb0\trefs/heads/e1/t2864-lto-pairs\nd00135afca2b3e5a61fb6f944d1cc5ffa9519cb0\trefs/heads/entrega/2864-lto-pairs\n",
+  "identity_hashes_matched": 394,
+  "mutable_exception": {
+    "path": "queue.json",
+    "expected": "b6748ce8d54315781bae03ae29f1042b26d7c45d61cbfd50f43a6cad8c3b66b3",
+    "current": "bf982133b26b37579508a29452b7cf4dd605c3cb57d5882ab12b7c8447376559",
+    "state": {
+      "utc": "2026-12-04T04:34:46.228245+00:00",
+      "state": "COMPLETE"
+    },
+    "reason": "queue.py sets COMPLETE after finish.py inventories and publishes evidence"
+  },
+  "metadata_semantically_identical_to_commit": true,
+  "windows_reduced": 16,
+  "evaluation_hashes_verified": 80,
+  "binaries_verified": {
+    "status": "PASS",
+    "task": "T2864",
+    "control": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/thor.elf",
+    "control_sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
+    "candidate": "/mnt/v/masseffect/me1-sw2/out/t2850/thor/thor.elf",
+    "candidate_sha256": "4daacd2c27df4fc0c592e5642d7df40061293d85d19b221b509b9f698220b9c9",
+    "lto_receipt_sha256": "7fcd828fa6088ee910e13c62d40eb7bf038ba8263d68ed0c31a464513a5f5bb6",
+    "qemu_receipt_commit": "59c1292e",
+    "immutable_row_cache": false,
+    "scope": "Original accepted T2592 CPU ELF, not corrected T2816; exact T2850 ELF; no composition or compilation"
+  },
+  "metrics": {
+    "principal": {
+      "mean_percent": 1.447524993203532,
+      "CI95_percent": [
+        -0.09128224760992576,
+        2.9863322340169898
+      ]
+    },
+    "thor_submission_thread": {
+      "mean_percent": 1.6391098116451923,
+      "CI95_percent": [
+        0.13320470620407932,
+        3.1450149170863053
+      ]
+    }
+  },
+  "DVFS_windows_verified": 16,
+  "frequency_ranges_kHz": {
+    "policy0": [
+      1228800,
+      2016000
+    ],
+    "policy3": [
+      1651200,
+      2803200
+    ],
+    "policy7": [
+      1843200,
+      3187200
+    ]
+  },
+  "provenance": "Inherited ELF objects by pinned receipt/hash; no new compilation or global provenance claim.",
+  "limits": [
+    "CPU ms per SubmitFlip request, not rendered frame",
+    "Thor renderer and GPU/physical CP not linked; slot15 is submission thread CPU",
+    "DVFS; paired CI is descriptive and cannot remove thermal or frequency confounding",
+    "Original accepted T2592 control against exact T2850 LTO ELF; no corrected T2816 math candidate. Thor CPU only; not a Switch performance result.",
+    "No simpleperf; GFX_DIAG=0; typed state and exact transform invariant"
+  ],
+  "integration": false
+}
