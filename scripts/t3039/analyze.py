@@ -3,10 +3,10 @@ import json,math,pathlib,sys
 def analyze(data):
  p=1/data['period_packets'];hz=data['frequency_hz'];out=[]
  for row in data['opcodes']:
-  r=dict(row);r['packet_coverage']=r['valid']/r['packets'] if r['packets'] else None
+  r=dict(row);r['incomplete_samples']=r['selected']-r['valid']-r['failed']-r['cross_frame'];r['packet_coverage']=r['valid']/r['packets'] if r['packets'] else None
   scale=1e9/hz if hz else None
   r['observed_cpu_ns']=r['observed_cpu_ticks']*scale if scale else None
-  eligible=bool(scale and r['valid'] and not (r['failed'] or r['cross_frame'] or data['outstanding_samples']))
+  eligible=bool(scale and r['valid'] and not (r['failed'] or r['cross_frame'] or r['incomplete_samples'] or data['outstanding_samples']))
   r['estimate_total_cpu_ns']=r['observed_cpu_ns']/p if eligible else None
   r['estimated_standard_error_ns']=math.sqrt((1-p)/p**2*r['sum_squared_cpu_ticks'])*scale if eligible else None
   r['normal_95_interval_ns']=None

@@ -23,7 +23,7 @@ struct Observation {uint64_t ticket{},ticks{};unsigned key{},frame{},handle{};};
 std::array<Bin,Keys> bins;
 std::array<Observation,Capacity> observations;
 std::mutex mutex;
-std::atomic<bool> accepting{},open{};
+std::atomic<bool> accepting{},sampling_open{};
 std::atomic<uint64_t> generation{},outstanding{},read_calls{},read_failures{},read_wall{},reader_max{},reader_min{},dropped{};
 std::atomic<unsigned> frame{},last_rc{};
 uint64_t frequency{},seed=0x3039;unsigned log_period=6,used{};
@@ -68,11 +68,11 @@ bool selected(){
  return !(rng&((uint64_t(1)<<log_period)-1));
 }
 }
-extern "C" void r0s_configure(unsigned log,uint64_t value) noexcept {if(!open){log_period=log>16?16:log;seed=value;}}
+extern "C" void r0s_configure(unsigned log,uint64_t value) noexcept {if(!sampling_open){log_period=log>16?16:log;seed=value;}}
 extern "C" void r0s_begin_capture(const char* p,unsigned enabled) noexcept {
  std::lock_guard<std::mutex> g(mutex);path=std::string(p)+".cpu.json";
  for(auto& b:bins){b.seen=0;b.selected=0;b.valid=b.bad=b.boundary=b.ticks=0;b.squares=0;}
- used=0;frequency=0;outstanding=read_calls=read_failures=read_wall=reader_max=dropped=0;reader_min=UINT64_MAX;frame=0;last_rc=0;++generation;open=enabled;accepting=enabled;
+ used=0;frequency=0;outstanding=read_calls=read_failures=read_wall=reader_max=dropped=0;reader_min=UINT64_MAX;frame=0;last_rc=0;++generation;sampling_open=enabled;accepting=enabled;
 }
 extern "C" void r0s_start(R0CpuSample* s,unsigned route,unsigned opcode,uint64_t ticket) noexcept {
  if(!accepting||!s||route>=4||opcode>=258)return;
@@ -81,22 +81,22 @@ extern "C" void r0s_start(R0CpuSample* s,unsigned route,unsigned opcode,uint64_t
  ++bins[s->key].selected;++outstanding;s->flags=1;r0s_resume(s);
 }
 extern "C" void r0s_resume(R0CpuSample* s) noexcept {
- if(!s||!(s->flags&1)||s->generation!=generation.load()||!open||s->flags&4)return;
+ if(!s||!(s->flags&1)||s->generation!=generation.load()||!sampling_open||s->flags&4)return;
  auto r=read_cpu();if(r.rc){s->flags|=4;return;}
  if(s->frequency&&(s->frequency!=r.frequency||s->handle!=r.handle)){s->flags|=4;return;}
  s->frequency=r.frequency;s->handle=r.handle;s->start=r.ticks;s->flags|=2;
 }
 extern "C" void r0s_pause(R0CpuSample* s) noexcept {
- if(!s||!(s->flags&2)||s->generation!=generation.load()||!open)return;
+ if(!s||!(s->flags&2)||s->generation!=generation.load()||!sampling_open)return;
  auto r=read_cpu();s->flags&=~2u;
  if(r.rc||r.frequency!=s->frequency||r.handle!=s->handle||r.ticks<s->start){s->flags|=4;return;}
  s->ticks+=r.ticks-s->start;
 }
 extern "C" void r0s_stop(R0CpuSample* s) noexcept {
  if(!s||!(s->flags&1)||s->generation!=generation.load())return;
- r0s_pause(s);--outstanding;
- std::lock_guard<std::mutex> g(mutex);
- if(open){auto& b=bins[s->key];
+ r0s_pause(s);
+ std::lock_guard<std::mutex> g(mutex);--outstanding;
+ if(sampling_open){auto& b=bins[s->key];
   if(s->flags&4)++b.bad;
   else if(s->frame!=frame.load())++b.boundary;
   else {++b.valid;b.ticks+=s->ticks;b.squares+=double(s->ticks)*s->ticks;frequency=s->frequency;
@@ -104,9 +104,9 @@ extern "C" void r0s_stop(R0CpuSample* s) noexcept {
  }
  s->flags=0;
 }
-extern "C" void r0s_frame() noexcept {if(open&&frame.fetch_add(1)+1>=3)accepting=false;}
+extern "C" void r0s_frame() noexcept {if(sampling_open&&frame.fetch_add(1)+1>=3)accepting=false;}
 extern "C" void r0s_end_capture() noexcept {
- accepting=false;std::lock_guard<std::mutex> g(mutex);if(!open.exchange(false))return;
+ accepting=false;std::lock_guard<std::mutex> g(mutex);if(!sampling_open.exchange(false))return;
  FILE* f=fopen(path.c_str(),"wx");if(!f){fprintf(stderr,"T3039 CPU_WRITE_FAILED %s\n",path.c_str());return;}
  fprintf(f,"{\"schema\":1,\"provider\":\"%s\",\"frequency_hz\":%" PRIu64 ",\"period_packets\":%u,\"selection\":\"Bernoulli xorshift64 p=1/period; not a fixed-time sampler\",\"seed\":%" PRIu64 ",\"read_calls\":%" PRIu64 ",\"read_failures\":%" PRIu64 ",\"last_result\":%u,\"reader_wall_ns\":%" PRIu64 ",\"reader_wall_min_ns\":%" PRIu64 ",\"reader_wall_max_ns\":%" PRIu64 ",\"outstanding_samples\":%" PRIu64 ",\"dropped_observation_records\":%" PRIu64 ",\"opcodes\":[",
 #ifdef __SWITCH__
