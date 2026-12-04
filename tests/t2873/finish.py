@@ -1,0 +1,28 @@
+"""Bind the initial executable C++ tree and full emitted-source inventory."""
+from pathlib import Path
+import subprocess,json,hashlib,datetime,shutil,re
+W=Path(__file__).resolve().parents[2];O=Path('V:/masseffect/me1-sw2/out/t2873');M=W/'metadata/tasks/T2873';M.mkdir(parents=True,exist_ok=True)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=W,text=True).strip()
+source={}
+for p in sorted((W/'tests/t2873').glob('*')):
+ if not p.is_file():continue
+ gp=p.relative_to(W).as_posix();blob=subprocess.check_output(['git','show',commit+':'+gp],cwd=W);h=hashlib.sha256(blob).hexdigest();assert sha(p)==h,gp;source[gp]=h
+identity=json.loads((O/'identity.json').read_text());report=json.loads((O/'generated/coverage.json').read_text());execution=json.loads((O/'execution.json').read_text())
+module=O/'module/tests/t2548/historical';assert sha(module/'cmd/corpus/main.go')==sha(W/'tests/t2873/corpus.go')
+for n in ['machine.h','bank.cpp']:assert sha(O/'generated'/n)==sha(W/'tests/t2873'/n)
+# The synthetic import roots have no x86 PC comments and must not be silently omitted.
+p=Path('V:/masseffect/me1-sw2/out/t2354-f41/sources/guest_modules_synth.s');text=p.read_text();synthetic=re.findall(r'^_fn_(0x[0-9a-f]+):$',text,re.M);assert len(synthetic)==5201
+nm=subprocess.check_output(['wsl','-d','Ubuntu','--','nm','-C','/mnt/v/masseffect/me1-sw2/out/t2873/qemu.elf'],text=True)
+forbidden=['dispatch_guest','_recomp_call_shim','lift_call','t2581_dispatch','t2581_guest_entry','g_dispatch_l1']
+assert not any(x in nm for x in forbidden)
+(O/'symbol-audit.txt').write_text('Absent own ARM bridges: '+', '.join(forbidden)+'\n')
+summary={k:report[k] for k in ['Files','Instructions','Generated','Rejected','DecodeMismatch','Errors']}
+summary.update(functions=len(report['Functions']),synthetic_roots=len(synthetic),total_roots=len(report['Functions'])+len(synthetic),rejected_functions=[f for f in report['Functions'] if f['Rejected']],function_status='Lifter output only; emitted C++ corpus has NOT all been compiled or executed',executed_game_entries=['0x1753e10','0xe90700'],compiled_not_executed=['0x771910'],executed_game_pcs=109,callback_fixture_pcs=1)
+arch=dict(task='T2873',base='d756acd9ad3ba0cab0877cafb0dec3c987e0f774',accepted='F4-V1+T2592 / out/t2643/identity.json',reuse=dict(emitter_commit=identity['historical_commit'],origin='Preserved D PS4Recomp Go C emitter/lifter; GPL-2.0-or-later; vendored x/arch BSD license retained',runtime_contract='79dc27be:metadata/tasks/T2875/runtime-renderer-map.json',callbacks='0984022c:metadata/tasks/T2876/contracts.json',pipeline='a91f1dd1:scripts/t2874/recipe.md',github_report='Pending Investigator report; no external replacement chosen or downloaded'),implemented=['Corpus-wide decode against pinned image and exact original instruction text','C++ transitions carry explicit GuestContext and checked unaligned memory arena','CALL pushes guest return address; RET reads it; direct/indirect calls return to C++ scheduler without host recursion','Quota resumes explicit PC; no old ARM guest fallback; missing targets fail closed','Executable full parent/child control-flow tree and explicit C++ callback fixture'],next_required=['Decode INSERTQ from coherent current decoder and prove 3 affected instructions','Port two RDTSC helpers and RET-immediate semantics without ARM bridge fallback','Emit 5201 synthetic roots through typed HLE handler; retain route capture/invalidation/result hooks','Build exact PC-to-chunk registry and coherent callback/thread entry ABI; no register-ABI function pointers','Use current accepted-context flags/SIMD/x87/TLS semantics; historical GuestContext is NOT ABI-compatible with LiftGuestContext','Preserve T2592 effective flags, PF/AF, atomics/TSO, preemptive quota, FP environment, nonlocal return and exceptions','Add reentrant callbacks/fiber suspension per T2876; platform stack switching remains a dependency until replaced','Compile and execute all emitted chunks with exact imports and jump-table targets; emission counts alone do not prove coverage','Pass corrected runtime/corpus differential QEMU gates, then Thor and physical acceptance'],limits=['Not an integrated emulator or game boot; no full corpus execution or parity claim','Instruction-step dispatch is a correctness starting point; block coalescing/direct compiled calls needed before performance candidate','Only generated guest tree and test callback are C++ only; libc/toolchain contain their own assembly','Native and QEMU directed expected-results bank is not F4 state equivalence or graphics validation','No renderer change, integration, NRO, FTP or performance gain claimed'])
+(M/'architecture.json').write_text(json.dumps(arch,indent=2)+'\n');(M/'coverage.json').write_text(json.dumps(summary,indent=2)+'\n')
+artifacts={p.name:dict(sha256=sha(p),bytes=p.stat().st_size) for p in O.iterdir() if p.is_file() and p.suffix in ['.elf','.json','.log','.txt']}
+generated={p.name:dict(sha256=sha(p),bytes=p.stat().st_size) for p in (O/'generated').glob('*') if p.is_file()}
+(O/'generated-manifest.json').write_text(json.dumps(generated,indent=2)+'\n')
+receipt=dict(task='T2873',status='FIRST_EXECUTABLE_CPP_TREE_FULL_EMISSION_NOT_FULL_CORPUS_PARITY',source_commit=commit,source_blobs=source,summary=summary,runs=execution['runs'],artifacts=artifacts,generated_manifest_sha256=sha(O/'generated-manifest.json'),synthetic_sha256=sha(Path('V:/masseffect/me1-sw2/out/t2354-f41/sources/guest_modules_synth.s')),utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+(M/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');(O/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(summary,indent=2))
