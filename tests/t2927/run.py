@@ -49,10 +49,10 @@ for j,t in enumerate([0xfffffff0,0x100000020]):
 assert body.count('dmb ish')==2
 (O/'reference.S').write_text('.arch armv8.4-a\n.text\n.global _fn_0x67850\n'+body)
 compiled={p.name:sha(p) for p in O.iterdir() if p.suffix in ('.h','.cpp','.S')}
-cc=['wsl','-d','Ubuntu','--','/usr/lib/llvm-19/bin/clang++','--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-std=c++17','-O2','-nostdinc++','-nostdlib++','-fno-exceptions','-fno-rtti','-fno-strict-aliasing','-static','-march=armv8.4-a','-DT2927_INJECT','-I'+linux(O)]
+cc=['wsl','-d','Ubuntu','--','/usr/lib/llvm-19/bin/clang++','--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-std=c++17','-O2','-nostdinc++','-nostdlib++','-fno-exceptions','-fno-rtti','-fno-strict-aliasing','-static','-march=armv8.4-a','-DT2920_INJECT','-I'+linux(O)]
 cmd('build-arm64',cc+[linux(O/n) for n in ['bank.cpp','clock.cpp','reference.S','bridge.S','guest_context.S']]+['-o',linux(O/'paired.elf')])
 # Compile the production counter provider separately: injection is bank-only.
-cmd('build-production-clock',[x for x in cc if x!='-DT2927_INJECT']+['-c',linux(O/'clock.cpp'),'-o',linux(O/'production-clock.o')])
+cmd('build-production-clock',[x for x in cc if x!='-DT2920_INJECT']+['-c',linux(O/'clock.cpp'),'-o',linux(O/'production-clock.o')])
 a=cmd('qemu',['wsl','-d','Ubuntu','--','qemu-aarch64-static','-cpu','max',linux(O/'paired.elf')]);b=cmd('qemu-repeat',['wsl','-d','Ubuntu','--','qemu-aarch64-static','-cpu','max',linux(O/'paired.elf')]);assert a==b
 assert all(sha(O/n)==h for n,h in compiled.items())
 preserved={}
