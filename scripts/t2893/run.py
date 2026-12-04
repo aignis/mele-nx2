@@ -1,5 +1,6 @@
 from pathlib import Path
-import argparse,subprocess,json,hashlib,time
+import argparse,subprocess,json,hashlib,time,resource
+resource.setrlimit(resource.RLIMIT_CORE,(0,0))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 p=argparse.ArgumentParser();p.add_argument('--git',default='git');p.add_argument('--git-repo');p.add_argument('--repo',type=Path,required=True);p.add_argument('--inputs',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--build',type=Path,required=True);p.add_argument('--candidate',type=Path);p.add_argument('--helpers-commit');p.add_argument('--resume-flags',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);a.build.mkdir(parents=True,exist_ok=True)
 gitrepo=a.git_repo or str(a.repo);src=a.repo/'scripts/t2893';commit=subprocess.check_output([a.git,'-C',gitrepo,'rev-parse','HEAD'],text=True).strip();assert not subprocess.check_output([a.git,'-C',gitrepo,'status','--porcelain'])
