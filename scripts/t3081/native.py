@@ -1,0 +1,4 @@
+from pathlib import Path
+import subprocess,hashlib,json
+W=Path(__file__).resolve().parents[2];O=Path('/mnt/v/masseffect/me1-sw2/out/t3081/bank');B=Path('/home/icasula/e2-build-t3081');B.mkdir(parents=True,exist_ok=True);cmd=['gcc','-O2','-pthread',str(W/'scripts/t3081/counter_test.c'),'-o',str(B/'counter-test')];subprocess.run(cmd,check=True);p=subprocess.run([str(B/'counter-test')],capture_output=True,text=True);(O/'native-counter.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();(O/'native-counter.json').write_text(json.dumps(dict(status='PASS_EIGHT_NATIVE_THREADS',command=cmd,sources={str(p.relative_to(W)):sha(p) for p in [W/'scripts/t3081/counter_test.c',W/'scripts/t3081/counters.c']},binary_sha256=sha(B/'counter-test')),indent=2));print(p.stdout)
