@@ -1,0 +1,43 @@
+{
+  "schema": "CP_BREAKDOWN_V1_DRAFT",
+  "status": "CORE_ONLY_NOT_EMITTED_YET",
+  "clock": "CP ThreadTickCount Total; raw uint64 ticks; conversion only in reader",
+  "scope_names": [
+    "gap",
+    "rest",
+    "packet_exclusive",
+    "draw_exclusive",
+    "OnSubmit",
+    "Flush",
+    "instrumentation"
+  ],
+  "identity": [
+    "generation",
+    "ticket",
+    "packet_id",
+    "draw_id",
+    "route",
+    "opcode",
+    "command_capacity",
+    "dynamic_count",
+    "emitted",
+    "resolved"
+  ],
+  "aggregates": "generation/ticket/route/opcode: ticks, wall_ns, intervals by exclusive scope; packet/draw call/emitted/omitted counts; indirect capacity is an upper bound, not observed GPU draws",
+  "global_reconciliation": "sum(scope_ticks)==last.cpu_ticks-first.cpu_ticks; sum(scope_wall_ns)==last.wall_ns-first.wall_ns, exactly; no rounding subtraction",
+  "bounds": {
+    "tickets": 3,
+    "identity_rows": 262144,
+    "opcode_keys_per_ticket": 1032
+  },
+  "invalidations": [
+    "counter overflow",
+    "identity capacity",
+    "unselected ticket",
+    "invalid CPU read/handle/frequency/monotonicity",
+    "transition left open",
+    "draw result missing or duplicated",
+    "cut",
+    "loss via caller invalid flag"
+  ]
+}
