@@ -48,6 +48,7 @@ result=dict(task='T2819',status='MEASURED_DIAGNOSTIC_ONLY',utc=datetime.datetime
  'Snapshots are read-only sequential non-atomic reads; counter intervals bracket performance snapshots and differ by their observer overhead. Completed calls only; boundary-spanning calls can include time outside window.',
  'Per-handler cpu_ms_frame uses the corresponding performance-window flips and is approximate because counter/performance boundaries differ; raw per-call CPU and counts remain the primary instrumented measurements.',
  'DVFS observed, not locked. OFF/ON/OFF reveals variation/drift but does not permit subtracting a universal per-call diagnostic cost.',
+ 'Observed policy7 median differs: OFF 1843200kHz versus ON 3187200kHz. ON/OFF CPU deltas are whole-experiment perturbations including DVFS, not a pure fixed-frequency probe tax. Clean uninstrumented per-handler attribution is unavailable from this experiment.',
  'Thor CPU bank, not Switch performance, GPU time or rendered FPS. No optimization or NRO. Inherited objects conserved by hash, source-object coverage partial.',
  'Initial failed pre-window attempt preserved in run-0-off; no completed measurement windows discarded. Reducer identity comes from first measured boundary; transient threads at stabilization-start are outside measured windows.'
  ],validation=read(O/'validation.json'),build=read(O/'build.json'))

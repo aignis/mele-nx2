@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-04T00:43:12.110711+00:00",
+  "free_bytes": {
+    "C": 255234490368,
+    "V": 167480655872
+  },
+  "df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  205G  752G  22% /\n",
+  "vhdx_status": "HKCU Lxss unavailable in this execution account; no VHDX operation performed"
+}

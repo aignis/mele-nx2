@@ -1,0 +1,16 @@
+{
+  "commit": "d2f2f573831a624bf89e4c14800ac149ea10e5a2",
+  "original_bridge_sha256": "2ed4847b524d63ddb0bc8bfa0d70b365b691f0c359d363d21c660b1ed4f26e70",
+  "transform_sha256": "5e37a42407ed6718bfd7925ef1481063d2e79d9ec67d1816de0be4c59b48b2a4",
+  "transformed_sha256": "f57dc50d0f46ac5abcc1d8d6c859f4c3f4d0f662ef5a365967b0a34cf0ffbdb0",
+  "status": "PARTIAL_DIAGNOSTIC",
+  "qemu": [
+    "off",
+    "on",
+    "off-extra",
+    "on-extra"
+  ],
+  "limits": [
+    "Inherited objects retained by hash; no full source-object provenance."
+  ]
+}
