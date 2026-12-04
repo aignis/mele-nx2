@@ -1,0 +1,71 @@
+{
+  "task": "T2976",
+  "status": "PASS_CONTINUOUS_BLOCK_PARITY",
+  "code_commit": "a523e8ec",
+  "base_commit": "500737d1ba97d9a69cf71e8cead74feb809b23a3",
+  "t2966_commit": "7486e6c38c4fedde0064e20fa4c602b0f99e9793",
+  "receipt": {
+    "path": "out/t2976/receipt.json",
+    "sha256": "d066eeecc01ac4d8fffe27adf72335e3371a9f4677e09a633525703eca49caef"
+  },
+  "traces": {
+    "instruction": {
+      "path": "out/t2976/instruction-trace.txt",
+      "sha256": "ed8c5b135b680a29d2d37643c5f5a62c4624dde914e9dd609c4fd2bfeb93120b"
+    },
+    "block": {
+      "path": "out/t2976/block-trace.txt",
+      "sha256": "ed8c5b135b680a29d2d37643c5f5a62c4624dde914e9dd609c4fd2bfeb93120b"
+    }
+  },
+  "comparison": {
+    "16777219": {
+      "checkpoints": [
+        "CHECK quota=1008 consumed=16 callbacks=0 depth=0 skipped=0 rip=20 rsp=2faffd0 rbp=2fafff8 rax=0 rbx=2f00040 rcx=0 rdx=0 rsi=2f00040 rdi=1cf4860 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=0 sf=0 of=0",
+        "CHECK quota=950 consumed=74 callbacks=0 depth=0 skipped=0 rip=1cf49a0 rsp=2fafe70 rbp=2fafed8 rax=1234fedc5678ba90 rbx=2fafef0 rcx=0 rdx=1 rsi=2fafef0 rdi=2fafe80 r8=0 r9=0 r10=0 r11=0 r12=2f01000 r13=0 r14=2645c80 r15=2fafe80 cf=0 pf=0 af=0 zf=0 sf=0 of=0",
+        "CHECK quota=904 consumed=120 callbacks=0 depth=0 skipped=0 rip=1cf4a40 rsp=2faffb0 rbp=2faffc8 rax=1234fedc5678ba90 rbx=2645538 rcx=1234fedc5678ba90 rdx=2600080 rsi=2645c80 rdi=248d0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=0 sf=0 of=0",
+        "CHECK quota=904 consumed=120 callbacks=0 depth=0 skipped=0 rip=74 rsp=2faffb8 rbp=2faffc8 rax=0 rbx=2645538 rcx=1234fedc5678ba90 rdx=2600080 rsi=2645c80 rdi=248d0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=0 sf=0 of=0",
+        "CHECK quota=896 consumed=128 callbacks=0 depth=0 skipped=0 rip=2c0e0 rsp=2faffb0 rbp=2faffc8 rax=2c0e0 rbx=2645530 rcx=1234fedc5678ba90 rdx=2600080 rsi=2645c80 rdi=248d0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=1 pf=0 af=0 zf=0 sf=0 of=0",
+        "CHECK quota=866 consumed=158 callbacks=0 depth=0 skipped=0 rip=74 rsp=2faffb8 rbp=2faffc8 rax=1000003 rbx=2645530 rcx=1234fedc5678ba90 rdx=2600080 rsi=2645c80 rdi=248d0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=1 sf=0 of=0"
+      ],
+      "stack_snapshots": 6,
+      "factors": "FACTORS hz=16777219 30888887 337ffffc 3879fffc 3d7423fc 426e6b24 30888887 337ffffc 3879fffc 3d7423fc 426e6b24",
+      "callbacks": 0,
+      "pending": 3,
+      "hle_observer_events": 20
+    },
+    "1000000000": {
+      "checkpoints": [
+        "CHECK quota=1008 consumed=16 callbacks=0 depth=0 skipped=0 rip=20 rsp=2faffd0 rbp=2fafff8 rax=0 rbx=2f00040 rcx=0 rdx=0 rsi=2f00040 rdi=1cf4860 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=0 sf=0 of=0",
+        "CHECK quota=950 consumed=74 callbacks=0 depth=0 skipped=0 rip=1cf49a0 rsp=2fafe70 rbp=2fafed8 rax=1234fedc5678ba90 rbx=2fafef0 rcx=0 rdx=1 rsi=2fafef0 rdi=2fafe80 r8=0 r9=0 r10=0 r11=0 r12=2f01000 r13=0 r14=2645c80 r15=2fafe80 cf=0 pf=0 af=0 zf=0 sf=0 of=0",
+        "CHECK quota=904 consumed=120 callbacks=0 depth=0 skipped=0 rip=1cf4a40 rsp=2faffb0 rbp=2faffc8 rax=1234fedc5678ba90 rbx=2645538 rcx=1234fedc5678ba90 rdx=2600080 rsi=2645c80 rdi=248d0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=0 sf=0 of=0",
+        "CHECK quota=904 consumed=120 callbacks=0 depth=0 skipped=0 rip=74 rsp=2faffb8 rbp=2faffc8 rax=0 rbx=2645538 rcx=1234fedc5678ba90 rdx=2600080 rsi=2645c80 rdi=248d0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=0 sf=0 of=0",
+        "CHECK quota=896 consumed=128 callbacks=0 depth=0 skipped=0 rip=2c0e0 rsp=2faffb0 rbp=2faffc8 rax=2c0e0 rbx=2645530 rcx=1234fedc5678ba90 rdx=2600080 rsi=2645c80 rdi=248d0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=1 pf=0 af=0 zf=0 sf=0 of=0",
+        "CHECK quota=866 consumed=158 callbacks=0 depth=0 skipped=0 rip=74 rsp=2faffb8 rbp=2faffc8 rax=3b9aca00 rbx=2645530 rcx=1234fedc5678ba90 rdx=2600080 rsi=2645c80 rdi=248d0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=0 r14=1 r15=2f00008 cf=0 pf=0 af=0 zf=1 sf=0 of=0"
+      ],
+      "stack_snapshots": 6,
+      "factors": "FACTORS hz=1000000000 2d929a00 3089705f 358637bd 3a83126f 3f800000 2d929a00 3089705f 358637bd 3a83126f 3f800000",
+      "callbacks": 0,
+      "pending": 3,
+      "hle_observer_events": 20
+    }
+  },
+  "stats": {
+    "instructions": 181,
+    "linear_instructions": 134,
+    "grouped_entries": 134,
+    "max_run": 12
+  },
+  "recipe": "python3 scripts/t2976/run.py --commit a523e8ec --out /mnt/v/masseffect/me1-sw2/out/t2976-repeat",
+  "limits": [
+    "No full boot, Switch or performance claim.",
+    "Stack comparison includes every byte in 2fae000..2fb0000 at six common boundaries.",
+    "HLE observer compares entry/return events; quota is compared at common run_until boundaries.",
+    "Extra observer boundary 24b23 preserves T2966 tail assertion; existing bodies and providers retained."
+  ],
+  "disk": {
+    "utc": "2026-12-04T08:39:22.625098+00:00",
+    "C_free": 258944057344,
+    "V_free": 153853886464
+  }
+}
