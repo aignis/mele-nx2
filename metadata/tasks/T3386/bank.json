@@ -1,0 +1,86 @@
+{
+  "task": "T3386",
+  "runtime_commit": "8cfb2700c0773367b1e521e9f89ada17dac2f02f",
+  "base": "F4-V1+T2592",
+  "base_elf_sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
+  "candidate_elf_sha256": "201cbb4d231d6bf23a2fb5aa31b1a822717812b8561a3ddcb329c4d115d79f89",
+  "sources": [
+    {
+      "base_commit": "67a98c2b",
+      "base_path": "scripts/t2039/lift_threads.c",
+      "base_sha256": "0094c9688fe152bd007005aed373d5ce60c2f9c62a4410880ad66be08b74c3a9",
+      "source_sha256": "f399d7ae2e9fbb8c4d319a53a885e7f2a7a6d6cbee83422bf5793e2381b55ec1",
+      "patch_sha256": "c1868dd7c2d4c89ab2b3538b9c438520052f98433351d4e69996969f18fe4f2e"
+    },
+    {
+      "base_commit": "1327ce31232a0732fcbafe3d5c27363252d86aa6",
+      "base_path": "scripts/t2039/sw_libc_shims.c",
+      "base_sha256": "e4b41a879c6467e9c251628447ff46f5ffbb6722897a73735cc88c23d9fce4fa",
+      "source_sha256": "5271a5d4a7d6235df70f8314787d59a30d8101b6ff7ae9695a50694f4fbb1e87",
+      "patch_sha256": "c83bf339dc62605dfb0093a3347b47e653c807202d7b907e711ff1ec0272add6"
+    }
+  ],
+  "qemu": {
+    "off": {
+      "log_sha256": "f5e85b43e6d2abe7f460ebd53e6b7450ad14653e5c8239d2c9f8a1e513e41ca1",
+      "order": "ORDER on=0 counts=30,30,30 prefix=0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,",
+      "passed": true
+    },
+    "on": {
+      "log_sha256": "1a988f37574affb7be999adc6f8b46bd615b8455af48965c41595e6c9d240431",
+      "order": "ORDER on=1 counts=30,30,90 prefix=2,0,2,1,2,2,0,2,1,2,2,0,2,1,2,2,0,2,1,2,",
+      "passed": true
+    }
+  },
+  "switch": {
+    "task": "T3386",
+    "status": "PASS_NEW_SWITCH_OBJECTS_NOT_NRO",
+    "commit": "8cfb2700c0773367b1e521e9f89ada17dac2f02f",
+    "selector": "ME1_COOP_DRAW_PRIORITY=1; source default OFF",
+    "objects": [
+      {
+        "name": "lift_threads",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3386/switch-lift_threads.o",
+        "sha256": "bf255821827443ecd7e0a534fe47074fb8b5b3e89a715d9abc68944dd3505eb2",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t3386/switch-lift_threads.receipt.json",
+        "receipt_sha256": "668f76cca6585b0b26b00c5eb4084893eaffbbf7e91f3cb381d4170aadbe5df1",
+        "sources_headers": 23,
+        "source_commit": "8cfb2700c0773367b1e521e9f89ada17dac2f02f"
+      },
+      {
+        "name": "sw_libc_shims",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3386/switch-sw_libc_shims.o",
+        "sha256": "552013355eabbb868b577ac8792a75424d77f31c43d34b2366008911ecd7e8b8",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t3386/switch-sw_libc_shims.receipt.json",
+        "receipt_sha256": "3bc333e32cdd56d5f0bdbb19f5f0899ce2b036afd3d049d1ea5d743586150edf",
+        "sources_headers": 12,
+        "source_commit": "8cfb2700c0773367b1e521e9f89ada17dac2f02f"
+      }
+    ],
+    "archive": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3386/libt3386-runtime.a",
+      "sha256": "74a35dfb7f9bfb18c9e993e9c0ae80e8c90584c0d200eacdbb48e2deb85ec953",
+      "members": [
+        "switch-lift_threads.o",
+        "switch-sw_libc_shims.o"
+      ]
+    },
+    "control": "out/t3264/T3264-OFF-ME1.nro",
+    "control_sha256": "92df15994906d3a939c3ea4fbbb4b57a7919f9cd1586b2e63cae67b8e746782f",
+    "limits": [
+      "Replace only corresponding objects in E2 composition. Preserve all other selected control objects.",
+      "Native-2core flags retained; cooperative fiber path only active in cooperative mode.",
+      "No NRO, final ISA or IME gate verdict."
+    ]
+  },
+  "excludes": "No N1.1 parking or semaphore-condition deltas",
+  "rejected_attempt": {
+    "path": "out/t3386/rejected-name-on",
+    "reason": "Selector ON but name matches=0 and priority turns=0; not counted as a valid ON window"
+  },
+  "limits": [
+    "Directed QEMU gate only; not game IME.",
+    "Cooperative Thor native_threads=0 on both sides; no comparison against historical native throughput.",
+    "Switch inherited native flags preserved; cooperative priority is inactive in native mode."
+  ]
+}
