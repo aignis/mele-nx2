@@ -1,11 +1,44 @@
 {
   "task": "T3034",
-  "status": "QEMU_BLOCKED_CPU_CONVERSION_CONDITIONAL",
+  "status": "QEMU_PASS_CPU_CONVERSION_CONDITIONAL",
   "NRO_sha256": "54403c9511ee634879e92efc6a73b82d5a0d06165a4f6268e40cfd7c0bbe5c0f",
   "qemu": {
-    "command": [],
-    "run": [],
-    "stdout": "Cross g++ absent; clang/libc++ lacks std::stop_source. Exact candidate bank could not compile; logs preserved.",
+    "command": [
+      "clang++-19",
+      "--target=aarch64-linux-gnu",
+      "-std=c++20",
+      "-O2",
+      "-pthread",
+      "-nostdinc++",
+      "-isystem",
+      "/home/icasula/e3-t235-arm-toolchain/root/usr/aarch64-linux-gnu/include/c++/13",
+      "-isystem",
+      "/home/icasula/e3-t235-arm-toolchain/root/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+      "-isystem",
+      "/home/icasula/e3-t235-arm-toolchain/root/usr/aarch64-linux-gnu/include/c++/13/backward",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/t3030/source/test_timestamp.cpp",
+      "-o",
+      "/tmp/me1-build/t3034/test.o"
+    ],
+    "link": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-pthread",
+      "/tmp/me1-build/t3034/test.o",
+      "/home/icasula/e3-t235-arm-toolchain/root/usr/lib/gcc-cross/aarch64-linux-gnu/13/libstdc++.a",
+      "-lm",
+      "-o",
+      "/tmp/me1-build/t3034/test"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/tmp/me1-build/t3034/test"
+    ],
+    "returncode": 0,
+    "stdout": "PASS 20 epochs; ticket/availability gates; alternating availability; same-query delayed delta; changed query rejection; cancellation; exhaustion/reuse/generation; synthetic wrap; 800MHz\n",
     "test_sha256": "1a52b001f621919b7751e1c310ed195f055ed10fc1dd1a6237240b5f0fc233fc"
   },
   "clock": {
