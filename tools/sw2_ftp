@@ -1152,12 +1152,72 @@ def cmd_probe_profile(args):
     return 0 if receipt['complete'] else 3
 
 
+def cmd_collect_gpu_restore(args):
+    output=Path(args.output).resolve();output.mkdir(parents=True,exist_ok=False)
+    receipt=dict(task='T3114',complete=False,closed=False,runs=[],external=[],actions=[])
+    ftp=None
+    def save():write_json(output/'receipt.json',receipt)
+    try:
+        baseline=json.loads(Path(args.baseline).read_text())
+        if any(x['exists'] for x in baseline['originals']):raise ValueError('This restore requires all-absent baseline')
+        ftp=ftp_connect(args.host,args.port,args.timeout);receipt['connections']=1;save()
+        for directory in ['/switch','/me1']:
+            entries=directory_entries(ftp,directory)
+            receipt.setdefault('inventory',{})[directory]=entries;save()
+            for ent in entries:
+                name=ent['name'];remote=directory+'/'+name
+                if not (name.startswith(('gpu-scale','t3030','t2994-profiler.log'))):continue
+                if ent['directory']:
+                    records=[];download_tree(ftp,remote,output/'external'/directory.strip('/')/name,records)
+                    if not records or not all(x['complete'] and x['verified'] for x in records):raise ValueError('External tree unverified: '+remote)
+                    verify_inventory(ftp,remote,records);receipt['external'].extend(records)
+                else:
+                    rec=download_file(ftp,remote,output/'external'/directory.strip('/')/name,{'bytes':ent['bytes']})
+                    if not rec['complete'] or not rec['verified']:raise ValueError('External file unverified: '+remote)
+                    receipt['external'].append(rec)
+                save()
+        nro=Path(args.nro);build=nro.read_bytes()[64:80].hex();root='/me1/runs/'+build
+        builds=directory_entries(ftp,'/me1/runs')
+        if any(x['name']==build and x['directory'] for x in builds):
+            for ent in directory_entries(ftp,root):
+                if not ent['directory']:continue
+                remote=root+'/'+ent['name'];records=[];local=output/'runs'/build/ent['name']
+                download_tree(ftp,remote,local,records)
+                run=dict(remote=remote,local=str(local),files=records,verified=False,archived=False);receipt['runs'].append(run);save()
+                if not records or not all(x['complete'] and x['verified'] for x in records):raise ValueError('Run unverified')
+                verify_inventory(ftp,remote,records);run['verified']=True;save()
+                run['destination']=archive_run(ftp,remote);run['archived']=True;save()
+        for rec in baseline['originals']:
+            remote=rec['remote'];parent=posixpath.dirname(remote);name=posixpath.basename(remote);names=list_entries(ftp,parent)
+            if name in names:
+                backup=download_file(ftp,remote,output/'config'/name)
+                if not backup['complete']:raise ValueError('Config backup incomplete')
+                dest=remote+'.saved-T3114-applied'
+                if posixpath.basename(dest) in names:raise ValueError('Backup collision')
+                cwd_components(ftp,parent);ftp.rename(name,dest);receipt['actions'].append(dict(source=remote,destination=dest,backup=backup));save()
+        receipt['final_inventory']={d:list_entries(ftp,d) for d in ['/switch','/me1']}
+        for rec in baseline['originals']:
+            if posixpath.basename(rec['remote']) in receipt['final_inventory'][posixpath.dirname(rec['remote'])]:raise ValueError('Restore absence mismatch')
+        receipt['restored_all_four_absent']=True;receipt['complete']=True
+    except (OSError,EOFError,ftplib.Error,ValueError,KeyError) as exc:
+        receipt['error']=f'{type(exc).__name__}: {exc}';print(receipt['error'],file=sys.stderr)
+    finally:
+        if ftp is not None:
+            try:ftp.quit()
+            finally:ftp.close();receipt['closed']=True
+        receipt['ended']=datetime.datetime.now(datetime.timezone.utc).isoformat();save()
+    return 0 if receipt['complete'] and receipt['closed'] else 3
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sw2_ftp", description="Switch 2 (kaiHEN) FTP CLI (never deletes remote files)")
     p.add_argument("--host", default=DEFAULT_HOST, help=f"FTP host (default: {DEFAULT_HOST})")
     p.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"FTP port (default: {DEFAULT_PORT})")
     p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
     sub = p.add_subparsers(dest="cmd", required=True)
+    c=sub.add_parser('collect-gpu-restore',help='Collect standalone GPU evidence and finished runs, restore absent baseline')
+    c.add_argument('--nro',required=True);c.add_argument('--baseline',required=True);c.add_argument('--output',required=True)
+    c.set_defaults(func=cmd_collect_gpu_restore)
     pp = sub.add_parser('probe-profile', help='Activate/restore exact independent probe markers with verified originals and no deletion')
     pp.add_argument('--cp', action='store_true', help='Use bounded CP capture opt-in only')
     pp.add_argument('--calibration', action='store_true', help='Use calibration opt-in and quarantine autobench instead of independent probes')
