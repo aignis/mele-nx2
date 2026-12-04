@@ -1,0 +1,34 @@
+﻿BORRADOR LOCAL T3355 - LOTE MATINAL; identidades y puertas pendientes. No solicita ejecuciones nocturnas.
+Publicar solo pruebas con SHA final aprobado, cierre automatico acreditado y guia sin pendientes. Xbox permanece pausado.
+Mantener el mismo guardado de Normandy, camara, modo dock/portatil, alimentacion, ajustes y relojes efectivos en control y variantes. No mover personaje ni camara.
+
+MEDICION CONJUNTA ACTUAL - separada de las comparaciones de rendimiento
+1. Abrir [NRO_CONJUNTA_PENDIENTE], SHA [PENDIENTE], y cargar el guardado indicado.
+2. Abrir HUD con ZL+ZR+Minus 1 s; Opciones > Marcar tramo [A] UNA vez; cerrar HUD con B. No activar otras sondas.
+3. Seguir las fases y el progreso automaticos [FASES_DURACIONES_MENSAJES_PENDIENTES_DEL_COORDINADOR_FINAL]; no volver a marcar.
+4. Esperar al guardado y salida automaticos al lanzador [RESULTADO_Y_CIERRE_PENDIENTES_DE_BANCO]; ante error conservar imagen y estado, sin repetir.
+5. E4 verificara adquisicion cerrada, evidencia visual e identificacion contextual por separado; scene_ready desconocido no impide adquirir ni acredita contexto completo.
+
+CONTROL F4-V1+T2592 - diagnostico OFF
+1. Abrir [NRO_CONTROL_AUTOMATICO_APROBADO_PENDIENTE], SHA [PENDIENTE], y cargar el mismo guardado y camara.
+2. Con diagnostico OFF, abrir HUD; Opciones > Marcar tramo [A] UNA vez; cerrar HUD con B; no activar otras sondas.
+3. Mantenerse inmovil durante el intervalo automatico [DURACION_Y_PROGRESO_PENDIENTES_DEL_CONTROL_FINAL].
+4. Esperar a que guarde y vuelva automaticamente al lanzador [CIERRE_PENDIENTE_DE_BANCO]; ante error conservar imagen y estado, sin repetir.
+5. E4 conserva este run como control separado; no usar la captura conjunta para atribuir ganancia de rendimiento.
+
+VARIANTE AISLADA 1 - incluir solo si supera puertas
+1. Abrir [NRO_VARIANTE_1_PENDIENTE], SHA [PENDIENTE]; cambio aislado [PENDIENTE]; mismo guardado y camara que el control.
+2. Diagnostico OFF; HUD > Opciones > Marcar tramo [A] UNA vez; cerrar HUD con B.
+3. Mantenerse inmovil; intervalo y progreso automaticos identicos al control [PENDIENTE_DE_ACREDITAR].
+4. Esperar al guardado y salida automaticos al lanzador; ante error conservar imagen y estado, sin repetir.
+5. E4 recoge y compara este run separado con el control; conservar los ajustes y relojes efectivos registrados.
+
+VARIANTE AISLADA 2 - opcional, incluir solo si supera puertas
+1. Abrir [NRO_VARIANTE_2_PENDIENTE], SHA [PENDIENTE]; cambio aislado [PENDIENTE]; mismo guardado y camara que el control.
+2. Diagnostico OFF; HUD > Opciones > Marcar tramo [A] UNA vez; cerrar HUD con B.
+3. Mantenerse inmovil; intervalo y progreso automaticos identicos al control [PENDIENTE_DE_ACREDITAR].
+4. Esperar al guardado y salida automaticos al lanzador; ante error conservar imagen y estado, sin repetir.
+5. E4 recoge y compara este run separado con el control; conservar los ajustes y relojes efectivos registrados.
+
+ENTREGA E4: una conexion por lote mediante tools/sw2_ftp; verificar SIZE remoto y registrar inventario. Conservar referencia 133 y NRO de la guia activa; mover sobrantes a /switch/old por RNFR/RNTO, sin borrar. Recoger originales al terminar, verificar y archivar runs segun #739.
+Puertas: check_nro, revision, ISA y cobertura/cierre/progreso acreditados para cada SHA; QEMU puede correr durante la subida por #865, pero su fallo bloquea la prueba. No sustituir la conjunta actual por T3280. No mezclar ni activar configuraciones pendientes sin validacion final.
