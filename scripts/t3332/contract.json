@@ -1,0 +1,22 @@
+{
+  "schema": "T3332-bank-evidence-v1",
+  "entry": "scripts/t3332/read.py:read(spec)",
+  "required": [
+    "identity",
+    "cuts",
+    "presentation_cuts",
+    "image",
+    "image_receipt",
+    "scene_receipt"
+  ],
+  "artifact_reference": {
+    "path": "absolute path",
+    "sha256": "SHA256 of original bytes"
+  },
+  "cuts": "four original endpoints C0..C3 with identical full phase identity and time_ns in presentation_cuts",
+  "image_receipt": "unmodified lift_capture_image_save scene.json; FNV1a64 RGB payload and separate SHA256 file reference",
+  "scene_receipt": "unclassified_pass_fixture; origin=3; physical_scene_verified=false; never scene_ready",
+  "output": "evidence_valid means bank artifact integrity only; scene_coverage and physical_scene_verified remain false",
+  "consumer_integration": "joint reader may call read(spec) as extension; existing shared T3299 reader does not consume these contracts yet",
+  "image_run": "scene.ppm/scene.json do not replace T3279 image_run telemetry intervals; that coverage remains separate"
+}
