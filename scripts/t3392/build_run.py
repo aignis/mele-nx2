@@ -16,7 +16,7 @@ def freeze(repo,commit,dest,paths):
 def cp(src,dst):
  dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst);origin[str(dst.resolve())]=origin[str(src.resolve())]
 for p in ['/mnt/c','/mnt/v','/tmp']:assert shutil.disk_usage(p).free>40*1024**3
-uc=git(UP,'rev-parse','HEAD').decode().strip();sc=git(SP,'rev-parse','HEAD').decode().strip();freeze(R,BASE,S,['renderer','runtime','scripts/t1987']);freeze(UP,uc,B/'upstream',['src']);freeze(SP,sc,N,['src','include'])
+uc=git(UP,'rev-parse','HEAD').decode().strip();sc=git(SP,'rev-parse','HEAD').decode().strip();freeze(R,BASE,S,['renderer','runtime','scripts/t1987']);freeze(UP,uc,B/'upstream',['src']);freeze(SP,sc,N,['src','include']);spirv=SP/'externals/SPIRV-Headers';spirvc=git(spirv,'rev-parse','HEAD').decode().strip();freeze(spirv,spirvc,N/'externals/SPIRV-Headers',['include'])
 for srcroot in [B/'upstream/src',S/'renderer/base133/base']:
  for p in srcroot.rglob('*'):
   if p.is_file():cp(p,T/p.relative_to(srcroot))
@@ -43,6 +43,10 @@ def build(job):
  for flag,val in [('-c',str(src)),('-o',str(obj)),('-MF',str(dep))]:cmd[cmd.index(flag)+1]=val
  layout=job['name'] in ['sirit/src/sirit.cpp','shader_recompiler/backend/spirv/spirv_emit_context.cpp']
  if layout:cmd.extend(['-Xclang','-fdump-record-layouts'])
+ rp=O/(name+'.receipt.json');dest=O/(name+'.o')
+ if rp.exists() and dest.exists():
+  prior=json.loads(rp.read_text());assert prior['command']==cmd and sha(dest)==prior['object']['sha256'];assert all(sha(x['local_path'])==x['sha256_after']==x['sha256_before']==x['git_blob_sha256'] for x in prior['sources']+prior['headers']);assert all(sha(x['path'])==x['sha256']for x in prior['uncredited_dependencies']);print('KEEP',job['name'],flush=True);return dict(name=job['name'],group=job['group'],path=str(dest),sha256=sha(dest),receipt=str(rp),receipt_sha256=sha(rp),old_object=job.get('old_object'),command=cmd)
+
  probe=cmd.copy();probe[probe.index('-c')]='-M';probe[probe.index('-o')+1]=str(obj.with_suffix('.probe'));p=subprocess.run(probe,cwd=U/'build',capture_output=True,text=True);assert p.returncode==0,(job['name'],p.stderr[-3000:])
  paths=[Path(x).resolve() for x in dep.read_text().replace('\\\n',' ').split(':',1)[1].split()if Path(x).is_file()];before={str(p):sha(p)for p in paths};headers=[];uncredited=[]
  for p in paths:
