@@ -1,3 +1,6 @@
+#ifndef T3363_SKIP_GC_LOG
+#define T3363_SKIP_GC_LOG 0
+#endif
 #include "blackbox116.h"
 #include "candidate115.h"
 #include "t1285_snapshot.h"
@@ -1109,9 +1112,11 @@ void BufferCache::RunGarbageCollector() {
         return ++count == 64;
     });
     if (retired) T292::RecordEvicted(retired);
+#if !T3363_SKIP_GC_LOG
     if (count) std::fprintf(stderr, "T292_GC blocks_before=%llu retired=%llu count=%u tick=%llu\n",
         (unsigned long long)before, (unsigned long long)retired, count,
         (unsigned long long)scheduler.CurrentTick());
+#endif
 }
 
 void BufferCache::TouchBuffer(const Buffer& buffer) {
@@ -2224,9 +2229,11 @@ void BufferCache::RunGarbageCollector() {
         return ++count == 64;
     });
     if (retired) T292::RecordEvicted(retired);
+#if !T3363_SKIP_GC_LOG
     if (count) std::fprintf(stderr, "T292_GC blocks_before=%llu retired=%llu count=%u tick=%llu\n",
         (unsigned long long)before, (unsigned long long)retired, count,
         (unsigned long long)scheduler.CurrentTick());
+#endif
 }
 
 void BufferCache::TouchBuffer(const Buffer& buffer) {
