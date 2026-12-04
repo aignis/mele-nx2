@@ -1,6 +1,6 @@
 {
   "task": "T3359",
-  "status": "DIRECTED_QEMU_PASS_AWAITING_EXACT_BASE_NRO_IME",
+  "status": "SWITCH_OBJECTS_DELIVERED_QEMU_CONTROL_AND_THOR_PAIRS_RUNNING",
   "implementation_commit": "52d4af7ee13b4f708d76349bf00d3b5202aeb599",
   "base": "F4-V1+T2592",
   "base_thor_sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
@@ -58,13 +58,15 @@
   },
   "thor_pairs": {
     "prepared": 8,
-    "executed": 0,
+    "executed": 2,
     "native_threads": 1,
-    "reason": "Preserve historical base native mode; this measures per-ID conditions only, cooperative parks are separately gated."
+    "reason": "Preserve historical base native mode; this measures per-ID conditions only, cooperative parks are separately gated.",
+    "state": "IN_PROGRESS"
   },
   "remaining": [
-    "Identify exact F4-V1+T2592 NRO and manifest for IME gate and isolated variant composition.",
-    "Run IME gate, then eight Thor pairs.",
+    "Complete matched control guest execution in QEMU; do not infer IME from directed banks.",
+    "Complete eight original T2592 on.link parent/child Thor pairs; same historical native mode.",
+    "E2 composes Switch; no NRO composed by E1.",
     "Existing global semaphore queue lock remains; full hito 5.1 is not closed."
   ],
   "recipe": [
@@ -78,7 +80,49 @@
     "out/t3359/sw_libc_shims.receipt.json"
   ],
   "limits": [
-    "No NRO, Switch archive, ISA or physical Switch claim.",
+    "New Switch objects and archive only; E2 owns final NRO, check_nro and final ISA.",
+    "IME unproven; comparison control is running with same QEMU recipe and assets.",
     "Historical inherited provenance gaps retained; no global provenance PASS."
-  ]
+  ],
+  "switch_objects": {
+    "task": "T3359",
+    "status": "PASS_NEW_SWITCH_OBJECTS_NOT_NRO",
+    "commit": "e1/t3359-coop-sema",
+    "selector": "ME1_COOP_SEMA_PARK=1; source default OFF",
+    "objects": [
+      {
+        "name": "lift_threads",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3359/switch-lift_threads.o",
+        "sha256": "41782d609ce2ca97bb035bbec83338750a4bac59b41a1474d7ae932da9aa4237",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t3359/switch-lift_threads.receipt.json",
+        "receipt_sha256": "c7ac5feb7c4b4e7e7138889dad49beb10b1e05e76f1c4b9e504adc34e16d7948",
+        "sources_headers": 23,
+        "source_commit": "e1/t3359-coop-sema"
+      },
+      {
+        "name": "sw_libc_shims",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3359/switch-sw_libc_shims.o",
+        "sha256": "e267767b28ee8bbc20e429e799cc15aac42fc28f5fce6a000df2caad0b318796",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t3359/switch-sw_libc_shims.receipt.json",
+        "receipt_sha256": "8193c4d8e26dc8d0940e9b9d319662390943aefba769f0733707ee4cb25e93e4",
+        "sources_headers": 12,
+        "source_commit": "e1/t3359-coop-sema"
+      }
+    ],
+    "archive": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3359/libt3359-runtime.a",
+      "sha256": "7fa0ff74154274f9d869395bdd04e9afea62e635f551dfc0a8787d41188d6bc9",
+      "members": [
+        "switch-lift_threads.o",
+        "switch-sw_libc_shims.o"
+      ]
+    },
+    "control": "out/t3264/T3264-OFF-ME1.nro",
+    "control_sha256": "92df15994906d3a939c3ea4fbbb4b57a7919f9cd1586b2e63cae67b8e746782f",
+    "limits": [
+      "Replace only corresponding objects in E2 composition. Preserve all other selected control objects.",
+      "Native-2core flags retained; cooperative fiber path only active in cooperative mode.",
+      "No NRO, final ISA or IME gate verdict."
+    ]
+  }
 }
