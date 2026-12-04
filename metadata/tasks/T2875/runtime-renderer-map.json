@@ -1,0 +1,165 @@
+{
+  "task": "T2875",
+  "scope": "initial local source analysis; no implementation, build, FTP or performance claim",
+  "source_commit": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "accepted_control": {
+    "receipt": "metadata/tasks/T2643/receipt.json",
+    "elf_sha256": "a7560d92cb6b665c592f2e8fb32ad5c32f91a46b4c6bff2f3d6ed299dd8ddd89"
+  },
+  "route": [
+    {
+      "area": "corpus",
+      "action": "replace",
+      "existing": "Generated ARM guest bodies and dispatch_gen/import/shim function tables",
+      "contract": "Generate C++ bodies with one explicit CPU context, guest arena and guest-address dispatch contract; regenerate tables coherently. No ARM-register ABI function pointer may be called as a C++ function.",
+      "evidence": "runtime/bare/guest_context.h"
+    },
+    {
+      "area": "context",
+      "action": "adapt",
+      "existing": "LiftGuestContext and per-thread activation/reset",
+      "contract": "Reuse semantic register/flag/SIMD/x87 storage. C++ needs static_assert compatibility and extern C declarations; existing _Static_assert headers are C-facing. Replace x16 getter convention with ordinary C accessor; arm_nzcv is an ARM boundary encoding, not the C++ flags truth.",
+      "evidence": "runtime/bare/guest_context.c"
+    },
+    {
+      "area": "HLE",
+      "action": "adapt",
+      "existing": "host_shim_hit_frame / me1_dispatch_external_c and LiftHleCall",
+      "contract": "Marshal guest registers/stack into the existing args[38] layout (RDI=args[5], RSI=args[4], RDX=args[3]); preserve FP result selector/bits and per-call ownership. Retain capture-before-HLE, routing and post-result invalidation. Do not call hle_dispatch alone and bypass these hooks.",
+      "evidence": "runtime/switch/source/lift_dispatch.c"
+    },
+    {
+      "area": "entry_callbacks",
+      "action": "replace",
+      "existing": "lift_call, call_guest_cb, call_guest_thread, dispatch_guest, trampoline",
+      "contract": "C++ entry/callback adapters must pass explicit context and arena, implement guest CALL/RET and indirect lookup, preserve guest stack/TLS/flags/FP results and terminal faults. Reuse HLE implementations, not ARM register-save wrappers.",
+      "evidence": "runtime/bare/guest_call.S"
+    },
+    {
+      "area": "threads",
+      "action": "adapt",
+      "existing": "lift_threads and ctx_switch",
+      "contract": "Keep scheduling, synchronization, native CP/audio threads and guest TLS. Replace guest register transport/entry ABI; host-stack fiber switching may remain as a small platform ASM dependency unless separately replaced. Plain C++ cannot suspend arbitrary host stacks.",
+      "evidence": "runtime/switch/source/lift_threads.c"
+    },
+    {
+      "area": "helpers",
+      "action": "replace",
+      "existing": "sw_trampoline and lift_dispatch_support, bink_yield/oodle_hle/spin_yield",
+      "contract": "Expose typed C++ semantic helpers for flags/SIMD/x87/atomic/unsupported operations, quota and decompression. Preserve fail-closed behavior; yield is not a memory fence. Existing C/C++ decompressor and HLE bodies reusable.",
+      "evidence": "runtime/switch/source/lift_dispatch_support.S"
+    },
+    {
+      "area": "memory",
+      "action": "reuse",
+      "existing": "guest arena, heap, import patching and invalidate hooks",
+      "contract": "Keep guest addresses as offsets/identities; translate with checked arena base. Preserve mapping/lifetimes and CPU-write notifications from libc/FIOS/unmap. New stores must obey the same coherency policy, not invalidate every store speculatively.",
+      "evidence": "runtime/switch/source/lift_videocore_invalidate.h"
+    },
+    {
+      "area": "graphics",
+      "action": "reuse",
+      "existing": "lift_videocore_bridge + lift_videoout + lift_render_job",
+      "contract": "Consume existing HLE route and ABI, no new renderer. Preserve paired DCB/CCB, bounded immutable capture under admission, ownership through CP ticket, buffer attributes, flip association and backpressure.",
+      "evidence": "runtime/switch/source/lift_videocore_abi.h"
+    },
+    {
+      "area": "video_core",
+      "action": "reuse",
+      "existing": "backend.cpp -> Liverpool -> Vulkan Rasterizer/Scheduler -> caches -> shader recompiler/SPIR-V -> Vulkan/OunceVK",
+      "contract": "Keep accepted F4-V1+T2592 renderer and driver binaries/layout together. Repository backend text is a source snapshot, not proof of effective binary revision: compose from accepted receipt/member hashes. No legacy replay fallback.",
+      "evidence": "renderer/switch_videocore/abi/backend.cpp"
+    }
+  ],
+  "assembly": [
+    {
+      "owner": "project guest ABI",
+      "files": [
+        "runtime/bare/trampoline.S",
+        "runtime/bare/dispatch_guest.S",
+        "runtime/bare/guest_call.S",
+        "runtime/bare/guest_context.S",
+        "runtime/bare/threads.S",
+        "runtime/bare/bink_yield.S",
+        "runtime/bare/oodle_hle.S",
+        "runtime/switch/source/lift_dispatch_support.S",
+        "runtime/switch/source/lift_spin_yield.S"
+      ],
+      "disposition": "replace guest-register contracts; host fiber primitive can remain explicitly scoped"
+    },
+    {
+      "owner": "project data/diagnostics/test or legacy",
+      "files": [
+        "runtime/bare/image_blob.S",
+        "runtime/bare/filelist_blob.S",
+        "runtime/bare/toc_blob.S",
+        "runtime/switch/source/nro_filelist.S",
+        "runtime/switch/source/lift_fixed720_probe.S",
+        "runtime/bare/guest_bridge.S",
+        "runtime/switch/source/lift_call.S",
+        "runtime/switch/source/lift_helper.S"
+      ],
+      "disposition": "data incbin is not guest execution; presence in tree is not evidence selected at final link; classify diagnostics/test/legacy by exact link map"
+    },
+    {
+      "owner": "external/toolchain",
+      "components": [
+        "devkitA64 GCC generated machine code and libgcc/unwind",
+        "libnx startup, TLS, SVC and platform primitives",
+        "libstdc++/newlib/libm/pthread support",
+        "OunceVK/libvulkan/libkaihen and dependencies"
+      ],
+      "disposition": "C++ PoC does not imply assembler-free executable. Preserve selected library hashes and audit final ISA, roots and ABI; do not rewrite platform or driver ASM. T2863 certifies only four inherited guard paths in its exact ELF, not arbitrary future builds."
+    }
+  ],
+  "graphics_api": [
+    "lift_vc_init",
+    "lift_vc_register_buffers",
+    "lift_vc_submit_gfx_capture",
+    "lift_vc_present",
+    "lift_vc_invalidate_memory",
+    "lift_vc_shutdown"
+  ],
+  "delivery_order": [
+    "E1 defines corpus C++ call/context/dispatch ABI and semantic helper coverage",
+    "Implement runtime boundary adapters including callbacks/threads; reuse HLE and graphics C ABI",
+    "E2 composes coherent generated tables and runtime against accepted renderer/driver; exclude obsolete guest ARM objects only after symbol coverage",
+    "Validate CPU semantics, HLE integer/FP callbacks/TLS, actual renderer submit/flip and final link/ISA before functional or performance acceptance"
+  ],
+  "limits": [
+    "No new GitHub recommendation: Investigator owns external research. Existing PS4Recomp attribution is in guest_context.h; no license equivalence asserted.",
+    "Makefile is inventory evidence only; effective link may use patched/inherited objects. Exact accepted map/receipt governs selection.",
+    "No claim that changing extension .c to .cpp replaces runtime ABI or proves complete instruction coverage."
+  ],
+  "evidence": {
+    "renderer/switch_videocore/abi/backend.cpp": "3a151666e3662725ecf7ca2a4b568b4076f35dc24d3a9a02864e026d750e9a20",
+    "runtime/bare/bink_yield.S": "35f0db3eaeb7c8499c72ac9333de5361bb4f437c5147003faa5a87eeffd3fbee",
+    "runtime/bare/dispatch_guest.S": "474a5cc89506fb82fee2df3a151b836e240c89c3162e4b1d4096e8188558f585",
+    "runtime/bare/filelist_blob.S": "ef94cb0eed1b8e988fcc60d2e25738afb65b121519a5f086b5e1c1e31ea0a9ce",
+    "runtime/bare/guest_bridge.S": "3c59389d053503ce5c9b5454f797a074ec075914cabc31ee9aa5cfe37e82ae5e",
+    "runtime/bare/guest_call.S": "0c8b967d6a0d6f4940269e87df7b94b1c08ad1d0797e00715e448f42fdeeb67d",
+    "runtime/bare/guest_context.S": "5f918b82b88366322130495be0a0101a3d766eeceea4eafe5651b41206baa3b2",
+    "runtime/bare/guest_context.c": "bb941159e422ca681d59af03d9dab4a0c0a073dca36253cdf1d79b783b342024",
+    "runtime/bare/guest_context.h": "f3e44c5b37707bbebc2de29b13d2e2794b7fd3116b4622bab40d4fc7ce9b7038",
+    "runtime/bare/image_blob.S": "188982661d59f1cff209841a6a13d57c741fbef5ae0e766c5ad39b416fcc64a7",
+    "runtime/bare/oodle_hle.S": "b4750d1756fabb31af51edb8515070366d6e65b6ed8075a4ad84a2ada4a7c9d5",
+    "runtime/bare/threads.S": "243100251020fc5d686bd7a1401995900e00a5e2aff0b303ebb01cb136b238fb",
+    "runtime/bare/toc_blob.S": "2a54f7ccf55bc0bfb6badcc8f58903b78a99795cee7ef74e10e021021d5465c5",
+    "runtime/bare/trampoline.S": "6c0edcde734892aaf408392000401b8b253a8538b29ef97ebe7d8f3e22b590a0",
+    "runtime/switch/source/lift_call.S": "0659083c52d7c232bd2261a09b6485183a4b0d8adec3fed24ce9829a5b638623",
+    "runtime/switch/source/lift_dispatch.c": "36a20b9cbd9ac66d81fe4ada888a9a581e55e58f0bf160214cdcdf7819a379df",
+    "runtime/switch/source/lift_dispatch_support.S": "288323b49ed8ff9a567b48f2bcff8458f437b605da14b559d82bc064535ef1a5",
+    "runtime/switch/source/lift_fixed720_probe.S": "24f5912abba2889d3c735c37666b8486ae613d2ea13291edf44df719d111deee",
+    "runtime/switch/source/lift_helper.S": "207eb78a0ed27d16530af866ceb61a1646742937603b99537fd557b91f070f9f",
+    "runtime/switch/source/lift_spin_yield.S": "e5682b44ecb6f370101f6758d9e78dd646eb73a39f912f1df34d1ff4b5625500",
+    "runtime/switch/source/lift_threads.c": "b56d0616788bae395ebe7f7cb44186845a91e581d66832c9fa20b1d4c2ad29b4",
+    "runtime/switch/source/lift_videocore_abi.h": "d1e903766711d5234499655e5c7bea8bb0fd2e4e07b33780cc8b479d8551cd52",
+    "runtime/switch/source/lift_videocore_invalidate.h": "b89ac02a8d6667ba6ea34bfafc011ec5784beee25013a13a39945a522362941f",
+    "runtime/switch/source/nro_filelist.S": "b0499cfa0e0878ccb840334ae1ecece8fd5d21b63113b6545870d9fa0d8a9cc0"
+  },
+  "checked_utc": "2026-12-04T06:16:40.087776+00:00",
+  "free_bytes": {
+    "C": 257157001216,
+    "V": 163880632320
+  }
+}
