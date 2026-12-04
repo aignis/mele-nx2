@@ -23,7 +23,7 @@ def run(nro,expected,out,evidence=None,command=None):
   data=json.loads(evidence.read_text());files['manifest']=dict(path=str(evidence),sha256=sha(evidence))
   if data.get('nro_sha256')!=expected:missing.append('foreign NRO evidence')
  else:data={};missing.append('final producer session evidence manifest')
- for key in ('identity_spec','segments_run','breakdown','closure','hud_images','session_receipt','whole_frames'):
+ for key in ('identity_spec','segments_run','breakdown','closure','hud_images','session_receipt','whole_frames','frame_tail'):
   if key not in data:missing.append(key);continue
   try:
    if key=='segments_run':
@@ -36,6 +36,8 @@ def run(nro,expected,out,evidence=None,command=None):
    elif key=='breakdown':
     r=load('t3184').run(data[key]);results[key]=r
     if not r['eligible']:missing.append('exclusive breakdown reconciliation')
+   elif key=='frame_tail':
+    r=load('t3195').tail(json.loads(Path(data[key]).read_text()));results[key]=r
    elif key=='whole_frames':
     reader=load('t3188');r=reader.read_original(data[key]) if Path(data[key]).suffix=='.jsonl' else reader.analyze(json.loads(Path(data[key]).read_text()));results[key]=r
     if not r['complete']:missing.append('whole-frame endpoints/thread/wait coverage')
@@ -48,12 +50,15 @@ def run(nro,expected,out,evidence=None,command=None):
     assert r['nro_sha256']==expected,'foreign binary receipt'
     if key=='session_receipt':
      assert r['stages']==['boot','menu','load','mark','drain','exit'],'missing session stage';assert r['producer_sources_verified'] is True,'unverified final sources'
-    else:assert r['open_capture_files']==r['open_epilogue_files']==0 and r['matching_revision_presented'] is True and r['result_dwell_ms']>=2000,'closure/HUD gate failed'
+    else:
+     assert r['open_capture_files']==r['open_epilogue_files']==0 and r['matching_revision_presented'] is True and r['result_dwell_ms']>=2000,'closure/HUD gate failed'
+     missing.append('E4 real joint writer closure verification pending')
   except (ValueError,KeyError,TypeError,OSError,AssertionError) as e:missing.append(key+': '+str(e))
  if not command and not data:missing.append('final E1/E3 objects and producer session runner')
  report['missing']=list(dict.fromkeys(missing));(out/'result.json').write_text(json.dumps(report,indent=2)+'\n');print(report['status'],len(report['missing']),'missing requirements');return report
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('nro',type=Path);p.add_argument('sha256');p.add_argument('output',type=Path);p.add_argument('--evidence',type=Path);p.add_argument('--session-command',type=Path);a=p.parse_args();r=run(a.nro,a.sha256,a.output,a.evidence,a.session_command);raise SystemExit(0 if r['eligible'] else 2)
+
 
 
 

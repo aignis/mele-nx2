@@ -1,5 +1,5 @@
 {
-  "schema": "CP_BREAKDOWN_V1",
+  "schema": "CP_BREAKDOWN_V2",
   "status": "FORMAT_FIXED_PRODUCTION_VALIDATION_PENDING",
   "clock": "CP ThreadTickCount Total; raw uint64 ticks; conversion only in reader",
   "scope_names": [
@@ -18,7 +18,8 @@
     "queue_flush",
     "scheduler_wait",
     "wait_reg_mem",
-    "driver"
+    "driver",
+    "range_preparation"
   ],
   "identity": [
     "generation",
@@ -72,5 +73,11 @@
   ],
   "limits": "Counts are API calls, not GPU primitives; dynamic indirect capacity is an upper bound. Foreign thread calls untimed, excluded from CP, with identity. Header times named cp_*_ns elsewhere remain wall.",
   "suspension": "opcodes[].suspensions/suspended_wall_ns are non-additive wall suspension metadata, from pause post-boundary to resume pre-boundary; CPU executed in between stays gap or other-ticket work",
-  "unattributed": "unattributed_scope[] + sum(opcodes[].scope[]) equals global scope[], independently per ticks/wall_ns/intervals/calls"
+  "unattributed": "unattributed_scope[] + sum(opcodes[].scope[]) equals global scope[], independently per ticks/wall_ns/intervals/calls",
+  "wire_schema": 2,
+  "compatible_reader_versions": [
+    1,
+    2
+  ],
+  "ranges": "Range preparation covers swap/merge/reserve/range construction and enqueue alignment; queue_flush excludes that child but includes cache-maintenance API; driver is graphics queue submit, with result"
 }

@@ -1,13 +1,14 @@
 from pathlib import Path
 import json,sys
-NAMES=['gap','rest','packet_exclusive','draw_exclusive','OnSubmit','Flush','instrumentation','pipeline','state','textures','upload','detile','queue_flush','scheduler_wait','wait_reg_mem','driver']
+NAMES=['gap','rest','packet_exclusive','draw_exclusive','OnSubmit','Flush','instrumentation','pipeline','state','textures','upload','detile','queue_flush','scheduler_wait','wait_reg_mem','driver','range_preparation']
 def analyze(d):
- if d['schema']!=1 or len(d['scope'])!=len(NAMES):raise ValueError('schema/scope mismatch')
+ names=NAMES[:16] if d['schema']==1 else NAMES if d['schema']==2 else []
+ if not names or len(d['scope'])!=len(names):raise ValueError('schema/scope mismatch')
  def u(v):return type(v) is int and 0<=v<=2**64-1
  for key in ['generation','frequency_hz','handle','first_ticks','last_ticks','first_wall_ns','last_wall_ns']:
   if not u(d[key]):raise ValueError('noninteger/invalid clock counter')
  for table in [d['scope'],d['unattributed_scope']]+[r['scope'] for r in d['opcodes']]:
-  if len(table)!=len(NAMES) or any(not u(b[k]) for b in table for k in ['ticks','wall_ns','intervals','calls']):raise ValueError('invalid bin')
+  if len(table)!=len(names) or any(not u(b[k]) for b in table for k in ['ticks','wall_ns','intervals','calls']):raise ValueError('invalid bin')
  complete=d['complete'] and not any(d[k] for k in ['invalid','overflow','cut','loss'])
  if d['complete'] and not complete:raise ValueError('contradictory complete flag')
  if complete:
@@ -18,7 +19,7 @@ def analyze(d):
  keys=set();packets={};draws=set()
  for row in d['opcodes']:
   key=(row['ticket'],row['route'],row['opcode'])
-  if key in keys or len(row['scope'])!=len(NAMES):raise ValueError('duplicate/invalid opcode')
+  if key in keys or len(row['scope'])!=len(names):raise ValueError('duplicate/invalid opcode')
   keys.add(key)
   if not row['ticket'] or not all(u(row[k]) for k in ['ticket','route','opcode','packets','draw_calls','emitted_calls','omitted_calls','command_capacity','suspensions','suspended_wall_ns']) or row['route']>=4 or row['opcode']>=258:raise ValueError('invalid opcode identity/counter')
   if complete and row['emitted_calls']+row['omitted_calls']!=row['draw_calls']:raise ValueError('draw coverage')
@@ -35,12 +36,12 @@ def analyze(d):
    if complete and not row['resolved']:raise ValueError('unresolved draw')
  if complete and (len(packets)!=sum(r['packets'] for r in d['opcodes']) or len(draws)!=sum(r['draw_calls'] for r in d['opcodes'])):raise ValueError('identity coverage')
  if complete and len({row['ticket'] for row in d['opcodes']})!=3:raise ValueError('three selected tickets required')
- for k in range(len(NAMES)):
+ for k in range(len(names)):
   for metric in ['ticks','wall_ns','intervals','calls']:
    subtotal=sum(r['scope'][k][metric] for r in d['opcodes'])
    if subtotal>d['scope'][k][metric]:raise ValueError('duplicate attribution')
    if complete and subtotal+d['unattributed_scope'][k][metric]!=d['scope'][k][metric]:raise ValueError('opcode reconciliation')
- return dict(status='COMPLETE' if complete else 'INCOMPLETE',generation=d['generation'],frequency_hz=d['frequency_hz'],handle=d['handle'],scopes={name:value for name,value in zip(NAMES,d['scope'])},opcodes=d['opcodes'],foreign_threads=d['foreign_threads'],errors={k:d[k] for k in ['invalid','overflow','cut','loss']},limits=d['limits'])
+ return dict(status='COMPLETE' if complete else 'INCOMPLETE',generation=d['generation'],frequency_hz=d['frequency_hz'],handle=d['handle'],scopes={name:value for name,value in zip(names,d['scope'])},opcodes=d['opcodes'],foreign_threads=d['foreign_threads'],errors={k:d[k] for k in ['invalid','overflow','cut','loss']},limits=d['limits'])
 def run(directory):
  files=sorted(Path(directory).rglob('*.breakdown.json'))
  if not files:raise ValueError('breakdown absent; not zero CPU')
