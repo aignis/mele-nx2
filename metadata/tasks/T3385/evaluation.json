@@ -1,0 +1,363 @@
+{
+  "task": "T3385",
+  "status": "COMPLETE_EIGHT_PAIRS_IME_UNPROVEN",
+  "valid_pairs": 8,
+  "windows": 16,
+  "qemu": {
+    "game-qemu": {
+      "status": "STOPPED_WITHOUT_IME",
+      "ime": false,
+      "returncode": 124,
+      "seconds": 488.970176153,
+      "elf": "/mnt/v/masseffect/me1-sw2/out/t3359/thor.elf",
+      "log_sha256": "a115b71eddd60bbf33104d838a0516d055d48d57f83fc37aa6eb4803c1e816de",
+      "compressed_log": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3385\\game-qemu.log.gz",
+        "sha256": "1a95b935f4113f92fdd8028f7f44c585a56b332b835ca89b2f2454d3d3769fa9"
+      },
+      "fatal_markers": {
+        "HOST_BLOCK_FAULT": 0,
+        "HOST_INDIRECT_UNMAPPED": 0,
+        "T1935_FATAL": 0
+      },
+      "roots": [
+        "T1948_IDENTITY valid=1 root=entrymenu match=0 error=ok script=continues await_neutral_pad=0",
+        "T1948_IDENTITY valid=1 root=BIOA_PRO00 match=0 error=ok script=disabled await_neutral_pad=1"
+      ]
+    },
+    "control-game-qemu": {
+      "status": "STOPPED_WITHOUT_IME",
+      "ime": false,
+      "returncode": 124,
+      "seconds": 490.81805329999975,
+      "elf": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/thor.elf",
+      "log_sha256": "09cb7165159d34a6fff531c2afdb7d14faf2074895f8f9c68fa3dc8133e0aa30",
+      "compressed_log": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3385\\control-game-qemu.log.gz",
+        "sha256": "fe8937f5fcca30fa6d894ffa45a4cbd2d9d1747259d5210083790d63013a0e9e"
+      },
+      "fatal_markers": {
+        "HOST_BLOCK_FAULT": 0,
+        "HOST_INDIRECT_UNMAPPED": 0,
+        "T1935_FATAL": 0
+      },
+      "roots": [
+        "T1948_IDENTITY valid=1 root=entrymenu match=0 error=ok script=continues await_neutral_pad=0",
+        "T1948_IDENTITY valid=1 root=BIOA_PRO00 match=0 error=ok script=disabled await_neutral_pad=1"
+      ]
+    }
+  },
+  "environment_differences": {
+    "ME1_T1948_RET_PC": [
+      "0x317e668",
+      "0x317df68"
+    ],
+    "ME1_T1957_SITES": [
+      "0x316c478:0xd2951010:0xcab1ce,0x317bfa8:0xd28d3510:0xcb0364,0x317bfd8:0xd2951010:0xcb0384,0x317c130:0xaa1903f0:0xcb0411,0x317c154:0xaa0f03f0:0xcb0428,0x317c3f8:0xaa0f03f0:0xcb0500,0x317d798:0xd29bd210:0xcb0af2,0x1dfd5cc:0xaa1303f7:0x6dd580,0x1e01754:0xaa1a03f9:0x6de8e1,0x1e017cc:0xaa1403f0:0x6de904,0x1e01b64:0xaa1403f0:0x6de9e3,0x1fede5c:0xaa1a03f9:0x769ae1,0x1fee55c:0xaa1403f0:0x769cf8,0x1dfd3d4:0xaa1303f7:0x6dd4d4",
+      "0x316bd78:0xd2951010:0xcab1ce,0x317b8a8:0xd28d3510:0xcb0364,0x317b8d8:0xd2951010:0xcb0384,0x317ba30:0xaa1903f0:0xcb0411,0x317ba54:0xaa0f03f0:0xcb0428,0x317bcf8:0xaa0f03f0:0xcb0500,0x317d098:0xd29bd210:0xcb0af2,0x1dfcecc:0xaa1303f7:0x6dd580,0x1e01054:0xaa1a03f9:0x6de8e1,0x1e010cc:0xaa1403f0:0x6de904,0x1e01464:0xaa1403f0:0x6de9e3,0x1fed75c:0xaa1a03f9:0x769ae1,0x1fede5c:0xaa1403f0:0x769cf8,0x1dfccd4:0xaa1303f7:0x6dd4d4"
+    ],
+    "ME1_T1943_RUN_ROOT": [
+      "/data/local/tmp/me1-t1943-e87aa7c28877458e8d033c82a1c47599",
+      "/data/local/tmp/me1-t1943-c393f19197a04b0396ad1a19f77139f5"
+    ]
+  },
+  "summary": {
+    "main_ms_frame": {
+      "off": {
+        "mean": 22.105397686944023,
+        "median": 22.111120195241412,
+        "sd": 0.31449449929859036,
+        "mad": 0.27844745339850974,
+        "minimum": 21.71039639512195,
+        "maximum": 22.615421630841123
+      },
+      "on": {
+        "mean": 21.815762621428583,
+        "median": 21.709531318721538,
+        "sd": 0.26144497421172175,
+        "mad": 0.1285175533525127,
+        "minimum": 21.578417850935093,
+        "maximum": 22.20629299444753
+      },
+      "paired": [
+        -0.261990436680859,
+        -1.43031132518614,
+        -2.6800929514772975,
+        0.3328665486731719,
+        -2.049773707645186,
+        -2.3749759996003372,
+        -0.8929886257000752,
+        -1.0659072621438281
+      ],
+      "paired_stats": {
+        "mean": -1.302896719970069,
+        "median": -1.248109293664984,
+        "sd": 1.042214617926208,
+        "mad": 0.8938916354821635,
+        "minimum": -2.6800929514772975,
+        "maximum": 0.3328665486731719
+      }
+    },
+    "submitflip_s": {
+      "off": {
+        "mean": 29.419432648128065,
+        "median": 29.295350726368937,
+        "sd": 0.9852701025173002,
+        "mad": 0.8900124514645,
+        "minimum": 28.20382996215764,
+        "maximum": 30.530876146904696
+      },
+      "on": {
+        "mean": 30.326521454055314,
+        "median": 30.00728659530674,
+        "sd": 0.8017348725449934,
+        "mad": 0.43563814044652815,
+        "minimum": 29.49228069424724,
+        "maximum": 31.46835239902313
+      },
+      "paired": [
+        3.4960799286340993,
+        3.035971844044272,
+        5.177365855166505,
+        2.459674646859189,
+        3.5240619880455792,
+        5.183319601217939,
+        4.1024971641732355,
+        -1.9790806149944884
+      ],
+      "paired_stats": {
+        "mean": 3.1249863016432915,
+        "median": 3.5100709583398393,
+        "sd": 2.274189319762796,
+        "mad": 0.8214112586570232,
+        "minimum": -1.9790806149944884,
+        "maximum": 5.183319601217939
+      }
+    }
+  },
+  "runs": [
+    {
+      "run": 0,
+      "mode": "off",
+      "pid": "22218",
+      "remote": "/data/local/tmp/me1-t1943-b2fbc057f09c44e0994215a089b7f244",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/thor.elf",
+        "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+      },
+      "result_sha256": "40a2162169788dc193991b8f1d0e5a921b8139791bf00105d02dd17620e361ec",
+      "snapshots_sha256": "b8cb7a6f0cd14291240753bc2b1b6bf581d552120aeccdb3fde6b76e54659577",
+      "clocks_sha256": "2622642e1f408347e236baa66aa29b3dc59826a9a62444f83c58ed82222eb5c7"
+    },
+    {
+      "run": 1,
+      "mode": "on",
+      "pid": "24261",
+      "remote": "/data/local/tmp/me1-t1943-fac04d8bb41d433e87ebeae5efea1357",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3359/thor.elf",
+        "sha256": "858cbc84c4f9afa184693249a189428926e089c1cd0bc670b8a23a3f2380355f"
+      },
+      "result_sha256": "497c7316f639bf5a092ff48e5441f16ca9de307f6eb5c507ec098b9388f00df2",
+      "snapshots_sha256": "dbe62d1bad9cdaa7e9974c9e98d37594b3232f608b438ee109d5950992b9f826",
+      "clocks_sha256": "98a6ddfc06a8500c2d18848304786bfebe2ded12905435e3ea925cfdd2fa2f34"
+    },
+    {
+      "run": 2,
+      "mode": "off",
+      "pid": "26393",
+      "remote": "/data/local/tmp/me1-t1943-c47175d80ff8486b8e2d682b1db34309",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/thor.elf",
+        "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+      },
+      "result_sha256": "ee4bb8877a1253c928aec9202980922e38251504715b595cc538e154cbee2e14",
+      "snapshots_sha256": "e60d07af1d388bbafb9e3e1a8c33a0e19119178f03d42a3e906408c2c8a1ed1e",
+      "clocks_sha256": "073ee9a3132ee8d1870c903b3f6e3ba6bbb3025882379cf3ec00913d20eee11c"
+    },
+    {
+      "run": 3,
+      "mode": "on",
+      "pid": "28456",
+      "remote": "/data/local/tmp/me1-t1943-11dc09d55c394d1ab18d87b72ac65441",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3359/thor.elf",
+        "sha256": "858cbc84c4f9afa184693249a189428926e089c1cd0bc670b8a23a3f2380355f"
+      },
+      "result_sha256": "8ba22bee81e6bcdd2e9d43336b4238a8cbcca55293d28eb1adfec771221b43a0",
+      "snapshots_sha256": "b796661151e8b6ee5e04b18f434fdcc8f662c0ef37005d6d657eb77dd6d21fc5",
+      "clocks_sha256": "866101944d92f44b2ebcaca0c2cb4f622ea6a1aa49a6fcbaa12de37a16d0c30d"
+    },
+    {
+      "run": 4,
+      "mode": "off",
+      "pid": "30572",
+      "remote": "/data/local/tmp/me1-t1943-a725d977d9cc452fb78594ea65bd5ece",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/thor.elf",
+        "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+      },
+      "result_sha256": "705397baaacb95d73024da320805fd8878a94e5bbc9117bb6d3d0a6ea01a35cb",
+      "snapshots_sha256": "bab92e4b897b1b0bf836646c45d1c42e5c7194656fb8a88ebd96ab48a3468a26",
+      "clocks_sha256": "c1ea30c3feb8facc25ebba97e720b30dfa7767acc5208468cc8814cbfc5ab651"
+    },
+    {
+      "run": 5,
+      "mode": "on",
+      "pid": "32604",
+      "remote": "/data/local/tmp/me1-t1943-3b12b25e354740c39a7b4fd92a4d7be7",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3359/thor.elf",
+        "sha256": "858cbc84c4f9afa184693249a189428926e089c1cd0bc670b8a23a3f2380355f"
+      },
+      "result_sha256": "fc03e0e980a5f56260e2271ea71dca53120dee8c0ed4a36ead7a0d69572d0689",
+      "snapshots_sha256": "6d24a4e450c18a1e4e9d73d3a83663bb0527c54e49dbd8e1078b68e7d7f7ebfd",
+      "clocks_sha256": "4d4513661180b0e8ff7df2ca7a2233b04199e62a4b46dbea558ad0f57ccd032d"
+    },
+    {
+      "run": 6,
+      "mode": "off",
+      "pid": "3623",
+      "remote": "/data/local/tmp/me1-t1943-ffc199c9b3814ba0a45732d2c7c2a272",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/thor.elf",
+        "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+      },
+      "result_sha256": "a1ee06972fb4da3cc9fbb1ddf355d7fc25281912f48931a18b6736047c6ce589",
+      "snapshots_sha256": "d9f1f28f9737aed052f181f5f0c32ac10e9044603c2787bb1381f18f1deec8c8",
+      "clocks_sha256": "1a16b325698606e3e140b9a78b7c2997c735ca3a451b8d77c70e2c301ed0c03a"
+    },
+    {
+      "run": 7,
+      "mode": "on",
+      "pid": "5956",
+      "remote": "/data/local/tmp/me1-t1943-f3922eab2cd24bdab76d822627ce13b5",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3359/thor.elf",
+        "sha256": "858cbc84c4f9afa184693249a189428926e089c1cd0bc670b8a23a3f2380355f"
+      },
+      "result_sha256": "dbf343acf3efb50fe66b4f8b5c6142b672920716175a05c8172e0cfe2a067f3f",
+      "snapshots_sha256": "93ec7db9e395d510150927462db8b2dd67975f754e92d0bb94fd1695b85f9ae3",
+      "clocks_sha256": "acf0f29896291643f88ec72a05b5f34196ee5288e323c22ee451b288410518b1"
+    },
+    {
+      "run": 8,
+      "mode": "off",
+      "pid": "8073",
+      "remote": "/data/local/tmp/me1-t1943-ce0250af2eb3468b9ccd5458a72710d8",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/thor.elf",
+        "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+      },
+      "result_sha256": "d988d005b0b3386ae7907764d57534ff3e2c4eab250cf180c15d2e90019523f8",
+      "snapshots_sha256": "c36ccbf5c3ee16faa4d5e60d47ae2686182073938ce971b69ba029032096abff",
+      "clocks_sha256": "84748a24472feae82390a8aceb127514e0e2ce82c84efe8f5d1e39abcb8c6867"
+    },
+    {
+      "run": 9,
+      "mode": "on",
+      "pid": "10193",
+      "remote": "/data/local/tmp/me1-t1943-6dde4ac2e935427cb5b220ee9f3936fc",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3359/thor.elf",
+        "sha256": "858cbc84c4f9afa184693249a189428926e089c1cd0bc670b8a23a3f2380355f"
+      },
+      "result_sha256": "16834bc6c7550a4b09a2e1c9fe52c47b647edef3c851aca06aa92b15464cf130",
+      "snapshots_sha256": "a7be5d6ffbba6e05cbc3c598dfc14dcfdee08ffd0b27c9cc126dd3489e1641b1",
+      "clocks_sha256": "7baf3e7f74ffa65dff8ce1527661d25a503f5873024e0cf08b47d43a4f21b8b5"
+    },
+    {
+      "run": 10,
+      "mode": "off",
+      "pid": "12227",
+      "remote": "/data/local/tmp/me1-t1943-ef96ddc587914272a5d6008200133586",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/thor.elf",
+        "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+      },
+      "result_sha256": "3a6afec6610f97fb584e5452d37f17a2fbae8bf3147380b6c49d0b45458f013f",
+      "snapshots_sha256": "f291be043dfc0648b9b17c3232d8338e9cd4f874b0efcd7e0a426e7174dfe40f",
+      "clocks_sha256": "04669d85fb268993dea346d7cef466d6241445422a314b8ce205efea0b1519a8"
+    },
+    {
+      "run": 11,
+      "mode": "on",
+      "pid": "14309",
+      "remote": "/data/local/tmp/me1-t1943-126e84ec246940069f7707a6d3bb9ec6",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3359/thor.elf",
+        "sha256": "858cbc84c4f9afa184693249a189428926e089c1cd0bc670b8a23a3f2380355f"
+      },
+      "result_sha256": "d383c861918511cb3a3cc344b4568156175c02dae9703aef1ac9b4ee3cdb916b",
+      "snapshots_sha256": "98d2f3dcbe9f4d4943eb64926f253cb971fd8632b292b57f4f91e012f6817cc2",
+      "clocks_sha256": "32368ecbfd6ef4cb476a987bd8a4ddc63ea909ed2da2546a9ae832c852546575"
+    },
+    {
+      "run": 12,
+      "mode": "off",
+      "pid": "16448",
+      "remote": "/data/local/tmp/me1-t1943-3f5dcb5a7bb0458eb53fab5dc83eab66",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/thor.elf",
+        "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+      },
+      "result_sha256": "95ca38aa096f02ca44e134033117170694922d171023555b6320f2b419cb4cf6",
+      "snapshots_sha256": "a8e5f9b0a4827c2f4fa9e54c5853a77f3f26fea3c389697e1d5105de5fc92b69",
+      "clocks_sha256": "e0dbfe415bd792e0719a2b5b83772b0afd8d733d9a35e7b7e063a736dc35f2bc"
+    },
+    {
+      "run": 13,
+      "mode": "on",
+      "pid": "18597",
+      "remote": "/data/local/tmp/me1-t1943-20c028f318ef4b0aa91c372fb5ea4350",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3359/thor.elf",
+        "sha256": "858cbc84c4f9afa184693249a189428926e089c1cd0bc670b8a23a3f2380355f"
+      },
+      "result_sha256": "086b60907dfc5e965bb823227091b4fb9a191b93e10512b85a4d6e1b4781a7c6",
+      "snapshots_sha256": "281c2518d85d238aa2c555d7fc30a5526f19b792d64b3c868b2939bda13669ef",
+      "clocks_sha256": "749040443edbb002f0651bcd37712ffece4f96d06fc0db6bfe39a9951d35f6ff"
+    },
+    {
+      "run": 14,
+      "mode": "off",
+      "pid": "20945",
+      "remote": "/data/local/tmp/me1-t1943-5b7c5e694bd545d59129f5a63f105417",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/thor.elf",
+        "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+      },
+      "result_sha256": "5f6b1ede18cacc1542cda74913249b82df49f814db7b83e095eb290d1a93ca2b",
+      "snapshots_sha256": "18c3e654ffda674d563fd698afa7903de15a12881f25edc7f0e11ff47ca3da37",
+      "clocks_sha256": "518a3885ee86554f3db84419a20d3aeb2f82fef025aec9d338cd274aac34a45a"
+    },
+    {
+      "run": 15,
+      "mode": "on",
+      "pid": "22987",
+      "remote": "/data/local/tmp/me1-t1943-9122f1c82f234a319e65e28b384540d9",
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3359/thor.elf",
+        "sha256": "858cbc84c4f9afa184693249a189428926e089c1cd0bc670b8a23a3f2380355f"
+      },
+      "result_sha256": "b8acd25bb889388ee578492a0b7ad7fbb9999ce3abae5bd413a8eed343349fca",
+      "snapshots_sha256": "72ed75eed1d36383b7a94b9820fc6215555386ddd93f7bbb2dca8870664585a2",
+      "clocks_sha256": "84b0d7217b2d568027a48dc52f0b74691fd20c55d4aa3cfa7d1cd5c391f15642"
+    }
+  ],
+  "bank_restoration": {
+    "owned_guest_processes_stopped": true,
+    "check": "STOPPED:22218\nSTOPPED:24261\nSTOPPED:26393\nSTOPPED:28456\nSTOPPED:30572\nSTOPPED:32604\nSTOPPED:3623\nSTOPPED:5956\nSTOPPED:8073\nSTOPPED:10193\nSTOPPED:12227\nSTOPPED:14309\nSTOPPED:16448\nSTOPPED:18597\nSTOPPED:20945\nSTOPPED:22987\n",
+    "configuration_changes": "None; clocks and thermal state only observed. Per-run save working copies retained; original saves read-only.",
+    "logs_preserved": true
+  },
+  "pending_E2": [
+    "IME not observed in either original/control QEMU route; no PASS_IME and no attribution to delta.",
+    "Final NRO/ISA/physical gates belong to E2; these Thor measurements are native-mode per-ID conditions only."
+  ],
+  "limits": [
+    "Cooperative parks=0 in native Thor mode; no fiber-parking speedup claim.",
+    "Eight native-mode pairs do not close global-lock elimination hito 5.1.",
+    "Directed banks are not an IME gate."
+  ]
+}
