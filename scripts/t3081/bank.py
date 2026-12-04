@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess,json,hashlib
-W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3081/bank';O.mkdir(parents=True,exist_ok=True);B=Path('/tmp/me1-build/t3081');B.mkdir(exist_ok=True)
+W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3081/bank';O.mkdir(parents=True,exist_ok=True);B=Path('/tmp/me1-build/t3081');B.mkdir(parents=True,exist_ok=True)
 subprocess.run(['python3',str(W/'scripts/t3081/prepare.py')],check=True)
 for rel in ['runtime/bare/guest_context_asm.h','runtime/bare/hle_call.h']:(B/Path(rel).name).write_bytes(subprocess.check_output(['git','--git-dir='+str(R/'.git'),'show','59e6f053:'+rel]))
 subprocess.run(['aarch64-linux-gnu-gcc','-O2','-I'+str(B),'-c',str(R/'out/t3081/sw_trampoline.S'),'-o',str(B/'sw_trampoline.o')],check=True)
