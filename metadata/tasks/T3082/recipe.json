@@ -1,0 +1,41 @@
+{
+  "task": "T3082",
+  "source_commit": "a2a8ecbdbfb2afa46445dfb1fd745ab433d34c67",
+  "objects": [
+    {
+      "member": "lift_overlay.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3082/lift_overlay.o",
+      "sha256": "041dc220be64187700e12b5151b35a3fcc9b1f9310d9f14bc3daee27b390adb0",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3082/lift_overlay.o.receipt.json",
+      "receipt_sha256": "ac1506d6b3c146695526a415189901cd0a80dde33baeda6dd72c6bcf81a03294",
+      "source": "/tmp/me1-build/t3082-switch/source/runtime/switch/source/lift_overlay.c",
+      "source_sha256": "64f0df30678a9537fe718dd45449af6a06fd87cfad291a4cd67c454a3626b092"
+    }
+  ],
+  "status": "PASS_TARGETED_OBJECTS",
+  "nro": false,
+  "physical": false,
+  "base_required": "T3080 source d12fe090 and objects from out/t3080/objects.json; do not merge task ancestry",
+  "delta": "Apply out/t3082/hud.patch only to runtime/switch/source/lift_overlay.c; existing diagnostic copy already had hook, active source did not",
+  "link": [
+    "Replace exactly one selected runtime lift_overlay.o with /mnt/v/masseffect/me1-sw2/out/t3082/lift_overlay.o; do not append duplicate definition",
+    "Retain/select all three T3080 objects explicitly, including standalone r0v3_capture.o",
+    "Verify ELF defined lift_r0v3_ack_status, weak reference from lift_overlay.o resolved to capture object; run clean link and check_nro through E2"
+  ],
+  "trace": [
+    "runtime_lift.c padUpdate/padGetButtons -> mapped OVERLAY bits -> lift_overlay_runtime_input",
+    "lift_overlay_input: hold ZL+ZR+Minus >=1s, select row3, A down increments marker",
+    "runtime_input changed marker -> log -> weak lift_r0v3_ack_status",
+    "READY/OFF/acknowledged: ack_status sets same admission_request flag as request_capture; active ignores ack; closed becomes acknowledged",
+    "backend present invoke holds renderer lock -> poll_capture consumes request -> explicit arm with scene JSON"
+  ],
+  "bank": {
+    "command": "wsl -d Ubuntu -- python3 scripts/t3082/test.py",
+    "status": "PASS_ASAN_UBSAN",
+    "coverage": "Real portable input implementation, extracted unchanged runtime_input C facade; log/save globals stubbed; real capture and Liverpool allocator body; no physical HID/present execution",
+    "evidence": [
+      "out/t3082/trigger.log",
+      "out/t3082/trigger-analysis.json"
+    ]
+  }
+}
