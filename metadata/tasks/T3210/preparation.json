@@ -1,0 +1,17 @@
+{
+  "task": "T3210",
+  "status": "PREPARED_WAITING_E2_FINAL_ARTIFACTS",
+  "comparator_origin": "a68610b7:scripts/t3199/compare.py",
+  "baseline_receipt": "out/t2643/receipt.json",
+  "self_test": {
+    "result": "PASS_SELF_TEST_ONLY_NOT_CANDIDATE",
+    "report": "out/t3210-self/test.json",
+    "sha256": "c2f9e25c8f58cc5187e1402da73b405fc2c19ef76fdab5c2f3e632cc6cf605ed"
+  },
+  "pending": [
+    "E2 final ELF/map/NRO and check_nro PASS, with final NRO SHA256",
+    "Accredited input proofs indexed by exact object/member hash; missing proof fails closed",
+    "Final relocated executable contribution audit and final verdict bound to all artifact hashes"
+  ],
+  "command": "python3 scripts/t3210/audit.py ELF MAP NRO CHECK_LOG INPUT_PROOFS.json [RESOLUTION.json]"
+}
