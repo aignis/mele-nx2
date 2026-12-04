@@ -1,0 +1,22 @@
+{
+  "commit": "a6a7c287c8ac63add75bd77d5165ff85b775bfc0",
+  "baseline_sha256": "2ed4847b524d63ddb0bc8bfa0d70b365b691f0c359d363d21c660b1ed4f26e70",
+  "generator_sha256": "3191a7feefcfa11e949434852806107889201b42d5f89760218d3180ce4e56e5",
+  "generated_sha256": "b3ac78f49663c387e1b43f9cd4bf15b1bfc92e7a100868ebdde5b50f66e6d50e",
+  "qemu": {
+    "original": "PASS full bank unless --extra; 64 external and 96 heap-stats NULL/zero fast cases; 640 guard/bounds/fallback x NZCV/FP cases; 16 nested+rebound contexts; 8 native threads x16 flags; 48 fast calls; GPR/SIMD/RSP+8/FP state canaries\nPASS exclusive identity tagged fallback/reentry; 8 threads x4 slots x16 NZCV; FPCR/FPSR full SIMD/GPR canaries\n",
+    "original-extra": "PASS full bank unless --extra; 64 external and 96 heap-stats NULL/zero fast cases; 640 guard/bounds/fallback x NZCV/FP cases; 16 nested+rebound contexts; 8 native threads x16 flags; 48 fast calls; GPR/SIMD/RSP+8/FP state canaries\nPASS exclusive identity tagged fallback/reentry; 8 threads x4 slots x16 NZCV; FPCR/FPSR full SIMD/GPR canaries\n",
+    "pilot": "PASS full bank unless --extra; 64 external and 96 heap-stats NULL/zero fast cases; 640 guard/bounds/fallback x NZCV/FP cases; 16 nested+rebound contexts; 8 native threads x16 flags; 48 fast calls; GPR/SIMD/RSP+8/FP state canaries\nPASS exclusive identity tagged fallback/reentry; 8 threads x4 slots x16 NZCV; FPCR/FPSR full SIMD/GPR canaries\n",
+    "pilot-extra": "PASS full bank unless --extra; 64 external and 96 heap-stats NULL/zero fast cases; 640 guard/bounds/fallback x NZCV/FP cases; 16 nested+rebound contexts; 8 native threads x16 flags; 48 fast calls; GPR/SIMD/RSP+8/FP state canaries\nPASS exclusive identity tagged fallback/reentry; 8 threads x4 slots x16 NZCV; FPCR/FPSR full SIMD/GPR canaries\n",
+    "diag": "PASS full bank unless --extra; 64 external and 96 heap-stats NULL/zero fast cases; 640 guard/bounds/fallback x NZCV/FP cases; 16 nested+rebound contexts; 8 native threads x16 flags; 48 fast calls; GPR/SIMD/RSP+8/FP state canaries\nPASS exclusive identity tagged fallback/reentry; 8 threads x4 slots x16 NZCV; FPCR/FPSR full SIMD/GPR canaries\n",
+    "diag-extra": "PASS full bank unless --extra; 64 external and 96 heap-stats NULL/zero fast cases; 640 guard/bounds/fallback x NZCV/FP cases; 16 nested+rebound contexts; 8 native threads x16 flags; 48 fast calls; GPR/SIMD/RSP+8/FP state canaries\nPASS exclusive identity tagged fallback/reentry; 8 threads x4 slots x16 NZCV; FPCR/FPSR full SIMD/GPR canaries\n",
+    "real-slots": "PASS full bank unless --extra; 64 external and 96 heap-stats NULL/zero fast cases; 640 guard/bounds/fallback x NZCV/FP cases; 16 nested+rebound contexts; 8 native threads x16 flags; 48 fast calls; GPR/SIMD/RSP+8/FP state canaries\nPASS exclusive identity tagged fallback/reentry; 8 threads x4 slots x16 NZCV; FPCR/FPSR full SIMD/GPR canaries\nPASS real retained wrapper: TLS slots/counter or missing-slot tagged nested fallback\n",
+    "real-missing": "PASS full bank unless --extra; 64 external and 96 heap-stats NULL/zero fast cases; 640 guard/bounds/fallback x NZCV/FP cases; 16 nested+rebound contexts; 8 native threads x16 flags; 48 fast calls; GPR/SIMD/RSP+8/FP state canaries\nPASS exclusive identity tagged fallback/reentry; 8 threads x4 slots x16 NZCV; FPCR/FPSR full SIMD/GPR canaries\nPASS real retained wrapper: TLS slots/counter or missing-slot tagged nested fallback\n"
+  },
+  "OFF_text_identical": true,
+  "status": "PASS_DIRECTED_PARTIAL_DIAGNOSTIC",
+  "limits": [
+    "Inherited runtime objects retained by hash; no full provenance.",
+    "Synthetic slot/return fixture for adversarial ABI; actual wrapper closure and counter checked independently."
+  ]
+}

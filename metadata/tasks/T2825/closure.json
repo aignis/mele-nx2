@@ -1,0 +1,613 @@
+{
+  "thor": {
+    "root": "lift_fast_threadid",
+    "status": "PASS_SCALAR_CLOSED_CHAIN",
+    "reachable": [
+      "__aarch64_ldadd8_relax",
+      "lift_fast_threadid",
+      "me1_current_slot"
+    ],
+    "unresolved": [],
+    "fp_simd": [],
+    "indirect": [],
+    "unknown": [],
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2814/control/thor.elf",
+    "sha256": "54e717849ec2961565b1b67ed13e7a2d68f77ebe0ec4a7c023c560ff5c2952f7",
+    "functions": {
+      "lift_fast_threadid": {
+        "instructions": [
+          {
+            "address": "4076c0",
+            "opcode": "a9be7bfd",
+            "mnemonic": "stp",
+            "operands": "x29, x30, [sp, #-32]!",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "4076c4",
+            "opcode": "90033740",
+            "mnemonic": "adrp",
+            "operands": "x0, 6aef000 <tunable_list+0xd08>",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "4076c8",
+            "opcode": "f9460400",
+            "mnemonic": "ldr",
+            "operands": "x0, [x0, #3080]",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "4076cc",
+            "opcode": "910003fd",
+            "mnemonic": "mov",
+            "operands": "x29, sp",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "4076d0",
+            "opcode": "f9000bf3",
+            "mnemonic": "str",
+            "operands": "x19, [sp, #16]",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "4076d4",
+            "opcode": "b4000180",
+            "mnemonic": "cbz",
+            "operands": "x0, 407704 <lift_fast_threadid+0x44>",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "4076d8",
+            "opcode": "94001fca",
+            "mnemonic": "bl",
+            "operands": "40f600 <me1_current_slot>",
+            "fp_simd": false,
+            "unknown": false,
+            "target": "me1_current_slot"
+          },
+          {
+            "address": "4076dc",
+            "opcode": "11040013",
+            "mnemonic": "add",
+            "operands": "w19, w0, #0x100",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "4076e0",
+            "opcode": "b007a901",
+            "mnemonic": "adrp",
+            "operands": "x1, f928000 <q+0x5f08>",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "4076e4",
+            "opcode": "d2800020",
+            "mnemonic": "mov",
+            "operands": "x0, #0x1                   \t// #1",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "4076e8",
+            "opcode": "9112c021",
+            "mnemonic": "add",
+            "operands": "x1, x1, #0x4b0",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "4076ec",
+            "opcode": "93407e73",
+            "mnemonic": "sxtw",
+            "operands": "x19, w19",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "4076f0",
+            "opcode": "9401c460",
+            "mnemonic": "bl",
+            "operands": "478870 <__aarch64_ldadd8_relax>",
+            "fp_simd": false,
+            "unknown": false,
+            "target": "__aarch64_ldadd8_relax"
+          },
+          {
+            "address": "4076f4",
+            "opcode": "aa1303e0",
+            "mnemonic": "mov",
+            "operands": "x0, x19",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "4076f8",
+            "opcode": "f9400bf3",
+            "mnemonic": "ldr",
+            "operands": "x19, [sp, #16]",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "4076fc",
+            "opcode": "a8c27bfd",
+            "mnemonic": "ldp",
+            "operands": "x29, x30, [sp], #32",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "407700",
+            "opcode": "d65f03c0",
+            "mnemonic": "ret",
+            "operands": "",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "407704",
+            "opcode": "92800013",
+            "mnemonic": "mov",
+            "operands": "x19, #0xffffffffffffffff    \t// #-1",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "407708",
+            "opcode": "aa1303e0",
+            "mnemonic": "mov",
+            "operands": "x0, x19",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "40770c",
+            "opcode": "f9400bf3",
+            "mnemonic": "ldr",
+            "operands": "x19, [sp, #16]",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "407710",
+            "opcode": "a8c27bfd",
+            "mnemonic": "ldp",
+            "operands": "x29, x30, [sp], #32",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "407714",
+            "opcode": "d65f03c0",
+            "mnemonic": "ret",
+            "operands": "",
+            "fp_simd": false,
+            "unknown": false
+          }
+        ],
+        "edges": [
+          "__aarch64_ldadd8_relax",
+          "me1_current_slot"
+        ],
+        "indirect": []
+      },
+      "me1_current_slot": {
+        "instructions": [
+          {
+            "address": "40f600",
+            "opcode": "d53bd040",
+            "mnemonic": "mrs",
+            "operands": "x0, tpidr_el0",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "40f604",
+            "opcode": "91400000",
+            "mnemonic": "add",
+            "operands": "x0, x0, #0x0, lsl #12",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "40f608",
+            "opcode": "910d4000",
+            "mnemonic": "add",
+            "operands": "x0, x0, #0x350",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "40f60c",
+            "opcode": "b9400000",
+            "mnemonic": "ldr",
+            "operands": "w0, [x0]",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "40f610",
+            "opcode": "d65f03c0",
+            "mnemonic": "ret",
+            "operands": "",
+            "fp_simd": false,
+            "unknown": false
+          }
+        ],
+        "edges": [],
+        "indirect": []
+      },
+      "__aarch64_ldadd8_relax": {
+        "instructions": [
+          {
+            "address": "478870",
+            "opcode": "d503245f",
+            "mnemonic": "bti",
+            "operands": "c",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "478874",
+            "opcode": "b0083bd0",
+            "mnemonic": "adrp",
+            "operands": "x16, 10bf1000 <handles+0x68>",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "478878",
+            "opcode": "394de210",
+            "mnemonic": "ldrb",
+            "operands": "w16, [x16, #888]",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "47887c",
+            "opcode": "34000070",
+            "mnemonic": "cbz",
+            "operands": "w16, 478888 <__aarch64_ldadd8_relax+0x18>",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "478880",
+            "opcode": "f8200020",
+            "mnemonic": "ldadd",
+            "operands": "x0, x0, [x1]",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "478884",
+            "opcode": "d65f03c0",
+            "mnemonic": "ret",
+            "operands": "",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "478888",
+            "opcode": "aa0003f0",
+            "mnemonic": "mov",
+            "operands": "x16, x0",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "47888c",
+            "opcode": "c85f7c20",
+            "mnemonic": "ldxr",
+            "operands": "x0, [x1]",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "478890",
+            "opcode": "8b100011",
+            "mnemonic": "add",
+            "operands": "x17, x0, x16",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "478894",
+            "opcode": "c80f7c31",
+            "mnemonic": "stxr",
+            "operands": "w15, x17, [x1]",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "478898",
+            "opcode": "35ffffaf",
+            "mnemonic": "cbnz",
+            "operands": "w15, 47888c <__aarch64_ldadd8_relax+0x1c>",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "47889c",
+            "opcode": "d65f03c0",
+            "mnemonic": "ret",
+            "operands": "",
+            "fp_simd": false,
+            "unknown": false
+          }
+        ],
+        "edges": [],
+        "indirect": []
+      }
+    }
+  },
+  "switch": {
+    "root": "lift_fast_threadid",
+    "status": "PASS_SCALAR_CLOSED_CHAIN",
+    "reachable": [
+      "__aarch64_read_tp",
+      "lift_fast_threadid",
+      "me1_current_slot"
+    ],
+    "unresolved": [],
+    "fp_simd": [],
+    "indirect": [],
+    "unknown": [],
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2643/switch.elf",
+    "sha256": "a7560d92cb6b665c592f2e8fb32ad5c32f91a46b4c6bff2f3d6ed299dd8ddd89",
+    "functions": {
+      "lift_fast_threadid": {
+        "instructions": [
+          {
+            "address": "64ba1e0",
+            "opcode": "b0007c20",
+            "mnemonic": "adrp",
+            "operands": "x0, 743f000 <_GLOBAL_OFFSET_TABLE_+0xd28>",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba1e4",
+            "opcode": "f9465c00",
+            "mnemonic": "ldr",
+            "operands": "x0, [x0, #3256]",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba1e8",
+            "opcode": "b4000180",
+            "mnemonic": "cbz",
+            "operands": "x0, 64ba218 <lift_fast_threadid+0x38>",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba1ec",
+            "opcode": "a9bf7bfd",
+            "mnemonic": "stp",
+            "operands": "x29, x30, [sp, #-16]!",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba1f0",
+            "opcode": "910003fd",
+            "mnemonic": "mov",
+            "operands": "x29, sp",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba1f4",
+            "opcode": "9400ce7b",
+            "mnemonic": "bl",
+            "operands": "64edbe0 <me1_current_slot>",
+            "fp_simd": false,
+            "unknown": false,
+            "target": "me1_current_slot"
+          },
+          {
+            "address": "64ba1f8",
+            "opcode": "11040000",
+            "mnemonic": "add",
+            "operands": "w0, w0, #0x100",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba1fc",
+            "opcode": "90008d21",
+            "mnemonic": "adrp",
+            "operands": "x1, 765e000 <lift_fast_tbl+0xfe00>",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba200",
+            "opcode": "93407c00",
+            "mnemonic": "sxtw",
+            "operands": "x0, w0",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba204",
+            "opcode": "91080021",
+            "mnemonic": "add",
+            "operands": "x1, x1, #0x200",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba208",
+            "opcode": "d2800022",
+            "mnemonic": "mov",
+            "operands": "x2, #0x1                   \t// #1",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba20c",
+            "opcode": "f8220022",
+            "mnemonic": "ldadd",
+            "operands": "x2, x2, [x1]",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba210",
+            "opcode": "a8c17bfd",
+            "mnemonic": "ldp",
+            "operands": "x29, x30, [sp], #16",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba214",
+            "opcode": "d65f03c0",
+            "mnemonic": "ret",
+            "operands": "",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba218",
+            "opcode": "92800000",
+            "mnemonic": "mov",
+            "operands": "x0, #0xffffffffffffffff    \t// #-1",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64ba21c",
+            "opcode": "d65f03c0",
+            "mnemonic": "ret",
+            "operands": "",
+            "fp_simd": false,
+            "unknown": false
+          }
+        ],
+        "edges": [
+          "me1_current_slot"
+        ],
+        "indirect": []
+      },
+      "me1_current_slot": {
+        "instructions": [
+          {
+            "address": "64edbe0",
+            "opcode": "a9bf7bfd",
+            "mnemonic": "stp",
+            "operands": "x29, x30, [sp, #-16]!",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64edbe4",
+            "opcode": "941f2955",
+            "mnemonic": "bl",
+            "operands": "6cb8138 <__aarch64_read_tp>",
+            "fp_simd": false,
+            "unknown": false,
+            "target": "__aarch64_read_tp"
+          },
+          {
+            "address": "64edbe8",
+            "opcode": "910003fd",
+            "mnemonic": "mov",
+            "operands": "x29, sp",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64edbec",
+            "opcode": "91400000",
+            "mnemonic": "add",
+            "operands": "x0, x0, #0x0, lsl #12",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64edbf0",
+            "opcode": "910d4000",
+            "mnemonic": "add",
+            "operands": "x0, x0, #0x350",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64edbf4",
+            "opcode": "b9400000",
+            "mnemonic": "ldr",
+            "operands": "w0, [x0]",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64edbf8",
+            "opcode": "a8c17bfd",
+            "mnemonic": "ldp",
+            "operands": "x29, x30, [sp], #16",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "64edbfc",
+            "opcode": "d65f03c0",
+            "mnemonic": "ret",
+            "operands": "",
+            "fp_simd": false,
+            "unknown": false
+          }
+        ],
+        "edges": [
+          "__aarch64_read_tp"
+        ],
+        "indirect": []
+      },
+      "__aarch64_read_tp": {
+        "instructions": [
+          {
+            "address": "6cb8138",
+            "opcode": "d53bd060",
+            "mnemonic": "mrs",
+            "operands": "x0, tpidrro_el0",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "6cb813c",
+            "opcode": "f940fc00",
+            "mnemonic": "ldr",
+            "operands": "x0, [x0, #504]",
+            "fp_simd": false,
+            "unknown": false
+          },
+          {
+            "address": "6cb8140",
+            "opcode": "d65f03c0",
+            "mnemonic": "ret",
+            "operands": "",
+            "fp_simd": false,
+            "unknown": false
+          }
+        ],
+        "edges": [],
+        "indirect": []
+      }
+    }
+  },
+  "status": "PASS",
+  "scope": "Linked machine code, direct call/tail-branch closure; no FP/SIMD, indirect callbacks, unknown instructions or unresolved callees. Objects separately verified by build.py."
+}

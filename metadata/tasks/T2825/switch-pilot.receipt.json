@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-04T01:02:33.454543Z",
+  "finished_utc": "2026-12-04T01:02:33.482859Z",
+  "duration_s": 0.028343,
+  "cwd": "/mnt/v/masseffect/wt-e1-plan-runtime",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-O2",
+    "-falign-functions=16",
+    "-I/mnt/v/masseffect/wt-e1-plan-runtime/runtime/bare",
+    "-I/mnt/v/masseffect/wt-e1-plan-runtime/runtime/switch/source",
+    "-DT2825_CERTIFIED",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/t2825/bridge.S",
+    "-o",
+    "/tmp/me1-build/t2825/switch-pilot.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t2825/switch-pilot.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "generated",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2825/bridge.S",
+      "sha256_before": "b3ac78f49663c387e1b43f9cd4bf15b1bfc92e7a100868ebdde5b50f66e6d50e",
+      "sha256_after": "b3ac78f49663c387e1b43f9cd4bf15b1bfc92e7a100868ebdde5b50f66e6d50e"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a6a7c287c8ac63add75bd77d5165ff85b775bfc0",
+      "git_path": "runtime/bare/guest_context_asm.h",
+      "git_blob_oid": "e469c5ccca07bdfb360504d1d7e5c2e821ea1d5e",
+      "git_blob_sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "local_path": "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/bare/guest_context_asm.h",
+      "sha256_before": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "sha256_after": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a6a7c287c8ac63add75bd77d5165ff85b775bfc0",
+      "git_path": "runtime/bare/hle_call.h",
+      "git_blob_oid": "256266d3fe4f59adff5566af9de4bf319b618bd8",
+      "git_blob_sha256": "7c73fc37226087aac0cb1bdda19e7b374f62aae2f49bf2c87510387dc94ef6ae",
+      "local_path": "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/bare/hle_call.h",
+      "sha256_before": "0d7dbedd2c2695fdf56f46cfe8ca0d06d61c6eab053bcd6fb8fb07c0b8de47b2",
+      "sha256_after": "0d7dbedd2c2695fdf56f46cfe8ca0d06d61c6eab053bcd6fb8fb07c0b8de47b2"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t2825/switch-pilot.d",
+    "sha256": "184506fe432e5d15d1ae8bf56349555712726c6e8035bfec9f968770334333cf",
+    "headers_discovered": [
+      "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/bare/guest_context_asm.h",
+      "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/bare/hle_call.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "switch-pilot.o",
+    "path": "/tmp/me1-build/t2825/switch-pilot.o",
+    "sha256": "8cccc5e44ab05830635b83ac888e41d2c1e07e123681ce883ed148702c7f8b13",
+    "size_bytes": 6384
+  },
+  "receipt_digest_sha256": "4a8b8b82d08a5a3c0617a7b527302e58044b09a674067a830e1c9364358228d3"
+}

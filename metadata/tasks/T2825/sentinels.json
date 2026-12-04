@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "returncode": 0,
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O2",
+    "-fno-pie",
+    "-no-pie",
+    "/mnt/v/masseffect/me1-sw2/out/t2825/sentinels/probe.c",
+    "/mnt/v/masseffect/me1-sw2/out/t2825/sentinels/probe.S",
+    "/mnt/v/masseffect/me1-sw2/out/t2825/native-pilot.o",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wl,--gc-sections",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2825/sentinels/probe"
+  ],
+  "inputs": {
+    "/mnt/v/masseffect/me1-sw2/out/t2825/native-pilot.o": "8cccc5e44ab05830635b83ac888e41d2c1e07e123681ce883ed148702c7f8b13",
+    "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2825/sentinel_fixture.py": "57e9432a99485bee4f2013ffd8047cc07fb357f92292d08bac47e5627a4ed750",
+    "/mnt/v/masseffect/me1-sw2/out/t2825/sentinels/probe.c": "7e24fd9b8ad88b8cc9bbe5092339a9cd83846916efb07ff52e5aa60db5d572cc",
+    "/mnt/v/masseffect/me1-sw2/out/t2825/sentinels/probe.S": "b67b91f035411ed5d8bf24516753cb3c4b98f7c2c2250def4310aa97af713aca",
+    "/mnt/v/masseffect/me1-sw2/out/t2825/sentinels/probe": "26f1a4f9113b0d5c79d02cf9e942ea3e13c80b25169c8ba515df9cce4a09a7d6"
+  },
+  "scope": "Bridge ABI adversary; synthetic context binding/callback, no production scheduler or GNM coverage."
+}

@@ -3,7 +3,10 @@ from pathlib import Path
 import subprocess,sys,json,hashlib,datetime,statistics,re,shutil
 W=Path(__file__).resolve().parents[2];R=Path('V:/masseffect/me1-sw2');O=R/'out/t2825';M=W/'metadata/tasks/T2825'
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def run(cmd):return subprocess.check_output(list(map(str,cmd)),cwd=W,text=True,stderr=subprocess.STDOUT)
+def run(cmd):
+ p=subprocess.run(list(map(str,cmd)),cwd=W,text=True,capture_output=True)
+ if p.returncode:raise RuntimeError(dict(command=list(map(str,cmd)),rc=p.returncode,stdout=p.stdout,stderr=p.stderr))
+ return p.stdout
 assert json.loads((O/'supervisor.json').read_text())['state']=='COMPLETE'
 disk=dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),free_bytes={p:shutil.disk_usage(p+':/').free for p in ['C','V']},df=run(['wsl','-d','Ubuntu','--','df','-h','/']),vhdx_status='HKCU Lxss unavailable in this execution account; no VHDX operation performed.')
 (O/'disk.json').write_text(json.dumps(disk,indent=2)+'\n')

@@ -1,0 +1,76 @@
+{
+  "thor": {
+    "root": "lift_fast_threadid",
+    "status": "PASS_SCALAR_CLOSED_CHAIN",
+    "reachable": [
+      "__aarch64_ldadd8_relax",
+      "lift_fast_threadid",
+      "me1_current_slot"
+    ],
+    "unresolved": [],
+    "fp_simd": [],
+    "indirect": [],
+    "unknown": [],
+    "inputs": [
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_fast_libc.o",
+        "symbol": "lift_fast_threadid",
+        "sha256": "7e5e2af86954e0f8b008fa7c5ccbbc9b60784b7bc084973aa8bd78c1417f0bc9"
+      },
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/lift_threads.o",
+        "symbol": "me1_current_slot",
+        "sha256": "a89edcb7577bb7741879fb51cf924e11f9864d1145db76f73c6ded48bc317388"
+      },
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2825/atomic.o",
+        "symbol": "__aarch64_ldadd8_relax",
+        "sha256": "b75b1937e636c7fa1d2a4cec5694cfd906c43828f0e2aa866368b53cc7040753"
+      }
+    ]
+  },
+  "switch": {
+    "root": "lift_fast_threadid",
+    "status": "PASS_SCALAR_CLOSED_CHAIN",
+    "reachable": [
+      "__aarch64_read_tp",
+      "lift_fast_threadid",
+      "me1_current_slot"
+    ],
+    "unresolved": [],
+    "fp_simd": [],
+    "indirect": [],
+    "unknown": [],
+    "inputs": [
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_fast_libc.o",
+        "symbol": "lift_fast_threadid",
+        "sha256": "8f1bee92944e9b6635968258df54c959bd7e3b3e760482dd486941ef21dde661"
+      },
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_threads.o",
+        "symbol": "me1_current_slot",
+        "sha256": "045ae5d26de0607a3e6fa25c38e3b1e7f77751531fcec146b9585292872ac55f"
+      },
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2825/readtp.o",
+        "symbol": "__aarch64_read_tp",
+        "sha256": "dba20e143b50f9d4f1e46e038e2fcab81f2e82ecb7d2bef98d6a410e36e91cda"
+      }
+    ]
+  },
+  "atomic": {
+    "archive": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/libgcc.a",
+    "archive_sha256": "4bc354241987926aa0489ba1d925e8b10356556323307944f08209f370a28ad6",
+    "member": "ldadd_8_1.o",
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2825/atomic.o",
+    "sha256": "b75b1937e636c7fa1d2a4cec5694cfd906c43828f0e2aa866368b53cc7040753"
+  },
+  "tls": {
+    "archive": "/opt/devkitpro/libounce/lib/libounce.a",
+    "archive_sha256": "d61f7706841512fef961010114b56d226a0ac2d2a6c12287d2d65ddee929bd71",
+    "member": "readtp.o",
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2825/readtp.o",
+    "sha256": "dba20e143b50f9d4f1e46e038e2fcab81f2e82ecb7d2bef98d6a410e36e91cda"
+  }
+}
