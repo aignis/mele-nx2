@@ -335,6 +335,15 @@ def cmd_put_batch(args):
         current = None
         write_json(args.receipt, receipt)
         ftp = ftp_connect(args.host, args.port, args.timeout, attempts=1)
+        if batch.get('require_off'):
+            receipt['off_absent']={}
+            for directory in ('/me1','/switch'):
+                names={e['name'] for e in directory_entries(ftp,directory)}
+                for path in OFF_PATHS:
+                    if posixpath.dirname(path)==directory:
+                        receipt['off_absent'][path]=posixpath.basename(path) not in names
+            write_json(args.receipt,receipt)
+            if not all(receipt['off_absent'].values()):raise ValueError('OFF delivery requires all eight opt-ins absent')
         for record in receipt['files']:
             current = record
             if record['input'].get('verify_only', False):
