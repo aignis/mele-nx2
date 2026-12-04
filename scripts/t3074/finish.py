@@ -1,0 +1,16 @@
+"""Bind corrected linked route, equivalence and new physical Thor recordings."""
+from pathlib import Path
+import json,hashlib,subprocess,re,datetime,csv
+R=Path('V:/masseffect/me1-sw2');O=R/'out/t3074';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();read=lambda p:json.loads(Path(p).read_text())
+eq=read(O/'equivalence/receipt.json');assert eq['status']=='PASS_FOCUSED_MATH_CACHE'
+link=read(O/'link-receipt.json');identity=read(O/'identity.json');assert sha(O/'thor.elf')==identity['binary']['sha256']=='7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c';assert sha(O/'thor.map')==identity['map_sha256']
+dis=(O/'linked-routes.dis').read_text();assert re.search(r'bl\s+[0-9a-f]+ <me1_math_resolve>',dis);assert re.search(r'bl\s+[0-9a-f]+ <me1_math_dispatch_op>',dis)
+assert not re.search(r'bl\s+[0-9a-f]+ <me1_math_dispatch_frame>',dis)
+profile=read(O/'guest-profile.json');capture=read(O/'capture.json');proof=read(O/'startup-proof.json');assert len(capture['windows'])==3 and proof['originals_unchanged'] and not proof['fatal_lines']
+# The actual executed environment comes from launch.py/run.sh; old collector omits a few explicit settings.
+launch=(O/'launch.py').read_text();script=(O/'run.sh').read_text();assert "env['ME1_GFX_DIAG']='0'" in launch and 'ME1_GFX_DIAG=0' in script
+rows=[]
+for w in capture['windows']:
+ assert w['clocks_begin'] and w['clocks_end'];rows.append(dict(window=w['window'],samples=profile['window_samples'][w['window']-1],wall_boundary_seconds=w['end']['host_monotonic']-w['begin']['host_monotonic'],flips=w['end']['counters']['vo_flips']-w['begin']['counters']['vo_flips'],clocks_begin=w['clocks_begin'],clocks_end=w['clocks_end']))
+result=dict(task='T3074',status='PASS_CORRECTED_CONTROL_THREE_WINDOWS',identity=identity,linked_route=dict(resolve='hle_resolve_route -> me1_math_resolve',dispatch='hle_dispatch_route -> hle_dispatch_body -> me1_math_dispatch_op',disassembly_sha256=sha(O/'linked-routes.dis')),equivalence=dict(receipt_sha256=sha(O/'equivalence/receipt.json'),source_commit=eq['commit'],status=eq['status'],extra_reentry_failures=eq['extra_reentry_failures'],sources=eq['sources']),input_selection=link,profile=dict(path='out/t3074/guest-profile.json',sha256=sha(O/'guest-profile.json'),total_samples=profile['total_samples'],categories=profile['categories'],top50_percent_total_thread=profile['top50_percent_total_thread']),windows=rows,weighting='Pooled main-thread user CPU self samples (99Hz), unknown included; each window count retained. Window duration equal; CPU sample counts may differ.',previous_reference=['out/t3057','out/t3070'],limits=['Linux Thor bank without renderer; no Switch or GPU claim.','Blocked waits/kernel CPU excluded; no callchains or causal attribution to individual guest callers.','Boundary clocks/thermal only, no frequency lock; no performance gain inferred against old captures.','Inherited objects retained by hash: no renewed full source-to-object provenance claim. Two changed T2592 native objects retain original compile receipts.'])
+(O/'receipt.json').write_text(json.dumps(result,indent=2));print(json.dumps(dict(samples=profile['total_samples'],windows=profile['window_samples'],categories=profile['categories'],top50=profile['top50_percent_total_thread']),indent=2))
