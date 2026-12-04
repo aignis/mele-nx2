@@ -2,6 +2,7 @@
 #include "lift_calibration.h"
 #include <string.h>
 #include <math.h>
+#include <stdio.h>
 void lift_cal_start(LiftCalCapture *s,int enabled){memset(s,0,sizeof *s);atomic_flag_clear(&s->busy);atomic_store(&s->key,UINT64_MAX);atomic_store(&s->tail,UINT32_MAX);atomic_store(&s->enabled,!!enabled);}
 void lift_cal_note(LiftCalCapture *s,const LiftCalEvent *e){
  if(!atomic_load_explicit(&s->enabled,memory_order_relaxed))return;
@@ -23,7 +24,10 @@ int lift_cal_copy(LiftCalCapture *s,LiftCalEvent *events,unsigned *count,unsigne
 /* All reads, including reflected name/class validation, use one bounded reader.
  * UObject/FName header shape is a candidate until Class metaclass self-reference
  * and the object's complete Outer/name path are consistent in THIS snapshot. */
-typedef struct { LiftCalRead read;void *arg;const LiftCalLayout *l;LiftCalWitness *w; } Reader;
+typedef struct { uint64_t cls;char type[96]; } TypeMemo;
+/* Snapshot-local cache only; revalidate every entry before accepting the point.
+ * Each object's class pointer is still read, and the global budget is unchanged. */
+typedef struct { LiftCalRead read;void *arg;const LiftCalLayout *l;LiftCalWitness *w;LiftCalPawnDiagnostic *diag;unsigned types;TypeMemo memo[64]; } Reader;
 static int get(Reader *r,uint64_t a,void *dst,size_t n){
  if(!a || a>=r->l->arena_size || n>r->l->arena_size-a || r->w->reads==LIFT_CAL_READS || n>LIFT_CAL_BYTES-r->w->bytes)return 0;
  r->w->reads++;r->w->bytes+=(unsigned)n;return r->read(r->arg,a,dst,n);
@@ -38,15 +42,28 @@ static int name(Reader *r,uint64_t obj,char *out,size_t cap){
  for(unsigned i=0;i+1<cap;i++) {uint16_t c=0;if(!get(r,entry+12+(uint64_t)i*width,&c,width) || c>127)return 0;if(c && (c<32 || c==34 || c==92))return 0;out[i]=(char)c;if(!c)return i>0;}
  return 0;
 }
-static int typed(Reader *r,uint64_t obj,char *type){
- uint64_t cls=0,meta=0,self=0;char metaname[32],selfname[32];
- if(!obj || obj>r->l->arena_size-0x60 || !q(r,obj+0x58,&cls) || !cls || cls>r->l->arena_size-0x60 || !q(r,cls+0x58,&meta) || !meta || meta>r->l->arena_size-0x60 || !q(r,meta+0x58,&self) || self!=meta)return 0;
+static int class_type(Reader *r,uint64_t cls,char *type){
+ uint64_t meta=0,self=0;char metaname[32];
+ if(!cls || cls>r->l->arena_size-0x60 || !q(r,cls+0x58,&meta) || !meta || meta>r->l->arena_size-0x60 || !q(r,meta+0x58,&self) || self!=meta)return 0;
  if(!name(r,meta,metaname,sizeof metaname)||strcmp(metaname,"Class"))return 0;
- if(!name(r,cls,type,96)||!name(r,self,selfname,sizeof selfname)||strcmp(selfname,"Class"))return 0;
+ return name(r,cls,type,96);
+}
+static int typed(Reader *r,uint64_t obj,char *type){
+ uint64_t cls=0;
+ if(!obj || obj>r->l->arena_size-0x60 || !q(r,obj+0x58,&cls))return 0;
+ for(unsigned i=0;i<r->types;i++)if(r->memo[i].cls==cls){strcpy(type,r->memo[i].type);return 1;}
+ if(!class_type(r,cls,type))return 0;
+ if(r->types<64){r->memo[r->types].cls=cls;strcpy(r->memo[r->types++].type,type);}
+ return 1;
+}
+static int types_stable(Reader *r){
+ for(unsigned i=0;i<r->types;i++){
+  char type[96];if(!class_type(r,r->memo[i].cls,type)||strcmp(type,r->memo[i].type))return 0;
+ }
  return 1;
 }
 LiftCalWitness lift_cal_witness(LiftCalRead fn,void *arg,const LiftCalLayout *l){
- LiftCalWitness w={0};Reader r={fn,arg,l,&w};strcpy(w.reason,"layout_or_read_invalid");
+ LiftCalWitness w={0};Reader r={.read=fn,.arg=arg,.l=l,.w=&w};strcpy(w.reason,"layout_or_read_invalid");
  if(!fn || !l || l->arena_size<0x100 || l->arena_size>UINT32_MAX || l->image_size<64 || l->image_size>=l->arena_size || !l->names || l->names>l->image_size-64 || l->world_slot>l->image_size-8 || l->engine_slot>l->image_size-8)return w;
  if(!q(&r,l->world_slot,&w.world)||!q(&r,l->engine_slot,&w.engine)||!w.world||!w.engine)return w;
  if(!typed(&r,w.world,w.world_type)||!typed(&r,w.engine,w.engine_type)||!name(&r,w.world,w.world_name,sizeof w.world_name))return w;
@@ -54,32 +71,50 @@ LiftCalWitness lift_cal_witness(LiftCalRead fn,void *arg,const LiftCalLayout *l)
   * reflected save/map/controller/pawn/transform validation after calibration. */
  uint64_t again_world=0,again_engine=0;
  if(!q(&r,l->world_slot,&again_world)||!q(&r,l->engine_slot,&again_engine)||again_world!=w.world||again_engine!=w.engine){strcpy(w.reason,"changed_during_snapshot");return w;}
+ if(!types_stable(&r)){strcpy(w.reason,"changed_during_snapshot");return w;}
  w.valid=1;strcpy(w.reason,"typed_identity_only_not_scene_ready");return w;
 }
 /* Metadata header candidates corroborated by current guest accessors in
  * scripts/t2734/layout.py, then validated against live Class/property metadata.
  * No gameplay property offsets or historical saved-transform offset are used. */
 static int field(Reader *r,uint64_t obj,const char *wanted,const char *kind,unsigned size,uint32_t *offset){
+ LiftCalPawnDiagnostic *d=r->diag;
+#define BAD(why) do{if(d&&!d->reason[0])strcpy(d->reason,why);return 0;}while(0)
  uint64_t cls=0,classes[16];uint32_t total=0;
- if(!q(r,obj+0x58,&cls)||!get(r,cls+0x80,&total,4)||!total||total>1048576)return 0;
- for(unsigned d=0;cls&&d<16;d++){
-  char type[96];for(unsigned i=0;i<d;i++)if(classes[i]==cls)return 0;classes[d]=cls;
-  if(!typed(r,cls,type)||strcmp(type,"Class"))return 0;
-  uint64_t p=0,seen[256];if(!q(r,cls+0x78,&p))return 0;
+ if(!q(r,obj+0x58,&cls))BAD("object_class_read");if(d)d->object_class=cls;
+ if(!get(r,cls+0x80,&total,4)||!total||total>1048576)BAD("class_extent");if(d)d->total=total;
+ for(unsigned depth=0;cls&&depth<16;depth++){
+  if(d){d->declaring_class=cls;d->depth=depth;}
+  char type[96];for(unsigned i=0;i<depth;i++)if(classes[i]==cls)BAD("class_cycle");classes[depth]=cls;
+  if(!typed(r,cls,type)||strcmp(type,"Class"))BAD("class_type");
+  uint64_t p=0,seen[256];if(!q(r,cls+0x78,&p))BAD("metadata_read_or_walk_limit");
   for(unsigned i=0;p&&i<256;i++){
-   uint64_t owner=0;char nm[96];for(unsigned j=0;j<i;j++)if(seen[j]==p)return 0;seen[i]=p;
-   if(!name(r,p,nm,sizeof nm)||!typed(r,p,type)||!q(r,p+0x48,&owner)||owner!=cls)return 0;
+   uint64_t owner=0;char nm[96];for(unsigned j=0;j<i;j++)if(seen[j]==p)BAD("property_cycle");seen[i]=p;
+   if(d){d->property=p;d->property_name[0]=d->property_type[0]=0;d->owner=0;}
+   if(!name(r,p,nm,sizeof nm))BAD("property_name_read");if(d)strcpy(d->property_name,nm);
+   if(!typed(r,p,type))BAD("property_type_read");if(d)strcpy(d->property_type,type);
+   if(!q(r,p+0x48,&owner))BAD("property_owner_read");if(d)d->owner=owner;
+   if(owner!=cls)BAD("property_owner");
    if(!strcmp(nm,wanted)){
     uint32_t off=0,bytes=0,dim=0;
-    if(strcmp(type,kind)||!get(r,p+0x8c,&off,4)||!get(r,p+0x7c,&bytes,4)||!get(r,p+0x78,&dim,4)||dim!=1||bytes!=size||!off||off>total||size>total-off)return 0;
+    if(strcmp(type,kind))BAD("property_type");
+    if(!get(r,p+0x8c,&off,4)||!get(r,p+0x7c,&bytes,4)||!get(r,p+0x78,&dim,4))BAD("property_layout_read");
+    if(d){d->offset=off;d->bytes=bytes;d->dimension=dim;}
+    if(dim!=1||bytes!=size)BAD("property_shape");
+    if(!off||off>total||size>total-off)BAD("property_offset");
     *offset=off;return 1;
    }
-   if(!q(r,p+0x70,&p))return 0;
+   if(!q(r,p+0x70,&p))BAD("metadata_read_or_walk_limit");
   }
-  if(p)return 0;
-  if(!q(r,cls+0x68,&cls))return 0;
+  if(p)BAD("metadata_read_or_walk_limit");
+  if(!q(r,cls+0x68,&cls))BAD("metadata_read_or_walk_limit");
  }
- return 0;
+ BAD("metadata_read_or_walk_limit");
+#undef BAD
+}
+static int pawn_field(Reader *r,uint64_t obj,uint32_t *offset,LiftCalPawnDiagnostic *diag){r->diag=diag;int ok=field(r,obj,"Pawn","ObjectProperty",8,offset);r->diag=0;return ok;}
+int lift_cal_pawn_diagnostic_json(char *out,size_t cap,const LiftCalPawnDiagnostic *d){
+ return snprintf(out,cap,"{\"reason\":\"%s\",\"object_class\":%llu,\"declaring_class\":%llu,\"depth\":%u,\"property\":%llu,\"owner\":%llu,\"property_name\":\"%s\",\"property_type\":\"%s\",\"total\":%u,\"offset\":%u,\"bytes\":%u,\"dimension\":%u}",d->reason,(unsigned long long)d->object_class,(unsigned long long)d->declaring_class,d->depth,(unsigned long long)d->property,(unsigned long long)d->owner,d->property_name,d->property_type,d->total,d->offset,d->bytes,d->dimension);
 }
 static int point_package(Reader *r,uint64_t world,char *out){
  uint64_t seen[16],p=world;
@@ -105,8 +140,8 @@ LiftCalPoint lift_cal_point(LiftCalRead fn,void *arg,const LiftCalLayout *l){
  LiftCalPoint p={0};p.identity=lift_cal_witness(fn,arg,l);
  const char *errors[]={"world_type_or_identity_invalid","outer_package_invalid","save_or_reflected_map_missing","level_actor_list_or_unique_controller_invalid","pawn_type_or_reciprocal_link_invalid","reflected_transform_invalid","source_transform_layout_unaccredited"};
  for(unsigned i=0;i<7;i++)strcpy(p.errors[i],errors[i]);
- if(!p.identity.valid||strcmp(p.identity.world_type,"World")||strcmp(p.identity.engine_type,"SFXEngine"))return p;
- Reader r={fn,arg,l,&p.identity};p.found=CAL_WORLD;p.errors[0][0]=0;
+ if(!p.identity.valid||strcmp(p.identity.world_type,"World")||strcmp(p.identity.engine_type,"SFXEngine")){strcpy(p.pawn_diagnostic.reason,"world_identity_invalid");return p;}
+ Reader r={.read=fn,.arg=arg,.l=l,.w=&p.identity};p.found=CAL_WORLD;p.errors[0][0]=0;
  if(point_package(&r,p.identity.world,p.package)){p.found|=CAL_PACKAGE;p.errors[1][0]=0;}
  /* Find save object by live type in a bounded engine header range; never use
   * the historical engine+0x1f0 or saved-transform+0x500 offsets. */
@@ -128,13 +163,14 @@ LiftCalPoint lift_cal_point(LiftCalRead fn,void *arg,const LiftCalLayout *l){
   if(enumerated==p.actor_count&&controllers==1&&p.identity.reads<LIFT_CAL_READS){p.found|=CAL_CONTROLLER;p.errors[3][0]=0;}
  }
  uint64_t reciprocal=0;
- if((p.found&CAL_CONTROLLER)&&field(&r,p.controller,"Pawn","ObjectProperty",8,&p.pawn_offset)&&q(&r,p.controller+p.pawn_offset,&p.pawn)&&typed(&r,p.pawn,p.pawn_type)&&!strcmp(p.pawn_type,"SFXPawn_Player")&&field(&r,p.pawn,"Controller","ObjectProperty",8,&p.controller_offset)&&q(&r,p.pawn+p.controller_offset,&reciprocal)&&reciprocal==p.controller){
+ if((p.found&CAL_CONTROLLER)&&pawn_field(&r,p.controller,&p.pawn_offset,&p.pawn_diagnostic)&&q(&r,p.controller+p.pawn_offset,&p.pawn)&&typed(&r,p.pawn,p.pawn_type)&&!strcmp(p.pawn_type,"SFXPawn_Player")&&field(&r,p.pawn,"Controller","ObjectProperty",8,&p.controller_offset)&&q(&r,p.pawn+p.controller_offset,&reciprocal)&&reciprocal==p.controller){
   p.found|=CAL_PAWN;p.errors[4][0]=0;
   if(field(&r,p.pawn,"Location","StructProperty",12,&p.location_offset)&&field(&r,p.pawn,"Rotation","StructProperty",12,&p.rotation_offset)&&get(&r,p.pawn+p.location_offset,p.transform,12)&&get(&r,p.pawn+p.rotation_offset,p.transform+12,12)){
    float xyz[3];memcpy(xyz,p.transform,12);
    if(isfinite(xyz[0])&&isfinite(xyz[1])&&isfinite(xyz[2])){p.found|=CAL_TRANSFORM;p.errors[5][0]=0;}
   }
  }
+ if(!(p.found&CAL_PAWN)&&!p.pawn_diagnostic.reason[0])strcpy(p.pawn_diagnostic.reason,(p.found&CAL_CONTROLLER)?"pawn_value_type_or_reciprocal":"controller_unavailable");
  /* Recheck roots, array header and all extracted relationships/transform at
   * end. Equality across this bounded read is not an atomic or continuous view. */
  uint64_t world=0,engine=0,level=0,actors=0,pawn=0,controller=0,save=0;uint32_t count=0;unsigned char transform[24];
@@ -143,6 +179,7 @@ LiftCalPoint lift_cal_point(LiftCalRead fn,void *arg,const LiftCalLayout *l){
  if(p.found&CAL_CONTROLLER)stable=stable&&q(&r,world+0x90,&level)&&level==p.level&&q(&r,level+0x68,&actors)&&actors==p.actors&&get(&r,level+0x70,&count,4)&&count==p.actor_count;
  if(p.found&CAL_PAWN)stable=stable&&q(&r,p.controller+p.pawn_offset,&pawn)&&pawn==p.pawn&&q(&r,p.pawn+p.controller_offset,&controller)&&controller==p.controller;
  if(p.found&CAL_TRANSFORM)stable=stable&&get(&r,p.pawn+p.location_offset,transform,12)&&get(&r,p.pawn+p.rotation_offset,transform+12,12)&&!memcmp(transform,p.transform,24);
+ stable=stable&&types_stable(&r);
  int budget=p.identity.reads>=LIFT_CAL_READS||p.identity.bytes>=LIFT_CAL_BYTES;
  if(!stable||budget){p.found=0;for(unsigned i=0;i<7;i++)strcpy(p.errors[i],budget?"read_budget_exhausted":"changed_during_snapshot");}
  return p;
