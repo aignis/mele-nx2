@@ -1048,7 +1048,8 @@ def cmd_probe_profile(args):
     if cp: paths = ['/switch/me1-r0v3.cfg']
     marker_dir = '/me1' if calibration else '/switch'
     payload = b'T2717 CALIBRATION ONLY\n' if calibration else b'1\n'
-    label = 'T2776' if cp else ('T2770' if calibration else 'T2761')
+    label = getattr(args, 'profile_label', None) or ('T2776' if cp else ('T2770' if calibration else 'T2761'))
+    if not re.fullmatch(r'T[0-9]+', label): raise ValueError('Invalid profile label')
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     receipt = dict(task=label, complete=False, remote_modified=False, originals=[],
@@ -1114,7 +1115,21 @@ def cmd_probe_profile(args):
                     rec.update(bytes=backup['bytes'],sha256=backup['sha256'],local=backup['local'])
                 receipt['originals'].append(rec);save()
             # Revalidate all known config states, plus previously uncollected overlay backup.
-            baseline=json.loads(Path(args.snapshot).read_text())
+            if args.snapshot:
+                baseline=json.loads(Path(args.snapshot).read_text())
+            else:
+                # Capture originals now, in this activation connection. Never
+                # reuse an already restored session's baseline as current state.
+                baseline=dict(configs=[], complete=True, remote_modified=False)
+                for directory in ('/me1','/switch'):
+                    for n,e in enumerate(directory_entries(ftp,directory)):
+                        if e['directory'] or not e['name'].endswith(('.cfg','.enable','.cfg.bak')): continue
+                        if e['bytes'] is None or e['bytes']>8192: raise ValueError('Unbounded config snapshot')
+                        path=directory+'/'+e['name']
+                        rec=read(path,{'bytes':e['bytes']},'snapshot-'+directory[1:]+'-'+str(n))
+                        baseline['configs'].append(dict(remote=path,exists=True,bytes=rec['bytes'],sha256=rec['sha256']))
+                write_json(output/'baseline.json',baseline)
+
             for directory in ('/me1','/switch'):
                 entries = {e['name']:e for e in directory_entries(ftp,directory)}
                 targets=[c for c in baseline['configs'] if posixpath.dirname(c['remote'])==directory and c['remote'] not in paths]
@@ -1159,6 +1174,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
     sub = p.add_subparsers(dest="cmd", required=True)
     pp = sub.add_parser('probe-profile', help='Activate/restore exact independent probe markers with verified originals and no deletion')
+    pp.add_argument('--profile-label', help='Fresh T-number for noncolliding saved/applied names')
     pp.add_argument('--cp', action='store_true', help='Use bounded CP capture opt-in only')
     pp.add_argument('--calibration', action='store_true', help='Use calibration opt-in and quarantine autobench instead of independent probes')
     pp.add_argument('--snapshot', help='Completed configuration snapshot receipt for live revalidation')
