@@ -120,7 +120,7 @@ extern "C" void lift_r0v3_arm(){
  const auto tick=uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
  char path[512],name[96];snprintf(name,sizeof name,"r0v3-%llu.bin",(unsigned long long)tick);
  if(!lift_session_path||!lift_session_path(path,sizeof path,name))snprintf(path,sizeof path,"sdmc:/switch/%s",name);
- const int rc=r0v3_begin(path,tick,256ull*1024*1024);std::fprintf(stderr,"R0V3 %s path=%s.partial epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,(unsigned long long)tick);
+ const int rc=r0v3_begin(path,tick,256ull*1024*1024);std::fprintf(stderr,"R0V3 %s path=%s%s epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,r0p_mode()==5?".profile.json":".partial",(unsigned long long)tick);
 }
 
 #ifdef R0V3_TEST
