@@ -1,0 +1,26 @@
+"""Read-only validation of both complete consumer replacement sets."""
+from pathlib import Path
+import json,hashlib,subprocess
+R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3376';G=['git','--git-dir='+str(R/'.git')]
+h=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+d=json.loads((O/'objects.json').read_text());C=d['source_commit'];checked=0;blobs={};proof=[]
+assert len(d['inventory'])==187 and len({x['member'] for x in d['inventory']})==187
+assert set(d['consumer_closure'])=={x['member'] for x in d['inventory'] if x['affected']}
+for enabled in [0,1]:
+ rows=[r for r in d['objects'] if r['enabled']==enabled];assert len(rows)==len(d['consumer_closure']);assert {r['member'] for r in rows}==set(d['consumer_closure'])
+ for row in rows:
+  assert h(row['path'])==row['sha256'] and h(row['receipt'])==row['receipt_sha256']
+  r=json.loads(Path(row['receipt']).read_text());digest=r.pop('receipt_digest_sha256');assert hashlib.sha256(json.dumps(r,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()==digest
+  assert r['compile_returncode']==0 and r['object']['sha256']==row['sha256']
+  assert '-DT3367_BLACKBOX_GUARD='+str(enabled) in r['command']
+  assert not any(x.startswith(('-DT3363_','-DT3370_')) for x in r['command'])
+  for x in r['sources']+r['headers']:
+   assert x['git_blob_sha256']==x['sha256_before']==x['sha256_after']
+   gp=x['git_path']
+   if gp not in blobs:blobs[gp]=hashlib.sha256(subprocess.check_output(G+['show',C+':'+gp])).hexdigest()
+   assert blobs[gp]==x['sha256_before'],(row['member'],gp)
+   checked+=1
+  nm=subprocess.check_output(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm','-u',row['path']],text=True)
+  proof.append(dict(member=row['member'],enabled=enabled,provider_referenced='lift_diag_enabled' in nm,compiled_commit=r['sources'][0]['commit'],target_commit_blobs_equal=True))
+d.update(status='PASS_COHERENT_OFF_ON_OBJECT_SETS_R0_PENDING',verified_git_entries=checked,unique_git_blobs=len(blobs),objects_manifest_sha256=h(O/'objects.json'),provider_references=proof,prior_bank=dict(path='out/t3367/bank.json',sha256=h(R/'out/t3367/bank.json'),repeated=False))
+(O/'receipt.json').write_text(json.dumps(d,indent=2)+'\n');print('PASS',len(d['consumer_closure']),'consumers OFF/ON;',checked,'Git entries; R0 pending')
