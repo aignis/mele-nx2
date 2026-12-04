@@ -1,6 +1,7 @@
 #include "t2736_hooks.h"
 #include "t3077_admission.h"
 #pragma once
+#include "../../../../runtime/switch/source/lift_joint_capture.h"
 #include <deque>
 #include <memory>
 #include <span>
@@ -105,6 +106,7 @@ public:
             T3077::Record admission(batch.dcb.data(),nd,batch.ccb.data(),nc);
             batch.ticket=gpu.SubmitOwnedGfx(batch.pairs,published);
             admission.Publish(batch.ticket);
+            lift_joint_admit(batch.ticket);
         } catch (...) {
             if(published)faulted=true; // Ticketless partial publication: never release live spans.
             else {bytes-=batch.bytes;batches.pop_back();}

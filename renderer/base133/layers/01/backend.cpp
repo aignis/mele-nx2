@@ -231,7 +231,7 @@ struct Context {
  std::jthread cache_writer;
  T2004::Queue<AmdGpu::Liverpool> pending;
  void wait_pending(){pending.Wait(*gpu);}
- void wait_pending(T3059::Frame& frame){frame.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t ticket){return frame.WaitTicket(ticket,[&]{return g.WaitSubmitTicket(ticket);});});}
+ void wait_pending(T3059::Frame& frame){frame.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t ticket){lift_joint_wait(ticket);return frame.WaitTicket(ticket,[&]{return g.WaitSubmitTicket(ticket);});});}
  void drain(){
   wait_pending();
   if(gpu){gpu->SubmitDone();
@@ -564,6 +564,7 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  auto measurement=T3059::Begin(T8::Profile::Now);measurement.stage=1;
  LiftVcProfile delta{};
+ lift_joint_present_begin(measurement.generation,measurement.frame);
  const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
   output_buffer(c,index,"present",true);
   T3077::Frame();
@@ -618,7 +619,8 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
    c.cache_boundary=true;measurement.stage=5;
  });
  auto identity=T3059::End(measurement,present_result);
- T8::Profile::snapshots.PublishPresent(delta,identity.generation,identity.id,identity.state);return present_result;
+ T8::Profile::snapshots.PublishPresent(delta,identity.generation,identity.id,identity.state);
+ lift_joint_present_end(identity.generation,identity.id,identity.state);return present_result;
 }
 extern "C" void lift_vc_note_fast_invalidation(void){ ++T400::fast; }
 extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
