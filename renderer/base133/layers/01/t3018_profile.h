@@ -2,6 +2,8 @@
 #pragma once
 #include <stdint.h>
 #include "t3039_sample.h"
+#include "t3157_hooks.h"
+#include "t3116_segments.h"
 extern "C" {
 // 0 full, 1 clock-only, 2 aggregation-only (untimed), 3 profile-only,
 // 4 detail-only, 5 low-cost totals (no opcode timing or detail).
@@ -21,7 +23,7 @@ void r0p_loss(uint64_t) noexcept;
 namespace T3018 {
 struct Packet;
 inline thread_local Packet* current{};
-inline thread_local uint64_t ticket{};
+inline thread_local uint64_t ticket{},task{};
 inline thread_local bool running{};
 inline void Select();
 struct Packet {
@@ -30,8 +32,9 @@ struct Packet {
  ~Packet(){r0s_stop(&cpu);current=parent;Select();if(parent)r0s_resume(&parent->cpu);}
 };
 inline void Select(){r0p_select(ticket,current?current->route:0,current?current->opcode:257);}
-inline Packet* Pause(){if(current)r0s_pause(&current->cpu);r0p_active(0);running=false;auto* p=current;current=nullptr;return p;}
-inline void Resume(Packet* p){current=p;Select();running=true;r0p_active(1);if(p)r0s_resume(&p->cpu);}
-inline void Enter(uint64_t t){ticket=t;Resume(nullptr);}
-inline void Leave(){Pause();ticket=0;}
+struct Suspended {Packet* packet;uint64_t ticket,task,accounting{};};
+inline Suspended Pause(){auto accounting=r0x_pause();r0seg_switch(ticket,task,0);if(current)r0s_pause(&current->cpu);r0p_active(0);running=false;Suspended p{current,ticket,task,accounting};current=nullptr;return p;}
+inline void Resume(Suspended p){r0x_resume(p.ticket,p.task,p.accounting);current=p.packet;ticket=p.ticket;task=p.task;Select();running=true;r0p_active(1);if(current)r0s_resume(&current->cpu);r0seg_switch(ticket,task,1);}
+inline void Enter(uint64_t t,uint64_t id){ticket=t;task=id;Resume({nullptr,t,id});}
+inline void Leave(){Pause();ticket=task=0;}
 }
