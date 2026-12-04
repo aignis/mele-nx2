@@ -10,8 +10,8 @@ def main():
   with tarfile.open(fileobj=io.BytesIO(raw)) as t:t.extractall(s,filter='data')
  generated=Path('/mnt/v/masseffect/me1-sw2/out/t2873/generated')
  for name in ['recomp_context.h']:(s/name).write_bytes((generated/name).read_bytes())
- chunk=(generated/'chunk_002.cpp').read_text();begin=chunk.index('case 0x2ca80ULL:');end=chunk.index('case 0x2cae5ULL:',begin)
- (s/'tree.cpp').write_text('#include "machine.h"\nvoid tree_step(GuestContext*ctx){switch(ctx->rip){\n'+chunk[begin:end]+'default:fail(ctx->rip);}}\n')
+ chunk=(generated/'chunk_002.cpp').read_text();begin=chunk.index('case 0x2ca80ULL:');end=chunk.index('case 0x2cb01ULL:',begin)
+ (s/'tree.cpp').write_text('#include "machine.h"\nvoid tree_step(GuestContext*ctx){switch(ctx->rip){\n'+chunk[begin:end]+chunk[chunk.index('case 0x2ca1dULL:'):chunk.index('case 0x2ca30ULL:')]+chunk[chunk.index('case 0x24b0cULL:'):chunk.index('case 0x24b30ULL:')]+'default:fail(ctx->rip);}}\n')
  root=Path('/mnt/v/masseffect/me1-sw2/out/t2354-f41/sources')
  arm=(root/'code_002.s').read_text();begin=arm.index('    // 0x2ca80:');end=arm.index('    // 0x2cae5:',begin)
  template=(s/'tests/t2944/reference.S').read_text();(s/'tests/t2944/reference.S').write_text(template.replace('// SLICE',' bl _fn_0x1cf49a0\n'+arm[begin:end]))
@@ -51,7 +51,7 @@ def main():
  runs=[]
  with open('/home/icasula/qemu-bank.lock','a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX)
-  for name,expected in [('cpp',0),('f4',0)]:
+  for name,expected in [('cpp',0),('f4',0),('tail',0)]:
    cmd=['qemu-aarch64-static','-cpu','max',str(binary),name]
    proc=subprocess.run(cmd,capture_output=True,text=True,timeout=60)
    (out/(name+'.log')).write_text(proc.stdout+proc.stderr)
@@ -61,7 +61,7 @@ def main():
  selected=[[l for l in text.splitlines() if l.startswith(('CALL ','STATE '))] for text in logs]
  assert selected[0]==selected[1] and len(selected[0])==7
  for path,h in inputs.items():assert sha(s/path)==h
- receipt=dict(task='T2944',status='DIRECTED_CPP_F4_SIX_CALLS_MATCH',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. Ends after Destroy at 0x2cae5; T2941 pending for real stack/caller and continuation to __cxa_atexit. Scheduler deferred; source-object provenance partial.'])
+ receipt=dict(task='T2944',status='DIRECTED_SIX_CALLS_MATCH_AND_CPP_TAIL_TO_CXA_ENTRY',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. F4 comparison ends after Destroy at 0x2cae5. C++ tail uses explicit fixture frames to __cxa_atexit; T2941 pending for real stack/caller. Scheduler deferred; source-object provenance partial.'])
  (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'status':receipt['status'],'runs':runs}))
 if __name__=='__main__':main()
 
