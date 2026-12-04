@@ -12,6 +12,8 @@ for n in ['contract.h','self_candidate.cpp','compare.inc']:
  raw=subprocess.check_output([a.git,'-C',gitrepo,'show',commit+':scripts/t2893/'+n]);(a.build/n).write_bytes(raw);exports[n]=hashlib.sha256(raw).hexdigest()
 helpers={}
 if a.helpers_commit:
+ a.helpers_commit=subprocess.check_output([a.git,'-C',gitrepo,'rev-parse',a.helpers_commit+'^{commit}'],text=True).strip()
+ assert len(a.helpers_commit)==40
  for n in ['flags.h','install.py']:
   raw=subprocess.check_output([a.git,'-C',gitrepo,'show',a.helpers_commit+':tests/t2894/'+n]);(a.build/n).write_bytes(raw);helpers[n]=hashlib.sha256(raw).hexdigest()
 (a.build/'tree.cpp').write_bytes((a.inputs/'tree.cpp').read_bytes());(a.build/'recomp_context.h').write_bytes((a.inputs/'recomp_context.h').read_bytes())
@@ -33,5 +35,5 @@ for cmd in commands:
  r=subprocess.run(cmd,capture_output=True,text=True);logs.append(r.stdout+r.stderr);assert r.returncode==0,r.stderr
 (a.out/'build.log').write_text('\n'.join(logs));start=time.monotonic();r=subprocess.run([str(a.out/'comparison.elf')],capture_output=True,text=True,timeout=180);(a.out/'run.log').write_text(r.stdout+r.stderr)
 assert all(sha(Path(n))==h for n,h in before.items())
-receipt=dict(task='T2893',mode='CANDIDATE_COMPARISON' if a.candidate else 'REFERENCE_SELF_CHECK_ONLY',commit=commit,inputs=inputs,helpers_commit=a.helpers_commit,helper_blobs=helpers,resume_flags=a.resume_flags,blob_exports=exports,compiled_inputs=before,commands=commands,elf_sha256=sha(a.out/'comparison.elf'),returncode=r.returncode,result=r.stdout+r.stderr,seconds=time.monotonic()-start,scope='native differential semantic bank; no QEMU or NRO performance claim; original T2885 ELF unchanged; emitted source inherited by execution hash, partial provenance')
+receipt=dict(task='T2893',mode='CANDIDATE_COMPARISON' if a.candidate else 'REFERENCE_SELF_CHECK_ONLY',commit=commit,inputs=inputs,helpers_commit=a.helpers_commit,helper_blobs=helpers,resume_flags=a.resume_flags,blob_exports=exports,compiled_inputs=before,commands=commands,reference_object_sha256=sha(a.build/'reference.o'),toolchain=subprocess.check_output(['g++','--version'],text=True),elf_sha256=sha(a.out/'comparison.elf'),returncode=r.returncode,result=r.stdout+r.stderr,seconds=time.monotonic()-start,scope='native differential semantic bank; no QEMU or NRO performance claim; original T2885 ELF unchanged; emitted source inherited by execution hash, partial provenance')
 (a.out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2));assert r.returncode==0
