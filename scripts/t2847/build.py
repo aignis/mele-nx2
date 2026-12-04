@@ -10,8 +10,9 @@ subprocess.run([sys.executable,script,original,src],check=True)
 a=original.read_text().split('const dispatch_row recomp_dispatch_rows[] = {')[1].split('};')[0];b=src.read_text().split('const dispatch_row recomp_dispatch_rows[] = {')[1].split('};')[0];assert a==b
 rows=a.count('ull,');assert rows==75320
 for platform,cc in [('thor','aarch64-linux-gnu-gcc'),('switch','/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc')]:
+ if '--switch-only' in sys.argv and platform!='switch':continue
  for mode in ['off','on']:
-  flags=['-O2','-fPIE','-DLIFT_INDIRECT_CACHE']+(['-DLIFT_INDIRECT_ROW_CACHE'] if mode=='on' else [])
+  flags=['-O2','-fPIE','-DLIFT_INDIRECT_CACHE']+(['-D__SWITCH__'] if platform=='switch' else [])+(['-DLIFT_INDIRECT_ROW_CACHE'] if mode=='on' else [])
   for kind,source in [('bridge',W/'runtime/bare/dispatch_guest.S'),('lookup',src)]:
    name=platform+'-'+mode+'-'+kind;obj=B/(name+'.o');dep=B/(name+'.d');cmd=[cc,*flags,'-I'+str(W/'runtime/bare'),'-c',str(source),'-o',str(obj),'-MMD','-MF',str(dep)];spec=[]
    if kind=='lookup':spec=[dict(name='immutable-row adapter',script=dict(local_path=str(script),repo=str(R),commit=C,git_path='scripts/t2847/transform.py'),inputs=[dict(local_path=str(original)),dict(local_path=str(W/'tools/gen_dispatch_table.py'))],outputs=[str(src)],command=[sys.executable,str(script),str(original),str(src)])]
