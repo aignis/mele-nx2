@@ -47,16 +47,17 @@ def reduce(folder):
     imports={site:row['name']+'@'+hex(site) for site,row in metadata.items()}
     results=[]
     for window in capture['windows']:
+        run_dir=Path(window.get('run_dir',str(folder)))
         tid=window['begin']['witness']['pid'];assert tid==window['end']['witness']['pid']
         flips=window['end']['counters']['vo_flips']-window['begin']['counters']['vo_flips'];assert flips>0
         ns=cpu(window['end'],tid)-cpu(window['begin'],tid);assert ns>0
         row=dict(stem=window['stem'],pair=window['pair'],mode=window['mode'],flips=flips,cpu_ns=ns,cpu_ms_per_flip=ns/flips/1e6,wall_ms_per_flip=(window['end']['host_monotonic']-window['begin']['host_monotonic'])*1000/flips)
         if row['mode']!='none':
-            stderr=(folder/(window['stem']+'.stderr')).read_text();m=re.search(r'Samples recorded: (\d+)\. Samples lost: (\d+)',stderr);assert m,stderr
+            stderr=(run_dir/(window['stem']+'.stderr')).read_text();m=re.search(r'Samples recorded: (\d+)\. Samples lost: (\d+)',stderr);assert m,stderr
             row['recorded'],row['lost']=map(int,m.groups())
         if row['mode']=='raw':
             counts=Counter();periods=Counter();reasons=Counter();missing=Counter()
-            for sample in samples(folder/(window['stem']+'.dump')):
+            for sample in samples(run_dir/(window['stem']+'.dump')):
                 target,reason=decode(sample,ranges,imports);counts[target or 'unknown']+=1;periods[target or 'unknown']+=sample['period'];reasons[reason]+=1
                 if sample.get('abi')!=2:missing['abi']+=1
                 if len(sample['regs'])!=33:missing['registers']+=1
@@ -72,7 +73,7 @@ def reduce(folder):
         if len(found)!=2:continue
         pairs.append(dict(pair=i,order=[r['mode'] for r in results if r['pair']==i],cpu_pct=(found['raw']['cpu_ms_per_flip']/found['pc']['cpu_ms_per_flip']-1)*100,wall_pct=(found['raw']['wall_ms_per_flip']/found['pc']['wall_ms_per_flip']-1)*100))
     controls=[r for r in results if r['mode']=='none'];modes={mode:statistics.median(r['cpu_ms_per_flip'] for r in results if r['mode']==mode) for mode in {r['mode'] for r in results}}
-    result=dict(status='COMPLETE' if len(results)==18 and len(pairs)==8 else 'PARTIAL',windows=results,pairs=pairs,median_cpu_ms_per_flip=modes,controls=controls,
+    result=dict(status='COMPLETE' if len(results) in [18,19] and len(pairs)==8 and len(controls)>=2 else 'PARTIAL',windows=results,pairs=pairs,median_cpu_ms_per_flip=modes,controls=controls,
       cpu_overhead_vs_control_pct={m:(v/modes['none']-1)*100 for m,v in modes.items() if m!='none'},
       limits=['Main TID only, Linux bank without renderer; no Switch performance claim.',
               'Attribution restricted to verified bridge PC intervals. Arbitrary callees and restored identity remain unknown.',
@@ -81,6 +82,24 @@ def reduce(folder):
     if pairs:
         result['median_paired_cpu_pct']=statistics.median(p['cpu_pct'] for p in pairs)
         result['median_paired_wall_pct']=statistics.median(p['wall_pct'] for p in pairs)
+        result['paired_cpu_pct_range']=[min(p['cpu_pct'] for p in pairs),max(p['cpu_pct'] for p in pairs)]
+    raw=[r for r in results if r['mode']=='raw'];counts=Counter();periods=Counter()
+    for r in raw:counts.update(r['sample_counts']);periods.update(r['sample_period_ns'])
+    if raw:
+        total=sum(counts.values());total_ns=sum(periods.values());flips=sum(r['flips'] for r in raw)
+        result['attribution']=dict(samples=total,losses=sum(r['lost'] for r in raw),
+            missing_fields=[r['missing_fields'] for r in raw if r['missing_fields']],
+            sample_coverage=1-counts['unknown']/total,period_coverage=1-periods['unknown']/total_ns,
+            by_import=[dict(import_entry=k,samples=counts[k],sampled_user_ns=v,
+                            sampled_user_ms_per_flip=v/flips/1e6,percent_sampled_user=100*v/total_ns)
+                       for k,v in periods.most_common()],destination_identified=None,
+            reason='Unattributed callees prevent distinguishing a dominant whole-import destination.')
+    clocks={}
+    for window in capture['windows']:
+        for endpoint in ['clocks_begin','clocks_end']:
+            for policy,freq in re.findall(r'CPU:([^\n]+)\n(\d+)\n',window[endpoint]):
+                clocks.setdefault(policy,{}).setdefault(window['mode'],[]).append(int(freq))
+    result['clock_endpoints_khz']={p:{m:sorted(set(v)) for m,v in modes.items()} for p,modes in clocks.items()}
     (folder/'summary.json').write_text(json.dumps(result,indent=2)+'\n')
     print(result['status'],len(results),'windows',len(pairs),'pairs',modes)
 

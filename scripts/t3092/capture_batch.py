@@ -20,6 +20,7 @@ clock_cmd='for p in /sys/devices/system/cpu/cpufreq/policy*; do echo CPU:$p; cat
 plan=[(0,'none')]
 for pair in range(1,9):plan.extend((pair,mode) for mode in (['pc','raw'] if pair%2 else ['raw','pc']))
 plan.append((9,'none'))
+if globals().get('PAIR8_ONLY',False):plan=[(0,'none'),(8,'raw'),(8,'pc'),(9,'none')]
 windows=json.loads((O/'capture.json').read_text())['windows'] if globals().get('RESUME',False) else []
 assert [(w['pair'],w['mode']) for w in windows]==plan[:len(windows)]
 for index,(pair,mode) in enumerate(plan):

@@ -10,7 +10,8 @@ import time
 
 R = Path('V:/masseffect/me1-sw2')
 task = sys.argv[1] if len(sys.argv)>1 else 't3092/pilot'
-batch = len(sys.argv)>2 and sys.argv[2]=='batch'
+batch = len(sys.argv)>2 and sys.argv[2] in ['batch','pair8']
+pair8 = len(sys.argv)>2 and sys.argv[2]=='pair8'
 O = R/'out'/task
 S = R/'out/t3074'
 O.mkdir(parents=True, exist_ok=True)
@@ -55,7 +56,7 @@ assert p.returncode==0,(p.returncode,p.stderr)
 print('RAW_CAPTURE_COMPLETE',flush=True)
 ''')
 if batch:
-    (O/'capture.py').write_text("TASK="+repr(task)+"\n"+(Path(__file__).parent/'capture_batch.py').read_text())
+    (O/'capture.py').write_text("TASK="+repr(task)+"\nPAIR8_ONLY="+repr(pair8)+"\n"+(Path(__file__).parent/'capture_batch.py').read_text())
 env = dict(os.environ, T1966_DEADLINE_EPOCH=str(int(time.time()+2200)))
 with (O/'pilot.stdout').open('w') as out, (O/'pilot.stderr').open('w') as err:
     p = subprocess.run([sys.executable, str(O/'run.py')], env=env, stdout=out, stderr=err)
