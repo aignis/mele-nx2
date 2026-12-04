@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "task": "T2864",
+  "control": "/mnt/v/masseffect/me1-sw2/out/t2592-thor-01/thor.elf",
+  "control_sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
+  "candidate": "/mnt/v/masseffect/me1-sw2/out/t2850/thor/thor.elf",
+  "candidate_sha256": "4daacd2c27df4fc0c592e5642d7df40061293d85d19b221b509b9f698220b9c9",
+  "lto_receipt_sha256": "7fcd828fa6088ee910e13c62d40eb7bf038ba8263d68ed0c31a464513a5f5bb6",
+  "qemu_receipt_commit": "59c1292e",
+  "immutable_row_cache": false,
+  "scope": "Original accepted T2592 CPU ELF, not corrected T2816; exact T2850 ELF; no composition or compilation"
+}
