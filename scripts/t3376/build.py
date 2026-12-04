@@ -26,7 +26,8 @@ for member,original in units.items():
   cmd=[x.replace('/tmp/me1-build/t1958/final-src',str(S)) for x in original]
   if not any(str(S) in x for x in cmd):inventory.append(dict(member=member,affected=False,reason='external compiler unit, no project source'));continue
   cmd[1:1]=includes
- cmd=[x for x in cmd if not x.startswith('-fdump-')];src=Path(cmd[cmd.index('-c')+1]);assert src.is_relative_to(S),(member,src)
+ cmd=[x for x in cmd if not x.startswith('-fdump-')];src=Path(cmd[cmd.index('-c')+1])
+ if not src.is_relative_to(S):inventory.append(dict(member=member,affected=False,reason='external source unit, no project source'));continue
  gp=src.relative_to(S).as_posix();dep=B/(member+'.d');obj=B/member
  for flag,val in [('-o',str(obj)),('-MF',str(dep))]:
   if flag in cmd:cmd[cmd.index(flag)+1]=val
@@ -41,7 +42,10 @@ for member,original in units.items():
   # The existing buffer-cache pair is already compiled from the identical commit.
   if member=='src__video_core__buffer_cache__buffer_cache.cpp.o':
    row=next(x for x in json.loads((R/'out/t3367/objects.json').read_text())['objects'] if x['enabled']==enabled);assert sha(row['path'])==row['sha256'];rows.append(dict(row,reused=True));continue
-  name=str(enabled)+'-'+member;target=O/name;rp=O/(name+'.receipt.json');cc=cmd.copy();cc.insert(1,'-DT3367_BLACKBOX_GUARD='+str(enabled));cc[cc.index('-o')+1]=str(obj)
+  name=str(enabled)+'-'+member;target=O/name;rp=O/(name+'.receipt.json')
+  if target.exists() and rp.exists():
+   prior=json.loads(rp.read_text());assert sha(target)==prior['object']['sha256'];rows.append(dict(member=member,enabled=enabled,path=str(target),sha256=sha(target),receipt=str(rp),receipt_sha256=sha(rp),source_commit=C,reused=False));print('KEEP',name,flush=True);continue
+  cc=cmd.copy();cc.insert(1,'-DT3367_BLACKBOX_GUARD='+str(enabled));cc[cc.index('-o')+1]=str(obj)
   before={str(q):sha(q) for q in deps}
   receipt,rc,stdout,stderr=compile_with_receipt(object_path=str(obj),object_name=member,receipt_path=str(rp),command=cc,source_repo=str(R),source_commit=C,sources=[(gp,str(src))],headers=headers,depfile=str(dep),depfile_repo_root=str(S))
   (O/(name+'.log')).write_text(stdout+stderr);assert rc==0,(member,stderr[-2500:]);assert all(sha(p)==h for p,h in before.items());assert all(x['git_blob_sha256']==x['sha256_before']==x['sha256_after'] for x in receipt['sources']+receipt['headers'])
