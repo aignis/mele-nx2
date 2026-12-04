@@ -53,7 +53,7 @@ void bank_draw(const char* label,unsigned m){
 }
 '''
 (B/'visual.cpp').write_text(visual)
-inc=['-I'+str(B),'-I'+str(W/'runtime/switch/source'),'-I'+str(W/'renderer/base133/layers/01')]
+inc=['-I'+str(W/'runtime/switch/profiler'),'-I'+str(B),'-I'+str(W/'runtime/switch/source'),'-I'+str(W/'renderer/base133/layers/01')]
 objects=[];commands=[]
 for src in [B/'fixture.c',B/'lift_autobench.c',B/'lift_capture_exit.c',B/'lift_off_bench.c',B/'lift_session.c',B/'facade.cpp',B/'visual.cpp']:
  obj=B/(src.stem+'.o');cpp=src.suffix=='.cpp';cmd=['g++' if cpp else 'gcc','-std=c++20' if cpp else '-std=c11','-D_POSIX_C_SOURCE=200809L','-ffunction-sections','-fdata-sections',*inc,'-c',str(src),'-o',str(obj)];commands.append(cmd);subprocess.run(cmd,check=True);objects.append(str(obj))
