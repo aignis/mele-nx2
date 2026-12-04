@@ -57,6 +57,13 @@ for case in ['partial','missing-clock','foreign-phase','missing-C3']:
   bad=load(d/'joint-clock.json');bad['identity']['epoch']=99;write(d/'joint-clock.json',bad)
  if case=='missing-C3':
   rows=[r for r in raw(d/'frame-cpu-waits.jsonl') if not(r['kind']=='cut'and r['cut']==3)];(d/'frame-cpu-waits.jsonl').write_text(''.join(json.dumps(r)+'\n'for r in rows))
+ if case in ('foreign-phase','missing-C3'):
+  # Record altered fixture originals honestly: rejection must come from the
+  # semantic phase/cut join, rather than only an outdated artifact digest.
+  caseledger=copy.deepcopy(records)
+  for record in caseledger:
+   if record['kind']=='artifact':record['sha256']=sha(record['path'])
+  path=O/(case+'-ledger.jsonl');path.write_text(''.join(json.dumps(record)+'\n'for record in caseledger));q['ledger']=str(path)
  r=reader.read(q);write(O/(case+'-result.json'),r)
  state,text=verdict.format_verdict(r,cp_doubles=True)
  assert not r['complete'];(O/(case+'.txt')).write_text(text)
@@ -70,5 +77,6 @@ for case in ['partial','missing-clock','foreign-phase','missing-C3']:
  (d/'joint-clock.json').write_text(original);(d/'frame-cpu-waits.jsonl').write_text(frame_original)
 write(O/'spec.json',spec);write(O/'bank.json',dict(status='PASS_PARTIAL_VERDICT_PATH',global_pass=False,cases=results,real='Receipt-selected joint/frame writers -> original files -> T3303/T3299/T3310 joins -> bank HUD callback -> existing T8::FpsHud rasterizer',doubles='Phase ledger/context/clock bounds and admission/RV_FRAME/SDK CPU endpoints injected; no final CP producer hooks. HUD callback is bank-only, not runtime wiring.',limits='No NRO, GPU, physical measures or exact simultaneous execution duration; scene/image gates remain incomplete.'))
 print('PASS partial phase/cut/clock join -> verdict -> rasterized pending/error; CP and SDK doubles explicit')
+
 
 
