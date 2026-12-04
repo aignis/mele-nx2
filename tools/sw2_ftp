@@ -305,6 +305,10 @@ def cmd_put_batch(args):
         ftp = ftp_connect(args.host, args.port, args.timeout, attempts=1)
         for record in receipt['files']:
             current = record
+            if record['input'].get('verify_size_only', False):
+                record['remote_size']=ftp_size(ftp,record['remote'])
+                if record['remote_size']!=record['bytes']:raise ValueError('Existing SIZE mismatch: '+record['remote'])
+                record['status']='existing_size_verified';write_json(args.receipt,receipt);continue
             if record['input'].get('verify_only', False):
                 record['integrity'] = verify_remote_sha256(ftp, record['remote'], record['bytes'], record['sha256'])
                 record['status'] = 'existing_verified'
@@ -324,9 +328,22 @@ def cmd_put_batch(args):
             ftp.rename(temporary, posixpath.basename(record['remote']))
             if getattr(args, 'verify_remote_sha256', False):
                 record['integrity'] = verify_remote_sha256(ftp, record['remote'], record['bytes'], record['sha256'])
+            record['published_size']=ftp_size(ftp,record['remote'])
+            if record['published_size']!=record['bytes']:raise ValueError('Published SIZE mismatch: '+record['remote'])
             record.update(status='published', published=True)
             write_json(args.receipt, receipt)
         current = None
+        if batch.get('keep_me1_nro'):
+            keep=set(batch['keep_me1_nro']);source=set(list_entries(ftp,'/switch'))
+            obsolete=sorted(n for n in source if n.endswith('-ME1.nro') and not n.startswith('133') and n not in keep)
+            if obsolete:mkdir_components(ftp,'/switch/old')
+            old=set(list_entries(ftp,'/switch/old'));receipt['retired_nro']=[]
+            for name in obsolete:
+                target=name if name not in old else 'T3075-'+token[:8]+'-'+name
+                if target in old:raise ValueError('Occupied archive destination')
+                rec=dict(source='/switch/'+name,destination='/switch/old/'+target,status='requested')
+                receipt['retired_nro'].append(rec);write_json(args.receipt,receipt)
+                ftp.rename(rec['source'],rec['destination']);rec['status']='archived';old.add(target);write_json(args.receipt,receipt)
         if archives:
             source = set(list_entries(ftp, '/switch'))
             destination = set(list_entries(ftp, '/switch/old'))
@@ -811,8 +828,9 @@ def put_batch_self_test():
                 self.data[name] = self.data[name][:1]
                 raise OSError('intermediate transfer failure')
         def size(self, name):
-            return len(self.data[name]) + (1 if self.fail == 'size' else 0)
-        def rename(self, src, dst): self.moved.append((src, dst))
+            return len(self.data[posixpath.basename(name)]) + (1 if self.fail == 'size' else 0)
+        def rename(self, src, dst):
+            self.moved.append((src,dst));self.data[posixpath.basename(dst)]=self.data.pop(posixpath.basename(src))
         def close(self): pass
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
