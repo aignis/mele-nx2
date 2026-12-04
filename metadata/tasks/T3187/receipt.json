@@ -1,0 +1,527 @@
+{
+  "task": "T3187",
+  "status": "SOURCE_AND_QEMU_BANK_PASS_SWITCH_CORE_OBJECTS_READY",
+  "source_commit": "538150b38351edc2cf224ef5380b831d668d7572",
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3187-build/backend.cpp.o",
+      "sha256": "5e0ed56314fd27f8fdee38707e6e9f4ce3d168b26b110342a92d3bfa2bac566d",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3187-build/backend.cpp.o.receipt.json",
+      "receipt_sha256": "7159a89630c046b93e8bd2913848ac3479ebfe9b45ed0f15daa8a7c9622e652b",
+      "source": "/tmp/me1-build/t3187-switch/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "31dbcbd1133a7799efe93d1b644839253c0c93188a71fa6daf031414a634d103"
+    },
+    {
+      "member": "t3161_joint.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3187-build/t3161_joint.o",
+      "sha256": "d73995ccaa92eb68ef31ea9cec1113124920ef94f76f58f7bda69c620ab38c2e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3187-build/t3161_joint.o.receipt.json",
+      "receipt_sha256": "09b3ade622dee2a32b32ac28ad569bc8e92e8d471227e71ec0fb81f7910132f1",
+      "source": "/tmp/me1-build/t3187-switch/source/runtime/switch/source/t3161_joint.cpp",
+      "source_sha256": "5c68e6953a1cc19871c35fb4a402224f2eeee8f0d78d6f47e225a53c055f38ea"
+    },
+    {
+      "member": "t3187_frame.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3187-build/t3187_frame.o",
+      "sha256": "8dff7b71439a1bc306b6a73d1da3b43602a8788e370d12af1c92e383ae97b93a",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3187-build/t3187_frame.o.receipt.json",
+      "receipt_sha256": "dcf6cdec37b0285ce845bb2aebd56576c852b88be8743c9b2206512c889b6ea0",
+      "source": "/tmp/me1-build/t3187-switch/source/runtime/switch/source/t3187_frame.cpp",
+      "source_sha256": "64a5992265dd4e4c1575a1b4a46bbbfd43af98f4bcfbe3bcb646a7b78a87fbda"
+    },
+    {
+      "member": "lift_threads.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3187-build/lift_threads.o",
+      "sha256": "20fa15f036912bc029e845b4afb62e2d6a463f91cea664ec157dbcb20eb6ac58",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3187-build/lift_threads.o.receipt.json",
+      "receipt_sha256": "5ffaaa79e34d6b3f85b1ec4525ea1721544c65c7024c8bc6d47d480b4324074d",
+      "source": "/tmp/me1-build/t3187-switch/source/runtime/switch/source/lift_threads.c",
+      "source_sha256": "8590a00df9350a5cb96fbea02bd206d8d5cc38d9e96eb7dd8285bf72db21bdf6"
+    }
+  ],
+  "substitutions": [
+    {
+      "member": "backend.cpp.o",
+      "archive": "out/t2181-f2/libvideocore-f2.a",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3187-build/backend.cpp.o",
+      "new_sha256": "5e0ed56314fd27f8fdee38707e6e9f4ce3d168b26b110342a92d3bfa2bac566d"
+    },
+    {
+      "add_or_replace_prior_component": "/mnt/v/masseffect/me1-sw2/out/t3187-build/t3161_joint.o",
+      "sha256": "d73995ccaa92eb68ef31ea9cec1113124920ef94f76f58f7bda69c620ab38c2e"
+    },
+    {
+      "add_or_replace_prior_component": "/mnt/v/masseffect/me1-sw2/out/t3187-build/t3187_frame.o",
+      "sha256": "8dff7b71439a1bc306b6a73d1da3b43602a8788e370d12af1c92e383ae97b93a"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_threads.o",
+      "old_sha256": "045ae5d26de0607a3e6fa25c38e3b1e7f77751531fcec146b9585292872ac55f",
+      "new": "/mnt/v/masseffect/me1-sw2/out/t3187-build/lift_threads.o",
+      "new_sha256": "20fa15f036912bc029e845b4afb62e2d6a463f91cea664ec157dbcb20eb6ac58"
+    }
+  ],
+  "coverage": {
+    "thread_inventory": "main + every native guest slot; live handles and slot generations copied under nonblocking registry lock; registered CP/pending/audio/input/aux role handles deduplicated",
+    "lifecycle": "guest birth sampled before SDK threadStart; guest-return and final stopped CPU sampled before handle close after threadWaitForExit; missing final endpoints stay unknown",
+    "generation": "guest slot generation, main=1 per run, host role generation=kernel TID; kernel TID/handle changes invalidate deltas",
+    "wait_types": [
+      "unattributed",
+      "ticket",
+      "gpu",
+      "lock",
+      "condition",
+      "semaphore",
+      "timer",
+      "spin",
+      "event",
+      "flip",
+      "join",
+      "io"
+    ],
+    "wait_sites": {
+      "ticket": "Context wait_pending actual WaitSubmitTicket and Queue default/admission waits; resource=ticket",
+      "gpu": "Context WaitGpuIdle call sites",
+      "lock": "contended LiftMutex and renderer API/HUD locks; IO ring/flush lock; pointer resource where available",
+      "condition": "LiftCond relative/infinite wait; resource=condition pointer",
+      "semaphore": "pending sema_wait_core only; resource=semaphore ID",
+      "timer_spin_flip": "existing lift_wait_begin/end users plus usleep pause; legacy scopes mirrored without changing original tokens",
+      "event": "equeue wait dispatcher including non-video waits",
+      "join": "native_join_result scope; resource=slot+1",
+      "io": "nro_sh_call supported semihost operations"
+    },
+    "nesting": "exclusive innermost category; raw begin/end/cut events retain inclusive scopes; stack survives cuts; overflow/mismatched pop sets persistent attribution error",
+    "boundaries": "per-query wall_begin/end bracket, main CPU counter and actual frequency; sequential thread queries under common capture/cut IDs, never interpolated or claimed atomic",
+    "unattributed": "main wall and CPU outside covered scopes; scheduler gaps; unsupported SDK/kernel paths; errors demote attribution to known endpoint totals",
+    "unaccredited": "unregistered driver/OS/helper threads, overwritten auxiliary role handles, cooperative fibers without native handles; no zero-valued replacement for unknown endpoints",
+    "cost": "diagnostic SDK queries and recorder overhead included; no subtraction or OFF performance claim",
+    "recompile_consumers": [
+      "runtime/switch/source/lift_heap.c",
+      "runtime/switch/source/lift_pm4_queue.c",
+      "runtime/switch/source/lift_nro_io.c",
+      "runtime/switch/source/lift_equeue.c",
+      "runtime/switch/source/lift_sync.c",
+      "runtime/switch/source/sw_libc_shims125.c",
+      "runtime/switch/source/lift_hle_io.c",
+      "runtime/switch/source/lift_render_job.c",
+      "runtime/switch/source/lift_videocore_bridge.c",
+      "runtime/switch/source/lift_videoout.c",
+      "runtime/switch/source/lift_threads.c"
+    ]
+  },
+  "bank": {
+    "status": "PASS_QEMU",
+    "trace": "/mnt/v/masseffect/me1-sw2/out/t3187/frame-1796399188091547623.jsonl",
+    "result": {
+      "session": {
+        "kind": "session",
+        "schema": 1,
+        "build": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "run": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "capture": 99
+      },
+      "joint_session_eligible": false,
+      "complete": true,
+      "frames": [
+        {
+          "unattributed_main_cpu_ticks": 2,
+          "unattributed_main_wall_ns": 10,
+          "begin": 0,
+          "end": 1,
+          "errors": [],
+          "threads": [
+            {
+              "identity": [
+                100,
+                1,
+                -1,
+                0
+              ],
+              "scope": "whole_frame",
+              "valid": true,
+              "reasons": [],
+              "cpu_ticks": 4,
+              "cpu_ns": 4,
+              "wall_ns": 50,
+              "query_uncertainty_ns": 0
+            },
+            {
+              "identity": [
+                200,
+                1,
+                1,
+                0
+              ],
+              "scope": "whole_frame",
+              "valid": true,
+              "reasons": [],
+              "cpu_ticks": 40,
+              "cpu_ns": 40,
+              "wall_ns": 50,
+              "query_uncertainty_ns": 0
+            }
+          ],
+          "waits_valid": true,
+          "wait_errors": 0,
+          "waits": [
+            {
+              "type": "unattributed",
+              "exclusive_wall_ns": 10,
+              "exclusive_cpu_ticks": 2
+            },
+            {
+              "type": "ticket",
+              "exclusive_wall_ns": 10,
+              "exclusive_cpu_ticks": 2
+            },
+            {
+              "type": "gpu",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "lock",
+              "exclusive_wall_ns": 30,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "condition",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "semaphore",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "timer",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "spin",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "event",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "flip",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "join",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "io",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            }
+          ],
+          "known_thread_cpu_ns": 44,
+          "observed_thread_coverage_complete": true
+        },
+        {
+          "unattributed_main_cpu_ticks": 3,
+          "unattributed_main_wall_ns": 10,
+          "begin": 1,
+          "end": 2,
+          "errors": [],
+          "threads": [
+            {
+              "identity": [
+                100,
+                1,
+                -1,
+                0
+              ],
+              "scope": "whole_frame",
+              "valid": true,
+              "reasons": [],
+              "cpu_ticks": 8,
+              "cpu_ns": 8,
+              "wall_ns": 50,
+              "query_uncertainty_ns": 0
+            },
+            {
+              "identity": [
+                200,
+                1,
+                1,
+                0
+              ],
+              "scope": "exited_between_cuts",
+              "valid": true,
+              "reasons": [],
+              "cpu_ticks": 20,
+              "cpu_ns": 20,
+              "wall_ns": 30,
+              "query_uncertainty_ns": 0
+            },
+            {
+              "identity": [
+                300,
+                2,
+                2,
+                0
+              ],
+              "scope": "born_between_cuts",
+              "valid": true,
+              "reasons": [],
+              "cpu_ticks": 15,
+              "cpu_ns": 15,
+              "wall_ns": 35,
+              "query_uncertainty_ns": 0
+            }
+          ],
+          "waits_valid": true,
+          "wait_errors": 0,
+          "waits": [
+            {
+              "type": "unattributed",
+              "exclusive_wall_ns": 10,
+              "exclusive_cpu_ticks": 3
+            },
+            {
+              "type": "ticket",
+              "exclusive_wall_ns": 20,
+              "exclusive_cpu_ticks": 5
+            },
+            {
+              "type": "gpu",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "lock",
+              "exclusive_wall_ns": 20,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "condition",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "semaphore",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "timer",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "spin",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "event",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "flip",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "join",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            },
+            {
+              "type": "io",
+              "exclusive_wall_ns": 0,
+              "exclusive_cpu_ticks": 0
+            }
+          ],
+          "known_thread_cpu_ns": 43,
+          "observed_thread_coverage_complete": true
+        }
+      ],
+      "closed": true,
+      "loss": 0,
+      "open_waits": 0,
+      "coverage": "main + native guest thread slots + registered CP/pending/audio/input/aux roles. Unregistered driver/OS threads and uninstrumented waits are not accredited; non-wait or uncovered main time remains unattributed.",
+      "sampling": "Same cut IDs, sequential kernel reads with per-thread wall bounds; no interpolation or simultaneous-snapshot claim.",
+      "wall_cpu_warning": "Wait-call CPU and wall overlap thread/frame totals. Exclusive innermost wait categories only; inclusive durations remain in raw wait_boundary events."
+    },
+    "scope": "Actual collector and ledger on AArch64 QEMU; real concurrent worker, injected absolute CPU/clock/provider. No Horizon/SVC/physical claim.",
+    "native_sanitizers": {
+      "status": "PASS",
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t3187/native-1796399188282432617.jsonl",
+      "compile": [
+        "g++",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fsanitize=address,undefined",
+        "-I/mnt/v/masseffect/wt-e1-plan-runtime/runtime/switch/source",
+        "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t3187/fixture.cpp",
+        "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/switch/source/t3187_frame.cpp",
+        "-o",
+        "/tmp/me1-build/t3187/native"
+      ]
+    }
+  },
+  "additional_switch_syntax": [
+    {
+      "unit": "lift_nro_io",
+      "status": "PASS_SWITCH_SYNTAX",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-D__SWITCH__",
+        "-D__SWITCH2__",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-D__SWITCH__",
+        "-D__SWITCH2__",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-O2",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-DLIFT_NOLOG",
+        "-DME1_FAST_HLE=1",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/bare",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/bare",
+        "-D__SWITCH__",
+        "-DME1_NRO_FILELIST",
+        "-DLIFT_STOP=0",
+        "-DLIFT_FAULT=0",
+        "-DLIFT_NAME=72-all-in-one-ME1",
+        "-DLIFT_TRACE_FULL=0",
+        "-DLIFT_TRACE_RING=0",
+        "-DME1_AUDIO",
+        "-DLIFT_NATIVE_2CORE",
+        "-DLIFT_SYNC_CHECKS",
+        "-DLIFT_T73_SIX_CORE",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/switch/source",
+        "-DLIFT_YIELD_QUOTA=4096",
+        "-I/opt/devkitpro/libounce/include",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/opt/devkitpro/portlibs/switch/include",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/switch/build-133-savedata-names-ME1",
+        "-Ibuild-133-savedata-names-ME1",
+        "-I/tmp/me1-build/t1958/final-src/out/lift-gen",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/bare",
+        "-I/tmp/me1-build/t1958/final-src/out/codex-imports/final",
+        "-I/tmp/me1-build/t1958/final-src/out/pd3-gen",
+        "-I/tmp/me1-build/t1958/final-src/renderer/replay",
+        "-I/tmp/me1-build/t1958/final-src/third_party/shadps4_shader/include",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/bare",
+        "-D__SWITCH__",
+        "-DME1_NRO_FILELIST",
+        "-DLIFT_STOP=0",
+        "-DLIFT_FAULT=0",
+        "-DLIFT_NAME=72-all-in-one-ME1",
+        "-DLIFT_TRACE_FULL=0",
+        "-DLIFT_TRACE_RING=0",
+        "-DLIFT_GFX=1",
+        "-DLIFT_VIDEOCORE",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/switch/profiler",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/switch/profiler",
+        "-fsyntax-only",
+        "/tmp/me1-build/t3187-switch/source/runtime/switch/source/lift_nro_io.c",
+        "-DLIFT_RUNTIME_TRACE=0",
+        "-DT2217_TRACE=0"
+      ]
+    },
+    {
+      "unit": "lift_equeue",
+      "status": "PASS_SWITCH_SYNTAX",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-D__SWITCH__",
+        "-D__SWITCH2__",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-D__SWITCH__",
+        "-D__SWITCH2__",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-O2",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-DLIFT_NOLOG",
+        "-DME1_FAST_HLE=1",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/bare",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/bare",
+        "-D__SWITCH__",
+        "-DME1_NRO_FILELIST",
+        "-DLIFT_STOP=0",
+        "-DLIFT_FAULT=0",
+        "-DLIFT_NAME=133-savedata-names-ME1",
+        "-DLIFT_TRACE_FULL=0",
+        "-DLIFT_TRACE_RING=0",
+        "-DME1_AUDIO",
+        "-DLIFT_NATIVE_2CORE",
+        "-DLIFT_SYNC_CHECKS",
+        "-DLIFT_T73_SIX_CORE",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/switch/source",
+        "-DLIFT_YIELD_QUOTA=4096",
+        "-I/opt/devkitpro/libounce/include",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/opt/devkitpro/portlibs/switch/include",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/switch/build-133-savedata-names-ME1",
+        "-Ibuild-133-savedata-names-ME1",
+        "-I/tmp/me1-build/t1958/final-src/out/lift-gen",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/bare",
+        "-I/tmp/me1-build/t1958/final-src/out/codex-imports/final",
+        "-I/tmp/me1-build/t1958/final-src/out/pd3-gen",
+        "-I/tmp/me1-build/t1958/final-src/renderer/replay",
+        "-I/tmp/me1-build/t1958/final-src/third_party/shadps4_shader/include",
+        "-I/tmp/me1-build/t3187-switch/source/runtime/bare",
+        "-D__SWITCH__",
+        "-DME1_NRO_FILELIST",
+        "-DLIFT_STOP=0",
+        "-DLIFT_FAULT=0",
+        "-DLIFT_NAME=133-savedata-names-ME1",
+        "-DLIFT_TRACE_FULL=0",
+        "-DLIFT_TRACE_RING=0",
+        "-DLIFT_GFX=1",
+        "-DLIFT_VIDEOCORE",
+        "-fsyntax-only",
+        "/tmp/me1-build/t3187-switch/source/runtime/switch/source/lift_equeue.c",
+        "-DLIFT_RUNTIME_TRACE=0",
+        "-DT2217_TRACE=0"
+      ]
+    }
+  ],
+  "output": "frame-cpu-waits.jsonl",
+  "reader": "python scripts/t3187/read.py INPUT.jsonl OUTPUT.json",
+  "status_api": "lift_frame_status_text()",
+  "integration": [
+    "Compose only own source delta onto final E3/E4 source, especially backend.cpp, t3161_joint.cpp and lift_nro_io.c; do not overwrite writer/exit fixes",
+    "lift_joint_begin/cut/Finish now invoke lift_frame_begin/cut/end at the same capture cuts",
+    "Recompile every selected caller of changed inline lift_sync.h; source candidate list in coverage. Core-only objects do not accredit inherited lock/condition call sites",
+    "Recompile lift_equeue and port the IO/timer/lock source hooks into final E4 lift_nro_io; syntax verified here, old writer object intentionally not delivered",
+    "Retain T3177 unified Snapshots headers and verify all ten final consumers before link",
+    "Bind frame session/build/run/capture to T3168 and CP streams in final reader; component joint_session_eligible remains false until this gate",
+    "Include frame status in E3 menu-closed indicator; register synchronous frame writer in real capture exit drain and validate final NRO/image"
+  ],
+  "limits": [
+    "Bank uses injected absolute clocks/CPU provider with real concurrent worker and a genuinely contended mutex under QEMU; no Horizon SVC execution or physical measurement",
+    "Sampling is sequential with recorded uncertainty bounds; no simultaneous all-thread snapshot claim",
+    "Global unregistered-thread CPU and missing birth/final-exit endpoints remain unknown",
+    "Final composed NRO, complete binary hook coverage and physical comparison remain external gates"
+  ]
+}
