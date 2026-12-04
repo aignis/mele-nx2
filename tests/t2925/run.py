@@ -24,7 +24,7 @@ def main():
  fixture='\n'.join(l for l in fixture.splitlines() if not l.startswith(('const Me1Import *me1_import_by_entry','const Me1Import me1_import_map[]','const size_t me1_import_map_count=')))+'\n'
  (s/'import_map.c').write_bytes(Path('/mnt/v/masseffect/me1-sw2/out/codex-imports/final/import_map.c').read_bytes())
  (s/'support.c').write_text(fixture)
- shims=(s/'scripts/t2039/sw_libc_shims.c').read_text();(s/'shim.c').write_text(('#include <stdio.h>\n'+shims.replace('if ((operation==LIFT_OP_atexit)) return 0;', 'if ((operation==LIFT_OP_atexit)) {printf("ATEXIT_STUB name=%s operation=%u pointer=%llx registered=0 ignored=1\\n",name,operation,(unsigned long long)args[5]);return 0;}')).replace('cntpct_el0','cntvct_el0'))
+ shims=(s/'scripts/t2039/sw_libc_shims.c').read_text();(s/'shim.c').write_text(('#include <stdio.h>\n'+shims.replace('if ((operation==LIFT_OP_atexit)) return 0;', 'if ((operation==LIFT_OP_atexit)) {printf("ATEXIT_STUB name=%s operation=%u pointer=%llx registered=0 ignored=1\\n",name,operation,(unsigned long long)a[5]);return 0;}')).replace('cntpct_el0','cntvct_el0'))
  math=(s/'runtime/bare/libm_shims.c').read_text().replace('extern uint8_t guest[];','extern uint8_t *guest;').replace('#include "../switch/source/lift_hle_route.h"','#include "lift_hle_route.h"');(s/'math.c').write_text(math)
  root=Path('/mnt/v/masseffect/me1-sw2/out/t2354-f41/sources')
  ref=(root/'code_000.s').read_text();start=ref.index('    // 0x99:');end=ref.index('    // 0xa1:',start)
@@ -56,3 +56,4 @@ def main():
  receipt=dict(task='T2925',status='F4_ATEXIT_SUCCESS_STUB_NO_CALLBACK_REGISTRATION',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),comparison=result,limitations=['Directed continuation of T2921/T2918 fallback capture, not full boot. F4 atexit uses explicit success stub; callback registration and execution are absent. C++ entry from 0x80 still rejects _init_env.', 'Production arena initialization reused; scheduler deferred. Object provenance not globally accredited.'])
  (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'status':receipt['status'],'comparison':result}))
 if __name__=='__main__':main()
+
