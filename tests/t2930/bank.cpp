@@ -3,6 +3,7 @@
 extern "C" {
 #include "lift_guest_arena.h"
 void _shim_unresolved_stub(){}
+void host_shim_hit(const void*,uint64_t,LiftHleCall*);
 }
 #include <assert.h>
 using namespace lift_cpp;
@@ -51,9 +52,12 @@ static void duplicate_exit(Executor&e){invoke_guest(e,second);invoke_guest(e,sec
 static uint64_t early_register(Executor&e,uint64_t pc){invoke_guest(e,pc);return 0;}
 static void absent_exit(Executor&){puts("NO_GUEST_EXIT_DRAIN selected_runtime_has_none");}
 static uint64_t stub_register(Executor&e,uint64_t pc){
- e.context.rip=0x1cf6390;e.context.rdi=pc;e.context.rsp=0x90000;
- e.push(0x1234cafe);e.run_until(0x1234cafe,0x90000);
- return e.context.rax;
+ // The C++ resolver intentionally rejects this binding=1 import. Exercise the
+ // real F4 boundary directly for the negative, as captured in T2925.
+ LiftHleCall call{};call.args[5]=pc;call.args[7]=0x90000;call.args[18]=e.context.fs_base;
+ uint64_t ret=0x1234cafe;memcpy(guest+0x90000,&ret,8);
+ host_shim_hit((const void*)_shim_unresolved_stub,0x1cf6390,&call);
+ return call.result.value;
 }
 static uint64_t provider(Executor&e,const Route&r,const uint64_t*a,LiftHleResult&out){
  if(r.site==0x300000)return 1; // Existing emitted parent takes its nonzero epilogue path.
