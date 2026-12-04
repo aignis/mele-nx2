@@ -1,0 +1,38 @@
+{
+  "task": "T2873",
+  "base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "accepted": "F4-V1+T2592 / out/t2643/identity.json",
+  "reuse": {
+    "emitter_commit": "3aaddf5876ceebf51df19b8449948d7ec2847fca",
+    "origin": "Preserved D PS4Recomp Go C emitter/lifter; GPL-2.0-or-later; vendored x/arch BSD license retained",
+    "runtime_contract": "79dc27be:metadata/tasks/T2875/runtime-renderer-map.json",
+    "callbacks": "0984022c:metadata/tasks/T2876/contracts.json",
+    "pipeline": "a91f1dd1:scripts/t2874/recipe.md",
+    "github_report": "Pending Investigator report; no external replacement chosen or downloaded"
+  },
+  "implemented": [
+    "Corpus-wide decode against pinned image and exact original instruction text",
+    "C++ transitions carry explicit GuestContext and checked unaligned memory arena",
+    "CALL pushes guest return address; RET reads it; direct/indirect calls return to C++ scheduler without host recursion",
+    "Quota resumes explicit PC; no old ARM guest fallback; missing targets fail closed",
+    "Executable full parent/child control-flow tree and explicit C++ callback fixture"
+  ],
+  "next_required": [
+    "Decode INSERTQ from coherent current decoder and prove 3 affected instructions",
+    "Port two RDTSC helpers and RET-immediate semantics without ARM bridge fallback",
+    "Emit 5201 synthetic roots through typed HLE handler; retain route capture/invalidation/result hooks",
+    "Build exact PC-to-chunk registry and coherent callback/thread entry ABI; no register-ABI function pointers",
+    "Use current accepted-context flags/SIMD/x87/TLS semantics; historical GuestContext is NOT ABI-compatible with LiftGuestContext",
+    "Preserve T2592 effective flags, PF/AF, atomics/TSO, preemptive quota, FP environment, nonlocal return and exceptions",
+    "Add reentrant callbacks/fiber suspension per T2876; platform stack switching remains a dependency until replaced",
+    "Compile and execute all emitted chunks with exact imports and jump-table targets; emission counts alone do not prove coverage",
+    "Pass corrected runtime/corpus differential QEMU gates, then Thor and physical acceptance"
+  ],
+  "limits": [
+    "Not an integrated emulator or game boot; no full corpus execution or parity claim",
+    "Instruction-step dispatch is a correctness starting point; block coalescing/direct compiled calls needed before performance candidate",
+    "Only generated guest tree and test callback are C++ only; libc/toolchain contain their own assembly",
+    "Native and QEMU directed expected-results bank is not F4 state equivalence or graphics validation",
+    "No renderer change, integration, NRO, FTP or performance gain claimed"
+  ]
+}

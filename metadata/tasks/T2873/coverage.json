@@ -1,0 +1,103 @@
+{
+  "Files": 465,
+  "Instructions": 6585020,
+  "Generated": 6585014,
+  "Rejected": 6,
+  "DecodeMismatch": 3,
+  "Errors": {
+    "RDTSC: unported semantic/runtime dependency for RDTSC": 2,
+    "RET: RET immediate needs review": 1,
+    "decoder: INSERTQ X0, X0, 0x8, 0x8": 3
+  },
+  "functions": 70119,
+  "synthetic_roots": 5201,
+  "total_roots": 75320,
+  "rejected_functions": [
+    {
+      "Entry": 424016,
+      "Instructions": 39,
+      "Rejected": 2,
+      "Calls": 0,
+      "Indirect": 0,
+      "External": null
+    },
+    {
+      "Entry": 14694480,
+      "Instructions": 383,
+      "Rejected": 1,
+      "Calls": 13,
+      "Indirect": 2,
+      "External": [
+        30363264,
+        6481872,
+        6481792,
+        6481872,
+        6481872,
+        30363264,
+        14439472,
+        6481792,
+        6481872,
+        6481792,
+        6481872
+      ]
+    },
+    {
+      "Entry": 15005920,
+      "Instructions": 1689,
+      "Rejected": 2,
+      "Calls": 39,
+      "Indirect": 8,
+      "External": [
+        30363264,
+        15016496,
+        30363264,
+        10224368,
+        6481872,
+        30363264,
+        10224368,
+        30363264,
+        11110896,
+        30363264,
+        8572752,
+        30363264,
+        14090512,
+        7060256,
+        7060256,
+        6481792,
+        6481872,
+        6481792,
+        6481872,
+        30363264,
+        10225664,
+        7805840,
+        30372384,
+        30372384,
+        30372384,
+        6481792,
+        6481872,
+        6481872,
+        30369536,
+        30363264,
+        30368704
+      ]
+    },
+    {
+      "Entry": 20182128,
+      "Instructions": 272,
+      "Rejected": 1,
+      "Calls": 0,
+      "Indirect": 0,
+      "External": null
+    }
+  ],
+  "function_status": "Lifter output only; emitted C++ corpus has NOT all been compiled or executed",
+  "executed_game_entries": [
+    "0x1753e10",
+    "0xe90700"
+  ],
+  "compiled_not_executed": [
+    "0x771910"
+  ],
+  "executed_game_pcs": 109,
+  "callback_fixture_pcs": 1
+}

@@ -1,0 +1,24 @@
+{
+  "task": "T2873",
+  "utc": "2026-12-04T06:35:25.871661+00:00",
+  "canonical_outputs": "ALL_GENERATED_OUTPUTS_BYTE_IDENTICAL",
+  "compared_outputs": 467,
+  "canonical_evidence": {
+    "canonical-output.json": "3a9ffc0d56bf6fc4ec44e1c0c020b4e32f7fdd131bc1e95be0649f52198f7b21",
+    "canonical-generator.json": "dbeee845614d9ada84f06b3293aedd7bdceff6d37d3f46b0403f64dc1f5461f3",
+    "canonical-tests.log": "1e55948be5290fe96f6d5bb470b220bb1e207e2cb8ff182d922c48c38edd48d9",
+    "allocations.log": "8f71a81790a2eb93f4aa0315e9b8434b1c5c73061498b4f5969f9ab27bdecccc",
+    "vet-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "generated-manifest.json": "3bd1d196197534467a3a83fd129221db941280973a7a588223f05ffb03a5ceeb",
+    "symbol-audit.txt": "b107675ae4787c86839b20d1444b6c87f1fd34f8e183e3132a133f66f27c75c8"
+  },
+  "generator_sha256": "0d2a84b3593c956d7e1c0bd4ec114a3cc2458f8ab3e56fe2f0ac3cd60baa6a67",
+  "disk_free": {
+    "C:/": 257106423808,
+    "V:/": 159323258880
+  },
+  "ubuntu_vhdx_bytes": 233356394496,
+  "df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  205G  751G  22% /\n",
+  "artifact_scope": "Only initial tree compiled/executed; whole emitted corpus and synth/HLE pending",
+  "processes": "No own background tasks pending after canonical generation"
+}

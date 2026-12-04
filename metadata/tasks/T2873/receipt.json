@@ -1,0 +1,266 @@
+{
+  "task": "T2873",
+  "status": "FIRST_EXECUTABLE_CPP_TREE_FULL_EMISSION_NOT_FULL_CORPUS_PARITY",
+  "source_commit": "9369fa992c16afd9cc6c6cc32bc7ab7aabb0fca1",
+  "source_blobs": {
+    "tests/t2873/.gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "tests/t2873/bank.cpp": "ce72f375a41e2eb1570afe2064857d47778ce60296d7dbdf1a82d02fcf855c3e",
+    "tests/t2873/corpus.go": "b11a5a7d64e8d48e68ca016ed870b0633fe32140df991eac82459adcee40fdbd",
+    "tests/t2873/corpus_test.go": "d12258c62c2f4d7dacd0d0682a2ad4e7a4c187ad6bc006adf99e70e31879eaa4",
+    "tests/t2873/finish.py": "5ac28e0cb1a0ff4ae088257ad2d70f14e57540b97d72cdbf576e055d31026b4c",
+    "tests/t2873/machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+    "tests/t2873/prepare.py": "1f650e2379068ee83549f6b4228a98348ad2c4fb071accc078cb687f9bfdbf2a",
+    "tests/t2873/run.py": "fa3f3d216ad944b0079bf40d00d2332491e4fe4e4daa7b0499c4d2472283ceff"
+  },
+  "summary": {
+    "Files": 465,
+    "Instructions": 6585020,
+    "Generated": 6585014,
+    "Rejected": 6,
+    "DecodeMismatch": 3,
+    "Errors": {
+      "RDTSC: unported semantic/runtime dependency for RDTSC": 2,
+      "RET: RET immediate needs review": 1,
+      "decoder: INSERTQ X0, X0, 0x8, 0x8": 3
+    },
+    "functions": 70119,
+    "synthetic_roots": 5201,
+    "total_roots": 75320,
+    "rejected_functions": [
+      {
+        "Entry": 424016,
+        "Instructions": 39,
+        "Rejected": 2,
+        "Calls": 0,
+        "Indirect": 0,
+        "External": null
+      },
+      {
+        "Entry": 14694480,
+        "Instructions": 383,
+        "Rejected": 1,
+        "Calls": 13,
+        "Indirect": 2,
+        "External": [
+          30363264,
+          6481872,
+          6481792,
+          6481872,
+          6481872,
+          30363264,
+          14439472,
+          6481792,
+          6481872,
+          6481792,
+          6481872
+        ]
+      },
+      {
+        "Entry": 15005920,
+        "Instructions": 1689,
+        "Rejected": 2,
+        "Calls": 39,
+        "Indirect": 8,
+        "External": [
+          30363264,
+          15016496,
+          30363264,
+          10224368,
+          6481872,
+          30363264,
+          10224368,
+          30363264,
+          11110896,
+          30363264,
+          8572752,
+          30363264,
+          14090512,
+          7060256,
+          7060256,
+          6481792,
+          6481872,
+          6481792,
+          6481872,
+          30363264,
+          10225664,
+          7805840,
+          30372384,
+          30372384,
+          30372384,
+          6481792,
+          6481872,
+          6481872,
+          30369536,
+          30363264,
+          30368704
+        ]
+      },
+      {
+        "Entry": 20182128,
+        "Instructions": 272,
+        "Rejected": 1,
+        "Calls": 0,
+        "Indirect": 0,
+        "External": null
+      }
+    ],
+    "function_status": "Lifter output only; emitted C++ corpus has NOT all been compiled or executed",
+    "executed_game_entries": [
+      "0x1753e10",
+      "0xe90700"
+    ],
+    "compiled_not_executed": [
+      "0x771910"
+    ],
+    "executed_game_pcs": 109,
+    "callback_fixture_pcs": 1
+  },
+  "runs": [
+    {
+      "mode": "native",
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-fno-strict-aliasing",
+        "-O1",
+        "-g",
+        "-fsanitize=undefined,address",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2873/generated",
+        "/mnt/v/masseffect/me1-sw2/out/t2873/generated/tree.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2873/generated/bank.cpp",
+        "-o",
+        "/home/icasula/me1-build/t2873/native.elf"
+      ],
+      "run": [
+        "/home/icasula/me1-build/t2873/native.elf"
+      ],
+      "elapsed_seconds": 2.6475368309999965,
+      "sha256": "720f5288dd8686defb79f656f1125694f2ca159e0183158234d0bffc3451698e",
+      "result": "PASS cases=1152 callbacks=576 unique_pcs=110 parent_child_tree C++_only missing quota stack callee_saved list_result\n"
+    },
+    {
+      "mode": "qemu",
+      "command": [
+        "/usr/lib/llvm-19/bin/clang++",
+        "-std=c++17",
+        "-fno-strict-aliasing",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-nostdinc++",
+        "-nostdlib++",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-O2",
+        "-static",
+        "-march=armv8-a",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2873/generated",
+        "/mnt/v/masseffect/me1-sw2/out/t2873/generated/tree.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2873/generated/bank.cpp",
+        "-o",
+        "/home/icasula/me1-build/t2873/qemu.elf"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/me1-build/t2873/qemu.elf"
+      ],
+      "elapsed_seconds": 0.15436843099999464,
+      "sha256": "e64866030db8bdcfc8301d12245446a45d3b28e3f6ff9e4878221c5d7c6b74b9",
+      "result": "PASS cases=1152 callbacks=576 unique_pcs=110 parent_child_tree C++_only missing quota stack callee_saved list_result\n"
+    }
+  ],
+  "artifacts": {
+    "test.log": {
+      "sha256": "2cde1c1cc26c04b769aee9d8d036f4a7e97c417419c5f9b89687784b24d90914",
+      "bytes": 119
+    },
+    "vet.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "generation.log": {
+      "sha256": "6948249d0b767d1821056afc4fb35fb9d38a1867b0bc3c658218677893430d78",
+      "bytes": 95
+    },
+    "incomplete-decode.log": {
+      "sha256": "dfced652ea2368603ed38232e89a8459562f761ab012b6439f8fdc300947050d",
+      "bytes": 159
+    },
+    "identity.json": {
+      "sha256": "b7c3d69f5b8a5f2854b45844c983b45722c8574eef3cb0037dabc402aeec52c9",
+      "bytes": 41227
+    },
+    "native-compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-run.log": {
+      "sha256": "5ca08d70f9d76b3db50f56a819421bc3604e4038a2d470a3daecde5676706a3b",
+      "bytes": 117
+    },
+    "native.elf": {
+      "sha256": "720f5288dd8686defb79f656f1125694f2ca159e0183158234d0bffc3451698e",
+      "bytes": 780376
+    },
+    "discovery-generation.log": {
+      "sha256": "6948249d0b767d1821056afc4fb35fb9d38a1867b0bc3c658218677893430d78",
+      "bytes": 95
+    },
+    "qemu-compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qemu-run.log": {
+      "sha256": "5ca08d70f9d76b3db50f56a819421bc3604e4038a2d470a3daecde5676706a3b",
+      "bytes": 117
+    },
+    "qemu.elf": {
+      "sha256": "e64866030db8bdcfc8301d12245446a45d3b28e3f6ff9e4878221c5d7c6b74b9",
+      "bytes": 704208
+    },
+    "execution.json": {
+      "sha256": "5efa097290372f1d68efabaedbc15eff63d1949e42e21295a84cd3b128fda03b",
+      "bytes": 17666987
+    },
+    "tests-final.log": {
+      "sha256": "4745d6b5585d0eeef54a6bde69258964a5a789603340b07bfd7e3c93408e4fba",
+      "bytes": 70
+    },
+    "vet-final.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "allocations.log": {
+      "sha256": "8f71a81790a2eb93f4aa0315e9b8434b1c5c73061498b4f5969f9ab27bdecccc",
+      "bytes": 8755
+    },
+    "canonical-generator.json": {
+      "sha256": "dbeee845614d9ada84f06b3293aedd7bdceff6d37d3f46b0403f64dc1f5461f3",
+      "bytes": 334
+    },
+    "canonical-generation.log": {
+      "sha256": "6948249d0b767d1821056afc4fb35fb9d38a1867b0bc3c658218677893430d78",
+      "bytes": 95
+    },
+    "canonical-tests.log": {
+      "sha256": "1e55948be5290fe96f6d5bb470b220bb1e207e2cb8ff182d922c48c38edd48d9",
+      "bytes": 70
+    },
+    "canonical-output.json": {
+      "sha256": "3a9ffc0d56bf6fc4ec44e1c0c020b4e32f7fdd131bc1e95be0649f52198f7b21",
+      "bytes": 13164
+    },
+    "symbol-audit.txt": {
+      "sha256": "b107675ae4787c86839b20d1444b6c87f1fd34f8e183e3132a133f66f27c75c8",
+      "bytes": 120
+    }
+  },
+  "generated_manifest_sha256": "3bd1d196197534467a3a83fd129221db941280973a7a588223f05ffb03a5ceeb",
+  "synthetic_sha256": "f745bffc87b22157276b3552d8636b5fa589f45cf3c7a2fa4bb8f7ea302e8038",
+  "utc": "2026-12-04T06:34:53.648361+00:00"
+}
