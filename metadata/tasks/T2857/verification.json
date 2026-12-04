@@ -1,0 +1,12 @@
+{
+  "task": "T2857",
+  "utc": "2026-12-04T03:34:00.594947+00:00",
+  "command": "wsl -d Ubuntu -- python3 /mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2857/audit.py",
+  "result": "PASS_LTO_PATTERNS_INHERITED_GUARDS_NOT_CERTIFIED",
+  "evidence_directory": "V:/masseffect/me1-sw2/out/t2857",
+  "final_scan_sha256": "4388c38d7b4f036c7651f1348e3f45d12a344c9609817ed10757a4c1b14fbefe",
+  "disk_free_bytes": {
+    "C": 257497718784,
+    "V": 164538875904
+  }
+}
