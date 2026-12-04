@@ -6,6 +6,9 @@ thread; native TLS initialization/teardown prevents reuse across thread lives.
 Accept the original table, the former atomic patch and current generated output.
 """
 import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from gen_dispatch_table import instrument_row_cache
 s = sys.stdin.read()
 old = """    recomp_lookup_calls++;
     if (recomp_sample_enabled && (recomp_lookup_calls & 0xFFFFul) == 0)
@@ -27,4 +30,4 @@ if "_Thread_local unsigned long recomp_lookup_calls;" not in s:
     if s.count("unsigned long recomp_lookup_calls;") != 1:
         raise SystemExit("unrecognized dispatch counter declaration")
     s = s.replace("unsigned long recomp_lookup_calls;", "_Thread_local unsigned long recomp_lookup_calls;")
-sys.stdout.write(s)
+sys.stdout.write(instrument_row_cache(s))

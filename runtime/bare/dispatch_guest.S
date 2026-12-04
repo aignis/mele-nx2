@@ -23,14 +23,23 @@
 #ifdef LIFT_INDIRECT_CACHE
     .bss
     .balign 16
+#ifdef LIFT_INDIRECT_ROW_CACHE
+    .global recomp_indirect_row_cache
+    .hidden recomp_indirect_row_cache
+    .type recomp_indirect_row_cache, %object
+recomp_indirect_row_cache:
+    // Atomic pointers to complete immutable rows; no payload mutation/reclamation.
+    .zero 32768
+    .size recomp_indirect_row_cache, .-recomp_indirect_row_cache
+#else
     .global recomp_indirect_cache
     .hidden recomp_indirect_cache
     .type recomp_indirect_cache, %object
 recomp_indirect_cache:
-    // 4096 x 32: key, target, sequence, reserved. No per-thread TLS allocation.
-    // Odd sequence owns the writer; readers accept only identical even versions.
+    // Legacy control: key, target, sequence, reserved.
     .zero 131072
     .size recomp_indirect_cache, .-recomp_indirect_cache
+#endif
 #ifdef LIFT_INDIRECT_STATS
     .balign 8
     .global recomp_indirect_hits
@@ -57,6 +66,18 @@ recomp_indirect_hits:
     cbnz w2,.Lcache_miss\@
     eor x17,x0,x0,lsr #12
     and x17,x17,#4095
+#ifdef LIFT_INDIRECT_ROW_CACHE
+    adrp x1,recomp_indirect_row_cache
+    add x1,x1,:lo12:recomp_indirect_row_cache
+    add x1,x1,x17,lsl #3
+    ldar x17,[x1]
+    cbz x17,.Lcache_miss\@
+    ldr x3,[x17]
+    eor x3,x3,x0
+    cbnz x3,.Lcache_miss\@
+    ldr x16,[x17,#8]
+    cbz x16,.Lcache_miss\@
+#else
     adrp x1,recomp_indirect_cache
     add x1,x1,:lo12:recomp_indirect_cache
     add x17,x1,x17,lsl #5
@@ -72,6 +93,7 @@ recomp_indirect_hits:
     eor x3,x3,x2
     cbnz x3,.Lcache_miss\@
     cbz x16,.Lcache_miss\@
+#endif
     /* lift_quota_left is thread-local (lift_thread_state.h): same local-exec access as
      * lift_spin_yield.S; Switch reads the thread pointer from TLS+0x1f8, never TPIDR_EL0. */
 #ifdef __SWITCH__
@@ -110,6 +132,7 @@ recomp_indirect_hits:
 #endif
     .endm
     .macro CACHE_STORE
+#ifndef LIFT_INDIRECT_ROW_CACHE
     cbz x16,.Lcache_skip_store\@
     ldr x3,[sp,#16]
     eor x5,x3,x3,lsr #12
@@ -137,6 +160,7 @@ recomp_indirect_hits:
 .Lcache_busy\@:
     clrex
 .Lcache_skip_store\@:
+#endif
     .endm
 #else
     .text
@@ -216,7 +240,11 @@ _recomp_indirect_call:
     SAVE
     ldr  x0, [sp, #16]
     bl   me1_diag_block
+#ifdef LIFT_INDIRECT_ROW_CACHE
+    bl   recomp_lookup_guest_row
+#else
     bl   recomp_lookup_guest
+#endif
     mov  x16, x0
     CACHE_STORE
     ldr  x3, [sp, #16]
@@ -246,7 +274,11 @@ _recomp_indirect_jump:
     SAVE
     ldr  x0, [sp, #16]
     bl   me1_diag_block
+#ifdef LIFT_INDIRECT_ROW_CACHE
+    bl   recomp_lookup_guest_row
+#else
     bl   recomp_lookup_guest
+#endif
     mov  x16, x0
     CACHE_STORE
     ldr  x3, [sp, #16]
