@@ -1,0 +1,64 @@
+{
+  "task": "T3080",
+  "status": "PASS_TARGETED_SWITCH_AND_POSTLOAD_LOCAL_TRIGGER",
+  "source_commit": "d12fe09078fb52a69b1c6a968325912e976b939b",
+  "objects": {
+    "task": "T3080",
+    "source_commit": "d12fe09078fb52a69b1c6a968325912e976b939b",
+    "objects": [
+      {
+        "member": "backend.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3080/backend.cpp.o",
+        "sha256": "d874b64948442f902843f963de9bc162032f7dabd137006e1ec2303032d51f7f",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t3080/backend.cpp.o.receipt.json",
+        "receipt_sha256": "bbf77e124a709185c4b8034b200171615b5c4a7cfea6020fc6cfefd413a39fbf",
+        "source": "/tmp/me1-build/t3080-switch/source/renderer/base133/layers/01/backend.cpp",
+        "source_sha256": "f6f737873181487ba7e549e30b0953d4cc50274e5d00c452736e42369f65a5f8"
+      },
+      {
+        "member": "src__video_core__amdgpu__liverpool.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3080/src__video_core__amdgpu__liverpool.cpp.o",
+        "sha256": "e24e683c9be44c0c46cf8e04c9f8aedd9319bcc6f7ff5ed9029b1f8a2ff13f71",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t3080/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+        "receipt_sha256": "45c78e15786c79ff06e545a0c7e5cd0243f7a20f245e0abc93ee7dc3c19e653b",
+        "source": "/tmp/me1-build/t3080-switch/source/renderer/base133/layers/09/liverpool.cpp",
+        "source_sha256": "60b4b9ff11ec36062a72cf969f5eff3d8e27b2d5643f5f654c5e9eb653c4369d"
+      },
+      {
+        "member": "r0v3_capture.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t3080/r0v3_capture.o",
+        "sha256": "cb980e153353d5ec5f7fe4f238a3f86e2f2eff9a62d02f1cf46a45fd1f5cb20d",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t3080/r0v3_capture.o.receipt.json",
+        "receipt_sha256": "396e59eb14df2bda463d84abcd501246bdbbff828686be90ffab6931d77d7b05",
+        "source": "/tmp/me1-build/t3080-switch/source/runtime/switch/source/t2736/capture.cpp",
+        "source_sha256": "cacb2a6743444d89c1558e7ea66a0cbb639fbeaaaf86a5e3dfd84fb7e17ce050"
+      }
+    ],
+    "status": "PASS_TARGETED_OBJECTS",
+    "nro": false,
+    "physical": false
+  },
+  "artifacts": {
+    "V:\\masseffect\\me1-sw2\\out\\t3080\\trigger.log": "f7417245752348f4182959c445c3b80f8aaae6a7cae027de83b567620f0d880a",
+    "V:\\masseffect\\me1-sw2\\out\\t3080\\trigger-analysis.json": "437142737cc8536df8b509f3cbb74675a12bb6b6c43295de67ffaccc027c4b53",
+    "V:\\masseffect\\me1-sw2\\out\\t3080\\allocator-source.cpp": "b3b6cd8009adab083129c69097d47f4f24cc1d6af09971d353d98602186dd76f",
+    "V:\\masseffect\\me1-sw2\\out\\t3080\\symbols.json": "ea9f5c469206c32a9560ae479cab77ae40bf2459b2ffffccd74e3de6d0e96f3d",
+    "V:\\masseffect\\me1-sw2\\out\\t3080\\objects.json": "6904fdad3ff65412cae9780652e96b70134d6ef12253e1b33054f835a21e6a68"
+  },
+  "ticket_binding": "T2004::Queue snapshots owned buffers before SubmitOwnedGfx; Publish uses its return. Bank compiles exact Liverpool allocator body (class qualifier adapted), real counter starts100, then binds101/102 to capture. Switch backend undefined allocator symbol matches Liverpool defined symbol.",
+  "postload": "With me1-r0v3.scene present startup stays READY. After Normandy load, explicit request is consumed under serialized present API. Scene JSON bytes copied into same epoch before admissions. Test after seven frame marks: two admissions at frame8, tickets101/102; active duplicate request does not restart.",
+  "E2": [
+    "Replace backend.cpp.o and src__video_core__amdgpu__liverpool.cpp.o members in video_core archive with these exact objects; select r0v3_capture.o explicitly in link instead of prior capture object. Preserve other objects and link options.",
+    "Base contains T3077 delta and T3064/T3059 present measurement; port changes only if candidate base differs. Source and header receipts accompany each object.",
+    "Future capture only: me1-r0v3.cfg bytes 31 0a; me1-r0v3.scene JSON fields scene/save/camera/build/witness_sha256, <=4096 bytes. Existing scene file defers startup arming.",
+    "Verify candidate HUD Mark action invokes lift_r0v3_ack_status or wire explicit lift_r0v3_request_capture there. Those functions only request; backend polls on next serialized present. Existing status provider reports READY/ACTIVE/CLOSED/error.",
+    "Load same Normandy save/camera, update witness JSON for that interval, then Mark once. Capture ends at three existing present marks; first mark can delimit a partial interval. Read with scripts/t3077/read.py.",
+    "Do not change todays batch. Future link/check_nro/ISA and actual HUD/controller/SD/SVC test still required."
+  ],
+  "limitations": [
+    "Real allocator, queue capture and writer tested on host; controlled coroutine tasks, no complete CP/GPU execution proof",
+    "Switch compilation/source-header receipts only; no NRO or global inherited provenance PASS",
+    "Scene attribution declared in JSON, not independent proof of Normandy",
+    "No physical performance or capture overhead measurement; no console delivery in this task"
+  ]
+}
