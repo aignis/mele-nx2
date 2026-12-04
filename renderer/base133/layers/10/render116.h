@@ -3,6 +3,7 @@
 #include "commands116.h"
 namespace Blackbox116 {
 inline void Rendering(const vk::RenderingInfo& info) {
+ if(!Recording())return;
  auto emit=[&](uint64_t op,const vk::RenderingAttachmentInfo& attachment){
   struct P {vk::Rect2D area;uint32_t layers,view_mask;VkRenderingAttachmentInfo attachment;};
   P p{info.renderArea,info.layerCount,info.viewMask,static_cast<VkRenderingAttachmentInfo>(attachment)};
