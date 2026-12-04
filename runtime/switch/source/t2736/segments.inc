@@ -6,7 +6,7 @@
 #include <cerrno>
 #include <thread>
 namespace T3116 {
-struct Point {uint64_t cpu{},wall{},frequency{};uint32_t handle{},rc{};};
+struct Point {uint64_t cpu{},wall{},frequency{};uint32_t handle{},rc{};LiftClockPoint clock{};};
 struct Segment {uint64_t generation{},ticket{},task{},sequence{};unsigned kind{},first_frame{},last_frame{};Point begin{},end{};bool closed{},partial{};};
 constexpr unsigned Capacity=32768;
 std::array<Segment,Capacity> records;
@@ -23,7 +23,7 @@ Point read(){
 #ifdef R0V3_TEST
  if(injected)return injected();
 #endif
- auto r=read_cpu();return {r.ticks,wall(),r.frequency,r.handle,r.rc};
+ auto r=lift_clock_read(true);return {r.cpu,uint64_t((__uint128_t(r.after)*1000000000)/r.frequency),r.frequency,uint32_t(r.handle),r.rc,r};
 }
 bool valid(const Point& a,const Point& b){return !a.rc&&!b.rc&&a.handle&&a.handle==b.handle&&a.frequency&&a.frequency==b.frequency&&b.cpu>=a.cpu&&b.wall>=a.wall;}
 uint64_t ns(const Point& a,const Point& b){return uint64_t((__uint128_t(b.cpu-a.cpu)*1000000000)/a.frequency);}
@@ -41,7 +41,7 @@ void boundary(uint64_t ticket,uint64_t task,bool running){
  if(running&&!cut)active=append(0,ticket,task,b);
 }
 struct Total {uint64_t cpu{},wall{},count{},first=UINT64_MAX,last{};bool complete=true;};
-void point(FILE* f,const Point& p){fprintf(f,"{\"cpu_ticks\":%llu,\"wall_ns\":%llu,\"frequency_hz\":%llu,\"handle\":%u,\"result\":%u}",(unsigned long long)p.cpu,(unsigned long long)p.wall,(unsigned long long)p.frequency,p.handle,p.rc);}
+void point(FILE* f,const Point& p){fprintf(f,"{\"common_endpoint\":");lift_clock_json(f,p.clock);fprintf(f,",");fprintf(f,"\"cpu_ticks\":%llu,\"wall_ns\":%llu,\"frequency_hz\":%llu,\"handle\":%u,\"result\":%u}",(unsigned long long)p.cpu,(unsigned long long)p.wall,(unsigned long long)p.frequency,p.handle,p.rc);}
 extern "C" void r0seg_begin(const char* p,unsigned manual) noexcept {
 
  while(gate.test_and_set(std::memory_order_acquire))std::this_thread::yield();
