@@ -7,7 +7,7 @@ env=dict(os.environ,LD_LIBRARY_PATH=str(B/'root/usr/lib/x86_64-linux-gnu'),DEBUG
 s=(L/'gdb.log').read_text(errors='replace');listed=set(re.findall(r'^\s*\*?\s*(\d+)\s+Thread 0x',s,re.M));stacked=set(re.findall(r'^Thread (\d+) \(Thread',s,re.M));assert listed==stacked and len(stacked)>0
 part=s[s.index('Thread 5 ('):s.index('Thread 4 (')];assert all(x in part for x in ['in free ()','Sirit::Module::~Module()','EmitSPIRV','PipelineCache::CompileModule','DispatchDirect'])
 asm=(O/'module-destructor.asm').read_text();assert 'mov    0xd0(%rdi),%rdi' in asm and '342e685:' in asm and 'call   27bb260 <_ZdlPvm$plt>' in asm
-owner=int(re.search(r'^rbx\s+(0x[0-9a-f]+)',s,re.M)[1],16);mem=re.findall(r'^(0x[0-9a-f]+):\s+(0x[0-9a-f]+)\s+(0x[0-9a-f]+)',s,re.M);fields=next((int(a,16),int(b,16))for address,a,b in mem if int(address,16)==owner+0xd0);pointer=fields[0]
+owner=int(re.findall(r'^rbx\s+(0x[0-9a-f]+)',s,re.M)[-1],16);mem=re.findall(r'^(0x[0-9a-f]+):\s+(0x[0-9a-f]+)\s+(0x[0-9a-f]+)',s,re.M);fields=next((int(a,16),int(b,16))for address,a,b in mem if int(address,16)==owner+0xd0);pointer=fields[0]
 maps=[]
 for m in re.finditer(r'^\s*(0x[0-9a-f]+)\s+(0x[0-9a-f]+)\s+(0x[0-9a-f]+)\s+(0x[0-9a-f]+)\s+(\S+)(.*)$',s,re.M):
  a,b=int(m[1],16),int(m[2],16)
