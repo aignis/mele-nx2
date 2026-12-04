@@ -19,3 +19,8 @@ for mode,record in results.items():
   except ValueError:pass
   else:raise AssertionError('foreign identity accepted '+field)
 print('PASS T3168 build/run/marker/capture/generation scene binding and foreign identity rejection')
+
+for mode,record in results.items():
+ d=O/(mode+'-rejected-mark-'+str(time.time_ns()));d.mkdir();run=record['run'][:-1]+[str(d),'reject-mark'];p=subprocess.run(run,capture_output=True,text=True);(d/'test.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stdout+p.stderr
+ rows=[json.loads((d/('scene-'+phase+'.json')).read_text())for phase in ['menu','loading','mark']];assert rows[2]['observation']['valid']==0 and not rows[2]['observation']['reciprocal'];assert 'ORDER one_mark=1 scene_done=1 ticket_admissions=2,3,4 overlap=0'in p.stdout;assert 'manual CP continues'in p.stdout
+print('PASS failed mark identification persists rejection and still admits the three manual CP tickets')

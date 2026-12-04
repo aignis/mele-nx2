@@ -51,6 +51,7 @@ LiftSceneWitness lift_cal_scene(LiftCalRead,void*,const LiftCalLayout*);
 int lift_scene_json(char*,size_t,const LiftSceneWitness*);
 /* phase 0 menu, 1 loading, 2 mark; one bounded observation per phase.
  * Call synchronously BEFORE requesting ticket admission. Failure never gates CP. */
+const char* lift_scene_status_text(void);
 int lift_scene_observe(unsigned phase,uint64_t mark_id,uint64_t mark_ns,uint64_t capture_id,uint64_t generation);
 
 #endif
