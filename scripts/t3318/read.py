@@ -9,8 +9,8 @@ def load(directory=None,*,joint_trace=None,segments_trace=None):
  for r in segments['segments']:
   # Keep intervals crossing any RV_FRAME cut whole. Open intervals are retained
   # with an absent endpoint and rejected by the contract, never made zero.
-  intervals.append(dict(id='cp-'+str(r['sequence']),role='cp',identity=r['begin']['common_endpoint']['identity'],begin=r['begin']['common_endpoint'],**({'end':r['end']['common_endpoint']}if r['closed']else {})))
- return dict(schema='T3305-system-tick-v1',identity=a['identity'],clock=a['clock'],phase_bounds=[a['before_tick'],b['after_tick']],closed=True,loss=int(segments['loss'])+closed['loss'],intervals=intervals)
+  intervals.append(dict(id='cp-'+str(r['sequence']),role='cp',identity=r['begin']['common_endpoint']['identity'],begin=r['begin']['common_endpoint'],**({'end':r['end']['common_endpoint']}if r['closed']and not r['partial']else {})))
+ return dict(schema='T3305-system-tick-v1',identity=a['identity'],clock=a['clock'],phase_bounds=[a['before_tick'],b['after_tick']],closed=closed.get('post_done_cut')is True and closed.get('cut_count')==4,loss=int(segments['loss'])+closed['loss'],intervals=intervals)
 
 def read(joint_trace,segments_trace,expected=None):
  data=load(joint_trace=joint_trace,segments_trace=segments_trace);r=contract.analyze(data,expected)

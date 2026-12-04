@@ -32,7 +32,11 @@ def read(spec):
         if 'generation' in r:m.m.require(r['generation']==spec['generation'],'foreign generation in trace')
         if r.get('pending'):m.m.require(r['pending_generation']==spec['generation'],'foreign pending generation')
     # T3164 expects original cut/present/closed rows. Adapt in memory via a helper.
-    result=m.read_rows(rows[1:],sha(trace))
+    clock_rows=[r for r in rows[1:]if r.get('kind')=='common_endpoint']
+    if clock_rows:
+        m.m.require([r['cut']for r in clock_rows]==[r['cut']for r in rows[1:]if r['kind']=='cut'],'common endpoint/cut mismatch')
+        m.m.require(all(all(r['endpoint']['identity'][k]==expected[k]for k in ('build','run','marker','generation'))for r in clock_rows),'common endpoint root mismatch')
+    result=m.read_rows([r for r in rows[1:]if r.get('kind')!='common_endpoint'],sha(trace))
     result.update(identity_verified=True,identity=expected,nro_sha256=spec['nro_sha256'],sources={k:dict(path=spec[k],sha256=sha(spec[k])) for k in ('session_log','overlay_log','joint_trace')},joint_session_eligible=False)
     return result
 if __name__=='__main__':

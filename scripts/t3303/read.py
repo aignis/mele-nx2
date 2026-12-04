@@ -72,18 +72,18 @@ def read(spec):
   out['sequence_valid']=False;out['issues'].append(str(e))
   # Per-phase originals must carry their own accredited clock and phase identity.
  out['clock_coverage']=False;out['common_clock_reports']={}
- try:
-  for phase in out['phases']:
-   if phase['phase']=='joint' and 'segments_trace' in phase['artifacts']:
-    expected=dict(out['identity'],phase=phase['phase'],epoch=phase['epoch'],generation=phase['generation'])
-    out['common_clock_reports']['joint']=joint.module('t3318').read(phase['artifacts']['joint_trace']['path'],phase['artifacts']['segments_trace']['path'],expected);continue
-   path=spec['common_clock_traces'][phase['phase']];artifact=phase['artifacts']['common_clock_trace']
-   require(Path(path).resolve()==Path(artifact['path']),'clock file from another phase')
+ for phase in out['phases']:
+  try:
    expected=dict(out['identity'],phase=phase['phase'],epoch=phase['epoch'],generation=phase['generation'])
-   out['common_clock_reports'][phase['phase']]=joint.module('t3310').read(path,expected)
-  out['clock_coverage']=len(out['common_clock_reports'])==2 and all(r['eligible']for r in out['common_clock_reports'].values())
-  if not out['clock_coverage']:out['issues'].append('per-phase clock concurrency incomplete')
- except (KeyError,ValueError,TypeError,OSError)as e:out['issues'].append('common clock: '+str(e))
+   if phase['phase']=='joint' and 'segments_trace' in phase['artifacts']:
+    out['common_clock_reports']['joint']=joint.module('t3318').read(phase['artifacts']['joint_trace']['path'],phase['artifacts']['segments_trace']['path'],expected)
+   else:
+    path=spec['common_clock_traces'][phase['phase']];artifact=phase['artifacts']['common_clock_trace']
+    require(Path(path).resolve()==Path(artifact['path']),'clock file from another phase')
+    out['common_clock_reports'][phase['phase']]=joint.module('t3310').read(path,expected)
+  except (KeyError,ValueError,TypeError,OSError)as e:out['issues'].append('common clock '+phase['phase']+': '+str(e))
+ out['clock_coverage']=len(out['common_clock_reports'])==2 and all(r['eligible']for r in out['common_clock_reports'].values())
+ if not out['clock_coverage']:out['issues'].append('per-phase clock concurrency incomplete')
  # Unknown external contracts cannot accidentally turn into complete coverage.
  out['issues'].extend('pending '+p for p in out['pending_interfaces']);return out
 if __name__=='__main__':
