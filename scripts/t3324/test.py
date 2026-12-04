@@ -17,6 +17,9 @@ for label,pattern in [('controlled','complete-*'),('natural','natural-complete-*
  spec=dict(nro=str(h),nro_sha256=sha(h),build=identity['build'],run=identity['run'],marker=identity['marker'],capture=identity['capture'],generation=identity['generation'],phase=expected['phase'],epoch=expected['epoch'],session_log=str(d/'session.log'),overlay_log=str(d/'overlay.log'),joint_trace=str(j),frame_trace=str(d/'frame-cpu-waits.jsonl'),segments_trace=str(cp),cp_binding_role=2,event_trace=str(d/'absent-event-original.json'))
  r=joint.read(spec);q=r['interval_concurrency'];assert q['eligible']==(label=='controlled'),q['issues'];assert not r['complete'];assert 'thread_wait_report'in r,r['issues']
  if label=='natural':assert any('CPU regression or exceeds possible wall'in x for x in q['issues']),q['issues']
+ if label=='controlled':
+  for frame in r['thread_wait_report']['frames']:
+   point=next(x for x in q['intervals']if x['id']=='main-'+str(frame['begin_cut']));assert point['cpu_ns']==frame['main_cpu_ns'];assert frame['wait_nonexecuting_ns']['ticket']>0
  for original,interval in zip(data['intervals'],q['intervals']):
   if interval['valid']:assert interval['cpu_ticks']==original['end']['cpu_ticks']-original['begin']['cpu_ticks']
  (O/(label+'-spec.json')).write_text(json.dumps(spec,indent=2));(O/(label+'-result.json')).write_text(json.dumps(r,indent=2));(O/(label+'-trace.json')).write_text(json.dumps(data,indent=2));results.append(dict(case=label,clock_coverage=r['clock_coverage'],complete=r['complete'],clock_issues=q['issues'],issues=r['issues']))
