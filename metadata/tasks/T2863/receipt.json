@@ -1,0 +1,163 @@
+{
+  "task": "T2863",
+  "status": "PASS_FOUR_INHERITED_GUARDS",
+  "elf": "/mnt/v/masseffect/me1-sw2/out/t2850/switch/switch.elf",
+  "elf_sha256": "f0291cb740119839069c04bee242744bc01b6b8bbddc3bcfdf684172a91c9c13",
+  "base_elf_sha256": "a7560d92cb6b665c592f2e8fb32ad5c32f91a46b4c6bff2f3d6ed299dd8ddd89",
+  "prior": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/receipt.json",
+      "sha256": "2e898a1c371ca6e076c5443b624fea16931790b33c741c79d3401e517d426587"
+    },
+    {
+      "path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2176/receipt.json",
+      "sha256": "55ccca119573ee62ea8017808a56f3f52c21aa092d33c9b07f4c8276ce9570f5"
+    },
+    {
+      "path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2176/scan.py",
+      "sha256": "ed9757c33586af6799d891a2e379cd49c8922d8483b4bbaea9912a5502b133c8"
+    }
+  ],
+  "comparisons": [
+    {
+      "function": "_Unwind_RaiseException_Phase2",
+      "bytes": 320,
+      "nonrelocated_words_identical": true,
+      "relocated_offsets": []
+    },
+    {
+      "function": "_Unwind_ForcedUnwind_Phase2",
+      "bytes": 340,
+      "nonrelocated_words_identical": true,
+      "relocated_offsets": []
+    },
+    {
+      "function": "__libgcc_arm_za_disable",
+      "bytes": 48,
+      "nonrelocated_words_identical": true,
+      "relocated_offsets": [
+        0,
+        4
+      ]
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "bytes": 160,
+      "nonrelocated_words_identical": true,
+      "relocated_offsets": [
+        0,
+        4
+      ]
+    }
+  ],
+  "candidate_proofs": [
+    {
+      "function": "_Unwind_RaiseException_Phase2",
+      "entry": "0x6519100",
+      "gcs_read": "0x65191b8",
+      "chkfeat": "0x65191a0",
+      "skip_target": "0x6519128",
+      "proof": "MOV X16,1; CHKFEAT X16; CBNZ X16 skips GCSPR_EL0 on absence of GCS; inherited T1417 contract",
+      "reachable_instructions": 68,
+      "restricted_instructions": 1,
+      "restricted_unreachable_from_entry": true,
+      "assumption": "Ordinary function entry; no arbitrary jumps into function interiors"
+    },
+    {
+      "function": "_Unwind_ForcedUnwind_Phase2",
+      "entry": "0x6519240",
+      "gcs_read": "0x6519314",
+      "chkfeat": "0x65192fc",
+      "skip_target": "0x6519280",
+      "proof": "MOV X16,1; CHKFEAT X16; CBNZ X16 skips GCSPR_EL0 on absence of GCS; inherited T1417 contract",
+      "reachable_instructions": 73,
+      "restricted_instructions": 1,
+      "restricted_unreachable_from_entry": true,
+      "assumption": "Ordinary function entry; no arbitrary jumps into function interiors"
+    },
+    {
+      "function": "__libgcc_arm_za_disable",
+      "entry": "0x651b3b0",
+      "guard": "0x6e47898",
+      "readonly_zero": true,
+      "ret": "0x651b3dc",
+      "proof": "Entry ADRP/LDRB/CBZ reads immutable zero and branches directly to RET before TPIDR2 or SME",
+      "reachable_instructions": 4,
+      "restricted_instructions": 3,
+      "restricted_unreachable_from_entry": true,
+      "assumption": "Ordinary function entry; no arbitrary jumps into function interiors"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "entry": "0x651b3e0",
+      "guard": "0x6e47898",
+      "readonly_zero": true,
+      "ret": "0x651b464",
+      "proof": "Entry ADRP/LDRB/CBZ reads immutable zero and branches directly to RET before TPIDR2 or SME",
+      "reachable_instructions": 4,
+      "restricted_instructions": 20,
+      "restricted_unreachable_from_entry": true,
+      "assumption": "Ordinary function entry; no arbitrary jumps into function interiors"
+    }
+  ],
+  "base_proofs": [
+    {
+      "function": "_Unwind_RaiseException_Phase2",
+      "entry": "0x6518460",
+      "gcs_read": "0x6518518",
+      "chkfeat": "0x6518500",
+      "skip_target": "0x6518488",
+      "proof": "MOV X16,1; CHKFEAT X16; CBNZ X16 skips GCSPR_EL0 on absence of GCS; inherited T1417 contract",
+      "reachable_instructions": 68,
+      "restricted_instructions": 1,
+      "restricted_unreachable_from_entry": true,
+      "assumption": "Ordinary function entry; no arbitrary jumps into function interiors"
+    },
+    {
+      "function": "_Unwind_ForcedUnwind_Phase2",
+      "entry": "0x65185a0",
+      "gcs_read": "0x6518674",
+      "chkfeat": "0x651865c",
+      "skip_target": "0x65185e0",
+      "proof": "MOV X16,1; CHKFEAT X16; CBNZ X16 skips GCSPR_EL0 on absence of GCS; inherited T1417 contract",
+      "reachable_instructions": 73,
+      "restricted_instructions": 1,
+      "restricted_unreachable_from_entry": true,
+      "assumption": "Ordinary function entry; no arbitrary jumps into function interiors"
+    },
+    {
+      "function": "__libgcc_arm_za_disable",
+      "entry": "0x651a710",
+      "guard": "0x6e48048",
+      "readonly_zero": true,
+      "ret": "0x651a73c",
+      "proof": "Entry ADRP/LDRB/CBZ reads immutable zero and branches directly to RET before TPIDR2 or SME",
+      "reachable_instructions": 4,
+      "restricted_instructions": 3,
+      "restricted_unreachable_from_entry": true,
+      "assumption": "Ordinary function entry; no arbitrary jumps into function interiors"
+    },
+    {
+      "function": "__libgcc_arm_tpidr2_save",
+      "entry": "0x651a740",
+      "guard": "0x6e48048",
+      "readonly_zero": true,
+      "ret": "0x651a7c4",
+      "proof": "Entry ADRP/LDRB/CBZ reads immutable zero and branches directly to RET before TPIDR2 or SME",
+      "reachable_instructions": 4,
+      "restricted_instructions": 20,
+      "restricted_unreachable_from_entry": true,
+      "assumption": "Ordinary function entry; no arbitrary jumps into function interiors"
+    }
+  ],
+  "limits": [
+    "Only four inherited functions from T2857; no full rescan or candidate mutation.",
+    "CHKFEAT no-GCS behavior uses inherited T1417 architectural contract; SME proof uses immutable read-only zero as in T2176.",
+    "No QEMU, functional correctness or physical performance claim."
+  ],
+  "execution_conditions": {
+    "GCS": "GCSPR_EL0 reached only if CHKFEAT reports GCS enabled; without GCS, X16 remains nonzero and CBNZ skips the read.",
+    "SME": "Both ordinary function entries read __aarch64_have_sme=0 in a PF_R-only PT_LOAD and branch directly to RET.",
+    "scope": "All 25 findings from T2857 covered; excludes arbitrary jumps into function interiors."
+  }
+}

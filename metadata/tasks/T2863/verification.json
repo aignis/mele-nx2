@@ -1,0 +1,15 @@
+{
+  "task": "T2863",
+  "utc": "2026-12-04T03:37:08.715051+00:00",
+  "command": "wsl -d Ubuntu -- python3 /mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2863/audit.py",
+  "result": "PASS_FOUR_INHERITED_GUARDS",
+  "evidence_directory": "V:/masseffect/me1-sw2/out/t2863",
+  "disassembly_sha256": {
+    "base.asm": "6b6cf340be64b8d72dbb7e91faf2f0c1a53a7fb0507e80d832391d74d6d97355",
+    "candidate.asm": "8bf5bd6215c25cd699922d40fd784c0a346a4b9ac141bf0acd5fa855d731171a"
+  },
+  "disk_free_bytes": {
+    "C": 257466941440,
+    "V": 164495884288
+  }
+}
