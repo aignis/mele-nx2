@@ -1,0 +1,17 @@
+"""Repeat real-session/concurrent-worker bank with selected candidate and IO fault."""
+from pathlib import Path
+import subprocess,json,os,time
+W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3228';src=(W/'scripts/t3227/bank.py').read_text();src=src.replace('out/t3227','out/t3228/bank').replace('/tmp/me1-build/t3227','/tmp/me1-build/t3228-bank')
+point="p=O/'session-runner.py'"
+src=src.replace(point,'''s=s.replace("out/t3216/T3158-T3216-ME1.nro","out/t3228/T3158-T3228-ME1.nro").replace("R/'out/t3216/link-selection.json'","R/'out/t3228/link-selection.json'")
+'''+point)
+fault='''
+helper=S/'runtime/switch/source/lift_capture_exit.c';h=helper.read_text();h=h.replace('f=fopen(path,mode);','if(getenv("T3228_FRAME_FULL") && strstr(path,"frame-cpu-waits"))f=fopen("/dev/full","w");else f=fopen(path,mode);');helper.write_text(h)
+'''
+src=src.replace('s=s.replace("fixture.write_text(body)', 'insert+='+repr(fault)+'\ns=s.replace("fixture.write_text(body)')
+# Keep module path in worktree for skill/source lookup.
+exec(compile(src,'T3228 joined worker bank','exec'),dict(__file__=str(W/'scripts/t3227/bank.py'),__name__='__main__'))
+base=(W/'scripts/t3225/read.py').read_text().replace('out/t3225','out/t3228/bank').replace('out/t3216/T3158-T3216-ME1.nro','out/t3228/T3158-T3228-ME1.nro');exec(compile(base,'candidate-reader','exec'),dict(__file__=str(W/'scripts/t3225/read.py'),__name__='__main__'))
+# All producer files of the failure case remain as written; no repaired trace.
+run=O/('frame-failure-'+str(time.time_ns()));run.mkdir();env=dict(os.environ,T3228_FRAME_FULL='1');p=subprocess.run(['qemu-aarch64-static','-cpu','cortex-a53','-L','/usr/aarch64-linux-gnu','/tmp/me1-build/t3228-bank/bank/trigger','framefail'],cwd=run,env=env,capture_output=True,text=True);(run/'bank.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr[-2000:];assert 'Captura incompleta' in p.stdout+p.stderr and 'Captura guardada - 3/3'not in p.stdout+p.stderr;assert 'FRAME CPU WAITS WRITE FAILED' in p.stdout+p.stderr
+(O/'failure-result.json').write_text(json.dumps(dict(status='PASS_FRAME_IO_FAILURE_PREVENTS_SAVED',run=str(run),fault='helper fopen redirected to /dev/full only for frame-cpu-waits; actual frame writer flush/close and error propagation',NRO_executed=False),indent=2));print('PASS eight writers: frame IO fault prevents Saved')

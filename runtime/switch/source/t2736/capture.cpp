@@ -120,7 +120,7 @@ extern "C" void lift_r0v3_admit(uint64_t t,unsigned expected) noexcept {
  const unsigned i=ticket_capture.selected.load();if(i>=3)return;
  if(!t||!expected||expected>256||slot_for(t)>=0){fail(12);return;}
  if(ticket_capture.waiting.exchange(false)){
-  if(!lift_capture_mark_ready()||!lift_capture_exit_begin(7)){fail(15);return;}lift_capture_present_trace_adopt();
+  if(!lift_capture_mark_ready()||!lift_capture_exit_begin(8)){fail(15);return;}lift_capture_present_trace_adopt();
   joint_begin_capture();r0p_begin(ticket_capture.path.c_str());r0seg_begin(ticket_capture.path.c_str(),1);if(r0seg_generation_value()!=lift_capture_reserved_generation()){fail(15);return;}ticket_capture.started=true;enabled.store(1,std::memory_order_release);visible=1;
  }
  auto& slot=ticket_capture.slots[i];slot.expected=expected;slot.bound=0;slot.done=false;slot.ticket.store(t,std::memory_order_release);ticket_capture.selected.store(i+1,std::memory_order_release);
