@@ -24,6 +24,7 @@ for name in ['lift_session.o','lift_profile_integration.o']:
  cmd=[s.replace('/mnt/v/masseffect/me1-sw2/out/t2309-f3/source',str(r)).replace('/tmp/me1-build/t2309',str(b)) for s in old['command']]
  for flag,val in [('-c',str(r/'runtime/switch/source'/name.replace('.o','.c'))),('-o',str(b/'objects'/name)),('-MF',str(b/'objects'/(name+'.d')))]:cmd[cmd.index(flag)+1]=val
  units.append(dict(unit=name,command=cmd))
-recipe.update(task='T3089',source_commit=c,source_repo=str(repo),units=units,remote=remote)
+if len(sys.argv)>2:units=[u for u in units if u['unit'] in sys.argv[2:]]
+recipe.update(task='T3161',source_commit=c,source_repo=str(repo),units=units,remote=remote)
 (o/'recipe.json').write_text(json.dumps(recipe,indent=2))
 s=(r/'scripts/t2538/build.py').read_text().replace('out/t2538',o.relative_to(repo).as_posix()).replace('/tmp/me1-build/t2538',str(b));exec(compile(s,'t3018-build','exec'))
