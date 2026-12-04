@@ -1,4 +1,4 @@
-﻿/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: MIT */
 #ifndef LIFT_CALIBRATION_H
 #define LIFT_CALIBRATION_H
 #include <stdint.h>
@@ -21,6 +21,13 @@ LiftCalWitness lift_cal_witness(LiftCalRead,void *,const LiftCalLayout *);
 enum { CAL_WORLD=1, CAL_PACKAGE=2, CAL_MAP=4, CAL_CONTROLLER=8,
        CAL_PAWN=16, CAL_TRANSFORM=32, CAL_SAVE_TRANSFORM=64 };
 typedef struct {
+ char reason[64],property_name[96],property_type[96];
+ uint64_t object_class,declaring_class,property,owner;
+ uint32_t depth,total,offset,bytes,dimension;
+} LiftCalPawnDiagnostic;
+int lift_cal_pawn_diagnostic_json(char *,size_t,const LiftCalPawnDiagnostic *);
+typedef struct {
+ LiftCalPawnDiagnostic pawn_diagnostic;
  LiftCalWitness identity;
  unsigned found;
  char errors[7][64],package[96],map[96],controller_type[96],pawn_type[96];
@@ -36,4 +43,14 @@ void lift_calibration_init(void);
  * Init MUST precede guest thread start. Calls before init invalidate capture. */
 void lift_calibration_delivered(const void *,int clock_is_monotonic);
 void lift_calibration_marker(unsigned,uint64_t);
+
+#define LIFT_SCENE_PROPERTIES 6
+typedef struct {LiftCalPawnDiagnostic metadata;char requested_name[96];uint64_t object;unsigned valid;unsigned char raw[16];char reason[64];} LiftSceneProperty;
+typedef struct {LiftCalPoint point;uint64_t package_object,world_info;char world_info_type[96],world_info_reason[64];unsigned valid;LiftSceneProperty properties[LIFT_SCENE_PROPERTIES];} LiftSceneWitness;
+LiftSceneWitness lift_cal_scene(LiftCalRead,void*,const LiftCalLayout*);
+int lift_scene_json(char*,size_t,const LiftSceneWitness*);
+/* phase 0 menu, 1 loading, 2 mark; one bounded observation per phase.
+ * Call synchronously BEFORE requesting ticket admission. Failure never gates CP. */
+int lift_scene_observe(unsigned phase,uint64_t mark_id,uint64_t mark_ns,uint64_t capture_id);
+
 #endif

@@ -1,0 +1,23 @@
+/* SPDX-License-Identifier: MIT */
+#include "lift_calibration.h"
+#include "lift_session.h"
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+extern int lift_scene_read_guest(void*,uint64_t,void*,size_t);
+extern const LiftCalLayout* lift_scene_layout(void);
+extern int lift_scene_anchors(void);
+static atomic_flag busy=ATOMIC_FLAG_INIT;static atomic_uint seen;
+static int token(const char* p){if(!p||!*p)return 0;unsigned n=0;for(;p[n];n++){unsigned char c=p[n];if(n>=64||!((c>='0'&&c<='9')||(c>='a'&&c<='z')||(c>='A'&&c<='Z')||c=='-'||c=='_'))return 0;}return 1;}
+int lift_scene_observe(unsigned phase,uint64_t mark_id,uint64_t mark_ns,uint64_t capture_id){
+ if(phase>2)return 0;if(atomic_flag_test_and_set_explicit(&busy,memory_order_acquire))return 0;
+ unsigned bit=1u<<phase;if(atomic_fetch_or(&seen,bit)&bit){atomic_flag_clear_explicit(&busy,memory_order_release);return 0;}
+ const char* build=lift_session_build();const char* run=lift_session_run();int identity=token(build)&&token(run)&&(phase!=2||(mark_id&&mark_ns&&capture_id));
+ char path[1024],name[64],payload[12288];snprintf(name,sizeof name,"scene-%s.json",phase==0?"menu":phase==1?"loading":"mark");
+ int anchors=lift_scene_anchors();LiftSceneWitness scene={0};
+ if(identity&&anchors)scene=lift_cal_scene(lift_scene_read_guest,0,lift_scene_layout());else {snprintf(scene.point.identity.reason,sizeof scene.point.identity.reason,"%s",identity?"image_anchor_mismatch":"session_or_mark_identity_invalid");}
+ int n=lift_scene_json(payload,sizeof payload,&scene);FILE* file=0;int ok=n>0&&lift_session_path(path,sizeof path,name);if(ok)file=fopen(path,"wx");ok=ok&&file;
+ if(file){ok=fprintf(file,"{\"schema\":1,\"phase\":%u,\"build\":\"%s\",\"run\":\"%s\",\"mark_id\":%llu,\"mark_ns\":%llu,\"capture_id\":%llu,\"identity_valid\":%d,\"memory_anchors_match\":%d,\"not_performance_data\":true,\"observation\":%s}\n",phase,token(build)?build:"INVALID",token(run)?run:"INVALID",(unsigned long long)mark_id,(unsigned long long)mark_ns,(unsigned long long)capture_id,identity,anchors,payload)>0;int io=fflush(file);io|=fsync(fileno(file));io|=fclose(file);ok=ok&&!io;}
+ lift_session_log_line(ok?(scene.valid?"SCENE observed BEFORE_CP_ADMISSION readiness_unknown":"SCENE identification rejected BEFORE_CP_ADMISSION; manual CP continues"):"SCENE receipt failure BEFORE_CP_ADMISSION; manual CP continues");
+ atomic_flag_clear_explicit(&busy,memory_order_release);return ok;
+}
