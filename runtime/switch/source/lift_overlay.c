@@ -291,6 +291,27 @@ static unsigned g_refresh_ms=1000;
 unsigned lift_overlay_refresh_ms(void) { return __atomic_load_n(&g_refresh_ms,__ATOMIC_ACQUIRE); }
 static unsigned g_hud=1, g_apm, g_fps=60, g_open, g_submenu, g_selected, g_marker, g_revision;
 static unsigned g_resolution_pending, g_resolution_applied, g_resolution_error, g_config_save_error;
+#include "../../../../renderer/base133/layers/01/lift_renderer_settings.h"
+static unsigned g_settings_lock;
+static LiftRendererRuntimeSettings g_settings;
+static void settings_lock(void) {while(__atomic_exchange_n(&g_settings_lock,1,__ATOMIC_ACQUIRE)) {}}
+static void settings_unlock(void) {__atomic_store_n(&g_settings_lock,0,__ATOMIC_RELEASE);}
+static void settings_publish(void) {
+ settings_lock();
+ g_settings.size=sizeof(g_settings);g_settings.version=1;++g_settings.revision;
+ g_settings.valid|=LRS_FPS_REQUEST|LRS_HUD|LRS_RESOLUTION;
+ g_settings.fps_requested=g_ui.config.fps;g_settings.hud=g_ui.config.hud;
+ /* Original has no fixed requested dimensions; boot profile is not observation. */
+ g_settings.requested_width=g_ui.config.resolution?1280:0;
+ g_settings.requested_height=g_ui.config.resolution?720:0;
+ g_settings.boot_height=g_resolution_applied?720:0;
+ g_settings.config_status=g_ui.config.resolution!=g_resolution_applied?LRS_PENDING:LRS_UNKNOWN;
+ settings_unlock();
+}
+int lift_runtime_renderer_settings_snapshot(LiftRendererRuntimeSettings* out) {
+ if(!out||out->size!=sizeof(*out)||out->version!=1)return 0;
+ settings_lock();int ready=g_settings.revision!=0;if(ready)*out=g_settings;settings_unlock();return ready;
+}
 static const char *const config_path="sdmc:/me1/overlay.cfg";
 static void runtime_save(void) {
  int ok=lift_overlay_save(&g_ui.config,config_path);
@@ -316,6 +337,7 @@ void lift_overlay_runtime_init(void) {
  g_ui.config.apm=0;
  lift_overlay_boot_resolution(&g_ui);
  g_resolution_applied=g_ui.resolution_applied;
+ settings_publish();
  __atomic_store_n(&g_resolution_pending,g_ui.config.resolution,__ATOMIC_RELEASE);
  lift_overlay_log("RESOLUTION BOOT profile=%s targets_unverified=1",g_resolution_applied?"fixed720":"Original");
  __atomic_store_n(&g_refresh_ms,g_ui.config.refresh_ms,__ATOMIC_RELEASE); __atomic_store_n(&g_hud,g_ui.config.hud,__ATOMIC_RELEASE); __atomic_store_n(&g_apm,g_ui.config.apm,__ATOMIC_RELEASE); __atomic_store_n(&g_fps,g_ui.config.fps,__ATOMIC_RELEASE);
@@ -327,6 +349,7 @@ uint32_t lift_overlay_runtime_input(uint32_t b,uint64_t now) {
  if(was_open!=g_ui.open || (g_ui.open && (down&(OVERLAY_UP|OVERLAY_DOWN|OVERLAY_LEFT|OVERLAY_RIGHT|OVERLAY_A|OVERLAY_B)))) __atomic_fetch_add(&g_revision,1,__ATOMIC_RELEASE);
  __atomic_store_n(&g_open,g_ui.open,__ATOMIC_RELEASE); __atomic_store_n(&g_submenu,g_ui.submenu,__ATOMIC_RELEASE); __atomic_store_n(&g_selected,g_ui.selected,__ATOMIC_RELEASE); __atomic_store_n(&g_marker,g_ui.marker,__ATOMIC_RELEASE);
  if(memcmp(&old,&g_ui.config,sizeof(old))) {
+  settings_publish();
   __atomic_store_n(&g_refresh_ms,g_ui.config.refresh_ms,__ATOMIC_RELEASE); __atomic_store_n(&g_hud,g_ui.config.hud,__ATOMIC_RELEASE); __atomic_store_n(&g_apm,g_ui.config.apm,__ATOMIC_RELEASE); __atomic_store_n(&g_fps,g_ui.config.fps,__ATOMIC_RELEASE);
   __atomic_store_n(&g_resolution_pending,g_ui.config.resolution,__ATOMIC_RELEASE);
   char change[160];
@@ -352,6 +375,7 @@ unsigned lift_overlay_apm_mode(void) { return __atomic_load_n(&g_apm,__ATOMIC_AC
 void lift_overlay_set_apm_result(int active,unsigned rc) { __atomic_store_n(&g_apm_active,(unsigned)active,__ATOMIC_RELAXED); __atomic_store_n(&g_apm_rc,rc,__ATOMIC_RELEASE); }
 void lift_overlay_present(uint64_t now) {
  unsigned fps=__atomic_load_n(&g_fps,__ATOMIC_ACQUIRE); if(g_present.config.fps!=fps) {g_present.config.fps=fps;g_present.next_frame=0;}
+ settings_lock();if(!(g_settings.valid&LRS_FPS_EFFECTIVE)||g_settings.fps_effective!=fps){g_settings.fps_effective=fps;g_settings.valid|=LRS_FPS_EFFECTIVE;++g_settings.revision;}settings_unlock();
  uint64_t wait=lift_overlay_pace(&g_present,now); if(wait){uint64_t token=lf_enter(LF_TIMER);svcSleepThread((s64)wait);lf_leave(token);}
  now=runtime_now(); if(g_last_frame && now>g_last_frame) { lift_overlay_frame(&g_present,now-g_last_frame); } g_last_frame=now;
  /* Only additions per frame; division and sorting occur at monitor cadence. */

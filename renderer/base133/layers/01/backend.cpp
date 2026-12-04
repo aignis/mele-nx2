@@ -11,6 +11,7 @@
 #include "t8_hud_measurements.h"
 #include "t3312_settings.h"
 #include "t3333_present_cuts.h"
+#include "t3348_settings_phases.h"
 extern "C" unsigned lift_resolution_hud_status(void) __attribute__((weak));
 namespace {
 std::mutex hud_measurement_mutex;
@@ -426,6 +427,7 @@ static void apply_invalidations(Context& c,bool close=false){
 }
 extern "C" void lift_capture_observe_phase(unsigned,uint64_t);
 static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display,bool* displayed=nullptr,uint64_t* host_sequence=nullptr){
+ T3348::Observe();
  static bool menu_witness=false;if(!menu_witness){menu_witness=true;lift_capture_observe_phase(0,T8::FpsHud::State::NowNs());}
  require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
  const auto& r=*c.buffers[index];
@@ -701,9 +703,9 @@ extern "C" int lift_vc_profile_error_snapshot(LiftVcProfileError* out){
 }
 extern "C" int lift_capture_present_trace_adopt(){std::lock_guard g(T3059::mutex);T3059::capture_tracked=true;return lift_capture_io_adopt(T3059::file);}
 extern "C" void lift_vc_present_mark(){T3059::Mark();}
-extern "C" void lift_vc_present_close(){{std::lock_guard g(T3059::mutex);if(T3059::file)T3333::Write(T3059::file);}T3059::Close();}
+extern "C" void lift_vc_present_close(){{std::lock_guard g(T3059::mutex);if(T3059::file){T3333::Write(T3059::file);T3348::Observe();T3348::Write(T3059::file);}}T3059::Close();}
 extern "C" int lift_vc_present_boundary(uint64_t* id){return id && T3059::Boundary(id);}
-extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot* out){if(!out)return 0;T3333::Observe();return T8::Profile::snapshots.ReadPresent(*out);}
+extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot* out){if(!out)return 0;T3348::Observe();T3333::Observe();return T8::Profile::snapshots.ReadPresent(*out);}
 extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
  return out && T8::Profile::snapshots.Read(*out);
 }
