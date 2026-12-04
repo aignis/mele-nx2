@@ -207,7 +207,7 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | 1.6 - Puente HLE ligero | Sin mejora, queda OFF; candidata cerrada por orden T2187 | T2055;4461849d;hito123 | 4461849d integra el encargo y sus condiciones, no una optimizaci?n aceptada. La conclusi?n sin mejora/OFF procede de la orden vigente; no se inventa una medida ni se habilita el puente. |
 | 2.1 - Diagnostico por objeto | Integrada; validacion conjunta pendiente | T2068;76ecf39c | Biblioteca F2 de187 miembros; [recibo T2147](../metadata/tasks/T2147/receipt.json):46 huecos cerrados, sin PASS funcional conjunto. |
 | 2.2 - Envios y copias | Integrada; contratos T2004 PASS; validacion conjunta pendiente | T2068;T2102 | Queue/tickets CP conservados; no repetir contratos ya PASS. |
-| 2.3 - Seis cambios shadPS4 | Incompleta | T2068;T2138;76ecf39c | #5240 parcial; #5112 aparcado tras correccion aislada, sin cierre completo; #5219 en curso; #5277/#5796/#5572 pendientes. [Recibo T2138](../metadata/tasks/T2138/receipt.json). |
+| 2.3 - Seis cambios shadPS4 | Incompleta | T2068;T2138;76ecf39c | #5240 parcial; #5112 aparcado tras correccion aislada, sin cierre completo; #5219 en curso; #5277 pendiente; #5796/#5572 presentes en T2592, pruebas dirigidas acreditadas y validación física pendiente. [Recibo T2138](../metadata/tasks/T2138/receipt.json). |
 | 2.4 - Detector de cambios | Integrada; regresiones dirigidas PASS; validacion conjunta pendiente | T2093;76d7206e;32c8648e | Seis consumidores Switch compilados; no equivale a validacion grafica Linux conjunta. |
 | 3.1 — Actualizar generador | Pendiente | — | Pendiente. |
 | 3.2 ? Paridad sin llamada | Pendiente en F3; conserva el alcance pendiente del piloto | Orden T2187 | Cero sitios autorizables en 3.2a no acredita paridad implementada ni autoriza relajar exclusiones; F3 contin?a con an?lisis y pruebas propios. |
@@ -237,7 +237,7 @@ Sin propuestas nuevas registradas. Ninguna línea anterior de rendimiento se rea
 - Terminal: líneas 119–127 actualizan estado atómico por llamada; los registros escritos se limitan a familias seleccionadas. El lock de diagnóstico de rasterizer está en layers/00/t8_oom_diag.cpp:119; el scheduler efectivo está en layers/10/vk_scheduler.cpp:365.
 - core/emulator_settings.h:11 devuelve IsCopyGpuBuffers()=true: la tercera copia PM4 está activada.
 - 5240 requiere adaptar la optimización a nuestras estructuras, preservando el selector propio de solapamiento. 5112 requiere un port conjunto de fetch, especialización/serialización, recursos y memoria. 5219 requiere adaptación de buckets/LRU, imágenes, formatos y tiling, conservando GC y dirty scanner.
-- 5277 no aplica aisladamente: nuestra copia usa MemoryTracker y no contiene RegionManager. Sus prerrequisitos deben acreditarse antes de implementarlo. 5796 encaja de forma aislada; 5572 requiere adaptar configuración y conservar 0 equivalente por defecto. Ninguno tiene validación Switch acreditada por esta investigación.
+- 5277 no aplica aisladamente: nuestra copia usa MemoryTracker y no contiene RegionManager. Sus prerrequisitos deben acreditarse antes de implementarlo. #5796 y #5572 ya están presentes en T2592 (1322890a). [T2821](../metadata/tasks/T2821/receipt.json) acredita #5796 con guarda para tamaño cero y 19.200 consultas dirigidas PASS con ASan/UBSan. [T2830](https://github.com/aignis/mele-nx2/blob/d8476d072d514cde1515962fc7ae5c64208049bd/metadata/tasks/T2830/receipt.json) acredita estáticamente #5572, con adaptador por juego y 0 por defecto, y referencia los 1.204 casos PASS históricos de T2169 sin repetir el banco. La validación física de corrección y rendimiento de ambos sigue pendiente; estas pruebas no cierran 2.3.
 - La consulta de los «166 commits» de F3 devolvió HTTP403; los ejemplos concretos de F4 en ambos ports siguen sin verificar. H01, M01, T1875/T1876 y el ELF sin profiler deben comprobarse en sus tareas correspondientes.
 
 
@@ -478,7 +478,7 @@ F1 THOR-2:19.995 +/-0.156 SubmitFlip/s; CV0.781%; delta F0 +23.623%, F1a +13.185
 |---|---|---|
 | F1 | subido, prueba fisica pendiente | metadata/tasks/T2086/t2086-upload.json; SIZE remoto182743096; SHA256 f1bd614c |
 | F2:2.1/2.2/#5240 | Parcial, biblioteca76ecf39c preparada; sin PASS funcional conjunto ni NRO | [Recibo T2147](../metadata/tasks/T2147/receipt.json) |
-| F2:2.3 conjunto | Pendiente; se mantiene el alcance de los seis cambios | #5112 aparcado tras correccion aislada; #5219 en curso; #5277/#5796/#5572 pendientes |
+| F2:2.3 conjunto | Pendiente; se mantiene el alcance de los seis cambios | #5112 aparcado tras correccion aislada; #5219 en curso; #5277 pendiente; #5796/#5572 presentes en T2592, pruebas dirigidas acreditadas y validación física pendiente |
 
 T2021/19af371d completado con sus nueve scripts. T2049/5ede81e7 integrado integramente por evidencia/scripts y delta documental; sin runtime ni banco E1. T2055 ya integrado. NRO/paquete F1 y biblioteca F2 conservados; sin enlaces ni bancos repetidos.
 
