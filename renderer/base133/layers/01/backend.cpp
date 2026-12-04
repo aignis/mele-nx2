@@ -563,8 +563,9 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 #ifndef T8B_SUBMIT_TEST
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  auto measurement=T3059::Begin(T8::Profile::Now);measurement.stage=1;
- const int present_result=invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
+ const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
   output_buffer(c,index,"present",true);
+  T3077::Frame();
   T2736::Emit(RV_FRAME);
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();

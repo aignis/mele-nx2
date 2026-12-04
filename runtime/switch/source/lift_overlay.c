@@ -7,6 +7,7 @@
 #ifdef __SWITCH__
 #include <switch.h>
 #endif
+extern void lift_r0v3_ack_status(void) __attribute__((weak));
 extern void t8_diag_reset(void) __attribute__((weak));
 extern unsigned lift_overlay_diagnostic_count(void) __attribute__((weak));
 extern void lift_overlay_diagnostic_action(unsigned index,int delta) __attribute__((weak));
@@ -265,7 +266,7 @@ uint32_t lift_overlay_runtime_input(uint32_t b,uint64_t now) {
  }
  if(was_open && was_submenu && (selected<4 || selected==8 || selected==9) && (down&(OVERLAY_LEFT|OVERLAY_RIGHT)) && lift_overlay_diagnostic_line) {char newdiag[128]={0};lift_overlay_diagnostic_line(selected,newdiag,sizeof newdiag);lift_overlay_log("OVERLAY CHANGE ts=%llu option=Avanzado_%u old=%s new=%s",(unsigned long long)now,selected,olddiag,newdiag);}
  if(was_open && !was_submenu && selected==5 && (down&OVERLAY_A)) {lift_overlay_log("OVERLAY RESET_DEFAULTS ts=%llu",(unsigned long long)now); runtime_save();}
- if(marker!=g_ui.marker) { char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); }
+ if(marker!=g_ui.marker) { char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); if(lift_r0v3_ack_status)lift_r0v3_ack_status(); }
  return out;
 }
 void lift_overlay_note_disk_read(size_t bytes) { if(bytes) __atomic_fetch_add(&g_io_bytes,bytes,__ATOMIC_RELAXED); }

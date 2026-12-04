@@ -1,4 +1,5 @@
 #include "t2736_hooks.h"
+#include "t3077_admission.h"
 #pragma once
 #include <deque>
 #include <memory>
@@ -101,7 +102,9 @@ public:
                 if(cs.dwords)T2736::Emit(RV_OWN,nullptr,nullptr,&batch,0,cs.words,cs.dwords,cs.guest_addr,1,nd+i);
                 batch.pairs[i]={{ds.words,ds.dwords},{cs.words,cs.dwords}};
             }
+            T3077::Record admission(batch.dcb.data(),nd,batch.ccb.data(),nc);
             batch.ticket=gpu.SubmitOwnedGfx(batch.pairs,published);
+            admission.Publish(batch.ticket);
         } catch (...) {
             if(published)faulted=true; // Ticketless partial publication: never release live spans.
             else {bytes-=batch.bytes;batches.pop_back();}

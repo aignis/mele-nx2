@@ -1,3 +1,4 @@
+#include "t3077_admission.h"
 #include "t3018_profile.h"
 // SPDX-License-Identifier: MIT
 #include "t2736_hooks.h"
@@ -27,6 +28,8 @@ std::atomic<bool> closing{};
 // 5 bad config, 6 arm failure, 256+capture failure. CP only stores atomics.
 std::atomic<unsigned> visible{};
 std::atomic<bool> settled{true};
+std::atomic<bool> admission_request{};
+bool explicit_admission_arm=false;
 #ifdef R0V3_TEST
 std::atomic<bool> hold{};
 #endif
@@ -72,7 +75,8 @@ void run(){
 }
 extern "C" const char* lift_r0v3_status_text(){
  switch(visible.load(std::memory_order_acquire)){
- case 0:return "CP: OFF - sin me1-r0v3.cfg";
+ case 0:return "CP: OFF - Marcar tramo [A]: solicitar captura";
+ case 8:return "CP: ADMISION LISTA - cargar Normandy \nMarcar tramo [A]: iniciar con JSON de escena";
  case 1:return "CP: ACTIVO - prefijo diagnostico";
  case 2:return "CP: CERRANDO - cierre aun no acreditado";
  case 7:return "CP: TOTALES detenidos - verificar JSON/log\nMarcar tramo [A]: reconocer";
@@ -94,6 +98,7 @@ extern "C" const char* lift_r0v3_status_text(){
 extern "C" void lift_r0v3_ack_status(){
  if(!settled.load(std::memory_order_acquire))return;
  unsigned value=visible.load(std::memory_order_acquire);
+ if(value==0||value==4||value==8){admission_request=true;return;}
  if(value==3||value==7||value==5||value==6||value>=256)
   visible.compare_exchange_strong(value,4,std::memory_order_acq_rel);
 }
@@ -131,6 +136,7 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
 }
 extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
  if(enabled.load()||calls.load())return -1;
+ T3077::armed=false;
  if(worker.joinable())worker.join();r0p_end();
  if(!path||!run_epoch||budget<1024){visible.store(6);return -1;}
  visible.store(6);settled.store(true);
@@ -153,14 +159,23 @@ extern "C" void lift_r0v3_stop(){
  closing=true;if(worker.joinable())worker.join();r0p_end();if(r0p_mode()!=0){visible.store(failure.load()?256+failure.load():7);settled=true;}
 }
 extern "C" void lift_r0v3_arm(){
+ if(enabled.load()||!settled.load())return;
+ if(!explicit_admission_arm){FILE* scene=fopen("sdmc:/switch/me1-r0v3.scene","rb");if(scene){fclose(scene);visible=8;std::fprintf(stderr,"T3080 admission READY; explicit mark required after scene load\n");return;}}
  FILE* marker=fopen("sdmc:/switch/me1-r0v3.cfg","rb");if(!marker){visible.store(errno==ENOENT?0:260);std::fprintf(stderr,"R0V3 OFF config=%s\n",errno==ENOENT?"absent":"IO_error");return;}char b[3]{};size_t n=fread(b,1,3,marker);bool good=n==2&&(b[0]=='1'||b[0]=='2'||b[0]=='3')&&b[1]=='\n'&&!ferror(marker);if(fclose(marker))good=false;if(!good){visible.store(5);std::fprintf(stderr,"R0V3 OFF invalid_config\n");return;}
  r0p_configure(b[0]=='3'?6:b[0]=='2'?5:0);
  const auto tick=uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
  char path[512],name[96];snprintf(name,sizeof name,"r0v3-%llu.bin",(unsigned long long)tick);
  if(!lift_session_path||!lift_session_path(path,sizeof path,name))snprintf(path,sizeof path,"sdmc:/switch/%s",name);
- const int rc=r0v3_begin(path,tick,256ull*1024*1024);std::fprintf(stderr,"R0V3 %s path=%s%s epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,(r0p_mode()==5||r0p_mode()==6)?".profile.json":".partial",(unsigned long long)tick);
+ const int rc=r0v3_begin(path,tick,256ull*1024*1024);if(!rc && r0p_mode()==0)T3077::SceneFile("sdmc:/switch/me1-r0v3.scene");std::fprintf(stderr,"R0V3 %s path=%s%s epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,(r0p_mode()==5||r0p_mode()==6)?".profile.json":".partial",(unsigned long long)tick);
 }
 
 #ifdef R0V3_TEST
 extern "C" void r0v3_test_hold(int value){hold.store(value);}
 #endif
+
+// Called by the serialized presentation API, never by CP or the writer.
+extern "C" void lift_r0v3_request_capture(){admission_request=true;}
+extern "C" void lift_r0v3_poll_capture(){
+ if(!admission_request.exchange(false)||enabled.load()||!settled.load())return;
+ explicit_admission_arm=true;lift_r0v3_arm();explicit_admission_arm=false;
+}
