@@ -12,12 +12,14 @@ def require(ok,reason):
 def integer(value,minimum=0):
     return type(value) is int and value>=minimum
 
-def analyze(data):
+def analyze(data, require_session_identity=True):
     require(data['schema']=='T3160-normalized-v1','unsupported normalized schema')
     require(data['loss'] is False,'capture losses')
     identity=data['identity']
-    require(all(identity.get(k) for k in ('build','run','mark_ns','generation')),'missing capture identity')
-    require(integer(identity['mark_ns'],1) and integer(identity['generation'],1),'invalid mark/generation')
+    require(integer(identity.get('generation'),1),'missing capture generation')
+    if require_session_identity:
+        require(all(identity.get(k) for k in ('build','run','mark_ns')),'missing capture identity')
+    if identity.get('mark_ns') is not None:require(integer(identity['mark_ns'],1),'invalid mark')
     cuts={}
     for c in data['cuts']:
         require(c['id'] not in cuts,'duplicate cut')
@@ -61,3 +63,4 @@ if __name__=='__main__':
     try:r=analyze(json.loads(Path(sys.argv[1]).read_text(encoding='utf-8-sig')))
     except (ValueError,KeyError,TypeError) as e:r=dict(eligible=False,reasons=[str(e)])
     Path(sys.argv[2]).write_text(json.dumps(r,indent=2)+'\n');print('eligible',r['eligible']);sys.exit(0 if r['eligible'] else 2)
+
