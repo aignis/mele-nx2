@@ -46,11 +46,12 @@ inline void CountFinish() {
 class Snapshots {
  std::mutex mutex;
  LiftVcProfile total{};
+ LiftVcPresentSnapshot publication{};
  LiftVcProfileError error{};
  LiftVcShutdownStatus shutdown{};
  LiftVcShutdownFatalSink fatal_sink=nullptr;void* fatal_context=nullptr;
 public:
- void Publish(const LiftVcProfile& f) {std::lock_guard lock(mutex);
+ void Add(const LiftVcProfile& f) {
   total.frames+=f.frames;total.F_ns+=f.F_ns;total.R_cp_ns+=f.R_cp_ns;
   total.S_scan_ns+=f.S_scan_ns;total.S_upload_ns+=f.S_upload_ns;
   total.W_drain_ns+=f.W_drain_ns;total.W_finish_ns+=f.W_finish_ns;
@@ -58,6 +59,13 @@ public:
   total.bytes_hashed+=f.bytes_hashed;total.invalidations+=f.invalidations;total.gen_skips+=f.gen_skips;
   total.scan_unmapped+=f.scan_unmapped;total.never_gpu_modified+=f.never_gpu_modified;total.upload_unscanned+=f.upload_unscanned;
  }
+ void Publish(const LiftVcProfile& f){std::lock_guard lock(mutex);Add(f);}
+ void PublishPresent(const LiftVcProfile& f,uint64_t generation,uint64_t id,uint64_t state){
+  std::lock_guard lock(mutex);Add(f);
+  if(state==1 && (((publication.generation!=generation || !publication.state) ? id!=1 : (publication.state!=1 || id!=publication.present_id+1)) || f.frames!=1))state=8;
+  publication={total,generation,id,state};
+ }
+ bool ReadPresent(LiftVcPresentSnapshot& out){std::lock_guard lock(mutex);out=publication;return out.state==1;}
  bool Read(LiftVcProfile& out){std::lock_guard lock(mutex);out=total;return total.frames!=0;}
  void Error(const char* op,const char* msg){std::lock_guard lock(mutex);++error.count;
   std::snprintf(error.operation,sizeof(error.operation),"%s",op);
@@ -70,7 +78,7 @@ public:
  void PersistFatal(const LiftVcShutdownStatus& s){LiftVcShutdownFatalSink fn;void* ctx;
   {std::lock_guard lock(mutex);fn=fatal_sink;ctx=fatal_context;}if(fn)fn(&s,ctx);
  }
- void Reset(){std::lock_guard lock(mutex);total={};error={};shutdown={};}
+ void Reset(){std::lock_guard lock(mutex);total={};publication={};error={};shutdown={};}
 };
 inline Snapshots snapshots;
 struct Scope {std::atomic<uint64_t>& sum;uint64_t start=Now();~Scope(){sum.fetch_add(Now()-start,std::memory_order_relaxed);}};
