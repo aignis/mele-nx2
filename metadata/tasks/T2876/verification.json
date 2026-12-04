@@ -1,0 +1,132 @@
+{
+  "task": "T2876",
+  "status": "PASS_SOURCE_CONTRACT_EXTRACTION_ONLY",
+  "checked_utc": "2026-12-04T06:22:42.351413+00:00",
+  "source_commit": "79dc27be905b5599ce2b261d6023907943675ea6",
+  "source_checks": [
+    {
+      "path": "runtime/bare/guest_context.h",
+      "working_sha256": "f3e44c5b37707bbebc2de29b13d2e2794b7fd3116b4622bab40d4fc7ce9b7038",
+      "git_blob_sha256": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+      "byte_identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    {
+      "path": "runtime/bare/guest_context.c",
+      "working_sha256": "bb941159e422ca681d59af03d9dab4a0c0a073dca36253cdf1d79b783b342024",
+      "git_blob_sha256": "c4e3ef320962f435fc2cfbeada3fdf5f78c0d874c32a2baabf49342867713c8c",
+      "byte_identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    {
+      "path": "runtime/bare/guest_context_abi.h",
+      "working_sha256": "b4ba26425f717670645b88db54fe3eb737980b10fabfa8b9f1fbd22a7c63ef96",
+      "git_blob_sha256": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+      "byte_identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    {
+      "path": "runtime/bare/guest_call.S",
+      "working_sha256": "0c8b967d6a0d6f4940269e87df7b94b1c08ad1d0797e00715e448f42fdeeb67d",
+      "git_blob_sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+      "byte_identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    {
+      "path": "runtime/bare/trampoline.S",
+      "working_sha256": "6c0edcde734892aaf408392000401b8b253a8538b29ef97ebe7d8f3e22b590a0",
+      "git_blob_sha256": "c11edbbda6158d591751ef62acc8ad47e06b0d3f0cc8d00c9e36ccd89bd430a7",
+      "byte_identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    {
+      "path": "runtime/bare/threads.S",
+      "working_sha256": "243100251020fc5d686bd7a1401995900e00a5e2aff0b303ebb01cb136b238fb",
+      "git_blob_sha256": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da",
+      "byte_identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    {
+      "path": "runtime/bare/hle_call.h",
+      "working_sha256": "0d7dbedd2c2695fdf56f46cfe8ca0d06d61c6eab053bcd6fb8fb07c0b8de47b2",
+      "git_blob_sha256": "7c73fc37226087aac0cb1bdda19e7b374f62aae2f49bf2c87510387dc94ef6ae",
+      "byte_identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    {
+      "path": "runtime/switch/source/lift_dispatch.c",
+      "working_sha256": "36a20b9cbd9ac66d81fe4ada888a9a581e55e58f0bf160214cdcdf7819a379df",
+      "git_blob_sha256": "142c238e2e77116fe0feaa40adf2a787324eba95bed16240e98cdf4289cc4256",
+      "byte_identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    {
+      "path": "runtime/switch/source/lift_threads.c",
+      "working_sha256": "b56d0616788bae395ebe7f7cb44186845a91e581d66832c9fa20b1d4c2ad29b4",
+      "git_blob_sha256": "a1563c394545a3e59ca41f9f6797c4bf2993b7e290d30a9c6092085419e4e340",
+      "byte_identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    {
+      "path": "runtime/switch/source/sw_libc_shims125.c",
+      "working_sha256": "5ed484876c61bf03451177da398705706fc4333e8d63ee803e520fec1cb484d0",
+      "git_blob_sha256": "b5e57f33644dd96dea7c2a488aec6bb9dd394d5a259e11d05b773a486066a937",
+      "byte_identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    {
+      "path": "runtime/switch/source/lift_cpu_fault.c",
+      "working_sha256": "10232e7665183e26dc3d91400d7881ab4c02e8a81f1a5e8bbea993c02a151415",
+      "git_blob_sha256": "613e93bfe2d7adc44c82467e8f885437c352234221d0770d0f7b6116a42166d8",
+      "byte_identical": false,
+      "equal_after_CRLF_to_LF": true
+    },
+    {
+      "path": "scripts/t49_switch_link_control.py",
+      "working_sha256": "d6a3e2e4a84f442071bd7dbdda62774165bd38dbdc228ded5d9d2f55ffd88787",
+      "git_blob_sha256": "d6a3e2e4a84f442071bd7dbdda62774165bd38dbdc228ded5d9d2f55ffd88787",
+      "byte_identical": true,
+      "equal_after_CRLF_to_LF": true
+    }
+  ],
+  "anchors": {
+    "runtime/bare/guest_call.S": [
+      "sub  x26, x26, #8",
+      "str  xzr, [x28, x26]",
+      "mrs x17,fpcr",
+      "msr fpsr,x17"
+    ],
+    "runtime/bare/trampoline.S": [
+      "#HLE_CALL_FP_SET",
+      "#HLE_CALL_FP_BITS",
+      "ldr d0,",
+      "consume the one guest CALL",
+      "RECOMP_STUB _recomp_guest_setjmp",
+      "RECOMP_STUB _recomp_guest_do_longjmp"
+    ],
+    "runtime/switch/source/lift_threads.c": [
+      "static _Thread_local int g_current_idx",
+      "lift_guest_context_activate(cpu);ctx_switch(from,to);",
+      "me1_threads_complete_current(result);",
+      "pthread_exit(NULL);",
+      "threadExit();"
+    ],
+    "runtime/switch/source/sw_libc_shims125.c": [
+      "(a[7] - 1024u) & ~15ull",
+      "g[1]=0;lift_mutex_unlock(&sync_lock);",
+      "lift_sync_assert_unlocked();"
+    ],
+    "runtime/switch/source/lift_cpu_fault.c": [
+      "_Exit(86);",
+      "svcExitProcess();"
+    ]
+  },
+  "interfaces": 5,
+  "specified_cases": 11,
+  "functional_cases_executed": 0,
+  "limit": "Source analysis only. CRLF working files are distinguished from LF Git blobs. No E1 ABI implementation or functional PASS asserted.",
+  "free_bytes": {
+    "C": 257068273664,
+    "V": 163099181056
+  }
+}

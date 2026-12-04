@@ -1,0 +1,73 @@
+{
+  "task": "T2876",
+  "status": "SPECIFICATION_NOT_EXECUTED",
+  "cases": [
+    {
+      "id": "nested_callback",
+      "scenario": "A guest -> HLE qsort -> comparator B -> nested HLE qsort -> comparator C -> return C/B/A",
+      "seed": "Distinct patterned registers, flags, XMM/YMM, x87, FS and per-frame FP result; nested guest stacks below each saved RSP",
+      "expected": "No overlap of live guest frames/red zones; each HLE gets its own LiftHleCall/result. Outer result survives inner overwrite attempts; caller GPR/vector/flags restored except defined result; guest memory writes persist. Depth/observer stacks balanced on normal return."
+    },
+    {
+      "id": "nested_fp_result",
+      "scenario": "Outer HLE holds integer result; callback calls math HLE returning NaN payload in fp_bits, then returns integer comparator value",
+      "seed": "Different low/upper XMM0 and all other vectors; bitwise NaN payload",
+      "expected": "Inner fp_set only updates its owning result; selected FP HLE return sets XMM0 low64 bits and zeroes upper64, preserving YMM high128 storage as reference transports it. Outer integer return restores outer XMM0. No float numeric conversion of bits."
+    },
+    {
+      "id": "cooperative_switch",
+      "scenario": "Suspend fiber A inside callback/HLE; run B with different CPU/FS and nested HLE; resume A",
+      "seed": "Distinct slot generations, RSP ranges, guest TLS keys, x87/flags and pending return channels",
+      "expected": "Existing scheduler unlock/assert before switching; active CPU follows executing fiber; A resumes its original host continuation/locals and guest RSP/FS. B changes do not replace A CPU or frame. Compare event order and normal balanced depths; execute only in existing cooperative configuration."
+    },
+    {
+      "id": "native_isolation",
+      "scenario": "Two existing OS guest threads simultaneously enter callbacks and nested HLE",
+      "seed": "Barriers at outer and inner activations; different FS self pointers and results",
+      "expected": "No TLS activation/result mailbox leakage; each OS thread activates its own CPU. Native yield retains identity and PM4 progress. Compare per-thread traces; global interleaving need not be identical."
+    },
+    {
+      "id": "thread_start_join",
+      "scenario": "Create slot, launch with arg, normal return, join, reuse slot",
+      "seed": "Nonzero old register/TLS/key contents, stale generation and old join value",
+      "expected": "Reset defaults fpu_cw=0x37f, mxcsr=0x1f80; thread arg in RDI, correct stack/FS; worker publishes result then DONE and wakes joiners. Reused generation differs and no stale CPU/TLS/observer state. Never reuse before existing retirement."
+    },
+    {
+      "id": "worker_exit_nested",
+      "scenario": "Worker A -> HLE callback -> scePthreadExit(value) while B waits in join",
+      "seed": "Counters directly after callback/HLE/entry and guard against unexpected normal completion",
+      "expected": "All after-exit counters remain zero, result is value, join wakes; CPU binding retired through existing lifecycle. Run native and cooperative separately. Main/uninitialized exit is separate legacy returning case; do not assert universal noreturn. Once-in-progress exit excluded unless separately specified."
+    },
+    {
+      "id": "terminal_fault",
+      "scenario": "Nested callback hits unsupported helper or guest setjmp/longjmp stub",
+      "seed": "Isolated subprocess/target invocation with diagnostic disabled; second thread can race fault",
+      "expected": "First-fault record published and terminal exit; never resume comparator/HLE/guest. Existing host fault uses exit86; Switch process termination is terminal. Do not equate this with recoverable guest exception support."
+    },
+    {
+      "id": "once_retry",
+      "scenario": "Existing _Execute_once callback returns zero then nonzero; another thread waits",
+      "seed": "Callback enters nested HLE/yields; sync-lock ownership probe",
+      "expected": "No lock held across callback; zero clears in-progress without completion; nonzero release-publishes completion and clears claim. Already complete skips callback. Recursive same-flag call is not a supported successful case; do not invent reentrancy semantics."
+    },
+    {
+      "id": "stack_and_dispatch",
+      "scenario": "Nested callback uses boundary/underflow RSP; separate unmapped guest target",
+      "seed": "RSP below1024, sentinel out of arena, unaligned original RSP, valid deep nesting",
+      "expected": "Validate arithmetic and arena before sentinel write; reject/terminally diagnose invalid invocation without memory corruption. Valid uses (saved_RSP-1024)&~15 then pushes8. One pop per normal callback/HLE CALL, zero extra pop on jumps. Runtime failure added for invalid addresses is hardening, not evidence legacy invalid behavior was safe."
+    },
+    {
+      "id": "host_fp_and_context",
+      "scenario": "Callback mutates guest x87/MMX/control state while host helper observes FP environment before/after",
+      "seed": "Different host rounding/exceptions and guest mxcsr/x87 state; all GPR/vector patterns",
+      "expected": "Host FPCR/FPSR restoration follows existing bridge; guest-owned context mutations persist as existing memory state, not erased by whole-context rollback. Compare host boundary separately from guest state, including bit patterns."
+    },
+    {
+      "id": "callback_write_provider",
+      "scenario": "Selected candidate enables native reservation/store-thunk path",
+      "seed": "Use exact selected callback/store provider identities from final ELF/map",
+      "expected": "Sentinel and HLE memory writes consume selected guest-store/coherency provider; retain acquire/release and failure behavior. Conditional case, not a gate inferred from old source. Reuse t49 selected-provider checks."
+    }
+  ],
+  "comparison": "Run coherent generated ARM/C++ fixtures using existing runtime banks once E1 ABI exists. Assert per-thread guest register/memory effects, results and lifecycle event traces. Do not claim game/renderer equivalence from these directed cases."
+}

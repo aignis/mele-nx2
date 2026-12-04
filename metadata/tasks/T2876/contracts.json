@@ -1,0 +1,95 @@
+{
+  "task": "T2876",
+  "kind": "design-only interfaces for E1; no implementation or new runtime architecture",
+  "parent_map_commit": "79dc27be905b5599ce2b261d6023907943675ea6",
+  "decision": "Use the existing per-thread LiftGuestContext, HLE dispatcher, thread lifecycle and scheduler. C++ adapters replace only the register-bound bridges. Preserve native/cooperative mode selected by the accepted build; do not silently substitute one for the other.",
+  "interfaces": [
+    {
+      "signature": "void cpp_guest_invoke(LiftGuestContext& cpu, uint8_t* arena, size_t arena_size, uint64_t guest_target);",
+      "contract": "Design name only, bind to E1 emitter function ABI. Uses ordinary C++ call and guest-address lookup. Context is authoritative; never reinterpret an ARM fn(void) pointer as this function. Unmapped targets retain terminal diagnostic behavior. CALL pushes a guest return word exactly once; RET consumes once. Direct tail/indirect jumps do not push. Host return address and guest return address remain distinct."
+    },
+    {
+      "signature": "void cpp_hle_invoke(LiftGuestContext& cpu, uint8_t* arena, size_t arena_size, const void* shim_identity, uint64_t guest_site);",
+      "contract": "Stack-local LiftHleCall for each activation. Marshal guest state, call existing host_shim_hit(identity,site,&frame), then restore caller register/flags image and publish frame.result.value to RAX, optional fp_bits to low64 XMM0 if fp_set. Match current AArch64 LDR D0 effect: upper64 XMM0 becomes zero on selected FP return; do not silently preserve it. Consume original guest HLE return word once on normal completion. Nested callback results cannot overwrite outer result. Preserve observer/partial/depth entry/leave hooks; no process or TLS result mailbox."
+    },
+    {
+      "signature": "uint64_t cpp_guest_callback(uint64_t guest_target, uint8_t* arena, size_t arena_size, uint64_t fs, uint64_t callback_gsp, uint64_t rdi, uint64_t rsi, uint64_t rdx);",
+      "contract": "Adapter used by existing qsort/_Execute_once handlers in place of call_guest_cb. Active context is obtained from lift_guest_context_current(). Reuse that same context object, not a reset copy. Seed RDI/RSI/RDX,RSP,FS; save and restore caller register image in a stack-local activation. Push zero sentinel at callback_gsp-8, call typed lookup, read callback RAX before restoring caller image; RET consumes sentinel. Sentinel is never a guest executable target. No global current-callback slot. Normal callback does not change active thread identity. Yield inside callback is allowed only through existing scheduler."
+    },
+    {
+      "signature": "uint64_t cpp_guest_thread_entry(uint64_t guest_target, uint8_t* arena, size_t arena_size, uint64_t guest_sp, uint64_t fs, uint64_t arg);",
+      "contract": "Replacement at existing thread_start/native_entry_body entry boundary. Scheduler already reset/owns CPU context and binds it on the OS thread executing guest code. Set RDI=arg, RSP=guest_sp, FS=fs; normal completion returns RAX to existing result/completion path. Preserve existing entry/RET special convention, do not add a callback sentinel to thread entry by analogy. No new scheduler or thread table."
+    },
+    {
+      "signature": "void me1_yield(void); void me1_switch_to(int slot); void me1_thread_exit(uint64_t result);",
+      "contract": "Reuse public lifecycle calls. For valid worker, exit never returns: native mode completes current and calls OS threadExit/pthread_exit; cooperative mode marks done and yields forever. Current main/unstarted path may return; do not label the existing function unconditionally noreturn. Existing lock and publication rules apply."
+    }
+  ],
+  "state": {
+    "ownership": "LiftGuestContext storage belongs to main/guest-thread slot. thread_local pointer selects storage for executing OS thread; FS/GS are guest offsets, not OS TLS. Host stack frames own nested activation state. Do not copy active context pointer to a different OS thread or restore a stale one after switching.",
+    "snapshot": "At HLE return preserve all guest GPRs except integer RAX result; full XMM/YMM except selected XMM0 FP result (low64=result bits, upper64=zero as current LDR D0); cf/zf/sf/of/pf/af/df; FS and guest stack image. Physical backend transports flags via NZCV plus context prefix. C++ uses semantic flags; hardware NZCV is not its source of truth.",
+    "callback_scope": "The callback bridge alone only preserves host ABI registers, host FPCR/FPSR and caller host stack, while guest changes in active memory context remain. The enclosing HLE_RETURN restores the full guest register/vector/flag image. C++ callback adapter must give equivalent HLE-visible restoration, retain shared-memory writes and thread-owned x87/MMX/control-state effects rather than blindly replacing the whole LiftGuestContext. Isolated direct callback callers need their own ABI contract; no stronger equivalence claimed.",
+    "hle_args": {
+      "0": "RAX",
+      "1": "RBX",
+      "2": "RCX",
+      "3": "RDX",
+      "4": "RSI",
+      "5": "RDI",
+      "6": "RBP",
+      "7": "guest RSP at HLE entry",
+      "8": "host link-register diagnostic value, not guest RIP",
+      "9": "zero",
+      "10..17": "R8..R15",
+      "18": "guest FS",
+      "19": "host arena base",
+      "20..21": "zero",
+      "22..37": "raw 16-byte XMM0..XMM7"
+    },
+    "sizes": "LiftGuestContext=0x340, flags at0x98, xmm at0xa0, x87 at0x2a0, mmx at0x2f0, arm_nzcv at0x330; LiftHleCall=336 bytes aligned16, result offsets304/312/320. These are existing layouts; C++ wrappers need static_assert/extern C compatibility, not a second CPU structure.",
+    "stack": "qsort/_Execute_once currently choose (saved_RSP-1024)&~15; callback then pushes 8-byte zero sentinel. Preserve red-zone separation and nested depth descent. Add checked subtraction/alignment/range validation before writes, including sentinel and actual generated guest accesses; wrapped underflow must not become an arena pointer. No fixed 1024-byte full callback stack guarantee is implied.",
+    "thread_create": "Existing create resets CPU, allocates guest stack by slot, FS TCB self at offsets0/0x70, clears guest TLS keys, increments generation before publishing RUNNABLE. Native bind installs CPU only after readiness; completion publishes result before DONE and notifies joiners. No reuse until detached/join retirement permits FREE.",
+    "suspend": "Before existing cooperative ctx_switch install destination CPU after unlocking/assert_unlocked. On resume the scheduler must have installed the resumed fiber CPU. Each fiber retains its own host stack containing HLE/callback activations and its slot-specific HLE depth; no singleton saved context. Native yield retains slot/CPU and uses existing PM4 resume plus OS yield/backoff."
+  },
+  "exceptional_paths": [
+    "Preserve valid worker thread_exit as terminal for that worker; guest code/HLE/callback must not continue after it. Use existing native/cooperative termination machinery, not a fake successful return. Native OS exit does not promise C++ destructor unwinding; adapters must not depend on RAII to release mandatory resources on this path.",
+    "Unsupported instruction/helper records first CPU fault and terminates process independent of diagnostics. Preserve this, not catch-and-return-zero. Unexpected host C++ exceptions must not escape C ABI/ASM/fiber boundaries; no new use of exceptions required (existing components use -fno-exceptions).",
+    "Guest setjmp/longjmp are RECOMP_STUB entries in inspected sources, not implemented nonlocal return support. Guest language exceptions/unwind equivalence is unproven; detect unsupported paths and stop. Never use host longjmp through live C++ objects.",
+    "_Execute_once releases sync_lock before callback; normal zero clears in-progress for retry, nonzero marks complete. Worker exit/fault inside callback currently bypasses this cleanup and may leave in-progress set. Do not claim recoverable once-cancellation or add a new retry policy as equivalence. Terminal process fault is terminal; worker-only exit with live once waiter needs an explicit acceptance exclusion or later specified cleanup contract."
+  ],
+  "platform_support": [
+    {
+      "part": "C++ expressible",
+      "scope": "explicit register/flag state, guest CALL/RET, typed lookup, stack-local HLE frames and nested callbacks, checked guest memory, TLS context access and marshaling; reuse HLE bodies"
+    },
+    {
+      "part": "external support required",
+      "scope": "OS threads/TLS/synchronization via existing libnx/pthread and final toolchain/driver; host FP environment preservation requires existing platform mechanism if helpers modify it"
+    },
+    {
+      "part": "cooperative host stacks",
+      "scope": "Ordinary C++ functions cannot save/resume arbitrary stacks containing existing synchronous C HLE frames. Existing ctx_switch can remain temporarily as a declared own ASM dependency; removing own ASM requires a reviewed external context-switch provider with platform/FP/TLS support. Do not replace with C++20 coroutine syntax alone or switch every fiber to native threads. Selection belongs to coordinated external research, not a parallel implementation here."
+    }
+  ],
+  "acceptance": "Cases are specifications, NOT executed functional results. Check reference assembly semantics and compare ARM/C++ traces on coherent generated fixtures when E1 ABI exists. Reuse existing banks; no second interpreter.",
+  "limits": [
+    "Source-level extraction, not effective final ELF proof. Accepted artifacts/patches may override source; E2 must bind selected providers by exact map/receipt.",
+    "scripts/t49_switch_link_control.py contains optional native reservation/store-thunk checks: only applicable when selected in candidate. Preserve callback sentinel writes through the selected guest-store/coherency provider when required; do not declare native reservation coverage from old source alone.",
+    "No claim that legacy behavior implements full guest ABI or exceptions. Differences/known failure paths are explicit."
+  ],
+  "evidence": {
+    "runtime/bare/guest_context.h": "f3e44c5b37707bbebc2de29b13d2e2794b7fd3116b4622bab40d4fc7ce9b7038",
+    "runtime/bare/guest_context.c": "bb941159e422ca681d59af03d9dab4a0c0a073dca36253cdf1d79b783b342024",
+    "runtime/bare/guest_context_abi.h": "b4ba26425f717670645b88db54fe3eb737980b10fabfa8b9f1fbd22a7c63ef96",
+    "runtime/bare/guest_call.S": "0c8b967d6a0d6f4940269e87df7b94b1c08ad1d0797e00715e448f42fdeeb67d",
+    "runtime/bare/trampoline.S": "6c0edcde734892aaf408392000401b8b253a8538b29ef97ebe7d8f3e22b590a0",
+    "runtime/bare/threads.S": "243100251020fc5d686bd7a1401995900e00a5e2aff0b303ebb01cb136b238fb",
+    "runtime/bare/hle_call.h": "0d7dbedd2c2695fdf56f46cfe8ca0d06d61c6eab053bcd6fb8fb07c0b8de47b2",
+    "runtime/switch/source/lift_dispatch.c": "36a20b9cbd9ac66d81fe4ada888a9a581e55e58f0bf160214cdcdf7819a379df",
+    "runtime/switch/source/lift_threads.c": "b56d0616788bae395ebe7f7cb44186845a91e581d66832c9fa20b1d4c2ad29b4",
+    "runtime/switch/source/sw_libc_shims125.c": "5ed484876c61bf03451177da398705706fc4333e8d63ee803e520fec1cb484d0",
+    "runtime/switch/source/lift_cpu_fault.c": "10232e7665183e26dc3d91400d7881ab4c02e8a81f1a5e8bbea993c02a151415",
+    "scripts/t49_switch_link_control.py": "d6a3e2e4a84f442071bd7dbdda62774165bd38dbdc228ded5d9d2f55ffd88787"
+  },
+  "source_commit": "79dc27be905b5599ce2b261d6023907943675ea6"
+}
