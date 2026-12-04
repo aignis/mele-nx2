@@ -12,7 +12,7 @@ int main(int argc,char **argv){
  guest=mmap(NULL,0x10000000,3,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);assert(guest!=MAP_FAILED);
  me1_threads_init(0x100000);memcpy(guest+0x100,"RenderingThread",16);
  for(int i=0;i<3;i++)assert(me1_thread_create((uint64_t)worker,i)==i);
- me1_thread_apply_name(2,0x100);assert(draw_thread[2]&&lift_draw_priority_matches==1);
+ g_current_idx=2;me1_thread_observe_draw();g_current_idx=-1;assert(draw_thread[2]&&lift_draw_priority_matches==1);
  for(int i=0;i<30;i++)me1_yield();
  assert(count[0]>0&&count[1]>0&&count[2]>0);
  if(draw_priority_enabled){assert(seq[0]==2);assert(count[2]>count[0]&&count[2]>count[1]);assert(lift_draw_priority_turns>0);}
@@ -22,8 +22,8 @@ int main(int argc,char **argv){
  assert(me1_thread_create((uint64_t)worker,0)==0);assert(!draw_thread[0]);
  // Reuse of the actual draw slot must not inherit classification.
  assert(me1_thread_create((uint64_t)worker,1)==1);assert(me1_thread_create((uint64_t)worker,2)==2);assert(!draw_thread[2]);
- me1_thread_apply_name(2,LIFT_GUEST_SIZE-8);assert(!draw_thread[2]);
- me1_thread_apply_name(2,0x100);assert(draw_thread[2]);
+ g_current_idx=-1;me1_thread_observe_draw();assert(!draw_thread[2]);
+ g_current_idx=2;me1_thread_observe_draw();g_current_idx=-1;assert(draw_thread[2]);
  // Every runnable slot (including main) must be selected within two full rounds.
  for(int i=0;i<THREAD_MAX;i++){g_threads[i].state=TH_RUNNABLE;draw_thread[i]=i==2;}
  unsigned visits[THREAD_MAX+1]={0};int cur=-1;g_main_state=TH_RUNNING;
@@ -35,5 +35,5 @@ int main(int argc,char **argv){
  }
  for(int i=0;i<=THREAD_MAX;i++)assert(visits[i]>0);
  g_threads[2].state=TH_DONE;for(int j=0;j<100;j++){int n=draw_pick_locked(-1);assert(n!=2);}
- puts("PASS actual ARM64 context turns, fairness 49 slots, completed draw excluded, name bounds and reuse");
+ puts("PASS actual ARM64 context turns, fairness 49 slots, completed draw excluded, submit identity and reuse");
 }

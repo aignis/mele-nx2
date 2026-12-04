@@ -14,7 +14,7 @@ for i in range(16):
   s=s.replace("env['ME1_NATIVE_THREADS']='1';env['ME1_COOP_SEMA_PARK']='"+str(i%2)+"';", "env['ME1_NATIVE_THREADS']='0';env['ME1_COOP_DRAW_PRIORITY']='"+str(i%2)+"';env['ME1_YIELD_QUOTA']='4096';")
   if n=='measure.py':
    a=s.index(" a=[(syms['vo_flips'],8)]");b=s.index(" m=memory(a);",a)
-   s=s[:a]+" a=[(v,4 if k in ['native_enabled','draw_priority_enabled']else 8)for k,v in syms.items()if k!='g_threads']\n"+s[b:]
+   s=s[:a]+" a=[(v,4 if k in ['native_enabled','draw_priority_enabled','lift_thread_switches']else 8)for k,v in syms.items()if k!='g_threads']\n"+s[b:]
    a=s.index(' slots=[]');b=s.index(' extra=',a);s=s[:a]+" slots=[];descriptors={}\n"+s[b:]
    s=s.replace(" assert extra['coop_wait_enabled']==1 and extra['native_enabled']==1", " assert extra['draw_priority_enabled']==1 and extra['native_enabled']==0")
    s=s.replace(" rec=dict(variant=extra", " assert extra['native_enabled']==0\n rec=dict(variant=extra")

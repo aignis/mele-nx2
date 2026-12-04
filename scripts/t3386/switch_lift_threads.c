@@ -412,16 +412,14 @@ void me1_threads_activate_main(void) {
 
 /* T3386: one extra rendering turn between ordinary round-robin turns.
  * The independent ordinary cursor bounds service latency even if draw never blocks.
- * Name is copied at pthread creation, before launch; slot reuse clears identity. */
+ * Identity follows handled guest GNM submissions/VideoOut flips; slot reuse clears it. */
 static int draw_priority_enabled,draw_rr_cursor=-1,draw_extra_used;
 static unsigned char draw_thread[THREAD_MAX];
 unsigned long long lift_draw_priority_turns,lift_draw_priority_matches,lift_draw_priority_normal;
-void me1_thread_apply_name(int idx,uint64_t address) {
- if(idx<0 || idx>=THREAD_MAX || !address || address>LIFT_GUEST_SIZE-16)return;
+void me1_thread_observe_draw(void) {
+ int idx=g_current_idx;if(lift_preemptive_mode || idx<0 || idx>=THREAD_MAX)return;
  lift_mutex_lock(&thread_lock);
- if(g_threads[idx].state==TH_RUNNABLE && !memcmp(guest+address,"RenderingThread",16)) {
-  draw_thread[idx]=1;lift_draw_priority_matches++;
- }
+ if(!draw_thread[idx]){draw_thread[idx]=1;lift_draw_priority_matches++;}
  lift_mutex_unlock(&thread_lock);
 }
 static int draw_pick_locked(int cur) {

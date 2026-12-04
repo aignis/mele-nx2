@@ -1396,7 +1396,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
     {   /* P-D38: libSceGnmDriver - gnm/gnm_driver.c */
         extern int me1_gnm_dispatch(const char *, const uint64_t *, uint64_t *);
         uint64_t gret;
-        if (name[0] == 's' && (name[3] == 'G' || name[3] == 'V') && me1_gnm_dispatch(name, a, &gret)) return gret;
+        if (name[0] == 's' && (name[3] == 'G' || name[3] == 'V') && me1_gnm_dispatch(name, a, &gret)) {
+            extern void me1_thread_observe_draw(void) __attribute__((weak));
+            if(me1_thread_observe_draw && (!strncmp(name,"sceGnmSubmit",12) || !strcmp(name,"sceVideoOutSubmitFlip")))me1_thread_observe_draw();
+            return gret;
+        }
     }
 #endif
     {   /* P-D36: math imports (sin, pow, atan2, strtod, ...) - libm_shims.c */
@@ -2401,10 +2405,6 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         int idx = me1_thread_create(entry, arg);
         if (idx < 0) return 11;                    /* EAGAIN */
         if (out && gok(out, 8)) *(uint64_t *)(void *)(guest + out) = (uint64_t)(idx + 1);
-        if(operation==LIFT_OP_scePthreadCreate) {
-            extern void me1_thread_apply_name(int,uint64_t) __attribute__((weak));
-            if(me1_thread_apply_name)me1_thread_apply_name(idx,a[10]);
-        }
         if(me1_thread_apply_attr)me1_thread_apply_attr(idx,rsi);
         if(me1_thread_launch && me1_thread_launch(idx)) {
             if(out && gok(out,8))*(uint64_t *)(void *)(guest+out)=0;
