@@ -1,4 +1,4 @@
-﻿"""Rebuild all extended Snapshots consumers plus final sampler/HUD sources."""
+"""Rebuild all extended Snapshots consumers plus final sampler/HUD sources."""
 import io,tarfile,json,subprocess,hashlib,sys,shutil
 from pathlib import Path
 R=Path('/mnt/v/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2];O=R/'out/t3280';O.mkdir(exist_ok=True);B=Path('/tmp/me1-build/t3280');S=B/'source';S.mkdir(parents=True,exist_ok=True);G=['git','--git-dir='+str(R/'.git')];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -11,7 +11,13 @@ sys.path.insert(0,str(S/'scripts/t1987'));from compile_with_receipt import compi
 selection=json.loads((R/'out/t3264/link-selection.json').read_text());graphic=json.loads((R/'out/t3216/graphic-selection.json').read_text())['objects'];runtime={r['member']:r for r in selection['objects']};templates={r['member']:r for r in graphic};templates.update(runtime)
 units=['backend.cpp.o','src__video_core__texture_cache__texture_cache.cpp.o','t8_diag_switches.cpp.o','lift_session.o','lift_overlay.o','lift_profile_integration.o'];rows=[]
 for name in units:
- row=templates['lift_session.o' if name=='lift_profile_integration.o' else name];rec=json.loads(Path(row['receipt']).read_text());sr=rec['sources'][0];oldroot=sr['local_path'][:-len(sr['git_path'])].rstrip('/');gp=sr['git_path'] if name!='lift_profile_integration.o' else 'runtime/switch/source/lift_profile_integration.c';src=S/gp;obj=B/name;dep=B/(name+'.d');cmd=[x.replace(oldroot,str(S))for x in rec['command']]
+ cached=O/(name+'.receipt.json');target=O/name
+ if cached.exists() and target.exists():
+  old=json.loads(cached.read_text())
+  if old['compile_returncode']==0 and sha(target)==old['object']['sha256'] and all(hashlib.sha256(subprocess.check_output(G+['show',c+':'+x['git_path']])).hexdigest()==x['sha256_after'] for x in old['sources']+old['headers']):
+   rows.append(dict(member=name,path=str(target),sha256=sha(target),receipt=str(cached),receipt_sha256=sha(cached),source_commit=old['sources'][0]['commit']));print('PASS cached exact inputs',name,flush=True);continue
+ row=templates['lift_session.o'  if name=='lift_profile_integration.o' else name];rec=json.loads(Path(row['receipt']).read_text());sr=rec['sources'][0];oldroot=sr['local_path'][:-len(sr['git_path'])].rstrip('/');gp=sr['git_path'] if name!='lift_profile_integration.o' else 'runtime/switch/source/lift_profile_integration.c';src=S/gp;obj=B/name;dep=B/(name+'.d');cmd=[x.replace(oldroot,str(S))for x in rec['command']]
+ cmd=[x for x in cmd if not x.startswith('-fdump-')]
  for flag,value in [('-c',str(src)),('-o',str(obj)),('-MF',str(dep))]:cmd[cmd.index(flag)+1]=value
  probe=cmd.copy();probe[probe.index('-c')]='-M';probe[probe.index('-o')+1]=str(B/'probe.txt');p=subprocess.run(probe,capture_output=True,text=True);assert p.returncode==0,p.stderr[-3000:]
  headers=[]
