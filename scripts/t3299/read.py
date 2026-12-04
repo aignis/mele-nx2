@@ -1,4 +1,4 @@
-"""Join original diagnostic records. Missing measurements stay unknown.
+﻿"""Join original diagnostic records. Missing measurements stay unknown.
 CLI: read.py SPEC.json RESULT.json. Paths in SPEC are original producer files.
 """
 import importlib.util,json,hashlib,sys
@@ -51,11 +51,9 @@ def read(spec):
   result['image_intervals']=image_reader.analyze(spec['image_run']);result['image_interval_complete']=result['image_intervals'].get('eligible',False)
   require(result['image_intervals'].get('identity')==[spec['build'],spec['run']],'image interval identity mismatch')
  except (ValueError,KeyError,TypeError,OSError) as e:result['image_interval_complete']=False;result['issues'].append('images: '+str(e))
- # E1/E3 supply original per-cut outcome/context witnesses; no invented mapping.
- result['presentation_cut_coverage']=False;result['scene_coverage']=False
- for key in ('presentation_cuts','scene_receipt'):
-  if key not in spec:result['issues'].append('missing '+key+' producer contract');continue
-  result['issues'].append(key+' supplied but final E1/E3 contract validation pending')
+ # T3332/T3333 validate native endpoint-bound originals without scene claims.
+ import importlib.util as _iu
+ _p=BASE/'t3336/contracts.py';_s=_iu.spec_from_file_location('renderer_contract',_p);_m=_iu.module_from_spec(_s);_s.loader.exec_module(_m);_m.integrate(spec,result,module,require)
  result['clock_coverage']=False
  try:
   clock=module('t3310');expected=dict(build=spec['build'],run=spec['run'],marker=spec['marker'],phase=spec['phase'],epoch=spec['epoch'],generation=spec['generation'])
@@ -74,6 +72,7 @@ def read(spec):
  return result
 if __name__=='__main__':
  spec=json.loads(Path(sys.argv[1]).read_text());r=read(spec);Path(sys.argv[2]).write_text(json.dumps(r,indent=2)+'\n');print('core_complete',r['core_complete'],'complete',r['complete'])
+
 
 
 
