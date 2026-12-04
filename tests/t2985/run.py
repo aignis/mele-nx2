@@ -3,7 +3,7 @@ import subprocess,tarfile,io,json,hashlib,fcntl,resource,argparse,re
 from compose import compose
 BASE='d756acd9ad3ba0cab0877cafb0dec3c987e0f774'
 def main():
- p=argparse.ArgumentParser();p.add_argument('--commit',required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+ p=argparse.ArgumentParser();p.add_argument('--commit',required=True);p.add_argument('--composition-seed',type=Path);p.add_argument('--out',type=Path,required=True);a=p.parse_args();resource.setrlimit(resource.RLIMIT_CORE,(0,0))
  g=['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git'];blob=lambda pin,path:subprocess.check_output([*g,'show',pin+':'+path])
  out=a.out;out.mkdir(parents=True,exist_ok=False);s=out/'source';s.mkdir();sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
  for pin,paths in [(BASE,['runtime','scripts/t2039','scripts/t1987/cache-fixture.c']),(a.commit,['runtime/cpp','tests/t2985'])]:
@@ -71,6 +71,12 @@ def main():
  arena=(s/'runtime/switch/source/lift_guest_arena.c').read_text();assert arena.count('    me1_threads_init(LIFT_TLS_OFF);')==1
  (s/'arena.c').write_text(arena.replace('    me1_threads_init(LIFT_TLS_OFF);','    puts("BOUNDARY scheduler initialization deferred; pre-HLE slice only");'))
  (s/'ctx.c').write_bytes(blob('9939926b','scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context.c'))
+ seed_compositions=[]
+ if a.composition_seed:
+  seed=json.loads(a.composition_seed.read_text())
+  for record in seed['compositions']:
+   result=compose(int(record['pc'],16),generated,root,(s/'tree.cpp').read_text());assert result is not None
+   text,actual=result;assert actual==record,(actual,record);(s/'tree.cpp').write_text(text);seed_compositions.append(record)
  inputs={str(p.relative_to(s)):sha(p) for p in s.rglob('*') if p.is_file()};commands=[]
  def run(cmd,log):
   commands.append(list(map(str,cmd)));r=subprocess.run(list(map(str,cmd)),capture_output=True,text=True,timeout=240);(out/log).write_text(r.stdout+r.stderr);assert r.returncode==0,(log,r.stderr[-5000:]);return r
@@ -84,7 +90,7 @@ def main():
  binary=out/'qemu.elf';cxx='/usr/lib/llvm-19/bin/clang++'
  linkcmd=[cxx,'--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-std=c++17','-static','-O2','-nostdinc++','-nostdlib++','-fno-exceptions','-fno-rtti','-fno-strict-aliasing',*inc,s/'runtime/cpp/hle_reentry.cpp',s/'runtime/cpp/import_ingress.cpp',s/'runtime/cpp/atexit_registry.cpp',s/'tree.cpp',s/'tests/t2985/bank.cpp',*objs,'-pthread','-lm','-Wl,--gc-sections,--wrap=host_shim_hit','-Wl,--wrap=pthread_mutex_lock,--wrap=pthread_cond_broadcast,--wrap=pthread_cond_wait','-o',binary]
  run(linkcmd,'link.log')
- compositions=[];probes=[]
+ compositions=list(seed_compositions);probes=[]
  while True:
   with open('/home/icasula/qemu-bank.lock','a') as lock:
    fcntl.flock(lock,fcntl.LOCK_EX)
@@ -118,7 +124,7 @@ def main():
  selected=[[l for l in text.splitlines() if l.startswith(('CALL ','STATE '))] for text in logs]
  assert selected[0]==selected[1] and len(selected[0])==7
  for path,h in inputs.items():assert sha(s/path)==h
- receipt=dict(task='T2985',status='CONTINUOUS_CONSTRUCTOR_BATCH',commit=a.commit,base=BASE,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['No full boot or Switch validation. Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. F4 comparison ends after Destroy at 0x2cae5. C++ tail uses explicit fixture frames to __cxa_atexit; Continuous ELF entry reuses T2941 emission and relocations with live stack. External guard fixture installed before boot; scheduler deferred. Scheduler deferred; source-object provenance partial.'])
+ receipt=dict(task='T2985',status='CONTINUOUS_CONSTRUCTOR_BATCH',commit=a.commit,base=BASE,composition_seed_sha256=sha(a.composition_seed) if a.composition_seed else None,inputs=inputs,commands=commands,binary_sha256=sha(binary),runs=runs,limitations=['No full boot or Switch validation. Explicit fixture entry at first MutexattrInit, not a capture or continuous boot. F4 comparison ends after Destroy at 0x2cae5. C++ tail uses explicit fixture frames to __cxa_atexit; Continuous ELF entry reuses T2941 emission and relocations with live stack. External guard fixture installed before boot; scheduler deferred. Scheduler deferred; source-object provenance partial.'])
  (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'status':receipt['status'],'runs':runs}))
 if __name__=='__main__':main()
 

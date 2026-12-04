@@ -4,6 +4,7 @@
 #include "guest_provider.h"
 extern "C" {
 #include "lift_guest_arena.h"
+#include "import_map.h"
 void __real_host_shim_hit(const void*,uint64_t,LiftHleCall*);
 void run_reference(uint8_t*,uint64_t*,const uint64_t*);
 void _shim_unresolved_stub(){}
@@ -94,6 +95,8 @@ static size_t pending_count(){return registry.size();}
 static bool resolve(uint64_t pc,Route&r){
  if(pc==0x1cf6380)return false;
  if(resolve_atexit(pc,r))return true;
+ const auto *imp=me1_import_by_entry(pc);
+ if(imp&&(imp->binding!=ME1_IMPORT_NAMED||!imp->resolved_name)){printf("UNRESOLVED_IMPORT pc=%llx nid=%s name=%s binding=%u slot=%llx\n",(unsigned long long)pc,imp->nid?imp->nid:"",imp->resolved_name?imp->resolved_name:"",imp->binding,(unsigned long long)imp->slot_vaddr);stop("unresolved real import",pc);}
  if(!resolve_import(pc,r))return false;
  if(continuous){switch(pc){case 0x1cf48f0:case 0x1cf49a0:case 0x1cf4a20:case 0x1cf4d80:case 0x1cf4a50:case 0x1cf4a10:case 0x1cf6760:break;default:printf("UNACCREDITED_PROVIDER name=%s operation=%u\n",r.name,r.operation);stop("provider outside accredited bank",pc);}}
  return true;
