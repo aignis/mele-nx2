@@ -1,0 +1,8 @@
+{
+  "task": "T2974",
+  "status": "INTERRUPTED_BY_T2980_DECISION_850",
+  "completed_legs": 7,
+  "windows": "out/t2974/thor-normalized/windows.json",
+  "scope": "Internal C++ instruction/block comparison; not F4 comparison; no eight-pair conclusion",
+  "corrected_adapter": "35ddf70cbe1817813716b89419d0d031b28e0135"
+}
