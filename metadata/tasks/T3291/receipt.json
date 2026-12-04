@@ -1,0 +1,161 @@
+{
+  "task": "T3291",
+  "status": "PASS_FINAL_OBJECT_SOURCE_IMAGE_BINDING",
+  "nro": "V:\\masseffect\\me1-sw2\\out\\t3280\\T3280-OFF-IMAGE-ME1.nro",
+  "nro_sha256": "1a6e749b8c33ade1dce1d01306f27f3b1742c0f0239684cd18e59464abd6da35",
+  "selection_sha256": "d70240caef85789cc49c13b3aca6fc10dddb4af8e444bcbf2fe7b107d199b9a2",
+  "bank_commit": "d3e1ddbd0a12a976d895e900c4eca4230c335f65",
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "sha256": "e302528ca94d7afdeaba4c8b59959b6ed779031a5608e5d522c36a3a59c2533b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3280/backend.cpp.o.receipt.json",
+      "receipt_sha256": "27e04be7e7be112ea5745140d8f4ffba02be5eb3201957738bc6ce4acd524585"
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "fb0184f7bf39cd939c0c8baf256f486ba9be812654c1c241c422f5bbbe27ca6f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3280/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "receipt_sha256": "a0aad832b45c3ffe922699b2292b54fe015f0dcde4059c3ce199a97d02d119cf"
+    },
+    {
+      "member": "t8_diag_switches.cpp.o",
+      "sha256": "c5960f0a4d2dfddf45239dd783e485b6aae0c4eb9b9fb707229446f174db15e1",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3280/t8_diag_switches.cpp.o.receipt.json",
+      "receipt_sha256": "c43b45fe21d479690c327e2018b9e082ca0eb1e87fd26ccc1752d0f1ff2f969d"
+    },
+    {
+      "member": "lift_session.o",
+      "sha256": "7dccdc38c762044af54a38d32d4cfbe9d6ce6b6fb35f8f9215a3643b69dbfcfe",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3280/lift_session.o.receipt.json",
+      "receipt_sha256": "8c95e70791e472d8511f2e257404e0529694ffc20b36174793b5a032077a00ff"
+    },
+    {
+      "member": "lift_overlay.o",
+      "sha256": "8bf7c2a6acc2db101167bea79d74d2c90e8fceb0a9b0d31ab8bc4deac4a067f9",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3280/lift_overlay.o.receipt.json",
+      "receipt_sha256": "91a6e6a701a76032a4173e1a5ef48baa30a01b738112761e4d1d8d96e3e1944e"
+    },
+    {
+      "member": "lift_profile_integration.o",
+      "sha256": "fffbe2321449bd278d2482856c7ea6fbd5c3f680ad6aaa2307c5c016dbba7e41",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3280/lift_profile_integration.o.receipt.json",
+      "receipt_sha256": "bf14730bf5225a7f73dc2d7a51d44e77f349219a094144e369d967f78f7fcb01"
+    }
+  ],
+  "selected_inputs": [
+    {
+      "member": "lift_capture_exit.o",
+      "path": "runtime/switch/source/lift_capture_exit.c",
+      "sha256": "43947e75433d2c33738a75055f57aacba6be842d9a5577763f70a9b643007fc9"
+    },
+    {
+      "member": "lift_capture_exit.o",
+      "path": "runtime/switch/source/lift_capture_exit.h",
+      "sha256": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+    },
+    {
+      "member": "lift_autobench.o",
+      "path": "runtime/switch/source/lift_autobench.c",
+      "sha256": "461db339d393e7ddead1c6492677d4e85490a1b2b0defc0d1399a83b1ddb9b1a"
+    },
+    {
+      "member": "lift_autobench.o",
+      "path": "runtime/switch/source/lift_autobench.h",
+      "sha256": "5e029f9b7f2b21bfaf250ee9298878e8b60e97820f35489fb877b8638fcd7219"
+    },
+    {
+      "member": "lift_off_bench.o",
+      "path": "runtime/switch/source/lift_off_bench.c",
+      "sha256": "9655a73928054573cfe586d9b0ae5a2256fadb8a27d72d7f4e6f7c1922bc541a"
+    },
+    {
+      "member": "lift_off_bench.o",
+      "path": "runtime/switch/source/lift_off_bench.h",
+      "sha256": "385e10ba49f63ce9ca3ec04e81d69ca18c36f6ea7edea0eac148cb5b8925a54b"
+    },
+    {
+      "member": "lift_off_bench.o",
+      "path": "runtime/switch/source/lift_autobench.h",
+      "sha256": "5e029f9b7f2b21bfaf250ee9298878e8b60e97820f35489fb877b8638fcd7219"
+    },
+    {
+      "member": "lift_off_bench.o",
+      "path": "runtime/switch/source/lift_capture_exit.h",
+      "sha256": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+    },
+    {
+      "member": "backend.cpp.o",
+      "path": "runtime/switch/source/lift_capture_exit.h",
+      "sha256": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+    },
+    {
+      "member": "backend.cpp.o",
+      "path": "renderer/base133/layers/01/t8_fps_hud.h",
+      "sha256": "6e0c386bd9da13c7f652b8e7c56ad0cef9a8d1eca995dced3c7b5beddece0600"
+    },
+    {
+      "member": "lift_session.o",
+      "path": "runtime/switch/source/lift_session.c",
+      "sha256": "053c4aeb3b905e599b473dcdcc4b63c418cb4e60bca3662281b12feebffcd4ab"
+    },
+    {
+      "member": "lift_session.o",
+      "path": "runtime/switch/source/lift_capture_exit.h",
+      "sha256": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "runtime/switch/source/lift_overlay.c",
+      "sha256": "3f6a8c73fe89ad897ba177dde15a8a196ffbf3389cb553677ece6590f811f9c4"
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "runtime/switch/source/lift_overlay.h",
+      "sha256": "e4dcb7ea7cb997a574ea476af6531d39f7e2e13958ae35e780218da559f8cf62"
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "runtime/switch/source/lift_capture_exit.h",
+      "sha256": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+    },
+    {
+      "member": "backend.cpp.o",
+      "path": "runtime/switch/source/lift_capture_exit.h",
+      "sha256": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+    },
+    {
+      "member": "backend.cpp.o",
+      "path": "renderer/base133/layers/01/t8_fps_hud.h",
+      "sha256": "6e0c386bd9da13c7f652b8e7c56ad0cef9a8d1eca995dced3c7b5beddece0600"
+    }
+  ],
+  "images": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3280-d3e1ddbd0a12-normal-progress.png",
+      "sha256": "868d3b484228584e44588e259689a7c593a8e28d8451f0d4bd6a2938aab23e57"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3280-d3e1ddbd0a12-normal-saved.png",
+      "sha256": "35c75bda564151d04c91fabdd1db9d9a4d7c34501606181fb55953bb3044d0be"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/png/t3280-d3e1ddbd0a12-fail-failure.png",
+      "sha256": "e6f69329db811cf1b3f5c131f81ade263043c3b098800f84b2f62c90392bbcd6"
+    }
+  ],
+  "logs": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3280\\bank\\d3e1ddbd0a12-normal\\bank.log",
+      "sha256": "4585e0c13ec25a20085a0721f8026377effc272b23f0d7472ef6f5c245d7eb8d"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3280\\bank\\d3e1ddbd0a12-fail\\bank.log",
+      "sha256": "81d68d41e909cc12c5d00225d6199c9931a37f5596fe5dedff65bf79e38925a7"
+    }
+  ],
+  "dwell": "Existing QEMU bank uses synthetic monotonic time: final rasterizer Presented ack, exit denied at 1999ms and accepted at 2000ms. No wall-time/physical display dwell measured.",
+  "legibility": "Inspected final progress/saved/error PNGs in full: complete relevant wording readable, menu closed, progress 99/100s, no CP A invitation during measurement.",
+  "limits": "Source-equivalent Linux ARM64 bank; Switch NRO/objects not executed. Candidate unmodified and no recompilation performed.",
+  "dwell_status": "PASS_SYNTHETIC_CLOCK_GATE_ONLY_NO_REALTIME_DISPLAY_PROOF"
+}
