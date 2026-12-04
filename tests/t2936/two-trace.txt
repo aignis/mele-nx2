@@ -1,0 +1,5 @@
+REGISTER pc=771910 rc=0
+REGISTER pc=1753e10 rc=0
+CALLBACK pc=1753e10 ordinal=1
+CALLBACK pc=771910 ordinal=2
+PASS mode=two zero_returns=2 calls_at_registration=0 lifo_calls=2 second_drain_calls=0 steps=26

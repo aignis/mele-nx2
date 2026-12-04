@@ -1,0 +1,98 @@
+{
+  "task": "T2936",
+  "status": "PASS_DIRECTED_ATEXIT_REGISTRY",
+  "source_commit": "07af87a5",
+  "emitter_commit": "97d32e7dcedee9f8e0f36807e3376b13b533e35a",
+  "generated_artifact": "/mnt/v/masseffect/me1-sw2/out/t2873/generated/tree.cpp",
+  "generated_inputs": {
+    "tree.cpp": "4c9f86b6a711db7d6e766cc71cc0c4fb7d257d1607192d265ede4982b9c89df9",
+    "recomp_context.h": "a3ad878ece8951ea3908c703c7d7c6278cd0cef7b1dea19429fb4a859ac1bebf"
+  },
+  "runs": [
+    {
+      "name": "two",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2936-v1/qemu.elf",
+        "two"
+      ],
+      "returncode": 0,
+      "seconds": 0.05623537199994644
+    },
+    {
+      "name": "boundary",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2936-v1/qemu.elf",
+        "boundary"
+      ],
+      "returncode": 0,
+      "seconds": 0.045473648000097455
+    },
+    {
+      "name": "failure",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2936-v1/qemu.elf",
+        "failure"
+      ],
+      "returncode": 0,
+      "seconds": 0.047973687000080645
+    }
+  ],
+  "binary_sha256": "cbf0477a351487e081d39af75c51030101c776611c0fe0bb195bbfa062f8a23a",
+  "limits": [
+    "Directed drain only; normal-exit connection pending T2934.",
+    "Guest callbacks are two unchanged emitted functions with fixture memory and unspecified argument registers controlled. No full boot or Switch validation."
+  ],
+  "artifact_directory": "V:/masseffect/me1-sw2/out/t2936-v1",
+  "precedent": {
+    "path": "V:/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/sce_module/libc.prx",
+    "sha256": "0b0cd7be2ac6715ecc59d71ce191bf42d30e6aa38e9f979c61a7fb650536318d",
+    "license": "Unknown; game module, retained privately. Implementation is a behavioral C++ port from observed instructions, no module code or binary included in repository.",
+    "code_SELF_block_offset": 4432,
+    "atexit_VA": "0xa7240",
+    "register_VA": "0xa7290",
+    "facts": {
+      "a725b": "tag=1",
+      "a7262": "callback=RDI",
+      "a726a": "arg and dso zeroed",
+      "a72bd": "compare static usage to 63",
+      "a72ce": "64 slots, stride 0x30; occupied slot checks callback at offset 0x18",
+      "a72f5_a72fa": "malloc 0x30",
+      "a7313_a7318": "NULL -> failure before publication",
+      "a7336_a7362": "link new head; copy 32-byte descriptor; return zero",
+      "a7381": "failure writes EAX=0xffffffff"
+    },
+    "drain": "New directed consumer using Executor::invoke, not accredited as original libc exit implementation; normal exit pending T2934."
+  },
+  "composition": "resolve_atexit and dispatch_atexit are separate explicit C++ import overrides for 0x1cf6390; installed ahead of the generic route by the bank. No modification of import_ingress or _init_env.",
+  "tests": {
+    "two": {
+      "sha256": "be1d5e072eb0fa795ecabf588d6e0b6865135a4b3974878a34087769095bfd6b",
+      "summary": [
+        "PASS mode=two zero_returns=2 calls_at_registration=0 lifo_calls=2 second_drain_calls=0 steps=26"
+      ]
+    },
+    "boundary": {
+      "sha256": "5a7abc48dd6efc841505fcec3a3630f2c9cd8ea8fa66f624c310e55199d976dc",
+      "summary": [
+        "BOUNDARY 64_to_65 size=65 failure_preserved=0",
+        "PASS mode=boundary zero_returns=65 calls_at_registration=0 lifo_calls=65 second_drain_calls=0 steps=840"
+      ]
+    },
+    "failure": {
+      "sha256": "174a025e985b8f666097332755d2ba0e5add20fad4835fcdb4e52a8e5caf57f8",
+      "summary": [
+        "BOUNDARY 64_to_65 size=65 failure_preserved=1",
+        "PASS mode=failure zero_returns=65 calls_at_registration=0 lifo_calls=65 second_drain_calls=0 steps=840"
+      ]
+    }
+  }
+}
