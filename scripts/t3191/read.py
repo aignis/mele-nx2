@@ -1,4 +1,4 @@
-﻿"""T3187 original cut/lifetime/wait records -> T3188 whole-frame report.
+"""T3187 original cut/lifetime/wait records -> T3188 whole-frame report.
 python scripts/t3191/read.py TRACE.jsonl RESULT.json
 No synthetic wait spans: consume measured exclusive bins and preserve clocks.
 """
@@ -30,14 +30,19 @@ def read(path,expected_frames=3):
    out['unattributed_reason']='all main nonexecuting time; wait breakdown unavailable'
    if out['unattributed_nonexecuting_ns']<0:raise ValueError('main CPU exceeds frame wall')
    if frame['waits_valid'] and not frame['wait_errors'] and base['closed'] and not base['loss'] and not base['open_waits']:
+    invalid_waits=[];raw_waits={}
     for w in frame['waits']:
      off=w['exclusive_wall_ns']-w['exclusive_cpu_ticks']*1000000000//freq
-     if off<0:raise ValueError('wait CPU exceeds wall')
+     raw_waits[w['type']]=off
+     if off<0:invalid_waits.append(dict(type=w['type'],nonexecuting_ns=off,wall_ns=w['exclusive_wall_ns'],cpu_ticks=w['exclusive_cpu_ticks'],reason='wait CPU exceeds wall; non-atomic endpoints, no clamping'))
      if w['type']!='unattributed':out['wait_nonexecuting_ns'][w['type']]=off
     rest=out['wall_ns']-out['main_cpu_ns']-sum(out['wait_nonexecuting_ns'].values())
-    if rest<0:raise ValueError('CPU/wait double counting')
-    out['unattributed_nonexecuting_ns']=rest
-    out['unattributed_reason']='residual after covered exclusive waits'
+    out['raw_wait_nonexecuting_ns']=raw_waits
+    if invalid_waits or rest<0:
+     out['wait_nonexecuting_ns']=None;out['invalid_waits']=invalid_waits;out['issues'].append('inconsistent exclusive wait CPU/wall endpoints; breakdown unknown')
+    else:
+     out['unattributed_nonexecuting_ns']=rest
+     out['unattributed_reason']='residual after covered exclusive waits'
    else:
     out['wait_nonexecuting_ns']=None
     out['issues'].append('invalid/lost exclusive wait ledger')
@@ -50,7 +55,8 @@ def read(path,expected_frames=3):
   out['complete']=not out['issues'];rows.append(out)
  for i in range(expected_frames):
   if not any(r['begin_cut']==i and r['end_cut']==i+1 for r in rows):rows.append(dict(frame=i,begin_cut=i,end_cut=i+1,complete=False,coverage=dict(main=False,waits=False,threads=False),main_cpu_ns=None,wait_nonexecuting_ns=None,unattributed_nonexecuting_ns=None,total_thread_cpu_ns=None,issues=['missing real RV_FRAME endpoint or interval; no ticket-end substitution']))
- return dict(complete=bool(rows) and all(r['complete'] for r in rows),frames=rows,trace_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),source_raw=str(path),clock_origin='T3187 QEMU injected absolute CPU/clock/provider, not Horizon SVC',original_coverage=base['coverage'],sampling=base['sampling'],CP_identity='Preserve raw slot/role identities; this fixture uses role0 and does not attest CP role mapping. No duplicate tid/generation is counted.',limits=['born/exited_between_cuts reports measured lifetime CPU, not an invented whole-frame delta.','Thread CPU may overlap main and is not added to frame wall.','Three measured frames require C0...C3. This original two-frame trial lacks C3.'])
+ return dict(complete=bool(rows) and all(r['complete'] for r in rows),frames=rows,trace_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),source_raw=str(path),clock_origin='Absolute producer CPU/clock endpoints; physical or injected origin requires external session provenance',original_coverage=base['coverage'],sampling=base['sampling'],CP_identity='Preserve raw slot/role and binding_role records; reject duplicate tid/generation rather than counting a CP alias twice.',limits=['born/exited_between_cuts reports measured lifetime CPU, not an invented whole-frame delta.','Thread CPU may overlap main and is not added to frame wall.','Three measured frames require C0...C3; missing endpoints remain unknown.'])
 if __name__=='__main__':
  r=read(sys.argv[1]);Path(sys.argv[2]).write_text(json.dumps(r,indent=2)+'\n');print('complete',r['complete'])
+
 
