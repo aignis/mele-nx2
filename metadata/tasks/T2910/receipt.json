@@ -1,0 +1,433 @@
+{
+  "task": "T2910",
+  "commit": "fae3aa06257d1035c502101e003f42c1ab2cac2b",
+  "historical_lifter_commit": "3aaddf5876ceebf51df19b8449948d7ec2847fca",
+  "source_blobs": {
+    "tests/t2873/corpus.go": "c18d2cbbfe8b85d11fb411acfcbe68c7a363ec5fd392a0392ee8a9372229e031",
+    "tests/t2910/fixture.go": "1868e21cc27d50b24432484108cfe77086fbcc25962c7e8e9f7f9b855a5176aa",
+    "tests/t2910/emit_test.go": "0da488b3015185a2619a238725d0c1fc7777b217df308b780cdc54d23da95a8a",
+    "tests/t2873/corpus_test.go": "c4b236d7504ef961fed553a83a67d11bd245d7f9fd8d53822742343b44589b21",
+    "tests/t2910/bank.cpp": "a5a4e992fb55b69630ab9b97cb54b5caafbe8ab19f7beb9784b6e94a788498f1",
+    "tests/t2910/oracle.cpp": "5b0500bcef01a95361e72ee2ead4ef858aecb418493607d8d3575eae7c443d03",
+    "tests/t2910/oracle.S": "dc824b7f4d20aa4184efe244df5711eaf37c7ddc290529fceb8cbee167eeac9c"
+  },
+  "compiled": {
+    "overlap.cpp": "7e7b7801d8f5da9fe41099f9374c5a351fba6ea1ccfaa18ce4e16dd8fd1d31f9",
+    "machine.h": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+    "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "bank.cpp": "a5a4e992fb55b69630ab9b97cb54b5caafbe8ab19f7beb9784b6e94a788498f1",
+    "oracle.cpp": "5b0500bcef01a95361e72ee2ead4ef858aecb418493607d8d3575eae7c443d03",
+    "oracle.S": "dc824b7f4d20aa4184efe244df5711eaf37c7ddc290529fceb8cbee167eeac9c"
+  },
+  "commands": [
+    {
+      "label": "go-test",
+      "command": [
+        "C:/Program Files/Go/bin/go.exe",
+        "test",
+        "-mod=vendor",
+        "./cmd/t2910"
+      ],
+      "returncode": 0,
+      "seconds": 0.5022192000033101
+    },
+    {
+      "label": "generate",
+      "command": [
+        "C:/Program Files/Go/bin/go.exe",
+        "run",
+        "-mod=vendor",
+        "./cmd/t2910",
+        "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_image.bin",
+        "V:\\masseffect\\me1-sw2\\out\\t2910\\overlap.cpp"
+      ],
+      "returncode": 0,
+      "seconds": 0.4435505000001285
+    },
+    {
+      "label": "build-oracle",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "g++",
+        "-O2",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/oracle.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/oracle.S",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/oracle.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.4242689000093378
+    },
+    {
+      "label": "x86-oracle",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/oracle.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/oracle.bin"
+      ],
+      "returncode": 0,
+      "seconds": 0.08732020000752527
+    },
+    {
+      "label": "build-native",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-fno-strict-aliasing",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2910",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/bank.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/overlap.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/native.elf"
+      ],
+      "returncode": 0,
+      "seconds": 1.144808600001852
+    },
+    {
+      "label": "build-arm64",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "/usr/lib/llvm-19/bin/clang++",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-std=c++17",
+        "-O2",
+        "-nostdinc++",
+        "-nostdlib++",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fno-strict-aliasing",
+        "-static",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2910",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/bank.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/overlap.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/arm64.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.8012415999983205
+    },
+    {
+      "label": "native-133f80d",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/native.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/oracle.bin",
+        "133f80d"
+      ],
+      "returncode": 0,
+      "seconds": 0.08815909999248106
+    },
+    {
+      "label": "qemu-133f80d",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/arm64.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/oracle.bin",
+        "133f80d"
+      ],
+      "returncode": 0,
+      "seconds": 0.23015360000135843
+    },
+    {
+      "label": "native-133f80f",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/native.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/oracle.bin",
+        "133f80f"
+      ],
+      "returncode": 0,
+      "seconds": 0.08341889998700935
+    },
+    {
+      "label": "qemu-133f80f",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/arm64.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/oracle.bin",
+        "133f80f"
+      ],
+      "returncode": 0,
+      "seconds": 0.19091599999228492
+    },
+    {
+      "label": "native-133f810",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/native.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/oracle.bin",
+        "133f810"
+      ],
+      "returncode": 0,
+      "seconds": 0.09420500000123866
+    },
+    {
+      "label": "qemu-133f810",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--",
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/arm64.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2910/oracle.bin",
+        "133f810"
+      ],
+      "returncode": 0,
+      "seconds": 0.15761599999677856
+    }
+  ],
+  "utc": "2026-12-04T07:16:03.288403+00:00",
+  "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "result": "PASS_THREE_SEPARATE_OVERLAPPING_ENTRIES_NATIVE_AND_QEMU",
+  "artifacts": {
+    "go-test.stdout": {
+      "sha256": "695697a52229b89b4361a84f174ee919e0ee8764c638f8ba492e482b8761b075",
+      "bytes": 35
+    },
+    "go-test.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "overlap.cpp": {
+      "sha256": "7e7b7801d8f5da9fe41099f9374c5a351fba6ea1ccfaa18ce4e16dd8fd1d31f9",
+      "bytes": 1313
+    },
+    "generate.stdout": {
+      "sha256": "ac9e9a23bdeac00db90b42fc821690cffc1c76612738696e017d85977f5996c9",
+      "bytes": 183
+    },
+    "generate.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "machine.h": {
+      "sha256": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+      "bytes": 1176
+    },
+    "recomp_context.h": {
+      "sha256": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+      "bytes": 8617
+    },
+    "flags.h": {
+      "sha256": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+      "bytes": 2096
+    },
+    "bank.cpp": {
+      "sha256": "a5a4e992fb55b69630ab9b97cb54b5caafbe8ab19f7beb9784b6e94a788498f1",
+      "bytes": 4360
+    },
+    "oracle.cpp": {
+      "sha256": "5b0500bcef01a95361e72ee2ead4ef858aecb418493607d8d3575eae7c443d03",
+      "bytes": 945
+    },
+    "oracle.S": {
+      "sha256": "dc824b7f4d20aa4184efe244df5711eaf37c7ddc290529fceb8cbee167eeac9c",
+      "bytes": 467
+    },
+    "build-oracle.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build-oracle.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "oracle.bin": {
+      "sha256": "1a37f124090570a39bf0453578c6034169a74bd80f2f81669b1098cf69a50ae4",
+      "bytes": 32
+    },
+    "x86-oracle.stdout": {
+      "sha256": "06bc96b2bea600d1e07354ea890bc89d950217e1e1cf89c991ea5cc1ed4f6c21",
+      "bytes": 83
+    },
+    "x86-oracle.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build-native.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build-native.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build-arm64.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build-arm64.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-133f80d.stdout": {
+      "sha256": "bc3b62ade8a693ed665f3515b5b97995eacc89106630859d418d2030ca5a38c6",
+      "bytes": 1179
+    },
+    "native-133f80d.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qemu-133f80d.stdout": {
+      "sha256": "bc3b62ade8a693ed665f3515b5b97995eacc89106630859d418d2030ca5a38c6",
+      "bytes": 1179
+    },
+    "qemu-133f80d.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-133f80f.stdout": {
+      "sha256": "9659052d6aaad6bb8bd2330a11f05d432955e28a8d90b39402c98ed86bc741f7",
+      "bytes": 876
+    },
+    "native-133f80f.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qemu-133f80f.stdout": {
+      "sha256": "9659052d6aaad6bb8bd2330a11f05d432955e28a8d90b39402c98ed86bc741f7",
+      "bytes": 876
+    },
+    "qemu-133f80f.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native-133f810.stdout": {
+      "sha256": "1a067347ef3c63c0471713973c41c9f9376103e789c0c093f28b2139367f6918",
+      "bytes": 625
+    },
+    "native-133f810.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "qemu-133f810.stdout": {
+      "sha256": "1a067347ef3c63c0471713973c41c9f9376103e789c0c093f28b2139367f6918",
+      "bytes": 625
+    },
+    "qemu-133f810.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "receipt.json": {
+      "sha256": "33b9366b04d0ef7644d8789b017d42e9662e372d680043b3525d97910db2d050",
+      "bytes": 11508
+    },
+    "oracle.elf": {
+      "sha256": "041477b03e16aefd5c8743849c7cb9b3454929e9c650ea01b7959719819c2801",
+      "bytes": 16288
+    },
+    "native.elf": {
+      "sha256": "e1364ee128984e26e60a57e6246a6c4749f2d1235fc46c47f9418cfafa5b0fbb",
+      "bytes": 21192
+    },
+    "arm64.elf": {
+      "sha256": "1d77238c39c0cb79992959d69bbd6e3ac18b0f1f1011fb9f68271ebc0984033b",
+      "bytes": 703912
+    }
+  },
+  "base_preserved": "ea4521b6c009aa77974f900ed1e4bc7e48d8ac6d",
+  "recipe": "python tests/t2910/run.py from a checkout of source_commit; uses existing Windows Go and WSL LLVM19/QEMU.",
+  "scope": {
+    "cases_per_entry": 192,
+    "entries": [
+      "0x133f80d",
+      "0x133f80f",
+      "0x133f810"
+    ],
+    "qemu_cases": 576,
+    "ret_boundary_cases": 3,
+    "initial_flags": 64,
+    "stack_alignments": [
+      "0x400",
+      "0x401",
+      "0x10000"
+    ],
+    "compared": "full GuestContext, full 196608-byte guest memory, ordered checked-memory store address/value/width, identical native/QEMU JSONL traces",
+    "x86_oracle": "real near RET imm16 instructions with redirected host stack and landing marker; real PUSH RSP saved value. oracle.bin consumed by native and QEMU banks. RET adjustment unsigned imm16 plus 8.",
+    "limits": [
+      "Only near RET/RET imm16 and PUSH RSP fixed; other PUSH operand/fault semantics not covered.",
+      "SIMD verification covers these VANDPS/VMOVAPS operands and upper-half clearing only, not the SIMD corpus.",
+      "RET observes guest target at the instruction boundary; does not execute arbitrary returned guest memory.",
+      "No NRO, physical timing gain or full corpus acceptance claimed.",
+      "Existing semantic frontend/lifter and attribution inherited from T2873/T2894; no new external source imported."
+    ]
+  },
+  "free_gb": {
+    "C": 244.957,
+    "V": 147.291
+  },
+  "wsl_vhdx_bytes": 233356394496,
+  "t2903_artifacts_preserved": {
+    "sources-sha256.json": "4bc8ffd669845c42f7bb8775c1d2c90248d308b6dd51dd3ae6075fab63de3ec4",
+    "recipe.json": "bd86285412a641c8ed576891652b89d6ffd915b83b9c89589762605b426979fd",
+    "native\\emitter.json": "c9e993fd2a338d5f0608bb1cb6752ecfed6e2233161e07ae21164e64d9898779",
+    "native\\comparison.elf": "041c34c964510a89f3ae23d064f2748589a3dbcfd325f5ce46d26f2691da8f17",
+    "native\\build.log": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "native\\run.log": "d79e437cdbadaa5684967be8e2007b0a160caac905243901adcfb0d881cd727d",
+    "native\\receipt.json": "df6cdd55f7d986c7fcec4cab6d069e94c5560ea74ddf369c8858159f251d46e8",
+    "arm64\\reference.o": "1968db63d261a25d6de5adacaefccdce8a33b590777f9d06edcd3a1fb88f5033",
+    "arm64\\build-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "arm64\\comparison.elf": "1e741f096d0742f325950f5686e0bdbd1c4bb050746368fdb0e48b5be88d8c20",
+    "arm64\\build-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "arm64\\run.log": "d79e437cdbadaa5684967be8e2007b0a160caac905243901adcfb0d881cd727d",
+    "arm64\\receipt.json": "355727f270429dcc516cb82c99df1614b6ebc9f6ea7b9f5240b75234ebac275c",
+    "sources\\resume.inc": "37fed5dbac8d23f525696bff1d6c2c1c8ec655d76971f945b266dd156a4fe632",
+    "sources\\contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+    "sources\\flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "sources\\self_candidate.cpp": "50ed7b49ea0dec2b23bf6d67a84a9288d498ddb2bd96cbc6c2015094c33c3162",
+    "sources\\compare.inc": "05619c9823871d8753210912b842e397a201096fc9c9a13e18df23a0706da866",
+    "sources\\tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+    "sources\\candidate.cpp": "fc9950f66a0ebe0fcb0a2ba39066b8ad820e85a66da4376b291754f2e79273e4",
+    "sources\\bank.cpp": "4c2a0a87cf267866fc3ffbc43a2d65b2ab26374bd16d8ccc060c21f672873236",
+    "sources\\machine.h": "7d649fd7d8aa146bfd99a32c813a3eebfd952962fa92fffe571b48d755cfeb83",
+    "sources\\directed.inc": "c24b670d7f10648fb5041f4af411749359ee0afb0f75998fc0c2da4db1ed26e0",
+    "sources\\recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "sources\\emit.py": "c06590bf3c4d8768efeab0e4a5bafae41fce1677c93d7b837c7d2a03c98ee849"
+  },
+  "toolchains": {
+    "clang": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-19/bin\n",
+    "gcc": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)\nCopyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers\n"
+  },
+  "status": "PASS"
+}
