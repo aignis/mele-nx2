@@ -1,0 +1,3 @@
+BOUNDARY scheduler initialization deferred; pre-HLE slice only
+CPP_REENTRY_REJECT unresolved real import pc=1cf6380
+qemu: uncaught target signal 6 (Aborted) - core dumped

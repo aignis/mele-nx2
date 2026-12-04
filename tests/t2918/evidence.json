@@ -1,0 +1,39 @@
+{
+  "task": "T2918",
+  "status": "F4_INIT_ENV_UNIMPLEMENTED_CAPTURED_CPP_REJECTS",
+  "commit": "94d164d658eb2c8fd0101c66c23affd47cf7d7ba",
+  "base": "d756acd9ad3ba0cab0877cafb0dec3c987e0f774",
+  "binary_sha256": "95d2e5e4d5b6dcf31a2f4fa1e6ec2029434ee0a3bbe945fdf1a67a832873834d",
+  "comparison": [
+    [
+      "STATE pc=1cf6380 r0=2faffd0 r1=2fafff8 r2=2f00040 r3=1 r4=2f00008 r5=2f00000 r6=2f00040 r7=0 stack0=99 stack1=0 stack2=0 stack3=0 stack4=0 stack5=0"
+    ],
+    [
+      "STATE pc=99 r0=2faffd8 r1=2fafff8 r2=2f00040 r3=1 r4=2f00008 r5=2f00000 r6=2f00040 r7=0 stack0=0 stack1=0 stack2=0 stack3=0 stack4=0 stack5=0"
+    ]
+  ],
+  "limitations": [
+    "F4 executes first import through existing dispatcher; unimplemented libc fallback, not an accredited init_env provider.",
+    "Production arena map/load and memory initialization; scheduler initialization explicitly deferred. Initial guest GPRs zero except prescribed RSP/RDI/RSI/FS; legacy trampoline leaves R14/R15 unspecified.",
+    "Object provenance not globally accredited."
+  ],
+  "artifact_directory": "V:\\masseffect\\me1-sw2\\out\\t2918-v2",
+  "handler_capture": {
+    "entry_rsp": "0x2faffd0",
+    "stacked_return": "0x99",
+    "resume_rsp": "0x2faffd8",
+    "resume_pc": "0x99",
+    "rdi": "0x2f00000",
+    "rsi": "0x2f00040",
+    "rax": "0x0",
+    "operation": 0,
+    "unimplemented_fallback": true,
+    "guest_write_pages": 0,
+    "guest_bytes_changed": 0,
+    "protected_guest_bytes": 3758096384,
+    "write_guard_selftest": "fault=1 changed=1 restored=1",
+    "signature": "Not inferred; 38 raw frame slots captured, including unspecified guest registers and host transport slots."
+  },
+  "pending": "Real _init_env provider/effects pending T2916; zero-return stub is not accepted as semantics. C++ explicitly rejects before dispatch.",
+  "scope": "Production F4 wrapper/trampoline/dispatcher and generic unimplemented-import fallback in QEMU; scheduler initialization remains deferred as T2914; object provenance partial."
+}
