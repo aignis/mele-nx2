@@ -15,14 +15,21 @@
   },
   "mandatory_members": [
     "backend.cpp.o",
+    "src__video_core__amdgpu__liverpool.cpp.o",
+    "src__video_core__buffer_cache__buffer.cpp.o",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+    "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
     "src__video_core__texture_cache__texture_cache.cpp.o",
-    "t8_diag_switches.cpp.o",
-    "src__video_core__amdgpu__liverpool.cpp.o"
+    "t8_diag_switches.cpp.o"
   ],
   "expected_snapshot_bytes": 952,
   "old_snapshot_bytes": 808,
   "reference_object": {
     "path": "out/t3161-joint-build/backend.cpp.o",
     "sha256": "c1b974dd8e2b15f9c18d82fc2f6a1249ae5b138aea0802dcb74ff2b7bd7dc3e2"
-  }
+  },
+  "dependency_census": "out/t3177/dependency-census.json"
 }

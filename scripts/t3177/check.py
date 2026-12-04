@@ -49,6 +49,8 @@ def audit(archive,manifests,contract,reference):
   if not artifact.is_file()or sha(artifact)!=row['sha256']or rec['object']['sha256']!=row['sha256']:why.append('artifact_receipt_hash_mismatch')
   if row.get('receipt_sha256')and sha(recpath)!=row['receipt_sha256']:why.append('receipt_file_hash_mismatch')
   if rec['compile_returncode']!=0:why.append('failed_compile')
+  canonical=json.dumps({k:v for k,v in rec.items()if k!='receipt_digest_sha256'},sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()
+  if hashlib.sha256(canonical).hexdigest()!=rec.get('receipt_digest_sha256'):why.append('invalid_canonical_receipt_digest')
   if any(e.get('git_blob_sha256')!=e.get('sha256_before')or e.get('sha256_before')!=e.get('sha256_after') for e in rec['sources']+rec['headers']):why.append('source_header_blob_mismatch')
   seen={}
   for h in rec['headers']:
