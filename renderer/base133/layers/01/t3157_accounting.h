@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <limits>
 namespace T3157 {
-enum Kind:unsigned {Gap,Rest,Packet,Draw,OnSubmit,Flush,Instrumentation,Pipeline,State,Textures,Upload,Detile,QueueFlush,SchedulerWait,WaitRegMem,Driver,Kinds};
+enum Kind:unsigned {Gap,Rest,Packet,Draw,OnSubmit,Flush,Instrumentation,Pipeline,State,Textures,Upload,Detile,QueueFlush,SchedulerWait,WaitRegMem,Driver,RangePreparation,Kinds};
 struct Point {uint64_t ticks{},wall{},frequency{},handle{};unsigned result{};};
 struct Context {uint64_t ticket{},packet{},draw{};unsigned route{},opcode=257,kind=Gap;};
 struct Bin {uint64_t ticks{},wall{},intervals{},calls{};};

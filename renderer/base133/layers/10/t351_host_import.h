@@ -73,16 +73,19 @@ inline bool QueueFlush(uint64_t offset,uint64_t size) {
  T3157::Scope scope(T3157::QueueFlush);
  T8::Profile::CpScope timer{T8::Profile::cp_t351_flush_ns};
  if(!size)return true;
+ T3157::Scope prepare(T3157::RangePreparation);
  Range r{};if(!AlignRange(offset,size,imported.size,imported.atom,r))return false;
  std::lock_guard lock(pending_mutex);pending_ranges.push_back(r);return true;
 }
 inline bool FlushPending(std::vector<Range>& local) {
  T3157::Scope scope(T3157::QueueFlush);
  T8::Profile::CpScope timer{T8::Profile::cp_t351_flush_ns};
+ std::vector<VkMappedMemoryRange> ranges;uint64_t bytes=0;
+ {T3157::Scope prepare(T3157::RangePreparation);
  {std::lock_guard lock(pending_mutex);local.swap(pending_ranges);}
  if(local.empty())return true;
- MergeRanges(local);std::vector<VkMappedMemoryRange> ranges;ranges.reserve(local.size());uint64_t bytes=0;
- for(auto r:local){ranges.push_back(VkMappedMemoryRange{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,nullptr,imported.mem,r.offset,r.size});bytes+=r.size;}
+ MergeRanges(local);ranges.reserve(local.size());
+ for(auto r:local){ranges.push_back(VkMappedMemoryRange{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,nullptr,imported.mem,r.offset,r.size});bytes+=r.size;}}
  if(VULKAN_HPP_DEFAULT_DISPATCHER.vkFlushMappedMemoryRanges(imported.dev,(uint32_t)ranges.size(),ranges.data())!=VK_SUCCESS){
   std::lock_guard lock(pending_mutex);pending_ranges.insert(pending_ranges.end(),local.begin(),local.end());return false;
  }

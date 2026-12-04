@@ -19,7 +19,7 @@ int main(){ledger.reset(77);for(uint64_t t:{101,102,103})assert(ledger.select(t)
  transition(parent);
  // Suspension: no parent's CPU charged while CP runs B or sits in the gap.
  transition({});auto b=root;b.ticket=102;transition(b);ledger.charge(read());transition({});transition(parent);ledger.charge(read());transition(root);
- for(unsigned k:{Pipeline,State,Upload,Detile,QueueFlush,SchedulerWait,WaitRegMem,OnSubmit}){auto sub=root;sub.kind=k;transition(sub);ledger.charge(read());transition(root);}
+ for(unsigned k:{Pipeline,State,Upload,Detile,QueueFlush,SchedulerWait,WaitRegMem,OnSubmit,RangePreparation}){auto sub=root;sub.kind=k;transition(sub);ledger.charge(read());transition(root);}
  transition({});ledger.stop(read(),false);assert(ledger.reconciled());
  auto& row=ledger.tickets[0].opcodes[0x10];assert(row.packets==1&&row.draw_calls==2&&row.emitted_calls==1&&row.omitted_calls==1&&row.command_capacity==8&&row.dynamic_count);
  for(unsigned k=0;k<Kinds;++k)assert(ledger.scope[k].ticks);
