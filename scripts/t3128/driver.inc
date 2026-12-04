@@ -47,8 +47,8 @@ int main(){
  assert(!call("sceVideoOutSubmitFlip",1,0,0,101));assert(get64(labels)==1 && events==0);
  // Same guest command address is overwritten while the real CP worker is gated.
  marker(0x32303041);assert(submit()==1);assert(!call("sceVideoOutSubmitFlip",1,0,0,102));
- marker(0x39393958);assert(events==0 && markers.empty() && probes>0);
- printf("TRACE tid=%llu role=principal frame=2 CP=stopped guest_overwritten=X999 events=0 label=1\n",(unsigned long long)tid());
+ marker(0x39393958);assert(events==0 && markers.empty() && probes>0 && !context->gpu->IsSubmitComplete(1));
+ printf("TRACE tid=%llu role=principal frame=2 CP_ticket=1 complete=0 guest_overwritten=X999 events=0 label=1\n",(unsigned long long)tid());
  gate=true;until([]{return events.load(std::memory_order_acquire)==1;});
  assert(get64(labels)==1 && label_zeros==0);puts("TRACE first_flip events=1 label=1 second_slot_obligation=retained");
  allow_second=true;drain();assert(events==2 && (event_args==std::vector<uint64_t>{101,102}));assert(get64(labels)==0);
