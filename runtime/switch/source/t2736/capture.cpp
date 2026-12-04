@@ -33,7 +33,8 @@ std::atomic<bool> hold{};
 Fv2Hash prefix;
 std::thread worker;FILE* file{};std::string partial;uint64_t epoch{},disk_limit{},written_bytes{},written{},discarded{};
 void fail(unsigned why){unsigned zero=0;if(failure.compare_exchange_strong(zero,why))visible.store(256+why,std::memory_order_release);enabled.store(0,std::memory_order_release);closing=true;}
-const char* reason(unsigned n){switch(n){case 0:return "frame3_CP_prefix_only";case 1:return "queue_capacity";case 2:return "producer_contention";case 3:return "SD_budget";case 4:return "SD_IO";case 5:return "source_bound";case 6:return "invalid_PM4_header";case 7:return "truncated_PM4";case 8:return "backend_error";case 10:return "shutdown_before_frame3";default:return "unknown_error";}}
+const char* reason(unsigned n){switch(n){case 0:return "frame3_CP_prefix_only";case 1:return "queue_capacity";case 2:return "producer_contention";case 7:return "CP: TOTALES detenidos - verificar JSON/log\nMarcar tramo [A]: reconocer";
+ case 3:return "SD_budget";case 4:return "SD_IO";case 5:return "source_bound";case 6:return "invalid_PM4_header";case 7:return "truncated_PM4";case 8:return "backend_error";case 10:return "shutdown_before_frame3";default:return "unknown_error";}}
 bool write_record(const R0V3Event& e,uint64_t seq,uint64_t id,uint64_t offset,uint64_t total,const void* bytes,size_t n){
  unsigned char h[160]{};fv2_put(h,e.kind,4);fv2_put(h+4,e.route,4);
  const uint64_t values[]={seq,id,epoch,e.source,e.task,e.stream,e.ticket,e.address,e.va,e.count,e.aux,offset,total,n};
@@ -75,6 +76,7 @@ extern "C" const char* lift_r0v3_status_text(){
  case 0:return "CP: OFF - sin me1-r0v3.cfg";
  case 1:return "CP: ACTIVO - prefijo diagnostico";
  case 2:return "CP: CERRANDO - cierre aun no acreditado";
+ case 7:return "CP: TOTALES detenidos - verificar JSON/log\nMarcar tramo [A]: reconocer";
  case 3:return "CP: PREFIJO CERRADO 3f - NO Vulkan/Owners\nMarcar tramo [A]: reconocer";
  case 4:return "";
  case 5:return "CP: ERROR config (requiere 1/2/3 y LF)";
@@ -93,7 +95,7 @@ extern "C" const char* lift_r0v3_status_text(){
 extern "C" void lift_r0v3_ack_status(){
  if(!settled.load(std::memory_order_acquire))return;
  unsigned value=visible.load(std::memory_order_acquire);
- if(value==3||value==5||value==6||value>=256)
+ if(value==3||value==7||value==5||value==6||value>=256)
   visible.compare_exchange_strong(value,4,std::memory_order_acq_rel);
 }
 extern "C" int lift_r0v3_enabled(){return enabled.load(std::memory_order_acquire);}
@@ -149,7 +151,7 @@ extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
 }
 extern "C" void lift_r0v3_stop(){
  if(enabled.exchange(0)){unsigned zero=0;if(failure.compare_exchange_strong(zero,10))visible.store(266,std::memory_order_release);}
- closing=true;if(worker.joinable())worker.join();r0p_end();if(r0p_mode()!=0){visible.store(failure.load()?256+failure.load():3);settled=true;}
+ closing=true;if(worker.joinable())worker.join();r0p_end();if(r0p_mode()!=0){visible.store(failure.load()?256+failure.load():7);settled=true;}
 }
 extern "C" void lift_r0v3_arm(){
  FILE* marker=fopen("sdmc:/switch/me1-r0v3.cfg","rb");if(!marker){visible.store(errno==ENOENT?0:260);std::fprintf(stderr,"R0V3 OFF config=%s\n",errno==ENOENT?"absent":"IO_error");return;}char b[3]{};size_t n=fread(b,1,3,marker);bool good=n==2&&(b[0]=='1'||b[0]=='2'||b[0]=='3')&&b[1]=='\n'&&!ferror(marker);if(fclose(marker))good=false;if(!good){visible.store(5);std::fprintf(stderr,"R0V3 OFF invalid_config\n");return;}
