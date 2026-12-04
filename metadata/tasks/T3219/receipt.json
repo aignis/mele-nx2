@@ -1,0 +1,51 @@
+{
+  "task": "T3219",
+  "status": "PASS_INCREMENTAL_INPUT_AND_LINKED_ISA",
+  "nro_sha256": "47722327a62f933d04f7b3149614aadc62c4a0c50491a1191263503436fb313a",
+  "verdict": "out/t3219/verdict.json",
+  "verdict_sha256": "6ce9763ad072fa7028f066dfbfaff9f5703c478963c4690552922f2b335089bf",
+  "changed_inputs": 22,
+  "audited_objects_members": 28,
+  "retained_archive_members": 175,
+  "unchanged_loads": 541,
+  "artifacts": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3216/switch.elf",
+      "sha256": "e9c3a149a5bf4d793fa304b15329e5fe8ca3e9babd56883a6b2b4cbc2f0457ce",
+      "bytes": 246004120
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3216/switch-nx2.elf",
+      "sha256": "75ea47c6ba78859d8fcfb213148bd5d566aa7fc9a1cd56b14c75ca94132382e0",
+      "bytes": 246004120
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3216/switch.map",
+      "sha256": "76aa638adf20e59553bab71de35020cdac8e90b6d0911e703e792d4d4bf40386",
+      "bytes": 27147837
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3216/T3158-T3216-ME1.nro",
+      "sha256": "47722327a62f933d04f7b3149614aadc62c4a0c50491a1191263503436fb313a",
+      "bytes": 137322552
+    }
+  ],
+  "limits": [
+    "Unchanged LOADs and exact inherited archive members reuse the accepted T2643 boundary, not new source provenance.",
+    "Changed objects/members audited at input and after replacing retained executable sections with linked ELF bytes; data and discarded sections are not linked execution claims.",
+    "PARTIAL_DIAGNOSTIC provenance remains; this ISA gate does not attest physical performance, full session or all-source provenance."
+  ],
+  "execution": {
+    "command": "wsl -d Ubuntu -- python3 scripts/t3219/run.py",
+    "source_sha256": "7dd1021b46811a886acf02d3fe6883fc274f37d169fc54671fb724baa8e21fa5",
+    "comparator_sha256": "17be755238a54dc8695c017977d144b5f6824aacdcc1c165e4b02b33d8e7695c",
+    "elf_reader_sha256": "0760569857a9fcca388ab20c26bb6d0ae7af5ca9d8a854195fecbaad795840b6"
+  },
+  "executable_contributions": 1095,
+  "input_isa_new": 27,
+  "input_isa_reused_T3199": 1,
+  "linked_isa_objects_members": 27,
+  "no_retained_executable_contribution": [
+    "lift_job_memory.o: debug sections only"
+  ]
+}
