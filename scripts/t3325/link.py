@@ -10,6 +10,8 @@ rows += [dict(member='backend.cpp.o',path=str(R/'out/t3312/backend.cpp.o')),dict
 for row in rows:
  row.setdefault('member',Path(row['path']).name);row.setdefault('receipt',row['path']+'.receipt.json');row['sha256']=sha(row['path']);rec=load(row['receipt']);assert row['sha256']==rec['object']['sha256']
  row['receipt_sha256']=sha(row['receipt'])
+rows += load(O/'exit-objects.json')['objects']
+rows=list({r['member']:r for r in rows}.values())
 archive=O/'libvideocore-t3325.a';shutil.copyfile(d['archive']['archive'],archive)
 subprocess.run(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar','rcs',str(archive),*[x['path']for x in rows if x['member'].endswith('.cpp.o')]],check=True)
 repl={d['archive']['archive']:str(archive)};extra=[]
@@ -25,3 +27,4 @@ cmd=[repl.get(a,a)for a in d['commands']['switch']];idx=cmd.index(str(archive));
 for p,h in d['selected']['switch'].items():assert sha(p)==h
 (O/'link-selection.json').write_text(json.dumps(d,indent=2));(O/'run-link.sh').write_text('#!/bin/sh\nset -eu\n'+shlex.join(cmd)+'\n');os.environ.update(load(R/'out/t2438-f4-switch/link-command.json')['env']);p=subprocess.run(['sh',str(O/'run-link.sh')],capture_output=True,text=True);(O/'link.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr[-3000:]
 s=(W/'scripts/t3232/package.py').read_text().replace('t3232','t3325').replace('T3158-T3232-ME1.nro','T3325-PARTIAL-ME1.nro');exec(compile(s,'package','exec'),dict(__file__=str(W/'scripts/t3325/link.py')))
+
