@@ -2,7 +2,7 @@
   "task": "T3254",
   "hito": 158,
   "producer": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
-  "bank_commit": "6c197656d7bf1ed4ef85a840e0bb5092bea7ad07",
+  "bank_commit": "9a8658903b15d1390aa3a4c7cdab9669fb9d9ddd",
   "status": "PASS_RUNTIME_BANK_NOT_PHYSICAL_NRO",
   "evidence": "out/t3254/result.json",
   "proposal_evidence": "out/t3254/proposal/result.json",
@@ -48,7 +48,7 @@
     },
     {
       "path": "result.json",
-      "sha256": "67f2bff91224fad16a4abef156d798614c15edd8580b7d33cd93b9c4c1306c79"
+      "sha256": "83af068b11a1771202e14632dfaa6df0f6350710ee996cc35a327997c162b997"
     },
     {
       "path": "lock\\session.partial",
@@ -104,7 +104,7 @@
     },
     {
       "path": "proposal\\result.json",
-      "sha256": "b6fafb2fe1f95a411f2b5b77644a643e5bd09aa9573c0700d4228a486294f05b"
+      "sha256": "60eb494c5ac35e2cdff3d916f2b6bcc2a770a29ef5f2272edbfefed7996c4ecd"
     },
     {
       "path": "proposal\\lock\\session.partial",
@@ -153,6 +153,109 @@
     {
       "path": "proposal\\callback\\stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proposal\\callback\\1796409429126955327\\session.partial",
+      "sha256": "dcb9fb4b99093e30b3ba127100e59c374f70715dbcb83cdd345387797ed23022"
+    },
+    {
+      "path": "proposal\\callback\\1796409429126955327\\telemetry.log",
+      "sha256": "8d3811d5395b464e0868164bdff583ff748f2f296e1ce88566c59739c3fcbe23"
+    },
+    {
+      "path": "proposal\\callback\\1796409429126955327\\stdout",
+      "sha256": "475e7a31eb877745a7c206ae5d4103bdbf6e98797e5c3852566ea47e24dc3d34"
+    },
+    {
+      "path": "proposal\\callback\\1796409429126955327\\stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proposal\\write\\1796409429070593565\\session.partial",
+      "sha256": "dcb9fb4b99093e30b3ba127100e59c374f70715dbcb83cdd345387797ed23022"
+    },
+    {
+      "path": "proposal\\write\\1796409429070593565\\telemetry.log",
+      "sha256": "cdda3aa4fd43959e7f55784809f82140bfd0e737bef81f3b7d781cd0a547093e"
+    },
+    {
+      "path": "proposal\\write\\1796409429070593565\\stdout",
+      "sha256": "8200d83b05c0b99e8f7efbe85eb8037c95e71e426e254d9368a4d7f0980e152e"
+    },
+    {
+      "path": "proposal\\write\\1796409429070593565\\stderr",
+      "sha256": "3e9d2a96237fa8ded5bf3c0b5aca286ec5eb8ac649392536ec0a34071d73d37d"
+    },
+    {
+      "path": "proposal\\lock\\1796409429006448101\\session.partial",
+      "sha256": "dcb9fb4b99093e30b3ba127100e59c374f70715dbcb83cdd345387797ed23022"
+    },
+    {
+      "path": "proposal\\lock\\1796409429006448101\\telemetry.log",
+      "sha256": "4220ebd128293de5ab17c52e47551a5760a91d68d516c9f06fab5ddb70ae1bc0"
+    },
+    {
+      "path": "proposal\\lock\\1796409429006448101\\stdout",
+      "sha256": "8200d83b05c0b99e8f7efbe85eb8037c95e71e426e254d9368a4d7f0980e152e"
+    },
+    {
+      "path": "proposal\\lock\\1796409429006448101\\stderr",
+      "sha256": "08872166ec127fc82fd5d46f1184fe0f7c4eb33d06ac90ee45b342933b0b531c"
+    },
+    {
+      "path": "callback\\1796409427365965518\\session.partial",
+      "sha256": "dcb9fb4b99093e30b3ba127100e59c374f70715dbcb83cdd345387797ed23022"
+    },
+    {
+      "path": "callback\\1796409427365965518\\telemetry.log",
+      "sha256": "e799e79d9cf361f433aeef8d9630550f021afa91ce0f442a8ce524f30eaf8232"
+    },
+    {
+      "path": "callback\\1796409427365965518\\stdout",
+      "sha256": "475e7a31eb877745a7c206ae5d4103bdbf6e98797e5c3852566ea47e24dc3d34"
+    },
+    {
+      "path": "callback\\1796409427365965518\\stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "write\\1796409427312140510\\session.partial",
+      "sha256": "dcb9fb4b99093e30b3ba127100e59c374f70715dbcb83cdd345387797ed23022"
+    },
+    {
+      "path": "write\\1796409427312140510\\telemetry.log",
+      "sha256": "792e05701c92bf47780733c40efababf9326fa84d2bb22a6b9aa530993746ca5"
+    },
+    {
+      "path": "write\\1796409427312140510\\stdout",
+      "sha256": "8200d83b05c0b99e8f7efbe85eb8037c95e71e426e254d9368a4d7f0980e152e"
+    },
+    {
+      "path": "write\\1796409427312140510\\stderr",
+      "sha256": "3e9d2a96237fa8ded5bf3c0b5aca286ec5eb8ac649392536ec0a34071d73d37d"
+    },
+    {
+      "path": "lock\\1796409427229181827\\session.partial",
+      "sha256": "dcb9fb4b99093e30b3ba127100e59c374f70715dbcb83cdd345387797ed23022"
+    },
+    {
+      "path": "lock\\1796409427229181827\\telemetry.log",
+      "sha256": "792e05701c92bf47780733c40efababf9326fa84d2bb22a6b9aa530993746ca5"
+    },
+    {
+      "path": "lock\\1796409427229181827\\stdout",
+      "sha256": "8200d83b05c0b99e8f7efbe85eb8037c95e71e426e254d9368a4d7f0980e152e"
+    },
+    {
+      "path": "lock\\1796409427229181827\\stderr",
+      "sha256": "08872166ec127fc82fd5d46f1184fe0f7c4eb33d06ac90ee45b342933b0b531c"
     }
-  ]
+  ],
+  "checks": {
+    "original_cases": 3,
+    "proposal_cases": 3,
+    "QEMU": "PASS",
+    "original_state_and_rows": "PASS",
+    "proposal_cause_counters": "PASS"
+  }
 }
