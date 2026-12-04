@@ -69,7 +69,7 @@ public:
   std::lock_guard lock(mutex);
   if(!g || !id || g<presentation.generation || (g==presentation.generation && id<=presentation.last_sequence))return false;
   if(g!=presentation.generation){presentation.generation=g;presentation.last_sequence=0;presentation.state=1;}
-  if(id!=presentation.last_sequence+1)presentation.state=8;
+  if(presentation.state!=8)presentation.state=id!=presentation.last_sequence+1?8:success?1:2;
   PublishPresentLocked(f,trace_generation,trace_id,trace_state);
   presentation.last_sequence=id;presentation.host_sequence=host_sequence;
   if(success){++presentation.completed;if(blank)++presentation.blanks;else ++presentation.images;}
