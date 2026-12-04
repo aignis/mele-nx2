@@ -39,6 +39,10 @@ uint32_t lift_overlay_runtime_input(uint32_t buttons, uint64_t now_ns);
 void lift_overlay_note_disk_read(size_t bytes);
 uint64_t lift_overlay_disk_read_bytes(void);
 void lift_overlay_present(uint64_t now_ns);
+/* Automatic OFF run: 0 inactive, 1 measuring, 2 saving, 3 saved, 4 failed.
+ * Publish elapsed/total whole seconds on each timer transition. Shared writer
+ * closure/error gates final wording; state 3 alone cannot claim saved. */
+void lift_overlay_autobench_status(unsigned state, unsigned elapsed_s, unsigned total_s);
 void lift_overlay_get_hud_lines(char *dst, size_t size);
 unsigned lift_overlay_hud_mode(void);
 unsigned lift_overlay_revision(void);
