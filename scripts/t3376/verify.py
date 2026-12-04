@@ -4,6 +4,12 @@ import json,hashlib,subprocess
 R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3376';G=['git','--git-dir='+str(R/'.git')]
 h=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 d=json.loads((O/'objects.json').read_text());C=d['source_commit'];checked=0;blobs={};proof=[];toolchains=set()
+archive=R/'out/t2181-f2/libvideocore-f2.a'
+assert h(archive)=='c39c5846ddac01e902a4a15c75c0e75d1e44a327c702003aa2bdfd1dbb838579'
+selected=subprocess.check_output(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar','t',str(archive)],text=True).splitlines()
+assert set(selected)=={x['member'] for x in d['inventory']}
+d['selected_archive']=dict(path='out/t2181-f2/libvideocore-f2.a',sha256=h(archive),members=len(selected))
+inc=json.loads((O/'include-inventory.json').read_text());d['direct_sources_outside_archive']=sorted(p for p in inc if p.endswith('.cpp') and p not in {x.get('source') for x in d['inventory']})
 assert len(d['inventory'])==187 and len({x['member'] for x in d['inventory']})==187
 assert set(d['consumer_closure'])=={x['member'] for x in d['inventory'] if x['affected']}
 for enabled in [0,1]:
