@@ -42,6 +42,7 @@ void lift_overlay_note_disk_read(size_t bytes);
 uint64_t lift_overlay_disk_read_bytes(void);
 void lift_overlay_present(uint64_t now_ns);
 void lift_overlay_get_hud_lines(char *dst, size_t size);
+int lift_overlay_capture_lines(char *,size_t,uint64_t now_ns);
 unsigned lift_overlay_hud_mode(void);
 unsigned lift_overlay_revision(void);
 unsigned lift_overlay_selected_row(void);
