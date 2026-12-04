@@ -36,14 +36,36 @@ static int roles(char *out,size_t cap,size_t *used,const Lift2c0Snapshot *a) {
     }
     return 1;
 }
+/* Serialized by lift_session sample_lock, including final samples. */
+extern int lift_vc_presentation_snapshot(LiftVcPresentationSnapshot*) __attribute__((weak));
+static LiftVcPresentationSnapshot sample_present;
+static int sample_present_valid, sample_scope;
+void lift_profile_presentation_begin(void) {
+    memset(&sample_present,0,sizeof sample_present);
+    sample_present.size=sizeof sample_present; sample_present.version=1;
+    sample_present_valid=lift_vc_presentation_snapshot ? lift_vc_presentation_snapshot(&sample_present) : 0;
+    sample_scope=1;
+}
+void lift_profile_presentation_end(char *out,size_t cap,int cpu_valid) {
+    LiftVcPresentationSnapshot after={0}; after.size=sizeof after;after.version=1;
+    int valid=lift_vc_presentation_snapshot ? lift_vc_presentation_snapshot(&after) : 0;
+    int same=cpu_valid && sample_present_valid>0 && valid>0 && !memcmp(&after,&sample_present,sizeof after);
+    snprintf(out,cap," cpu_snapshot_coherent=%d cpu_snapshot_generation=%llu cpu_snapshot_sequence=%llu cpu_snapshot_after_generation=%llu cpu_snapshot_after_sequence=%llu",same,(unsigned long long)sample_present.generation,(unsigned long long)sample_present.last_sequence,(unsigned long long)after.generation,(unsigned long long)after.last_sequence);
+    sample_scope=0;
+}
 extern void lift_vc_gpu_hash_metrics(uint64_t *values);
 static int snapshot(char *out,size_t cap,void *unused) {
     (void)unused; LiftVcProfile p={0}; LiftVcProfileError e={0}; LiftVcBridgeProfile b={0}; LiftVcShutdownStatus s={0}; Lift2c0Snapshot a={0};
-    int pv=lift_vc_profile_snapshot(&p),ev=lift_vc_profile_error_snapshot(&e),sv=lift_vc_shutdown_snapshot(&s);
+    if(!sample_scope) lift_profile_presentation_begin();
+    int pv;
+    if(lift_vc_presentation_snapshot) { p=sample_present.profile; pv=sample_present_valid; }
+    else pv=lift_vc_profile_snapshot(&p);
+    int ev=lift_vc_profile_error_snapshot(&e),sv=lift_vc_shutdown_snapshot(&s);
     lift_vc_bridge_profile_snapshot(&b); lift_2c0_snapshot(&a);
     if(lift_wait_finish_sample) lift_wait_finish_sample(p.W_finish_ns);
     size_t n=0;
     if(!append(out,cap,&n,"PROFILE valid=%d frames=%llu F_ns=%llu R_ns=%llu scan_ns=%llu upload_ns=%llu drain_ns=%llu finish_ns=%llu api_fail=%llu api_wait_ns=%llu bytes_hashed=%llu invalidations=%llu gen_skips=%llu scan_unmapped=%llu never_gpu_modified=%llu upload_unscanned=%llu error_valid=%d error_count=%llu operation=%.48s message=%.192s bridge_try_fail=%llu bridge_wait_ns=%llu bridge_errors=%llu shutdown_valid=%d apply_attempted=%u apply_failed=%u drain_attempted=%u drain_completed=%u drain_failed=%u abandoned=%u apply_error=%.192s drain_error=%.192s",pv,(unsigned long long)p.frames,(unsigned long long)p.F_ns,(unsigned long long)p.R_cp_ns,(unsigned long long)p.S_scan_ns,(unsigned long long)p.S_upload_ns,(unsigned long long)p.W_drain_ns,(unsigned long long)p.W_finish_ns,(unsigned long long)p.api_fail,(unsigned long long)p.api_wait_ns,(unsigned long long)p.bytes_hashed,(unsigned long long)p.invalidations,(unsigned long long)p.gen_skips,(unsigned long long)p.scan_unmapped,(unsigned long long)p.never_gpu_modified,(unsigned long long)p.upload_unscanned,ev,(unsigned long long)e.count,e.operation,e.message,(unsigned long long)b.try_fail,(unsigned long long)b.wait_ns,(unsigned long long)b.errors,sv,s.apply_attempted,s.apply_failed,s.drain_attempted,s.drain_completed,s.drain_failed,s.resources_abandoned,s.apply_error,s.drain_error) || !roles(out,cap,&n,&a)) return (int)cap;
+    if(!append(out,cap,&n," presentation_available=%d presentation_valid=%d presentation_generation=%llu presentation_sequence=%llu presentation_completed=%llu presentation_images=%llu presentation_blanks=%llu presentation_failed=%llu presentation_host_sequence=%llu presentation_state=%llu",lift_vc_presentation_snapshot!=0,sample_present_valid,(unsigned long long)sample_present.generation,(unsigned long long)sample_present.last_sequence,(unsigned long long)sample_present.completed,(unsigned long long)sample_present.images,(unsigned long long)sample_present.blanks,(unsigned long long)sample_present.failed,(unsigned long long)sample_present.host_sequence,(unsigned long long)sample_present.state))return (int)cap;
     uint64_t metrics[5]={0}; lift_vc_gpu_hash_metrics(metrics);
     if(!append(out,cap,&n," gpu_ns=%llu gpu_ts_submits=%llu unmap_bumps=%llu pages_never=%llu pages_known_rehash=%llu",(unsigned long long)metrics[0],(unsigned long long)metrics[1],(unsigned long long)metrics[2],(unsigned long long)metrics[3],(unsigned long long)metrics[4])) return (int)cap;
     if(t8_phase0_counters) {
