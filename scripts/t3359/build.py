@@ -3,6 +3,10 @@ import subprocess,json,hashlib,sys,io,tarfile
 R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3359';B=Path('/tmp/me1-build/t3359');S=B/'source';S.mkdir(parents=True,exist_ok=True)
 G=['git','--git-dir='+str(R/'.git')];C=sys.argv[1]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+# Import the frozen original include tree, retained by T1931.
+frozen='scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime'
+with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(G+['archive','9939926b',frozen])))as t:t.extractall(S,filter='data')
+F=S/frozen
 # Restore each selected header from its build receipt, never the modern checkout.
 for receipt in [O/'base-thread-receipt.json',R/'out/t2592-thor-01/sw_libc_shims.receipt.json']:
  d=json.loads(receipt.read_text())
@@ -12,7 +16,7 @@ for receipt in [O/'base-thread-receipt.json',R/'out/t2592-thor-01/sw_libc_shims.
   data=subprocess.check_output(G+['show',x['commit']+':'+x['git_path']]);assert hashlib.sha256(data).hexdigest()==x['sha256_before'];q.write_bytes(data)
 for path in ['scripts/t3359/lift_threads.c','scripts/t3359/sw_libc_shims.c','scripts/t3359/bank.c','scripts/t1987/compile_with_receipt.py']:
  q=S/path;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(subprocess.check_output(G+['show',C+':'+path]))
-incs=['-I'+str(S/x)for x in ['scripts/t3359','runtime/switch/source','runtime/switch/savedata','runtime/bare']]+['-I'+str(R/'out/codex-imports/final')]
+incs=['-I'+str(S/x)for x in ['scripts/t3359','scripts/t2039',frozen+'/switch/source','runtime/switch/source','runtime/switch/savedata','runtime/bare']]+['-I'+str(R/'out/codex-imports/final')]
 def run(name,cmd,timeout=60):
  p=subprocess.run(list(map(str,cmd)),capture_output=True,text=True,timeout=timeout);(O/(name+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,(name,(p.stdout+p.stderr)[-3500:]);print(name,'PASS',p.stdout[-500:],flush=True)
 for n in ['lift_threads','sw_libc_shims']:

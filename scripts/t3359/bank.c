@@ -9,7 +9,7 @@ static uint64_t worker(uint64_t arg){
  int i=(int)arg;rc[i]=me1_sema_wait_full(sem,i==0?3:1,NULL,100);
  order[norder++]=i;return 0xabc+i;
 }
-static void drain(int slot){assert(me1_thread_join(slot)==0);}
+static void drain(int slot){assert(me1_thread_join(slot)==0xabc+(int)g_threads[slot].guest_arg);}
 int main(int argc,char **argv){
  if(argc>1)setenv("ME1_COOP_SEMA_PARK","1",1);else unsetenv("ME1_COOP_SEMA_PARK");
  guest=mmap(NULL,0x10000000,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);assert(guest!=MAP_FAILED);
