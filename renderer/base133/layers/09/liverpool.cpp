@@ -1044,7 +1044,6 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
         ProcessCommands();
 
         T2736::Packet(this,&acb,acb.data(),acb.size(),2);
-        T3018::Packet r0p_packet(2,*acb.data());
         auto* header = reinterpret_cast<const PM4Header*>(acb.data());
         u32 next_dw_off = header->type3.NumWords() + 1;
 
@@ -1068,6 +1067,8 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             break;
         }
 
+        // Attribute only the completed effective header, including buffered ring packets.
+        T3018::Packet r0p_packet(2,*reinterpret_cast<const u32*>(header));
         if (header->type == 2) {
             // Type-2 packet are used for padding purposes
             next_dw_off = 1;
@@ -2470,7 +2471,6 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
     auto base_addr = reinterpret_cast<VAddr>(acb.data());
     size_t acb_size = acb.size_bytes();
     while (!acb.empty()) {
-        T3018::Packet r0p_packet(2,*acb.data());
         ProcessCommands();
 
         auto* header = reinterpret_cast<const PM4Header*>(acb.data());
@@ -2496,6 +2496,8 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             break;
         }
 
+        // Attribute only the completed effective header, including buffered ring packets.
+        T3018::Packet r0p_packet(2,*reinterpret_cast<const u32*>(header));
         if (header->type == 2) {
             // Type-2 packet are used for padding purposes
             next_dw_off = 1;
