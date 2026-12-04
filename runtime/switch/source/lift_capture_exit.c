@@ -9,7 +9,8 @@
 #endif
 static atomic_uint expected,started,finished,opened,shown,revision,shown_revision,finalized;
 static atomic_int first_error,claimed;
-static atomic_uint_fast64_t shown_at;
+static atomic_uint_fast64_t shown_at,closed_since;
+static void image_poll(uint64_t now);
 static const char *first_stage="none";
 extern void lift_capture_exit_finalize(void) __attribute__((weak));
 static void record_error(const char *stage,int cause){
@@ -69,13 +70,20 @@ void lift_capture_exit_presented_revision(uint64_t now,unsigned rev){
 /* Compatibility for serialized callers. New HUDs carry revision from text draw. */
 void lift_capture_exit_presented(uint64_t now){lift_capture_exit_presented_revision(now,lift_capture_exit_revision());}
 int lift_capture_exit_poll(uint64_t now){
+ image_poll(now);
  if(!lift_capture_exit_closed())return 0;
+ uint64_t zero_time=0;atomic_compare_exchange_strong(&closed_since,&zero_time,now+1);
  unsigned zero=0;
  if(atomic_compare_exchange_strong(&finalized,&zero,1)){
   if(lift_capture_exit_finalize)lift_capture_exit_finalize();
   atomic_store(&finalized,2);
  }
- if(atomic_load(&finalized)!=2||!atomic_load(&shown)||atomic_load(&shown_revision)!=atomic_load(&revision))return 0;
+ if(atomic_load(&finalized)!=2)return 0;
+ if(!atomic_load(&shown)||atomic_load(&shown_revision)!=atomic_load(&revision)){
+  uint64_t since=atomic_load(&closed_since)-1;
+  if(now>=since&&now-since>=5000){record_error("result_not_presented_timeout",ETIMEDOUT);return 1;}
+  return 0;
+ }
  uint64_t start=atomic_load(&shown_at);return now>=start && now-start>=2000;
 }
 
@@ -97,23 +105,41 @@ void lift_capture_io_fail(const char *stage,int cause){record_error(stage,cause)
 
 /* T3298: separate image gate; calibration owns the end-of-windows signal. */
 #include "lift_session.h"
+/* 1 armed, 2 ready/unclaimed, 3 callback owns claim, 4 completed,
+ * 5 save owns writer, 6 publishing arm, 7 expiry owns retirement.
+ * Never retire state 3/5: the callback may still own Vulkan resources. */
 static atomic_uint image_state;
-static uint64_t image_mark;
+static atomic_uint_fast64_t image_wait_since;
+static uint64_t image_mark,image_generation;
+extern uint64_t lift_capture_reserved_generation(void) __attribute__((weak));
+static uint64_t current_generation(void){return lift_capture_reserved_generation?lift_capture_reserved_generation():0;}
+static void image_fail_pair(const char *stage,int cause){lift_capture_io_fail(stage,cause);lift_capture_io_fail(stage,cause);}
 int lift_capture_image_arm(uint64_t mark){
  unsigned zero=0;
- if(!lift_capture_exit_active() || atomic_load(&finished) || !atomic_compare_exchange_strong(&image_state,&zero,1))return 0;
- image_mark=mark;atomic_fetch_add(&expected,2);return 1;
+ if(!mark||!lift_capture_exit_active()||atomic_load(&finished)||!atomic_compare_exchange_strong(&image_state,&zero,6))return 0;
+ image_mark=mark;image_generation=current_generation();atomic_fetch_add(&expected,2);atomic_store_explicit(&image_state,1,memory_order_release);return 1;
 }
 void lift_capture_image_ready(void){unsigned one=1;atomic_compare_exchange_strong(&image_state,&one,2);}
-int lift_capture_image_claim(uint64_t *mark){unsigned two=2;if(!atomic_compare_exchange_strong(&image_state,&two,3))return 0;*mark=image_mark;return 1;}
-void lift_capture_image_fail(const char *stage,int cause){lift_capture_io_fail(stage,cause);lift_capture_io_fail(stage,cause);}
-int lift_capture_image_save(const unsigned char *pixels,unsigned w,unsigned h,int bgra,uint64_t mark,uint64_t ns,uint64_t seq){
- if(!pixels||!w||!h||w>8192||h>8192){lift_capture_image_fail("image_dimensions",EINVAL);return 0;}
+int lift_capture_image_claim(uint64_t *mark){
+ if(!mark)return 0;unsigned two=2;if(!atomic_compare_exchange_strong(&image_state,&two,3))return 0;*mark=image_mark;return 1;
+}
+void lift_capture_image_fail(const char *stage,int cause){
+ unsigned state=atomic_load(&image_state);
+ while(state==1||state==2||state==3){if(atomic_compare_exchange_weak(&image_state,&state,7)){image_fail_pair(stage,cause);atomic_store(&image_state,4);return;}}
+}
+static void image_poll(uint64_t now){
+ if(atomic_load(&image_state)!=2)return;
+ uint64_t zero=0;atomic_compare_exchange_strong(&image_wait_since,&zero,now+1);
+ uint64_t since=atomic_load(&image_wait_since)-1;if(now<since||now-since<10000)return;
+ unsigned ready=2;if(atomic_compare_exchange_strong(&image_state,&ready,7)){image_fail_pair("image_presentation_timeout",ETIMEDOUT);atomic_store(&image_state,4);}
+}
+static int image_save_owned(const unsigned char *pixels,unsigned w,unsigned h,int bgra,uint64_t mark,uint64_t ns,uint64_t seq){
+ if(!pixels||!w||!h||w>8192||h>8192){image_fail_pair("image_dimensions",EINVAL);return 0;}
  size_t n=(size_t)w*h;int white=1;uint64_t hash=14695981039346656037ull;
  /* Hash stored PPM RGB payload with FNV-1a64 (not a cryptographic digest). */
  for(size_t i=0;i<n;i++)for(unsigned c=0;c<3;c++){unsigned char b=pixels[i*4+(bgra?2-c:c)];if(b!=255)white=0;hash=(hash^b)*1099511628211ull;}
- if(white){lift_capture_image_fail("image_white",EINVAL);return 0;}
- char path[512];if(!lift_session_path(path,sizeof path,"scene.ppm")){lift_capture_image_fail("image_path",EINVAL);return 0;}
+ if(white){image_fail_pair("image_white",EINVAL);return 0;}
+ char path[512];if(!lift_session_path(path,sizeof path,"scene.ppm")){image_fail_pair("image_path",EINVAL);return 0;}
  FILE*f=lift_capture_io_open(path,"wb");int ok=f!=0;
  if(f){if(fprintf(f,"P6\n%u %u\n255\n",w,h)<0)ok=0;for(size_t i=0;i<n;i++){unsigned char rgb[3]={pixels[i*4+(bgra?2:0)],pixels[i*4+1],pixels[i*4+(bgra?0:2)]};if(fwrite(rgb,1,3,f)!=3){ok=0;break;}}if(!ok)lift_capture_io_report("image_write",errno);if(lift_capture_io_close(f))ok=0;}
  if(!lift_session_path(path,sizeof path,"scene.json")){lift_capture_io_fail("image_receipt_path",EINVAL);return 0;}
@@ -121,4 +147,11 @@ int lift_capture_image_save(const unsigned char *pixels,unsigned w,unsigned h,in
  int rc=fprintf(f,"{\"build\":\"%s\",\"run\":\"%s\",\"mark\":%llu,\"time_ns\":%llu,\"sequence\":%llu,\"width\":%u,\"height\":%u,\"source_format\":\"%s_SRGB\",\"format\":\"PPM_RGB8\",\"hash_algorithm\":\"fnv1a64_rgb_payload\",\"hash\":\"%016llx\",\"image_closed\":%s}\n",lift_session_build(),lift_session_run(),(unsigned long long)mark,(unsigned long long)ns,(unsigned long long)seq,w,h,bgra?"BGRA8":"RGBA8",(unsigned long long)hash,ok?"true":"false");
  if(rc<0)lift_capture_io_report("image_receipt_write",errno);
  int closed=lift_capture_io_close(f);return ok&&rc>=0&&!closed;
+}
+
+int lift_capture_image_save(const unsigned char *pixels,unsigned w,unsigned h,int bgra,uint64_t mark,uint64_t ns,uint64_t seq){
+ /* Check ownership BEFORE touching a potentially stale readback pointer. */
+ if(mark!=image_mark||current_generation()!=image_generation)return 0;
+ unsigned claimed=3;if(!atomic_compare_exchange_strong(&image_state,&claimed,5))return 0;
+ int rc=image_save_owned(pixels,w,h,bgra,mark,ns,seq);atomic_store_explicit(&image_state,4,memory_order_release);return rc;
 }
