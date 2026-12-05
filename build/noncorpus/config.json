@@ -269,7 +269,7 @@
       "name": "lift_audio_sw2.o"
     },
     {
-      "source": "runtime/switch/source/nro_filelist.S",
+      "source": "runtime/switch/source/selected/t3670/nro_filelist.S",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
@@ -730,7 +730,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "9d0fe5d27fe206996582346449987feebc51b8e29266ca78244d1000435cd2e3",
       "unused_search_roots_removed": []
@@ -770,7 +772,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "4907cc1fba42de184649ee3ffa54af6ab7dd335908c8bc465d35680dd47f4f5a",
       "unused_search_roots_removed": []
@@ -810,7 +814,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "2f70cbe9ff799b7195bcb6945e5dc21e6039dd9d0a5d7533a043f10ae75595c7",
       "unused_search_roots_removed": []
@@ -850,7 +856,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "b80d3e434166e058e5bbdac598777dc8d4177323943fa9684e9541ffeee206a0",
       "unused_search_roots_removed": []
@@ -890,7 +898,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "0646e939326e7724e239808d7eb92e98944e2b57e165b6f0b6e3024f294b4df2",
       "unused_search_roots_removed": []
@@ -930,7 +940,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "bc588c859f00f246f0c657a70f466e690a5ca6b13b212c2a1dd6b4e14d1a7918",
       "unused_search_roots_removed": []
@@ -970,7 +982,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "86719c99fc5b248601cbff0e444c22c6b0be7b8a7165858785af9db9ed27dd22",
       "unused_search_roots_removed": []
@@ -1010,7 +1024,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "b61abd1ff35717a55eeb0a76541ca90bcb2d745b11f7c214c15a87b81f1571f3",
       "unused_search_roots_removed": []
@@ -1050,7 +1066,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "d2ec85638e27635268ea8495716a83e02b82ef4effe0847954346a2acb3c211b",
       "unused_search_roots_removed": []
@@ -1090,7 +1108,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "c3654bee0d98d86a9eed801c2c744944c8e500d0c31162d94ac0f7a5e24ef37f",
       "unused_search_roots_removed": []
@@ -1130,7 +1150,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "cc8d0019194b5ed4ca609ad69c3270e70d41705b89cea4cdf43621e7cc0d5eaf",
       "unused_search_roots_removed": []
@@ -1170,7 +1192,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "32705ff46d4280239cdc61c96b2887e4dca66e96fed8521262bdc6a743fb3224",
       "unused_search_roots_removed": []
@@ -1210,7 +1234,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "6670a5ef8ce268b8e0af4ba7b72523bd7936a06d469a27b2a73c7c47e7eafb27",
       "unused_search_roots_removed": []
@@ -1250,7 +1276,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "8e4a98e95edf1987f61bef44585cd4fade98132f44300b6d192ffd041e880694",
       "unused_search_roots_removed": []
@@ -1290,7 +1318,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "643167091970612c644f475956977ace28bd8630a04fc9d70d5509ac0142b679",
       "unused_search_roots_removed": []
@@ -1330,7 +1360,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "ee60ea7791f9f52432ac1d2c98df2b07642aab8771ed66e3835972f268535a99",
       "unused_search_roots_removed": []
@@ -1370,7 +1402,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "58d56254edc9a8a3155f1ab47cf1892ab9b8130308f457810963929ec074175d",
       "unused_search_roots_removed": []
@@ -1410,7 +1444,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "0213c42b9757dd47cd5f751233234f6027803c3fc367e0fb68474750edf539ae",
       "unused_search_roots_removed": []
@@ -1450,7 +1486,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "e1b90c274890e2c9daca2f8985628062f196419de634ad326622fa6a13fb2d9e",
       "unused_search_roots_removed": []
@@ -1490,7 +1528,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "9f1941e4f134c92cfde7abf11ed38476f68712ec8aeab88e444a52e93398ca3f",
       "unused_search_roots_removed": []
@@ -1530,7 +1570,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "75164d4969073076702c7080a8ebf07e97102b8073dfaf70ddeda0351c5e3dbd",
       "unused_search_roots_removed": []
@@ -1570,7 +1612,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "486716d04dd703d2c099374a960563257ce6a61039100764849a075d333ddef4",
       "unused_search_roots_removed": []
@@ -1610,7 +1654,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "0ae0548b38780d97438083bbc571c2212a3ba9d677f62d60bf2c5548727f0135",
       "unused_search_roots_removed": []
@@ -1650,7 +1696,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "83104c2075d163371efe0a646bdbae72b7c311beb405c1c64dde3befa43c369e",
       "unused_search_roots_removed": []
@@ -1690,7 +1738,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "879272c2f1152f0eadb2b96674b2a9f7f1bef040d96bdd763b06d54e22d14cc3",
       "unused_search_roots_removed": []
@@ -1730,7 +1780,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "49a63761b9ce172e958c63f9de69147b05041888b6584a46f9ed7a9e03937697",
       "unused_search_roots_removed": []
@@ -1770,7 +1822,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "9eba9c5fa4f46b875568a6b5e9805a4fca5b53ba74aceed1337d1db3739b3a4d",
       "unused_search_roots_removed": []
@@ -1810,7 +1864,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "c5e2609dd4b97cc24d20d85720f6ead11e524d11a5c3c75bc2f6387c8925e794",
       "unused_search_roots_removed": []
@@ -1850,7 +1906,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "b76c98e688cb0bb710bdb63dfb0b08f785f9e05b68ba75baae97b08ce4345797",
       "unused_search_roots_removed": []
@@ -1890,7 +1948,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "fb32210b0affc1bc5c07d1a5000f3807425c20c9f3df0b08bf77e5b935886020",
       "unused_search_roots_removed": []
@@ -1930,7 +1990,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "3f4e1b844b3458077c53b0e86a26ef7803a3f4498eceb137e0d46238684570a6",
       "unused_search_roots_removed": []
@@ -1970,7 +2032,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "e516d2e1f3f11be15767f20337ce24c16d898d0e42be83dedf5bba3e4f0b6b95",
       "unused_search_roots_removed": []
@@ -2010,7 +2074,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "9a985aa95af8c21246db0fd3a396764154e7ec4a1608196275def1a78927963c",
       "unused_search_roots_removed": []
@@ -2050,7 +2116,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "1d2ee9772f6a34f1a8cd89e6d61e14d261067003e8bf1f752441802d0d3f2aa2",
       "unused_search_roots_removed": []
@@ -2090,7 +2158,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "d5a09f79f64b2fbdf94c9befd62a941f9bab7ea16ccc9cabc54affe27d5c63cc",
       "unused_search_roots_removed": []
@@ -2130,7 +2200,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "cf9ccaea3ac0c714efb58a4de30a1662c4206a4b23b82f440b42454b644f6855",
       "unused_search_roots_removed": []
@@ -2171,7 +2243,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "0ef6cde34b42e5cd3d5b29358a54703a8b436fb0fbb695a3268562aa37336bf5",
       "unused_search_roots_removed": []
@@ -2211,7 +2285,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "9673b7cb23a15be82fe54d3ae2f5b7b031603110f4cbb183b8e352d93270b2bd",
       "unused_search_roots_removed": []
@@ -2251,7 +2327,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "aa12d225b9af8749f8504821c59a3ef34358409b7ae62cb81851a024a6b94a65",
       "unused_search_roots_removed": []
@@ -2291,7 +2369,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "5e0a78e5b4b0bcd399f693b47b7f3a37c70d40ebf8b9f95f4ec11074e14c5488",
       "unused_search_roots_removed": []
@@ -2327,7 +2407,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "00d64998d3e9854b2dde0ee8bb98077866d0584c9a71044e6ed201bbb76f0536",
       "unused_search_roots_removed": []
@@ -2363,7 +2445,9 @@
         "-D__SWITCH__",
         "-D__SWITCH2__",
         "-I/opt/devkitpro/libnx/include",
-        "-I/opt/devkitpro/libounce/include"
+        "-I/opt/devkitpro/libounce/include",
+        "-ffunction-sections",
+        "-fdata-sections"
       ],
       "reference_source_sha256": "d6c42ce3ee5fc7f9ee8a8870cedbe2ef99f964f0f4df4eb5701b524056a97c63",
       "unused_search_roots_removed": []
@@ -7458,11 +7542,108 @@
       "name": "lift_trace_capture_switch.o"
     },
     {
-      "source": "runtime/switch/source/t2736/cpu_sample.cpp",
+      "source": "runtime/switch/source/selected/t3670/t3039/cpu_sample.cpp",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
-      "name": "t3039_cpu_sample.o"
+      "name": "t3039_cpu_sample.o",
+      "flags_template": [
+        "-I{source}/runtime/switch/source/selected/t3670/t3039",
+        "-DT3367_BLACKBOX_GUARD=1",
+        "-DR0V3_SOURCE_COMMIT=\"a4bee97efd698fe5cb98cd54da61a262ca40d6dd\"",
+        "-I{source}/renderer/base133/layers/01",
+        "-I{overlay}",
+        "-I{source}/renderer/base133/layers/01",
+        "-I{source}/renderer/base133/layers/02",
+        "-I{source}/renderer/base133/layers/03",
+        "-I{source}/renderer/base133/layers/04",
+        "-I{source}/renderer/base133/layers/05",
+        "-I{source}/renderer/base133/layers/06",
+        "-I{source}/renderer/base133/layers/08",
+        "-I{source}/renderer/base133/layers/09",
+        "-DT577_ENABLE=1",
+        "-I{source}/renderer/base133/base",
+        "-I{source}/third_party/noncorpus/headers/vulkan-headers/include",
+        "-I{source}/renderer/base133/base",
+        "-DLIFT_T73_SIX_CORE",
+        "-DLIFT_SYNC_CHECKS",
+        "-std=gnu++23",
+        "-O2",
+        "-DNDEBUG",
+        "-D__SWITCH__",
+        "-DFMT_HEADER_ONLY",
+        "-DSPDLOG_HEADER_ONLY",
+        "-DVULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL=0",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-fmax-errors=3",
+        "-Wno-attributes",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I{source}/third_party/noncorpus/spdlog/include",
+        "-I{source}/third_party/noncorpus/fmt/include",
+        "-I{source}/third_party/noncorpus/headers/magic_enum/include",
+        "-I{source}/third_party/noncorpus/headers/robin-map/include",
+        "-I{source}/third_party/noncorpus/headers/tracy/public",
+        "-I{source}/third_party/noncorpus/headers/half/include",
+        "-I{source}/third_party/noncorpus/headers/ext-boost/libs/align/include",
+        "-I{source}/third_party/noncorpus/headers/ext-boost/libs/range/include",
+        "-I{source}/third_party/noncorpus/headers/ext-boost/libs/optional/include",
+        "-I{source}/third_party/noncorpus/headers/ext-boost/libs/utility/include",
+        "-I{source}/third_party/noncorpus/headers/ext-boost/libs/tuple/include",
+        "-I{source}/third_party/noncorpus/headers/ext-boost/libs/iterator/include",
+        "-I{source}/third_party/noncorpus/headers/ext-boost",
+        "-I{source}/third_party/noncorpus/headers/vma/include",
+        "-I{source}/third_party/noncorpus/sirit/src/../include",
+        "-I{source}/third_party/noncorpus/sirit/externals/SPIRV-Headers/include",
+        "-I{source}/third_party/noncorpus/headers/vulkan-headers/include",
+        "-I{source}/third_party/noncorpus/headers/xxhash",
+        "-I{source}/third_party/noncorpus/glslang/glslang/..",
+        "-I{source}/third_party/noncorpus/generated/include",
+        "-I{source}/third_party/noncorpus/generated/glslang-build",
+        "-I{source}/third_party/noncorpus/miniz",
+        "-I{source}/third_party/noncorpus/generated/include",
+        "-I/opt/devkitpro/libounce/include",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-mno-outline-atomics",
+        "-D__SWITCH2__",
+        "-include",
+        "{source}/renderer/base133/layers/02/t8_guest_memory.h",
+        "-DT292_BUFFER_GC=1",
+        "-DT292_BUDGET_MIB=0",
+        "-DME1_HOST_IMPORT_BUFFERS=1",
+        "-DME1_HOST_IMPORT_BUFFERS=1",
+        "-DXBYAK_DONT_USE_MMAP",
+        "-I{source}/runtime/switch/source",
+        "-I{source}/renderer/switch_videocore/diagnostics",
+        "-I{source}/renderer/base133/layers/00",
+        "-I{source}/renderer/base133/layers/07",
+        "-fmacro-prefix-map={source}/renderer/base133/layers/00=/mnt/v/masseffect/me1-sw2/out/124-terminal-gpu-fixed/source",
+        "-fmacro-prefix-map={source}/renderer/base133/layers/01=/home/icasula/e2-t1404-merged/source",
+        "-fmacro-prefix-map={source}/renderer/base133/layers/02=/home/icasula/e1-t121-native3/source",
+        "-fmacro-prefix-map={source}/renderer/base133/layers/03=/mnt/v/masseffect/me1-sw2/out/t1367-compose118/candidate-inputs/source",
+        "-fmacro-prefix-map={source}/renderer/base133/layers/04=/home/icasula/e3-116/t1357-sparse/source",
+        "-fmacro-prefix-map={source}/renderer/base133/layers/05=/home/icasula/e3-116/t1354-va-v2/source",
+        "-fmacro-prefix-map={source}/renderer/base133/layers/06=/home/icasula/e3-116/t1334-final-v2/source",
+        "-fmacro-prefix-map={source}/renderer/base133/layers/07=/home/icasula/e3-116/t1327-final/source",
+        "-fmacro-prefix-map={source}/renderer/base133/layers/08=/home/icasula/e3-116/t1320-final/source",
+        "-fmacro-prefix-map={source}/renderer/base133/layers/09=/home/icasula/e3-115/t1315-final-v2/source",
+        "-fmacro-prefix-map={source}/renderer/base133/layers/10=/home/icasula/e3-t1445-terminal-v2/source",
+        "-fmacro-prefix-map={source}/renderer/base133/layers/11=/home/icasula/e1-t1353-fatal-dump/out/t1353/delta-final/source",
+        "-fmacro-prefix-map={source}/renderer/base133/layers/12=/home/icasula/e3-116/t1366-switch/source",
+        "-fmacro-prefix-map={source}/renderer/base133/base=/home/icasula/e3-t964-graphics72-import/out/t964/tree"
+      ],
+      "extra_flags_template": [
+        "-include",
+        "{source}/runtime/switch/source/selected/t3670/t3039/t8_guest_memory.h",
+        "-DLIFT_T73_SIX_CORE",
+        "-DLIFT_SYNC_CHECKS",
+        "-DT292_BUFFER_GC=1",
+        "-DT292_BUDGET_MIB=0",
+        "-DR0V3_SOURCE_COMMIT=\"c9c2285594cae4c1e9c90ceb191421e46f8eaadb\""
+      ]
     },
     {
       "source": "runtime/switch/source/t2736/profile.cpp",
@@ -7630,7 +7811,19 @@
     "runtime/switch/source/selected/t3670/lift_off_bench/lift_capture_exit.h": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c",
     "runtime/switch/source/selected/t3670/lift_off_bench/lift_session.h": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1",
     "runtime/switch/source/selected/t3670/lift_capture_exit/lift_capture_exit.c": "43947e75433d2c33738a75055f57aacba6be842d9a5577763f70a9b643007fc9",
-    "runtime/switch/source/selected/t3670/lift_capture_exit/lift_capture_exit.h": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+    "runtime/switch/source/selected/t3670/lift_capture_exit/lift_capture_exit.h": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c",
+    "runtime/switch/source/selected/t3670/t3039/cpu_sample.cpp": "b167785a199a4034f0a9b523214a235920d323fb56f85bd0b694fcfc1d4639f8",
+    "runtime/switch/source/selected/t3670/t3039/t8_guest_memory.h": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+    "runtime/switch/source/selected/t3670/t3039/lift_capture_exit.h": "ef0bed001645379221be7f09abdf6a4406db7570b56ce5f81999eb3f9b700aff",
+    "runtime/switch/source/selected/t3670/t3039/t3039_sample.h": "ee8d5807f637b641b4c5c643218e69511ab95e3611769d0ffe256b269235d8e3",
+    "runtime/switch/source/selected/t3670/t3039/t3147_capture.h": "580c23f88c68a911d6b0b2e1a50dae678b75cdaad7dde1dc4c2b0b2f900cad12",
+    "runtime/switch/source/selected/t3670/t3039/t3157_hooks.h": "89270fcbf6d3c5d10d879d66da72d05b8affcb977116934361f817e3f0eb1287",
+    "runtime/switch/source/selected/t3670/t3039/t3157_accounting.h": "787fe83e9e3056047a26c171dcf3909172ab719a48d07d3279073fae2ef0d0d1",
+    "runtime/switch/source/selected/t3670/t3039/lift_2c0.h": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890",
+    "runtime/switch/source/selected/t3670/t3039/segments.inc": "4594b9e56818c0351944b871273f1292f4c93e797bf78429aa349873adfc4523",
+    "runtime/switch/source/selected/t3670/t3039/t3116_segments.h": "d06b37e422d67057423e4dc8de805629ec7fc86e59124be91a483667d5e329ad",
+    "runtime/switch/source/selected/t3670/t3039/breakdown.inc": "93371f00fda922e6c5f6fa7003b010c96ee311f8d3c7159da984da3fe5f367fa",
+    "runtime/switch/source/selected/t3670/nro_filelist.S": "4f9b664240625e50175d9da50f1fb575abcc53bb30ca0f9503aa719b96903cdb"
   },
   "renderer_header_aliases": {
     "video_core/amdgpu/liverpool.h": "renderer/base133/base/video_core/amdgpu/liverpool.h",
