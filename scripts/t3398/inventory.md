@@ -91,3 +91,48 @@ En el consumidor, 7922ee copia el puntero a R15, 7922f8 devuelve slot, 792305 de
 4. **Vida del pointee**: una barrera no evita liberación concurrente. Hace falta el contrato de propiedad/exclusión/retención del gestor en las interfaces anteriores. No recomendar liberar referencias al devolver slot ni tratar B+78 como refcount.
 
 Resultado T3409: propietarios locales, procedencia de referencias, retiro y reutilización del backing/slots acreditados hasta interfaces concretas. Se delimita la condición de completion que falta en el pool y el contrato del gestor de pointees que esta ventana no demuestra. No se cambia corpus, runtime, NRO ni barreras; N1.4 sigue sin autorización y #127 no se declara protegido.
+
+## T3417 — cierre de la frontera del pool
+
+Reproducir: `python scripts/t3398/pool.py --root V:/masseffect/me1-sw2 --elf C:/src/games/me1/eboot.bin`. Ejecuta también las dos pruebas anteriores; genera `out/t3417/proof.json`. Comprueba seis unidades seleccionadas, 61 sitios adicionales, cuatro vtables contra ELF e imagen guest y los destinos directos del constructor/entrada. Se conservan las secciones anteriores como evidencia de lo que estaba pendiente; esta sección sustituye únicamente la frontera de tipo/callback/completion del pool. No amplía el contrato de vida de los pointees.
+
+### Tipo y construcción acreditados
+
+No se toma una vtable vecina por similitud. `_fn_0x6a4c50`, inicializador estático, carga en6a4d77 la dirección **0x23da158** y la instala en el global **P=0x267d870** mediante6a4fa3. P es exactamente el pool pasado en79112f/791148, 791811 y7920a5/792547. La vtable P contiene `[163f590,163f5c0,163f630,7af750,7af940,7afa50,7afb10,7afc50]`; por tanto pool+38 es `_fn_0x7afc50`. El global del archivo plano contiene cero antes de ejecutar el inicializador: no se presenta ese cero como prueba de una vtable residente ni se depende de una captura de direcciones runtime.
+
+El padre llama directamente a `_fn_0x163f630(P,4,0x78,0x5000,0)` en791148 al inicializar el pool. Esa función asigna cada worker **T** de0x50 bytes, carga **vtable0x23da118** en163f773 y la instala en163f784, llama a su inicializador `_fn_0x163f170` en163f7be y, si tiene éxito, incorpora T a la lista libre P+28/P+30 en163f803. No se hereda el tipo de una llamada indirecta desconocida.
+
+La vtable T contiene `[163f020,163f0b0,163f170,163f380,163f420,163f480]`: **callback+20 = `_fn_0x163f420`**. El inicializador guarda P en T+38 (163f1b5), construye evento T+8 y mutex T+30, y entrega al creador de hilo el entry **0x163f490** y argumento T (163f293/163f2a0/163f2a6). Se identifica el tipo por esta construcción y tabla, sin atribuir un nombre de clase de motor no presente en los símbolos.
+
+### Cola y publicación del trabajo
+
+| Etapa | Alias y condición acreditados | Sitios |
+|---|---|---|
+| Entrega con worker libre | `_fn_0x7af940` conserva W en R14; toma T del último elemento de P+28, decrementa P+30 y llama a T.vtable+20 con RSI=W | 7af952,7af989,7af991,7af9c4,7af9c7 |
+| Entrega sin worker libre | El mismo W se agrega al array de trabajos P+8, número P+10 | 7af9f2…7afa29 |
+| Callback concreto | `_fn_0x163f420(T,W)` conserva W en R15 y lo escribe en T+28; después señala T+8 mediante virtual+18 | 163f42f,163f453,163f46c…163f47b |
+| Consumo en hilo T | Tras esperar evento T+8, `_fn_0x163f490` toma W de T+28, ejecuta W.vtable+10 y después W.vtable+20; borra T+28 | 163f4cb…163f4d7,163f500…163f519 |
+| Retirada de cola siguiente | El hilo llama a P.vtable+38 con RSI=T. `_fn_0x7afc50` toma W del primer elemento P+8, desplaza restantes y decrementa P+10, luego vuelve a T.vtable+20 con ese W | 163f55e…163f568;7afc9c/7afca0,7afca5…7afcbe,7afcf2…7afcfc |
+| Retorno a libre | Si no hay trabajo en cola, `_fn_0x7afc50` inserta el mismo T en P+28/P+30 | 7afd27…7afd5f |
+
+Las modificaciones de cola/lista libre usan el mismo guard **P+48**, en `_fn_0x7af940` y `_fn_0x7afc50`; no se confunde con el guard P+50 de la lista general de workers. El callback y el consumidor de T+28 usan el mismo guard **T+30**: ambos llaman a `_fn_0x1cf4aa0` sobre guard+8 cuando el owner no coincide, y a `_fn_0x1cf4990` en la salida de profundidad cero (callback163f446/163f467; hilo163f4ef/163f54e). El camino reentrante usa owner/profundidad del guard. Esto localiza la sincronización de publicación en los mutex guest concretos, además del evento; no interpreta los accesos ordinarios a T+28 como si fueran una cola sin cerrojo. El contrato HLE de esas funciones/eventos no se vuelve a auditar aquí. El padre no adquiere T+30 para sondear W+8, por lo que ese mutex no sustituye el contrato de completion descrito abajo.
+
+### Ejecución, último acceso y completion
+
+W.vtable0x2235288 tiene cinco slots relevantes: `[6a2360,6a2370,6a23d0,6a2860,6dae70]`. El slot+20 omitido en la primera lectura de cuatro entradas es precisamente **`_fn_0x6dae70`**, llamado por163f516 tras el retorno de Run en163f50c. La vtable de semillas0x22352e0 comparte ese mismo método de completion.
+
+El método distingue dos contratos mediante **W+10**. Si no es cero, decrementa con LOCK el contador apuntado y salta al destructor virtual W+8 (6dae79…6dae7f). Ese camino autodestructivo **no** corresponde a los cuatro W de esta pareja: el padre fija W+10=0 en7912db/79146a/7915f9/791788 y también en7924b1 para las rondas nuevas. Run solo toma B desde W+18 y ningún método del recorrido cambia W+10. Para estos W, 6dae77 salta a6dae82 y **6dae87 ejecuta `XCHG [W+8],EAX`, EAX=1**. La emisión seleccionada es **`SWPAL w19,w17`**, RMW acquire/release de32 bits. No es un store ordinario ni falta la mitad release de la pareja.
+
+El orden del camino concreto es Run(B) → retorno → lectura de W.vtable → completion → SWPAL W+8=1 → RET. Todos los accesos a B del recorrido y de sus helpers terminan antes del retorno de Run6a2849; el último tramo que aún puede tocar B es la limpieza B+10/+18/+1c y su helper opcional6a27d8 (store directo6a27d1), no la liberación del array temporal de stack6a2820. No se atribuye un único último PC de B a todos los caminos. Completion no toca B. El último acceso a la memoria de W en este camino es el SWPAL6dae87. Tras él, el worker borra **su propio** T+28 en163f519 y solo accede a T, guard y pool para buscar siguiente trabajo; no vuelve a dereferenciar W/B. Conservar unos instantes el valor numérico W en T+28 hasta ponerlo a cero no prolonga un uso del objeto W por ese código.
+
+### Sondeo del padre: qué orden ya existe y qué queda sin acreditar
+
+El padre observa completion en792294 (`CMP [W+8],0`), emitido como **LDR w17 ordinario**. Cero vuelve a792108 sin retirar W. Distinto de cero conduce a79229e, carga **la instantánea final de B+50 en7922a3 con LDR x22**, y solo **después** ejecuta DMB ISH en7922a7. Drena y retira W como se acreditó en T3409.
+
+La release de SWPAL más la observación de W+8 seguida de ese DMB sí aporta orden a los accesos posteriores a la barrera y a la eventual retirada; no queda un callback indirecto desconocido que pueda seguir usando W/B después de publicar completion en este camino. Pero **la carga de B+50 precede a esa barrera**. No se acredita que el cursor usado para decidir «drenaje final vacío» ya refleje la última publicación del worker al observar W+8=1: una dependencia de control no ordena por sí sola esas dos cargas ARM64. El DMB posterior al cursor tampoco corrige retroactivamente la instantánea. Es una carencia del orden del drenaje final, distinta del contrato de vida de los pointees y distinta de afirmar que falta release en completion.
+
+Para revisión N1.4, la propuesta queda ahora localizada: adquirir W+8 en792294, o colocar una barrera acquire tras observarlo y **antes de7922a3**. Conservar SWPAL6dae87 y los MFENCE guest de publicación/consumo del cursor. No añadir una release en un store supuesto del worker ni usar su flag de apagado T+20 como completion de W. Las restauraciones T2407 de stop/fin de hilo en code369 no convierten el sondeo792294 de code151 en acquire. La devolución de slots B+60 conserva la carencia independiente ya descrita en T3398; no se implementa ninguna de estas propuestas.
+
+Identidad de código decisiva: code369 seleccionado procede de **out/t2407-worker-order**, code139 de **out/t2416-io-counter-acquire**, no de los archivos históricos de T2354. `pool.py` compara sus fuentes con recibos de compilación y los objetos con T3264 y LOAD Thor T2592. Los cuatro restantes son135/151/152/153 T2354, con sus recibos. No se confunde una tabla histórica de replacements con la selección final.
+
+Resultado T3417: resueltos tipo T, callback, ambas rutas de cola, ejecución y completion de los W concretos; última referencia al backing delimitada antes de la release. Pareja física de completion identificada (SWPAL del worker, LDR/DMB del padre), con acquire pendiente **antes de la instantánea final del cursor**. La corrección del orden ARM64 no se declara PASS ni se prueba en QEMU/consola; es entrega estática. Gestor de pointees fuera de alcance; corpus/runtime/NRO intactos y N1.4 sigue bloqueada.
