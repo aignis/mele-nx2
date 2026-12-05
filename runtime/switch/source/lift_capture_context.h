@@ -26,6 +26,25 @@ int lift_capture_joint_streams_begin(void);
  * C0..C3 plus the post-DONE cut. Cancel must not wait on a worker. */
 int lift_capture_image_arm(uint64_t mark);
 void lift_capture_image_ready(void);
+/* T3436 minimal capture.cpp contract (serialized presentation API).
+ * Runtime records REQUESTED before request_capture. The provider retains a
+ * coherent snapshot for this generation until CLOSED; zero means unavailable.
+ * CONSUMED must be published when exchange consumes the request, including busy
+ * rejection. ACCEPTED only follows successful r0v3_begin, never a void arm call.
+ * config is the parsed ASCII digit (0 absent/invalid); mode is effective r0p_mode;
+ * error is errno (nonzero on REJECTED). admitted counts distinct selected tickets.
+ * No fabricated admission: accepted+0 until the first real admit. State and count
+ * are monotonic; reject bad/missing config and any mode other than joint mode 6.
+ * Missing hook/snapshot, stale generation and rejection are explicit failures.
+ * CP/writers must not call runtime logging; snapshot publication must be thread safe.
+ */
+enum { LIFT_ARM_REQUESTED=1,LIFT_ARM_CONSUMED,LIFT_ARM_ACCEPTED,LIFT_ARM_REJECTED };
+typedef struct {
+ uint64_t generation;
+ unsigned state,admitted;
+ int config,mode,error;
+} LiftCaptureArm;
+int lift_capture_cp_arm_snapshot(LiftCaptureArm *out);
 int lift_capture_cp_transition(uint64_t generation);
 int lift_capture_cp_status(void);
 void lift_capture_cp_cancel(const char *reason);
