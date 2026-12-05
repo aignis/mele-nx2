@@ -12,6 +12,14 @@ def read(spec):
    x=spec[key];p=Path(x['path']);assert digest(p)==x['sha256'],key+' digest mismatch';r['sources'][key]=x;return p
   raw_cuts=[json.loads(l)for l in get('cuts').read_text().splitlines()];cuts=[dict(cut=x['cut'],identity=x['endpoint']['identity'],time_ns=x['endpoint']['after_tick']*1000000000//x['endpoint']['clock']['frequency_hz']) for x in raw_cuts if x.get('kind')=='common_endpoint'] if any(x.get('kind')=='common_endpoint' for x in raw_cuts) else raw_cuts;assert [x['cut']for x in cuts]==[0,1,2,3],'missing/foreign cuts'
   present_raw=[json.loads(l)for l in get('presentation_cuts').read_text().splitlines()];present=[]
+  # The selected backend writes T3333 rows into the original mixed T3059 log.
+  # Parse that typed stream directly; never manufacture a standalone cut file.
+  if any(x.get('kind')in ('presentation_cut','presentation_cuts_closed')for x in present_raw):
+   footer=[x for x in present_raw if x.get('kind')=='presentation_cuts_closed']
+   assert len(footer)==1 and footer[0]['count']==4 and footer[0]['loss']==0,'presentation cut footer absent/duplicate/lost'
+   assert footer[0]['capture']==identity['marker']['timestamp_ns'],'foreign presentation capture'
+   present_raw=[x for x in present_raw if x.get('kind')in ('presentation_cut','presentation_cuts_closed')]
+
   for x in present_raw:
    if x.get('kind')=='presentation_cuts_closed':
     assert x['loss']==0 and x['count']==4,'cut loss/count';continue
@@ -28,11 +36,20 @@ def read(spec):
    assert b['sequence']-a['sequence']==b['completed']-a['completed']+b['failed']-a['failed'],'outcome sequence mismatch'
    assert all(b[k]>=a[k]for k in ['images','blanks','failed','sequence']),'counter reversal'
   image_witness(identity,get('image'),get('image_receipt'),cuts[-1]['time_ns'],present[-1]['host_sequence'])
-  scene=json.loads(get('scene_receipt').read_text());assert scene['identity']==identity,'foreign scene identity'
-  assert scene['origin']==3 and scene['physical_scene_verified'] is False,'unaccredited scene claim'
-  assert scene['scope']=='unclassified_pass_fixture','unknown scene scope'
+  scene=json.loads(get('scene_receipt').read_text())
+  if scene.get('kind')=='scene':
+   assert scene['schema']==1 and scene['phase']==2 and scene['identity_valid']==1,'invalid original scene receipt'
+   assert all(scene[k]==identity[k] for k in ('build','run','marker','generation')),'foreign scene identity'
+   assert scene['capture']==identity['marker']['timestamp_ns'],'foreign scene capture'
+   assert scene['scene_ready'] is None and scene['not_performance_data'] is True,'unaccredited scene claim'
+   context_scope='original_scene_observation_unaccredited'
+  else:
+   assert scene['identity']==identity,'foreign scene identity'
+   assert scene['origin']==3 and scene['physical_scene_verified'] is False,'unaccredited scene claim'
+   assert scene['scope']=='unclassified_pass_fixture','unknown scene scope'
+   context_scope=scene['scope']
   r['presentation_intervals']=[dict(start_cut=a['cut'],end_cut=b['cut'],images=b['images']-a['images'],blanks=b['blanks']-a['blanks'],failed=b['failed']-a['failed'],completed=b['completed']-a['completed'],unit='observed host outcomes between native cuts; not guest frames')for a,b in zip(present,present[1:])]
-  r.update(evidence_valid=True,cut_count=4,image_nonwhite=True,context_scope=scene['scope'],limits=['Bank-only controlled cut/presentation inputs; no NRO run.','Unclassified pass is not scene_ready or camera/save identity.','Shared T3299 reader still needs explicit contract integration.'])
+  r.update(evidence_valid=True,cut_count=4,image_nonwhite=True,context_scope=context_scope,limits=['Presentation outcomes are host observations, not guest frames or physical scanout.','Visual and scene receipts do not accredit scene_ready or camera/save identity.'])
  except (AssertionError,KeyError,ValueError,TypeError,OSError)as e:r['issues'].append(str(e))
  return r
 

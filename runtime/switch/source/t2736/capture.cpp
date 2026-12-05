@@ -12,6 +12,7 @@ extern "C" uint64_t r0seg_generation_value(void);
 #include "t2736_hooks.h"
 #include "v2_primitives.h"
 #include <atomic>
+#include <mutex>
 #include <array>
 #include <thread>
 #include <chrono>
@@ -39,6 +40,17 @@ std::atomic<bool> settled{true};
 std::atomic<bool> admission_request{},sequence_cancelled{};
 std::atomic<bool> transition_rebased{};
 bool explicit_admission_arm=false;
+// Only the serialized presentation API publishes metadata. CP publishes selected
+// with release after filling its slot; it never takes this mutex or logs.
+std::mutex arm_mutex;
+LiftCaptureArm arm_snapshot{};
+void arm_result(unsigned state,int config,int mode,int error){
+ std::lock_guard<std::mutex> lock(arm_mutex);
+ if(arm_snapshot.state==LIFT_ARM_CONSUMED){
+  arm_snapshot.config=config;arm_snapshot.mode=mode;arm_snapshot.error=error;
+  arm_snapshot.state=state;
+ }
+}
 std::atomic<bool> joint_started{},joint_end_requested{},joint_tail_seen{};
 std::atomic<uint64_t> joint_cuts{};
 std::atomic<uint64_t> joint_done3_cuts{UINT64_MAX};
@@ -171,10 +183,11 @@ extern "C" const char* lift_r0v3_status_text(){
  default:return "CP: ERROR backend/cierre";
  }
 }
+extern "C" void lift_r0v3_request_capture();
 extern "C" void lift_r0v3_ack_status(){
  if(!settled.load(std::memory_order_acquire))return;
  unsigned value=visible.load(std::memory_order_acquire);
- if(value==0||value==4||value==8){admission_request=true;return;}
+ if(value==0||value==4||value==8){lift_r0v3_request_capture();return;}
  if(value==9||value==3||value==7||value==5||value==6||value>=256)
   visible.compare_exchange_strong(value,4,std::memory_order_acq_rel);
 }
@@ -234,12 +247,12 @@ extern "C" void lift_r0v3_event(const R0V3Event* e,const void* bytes,size_t n) n
  calls.fetch_sub(1);
 }
 extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
- if(enabled.load()||calls.load())return -1;
+ if(enabled.load()||calls.load()){errno=EBUSY;return -1;}
  T3077::armed=false;
  if(worker.joinable())worker.join();r0p_end();r0seg_end();
  joint_end_capture();joint_started=false;joint_end_requested=false;joint_tail_seen=false;epoch=run_epoch;
  ticket_capture.manual=false;ticket_capture.waiting=false;
- if(!path||!run_epoch||budget<1024){visible.store(6);return -1;}
+ if(!path||!run_epoch||budget<1024){visible.store(6);errno=EINVAL;return -1;}
  visible.store(6);settled.store(true);
  if(r0p_mode()==1||r0p_mode()==2||r0p_mode()==3||r0p_mode()==5||r0p_mode()==6){
   head=tail=ids=calls=frames=lost_chunks=0;failure=0;closing=false;
@@ -247,7 +260,7 @@ extern "C" int r0v3_begin(const char* path,uint64_t run_epoch,uint64_t budget){
    ticket_capture.manual=true;ticket_capture.waiting=true;ticket_capture.started=false;ticket_capture.selected=0;ticket_capture.completed=0;ticket_capture.path=path;
    for(auto& slot:ticket_capture.slots){slot.ticket=0;slot.done=false;slot.bound=slot.expected=0;}
    settled=false;visible=10;enabled=false;
-   try{worker=std::thread(finish_tickets);}catch(...){ticket_capture.waiting=false;failure=6;visible=262;settled=true;return -1;}return 0;
+   try{worker=std::thread(finish_tickets);}catch(...){ticket_capture.waiting=false;failure=6;visible=262;settled=true;errno=EAGAIN;return -1;}return 0;
   }
   ticket_capture.manual=false;settled=false;visible=1;joint_begin_capture();r0p_begin(path);r0seg_begin(path,explicit_admission_arm);enabled=1;std::fprintf(stderr,"R0V3 TOTALS_ONLY path=%s.profile.json detail_coverage=0\n",path);return 0;
  }
@@ -271,14 +284,24 @@ extern "C" void lift_r0v3_stop(){
  closing=true;if(worker.joinable())worker.join();joint_end_capture(true);r0p_end();r0seg_end();if(!ticket_capture.manual&&r0p_mode()!=0){visible.store(failure.load()?256+failure.load():7);settled=true;}
 }
 extern "C" void lift_r0v3_arm(){
- if(enabled.load()||!settled.load())return;
+ if(enabled.load()||!settled.load()){if(explicit_admission_arm)arm_result(LIFT_ARM_REJECTED,0,r0p_mode(),EBUSY);return;}
  if(!explicit_admission_arm){FILE* scene=fopen("sdmc:/switch/me1-r0v3.scene","rb");if(scene){fclose(scene);visible=8;std::fprintf(stderr,"T3080 admission READY; explicit mark required after scene load\n");return;}}
- FILE* marker=fopen("sdmc:/switch/me1-r0v3.cfg","rb");if(!marker){visible.store(errno==ENOENT?0:260);std::fprintf(stderr,"R0V3 OFF config=%s\n",errno==ENOENT?"absent":"IO_error");return;}char b[3]{};size_t n=fread(b,1,3,marker);bool good=n==2&&(b[0]=='1'||b[0]=='2'||b[0]=='3')&&b[1]=='\n'&&!ferror(marker);if(fclose(marker))good=false;if(!good){visible.store(5);std::fprintf(stderr,"R0V3 OFF invalid_config\n");return;}
+ FILE* marker=fopen("sdmc:/switch/me1-r0v3.cfg","rb");
+ if(!marker){const int error=errno;visible.store(error==ENOENT?0:260);if(explicit_admission_arm)arm_result(LIFT_ARM_REJECTED,0,r0p_mode(),error);return;}
+ char b[3]{};size_t n=fread(b,1,3,marker);
+ const int config=n&&b[0]>='1'&&b[0]<='3'?b[0]:0;
+ bool good=n==2&&config&&b[1]=='\n'&&!ferror(marker);
+ int error=ferror(marker)?(errno?errno:EIO):EINVAL;
+ if(fclose(marker)){good=false;error=errno?errno:EIO;}
+ if(!good){visible.store(5);if(explicit_admission_arm)arm_result(LIFT_ARM_REJECTED,0,r0p_mode(),error);return;}
  r0p_configure(b[0]=='3'?6:b[0]=='2'?5:0);
+ if(explicit_admission_arm&&(config!='3'||r0p_mode()!=6)){visible=5;arm_result(LIFT_ARM_REJECTED,config,r0p_mode(),EINVAL);return;}
  const auto tick=lift_capture_reserved_id()?lift_capture_reserved_id():uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
  char path[512],name[96];snprintf(name,sizeof name,"r0v3-%llu.bin",(unsigned long long)tick);
  if(!lift_session_path||!lift_session_path(path,sizeof path,name))snprintf(path,sizeof path,"sdmc:/switch/%s",name);
- const int rc=r0v3_begin(path,tick,256ull*1024*1024);if(!rc && r0p_mode()==0)T3077::SceneFile("sdmc:/switch/me1-r0v3.scene");std::fprintf(stderr,"R0V3 %s path=%s%s epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,(r0p_mode()==5||r0p_mode()==6)?".profile.json":".partial",(unsigned long long)tick);
+ errno=0;const int rc=r0v3_begin(path,tick,256ull*1024*1024);const int arm_error=rc?(errno?errno:EIO):0;
+ if(explicit_admission_arm)arm_result(rc?LIFT_ARM_REJECTED:LIFT_ARM_ACCEPTED,config,r0p_mode(),arm_error);
+ if(!rc && r0p_mode()==0)T3077::SceneFile("sdmc:/switch/me1-r0v3.scene");std::fprintf(stderr,"R0V3 %s path=%s%s epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,(r0p_mode()==5||r0p_mode()==6)?".profile.json":".partial",(unsigned long long)tick);
 }
 
 #ifdef R0V3_TEST
@@ -286,9 +309,25 @@ extern "C" void r0v3_test_hold(int value){hold.store(value);}
 #endif
 
 // Called by the serialized presentation API, never by CP or the writer.
-extern "C" void lift_r0v3_request_capture(){if(lift_capture_mark_ready()&&!sequence_cancelled)admission_request=true;}
+extern "C" void lift_r0v3_request_capture(){
+ if(!lift_capture_mark_ready()||sequence_cancelled)return;
+ std::lock_guard<std::mutex> lock(arm_mutex);
+ // One request per reserved generation. Retain the outcome through CLOSED.
+ if(arm_snapshot.generation==lift_capture_reserved_generation()&&arm_snapshot.state)return;
+ arm_snapshot={lift_capture_reserved_generation(),LIFT_ARM_REQUESTED,0,0,0,0};
+ admission_request.store(true,std::memory_order_release);
+}
+extern "C" int lift_capture_cp_arm_snapshot(LiftCaptureArm* out){
+ if(!out)return 0;
+ std::lock_guard<std::mutex> lock(arm_mutex);
+ if(!arm_snapshot.generation||!arm_snapshot.state)return 0;
+ *out=arm_snapshot;
+ if(out->state==LIFT_ARM_ACCEPTED)out->admitted=ticket_capture.selected.load(std::memory_order_acquire);
+ return 1;
+}
 extern "C" void lift_r0v3_poll_capture(){
- if(!lift_capture_mark_ready()||sequence_cancelled||!admission_request.exchange(false)||enabled.load()||!settled.load())return;
+ if(!lift_capture_mark_ready()||sequence_cancelled||!admission_request.exchange(false))return;
+ {std::lock_guard<std::mutex> lock(arm_mutex);arm_snapshot.state=LIFT_ARM_CONSUMED;}
  explicit_admission_arm=true;lift_r0v3_arm();explicit_admission_arm=false;
 }
 
