@@ -1,0 +1,35 @@
+{
+  "task": "T3576",
+  "status": "PASS_INCREMENTAL_INPUT_AND_LINKED_ISA",
+  "nro_sha256": "63975d12c3f240b0cc829229dcad75d9d8e1b867db3a308b7318811a226ec8be",
+  "elf_sha256": "b2ee692fa0edb8e63d8541866c1af2114154be593ab5ca45a5b5e48232ca9b9c",
+  "diagnostic_object_sha256": "67fdafa8a47713af3f5adca818bd6298142f08eda8927cdc7942c24364f8e8d8",
+  "unchanged_inputs": 565,
+  "elf_nro_identical_executable_bytes": 114427944,
+  "mutex_call_edges": {
+    "mutex_instructions": 50,
+    "identical_except_BL": true,
+    "calls": [
+      {
+        "address": 114193740,
+        "target": 681056,
+        "symbol": "__wrap_svcArbitrateLock"
+      },
+      {
+        "address": 114193776,
+        "target": 105971552,
+        "symbol": "__wrap_svcBreak"
+      }
+    ],
+    "wrapper_calls_real_svc": true,
+    "disassembly_sha256": "f26c6faaadb6ad1020d24bfe592fcd6a6b21e2999862ed7ae1c78e40f81ddb00"
+  },
+  "limits": [
+    "Inherited ISA reused only for exact input hashes against accepted base census.",
+    "First 128 NRO header bytes and trailing alignment excluded from payload comparison.",
+    "No physical performance, crash resolution, ASC synchronization or full provenance claim."
+  ],
+  "verdict": "out/t3576/verdict.json",
+  "verdict_sha256": "9d75a03e4085391260a4b332c5345f28f17c2d14942c7649472dafe5e0d2402b",
+  "linked_executable_spans": 2
+}
