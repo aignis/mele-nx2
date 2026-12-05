@@ -1,0 +1,196 @@
+{
+  "task": "T3607",
+  "reuses": "out/t3605/batch.json",
+  "files": [
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3607\\GUIA-MATINAL.txt",
+      "remote": "/switch/GUIA-MATINAL.txt",
+      "sha256": "f0fd7471a671b5b9cfef56d0ac724e80f92e6d0bf77b2fb874c8b7be6b2e81b1",
+      "bytes": 2120
+    }
+  ],
+  "CP": {
+    "task": "T3606",
+    "enabled": false,
+    "delivery_enabled": false,
+    "status": "IDENTITY_PENDING_FROM_E2",
+    "local": null,
+    "sha256": null,
+    "bytes": null,
+    "pending_gates": [
+      "identity",
+      "link/check_nro",
+      "review",
+      "ISA"
+    ],
+    "console": {
+      "config_path": "/switch/me1-r0v3.cfg",
+      "config": "3\n",
+      "hud": "enabled",
+      "sequence": "Separate diagnostic launch; one marker starts joint coordinator; OFF benchmarks are separate launches",
+      "expected": "config=51 mode=6; 3 admitted/completed tickets and RV_FRAME C0..C3; all 11 writers closed; RUN_END; result and automatic launcher return",
+      "collect_directory": "/me1/runs/<NRO-build-id>/<actual-console-run-id>/",
+      "collect": [
+        "emergency.log",
+        "frame-cpu-waits.jsonl",
+        "joint-main.jsonl",
+        "r0v3-1000000000.bin.segments.json",
+        "r0v3-1000000000.bin.tickets.json",
+        "t8-telemetry.log",
+        "*.bin",
+        "*.bin.*.json",
+        "scene.ppm",
+        "scene.json",
+        "scene-mark.json",
+        "present-waits.jsonl",
+        "session.json",
+        "all other files in the exact run directory"
+      ],
+      "reader": "python3 scripts/t3299/read.py <console-spec.json> <console-result.json>; bind actual build/run/marker/generation and final T3606 CP SHA; never reuse synthetic spec",
+      "config_verification": "Separate intervention: install exact bytes 33 0a and reread/verify before confirming CP launch; no remote operation in preparation"
+    },
+    "repair_task": "T3602"
+  },
+  "execution_order": [
+    "CONTROL",
+    "PAUSE_COLLECTION_AND_CONFIG",
+    "CP"
+  ],
+  "test_template": {
+    "order": [
+      "CONTROL"
+    ],
+    "duration_seconds": 100,
+    "diagnostics": "OFF",
+    "autonomous": true,
+    "visible_progress": true,
+    "automatic_exit": true,
+    "metric": "ms/publication"
+  },
+  "configuration": {
+    "path": "/switch/me1-r0v3.cfg",
+    "required": "absent",
+    "scope": "CONTROL only",
+    "remote_checked_now": false,
+    "last_known": "33 0a per T3585; no remote operation in T3607",
+    "requires_intervention_before_control": true
+  },
+  "require_off": true,
+  "require_off_scope": "CONTROL only; CP separate verified configuration",
+  "delivery_authorized": false,
+  "FTP": false,
+  "physical_request": false,
+  "pending_gates": [
+    "E2 T3606 identities for both replacements",
+    "control link/check_nro/review/ISA",
+    "CP link/check_nro/review/ISA",
+    "final release"
+  ],
+  "preserve_existing_targets": true,
+  "record_inventory": true,
+  "preserve_previous_artifacts": true,
+  "archive_inactive": [
+    "T3573-F4-MUTEX-DIAGNOSTIC-ME1.nro",
+    "T3557-F4-OVERLAY-FIX-ME1.nro",
+    "T3557-BLACKBOX-OVERLAY-FIX-ME1.nro",
+    "T3557-F1-OVERLAY-FIX-ME1.nro",
+    "T3569-CP-OVERLAY-FIX-ME1.nro"
+  ],
+  "verify_sizes": [],
+  "stop_rule": "Any error stops entire batch; preserve originals and partials",
+  "F1": "parked; excluded",
+  "superseded_CP": [
+    {
+      "task": "T3597",
+      "enabled": false,
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3597\\T3597-CP-BLACKBOX-MUTEX-ME1.nro",
+      "sha256": "72951d9a747cff27cf7de5e93616888f827370821ac8265adef0fd6015e4f1ba",
+      "bytes": 137343032,
+      "base": "same F4+Blackbox base as T3591; mutex included",
+      "pending_gates": [],
+      "console": {
+        "config_path": "/switch/me1-r0v3.cfg",
+        "config": "3\n",
+        "hud": "enabled",
+        "sequence": "Separate diagnostic launch; one marker starts joint coordinator; OFF benchmarks are separate launches",
+        "expected": "config=51 mode=6; 3 admitted/completed tickets and RV_FRAME C0..C3; all 11 writers closed; RUN_END; result and automatic launcher return",
+        "collect_directory": "/me1/runs/<NRO-build-id>/<actual-console-run-id>/",
+        "collect": [
+          "emergency.log",
+          "frame-cpu-waits.jsonl",
+          "joint-main.jsonl",
+          "r0v3-1000000000.bin.segments.json",
+          "r0v3-1000000000.bin.tickets.json",
+          "t8-telemetry.log",
+          "*.bin",
+          "*.bin.*.json",
+          "scene.ppm",
+          "scene.json",
+          "scene-mark.json",
+          "present-waits.jsonl",
+          "session.json",
+          "all other files in the exact run directory"
+        ],
+        "reader": "python3 scripts/t3299/read.py <console-spec.json> <console-result.json>; bind actual build/run/marker/generation and CP SHA 72951d9a747cff27cf7de5e93616888f827370821ac8265adef0fd6015e4f1ba; never reuse synthetic spec",
+        "config_verification": "Separate intervention: install exact bytes 33 0a and reread/verify before confirming CP launch; no remote operation in preparation"
+      },
+      "check_nro": "out/t3597/check_nro.log: PASS",
+      "review": {
+        "task": "T3598",
+        "status": "REJECTED",
+        "reason": "Snapshots incompatible and provider absent",
+        "source": "Orchestrator instruction T3605"
+      },
+      "ISA": {
+        "task": "T3599",
+        "status": "PASS",
+        "path": "out/t3599/verdict.json",
+        "sha256": "988bfc79778eb9298305e76b32f67e45b5d3adde305e5ba31c419312f18abf53"
+      },
+      "status": "SUPERSEDED_NOT_DELIVERABLE",
+      "delivery_enabled": false,
+      "replacement_task": "T3602"
+    }
+  ],
+  "superseded_control": [
+    {
+      "variant": "CONTROL",
+      "task": "T3591",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3591\\T3591-BLACKBOX-MUTEX-ME1.nro",
+      "remote": "/switch/T3591-BLACKBOX-MUTEX-ME1.nro",
+      "sha256": "43698ca648fbc8d4f02045452577add26802d2f18c518694b145a811123fb5a9",
+      "bytes": 137322552,
+      "base": "F4+Blackbox",
+      "mutex": "Result and abort preserved",
+      "check_nro": "out/t3591/check_nro.log: PASS",
+      "review": "T3593 pending final handoff",
+      "ISA": "pending final handoff",
+      "delivery_enabled": false,
+      "compatibility": {
+        "status": "PENDING_E3_CENSUS",
+        "release_requires": "E3 compatibility census result for T3591; separate from rejected CP"
+      },
+      "status": "SUPERSEDED_NOT_DELIVERABLE",
+      "replacement_task": "T3606",
+      "reason": "T3602 requires replacement of both control and CP; orchestrator T3607"
+    }
+  ],
+  "CONTROL": {
+    "task": "T3606",
+    "variant": "CONTROL",
+    "local": null,
+    "remote": null,
+    "sha256": null,
+    "bytes": null,
+    "delivery_enabled": false,
+    "status": "IDENTITY_PENDING_FROM_E2",
+    "pending_gates": [
+      "identity",
+      "link/check_nro",
+      "review",
+      "ISA"
+    ],
+    "configuration": "CP OFF; cfg absent, separately verified"
+  },
+  "identity_update_policy": "Accept identities delivered by E2; no polling and no binary modifications. Both review and ISA must approve each final SHA before enabling delivery."
+}

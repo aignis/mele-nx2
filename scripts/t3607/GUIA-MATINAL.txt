@@ -1,0 +1,10 @@
+GUIA PREPARADA T3607 - NO LIBERADA PARA FTP NI PRUEBA
+T3606 reemplaza CONTROL y CP tras reparacion T3602. Identidades, nombres, SHA y tamanos pendientes de entrega de E2. Ambos DESHABILITADOS hasta enlace/check_nro, revision e ISA favorables para sus SHA finales. No abrir T3591/43698ca6 ni T3597/72951d9a: sustituidos, evidencia conservada.
+Orden previsto: CONTROL OFF -> PAUSA para recogida/configuracion -> CP separado. Base F4+Blackbox y mutex preservando Result y aborto; F1 excluida, sin NRO mutex separado. CP se entrega sin esperar candidatas de rendimiento adicionales.
+1. Antes del CONTROL, intervencion del equipo para dejar /switch/me1-r0v3.cfg AUSENTE y verificarlo; ultimo estado conocido 33 0a. CP OFF. Mismo guardado, camara, alimentacion y relojes. HUD > Opciones > Marcar tramo [A] UNA vez; cerrar menu. Pase autonomo de 100 s, progreso/resultado visibles y salida automatica al lanzador. No repetir marca. Medida: ms/publicacion.
+2. PAUSA tras el control: recoger/verificar originales y parciales. Antes del CP, intervencion separada para instalar exactamente 33 0a en /switch/me1-r0v3.cfg y releer/verificar; confirmar apertura solo despues. No inferir configuracion del control ni del estado remoto antiguo.
+3. CP: una marca, cerrar menu, esperar progreso/resultado y salida automatica. Exigir identidad real build/run/marca/generacion, reloj comun, tres tickets admitidos/completados, cortes RV_FRAME C0..C3 reales que cierren tres cuadros, escritores cerrados y RUN_END. Sin esos datos, captura incompleta. Lector ligado a identidad real y SHA final CP, nunca spec sintetico. Recoger TODO el run: binarios, indices, logs, errores y parciales.
+4. Ante error, crash, bloqueo, falta de progreso o salida automatica: DETENER la tanda, conservar estado y avisar; no abrir otro pase ni sobrescribir datos. El diagnostico mutex no acredita reparacion. Verificar y archivar runs sin borrar, solo tras terminar.
+CONTROL T3606: identidad PENDIENTE; NO ENTREGABLE.
+CP T3606: identidad PENDIENTE; NO ENTREGABLE.
+Preparacion documental; sin FTP, peticion fisica ni cambios de binarios/configuracion.
