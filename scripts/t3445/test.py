@@ -1,7 +1,7 @@
 """Actual capture/profile/segments/breakdown/joint/frame/image/exit in ARM64 QEMU.
 Only scene, presentation input and OS thread queries are controlled fixtures.
 """
-import io,tarfile,subprocess,json,hashlib
+import io,tarfile,subprocess,json,hashlib,shutil
 from pathlib import Path
 R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3445/producer';O.mkdir(parents=True,exist_ok=True);B=Path('/tmp/me1-build/t3445/producer');S=B/'source';S.mkdir(parents=True,exist_ok=True);G=['git','--git-dir='+str(R/'.git')]
 c=subprocess.check_output(G+['rev-parse','entrega/3445-real-arm'],text=True).strip()
@@ -39,13 +39,13 @@ elf=B/('natural.elf'if natural else 'producer.elf');subprocess.run(['aarch64-lin
 results=[]
 for case,reason in {'complete':'complete','consumed-success':'complete','invalid-config':'arm_rejected','reject':'arm_rejected','bad-mode':'arm_rejected','unconsumed-timeout':'arm_request_not_consumed_timeout','no-admission-timeout':'joint_no_admission_timeout'}.items():
  import time
- d=O/(case+'-'+str(time.time_ns()));d.mkdir()
+ d=B/(case+'-'+str(time.time_ns()));d.mkdir();saved=O/d.name
  p=subprocess.run(['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu',str(elf),case],cwd=d,capture_output=True,text=True,timeout=30)
- (d/'qemu.log').write_text(p.stdout+p.stderr);assert p.returncode==0,(case,p.stderr[-3000:])
+ (d/'qemu.log').write_text(p.stdout+p.stderr);shutil.copytree(d,saved);assert p.returncode==0,(case,p.stderr[-3000:])
  lines=(d/'scene-lines.log').read_text().splitlines();control=[dict(item.split('=',1)for item in line.split()[1:])for line in lines if line.startswith('CAPTURE_CONTROL ')]
  final=control[-1];assert final['phase']=='5' and final['close_reason']==reason,(case,final)
  assert (final['acquisition_success']=='1')==(reason=='complete')
  assert any(x['event']=='arm_request'for x in control)
- results.append(dict(case=case,reason=reason,result=final,log=str(d/'scene-lines.log')));print('PASS',case,reason,flush=True)
+ results.append(dict(case=case,reason=reason,result=final,log=str(saved/'scene-lines.log')));print('PASS',case,reason,flush=True)
 (O/'tests.json').write_text(json.dumps(dict(status='PASS',commit=c,cases=results,scope='Real capture.cpp request/poll/arm/r0v3_begin/admit and runtime T3436 coordinator; actual profile/segments/joint/frame/exit writers. T3350 scene/presentation/OS adapters; no NRO or physical run.'),indent=2))
 (O/'sources.json').write_text(json.dumps({gp:dict(commit=rev,sha256=hashlib.sha256((S/gp).read_bytes()).hexdigest())for gp,rev in pins.items()},indent=2))

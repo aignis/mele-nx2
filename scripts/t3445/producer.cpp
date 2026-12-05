@@ -65,7 +65,7 @@ int main(int argc,char**argv){
    assert(!unlink("sdmc:/switch/me1-r0v3.cfg"));assert(!mkfifo("sdmc:/switch/me1-r0v3.cfg",0600));
    std::thread presentation([]{lift_r0v3_poll_capture();});
    for(unsigned i=0;i<2000;++i){assert(lift_capture_cp_arm_snapshot(&a));if(a.state==LIFT_ARM_CONSUMED)break;std::this_thread::sleep_for(std::chrono::milliseconds(1));}
-   assert(a.state==LIFT_ARM_CONSUMED&&!a.admitted);std::ofstream("sdmc:/switch/me1-r0v3.cfg")<<"3\n";presentation.join();
+   assert(a.state==LIFT_ARM_CONSUMED&&!a.admitted);std::ofstream("sdmc:/switch/me1-r0v3.cfg")<<"3\n";presentation.join();assert(!unlink("sdmc:/switch/me1-r0v3.cfg"));std::ofstream("sdmc:/switch/me1-r0v3.cfg")<<"3\n";
   }else if(strcmp(argv[1],"unconsumed-timeout"))lift_r0v3_poll_capture();
   assert(lift_capture_cp_arm_snapshot(&a));
   if(!strcmp(argv[1],"reject")||!strcmp(argv[1],"bad-mode")||!strcmp(argv[1],"invalid-config")){assert(a.state==LIFT_ARM_REJECTED&&a.error);lift_off_bench_poll(101002);assert(!strcmp(lift_capture_phase_reason(),"arm_rejected"));}
