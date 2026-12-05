@@ -25,5 +25,5 @@ for p,v in d['selected']['switch'].items():assert h(p)==v
 lookup='_ZN11Blackbox1166LookupEmmbNS_8ResourceE'
 t=subprocess.check_output([T,'-d','--disassemble='+lookup,str(O/'switch-nx2.elf')],text=True)
 (O/'linked-blackbox-lookup.txt').write_text(t)
-a=t.split('<lift_diag_enabled>',1);assert len(a)==2 and re.search(r'\b(cbz|cbnz)\s+w0,',a[1].splitlines()[1])
+a=t.split('<lift_diag_enabled>',1);assert len(a)==2 and re.search(r'ccmp\s+w0, #0x0, #0x4, ne',a[1]) and re.search(r'\bb\.ne\b',a[1].splitlines()[3])
 print('PASS linked Lookup guard calls real provider and branches on w0')
