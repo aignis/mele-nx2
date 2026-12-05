@@ -1,0 +1,111 @@
+{
+  "task": "T3582",
+  "nro_sha256": "1eae7d72f98164d3b1bcde3912864687c532c76769c2748057851715953916bf",
+  "selection_sha256": "1d3ca338e0d47bd31daa2e069cad3c896f5d9b77cb85aa76c11ae406a5ae8f6e",
+  "evidence": [
+    {
+      "object": "out\\t3556\\lift_overlay.o",
+      "sha256": "5217354ae412532f3cef0f40149d4e4c12778d895ede1326b0fe33e8232d03d9",
+      "source_commit": "d62472d6b619230ffb138216b836d39f5b596e31",
+      "source_path": "scripts/t3556/frozen/runtime/switch/source/lift_overlay.c",
+      "evidence": [
+        {
+          "line": 125,
+          "text": " if(used<n && (autobench_revision() || lift_capture_exit_error()))snprintf(dst+used,n-used,\"\\nOFF %s\",lift_capture_exit_error()?\"Incompleta - ERROR E/S\":lift_capture_exit_closed()?\"Guardada\":\"Guardando\");"
+        }
+      ]
+    },
+    {
+      "object": "out\\t3264\\lift_off_bench.o",
+      "sha256": "dd7826bc93c1bc226bfdef94e9e500e37dc2e71b4fd505346e04d1e4d5d4b8f3",
+      "source_commit": "3e1a735c0907bc05d26fddff113fee4fc65f15db",
+      "source_path": "runtime/switch/source/lift_off_bench.c",
+      "evidence": [
+        {
+          "line": 23,
+          "text": " if(lift_telemetry_errno())lift_capture_io_report(\"off_prior_sampler_error\",lift_telemetry_errno());"
+        }
+      ]
+    },
+    {
+      "object": "out\\t3264\\lift_session.o",
+      "sha256": "00587d87e7d09abe380c9ace84abe0bc71f7390e89bc5d1c3e0b0b6084061b20",
+      "source_commit": "3e1a735c0907bc05d26fddff113fee4fc65f15db",
+      "source_path": "runtime/switch/source/lift_session.c",
+      "evidence": [
+        {
+          "line": 22,
+          "text": "static unsigned error_reports, writer_busy;"
+        },
+        {
+          "line": 108,
+          "text": "    __atomic_store_n(&telemetry_errno, code, __ATOMIC_RELEASE);"
+        },
+        {
+          "line": 111,
+          "text": "    fprintf(stderr, \"TELEMETRY_ERROR build=%s run=%s tick=%llu stage=%s errno=%d\\n\", session_build, session_run,"
+        },
+        {
+          "line": 119,
+          "text": "    if (__atomic_exchange_n(&writer_busy, 0, __ATOMIC_RELAXED)) telemetry_error(\"writer_busy\", EBUSY);"
+        },
+        {
+          "line": 167,
+          "text": "        __atomic_store_n(&writer_busy, 1, __ATOMIC_RELAXED);"
+        },
+        {
+          "line": 202,
+          "text": "        __atomic_store_n(&writer_busy, 1, __ATOMIC_RELAXED);"
+        },
+        {
+          "line": 301,
+          "text": "    if(__atomic_exchange_n(&writer_busy,0,__ATOMIC_RELAXED))telemetry_error(\"writer_busy\",EBUSY);"
+        }
+      ]
+    },
+    {
+      "object": "out\\t3216\\lift_capture_exit.o",
+      "sha256": "c7258acd2b9236b43d79559fbd1a8fbbcd28f919c71a52f52d00da1e97ed03d8",
+      "source_commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+      "source_path": "runtime/switch/source/lift_capture_exit.c",
+      "evidence": [
+        {
+          "line": 17,
+          "text": "  first_stage=stage;atomic_store_explicit(&first_error,cause?cause:EIO,memory_order_release);"
+        }
+      ]
+    },
+    {
+      "object": "out\\t3224\\switch\\r0v3_capture.o",
+      "sha256": "7f73db35735863ce2f128bae6a49c4678d5ffe5b6d0316035163767a8133c0e0",
+      "source_commit": "034781d134d53df15a88cfded2477379a4748428",
+      "source_path": "runtime/switch/source/t2736/capture.cpp",
+      "evidence": [
+        {
+          "line": 130,
+          "text": " if(lift_capture_exit_active()&&lift_capture_exit_error()){thread_local char failure_text[192];snprintf(failure_text,sizeof failure_text,\"Captura incompleta - %u/3\\n%s (error %d)\",ticket_capture.completed.load(),lift_capture_exit_error_stage(),lift_capture_exit_error());return failure_text;}"
+        },
+        {
+          "line": 258,
+          "text": "  lift_capture_io_report(\"joint_missing_C3_or_post_DONE_cut\",EINVAL);"
+        },
+        {
+          "line": 259,
+          "text": "  unsigned zero=0;failure.compare_exchange_strong(zero,16);visible=256+failure.load();"
+        }
+      ]
+    }
+  ],
+  "conclusions": [
+    "No numeric 16 is hardcoded in selected OFF overlay message. Exact displayed label/stage is needed.",
+    "Capture backend summary failure=16 means joint_missing_C3_or_post_DONE_cut; distinct from writer errno. It requires manual ticket capture started without final joint cut, not established for diagnosis OFF.",
+    "Displayed (error N) is lift_capture_exit_error: first reported cause or EIO fallback, plus first_stage. It may preserve stale errno from ferror; it is not automatically a kernel Result.",
+    "Session telemetry_errno stores latest report; first writer error requires first TELEMETRY_ERROR stage/errno and capture first_stage. EBUSY can arise in writer_busy guard but 16 alone does not establish that path.",
+    "OFF measurement cannot be certified from overlay number: require MARK/DONE elapsed>=100000ms, SAMPLER final=1 + relevant interval endpoints, RUN_END and writer errors."
+  ],
+  "pending": [
+    "E4 verified run paths/manifest and exact HUD wording; no physical originals read until delivered."
+  ],
+  "physical_cause": "UNKNOWN",
+  "recoverable_measurement": "UNDETERMINED_WAITING_VERIFIED_ORIGINALS"
+}
