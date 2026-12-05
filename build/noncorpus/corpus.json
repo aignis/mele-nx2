@@ -470,5 +470,10 @@
   },
   "scope": "Closed selected guest corpus and guest module metadata; hash-only inheritance; never regenerate",
   "historical_census_count": 402,
-  "additional_selected_count": 64
+  "additional_selected_count": 64,
+  "membership_evidence": {
+    "recipe": "build/noncorpus/check_corpus.py",
+    "output": "out/t3622/r1/corpus-membership.json",
+    "basis": "Pinned historical 466-member corpus ledger plus three selected corpus replacements; exact assembly source, compile receipts and control object hashes, not filename classification"
+  }
 }
