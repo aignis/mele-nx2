@@ -4,11 +4,17 @@ import subprocess,hashlib,json
 R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3537'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 obj=json.loads((O/'objects.json').read_text());assert sha(obj['path'])==obj['sha256'];assert sha(obj['receipt'])==obj['receipt_sha256'];assert sha(obj['archive'])==obj['archive_sha256'];test=json.loads((O/'directed.json').read_text());assert test['single_delta'] and test['synchronization_pass'] is False
-r=json.loads((R/'out/t3264/link-selection.json').read_text());oldarchive=r['archive']['archive'];assert r['archive']['archive_sha256']==obj['baseline_archive_sha256'];r['archive']={'archive':obj['archive'],'archive_sha256':obj['archive_sha256'],'backend':obj,'status':'EXPERIMENTAL_KNOWN_ASC_RISK_ACCEPTED_NO_SYNC_PASS'}
-# Preserve every selected OFF/autonomous runtime input from control; E2 uses these exact bytes.
+r=json.loads((R/'out/t3264/link-selection.json').read_text());oldarchive=r['archive']['archive'];assert r['archive']['archive_sha256']==obj['baseline_archive_sha256']
+def replace_archive(x):
+ if isinstance(x,str):return obj['archive'] if x==oldarchive else x
+ if isinstance(x,list):return [replace_archive(v)for v in x]
+ if isinstance(x,dict):return {replace_archive(k):replace_archive(v)for k,v in x.items()}
+ return x
+r=replace_archive(r)
+# Preserve selected OFF/autonomous runtime bytes; only library path and its digest change.
 for group,rows in r['selected'].items():
- for p,h in rows.items():
-  if p==oldarchive:rows[p]=h # archive selection is a separate field; do not silently mutate unrelated groups
+ if obj['archive'] in rows:rows[obj['archive']]=obj['archive_sha256']
+r['archive']={'archive':obj['archive'],'archive_sha256':obj['archive_sha256'],'backend':obj,'status':'EXPERIMENTAL_KNOWN_ASC_RISK_ACCEPTED_NO_SYNC_PASS'}
 r['source_manifests'].append('out/t3537/objects.json');(O/'link-selection.json').write_text(json.dumps(r,indent=2))
 audit=R/'out/133-savedata-names-isa/audit.py';assert sha(audit)=='0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c';p=subprocess.run(['python3',str(audit),obj['path'],str(O/'backend.cpp.o.isa.json')],capture_output=True,text=True);(O/'isa.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr;isa=json.loads((O/'backend.cpp.o.isa.json').read_text());assert not isa['prohibited'] and not isa['observed_sme_sve']
 # All compile flags preserve control identity macro. Do not equate it with actual candidate source identity.
