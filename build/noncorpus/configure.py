@@ -26,9 +26,11 @@ def main():
         assert read(pin)['commit'] == commit, 'new commit requires a fresh build root'
     else:
         assert not s.exists(), 'unidentified snapshot'
-        with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(git+['archive', commit, 'runtime', 'renderer', 'scripts', 'third_party']))) as archive:
+        with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(git+['archive', commit, 'runtime', 'renderer', 'scripts', 'third_party', 'build/noncorpus']))) as archive:
             archive.extractall(s, filter='data')
         save(pin, dict(commit=commit))
+    for path, digest in cfg.get('pins', {}).items():
+        assert sha(s/path) == digest, ('selected input pin mismatch', path)
     problems = list(cfg['unresolved']); seen = set(); units = []
     for row in cfg['sources']:
         source = row['source']
@@ -47,18 +49,35 @@ def main():
         compiler = cfg['toolchain']+('g++' if language == 'cxx' else 'gcc')
         flags = cfg['common']+profile['flags']+(profile[language] if path.suffix not in ['.s', '.S'] else [])
         flags += ['-I'+str(s/p) for p in cfg['includes']]+['-I'+p for p in cfg['sdk_includes']]
+        if source.endswith('nro_filelist.S'):
+            flags += ['-Wa,-I'+str(s/'runtime/switch/frozen_aux')]
         assert not any(x.startswith('-flto') for x in flags), 'LTO prohibited in phase 1'
         command = [compiler, *flags, '-MMD', '-MP', '-MF', str(dep), '-c', str(s/path), '-o', str(obj)]
         wrapper = s/'scripts/t1987/compile_with_receipt.py'
         invoke = [sys.executable, str(wrapper), '--object', str(obj), '--output-receipt', str(receipt), '--source-repo', str(root), '--source-commit', commit, '--source', source+'='+str(s/path), '--depfile', str(dep), '--depfile-repo-root', str(s), '--', *command]
-        units.append(dict(source=source, source_sha256=sha(s/path), object=str(obj), depfile=str(dep), receipt=str(receipt), command=command, invoke=invoke))
+        dependencies = []
+        if row.get('transform'):
+            generated = b/'generated'/path.name
+            generated.parent.mkdir(exist_ok=True)
+            script = s/'build/noncorpus/transform.py'
+            spec = dict(name=row['transform'], script=dict(git_path='build/noncorpus/transform.py', local_path=str(script)), inputs=[dict(git_path=source, local_path=str(s/path))], outputs=[str(generated)], command=[sys.executable, str(script), row['transform'], str(s/path), str(generated)])
+            specpath = b/'generated'/(path.name+'.transform.json')
+            save(specpath, spec)
+            command[command.index(str(s/path))] = str(generated)
+            split = invoke.index('--'); invoke = invoke[:split]+['--generated-source', str(generated), '--transform-spec', str(specpath)]+['--', *command]
+            dependencies = [str(script), str(specpath)]
+        if source.endswith('nro_filelist.S'):
+            filelist = 'runtime/switch/frozen_aux/filelist.txt'
+            split = invoke.index('--'); invoke[split:split] = ['--header', filelist+'='+str(s/filelist)]
+            dependencies.append(str(s/filelist))
+        units.append(dict(source=source, source_sha256=sha(s/path), object=str(obj), depfile=str(dep), receipt=str(receipt), command=command, invoke=invoke, dependencies=dependencies))
     manifest = dict(source_commit=commit, config_sha256=sha(cfgpath), reference_sha256=cfg['reference_nro_sha256'], variant=cfg['variant'], units=units, blockers=problems, complete=False, required_symbols=cfg['required_symbols'], corpus_regenerated=False, historical_objects_selected=False)
     save(e/'configured-inputs.json', manifest)
     graph = ['ninja_required_version = 1.10', 'rule compile', '  command = $cmd', '  depfile = $dep', '  deps = gcc', '  description = COMPILE $in', 'rule incomplete', '  command = python3 -c '+shlex.quote('raise SystemExit("source/link contract incomplete; see configured-inputs.json")')]
     outputs = []
     for u in units:
         outputs.append(esc(u['object']))
-        graph += ['build '+esc(u['object'])+' | '+esc(u['receipt'])+': compile '+esc(s/u['source'])+' | '+esc(s/'scripts/t1987/compile_with_receipt.py')+' '+esc(cfgpath), '  dep = '+esc(u['depfile']), '  cmd = '+shlex.join(u['invoke']).replace('$', '$$')]
+        graph += ['build '+esc(u['object'])+' | '+esc(u['receipt'])+': compile '+esc(s/u['source'])+' | '+esc(s/'scripts/t1987/compile_with_receipt.py')+' '+esc(cfgpath)+' '+ ' '.join(esc(p) for p in u['dependencies']), '  dep = '+esc(u['depfile']), '  cmd = '+shlex.join(u['invoke']).replace('$', '$$')]
     graph += ['build compiled: phony '+' '.join(outputs), 'build control: incomplete', 'default control']
     content = '\n'.join(graph)+'\n'; ninja = b/'build.ninja'
     if not ninja.exists() or ninja.read_text() != content: ninja.write_text(content)

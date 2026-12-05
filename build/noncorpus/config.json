@@ -6,7 +6,8 @@
     "name": "control",
     "diagnostic": "OFF",
     "duration_s": 100,
-    "automatic_exit": true
+    "automatic_exit": true,
+    "async_present": "OFF"
   },
   "toolchain": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-",
   "common": [
@@ -44,7 +45,8 @@
         "-DLIFT_T73_SIX_CORE",
         "-DLIFT_YIELD_QUOTA=4096",
         "-DLIFT_GFX=1",
-        "-DLIFT_VIDEOCORE"
+        "-DLIFT_VIDEOCORE",
+        "-DLIFT_EXPERIMENT_ASYNC_PRESENT=0"
       ]
     },
     "renderer": {
@@ -71,6 +73,10 @@
     }
   },
   "includes": [
+    "runtime/switch/frozen_aux/codex-imports/final",
+    "runtime/switch/frozen_aux/pd3-gen",
+    "runtime/switch/frozen_aux/lift-gen",
+    "third_party/shadps4_shader/include",
     "runtime/switch/source",
     "runtime/switch/profiler",
     "runtime/bare",
@@ -165,10 +171,11 @@
       "reason": null
     },
     {
-      "source": "bare_dispatch_guest.S",
+      "source": "runtime/bare/dispatch_guest.S",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "existing source transformation needs versioned declaration"
+      "status": "tracked",
+      "reason": null,
+      "transform": "dispatch"
     },
     {
       "source": "runtime/switch/source/crash_report.c",
@@ -177,16 +184,17 @@
       "reason": null
     },
     {
-      "source": "out/lift-gen/shims_gen.c",
+      "source": "runtime/switch/frozen_aux/lift-gen/shims_gen.c",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "status": "tracked",
+      "reason": null
     },
     {
-      "source": "sw_libm_shims.c",
+      "source": "runtime/bare/libm_shims.c",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "existing source transformation needs versioned declaration"
+      "status": "tracked",
+      "reason": null,
+      "transform": "guest_pointer"
     },
     {
       "source": "runtime/switch/source/lift_profile_integration.c",
@@ -273,10 +281,11 @@
       "reason": null
     },
     {
-      "source": "sw_threads_asm.S",
+      "source": "runtime/bare/threads.S",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "existing source transformation needs versioned declaration"
+      "status": "tracked",
+      "reason": null,
+      "transform": "normalize"
     },
     {
       "source": "runtime/switch/source/lift_fast_libc.c",
@@ -309,10 +318,10 @@
       "reason": null
     },
     {
-      "source": "out/codex-imports/final/import_map.c",
+      "source": "runtime/switch/frozen_aux/codex-imports/final/import_map.c",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "status": "tracked",
+      "reason": null
     },
     {
       "source": "runtime/switch/savedata/lift_savedata_psf.cpp",
@@ -327,10 +336,10 @@
       "reason": null
     },
     {
-      "source": "out/pd3-gen/import_ids.c",
+      "source": "runtime/switch/frozen_aux/pd3-gen/import_ids.c",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "status": "tracked",
+      "reason": null
     },
     {
       "source": "runtime/bare/bink_yield.S",
@@ -357,16 +366,16 @@
       "reason": null
     },
     {
-      "source": "out/pd3-gen/import_names.c",
+      "source": "runtime/switch/frozen_aux/pd3-gen/import_names.c",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "status": "tracked",
+      "reason": null
     },
     {
-      "source": "runtime/switch/build-133-savedata-names-ME1/dispatch_gen_patched.c",
+      "source": "runtime/switch/frozen_aux/selected/dispatch_gen_patched.c",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "status": "tracked",
+      "reason": null
     },
     {
       "source": "runtime/switch/source/lift_audio_diag.c",
@@ -417,10 +426,10 @@
       "reason": null
     },
     {
-      "source": "out/pd3-gen/objects_gen.c",
+      "source": "runtime/switch/frozen_aux/pd3-gen/objects_gen.c",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "status": "tracked",
+      "reason": null
     },
     {
       "source": "runtime/switch/source/lift_session.c",
@@ -435,10 +444,10 @@
       "reason": null
     },
     {
-      "source": "out/pd3-gen/imports_gen.c",
+      "source": "runtime/switch/frozen_aux/pd3-gen/imports_gen.c",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "status": "tracked",
+      "reason": null
     },
     {
       "source": "sw_gnm_driver.c",
@@ -459,10 +468,11 @@
       "reason": null
     },
     {
-      "source": "sw_heapwatch.c",
+      "source": "runtime/bare/heapwatch.c",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "existing source transformation needs versioned declaration"
+      "status": "tracked",
+      "reason": null,
+      "transform": "guest_pointer"
     },
     {
       "source": "runtime/switch/source/lift_rumble.c",
@@ -1625,14 +1635,14 @@
     {
       "source": "runtime/switch/source/lift_trace_capture.c",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "status": "tracked",
+      "reason": null
     },
     {
       "source": "runtime/switch/source/lift_trace_capture_switch.c",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "status": "tracked",
+      "reason": null
     },
     {
       "source": "runtime/switch/source/t2736/cpu_sample.cpp",
@@ -1673,8 +1683,8 @@
     {
       "source": "runtime/switch/source/lift_scene_switch.c",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "status": "tracked",
+      "reason": null
     },
     {
       "source": "runtime/switch/source/lift_job_memory.c",
@@ -1711,6 +1721,12 @@
       "profile": "runtime",
       "status": "tracked",
       "reason": null
+    },
+    {
+      "source": "runtime/switch/source/lift_async_present.c",
+      "profile": "runtime",
+      "status": "tracked",
+      "reason": null
     }
   ],
   "unresolved": [
@@ -1720,5 +1736,9 @@
     "SDK/driver/profiler archive source versus frozen SDK boundary must be explicit",
     "Closed corpus and metadata input inventory must be pinned independently; no generation",
     "Link order, wrappers, script and selected providers must be declared without historical object paths"
-  ]
+  ],
+  "pins": {
+    "runtime/switch/frozen_aux/selected/dispatch_gen_patched.c": "5bc51de691368406243d3541627469e19cd7a5e1473c3826ddf9dbbec669ea59",
+    "runtime/switch/frozen_aux/filelist.txt": "c15afad4113e0af864e0ab886c5b527a2629e7505c7e8aeea2dda72a93a59765"
+  }
 }
