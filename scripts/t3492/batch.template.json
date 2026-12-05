@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3264\\T3264-OFF-ME1.nro",
+      "remote": "/switch/T3264-OFF-ME1.nro",
+      "sha256": "92df15994906d3a939c3ea4fbbb4b57a7919f9cd1586b2e63cae67b8e746782f",
+      "bytes": 137326648
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3450\\GUIA-MATINAL.txt",
+      "remote": "/switch/GUIA-MATINAL.txt",
+      "sha256": "2e4543eb188045652e13eb27a1cb884f16475e0389e5ce811968058eec7a2b1a",
+      "bytes": 1702
+    }
+  ],
+  "require_off": true,
+  "verify_sizes": [
+    {
+      "remote": "/switch/T3264-OFF-ME1.nro",
+      "bytes": 137326648
+    },
+    {
+      "remote": "/switch/GUIA-MATINAL.txt",
+      "bytes": 1702
+    }
+  ],
+  "record_inventory": true,
+  "archive_inactive": [
+    "T3264-OFF-ME1.nro"
+  ],
+  "delivery_blocked": "T3492: awaiting E2/T3490 exact candidate identity and final gates; T3439/8f68c2ed forbidden",
+  "replacement_pending": {
+    "task": "T3490",
+    "name": null,
+    "sha256": null,
+    "bytes": null,
+    "final_gates": null
+  },
+  "test_template": {
+    "order": [
+      "T3264",
+      "Blackbox T3490 PENDING"
+    ],
+    "duration_seconds": 100,
+    "diagnostics": "OFF",
+    "autonomous": true,
+    "visible_progress": true,
+    "automatic_exit": true,
+    "delivery_authorized": false
+  }
+}
