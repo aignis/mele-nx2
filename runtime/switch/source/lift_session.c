@@ -158,8 +158,8 @@ void lift_session_log_line(const char *line) {
  lock(&profile_lock); if(telemetry_fd>=0)(void)telemetry_write(buf,(size_t)k); unlock(&profile_lock);
 }
 int lift_telemetry_errno(void) { return __atomic_load_n(&telemetry_errno, __ATOMIC_ACQUIRE); }
-const char *lift_session_build(void) { return session_active ? session_build : NULL; }
-const char *lift_session_run(void) { return session_active ? session_run : NULL; }
+const char *lift_session_build(void) { return session_build[0] ? session_build : NULL; }
+const char *lift_session_run(void) { return session_run[0] ? session_run : NULL; }
 int lift_session_append_audio(const char *data, unsigned long size, int final) {
     unsigned long limit = final ? AUDIO_LIMIT : AUDIO_LIMIT - AUDIO_FINAL_RESERVE;
     if (__atomic_exchange_n(&profile_lock, 1, __ATOMIC_ACQUIRE)) {
@@ -332,6 +332,7 @@ void lift_session_end(void) {
 int lift_session_start(const char *path,const char *build,uint64_t a,uint64_t b) {
     lift_session_boot_trace("start.enter",session_active,0,path);
     if(session_active) return 1;
+    if(lift_capture_exit_active()&&!lift_capture_exit_closed()){errno=EBUSY;return 0;}
     if(!path || !build || strlen(path)>=sizeof session_path || strlen(build)!=32) return 0;
     for(unsigned i=0;i<32;i++) if(!((build[i]>='0' && build[i]<='9') || (build[i]>='a' && build[i]<='f'))) return 0;
     strcpy(session_path,path); strcpy(session_build,build);
@@ -473,6 +474,7 @@ int lift_session_mark(const char*tag){
 int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t b){
  lift_session_boot_trace("reserve.enter",session_active,0,root);
  if(session_active)return 1;
+ if(lift_capture_exit_active()&&!lift_capture_exit_closed()){errno=EBUSY;return 0;}
  if(!root||!build||strlen(build)!=32){errno=EINVAL;return 0;}
  for(unsigned i=0;i<32;i++)if(!((build[i]>='0'&&build[i]<='9')||(build[i]>='a'&&build[i]<='f'))){errno=EINVAL;return 0;}
  char parent[320];int n=snprintf(parent,sizeof parent,"%s/%s",root,build);

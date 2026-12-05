@@ -1,3 +1,4 @@
+#include "../lift_capture_clock.h"
 #include "../lift_capture_exit.h"
 // SPDX-License-Identifier: MIT
 #include "t3018_profile.h"
@@ -14,8 +15,8 @@
 #include <unistd.h>
 namespace {
 unsigned mode{};std::atomic<uint64_t> omitted_events{},omitted_bytes{},clock_reads{};
-using Clock=std::chrono::steady_clock;
-uint64_t now(){++clock_reads;if(mode==2)return 0;return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now().time_since_epoch()).count();}
+
+uint64_t now(){++clock_reads;if(mode==2)return 0;return lift_capture_now_ns();}
 struct Row {uint64_t ticket{},ns{},segments{};unsigned frame{},route{},opcode{};bool used{};};
 std::array<Row,16384> rows;
 std::array<std::pair<uint64_t,uint64_t>,4096> bindings;
@@ -70,7 +71,7 @@ extern "C" void r0p_end() noexcept {
  if(!started.exchange(false))return;r0s_end_capture();
  {Guard g;for(auto& [id,c]:contexts){flush_context(c,g.t);c.active=false;}enabled=false;}
  std::lock_guard<std::mutex> g(lock);FILE* f=lift_capture_io_open(path.c_str(),"wx");if(!f){fprintf(stderr,"T3018 PROFILE_WRITE_FAILED %s\n",path.c_str());return;}
- fprintf(f,"{\"schema\":2,\"clock\":\"steady_clock_nanoseconds\",\"scope\":\"CP resumed wall time; includes blocking; not executed CPU or GPU time\",\"lost_detail_chunks\":%" PRIu64 ",\"unattributed_table_ns\":%" PRIu64 ",\"instrumentation_ns\":%" PRIu64 ",\"instrumentation_calls\":%" PRIu64 ",\"rows\":[",lost.load(),overflow_ns.load(),overhead.load(),calls.load());
+ fprintf(f,"{\"schema\":2,\"clock\":\"system_tick_nanoseconds\",\"scope\":\"CP resumed wall time; includes blocking; not executed CPU or GPU time\",\"lost_detail_chunks\":%" PRIu64 ",\"unattributed_table_ns\":%" PRIu64 ",\"instrumentation_ns\":%" PRIu64 ",\"instrumentation_calls\":%" PRIu64 ",\"rows\":[",lost.load(),overflow_ns.load(),overhead.load(),calls.load());
  bool comma=false;for(auto& r:rows)if(r.used){fprintf(f,"%s{\"ticket\":%" PRIu64 ",\"frame\":%u,\"route\":%u,\"opcode\":%u,\"ns\":%" PRIu64 ",\"segments\":%" PRIu64 "}",comma?",":"",r.ticket,r.frame,r.route,r.opcode,r.ns,r.segments);comma=true;}
  fprintf(f,"],\"frames\":[");for(unsigned i=0;i<4;++i)fprintf(f,"%s{\"frame\":%u,\"packets\":%" PRIu64 ",\"draws\":%" PRIu64 ",\"state_changes\":%" PRIu64 ",\"pipelines_created\":%" PRIu64 "}",i?",":"",i,counts[i][0].load(),counts[i][1].load(),counts[i][2].load(),counts[i][3].load());
  fprintf(f,"],\"ticket_counts\":[");bool tc_comma=false;for(auto& t:ticket_counts)for(unsigned frame=0;frame<4;++frame){bool used=false;for(auto& c:t.values[frame])used|=c.load()!=0;if(!used)continue;fprintf(f,"%s{\"ticket\":%" PRIu64 ",\"frame\":%u,\"packets\":%" PRIu64 ",\"draws\":%" PRIu64 ",\"state_changes\":%" PRIu64 ",\"pipelines_created\":%" PRIu64 "}",tc_comma?",":"",t.ticket,frame,t.values[frame][0].load(),t.values[frame][1].load(),t.values[frame][2].load(),t.values[frame][3].load());tc_comma=true;}fprintf(f,"]");
