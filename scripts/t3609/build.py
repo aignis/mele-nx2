@@ -1,0 +1,47 @@
+"""Rebuild only T3609 changed objects using selected historical command/header inputs."""
+import pathlib,subprocess,sys,json,importlib.util,hashlib,shutil
+R=pathlib.Path(sys.argv[1]);O=pathlib.Path(sys.argv[2]);O.mkdir(parents=True,exist_ok=True)
+W=pathlib.Path('/tmp/me1-build/t3609');W.mkdir(parents=True,exist_ok=True)
+B=O.parent;rev=subprocess.check_output(['git','-C',str(R),'rev-parse','HEAD'],text=True).strip()
+spec=importlib.util.spec_from_file_location('receipt',R/'scripts/t1987/compile_with_receipt.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+def blob(commit,path):return subprocess.check_output(['git','-C',str(R),'show',commit+':'+path])
+def build(name,old,src,extra=[]):
+ h=json.loads((B/old).read_text());maps={};inputs=[]
+ for rec in h['headers']:
+  if rec['origin']!='git':continue
+  gp=rec['git_path'];orig=rec['local_path'];p=W/'inputs'/orig.lstrip('/');p.parent.mkdir(parents=True,exist_ok=True)
+  commit=rec['commit']
+  # Only changed inline identity helper belongs to this task; all other historical headers remain frozen.
+  if gp=='renderer/base133/base/video_core/amdgpu/liverpool.h':commit=rev
+  p.write_bytes(blob(commit,gp));maps[orig]=str(p);inputs.append(m._record_git_file_before(str(R),commit,gp,str(p)))
+ source=R/src;obj=W/(name+'.o');dep=W/(name+'.d');cmd=[];oldcmd=h['command'];i=0
+ while i<len(oldcmd):
+  x=oldcmd[i]
+  if x in ['-o','-MF']:
+   cmd.extend([x,str(obj if x=='-o' else dep)]);i+=2;continue
+  if x==h['sources'][0]['local_path']:x=str(source)
+  elif x.startswith('-I'):
+   d=x[2:]
+   if any(p.startswith(d.rstrip('/')+'/') for p in maps):x='-I'+str(W/'inputs'/d.lstrip('/'))
+  elif x.startswith('-DR0V3_SOURCE_COMMIT='):pass # preserve selected hook identity macro
+  cmd.append(x);i+=1
+ if '-MF' not in cmd:cmd+=['-MMD','-MF',str(dep)]
+ cmd[1:1]=['-I'+str(R/'runtime/switch/source')]+extra
+ rec,rc,out,err=m.compile_with_receipt(object_path=str(obj),receipt_path=str(O/(name+'.o.receipt.json')),command=cmd,source_repo=str(R),source_commit=rev,sources=[(src,str(source))],depfile=str(dep))
+ (O/(name+'.log')).write_text(out+err)
+ if rc:print(err[-6000:]);raise SystemExit(rc)
+ # Compilation-generated receipt records historical headers against their own immutable commits.
+ for x in inputs:m._finalize_file_after(x)
+ rec['headers']=inputs
+ rec['receipt_digest_sha256']=m.compute_receipt_digest(rec)
+ (O/(name+'.o.receipt.json')).write_text(json.dumps(rec,indent=2))
+ shutil.copyfile(obj,O/(name+'.o'));print(name,rec['object']['sha256'],flush=True)
+ return rec
+rows=[]
+for name,old,src,extra in [
+ ('lift_videoout','t2309-f3/lift_videoout.o.receipt.json','runtime/switch/source/lift_videoout.c',[]),
+ ('lift_videocore_bridge','t2309-f3/lift_videocore_bridge.o.receipt.json','runtime/switch/source/lift_videocore_bridge.c',[]),
+ ('lift_async_present_off','t2309-f3/lift_videoout.o.receipt.json','runtime/switch/source/lift_async_present.c',[]),
+ ('lift_async_present_on','t2309-f3/lift_videoout.o.receipt.json','runtime/switch/source/lift_async_present.c',['-DLIFT_EXPERIMENT_ASYNC_PRESENT=1']),
+ ('backend.cpp','t3179/backend.cpp.o.receipt.json','renderer/base133/layers/01/backend.cpp',[])]:rows.append(build(name,old,src,extra))
+(O/'objects.json').write_text(json.dumps(dict(commit=rev,objects=[x['object'] for x in rows],base='T3597 selected F4+Blackbox; replacements only, CP T3606 untouched',guest_memory='UNPROTECTED: indirect/ASC/descriptors/resources/imported memory',limits='No NRO, ELF, graphics or performance validation'),indent=2))
