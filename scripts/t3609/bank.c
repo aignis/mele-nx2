@@ -32,9 +32,10 @@ int main(void){
  assert(pthread_mutex_trylock(&bridge)==EBUSY);
  /* Cycle 2: external CPU flags stay runnable while both reference locks are held. */
  indirect=42;allow_cp=1;usleep(10000);assert(!events && labels);
- pthread_t closer;assert(!pthread_create(&closer,0,close_worker,0));
+ pthread_t closer,closer2;assert(!pthread_create(&closer,0,close_worker,0));
  while(!closing)usleep(100);usleep(10000);assert(closing==1 && !finished);
- allow_asc=1;pthread_join(closer,0);
+ assert(!pthread_create(&closer2,0,close_worker,0));
+ allow_asc=1;pthread_join(closer,0);pthread_join(closer2,0);
  assert(finished && events==1 && !labels && seen==42);
  assert(lift_async_present_submit(&p,done)==-ECANCELED);
  lift_async_present_close();

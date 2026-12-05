@@ -11,7 +11,7 @@ extern void lift_render_flip_at(int32_t,int64_t,uint64_t);
 static pthread_mutex_t mutex=PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t cv=PTHREAD_COND_INITIALIZER;
 static pthread_t worker;
-static int created,busy,handed,stopping,failed;
+static int created,busy,handed,stopping,failed,joining,joined;
 static LiftAsyncPresent request;
 static LiftAsyncComplete complete;
 static _Thread_local int servicing,result;
@@ -57,7 +57,10 @@ void lift_async_present_drain(void){
  pthread_mutex_lock(&mutex);while(busy)pthread_cond_wait(&cv,&mutex);pthread_mutex_unlock(&mutex);
 }
 void lift_async_present_close(void){
- if(servicing || (created && lift_vc_is_cp_thread())){fprintf(stderr,"T3609 invalid coordinator close from CP/service\n");abort();}
- pthread_mutex_lock(&mutex);stopping=1;pthread_cond_broadcast(&cv);int join=created;created=0;pthread_mutex_unlock(&mutex);
+ if(servicing || (LIFT_EXPERIMENT_ASYNC_PRESENT && lift_vc_is_cp_thread())){fprintf(stderr,"T3609 invalid coordinator close from CP/service\n");abort();}
+ pthread_mutex_lock(&mutex);
+ if(joining){while(!joined)pthread_cond_wait(&cv,&mutex);pthread_mutex_unlock(&mutex);return;}
+ joining=1;stopping=1;pthread_cond_broadcast(&cv);int join=created;pthread_mutex_unlock(&mutex);
  if(join)pthread_join(worker,NULL);
+ pthread_mutex_lock(&mutex);joined=1;pthread_cond_broadcast(&cv);pthread_mutex_unlock(&mutex);
 }
