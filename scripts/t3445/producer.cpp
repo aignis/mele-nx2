@@ -87,6 +87,7 @@ int main(int argc,char**argv){
  if(drain){assert(!lift_capture_exit_closed());lift_off_bench_poll(101002);lift_off_bench_poll(111003);assert(lift_capture_phase()==LIFT_CAPTURE_FAILED);lift_joint_present_end(1,103,1);}
  for(unsigned i=0;i<2000&&!lift_capture_exit_closed();++i)std::this_thread::sleep_for(std::chrono::milliseconds(1));
  count(11,11,11,0);assert(lift_capture_exit_closed());assert(!!lift_capture_exit_error()==arm_negative);
+ if(!arm_negative)lift_off_bench_poll(101003);
  lift_off_bench_poll(132000);lift_r0v3_stop();
  LiftCaptureArm retained{};assert(lift_capture_cp_arm_snapshot(&retained));assert(retained.generation==lift_capture_reserved_generation());assert(retained.admitted==(arm_negative?0:3));assert(!lift_capture_exit_poll(132000));assert(final_count==1);lift_capture_exit_presented(132000);assert(lift_capture_exit_poll(134000)&&lift_capture_exit_poll(134001)&&final_count==1);
  FILE*f=fopen("counters.json","w");fprintf(f,"{\"expected\":11,\"started\":11,\"finished\":11,\"opened\":0,\"finalize\":%u,\"error\":%d}\n",final_count,lift_capture_exit_error());fclose(f);puts("PASS real producer: expected=11 started=11 finished=11 opened=0 finalize=1");
