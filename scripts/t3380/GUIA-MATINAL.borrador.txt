@@ -1,0 +1,21 @@
+GUIA DE PROXIMA TANDA - PREPARACION BLOQUEADA; SIN FTP NI PETICION FISICA.
+Decisiones #877-#880: rendimiento y captura CP son ejecuciones separadas. Banco PC para CPU y arranque; validacion grafica en Switch. No exigir PASS grafico PC/QEMU ni usar #863 como bloqueo de esta validacion fisica.
+
+RENDIMIENTO
+Orden identificado: control F4 T3264 -> Blackbox T3490 -> F1 solo cuando reciba identidad y puertas. Otras candidatas solo si son elegibles y las incorpora el orquestador. No entregar el control solo (#873).
+Control: /switch/T3264-OFF-ME1.nro; SHA256 92df15994906d3a939c3ea4fbbb4b57a7919f9cd1586b2e63cae67b8e746782f; 137326648 bytes.
+Blackbox lista: /switch/T3490-BLACKBOX-AUTO-ME1.nro; SHA256 af2f789623005a4951752c05cb66d82a583bc5f001ee8337f4413cff2e65caee; 137322552 bytes.
+Puertas Blackbox: T3499 revision referenciada por orquestador; T3500 ISA incremental; T3501 legibilidad vinculada (banco sintetico); T3502 evidencia dirigida/Vulkan nativo; T3509 misma asercion VulkanResultCheck=-3 en EnumeratePhysicalDevices:45 y aborto comun, seguido de SIGSEGV secundario en _write_r leyendo 0x20. Excepcion #872; NO PASS grafico QEMU. Control rc=0 por svcExitProcess tampoco es PASS. Procedencia PARTIAL_DIAGNOSTIC, sin aceptacion fisica.
+F1: nombre, SHA256, tamano y puertas PENDIENTES. No incluida en files ni en la lista de subida hasta acreditarlos.
+Mismo guardado Normandy, camara, alimentacion, modo y relojes efectivos. Diagnostico OFF; cada ejecucion mide 100 s autonomos, muestra progreso con menu cerrado, guarda resultado y vuelve automaticamente al lanzador. Informar ms/publicacion; no llamar FPS de cuadros nuevos sin acreditarlos.
+Para las opciones identificadas: HUD ZL+ZR+Minus 1 s > Opciones > Marcar tramo [A] UNA vez; cerrar B antes de 5 s. No repetir marca. Aplicar a F1 solo tras confirmar su ruta en su recibo final. Conservar errores y parciales.
+
+CAPTURA CP - EJECUCION DIAGNOSTICA SEPARADA
+Identidad exacta, puertas y protocolo operativo PENDIENTES del responsable de captura. No reutilizar el NRO ni la marca de rendimiento como captura CP.
+Antes de incluirla: vincular nombre, SHA256, tamano, check_nro, revision, ISA y pruebas dirigidas; adjuntar sus instrucciones concretas de activacion/marca, progreso, cierre y lista de archivos. Sin esos datos no publicar pasos de botones ni nombres de archivos supuestos.
+Una vez identificada, ejecutar su protocolo propio en Switch; conservar archivos originales de CP/tickets/esperas/CPU y metadatos de run/seq conforme a su recibo. Recoger tambien errores y adquisiciones incompletas; no declarar captura integral ni contexto completo sin evidencia. La ausencia de diagnostico completo no bloquea la tanda de rendimiento.
+
+RECOGIDA Y ENTREGA
+E4 verifica identidades locales antes de subir y SIZE remoto despues mediante tools/sw2_ftp. Preservar referencia 133, control y todos los NRO elegibles de la guia activa en archive_inactive. Incorporar F1 y captura a esa lista solo con identidad definitiva.
+Tras confirmar fin de cada ejecucion, recoger sus originales con tools/sw2_ftp, verificar tamanos/hashes y archivar el run de /me1/runs a /me1/runs-old mediante RNFR/RNTO, sin borrar. Mantener rendimiento y diagnostico separados por build/run; restaurar configuraciones y verificar OFF al terminar.
+FTP PENDIENTE de candidatos y autorizacion final explicita del orquestador; este borrador no autoriza entrega. Blackbox queda preparada sin esperar al diagnostico completo. T3439/8f68c2ed sigue retirada y prohibida.
