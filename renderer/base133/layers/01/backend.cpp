@@ -1,7 +1,6 @@
 #include "t2736_hooks.h"
 #include "t2004_owned_submit.h"
 #include "t3059_present.h"
-#include "lift_joint_capture.h"
 #include "blackbox116.h"
 #include "candidate115.h"
 #include "t1285_snapshot.h"
@@ -9,14 +8,10 @@
 #ifndef T8B_SUBMIT_TEST
 #include "t633_resolution_measure.h"
 #include "t8_hud_measurements.h"
-#include "t3312_settings.h"
-#include "t3333_present_cuts.h"
-#include "t3348_settings_phases.h"
 extern "C" unsigned lift_resolution_hud_status(void) __attribute__((weak));
 namespace {
 std::mutex hud_measurement_mutex;
 T8HudMeasurements hud_measurement_cache;
-T3312::Observed settings_observed;
 uint64_t hud_sample_ns{}, hud_publish_ns{};
 void PublishHudPass() {
  const auto& c=T633::collector;
@@ -28,15 +23,8 @@ void PublishHudPass() {
   hud_measurement_cache.scene_origin=3; // bounded first pass, never inferred scene
   hud_measurement_cache.draw_ordinal=p.ordinal; hud_sample_ns=p.ns;
   hud_measurement_cache.valid|=T8HudScene;
-  settings_observed.pass_width=hud_measurement_cache.scene_width;settings_observed.pass_height=hud_measurement_cache.scene_height;
-  settings_observed.pass_origin=3;settings_observed.pass_ns=p.ns;
  }
 }
-}
-extern "C" int lift_vc_renderer_settings_snapshot(LiftRendererSettings* out){
- return T3312::Read(out,T8::Profile::Now(),t8_diag_settings_snapshot,
- [](LiftRendererRuntimeSettings* r){return lift_runtime_renderer_settings_snapshot?lift_runtime_renderer_settings_snapshot(r):0;},
- []{std::lock_guard lock(hud_measurement_mutex);return settings_observed;});
 }
 extern "C" int t8_hud_measurements_snapshot(T8HudMeasurements* out) {
  if(!out || out->size!=sizeof(*out) || out->version!=1)return 0;
@@ -97,9 +85,6 @@ extern "C" int t8_hud_measurements_snapshot(T8HudMeasurements* out) {
 #include <vk_mem_alloc.h>
 #include "t8_fps_hud.h"
 #include "t961_progress.h"
-#ifdef __SWITCH__
-#include "t3298_readback.h"
-#endif
 #include "t488_present_slots.h"
 // Strong entry point allows archive verification of the T488 present policy.
 extern "C" __attribute__((noinline)) bool t488_present_requires_finish(unsigned images, bool eop_finish) {
@@ -246,7 +231,7 @@ struct Context {
  std::jthread cache_writer;
  T2004::Queue<AmdGpu::Liverpool> pending;
  void wait_pending(){pending.Wait(*gpu);}
- void wait_pending(T3059::Frame& frame){frame.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t ticket){lift_joint_wait(ticket);return frame.WaitTicket(ticket,[&]{LiftFrameWaitScope wait(LF_TICKET,ticket);return g.WaitSubmitTicket(ticket);});});}
+ void wait_pending(T3059::Frame& frame){frame.stage=2;pending.Wait(*gpu,[&](auto& g,uint64_t ticket){lift_joint_wait(ticket);return frame.WaitTicket(ticket,[&]{return g.WaitSubmitTicket(ticket);});});}
  void drain(){
   wait_pending();
   if(gpu){gpu->SubmitDone();
@@ -254,7 +239,7 @@ struct Context {
    std::optional<std::jthread> concurrent_done;
    if(std::getenv("T8_CONCURRENT_SUBMIT_DONE")) concurrent_done.emplace([p=gpu.get()]{std::this_thread::sleep_for(std::chrono::milliseconds(5));p->SubmitDone();});
 #endif
-   {T8::Profile::Scope timer{wait_gpu_idle_ns}; {LiftFrameWaitScope wait(LF_GPU);gpu->WaitGpuIdle();}}
+   {T8::Profile::Scope timer{wait_gpu_idle_ns}; gpu->WaitGpuIdle();}
 #ifdef T8_DRAIN_TEST
    if(concurrent_done) concurrent_done->join();
    if(gpu->DrainEarlyForTest()){std::fprintf(stderr,"T8_DRAIN_EARLY_RETURN\n");throw std::runtime_error("CP tail still active after WaitGpuIdle");}
@@ -266,7 +251,7 @@ struct Context {
     rasterizer->Flush();
    });
    callbacks_done->acquire();
-   {LiftFrameWaitScope wait(LF_GPU);gpu->WaitGpuIdle();}
+   gpu->WaitGpuIdle();
    T8::Profile::Scope timer{finish_ns};rasterizer->Finish();
    presents.Drained();
   }
@@ -298,7 +283,7 @@ static void startup_progress(void* opaque,const T791::Progress& progress,const c
   Blackbox116::Command(cmd).pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
   Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);
   scheduler.Flush(submit);scheduler.Finish(); // startup staging reuse is synchronous
-  {LiftFrameLock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"startup presentation failed");}
+  {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"startup presentation failed");}
   c.startup_ns=now;c.startup_final=final;
  }catch(...){c.startup_error=std::current_exception();}
 }
@@ -310,7 +295,7 @@ struct ApiLock {
  explicit ApiLock(std::mutex& mutex):lock(mutex,std::defer_lock){
   if(lock.try_lock())return;
   const auto t=T8::Profile::Now();api_fail.fetch_add(1,std::memory_order_relaxed);
-  {LiftFrameWaitScope wait(LF_LOCK,(uintptr_t)&mutex);lock.lock();}api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
+  lock.lock();api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
  }
 };
 std::mutex api_mutex;
@@ -426,8 +411,7 @@ static void apply_invalidations(Context& c,bool close=false){
  }); } catch(...) { c.faulted=true; throw; }
 }
 extern "C" void lift_capture_observe_phase(unsigned,uint64_t);
-static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display,bool* displayed=nullptr,uint64_t* host_sequence=nullptr){
- T3348::Observe();
+static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display){
  static bool menu_witness=false;if(!menu_witness){menu_witness=true;lift_capture_observe_phase(0,T8::FpsHud::State::NowNs());}
  require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
  const auto& r=*c.buffers[index];
@@ -439,10 +423,6 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   VideoCore::TextureCache::ImageDesc desc(r.group,r.address);auto& cache=c.rasterizer->GetTextureCache();auto id=cache.FindImage(desc);cache.UpdateImage(id);auto& image=cache.GetImage(id);
   auto& out=prepare_output(c,image,videoout_format(r.group.attrib.pixel_format),slot);auto& scheduler=*c.scheduler;
   out_ptr=&out;
-  {std::lock_guard lock(hud_measurement_mutex);settings_observed.output_width=out.width;settings_observed.output_height=out.height;settings_observed.output_ns=T8::Profile::Now();}
-#ifdef __SWITCH__
-  if(display)switch_scene_readback(*c.instance,scheduler,vk::Image(out.image),out.format,out.width,out.height,c.presents.sequence+1,T8::FpsHud::State::NowNs());
-#endif
 #ifdef T8B_NATIVE_DIAGNOSTICS
   std::fprintf(stderr,"T8_DRAIN_IMAGE op=%s image_id=%u uid=%llu guest=%llx src_fmt=%u out_fmt=%u image=%llx cmdbuf=%llx\n",diagnostic,id.index,(unsigned long long)image.image_uid,(unsigned long long)r.address,unsigned(image.info.pixel_format),unsigned(out.format),(unsigned long long)std::bit_cast<uint64_t>(VkImage(image.GetImage())),(unsigned long long)std::bit_cast<uint64_t>(VkCommandBuffer(scheduler.CommandBuffer())));
 #endif
@@ -469,8 +449,9 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);const u64 submit_tick=scheduler.CurrentTick();scheduler.Flush(submit);c.presents.Submitted(submit_tick);
   if(t488_present_requires_finish(swapchain.GetImageCount(),T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH)){ T8::Profile::FinishScope site{T8::Profile::FinishSite::Present}; scheduler.Finish(); c.presents.Drained(); }
  });
- {LiftFrameLock lock{Vulkan::Scheduler::submit_mutex};const bool success=swapchain.Present();c.presents.Presented(success);require(success,"swapchain presentation failed");if(displayed)*displayed=true;if(host_sequence)*host_sequence=c.presents.sequence;}
+ {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
  if(c.hud_slots[slot])c.hud_slots[slot]->state.Presented(T8::FpsHud::State::NowNs());
+ c.presents.Presented();
  c.startup_hud.reset(); // last startup image remains displayed until this first guest frame
 }
 } // namespace
@@ -583,22 +564,12 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
  return lift_vc_submit_gfx_capture(dcbs,nd,ccbs,nc,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr);
 }
 #ifndef T8B_SUBMIT_TEST
-static std::mutex presentation_mutex;
-static uint64_t presentation_generation=1,presentation_sequence=0,presentation_host_sequence=0;
-static int present_impl(uint32_t index,uint64_t flip_arg,const LiftVcFlip* flip){
- LiftFrameLock serial(presentation_mutex);
- const uint64_t generation=flip?flip->generation:presentation_generation;
- const uint64_t sequence=flip?flip->sequence:++presentation_sequence;
- if(!T8::Profile::snapshots.CanPresent(generation,sequence))return -EALREADY;
- if(flip){presentation_generation=generation;presentation_sequence=sequence;}
- const bool blank=flip && flip->index==-1;
- bool image_presented=false;
-
+extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  auto measurement=T3059::Begin(T8::Profile::Now);measurement.stage=1;
  LiftVcProfile delta{};
  lift_joint_present_begin(measurement.generation,measurement.frame);
- const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);if(blank){c.wait_pending(measurement);measurement.stage=5;return;}require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{{LiftFrameWaitScope wait(LF_GPU);c.gpu->WaitGpuIdle();}});measurement.stage=4;
-  output_buffer(c,index,"present",true,&image_presented,&presentation_host_sequence);
+ const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);/* T3537/#882 experimental: global present CP drain omitted; ASC risk accepted. */measurement.stage=4;
+  output_buffer(c,index,"present",true);
   T3077::Frame();
   T2736::Emit(RV_FRAME);
   VideoCore::DirtyScanner::Counters dc{};
@@ -651,21 +622,8 @@ static int present_impl(uint32_t index,uint64_t flip_arg,const LiftVcFlip* flip)
    c.cache_boundary=true;measurement.stage=5;
  });
  auto identity=T3059::End(measurement,present_result);
- T8::Profile::snapshots.PublishOutcome(delta,identity.generation,identity.id,identity.state,generation,sequence,blank,blank?present_result==0:image_presented,presentation_host_sequence);
+ T8::Profile::snapshots.PublishPresent(delta,identity.generation,identity.id,identity.state);
  lift_joint_present_end(identity.generation,identity.id,identity.state);return present_result;
-}
-extern "C" int lift_vc_present(uint32_t index,uint64_t arg){return present_impl(index,arg,nullptr);}
-extern "C" int lift_vc_present_flip(uint32_t index,uint64_t arg,const LiftVcFlip* flip,LiftVcFlipDone done){
- if(!flip || !done)return -EINVAL;
- if(index!=(uint32_t)flip->index || arg!=(uint64_t)flip->arg){done(flip,0,0,0);return -EINVAL;}
- const auto value=*flip;
- const int rc=present_impl(index,arg,&value);
- done(&value,rc==0,0,0); // no fabricated CP ticket or wait association
- return rc;
-}
-extern "C" int lift_vc_presentation_snapshot(LiftVcPresentationSnapshot* out){
- if(!out || out->size!=sizeof(*out) || out->version!=1)return 0;
- return T8::Profile::snapshots.ReadPresentation(*out);
 }
 extern "C" void lift_vc_note_fast_invalidation(void){ ++T400::fast; }
 extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
@@ -703,9 +661,9 @@ extern "C" int lift_vc_profile_error_snapshot(LiftVcProfileError* out){
 }
 extern "C" int lift_capture_present_trace_adopt(){std::lock_guard g(T3059::mutex);T3059::capture_tracked=true;return lift_capture_io_adopt(T3059::file);}
 extern "C" void lift_vc_present_mark(){T3059::Mark();}
-extern "C" void lift_vc_present_close(){{std::lock_guard g(T3059::mutex);if(T3059::file){T3333::Write(T3059::file);T3348::Observe();T3348::Write(T3059::file);}}T3059::Close();}
+extern "C" void lift_vc_present_close(){T3059::Close();}
 extern "C" int lift_vc_present_boundary(uint64_t* id){return id && T3059::Boundary(id);}
-extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot* out){if(!out)return 0;T3348::Observe();T3333::Observe();return T8::Profile::snapshots.ReadPresent(*out);}
+extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot* out){return out && T8::Profile::snapshots.ReadPresent(*out);}
 extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
  return out && T8::Profile::snapshots.Read(*out);
 }
