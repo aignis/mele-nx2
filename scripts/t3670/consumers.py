@@ -1,7 +1,7 @@
 ﻿import json,hashlib,subprocess
 from pathlib import Path
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');p=W/'build/noncorpus/config.json';c=json.loads(p.read_text());records=[]
-for task,name in [('t3224/switch','r0v3_capture'),('t3228','t3187_frame')]:
+for task,name in [('t3224/switch','r0v3_capture'),('t3228','t3187_frame'),('t3216','t3161_joint')]:
  rec=json.loads((R/'out'/task/(name+'.o.receipt.json')).read_text());root=Path('runtime/switch/source/selected/t3670')/name;files=[]
  for item in rec['sources']+rec['headers']:
   if item['origin']!='git':continue
@@ -13,3 +13,4 @@ for task,name in [('t3224/switch','r0v3_capture'),('t3228','t3187_frame')]:
   clean.append(flags[i]);i+=1
  row['flags_template']=clean;row['extra_flags_template']=['-include','{source}/'+(root/'t8_guest_memory.h').as_posix()]+[f for f in rec['command'] if f.startswith('-DR0V3_SOURCE_COMMIT=')];records.append(dict(name=name,reference_receipt=str(R/'out'/task/(name+'.o.receipt.json')),files=files))
 p.write_text(json.dumps(c,indent=2)+'\n');(W/'build/noncorpus/autonomy-consumers.json').write_text(json.dumps(records,indent=2)+'\n')
+
