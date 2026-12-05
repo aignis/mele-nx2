@@ -1,4 +1,5 @@
 #include "lift_async_present.h"
+#include "lift_overlap.h"
 /* SPDX-License-Identifier: MIT */
 #include "lift_videocore_bridge.h"
 #include "lift_render_job.h"
@@ -23,10 +24,12 @@ static uint64_t bridge_now(void) {
 #endif
 }
 static void bridge_acquire(void) {
- if(TRY_LOCK())return;
+ lift_overlap_dependency(OV_BRIDGE_BEGIN);
+ if(TRY_LOCK()){lift_overlap_event(OV_BRIDGE_END,0);return;}
  uint64_t t=bridge_now();
  __atomic_fetch_add(&bridge_fail,1,__ATOMIC_RELAXED);
  BLOCK_LOCK();
+ lift_overlap_event(OV_BRIDGE_END,0);
  __atomic_fetch_add(&bridge_wait_ns,bridge_now()-t,__ATOMIC_RELAXED);
 }
 #define LOCK() bridge_acquire()

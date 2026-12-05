@@ -1,3 +1,4 @@
+#include "lift_overlap.h"
 extern "C" void lift_async_present_handoff(void);
 #include "t2736_hooks.h"
 #include "t2004_owned_submit.h"
@@ -294,9 +295,10 @@ uint64_t last_flip_ns=0;
 struct ApiLock {
  std::unique_lock<std::mutex> lock;
  explicit ApiLock(std::mutex& mutex):lock(mutex,std::defer_lock){
-  if(lock.try_lock())return;
+  lift_overlap_dependency(OV_API_BEGIN);
+  if(lock.try_lock()){lift_overlap_event(OV_API_END,0);return;}
   const auto t=T8::Profile::Now();api_fail.fetch_add(1,std::memory_order_relaxed);
-  lock.lock();api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
+  lock.lock();lift_overlap_event(OV_API_END,0);api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
  }
 };
 std::mutex api_mutex;
