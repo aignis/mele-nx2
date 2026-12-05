@@ -17,7 +17,6 @@
 #ifndef LIFT_RENDER_JOB_H
 #define LIFT_RENDER_JOB_H
 #include <stdint.h>
-#include "lift_videocore_abi.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -38,8 +37,6 @@ typedef struct {
     const uint8_t *guest;        /* guest address A is guest[A] */
     uint64_t guest_size;
     uint32_t incident_dialog;   /* records the first flip after an IME close or Term */
-    LiftVcFlip flip;
-    LiftVcFlipDone flip_done;
 } LiftRenderJob;
 
 typedef void (*LiftRenderSink)(const LiftRenderJob *job, void *user);
@@ -49,7 +46,6 @@ void lift_render_set_guest(const uint8_t *guest, uint64_t guest_size);
 void lift_render_note_pm4(uint64_t addr, uint32_t dwords);
 void lift_render_flip(int32_t buffer_index, int64_t flip_arg);
 void lift_render_flip_at(int32_t buffer_index,int64_t flip_arg,uint64_t addr); /* atomic address+job capture */
-void lift_render_flip_signal(const LiftVcFlip*, uint64_t addr, LiftVcFlipDone);
 void lift_render_set_flip_addr(uint64_t addr);   /* VideoOut: address of the buffer of the next lift_render_flip */
 /* Counters for diagnostics/tests. */
 uint64_t lift_render_flips(void);

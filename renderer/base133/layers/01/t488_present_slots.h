@@ -11,7 +11,7 @@ struct PresentSlots {
  template<class Wait> void Acquire(Wait wait) { auto& tick=ticks[Slot()]; if(tick) wait(tick); tick=0; }
  void Submitted(uint64_t tick) { ticks[Slot()]=tick; }
  void Drained() { ticks.fill(0); }
- void Presented(bool success=true) { if(success)++sequence; }
+ void Presented() { ++sequence; }
 };
 inline bool RequiresFinish(unsigned images, bool eop_finish) { return images<2 || eop_finish; }
 }

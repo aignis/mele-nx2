@@ -123,6 +123,7 @@ public:
         rasterizer = rasterizer_;
     }
 
+    bool IsCpThread() const { return std::this_thread::get_id() == gpu_id; }
     template <bool wait_done = false>
     void SendCommand(auto&& func) {
         if (std::this_thread::get_id() == gpu_id) {
