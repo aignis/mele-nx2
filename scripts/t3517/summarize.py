@@ -1,0 +1,13 @@
+from pathlib import Path
+import subprocess, json, statistics, hashlib, types
+O=Path('/mnt/v/masseffect/me1-sw2/out/t3517')
+base='1322890a6d28708e1c55879b2825b3227c39711c'
+flags=json.loads((O/'flags.json').read_text())
+p=types.SimpleNamespace(stdout=(O/'result.log').read_text())
+
+rows=[list(map(float,l.split()[2:])) for l in p.stdout.splitlines() if l.startswith('PAIR ')]
+assert len(rows)==15
+savings=[a-b for a,b in rows]
+r=dict(task='T3517',source_commit=base,upstream_commit='8e23388af83fe31ec6372a29e3940e2b459dfc6d',host=subprocess.check_output(['uname','-a'],text=True).strip(),cpu=subprocess.check_output(['lscpu'],text=True),compiler=subprocess.check_output(['clang++-19','--version'],text=True),flags=flags,result=p.stdout,rows_ns=rows,median_old_ns=statistics.median(a for a,b in rows),median_new_ns=statistics.median(b for a,b in rows),paired_saved_ns_median=statistics.median(savings),paired_saved_ns_range=[min(savings),max(savings)],paired_saved_ns_stdev=statistics.stdev(savings),paired_saved_percent_median=statistics.median((a-b)/a*100 for a,b in rows),limitations=['WSL x86-64 local host; pinned CPU 0 (reported in output); not Thor or Switch.', 'No SurfaceFormat/NumBitsPerBlock inline-helper relocation: both use actual F4 out-of-line implementations. No BCn constexpr size table or new UpdateSize.', 'Only AmdGpu::Image texture constructor; no VideoOut/color/depth-buffer constructor/default-constructor equivalence claimed.', 'Neo-mode runtime query is controlled stub returning 0 or 1; real tiling/format/swizzle functions, not models. Logging empty registry, assertion/unreachable abort.', 'Grid has six formats, Unorm or Float, six dimensions 1..16384, 1/4/16 levels (MSAA 1/4), arrays/3D/MSAA, pow2 and alt flags. Unsupported BCn macro/MSAA skipped. Not all format/number-format pairs or invalid descriptors.', 'Observable field-wise comparison excludes padding/inactive uninitialized mip entries. Unsigned arithmetic overflow at extreme size is compared as existing behavior, not validated as correct.', 'Timing uses synthetic equal-weight corpus, warm cache, 100 loops * 3672 constructions/side/pair, 2 warmups, 15 AB/BA pairs; local dispersion is not confidence interval or physical Switch speedup.', 'Header default removal used only by tested texture constructor here; all other default/null users need separate audit before production use.', 'No ms/publication estimate: invocation count, Switch per-construction delta and exposed critical path unknown.'],compiled_nro=False)
+r['sha256']={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in O.iterdir() if f.is_file() and f.name!='measurement.json'}
+(O/'measurement.json').write_text(json.dumps(r,indent=2)); print('MEDIAN_SAVED_NS',r['paired_saved_ns_median'])
