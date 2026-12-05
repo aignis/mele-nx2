@@ -1,0 +1,1016 @@
+{
+  "complete": true,
+  "files": [
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/emergency.log",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\emergency.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 11854,
+      "sha256": "e423289c153ef454d5b5ff8427810eadbbe2666d8e1b2e8759a1f642d380a74b",
+      "expected": {
+        "bytes": 11854
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/t8-fatal.log",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\t8-fatal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 337,
+      "sha256": "2b6f26a6201f65c219344da4e81f1a1dcdc94266676dc0af115210f4feece96d",
+      "expected": {
+        "bytes": 337
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/session.partial",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\session.partial",
+      "complete": true,
+      "verified": true,
+      "bytes": 828,
+      "sha256": "92facd1a4949879fd328105de5d18f1f6efd3a9c018e948574bd4b1439cb82b9",
+      "expected": {
+        "bytes": 828
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/t8-telemetry.log",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\t8-telemetry.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 538002,
+      "sha256": "68d4d4cac65af8741d0f472deca8f310e3342d4342b64a72449710aee553c290",
+      "expected": {
+        "bytes": 538002
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/terminal.log",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\terminal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 239181,
+      "sha256": "9d3a495679ca8bbf0538e279e9adafe6b22f39c90b0d9ad05ecc1e5dce46299d",
+      "expected": {
+        "bytes": 239181
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/t272-stages.log",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\t272-stages.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 186,
+      "sha256": "3cef8eb8ea678b9fd9ac5cf17627d5b04935f0c209661a1c761b94322f242a96",
+      "expected": {
+        "bytes": 186
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/t8-buffer.log",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\t8-buffer.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 638275,
+      "sha256": "6fd073a9a4ec2119070908376f574e42823ba0a13df8b8c5cffda12306710a07",
+      "expected": {
+        "bytes": 638275
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/t8-upstream.log",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\t8-upstream.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 147509,
+      "sha256": "5cee5aff018aa96b1dc83c394c4bb9f3f66ccbe419d8e77b3c86977fc51ce63b",
+      "expected": {
+        "bytes": 147509
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/present-waits.jsonl",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\present-waits.jsonl",
+      "complete": true,
+      "verified": true,
+      "bytes": 116388,
+      "sha256": "e1592e9a77a38a429b7a3da72bdd62190225d802a2367f6156bfdd0535e01f4a",
+      "expected": {
+        "bytes": 116388
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/candidate116-blackbox.bin",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\candidate116-blackbox.bin",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/candidate116-blackbox.bin.status",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\candidate116-blackbox.bin.status",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/candidate1354-va.log",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\candidate1354-va.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 125158,
+      "sha256": "5db5b59275952a85df380a13dfabaaf16e0d1774b1ed36b422e61eb6b5650784",
+      "expected": {
+        "bytes": 125158
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/candidate115.log",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\candidate115.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 514,
+      "sha256": "9de7a1a3e1305a9dd4057e01bb84e702da1709efdada75d6dd8ef04ccc8ca756",
+      "expected": {
+        "bytes": 514
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/candidate115-journal.log",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\candidate115-journal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 27539,
+      "sha256": "7b4d1e995ad19b0d106f7a6a15aceaba360804bf77aa74b95c19e2dbff9c01c8",
+      "expected": {
+        "bytes": 27539
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/candidate115-final.log",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\candidate115-final.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/t8-oom.log",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\t8-oom.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/overlay.log",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\overlay.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 7145,
+      "sha256": "0817da330dda6f706d44f486195766849af1a0aed9ead156d6eaf477b500d80c",
+      "expected": {
+        "bytes": 7145
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/scene-menu.json",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\scene-menu.json",
+      "complete": true,
+      "verified": true,
+      "bytes": 2694,
+      "sha256": "44a0658d7b228075360a5f0cf3da1e885a36abe447a45b2492670f42258eb90c",
+      "expected": {
+        "bytes": 2694
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/scene-loading.json",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\scene-loading.json",
+      "complete": true,
+      "verified": true,
+      "bytes": 2814,
+      "sha256": "9815d7bee66ba23c2b884ce8511ff422c1648f85bfbf24ecb7f029790f3cb2ea",
+      "expected": {
+        "bytes": 2814
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/off-autobench.jsonl",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\off-autobench.jsonl",
+      "complete": true,
+      "verified": true,
+      "bytes": 95,
+      "sha256": "b74400d0db5cd81fe2d522abeb64ace2bad5800522a759a2da44f91884a44820",
+      "expected": {
+        "bytes": 95
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453/scene-mark.json",
+      "local": "out\\t3581\\collection\\trees\\0\\f134973c617863cb763f6ce89fd3b453\\scene-mark.json",
+      "complete": true,
+      "verified": true,
+      "bytes": 2808,
+      "sha256": "e99bda482cf9d0dd2963d389e3bb2e1830d2bdc6223f7bb7a45a298976d4182c",
+      "expected": {
+        "bytes": 2808
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/emergency.log",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\emergency.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 14670,
+      "sha256": "c22db8853fe2a39e2811c62d06e6588adc947c54d0d9ce0f7df4a1508bc4aed8",
+      "expected": {
+        "bytes": 14670
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/t8-fatal.log",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\t8-fatal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 337,
+      "sha256": "9455e4f9d5e5240fa9c16db9ec9ba6a27c421ccd2c81275dc025db89760374b2",
+      "expected": {
+        "bytes": 337
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/session.partial",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\session.partial",
+      "complete": true,
+      "verified": true,
+      "bytes": 828,
+      "sha256": "f9b613347d477519539fca1df720143f47c4c9593a64a36ce6e433148d9fc31c",
+      "expected": {
+        "bytes": 828
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/t8-telemetry.log",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\t8-telemetry.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 809415,
+      "sha256": "61c7c1dfad9f3152b82391acb8c05a784edb042e6cac19a48b184269bae05af5",
+      "expected": {
+        "bytes": 809415
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/terminal.log",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\terminal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 341704,
+      "sha256": "801f10d721136b8d5ea6095be93d900d735df3b2390a120c426f4c91aa142e5c",
+      "expected": {
+        "bytes": 341704
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/t272-stages.log",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\t272-stages.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 186,
+      "sha256": "4a684ba5e61fc668a53cb933fb4c8fbd77b1146fb673caba42142c3c2dd31e0a",
+      "expected": {
+        "bytes": 186
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/t8-buffer.log",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\t8-buffer.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 938350,
+      "sha256": "a631ec2c1508193d7ecef1eeee4326a198938a6d21ea9c0855a6077690e38c85",
+      "expected": {
+        "bytes": 938350
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/t8-upstream.log",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\t8-upstream.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 147217,
+      "sha256": "68660658d0b7b10e655f559abbcbf5860c924f46ae646c0f07a458a7a1b80a2b",
+      "expected": {
+        "bytes": 147217
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/present-waits.jsonl",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\present-waits.jsonl",
+      "complete": true,
+      "verified": true,
+      "bytes": 116952,
+      "sha256": "a5863d17e2f7e1da3f0d495449c66d6f4bdeb8b3fd9b1c85d5c5ad5f496d31a3",
+      "expected": {
+        "bytes": 116952
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/candidate116-blackbox.bin",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\candidate116-blackbox.bin",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/candidate116-blackbox.bin.status",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\candidate116-blackbox.bin.status",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/candidate1354-va.log",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\candidate1354-va.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 124832,
+      "sha256": "816102b37134d0d810559cb6f78a38382730d3b8755874823d8195ac04465f84",
+      "expected": {
+        "bytes": 124832
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/candidate115.log",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\candidate115.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 514,
+      "sha256": "9de7a1a3e1305a9dd4057e01bb84e702da1709efdada75d6dd8ef04ccc8ca756",
+      "expected": {
+        "bytes": 514
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/candidate115-journal.log",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\candidate115-journal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 39932,
+      "sha256": "3b92aa52f04ee36c85029fa86743583b2bed043fa3edf835afcdff131affd2cb",
+      "expected": {
+        "bytes": 39932
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/candidate115-final.log",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\candidate115-final.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/t8-oom.log",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\t8-oom.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/overlay.log",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\overlay.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 9961,
+      "sha256": "366ecf00565e8146d6ecfa44fc546d32fa9bd83067bca998afe15fa92c25a5b9",
+      "expected": {
+        "bytes": 9961
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/scene-menu.json",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\scene-menu.json",
+      "complete": true,
+      "verified": true,
+      "bytes": 2694,
+      "sha256": "21cdc24418e0074f2283b7e43b9a3199a4de0b42a0487403313beec1a2f8a356",
+      "expected": {
+        "bytes": 2694
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/scene-loading.json",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\scene-loading.json",
+      "complete": true,
+      "verified": true,
+      "bytes": 2814,
+      "sha256": "21d2bd2f4506e6d3ff3f9e87cc73df5e18bec5845977b412bbdf04b8effaa527",
+      "expected": {
+        "bytes": 2814
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/off-autobench.jsonl",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\off-autobench.jsonl",
+      "complete": true,
+      "verified": true,
+      "bytes": 95,
+      "sha256": "97ff3ca77ce3b597497b582e1cfbc94415e6a76b47c9e49b82f433ccfe27969c",
+      "expected": {
+        "bytes": 95
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453/scene-mark.json",
+      "local": "out\\t3581\\collection\\trees\\1\\f134973c617863cb763f6ce89fd3b453\\scene-mark.json",
+      "complete": true,
+      "verified": true,
+      "bytes": 2808,
+      "sha256": "f7338def9dcb2db19c06303aed5f7cdab6f032eb91f870c90b9f46a48925cb9c",
+      "expected": {
+        "bytes": 2808
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/emergency.log",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\emergency.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 11854,
+      "sha256": "f2d079970ec077a37856c1e27dccac6c218423afa83cd9b56821c47129c97831",
+      "expected": {
+        "bytes": 11854
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/t8-fatal.log",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\t8-fatal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 337,
+      "sha256": "566d3a69202ed75f7f3f6f211e2a822110b462e5d53065fdc15f1197e2189537",
+      "expected": {
+        "bytes": 337
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/session.partial",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\session.partial",
+      "complete": true,
+      "verified": true,
+      "bytes": 828,
+      "sha256": "a2fa14bbc0355aecab0cc7b08b9a25e6280bca14a4fef0bb6e2074565a5cae2d",
+      "expected": {
+        "bytes": 828
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/t8-telemetry.log",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\t8-telemetry.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 548020,
+      "sha256": "c7e6e67d0bdeab9da9f3da434d2788e392378332abd9930badf3faa862cf1b61",
+      "expected": {
+        "bytes": 548020
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/terminal.log",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\terminal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 240000,
+      "sha256": "2fc5c57bd60a2a768e0ab97274e4a4b6bcb042cc3a37f013782b5d5f8f522b43",
+      "expected": {
+        "bytes": 240000
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/t272-stages.log",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\t272-stages.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 186,
+      "sha256": "74a64adcbda26cbcb90a41ceb1a297732b9f3ca4975dd904ff9e885baa7cc7e8",
+      "expected": {
+        "bytes": 186
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/t8-buffer.log",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\t8-buffer.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 638288,
+      "sha256": "3b96287344f14d4dae509b3695066272a222c6de3560dc7e3bd2fef77bca2a66",
+      "expected": {
+        "bytes": 638288
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/t8-upstream.log",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\t8-upstream.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 147509,
+      "sha256": "cf2f4e2b9f3310d3d4223af94e2c00f973e98b353dc3113f203acb8d187a2bef",
+      "expected": {
+        "bytes": 147509
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/present-waits.jsonl",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\present-waits.jsonl",
+      "complete": true,
+      "verified": true,
+      "bytes": 119200,
+      "sha256": "ae180a5c8deb5eb8171e66613ee25d88d9f3efa4303730f077a60c2a991d788e",
+      "expected": {
+        "bytes": 119200
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/candidate116-blackbox.bin",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\candidate116-blackbox.bin",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/candidate116-blackbox.bin.status",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\candidate116-blackbox.bin.status",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/candidate1354-va.log",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\candidate1354-va.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 125164,
+      "sha256": "fa1320087c7433e5f177174555d6acc513d317e6d266d390b67da3f46384b96b",
+      "expected": {
+        "bytes": 125164
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/candidate115.log",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\candidate115.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 514,
+      "sha256": "9de7a1a3e1305a9dd4057e01bb84e702da1709efdada75d6dd8ef04ccc8ca756",
+      "expected": {
+        "bytes": 514
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/candidate115-journal.log",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\candidate115-journal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 27539,
+      "sha256": "20d68edd845aa133f03ad94706c41ecd02e64514eef41a1fa0fca0c3871cb7a2",
+      "expected": {
+        "bytes": 27539
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/candidate115-final.log",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\candidate115-final.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/t8-oom.log",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\t8-oom.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/overlay.log",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\overlay.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 7145,
+      "sha256": "871d89a72092a3797c0e04ab6a30f9c2efdd5ac2b3228ad56f27584632a2b862",
+      "expected": {
+        "bytes": 7145
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/scene-menu.json",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\scene-menu.json",
+      "complete": true,
+      "verified": true,
+      "bytes": 2694,
+      "sha256": "7ee12f68d75b47eda97f2e0daacde95edb3f471be809cac39cb40478c6ed637e",
+      "expected": {
+        "bytes": 2694
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/scene-loading.json",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\scene-loading.json",
+      "complete": true,
+      "verified": true,
+      "bytes": 2814,
+      "sha256": "fae75d4e05c83ad9b9c0fbf55eeebbf670b12a68fccb939b3c4b2405ed40d9d8",
+      "expected": {
+        "bytes": 2814
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/off-autobench.jsonl",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\off-autobench.jsonl",
+      "complete": true,
+      "verified": true,
+      "bytes": 95,
+      "sha256": "98538b0e6ca1ae813cc27f54b4fbf0805359b2665f302859d42f2e1b6b5393b8",
+      "expected": {
+        "bytes": 95
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a/scene-mark.json",
+      "local": "out\\t3581\\collection\\trees\\2\\d5cfa0ce286c5c9638a607d098b29d6a\\scene-mark.json",
+      "complete": true,
+      "verified": true,
+      "bytes": 2808,
+      "sha256": "4224747f3f2c52889ba4e754c5333833fe82ec669c456690383db8013a29973a",
+      "expected": {
+        "bytes": 2808
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/emergency.log",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\emergency.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 11854,
+      "sha256": "75c379084e05224f76269080d5efbffbc6bcf38fe030b778b519c532a0e2af59",
+      "expected": {
+        "bytes": 11854
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/t8-fatal.log",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\t8-fatal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 337,
+      "sha256": "21bb0076ccf1ca86865371c2459bd7cdfb8c339d4ee5f703ebf1dbc4f44bf610",
+      "expected": {
+        "bytes": 337
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/session.partial",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\session.partial",
+      "complete": true,
+      "verified": true,
+      "bytes": 744,
+      "sha256": "800184d1c224c46920ccff4bbe009afa98c15b95b9bd6523b5c343df0141e08a",
+      "expected": {
+        "bytes": 744
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/t8-telemetry.log",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\t8-telemetry.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 507334,
+      "sha256": "857f5aa7f099b8262de72c736226e04338024989250ceffeadb92c21d2a3f361",
+      "expected": {
+        "bytes": 507334
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/terminal.log",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\terminal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 234338,
+      "sha256": "69c6ade1e9c383e046574b623dca0eca19be788833d9c48bcbde16b6972110bd",
+      "expected": {
+        "bytes": 234338
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/t272-stages.log",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\t272-stages.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 186,
+      "sha256": "b21727076203c476f1d7a9baa4e999d50a65fd4d91fb72741d70e7316e1ba19a",
+      "expected": {
+        "bytes": 186
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/t8-buffer.log",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\t8-buffer.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 629997,
+      "sha256": "9202dff2e545650968860d9a27171e5dc450ca6a6b4b2decc183dad566071680",
+      "expected": {
+        "bytes": 629997
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/t8-upstream.log",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\t8-upstream.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 146815,
+      "sha256": "14b1c323d44c515a3d4525cc12e8aaa6a9d1e85d3adfb03208ad04646f94f05c",
+      "expected": {
+        "bytes": 146815
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/present-waits.jsonl",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\present-waits.jsonl",
+      "complete": true,
+      "verified": true,
+      "bytes": 78099,
+      "sha256": "ce75304df3812c81025ed0aba0ec7cbb7cd8ada6a97d5746a8b9bc3d65b972ca",
+      "expected": {
+        "bytes": 78099
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/candidate116-blackbox.bin",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\candidate116-blackbox.bin",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/candidate116-blackbox.bin.status",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\candidate116-blackbox.bin.status",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/candidate1354-va.log",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\candidate1354-va.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 124775,
+      "sha256": "6e56233638c4175e417254e6f7a861191c9db44377b8c0fcf6ba69ecfeae3b43",
+      "expected": {
+        "bytes": 124775
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/candidate115.log",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\candidate115.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 514,
+      "sha256": "9de7a1a3e1305a9dd4057e01bb84e702da1709efdada75d6dd8ef04ccc8ca756",
+      "expected": {
+        "bytes": 514
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/candidate115-journal.log",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\candidate115-journal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 27080,
+      "sha256": "835601e594f627d8190c31853436be032466efbc340e4a14e6cc8e20de1a7cf1",
+      "expected": {
+        "bytes": 27080
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/candidate115-final.log",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\candidate115-final.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/t8-oom.log",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\t8-oom.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/overlay.log",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\overlay.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 7145,
+      "sha256": "c001adc2c9b2287f00f191225a112c9004c3cb6e5fbe2f8ee00a48c1cf0f2622",
+      "expected": {
+        "bytes": 7145
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/scene-menu.json",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\scene-menu.json",
+      "complete": true,
+      "verified": true,
+      "bytes": 2694,
+      "sha256": "4cffd4c323f45569070ddea397a74e4b903b2b9d413efbdf2b3b6f7b6306c9b6",
+      "expected": {
+        "bytes": 2694
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/scene-loading.json",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\scene-loading.json",
+      "complete": true,
+      "verified": true,
+      "bytes": 2814,
+      "sha256": "238f98544fb8126ef6d696959e7fb37f9e90322a152ae444051a1cd57189669c",
+      "expected": {
+        "bytes": 2814
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/off-autobench.jsonl",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\off-autobench.jsonl",
+      "complete": true,
+      "verified": true,
+      "bytes": 58,
+      "sha256": "fc848ab53263882d0b6d5c880282dbcf555e6c8b6cc99d8b1f7b96f1e6858705",
+      "expected": {
+        "bytes": 58
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a/scene-mark.json",
+      "local": "out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a\\scene-mark.json",
+      "complete": true,
+      "verified": true,
+      "bytes": 2808,
+      "sha256": "73e8e9e6684ebed1b074b664374883b0a59cbb5a8f78d6f3f80735539582fb70",
+      "expected": {
+        "bytes": 2808
+      },
+      "verification": "bytes"
+    }
+  ],
+  "local_dir": "V:\\masseffect\\me1-sw2",
+  "file_count": 84,
+  "total_bytes": 8067223
+}

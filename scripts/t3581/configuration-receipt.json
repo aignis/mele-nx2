@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "remote": "/switch/me1-r0v3.cfg",
+      "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "bytes": 2,
+      "verified": true,
+      "existed": false,
+      "backup": {
+        "absent": true
+      },
+      "readback": {
+        "remote": "/switch/me1-r0v3.cfg",
+        "local": "V:\\masseffect\\me1-sw2\\out\\t3581\\configuration\\readback\\0\\me1-r0v3.cfg",
+        "complete": true,
+        "verified": true,
+        "bytes": 2,
+        "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+        "expected": {
+          "bytes": 2,
+          "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+        },
+        "verification": "sha256"
+      }
+    }
+  ],
+  "complete": true,
+  "host": "192.168.1.36",
+  "port": 5000
+}

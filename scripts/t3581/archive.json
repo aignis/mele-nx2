@@ -1,0 +1,46 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "finished": true,
+  "complete": true,
+  "t_start": "2026-12-05T12:31:28.552514+00:00",
+  "runs": [
+    {
+      "source": "/me1/runs/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453",
+      "destination": "/me1/runs-old/b0b45ce00efc61e1b5022ce35a99c026/f134973c617863cb763f6ce89fd3b453",
+      "manifest": "V:\\masseffect\\me1-sw2\\out\\t3581\\manifest.sha256.json",
+      "manifest_sha256": "ccf90aefe55b69af20682eaa386aec6669d52cb6d21b35e60bb604afab15547c",
+      "file_count": 21,
+      "total_bytes": 1861327,
+      "archived": true
+    },
+    {
+      "source": "/me1/runs/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453",
+      "destination": "/me1/runs-old/a3587aaf1d4d72b42eb7b6ec98d402bc/f134973c617863cb763f6ce89fd3b453",
+      "manifest": "V:\\masseffect\\me1-sw2\\out\\t3581\\manifest.sha256.json",
+      "manifest_sha256": "ccf90aefe55b69af20682eaa386aec6669d52cb6d21b35e60bb604afab15547c",
+      "file_count": 21,
+      "total_bytes": 2553309,
+      "archived": true
+    },
+    {
+      "source": "/me1/runs/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a",
+      "destination": "/me1/runs-old/d3da682c7d3c9c20330234aa8e16d185/d5cfa0ce286c5c9638a607d098b29d6a",
+      "manifest": "V:\\masseffect\\me1-sw2\\out\\t3581\\manifest.sha256.json",
+      "manifest_sha256": "ccf90aefe55b69af20682eaa386aec6669d52cb6d21b35e60bb604afab15547c",
+      "file_count": 21,
+      "total_bytes": 1874995,
+      "archived": true
+    },
+    {
+      "source": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a",
+      "destination": "/me1/runs-old/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a",
+      "manifest": "V:\\masseffect\\me1-sw2\\out\\t3581\\manifest.sha256.json",
+      "manifest_sha256": "ccf90aefe55b69af20682eaa386aec6669d52cb6d21b35e60bb604afab15547c",
+      "file_count": 21,
+      "total_bytes": 1777592,
+      "archived": true
+    }
+  ],
+  "t_end": "2026-12-05T12:33:46.220293+00:00"
+}
