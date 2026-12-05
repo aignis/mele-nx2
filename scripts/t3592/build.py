@@ -9,7 +9,7 @@ for p in ['video_core/texture_cache/texture_cache.h','video_core/amdgpu/liverpoo
  d=S/'header-overlay'/p;d.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(S/'renderer/base133/base'/p,d)
 sys.path.insert(0,str(S/'scripts/t1987'));from compile_with_receipt import compile_with_receipt
 selection=json.loads((R/'out/t3569/CP/link-selection.json').read_text());templates={r['member']:r for r in selection['objects']}
-units=['r0v3_capture.o','t3018_profile.o','lift_capture_exit.o','lift_session.o'];rows=[]
+units=sys.argv[1:] or ['r0v3_capture.o','t3018_profile.o','lift_capture_exit.o','lift_session.o','lift_capture_context.o'];rows=json.loads((O/'objects.json').read_text())['objects'] if (O/'objects.json').exists() else [];rows=[x for x in rows if x['member']not in units]
 import compile_with_receipt as wrapper
 original_record=wrapper._record_git_file_before
 for name in units:
@@ -33,4 +33,4 @@ for name in units:
   q=Path(p).resolve()
   if q.is_file()and q.is_relative_to(S)and q!=src:headers.append((q.relative_to(S).as_posix().replace('header-overlay/','renderer/base133/base/'),str(q)))
  rp=O/(name+'.receipt.json');receipt,rc,stdout,stderr=compile_with_receipt(object_path=str(obj),object_name=name,receipt_path=str(rp),command=cmd,source_repo=str(R),source_commit=c,sources=[(gp,str(src))],headers=headers,depfile=str(dep),depfile_repo_root=str(S));(O/(name+'.log')).write_text(stdout+stderr);assert rc==0,stderr[-3000:];assert all(x['git_blob_sha256']==x['sha256_before']==x['sha256_after']for x in receipt['sources']+receipt['headers']);target=O/name;shutil.copyfile(obj,target);rows.append(dict(member=name,path=str(target),sha256=sha(target),receipt=str(rp),receipt_sha256=sha(rp),source_commit=c));print('PASS',name,sha(target),flush=True)
-(O/'objects.json').write_text(json.dumps(dict(commit=c,objects=rows,scope='Four changed CP objects; exact T3569 selected recipes and dependencies, new sources and common clock header. Inherited objects conserved by hash, not globally accredited.'),indent=2)+'\n')
+(O/'objects.json').write_text(json.dumps(dict(commit=c,objects=rows,scope='Five changed CP objects; exact T3569 selected recipes and dependencies, new sources and common clock header. Inherited objects conserved by hash, not globally accredited.'),indent=2)+'\n')

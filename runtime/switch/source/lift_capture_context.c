@@ -75,20 +75,21 @@ void lift_capture_sequence_start(uint64_t now){
  if(lift_capture_phase()!=LIFT_CAPTURE_IDLE)return;
  last_ms=now;set_phase(LIFT_CAPTURE_OFF,now,"OFF_100s");
 }
-static void abort_capture(uint64_t now,const char *reason){
+static void abort_capture_error(uint64_t now,const char *reason,int cause){
  if(atomic_exchange(&cancelled,1))return;
- close_reason=reason;lift_capture_io_report(reason,ETIMEDOUT);control_log("abort",now,reason);
+ close_reason=reason;lift_capture_io_report(reason,cause);control_log("abort",now,reason);
  if(lift_capture_cp_cancel)lift_capture_cp_cancel(reason);
  set_phase(LIFT_CAPTURE_DRAIN,now,reason);
 }
+static void abort_capture(uint64_t now,const char *reason){abort_capture_error(now,reason,ETIMEDOUT);}
 void lift_capture_sequence_abort(uint64_t now,const char *reason){
  if(lift_capture_phase()==LIFT_CAPTURE_IDLE||lift_capture_phase()==LIFT_CAPTURE_CLOSED)return;
- abort_capture(now,reason);
+ abort_capture_error(now,reason,ECANCELED);
 }
 int lift_capture_joint_streams_begin(void){return lift_capture_mark_ready()&&lift_capture_exit_active();}
 void lift_capture_sequence_poll(uint64_t now){
  unsigned state=lift_capture_phase();if(state==LIFT_CAPTURE_IDLE||state==LIFT_CAPTURE_CLOSED)return;
- if(now<last_ms){abort_capture(last_ms,"sequence_clock_reversed");return;}last_ms=now;
+ if(now<last_ms){abort_capture_error(last_ms,"sequence_clock_reversed",EDOM);return;}last_ms=now;
  if(state==LIFT_CAPTURE_OFF){
   if(now-phase_ms<100000)return;
   lift_off_bench_finish(now);
@@ -96,10 +97,10 @@ void lift_capture_sequence_poll(uint64_t now){
  }
  if(state==LIFT_CAPTURE_TRANSITION){
   if(now-phase_ms>=10000){abort_capture(now,"transition_timeout");return;}
-  if(!lift_capture_cp_transition){abort_capture(now,"transition_hook_missing");return;}
+  if(!lift_capture_cp_transition){abort_capture_error(now,"transition_hook_missing",ENOSYS);return;}
   int result=lift_capture_cp_transition(generation);
   if(result!=transition_result){transition_result=result;control_log("transition_result",now,result<0?"failed":result?"ready":"pending");}
-  if(result<0){abort_capture(now,"transition_failed");return;}
+  if(result<0){abort_capture_error(now,"transition_failed",EPROTO);return;}
   if(result){set_phase(LIFT_CAPTURE_JOINT,now,"joint_three_tickets_C0_C3");
    last_arm=(LiftCaptureArm){.generation=generation,.state=LIFT_ARM_REQUESTED};
    control_log("arm_request",now,"requested");lift_r0v3_request_capture();}return;
@@ -120,9 +121,9 @@ void lift_capture_sequence_poll(uint64_t now){
    abort_capture(now,arm.state==LIFT_ARM_REQUESTED?"arm_request_not_consumed_timeout":arm.state==LIFT_ARM_CONSUMED?"arm_result_timeout":!arm.admitted?"joint_no_admission_timeout":"joint_timeout_missing_tickets_or_C3");return;
   }
   int result=lift_capture_cp_status?lift_capture_cp_status():-1;
-  if(result<0){abort_capture(now,"joint_failed_or_status_missing");return;}
+  if(result<0){abort_capture_error(now,"joint_failed_or_status_missing",lift_capture_cp_status?EIO:ENOSYS);return;}
   if(result){
-   if(arm.state!=LIFT_ARM_ACCEPTED||arm.admitted!=3){abort_capture(now,"joint_complete_without_admission");return;}
+   if(arm.state!=LIFT_ARM_ACCEPTED||arm.admitted!=3){abort_capture_error(now,"joint_complete_without_admission",EPROTO);return;}
    close_reason="complete";set_phase(LIFT_CAPTURE_DRAIN,now,"writers_draining");return;}
   return;
  }
