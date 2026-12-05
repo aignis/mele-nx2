@@ -1,8 +1,12 @@
-"""Rebuild only T3620 changed objects using selected historical command/header inputs."""
+"""Build changed objects from one commit; selected control receipts supply command and include aliases only."""
 import pathlib,subprocess,sys,json,importlib.util,hashlib,shutil,os
 R=pathlib.Path(sys.argv[1]);O=pathlib.Path(sys.argv[2]);O.mkdir(parents=True,exist_ok=True)
 W=pathlib.Path('/tmp/me1-build/t3620');W.mkdir(parents=True,exist_ok=True)
-os.environ['GIT_DIR']='/mnt/v/masseffect/me1-sw2/.git/worktrees/wt-e1-plan-runtime';os.environ['GIT_WORK_TREE']=str(R)
+gitfile=R/'.git'
+if gitfile.is_file():
+ gd=gitfile.read_text().split(': ',1)[1].strip().replace('\\','/')
+ if len(gd)>2 and gd[1]==':':gd='/mnt/'+gd[0].lower()+gd[2:]
+ os.environ['GIT_DIR']=gd;os.environ['GIT_WORK_TREE']=str(R)
 B=O.parent;rev=subprocess.check_output(['git','-C',str(R),'rev-parse','HEAD'],text=True).strip()
 spec=importlib.util.spec_from_file_location('receipt',R/'scripts/t1987/compile_with_receipt.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 def blob(commit,path):return subprocess.check_output(['git','-C',str(R),'show',commit+':'+path])

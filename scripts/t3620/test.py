@@ -36,3 +36,5 @@ print('PASS OFF default: no worker or callback')
 cross=['aarch64-linux-gnu-gcc','-std=gnu11','-O1','-g','-pthread','-DLIFT_EXPERIMENT_ASYNC_PRESENT=1','-I'+str(r/'runtime/switch/source'),str(r/'runtime/switch/source/lift_async_present.c'),str(w/'bank.c'),'-o',str(w/'bank-aarch64')]
 for i,c in enumerate([cross,['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu',str(w/'bank-aarch64')]]):
  p=subprocess.run(c,capture_output=True,text=True,timeout=30);(o/f'qemu-{i}.log').write_text(p.stdout+p.stderr);print('AArch64',i,p.returncode,p.stdout,p.stderr[-1000:]);assert p.returncode==0
+
+proof=json.loads((o/'tests.json').read_text());proof.update(off_default='PASS_NO_WORKER',qemu='PASS_LINUX_AARCH64_CPU_ONLY',guest_completion='Actual async_complete extracted from task source; no early event and exactly one completion');(o/'tests.json').write_text(json.dumps(proof,indent=2))
