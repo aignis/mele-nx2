@@ -1,0 +1,16 @@
+"""Summarize measured partial coverage and retain exact compiler blockers."""
+import json,pathlib,collections,hashlib,subprocess,datetime
+R=pathlib.Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3615';read=lambda n:json.loads((O/n).read_text());base=read('summary.json');plan=read('plan.json');rows={r['name']:r for r in read('results.json')};extras={}
+for n in ['supplement.json','shell-support.json','shell-support-corrected.json']:
+ d=read(n);extras[n]={k:v for k,v in d.items() if k!='results'}
+ for r in d['results']:rows[r['name']]=r
+errors=[r for r in rows.values() if r['status']!='PASS'];(O/'final-blockers.json').write_text(json.dumps(errors,indent=2)+'\n')
+load=read('load.json');meanload=sum(x['loadavg'][0] for x in load)/len(load);mx=max(x['loadavg'][0] for x in load)
+# Preserve exact flags and outside-tree dependencies as explicit reproducibility gaps.
+config={u['name']:[a for a in u['command'] if a.startswith(('-D','-std=','-mcpu=','-mtp=','-O','-I'))] for u in plan['units']};(O/'configurations.json').write_text(json.dumps(config,indent=2)+'\n')
+selected=read('selection-input.json')['selected']['switch'];corpus={p:h for p,h in selected.items() if '/thor/code_' in p};checks=[]
+for p,h in corpus.items():
+ q=pathlib.Path(p);actual=hashlib.sha256(q.read_bytes()).hexdigest();checks.append(dict(path=p,sha256=actual,expected=h,match=actual==h))
+(O/'corpus-verification.json').write_text(json.dumps(checks,indent=2)+'\n');assert checks and all(x['match'] for x in checks)
+report=dict(task='T3615',source_commit=base['commit'],integration_base='8de9dcaa313ec214131e994e979447b38f95dba8',host='TORRE',jobs=4,logical_cpus=12,main_preparation_s=base['preparation_s'],main_compilation_wall_s=base['compilation_wall_s'],supplemental_measured_batches=extras,link_s=None,link_status='NOT_ATTEMPTED',full_clean_build=False,unit_count=len(rows),counts=dict(collections.Counter(r['status'] for r in rows.values())),group_counts={g:dict(collections.Counter(rows[u['name']]['status'] for u in plan['units'] if u['group']==g)) for g in ['runtime','renderer']},loadavg_1m_mean=meanload,loadavg_1m_max=mx,corpus_objects_verified=len(checks),corpus_unchanged=True,source_scope_counts=dict(collections.Counter(u['source_scope'] for u in plan['units'])),limitations=['Partial measurement only: no successful complete clean NRO and no time extrapolation.','87 original unit source paths classified external/relative before path corrections; exact inventory in plan.json; vendor/toolchain dependencies retained.','Historical per-unit receipt options retained: common configuration remains unresolved (configurations.json).','Measurement does not supply release-grade compile_with_receipt provenance; outputs cannot replace delivered objects.','One initial preparation-only attempt failed on a generated-source receipt; its duration is not included in successful preparation timing.','Supplemental batches are measured separately; overlay batch overlapped main compilation, so durations must not be summed as total wall time.'],blockers='out/t3615/final-blockers.json',completed_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+(O/'measurement.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

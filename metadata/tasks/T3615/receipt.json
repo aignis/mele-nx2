@@ -1,0 +1,70 @@
+{
+  "task": "T3615",
+  "source_commit": "24d2105ca57b13a9fa444fdc0ef509924456bded",
+  "integration_base": "8de9dcaa313ec214131e994e979447b38f95dba8",
+  "host": "TORRE",
+  "jobs": 4,
+  "logical_cpus": 12,
+  "main_preparation_s": 6.218631785000014,
+  "main_compilation_wall_s": 375.092187722,
+  "supplemental_measured_batches": {
+    "supplement.json": {
+      "preparation_s": 1.6104813480000075,
+      "compilation_wall_s": 0.8944926460000033
+    },
+    "shell-support.json": {
+      "compilation_wall_s": 0.644935812999961
+    },
+    "shell-support-corrected.json": {
+      "batch_wall_including_restage_s": 3.4920906160000413
+    }
+  },
+  "link_s": null,
+  "link_status": "NOT_ATTEMPTED",
+  "full_clean_build": false,
+  "unit_count": 268,
+  "counts": {
+    "PASS": 251,
+    "COMPILE_FAILED": 6,
+    "EXCEPTION": 1,
+    "MISSING_SOURCE": 10
+  },
+  "group_counts": {
+    "runtime": {
+      "PASS": 69,
+      "COMPILE_FAILED": 1,
+      "EXCEPTION": 1,
+      "MISSING_SOURCE": 10
+    },
+    "renderer": {
+      "PASS": 182,
+      "COMPILE_FAILED": 5
+    }
+  },
+  "loadavg_1m_mean": 4.45790392287234,
+  "loadavg_1m_max": 5.15625,
+  "corpus_objects_verified": 402,
+  "corpus_unchanged": true,
+  "source_scope_counts": {
+    "integration": 181,
+    "external_retained": 87
+  },
+  "limitations": [
+    "Partial measurement only: no successful complete clean NRO and no time extrapolation.",
+    "87 original unit source paths classified external/relative before path corrections; exact inventory in plan.json; vendor/toolchain dependencies retained.",
+    "Historical per-unit receipt options retained: common configuration remains unresolved (configurations.json).",
+    "Measurement does not supply release-grade compile_with_receipt provenance; outputs cannot replace delivered objects.",
+    "One initial preparation-only attempt failed on a generated-source receipt; its duration is not included in successful preparation timing.",
+    "Supplemental batches are measured separately; overlay batch overlapped main compilation, so durations must not be summed as total wall time."
+  ],
+  "blockers": "out/t3615/final-blockers.json",
+  "completed_utc": "2026-12-05T14:15:21.204875+00:00",
+  "configuration_blockers": [
+    "import_map.h absent from frozen staging; generated support source boundary unresolved",
+    "debug_print.h includes src/common/types.h outside effective include roots",
+    "liverpool.cpp requires completion_ticket and T3157 absent from effective headers",
+    "vk_compute_pipeline.cpp and vk_graphics_pipeline.cpp lack include route for t3018_profile.h",
+    "nro_filelist recipe combines generator/compiler; closed filelist metadata not staged; generator deliberately not run",
+    "10 generated/auxiliary source paths unavailable in pinned extraction, listed exactly in final-blockers.json"
+  ]
+}
