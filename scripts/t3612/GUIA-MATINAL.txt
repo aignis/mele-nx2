@@ -1,0 +1,9 @@
+GUIA CP AUTONOMO T3612 - SOLO DIAGNOSTICO
+Fichero: T3606-CP-ME1.nro | 137343032 bytes | SHA256 5d91df7bfd6cf41fe11ea5177f7a0468f15c0926539879c83c5465d0ac5b8aa5
+Unico pase CP; control, asincrona y F1 quedan fuera. Base F4+Blackbox con mutex preservando Result y aborto. Revision T3611 favorable e ISA PASS.
+Configuracion: /switch/me1-r0v3.cfg contiene exactamente 33 0a (3 + LF), verificada por E4 antes de confirmar preparacion. No modificarla ni abrir otro NRO de la tanda anterior.
+Cuando el equipo autorice iniciar: abrir T3606-CP-ME1.nro, HUD > Opciones > Marcar tramo [A] UNA vez; cerrar menu. No repetir marca. Esperar progreso/resultado visibles y vuelta automatica al lanzador; comunicar el resultado o error mostrado.
+Ante error, crash, bloqueo, falta de progreso o salida automatica: detener, conservar estado y avisar; no iniciar otra ejecucion ni sobrescribir datos.
+Validez CP: identidad real build/run/marca/generacion y reloj comun; tres tickets admitidos/completados, cortes RV_FRAME C0..C3 reales que cierren tres cuadros, escritores cerrados y RUN_END. Sin esos datos, captura incompleta. La ejecucion fisica validara adquisicion/cierre; no se presume exito por subir el NRO.
+Recogida posterior: TODO el run, binarios, indices, logs, errores y parciales; verificar y archivar sin borrar al terminar. Lector ligado a identidad real y SHA de este CP, nunca spec sintetico.
+Esta guia no solicita iniciar la prueba; esperar indicacion del equipo.

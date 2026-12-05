@@ -1,0 +1,55 @@
+{
+  "task": "T3612",
+  "files": [
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3606\\CP\\T3606-CP-ME1.nro",
+      "remote": "/switch/T3606-CP-ME1.nro",
+      "sha256": "5d91df7bfd6cf41fe11ea5177f7a0468f15c0926539879c83c5465d0ac5b8aa5",
+      "bytes": 137343032
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3612\\GUIA-MATINAL.txt",
+      "remote": "/switch/GUIA-MATINAL.txt",
+      "sha256": "822e703acf48bb3dd1826a4ae84a9fcfceb5255066a93263815642a87a6495ba",
+      "bytes": 1470
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3612\\me1-r0v3.cfg",
+      "remote": "/switch/me1-r0v3.cfg",
+      "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "bytes": 2,
+      "verify_remote_sha256": true
+    }
+  ],
+  "require_off": false,
+  "delivery_authorized": true,
+  "FTP": true,
+  "physical_request": false,
+  "review": "T3611 favorable per orchestrator T3612",
+  "ISA": "out/t3606/CP-ISA/receipt.json PASS",
+  "integration_commit": "8de9dcaa313ec214131e994e979447b38f95dba8",
+  "preserve_existing_targets": true,
+  "record_inventory": true,
+  "archive_inactive": [
+    "T3606-CP-ME1.nro"
+  ],
+  "verify_sizes": [
+    {
+      "remote": "/switch/T3606-CP-ME1.nro",
+      "bytes": 137343032
+    },
+    {
+      "remote": "/switch/GUIA-MATINAL.txt",
+      "bytes": 1470
+    },
+    {
+      "remote": "/switch/me1-r0v3.cfg",
+      "bytes": 2
+    }
+  ],
+  "configuration": {
+    "path": "/switch/me1-r0v3.cfg",
+    "hex": "33 0a",
+    "verification": "per-file streaming RETR SHA256; NRO SIZE only"
+  }
+}
