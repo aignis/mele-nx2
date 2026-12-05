@@ -5,7 +5,7 @@ NM='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm';AR='/opt/devkitpro/devkitA
 def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 def load(p):return json.loads(pathlib.Path(p).read_text())
 plan=load(O/'plan.json');data=load(O/'objects/objects.json');rows=data['objects'];assert {x['member']for x in rows}=={x['member']for x in plan['units']}
-canonical={name:sha(W/'renderer/base133/layers/01'/name)for name in ['t8_frame_profile.h','lift_vc_profile.h']};oldrows={x['member']:x for x in plan['units']};checks=[]
+canonical={name:hashlib.sha256(subprocess.check_output(['git','--git-dir='+str(R/'.git'),'show','entrega/3602-cp-profile-abi:renderer/base133/layers/01/'+name])).hexdigest()for name in ['t8_frame_profile.h','lift_vc_profile.h']};oldrows={x['member']:x for x in plan['units']};checks=[]
 for row in rows:
  rec=load(row['receipt']);old=load(oldrows[row['member']]['receipt']);assert sha(row['path'])==rec['object']['sha256']==row['sha256'];body=dict(rec);digest=body.pop('receipt_digest_sha256');assert hashlib.sha256(json.dumps(body,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest()==digest
  for item in rec['sources']+rec['headers']:
