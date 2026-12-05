@@ -136,3 +136,39 @@ Para revisión N1.4, la propuesta queda ahora localizada: adquirir W+8 en792294,
 Identidad de código decisiva: code369 seleccionado procede de **out/t2407-worker-order**, code139 de **out/t2416-io-counter-acquire**, no de los archivos históricos de T2354. `pool.py` compara sus fuentes con recibos de compilación y los objetos con T3264 y LOAD Thor T2592. Los cuatro restantes son135/151/152/153 T2354, con sus recibos. No se confunde una tabla histórica de replacements con la selección final.
 
 Resultado T3417: resueltos tipo T, callback, ambas rutas de cola, ejecución y completion de los W concretos; última referencia al backing delimitada antes de la release. Pareja física de completion identificada (SWPAL del worker, LDR/DMB del padre), con acquire pendiente **antes de la instantánea final del cursor**. La corrección del orden ARM64 no se declara PASS ni se prueba en QEMU/consola; es entrega estática. Gestor de pointees fuera de alcance; corpus/runtime/NRO intactos y N1.4 sigue bloqueada.
+
+## T3423 — frontera de callers que modifican la tabla
+
+Contexto recibido de T3420: G=`*0x273e758` excluye al padre y al destructor `_fn_0x790890`. Se conserva ese resultado, sin convertirlo en una afirmación de que toda destrucción o instalación en la tabla pasa por ese destructor. Esta ampliación comprueba únicamente las entradas/callers de `_fn_0x769fa0` y `_fn_0x77d2d0`; no sigue otras interfaces del gestor.
+
+Reproducir: `python scripts/t3398/tables.py --root V:/masseffect/me1-sw2 --elf C:/src/games/me1/eboot.bin`. Genera `out/t3423/proof.json`: cuatro unidades seleccionadas (129/148/149/193), 27 sitios, métodos completos como instrucciones, tabla virtual de la entrada de destructor y callers descubiertos. Verifica fuentes/recibos/objetos T2354 contra selección T3264 y LOAD Thor T2592. Ejecuta también la prueba original T3398. El índice amplio se busca en fuentes históricas T2354 y se etiqueta como **descubrimiento**, no como auditoría de todos los callers efectivos del ejecutable final.
+
+### Dos mutadores y sus condiciones
+
+`_fn_0x769fa0` conserva el objeto en RBX y su índice en objeto+8. Solo llega a la retirada si índice!=-1, el test de769fc0 permite la ruta y el de769fcd no la inhibe. Tras el protocolo opcional de finalización del objeto, 76a011 carga `[0x273e510]` y **76a01a pone a cero la entrada de ese índice**; luego agrega el índice a la lista libre. No toma G en su cuerpo según el análisis precedente. Una espera virtual objeto+68 comprueba estado del objeto, no acredita por su nombre ni por su offset exclusión de la tabla frente al padre.
+
+`_fn_0x77d2d0(objeto,índice)` obtiene un índice de las rutas existentes si recibe -1; si ya recibe uno utilizable, puede ir directamente a la instalación. 77d2f2 carga **el mismo `[0x273e510]`** y **77d2fc escribe el objeto en tabla[índice]**;77d300 guarda el índice en objeto+8. Tampoco toma G en su cuerpo. No se transforma la instalación de una dirección en prueba de retención del objeto ni de exclusión durante su futura retirada.
+
+### Instalación: tres obligaciones de entrada concretas
+
+| Caller seleccionado | Sitio hacia `_fn_0x77d2d0` | Frontera que falta acreditar |
+|---|---|---|
+| `_fn_0x76e0c0`, code148 | Tailcall76e664; RDI=R12, ESI=-1 desde76e64e/76e651 | Contrato de entrada que mantenga G o retención/exclusión equivalente hasta la instalación. El epílogo devuelve el stack sin adquirir G |
+| `_fn_0x7723a0`, code149 | CALL77588a; objeto R15, índice del slot de pila+48 | Mismo contrato para esa entrada/camino; antes hay hook virtual+48 en775874 y helper77587a, sin demostrar que alguno entregue un préstamo de G que cubra la llamada posterior |
+| `_fn_0xa2bf30`, code193 | CALLa2c335; objeto R14, índice=-1 | Mismo contrato; los helpers/virtual+198 de a2c31e/a2c326 no acreditan por sí mismos que la exclusión se mantenga después de retornar |
+
+Los tres métodos completos no contienen una carga RIP directa de G ni llamadas directas a `_fn_0x1cf4aa0`/`_fn_0x1cf4990`. Esto es un hecho local comprobado, **no** una prueba de ejecución sin G: el caller exterior puede mantenerlo, y una función llamada puede tener un contrato que aún no se ha resuelto. No se acredita dominancia interprocedimental ni retención equivalente para esas tres entradas. El índice histórico solo encuentra esos tres sitios directos; no descarta direcciones escapadas ni entradas indirectas adicionales. La frontera bloqueante queda en los contratos de esas entradas y sus helpers/hooks concretos; no se abre otra búsqueda recursiva.
+
+### Retirada: una entrada virtual concreta deja abierta la cobertura
+
+El índice histórico descubre 2191 sitios directos hacia `_fn_0x769fa0`, cada uno en un caller distinto. No se atribuye a todos el guard de `_fn_0x790890` ni se intenta demostrar de nuevo el ciclo de vida global.
+
+Un testigo acotado y seleccionado es **`_fn_0x643e50` (code129)**. Instala su vtable **0x2233268** en643e56/643e67; el ELF original y la imagen guest contienen `[643e50,643eb0]` en sus dos primeros slots. Por tanto existe una entrada virtual de destructor concreta, no una arista inventada a partir de offsets. El caller hace TEST objeto+12,bit0 en643e6e. Si el bit está puesto,643e72 salta directamente a643e9e y el epílogo acaba en **tailcall643ea7→769fa0**, sin ninguna llamada intermedia que adquiera G. La otra rama sí llama helpers y espera estado virtual antes de llegar al mismo tailcall; eso no demuestra el contrato de la rama que los omite.
+
+Frontera exacta: el despacho hacia vtable0x2233268.slot0/slot8 y el contrato de entrada de643e50/643eb0. No se acredita que toda invocación mantenga G ni una retención equivalente que impida retirada frente al lector. Esa ausencia de prueba **no demuestra** que la entrada sea llamada realmente sin G: una invocación concreta desde el destructor protegido de T3420 podría estar cubierta. Tampoco identifica un refcount equivalente por el bit probado o por la espera. La condición «todos los mutadores de tabla están excluidos por G» sigue sin quedar probada por estos datos, con un punto de obligación reproducible.
+
+### Separación de las virtuales objeto+248 y conclusión acotada
+
+Las dos rutas anteriores modifican el array global0x273e510. Las referencias que devuelve el método virtual **objeto+248 en6a248f** pertenecen a otra interfaz: no se les transfiere el resultado de G ni se las usa para justificar ninguno de los callers anteriores. Esa interfaz sigue pendiente y no se ha rastreado en T3423.
+
+Resultado: no se acredita exclusión completa ni retención equivalente en las entradas examinadas. Quedan localizadas tres obligaciones de instalación y una entrada virtual concreta de retirada que impiden cerrar la cobertura del guard. Se entrega esta frontera estática sin continuar con otro rastreo, sin afirmar una carrera física ni invalidar la pareja protegida padre/790890 de T3420. No se modifica corpus/runtime/NRO, ni el acquire de T3417; N1.4 sigue bloqueada.
