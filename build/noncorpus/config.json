@@ -7472,18 +7472,26 @@
       "name": "t3018_profile.o"
     },
     {
-      "source": "runtime/switch/source/lift_capture_context.c",
+      "source": "runtime/switch/source/selected/t3670/lift_capture_context/lift_capture_context.c",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
-      "name": "lift_capture_context.o"
+      "name": "lift_capture_context.o",
+      "flags": [
+        "-DLIFT_RUNTIME_TRACE=1",
+        "-DT2217_TRACE=1"
+      ]
     },
     {
-      "source": "runtime/switch/source/lift_capture_exit.c",
+      "source": "runtime/switch/source/selected/t3670/lift_capture_exit/lift_capture_exit.c",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
-      "name": "lift_capture_exit.o"
+      "name": "lift_capture_exit.o",
+      "flags": [
+        "-DLIFT_RUNTIME_TRACE=1",
+        "-DT2217_TRACE=1"
+      ]
     },
     {
       "source": "runtime/switch/source/selected/t3666/lift_calibration/lift_calibration.c",
@@ -7539,11 +7547,15 @@
       "name": "lift_autobench.o"
     },
     {
-      "source": "runtime/switch/source/lift_off_bench.c",
+      "source": "runtime/switch/source/selected/t3670/lift_off_bench/lift_off_bench.c",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
-      "name": "lift_off_bench.o"
+      "name": "lift_off_bench.o",
+      "flags": [
+        "-DLIFT_RUNTIME_TRACE=1",
+        "-DT2217_TRACE=1"
+      ]
     },
     {
       "source": "runtime/switch/source/t3161_joint.cpp",
@@ -7607,7 +7619,18 @@
     "runtime/switch/source/selected/t3666/lift_calibration/lift_calibration.h": "468d39c4291a225c4e3248155c02f6e1f8bd590d98030a163ce6fcfc8406c301",
     "runtime/switch/source/selected/t3666/lift_2c0/lift_2c0.c": "be4b7a6d2a5dcb90ab9973c5987fbe393eb4272609d6a84256ce4e816947173e",
     "runtime/switch/source/selected/t3666/lift_2c0/lift_2c0.h": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890",
-    "runtime/switch/source/selected/t3666/lift_2c0/lift_affinity_policy.h": "b88c601f75cde0028847cab7694ae5ab8be4b3af55cc0d1974d2c74d8c3fbb97"
+    "runtime/switch/source/selected/t3666/lift_2c0/lift_affinity_policy.h": "b88c601f75cde0028847cab7694ae5ab8be4b3af55cc0d1974d2c74d8c3fbb97",
+    "runtime/switch/source/selected/t3670/lift_capture_context/lift_capture_context.c": "66fc3d546a3202a20f9e913294fd47c1f58b528ee61044efc80f1451cbcbd14d",
+    "runtime/switch/source/selected/t3670/lift_capture_context/lift_capture_context.h": "20fd9ada8b4b24b31ebf467b44af92f88942e984b6869a5eb5c9d8ac4d83d995",
+    "runtime/switch/source/selected/t3670/lift_capture_context/lift_capture_exit.h": "ef0bed001645379221be7f09abdf6a4406db7570b56ce5f81999eb3f9b700aff",
+    "runtime/switch/source/selected/t3670/lift_capture_context/lift_session.h": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1",
+    "runtime/switch/source/selected/t3670/lift_off_bench/lift_off_bench.c": "9655a73928054573cfe586d9b0ae5a2256fadb8a27d72d7f4e6f7c1922bc541a",
+    "runtime/switch/source/selected/t3670/lift_off_bench/lift_off_bench.h": "385e10ba49f63ce9ca3ec04e81d69ca18c36f6ea7edea0eac148cb5b8925a54b",
+    "runtime/switch/source/selected/t3670/lift_off_bench/lift_autobench.h": "5e029f9b7f2b21bfaf250ee9298878e8b60e97820f35489fb877b8638fcd7219",
+    "runtime/switch/source/selected/t3670/lift_off_bench/lift_capture_exit.h": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c",
+    "runtime/switch/source/selected/t3670/lift_off_bench/lift_session.h": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1",
+    "runtime/switch/source/selected/t3670/lift_capture_exit/lift_capture_exit.c": "43947e75433d2c33738a75055f57aacba6be842d9a5577763f70a9b643007fc9",
+    "runtime/switch/source/selected/t3670/lift_capture_exit/lift_capture_exit.h": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
   },
   "renderer_header_aliases": {
     "video_core/amdgpu/liverpool.h": "renderer/base133/base/video_core/amdgpu/liverpool.h",

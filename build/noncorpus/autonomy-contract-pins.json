@@ -1,0 +1,92 @@
+{
+  "units": [
+    {
+      "name": "lift_capture_context.o",
+      "reference_receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/lift_capture_context.o.receipt.json",
+      "reference_receipt_sha256": "a079ffef49890d4f638e863cc172a2b2405307020073a4b26327ccadcd16c368",
+      "files": [
+        {
+          "path": "runtime/switch/source/selected/t3670/lift_capture_context/lift_capture_context.c",
+          "upstream_path": "runtime/switch/source/lift_capture_context.c",
+          "commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+          "sha256": "66fc3d546a3202a20f9e913294fd47c1f58b528ee61044efc80f1451cbcbd14d"
+        },
+        {
+          "path": "runtime/switch/source/selected/t3670/lift_capture_context/lift_capture_context.h",
+          "upstream_path": "runtime/switch/source/lift_capture_context.h",
+          "commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+          "sha256": "20fd9ada8b4b24b31ebf467b44af92f88942e984b6869a5eb5c9d8ac4d83d995"
+        },
+        {
+          "path": "runtime/switch/source/selected/t3670/lift_capture_context/lift_capture_exit.h",
+          "upstream_path": "runtime/switch/source/lift_capture_exit.h",
+          "commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+          "sha256": "ef0bed001645379221be7f09abdf6a4406db7570b56ce5f81999eb3f9b700aff"
+        },
+        {
+          "path": "runtime/switch/source/selected/t3670/lift_capture_context/lift_session.h",
+          "upstream_path": "runtime/switch/source/lift_session.h",
+          "commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+          "sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+        }
+      ]
+    },
+    {
+      "name": "lift_off_bench.o",
+      "reference_receipt": "/mnt/v/masseffect/me1-sw2/out/t3264/lift_off_bench.o.receipt.json",
+      "reference_receipt_sha256": "6a6bfb62d00eb5d3c821400eee0cc3ba50b253415ed2b763d0e7f81bfb95c95c",
+      "files": [
+        {
+          "path": "runtime/switch/source/selected/t3670/lift_off_bench/lift_off_bench.c",
+          "upstream_path": "runtime/switch/source/lift_off_bench.c",
+          "commit": "3e1a735c0907bc05d26fddff113fee4fc65f15db",
+          "sha256": "9655a73928054573cfe586d9b0ae5a2256fadb8a27d72d7f4e6f7c1922bc541a"
+        },
+        {
+          "path": "runtime/switch/source/selected/t3670/lift_off_bench/lift_off_bench.h",
+          "upstream_path": "runtime/switch/source/lift_off_bench.h",
+          "commit": "3e1a735c0907bc05d26fddff113fee4fc65f15db",
+          "sha256": "385e10ba49f63ce9ca3ec04e81d69ca18c36f6ea7edea0eac148cb5b8925a54b"
+        },
+        {
+          "path": "runtime/switch/source/selected/t3670/lift_off_bench/lift_autobench.h",
+          "upstream_path": "runtime/switch/source/lift_autobench.h",
+          "commit": "3e1a735c0907bc05d26fddff113fee4fc65f15db",
+          "sha256": "5e029f9b7f2b21bfaf250ee9298878e8b60e97820f35489fb877b8638fcd7219"
+        },
+        {
+          "path": "runtime/switch/source/selected/t3670/lift_off_bench/lift_capture_exit.h",
+          "upstream_path": "runtime/switch/source/lift_capture_exit.h",
+          "commit": "3e1a735c0907bc05d26fddff113fee4fc65f15db",
+          "sha256": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+        },
+        {
+          "path": "runtime/switch/source/selected/t3670/lift_off_bench/lift_session.h",
+          "upstream_path": "runtime/switch/source/lift_session.h",
+          "commit": "3e1a735c0907bc05d26fddff113fee4fc65f15db",
+          "sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+        }
+      ]
+    },
+    {
+      "name": "lift_capture_exit.o",
+      "reference_receipt": "/mnt/v/masseffect/me1-sw2/out/t3216/lift_capture_exit.o.receipt.json",
+      "reference_receipt_sha256": "d70f3dbf58c62765262aa0d0f340f2dfd57c13a6b1576cf71b00236c9464ef5a",
+      "files": [
+        {
+          "path": "runtime/switch/source/selected/t3670/lift_capture_exit/lift_capture_exit.c",
+          "upstream_path": "runtime/switch/source/lift_capture_exit.c",
+          "commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+          "sha256": "43947e75433d2c33738a75055f57aacba6be842d9a5577763f70a9b643007fc9"
+        },
+        {
+          "path": "runtime/switch/source/selected/t3670/lift_capture_exit/lift_capture_exit.h",
+          "upstream_path": "runtime/switch/source/lift_capture_exit.h",
+          "commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+          "sha256": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c"
+        }
+      ]
+    }
+  ],
+  "shared_headers_modified": false
+}
