@@ -51,16 +51,22 @@ for row in rows:
 syms=run([TC+'nm',backend],'backend-contract-symbols.txt')
 for name in ['lift_capture_present_trace_adopt','lift_vc_present_mark','lift_vc_present_close','lift_vc_present_boundary','lift_vc_present_snapshot','lift_capture_exit_presented_revision']:assert name in syms,name
 for path,h in base['selected']['switch'].items():assert sha(path)==h,path
-oldarchive=Path(base['archive']['archive']);archive=O/'libvideocore-t3490.a';shutil.copyfile(oldarchive,archive)
+oldarchive=Path(base['archive']['archive']);archive=O/'libvideocore-t3490.a';
+if not archive.exists() or sha(archive)!=sha(oldarchive):shutil.copyfile(oldarchive,archive)
 with tempfile.TemporaryDirectory(prefix='t3490-')as td:
  for row in rows:shutil.copyfile(row['path'],Path(td)/row['member'])
  run([TC+'ar','rcs',archive,*[str(Path(td)/row['member'])for row in rows]],'archive.log')
 members=run([TC+'ar','t',archive],'archive-members.txt').splitlines();assert members==subprocess.check_output([TC+'ar','t',str(oldarchive)],text=True).splitlines()
-changed=[]
-for member in members:
- old=subprocess.check_output([TC+'ar','p',str(oldarchive),member]);new=subprocess.check_output([TC+'ar','p',str(archive),member])
- if old!=new:changed.append(member)
- if member in closure['consumer_closure']:assert hashlib.sha256(new).hexdigest()==next(x['sha256']for x in rows if x['member']==member)
+def archive_hashes(path):
+ raw=Path(path).read_bytes();assert raw[:8]==b'!<arch>\n';pos=8;hashes=[]
+ while pos<len(raw):
+  header=raw[pos:pos+60];assert header[58:60]==b'`\n';name=header[:16].decode().strip();size=int(header[48:58]);pos+=60
+  if name not in ['/', '//', '/SYM64/']:hashes.append(hashlib.sha256(raw[pos:pos+size]).hexdigest())
+  pos+=size+(size%2)
+ assert len(hashes)==len(members)
+ return dict(zip(members,hashes))
+oldhash=archive_hashes(oldarchive);newhash=archive_hashes(archive);changed=[m for m in members if oldhash[m]!=newhash[m]]
+for row in rows:assert newhash[row['member']]==row['sha256']
 assert set(changed)<=set(closure['consumer_closure'])
 d=base;d['base_backend_source_receipts']=d.pop('backend_retained_exact_source',[]);del d['selected']['switch'][str(oldarchive)];d['selected']['switch'][str(archive)]=sha(archive)
 assert all(d['selected']['switch'][path]==h for path,h in retained.items())
