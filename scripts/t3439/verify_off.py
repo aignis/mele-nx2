@@ -21,4 +21,8 @@ expected=loads(base)
 for old,new in d['replacements'].items():expected.remove(old);expected.add(new)
 assert loads(O/'switch.map')==expected
 for p,v in d['selected']['switch'].items():assert h(p)==v
-(O/'load-census.json').write_text(json.dumps(dict(status='PASS_EXACT_BASE_LOAD_CENSUS_WITH_ONE_ARCHIVE_REPLACEMENT',base=str(base),base_sha256=h(base),inputs=len(expected),replacements=d['replacements']),indent=2))
+(O/'load-census.json').write_text(json.dumps(dict(status='PASS_EXACT_BASE_LOAD_CENSUS_WITH_ONE_ARCHIVE_REPLACEMENT',base=str(base),base_sha256=h(base),inputs=len(expected),replacements=d['replacements']),indent=2))lookup='_ZN11Blackbox1166LookupEmmbNS_8ResourceE'
+t=subprocess.check_output([T,'-d','--disassemble='+lookup,str(O/'switch-nx2.elf')],text=True)
+(O/'linked-blackbox-lookup.txt').write_text(t)
+a=t.split('<lift_diag_enabled>',1);assert len(a)==2 and re.search(r'\b(cbz|cbnz)\s+w0,',a[1].splitlines()[1])
+print('PASS linked Lookup guard calls real provider and branches on w0')
