@@ -9,7 +9,7 @@ def save(n,x):(O/n).write_text(json.dumps(x,indent=2))
 def run(cmd,name):
  p=subprocess.run(list(map(str,cmd)),capture_output=True,text=True);(O/name).write_text(p.stdout+p.stderr);assert p.returncode==0,(name,p.stderr[-2000:]);return p.stdout
 p=argparse.ArgumentParser();p.add_argument('--backend-object');p.add_argument('--backend-receipt');p.add_argument('--execute',action='store_true');a=p.parse_args()
-base=load(R/'out/t3264/link-selection.json');closure=load(R/'out/t3376/objects.json');rows=[dict(x)for x in closure['objects']if x['enabled']==1];assert len(rows)==13
+base=load(R/'out/t3264/link-selection.json');closure=load(R/'out/t3376/objects.json');delivery=load(R/'out/t3493/delivery.json');rows=[dict(x)for x in delivery['objects']if x['enabled']==1];assert len(rows)==13;assert {x['member'] for x in rows}==set(closure['consumer_closure'])
 critical=['runtime_lift.o','lift_overlay.o','lift_session.o','lift_autobench.o','lift_off_bench.o','lift_capture_exit.o','lift_capture_context.o','r0v3_capture.o']
 retained={path:h for path,h in base['selected']['switch'].items()if Path(path).name in critical};assert len(retained)==8
 save('composition-plan.json',dict(task='T3490',status='WAITING_E3_COMPATIBLE_BACKEND'if not a.backend_object else 'BACKEND_SUPPLIED_NOT_YET_LINKED',base='out/t3264/link-selection.json',base_sha256=sha(R/'out/t3264/link-selection.json'),retained_autonomous_objects=retained,consumer_closure=closure['consumer_closure'],backend_requirements=['compile_with_receipt source/object identity','five guarded header hashes matching T3376 closure','five T3059 exported present functions retained','HUD presentation acknowledgement retained'],output_nro='out/t3490/T3490-BLACKBOX-AUTO-ME1.nro',forbidden_inputs=['T3457 objects','T3439 NRO as autonomous delivery']))
@@ -23,7 +23,7 @@ backend=Path(a.backend_object);rp=Path(a.backend_receipt);rec=load(rp)
 assert rec['compile_returncode']==0 and rec['object']['sha256']==sha(backend)
 assert '-DT3367_BLACKBOX_GUARD=1' in rec['command']
 assert not any(x.startswith(('-DT3363_','-DT3370_'))for x in rec['command'])
-oldbackend=next(x for x in rows if x['member']=='backend.cpp.o');reference=load(oldbackend['receipt'])
+oldbackend=next(x for x in closure['objects']if x['member']=='backend.cpp.o' and x['enabled']==1);reference=load(oldbackend['receipt']);assert next(x for x in rows if x['member']=='backend.cpp.o')['sha256']==sha(backend)
 family=['commands116.h','blackbox116.h','journal115.h','va1354.h','sparse1357.h']
 for name in family:
  expected=next(x['sha256_before']for x in reference['headers']if Path(x.get('git_path','')).name==name)
@@ -39,6 +39,9 @@ for row in rows:
  for src in rr['sources']+rr['headers']:
   assert src['git_blob_sha256']==src['sha256_before']==src['sha256_after']
   assert hashlib.sha256(subprocess.check_output(G+['show',src['commit']+':'+src['git_path']])).hexdigest()==src['sha256_before']
+ backend_headers={x['git_path']:x['sha256_before'] for x in rec['headers']}
+ for h in rr['headers']:
+  if h['git_path'] in backend_headers:assert h['sha256_before']==backend_headers[h['git_path']],('shared header mismatch',row['member'],h['git_path'])
  proof.append(dict(member=row['member'],sha256=row['sha256'],receipt_sha256=row['receipt_sha256']))
 syms=run([TC+'nm',backend],'backend-contract-symbols.txt')
 for name in ['lift_capture_present_trace_adopt','lift_vc_present_mark','lift_vc_present_close','lift_vc_present_boundary','lift_vc_present_snapshot','lift_capture_exit_presented_revision']:assert name in syms,name
@@ -57,7 +60,7 @@ assert set(changed)<=set(closure['consumer_closure'])
 d=base;d['base_backend_source_receipts']=d.pop('backend_retained_exact_source',[]);del d['selected']['switch'][str(oldarchive)];d['selected']['switch'][str(archive)]=sha(archive)
 assert all(d['selected']['switch'][path]==h for path,h in retained.items())
 cmd=[str(archive)if x==str(oldarchive)else x for x in d['commands']['switch']];cmd[cmd.index('-o')+1]=str(B/'switch.elf');cmd=[('-Wl,-Map,'+str(B/'switch.map')if x.startswith('-Wl,-Map,')else x)for x in cmd]
-d.update(task='T3490',source_commit=C,commands={'switch':cmd},archive=dict(archive=str(archive),archive_sha256=sha(archive),base_archive=str(oldarchive),backend=next(x for x in rows if x['member']=='backend.cpp.o')),objects=base['objects']+rows,base_selection_sha256=sha(R/'out/t3264/link-selection.json'),blackbox_consumers=rows,retained_autonomous_objects=retained)
+d.update(task='T3490',source_commit=C,commands={'switch':cmd},archive=dict(archive=str(archive),archive_sha256=sha(archive),base_archive=str(oldarchive),backend=next(x for x in rows if x['member']=='backend.cpp.o')),objects=base['objects']+rows,base_selection_sha256=sha(R/'out/t3264/link-selection.json'),blackbox_consumers=rows,retained_autonomous_objects=retained,backend_delivery=dict(path='out/t3493/delivery.json',sha256=sha(R/'out/t3493/delivery.json'),commit='ba0b2b31eebd79f7d0abc5c610c645abd9fd3f6f'))
 save('link-selection.json',d);(O/'run-link.sh').write_text('#!/bin/sh\nset -eu\n'+shlex.join(cmd)+'\n');os.environ.update(load(R/'out/t2438-f4-switch/link-command.json')['env']);run(['sh',O/'run-link.sh'],'link.log')
 s=(W/'scripts/t3232/package.py').read_text().replace('t3232','t3490').replace('T3158-T3232-ME1.nro','T3490-BLACKBOX-AUTO-ME1.nro');exec(compile(s,'package','exec'),dict(__file__=str(W/'scripts/t3490/compose.py')))
 save('isolation.json',dict(base='T3264',base_selection_sha256=sha(R/'out/t3264/link-selection.json'),changed_archive_members=changed,consumer_proof=proof,retained_autonomous_objects=retained,nro_sha256=sha(O/'T3490-BLACKBOX-AUTO-ME1.nro'),selection_sha256=sha(O/'link-selection.json'),review='PENDING',ISA='PENDING',limits=['Inherited control routes by object identity; no new physical validation or performance acceptance','No T3457 objects or FTP']))
