@@ -461,11 +461,13 @@ def download_tree(ftp, remote, local_dir, records, metadata=None, root=None):
             records.append(download_file(ftp, child, local_dir / entry['name'], expected))
 
 
-def archive_run(ftp, remote):
+def archive_run(ftp, remote, destination_suffix=""):
+    if destination_suffix and not re.fullmatch(r"-recogida-[0-9]{8}-[0-9]{4}", destination_suffix):
+        raise ValueError("Invalid archive destination suffix")
     parts = norm_remote(remote).split('/')
     if len(parts) != 5 or parts[1:3] != ['me1', 'runs']:
         raise ValueError("Run archive requires /me1/runs/<build>/<session>")
-    dest = '/me1/runs-old/' + '/'.join(parts[3:])
+    dest = '/me1/runs-old/' + '/'.join(parts[3:]) + destination_suffix
     mkdir_components(ftp, posixpath.dirname(dest))
     # Refuse collision rather than overwrite an earlier collected run.
     if posixpath.basename(dest) in list_entries(ftp, posixpath.dirname(dest)):
@@ -665,7 +667,7 @@ def cmd_archive_batch(args):
                 time.sleep(1.5)
             verify_inventory(ftp, remote, files)
             time.sleep(1.5)
-            dest = archive_run(ftp, remote)
+            dest = archive_run(ftp, remote, getattr(args, "destination_suffix", ""))
             rec = dict(
                 source=remote,
                 destination=dest,
@@ -1239,6 +1241,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_ab = sub.add_parser("archive-batch", help="Archive multiple verified runs to /me1/runs-old/ in one FTP connection")
     p_ab.add_argument("--finished", action="store_true")
+    p_ab.add_argument("--destination-suffix", default="", help="Explicitly authorized -recogida-YYYYMMDD-HHMM suffix; refuses existing destination")
     p_ab.add_argument("--item", action="append", default=[], metavar="REMOTE=MANIFEST", help="Repeatable /me1/runs/<build>/<run>=<manifest.sha256.json>")
     p_ab.add_argument("--receipt", required=True)
     p_ab.set_defaults(func=cmd_archive_batch)

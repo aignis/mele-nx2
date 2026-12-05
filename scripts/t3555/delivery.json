@@ -50,7 +50,10 @@
     "E1/T3554"
   ],
   "photo_observation": "T3490 OFF 1796139362/100 S; photo supplied by orchestrator",
-  "archive_receipt": "out/t3555/archive-blackbox.json",
+  "archive_receipt": [
+    "out/t3555/archive-control.json",
+    "out/t3555/archive-blackbox.json"
+  ],
   "auxiliary_logs": {
     "rex": "out/t3555/system-logs/trees/0/rex_stderr.log",
     "rex_bytes": 0,
@@ -79,10 +82,11 @@
   },
   "archive": {
     "control": {
-      "archived": false,
-      "error": "ValueError: Archive destination already exists: /me1/runs-old/65178eb6e6ade5d7d99832f2025fa575/950a732ea91cf6ba5c5aae38a816dbc8",
-      "evidence": "out/t3555/archive-collision.json",
-      "source_preserved": true
+      "archived": true,
+      "destination": "/me1/runs-old/65178eb6e6ade5d7d99832f2025fa575/950a732ea91cf6ba5c5aae38a816dbc8-recogida-20261205-1240",
+      "receipt": "out/t3555/archive-control.json",
+      "authorization": "Orchestrator 2026-12-05 12:41; exact suffix -recogida-20261205-1240; existing destination preserved",
+      "identity_unchanged": true
     },
     "blackbox": {
       "receipt": "out/t3555/archive-blackbox.json",
@@ -90,5 +94,5 @@
       "destination": "/me1/runs-old/91efb108039c9b15f6709e63734da608/1f8fd792542bc9eefc7e8dff96ac5f1e"
     }
   },
-  "complete_scope": "Both local attempts preserved and verified; control archival blocked by existing destination; no performance completion asserted"
+  "complete_scope": "Both attempts locally preserved, verified and remotely archived; no performance completion asserted"
 }
