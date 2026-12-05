@@ -29,7 +29,7 @@ nm=subprocess.check_output([NM,'-A','-g',str(archive)],text=True);providers=[x f
 tests=load(O/'tests/result.json');assert tests['status']=='PASS' and tests['layout']['size']==0x480
 bindings={}
 for task in ['t3591','t3597']:
- selection=load(R/'out'/task/'link-selection.json');direct=[]
+ selection=load(R/'out'/task/'link-selection.json');assert selection['selected']['switch'].get(plan['archive'])==plan['archive_sha256'];direct=[]
  for row in rows:
   if row['kind']!='direct':continue
   matches=[p for p in selection['selected']['switch']if pathlib.Path(p).name==row['member']]

@@ -14,6 +14,7 @@ for task in ['t3280','t3169','t3204','t3177-build','t3179','t3183-build','t3213'
   receipts.append((rp,rec))
 selected=[];census={}
 for label,selection in [('CP',cp),('CONTROL',ctl)]:
+ assert selection['selected']['switch'].get(str(archive))==sha(archive)
  defs=definitions(archive);direct=[]
  for path,h in selection['selected']['switch'].items():
   if path.endswith('.o'):direct+=definitions(path)
