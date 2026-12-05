@@ -5,7 +5,7 @@ import subprocess,os,json,hashlib,shutil,re,time,argparse
 P=argparse.ArgumentParser();P.add_argument('--root',default='/tmp/me1-build/t3639');P.add_argument('--output',default='/mnt/v/masseffect/me1-sw2/out/t3639');a=P.parse_args()
 T=Path(a.root);O=Path(a.output);H=Path('/home/icasula/e2-ouncevk-va-reserve-06d7dbd');R=Path('/home/icasula/e3-ouncevk');C='68c926c2a31b6cf05e7c10df814d878ef84247cf'
 if T.exists():raise SystemExit('Refuse existing root; choose a fresh --root')
-T.mkdir(parents=True);O.mkdir(parents=True,exist_ok=True);S=T/'source';B=T/'build';env=dict(os.environ);env.update(CARGO_NET_OFFLINE='true',TMPDIR=str(T),RUSTUP_TOOLCHAIN='nightly-2026-07-02')
+T.mkdir(parents=True);O.mkdir(parents=True,exist_ok=True);S=T/'source';B=T/'build';env=dict(os.environ);env.update(CARGO_NET_OFFLINE='true',TMPDIR=str(T),RUSTUP_TOOLCHAIN='nightly-2026-07-02');env.pop('CARGO_TARGET_DIR',None)
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(n,d): (O/n).write_text(json.dumps(d,indent=2)+'\n')
 commands=[]
