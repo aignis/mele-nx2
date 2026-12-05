@@ -23,7 +23,7 @@ run(['git','clone','--shared','--no-checkout',R,S],'clone');run(['git','checkout
 shutil.copytree(H/'src/subprojects/packagecache',S/'subprojects/packagecache',dirs_exist_ok=True)
 # Keep historical tools and SDK read-only inputs; generate all target intermediates anew.
 D=T/'scripts';D.mkdir()
-for n in ['horizon.cross','rust.cross','host.ini','rustc-wrapper.sh','build-sysroot.sh','configure-native-headless.sh']:
+for n in ['horizon.cross','rust.cross','host.ini','rustc-wrapper.sh','build-sysroot.sh','configure-native-headless.sh','build-host-tools.sh']:
  text=(H/'scripts'/n).read_text().replace(str(H/'src/switch2/toolchain/rust'),str(S/'switch2/toolchain/rust')).replace(str(H/'scripts'),str(D))
  (D/n).write_text(text);(D/n).chmod(0o755)
 # Explicit nightly for all rust invocations; block Cargo network access.
@@ -33,7 +33,9 @@ run(['bash',D/'build-sysroot.sh'],'sysroot',S)
 text=(D/'configure-native-headless.sh').read_text();text=text[:text.index('cd "$SRC"')]
 text+='\nmeson setup --wrap-mode=nodownload "$CROSS_BUILD" "$SRC" "${options[@]}"\n'
 (D/'configure-only.sh').write_text(text)
-env.update(SRC=str(S),CROSS_BUILD=str(B),NATIVE_PREFIX=str(H/'src/build/host-tools'),NVK_LIBOUNCE_NX='/opt/devkitpro/libounce')
+env.update(SRC=str(S),CROSS_BUILD=str(B),NATIVE_PREFIX=str(T/'host-tools'),HOST_BUILD=str(T/'host-build'),NVK_LIBOUNCE_NX='/opt/devkitpro/libounce')
+run(['bash',D/'build-host-tools.sh'],'host-tools',S)
+env['PATH']=str(T/'host-tools/bin')+':'+env['PATH']
 run(['bash',D/'configure-only.sh'],'configure',S)
 pack=Path('/mnt/v/masseffect/me1-sw2/out/t2602/package.sh').read_text().replace('/tmp/me1-build/t2602/build',str(B));(T/'package.sh').write_text(pack)
 targets=['src/nouveau/vulkan/libnvk.a']+re.search('DRIVER_ARCHIVES="(.*?)"',pack,re.S)[1].split()
