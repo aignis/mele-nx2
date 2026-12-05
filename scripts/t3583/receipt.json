@@ -1,0 +1,375 @@
+{
+  "task": "T3583",
+  "identity": {
+    "variant": "F1",
+    "nro_sha256": "1eae7d72f98164d3b1bcde3912864687c532c76769c2748057851715953916bf",
+    "build": "1f49ef62290064e2f45ba24345c6263a",
+    "run": "d5cfa0ce286c5c9638a607d098b29d6a",
+    "remote": "/me1/runs/1f49ef62290064e2f45ba24345c6263a/d5cfa0ce286c5c9638a607d098b29d6a",
+    "local": "V:\\masseffect\\me1-sw2\\out\\t3581\\collection\\trees\\3\\d5cfa0ce286c5c9638a607d098b29d6a",
+    "files": 21,
+    "bytes": 1777592,
+    "autobench": "{\"event\":\"MARK\",\"mark_ms\":334041179,\"duration_ms\":100000}\n",
+    "terminal_last": "TERMINAL schema=1 build=1f49ef62290064e2f45ba24345c6263a run=d5cfa0ce286c5c9638a607d098b29d6a anchor=0x000000000e50e700 seq=197 ns=334111235114912 tid=7949 slot=-1 generation=0 event=stderr_critical io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=none site=0x0000000000000000 caller=0x0000000000000000 arg0=0x0000000000000000 result=0x0000000000000000 returned=0 payload_length=10 truncated=0 payload= io_error=",
+    "finished_basis": "T3581 orchestrator confirms console in launcher",
+    "valid_performance": false
+  },
+  "verified_files": [
+    {
+      "name": "emergency.log",
+      "bytes": 11854,
+      "sha256": "75c379084e05224f76269080d5efbffbc6bcf38fe030b778b519c532a0e2af59"
+    },
+    {
+      "name": "t8-fatal.log",
+      "bytes": 337,
+      "sha256": "21bb0076ccf1ca86865371c2459bd7cdfb8c339d4ee5f703ebf1dbc4f44bf610"
+    },
+    {
+      "name": "session.partial",
+      "bytes": 744,
+      "sha256": "800184d1c224c46920ccff4bbe009afa98c15b95b9bd6523b5c343df0141e08a"
+    },
+    {
+      "name": "t8-telemetry.log",
+      "bytes": 507334,
+      "sha256": "857f5aa7f099b8262de72c736226e04338024989250ceffeadb92c21d2a3f361"
+    },
+    {
+      "name": "terminal.log",
+      "bytes": 234338,
+      "sha256": "69c6ade1e9c383e046574b623dca0eca19be788833d9c48bcbde16b6972110bd"
+    },
+    {
+      "name": "t272-stages.log",
+      "bytes": 186,
+      "sha256": "b21727076203c476f1d7a9baa4e999d50a65fd4d91fb72741d70e7316e1ba19a"
+    },
+    {
+      "name": "t8-buffer.log",
+      "bytes": 629997,
+      "sha256": "9202dff2e545650968860d9a27171e5dc450ca6a6b4b2decc183dad566071680"
+    },
+    {
+      "name": "t8-upstream.log",
+      "bytes": 146815,
+      "sha256": "14b1c323d44c515a3d4525cc12e8aaa6a9d1e85d3adfb03208ad04646f94f05c"
+    },
+    {
+      "name": "present-waits.jsonl",
+      "bytes": 78099,
+      "sha256": "ce75304df3812c81025ed0aba0ec7cbb7cd8ada6a97d5746a8b9bc3d65b972ca"
+    },
+    {
+      "name": "candidate116-blackbox.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate116-blackbox.bin.status",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate1354-va.log",
+      "bytes": 124775,
+      "sha256": "6e56233638c4175e417254e6f7a861191c9db44377b8c0fcf6ba69ecfeae3b43"
+    },
+    {
+      "name": "candidate115.log",
+      "bytes": 514,
+      "sha256": "9de7a1a3e1305a9dd4057e01bb84e702da1709efdada75d6dd8ef04ccc8ca756"
+    },
+    {
+      "name": "candidate115-journal.log",
+      "bytes": 27080,
+      "sha256": "835601e594f627d8190c31853436be032466efbc340e4a14e6cc8e20de1a7cf1"
+    },
+    {
+      "name": "candidate115-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "t8-oom.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "overlay.log",
+      "bytes": 7145,
+      "sha256": "c001adc2c9b2287f00f191225a112c9004c3cb6e5fbe2f8ee00a48c1cf0f2622"
+    },
+    {
+      "name": "scene-menu.json",
+      "bytes": 2694,
+      "sha256": "4cffd4c323f45569070ddea397a74e4b903b2b9d413efbdf2b3b6f7b6306c9b6"
+    },
+    {
+      "name": "scene-loading.json",
+      "bytes": 2814,
+      "sha256": "238f98544fb8126ef6d696959e7fb37f9e90322a152ae444051a1cd57189669c"
+    },
+    {
+      "name": "off-autobench.jsonl",
+      "bytes": 58,
+      "sha256": "fc848ab53263882d0b6d5c880282dbcf555e6c8b6cc99d8b1f7b96f1e6858705"
+    },
+    {
+      "name": "scene-mark.json",
+      "bytes": 2808,
+      "sha256": "73e8e9e6684ebed1b074b664374883b0a59cbb5a8f78d6f3f80735539582fb70"
+    }
+  ],
+  "mark_ms": 334041179,
+  "first_recorded_error": {
+    "line": 38,
+    "ns": 333959469353984,
+    "text": "TELEMETRY_ERROR build="
+  },
+  "first_error_relative_mark_ms": -81709.6460160017,
+  "first_sampler_errno16": {
+    "tick": 333964139,
+    "seq": 7,
+    "errno": 16,
+    "final": 0
+  },
+  "samplers": [
+    {
+      "tick": 333932172,
+      "seq": 1,
+      "errno": 0,
+      "final": 0
+    },
+    {
+      "tick": 333937394,
+      "seq": 2,
+      "errno": 0,
+      "final": 0
+    },
+    {
+      "tick": 333942640,
+      "seq": 3,
+      "errno": 0,
+      "final": 0
+    },
+    {
+      "tick": 333947835,
+      "seq": 4,
+      "errno": 0,
+      "final": 0
+    },
+    {
+      "tick": 333953149,
+      "seq": 5,
+      "errno": 0,
+      "final": 0
+    },
+    {
+      "tick": 333958468,
+      "seq": 6,
+      "errno": 0,
+      "final": 0
+    },
+    {
+      "tick": 333964139,
+      "seq": 7,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 333969532,
+      "seq": 8,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 333974764,
+      "seq": 9,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 333980022,
+      "seq": 10,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 333985268,
+      "seq": 11,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 333990516,
+      "seq": 12,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 333995887,
+      "seq": 13,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334001122,
+      "seq": 14,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334006525,
+      "seq": 15,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334011791,
+      "seq": 16,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334017094,
+      "seq": 17,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334022857,
+      "seq": 18,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334028734,
+      "seq": 19,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334034539,
+      "seq": 20,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334040212,
+      "seq": 21,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334045479,
+      "seq": 22,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334050709,
+      "seq": 23,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334055970,
+      "seq": 24,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334061198,
+      "seq": 25,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334066436,
+      "seq": 26,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334071685,
+      "seq": 27,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334076905,
+      "seq": 28,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334082131,
+      "seq": 29,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334087363,
+      "seq": 30,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334092605,
+      "seq": 31,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334097845,
+      "seq": 32,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334103081,
+      "seq": 33,
+      "errno": 16,
+      "final": 0
+    },
+    {
+      "tick": 334108331,
+      "seq": 34,
+      "errno": 16,
+      "final": 0
+    }
+  ],
+  "last_terminal_relative_mark_ms": 70056.11491197348,
+  "done": false,
+  "final_sampler": false,
+  "run_end": false,
+  "terminal_exit": false,
+  "presents": {
+    "state": "closed",
+    "frames": 411,
+    "retained": 411,
+    "dropped": 0,
+    "present_ns": 26310638016,
+    "ticket_wait_ns": 26054123680,
+    "wait_gpu_idle_ns": 0
+  },
+  "findings": [
+    "16 is observed sampler errno, not evidence for CP summary code 16. Error predates MARK by ~81.710s; run is already contaminated at marking.",
+    "First recorded TELEMETRY_ERROR payload ends at build=: stage/errno suffix was lost in fragmented stderr sink. First sampler nonzero errno is 16. Exact first writer stage not physically recorded.",
+    "Selected source has explicit EBUSY contention path: lift_session_append_profile try-lock fails, sets writer_busy/errno/profile_io_error; next telemetry_write reports writer_busy. This is a plausible path, not proven against failed write/fsync errno without stage.",
+    "At mark, lift_off_bench_mark reports off_prior_sampler_error from sticky telemetry errno; capture_begin reset does not clear telemetry_errno. Thus HUD failure can be inherited, not a new OFF write failure.",
+    "Off MARK persisted. No DONE, final SAMPLER, RUN_END or terminal exit; cache Close log and present-waits closed show some shutdown. Last retained native terminal event is +70.056s, before 100s expiry.",
+    "No evidence proves DONE write failure: no attempted-DONE/close record; observed acquisition ends before deadline. Cannot distinguish external interruption, normal shutdown trigger, late blocked polling or unlogged tail I/O.",
+    "411 present records retained with closed accounting/no drops; 34 sampler rows and boot/scene/shader logs recoverable for diagnosis. Not a complete 100s performance pair; scene_ready remains unknown."
+  ],
+  "proposed_minimal_change": [
+    "First make telemetry_report emit one bounded terminal record containing stage, captured errno and tick; preserve first-stage/first-errno independently of later reports. Current split stderr loses the decisive fields.",
+    "Do not clear EBUSY or accept invalid intervals. If writer_busy is confirmed, route competing profile append through existing bounded FIFO with original loss/error accounting, then test contention and exhaustion; no timing fix claimed now.",
+    "Do not modify OFF timer to manufacture DONE: original deadline had not been reached in retained evidence."
+  ],
+  "limits": [
+    "No candidate modified or rebuilt; no physical root-cause attribution from errno alone.",
+    "Prior boot dir.fsync errno=2 marker is distinct from later telemetry errno16."
+  ]
+}
