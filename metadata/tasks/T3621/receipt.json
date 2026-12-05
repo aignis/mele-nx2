@@ -1,0 +1,103 @@
+{
+  "task": "T3621",
+  "host": "TORRE",
+  "source_commit": "24d2105ca57b13a9fa444fdc0ef509924456bded",
+  "started_utc": "2026-12-05T14:18:05.129675+00:00",
+  "completed_utc": "2026-12-05T14:21:30.508126+00:00",
+  "jobs": 12,
+  "logical_cpus": 12,
+  "preparation_s": 9.575171491000006,
+  "compilation_wall_s": 185.997729326,
+  "unit_count": 268,
+  "attempted": 258,
+  "counts": {
+    "EXCEPTION": 1,
+    "MISSING_SOURCE": 10,
+    "PASS": 251,
+    "COMPILE_FAILED": 6
+  },
+  "source_scope_counts": {
+    "tree_snapshot": {
+      "EXCEPTION": 1,
+      "MISSING_SOURCE": 10,
+      "PASS": 169,
+      "COMPILE_FAILED": 6
+    },
+    "external_retained": {
+      "PASS": 82
+    }
+  },
+  "loadavg_mean": 8.617271505376344,
+  "loadavg_max": 11.6171875,
+  "memory_available_min_kib": 3123568,
+  "swap_free_min_kib": 3145728,
+  "corpus_unchanged": true,
+  "corpus_objects": 402,
+  "link_status": "NOT_ATTEMPTED",
+  "full_clean_build": false,
+  "limits": [
+    "12 worker slots, no lower parallelism cap; compiler subprocesses may internally use threads",
+    "Historical effective recipes/configurations from T3615; no repairs or corpus generation",
+    "Tree source snapshot is T3615 pinned commit, not current integration; external sources and SDK retained",
+    "Measurement objects are scratch only, not release provenance or replacement delivery inputs"
+  ],
+  "peak_overlapping_worker_intervals": 12,
+  "prior_jobs4_compilation_wall_s": 375.092187722,
+  "comparison_limit": "Jobs4 main batch plus separately measured supplements versus jobs12 unified effective batch; no full-build speedup claim",
+  "memory_total_kib": 12205228,
+  "swap_free_initial_kib": 3145728,
+  "memory_available_initial_kib": 11311160,
+  "blocker_count": 17,
+  "parallelism_reason": "12 compiler worker slots requested and used; no throttling needed. System memory/load recorded every 2s; other agents may contribute to totals.",
+  "repositories": {
+    "V:/masseffect/me1-sw2": {
+      "recipe_commit": "ed20dfbb1750e2292a4b03f3a959843e4df333b9",
+      "source_snapshot_commit": "24d2105ca57b13a9fa444fdc0ef509924456bded"
+    }
+  },
+  "evidence": [
+    {
+      "path": "out/t3621/blocker-comparison.json",
+      "sha256": "90948ddb4aa8b419a74ff464bcda010ba21364198a370aa8492c0432d43a3c58"
+    },
+    {
+      "path": "out/t3621/corpus-verification.json",
+      "sha256": "4e84f7ef670c7fbff3bb0a0f22e2dd91ddc32009de179be8816618cf43bb5e8e"
+    },
+    {
+      "path": "out/t3621/final-blockers.json",
+      "sha256": "03e358d2bc5cb441184f4d7d24a51e2ce95b2b3d18341f3ea0020289146a5e1f"
+    },
+    {
+      "path": "out/t3621/load.json",
+      "sha256": "f34be959e8786e1eae4cf605274b43dd6522d00a47e69cba10013bc9a7bbbcdc"
+    },
+    {
+      "path": "out/t3621/measurement.json",
+      "sha256": "99851406ab217e94c88a542047206e5e7c64467d03815c5403bb3da4f75c9d89"
+    },
+    {
+      "path": "out/t3621/phase1-impediments.json",
+      "sha256": "24beeef6d47c373f71e9059558868e17840a0111e6f7617827936b7cadab83c2"
+    },
+    {
+      "path": "out/t3621/plan.json",
+      "sha256": "893c66b34139293e4a7726fe1d28a9856bea8b82c4b2f07b8b0a90ee1a241cc1"
+    },
+    {
+      "path": "out/t3621/progress.json",
+      "sha256": "b2787513c5fc12e792a8680a71a34060fd7478d40fcb465831dd032a96b06241"
+    },
+    {
+      "path": "out/t3621/results.json",
+      "sha256": "ecdbb3e57299709d4febc165a138ea0b1485912291d46f29d7e2b89a1003b673"
+    },
+    {
+      "path": "out/t3621/source-inventory.json",
+      "sha256": "2436f699ffdda8a8edaa13224c30705c2372b98f676203148689aff04b093bfc"
+    }
+  ],
+  "scratch_outputs": "/tmp/me1-build/t3621",
+  "delivery_inputs_modified": false,
+  "phase1_inventory": "out/t3621/phase1-impediments.json"
+}
