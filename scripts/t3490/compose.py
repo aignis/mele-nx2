@@ -29,7 +29,12 @@ for name in family:
  expected=next(x['sha256_before']for x in reference['headers']if Path(x.get('git_path','')).name==name)
  actual=next(x['sha256_before']for x in rec['headers']if Path(x.get('git_path','')).name==name)
  assert actual==expected,('incoherent guarded header',name)
-# Preserve source->object provenance for the new backend and inherited consumer rows.
+# Verify each unique Git blob in one process, preserving SHA256 checks.
+specs=sorted({x['commit']+':'+x['git_path'] for row in rows for x in load(row['receipt'])['sources']+load(row['receipt'])['headers']})
+batch=subprocess.check_output(G+['cat-file','--batch'],input=('\n'.join(specs)+'\n').encode());offset=0;blobs={}
+for spec in specs:
+ end=batch.index(b'\n',offset);header=batch[offset:end].split();assert header[1]==b'blob';size=int(header[2]);offset=end+1;blobs[spec]=hashlib.sha256(batch[offset:offset+size]).hexdigest();offset+=size+1
+del batch
 proof=[]
 for row in rows:
  if row['member']=='backend.cpp.o':
@@ -38,7 +43,7 @@ for row in rows:
  digest=rr.pop('receipt_digest_sha256');assert hashlib.sha256(json.dumps(rr,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()==digest
  for src in rr['sources']+rr['headers']:
   assert src['git_blob_sha256']==src['sha256_before']==src['sha256_after']
-  assert hashlib.sha256(subprocess.check_output(G+['show',src['commit']+':'+src['git_path']])).hexdigest()==src['sha256_before']
+  assert blobs[src['commit']+':'+src['git_path']]==src['sha256_before']
  backend_headers={x['git_path']:x['sha256_before'] for x in rec['headers']}
  for h in rr['headers']:
   if h['git_path'] in backend_headers:assert h['sha256_before']==backend_headers[h['git_path']],('shared header mismatch',row['member'],h['git_path'])
