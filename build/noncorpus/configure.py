@@ -48,7 +48,7 @@ def main():
     cfgpath = s/'build/noncorpus/config.json'; cfg = read(cfgpath)
     for path, digest in cfg.get('pins', {}).items():
         assert sha(s/path) == digest, ('selected input pin mismatch', path)
-    for pin_name in ('external-pins.json', 'renderer-header-pins.json', 'selected-header-pins.json'):
+    for pin_name in ('external-pins.json', 'renderer-header-pins.json', 'selected-header-pins.json', 'fallback-pins.json'):
         external_pins = s/'build/noncorpus'/pin_name
         if external_pins.exists():
             for item in read(external_pins)['files']:
