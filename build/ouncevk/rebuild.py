@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess,os,json,hashlib,shutil,re,time,argparse
 P=argparse.ArgumentParser();P.add_argument('--root',default='/tmp/me1-build/t3639');P.add_argument('--output',default='/mnt/v/masseffect/me1-sw2/out/t3639');a=P.parse_args()
 T=Path(a.root);O=Path(a.output);H=Path('/home/icasula/e2-ouncevk-va-reserve-06d7dbd');R=Path('/home/icasula/e3-ouncevk');C='68c926c2a31b6cf05e7c10df814d878ef84247cf'
-if T.exists():raise SystemExit('Refuse existing root; choose a fresh --root')
+if T.exists() or O.exists():raise SystemExit('Refuse existing root/output; choose fresh paths')
 T.mkdir(parents=True);O.mkdir(parents=True,exist_ok=True);S=T/'source';B=T/'build';env=dict(os.environ);env.update(CARGO_NET_OFFLINE='true',TMPDIR=str(T),RUSTUP_TOOLCHAIN='nightly-2026-07-02');env.pop('CARGO_TARGET_DIR',None)
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(n,d): (O/n).write_text(json.dumps(d,indent=2)+'\n')
@@ -53,12 +53,6 @@ assert symbols(lib)==symbols(old),'Export ABI mismatch'
 save('exports.json',dict(identical=True,symbols=symbols(lib)))
 save('generated.json',tree(B))
 run(['python3',Path(__file__).parent/'audit.py',T,O],'audit')
-# Full source-to-blob identity, with separate generated/subproject trees.
-tracked={}
-for n in subprocess.check_output(['git','ls-files'],cwd=S,text=True).splitlines():
- p=S/n
- if p.is_file():
-  actual=sha(p);blob=hashlib.sha256(subprocess.check_output(['git','show',C+':'+n],cwd=S)).hexdigest();assert actual==blob,n;tracked[n]=actual
-save('sources.json',tracked)
+run(['python3',Path(__file__).parent/'verify_sources.py',S,C,O],'source-identity')
 save('result.json',dict(commit=C,library_sha256=sha(lib),library_bytes=lib.stat().st_size,seconds=time.time()-start,exports_identical=True,git_sha1=(B/'src/git_sha1.h').read_text(),old_git_sha1=(H/'src/build/native-headless/src/git_sha1.h').read_text(),limits=['SDK pinned by bytes; SDK source commit unavailable','Historical host tools retained by input hash; not rebuilt']))
 print('PASS',sha(lib),flush=True)
