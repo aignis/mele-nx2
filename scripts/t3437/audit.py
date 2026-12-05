@@ -7,7 +7,7 @@ import argparse
 import datetime
 import hashlib
 import json
-import os
+import struct
 from pathlib import Path
 import subprocess
 
@@ -80,10 +80,17 @@ evidence.append(dict(path=str(writer_source), sha256=sha(writer_source), writer=
 # No historical command/payload reads, replay or new capture generation.
 known = {str(native(x['path'])).lower(): x for x in coverage}
 files, errors, count = [], [], 0
-def walk_error(e):
-    errors.append(str(e))
-for folder, dirs, names in ([] if a.reuse_inventory else os.walk(R / 'out', followlinks=False, onerror=walk_error)):
-    dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', '__pycache__')]
+paths = []
+if not a.reuse_inventory:
+    # rg enumerates faster than os.walk on the canonical Windows volume.
+    scan = subprocess.run(['rg', '--files', '--hidden', '--no-ignore', str(R/'out'),
+        '-g', '!.git', '-g', '!node_modules', '-g', '*.me1cap', '-g', '*.partial',
+        '-g', 'r0v3*.bin', '-g', '*.r0v3', '-g', '*.cpv3'], capture_output=True, text=True, encoding='utf-8')
+    if scan.returncode not in (0, 1):
+        errors.append(scan.stderr)
+    paths = [Path(s) for s in scan.stdout.splitlines()]
+for q in paths:
+    folder, names = q.parent, [q.name]
     for name in names:
         count += 1
         q = Path(folder) / name
@@ -97,6 +104,7 @@ for folder, dirs, names in ([] if a.reuse_inventory else os.walk(R / 'out', foll
             old = known.get(str(q).lower())
             files.append(dict(path=str(q), bytes=q.stat().st_size, header_sha256=hashlib.sha256(header).hexdigest(),
                               format='ME1FRAME' if header.startswith(b'ME1FRAME') else 'ME1CPv3',
+                              version=struct.unpack_from('<I', header, 8)[0],
                               historical_path=old is not None,
                               historical_size_matches=old['file_bytes'] == q.stat().st_size if old else None,
                               coverage_inherited=False,
@@ -106,6 +114,11 @@ for folder, dirs, names in ([] if a.reuse_inventory else os.walk(R / 'out', foll
 if a.reuse_inventory:
     inv = json.loads((O / 'inventory.json').read_text())
     count, files, errors = inv['files_enumerated'], inv['captures'], inv['errors']
+    for row in files:
+        if 'version' not in row:
+            with Path(row['path']).open('rb') as f:
+                row['version'] = struct.unpack_from('<I', f.read(12), 8)[0]
+    (O / 'inventory.json').write_text(json.dumps(inv, indent=2))
 else:
     (O / 'inventory.json').write_text(json.dumps(dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), files_enumerated=count, captures=files, errors=errors), indent=2))
 
@@ -148,11 +161,21 @@ proposal = dict(status='PROPOSED_NOT_APPROVED_NOT_EXECUTED', parent_variant=VARI
             'Not transferable to Blackbox removal, synchronization/copy changes, N3.1 or renderer upgrades.',
             'No NRO, upload or physical run authorized/executed by T3437.'])
 (O / 'proposal.json').write_text(json.dumps(proposal, indent=2))
+fixtures = []
+for rel, task in [('t2546/bridge-temporal.me1cap.partial', 't2546'), ('t2554/frame.partial', 't2554'), ('t2554/bridge-frame.partial', 't2554'), ('t2559/frame.partial', 't2559')]:
+    q = R/'out'/rel
+    doc = read_json('out/'+task+'/receipt.json')
+    artifact = doc['artifacts'][q.name]
+    expected = artifact['sha256'] if isinstance(artifact, dict) else artifact
+    assert sha(q) == expected
+    fixtures.append(dict(path=str(q), sha256=expected, version=2, status=doc['status'],
+                         classification='controlled partial writer/decoder fixture, not physical F4 control'))
 result = dict(task='T3437', utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
     status='R0_NOT_AVAILABLE_WITH_EXISTING_RESOURCES', inventory_sha256=sha(O / 'inventory.json'),
-    inventory=dict(files_enumerated=count, captures=len(files), frame_v1=sum(x['format']=='ME1FRAME' for x in files),
+    inventory=dict(files_enumerated=count, captures=len(files), frame_v1=sum(x['format']=='ME1FRAME' and x['version']==1 for x in files),
+                   frame_v2=sum(x['format']=='ME1FRAME' and x['version']==2 for x in files),
                    cp_v3=sum(x['format']=='ME1CPv3' for x in files), new_frame_paths=[x['path'] for x in files if x['format']=='ME1FRAME' and not x['historical_path']], errors=errors),
-    selected_objects=objects, evidence=evidence,
+    selected_objects=objects, evidence=evidence, additional_v2_fixtures=fixtures,
     historical_findings=dict(static_sync_passing=sum(x['passes_static_sync_coverage'] for x in coverage),
                              fixture_family_hash=origin['captures'][0]['sha256'], missing_eop_bytes=equiv['resource_summary']['missing_eop_bytes']),
     blockers=['Existing 55-snapshot inventory has no executable static-sync candidate; provenance audit identifies synthetic null-label HLE family among five covered snapshots.',
@@ -162,7 +185,8 @@ result = dict(task='T3437', utc=datetime.datetime.now(datetime.timezone.utc).iso
               'Corrected native replay still has partial F4 source/object/platform equivalence, no paired F4 golden and no F4-22 reproduction.'],
     no_capture_replayed=True, no_rebuild=True, no_synthetic_resources=True, proposal_sha256=sha(O/'proposal.json'),
     source_only_gate=dict(base=BASE, variant=VARIANT, path=path, exact_guard_only_delta=True, guarded_blocks=2),
-    limits=['Inventory identifies formats by headers, not complete content auditing; no coverage inherited by path/size/header hash.',
+    limits=['Inventory covers me1cap, partial, r0v3*.bin, r0v3 and cpv3 under out/; excludes archives, arbitrary renamed bins, other extensions and WSL-only files.',
+            'Inventory identifies formats by headers, not complete content auditing; no coverage inherited by path/size/header hash.',
             'Historical findings cited by hash, not rerun or upgraded.',
             'Unreadable directories/files or newly discovered ME1FRAME require review before claiming inventory closure.'])
 (O / 'receipt.json').write_text(json.dumps(result, indent=2))
