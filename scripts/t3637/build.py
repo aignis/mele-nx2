@@ -1,5 +1,5 @@
 """Targeted profiler OFF and single-member libgcc build. Run under Ubuntu WSL.
-python3 scripts/t3637/build.py --work /tmp/me1-build/t3637 --output /mnt/v/masseffect/me1-sw2/out/t3637
+python3 scripts/t3637/build.py --work /home/icasula/me1-build/t3637 --output /mnt/v/masseffect/me1-sw2/out/t3637
 Never invokes historical preparers, regenerates corpus, or installs SDK files.
 """
 import argparse, hashlib, json, os, shutil, struct, subprocess
