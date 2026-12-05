@@ -19,6 +19,7 @@ if a.object_cache:
     cache_receipt = json.loads((a.object_cache/'receipt.json').read_text())
     assert cache_receipt['commit'] == manifest['source_commit'] and cache_receipt['tree_identical']
     environment['GIT_OBJECT_DIRECTORY'] = str(a.object_cache.resolve())
+    if cache_receipt.get('git_metadata'): environment['GIT_DIR'] = cache_receipt['git_metadata']
 start = time.monotonic(); utc = datetime.datetime.now(datetime.timezone.utc).isoformat(); samples = []
 with (a.evidence/(a.group+'-build.log')).open('w') as log:
     process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env=environment)
