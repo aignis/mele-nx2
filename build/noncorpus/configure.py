@@ -1,0 +1,68 @@
+"""Prepare source-based incremental Ninja graph; no corpus generation or task objects."""
+import argparse, hashlib, io, json, shlex, subprocess, sys, tarfile
+from pathlib import Path
+
+def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p): return json.loads(Path(p).read_text())
+def save(p, x): Path(p).write_text(json.dumps(x, indent=2)+'\n')
+def esc(s): return str(s).replace('$', '$$').replace(' ', '$ ').replace(':', '$:')
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--repo', type=Path, default=Path('/mnt/v/masseffect/me1-sw2'))
+    ap.add_argument('--commit', default='integration/me1')
+    ap.add_argument('--build', type=Path, required=True)
+    ap.add_argument('--evidence', type=Path, required=True)
+    ap.add_argument('--prepare', action='store_true')
+    a = ap.parse_args()
+    cfgpath = Path(__file__).with_name('config.json'); cfg = read(cfgpath)
+    b = a.build.resolve(); e = a.evidence.resolve(); root = a.repo.resolve()
+    assert any(b.is_relative_to(p) for p in [Path('/tmp/me1-build'), Path('/home/icasula/me1-build')]), 'isolated WSL build root required'
+    b.mkdir(parents=True, exist_ok=True); e.mkdir(parents=True, exist_ok=True)
+    git = ['git', '--git-dir='+str(root/'.git')]
+    commit = subprocess.check_output(git+['rev-parse', a.commit], text=True).strip()
+    s = b/'source'; pin = b/'source-commit.json'
+    if pin.exists():
+        assert read(pin)['commit'] == commit, 'new commit requires a fresh build root'
+    else:
+        assert not s.exists(), 'unidentified snapshot'
+        with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(git+['archive', commit, 'runtime', 'renderer', 'scripts', 'third_party']))) as archive:
+            archive.extractall(s, filter='data')
+        save(pin, dict(commit=commit))
+    problems = list(cfg['unresolved']); seen = set(); units = []
+    for row in cfg['sources']:
+        source = row['source']
+        if row['status'] != 'tracked':
+            problems.append(dict(source=source, reason=row['reason'])); continue
+        path = Path(source)
+        assert not path.is_absolute() and '..' not in path.parts
+        assert source not in seen, ('duplicate source', source)
+        seen.add(source)
+        if not (s/path).is_file():
+            problems.append(dict(source=source, reason='missing in pinned integration commit')); continue
+        obj = b/'objects'/(hashlib.sha256(source.encode()).hexdigest()[:16]+'.o')
+        obj.parent.mkdir(exist_ok=True); dep = obj.with_suffix('.d'); receipt = obj.with_suffix('.receipt.json')
+        profile = cfg['profiles'][row['profile']]
+        language = 'cxx' if path.suffix in ['.cpp', '.cc', '.cxx'] else 'c'
+        compiler = cfg['toolchain']+('g++' if language == 'cxx' else 'gcc')
+        flags = cfg['common']+profile['flags']+(profile[language] if path.suffix not in ['.s', '.S'] else [])
+        flags += ['-I'+str(s/p) for p in cfg['includes']]+['-I'+p for p in cfg['sdk_includes']]
+        assert not any(x.startswith('-flto') for x in flags), 'LTO prohibited in phase 1'
+        command = [compiler, *flags, '-MMD', '-MP', '-MF', str(dep), '-c', str(s/path), '-o', str(obj)]
+        wrapper = s/'scripts/t1987/compile_with_receipt.py'
+        invoke = [sys.executable, str(wrapper), '--object', str(obj), '--output-receipt', str(receipt), '--source-repo', str(root), '--source-commit', commit, '--source', source+'='+str(s/path), '--depfile', str(dep), '--depfile-repo-root', str(s), '--', *command]
+        units.append(dict(source=source, source_sha256=sha(s/path), object=str(obj), depfile=str(dep), receipt=str(receipt), command=command, invoke=invoke))
+    manifest = dict(source_commit=commit, config_sha256=sha(cfgpath), reference_sha256=cfg['reference_nro_sha256'], variant=cfg['variant'], units=units, blockers=problems, complete=False, required_symbols=cfg['required_symbols'], corpus_regenerated=False, historical_objects_selected=False)
+    save(e/'configured-inputs.json', manifest)
+    graph = ['ninja_required_version = 1.10', 'rule compile', '  command = $cmd', '  depfile = $dep', '  deps = gcc', '  description = COMPILE $in', 'rule incomplete', '  command = python3 -c '+shlex.quote('raise SystemExit("source/link contract incomplete; see configured-inputs.json")')]
+    outputs = []
+    for u in units:
+        outputs.append(esc(u['object']))
+        graph += ['build '+esc(u['object'])+' | '+esc(u['receipt'])+': compile '+esc(s/u['source'])+' | '+esc(s/'scripts/t1987/compile_with_receipt.py')+' '+esc(cfgpath), '  dep = '+esc(u['depfile']), '  cmd = '+shlex.join(u['invoke']).replace('$', '$$')]
+    graph += ['build compiled: phony '+' '.join(outputs), 'build control: incomplete', 'default control']
+    content = '\n'.join(graph)+'\n'; ninja = b/'build.ninja'
+    if not ninja.exists() or ninja.read_text() != content: ninja.write_text(content)
+    print(json.dumps(dict(commit=commit, tracked_compile_units=len(units), blockers=len(problems), graph=str(ninja), complete=False)))
+    if not a.prepare: raise SystemExit('Refusing build: source/configuration/link contracts remain incomplete')
+
+if __name__ == '__main__': main()
