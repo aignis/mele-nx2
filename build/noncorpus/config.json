@@ -117,340 +117,396 @@
       "source": "runtime/switch/source/lift_audio3d.cpp",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_audio3d.o"
     },
     {
       "source": "runtime/switch/source/lift_guest_arena.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_guest_arena.o"
     },
     {
       "source": "runtime/switch/source/lift_cpu_fault.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_cpu_fault.o"
     },
     {
       "source": "runtime/bare/guest_call.S",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "bare_guest_call.o"
     },
     {
       "source": "runtime/switch/savedata/lift_savedata.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_savedata.o"
     },
     {
       "source": "runtime/switch/source/lift_hle_platform.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_hle_platform.o"
     },
     {
       "source": "runtime/switch/source/lift_heap_core.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_heap_core.o"
     },
     {
       "source": "runtime/switch/source/lift_dispatch.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_dispatch.o"
     },
     {
       "source": "runtime/switch/source/lift_audio_sw2.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_audio_sw2.o"
     },
     {
       "source": "runtime/switch/source/nro_filelist.S",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "nro_filelist.o"
     },
     {
       "source": "runtime/bare/dispatch_guest.S",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
-      "transform": "dispatch"
+      "transform": "dispatch",
+      "name": "bare_dispatch_guest.o"
     },
     {
       "source": "runtime/switch/source/crash_report.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "crash_report.o"
     },
     {
       "source": "runtime/switch/frozen_aux/lift-gen/shims_gen.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "shims_gen.o"
     },
     {
       "source": "runtime/bare/libm_shims.c",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
-      "transform": "guest_pointer"
+      "transform": "guest_pointer",
+      "name": "sw_libm_shims.o"
     },
     {
       "source": "runtime/switch/source/lift_profile_integration.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_profile_integration.o"
     },
     {
       "source": "runtime/switch/savedata/psf_upstream/psf.cpp",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "psf.o"
     },
     {
       "source": "runtime/switch/source/lift_log_paths.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_log_paths.o"
     },
     {
       "source": "runtime/switch/source/ouncevk_channel_tap.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "ouncevk_channel_tap.o"
     },
     {
       "source": "runtime/switch/source/lift_spin_yield.S",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_spin_yield.o"
     },
     {
       "source": "runtime/switch/source/lift_nro_io.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_nro_io.o"
     },
     {
       "source": "runtime/switch/source/lift_pm4_queue.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_pm4_queue.o"
     },
     {
       "source": "runtime/switch/source/lift_hle_io.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_hle_io.o"
     },
     {
       "source": "runtime/switch/source/sw_trampoline.S",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "sw_trampoline.o"
     },
     {
       "source": "runtime/bare/guest_context.S",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "guest_context_asm.o"
     },
     {
       "source": "runtime/switch/source/lift_audio_core.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_audio_core.o"
     },
     {
       "source": "runtime/switch/source/lift_vc_pthread_stack.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_vc_pthread_stack.o"
     },
     {
       "source": "runtime/bare/ooz/ooz_glue.cpp",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "ooz_glue.o"
     },
     {
       "source": "runtime/switch/source/lift_audio_session.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_audio_session.o"
     },
     {
       "source": "runtime/bare/threads.S",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
-      "transform": "normalize"
+      "transform": "normalize",
+      "name": "sw_threads_asm.o"
     },
     {
       "source": "runtime/switch/source/lift_fast_libc.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_fast_libc.o"
     },
     {
       "source": "runtime/switch/source/lift_terminal_record.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_terminal_record.o"
     },
     {
       "source": "runtime/switch/source/runtime_lift.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "runtime_lift.o"
     },
     {
       "source": "runtime/switch/source/lift_perf.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_perf.o"
     },
     {
       "source": "runtime/switch/source/lift_heap.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_heap.o"
     },
     {
       "source": "runtime/switch/frozen_aux/codex-imports/final/import_map.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "import_map.o"
     },
     {
       "source": "runtime/switch/savedata/lift_savedata_psf.cpp",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_savedata_psf.o"
     },
     {
       "source": "runtime/bare/oodle_hle.S",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "bare_oodle_hle.o"
     },
     {
       "source": "runtime/switch/frozen_aux/pd3-gen/import_ids.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "import_ids.o"
     },
     {
       "source": "runtime/bare/bink_yield.S",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "bare_bink_yield.o"
     },
     {
       "source": "runtime/switch/source/lift_2c0.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_2c0.o"
     },
     {
       "source": "runtime/switch/source/lift_videocore_stubs.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_videocore_stubs.o"
     },
     {
       "source": "runtime/switch/source/lift_overlay.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_overlay.o"
     },
     {
       "source": "runtime/switch/frozen_aux/pd3-gen/import_names.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "import_names.o"
     },
     {
       "source": "runtime/switch/frozen_aux/selected/dispatch_gen_patched.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "dispatch_gen.o"
     },
     {
       "source": "runtime/switch/source/lift_audio_diag.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_audio_diag.o"
     },
     {
       "source": "runtime/switch/source/lift_rumble_hid.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_rumble_hid.o"
     },
     {
       "source": "runtime/switch/source/lift_terminal_exit.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_terminal_exit.o"
     },
     {
       "source": "runtime/switch/source/lift_fixed720_probe.S",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_fixed720_probe.o"
     },
     {
       "source": "runtime/switch/source/lift_equeue.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_equeue.o"
     },
     {
       "source": "runtime/switch/source/lift_dispatch_support.S",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_dispatch_support.o"
     },
     {
       "source": "runtime/switch/source/lift_videoout.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_videoout.o"
     },
     {
       "source": "runtime/switch/source/lift_render_job.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_render_job.o"
     },
     {
       "source": "runtime/switch/frozen_aux/pd3-gen/objects_gen.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "objects_gen.o"
     },
     {
       "source": "runtime/switch/source/lift_session.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_session.o"
     },
     {
       "source": "runtime/bare/guest_context.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "guest_context.o"
     },
     {
       "source": "runtime/switch/frozen_aux/pd3-gen/imports_gen.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "imports_gen.o"
     },
     {
       "source": "runtime/bare/gnm/gnm_driver.c",
@@ -465,1277 +521,1497 @@
         "runtime/switch/Makefile.runtime-lift",
         "runtime/host/host_timer_patch.sed",
         "scripts/patch_pm4_driver.py"
-      ]
+      ],
+      "name": "sw_gnm_driver.o"
     },
     {
       "source": "runtime/switch/source/lift_videocore_bridge.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_videocore_bridge.o"
     },
     {
       "source": "runtime/switch/source/sw_libc_shims125.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "sw_libc_shims.o"
     },
     {
       "source": "runtime/bare/heapwatch.c",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
-      "transform": "guest_pointer"
+      "transform": "guest_pointer",
+      "name": "sw_heapwatch.o"
     },
     {
       "source": "runtime/switch/source/lift_rumble.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_rumble.o"
     },
     {
       "source": "runtime/switch/source/lift_hle_oodle.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_hle_oodle.o"
     },
     {
       "source": "runtime/switch/source/lift_placeholders.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_placeholders.o"
     },
     {
       "source": "runtime/switch/source/lift_sync.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_sync.o"
     },
     {
       "source": "runtime/switch/source/lift_threads.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_threads.o"
     },
     {
       "source": "runtime/switch/source/lift_fs_guard.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_fs_guard.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/SPIRV/CInterface/spirv_c_interface.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "spirv_c_interface.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/SPIRV/disassemble.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "disassemble.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/SPIRV/SpvTools.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "SpvTools.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/SPIRV/doc.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "doc.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/SPIRV/SpvPostProcess.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "SpvPostProcess.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/SPIRV/SpvBuilder.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "SpvBuilder.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/SPIRV/Logger.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "Logger.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/SPIRV/InReadableOrder.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "InReadableOrder.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/SPIRV/GlslangToSpv.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "GlslangToSpv.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/propagateNoContraction.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "propagateNoContraction.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/preprocessor/PpTokens.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "PpTokens.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/preprocessor/PpScanner.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "PpScanner.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/preprocessor/PpContext.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "PpContext.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/preprocessor/PpAtom.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "PpAtom.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/preprocessor/Pp.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "Pp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/reflection.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "reflection.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/parseConst.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "parseConst.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/linkValidate.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "linkValidate.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/limits.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "limits.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/intermOut.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "intermOut.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/Versions.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "Versions.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/SymbolTable.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "SymbolTable.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/SpirvIntrinsics.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "SpirvIntrinsics.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/ShaderLang.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "ShaderLang.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/Scan.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "Scan.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/RemoveTree.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "RemoveTree.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/PoolAlloc.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "PoolAlloc.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/ParseHelper.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "ParseHelper.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/ParseContextBase.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "ParseContextBase.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/Intermediate.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "Intermediate.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/IntermTraverse.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "IntermTraverse.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/Initialize.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "Initialize.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/InfoSink.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "InfoSink.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/iomapper.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "iomapper.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/Constant.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "Constant.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/attribute.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "attribute.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/MachineIndependent/glslang_tab.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "glslang_tab.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/GenericCodeGen/Link.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "Link.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/GenericCodeGen/CodeGen.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "CodeGen.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/CInterface/glslang_c_interface.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "glslang_c_interface.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/ResourceLimits/resource_limits_c.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "resource_limits_c.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/ResourceLimits/ResourceLimits.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "ResourceLimits.o"
     },
     {
       "source": "renderer/base133/layers/01/backend.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "backend.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz/miniz_zip.c",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "miniz_zip.c.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz/miniz.c",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "miniz.c.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz/miniz_tinfl.c",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "miniz_tinfl.c.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz/miniz_tdef.c",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "miniz_tdef.c.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/sinks/base_sink.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__sinks__base_sink.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/sinks/rotating_file_sink.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__sinks__rotating_file_sink.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/sinks/ansicolor_sink.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__sinks__ansicolor_sink.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/sinks/async_sink.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__sinks__async_sink.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/sinks/stdout_sinks.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__sinks__stdout_sinks.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/sinks/basic_file_sink.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__sinks__basic_file_sink.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/details/os_filesystem.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__details__os_filesystem.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/details/log_msg.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__details__log_msg.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/details/err_helper.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__details__err_helper.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/details/os_unix.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__details__os_unix.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/details/async_log_msg.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__details__async_log_msg.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/details/file_helper.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__details__file_helper.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/logger.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__logger.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/common.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__common.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/pattern_formatter.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__pattern_formatter.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/src/spdlog.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__spdlog__src__spdlog.cpp.o"
     },
     {
       "source": "renderer/base133/base/common/spin_lock.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__common__spin_lock.cpp.o"
     },
     {
       "source": "renderer/base133/base/common/number_utils.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "number_utils.o"
     },
     {
       "source": "renderer/base133/base/common/recursive_lock.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "recursive_lock.o"
     },
     {
       "source": "renderer/base133/base/common/io_file.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "io_file.o"
     },
     {
       "source": "renderer/base133/base/platform.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "platform.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/barrier.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__barrier.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/flow.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__flow.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/type.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__type.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/misc.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__misc.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/group.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__group.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/function.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__function.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/annotation.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__annotation.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/memory.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__memory.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/constant.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__constant.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/atomic.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__atomic.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/derivatives.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__derivatives.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/bit.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__bit.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/debug.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__debug.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/extension.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__extension.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/logical.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__logical.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/arithmetic.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__arithmetic.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/conversion.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__conversion.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/image.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__instructions__image.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/stream.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__stream.cpp.o"
     },
     {
       "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/sirit.cpp",
       "profile": "renderer",
       "status": "unresolved",
-      "reason": "source provenance/generation boundary unresolved"
+      "reason": "source provenance/generation boundary unresolved",
+      "name": "externals__sirit__src__sirit.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_integer.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_special.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_select.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_bitwise_conversion.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_shared_memory.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_barriers.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_floating_point.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_quad_rect.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_logical.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_convert.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_undefined.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_atomic.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_image.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_composite.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_warp.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_discard_frag.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/inject_clip_distance_attributes.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__inject_clip_distance_attributes.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/lower_buffer_format_to_raw.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/readlane_elimination_pass.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/identity_removal_pass.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__identity_removal_pass.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/lower_fp64_to_fp32.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/ring_access_elimination.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__ring_access_elimination.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/shared_memory_barrier_pass.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__shader_info_collection_pass.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/hull_shader_transform.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__hull_shader_transform.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/constant_propagation_pass.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__constant_propagation_pass.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/shared_memory_simplify_pass.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/dead_code_elimination_pass.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__dead_code_elimination_pass.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/passes/ssa_rewrite_pass.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/translate/vector_interpolation.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/translate/export.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__translate__export.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/translate/scalar_alu.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__translate__scalar_alu.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/translate/scalar_flow.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__translate__scalar_flow.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/translate/translate.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__translate__translate.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/translate/vector_memory.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__translate__vector_memory.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/translate/scalar_memory.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__translate__scalar_memory.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/translate/vector_alu.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__translate__vector_alu.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/translate/data_share.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__translate__data_share.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/microinstruction.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__microinstruction.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/post_order.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__post_order.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/type.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__type.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/program.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__program.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/ir_emitter.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__ir_emitter.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/patch.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__patch.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/abstract_syntax_list.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__abstract_syntax_list.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/basic_block.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__basic_block.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/value.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__value.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/opcodes.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__opcodes.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/ir/attribute.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__ir__attribute.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/format.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__format.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/copy_shader.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__copy_shader.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/instruction.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__instruction.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/structured_control_flow.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__structured_control_flow.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/fetch_shader.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__fetch_shader.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/control_flow_graph.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__control_flow_graph.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/frontend/decode.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__frontend__decode.cpp.o"
     },
     {
       "source": "renderer/base133/base/shader_recompiler/recompiler.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__shader_recompiler__recompiler.cpp.o"
     },
     {
       "source": "renderer/base133/layers/01/buffer_cache.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__buffer_cache__buffer_cache.cpp.o"
     },
     {
       "source": "renderer/base133/layers/01/fault_manager.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__buffer_cache__fault_manager.cpp.o"
     },
     {
       "source": "renderer/base133/layers/00/buffer.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__buffer_cache__buffer.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/amdgpu/regs.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__amdgpu__regs.cpp.o"
     },
     {
       "source": "renderer/base133/layers/09/liverpool.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__amdgpu__liverpool.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/amdgpu/tiling.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__amdgpu__tiling.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/amdgpu/pixel_format.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__amdgpu__pixel_format.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/renderer_vulkan/vk_compute_pipeline.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/renderer_vulkan/vk_platform.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_platform.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/renderer_vulkan/vk_swapchain.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_swapchain.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/renderer_vulkan/vk_shader_util.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_shader_util.cpp.o"
     },
     {
       "source": "renderer/base133/layers/10/vk_master_semaphore.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o"
     },
     {
       "source": "renderer/base133/layers/10/vk_scheduler.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/renderer_vulkan/liverpool_to_vk.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__liverpool_to_vk.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/renderer_vulkan/vk_common.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_common.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/renderer_vulkan/vk_resource_pool.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_resource_pool.cpp.o"
     },
     {
       "source": "renderer/base133/layers/01/vk_rasterizer.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o"
     },
     {
       "source": "renderer/base133/layers/10/vk_instance.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_instance.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_serialization.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o"
     },
     {
       "source": "renderer/base133/layers/01/vk_shader_hle.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o"
     },
     {
       "source": "renderer/base133/layers/01/vk_pipeline_common.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o"
     },
     {
       "source": "renderer/base133/layers/01/tile_manager.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__texture_cache__tile_manager.cpp.o"
     },
     {
       "source": "renderer/base133/layers/01/texture_cache.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__texture_cache__texture_cache.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/texture_cache/blit_helper.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__texture_cache__blit_helper.cpp.o"
     },
     {
       "source": "renderer/base133/layers/01/image_view.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__texture_cache__image_view.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/texture_cache/image_info.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__texture_cache__image_info.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/texture_cache/host_compatibility.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__texture_cache__host_compatibility.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/texture_cache/sampler.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__texture_cache__sampler.cpp.o"
     },
     {
       "source": "renderer/base133/layers/10/image.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__texture_cache__image.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/page_manager.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__page_manager.cpp.o"
     },
     {
       "source": "renderer/base133/base/video_core/cache_storage.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "src__video_core__cache_storage.cpp.o"
     },
     {
       "source": "renderer/base133/base/t8_diag_switches.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "t8_diag_switches.cpp.o"
     },
     {
       "source": "renderer/base133/layers/13/exit_hooks.cpp",
       "profile": "renderer",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "exit_hooks.cpp.o"
     },
     {
       "source": "runtime/switch/source/lift_trace_capture.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_trace_capture.o"
     },
     {
       "source": "runtime/switch/source/lift_trace_capture_switch.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_trace_capture_switch.o"
     },
     {
       "source": "runtime/switch/source/t2736/cpu_sample.cpp",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "t3039_cpu_sample.o"
     },
     {
       "source": "runtime/switch/source/t2736/profile.cpp",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "t3018_profile.o"
     },
     {
       "source": "runtime/switch/source/lift_capture_context.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_capture_context.o"
     },
     {
       "source": "runtime/switch/source/lift_capture_exit.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_capture_exit.o"
     },
     {
       "source": "runtime/switch/source/lift_calibration.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_calibration.o"
     },
     {
       "source": "runtime/switch/source/lift_scene_observe.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_scene_observe.o"
     },
     {
       "source": "runtime/switch/source/lift_scene_switch.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_scene_switch.o"
     },
     {
       "source": "runtime/switch/source/lift_job_memory.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_job_memory.o"
     },
     {
       "source": "runtime/switch/source/t2736/capture.cpp",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "r0v3_capture.o"
     },
     {
       "source": "runtime/switch/source/t3187_frame.cpp",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "t3187_frame.o"
     },
     {
       "source": "runtime/switch/source/lift_autobench.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_autobench.o"
     },
     {
       "source": "runtime/switch/source/lift_off_bench.c",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "lift_off_bench.o"
     },
     {
       "source": "runtime/switch/source/t3161_joint.cpp",
       "profile": "runtime",
       "status": "tracked",
-      "reason": null
+      "reason": null,
+      "name": "t3161_joint.o"
     },
     {
       "source": "runtime/switch/source/lift_async_present.c",
+      "profile": "runtime",
+      "status": "tracked",
+      "reason": null,
+      "name": "lift_async_present_off.o"
+    },
+    {
+      "name": "lift_mutex_failure.o",
+      "source": "runtime/switch/source/lift_mutex_failure.c",
       "profile": "runtime",
       "status": "tracked",
       "reason": null
@@ -1753,6 +2029,7 @@
     "runtime/switch/frozen_aux/selected/dispatch_gen_patched.c": "5bc51de691368406243d3541627469e19cd7a5e1473c3826ddf9dbbec669ea59",
     "runtime/switch/frozen_aux/filelist.txt": "c15afad4113e0af864e0ab886c5b527a2629e7505c7e8aeea2dda72a93a59765",
     "runtime/switch/frozen_aux/calibration/cal_layout.h": "1eedab42da239a026fcf40864aff4df91e113fa692271b956c7df5b5dac180f8",
-    "runtime/switch/source/lift_runtime_trace.h": "996af93114f3b3dbe94dc4b580a80f511d736da3e5d2040b2e6e722d51984cbd"
+    "runtime/switch/source/lift_runtime_trace.h": "996af93114f3b3dbe94dc4b580a80f511d736da3e5d2040b2e6e722d51984cbd",
+    "runtime/switch/source/lift_mutex_failure.c": "ad2484f32361874caeffa7adba29e29f143cd7b4380d2899f17a7ff900f4a294"
   }
 }
