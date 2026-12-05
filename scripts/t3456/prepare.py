@@ -1,4 +1,4 @@
-﻿"""Prepare visual acceptance from retained real T3453 outputs; never build/run NRO.
+"""Prepare visual acceptance from retained real T3453 outputs; never build/run NRO.
 Final source/object/image binding and manual PNG inspection remain E2-dependent.
 """
 import argparse
@@ -34,12 +34,14 @@ for case in tests['cases']:
     text = hud.read_text()
     lifecycle = load(life)
     assert 'OFF: MIDIENDO 99/100 s' in text
-    assert 'Salida automatica' in text
     assert lifecycle['result_presented'] and lifecycle['auto_exit'] and lifecycle['closed']
     assert lifecycle['finalized'] == 1
     if case['reason'] == 'complete':
         assert 'Captura conjunta en curso' in text
         assert 'Datos guardados - validez por verificar' in text
+        assert 'Salida automatica' in text
+    else:
+        assert 'Captura incompleta - ERROR' in text and case['reason'] in text
     checks.append(dict(case=case['case'], reason=case['reason'], hud=bind(hud), lifecycle=bind(life), original_control=bind(emergency)))
 references = load(r / 'out/t3343/receipt.json')
 images = []
