@@ -1,0 +1,25 @@
+﻿GUIA MATINAL - UNICA TANDA 05-DIC-2026. BORRADOR NO PUBLICADO; NO ES PETICION DE PRUEBA.
+Una sola tanda y una sola peticion: puede adelantarse antes de las 12:00 si hay una mejora validada y todas sus puertas aprobadas. Elegir A si captura y lector completos estan validados al entregar; en otro caso B, SIN CAPTURA DIAGNOSTICA. Las 12:00 Europe/Madrid (11:00 UTC) son el limite de decision si aun no se ha entregado. No esperar mas candidatas. Semaforos retirados: T3459 no acredita mejora consistente. Solo control T3264 y Blackbox condicionada a #871/#872.
+
+Excepcion exclusiva Blackbox (#871/#872), al corte de las 12:00: si persiste la falta de seis nucleos y el fallo comun de afinidad, o el bloqueo comun T3475 observado tras superar afinidad, Blackbox puede entrar con F4 usando revision, ISA, pruebas dirigidas y Vulkan nativo identico acreditados. Conservar recibos del bloqueo comun y de la puerta alternativa. Esto NO equivale a PASS grafico QEMU. Las demas puertas siguen vigentes; captura integral mantiene todas sus puertas. Mientras siga bloqueada, una sola tanda SIN CAPTURA DIAGNOSTICA, diagnostico OFF, 100 s autonomos, progreso visible y salida automatica.
+
+OPCION A - BLOQUEADA: pendiente ejecucion grafica/runtime final; CAPTURA COMPLETA VALIDADA + RENDIMIENTO (cinco pasos para toda la tanda).
+1. E4 verifica identidades/SHA/SIZE, puertas de cada NRO y contrato de configuracion de la captura final; conserva originales. Confirmar mismo guardado Normandy, camara, alimentacion, modo y relojes efectivos para toda la tanda.
+2. Ejecutar solo la captura final aprobada, con su unica marca y fases autonomas acreditadas; observar progreso con menu cerrado y esperar resultado, guardado y salida automatica. T3350 recogida no acredita por si sola la nueva captura completa.
+3. Con captura terminada, E4 recoge originales/parciales, verifica tamano y archiva runs por RNFR/RNTO; restaura bytes/ausencias originales y verifica diagnostico OFF en vivo antes del control.
+4. Ejecutar control T3264 (F4-V1+T2592), despues Blackbox solo si aprobada: mismo guardado/camara/alimentacion/relojes; diagnostico OFF. En cada NRO: HUD ZL+ZR+Minus 1 s > Opciones > Marcar tramo [A] UNA vez; cerrar con B antes de 5 s; progreso visible de 100 s autonomos, resultado, guardado y salida automatica. No repetir marca.
+5. E4 recoge/verifica originales y parciales terminados antes de otra ejecucion que pueda sobrescribirlos; conserva fallos, identifica build/run y archiva sin borrar. Verifica restauracion y OFF entre variantes; una prueba fallida no se repite en esta tanda.
+
+OPCION B - SOLO RENDIMIENTO; SIN CAPTURA DIAGNOSTICA.
+1. E4 cierra el lote con control T3264 y Blackbox condicionada a #871/#872; comprueba SHA/SIZE y estado OFF en vivo, conservando configuraciones originales. No activar captura ni sondas.
+2. Mantener el mismo guardado Normandy, camara, alimentacion, modo y relojes efectivos en control y variantes; no mover personaje ni camara.
+3. Orden: T3264-OFF-ME1.nro (SHA 92df1599, 137326648 bytes), Blackbox aprobada. Para cada prueba: HUD ZL+ZR+Minus 1 s > Opciones > Marcar tramo [A] UNA vez; cerrar con B antes de 5 s.
+4. Cada NRO mide 100 s autonomos con diagnostico OFF y progreso visible con menu cerrado; esperar resultado, guardado y salida automatica. No repetir marca ni activar L3+R3; conservar el error mostrado si falla.
+5. E4 recoge originales/parciales terminados con tools/sw2_ftp, verifica tamano, identifica build/run y archiva con RNFR/RNTO sin borrar antes de una ejecucion que pueda sobrescribirlos; restaura configuraciones y verifica OFF entre variantes. Resultados rotulados SIN CAPTURA DIAGNOSTICA, en ms por publicacion hasta acreditar cuadros nuevos.
+
+LOGISTICA PREVIA (E4; no ejecutar mientras haya una prueba activa).
+Usar solo tools/sw2_ftp: read-batch para inventario/configuraciones/SIZE; put-batch para un lote elegible con archive_inactive e inventario; recogida y archivado de runs verificados con el mismo script. Una conexion por lote, comandos secuenciales separados >=1 s; 192.168.1.36:5000, fallback 1337; maximo dos reintentos separados 5 s y conservar error exacto.
+No activar probe-profile --cp por analogia: el contrato de la captura nueva debe indicar sus marcadores exactos. Nunca modificar configuracion con captura activa. Mantener referencia 133, control y NRO de la guia activa; mover los demas a /switch/old por RNFR/RNTO solo al publicar el lote aprobado.
+Puertas: identidad exacta y procedencia, check_nro, revision, ISA, QEMU/sesion o alternativa acotada expresamente aprobada; banco integral de 100 s, progreso legible, persistencia y salida automatica para cada candidata. Captura A exige ademas proveedor/lector reales, reloj comun, C0..C3 y cobertura integral del diagnostico vigente, fallos e incompletos conservados.
+
+IDENTIDAD BLACKBOX CONDICIONAL: /switch/T3439-N3.3-BLACKBOX-ME1.nro; SHA256 8f68c2ed136abfc12a1d8c141966278418688b93d48794348d3caf6e1768e712; 122679352 bytes. No subir hasta resolver el corte de las 12:00 conforme a #871/#872 y demas puertas. Captura A no incluida en el lote preparado.
