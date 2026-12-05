@@ -54,20 +54,30 @@ extern int lift_capture_cp_transition(uint64_t) __attribute__((weak));
 extern int lift_capture_cp_status(void) __attribute__((weak));
 extern void lift_capture_cp_cancel(const char*) __attribute__((weak));
 extern int lift_capture_cp_drained(void) __attribute__((weak));
+extern int lift_capture_cp_arm_snapshot(LiftCaptureArm*) __attribute__((weak));
+static LiftCaptureArm last_arm;
+static const char *close_reason="none";
+static int transition_result=-2;
 static atomic_uint phase,revision,cancelled;
 static uint64_t phase_ms,last_ms;
 static _Atomic(const char*) phase_reason="idle";
 unsigned lift_capture_phase(void){return atomic_load_explicit(&phase,memory_order_acquire);}
 const char *lift_capture_phase_reason(void){(void)lift_capture_phase();return phase_reason;}
 unsigned lift_capture_phase_revision(void){return atomic_load(&revision);}
-static void set_phase(unsigned value,uint64_t now,const char *reason){phase_ms=now;phase_reason=reason;atomic_fetch_add(&revision,1);atomic_store_explicit(&phase,value,memory_order_release);}
+static void control_log(const char *event,uint64_t now,const char *reason){
+ char line[768];snprintf(line,sizeof line,"CAPTURE_CONTROL event=%s ms=%llu capture=%llu generation=%llu phase=%u transition_result=%d arm_generation=%llu arm=%u admitted=%u config=%d mode=%d arm_error=%d error=%d reason=%s close_reason=%s acquisition_success=%d",
+ event,(unsigned long long)now,(unsigned long long)capture_id,(unsigned long long)generation,lift_capture_phase(),transition_result,(unsigned long long)last_arm.generation,last_arm.state,last_arm.admitted,last_arm.config,last_arm.mode,last_arm.error,lift_capture_exit_error(),reason,close_reason,
+ lift_capture_phase()==LIFT_CAPTURE_CLOSED&&!atomic_load(&cancelled)&&!lift_capture_exit_error());
+ lift_session_log_line(line);
+}
+static void set_phase(unsigned value,uint64_t now,const char *reason){phase_ms=now;phase_reason=reason;atomic_fetch_add(&revision,1);atomic_store_explicit(&phase,value,memory_order_release);control_log("phase",now,reason);}
 void lift_capture_sequence_start(uint64_t now){
  if(lift_capture_phase()!=LIFT_CAPTURE_IDLE)return;
  last_ms=now;set_phase(LIFT_CAPTURE_OFF,now,"OFF_100s");
 }
 static void abort_capture(uint64_t now,const char *reason){
  if(atomic_exchange(&cancelled,1))return;
- lift_capture_io_report(reason,ETIMEDOUT);
+ close_reason=reason;lift_capture_io_report(reason,ETIMEDOUT);control_log("abort",now,reason);
  if(lift_capture_cp_cancel)lift_capture_cp_cancel(reason);
  set_phase(LIFT_CAPTURE_DRAIN,now,reason);
 }
@@ -88,18 +98,37 @@ void lift_capture_sequence_poll(uint64_t now){
   if(now-phase_ms>=10000){abort_capture(now,"transition_timeout");return;}
   if(!lift_capture_cp_transition){abort_capture(now,"transition_hook_missing");return;}
   int result=lift_capture_cp_transition(generation);
+  if(result!=transition_result){transition_result=result;control_log("transition_result",now,result<0?"failed":result?"ready":"pending");}
   if(result<0){abort_capture(now,"transition_failed");return;}
-  if(result){set_phase(LIFT_CAPTURE_JOINT,now,"joint_three_tickets_C0_C3");lift_r0v3_request_capture();}return;
+  if(result){set_phase(LIFT_CAPTURE_JOINT,now,"joint_three_tickets_C0_C3");
+   last_arm=(LiftCaptureArm){.generation=generation,.state=LIFT_ARM_REQUESTED};
+   control_log("arm_request",now,"requested");lift_r0v3_request_capture();}return;
  }
  if(state==LIFT_CAPTURE_JOINT){
+  LiftCaptureArm arm={0};
+  if(!lift_capture_cp_arm_snapshot||!lift_capture_cp_arm_snapshot(&arm)){
+   lift_capture_io_report("arm_snapshot_missing",ENOSYS);abort_capture(now,"arm_snapshot_missing");return;
+  }
+  if(arm.generation!=generation||arm.state<LIFT_ARM_REQUESTED||arm.state>LIFT_ARM_REJECTED||arm.admitted>3||arm.admitted<last_arm.admitted||arm.state<last_arm.state||(arm.admitted&&arm.state!=LIFT_ARM_ACCEPTED)){
+   last_arm=arm;control_log("arm_invalid",now,"incoherent_snapshot");lift_capture_io_report("arm_snapshot_invalid",EPROTO);abort_capture(now,"arm_snapshot_invalid");return;
+  }
+  if(arm.state!=last_arm.state||arm.admitted!=last_arm.admitted||arm.config!=last_arm.config||arm.mode!=last_arm.mode||arm.error!=last_arm.error){last_arm=arm;control_log("arm_result",now,"snapshot");}
+  if(arm.state==LIFT_ARM_REJECTED||arm.error||(arm.state==LIFT_ARM_ACCEPTED&&(arm.config!='3'||arm.mode!=6))){
+   lift_capture_io_report("arm_rejected",arm.error?arm.error:EPROTO);abort_capture(now,"arm_rejected");return;
+  }
+  if(now-phase_ms>=30000){
+   abort_capture(now,arm.state==LIFT_ARM_REQUESTED?"arm_request_not_consumed_timeout":arm.state==LIFT_ARM_CONSUMED?"arm_result_timeout":!arm.admitted?"joint_no_admission_timeout":"joint_timeout_missing_tickets_or_C3");return;
+  }
   int result=lift_capture_cp_status?lift_capture_cp_status():-1;
   if(result<0){abort_capture(now,"joint_failed_or_status_missing");return;}
-  if(result){set_phase(LIFT_CAPTURE_DRAIN,now,"writers_draining");return;}
-  if(now-phase_ms>=30000)abort_capture(now,"joint_timeout_missing_tickets_or_C3");return;
+  if(result){
+   if(arm.state!=LIFT_ARM_ACCEPTED||arm.admitted!=3){abort_capture(now,"joint_complete_without_admission");return;}
+   close_reason="complete";set_phase(LIFT_CAPTURE_DRAIN,now,"writers_draining");return;}
+  return;
  }
  if(state==LIFT_CAPTURE_DRAIN){
-  if(lift_capture_cp_drained&&lift_capture_cp_drained()&&lift_capture_exit_closed()){set_phase(LIFT_CAPTURE_CLOSED,now,atomic_load(&cancelled)?phase_reason:"complete");return;}
-  if(now-phase_ms>=10000){lift_capture_io_report("drain_timeout",ETIMEDOUT);set_phase(LIFT_CAPTURE_FAILED,now,"drain_timeout_writers_pending");}return;
+  if(lift_capture_cp_drained&&lift_capture_cp_drained()&&lift_capture_exit_closed()){set_phase(LIFT_CAPTURE_CLOSED,now,atomic_load(&cancelled)?close_reason:"complete");return;}
+  if(now-phase_ms>=10000){close_reason="drain_timeout_writers_pending";lift_capture_io_report("drain_timeout",ETIMEDOUT);set_phase(LIFT_CAPTURE_FAILED,now,"drain_timeout_writers_pending");}return;
  }
  /* After a timeout retain error but permit an eventual safe writer closure. */
  if(state==LIFT_CAPTURE_FAILED&&lift_capture_cp_drained&&lift_capture_cp_drained()&&lift_capture_exit_closed())set_phase(LIFT_CAPTURE_CLOSED,now,"closed_after_drain_timeout");
