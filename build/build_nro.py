@@ -15,6 +15,7 @@ def main():
  ap.add_argument('--commit',default='integration/me1')
  ap.add_argument('--build',type=Path,default=Path('/home/icasula/me1-build/t3622-r1'))
  ap.add_argument('--output',type=Path,required=True)
+ ap.add_argument('--overlap-diagnostic',action='store_true')
  ap.add_argument('--task',default='T3682')
  a=ap.parse_args();W=Path(__file__).resolve().parents[1];R=a.repo.resolve();B=a.build.resolve();O=a.output.resolve();HERE=W/'build/noncorpus';git=['git','--git-dir='+str(R/'.git')]
  C=subprocess.check_output(git+['rev-parse',a.commit],text=True).strip()
@@ -47,7 +48,7 @@ def main():
   except (OSError,KeyError,ValueError):return False
  for variant in ['control','async']:
   E=O/variant;E.mkdir()
-  run(['python3',HERE/'configure.py','--repo',R,'--commit',C,'--build',B,'--evidence',E,'--variant',variant,'--prepare'],E/'configure.log')
+  run(['python3',HERE/'configure.py','--repo',R,'--commit',C,'--build',B,'--evidence',E,'--variant',variant,'--prepare']+(['--overlap-diagnostic'] if a.overlap_diagnostic else []),E/'configure.log')
   m=load(E/'configured-inputs.json');assert m['source_commit']==C
   stale=[u for u in m['units'] if not valid(u)];t=time.monotonic()
   if stale:run(['ninja','-d','keepdepfile','-C',B,'-j3',*[u['object'] for u in stale]],E/'compile.log')
@@ -91,7 +92,7 @@ def main():
   run(['python3',HERE/'seal.py','--repo',R,'--worktree',W,'--evidence',E],O/(variant+'-seal.log'))
  assert subprocess.check_output(git+['rev-parse','integration/me1'],text=True).strip()==C,'integration changed during batch'
  deliveries={v:load(O/v/'delivery.json') for v in ['control','async']}
- save(O/'batch.json',dict(status='PASS_TWO_VARIANTS_LINK_CHECK_NRO_AND_SEALED_RECEIPTS',source_commit=C,seconds=time.monotonic()-start,variants=deliveries,builds=builds,selection_diff_sha256=sha(O/'selection-diff.json'),qualification_sha256=sha(O/'async-source-qualification.json'),review_inputs={v:dict(path=str(O/v/'review-isa-inputs.json'),sha256=sha(O/v/'review-isa-inputs.json')) for v in deliveries},FTP=False,review='PENDING',ISA='PENDING'))
+ save(O/'batch.json',dict(status='PASS_TWO_VARIANTS_LINK_CHECK_NRO_AND_SEALED_RECEIPTS',source_commit=C,overlap_diagnostic=a.overlap_diagnostic,seconds=time.monotonic()-start,variants=deliveries,builds=builds,selection_diff_sha256=sha(O/'selection-diff.json'),qualification_sha256=sha(O/'async-source-qualification.json'),review_inputs={v:dict(path=str(O/v/'review-isa-inputs.json'),sha256=sha(O/v/'review-isa-inputs.json')) for v in deliveries},FTP=False,review='PENDING',ISA='PENDING'))
  print('PASS one execution, two variants, one commit, async-only delta',C,flush=True)
 
 

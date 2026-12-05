@@ -1,4 +1,4 @@
-"""Prepare source-based incremental Ninja graph; no corpus generation or task objects."""
+﻿"""Prepare source-based incremental Ninja graph; no corpus generation or task objects."""
 import argparse, hashlib, io, json, shlex, subprocess, sys, tarfile
 from pathlib import Path
 
@@ -14,6 +14,7 @@ def main():
     ap.add_argument('--build', type=Path, required=True)
     ap.add_argument('--evidence', type=Path, required=True)
     ap.add_argument('--prepare', action='store_true')
+    ap.add_argument('--overlap-diagnostic', action='store_true')
     ap.add_argument('--variant', choices=['control', 'async'], default='control')
     a = ap.parse_args()
     cfgpath = Path(__file__).with_name('config.json'); cfg = read(cfgpath)
@@ -95,6 +96,8 @@ def main():
             if 'reference_source_sha256' in row:
                 assert sha(s/path) == row['reference_source_sha256'], ('external source differs from selected inventory', source)
         flags += [x.replace('{source}', str(s)) for x in row.get('extra_flags_template', [])]
+        if a.overlap_diagnostic and path.name in ['lift_async_present.c','lift_videoout.c','lift_videocore_bridge.c','backend.cpp']:
+            flags += ['-DLIFT_DIAG_OVERLAP=1']
         assert not any(x.startswith('-flto') for x in flags), 'LTO prohibited in phase 1'
         if async_unit:
             flags = [f for f in flags if not f.startswith('-DLIFT_EXPERIMENT_ASYNC_PRESENT=')]
@@ -142,7 +145,7 @@ def main():
                 invoke[invoke.index('--source-commit')+1] = compiled_commit
                 reused = True
         units.append(dict(name=unit_name, source=source, source_sha256=sha(s/path), object=str(obj), depfile=str(dep), receipt=str(receipt), command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
-    variant = dict(cfg['variant'], name=a.variant, async_present='ON' if a.variant == 'async' else 'OFF')
+    variant = dict(cfg['variant'], overlap_diagnostic=a.overlap_diagnostic, name=a.variant, async_present='ON' if a.variant == 'async' else 'OFF')
     manifest = dict(source_commit=commit, config_sha256=sha(cfgpath), reference_sha256=cfg['reference_nro_sha256'], variant=variant, link_role_map={'lift_async_present_off.o': 'lift_async_present_on.o'} if a.variant == 'async' else {}, units=units, blockers=problems, complete=False, required_symbols=cfg['required_symbols'], corpus_regenerated=False, historical_objects_selected=False)
     save(e/'configured-inputs.json', manifest)
     graph = ['ninja_required_version = 1.10', 'rule compile', '  command = $cmd', '  depfile = $dep', '  deps = gcc', '  description = COMPILE $in', 'rule incomplete', '  command = python3 -c '+shlex.quote('raise SystemExit("source/link contract incomplete; see configured-inputs.json")')]

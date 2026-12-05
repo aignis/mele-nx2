@@ -1,4 +1,5 @@
 #include "lift_async_present.h"
+#include "lift_overlap.h"
 #include <pthread.h>
 #include "lift_hle_route.h"
 #include "lift_diag.h"
@@ -132,7 +133,7 @@ static void put32(uint64_t p, uint32_t v) { memcpy(guest + p, &v, 4); }
 static void put64(uint64_t p, uint64_t v) { memcpy(guest + p, &v, 8); }
 static uint32_t get32(uint64_t p) { uint32_t v; memcpy(&v, guest + p, 4); return v; }
 static uint64_t get64(uint64_t p) { uint64_t v; memcpy(&v, guest + p, 8); return v; }
-static void label_set(int i, uint64_t v) { if (vo.labels) __atomic_store_n((uint64_t *)(void *)(guest+vo.labels+8u*(unsigned)i),v,__ATOMIC_RELEASE); }
+static void label_set(int i, uint64_t v) { if (vo.labels) { __atomic_store_n((uint64_t *)(void *)(guest+vo.labels+8u*(unsigned)i),v,__ATOMIC_RELEASE);lift_overlap_event(OV_LABEL,((uint64_t)(unsigned)i<<32)|v); } }
 
 static int port_ok(uint64_t handle) { return vo.open && (int32_t)handle == 1; }
 int lift_videoout_port_ok(int32_t handle) {
@@ -144,9 +145,10 @@ uint64_t lift_videoout_vblank_count(void) {
  lift_mutex_unlock(&g_vo_lock); return count;
 }
 int lift_videoout_label_pending(uint64_t addr) {
-    lift_mutex_lock(&g_vo_lock);
+    lift_overlap_dependency(OV_VO_BEGIN);
+    lift_mutex_lock(&g_vo_lock);lift_overlap_event(OV_VO_END,0);
     int pending=vo.open && vo.prev_index >= 0 && addr == vo.labels + 8u * (unsigned)vo.prev_index && __atomic_load_n((uint64_t *)(void *)(guest+addr),__ATOMIC_ACQUIRE) != 0;
-    lift_mutex_unlock(&g_vo_lock); return pending;
+    lift_mutex_unlock(&g_vo_lock);if(pending)lift_overlap_label_dependency(addr);return pending;
 }
 
 static void reset_port(void) {
@@ -283,6 +285,7 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     if (!port_ok((uint64_t)(uint32_t)handle)) return VO_E_INVALID_HANDLE;
     if (index < -1 || index >= VO_BUFFERS) return VO_E_INVALID_INDEX;
     if (index != -1 && vo.slot_group[index] < 0) return VO_E_INVALID_INDEX;
+    lift_overlap_event(OV_REQUEST,(uint64_t)(int64_t)index);
     if(lift_async_present_enabled()) {
         if(async_failed)return VO_E_INVALID_VALUE;
         if(vo.flip_pending_num)return VO_E_RESOURCE_BUSY;
@@ -530,16 +533,20 @@ unsigned lift_videoout_resolve(const char *name) {
 int lift_videoout_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {return lift_videoout_dispatch_op(lift_videoout_resolve(name),name,a,ret);}
 int lift_videoout_dispatch_op(unsigned operation,const char *name,const uint64_t *a,uint64_t *ret) {
  if(!operation)return 0;
+ const int diag_flip=operation==LIFT_OP_sceVideoOutSubmitFlip || operation==LIFT_OP_sceVideoOutSubmitEopFlip || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffers || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload;
+ if(diag_flip)lift_overlap_admit(operation);
  /* Only the principal may admit the experiment. CP callback returns an error
     before taking the gate; it cannot wait for itself through close/backpressure. */
  static pthread_mutex_t admission=PTHREAD_MUTEX_INITIALIZER;
  const int experiment=lift_async_present_enabled();
  const int serialize=experiment && (operation==LIFT_OP_sceVideoOutOpen || operation==LIFT_OP_sceVideoOutClose || operation==LIFT_OP_sceVideoOutRegisterBuffers || operation==LIFT_OP_sceVideoOutUnregisterBuffers || operation==LIFT_OP_sceVideoOutSubmitChangeBufferAttribute || operation==LIFT_OP_sceVideoOutSubmitFlip || operation==LIFT_OP_sceVideoOutSubmitEopFlip || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffers || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload);
- if(serialize && lift_vc_is_cp_thread()){*ret=VO_E_INVALID_VALUE;return 1;}
- if(serialize){pthread_mutex_lock(&admission);lift_async_present_drain();}
- lift_mutex_lock(&g_vo_lock);
+ if(serialize && lift_vc_is_cp_thread()){*ret=VO_E_INVALID_VALUE;if(diag_flip)lift_overlap_return(*ret);return 1;}
+ if(serialize){lift_overlap_dependency(OV_GATE_BEGIN);pthread_mutex_lock(&admission);lift_overlap_event(OV_GATE_END,0);lift_async_present_drain();}
+ lift_overlap_dependency(OV_VO_BEGIN);
+ lift_mutex_lock(&g_vo_lock);lift_overlap_event(OV_VO_END,0);
  int handled=videoout_dispatch_locked(name,a,ret,operation);
  lift_mutex_unlock(&g_vo_lock);
  if(serialize)pthread_mutex_unlock(&admission);
+ if(diag_flip)lift_overlap_return(*ret);
  return handled;
 }
