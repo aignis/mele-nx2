@@ -1,0 +1,23 @@
+{
+  "task": "T3588",
+  "status": "ORIENTATIVE_LEGACY_AUTOARM_ONLY_NOT_COMPLETE_CP_BREAKDOWN",
+  "analysis": "out/t3588/analysis.json",
+  "analysis_sha256": "a0ab1ba38fa3941d178b84c812d13f43275d82eb4c6c3f218f0b074a65c01c7f",
+  "input_manifest_sha256": "c258d065aa870f47bb60616dbf980f0c35de1ec8961d7d61a6e236aae3f0d834",
+  "prior_analysis_sha256": "7396e5ca41f33fee5c01dccbebcbf9eee45ec2c54e2577c084984bc9512904d8",
+  "nro_sha256": "c8069db199cac43d06876dd6fe5fe1dec0ee51f8cdae31dba7af2761dc0a5367",
+  "profile_wall_ns": 910041856,
+  "valid_packet_samples": 7,
+  "endpoint_wall_ns": 553477088,
+  "limits": [
+    "Profile durations are steady-clock resumed wall including blocking, not executed CPU/GPU; ticket2=896.36ms dominates but has no CPU samples.",
+    "Seven CPU observations use ThreadTickCount at31.25MHz and include instrumentation; wall reader8.896us cannot be subtracted as CPU correction.",
+    "Mode6 intentionally disables opcode wall attribution/detail; synthetic257 does not identify a costly function.",
+    "No complete selected manual ticket/admitted/waited association; legacy phase incomplete/generation0 differs from reserved MARK generation2.",
+    "CP segments empty/no_CP_observations is missing coverage, not zero CPU. No Scheduler::Wait/WaitRegMem/yield split or CPU by function available.",
+    "Main retained-window timer/REST split is locally exact despite later buffer overflow; REST is unclassified work, not a function; timer wall is not pure idle CPU.",
+    "Present-waits records start at ticket1560 under later reserved phase, so their totals/100s OFF are excluded from this startup profile.",
+    "Epoch capture ID cannot be subtracted from uptime MARK; no measured epoch/uptime calibration.",
+    "Do not sum CPU of multiple threads as wall or claim execution overlap without scheduler events. Scene readiness remains unknown."
+  ]
+}
