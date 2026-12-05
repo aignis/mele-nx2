@@ -7537,10 +7537,9 @@
     }
   ],
   "unresolved": [
-    "Common header precedence and per-source definitions require validation against control",
-    "SDK/driver/profiler archive source versus frozen SDK boundary must be explicit",
-    "Closed corpus and metadata input inventory must be pinned independently; no generation",
-    "Link order, wrappers, script and selected providers must be declared without historical object paths"
+    "Renderer compile/ABI contract must be validated against selected T3602 configuration",
+    "OunceVK source rebuild and SDK boundary pending T3639",
+    "Final clean link, comparison with a09f313e, check_nro and final relocated ISA pending complete provider closure"
   ],
   "pins": {
     "runtime/switch/frozen_aux/selected/dispatch_gen_patched.c": "5bc51de691368406243d3541627469e19cd7a5e1473c3826ddf9dbbec669ea59",

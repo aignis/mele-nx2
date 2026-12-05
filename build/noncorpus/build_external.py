@@ -6,13 +6,15 @@ ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--build', type=Path, required=True)
 ap.add_argument('--evidence', type=Path, required=True)
 ap.add_argument('--jobs', type=int, default=12)
+ap.add_argument('--group', choices=['external', 'renderer'], default='external')
 a = ap.parse_args()
 manifest = json.loads((a.evidence/'configured-inputs.json').read_text())
-units = [u for u in manifest['units'] if u['source'].startswith('third_party/noncorpus/')]
-assert len(units) == 82
+prefix, expected = ('third_party/noncorpus/', 82) if a.group == 'external' else ('renderer/', 105)
+units = [u for u in manifest['units'] if u['source'].startswith(prefix)]
+assert len(units) == expected
 command = ['ninja', '-C', str(a.build), '-j'+str(a.jobs), '-k0', *[u['object'] for u in units]]
 start = time.monotonic(); utc = datetime.datetime.now(datetime.timezone.utc).isoformat(); samples = []
-with (a.evidence/'external-build.log').open('w') as log:
+with (a.evidence/(a.group+'-build.log')).open('w') as log:
     process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
     while process.poll() is None:
         present = sum(Path(u['object']).exists() for u in units)
@@ -30,11 +32,11 @@ for u in units:
     assert rec['sources'][0]['commit'] == manifest['source_commit']
     assert rec['sources'][0]['git_blob_sha256'] == rec['sources'][0]['sha256_before'] == rec['sources'][0]['sha256_after'] == u['source_sha256']
     passed.append(u['name'])
-result = dict(status='PASS_EXTERNAL_COMPILE_ONLY' if process.returncode == 0 and not failures else 'FAIL_EXTERNAL_COMPILE', source_commit=manifest['source_commit'], started_utc=utc, compilation_s=time.monotonic()-start, jobs=a.jobs, passed=passed, failed=failures, samples=samples, full_build=False, linked=False, corpus_regenerated=False)
+result = dict(status='PASS_'+a.group.upper()+'_COMPILE_ONLY' if process.returncode == 0 and not failures else 'FAIL_'+a.group.upper()+'_COMPILE', source_commit=manifest['source_commit'], started_utc=utc, compilation_s=time.monotonic()-start, jobs=a.jobs, passed=passed, failed=failures, samples=samples, full_build=False, linked=False, corpus_regenerated=False)
 if not failures and process.returncode == 0:
     probe = subprocess.run(['ninja', '-n', '-C', str(a.build), *[u['object'] for u in units]], capture_output=True, text=True)
     assert probe.returncode == 0 and 'no work to do' in probe.stdout, probe.stdout
     result['incremental_noop'] = True
-(a.evidence/'external-result.json').write_text(json.dumps(result, indent=2)+'\n')
+(a.evidence/(a.group+'-result.json')).write_text(json.dumps(result, indent=2)+'\n')
 print(result['status'], len(passed), 'PASS', len(failures), 'FAIL', flush=True)
 raise SystemExit(process.returncode or bool(failures))

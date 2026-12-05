@@ -1770,10 +1770,9 @@
     }
   ],
   "unresolved_provider_boundaries": [
-    "libguest_profiler_switch.a",
-    "libgcc.a",
     "libouncevk.a"
   ],
   "complete": false,
-  "policy": "No reference runtime object is reused; unit roles resolve exclusively to source build outputs. Corpus retained by hash. External providers require explicit source or SDK boundary closure."
+  "policy": "No reference runtime object is reused; unit roles resolve exclusively to source build outputs. Corpus retained by hash. External providers require explicit source or SDK boundary closure.",
+  "provider_registry": "build/noncorpus/providers.json"
 }

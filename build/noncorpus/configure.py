@@ -44,6 +44,8 @@ def main():
         with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(git+['archive', commit, 'runtime', 'renderer', 'scripts', 'third_party', 'build/noncorpus']))) as archive:
             archive.extractall(s, filter='data')
         save(pin, dict(commit=commit))
+    # Configuration belongs to the declared source commit, not the live checkout.
+    cfgpath = s/'build/noncorpus/config.json'; cfg = read(cfgpath)
     for path, digest in cfg.get('pins', {}).items():
         assert sha(s/path) == digest, ('selected input pin mismatch', path)
     for pin_name in ('external-pins.json', 'renderer-header-pins.json'):
