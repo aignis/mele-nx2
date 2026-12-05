@@ -1,4 +1,4 @@
-﻿"""Summarize original NRO observations without inferring graphics or closure PASS."""
+"""Summarize original NRO observations without inferring graphics or closure PASS."""
 import json,hashlib,re
 from pathlib import Path
 R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3475'
@@ -8,7 +8,7 @@ reports=[]
 for row in results['runs']:
  d=O/row['label'];raw=(d/'qemu.log').read_text(errors='replace');logs=list((d/'sd-after').rglob('*.log'));texts={str(p.relative_to(d/'sd-after')):p.read_text(errors='replace')for p in logs};telemetry=next((v for k,v in texts.items()if k.endswith('t8-telemetry.log')),'');last=telemetry.splitlines()[-1]if telemetry else '';fields=dict(re.findall(r'(\w+)=([^\s]+)',last))
  boots=[l for l in raw.splitlines()if 'BOOT schema='in l];aff=[l for l in raw.splitlines()if 'HOS_AFFINITY'in l]
- original_text='\n'.join(texts.values());errors=list(dict.fromkeys(l for l in original_text.splitlines()if any(k in l for k in ['LIFT_PERF CLOCK','SCENE identification rejected','fatal','FAIL'])))
+ original_text='\n'.join(texts.values());errors=list(dict.fromkeys(l for l in original_text.splitlines()if not l.startswith('BOOT')and any(k in l for k in ['LIFT_PERF CLOCK','SCENE identification rejected','fatal','FAIL'])))
  scene=[]
  for p in (d/'sd-after').rglob('scene-*.json'):
   try:
