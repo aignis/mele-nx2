@@ -1,0 +1,10 @@
+ï»¿GUIA MATINAL - BORRADOR BLOQUEADO; NO PUBLICAR NI SOLICITAR PRUEBA.
+SIN CAPTURA INTEGRAL. Una sola tanda/peticion; sin nuevas candidatas.
+Blackbox T3439/8f68c2ed RETIRADA del lote: T3488 acredita MISSING_AUTONOMOUS_ROUTES_IN_EXACT_BLACKBOX. No cumple las rutas de 100 s autonomos, progreso y salida automatica exigidas; #871/#872 no eximen estas puertas. No ejecutar ni subir este SHA.
+Captura A sigue BLOQUEADA por ejecucion grafica/runtime final; conserva todas sus puertas.
+Control conservado: /switch/T3264-OFF-ME1.nro; SHA256 92df15994906d3a939c3ea4fbbb4b57a7919f9cd1586b2e63cae67b8e746782f; 137326648 bytes. No lanzar una tanda solo de control por este borrador.
+1. Candidata identificada: /switch/T3490-BLACKBOX-AUTO-ME1.nro; SHA256 af2f789623005a4951752c05cb66d82a583bc5f001ee8337f4413cff2e65caee; 137322552 bytes. BLOQUEO T3503 hasta revision, ISA, evidencia dirigida/visual y resolucion del corte de las 12:00. No declarar PASS grafico QEMU ni entrega autorizada.
+2. Antes de entregar, E4 verifica identidades, SIZE y OFF en vivo, conservando originales; mismo guardado Normandy, camara, alimentacion, modo y relojes efectivos.
+3. Solo tras cerrar el lote elegible: control T3264 primero y Blackbox T3490 despues; diagnostico OFF. HUD ZL+ZR+Minus 1 s > Opciones > Marcar tramo [A] UNA vez; cerrar B antes de 5 s.
+4. Cada NRO debe acreditar 100 s autonomos, progreso visible con menu cerrado, resultado, guardado y salida automatica. No repetir marca; conservar errores y parciales.
+5. E4 recoge originales terminados con tools/sw2_ftp, verifica y archiva RNFR/RNTO sin borrar; restaura configuraciones y verifica OFF. Conservar referencia 133 y solo NRO activos segun #795. Ningun FTP autorizado por este borrador.

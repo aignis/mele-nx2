@@ -1,0 +1,69 @@
+{
+  "files": [
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3264\\T3264-OFF-ME1.nro",
+      "remote": "/switch/T3264-OFF-ME1.nro",
+      "sha256": "92df15994906d3a939c3ea4fbbb4b57a7919f9cd1586b2e63cae67b8e746782f",
+      "bytes": 137326648
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3490\\T3490-BLACKBOX-AUTO-ME1.nro",
+      "remote": "/switch/T3490-BLACKBOX-AUTO-ME1.nro",
+      "sha256": "af2f789623005a4951752c05cb66d82a583bc5f001ee8337f4413cff2e65caee",
+      "bytes": 137322552
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3450\\GUIA-MATINAL.txt",
+      "remote": "/switch/GUIA-MATINAL.txt",
+      "sha256": "e51527f6abc647e8f0c17e8bf6debbdd6aea66e4cad5f11c8ed2f974100b7634",
+      "bytes": 1731
+    }
+  ],
+  "require_off": true,
+  "verify_sizes": [
+    {
+      "remote": "/switch/T3264-OFF-ME1.nro",
+      "bytes": 137326648
+    },
+    {
+      "remote": "/switch/T3490-BLACKBOX-AUTO-ME1.nro",
+      "bytes": 137322552
+    },
+    {
+      "remote": "/switch/GUIA-MATINAL.txt",
+      "bytes": 1731
+    }
+  ],
+  "record_inventory": true,
+  "archive_inactive": [
+    "T3264-OFF-ME1.nro",
+    "T3490-BLACKBOX-AUTO-ME1.nro"
+  ],
+  "delivery_blocked": "T3503: identity verified locally; final gates and noon resolution pending; NO FTP",
+  "test_template": {
+    "order": [
+      "T3264",
+      "T3490"
+    ],
+    "duration_seconds": 100,
+    "diagnostics": "OFF",
+    "autonomous": true,
+    "visible_progress": true,
+    "automatic_exit": true,
+    "delivery_authorized": false,
+    "integral_capture": false
+  },
+  "candidate": {
+    "task": "T3490",
+    "name": "T3490-BLACKBOX-AUTO-ME1.nro",
+    "sha256": "af2f789623005a4951752c05cb66d82a583bc5f001ee8337f4413cff2e65caee",
+    "bytes": 137322552
+  },
+  "pending_gates": [
+    "revision",
+    "ISA",
+    "evidencia dirigida",
+    "evidencia visual",
+    "resolucion corte 12:00"
+  ]
+}
