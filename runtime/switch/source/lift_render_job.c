@@ -230,8 +230,7 @@ static uint64_t g_flip_addr;
 extern uint32_t me1_ime_note_flip(uint64_t flip) __attribute__((weak));
 void lift_render_set_flip_addr(uint64_t addr) { lift_mutex_lock(&g_render_lock); g_flip_addr=addr; lift_mutex_unlock(&g_render_lock); }
 
-static void render_flip(int32_t buffer_index,int64_t flip_arg,uint64_t addr,int explicit_addr,
-                        const LiftVcFlip *flip,LiftVcFlipDone done) {
+static void render_flip(int32_t buffer_index,int64_t flip_arg,uint64_t addr,int explicit_addr) {
     LiftRenderSpan spans[LIFT_RENDER_MAX_SPANS];
     lift_mutex_lock(&g_render_lock);
 #if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
@@ -244,9 +243,7 @@ static void render_flip(int32_t buffer_index,int64_t flip_arg,uint64_t addr,int 
         printf("RENDER_FLIP id=%llu buf=%d spans=%u pkts=%u draws=%u dispatches=%u\n", (unsigned long long)(g_flips + 1),
                (int)buffer_index, g_span_count, pkts, draws, disp);
     }
-    LiftRenderJob job = {0};
-    if (flip) job.flip = *flip;
-    job.flip_done = done;
+    LiftRenderJob job;
     job.flip_id = __atomic_add_fetch(&g_flips,1,__ATOMIC_RELAXED);
     job.incident_dialog = 0;
     job.buffer_index = buffer_index;
@@ -264,16 +261,10 @@ static void render_flip(int32_t buffer_index,int64_t flip_arg,uint64_t addr,int 
     lift_sync_assert_unlocked();
     job.incident_dialog = me1_ime_note_flip ? me1_ime_note_flip(job.flip_id) : 0;
     if (sink && job.guest) sink(&job,user);
-    else {
-        if (done) done(&job.flip,0,0,0);
-        if (job.incident_dialog)
-            lift_incident_note(LIFT_IME_SINK, job.incident_dialog, job.flip_id, LIFT_SINK_NONE, 0);
-    }
+    else if (job.incident_dialog)
+        lift_incident_note(LIFT_IME_SINK, job.incident_dialog, job.flip_id, LIFT_SINK_NONE, 0);
 
 }
 
-void lift_render_flip(int32_t index,int64_t arg) { render_flip(index,arg,0,0,0,0); }
-void lift_render_flip_at(int32_t index,int64_t arg,uint64_t addr) { render_flip(index,arg,addr,1,0,0); }
-void lift_render_flip_signal(const LiftVcFlip *flip,uint64_t addr,LiftVcFlipDone done) {
-    render_flip(flip->index,flip->arg,addr,1,flip,done);
-}
+void lift_render_flip(int32_t index,int64_t arg) { render_flip(index,arg,0,0); }
+void lift_render_flip_at(int32_t index,int64_t arg,uint64_t addr) { render_flip(index,arg,addr,1); }

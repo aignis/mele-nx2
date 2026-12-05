@@ -1,8 +1,7 @@
 #include "t2736_hooks.h"
 #include "t3077_admission.h"
 #pragma once
-#include "lift_frame_accounting.h"
-#include "lift_joint_capture.h"
+#include "../../../../runtime/switch/source/lift_joint_capture.h"
 #include <deque>
 #include <memory>
 #include <span>
@@ -29,9 +28,7 @@ template<class Gpu> class Queue {
     };
     std::deque<Batch> batches;
     size_t bytes{};
-    uint64_t latest_ticket{};
 public:
-    uint64_t LastTicket() const { return latest_ticket; }
     bool empty() const { return batches.empty(); }
     size_t Size() const { return batches.size(); }
     size_t Bytes() const { return bytes; }
@@ -42,7 +39,7 @@ public:
             batches.pop_front();
         }
     }
-    void Wait(Gpu& gpu) { Wait(gpu,[](Gpu& g,uint64_t t){LiftFrameWaitScope wait(LF_TICKET,t);return g.WaitSubmitTicket(t);}); }
+    void Wait(Gpu& gpu) { Wait(gpu,[](Gpu& g,uint64_t t){return g.WaitSubmitTicket(t);}); }
     template<class Waiter> void Wait(Gpu& gpu,Waiter&& wait) {
         while (!batches.empty()) {
             const auto ticket = batches.front().ticket;
@@ -76,9 +73,7 @@ public:
         Retire(gpu);
         while (batches.size()>=MaxBatches || total>MaxQueuedBytes-bytes) {
             const auto ticket=batches.front().ticket;
-            bool ticket_done=false;
-            {LiftFrameWaitScope wait(LF_TICKET,ticket);ticket_done=ticket&&gpu.WaitSubmitTicket(ticket);}
-            if (!ticket_done)
+            if (!ticket || !gpu.WaitSubmitTicket(ticket))
                 throw std::runtime_error("CP admission failed; retain command owners");
             Retire(gpu);
         }
@@ -110,7 +105,6 @@ public:
             }
             T3077::Record admission(batch.dcb.data(),nd,batch.ccb.data(),nc);
             batch.ticket=gpu.SubmitOwnedGfx(batch.pairs,published);
-            latest_ticket=batch.ticket;
             admission.Publish(batch.ticket);
             lift_joint_admit(batch.ticket);
         } catch (...) {

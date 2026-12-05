@@ -1,3 +1,4 @@
+extern "C" void lift_async_present_handoff(void);
 #include "t2736_hooks.h"
 #include "t2004_owned_submit.h"
 #include "t3059_present.h"
@@ -573,7 +574,7 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  auto measurement=T3059::Begin(T8::Profile::Now);measurement.stage=1;
  LiftVcProfile delta{};
  lift_joint_present_begin(measurement.generation,measurement.frame);
- const int present_result=invoke("present",[&]{auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
+ const int present_result=invoke("present",[&]{lift_async_present_handoff();auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
   output_buffer(c,index,"present",true,&image_presented,&presentation_host_sequence);
   T3077::Frame();
   T2736::Emit(RV_FRAME);
@@ -769,3 +770,5 @@ extern "C" void t497_cp_counters(uint64_t* dst, size_t count) {
   &T8::Profile::cp_upload_ns, &T8::Profile::cp_detile_ns, &T8::Profile::cp_stencil_ns, &T8::Profile::cp_submit_ns};
  for (size_t i=0; i<6; ++i) dst[i]=counters[i]->load(std::memory_order_relaxed);
 }
+
+extern "C" int lift_vc_is_cp_thread(void){return context && context->gpu && context->gpu->IsCpThread();}
