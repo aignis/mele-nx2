@@ -19,10 +19,11 @@ def build(row):
   if q.is_file()and q.is_relative_to(S)and q!=src:headers.append((q.relative_to(S).as_posix().replace('header-overlay/','renderer/base133/base/'),str(q)))
  rp=O/(row['member']+'.receipt.json');receipt,rc,stdout,stderr=compile_with_receipt(object_path=str(obj),object_name=row['member'],receipt_path=str(rp),command=cmd,source_repo=str(R),source_commit=C,sources=[(gp,str(src))],headers=headers,depfile=str(dep),depfile_repo_root=str(S));(O/(row['member']+'.log')).write_text(stdout+stderr);assert rc==0,stderr[-3000:];assert all(x['git_blob_sha256']==x['sha256_before']==x['sha256_after'] for x in receipt['sources']+receipt['headers']);target=O/obj.name;shutil.copyfile(obj,target)
  
-  return dict(row,path=str(target),sha256=sha(target),receipt=str(rp),receipt_sha256=sha(rp),source_commit=C,reused=False)
+ return dict(row,path=str(target),sha256=sha(target),receipt=str(rp),receipt_sha256=sha(rp),source_commit=C,reused=False)
 
 from concurrent.futures import ThreadPoolExecutor
 rows=json.loads((R/'out/t3376/objects.json').read_text())['objects']
 wanted={'src__video_core__buffer_cache__buffer_cache.cpp.o','src__video_core__renderer_vulkan__vk_rasterizer.cpp.o','src__video_core__renderer_vulkan__vk_shader_hle.cpp.o','src__video_core__texture_cache__texture_cache.cpp.o'}
 with ThreadPoolExecutor(max_workers=4) as pool: rebuilt=list(pool.map(build,[r for r in rows if r['enabled']==1 and r['member'] in wanted]))
 (O/'closure.json').write_text(json.dumps(rebuilt,indent=2)+'\n');print('PASS coherent consumers',len(rebuilt))
+
