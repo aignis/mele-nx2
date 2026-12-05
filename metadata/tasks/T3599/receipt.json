@@ -1,0 +1,94 @@
+{
+  "task": "T3599",
+  "status": "PASS_INCREMENTAL_INPUT_AND_LINKED_ISA",
+  "nro_sha256": "72951d9a747cff27cf7de5e93616888f827370821ac8265adef0fd6015e4f1ba",
+  "elf_sha256": "8cd558065bd6f700c89721b319ca1e1a3880d4b2928dd0e05570f94457a4e8fc",
+  "verdict": "out/t3599/verdict.json",
+  "verdict_sha256": "988bfc79778eb9298305e76b32f67e45b5d3adde305e5ba31c419312f18abf53",
+  "delta_sha256": "7ded25db6c391455fb2cd6b7ae35a22af7d5ad7f26fc3b56de77612b71ebd984",
+  "proofs": [
+    {
+      "report": "/mnt/v/masseffect/me1-sw2/out/t3599/lift_capture_context.o-input.json",
+      "sha256": "9c5e666385ad03223b1e33a5f246aef0e7971f8551d9e5253d1e4b3bbf32324a",
+      "decoded_words": 979
+    },
+    {
+      "report": "/mnt/v/masseffect/me1-sw2/out/t3599/lift_capture_context.o-linked.json",
+      "sha256": "8158291db6f557de8ac3784454a3fba895c223d71947e6ec2743ec2dda1c3f90",
+      "decoded_words": 979
+    },
+    {
+      "report": "/mnt/v/masseffect/me1-sw2/out/t3599/lift_capture_exit.o-input.json",
+      "sha256": "f6c1f82e68093aadc87695739ae30c909c82b7cf82274ca225a2fb31f8307b1f",
+      "decoded_words": 956
+    },
+    {
+      "report": "/mnt/v/masseffect/me1-sw2/out/t3599/lift_capture_exit.o-linked.json",
+      "sha256": "e772f58ac16a52302890f1e16cd84e20b95dbec3dd2c004bc04f6efeee122539",
+      "decoded_words": 956
+    },
+    {
+      "report": "/mnt/v/masseffect/me1-sw2/out/t3599/lift_session.o-input.json",
+      "sha256": "c5cbe240bf305a87f779ca7f40a06e74f57e053f6e636dec7126015b7d1421bd",
+      "decoded_words": 5674
+    },
+    {
+      "report": "/mnt/v/masseffect/me1-sw2/out/t3599/lift_session.o-linked.json",
+      "sha256": "7e07535f860633cd1889505e259909116b9177e4dc22ce0f7be9f725f61ec6ea",
+      "decoded_words": 5674
+    },
+    {
+      "report": "/mnt/v/masseffect/me1-sw2/out/t3599/r0v3_capture.o-input.json",
+      "sha256": "83b34f5e6f4786d9298bcc2ac6a634d8bf0f9298c8e538f3701bcb4f628365d8",
+      "decoded_words": 4029
+    },
+    {
+      "report": "/mnt/v/masseffect/me1-sw2/out/t3599/r0v3_capture.o-linked.json",
+      "sha256": "826439d89e29305db4387311bcb5787e8570e9ac49264275a71d085524492927",
+      "decoded_words": 4029
+    },
+    {
+      "report": "/mnt/v/masseffect/me1-sw2/out/t3599/t3018_profile.o-input.json",
+      "sha256": "a04749d1862ed5b0ca57cfe281714ea146f28faf1a2803c924a10916f8ca0a7f",
+      "decoded_words": 1689
+    },
+    {
+      "report": "/mnt/v/masseffect/me1-sw2/out/t3599/t3018_profile.o-linked.json",
+      "sha256": "29e994f1a604c2b9f3a411d081e81310578ec63c1e864ae584382212b0025b4e",
+      "decoded_words": 1689
+    }
+  ],
+  "linked_sections": 134,
+  "unchanged_inputs": 561,
+  "elf_nro_identical_executable_bytes": 114435240,
+  "new_veneers": 0,
+  "mutex_call_edges": {
+    "mutex_instructions": 50,
+    "identical_except_BL": true,
+    "calls": [
+      {
+        "address": 114201004,
+        "target": 680832,
+        "symbol": "__wrap_svcArbitrateLock"
+      },
+      {
+        "address": 114201040,
+        "target": 105973536,
+        "symbol": "__wrap_svcBreak"
+      }
+    ],
+    "wrapper_calls_real_svc": true,
+    "break_wrapper_branches_to_real_svc": true,
+    "real_svc_numbers": [
+      26,
+      38
+    ],
+    "disassembly_sha256": "d49c7618126b4763d52aa69ca0a5809266c7a521cd70ce757b54295c45bc1a8a"
+  },
+  "limits": [
+    "Inherited ISA reused only for exact input hashes against accepted base census.",
+    "First 128 NRO header bytes and trailing alignment excluded from payload comparison.",
+    "No physical performance, crash resolution, ASC synchronization or full provenance claim."
+  ],
+  "created_utc": "2026-12-05T13:19:05.394113+00:00"
+}
