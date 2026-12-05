@@ -1,0 +1,100 @@
+{
+  "task": "T3673",
+  "analysis_commit": "92048f3c3d321f555445a29223b204d988471efe",
+  "canonical_receipt": "V:\\masseffect\\me1-sw2\\out\\t3673\\receipt.json",
+  "receipt_sha256": "6f115407faf8c82920278fa0c5ed49b0046bfaf0cd3d6349df5c34be0f5ff6a7",
+  "identity": {
+    "kind": "identity",
+    "schema": 1,
+    "build": "31e044bca7115ea25bdb95d7e5aac531",
+    "run": "bf880f424149562fd71ac6f968889ea5",
+    "marker": {
+      "tramo": 1,
+      "timestamp_ns": 345834030480352
+    },
+    "capture": 345834030480352,
+    "generation": 1
+  },
+  "input_count": 28,
+  "all_inputs_match_collection": true,
+  "tickets": [
+    {
+      "ticket": 2671,
+      "cpu_ms": 374.196128,
+      "resumed_wall_ms": 374.779776,
+      "latency_ms": 374.793504,
+      "resumed_wall_minus_cpu_ms": 0.583648,
+      "packet_count": 41805,
+      "profile_draw_count": 2606,
+      "breakdown_draw_count": 0
+    },
+    {
+      "ticket": 2672,
+      "cpu_ms": 365.682464,
+      "resumed_wall_ms": 366.02144,
+      "latency_ms": 366.036768,
+      "resumed_wall_minus_cpu_ms": 0.338976,
+      "packet_count": 41670,
+      "profile_draw_count": 2607,
+      "breakdown_draw_count": 0
+    },
+    {
+      "ticket": 2673,
+      "cpu_ms": 377.8232,
+      "resumed_wall_ms": 378.305376,
+      "latency_ms": 378.320576,
+      "resumed_wall_minus_cpu_ms": 0.482176,
+      "packet_count": 41646,
+      "profile_draw_count": 2607,
+      "breakdown_draw_count": 0
+    }
+  ],
+  "mean_cpu_ms": 372.56726399999997,
+  "mean_resumed_wall_ms": 373.03553066666666,
+  "mean_net_nonexecuting_ms": 0.46826666666666666,
+  "mean_scope_cpu_ms": {
+    "gap": 0.0,
+    "rest": 115.87314133333334,
+    "packet_exclusive": 102.833152,
+    "draw_exclusive": 0.0,
+    "OnSubmit": 0.035615999999999995,
+    "Flush": 0.037504,
+    "instrumentation": 123.97074133333334,
+    "pipeline": 0.0,
+    "state": 0.0,
+    "textures": 29.678112000000002,
+    "upload": 0.03739733333333333,
+    "detile": 0.13008,
+    "queue_flush": 0.0,
+    "scheduler_wait": 0.0,
+    "wait_reg_mem": 0.05256533333333333,
+    "driver": 0.0,
+    "range_preparation": 0.0
+  },
+  "exporter_status": "COMPLETE",
+  "acquisition_reader_status": "record_incomplete",
+  "drain_timeout_ms": 10004,
+  "original_error": 116,
+  "acquisition_success": 0,
+  "integral_capture_closed": false,
+  "common_clock_eligible": false,
+  "target_79_ms": {
+    "work_ms": null,
+    "wait_ms": null,
+    "reason": "No uninstrumented CP decomposition of the ~79 ms target is recorded. Profiled ticket CPU is 365.682..377.823 ms; instrumentation alone is ~124 ms/ticket. Never rescale or subtract a global overhead correction.",
+    "main_cpu_ms": [
+      80.459232,
+      92.080576,
+      83.65968
+    ],
+    "main_limit": "80.459/92.081/83.660 ms are main-thread CPU between C0..C3, not CP work or frame wall."
+  },
+  "missing": [
+    "Successful coordinator DRAIN/CLOSED receipt; observed failure after 10004 ms, acquisition_success=0.",
+    "Draw identities and draw-time attribution: profile counts 7820 draws, breakdown has none; zero draw scope is not zero draw cost.",
+    "Reliable main wait split for first two intervals: negative exclusive wait wall-minus-CPU rejected by T3191.",
+    "Complete interval common-clock containment; inspect common_clock issues, do not clip CPU spans.",
+    "Integral renderer/image/scene and NRO identity gates from T3299 are not accredited by CP JSON alone."
+  ],
+  "scope": "Analysis only; original files unchanged; no NRO or FTP"
+}
