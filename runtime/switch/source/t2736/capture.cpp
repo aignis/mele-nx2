@@ -1,3 +1,4 @@
+#include "../lift_capture_clock.h"
 #include "t3077_admission.h"
 #include "t3018_profile.h"
 #include "t3147_capture.h"
@@ -68,7 +69,7 @@ std::atomic<bool> hold{};
 #endif
 Fv2Hash prefix;
 std::thread worker;FILE* file{};std::string partial;uint64_t epoch{},disk_limit{},written_bytes{},written{},discarded{};
-void fail(unsigned why){unsigned zero=0;if(failure.compare_exchange_strong(zero,why))visible.store(256+why,std::memory_order_release);enabled.store(0,std::memory_order_release);closing=true;}
+void fail(unsigned why){unsigned zero=0;if(failure.compare_exchange_strong(zero,why)){visible.store(256+why,std::memory_order_release);lift_capture_io_report("cp_capture",int(why));}enabled.store(0,std::memory_order_release);closing=true;}
 void joint_begin_capture(){joint_cuts=0;joint_done3_cuts=UINT64_MAX;joint_end_requested=false;joint_tail_seen=false;lift_joint_begin(epoch);joint_started=true;}
 void joint_cut_capture(){if(joint_started)lift_joint_cut(epoch,joint_cuts.fetch_add(1));}
 bool joint_cut_ready(){return joint_cuts.load()>=4&&joint_done3_cuts.load()!=UINT64_MAX&&joint_cuts.load()>joint_done3_cuts.load();}
@@ -294,9 +295,15 @@ extern "C" void lift_r0v3_arm(){
  int error=ferror(marker)?(errno?errno:EIO):EINVAL;
  if(fclose(marker)){good=false;error=errno?errno:EIO;}
  if(!good){visible.store(5);if(explicit_admission_arm)arm_result(LIFT_ARM_REJECTED,0,r0p_mode(),error);return;}
+ // cfg3 belongs exclusively to MARK -> OFF -> acknowledged transition.
+ if(config=='3'&&!explicit_admission_arm){visible=8;return;}
+ if(explicit_admission_arm&&(!transition_rebased||!lift_capture_mark_ready()||
+    arm_snapshot.generation!=lift_capture_reserved_generation())){
+  arm_result(LIFT_ARM_REJECTED,config,r0p_mode(),EPROTO);return;
+ }
  r0p_configure(b[0]=='3'?6:b[0]=='2'?5:0);
  if(explicit_admission_arm&&(config!='3'||r0p_mode()!=6)){visible=5;arm_result(LIFT_ARM_REJECTED,config,r0p_mode(),EINVAL);return;}
- const auto tick=lift_capture_reserved_id()?lift_capture_reserved_id():uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
+ const auto tick=lift_capture_reserved_id()?lift_capture_reserved_id():lift_capture_now_ns();
  char path[512],name[96];snprintf(name,sizeof name,"r0v3-%llu.bin",(unsigned long long)tick);
  if(!lift_session_path||!lift_session_path(path,sizeof path,name))snprintf(path,sizeof path,"sdmc:/switch/%s",name);
  errno=0;const int rc=r0v3_begin(path,tick,256ull*1024*1024);const int arm_error=rc?(errno?errno:EIO):0;

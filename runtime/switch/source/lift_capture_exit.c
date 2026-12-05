@@ -1,3 +1,5 @@
+#include "lift_capture_clock.h"
+#include "lift_session.h"
 /* SPDX-License-Identifier: MIT */
 #include "lift_capture_exit.h"
 #include <stdatomic.h>
@@ -11,18 +13,25 @@ static atomic_uint expected,started,finished,opened,shown,revision,shown_revisio
 static atomic_int first_error,claimed;
 static atomic_uint_fast64_t shown_at,closed_since;
 static void image_poll(uint64_t now);
-static const char *first_stage="none";
+static char first_stage[96]="none";
+static uint64_t first_error_ns;
 extern void lift_capture_exit_finalize(void) __attribute__((weak));
 static void record_error(const char *stage,int cause){
  int zero=0;if(atomic_compare_exchange_strong(&claimed,&zero,1)){
-  first_stage=stage;atomic_store_explicit(&first_error,cause?cause:EIO,memory_order_release);
+  snprintf(first_stage,sizeof first_stage,"%s",stage?stage:"unknown");
+  first_error_ns=lift_capture_now_ns();
+  int original=cause?cause:EIO;
+  atomic_store_explicit(&first_error,original,memory_order_release);
+  char line[256];snprintf(line,sizeof line,"CAPTURE_FIRST_ERROR stage=%s code=%d time_ns=%llu clock=system_tick_nanoseconds",first_stage,original,(unsigned long long)first_error_ns);
+  lift_session_log_line(line);
   atomic_fetch_add(&revision,1);atomic_store(&shown,0);
  }
 }
 int lift_capture_exit_begin(unsigned count){
  if(!count || atomic_load(&expected))return 0;
  atomic_store(&started,0);atomic_store(&finished,0);atomic_store(&opened,0);
- atomic_store(&shown,0);atomic_store(&first_error,0);atomic_store(&claimed,0);first_stage="none";
+ /* A pre-begin failure belongs to this one-shot acquisition too. */
+ atomic_store(&shown,0);
  atomic_store(&revision,0);atomic_store(&shown_revision,0);atomic_store(&finalized,0);
  atomic_store(&expected,count);return 1;
 }
