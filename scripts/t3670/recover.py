@@ -5,7 +5,7 @@ W=Path(__file__).resolve().parents[2]
 R=Path('/mnt/v/masseffect/me1-sw2')
 git=['git','--git-dir='+str(R/'.git')]
 cfg=W/'build/noncorpus/config.json';c=json.loads(cfg.read_text());rows={x['name']:x for x in c['sources']};records=[]
-for task,name in [('t3179','lift_capture_context'),('t3264','lift_off_bench'),('t3216','lift_capture_exit')]:
+for task,name in [('t3179','lift_capture_context'),('t3264','lift_off_bench'),('t3216','lift_capture_exit'),('t3264','runtime_lift'),('t3556','lift_overlay')]:
  receipt=R/'out'/task/(name+'.o.receipt.json');rec=json.loads(receipt.read_text());private=Path('runtime/switch/source/selected/t3670')/name;files=[]
  for item in rec['sources']+rec['headers']:
   if item['origin']!='git':continue
@@ -22,3 +22,4 @@ for task,name in [('t3179','lift_capture_context'),('t3264','lift_off_bench'),('
 cfg.write_text(json.dumps(c,indent=2)+'\n')
 (W/'build/noncorpus/autonomy-contract-pins.json').write_text(json.dumps(dict(units=records,shared_headers_modified=False),indent=2)+'\n')
 print('PASS: three private autonomous control contracts recovered')
+
