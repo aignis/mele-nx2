@@ -1,0 +1,162 @@
+{
+  "task": "T3602",
+  "status": "READY_E2_COMPOSITION_REVIEW_ISA_FINAL_LINK_REQUIRED",
+  "delivery": "out/t3602/delivery.json",
+  "delivery_sha256": "801450780475c89f6e599c019df2857d419fe057113a7745db310e8b4161b9e7",
+  "archive": "/mnt/v/masseffect/me1-sw2/out/t3602/libvideocore-t3602.a",
+  "archive_sha256": "b4f1e59da5616abdd3db8c703cdae129618f020196ba68ffb7bb4c58c87b5d04",
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "sha256": "8797ba1676b9e52514f24f700ddb895a5f637d7fcd8b5869dcba9ffa52d9f953",
+      "receipt_sha256": "66435795c624598dd4c2ec9450dec894142c7f05e2466c2955459713e4d602dc",
+      "source_commit": "dcb20cf58d2d0b1c41e0be57c4e92c36b5e9d7fe",
+      "kind": "archive"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "sha256": "f9bac96529f295d9ca888ff81b7f2735b8d439f74ae0182255dd5b5bad13455c",
+      "receipt_sha256": "44077f5555c09f63ccaeb19464eae1032b5a7f5fffc3d8be1182f783effd5e9f",
+      "source_commit": "107e14a7d4ef601ca6347480cc0597949577a852",
+      "kind": "archive"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "dcbbfda21d7fef3c5640708dbc493d0f3a407421dc9342417aed2bfcb19dccd5",
+      "receipt_sha256": "79ad2b2ea5f2f14075909082192e6e22a309bed4c6b074a7e0e3079bff6f7e54",
+      "source_commit": "24aa68babd3d60290d5b9769063fa3551abd8144",
+      "kind": "archive"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "sha256": "096ff2ed3c746898b38d4c3d56881f398fb845cd2e28bd2ee71e06e76df6bd8e",
+      "receipt_sha256": "e988e7f427116ccecccbf2b9bd8583b6ce1f7a9bd3897a21b1514a35508adc0a",
+      "source_commit": "d51d6c1fe49ced6661af70084caa512fd23f5cc5",
+      "kind": "archive"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "02b8368e6b561f41648108955d722bfe3e326059ffad50578b6326e7e9237429",
+      "receipt_sha256": "68c05fdd1f9cb0487fe5414af7b0580ba9caf232c95a3bca0d744c152230462a",
+      "source_commit": "24aa68babd3d60290d5b9769063fa3551abd8144",
+      "kind": "archive"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "c584b497fb6f2cdb8960dfd3525059572ead183313c31812d940576e3d1844ed",
+      "receipt_sha256": "3c6319f14544855fe7f3b2ec725171c53889213b3ad1ce3838aed923a053d41a",
+      "source_commit": "107e14a7d4ef601ca6347480cc0597949577a852",
+      "kind": "archive"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "ff665e4372e6fb6f43bca06be08016235c0da9b5a45c7079188f5c39a4cbc97f",
+      "receipt_sha256": "af71a81f175751696a7024c25880c957645e4a6407aa31f4aece33abcb65cf61",
+      "source_commit": "24aa68babd3d60290d5b9769063fa3551abd8144",
+      "kind": "archive"
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "7368566ffb968df461a808da38aa8c9ac3bbfbbc90450ad990985d92325869cd",
+      "receipt_sha256": "a84afa21e744b32521e89ebc3de8066a50e97ce35d0c06189995a810dd179a4e",
+      "source_commit": "24aa68babd3d60290d5b9769063fa3551abd8144",
+      "kind": "archive"
+    },
+    {
+      "member": "t8_diag_switches.cpp.o",
+      "sha256": "c5960f0a4d2dfddf45239dd783e485b6aae0c4eb9b9fb707229446f174db15e1",
+      "receipt_sha256": "e6725ee12e0f0a9a5349bd9d878c2effcfc91d84b7684c4e16ebcfdeca083e5c",
+      "source_commit": "61d86df591c1853416d5862b16e1415c7eca1870",
+      "kind": "archive"
+    },
+    {
+      "member": "t3161_joint.o",
+      "sha256": "ebc17c41b2da66cf8899b1226ff1c7d93004cb63858426ec9bf809397abc57a4",
+      "receipt_sha256": "30763ec51380cb628e31af60b830cc9e57ad9b8abcc6090bd6e0c2dd052a9297",
+      "source_commit": "4a4e70d6b2adcd48b99006badfb0e4bb87a57e88",
+      "kind": "direct"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "e59e2c2b9ef4cad7fafa64721a346905c74a9c64b03a866f8465f2052036888a",
+      "receipt_sha256": "ace56f15aecc7b29d55e887826870375be3c3e87d20825cca0d8ddcca1bc326c",
+      "source_commit": "cd6c5bc076a464816191a6dee8181f6aeece9d0b",
+      "kind": "archive"
+    },
+    {
+      "member": "lift_profile_integration.o",
+      "sha256": "49d507a84a1f2e1bc1cda95b85d69fabc98a74e8cbc59dea468c4e91378cb4bc",
+      "receipt_sha256": "a067e82ad86ffa57b031f305ad38f833ff2a8d2353faec483eb49ad3e8686e7e",
+      "source_commit": "d3e1ddbd0a12a976d895e900c4eca4230c335f65",
+      "kind": "direct"
+    }
+  ],
+  "contract": {
+    "snapshot_bytes": 1152,
+    "headers": {
+      "t8_frame_profile.h": "f6da127998683a90e0ab1bb45dacf2149b5fd59eac5863424a181d7548b86c1c",
+      "lift_vc_profile.h": "0892a9215b07f88bb10c1aa2824890fa05ae80d6866c5e716d398688681ef4ac"
+    },
+    "layout": {
+      "error": 480,
+      "presentation": 280,
+      "publication": 136,
+      "shutdown": 728,
+      "size": 1152,
+      "total": 16
+    },
+    "definitions": [
+      {
+        "member": "backend.cpp.o",
+        "bytes": 1152,
+        "binding": "V",
+        "line": "/mnt/v/masseffect/me1-sw2/out/t3602/libvideocore-t3602.a:backend.cpp.o:0000000000000000 0000000000000480 V T8::Profile::snapshots"
+      },
+      {
+        "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+        "bytes": 1152,
+        "binding": "V",
+        "line": "/mnt/v/masseffect/me1-sw2/out/t3602/libvideocore-t3602.a:src__video_core__texture_cache__texture_cache.cpp.o:0000000000000000 0000000000000480 V T8::Profile::snapshots"
+      },
+      {
+        "member": "t8_diag_switches.cpp.o",
+        "bytes": 1152,
+        "binding": "V",
+        "line": "/mnt/v/masseffect/me1-sw2/out/t3602/libvideocore-t3602.a:t8_diag_switches.cpp.o:0000000000000000 0000000000000480 V T8::Profile::snapshots"
+      }
+    ]
+  },
+  "provider": [
+    "/mnt/v/masseffect/me1-sw2/out/t3602/libvideocore-t3602.a:backend.cpp.o:0000000000000000 T lift_vc_presentation_snapshot"
+  ],
+  "source_commits": [
+    "107e14a7d4ef601ca6347480cc0597949577a852",
+    "24aa68babd3d60290d5b9769063fa3551abd8144",
+    "4a4e70d6b2adcd48b99006badfb0e4bb87a57e88",
+    "61d86df591c1853416d5862b16e1415c7eca1870",
+    "cd6c5bc076a464816191a6dee8181f6aeece9d0b",
+    "d3e1ddbd0a12a976d895e900c4eca4230c335f65",
+    "d51d6c1fe49ced6661af70084caa512fd23f5cc5",
+    "dcb20cf58d2d0b1c41e0be57c4e92c36b5e9d7fe"
+  ],
+  "tests": {
+    "path": "out/t3602/tests/result.json",
+    "sha256": "c8fad7beede370baf6619a5b8c0ded4256e41a5e59c61f3c95c8f2c0eb0c322d"
+  },
+  "census_before": {
+    "path": "out/t3602/census-before.json",
+    "sha256": "9692fbf57fce3b04478515a3c8c0e7a31f41d38840561d803d393766c86e9078"
+  },
+  "control_requires_replacement": true,
+  "CP_requires_replacement": true,
+  "limits": [
+    "Object/archive ABI gate only; final linked provider resolution and ISA remain E2 gates",
+    "No graphics bank, physical success or corruption attribution",
+    "Inherited objects conserved by hash, no global provenance PASS"
+  ],
+  "created_utc": "2026-12-05T13:43:09.739987+00:00",
+  "free_gib": {
+    "C": 211.23,
+    "V": 63.53
+  }
+}
