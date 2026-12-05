@@ -71,6 +71,55 @@
       "sha256": "db640de15c5fd168e9df9978413a4c6595b937bbb11287f0762aac1fdc39f6ef",
       "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
       "bytes": 136
+    },
+    {
+      "path": "runtime/switch/frozen_aux/pd3-gen/import_ids.c",
+      "original_path": "out/pd3-gen/import_ids.c",
+      "sha256": "6f68be221782e8c9bef426c7335df43a845aaee30be61615b9ca718d577359a4",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 26520
+    },
+    {
+      "path": "runtime/switch/frozen_aux/pd3-gen/import_names.c",
+      "original_path": "out/pd3-gen/import_names.c",
+      "sha256": "e4d66146fbb15256f8e7f27b913776b17cfff8c3ca6618fb0589f98c493d7b47",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 33259
+    },
+    {
+      "path": "runtime/switch/frozen_aux/pd3-gen/import_names.h",
+      "original_path": "out/pd3-gen/import_names.h",
+      "sha256": "b6e31d96110ccfb81c01482245d288e7bc1dfcf852c048e0b42eace864230127",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 178
+    },
+    {
+      "path": "runtime/switch/frozen_aux/pd3-gen/imports_gen.c",
+      "original_path": "out/pd3-gen/imports_gen.c",
+      "sha256": "e1bf84ec7d64d2df8ada1ecc5afc0a1eb0f49cf2a13fde27da25bc58f8b52759",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 336580
+    },
+    {
+      "path": "runtime/switch/frozen_aux/pd3-gen/imports_gen.h",
+      "original_path": "out/pd3-gen/imports_gen.h",
+      "sha256": "6cef93191730fad5622868b3034dff4f0896ee709b5b2b791bc35729a2cdd887",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 270
+    },
+    {
+      "path": "runtime/switch/frozen_aux/pd3-gen/objects_gen.c",
+      "original_path": "out/pd3-gen/objects_gen.c",
+      "sha256": "606d798161840c3483a870345656824c24a71eaefc63e6090e7312638e9c25d3",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 378
+    },
+    {
+      "path": "runtime/switch/frozen_aux/selected/dispatch_gen_patched.c",
+      "original_path": "runtime/switch/build-133-savedata-names-ME1/dispatch_gen_patched.c",
+      "sha256": "5bc51de691368406243d3541627469e19cd7a5e1473c3826ddf9dbbec669ea59",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 5813135
     }
   ],
   "historical_receipts": [
@@ -103,10 +152,25 @@
     "Recovered inputs only, no compilation/link validation",
     "Historical receipts do not certify new objects",
     "Generated inputs retain separate lift-gen/pd3-gen identities; no T72/T2048 substitutions",
-    "Build configuration, backend and shared current headers untouched"
+    "Build configuration, backend and shared current headers untouched",
+    "Only selected/dispatch_gen_patched.c supplies selected dispatch_gen.o; retained unpatched variants are not substitutes"
   ],
   "missing": [
     "T3623 report/receipt not available at out/t3623 or current integration metadata; generated compile receipts cited there not independently located. T1958 final-input pins preserved; fresh compile receipts remain required."
   ],
-  "mapping": "Stage frozen_aux/lift-gen, pd3-gen and codex-imports under their original out/ logical paths in an isolated build snapshot; do not overwrite current headers or modify corpus."
+  "mapping": "Stage frozen_aux/lift-gen, pd3-gen and codex-imports under their original out/ logical paths in an isolated build snapshot; do not overwrite current headers or modify corpus.",
+  "selected_dispatch": {
+    "original_path": "runtime/switch/build-133-savedata-names-ME1/dispatch_gen_patched.c",
+    "expected_sha256": "5bc51de691368406243d3541627469e19cd7a5e1473c3826ddf9dbbec669ea59",
+    "status": "RECOVERED",
+    "alternatives_usable": false,
+    "recovered_from": "/home/icasula/e2-t797-nro74-pf/runtime/switch/build-74-pf-ME1/dispatch_gen_patched.c",
+    "path": "runtime/switch/frozen_aux/selected/dispatch_gen_patched.c"
+  },
+  "retained_unselected_dispatch": [
+    "runtime/switch/frozen_aux/lift-gen/dispatch_gen.c",
+    "runtime/switch/frozen_aux/pd3-gen/dispatch_gen.c"
+  ],
+  "missing_exact_inputs": [],
+  "correction_task": "T3628"
 }
