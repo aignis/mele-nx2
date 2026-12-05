@@ -1,0 +1,79 @@
+{
+  "task": "T3580",
+  "complete": true,
+  "authorization": "Orchestrator T3580: T3575 favorable, T3576/6202f79e PASS",
+  "ftp_receipt": "V:\\masseffect\\me1-sw2\\out\\t3580\\ftp-receipt.json",
+  "ftp_receipt_sha256": "35c60ceb5cc6cd0c754bcd53f6bdfbcc09aa79f5a8c566dfef81e1ba157c489d",
+  "tool": {
+    "path": "out/t3472/tools/sw2_ftp",
+    "sha256": "de6c850757cadb4b21847b39948090e996ef73cc3dffa19e85b9c2a5c8ed8555"
+  },
+  "files": [
+    {
+      "remote": "/switch/T3573-F4-MUTEX-DIAGNOSTIC-ME1.nro",
+      "sha256": "63975d12c3f240b0cc829229dcad75d9d8e1b867db3a308b7318811a226ec8be",
+      "bytes": 137326648,
+      "remote_size": 137326648
+    },
+    {
+      "remote": "/switch/T3557-F4-OVERLAY-FIX-ME1.nro",
+      "sha256": "a087f3b8b86755368fb76c36d386927a823f65748346a9dc96efd67bbc7d1be0",
+      "bytes": 137326648,
+      "remote_size": 137326648
+    },
+    {
+      "remote": "/switch/T3557-BLACKBOX-OVERLAY-FIX-ME1.nro",
+      "sha256": "44072a5130d2fcbd34f6ceef544f91f3b228e3ccced339840d50ba8752e55e2d",
+      "bytes": 137322552,
+      "remote_size": 137322552
+    },
+    {
+      "remote": "/switch/T3557-F1-OVERLAY-FIX-ME1.nro",
+      "sha256": "1eae7d72f98164d3b1bcde3912864687c532c76769c2748057851715953916bf",
+      "bytes": 137326648,
+      "remote_size": 137326648
+    },
+    {
+      "remote": "/switch/T3569-CP-OVERLAY-FIX-ME1.nro",
+      "sha256": "c8069db199cac43d06876dd6fe5fe1dec0ee51f8cdae31dba7af2761dc0a5367",
+      "bytes": 137355320,
+      "remote_size": 137355320
+    },
+    {
+      "remote": "/switch/GUIA-MATINAL.txt",
+      "sha256": "c82e8eb8fe00446304818a0c75ad4ae1210dce6f52755e9ed1a682f349b2eb9c",
+      "bytes": 2859,
+      "remote_size": 2859
+    }
+  ],
+  "cfg_absent": true,
+  "cfg_modified": false,
+  "CP_config_installed": false,
+  "reference_133_preserved": true,
+  "archives": [
+    {
+      "source": "/switch/T3264-OFF-ME1.nro",
+      "destination": "/switch/old/T3264-OFF-ME1.nro.saved-T3238-7714cec652c74a64903ff00baf86c9be",
+      "status": "archived"
+    },
+    {
+      "source": "/switch/T3457-JOINT-ME1.nro",
+      "destination": "/switch/old/T3457-JOINT-ME1.nro",
+      "status": "archived"
+    },
+    {
+      "source": "/switch/T3490-BLACKBOX-AUTO-ME1.nro",
+      "destination": "/switch/old/T3490-BLACKBOX-AUTO-ME1.nro",
+      "status": "archived"
+    }
+  ],
+  "physical_test_requested": false,
+  "order": [
+    "MUTEX_DIAGNOSTIC",
+    "F4",
+    "BLACKBOX",
+    "F1",
+    "CP"
+  ],
+  "diagnostic_stop_rule": "If mutex crash reproduced, STOP entire sequence; collect all originals, partials and errors before any continuation authorized by team"
+}
