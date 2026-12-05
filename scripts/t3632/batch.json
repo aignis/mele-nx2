@@ -1,0 +1,53 @@
+{
+  "task": "T3632",
+  "files": [
+    {
+      "variant": "CONTROL",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3613\\RESTORED\\T3613-CONTROL-ME1.nro",
+      "remote": "/switch/T3613-CONTROL-ME1.nro",
+      "sha256": "a09f313e345e1e598c5c2ae451289911429b781ac7b84325baed760053ca1c00",
+      "bytes": 137326648,
+      "review": "T3617 favorable",
+      "ISA": "out/t3618/receipt.json PASS exact SHA",
+      "delivery_enabled": true
+    },
+    {
+      "variant": "ASYNC_ON",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3619\\T3619-ASYNC-ON-ME1.nro",
+      "remote": "/switch/T3619-ASYNC-ON-ME1.nro",
+      "sha256": "60af5f78e93a05b709ae733bb102b13519fcaa948e8502048f4c1f481a145e9d",
+      "bytes": 137330744,
+      "review": "T3629 favorable",
+      "ISA": "out/t3630/receipt.json PASS exact SHA",
+      "delivery_enabled": true
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3632\\GUIA-MATINAL.txt",
+      "remote": "/switch/GUIA-MATINAL.txt",
+      "sha256": "abc556467d23f3051c4a5aa7498ab27f955189d70885244d2313bb51033ce4ca",
+      "bytes": 1067
+    }
+  ],
+  "require_off": false,
+  "delivery_authorized": true,
+  "preserve_existing_targets": true,
+  "record_inventory": true,
+  "archive_inactive": [],
+  "verify_sizes": [
+    {
+      "remote": "/switch/T3613-CONTROL-ME1.nro",
+      "bytes": 137326648
+    },
+    {
+      "remote": "/switch/T3619-ASYNC-ON-ME1.nro",
+      "bytes": 137330744
+    },
+    {
+      "remote": "/switch/GUIA-MATINAL.txt",
+      "bytes": 1067
+    }
+  ],
+  "configuration_action": "NONE; preserve CP/runs and cfg 33 0a while P62 pending",
+  "transition_OFF": "prepared only after CP runs collected; not applied",
+  "physical_request": false
+}

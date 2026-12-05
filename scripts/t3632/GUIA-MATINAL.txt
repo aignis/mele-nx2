@@ -1,0 +1,5 @@
+GUIA CONJUNTA T3632 - CONTROL Y ASINCRONA
+Usar el mismo guardado, camara, alimentacion y relojes en ambos pases. Diagnostico OFF. HUD > Opciones > Marcar tramo [A] UNA vez; cerrar menu. Cada pase: 100 segundos autonomos, observar progreso/resultado y esperar salida automatica al lanzador. No repetir marca.
+1. CONTROL T3613-CONTROL-ME1.nro, SHA256 a09f313e345e1e598c5c2ae451289911429b781ac7b84325baed760053ca1c00, 137326648 bytes. P62 sigue pendiente; conservar CP/runs y cfg 33 0a, no cambiar configuracion. Ante error o bloqueo, detener y conservar evidencia.
+2. ASYNC ON T3619-ASYNC-ON-ME1.nro, SHA256 60af5f78e93a05b709ae733bb102b13519fcaa948e8502048f4c1f481a145e9d, 137330744 bytes. Candidata experimental; riesgos de memoria guest y progreso ASC. Mismos pasos, registrar resultado/error visible. Detener ante fallo.
+Transicion posterior a OFF: solo despues de terminar y recoger CP de P62, y mediante intervencion separada verificada. Esta guia no la aplica. Recoger/verificar cada run antes de archivar; no borrar. No solicitar aqui nueva prueba fisica.

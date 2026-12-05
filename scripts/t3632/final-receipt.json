@@ -1,0 +1,28 @@
+{
+  "task": "T3632",
+  "artifacts": [
+    {
+      "variant": "CONTROL",
+      "sha256": "a09f313e345e1e598c5c2ae451289911429b781ac7b84325baed760053ca1c00",
+      "bytes": 137326648,
+      "delivery_enabled": true,
+      "review": "T3617 favorable",
+      "ISA": "out/t3618/receipt.json PASS"
+    },
+    {
+      "variant": "ASYNC_ON",
+      "sha256": "60af5f78e93a05b709ae733bb102b13519fcaa948e8502048f4c1f481a145e9d",
+      "bytes": 137330744,
+      "delivery_enabled": true,
+      "review": "T3629 favorable",
+      "ISA": "out/t3630/receipt.json PASS"
+    }
+  ],
+  "guide_sha256": "abc556467d23f3051c4a5aa7498ab27f955189d70885244d2313bb51033ce4ca",
+  "historical_receipts": [
+    "out/t3618/receipt.json",
+    "out/t3630/receipt.json"
+  ],
+  "retained_historical_receipts": true,
+  "physical_request": false
+}
