@@ -32,7 +32,9 @@ assert len(rec['sources'])==1 and rec['sources'][0]['git_path']=='renderer/base1
 src=rec['sources'][0];candidate=subprocess.check_output(G+['show',src['commit']+':'+src['git_path']]).decode();before=subprocess.check_output(G+['show','a4bee97:'+src['git_path']]).decode()
 (O/'backend-delta.patch').write_text(''.join(difflib.unified_diff(before.splitlines(True),candidate.splitlines(True),fromfile='F4/backend.cpp',tofile='T3537/backend.cpp')))
 # E3 source must be inspected against this isolated-delta gate before execution.
-assert 'T3537' in candidate,'T3537 experiment identity missing'
+before_wait='c.wait_pending(measurement);measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;'
+after_wait='c.wait_pending(measurement);/* T3537/#882 experimental: global present CP drain omitted; ASC risk accepted. */measurement.stage=4;'
+assert before.count(before_wait)==1 and before.replace(before_wait,after_wait)==candidate,'Unexpected source delta beyond isolated experimental drain removal'
 symbols=run([TC+'nm',a.backend_object],'backend-contract-symbols.txt')
 for n in ['lift_capture_present_trace_adopt','lift_vc_present_mark','lift_vc_present_close','lift_vc_present_boundary','lift_vc_present_snapshot','lift_capture_exit_presented_revision']:assert n in symbols,n
 for path,h in base['selected']['switch'].items():assert sha(path)==h,path
