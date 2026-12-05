@@ -1,0 +1,102 @@
+{
+  "task": "T3604",
+  "status": "ROOT_OWNERSHIP_PROVEN_GENERAL_EARLY_RETURN_NOT_PROVEN",
+  "scope": "Fuentes y contrato; sin cambios de runtime/CP, instrumentaci?n, compilaci?n ni bancos nuevos",
+  "selection_note": "T3597 selecciona archivo T3490. Liverpool realmente procede de T3204, no del objeto T3179: mismo SHA de fuente dbe1f393..., objetos distintos por rutas de header/relocaciones de excepci?n. Se verifica el miembro real contra recibo T3204. Consumers Blackbox se verifican por sus propios recibos, no se hereda identidad de objeto T3179.",
+  "ownership_matrix": [
+    {
+      "data": "Arrays de direcciones/tama?os GNM y roots DCB/CCB",
+      "read": "capture_pairs lee arrays; bridge_capture_words hace memcpy del contenido root durante admisi?n; backend T2004::Queue::Enqueue construye Batch y shared_ptr owner con free",
+      "owner": "Malloc host del bloque de roots, propiedad de Batch; stage solo presta punteros hasta admisi?n y se limpia al retornar",
+      "release": "T2004::Retire tras IsSubmitComplete(ticket); WaitSubmitTicket false/cancelaci?n no autoriza release",
+      "principal_overwrite": "Arrays y bytes root originales pueden cambiar despu?s de la captura sin alterar esa copia. No quedan protegidos destinos referenciados ni indirects.",
+      "existing_guarantee": "S?: roots de submits propios; no extrapolar a SubmitAsc/SubmitGfx externo"
+    },
+    {
+      "data": "IndirectBuffer GFX, IndirectBufferConst CE, indirects ASC",
+      "read": "ProcessGraphics/ProcessCeUpdate/ProcessCompute crean span desde Address<const u32>() al encontrar el paquete; pueden reanudar despu?s de yields",
+      "owner": "Coroutine guarda span y parent retiene child hasta done; esto retiene la tarea, no los bytes guest apuntados",
+      "release": "Fin del ?ltimo consumidor CP de esas direcciones; roots owner no contiene snapshot recursivo",
+      "principal_overwrite": "S?, el espacio guest sigue accesible al principal; escritura/free/reuso antes de consumir puede cambiar comandos. Posibilidad de c?digo, no acreditaci?n de una escritura real del juego.",
+      "existing_guarantee": "No se acredita retenci?n/inmutabilidad guest por esos spans; F4 ordena al llamador despu?s del consumo antes de retornar present"
+    },
+    {
+      "data": "ACB ASC, anillo/read pointer y estado de colas externas",
+      "read": "SubmitAsc encola ProcessCompute(acb,vqid) sin CaptureCopy; ProcessCompute avanza queue.read_addr despu?s de consumir paquetes",
+      "owner": "La tarea y queue son host; anillo/payload/read_addr pertenecen al protocolo de memoria guest, no a Batch GFX",
+      "release": "Protocolo de productor/consumidor guest; no existe ticket propio ASC que permita usar cp_submit_completed GFX como cierre",
+      "principal_overwrite": "Un productor puede cambiar bytes a?n no consumidos si se adelanta incorrectamente al read pointer/fence; no se demuestra tal incidencia en el juego",
+      "existing_guarantee": "Round-robin, yields y num_submits conservan progreso/contabilidad de tareas; no garantizan propiedad de sus datos guest"
+    },
+    {
+      "data": "Argumentos indirect draw/dispatch, descriptores, buffers/texturas/shader y aliases",
+      "read": "Rasterizer obtiene recursos durante ejecuci?n CP; BufferCache::ObtainBuffer/SynchronizeBuffer accede a rango guest; TextureCache::UpdateImage se llama al preparar salida",
+      "owner": "Registro retiene direcci?n+atributos; cach? retiene objetos Vulkan. ME1_HOST_IMPORT_BUFFERS=1 devuelve VkBuffer importado con offset a arena guest",
+      "release": "?ltimo lector CP para metadata y ?ltimo consumidor GPU para memoria importada; la finalizaci?n CP no sustituye al tick GPU",
+      "principal_overwrite": "S? f?sicamente, incluso tras CP ticket cuando la GPU sigue leyendo memoria importada. QueueFlush solo hace visible un rango, no bloquea stores guest.",
+      "existing_guarantee": "Timeline/slots, cach? e invalidaciones existen; T1285 snapshot es opcional, acotado y excluye dirty/GPU/image/writable aliases. No es copia general de recursos ni acredita cobertura de esta candidata"
+    },
+    {
+      "data": "LiftRenderJob/spans, registro de buffer, captura de lambdas",
+      "read": "render_flip crea job y spans en pila; bridge_sink usa job->buffer_index/flip_arg durante llamada s?ncrona; run_on_gpu captura referencias protegidas por SendCommand<true>",
+      "owner": "Pila del llamador y Context de sesi?n; c.buffers contiene Registration por valor pero lo modifica register_buffers",
+      "release": "Retorno actual del sink/callback. Una cola debe adquirir valores y generaci?n propios antes de retornar",
+      "principal_overwrite": "S?: al retornar se recicla pila; el llamador puede registrar/desregistrar/cerrar mientras queda trabajo",
+      "existing_guarantee": "Seguridad actual por sincron?a/locks; cambiar solo callback true->false o guardar job* provoca lifetime inv?lido"
+    },
+    {
+      "data": "Imagen de salida, slot/HUD y backing referenciado por callback EOP/RELEASE_MEM",
+      "read": "output_buffer prepara copia/transici?n y submit tick; EOP/RELEASE_MEM copian el paquete por valor en callback diferido",
+      "owner": "Slot/objetos Vulkan tienen sincronizaci?n de reutilizaci?n. Copia de paquete conserva valor de la direcci?n, no el backing destino guest",
+      "release": "slot tras ?ltimo tick/present_done; destino guest tras callback y su ?ltima publicaci?n; teardown drena",
+      "principal_overwrite": "Reutilizar rango destino guest antes de callback puede publicar fence en memoria ya reciclada; mantener mapping no evita overwrite",
+      "existing_guarantee": "Scheduler::DeferPriorityOperation y Flush ordenan GPU y publicaci?n del fence; CP WaitGpuIdle no cubre todo callback GPU diferido futuro"
+    }
+  ],
+  "guest_publication": {
+    "selected": "vo_flip valida; actualiza submit_tsc y status de completado/count/current/pending=0; libera label anterior y pone actual=1 ANTES del sink; despu?s del sink limpia actual=0 (#491) y emite lift_equeue_trigger_flip. label_set usa store release bajo lock VO. Mover solo el sink adelanta clear actual/event y deja status como completado aunque el trabajo quede pendiente.",
+    "pm4": "WRITE_DATA escribe al ejecutar CP; WAIT_REG_MEM vuelve a consultar memoria y yield; EOP y RELEASE_MEM copian paquete y publican fence/IRQ mediante scheduler diferido con release barrier/Flush. No adelantar ni suprimir estos puntos por completar admisi?n o por ticket GFX.",
+    "upstream": "SubmitFlip actualiza pending/submit_tsc; no-EOP encola callback sin espera, EOP prepara en CP. SubmitFlipInternal genera Frame; PresentThread ejecuta Flip: Present, status, evento y clear del label anterior/SignalVoLabel. Ready tick ordena imagen preparada y present_done su reutilizaci?n, no cierra ASC.",
+    "important_difference": "Nuestro backend SetVoPort apunta a Context::port con buffer_labels host. lift_videoout.c asigna vo.labels en heap guest y publica all? con label_set. No se acredita identidad entre ambos arrays; no aplicar autom?ticamente la optimizaci?n WaitVoLabel del port host al label del runtime. El WAIT_REG_MEM gen?rico/yield basta para el ciclo descrito.",
+    "required": "Separar accepted/pending de completed; completar de forma serial por sesi?n/generaci?n/index. Registrar/desregistrar/cerrar deben esperar referencias o rechazar seg?n contrato. Elegir expl?citamente el orden upstream para status/event/label y revisar #491; no conservar el falso completado anticipado como garant?a guest."
+  },
+  "progress_cycles": [
+    {
+      "cycle": "Present worker -> pending.Wait(ticket siguiente) o WaitGpuIdle -> GFX/ASC siguiente WAIT_REG_MEM(label flip anterior) -> clear label/event en completion -> present worker",
+      "introduced_by": "Retorno antes del ticket habilita al principal a admitir el siguiente submit mientras el flip anterior no termin?. El pending global/idle puede incluirlo.",
+      "resolution": "No permitir que un env?o dependiente de ese flip entre en el conjunto global que se exige vac?o para completar ese flip; esto requiere distinguir/admitir ?pocas y dependencias, o conservar retorno s?ncrono. Un simple hilo nuevo con backend intacto no lo acredita. El tick GFX anterior no cierra ASC."
+    },
+    {
+      "cycle": "Present worker -> idle -> ASC WAIT_REG_MEM(flag) -> GFX/CPU/callback posterior que produce flag -> cola o lock retenido por present worker",
+      "introduced_by": "FIFO global que aparca todo submit posterior al flip o api_mutex/bridge_lock retenido mientras espera. Puede bloquear dependencias que antes otro productor resolv?a.",
+      "resolution": "Canal de progreso para se?ales/colas externas y callbacks sin locks del presentador; no congelar todos los productores ni los hilos guest. Preservar yields/round-robin. Sin asociaci?n de dependencias no se puede prometer ausencia del ciclo."
+    },
+    {
+      "cycle": "CP callback -> WaitSubmitTicket/WaitGpuIdle -> misma tarea/worker CP que debe terminar",
+      "introduced_by": "Ejecutar el present completo dentro de SendCommand de CP; SendCommand inline para gpu_id no evita la autoespera",
+      "resolution": "Coordinador separado de CP; los callbacks CP no bloquean esperando reposo CP. Para snapshot despu?s de productores hace falta un punto de cierre, no un callback prioritario cualquiera."
+    },
+    {
+      "cycle": "Principal/API productor -> espera cola/capacidad/owner -> servicio -> bridge/api/VO mutex retenido por productor",
+      "introduced_by": "Backpressure o close esperando mientras conserva locks compartidos; mismo riesgo con callbacks que capturan pila",
+      "resolution": "Reservar/adquirir referencias antes de publicar, soltar locks antes de esperar; orden de locks expl?cito y cancelaci?n que retiene recursos vivos."
+    }
+  ],
+  "minimal_changes": [
+    "Existentes y reutilizables: root capture+Batch owner/tickets, yields ASC y CE/indirect, callbacks GPU diferidos, slots/ticks/barriers. Mantenerlos; no reimplementar sincronizaci?n GPU ni quitar cierre ASC.",
+    "Imprescindible para cualquier handoff: request propio por valor con generaci?n de registro/sesi?n; cola acotada; lifetime Context/registro; aceptaci?n diferenciada de completion guest; cierre/errores/cancelaci?n expl?citos. No basta tocar bridge_sink.",
+    "Imprescindible antes de adelantar retorno al ticket: acreditar para cada dato din?mico un protocolo guest de no-reuso hasta consumo, o implementar snapshot/retenci?n/coherencia que respete WAIT_REG_MEM y productores GPU. Pin de mapping o root copy no basta. Copiar toda arena/indirects por adelantado rompe datos din?micos producidos tras waits y no se propone.",
+    "Imprescindible para progreso: evitar que trabajo posterior dependiente de completion contamine el drenaje del flip, sin bloquear productores que necesitan resolver ASC. Si se conserva idle global y no hay clasificaci?n, el fallback seguro es conservar el retorno s?ncrono.",
+    "La alternativa por imagen/?poca requiere cerrar productores relevantes incluyendo ASC externa, anidados y callbacks; no est? implementada/acreditada en las fuentes seleccionadas. No se exige excluir todo productor futuro, garant?a que F4 tampoco ofrece (correcci?n T3528).",
+    "Resultado: fuentes prueban owners root y mecanismos de progreso, pero NO una candidata m?nima general segura para solapar el ticket. Falta prueba de protocolo guest/relaci?n de dependencias o un delta coherente de memoria+admisi?n+completion; no se autoriza compilar ni abrir ese desarrollo por esta tarea."
+  ],
+  "prior_evidence": "T3519 acredita contraejemplo de ASC suspendida en fixture, no incidencia real del juego. T3528 corrige garant?a F4: reposo observado bajo submit_mutex, sin congelaci?n futura. T3534 confirma ready_tick/present_done no cierran productores sin grabar. Se reutilizan sin ejecutar bancos.",
+  "bound": {
+    "ticket_envelope_ms_per_presentation": 61.3722304,
+    "scope": "610 presentaciones F4 hist?rico; caller TID/solape ?til no acreditados",
+    "credited_gain_ms_per_publication": 0,
+    "global_percent": null,
+    "formula": "Ahorro ticket <= min(intervalo ticket realmente atribuible al principal, CPU guest independiente hasta su siguiente dependencia) menos costes nuevos, con m?nimo 0. La necesidad de esperar en submit/fence/backpressure puede consumir toda la envolvente.",
+    "excluded": "No residual 92.547; no suma CPU main+CP; no suma de callbacks ni de ventanas SAMPLER distintas; no predicci?n sobre Blackbox nueva."
+  }
+}
