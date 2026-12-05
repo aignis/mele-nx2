@@ -21,7 +21,7 @@ def archive(path):
  return members
 
 def main():
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,default=Path('/mnt/v/masseffect/me1-sw2'));ap.add_argument('--output',type=Path);a=ap.parse_args();R=a.repo;O=a.output or R/'out/t3697';O.mkdir(parents=True,exist_ok=True)
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,default=Path('/mnt/v/masseffect/me1-sw2'));ap.add_argument('--output',type=Path);ap.add_argument('--variants',nargs='+',choices=['off-control','off-async','on-control','on-async']);a=ap.parse_args();R=a.repo;O=a.output or R/'out/t3697';O.mkdir(parents=True,exist_ok=True)
  B=Path('/tmp/me1-build/t3697-isa');B.mkdir(parents=True,exist_ok=True)
  recovered=O/'objects';recovered.mkdir(exist_ok=True)
  auditor=R/'out/133-savedata-names-isa/audit.py';assert sha(auditor)=='0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c'
@@ -41,14 +41,30 @@ def main():
    known[x['input_sha256']]=dict(input=x['input'],verdict=str(vp))
  batchpath=R/'out/t3696/receipt.json';batchhash=sha(batchpath);batch=load(batchpath);assert batch['commit']=='373d7a77f0c89f1b5ed932e83816c2eb87b326e9'
  proof_cache={};receipts={};global_hashes={}
+ # Persisted proof reuse is bound to the exact report AND audited payload bytes.
+ for old in O.glob('*/verdict.json'):
+  verdict=load(old)
+  for item in verdict.get('audited',[]):
+   for key in ['input_proof','linked_proof']:
+    proof=item[key];payload=recovered/(proof['payload_sha256']+'.o')
+    assert sha(proof['report'])==proof['sha256'] and sha(payload)==proof['payload_sha256']
+    assert not proof['returncode'] and not proof['prohibited'] and not proof['sve_sme']
+    proof_cache[proof['payload_sha256']]=proof
+ new_audits=0
  def isa(payload):
+  nonlocal new_audits
   h=hashlib.sha256(payload).hexdigest()
   if h in proof_cache:return proof_cache[h]
+  new_audits+=1
   inp=recovered/(h+'.o');inp.write_bytes(payload);out=O/(h+'.isa.json');p=subprocess.run(['python3',str(auditor),str(inp),str(out)],capture_output=True,text=True);out.with_suffix('.log').write_text(p.stdout+p.stderr);assert out.exists(),p.stderr;r=load(out)
   proof=dict(report=str(out),sha256=sha(out),payload_sha256=h,decoded_words=r['decoded_words'],prohibited=r['prohibited'],sve_sme=r['observed_sme_sve'],returncode=p.returncode);proof_cache[h]=proof;return proof
  for name,row in batch['variants'].items():
   C=R/'out/t3696'/name.replace('-','/');D=O/name;D.mkdir(exist_ok=True);manifest=C/'review-isa-inputs.json';assert sha(manifest)==row['review_sha256'];entry=load(manifest);expected=row['delivery']['sha256'];assert sha(entry['nro'])==entry['sha256']==expected;assert sha(entry['elf'])==entry['elf_sha256']==row['delivery']['final_elf_sha256']
   for f in entry['files']:assert sha(f['path'])==f['sha256'],f['path']
+  if a.variants and name not in a.variants:
+   rp=D/'receipt.json';rec=load(rp);assert rec['ISA']=='PASS' and rec['sha256']==expected and rec['elf_sha256']==entry['elf_sha256'];assert rec['manifest_sha256']==sha(manifest);assert sha(rec['verdict']['path'])==rec['verdict']['sha256']
+   receipts[name]=dict(path=str(rp),sha256=sha(rp),ISA='PASS',nro_sha256=expected)
+   print(name,'PRESERVED PASS',sha(rp),flush=True);continue
   loads,rows=parse(C/'switch.map');binary,sections,_,ph=read(Path(entry['elf']));exsecs={n:s for n,s in sections.items() if s[2]&4 and s[5]};inputs={};hashes={};missing=[]
   # Archives are immutable and may preserve members even after cache objects were overwritten.
   ar=load(C/'archive-receipt.json');assert sha(ar['archive'])==ar['sha256'];members=archive(Path(ar['archive']));saved={hashlib.sha256(v).hexdigest():v for v in members.values()}
@@ -109,5 +125,5 @@ def main():
  save(O/'missing-objects.json',list(missing_objects.values()))
  assert sha(batchpath)==batchhash
  for p,h in global_hashes.items():assert sha(p)==h,('input changed during audit',p)
- save(O/'receipt.json',dict(task='T3697',ISA='PASS' if all(r['ISA']=='PASS' for r in receipts.values()) else 'BLOCKED',source_batch=dict(path=str(batchpath),sha256=batchhash),parent_receipt=dict(path=str(receipt_path),sha256=sha(receipt_path)),variants=receipts,unique_new_payload_audits=len(proof_cache),candidates_modified=False))
+ save(O/'receipt.json',dict(task='T3697',ISA='PASS' if all(r['ISA']=='PASS' for r in receipts.values()) else 'BLOCKED',source_batch=dict(path=str(batchpath),sha256=batchhash),parent_receipt=dict(path=str(receipt_path),sha256=sha(receipt_path)),variants=receipts,unique_payload_proofs=len(proof_cache),new_payload_audits_this_run=new_audits,candidates_modified=False))
 if __name__=='__main__':main()
