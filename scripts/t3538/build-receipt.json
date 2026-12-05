@@ -1,0 +1,80 @@
+{
+  "task": "T3538",
+  "status": "BUILT_EQUIVALENCE_PENDING_NO_TIMING_BANK",
+  "change": "Only unity visibility and always_inline candidate_budget; original generated bodies, helpers, providers and native F4 corpus unchanged",
+  "emitter": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2915/sources/emit.py",
+    "sha256": "072bd51f5e5eb3a2edfaf2f37d58cdf70e844bacd4ab55e1164ef3ffcd37d50f",
+    "stats": {
+      "instructions": 212,
+      "linear_instructions": 156,
+      "grouped_entries": 156,
+      "max_run": 12
+    },
+    "regenerated_matches_accepted": true
+  },
+  "prior_receipt": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2981-v7/receipt.json",
+    "sha256": "3f1ee0a42d00cdbfd06e5a808f776f7ad7f4d0073e04c4b3ff13e2ef1487fb20"
+  },
+  "command": [
+    "/usr/lib/llvm-19/bin/clang++",
+    "--target=aarch64-linux-gnu",
+    "--gcc-toolchain=/usr",
+    "-std=c++17",
+    "-O2",
+    "-fno-strict-aliasing",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-nostdinc++",
+    "-nostdlib++",
+    "-static",
+    "-march=armv8.4-a",
+    "-I/mnt/v/masseffect/me1-sw2/out/t3538/source",
+    "-include",
+    "/mnt/v/masseffect/me1-sw2/out/t3538/source/diagnostics_off.h",
+    "/mnt/v/masseffect/me1-sw2/out/t3538/source/tree.cpp",
+    "/mnt/v/masseffect/me1-sw2/out/t3538/source/bank_unity.cpp",
+    "/mnt/v/masseffect/me1-sw2/out/t3538/native.o",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t3538/inline.elf"
+  ],
+  "compiled": {
+    "install.py": "34b0d86eb99b8fc2f74d8a778c6cdcdfa4fd6a69fc2b8e339f5b08818ffd0156",
+    "diagnostics_off.h": "19200131b6c0990d7073cda881bbbd356657715b9dbd2b38359e816d9805ce2e",
+    "contract.h": "c0dee9c09466d91ba0adcf9a30d55fab07a984b3d4af43a6d6828d8f94a51433",
+    "flags.h": "4e07cd4dd64169ff50dbcff3d9f78e679a4f029c4bedd841c04fb67f25841171",
+    "timing.inc": "c54e1abd5201dd72dec81389e76631f6ff6d37c125ecb7916d9dd11a51368d38",
+    "tree.cpp": "c28ad3af3e2024da2964ce951315b94ed87b1fe5f58db829c51dac6ab8ac2f25",
+    "candidate.cpp": "a57cc82613d151c2b695cfd7f2eaa0d53c2e0ae866302ef0b281822bdb7de3ce",
+    "bank.cpp": "c56e1d7f20c59324e4a7717d014a75c926cc2ff0b025a76ab312e5d2b7245413",
+    "machine.h": "259ef78a1cab5c6d0825c49f668112ba44c815e33216483df93b5621327fa493",
+    "recomp_context.h": "6b29d0f3603fa95e62f9277e0dc775d34bd2b859276d9438fe8c7a78ac922dba",
+    "offsets.cpp": "38266ea549b0763d35edbb1270016cd9d9cd09107cf81b01d38fbbf25ef1f830",
+    "offsets.s": "8a0698e69d683588bf61f156c835faf388288832f0af8ecba9feeea2fe5a1934",
+    "native.S": "faebcd3129114e8eacefd6f6772986d73e5cc07e9141e63c00b2db75ad4c59e2",
+    "candidate_inline.inc": "1472d9121ed6210d8e092cb4c0be0fe267a44b1cf82c1bb44f6369a9790e969b",
+    "bank_unity.cpp": "fbbca7af32b798cca99e02a0d43246a212f5a2aa8a7d994b5d5e4df9d07096ca"
+  },
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t3538/inline.elf",
+    "sha256": "602b8be475b97994b65f8b29327b8bb46e9a940fe605768dbe74a72374038df2"
+  },
+  "prior_cpp_slowdown_median_percent": 168.9085593980202,
+  "required_cpp_reduction_to_match_F4_percent": 62.812637788897305,
+  "hypothesis": "Inlining could remove calls and context loads/stores across budget boundaries; magnitude unknown, zero or regression possible",
+  "gain_estimate": {
+    "accredited_ms_publication": 0,
+    "local_exploratory_reduction_percent": [
+      0,
+      20
+    ],
+    "basis": "Planning hypothesis only; does not yet cover the required >62.8% reduction; no Switch frequency or call-count attribution"
+  },
+  "comparison": "If equivalence passes, direct AB/BA F4 native tree versus inline C++ using T2980 protocol, identical tree, state and callback providers. Old C++ retained as separate historical reference; do not infer whole-game gain.",
+  "limits": [
+    "PoC tree only, no whole-game C++ integration or NRO modified",
+    "No timed benchmark run by this script",
+    "1152 full contexts and guest-memory cases in existing bank are the semantic gate; QEMU times are not performance evidence"
+  ]
+}

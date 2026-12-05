@@ -1,0 +1,31 @@
+{
+  "task": "T3538",
+  "status": "PASS_1152_DIRECT_F4_CPP_CONTEXT_MEMORY_CASES",
+  "build_receipt_sha256": "5c20df7c087eba0733c98317e2ea582a1d3cc28fb30fca8add5601cabb25ee90",
+  "runs": [
+    {
+      "mode": "candidate",
+      "sha256": "602b8be475b97994b65f8b29327b8bb46e9a940fe605768dbe74a72374038df2",
+      "rc": 0,
+      "elapsed_s": 202.7013120651245,
+      "traversals": 1152,
+      "checksum": 191115072,
+      "log_sha256": "b2e0070bdbc9478f8fe42c498818cd7c591ab1de9ad273a8323521c9f466c87f"
+    },
+    {
+      "mode": "f4",
+      "sha256": "9454b5cd6a5888a5799e73f749640b98a987f2579a5ac11a61a0ced3fceca063",
+      "rc": 0,
+      "elapsed_s": 206.24331045150757,
+      "traversals": 1152,
+      "checksum": 191115072,
+      "log_sha256": "83697d63310f2e0abb514ad7ecec98ab884f9bbdf9ea6d404430123accc13c36"
+    }
+  ],
+  "candidate_budget_out_of_line_symbol": false,
+  "scope": "Existing tree bank all 64 initial flag patterns; full guest context and guest memory against instruction semantics, then matching direct native F4 checksum; missing PC rejection and zero quota included",
+  "limits": [
+    "Not timing evidence, no NRO or whole-game integration",
+    "Finite positive quotas/resume cases retain the exact generated budget semantics, but broad interior/quota matrix is inherited, not rerun by this tree gate"
+  ]
+}

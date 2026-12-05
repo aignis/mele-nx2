@@ -1,0 +1,65 @@
+{
+  "task": "T3538",
+  "status": "PREPARED_EQUIVALENCE_PASS_PERFORMANCE_UNMEASURED",
+  "single_delta": "Generated candidate_budget definition made visible to executor with always_inline; no instruction/helper/provider edits",
+  "candidate": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t3538/inline.elf",
+    "sha256": "602b8be475b97994b65f8b29327b8bb46e9a940fe605768dbe74a72374038df2"
+  },
+  "control": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2981-v7\\f4.elf",
+    "sha256": "9454b5cd6a5888a5799e73f749640b98a987f2579a5ac11a61a0ced3fceca063"
+  },
+  "equivalence": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3538\\equivalence.json",
+    "sha256": "a2b89b6a5a7020da202f60781dd7b981bf21f5df129988ca183d7856a453ecf3"
+  },
+  "build": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3538\\build.json",
+    "sha256": "5c20df7c087eba0733c98317e2ea582a1d3cc28fb30fca8add5601cabb25ee90"
+  },
+  "historical_result": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2980\\receipt.json",
+    "sha256": "c72713da180314e5a647fea9aae3bb739783c4d2949fec39062a46de6e2c292c",
+    "tree_paired_mean_percent": 181.73501014111508,
+    "tree_paired_median_percent": 168.9085593980202
+  },
+  "next_comparison": {
+    "protocol": "T2980 tree protocol, 8 direct F4/candidate pairs, counterbalanced AB/BA; 30s stabilization, 256 repeats, CPU mask 1, same providers, checksum, memory/context assertions and observed DVFS",
+    "planned_modes": [
+      "f4",
+      "inline",
+      "inline",
+      "f4",
+      "f4",
+      "inline",
+      "inline",
+      "f4",
+      "f4",
+      "inline",
+      "inline",
+      "f4",
+      "f4",
+      "inline",
+      "inline",
+      "f4"
+    ],
+    "unit": "ns/tree traversal including one native context bridge and two clock reads; not whole-game ms/publication",
+    "acceptance": "Paired CI95 entirely below F4, not merely below previous C++; retain historical result separately",
+    "before_execution": "Exclusive Thor availability, verify hashes and equivalence receipt; do not retry an interrupted window"
+  },
+  "estimate": {
+    "accredited_ms_publication": 0,
+    "expected_ms_publication": null,
+    "reason": "No physical frequency/cost attribution for this exact tree; numerical positive gain cannot be inferred from prior microbenchmark",
+    "required_local_reduction_to_equal_F4_percent": 62.812637788897305,
+    "formula": "saving_ms_publication = (F4_ns_traversal - inline_ns_traversal) * actual_traversals_per_publication / 1000000"
+  },
+  "limits": [
+    "T3011 commit cfcb11fb is sincosf work, not the C++ generator; task uses the actual T2915/T2981/T2980 C++ artifacts.",
+    "No performance bank executed, no NRO changed or composition recommended.",
+    "This is a finite tree PoC, not integral C++ replacement.",
+    "Sources inherited by recorded hashes; no global source-to-object provenance claim.",
+    "Codegen difference confirmed by absence of out-of-line candidate_budget symbol; magnitude and sign remain unmeasured."
+  ]
+}
