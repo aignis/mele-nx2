@@ -4,12 +4,13 @@ from pathlib import Path
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--build', type=Path, required=True)
 ap.add_argument('--evidence', type=Path, required=True)
+ap.add_argument('--manifest', type=Path)
 a = ap.parse_args()
 def load(p): return json.loads(Path(p).read_text())
 def sha(p):
     with Path(p).open('rb') as f: return hashlib.file_digest(f, 'sha256').hexdigest()
 names = load(Path(__file__).with_name('archives.json'))['videocore']['members']
-manifest = load(a.evidence/'configured-inputs.json')
+manifest = load(a.manifest or a.evidence/'configured-inputs.json')
 units = {u['name']:u for u in manifest['units'] if u['source'].startswith(('renderer/', 'third_party/noncorpus/'))}
 assert len(names) == len(set(names)) == len(units) == 187 and set(names) == set(units)
 b = a.build.resolve(); assert b.is_relative_to(Path('/home/icasula/me1-build'))
