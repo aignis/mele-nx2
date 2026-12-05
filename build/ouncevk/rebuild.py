@@ -8,6 +8,9 @@ if T.exists():raise SystemExit('Refuse existing root; choose a fresh --root')
 T.mkdir(parents=True);O.mkdir(parents=True,exist_ok=True);S=T/'source';B=T/'build';env=dict(os.environ);env.update(CARGO_NET_OFFLINE='true',TMPDIR=str(T),RUSTUP_TOOLCHAIN='nightly-2026-07-02');env.pop('CARGO_TARGET_DIR',None)
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(n,d): (O/n).write_text(json.dumps(d,indent=2)+'\n')
+lock=json.loads((Path(__file__).parent/'inputs.lock.json').read_text())
+for filename,expected in lock['files'].items():
+ if sha(filename)!=expected: raise SystemExit('Pinned input changed: '+filename)
 commands=[]
 def run(cmd,name,cwd=None):
  commands.append(dict(command=list(map(str,cmd)),cwd=str(cwd or T)));save('commands.json',commands)
@@ -49,6 +52,7 @@ def symbols(p):
 assert symbols(lib)==symbols(old),'Export ABI mismatch'
 save('exports.json',dict(identical=True,symbols=symbols(lib)))
 save('generated.json',tree(B))
+run(['python3',Path(__file__).parent/'audit.py',T,O],'audit')
 # Full source-to-blob identity, with separate generated/subproject trees.
 tracked={}
 for n in subprocess.check_output(['git','ls-files'],cwd=S,text=True).splitlines():
