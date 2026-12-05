@@ -1,0 +1,14 @@
+from pathlib import Path
+import subprocess,json,hashlib,sys,shutil
+R=Path('/mnt/v/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2];O=R/'out/t3561';O.mkdir(exist_ok=True);B=Path('/tmp/me1-build/t3561');B.mkdir(parents=True,exist_ok=True);S=W/'scripts/t3561/frozen';G=['git','--git-dir='+str(R/'.git')];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+assert all(shutil.disk_usage(p).free>40e9 for p in ['/mnt/c','/mnt/v','/tmp'])
+c=subprocess.check_output(G+['rev-parse','e1/t3561-cp-clock'],text=True).strip();j=json.loads((R/'out/t3452/consumers/lift_overlay.o.receipt.json').read_text());src=S/'runtime/switch/source/lift_overlay.c';assert sha(src)!=sha(R/'out/t3554/selected_overlay.c')
+old=subprocess.check_output(G+['show','4a4e70d6:runtime/switch/source/lift_overlay.c']).decode('utf-8-sig');new=src.read_text();start=new.index('static uint64_t runtime_now(void)');end=new.index('\n}',start)+2;import re
+before=re.search(r'static uint64_t runtime_now\(void\) \{[^\n]+\}',old)[0];assert new==old.replace(before,new[start:end])
+for x in j['headers']:
+ if x.get('origin')=='git' and x.get('repo')==str(R):assert sha(S/x['git_path'])==x['sha256_after']
+wrapper=B/'compile_with_receipt.py';wrapper.write_bytes(subprocess.check_output(G+['show','d51d6c1:scripts/t1987/compile_with_receipt.py']));sys.path.insert(0,str(B));from compile_with_receipt import compile_with_receipt
+cmd=[v.replace('/tmp/me1-build/t3452/consumers/source',str(S)) for v in j['command']];obj=B/'lift_overlay.o';dep=B/'lift_overlay.d';cmd[cmd.index('-o')+1]=str(obj);cmd[cmd.index('-MF')+1]=str(dep)
+headers=[('scripts/t3561/frozen/'+x['git_path'],str(S/x['git_path'])) for x in j['headers'] if x.get('origin')=='git' and x.get('repo')==str(R)]
+rp=O/'lift_overlay.o.receipt.json';r,rc,out,err=compile_with_receipt(object_path=str(obj),object_name='lift_overlay.o',receipt_path=str(rp),command=cmd,source_repo=str(R),source_commit=c,sources=[('scripts/t3561/frozen/runtime/switch/source/lift_overlay.c',str(src))],headers=headers,depfile=str(dep),depfile_repo_root=str(W));(O/'compile.log').write_text(out+err);assert rc==0,err[-2500:];assert all(x['git_blob_sha256']==x['sha256_before']==x['sha256_after'] for x in r['sources']+r['headers']);shutil.copyfile(obj,O/'lift_overlay.o')
+h=dict(task='T3561',commit=c,status='PASS_ONE_SWITCH_OBJECT_MINIMAL_DELTA',member='lift_overlay.o',path=str(O/'lift_overlay.o'),sha256=sha(obj),receipt=str(rp),receipt_sha256=sha(rp),source_sha256=sha(src),headers_identical_to_selected=True,only_runtime_now_changed=True,original_receipt_sha256=sha(R/'out/t3452/consumers/lift_overlay.o.receipt.json'),qemu_reused=dict(path=str(R/'out/t3554/receipt.json'),sha256=sha(R/'out/t3554/receipt.json')),limits=['No NRO relink or physical closure PASS','E2 must select this object, then review/ISA/check_nro']);(O/'handoff.json').write_text(json.dumps(h,indent=2));print(json.dumps(h),flush=True)
