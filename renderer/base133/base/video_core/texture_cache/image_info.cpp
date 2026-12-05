@@ -117,19 +117,24 @@ ImageInfo::ImageInfo(const AmdGpu::DepthBuffer& buffer, u32 num_slices, VAddr ht
     }
 }
 
-ImageInfo::ImageInfo(const AmdGpu::Image& image, const Shader::ImageResource& desc) noexcept {
+ImageInfo::ImageInfo(const AmdGpu::Image& sharp, const Shader::ImageResource& desc) noexcept {
+    const bool is_depth = desc.is_depth;
+    const auto image = sharp;
+    const auto data_fmt = image.GetDataFmt();
     tile_mode = image.GetTileMode();
     array_mode = AmdGpu::GetArrayMode(tile_mode);
-    pixel_format = LiverpoolToVK::SurfaceFormat(image.GetDataFmt(), image.GetNumberFmt());
-    if (desc.is_depth) {
+    pixel_format = LiverpoolToVK::SurfaceFormat(data_fmt, image.GetNumberFmt());
+    if (is_depth) {
         pixel_format = LiverpoolToVK::PromoteFormatToDepth(pixel_format);
-        props.is_depth = true;
     }
     type = image.GetBaseType();
-    props.is_tiled = image.IsTiled();
-    props.is_volume = type == AmdGpu::ImageType::Color3D;
-    props.is_pow2 = image.pow2pad;
-    props.is_block = AmdGpu::IsBlockCoded(image.GetDataFmt());
+    props = ImageProperties{
+        .is_volume = type == AmdGpu::ImageType::Color3D,
+        .is_tiled = image.IsTiled(),
+        .is_pow2 = static_cast<u32>(image.pow2pad),
+        .is_block = AmdGpu::IsBlockCoded(data_fmt),
+        .is_depth = is_depth,
+    };
     size.width = image.width + 1;
     size.height = image.height + 1;
     size.depth = props.is_volume ? image.depth + 1 : 1;
@@ -137,12 +142,14 @@ ImageInfo::ImageInfo(const AmdGpu::Image& image, const Shader::ImageResource& de
     resources.levels = image.NumLevels();
     resources.layers = image.NumLayers();
     num_samples = image.NumSamples();
-    num_bits = NumBitsPerBlock(image.GetDataFmt());
-    bank_swizzle = image.GetBankSwizzle();
+    num_bits = NumBitsPerBlock(data_fmt);
 
     guest_address = image.Address();
 
-    alt_tile = Libraries::Kernel::sceKernelIsNeoMode() && image.alt_tile_mode;
+    if (image.alt_tile_mode) {
+        bank_swizzle = sharp.GetBankSwizzle();
+        alt_tile = Libraries::Kernel::sceKernelIsNeoMode();
+    }
     UpdateSize();
 }
 
