@@ -1,0 +1,283 @@
+{
+  "task": "T3535",
+  "decision": "PARK_NO_ACCREDITED_GAIN_DO_NOT_COMPOSE",
+  "candidate_commit": "1ca84e5b39456616cccd8bebbba3587e7f676ed2",
+  "candidate_elf": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\thor.elf",
+    "sha256": "6542c4acc97b030c0e5c5384ad5999daf0cca632a2fcf119d881a92847f3b9a0"
+  },
+  "control_elf": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3074\\thor.elf",
+    "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+  },
+  "route": "hle_dispatch_body: switch(operation) only after me1_math_dispatch_op; eight runs preserve first-match and duplicate ordering",
+  "completed_windows": [
+    {
+      "leg": 0,
+      "pair": 1,
+      "mode": "off",
+      "directory": "pair-run-0-off",
+      "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
+      "cpu_ms_publication": 21.97344284126984,
+      "flips": 1764,
+      "seconds": 60.703199500000665,
+      "measurement": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-0-off\\results.json",
+        "sha256": "99daab04c61bd2347205db4d360e830123d33edb1bf8cdbc3fb153e18c8fa4e3"
+      },
+      "closure": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-0-off\\result.json",
+        "sha256": "691060e9b28caae11e9af7fc0d91edd35cededa1afc09be49da061712286de6e"
+      }
+    },
+    {
+      "leg": 1,
+      "pair": 1,
+      "mode": "on",
+      "directory": "pair-run-1-on",
+      "sha256": "6542c4acc97b030c0e5c5384ad5999daf0cca632a2fcf119d881a92847f3b9a0",
+      "cpu_ms_publication": 22.07897609122203,
+      "flips": 1743,
+      "seconds": 60.68015439999999,
+      "measurement": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-1-on\\results.json",
+        "sha256": "e85c87a93e8213e5a4e0ee1ea780023699b3f420a22e25551c1460fc892a5368"
+      },
+      "closure": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-1-on\\result.json",
+        "sha256": "de85c0a39363a78fccdca47cef0ab2b9d8bb8630f18a01eb735d3ad9ba6585b0"
+      }
+    },
+    {
+      "leg": 2,
+      "pair": 2,
+      "mode": "on",
+      "directory": "pair-run-2-on",
+      "sha256": "6542c4acc97b030c0e5c5384ad5999daf0cca632a2fcf119d881a92847f3b9a0",
+      "cpu_ms_publication": 22.57615166140351,
+      "flips": 1710,
+      "seconds": 60.65383050000037,
+      "measurement": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-2-on\\results.json",
+        "sha256": "76d0edd911dfb4f3ed1cd51309bcba88f2b72ffca5ab9ee843b81cf075742f34"
+      },
+      "closure": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-2-on\\result.json",
+        "sha256": "f0a603c3646979b7a36b564a6824742829f2a94c6c542035a4939fbef2bda53f"
+      }
+    },
+    {
+      "leg": 3,
+      "pair": 2,
+      "mode": "off",
+      "directory": "pair-run-3-off",
+      "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
+      "cpu_ms_publication": 22.46003832872769,
+      "flips": 1737,
+      "seconds": 60.727240500000335,
+      "measurement": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-3-off\\results.json",
+        "sha256": "11df4d25a2818d0839a4755ef086142e4c0ed21e1143a977691deb8e79f8a664"
+      },
+      "closure": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-3-off\\result.json",
+        "sha256": "637d134ec817d2428337412a88e38cdeea7ff365559f0cd206feea3250cf47d3"
+      }
+    },
+    {
+      "leg": 4,
+      "pair": 3,
+      "mode": "off",
+      "directory": "pair-run-4-off",
+      "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
+      "cpu_ms_publication": 22.356432268648344,
+      "flips": 1783,
+      "seconds": 60.70431880000069,
+      "measurement": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-4-off\\results.json",
+        "sha256": "3d9211f2da460b64be7345beda6a3faec8a2b00b6db652993b2845569a68ab79"
+      },
+      "closure": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-4-off\\result.json",
+        "sha256": "179f3b6a934832b5e85890de9403704fa5889d73ffd40682bffa278384f9626a"
+      }
+    },
+    {
+      "leg": 5,
+      "pair": 3,
+      "mode": "on",
+      "directory": "pair-run-5-on",
+      "sha256": "6542c4acc97b030c0e5c5384ad5999daf0cca632a2fcf119d881a92847f3b9a0",
+      "cpu_ms_publication": 22.421374024458032,
+      "flips": 1799,
+      "seconds": 60.64560919999985,
+      "measurement": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-5-on\\results.json",
+        "sha256": "40e1025146ec4cc5d6f6cad29be19dd97cd93e65eb94a54b076f9775650854cc"
+      },
+      "closure": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-5-on\\result.json",
+        "sha256": "2debbcddf5b51b3321f719a596baa5bf2ec82d5fdb1aaceb0fc9470917cfee6d"
+      }
+    },
+    {
+      "leg": 6,
+      "pair": 4,
+      "mode": "on",
+      "directory": "pair-run-6-on",
+      "sha256": "6542c4acc97b030c0e5c5384ad5999daf0cca632a2fcf119d881a92847f3b9a0",
+      "cpu_ms_publication": 21.67570089438944,
+      "flips": 1818,
+      "seconds": 60.73615650000011,
+      "measurement": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-6-on\\results.json",
+        "sha256": "2192bb412152d93375022c38cf68f8e470ca06c9b44a81f7683527a1b56073b8"
+      },
+      "closure": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\pair-run-6-on\\result.json",
+        "sha256": "6edb42b84f7ac63988414f055013733c0e16fd009396ac8a06071f89c9a73b23"
+      }
+    }
+  ],
+  "complete_pairs": [
+    {
+      "pair": 1,
+      "off_ms": 21.97344284126984,
+      "on_ms": 22.07897609122203,
+      "candidate_minus_control_ms": 0.10553324995219171,
+      "percent": 0.4802763532075293
+    },
+    {
+      "pair": 2,
+      "off_ms": 22.46003832872769,
+      "on_ms": 22.57615166140351,
+      "candidate_minus_control_ms": 0.11611333267581969,
+      "percent": 0.5169774466827334
+    },
+    {
+      "pair": 3,
+      "off_ms": 22.356432268648344,
+      "on_ms": 22.421374024458032,
+      "candidate_minus_control_ms": 0.06494175580968786,
+      "percent": 0.29048353972274576
+    }
+  ],
+  "incomplete_or_unstarted": [
+    {
+      "leg": 7,
+      "pair": 4,
+      "mode": "off",
+      "directory": "pair-run-7-off",
+      "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+    },
+    {
+      "leg": 8,
+      "pair": 5,
+      "mode": "off",
+      "directory": "pair-run-8-off",
+      "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+    },
+    {
+      "leg": 9,
+      "pair": 5,
+      "mode": "on",
+      "directory": "pair-run-9-on",
+      "sha256": "6542c4acc97b030c0e5c5384ad5999daf0cca632a2fcf119d881a92847f3b9a0"
+    },
+    {
+      "leg": 10,
+      "pair": 6,
+      "mode": "on",
+      "directory": "pair-run-10-on",
+      "sha256": "6542c4acc97b030c0e5c5384ad5999daf0cca632a2fcf119d881a92847f3b9a0"
+    },
+    {
+      "leg": 11,
+      "pair": 6,
+      "mode": "off",
+      "directory": "pair-run-11-off",
+      "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+    },
+    {
+      "leg": 12,
+      "pair": 7,
+      "mode": "off",
+      "directory": "pair-run-12-off",
+      "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+    },
+    {
+      "leg": 13,
+      "pair": 7,
+      "mode": "on",
+      "directory": "pair-run-13-on",
+      "sha256": "6542c4acc97b030c0e5c5384ad5999daf0cca632a2fcf119d881a92847f3b9a0"
+    },
+    {
+      "leg": 14,
+      "pair": 8,
+      "mode": "on",
+      "directory": "pair-run-14-on",
+      "sha256": "6542c4acc97b030c0e5c5384ad5999daf0cca632a2fcf119d881a92847f3b9a0"
+    },
+    {
+      "leg": 15,
+      "pair": 8,
+      "mode": "off",
+      "directory": "pair-run-15-off",
+      "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c"
+    }
+  ],
+  "supervisor": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\supervisor.json",
+    "sha256": "1b580c2b506667f89a62ccddd86239340a2992aa49e47393f8f092d149e79001"
+  },
+  "supervisor_observation": "Stale RUNNING leg 7 since 10:50:29 UTC; no local chain/run Python process observed; leg 7 lacks closure/results. No relaunch or retry.",
+  "paired_candidate_minus_control_ms": {
+    "mean": 0.09552944614589975,
+    "CI95": [
+      0.028426010333234678,
+      0.16263288195856485
+    ]
+  },
+  "paired_candidate_minus_control_percent": {
+    "mean": 0.4292457798710028,
+    "CI95": [
+      0.1272624697927674,
+      0.7312290899492382
+    ]
+  },
+  "prior_hypothetical_saving_percent": [
+    0.28,
+    0.7
+  ],
+  "prior_hypothetical_saving_ms_at_measured_control": [
+    0.06233725254273615,
+    0.1558431313568404
+  ],
+  "correction": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\equivalence.json",
+      "sha256": "0f26c2dd78941908c04007f10ea43d47bef06ae677ca844a42b6d5a7a4f29959"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\abi-equivalence.json",
+      "sha256": "f5c668df191108924c7587dd6f057cfc71bcd0d85aa8cbacfce79eca77df17fb"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\build.json",
+      "sha256": "cb837b2bd3e91452d96f0782067fd2221330a7e7a00a6bd1f68d8af3321165fa"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3512\\link-receipt.json",
+      "sha256": "92fa1cd990d2e8f8ede535da61ab119dd80ef99ac38bf900479a0ecced8585b8"
+    }
+  ],
+  "limits": [
+    "Only 3 of 8 planned pairs complete; exploratory interval with Student t df=2, no completed planned gate claimed.",
+    "Fourth candidate window excluded from paired estimates because its control is incomplete.",
+    "Thor CPU principal ms/SubmitFlip publication on CPU bank; no Switch performance, renderer or new-frame equivalence.",
+    "DVFS observed rather than fixed; broad CI does not disprove possible gain.",
+    "NROs untouched; no composition recommended without accredited benefit.",
+    "No further CPU run indispensable to park a below-1-percent hypothesis under #880; preserve interrupted attempt."
+  ]
+}
