@@ -23,6 +23,28 @@ for B in [T/'build',T/'host-build']:
    if p.is_file():files[str(p)]=sha(p)
    else:missing.append(str(p))
   rows.append(dict(build=str(B),source=str(src),source_sha256=sha(src),object=str(obj),object_sha256=sha(obj),command=x['command'],dependencies=names))
+ # Rust has dep-info files rather than Ninja's C/C++ depfile database.
+ graph=subprocess.check_output(['ninja','-C',str(B),'-t','commands'],text=True)
+ for command in graph.splitlines():
+  if '--crate-type' not in command:continue
+  args=shlex.split(command);outs=[x[5:] for x in args if x.startswith('link=')]
+  if not outs and '-o' in args:outs=[args[args.index('-o')+1]]
+  for out in outs:
+   obj=B/out
+   if not obj.is_file():continue
+   srcs=[(B/x).resolve() for x in args if x.endswith('.rs') and (B/x).is_file()]
+   depinfos=[x[9:] for x in args if x.startswith('dep-info=')]
+   names=[]
+   for dep in depinfos:
+    f=B/dep
+    if f.is_file():
+     for line in f.read_text().splitlines():
+      if ': ' in line:names.extend(line.split(': ',1)[1].split())
+   for n in names:
+    p=(B/n).resolve()
+    if p.is_file():files[str(p)]=sha(p)
+   rows.append(dict(build=str(B),rust=True,sources={str(p):sha(p) for p in srcs},object=str(obj),object_sha256=sha(obj),command=command,dependencies=sorted(set(names))))
+(O/'rust-sysroot.json').write_text(json.dumps({str(p.relative_to(T)):sha(p) for p in (T/'source/switch2/toolchain/rust/sysroot').rglob('*') if p.is_file()},indent=2)+'\n')
 (O/'compile-receipts.json').write_text(json.dumps(dict(records=rows,dependencies=files,missing=sorted(set(missing)),lock_sha256=sha(recipe/'inputs.lock.json'),recipe_sha256=sha(recipe/'rebuild.py')),indent=2)+'\n')
 assert not missing,sorted(set(missing))[:10]
 print('RECEIPTS',len(rows),'dependencies',len(files),'locked',len(lock['files']))
