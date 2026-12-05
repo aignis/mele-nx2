@@ -1,0 +1,26 @@
+{
+  "task": "T3500",
+  "status": "PASS_INCREMENTAL_INPUT_AND_LINKED_ISA_NRO_BYTES_VERIFIED",
+  "nro_sha256": "af2f789623005a4951752c05cb66d82a583bc5f001ee8337f4413cff2e65caee",
+  "selection_sha256": "8f5e62447f0e955520549aaa45917ccbb257285ee1488b38eaf8968f8938061e",
+  "verdict_path": "/mnt/v/masseffect/me1-sw2/out/t3495/verdict.json",
+  "verdict_sha256": "3f2a678a2134d42faa855a2960a59ce34302497161b3b6a6604e13b41cdb302c",
+  "map_sha256": "8e358d38f4a96def2544216988f52f22f85a9637151d10ea3f8b2d536b7e80b9",
+  "elf_sha256": "d53568463a18f8c72bb5e5074c99d09745833bba9a9cf7599b1bc6e577008be8",
+  "check_nro_sha256": "c1784e08ab5d71526a3eedf56044ab6e36b91b0ddf92e5fe6aa18ae76e419fbe",
+  "audited_objects": 12,
+  "executable_spans": 817,
+  "executable_bytes": 628460,
+  "input_proofs_reused_blackbox": 9,
+  "new_input_proofs": 3,
+  "inherited_archive_members": 170,
+  "unchanged_loads": 564,
+  "control_nro_sha256": "92df15994906d3a939c3ea4fbbb4b57a7919f9cd1586b2e63cae67b8e746782f",
+  "coverage": "All changed retained executable sections matched directly against final NRO text bytes and scanned after relocation. Unchanged LOADs and exact archive members inherit T3265 control boundary. Blackbox input proofs reused only by SHA256; linked proofs regenerated.",
+  "limits": [
+    "Unchanged LOADs and exact inherited archive members reuse the accepted 92df1599/T3265 boundary, not new source provenance.",
+    "Changed objects/members audited at input and after replacing retained executable sections with linked ELF bytes; data and discarded sections are not linked execution claims.",
+    "PARTIAL_DIAGNOSTIC provenance remains; this ISA gate does not attest physical performance, full session or all-source provenance."
+  ],
+  "candidate_rebuilt": false
+}
