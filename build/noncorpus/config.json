@@ -489,11 +489,15 @@
       "name": "bare_bink_yield.o"
     },
     {
-      "source": "runtime/switch/source/lift_2c0.c",
+      "source": "runtime/switch/source/selected/t3666/lift_2c0/lift_2c0.c",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
-      "name": "lift_2c0.o"
+      "name": "lift_2c0.o",
+      "flags": [
+        "-DLIFT_RUNTIME_TRACE=0",
+        "-DT2217_TRACE=0"
+      ]
     },
     {
       "source": "runtime/switch/source/lift_videocore_stubs.c",
@@ -7600,7 +7604,10 @@
     "runtime/switch/source/selected/t3666/lift_vc_pthread_stack/lift_vc_pthread_stack.c": "bd7c6eba2cc9f6151ed4e62acf392432c19fe95dd5859187b011b3a6b11c5b79",
     "runtime/switch/source/selected/t3666/lift_vc_pthread_stack/lift_frame_accounting.h": "420f633a47d7a17c98029a03767e84c58e24795eac37943bd8e77633680bd494",
     "runtime/switch/source/selected/t3666/lift_calibration/lift_calibration.c": "88fa5beed81617f5402cdf21bb27be2744bb239ad2d996d31352b5b760714619",
-    "runtime/switch/source/selected/t3666/lift_calibration/lift_calibration.h": "468d39c4291a225c4e3248155c02f6e1f8bd590d98030a163ce6fcfc8406c301"
+    "runtime/switch/source/selected/t3666/lift_calibration/lift_calibration.h": "468d39c4291a225c4e3248155c02f6e1f8bd590d98030a163ce6fcfc8406c301",
+    "runtime/switch/source/selected/t3666/lift_2c0/lift_2c0.c": "be4b7a6d2a5dcb90ab9973c5987fbe393eb4272609d6a84256ce4e816947173e",
+    "runtime/switch/source/selected/t3666/lift_2c0/lift_2c0.h": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890",
+    "runtime/switch/source/selected/t3666/lift_2c0/lift_affinity_policy.h": "b88c601f75cde0028847cab7694ae5ab8be4b3af55cc0d1974d2c74d8c3fbb97"
   },
   "renderer_header_aliases": {
     "video_core/amdgpu/liverpool.h": "renderer/base133/base/video_core/amdgpu/liverpool.h",

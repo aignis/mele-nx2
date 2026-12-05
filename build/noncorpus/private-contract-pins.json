@@ -188,6 +188,33 @@
       ],
       "trace": 1,
       "private_quoted_includes": true
+    },
+    {
+      "name": "lift_2c0.o",
+      "reference_receipt": "/mnt/v/masseffect/me1-sw2/out/t3192-build/lift_2c0.o.receipt.json",
+      "reference_receipt_sha256": "7b65049bedf0aa3026d5eb929900a3ea6986fd475df1db5e3ce1463040e4f8b0",
+      "files": [
+        {
+          "path": "runtime/switch/source/selected/t3666/lift_2c0/lift_2c0.c",
+          "upstream_path": "runtime/switch/source/lift_2c0.c",
+          "commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+          "sha256": "be4b7a6d2a5dcb90ab9973c5987fbe393eb4272609d6a84256ce4e816947173e"
+        },
+        {
+          "path": "runtime/switch/source/selected/t3666/lift_2c0/lift_2c0.h",
+          "upstream_path": "runtime/switch/source/lift_2c0.h",
+          "commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+          "sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890"
+        },
+        {
+          "path": "runtime/switch/source/selected/t3666/lift_2c0/lift_affinity_policy.h",
+          "upstream_path": "runtime/switch/source/lift_affinity_policy.h",
+          "commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+          "sha256": "b88c601f75cde0028847cab7694ae5ab8be4b3af55cc0d1974d2c74d8c3fbb97"
+        }
+      ],
+      "trace": 0,
+      "private_quoted_includes": true
     }
   ],
   "shared_headers_modified": false,

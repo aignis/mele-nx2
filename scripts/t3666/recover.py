@@ -6,7 +6,7 @@ R=Path('/mnt/v/masseffect/me1-sw2') if str(W).startswith('/mnt/') else Path('V:/
 git=['git','--git-dir='+str(R/'.git')]
 cfg=W/'build/noncorpus/config.json';c=json.loads(cfg.read_text());rows={x['name']:x for x in c['sources']}
 records=[]
-for name,task,pin,trace in [('lift_threads','t3192-build','a3ea225993a167e599244c1c30b05b4ed867bc50',0),('lift_vc_pthread_stack','t3192-build','a3ea225993a167e599244c1c30b05b4ed867bc50',0),('lift_calibration','t3179','74a4f16aaecb601c365e3b412446fa0b5e565aa1',1)]:
+for name,task,pin,trace in [('lift_threads','t3192-build','a3ea225993a167e599244c1c30b05b4ed867bc50',0),('lift_vc_pthread_stack','t3192-build','a3ea225993a167e599244c1c30b05b4ed867bc50',0),('lift_calibration','t3179','74a4f16aaecb601c365e3b412446fa0b5e565aa1',1),('lift_2c0','t3192-build','a3ea225993a167e599244c1c30b05b4ed867bc50',0)]:
  receipt=R/'out'/task/(name+'.o.receipt.json');rec=json.loads(receipt.read_text())
  private=Path('runtime/switch/source/selected/t3666')/name
  imported=[]
