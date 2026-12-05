@@ -14,6 +14,8 @@ for row in new['objects']:
  oldrec=load(old['receipt']);a=oldrec['sources'][0];b=rec['sources'][0];path=b['git_path'];assert a['git_path']==path
  patch+=difflib.unified_diff(blob(a['commit'],path).decode().splitlines(True),blob(b['commit'],path).decode().splitlines(True),fromfile='selected-T3569/'+path,tofile='T3592/'+path)
  bindings.append(dict(member=row['member'],baseline=old,new=row,source_sha256=b['sha256_before'],source_commit=b['commit']))
+clock_path='runtime/switch/source/lift_capture_clock.h'
+patch+=difflib.unified_diff([],blob(new['commit'],clock_path).decode().splitlines(True),fromfile='/dev/null',tofile='T3592/'+clock_path)
 (O/'selected-source-delta.patch').write_text(''.join(patch))
 local=load(O/'local/tests.json');checks=load(O/'checks/tests.json');assert len(local['cases'])==8 and local['status']=='PASS' and len(checks)==2
 # Later build-script commits do not change the tested source bytes.
