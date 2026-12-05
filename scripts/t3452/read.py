@@ -34,6 +34,11 @@ for case in bank['cases']:
  if case['case']=='missing-C3':
   assert not tail.get('result',{}).get('valid') and not clock.get('result',{}).get('eligible')
   assert 'missing RV_FRAME after third DONE'==tail.get('reason'),tail
+ losses={suffix:attempt(lambda suffix=suffix:json.loads(next(d.glob('*.'+suffix+'.json')).read_text())) for suffix in ['profile','cpu','breakdown']}
+ if case['reason']=='complete':
+  assert losses['profile']['result']['lost_detail_chunks']==0
+  assert losses['cpu']['result']['read_failures']==0 and losses['cpu']['result']['dropped_observation_records']==0
+  detail=losses['breakdown']['result'];assert detail['complete']and not any(detail[k]for k in ['loss','invalid','overflow','cut'])
  life=json.loads((d/'lifecycle.json').read_text());assert life['auto_exit']and life['result_presented']and life['closed']and life['finalized']==1
  hud=(d/'hud-progress.log').read_text();assert 'phase=1' in hud and 'phase=3'in hud and 'phase=5'in hud
  assert ('Captura incompleta - ERROR'in hud)==(case['reason']!='complete')
@@ -41,6 +46,6 @@ for case in bank['cases']:
  image=attempt(lambda:j.module('t3332').image_witness({k:spec[k]for k in ('build','run','marker')},d/'scene.ppm',d/'scene.json'))
  assert image['available'],image
  assert all(sha(Path(p))==h for p,h in originals.items()),'original mutated'
- r=dict(case=case['case'],scope='Real bank originals; NRO identity and physical/renderer evidence remain unbound',full_reader=str(O/(case['case']+'-reader.json')),spec=str(sp),control=arm,frame=frame,events=events,tail=tail,clock=clock,image=image,lifecycle=life,counters=counters,hud_original=str(d/'hud-progress.log'),originals=originals,missing_original_contracts=['NRO and original RUN_BEGIN/RUN_END session binding','original OVERLAY MARK identity log','renderer presentation-cut ledger','OFF image interval telemetry','physical HUD/scene context'])
+ r=dict(case=case['case'],scope='Real bank originals; NRO identity and physical/renderer evidence remain unbound',full_reader=str(O/(case['case']+'-reader.json')),spec=str(sp),control=arm,frame=frame,events=events,tail=tail,clock=clock,losses=losses,image=image,lifecycle=life,counters=counters,hud_original=str(d/'hud-progress.log'),originals=originals,missing_original_contracts=['NRO and original RUN_BEGIN/RUN_END session binding','original OVERLAY MARK identity log','renderer presentation-cut ledger','OFF image interval telemetry','physical HUD/scene context'])
  results.append(r);print('PASS originals',case['case'],'control='+arm['status'],'strict_complete=False',flush=True)
 (O/'reader-tests.json').write_text(json.dumps(dict(status='PASS_INCOMPLETE_EXPLAINED',integral_pass=False,cases=results,reader_commit='06c5fdeecf6a424cc50a4be5256dc7b1371956a8',command='python3 scripts/t3452/read.py',limits=['No fabricated NRO identity or successful renderer/OFF fixture supplied.','Success validates real internal acquisition layers; strict integral reader stays incomplete.','HUD text and auto-exit execute in bank; physical legibility and Horizon remain unobserved.']),indent=2))

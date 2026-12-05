@@ -1,4 +1,4 @@
-"""Rebuild all extended Snapshots consumers plus final sampler/HUD sources."""
+"""Compile missing capture-context consumers with selected T3350 inputs."""
 import io,tarfile,json,subprocess,hashlib,sys,shutil
 from pathlib import Path
 R=Path('/mnt/v/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2];O=R/'out/t3452/consumers';O.mkdir(parents=True,exist_ok=True);B=Path('/tmp/me1-build/t3452/consumers');S=B/'source';S.mkdir(parents=True,exist_ok=True);G=['git','--git-dir='+str(R/'.git')];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
