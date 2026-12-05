@@ -4214,7 +4214,8 @@
     "/home/icasula/e2-ouncevk-va-reserve-06d7dbd/venv/lib/python3.12/site-packages/mesonbuild/interpreter/primitives/boolean.py": "86d2975c91e815880889ccab713140829dc986ac6c621b74cbc10e733951f0af",
     "/home/icasula/e2-ouncevk-va-reserve-06d7dbd/venv/lib/python3.12/site-packages/mesonbuild/interpreter/primitives/array.py": "142176333a0192b951237a71755ca8e0d3cfe947d4186fed3bfb19947ff03efc",
     "/home/icasula/e2-ouncevk-va-reserve-06d7dbd/venv/lib/python3.12/site-packages/mesonbuild/interpreter/primitives/string.py": "d28fdc5b8f28dd8df56368e7f89c16722b4d1f96112ef587396c5c5b1249182b",
-    "/home/icasula/e2-ouncevk-va-reserve-06d7dbd/venv/lib/python3.12/site-packages/mesonbuild/interpreter/primitives/range.py": "a0c91094f37139e7e2109f63f510c2e200cc574775b8071bf40c2426b348cf7e"
+    "/home/icasula/e2-ouncevk-va-reserve-06d7dbd/venv/lib/python3.12/site-packages/mesonbuild/interpreter/primitives/range.py": "a0c91094f37139e7e2109f63f510c2e200cc574775b8071bf40c2426b348cf7e",
+    "/opt/devkitpro/portlibs/switch/lib/libz.a": "b923529e2b74133d6dbb519b1a4b2a3565944c7a8b59ef44167066a5f54bf3e0"
   },
   "rust_commit": "4c9d2bfe4ad7a65669098754964aaebe0ec1ced2",
   "sdk_source_version": "UNAVAILABLE; byte identity only"
