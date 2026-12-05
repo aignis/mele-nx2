@@ -1,0 +1,40 @@
+{
+  "task": "T3541",
+  "status": "PASS_INCREMENTAL_INPUT_AND_LINKED_ISA",
+  "nro_sha256": "72ab7bc2b4d4d5110a4f9b83e5f15b4cd03c407eaa3dd5702219100014323883",
+  "heap_object": "/mnt/v/masseffect/me1-sw2/out/t3226-build/lift_heap.o",
+  "heap_lock_coverage": "PASS_T3226_LINKED_HEAP_LOCK_CALLS",
+  "verdict": "out/t3541/verdict.json",
+  "verdict_sha256": "585c80b7a6abeab47b158154144b68fa7f846dc9fd24503b1120c08a3b89d73e",
+  "changed_inputs": 1,
+  "audited_objects_members": 1,
+  "retained_archive_members": 181,
+  "unchanged_loads": 564,
+  "artifacts": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3540/switch.elf",
+      "sha256": "cd33e2d58bf9937ad3721c157dcb7d8605a2f7a93861f3eef25a28f3bb33d67e",
+      "bytes": 246026392
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3540/switch-nx2.elf",
+      "sha256": "493eb209a4c5fb514f5941b3494d41f5987ed7d47e4b9054eb1d17bde57a2604",
+      "bytes": 246026392
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3540/switch.map",
+      "sha256": "00b73af2a3ded836044e59df47d9905c7df682a201ad341edd12c137cdf9ef4a",
+      "bytes": 27154836
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3540/T3540-F1-EXPERIMENTAL-ME1.nro",
+      "sha256": "72ab7bc2b4d4d5110a4f9b83e5f15b4cd03c407eaa3dd5702219100014323883",
+      "bytes": 137326648
+    }
+  ],
+  "limits": [
+    "Unchanged LOADs and exact inherited archive members reuse the accepted 92df1599/T3265 control boundary, not new source provenance.",
+    "Changed objects/members audited at input and after replacing retained executable sections with linked ELF bytes; data and discarded sections are not linked execution claims.",
+    "PARTIAL_DIAGNOSTIC provenance remains; this ISA gate does not attest physical performance, full session or all-source provenance."
+  ]
+}
