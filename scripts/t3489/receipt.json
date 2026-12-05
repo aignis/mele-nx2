@@ -1,0 +1,25 @@
+{
+  "task": "T3489",
+  "evidence_root": "out/t3489",
+  "files": {
+    "preparation.json": "d7d307ab7d625673eec9977900ec6d53dac947297f797f5aff28431ada9a6934",
+    "started.json": "c81b574c87b42a24ec0930f8acae7e2ca017a44916dcabb08a2856d3a88bd582",
+    "result.json": "e8fdd0088a90dce5397138290f26769104b7773329ae84420aaa310587bf31d9"
+  },
+  "log_sha256": "ae0f41e0ada67dc4dc4aeccdd8410221c3e7995466d3bb711f0e10f6aba75fe1",
+  "result": "PREPARATION_FIXED_CONTROL_ONCE_INCONCLUSIVE",
+  "rc": 124,
+  "elapsed_s": 241.171297583,
+  "cache_error_observed": false,
+  "originals_unchanged": true,
+  "reference_unchanged": true,
+  "loaded_library": "39dd0edc94ce8eb5669b840b1d2b1583a82824cc3b25d0cbd3497f7797233299",
+  "limitations": [
+    "Host directory checks PASS; missing t8-cache created only in isolated copy.",
+    "No repeated cache error, but renderer init was not observed, so guest-side fix remains unproven.",
+    "LIFT_IMAGE FAIL and TELEMETRY_ERROR write errno=5 observed; no shim/backend expansion attempted.",
+    "Timeout 124 is external; no graphical PASS or automatic close accredited."
+  ],
+  "reproduce": "wsl -d Ubuntu -- python3 <me1-sw2>/scripts/t3489/run.py",
+  "no_nro_or_shim_changes": true
+}
