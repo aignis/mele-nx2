@@ -1,7 +1,8 @@
 """Rebuild only T3609 changed objects using selected historical command/header inputs."""
-import pathlib,subprocess,sys,json,importlib.util,hashlib,shutil
+import pathlib,subprocess,sys,json,importlib.util,hashlib,shutil,os
 R=pathlib.Path(sys.argv[1]);O=pathlib.Path(sys.argv[2]);O.mkdir(parents=True,exist_ok=True)
 W=pathlib.Path('/tmp/me1-build/t3609');W.mkdir(parents=True,exist_ok=True)
+os.environ['GIT_DIR']='/mnt/v/masseffect/me1-sw2/.git/worktrees/wt-e1-plan-runtime';os.environ['GIT_WORK_TREE']=str(R)
 B=O.parent;rev=subprocess.check_output(['git','-C',str(R),'rev-parse','HEAD'],text=True).strip()
 spec=importlib.util.spec_from_file_location('receipt',R/'scripts/t1987/compile_with_receipt.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 def blob(commit,path):return subprocess.check_output(['git','-C',str(R),'show',commit+':'+path])
@@ -14,7 +15,7 @@ def build(name,old,src,extra=[]):
   # Only changed inline identity helper belongs to this task; all other historical headers remain frozen.
   if gp=='renderer/base133/base/video_core/amdgpu/liverpool.h':commit=rev
   p.write_bytes(blob(commit,gp));maps[orig]=str(p);inputs.append(m._record_git_file_before(str(R),commit,gp,str(p)))
- source=R/src;obj=W/(name+'.o');dep=W/(name+'.d');cmd=[];oldcmd=h['command'];i=0
+ source=W/'source'/src;source.parent.mkdir(parents=True,exist_ok=True);source.write_bytes(blob(rev,src));obj=W/(name+'.o');dep=W/(name+'.d');cmd=[];oldcmd=h['command'];i=0
  while i<len(oldcmd):
   x=oldcmd[i]
   if x in ['-o','-MF']:
@@ -26,7 +27,8 @@ def build(name,old,src,extra=[]):
   elif x.startswith('-DR0V3_SOURCE_COMMIT='):pass # preserve selected hook identity macro
   cmd.append(x);i+=1
  if '-MF' not in cmd:cmd+=['-MMD','-MF',str(dep)]
- cmd[1:1]=['-I'+str(R/'runtime/switch/source')]+extra
+ newinclude=W/'source/runtime/switch/source';newinclude.mkdir(parents=True,exist_ok=True);(newinclude/'lift_async_present.h').write_bytes(blob(rev,'runtime/switch/source/lift_async_present.h'))
+ cmd[1:1]=['-I'+str(newinclude)]+extra
  rec,rc,out,err=m.compile_with_receipt(object_path=str(obj),receipt_path=str(O/(name+'.o.receipt.json')),command=cmd,source_repo=str(R),source_commit=rev,sources=[(src,str(source))],depfile=str(dep))
  (O/(name+'.log')).write_text(out+err)
  if rc:print(err[-6000:]);raise SystemExit(rc)
