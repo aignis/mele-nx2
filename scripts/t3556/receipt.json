@@ -1,0 +1,22 @@
+{
+  "task": "T3556",
+  "commit": "d62472d6b619230ffb138216b836d39f5b596e31",
+  "status": "PASS_ONE_SWITCH_OBJECT_MINIMAL_DELTA",
+  "member": "lift_overlay.o",
+  "path": "/mnt/v/masseffect/me1-sw2/out/t3556/lift_overlay.o",
+  "sha256": "5217354ae412532f3cef0f40149d4e4c12778d895ede1326b0fe33e8232d03d9",
+  "receipt": "/mnt/v/masseffect/me1-sw2/out/t3556/lift_overlay.o.receipt.json",
+  "receipt_sha256": "0e45f8d0467c95c6dd7fff1cf4935f521a6ebcad2cbe2a441ca0902d214a7ab3",
+  "source_sha256": "450bef725cccf37c48a406735e92dcc5e2adc0b092e57e4ecc33396b9d346f22",
+  "headers_identical_to_selected": true,
+  "only_runtime_now_changed": true,
+  "original_receipt_sha256": "5999176d966cead19fe0402e204ffb38ea2887f4a9ace4570604fd404baed4e6",
+  "qemu_reused": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t3554/receipt.json",
+    "sha256": "d726bd18a3c278453d32d987bb7a45dde271bdf4ecf077401aeb448f6bd8dde2"
+  },
+  "limits": [
+    "No NRO relink or physical closure PASS",
+    "E2 must select this object, then review/ISA/check_nro"
+  ]
+}
