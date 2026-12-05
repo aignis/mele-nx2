@@ -49,7 +49,7 @@ def read(spec):
    assert scene['scope']=='unclassified_pass_fixture','unknown scene scope'
    context_scope=scene['scope']
   r['presentation_intervals']=[dict(start_cut=a['cut'],end_cut=b['cut'],images=b['images']-a['images'],blanks=b['blanks']-a['blanks'],failed=b['failed']-a['failed'],completed=b['completed']-a['completed'],unit='observed host outcomes between native cuts; not guest frames')for a,b in zip(present,present[1:])]
-  r.update(evidence_valid=True,cut_count=4,image_nonwhite=True,context_scope=context_scope,limits=['Bank-only controlled cut/presentation inputs; no NRO run.','Unclassified pass is not scene_ready or camera/save identity.','Shared T3299 reader still needs explicit contract integration.'])
+  r.update(evidence_valid=True,cut_count=4,image_nonwhite=True,context_scope=context_scope,limits=['Presentation outcomes are host observations, not guest frames or physical scanout.','Visual and scene receipts do not accredit scene_ready or camera/save identity.'])
  except (AssertionError,KeyError,ValueError,TypeError,OSError)as e:r['issues'].append(str(e))
  return r
 

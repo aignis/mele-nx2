@@ -49,7 +49,9 @@ for case in bank['cases']:
    elif negative=='missing-OFF':bad['image_adapter']['image_run']=str(d/'absent-OFF')
    else:bad['run']='f'*32
    rejected=j.read(bad)
-   if negative in ['missing-presentation','foreign-generation']:assert not rejected['presentation_cut_coverage'],negative
+   if negative in ['missing-presentation','foreign-generation']:
+    assert not rejected['presentation_cut_coverage'],negative
+    direct=j.module('t3332').read(bad['renderer_evidence']);assert not direct['evidence_valid'],direct
    else:assert not rejected['image_interval_complete'],negative
    assert not rejected['complete']
    negatives.append(dict(case=negative,issues=rejected['issues']))
