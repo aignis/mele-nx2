@@ -35,7 +35,7 @@ for u in units:
     if not receipt.exists(): failures.append(u['name']); continue
     rec = json.loads(receipt.read_text())
     if rec['compile_returncode'] != 0: failures.append(u['name']); continue
-    assert rec['sources'][0]['commit'] == manifest['source_commit']
+    assert rec['sources'][0]['commit'] == u.get('compiled_source_commit', manifest['source_commit'])
     assert rec['sources'][0]['git_blob_sha256'] == rec['sources'][0]['sha256_before'] == rec['sources'][0]['sha256_after'] == u['source_sha256']
     passed.append(u['name'])
 result = dict(status='PASS_'+a.group.upper()+'_COMPILE_ONLY' if process.returncode == 0 and not failures else 'FAIL_'+a.group.upper()+'_COMPILE', source_commit=manifest['source_commit'], started_utc=utc, compilation_s=time.monotonic()-start, jobs=a.jobs, passed=passed, failed=failures, samples=samples, full_build=False, linked=False, corpus_regenerated=False)

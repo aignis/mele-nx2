@@ -7183,7 +7183,10 @@
       "profile": "renderer",
       "status": "tracked",
       "reason": null,
-      "name": "src__video_core__buffer_cache__fault_manager.cpp.o"
+      "name": "src__video_core__buffer_cache__fault_manager.cpp.o",
+      "extra_flags_template": [
+        "-I{source}/third_party/noncorpus/generated/host-shaders/include"
+      ]
     },
     {
       "source": "renderer/base133/layers/00/buffer.cpp",
@@ -7337,7 +7340,10 @@
       "profile": "renderer",
       "status": "tracked",
       "reason": null,
-      "name": "src__video_core__texture_cache__tile_manager.cpp.o"
+      "name": "src__video_core__texture_cache__tile_manager.cpp.o",
+      "extra_flags_template": [
+        "-I{source}/third_party/noncorpus/generated/host-shaders/include"
+      ]
     },
     {
       "source": "renderer/base133/layers/01/texture_cache.cpp",

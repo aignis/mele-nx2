@@ -25,7 +25,7 @@ for u in units:
     assert hashlib.sha256(json.dumps(body, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest() == rec['receipt_digest_sha256']
     for row in rec['sources']+rec['headers']:
         if row['origin'] != 'git': continue
-        assert row['commit'] == manifest['source_commit']
+        assert row['commit'] == u.get('compiled_source_commit', manifest['source_commit'])
         assert row['git_blob_sha256'] == row['sha256_before'] == row['sha256_after'] == sha(row['local_path']), row['git_path']
         headers.setdefault(row['git_path'], set()).add(row['git_blob_sha256'])
     proofs.append(dict(name=u['name'], object=u['object'], sha256=sha(u['object']), receipt=u['receipt'], receipt_sha256=sha(u['receipt'])))

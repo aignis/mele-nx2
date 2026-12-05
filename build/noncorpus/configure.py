@@ -48,7 +48,7 @@ def main():
     cfgpath = s/'build/noncorpus/config.json'; cfg = read(cfgpath)
     for path, digest in cfg.get('pins', {}).items():
         assert sha(s/path) == digest, ('selected input pin mismatch', path)
-    for pin_name in ('external-pins.json', 'renderer-header-pins.json'):
+    for pin_name in ('external-pins.json', 'renderer-header-pins.json', 'selected-header-pins.json'):
         external_pins = s/'build/noncorpus'/pin_name
         if external_pins.exists():
             for item in read(external_pins)['files']:
@@ -60,6 +60,11 @@ def main():
         if not dest.exists() or dest.read_bytes() != payload: dest.write_bytes(payload)
         aliases.append((original, dest))
     problems = list(cfg['unresolved']); seen = set(); units = []
+    content_cache = {}
+    def content(path):
+        path = Path(path); info = path.stat(); key = (str(path), info.st_size, info.st_mtime_ns)
+        if key not in content_cache: content_cache[key] = sha(path)
+        return content_cache[key]
     for row in cfg['sources']:
         source = row['source']
         if row['status'] != 'tracked':
@@ -85,6 +90,7 @@ def main():
             flags = [x.replace('{source}', str(s)).replace('{overlay}', str(overlay)) for x in template]
             if 'reference_source_sha256' in row:
                 assert sha(s/path) == row['reference_source_sha256'], ('external source differs from selected inventory', source)
+        flags += [x.replace('{source}', str(s)) for x in row.get('extra_flags_template', [])]
         assert not any(x.startswith('-flto') for x in flags), 'LTO prohibited in phase 1'
         command = [compiler, *flags, '-MMD', '-MP', '-MF', str(dep), '-c', str(s/path), '-o', str(obj)]
         wrapper = s/'scripts/t1987/compile_with_receipt.py'
@@ -112,14 +118,30 @@ def main():
             filelist = 'runtime/switch/frozen_aux/filelist.txt'
             split = invoke.index('--'); invoke[split:split] = ['--header', filelist+'='+str(s/filelist)]
             dependencies.append(str(s/filelist))
-        units.append(dict(name=row.get('name', path.name), source=source, source_sha256=sha(s/path), object=str(obj), depfile=str(dep), receipt=str(receipt), command=command, invoke=invoke, dependencies=dependencies))
+        compiled_commit = commit; reused = False
+        if not row.get('transform') and receipt.exists() and obj.exists():
+            previous_receipt = read(receipt)
+            body = {k:v for k,v in previous_receipt.items() if k != 'receipt_digest_sha256'}
+            valid = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest() == previous_receipt.get('receipt_digest_sha256')
+            valid = valid and previous_receipt.get('compile_returncode') == 0 and previous_receipt.get('command') == list(map(str, command)) and content(obj) == previous_receipt['object']['sha256']
+            valid = valid and content(previous_receipt['toolchain']['compiler_realpath']) == previous_receipt['toolchain']['compiler_sha256']
+            for record in previous_receipt['sources']+previous_receipt['headers']:
+                if record['origin'] != 'git': valid = False; break
+                expected_file = s/record['git_path']
+                if not expected_file.exists() or not Path(record['local_path']).exists(): valid = False; break
+                valid = valid and record['git_blob_sha256'] == record['sha256_before'] == record['sha256_after'] == content(expected_file) == content(record['local_path'])
+            if valid:
+                compiled_commit = previous_receipt['sources'][0]['commit']
+                invoke[invoke.index('--source-commit')+1] = compiled_commit
+                reused = True
+        units.append(dict(name=row.get('name', path.name), source=source, source_sha256=sha(s/path), object=str(obj), depfile=str(dep), receipt=str(receipt), command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
     manifest = dict(source_commit=commit, config_sha256=sha(cfgpath), reference_sha256=cfg['reference_nro_sha256'], variant=cfg['variant'], units=units, blockers=problems, complete=False, required_symbols=cfg['required_symbols'], corpus_regenerated=False, historical_objects_selected=False)
     save(e/'configured-inputs.json', manifest)
     graph = ['ninja_required_version = 1.10', 'rule compile', '  command = $cmd', '  depfile = $dep', '  deps = gcc', '  description = COMPILE $in', 'rule incomplete', '  command = python3 -c '+shlex.quote('raise SystemExit("source/link contract incomplete; see configured-inputs.json")')]
     outputs = []
     for u in units:
         outputs.append(esc(u['object']))
-        graph += ['build '+esc(u['object'])+' | '+esc(u['receipt'])+': compile '+esc(s/u['source'])+' | '+esc(s/'scripts/t1987/compile_with_receipt.py')+' '+esc(cfgpath)+' '+ ' '.join(esc(p) for p in u['dependencies']), '  dep = '+esc(u['depfile']), '  cmd = '+shlex.join(u['invoke']).replace('$', '$$')]
+        graph += ['build '+esc(u['object'])+' | '+esc(u['receipt'])+': compile '+esc(s/u['source'])+' | '+esc(s/'scripts/t1987/compile_with_receipt.py')+' '+ ' '.join(esc(p) for p in u['dependencies']), '  dep = '+esc(u['depfile']), '  cmd = '+shlex.join(u['invoke']).replace('$', '$$')]
     graph += ['build compiled: phony '+' '.join(outputs), 'build control: incomplete', 'default control']
     content = '\n'.join(graph)+'\n'; ninja = b/'build.ninja'
     if not ninja.exists() or ninja.read_text() != content: ninja.write_text(content)
