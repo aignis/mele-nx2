@@ -5,7 +5,7 @@ NM='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm'
 def load(p):return json.loads(pathlib.Path(p).read_text())
 def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 cp=load(R/'out/t3597/link-selection.json');ctl=load(R/'out/t3591/link-selection.json');archive=R/'out/t3490/libvideocore-t3490.a';members=archive_hashes(archive);templates={};receipts=[]
-for task in ['t3169','t3204','t3177-build','t3179','t3183-build','t3213','t3216','t3264','t3376','t3493','t3452/consumers','t3350','t3453','t3592/objects']:
+for task in ['t3280','t3169','t3204','t3177-build','t3179','t3183-build','t3213','t3216','t3264','t3376','t3493','t3452/consumers','t3350','t3453','t3592/objects']:
  for rp in (R/'out'/task).glob('*.receipt.json'):
   rec=load(rp)
   if rec.get('producer_kind')!='compile_wrapper':continue
@@ -31,5 +31,6 @@ for path,h in cp['selected']['switch'].items():
  if not matches:continue
  rp,rec=matches[-1]
  if any(pathlib.Path(x['git_path']).name in ['t8_frame_profile.h','lift_vc_profile.h']for x in rec['headers']):selected.append(dict(member=pathlib.Path(path).name,receipt=str(rp),sha256=h,kind='direct',old_path=path))
+assert set(load(W/'scripts/t3177/headers.json')['mandatory_members'])<={x['member']for x in selected}
 assert any(x['member']=='backend.cpp.o'for x in selected)
 (O/'census-before.json').write_text(json.dumps(census,indent=2));(O/'plan.json').write_text(json.dumps(dict(archive=str(archive),archive_sha256=sha(archive),units=selected),indent=2));print('PLAN',[(x['member'],x['kind'])for x in selected],flush=True)
