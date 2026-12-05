@@ -1,0 +1,141 @@
+{
+  "task": "T3601",
+  "reuses": "out/t3596/batch.json",
+  "files": [
+    {
+      "variant": "CONTROL",
+      "task": "T3591",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3591\\T3591-BLACKBOX-MUTEX-ME1.nro",
+      "remote": "/switch/T3591-BLACKBOX-MUTEX-ME1.nro",
+      "sha256": "43698ca648fbc8d4f02045452577add26802d2f18c518694b145a811123fb5a9",
+      "bytes": 137322552,
+      "base": "F4+Blackbox",
+      "mutex": "Result and abort preserved",
+      "check_nro": "out/t3591/check_nro.log: PASS",
+      "review": "T3593 pending final handoff",
+      "ISA": "pending final handoff",
+      "delivery_enabled": false
+    },
+    {
+      "task": "T3597",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3597\\T3597-CP-BLACKBOX-MUTEX-ME1.nro",
+      "sha256": "72951d9a747cff27cf7de5e93616888f827370821ac8265adef0fd6015e4f1ba",
+      "bytes": 137343032,
+      "check_nro": "out/t3597/check_nro.log: PASS",
+      "review": "PENDING",
+      "ISA": "PENDING",
+      "variant": "CP",
+      "remote": "/switch/T3597-CP-BLACKBOX-MUTEX-ME1.nro",
+      "delivery_enabled": false,
+      "base": "F4+Blackbox",
+      "mutex": "Result and abort preserved"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3601\\GUIA-MATINAL.txt",
+      "remote": "/switch/GUIA-MATINAL.txt",
+      "sha256": "45da5ca20dc4a1319c1f2f4172ee95bad8eab3b5e34bd6b0eb651469f56ec441",
+      "bytes": 2087
+    }
+  ],
+  "CP": {
+    "task": "T3597",
+    "enabled": false,
+    "local": "V:\\masseffect\\me1-sw2\\out\\t3597\\T3597-CP-BLACKBOX-MUTEX-ME1.nro",
+    "sha256": "72951d9a747cff27cf7de5e93616888f827370821ac8265adef0fd6015e4f1ba",
+    "bytes": 137343032,
+    "base": "same F4+Blackbox base as T3591; mutex included",
+    "pending_gates": [
+      "review",
+      "ISA"
+    ],
+    "console": {
+      "config_path": "/switch/me1-r0v3.cfg",
+      "config": "3\n",
+      "hud": "enabled",
+      "sequence": "Separate diagnostic launch; one marker starts joint coordinator; OFF benchmarks are separate launches",
+      "expected": "config=51 mode=6; 3 admitted/completed tickets and RV_FRAME C0..C3; all 11 writers closed; RUN_END; result and automatic launcher return",
+      "collect_directory": "/me1/runs/<NRO-build-id>/<actual-console-run-id>/",
+      "collect": [
+        "emergency.log",
+        "frame-cpu-waits.jsonl",
+        "joint-main.jsonl",
+        "r0v3-1000000000.bin.segments.json",
+        "r0v3-1000000000.bin.tickets.json",
+        "t8-telemetry.log",
+        "*.bin",
+        "*.bin.*.json",
+        "scene.ppm",
+        "scene.json",
+        "scene-mark.json",
+        "present-waits.jsonl",
+        "session.json",
+        "all other files in the exact run directory"
+      ],
+      "reader": "python3 scripts/t3299/read.py <console-spec.json> <console-result.json>; bind actual build/run/marker/generation and CP SHA 72951d9a747cff27cf7de5e93616888f827370821ac8265adef0fd6015e4f1ba; never reuse synthetic spec",
+      "config_verification": "Separate intervention: install exact bytes 33 0a and reread/verify before confirming CP launch; no remote operation in preparation"
+    },
+    "check_nro": "out/t3597/check_nro.log: PASS",
+    "review": "PENDING",
+    "ISA": "PENDING"
+  },
+  "execution_order": [
+    "CONTROL",
+    "PAUSE_COLLECTION_AND_CONFIG",
+    "CP"
+  ],
+  "test_template": {
+    "order": [
+      "CONTROL"
+    ],
+    "duration_seconds": 100,
+    "diagnostics": "OFF",
+    "autonomous": true,
+    "visible_progress": true,
+    "automatic_exit": true,
+    "metric": "ms/publication"
+  },
+  "configuration": {
+    "path": "/switch/me1-r0v3.cfg",
+    "required": "absent",
+    "scope": "CONTROL only",
+    "remote_checked_now": false,
+    "last_known": "33 0a per T3585; no FTP in T3596/T3601",
+    "requires_intervention_before_control": true
+  },
+  "require_off": true,
+  "require_off_scope": "CONTROL only; CP separate verified configuration",
+  "delivery_authorized": false,
+  "FTP": false,
+  "physical_request": false,
+  "pending_gates": [
+    "control final review/ISA handoff",
+    "CP review/ISA",
+    "final release"
+  ],
+  "preserve_existing_targets": true,
+  "record_inventory": true,
+  "preserve_previous_artifacts": true,
+  "archive_inactive": [
+    "T3573-F4-MUTEX-DIAGNOSTIC-ME1.nro",
+    "T3557-F4-OVERLAY-FIX-ME1.nro",
+    "T3557-BLACKBOX-OVERLAY-FIX-ME1.nro",
+    "T3557-F1-OVERLAY-FIX-ME1.nro",
+    "T3569-CP-OVERLAY-FIX-ME1.nro"
+  ],
+  "verify_sizes": [
+    {
+      "remote": "/switch/T3591-BLACKBOX-MUTEX-ME1.nro",
+      "bytes": 137322552
+    },
+    {
+      "remote": "/switch/T3597-CP-BLACKBOX-MUTEX-ME1.nro",
+      "bytes": 137343032
+    },
+    {
+      "remote": "/switch/GUIA-MATINAL.txt",
+      "bytes": 2087
+    }
+  ],
+  "stop_rule": "Any error stops entire batch; preserve originals and partials",
+  "F1": "parked; excluded"
+}
