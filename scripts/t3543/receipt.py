@@ -1,0 +1,14 @@
+"""Prepare E4 experimental F1 receipt. No automatic release or FTP."""
+import hashlib,json
+from pathlib import Path
+R=Path('V:/masseffect/me1-sw2');O=R/'out/t3543';O.mkdir(exist_ok=True)
+def sha(p):return hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+def ref(p):return dict(path=str(p),bytes=p.stat().st_size,sha256=sha(p))
+def load(p):return json.loads(p.read_text())
+nro=R/'out/t3540/T3540-F1-EXPERIMENTAL-ME1.nro';assert sha(nro)=='72ab7bc2b4d4d5110a4f9b83e5f15b4cd03c407eaa3dd5702219100014323883'
+control=R/'out/t3264/T3264-OFF-ME1.nro';isolation=load(R/'out/t3540/isolation.json');auto=load(R/'out/t3540/autonomous-evidence.json');assert isolation['changed_archive_members']==['backend.cpp.o'] and len(auto['retained'])==8
+result=dict(task='T3543',status='PREPARED_NOT_ENABLED_FOR_DELIVERY',delivery_enabled=False,candidate=ref(nro),control=ref(control),base='Exact T3264 F4-V1+T2592 autonomous OFF control',evidence=[ref(R/'out/t3540'/n)for n in ['link-selection.json','check_nro.log','isolation.json','autonomous-evidence.json','review-isa-inputs.json']],configuration=dict(diagnostic='OFF',active_cfg='/switch/me1-r0v3.cfg',required_state='ABSENT before launch and throughout both performance runs',reason='T3532: cfg=3 activates CP diagnostics independently of menu OFF; scene marker is insufficient',configuration_evidence=ref(R/'out/t3532/receipt.json')),autonomous=dict(duration_seconds=100,progress='Visible with menu closed, inherited exact T3264 overlay/runtime and backend Presented callback',persistence='Exact retained session/OFF bench/capture I/O routes',exit='Automatic launcher return after persistence; inherited T3264 capture_exit/runtime',proof_scope='Object identity and linked symbols, not physical validation of F1'),risk=dict(authorization='#882 / P52',accepted='Present global CP drain removed without demonstrated ASC producer closure. T3519 counterexample remains unresolved.',synchronization_resolved=False,saving_measured=False),gates=dict(link='PASS',check_nro='PASS',review=dict(status='PENDING',evidence=None),ISA=dict(status='PENDING',evidence=None)),release_rule='Both review and ISA must PASS for this exact candidate SHA before delivery_enabled may become true. Attach verdict paths and SHA256; do not infer acceptance from task completion or another NRO.',handoff_E4=dict(separate_from='P53: no delay, replacement or alteration',remote_candidate='/switch/T3540-F1-EXPERIMENTAL-ME1.nro',transport='tools/sw2_ftp only, SIZE verification, existing connection/retry rules',upload_now=False),no_recompile=True,no_guide_change=True,no_FTP=True)
+p=O/'receipt.json'
+if p.exists():
+ old=load(p);assert old['gates']['review']['status']=='PENDING' and old['gates']['ISA']['status']=='PENDING','Do not reset attached verdicts'
+p.write_text(json.dumps(result,indent=2));print(json.dumps(dict(status=result['status'],candidate=result['candidate'],control=result['control'],delivery_enabled=False)))
