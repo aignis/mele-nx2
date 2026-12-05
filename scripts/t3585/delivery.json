@@ -1,0 +1,158 @@
+{
+  "task": "T3585",
+  "complete": true,
+  "remote": "/me1/runs/7e1c5818752462c5baea5aa6d43cc835/bf880f424149562fd71ac6f968889ea5",
+  "local": "V:\\masseffect\\me1-sw2\\out\\t3585\\collection\\trees\\0\\bf880f424149562fd71ac6f968889ea5",
+  "build": "7e1c5818752462c5baea5aa6d43cc835",
+  "run": "bf880f424149562fd71ac6f968889ea5",
+  "nro_sha256": "c8069db199cac43d06876dd6fe5fe1dec0ee51f8cdae31dba7af2761dc0a5367",
+  "files": 28,
+  "bytes": 10721507,
+  "manifest": "out/t3585/manifest.sha256.json",
+  "evidence": {
+    "off-autobench.jsonl": {
+      "first": {
+        "kind": "identity",
+        "schema": 1,
+        "build": "7e1c5818752462c5baea5aa6d43cc835",
+        "run": "bf880f424149562fd71ac6f968889ea5",
+        "marker": {
+          "tramo": 1,
+          "timestamp_ns": 334914149131264
+        },
+        "capture": 334914149131264,
+        "generation": 2
+      },
+      "identity": [
+        {
+          "kind": "identity",
+          "schema": 1,
+          "build": "7e1c5818752462c5baea5aa6d43cc835",
+          "run": "bf880f424149562fd71ac6f968889ea5",
+          "marker": {
+            "tramo": 1,
+            "timestamp_ns": 334914149131264
+          },
+          "capture": 334914149131264,
+          "generation": 2
+        }
+      ],
+      "closure": [
+        {
+          "event": "DONE",
+          "elapsed_ms": 100003,
+          "complete": true
+        }
+      ]
+    },
+    "joint-main.jsonl": {
+      "first": {
+        "kind": "common_endpoint",
+        "cut": 0,
+        "endpoint": {
+          "identity": {
+            "build": "(null)",
+            "run": "(null)",
+            "marker": {
+              "tramo": 0,
+              "timestamp_ns": 0
+            },
+            "phase": "incomplete",
+            "epoch": 0,
+            "generation": 0
+          },
+          "clock": {
+            "source": "system_tick",
+            "frequency_hz": 31250000,
+            "origin": "Horizon-system-wide-counter",
+            "origin_verified": true,
+            "origin_evidence": "libnx armGetSystemTick CNTPCT_EL0; armGetSystemTickFreq CNTFRQ_EL0; ThreadTickCount Total in system ticks",
+            "offset_ticks": 0
+          },
+          "before_tick": 10463339278476,
+          "after_tick": 10463339278494,
+          "cpu_ticks": 46221939,
+          "cpu_frequency_hz": 31250000,
+          "cpu_rc": 0,
+          "thread": {
+            "handle": 3965392,
+            "tid": 8123,
+            "generation": 1
+          }
+        }
+      },
+      "identity": [],
+      "closure": [
+        {
+          "kind": "event_close",
+          "count": 64,
+          "loss": 2160,
+          "closed": true
+        },
+        {
+          "kind": "closed",
+          "capture": 1796474134382036896,
+          "loss": 6653,
+          "pending": 0,
+          "unassigned_admissions": 0,
+          "unassigned_overflow": 0,
+          "required_cuts": 4,
+          "cut_count": 16,
+          "done3_cut_count": 18446744073709551615,
+          "post_done_cut": false
+        }
+      ]
+    },
+    "frame-cpu-waits.jsonl": {
+      "first": {
+        "kind": "session",
+        "schema": 1,
+        "build": "",
+        "run": "",
+        "capture": 1796474134382036896
+      },
+      "identity": [],
+      "closure": [
+        {
+          "kind": "closed",
+          "capture": 1796474134382036896,
+          "loss": 309372,
+          "open_waits": 0,
+          "tail_segments": 304252
+        }
+      ]
+    },
+    "r0v3-1796474134382036896.bin.segments.json": {
+      "schema": 1,
+      "generation": 1,
+      "loss": true,
+      "reason": "no_CP_observations",
+      "segments": [],
+      "tickets": [],
+      "global": {
+        "complete": false,
+        "cpu_valid": false
+      },
+      "limits": [
+        "No CP observations; not zero CPU"
+      ]
+    }
+  },
+  "run_end": true,
+  "missing_binary_files": true,
+  "missing_tickets_index": true,
+  "limits": [
+    "Acquisition closed is not complete joint evidence",
+    "Different capture identifiers across writers retained; reader must reject ambiguous identity",
+    "Losses and no_CP_observations preserved"
+  ],
+  "configuration_modified": false,
+  "guide_modified": false,
+  "complete_scope": "Original collection verified and archived; joint diagnostic evidence incomplete",
+  "archive_receipt": "out/t3585/archive.json",
+  "archive_destination": "/me1/runs-old/7e1c5818752462c5baea5aa6d43cc835/bf880f424149562fd71ac6f968889ea5",
+  "overlay_marker_ns": 334914149131264,
+  "overlay_generation": 2,
+  "joint_capture": 1796474134382036896,
+  "joint_identity_limit": "common_endpoint build/run=(null), marker=0,generation=0; frame-cpu-waits session build/run empty"
+}
