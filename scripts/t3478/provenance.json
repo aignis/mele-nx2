@@ -1,0 +1,13 @@
+{
+  "task": "T3478",
+  "source_repository": "https://github.com/ctj01/switch2pc.git",
+  "parent": "083c944930d2e58c98624b80a7fd1f3a446c2a19",
+  "correction_commit": "c518d5f9ccd683d6ce89f8dad8b19f139804b0be",
+  "patch_sha256": "cd00b3c125ee52512ade8a47da338ab10f5794336b6c5aa53e3dbab2124e725a",
+  "scope": "Only provenance/t3478/correction.json and provenance/t3478/verify.py; excludes base T3468 patch backed up independently in T3479.",
+  "apply_command": "git -C <switch2pc> am <absolute-path-to-scripts/t3478/correction.patch>",
+  "precondition": "Apply on 083c944930d2e58c98624b80a7fd1f3a446c2a19 in a clean checkout; original source branches retained.",
+  "verify_command": "python <switch2pc>/provenance/t3478/verify.py V:/masseffect/me1-sw2/out/t3468",
+  "library_sha256": "6041e4bc059b0fa035ebf15e0ad1a3f7821b4fa23979082dd6f7d1a08c095b83",
+  "publication_note": "Source origin rejected write with HTTP 403; publishing correction patch through me1-sw2 origin as authorized."
+}

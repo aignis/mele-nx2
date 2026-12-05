@@ -1,0 +1,111 @@
+From c518d5f9ccd683d6ce89f8dad8b19f139804b0be Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ignasi=20Casul=C3=A0=20Serrano?= <igcase@gmail.com>
+Date: Sat, 5 Dec 2026 10:09:12 +0100
+Subject: [PATCH] provenance: correct T3468 source and affinity test scope
+
+---
+ provenance/t3478/correction.json | 67 ++++++++++++++++++++++++++++++++
+ provenance/t3478/verify.py       | 17 ++++++++
+ 2 files changed, 84 insertions(+)
+ create mode 100644 provenance/t3478/correction.json
+ create mode 100644 provenance/t3478/verify.py
+
+diff --git a/provenance/t3478/correction.json b/provenance/t3478/correction.json
+new file mode 100644
+index 0000000..26a1c47
+--- /dev/null
++++ b/provenance/t3478/correction.json
+@@ -0,0 +1,67 @@
++{
++  "task": "T3478",
++  "corrects": "T3468/tests.json source provenance and closure scope; originals retained unchanged",
++  "source_commit": "083c944930d2e58c98624b80a7fd1f3a446c2a19",
++  "utc": "2026-12-05T09:08:58.236997+00:00",
++  "artifact_root": "out/t3468",
++  "original_artifact_sha256": {
++    "native-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
++    "native.log": "92210a94cdc274c6ef34ba78216c50d74287f2e3fac51ebba8c32e5b627e14bf",
++    "native-restricted.log": "db59abe68ea3218f67b15e464c865018c8fcecc67c76dca02617381b77af6077",
++    "aarch64-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
++    "aarch64.log": "92210a94cdc274c6ef34ba78216c50d74287f2e3fac51ebba8c32e5b627e14bf",
++    "aarch64-restricted.log": "db59abe68ea3218f67b15e464c865018c8fcecc67c76dca02617381b77af6077",
++    "tests.json": "c024ba4895187b91b529e7168c82d3aff92820c75b00ad0e780a0dbefec8d587",
++    "cmake.log": "13f119eb5a391143e6d6f45d8ae8209778996d047fbb893f98d3354e232a1384",
++    "build.log": "6c292be0546cb3ecefde319b7325f8cfc54479d92d37824829b4e2565b5d55f3",
++    "clean-build-0.log": "ed2bf13af5c2636d3498451d147efe83308e2069c86d18120ff1073ea8d0e7fc",
++    "clean-build-1.log": "9b19efd1a643750e6eecb96d00abdca8f21755f56081bc9bce5ec0eae220086f",
++    "libhos_cpu.so": "6041e4bc059b0fa035ebf15e0ad1a3f7821b4fa23979082dd6f7d1a08c095b83",
++    "full-library-test.log": "92210a94cdc274c6ef34ba78216c50d74287f2e3fac51ebba8c32e5b627e14bf",
++    "build-receipt.json": "c5b2cb8168e93c27684ba20402c7dec6cdd53f3b87dd86ec2486fc82df655b4f",
++    "recipe.json": "d5caa369b8ea3af20efc9e18de814a8001fda6db4a16ee948dace2587b1b0132",
++    "svc-integration-build.log": "76c29042f22c1bf81e8685d998981df7e09c81e25f14c4326cfcf5bae1ad8c4c",
++    "svc-integration.log": "aca8bd83574ff7b25ffb09b345cabbfb4269e361b54f32be372e42cd8a0a560b",
++    "closure.json": "112f0f28e2203193dfa073d33564ee76d0aaeaa9ccd66f4e9fda94272acdf761"
++  },
++  "source_comparison": [
++    {
++      "path": "shims/hos_cpu/cpu_affinity.c",
++      "tests_json_sha256": "3a0ab50f190fec57d0634e9ee7d173a8fe2a5a709bea4a390375eab8595040fe",
++      "commit_blob_sha256": "3a0ab50f190fec57d0634e9ee7d173a8fe2a5a709bea4a390375eab8595040fe",
++      "matches": true
++    },
++    {
++      "path": "tests/test_affinity.c",
++      "tests_json_sha256": "ce9b374ff4e31515e84c78d7dcd2bc454a73d8cfe44a27aa25f80d7b0c07df39",
++      "commit_blob_sha256": "89d2fa379bf75c053616a7fdf871ccf5995a68942d8b99b8dc2c47eacab538d8",
++      "matches": false
++    },
++    {
++      "path": "src/common/hos_log.c",
++      "tests_json_sha256": "21c65f9b357305fa7873c549603922a3ea9d9985ad15efed409fcd87fd55dbc1",
++      "commit_blob_sha256": "21c65f9b357305fa7873c549603922a3ea9d9985ad15efed409fcd87fd55dbc1",
++      "matches": true
++    },
++    {
++      "path": "shims/hos_cpu/svc_misc.c",
++      "tests_json_sha256": "81cbd51eea8f7a4d4d9ce822bd9524d20c6834220973b9b132f84e3a8221311d",
++      "commit_blob_sha256": "bec1504fed4dc20f5d88234ac383e8d300dca0a40d22f0dd321458e57f6dfbab",
++      "matches": false
++    }
++  ],
++  "conclusions": [
++    "Original tests.json describes the earlier directly compiled native and ARM64 bank; two recorded hashes do not match the final commit. Its PASS results must not be attributed to final-commit source bytes.",
++    "build_affinity.py at the declared commit extracts git archive of HEAD and records that commit in build-receipt.json. clean-build-1.log records compilation of cpu_affinity.c, svc_misc.c and test_affinity.c for test_affinity. full-library-test.log records six effective CPU bindings and invalid masks/sentinels/remote-thread checks.",
++    "The clean six-CPU ARM64 test exercises SVC handlers called as C functions, including GetInfo, Get/SetThreadCoreMask and observed processor. It directly compiles affinity and svc_misc sources, using test-local thread lookup/state. It neither links hos_cpu nor exercises the guest SVC trap/dispatch path.",
++    "libhos_cpu.so is separately built by the same clean build and retained with SHA256 6041e4bc059b0fa035ebf15e0ad1a3f7821b4fa23979082dd6f7d1a08c095b83. full-library-test.log is a historical misleading filename; it is the standalone directly compiled bank.",
++    "The separate test_svc target links hos_cpu per tests/CMakeLists.txt. build_affinity.py runs it under QEMU with HOS_CPU_CORES=4. svc-integration.log records 21 tests, 0 failed. This provides four-CPU linked-runtime regression evidence, not six-CPU full runtime or NRO evidence.",
++    "This is retrospective provenance from preserved logs, receipt and committed build recipe. Temporary clean source/build directory no longer exists; no independent before/after source-object receipt survives. Commit blob hashes below are reference identities, not newly measured compiled-source hashes. No tests rerun, binaries changed or global provenance PASS claimed."
++  ],
++  "recipe_reference_sha256": {
++    "scripts/build_affinity.py": "3c981dd47e2bee4e2ed08ad6c05d584f7b4c85fa1c10397cab0777af2945a342",
++    "scripts/test_affinity.py": "88d7f76c5e887cc6c1be23c32fb1f197c2e5478960fdb9a46e95fab9cfd85d5d",
++    "tests/CMakeLists.txt": "d47e78c23e20a9fa2ea99ddd5a56aab95acc1694a2ea5a8bea5eedb5ea47f87c",
++    "tests/test_affinity.c": "89d2fa379bf75c053616a7fdf871ccf5995a68942d8b99b8dc2c47eacab538d8"
++  }
++}
+diff --git a/provenance/t3478/verify.py b/provenance/t3478/verify.py
+new file mode 100644
+index 0000000..ec1e16e
+--- /dev/null
++++ b/provenance/t3478/verify.py
+@@ -0,0 +1,17 @@
++﻿"""Verify preserved T3468 evidence without rebuilding or rerunning a bank."""
++from pathlib import Path
++import hashlib,json,subprocess,sys
++root=Path(__file__).resolve().parents[2]
++evidence=Path(sys.argv[1])
++r=json.loads((Path(__file__).with_name('correction.json')).read_text())
++def sha(b): return hashlib.sha256(b).hexdigest()
++for name,expected in r['original_artifact_sha256'].items():
++    assert sha((evidence/name).read_bytes())==expected,name
++for s in r['source_comparison']:
++    data=subprocess.check_output(['git','-C',str(root),'show',r['source_commit']+':'+s['path']])
++    assert sha(data)==s['commit_blob_sha256'],s['path']
++assert sum(not s['matches'] for s in r['source_comparison'])==2
++assert '21 tests, 0 failed' in (evidence/'svc-integration.log').read_text()
++for core in range(6):
++    assert f'PASS effective core={core} ' in (evidence/'full-library-test.log').read_text()
++print('PASS: 18 original files unchanged, two source discrepancies recorded, clean-bank logs and library identity preserved')
+-- 
+2.52.0.windows.1
+
