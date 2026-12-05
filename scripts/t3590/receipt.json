@@ -1,0 +1,156 @@
+{
+  "task": "T3590",
+  "inputs": {
+    "comparison_sha256": "51191e3f581e889df15ad94857fb8990f1fba843cc00fac0695cd26f6348243b",
+    "trace_sha256": "a5863d17e2f7e1da3f0d495449c66d6f4bdeb8b3fd9b1c85d5c5ad5f496d31a3",
+    "selection_sha256": "04da312c36c856b8b9e4a19bed4537ed846c4803c5ff778b264613f22da28b72"
+  },
+  "measurements": {
+    "sampler_window_aggregate": {
+      "publications": 159,
+      "seconds": 26.209,
+      "wall_ms_per_publication": 164.83647798742138,
+      "cpu_main_ms_per_publication": 72.28930817610063,
+      "cpu_cp_ms_per_publication": 79.11949685534591,
+      "gpu_wait_ms_per_publication": 0.0,
+      "spin_wait_ms_per_publication": 0.0,
+      "sleep_wait_ms_per_publication": 0.9937106918238994,
+      "game_cpu_ms_per_publication": 72.28930817610063
+    },
+    "residual_wall_minus_main_cpu_ms": 92.54716981132074,
+    "whole_mark_present_scope": {
+      "publications": 610,
+      "present_ms_per_publication": 61.96389172459017,
+      "ticket_wall_ms_per_publication": 61.3722304,
+      "post_ticket_global_idle_ms_per_publication": 0.0003361049180327869,
+      "other_inside_present_ms_per_publication": 0.5913252196721311
+    },
+    "warning": "Window aggregates and marked present trace have different cuts; do not subtract their averages. Other-inside-present is wall remainder including CPU and descheduling, not a pure wait."
+  },
+  "sources": [
+    {
+      "receipt": "out/t3179/backend.cpp.o.receipt.json",
+      "receipt_sha256": "55cf7e608b9ae58d353a76203a1ab2fca53c6e0c828d0558550748011a22f306",
+      "source_commit": "a4bee97efd698fe5cb98cd54da61a262ca40d6dd",
+      "source_path": "renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "7500aeb52671bed8c6a51da205860d0ed4ceb238dbeafd6dd7bcd48e1c024bf1",
+      "object_sha256": "a67cc8518bb6baa59cd60989c03adf6a61976b30c9323e6e163198ab37c744e2"
+    },
+    {
+      "receipt": "out/t3179/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "6b0076f2357717bc7b0a5b7686dfd1647172b2709212155cdd07627cef0a47a8",
+      "source_commit": "c9c2285594cae4c1e9c90ceb191421e46f8eaadb",
+      "source_path": "renderer/base133/layers/09/liverpool.cpp",
+      "source_sha256": "dbe1f3935798384e13dab786d037dab9c676b4832248cc1fdf46a37095354b8f",
+      "object_sha256": "757b88f30d675aa0391f036d30c1d1db0c3c7adc2f9558b8845a3791f04562cc"
+    },
+    {
+      "receipt": "out/t3192-build/lift_threads.o.receipt.json",
+      "receipt_sha256": "ecb1989036382f255359ca5dc92bc4e5b273f4ac6eedf589445fce9294f25d41",
+      "source_commit": "a3ea225993a167e599244c1c30b05b4ed867bc50",
+      "source_path": "runtime/switch/source/lift_threads.c",
+      "source_sha256": "c602c947192706a8a080fc5fed24ec41b80ce5f8177dc752f15bda4af2cb9476",
+      "object_sha256": "c0425e75da7b55de36765777824cdb61a7dc782a53a560d73a7e74d64b45e713"
+    },
+    {
+      "receipt": "out/t2309-f3/lift_videocore_bridge.o.receipt.json",
+      "receipt_sha256": "5467a584aa5da021be9569d6cb7fd7671de468199eea632701c6ec0e8ebc41d0",
+      "source_commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
+      "source_path": "runtime/switch/source/lift_videocore_bridge.c",
+      "source_sha256": "9d213a2e388418f3218858dd9d6dd941f80d462ed291049a016ca98b9171c873",
+      "object_sha256": "c833edee63030290bb7fd39e35a2c4d2c91c89044db0288ffb9e4811b9ab93ba"
+    },
+    {
+      "receipt": "out/t2309-f3/lift_render_job.o.receipt.json",
+      "receipt_sha256": "ee675d79dfb5074ce6faf9acff3435d71482342440bceb5aa0d4cbe9bef9befa",
+      "source_commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
+      "source_path": "runtime/switch/source/lift_render_job.c",
+      "source_sha256": "67b2cc45e5154f8619b18710794c4ca46372e062ba793a2f2077d3cdb18e858f",
+      "object_sha256": "7c31606a4ee643366e21d3a6fc8c9f56452be1d5486b6266f570f14a170eee7a"
+    },
+    {
+      "receipt": "out/t2309-f3/lift_videoout.o.receipt.json",
+      "receipt_sha256": "33bf2d3b199d023b2ec64aac0c551591cf82e6b5687a0e0c5744a98cb4101a52",
+      "source_commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
+      "source_path": "runtime/switch/source/lift_videoout.c",
+      "source_sha256": "9d699e570f330aa92abe53ba3f763773e5cdb46aa1c667c54c0f554bee4394d3",
+      "object_sha256": "6e023d5a183ab398d0535015094f71f9ce9d63bc7886fb47389fea4d54232a5e"
+    }
+  ],
+  "selected_sampler_present_bridge": [
+    {
+      "seq": 38,
+      "present_bridge_valid": 1
+    },
+    {
+      "seq": 39,
+      "present_bridge_valid": 0
+    },
+    {
+      "seq": 40,
+      "present_bridge_valid": 0
+    },
+    {
+      "seq": 41,
+      "present_bridge_valid": 0
+    },
+    {
+      "seq": 42,
+      "present_bridge_valid": 0
+    },
+    {
+      "seq": 43,
+      "present_bridge_valid": 0
+    },
+    {
+      "seq": 44,
+      "present_bridge_valid": 0
+    }
+  ],
+  "interpretation": [
+    "92.547 ms/publication is a wall-minus-main-CPU residual. It combines blocked time, runnable time not scheduled and measurement boundary/identity differences. It is not a measured blocking interval or removable time.",
+    "Main CPU is Horizon thread CPU for g_main_os_handle; CP CPU is separate thread CPU, sampled sequentially at SAMPLER. CPU can overlap; 72.289+79.119 does not prove a 151.409ms serial critical path or exact overlap.",
+    "gpu_wait=0 is the sum of instrumented VBLANK/SUBMIT_FLIP/EQUEUE_FLIP/finish categories; it does not cover every host cv/semaphore/mutex, scheduler wait, driver wait or preemption. sleep=0.994 is a limited/global instrumentation counter, not a complete main-thread wait census.",
+    "Selected backend uses pending.Wait -> WaitSubmitTicket condition variable, then global WaitGpuIdle. Own ticket completes after CP OnSubmit/Flush, not GPU completion. run_on_gpu SendCommand<true> still waits via binary semaphore. Output slot scheduler.Wait, swapchain acquire/present and fallback Finish can remain.",
+    "Selected legacy bridge_sink calls lift_vc_present synchronously from render sink. Trace has no caller TID and no absolute per-row start/end; do not assign all present wall to principal CPU deficit or align it exactly to SAMPLER solely by ordinal. Current integration async flip source is not the selected db8e7046 runtime."
+  ],
+  "t3518": [
+    "Removed only present post-own-ticket global CP idle drain. It retained own-ticket waits, synchronous CP commands, output resource waits, driver swapchain work and other drains.",
+    "Physical F4 post-ticket global idle is 205024ns total/610 (~336ns/publication). Own-ticket wait is 37.437s total, ~61.37ms/publication. The removed path is near-zero in this run; the 92.55ms residual was never its duration.",
+    "Skipping a drain may shift equivalent dependency waiting into the next synchronous command/resource access. No serialization or backend speedup is guaranteed. F1 T3587 is +3.022ms/publication (+1.834%) descriptive only; sticky errno and unmatched context prevent causal regression estimate. F1 remains parked."
+  ],
+  "hypotheses": [
+    {
+      "priority": 1,
+      "hypothesis": "Dependency serialization around own CP ticket and synchronous callbacks",
+      "evidence": "Dominant measured present interval is retained ticket wait; CP ~79.12ms/publication is substantial. Selected code serializes dependent work.",
+      "test": "In corrected CP capture use C0..C3 RV_FRAME cuts; for each presentation retain admitted and actually waited ticket lists, ticket completion and callback spans, principal and all game thread CPU deltas. Test whether main waits coincide with CP pending/CPU and own-ticket completion. Retained ticket wait dominating rejects global-idle hypothesis.",
+      "limit": "Pending spans are not execution; CP CPU overlap with principal interval does not establish exact simultaneous execution without scheduler events."
+    },
+    {
+      "priority": 2,
+      "hypothesis": "Other synchronization and unclassified work outside timed present",
+      "evidence": "Present trace measures ~61.96ms/publication for full marked scope; SAMPLER principal residual ~92.55ms in different windows. Existing counters do not exhaust mutex/cv/semaphore/driver paths.",
+      "test": "Use already available main wait-by-type records in same real cuts; keep nested waits separate/unioned, associate caller thread/role and report unclassified remainder. Locate api lock, callback, resource and event waits without attributing whole wall residual.",
+      "limit": "If corrected capture lacks a required span/identity, mark unknown; do not add instrumented paths under this analysis task or compute 92.55-61.37 as measured extra wait."
+    },
+    {
+      "priority": 3,
+      "hypothesis": "Runnable principal descheduled by native thread contention or wakeup latency",
+      "evidence": "Native multithreading and other active game workers; ideal cores/masks are preferences/permissions, not measured exclusive reservations. Present/ticket walls include scheduling latency.",
+      "test": "Compare main CPU, total main wait union and cut wall on identical clocks; inspect all game thread CPU and existing role/mask records. Treat unexplained difference as mixed unscheduled/unclassified time.",
+      "limit": "Without scheduler events cannot distinguish ready-but-unscheduled from uninstrumented blocking or quantify exact overlap; no affinity change proposed."
+    }
+  ],
+  "capture_contract": [
+    "Respect #883 new F4+Blackbox base and integrated mutex error observer; old F4 numbers are historical reference, not measurements of new base.",
+    "Respect #884 coordinator starts capture after mark, persistent build/run/capture identity, common clock, intact first error. No alternative bank or instrumentation added here.",
+    "Three complete presentations require C0..C3 real cuts, validated principal/CP handles and all-thread CPU baselines in same windows. If final cut missing, last frame incomplete.",
+    "Join by build/run/capture/generation/presentation/ticket and real cut timestamps. Report admitted versus waited tickets; ambiguous/incomplete association invalidates attribution.",
+    "Require stage/first-error completeness and clock validity before attribution. No algebraic closure across whole-run present stats and shorter SAMPLER windows; no negative remainder clamping that hides coverage mismatch."
+  ],
+  "limits": [
+    "Analysis only: no new NRO, instrumentation, benchmark or candidate correction.",
+    "No quantified speedup proposed. Main next decision is whether retained own-ticket/callback dependency dominates in corrected capture; scheduler hypothesis stays secondary until coverage is complete."
+  ]
+}
