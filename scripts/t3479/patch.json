@@ -1,0 +1,28 @@
+{
+  "upstream": "https://github.com/ctj01/switch2pc",
+  "upstream_parent": "e39d9f0c65ab2d8b91d6e1983920197e98544e31",
+  "target_commit": "083c944930d2e58c98624b80a7fd1f3a446c2a19",
+  "immediate_parent": "1ef3afd129aafd1dac725f05a1b71fca26e84732",
+  "sha256": "81eebd68a1fd89e88cbd63dcdf64a5190b385fc35567f82ad6b68e5d2e76fa5e",
+  "license": "MIT; Copyright (c) 2026 switch2pc contributors",
+  "author": "Ignasi Casula Serrano",
+  "apply": [
+    "git checkout --detach e39d9f0c65ab2d8b91d6e1983920197e98544e31",
+    "git -c core.autocrlf=false apply --check /path/to/switch2pc-affinity-083c9449.patch",
+    "git -c core.autocrlf=false apply /path/to/switch2pc-affinity-083c9449.patch"
+  ],
+  "verification": "PASS apply check and exact bytes for all changed paths in temporary upstream sources",
+  "changed_paths": [
+    "scripts/build_affinity.py",
+    "scripts/prepare_affinity_recipe.py",
+    "scripts/test_affinity.py",
+    "shims/hos_cpu/CMakeLists.txt",
+    "shims/hos_cpu/cpu_affinity.c",
+    "shims/hos_cpu/cpu_init.c",
+    "shims/hos_cpu/cpu_internal.h",
+    "shims/hos_cpu/cpu_thread.c",
+    "shims/hos_cpu/svc_misc.c",
+    "tests/CMakeLists.txt",
+    "tests/test_affinity.c"
+  ]
+}
