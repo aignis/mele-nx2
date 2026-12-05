@@ -1,0 +1,249 @@
+diff --git a/scripts/test_affinity.py b/scripts/test_affinity.py
+index e0e2ab5..5fb3551 100644
+--- a/scripts/test_affinity.py
++++ b/scripts/test_affinity.py
+@@ -2,7 +2,7 @@ from pathlib import Path
+ import subprocess,json,hashlib,os
+ W=Path(__file__).resolve().parents[1];O=Path('/mnt/v/masseffect/me1-sw2/out/t3468');O.mkdir(exist_ok=True);B=Path('/tmp/me1-build/t3468');B.mkdir(parents=True,exist_ok=True)
+ base=['-D_GNU_SOURCE','-std=c11','-O2','-Wall','-Wextra','-Werror','-ffunction-sections','-fdata-sections','-pthread','-I'+str(W/'shims/hos_cpu'),'-I'+str(W/'src')]
+-inputs=[W/'shims/hos_cpu/cpu_affinity.c',W/'tests/test_affinity.c',W/'src/common/hos_log.c'];results=[]
++inputs=[W/'shims/hos_cpu/cpu_affinity.c',W/'tests/test_affinity.c',W/'src/common/hos_log.c',W/'tests/affinity_memory_stub.c'];results=[]
+ for arch,cc in [('native','gcc'),('aarch64','aarch64-linux-gnu-gcc')]:
+  src=inputs+([W/'shims/hos_cpu/svc_misc.c']if arch=='aarch64'else[]);exe=B/arch
+  p=subprocess.run([cc,*base,*map(str,src),'-Wl,--gc-sections','-o',str(exe)],capture_output=True,text=True);(O/(arch+'-compile.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
+diff --git a/shims/hos_cpu/cpu_internal.h b/shims/hos_cpu/cpu_internal.h
+index c372024..3158c16 100644
+--- a/shims/hos_cpu/cpu_internal.h
++++ b/shims/hos_cpu/cpu_internal.h
+@@ -82,10 +82,15 @@ extern HOS_HIDDEN uint64_t hos_tls_arena_size;
+ extern HOS_HIDDEN hos_cpu_params hos_params;
+ extern HOS_HIDDEN uint64_t hos_heap_base;
+ extern HOS_HIDDEN uint64_t hos_heap_size;
++extern HOS_HIDDEN uint64_t hos_heap_capacity;
+ extern HOS_HIDDEN uint64_t hos_main_stack_base;
+ extern HOS_HIDDEN uint64_t hos_main_stack_size;
+ extern HOS_HIDDEN __thread hos_thread *hos_current_thread;
+ 
++/* Guest application budget; address reservations remain separate virtual regions. */
++HOS_HIDDEN uint64_t hos_memory_total(void);
++HOS_HIDDEN uint64_t hos_memory_used(void);
++
+ /* trap_aarch64.S */
+ HOS_HIDDEN void hos_enter(uint64_t entry, uint64_t x0, uint64_t x1, uint64_t sp, uint64_t tls,
+                           uint64_t lr) __attribute__((noreturn));
+diff --git a/shims/hos_cpu/cpu_thread.c b/shims/hos_cpu/cpu_thread.c
+index 93924bc..75d8255 100644
+--- a/shims/hos_cpu/cpu_thread.c
++++ b/shims/hos_cpu/cpu_thread.c
+@@ -291,6 +291,11 @@ void hos_cpu_run_main_with(uint64_t entry, uint64_t stack_size,
+         HOS_LOGE(MOD, "main stack of %#" PRIx64 " bytes is too large", stack_size);
+         exit(1);
+     }
++    if (hos_memory_used() > hos_memory_total() ||
++        stack_size > hos_memory_total() - hos_memory_used()) {
++        HOS_LOGE(MOD, "main stack exceeds application memory budget");
++        exit(1);
++    }
+     uint8_t *stack = (uint8_t *)(HOS_STACK_BASE + HOS_STACK_SIZE - stack_size - 0x1000);
+     if (mmap(stack, stack_size + 0x1000, PROT_NONE,
+              MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED | MAP_NORESERVE, -1, 0) == MAP_FAILED ||
+diff --git a/shims/hos_cpu/mem_regions.c b/shims/hos_cpu/mem_regions.c
+index 7ae8d25..6f62b59 100644
+--- a/shims/hos_cpu/mem_regions.c
++++ b/shims/hos_cpu/mem_regions.c
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include <errno.h>
++#include <stdlib.h>
+ #include <inttypes.h>
+ #include <pthread.h>
+ #include <string.h>
+@@ -31,6 +32,17 @@ static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
+ 
+ uint64_t hos_heap_base;
+ uint64_t hos_heap_size;
++uint64_t hos_heap_capacity = HOS_HEAP_MAX;
++
++static uint64_t application_memory_size = 0xCD500000ull;
++uint64_t hos_memory_total(void) { return application_memory_size; }
++uint64_t hos_memory_used(void) {
++    uint64_t used = hos_heap_size + hos_main_stack_size;
++    for (uint32_t i = 0; i < hos_params.num_modules; ++i)
++        used += hos_params.modules[i].image_size;
++    return used;
++}
++
+ 
+ int hos_perm_to_prot(uint32_t perm) {
+     int prot = PROT_NONE;
+@@ -214,7 +226,27 @@ static hos_result reserve(uint64_t base, uint64_t size, const char *what) {
+ }
+ 
+ hos_result hos_mem_init(void) {
+-    hos_result r = reserve(HOS_HEAP_BASE, HOS_HEAP_MAX, "heap");
++    /* Explicit bank override: not a retail Switch memory claim. Frozen at init. */
++    const char *value = getenv("HOS_BANK_MEMORY_SIZE");
++    if (value) {
++        char *end;
++        errno = 0;
++        unsigned long long bytes = strtoull(value, &end, 0);
++        if (errno || end == value || *end || *value == '-' ||
++            bytes < HOS_HEAP_ALIGN || bytes > (32ull << 30) || bytes % HOS_HEAP_ALIGN) {
++            HOS_LOGE(MOD, "invalid HOS_BANK_MEMORY_SIZE: %s", value);
++            return HOS_KERNEL_INVALID_SIZE;
++        }
++        application_memory_size = bytes;
++        if (bytes > hos_heap_capacity) hos_heap_capacity = bytes;
++    }
++    if (hos_memory_used() > application_memory_size) {
++        HOS_LOGE(MOD, "memory budget insufficient for process image");
++        return HOS_KERNEL_OUT_OF_MEMORY;
++    }
++    HOS_LOGI(MOD, "application budget %#" PRIx64 " used %#" PRIx64
++             " heap reservation %#" PRIx64, application_memory_size, hos_memory_used(), hos_heap_capacity);
++    hos_result r = reserve(HOS_HEAP_BASE, hos_heap_capacity, "heap");
+     if (HOS_OK(r)) {
+         r = reserve(HOS_ALIAS_BASE, HOS_ALIAS_SIZE, "alias");
+     }
+diff --git a/shims/hos_cpu/svc_memory.c b/shims/hos_cpu/svc_memory.c
+index a0a5d61..d3fce6e 100644
+--- a/shims/hos_cpu/svc_memory.c
++++ b/shims/hos_cpu/svc_memory.c
+@@ -22,12 +22,20 @@ static int in_region(uint64_t addr, uint64_t size, uint64_t base, uint64_t rsize
+ /* svcSetHeapSize(out x1 addr, x1 size) */
+ void svc_set_heap_size(hos_svc_regs *r) {
+     uint64_t size = r->x[1];
+-    if (size % HOS_HEAP_ALIGN != 0 || size > HOS_HEAP_MAX) {
++    if (size % HOS_HEAP_ALIGN != 0 || size > hos_heap_capacity) {
+         r->x[0] = HOS_KERNEL_INVALID_SIZE;
+         return;
+     }
+     pthread_mutex_lock(&g_heap_lock);
+     hos_result res = HOS_RESULT_SUCCESS;
++    uint64_t nonheap = hos_memory_used() - hos_heap_size;
++    if (nonheap > hos_memory_total() || size > hos_memory_total() - nonheap) {
++        HOS_LOGE(MOD, "SetHeapSize: insufficient application budget requested=%#" PRIx64
++                 " nonheap=%#" PRIx64 " total=%#" PRIx64, size, nonheap, hos_memory_total());
++        pthread_mutex_unlock(&g_heap_lock);
++        r->x[0] = HOS_KERNEL_OUT_OF_MEMORY;
++        return;
++    }
+     if (size > hos_heap_size) {
+         if (mprotect((void *)(hos_heap_base + hos_heap_size), size - hos_heap_size,
+                      PROT_READ | PROT_WRITE) != 0) {
+diff --git a/shims/hos_cpu/svc_misc.c b/shims/hos_cpu/svc_misc.c
+index 96c6813..7f607a7 100644
+--- a/shims/hos_cpu/svc_misc.c
++++ b/shims/hos_cpu/svc_misc.c
+@@ -47,7 +47,6 @@ enum {
+ };
+ 
+ /* What a retail application sees on a 4 GiB Switch. */
+-#define APPLICATION_MEMORY_SIZE 0xCD500000ull
+ #define SYSTEM_RESOURCE_SIZE    0x1000000ull
+ 
+ #define BREAK_NOTIFICATION_ONLY 0x80000000u
+@@ -278,18 +277,15 @@ void svc_get_info(hos_svc_regs *r) {
+         v = HOS_HEAP_BASE;
+         break;
+     case INFO_HEAP_REGION_SIZE:
+-        v = HOS_HEAP_MAX;
++        v = hos_heap_capacity;
+         break;
+     case INFO_TOTAL_MEMORY_SIZE:
+     case INFO_TOTAL_NON_SYSTEM_MEMORY_SIZE:
+-        v = APPLICATION_MEMORY_SIZE;
++        v = hos_memory_total();
+         break;
+     case INFO_USED_MEMORY_SIZE:
+     case INFO_USED_NON_SYSTEM_MEMORY_SIZE:
+-        v = hos_heap_size + hos_main_stack_size;
+-        for (uint32_t i = 0; i < hos_params.num_modules; i++) {
+-            v += hos_params.modules[i].image_size;
+-        }
++        v = hos_memory_used();
+         break;
+     case INFO_DEBUGGER_ATTACHED:
+         v = 0;
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index 27de2a2..6862d04 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -41,7 +41,7 @@ add_test(NAME test_shader_group COMMAND test_shader_group ${s2pc_dksh})
+ 
+ # Effective Linux affinity bank; ARM64 additionally exercises SVC wrappers.
+ s2pc_add_test(test_affinity s2pc_common pthread)
+-target_sources(test_affinity PRIVATE ${CMAKE_SOURCE_DIR}/shims/hos_cpu/cpu_affinity.c)
++target_sources(test_affinity PRIVATE ${CMAKE_SOURCE_DIR}/shims/hos_cpu/cpu_affinity.c affinity_memory_stub.c)
+ target_include_directories(test_affinity PRIVATE ${CMAKE_SOURCE_DIR}/shims/hos_cpu)
+ if(S2PC_ARM64)
+     target_sources(test_affinity PRIVATE ${CMAKE_SOURCE_DIR}/shims/hos_cpu/svc_misc.c)
+diff --git a/tests/affinity_memory_stub.c b/tests/affinity_memory_stub.c
+new file mode 100644
+index 0000000..4606c6b
+--- /dev/null
++++ b/tests/affinity_memory_stub.c
+@@ -0,0 +1,5 @@
++/* Standalone affinity bank has no process memory manager. */
++#include "cpu_internal.h"
++uint64_t hos_heap_capacity = HOS_HEAP_MAX;
++uint64_t hos_memory_total(void) { return 0xCD500000ull; }
++uint64_t hos_memory_used(void) { return hos_heap_size + hos_main_stack_size; }
+diff --git a/tests/test_memory_budget.c b/tests/test_memory_budget.c
+new file mode 100644
+index 0000000..3d6cd88
+--- /dev/null
++++ b/tests/test_memory_budget.c
+@@ -0,0 +1,51 @@
++/* Linked hos_cpu budget regression; does not execute an NRO. */
++#ifdef NDEBUG
++#undef NDEBUG
++#endif
++#include <assert.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include "hos_cpu.h"
++static hos_svc_regs call(unsigned id, uint64_t value) {
++    hos_svc_regs r = {0}; r.x[1] = value; hos_svc_dispatch(id, &r); return r;
++}
++static uint64_t info(unsigned id) {
++    hos_svc_regs r=call(0x29,id); assert(!r.x[0]); return r.x[1];
++}
++int main(int argc,char **argv) {
++    hos_cpu_params p={0}; p.num_modules=1; p.modules[0].image_size=0x10000000;
++    hos_result init=hos_cpu_init(&p);
++    if(argc>1 && !strcmp(argv[1],"--init-reject")) {
++        assert(init); puts("PASS explicit init rejection"); return 0;
++    }
++    assert(!init);
++    uint64_t total=info(6), used=info(7), region=info(5);
++    assert(total==info(21) && used==info(22));
++    assert(used==0x10000000 && region==(total>0x100000000ull?total:0x100000000ull));
++    hos_svc_regs r=call(0x01,0xe0000000ull);
++    if(argc>1 && !strcmp(argv[1],"--insufficient")) {
++        assert(r.x[0]==HOS_KERNEL_OUT_OF_MEMORY); assert(info(7)==used);
++        puts("PASS insufficient budget rejects arena without changing used memory"); return 0;
++    }
++    assert(!r.x[0]); assert(info(7)==used+0xe0000000ull && info(7)<=total);
++    volatile unsigned char *heap=(void*)r.x[1];
++    for(uint64_t i=0;i<0xe0000000ull;i+=0x200000ull) { heap[i]=0x5a; assert(heap[i]==0x5a); }
++    heap[0xdfffffffull]=0xa5; assert(heap[0xdfffffffull]==0xa5);
++    hos_memory_info mi; hos_svc_regs q={0};q.x[0]=(uint64_t)&mi;q.x[2]=r.x[1]+0xdfffffffull;
++    hos_svc_dispatch(0x06,&q);assert(!q.x[0] && mi.state==HOS_MEM_NORMAL && mi.perm==HOS_PERM_RW);
++    r=call(0x01,region+0x200000);assert(r.x[0]==HOS_KERNEL_INVALID_SIZE);
++    r=call(0x01,0);assert(!r.x[0] && info(7)==used);
++    printf("PASS arena=0xe0000000 total=%#llx nonheap=%#llx real mapping writable; shrink and limits\n",(unsigned long long)total,(unsigned long long)used);
++    uint32_t handle=hos_cpu_adopt_current_thread();assert(handle);
++    assert(info(0)==0x3f);
++    for(int core=0;core<6;++core) {
++        hos_svc_regs a={0};a.x[0]=handle;a.x[1]=core;a.x[2]=1ull<<core;
++        hos_svc_dispatch(0x0f,&a);assert(!a.x[0]);
++        a=(hos_svc_regs){0};a.x[2]=handle;hos_svc_dispatch(0x0e,&a);
++        assert(!a.x[0] && a.x[1]==(uint64_t)core && a.x[2]==(1ull<<core));
++        a=(hos_svc_regs){0};hos_svc_dispatch(0x10,&a);assert(a.x[0]==(uint64_t)core);
++    }
++    puts("PASS six CPU linked dispatcher affinity readback and observed processor");
++    return 0;
++}
