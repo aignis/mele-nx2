@@ -172,3 +172,48 @@ Frontera exacta: el despacho hacia vtable0x2233268.slot0/slot8 y el contrato de 
 Las dos rutas anteriores modifican el array global0x273e510. Las referencias que devuelve el método virtual **objeto+248 en6a248f** pertenecen a otra interfaz: no se les transfiere el resultado de G ni se las usa para justificar ninguno de los callers anteriores. Esa interfaz sigue pendiente y no se ha rastreado en T3423.
 
 Resultado: no se acredita exclusión completa ni retención equivalente en las entradas examinadas. Quedan localizadas tres obligaciones de instalación y una entrada virtual concreta de retirada que impiden cerrar la cobertura del guard. Se entrega esta frontera estática sin continuar con otro rastreo, sin afirmar una carrera física ni invalidar la pareja protegida padre/790890 de T3420. No se modifica corpus/runtime/NRO, ni el acquire de T3417; N1.4 sigue bloqueada.
+
+
+## T3428 — interfaz objeto.vtable+0x248 y referencias prestadas
+
+Reproducir: `python scripts/t3398/virtual_refs.py --root V:/masseffect/me1-sw2 --elf C:/src/games/me1/eboot.bin`. Genera `out/t3428/proof.json` y ejecuta también la prueba original T3398. Verifica cinco unidades seleccionadas (129/135/140/151/162), 65 sitios, fuentes/recibos/objetos T2354 contra selección T3264 y LOAD Thor T2592; compara tres tablas completas hasta su slot+248 entre ELF y la imagen guest. Es prueba estática de interfaz y fronteras, no ejecución ni PASS de seguridad nativa.
+
+### Procedencia del receptor y condición real de despacho
+
+El receptor **O** no es W ni B. Run recibe W; 6a23f3 obtiene B=W+18 y 6a23fc/6a2404 conserva la dirección de B+10. En cada iteración, 6a243a/6a2442 carga ese array y **6a2445 toma O=array[i]**. La lista contiene semillas de la tabla global y referencias de rondas anteriores, según T3398/T3409. No hay un filtro de tipo concreto que reduzca esa procedencia a una sola vtable.
+
+6a2473 carga M=[O+58]; 6a2477 comprueba **M+220,bit2**. Solo si está puesto se llega a6a2485 (vptr=[O]),6a2488 (RSI=&D) y **6a248f CALL [vptr+248]**, manteniendo RDI=O. Si el bit está a cero,6a2483 salta a6a24f0 y omite la interfaz. Ese bit habilita el recorrido virtual, pero no identifica por sí mismo el tipo ni una retención. M es un objeto de metadatos procedente de O+58; no se atribuye una clase por nombres ni por tablas vecinas.
+
+### Destinos condicionales acreditados, sin inventar un conjunto dinámico cerrado
+
+| Vptr instalado y prueba de instalación | Slot+248 en ELF e imagen | Comportamiento seleccionado |
+|---|---|---|
+| 2233268, destructor643e50: LEA643e56 y store643e67 | 63e130 | Solo RET: no añade referencias ni cambia D |
+| 2238d18, destructor6eaa80: LEA6eaa8a y store6eaa94 | 6e90b0 | Enumera referencias de estructuras del receptor y las entrega al helper792bc0 |
+| 2252018, destructor843b30: LEA843b37 y store843b41 | 838d10 | Enumera el array de una estructura apuntada por O+d0 y entrega sus elementos al mismo helper |
+
+Estas instalaciones acreditan tablas reales usadas como vptr, y el ELF acredita exactamente sus destinos por offset. **No prueban que un O con cada una de esas tablas llegue efectivamente a6a248f**, ni que el bit de metadatos está puesto para él. Una instalación en destructor tampoco demuestra la vtable de un objeto vivo durante el recorrido. Los destinos son condicionales al vptr y al gate anteriores; no se transforma el destructor testigo en prueba de reachability desde una semilla.
+
+Para hacer reproducible la amplitud de la frontera, el lector añade un índice de descubrimiento sobre PT_SCE_RELRO: cabecera cero/cero, 74 punteros consecutivos dentro del rango de código y slots+10/+18 iguales a63db30/63db40. En este ELF encuentra **2157 candidatos y40 destinos distintos en+248** (2092 candidatos comparten63e130). El JSON conserva todas las direcciones y los recuentos por destino. Es una heurística de bytes, no RTTI, ni catálogo exhaustivo de vtables, ni conjunto de tipos que alcance esta llamada: puede omitir tablas con otros slots, entradas secundarias o ceros, y la coincidencia de dos slots no prueba herencia. No se asigna a los40 destinos el contrato de los dos enumeradores examinados.
+
+### Contrato observable del descriptor y de sus elementos
+
+D vive en la pila de Run, en RBP-40. Se inicializan sus16 bytes a cero en6a23e8/6a23f7 y se pasa su dirección en RSI. El consumo demuestra el layout **{u64* data en+0, i32 count en+8, i32 capacidad/banderas en+c}**, no un array de objetos completos. 6a2495 prueba count; 6a24a0 carga data y6a24aa aplica el desplazamiento del elemento.6a24ad llama a6a2870(B,&data[i],0), con paso8 en6a24b9 y backedge6a24c0→6a24a0. La función recibe la dirección del slot, no solo el puntero: puede poner ese slot temporal a cero. Esto no demuestra que haya borrado el campo original del objeto desde el que el enumerador copió la referencia.
+
+Tras el consumo se pone count=0 en6a24cd. Si el campo+c es negativo,6a24d4 no toma el salto y6a24d6…6a24e8 llama al helper de almacenamiento con elemento de tamaño8, poniendo antes ese campo a cero; no se deduce una política completa de propiedad del array de ese bit. Al terminar Run,6a27dd vuelve a poner count=0 y6a27e5/6a281b/6a2820 entregan **data** al liberador virtual del asignador. No hay un bucle de destructores de pointees en esa limpieza. D puede reutilizar su almacenamiento entre receptores; el destino63e130 no escribe D y por sí mismo no introduce nuevas referencias.
+
+En **6e90b0**, el receptor se conserva en R12 y la salida D en su slot de pila-30. La enumeración con máscara acaba leyendo el array O+1c0: el índice se multiplica por3 en6e9213 y **6e9217 lee array[24*índice+8]**. La segunda lista usa O+210, lee su puntero en6e936b y avanza16 bytes entre entradas. Ambas rutas llaman a792bc0 con RDI=D y RSI=puntero (6e921c/6e936f). La selección de elementos depende además de máscaras/cantidades del receptor; no se afirma que copie todo su almacenamiento.
+
+En **838d10**, se toma S=[O+d0]; si S y su count en+c0 permiten la ruta, se toma **S+b8** como base y se leen punteros u64 con índice*8 en838d40/838d4a. D se conserva en R14;838d47/838d4e pasan D y el puntero al mismo792bc0. Ninguno de estos dos enumeradores adquiere directamente G ni sus mutex. Eso no niega que el padre, en otro hilo, mantenga G durante todos los trabajos como en T3420; falta acreditar que los escritores relevantes cooperen con ese guard.
+
+**792bc0** conserva el valor RSI en RBX y D en R14. Puede rechazar nulos o elementos según modo/rango/banderas globales. La ruta de marcado prueba bit33 de objeto+10 (792bf7/792bfb), lo borra con store ordinario en792c0f, y agrega el mismo RBX a D.data[índice] en792c48. El índice procede del count anterior (792c13), count se incrementa en792c1b y los helpers792c2d/792c40 amplían almacenamiento de elementos de8 bytes si hace falta. Los límites/modos y el marcado son criterios del recorrido: **no son un retain ni un refcount**. No hay incremento/decremento de un contador del pointee ni toma directa de G/mutex en este helper; sus asignadores siguen siendo interfaces externas, y no se deduce exclusión global de esa ausencia local.
+
+Por tanto, para estas dos implementaciones hay **copia de referencias prestadas** a un contenedor temporal. El consumidor6a2870 copia después el u64 del slot en6a287b y puede publicarlo en B+10/anillo y rondas posteriores. Liberar D.data o devolver un slot del anillo solo devuelve almacenamiento del contenedor: no autoriza destruir ni reutilizar el objeto. B+78 cuenta pendientes del anillo; el bit33 del objeto es marcado de selección, y ninguno acredita retención destructiva.
+
+### Frontera exacta que permanece
+
+1. **Destinos efectivos**: acreditar los vptr que llegan a B+10 desde las semillas y rondas, y el gate M+220,bit2 para cada familia necesaria. Con procedencia abierta a referencias de otros objetos, no es correcto reducir6a248f a63e130 ni a los tres ejemplos. Los39 destinos adicionales al RET del índice son candidatos de descubrimiento; los restantes contratos no están auditados aquí.
+2. **Lectura de las fuentes**: para6e90b0, estabilidad de arrays/máscaras del receptor (+1c0/+1d0/+1e0/+1e8 y+210/+218); para838d10, estabilidad de [O+d0] y su array+b8/count+c0. Falta el contrato de los escritores que impida mutación, realloc o destrucción concurrente mientras se leen. Una copia de punteros a D no demuestra que la fuente se mantenga válida durante la copia.
+3. **Vida de cada pointee copiado**: exclusión de su destrucción/reutilización hasta que acaben todos los usos del padre y las rondas, o retención equivalente acreditada. El G del padre solo cubre mutadores que cooperen con él; T3420 no se extiende automáticamente a los escritores de estas estructuras ni a los destinos no examinados. No se ha encontrado aquí un evento de release de referencias que permita dar por probado un retain previo.
+
+Resultado: interfaz, procedencia abierta del receptor, tres destinos condicionales y contrato local de dos enumeradores más el append acreditados. La exclusión/retención completa queda pendiente en esos tres puntos, sin afirmar ejecución sin G ni una carrera física. Esto sustituye únicamente la frontera «virtual+248 no examinada» de T3423 por obligaciones concretas; se conservan las fronteras de tabla de T3423 y de orden de T3417. No se modifica corpus/runtime/NRO ni se implementa N1.4; #127 no se declara protegido.
