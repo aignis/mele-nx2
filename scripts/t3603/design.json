@@ -1,0 +1,64 @@
+{
+  "task": "T3603",
+  "kind": "source_analysis_and_candidate_contract_only",
+  "production_changes": false,
+  "finding": [
+    "El bloqueo directo del principal no es una espera guest acreditada: vo_flip llama render_flip -> bridge_sink -> lift_vc_present de forma s?ncrona. El retorno queda detr?s de pending.Wait, WaitGpuIdle y callbacks. No se ha identificado un WAIT_REG_MEM guest como origen de ese bloqueo host.",
+    "El ticket s? representa una dependencia necesaria de consumo: SubmitOwnedGfx encola las tareas DCB/CCB y un marcador FIFO. Process destruye la tarea, ejecuta OnSubmit/Flush y publica cp_submit_completed bajo submit_mutex. WaitSubmitTicket espera esa publicaci?n o cancelaci?n; cancelaci?n no es ?xito.",
+    "T2004::Queue::Wait recorre todos los batches pendientes y retira sus owners tras los tickets; no espera ?nicamente el ?ltimo dibujo de la imagen. El ticket cubre GFX propio y sus CE/indirect anidados, no cierra ASC ni SubmitGfx externo ni asegura finalizaci?n GPU.",
+    "WaitGpuIdle de F4 observa reposo CP (num_submits, num_commands, submit_done y cp_processing) bajo submit_mutex. Tampoco es un fence GPU ni congela futuras admisiones. Conservar su garant?a observacional; no exigir exclusi?n global futura a su reemplazo.",
+    "run_on_gpu usa SendCommand<true>: el sem?foro espera fin del callback y protege referencias a pila. ProcessCommands tiene prioridad frente a task.resume: no equivale a esperar productores ASC suspendidos. Cambiar solo true por false producir?a referencias caducadas y no resuelve dependencias.",
+    "vo_flip publica parte de status y labels antes de llamar al sink; despu?s del sink limpia label actual y emite flip event. Desacoplar solo bridge_sink publicar?a finalizaci?n prematura. El comentario antiguo ?no GPU thread? del archivo no describe el CP nativo seleccionado."
+  ],
+  "upstream_comparison": [
+    "T3534 recuperado literalmente de .relevo/trazas/60da2d00-2026-12-05T12-56-47.md:33527-33531; sin artefacto out/t3534 ni commit local. Referencia fijada 14361ffea3aee18da8d957cdcbb5ff23524e6527; no se sustituye por HEAD.",
+    "VideoOutDriver::SubmitFlip admite el flip; no-EOP usa SendCommand sin espera y EOP ejecuta SubmitFlipInternal en CP. SubmitFlipInternal prepara Frame y encola Request. PresentThread consume; Flip llama Present, actualiza status, dispara evento y libera label anterior. El retorno de admisi?n no significa terminaci?n.",
+    "Presenter::PrepareFrame registra lectura tras transici?n y publica ready_semaphore/ready_tick al Flush. Presenter::Present espera ese tick en GPU y se?ala present_done. GetRenderFrame espera present_done antes de reutilizar. Son estados distintos de CP ticket y de finalizaci?n guest.",
+    "T3534/T3519 siguen vigentes: ready_tick cubre trabajo ya grabado; no cierra ASC suspendida. No sustituir el drenaje por ticket GFX+callback. Scheduler::DeferOperation/DeferPriorityOperation son apropiados para liberar recursos ligados al tick, no para cerrar productores a?n sin grabar."
+  ],
+  "candidate": {
+    "name": "Admisi?n as?ncrona acotada; servicio de presentaci?n con cierre CP F4 conservado",
+    "status": "DISE?O_CONDICIONAL_NO_CONSTRUIR_EN_T3603",
+    "scope": "Nueva variante aislada sobre F4+Blackbox (#883); no es T3518 ni modifica la reparaci?n CP. Reutilizar separaci?n Frame/Request y ready_tick/present_done upstream, adaptada a la ABI de nuestro runtime.",
+    "steps": [
+      "En admisi?n validar handle/index/registro/generaci?n y reservar capacidad antes de publicar. Capturar por valor index, flip_arg, atributos, direcci?n y generaci?n de registro; devolver solo resultado de admisi?n. Cola FIFO acotada con backpressure, sin descarte silencioso ni trabajo ilimitado.",
+      "Separar admitido, CP preparado, GPU listo, presentado y completado guest. Un coordinador de presentaci?n distinto del hilo CP ejecuta pending.Wait + WaitGpuIdle + output_buffer conservados. Nunca bloquear el propio CP esperando su ticket o su reposo.",
+      "Serializar submit, present, invalidaci?n, registro y teardown por secuencia de admisi?n y sesi?n; no dejar que submits posteriores al flip cambien el conjunto de pending del flip ni accedan a un registro reciclado. No retener bridge_lock/api_mutex/g_vo_lock mientras se espera capacidad o un resultado del servicio que necesita esos locks.",
+      "Mantener EOP/WRITE_DATA/WAIT_REG_MEM y callbacks guest en su orden CP; cualquier operaci?n s?ncrona guest conserva su espera real. ASC admitida conserva posibilidad de progresar y recibir se?ales guest mientras el servicio espera; no aparcar a todos los hilos guest ni crear una barrera que impida resolver WAIT_REG_MEM.",
+      "Preparar la imagen solo tras cierre CP conservado. Retener snapshot de salida y registrar orden GPU con scheduler/barriers; entrega al consumidor mediante ready_tick y reutilizaci?n mediante present_done o tick equivalente de nuestro slot. No usar ticket CPU como fence GPU.",
+      "Publicar status de completado, decrementos pendientes, eventos y liberaci?n de labels desde la transici?n de completion, sin fabricar ?xito al encolar. Usar sem?ntica upstream de anterior/actual y same-index; auditar el clear adicional actual (#491), no copiarlo antes del consumo. Admission submit_tsc/pending se actualizan al admitir; errores as?ncronos quedan persistentes y no se convierten en ?xito.",
+      "Al cerrar/desregistrar/remapear, detener nuevas admisiones de esa generaci?n y esperar consumidores reales antes de retirar backing/cache/WSI. Fallo o cancelaci?n conserva owners hasta drenar con seguridad; propagar fallo, mantener diagn?stico de mutex y aborto. Nunca tratar cp_stopped como presentaci?n terminada.",
+      "La publicaci?n guest sigue el punto de Flip upstream tras Presenter::Present y retenci?n del Frame: no confundirlo con esperar f?sicamente present_done. Ese fence protege reutilizaci?n del slot; backing guest puede liberarse solo cuando su ?ltimo consumidor haya terminado. Validar estos puntos por separado."
+    ],
+    "memory_and_lifetime_contract": [
+      "Capturar roots DCB/CCB con owners existentes de T2004; mantenerlos hasta ticket CP v?lido. Los vectores LiftRenderJob/spans y registros no pueden apuntar a pila. Copiar solo descriptores no retiene PM4 ni backing.",
+      "Nested indirect/CE y payloads guest se leen en ejecuci?n; no quedan protegidos por copiar roots. Antes de activar retorno anticipado debe acreditarse protocolo guest que impide su reutilizaci?n antes de EOP/fence o existir retenci?n/coherencia por rango y generaci?n. Pin de backing evita free/unmap, pero NO evita sobreescritura CPU. No snapshot indiscriminado antes de WAIT_REG_MEM ni copiar toda la arena.",
+      "Conservar CPU->GPU invalidaciones y GPU->CPU visibilidad en sus puntos de sincronizaci?n guest, incluyendo aliases. Mantener backing de buffers/texturas/descriptores hasta ?ltimo consumo real; los datos que la GPU lee directamente sobreviven al tick GPU, no solo al ticket CP.",
+      "Retener imagen de cach? hasta snapshot/lectura; retener slot de salida y HUD hasta tick de ?ltimo uso/present_done. ready_tick no retiene autom?ticamente backing guest. Nueva generaci?n de registro no puede mutar un Frame ya admitido.",
+      "Si estas precondiciones no est?n acreditadas, mantener el retorno s?ncrono F4 para ese camino; no afirmar sem?ntica preservada por el mero traslado a otro hilo."
+    ],
+    "required_before_implementation": [
+      "Demostrar que las APIs reales de submit/flip/EOP del juego y todos los productores entran en la secuencia de admisi?n; reutilizar fuentes/recibos seleccionados, no asumir que la ruta async del checkout actual est? enlazada.",
+      "Cerrar el contrato de memoria/lifetime y la m?quina de labels/eventos; T3519 ASC suspendida y sus detectores de lectura/liberaci?n prematuras son regresi?n obligatoria para cualquier implementaci?n futura. Sin ejecutar ese banco ahora.",
+      "Tras reparaci?n CP, usar captura ya prevista para identidad del llamador y cortes comunes, asociaci?n de tickets/callbacks y primer trabajo guest ?til tras admisi?n. No instrumentaci?n ni otra prueba f?sica solicitada por esta tarea.",
+      "Probar ausencia de ciclo de progreso: una ASC/WAIT_REG_MEM anterior puede necesitar se?ales o submissions de otros hilos posteriores al flip. El servicio bloqueado no debe impedir admitirlos/ejecutarlos. No introducir barrera global de admisiones: si una FIFO unificada impedir?a ese progreso, separar canal de control y productores o mantener fallback F4. La equivalencia de ese orden queda pendiente, no acreditada por el dise?o."
+    ]
+  },
+  "bound": {
+    "scope": "F4 hist?rico T3590: 610 presentaciones marcadas; no son las 159 publicaciones de ventanas SAMPLER ni la nueva base Blackbox",
+    "path": "Solamente pending.Wait -> WaitSubmitTicket medido dentro de present",
+    "ticket_wall_ns_total": 37437060544,
+    "presentations": 610,
+    "upper_envelope_ms_per_presentation": 61.3722304,
+    "credited_gain_ms_per_publication": 0,
+    "measured_main_overlap_ms": null,
+    "global_percentage": null,
+    "model": "0 <= ahorro del camino ticket <= min(ticket_wall atribuible al principal, trabajo guest independiente ejecutable antes de su siguiente dependencia) - costes nuevos, acotado inferiormente por 0. Envolvente m?xima observada 61.3722304 ms/presentaci?n si todo ese intervalo fuese desplazable; no es una predicci?n ni cota universal futura.",
+    "limits": [
+      "El trace present carece de TID llamador y de intervalos absolutos por fila: no acredita que todos esos 61.372 ms bloqueen al principal. Incluye desplanificaci?n y tail CP obligatorio. Puede trasladarse la espera al siguiente submit/backpressure o evento guest; ahorro neto puede ser cero.",
+      "No sumar callbacks: est?n fuera de la cobertura exacta del ticket o pueden solaparse con otras fases y no hay cota independiente acreditada. El drenaje global posterior es 0.000336104918 ms/presentaci?n y no es el objetivo de esta candidata.",
+      "No usar residual 92.547 ms ni sumar CPU main+CP. No dividir la envolvente por 164.836 ms/publicaci?n: son cortes distintos. No atribuir estos tiempos al nuevo F4+Blackbox.",
+      "#886: existe una envolvente local importante pero no mejora global >=1% acreditada. Antes de construir, presentar estimaci?n del camino y aplicabilidad con la evidencia CP prevista; si su cota global queda <1%, aparcar (#880)."
+    ]
+  }
+}
