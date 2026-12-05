@@ -1,7 +1,8 @@
 """Freeze review receipts and describe binary differences without equivalence claims."""
-import json,hashlib,shutil,sys,subprocess
+import json,hashlib,sys,subprocess
 from pathlib import Path
 import argparse
+from freeze import freeze_unit
 ap=argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--repo',type=Path,required=True);ap.add_argument('--worktree',type=Path,required=True);ap.add_argument('--evidence',type=Path,required=True)
 a=ap.parse_args();R=a.repo;W=a.worktree;O=a.evidence;REF=R/'out/t3613/RESTORED'
@@ -28,8 +29,7 @@ comparison=dict(reference_sha256=d['reference_sha256'],candidate_sha256=d['sha25
 save(O/'comparison.json',comparison)
 receipts=O/'receipts';receipts.mkdir(exist_ok=True);rows=[]
 for u in m['units']:
- dest=receipts/(u['name']+'.receipt.json');shutil.copyfile(u['receipt'],dest)
- assert sha(dest)==sha(u['receipt']);rows.append(dict(name=u['name'],path=str(dest),sha256=sha(dest),object=u['object'],object_sha256=sha(u['object'])))
+ rows.append(freeze_unit(u,O))
 save(O/'receipt-index.json',rows)
 files=[dict(path=str(p),sha256=sha(p),bytes=p.stat().st_size) for p in sorted(O.iterdir()) if p.is_file() and p.name!='review-isa-inputs.json']
 save(O/'review-isa-inputs.json',dict(task=d['task'],source_commit=d['source_commit'],nro=d['nro'],sha256=d['sha256'],elf=str(O/'switch-nx2.elf'),elf_sha256=sha(O/'switch-nx2.elf'),files=files,receipts=rows,unique_forget_handle_provider=providers,review='PENDING',ISA='PENDING',graphics='NOT_VALIDATED',FTP=False))

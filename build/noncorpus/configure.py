@@ -144,7 +144,7 @@ def main():
                 compiled_commit = previous_receipt['sources'][0]['commit']
                 invoke[invoke.index('--source-commit')+1] = compiled_commit
                 reused = True
-        units.append(dict(name=unit_name, source=source, source_sha256=sha(s/path), object=str(obj), depfile=str(dep), receipt=str(receipt), command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
+        units.append(dict(variable_object=path.name in ['lift_async_present.c','lift_videoout.c','lift_videocore_bridge.c','backend.cpp'], name=unit_name, source=source, source_sha256=sha(s/path), object=str(obj), depfile=str(dep), receipt=str(receipt), command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
     variant = dict(cfg['variant'], overlap_diagnostic=a.overlap_diagnostic, name=a.variant, async_present='ON' if a.variant == 'async' else 'OFF')
     manifest = dict(source_commit=commit, config_sha256=sha(cfgpath), reference_sha256=cfg['reference_nro_sha256'], variant=variant, link_role_map={'lift_async_present_off.o': 'lift_async_present_on.o'} if a.variant == 'async' else {}, units=units, blockers=problems, complete=False, required_symbols=cfg['required_symbols'], corpus_regenerated=False, historical_objects_selected=False)
     save(e/'configured-inputs.json', manifest)
