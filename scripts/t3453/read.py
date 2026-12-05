@@ -14,9 +14,9 @@ def attempt(f):
  except (ValueError,KeyError,TypeError,OSError,AssertionError,StopIteration)as e:return dict(available=False,reason=str(e))
 bank=json.loads((O/'producer/tests.json').read_text());results=[]
 for case in bank['cases']:
- d=Path(case['log']).parent;raw=(d/'emergency.log').read_text();cid=int(case['result']['capture']);gen=int(case['result']['generation'])
+ d=Path(case['log']).parent;raw=(d/'t8-telemetry.log').read_text();cid=int(case['result']['capture']);gen=int(case['result']['generation'])
  originals={str(p):sha(p)for p in d.iterdir()if p.is_file()}
- spec=dict(build='1'*32,run='2'*32,marker=dict(tramo=1,timestamp_ns=cid),capture=cid,generation=gen,phase='joint',epoch=3,session_log=str(d/'emergency.log'),overlay_log=str(d/'emergency.log'),joint_trace=str(d/'joint-main.jsonl'),frame_trace=str(d/'frame-cpu-waits.jsonl'),tickets_trace=str(d/'r0v3-1000000000.bin.tickets.json'),segments_trace=str(d/'r0v3-1000000000.bin.segments.json'),cp_binding_role=2,image_run=str(d))
+ spec=dict(build='1'*32,run='2'*32,marker=dict(tramo=1,timestamp_ns=cid),capture=cid,generation=gen,phase='joint',epoch=3,session_log=str(d/'t8-telemetry.log'),overlay_log=str(d/'emergency.log'),joint_trace=str(d/'joint-main.jsonl'),frame_trace=str(d/'frame-cpu-waits.jsonl'),tickets_trace=str(d/'r0v3-1000000000.bin.tickets.json'),segments_trace=str(d/'r0v3-1000000000.bin.segments.json'),cp_binding_role=2,image_run=str(d))
  # Native scene/cuts, mixed presentation log and OFF telemetry all originate
  # in this one producer process. Only final NRO binding belongs to composition.
  identity={k:spec[k]for k in ('build','run','marker','phase','epoch','generation')}
