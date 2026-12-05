@@ -45,6 +45,7 @@ def main():
     config=json.loads((old/'configuration.json').read_text());original=old/'libguest_profiler_switch.a'
     assert sha(original)==config['library_sha256']=='858187e103fa22767be0ed3735867f8a4d73fdc36663c4550e7473dd2ea315bf'
     assert (config['enabled'],config['depth'],config['records'],config['delay_seconds'],config['duration_seconds'],config['hz'])==(False,512,8192,180,45,100)
+    assert sha(R/'out/t1205/switch/commands.json')=='ac97dcf2be229bbd292dd389080fb422544ae2a0d268386694ba4d47754c5465'
     flags=json.loads((R/'out/t1205/switch/commands.json').read_text())['flags']
     flags=[x for x in flags if not x.startswith('-I')]+['-I'+str(src/P),'-I'+str(src/'runtime/bare'),'-I/opt/devkitpro/libounce/include','-I/opt/devkitpro/portlibs/switch/include']
     rows=[]; sdk={}
@@ -94,6 +95,7 @@ def main():
     for n in ['libgcc.a','unwind-dw2.o','baseline.o','original.o','receipt.json','members.json','isa.dis']:
         dest=o/'libgcc'/n;dest.parent.mkdir(exist_ok=True);shutil.copy2(libwork/n,dest)
     save(o/'receipt.json',dict(status='PASS_TARGETED_REBUILD',profiler=rows,profiler_sha256=sha(library),sources=sources,sdk_dependencies=sdk,toolchain_sha256=sha(Path(TC+'gcc')),libgcc=lr,libgcc_recipe_sha256=sha(HERE/'libgcc/build.py'),configuration=config,contracts='QEMU capture modes 0..4 and GPR/SIMD/NZCV/FPCR/FPSR ABI modes 0..1 PASS',limitations='SDK headers pinned by bytes, not rebuilt; baseline executable equality and member isolation do not reproduce SDK compiler build. No Switch graphical or final-link validation. Debug paths can differ.'))
+    run(['python3',HERE/'verify.py',o])
     print('PASS targeted profiler OFF (4 members), QEMU contracts, libgcc (1/408 replaced)',flush=True)
 
 if __name__=='__main__': main()
