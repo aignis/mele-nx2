@@ -534,11 +534,12 @@ int lift_videoout_dispatch_op(unsigned operation,const char *name,const uint64_t
     before taking the gate; it cannot wait for itself through close/backpressure. */
  static pthread_mutex_t admission=PTHREAD_MUTEX_INITIALIZER;
  const int experiment=lift_async_present_enabled();
- if(experiment && lift_vc_is_cp_thread()){*ret=VO_E_INVALID_VALUE;return 1;}
- if(experiment){pthread_mutex_lock(&admission);lift_async_present_drain();}
+ const int serialize=experiment && (operation==LIFT_OP_sceVideoOutOpen || operation==LIFT_OP_sceVideoOutClose || operation==LIFT_OP_sceVideoOutRegisterBuffers || operation==LIFT_OP_sceVideoOutUnregisterBuffers || operation==LIFT_OP_sceVideoOutSubmitChangeBufferAttribute || operation==LIFT_OP_sceVideoOutSubmitFlip || operation==LIFT_OP_sceVideoOutSubmitEopFlip || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffers || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload);
+ if(serialize && lift_vc_is_cp_thread()){*ret=VO_E_INVALID_VALUE;return 1;}
+ if(serialize){pthread_mutex_lock(&admission);lift_async_present_drain();}
  lift_mutex_lock(&g_vo_lock);
  int handled=videoout_dispatch_locked(name,a,ret,operation);
  lift_mutex_unlock(&g_vo_lock);
- if(experiment)pthread_mutex_unlock(&admission);
+ if(serialize)pthread_mutex_unlock(&admission);
  return handled;
 }

@@ -21,6 +21,7 @@ def build(name,old,src,extra=[]):
   if x in ['-o','-MF']:
    cmd.extend([x,str(obj if x=='-o' else dep)]);i+=2;continue
   if x==h['sources'][0]['local_path']:x=str(source)
+  elif x in maps:x=maps[x]
   elif x.startswith('-I'):
    d=x[2:]
    if any(p.startswith(d.rstrip('/')+'/') for p in maps):x='-I'+str(W/'inputs'/d.lstrip('/'))
@@ -28,6 +29,7 @@ def build(name,old,src,extra=[]):
   cmd.append(x);i+=1
  if '-MF' not in cmd:cmd+=['-MMD','-MF',str(dep)]
  newinclude=W/'source/runtime/switch/source';newinclude.mkdir(parents=True,exist_ok=True);(newinclude/'lift_async_present.h').write_bytes(blob(rev,'runtime/switch/source/lift_async_present.h'))
+ inputs.append(m._record_git_file_before(str(R),rev,'runtime/switch/source/lift_async_present.h',str(newinclude/'lift_async_present.h')))
  cmd[1:1]=['-I'+str(newinclude)]+extra
  rec,rc,out,err=m.compile_with_receipt(object_path=str(obj),receipt_path=str(O/(name+'.o.receipt.json')),command=cmd,source_repo=str(R),source_commit=rev,sources=[(src,str(source))],depfile=str(dep))
  (O/(name+'.log')).write_text(out+err)
@@ -45,5 +47,7 @@ for name,old,src,extra in [
  ('lift_videocore_bridge','t2309-f3/lift_videocore_bridge.o.receipt.json','runtime/switch/source/lift_videocore_bridge.c',[]),
  ('lift_async_present_off','t2309-f3/lift_videoout.o.receipt.json','runtime/switch/source/lift_async_present.c',[]),
  ('lift_async_present_on','t2309-f3/lift_videoout.o.receipt.json','runtime/switch/source/lift_async_present.c',['-DLIFT_EXPERIMENT_ASYNC_PRESENT=1']),
- ('backend.cpp','t3179/backend.cpp.o.receipt.json','renderer/base133/layers/01/backend.cpp',[])]:rows.append(build(name,old,src,extra))
+ ('backend.cpp','t3179/backend.cpp.o.receipt.json','renderer/base133/layers/01/backend.cpp',[])]:
+ if len(sys.argv)>3 and name not in sys.argv[3:]:continue
+ rows.append(build(name,old,src,extra))
 (O/'objects.json').write_text(json.dumps(dict(commit=rev,objects=[x['object'] for x in rows],base='T3597 selected F4+Blackbox; replacements only, CP T3606 untouched',guest_memory='UNPROTECTED: indirect/ASC/descriptors/resources/imported memory',limits='No NRO, ELF, graphics or performance validation'),indent=2))

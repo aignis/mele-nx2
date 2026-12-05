@@ -53,9 +53,11 @@ int lift_async_present_submit(const LiftAsyncPresent *value,LiftAsyncComplete do
  pthread_mutex_unlock(&mutex);return 0;
 }
 void lift_async_present_drain(void){
+ if(servicing || lift_vc_is_cp_thread()){fprintf(stderr,"T3609 invalid coordinator drain from CP/service\n");abort();}
  pthread_mutex_lock(&mutex);while(busy)pthread_cond_wait(&cv,&mutex);pthread_mutex_unlock(&mutex);
 }
 void lift_async_present_close(void){
+ if(servicing || (created && lift_vc_is_cp_thread())){fprintf(stderr,"T3609 invalid coordinator close from CP/service\n");abort();}
  pthread_mutex_lock(&mutex);stopping=1;pthread_cond_broadcast(&cv);int join=created;created=0;pthread_mutex_unlock(&mutex);
  if(join)pthread_join(worker,NULL);
 }
