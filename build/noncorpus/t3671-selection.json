@@ -3,7 +3,7 @@
     "receipt": "/mnt/v/masseffect/me1-sw2/out/t3179/t3039_cpu_sample.o.receipt.json",
     "files": [
       {
-        "path": "runtime/switch/source/selected/t3670/t3039/cpu_sample.cpp",
+        "path": "runtime/switch/source/selected/t3670/t3039/t2736/cpu_sample.cpp",
         "sha256": "b167785a199a4034f0a9b523214a235920d323fb56f85bd0b694fcfc1d4639f8",
         "upstream": "runtime/switch/source/t2736/cpu_sample.cpp",
         "commit": "c9c2285594cae4c1e9c90ceb191421e46f8eaadb"
@@ -51,7 +51,7 @@
         "commit": "c9c2285594cae4c1e9c90ceb191421e46f8eaadb"
       },
       {
-        "path": "runtime/switch/source/selected/t3670/t3039/segments.inc",
+        "path": "runtime/switch/source/selected/t3670/t3039/t2736/segments.inc",
         "sha256": "4594b9e56818c0351944b871273f1292f4c93e797bf78429aa349873adfc4523",
         "upstream": "runtime/switch/source/t2736/segments.inc",
         "commit": "c9c2285594cae4c1e9c90ceb191421e46f8eaadb"
@@ -63,7 +63,7 @@
         "commit": "c9c2285594cae4c1e9c90ceb191421e46f8eaadb"
       },
       {
-        "path": "runtime/switch/source/selected/t3670/t3039/breakdown.inc",
+        "path": "runtime/switch/source/selected/t3670/t3039/t2736/breakdown.inc",
         "sha256": "93371f00fda922e6c5f6fa7003b010c96ee311f8d3c7159da984da3fe5f367fa",
         "upstream": "runtime/switch/source/t2736/breakdown.inc",
         "commit": "c9c2285594cae4c1e9c90ceb191421e46f8eaadb"

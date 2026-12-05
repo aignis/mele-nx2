@@ -7550,15 +7550,13 @@
       "name": "lift_trace_capture_switch.o"
     },
     {
-      "source": "runtime/switch/source/selected/t3670/t3039/cpu_sample.cpp",
+      "source": "runtime/switch/source/selected/t3670/t3039/t2736/cpu_sample.cpp",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
       "name": "t3039_cpu_sample.o",
       "flags_template": [
         "-I{source}/runtime/switch/source/selected/t3670/t3039",
-        "-DT3367_BLACKBOX_GUARD=1",
-        "-DR0V3_SOURCE_COMMIT=\"a4bee97efd698fe5cb98cd54da61a262ca40d6dd\"",
         "-I{source}/renderer/base133/layers/01",
         "-I{overlay}",
         "-I{source}/renderer/base133/layers/01",
@@ -7617,8 +7615,6 @@
         "-I/opt/devkitpro/portlibs/switch2/include",
         "-mno-outline-atomics",
         "-D__SWITCH2__",
-        "-include",
-        "{source}/renderer/base133/layers/02/t8_guest_memory.h",
         "-DT292_BUFFER_GC=1",
         "-DT292_BUDGET_MIB=0",
         "-DME1_HOST_IMPORT_BUFFERS=1",
@@ -7820,7 +7816,6 @@
     "runtime/switch/source/selected/t3670/lift_off_bench/lift_session.h": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1",
     "runtime/switch/source/selected/t3670/lift_capture_exit/lift_capture_exit.c": "43947e75433d2c33738a75055f57aacba6be842d9a5577763f70a9b643007fc9",
     "runtime/switch/source/selected/t3670/lift_capture_exit/lift_capture_exit.h": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c",
-    "runtime/switch/source/selected/t3670/t3039/cpu_sample.cpp": "b167785a199a4034f0a9b523214a235920d323fb56f85bd0b694fcfc1d4639f8",
     "runtime/switch/source/selected/t3670/t3039/t8_guest_memory.h": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
     "runtime/switch/source/selected/t3670/t3039/lift_capture_exit.h": "ef0bed001645379221be7f09abdf6a4406db7570b56ce5f81999eb3f9b700aff",
     "runtime/switch/source/selected/t3670/t3039/t3039_sample.h": "ee8d5807f637b641b4c5c643218e69511ab95e3611769d0ffe256b269235d8e3",
@@ -7828,9 +7823,7 @@
     "runtime/switch/source/selected/t3670/t3039/t3157_hooks.h": "89270fcbf6d3c5d10d879d66da72d05b8affcb977116934361f817e3f0eb1287",
     "runtime/switch/source/selected/t3670/t3039/t3157_accounting.h": "787fe83e9e3056047a26c171dcf3909172ab719a48d07d3279073fae2ef0d0d1",
     "runtime/switch/source/selected/t3670/t3039/lift_2c0.h": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890",
-    "runtime/switch/source/selected/t3670/t3039/segments.inc": "4594b9e56818c0351944b871273f1292f4c93e797bf78429aa349873adfc4523",
     "runtime/switch/source/selected/t3670/t3039/t3116_segments.h": "d06b37e422d67057423e4dc8de805629ec7fc86e59124be91a483667d5e329ad",
-    "runtime/switch/source/selected/t3670/t3039/breakdown.inc": "93371f00fda922e6c5f6fa7003b010c96ee311f8d3c7159da984da3fe5f367fa",
     "runtime/switch/source/selected/t3670/nro_filelist.S": "4f9b664240625e50175d9da50f1fb575abcc53bb30ca0f9503aa719b96903cdb",
     "runtime/switch/source/selected/t3670/runtime_lift/runtime_lift.c": "861ba2a734c51461c464a7b09b7d2acd81e241bd205befc82a114ec260519f54",
     "runtime/switch/source/selected/t3670/runtime_lift/partial-mode.h": "16786ce949500b745f1c886d4b239c5b9ba69ff5407d94081680960a20b1de24",
@@ -7851,7 +7844,10 @@
     "runtime/switch/source/selected/t3670/lift_overlay/lift_overlay.h": "05a0d4f3fafad3d1d831ade5dbbe4170ba086b0e24e54928597f0a4cc1cb0c3b",
     "runtime/switch/source/selected/t3670/lift_overlay/lift_capture_context.h": "20fd9ada8b4b24b31ebf467b44af92f88942e984b6869a5eb5c9d8ac4d83d995",
     "runtime/switch/source/selected/t3670/lift_overlay/lift_capture_exit.h": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c",
-    "runtime/switch/source/selected/t3670/lift_overlay/lift_session.h": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+    "runtime/switch/source/selected/t3670/lift_overlay/lift_session.h": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1",
+    "runtime/switch/source/selected/t3670/t3039/t2736/cpu_sample.cpp": "b167785a199a4034f0a9b523214a235920d323fb56f85bd0b694fcfc1d4639f8",
+    "runtime/switch/source/selected/t3670/t3039/t2736/segments.inc": "4594b9e56818c0351944b871273f1292f4c93e797bf78429aa349873adfc4523",
+    "runtime/switch/source/selected/t3670/t3039/t2736/breakdown.inc": "93371f00fda922e6c5f6fa7003b010c96ee311f8d3c7159da984da3fe5f367fa"
   },
   "renderer_header_aliases": {
     "video_core/amdgpu/liverpool.h": "renderer/base133/base/video_core/amdgpu/liverpool.h",
