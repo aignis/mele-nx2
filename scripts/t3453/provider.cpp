@@ -3,7 +3,7 @@
 #include "t8_frame_profile.h"
 #include "lift_2c0.h"
 extern "C" {
-void bank_publish(unsigned elapsed){static uint64_t id=0,host=0;static unsigned steps=0;while(steps<=elapsed/5000){for(unsigned n=0;n<13;++n){bool success=n!=12,blank=n==10||n==11;LiftVcProfile p{};p.frames=success?1:0;if(success&&!blank)++host;++id;assert(T8::Profile::snapshots.PublishOutcome(p,1,id,1,1,id,blank,success,host));}++steps;}}
+void bank_publish(unsigned elapsed){static uint64_t id=0,host=0;static unsigned steps=0;while(steps<=elapsed/5000){for(unsigned n=0;n<13;++n){bool success=n!=12,blank=n==10||n==11;LiftVcProfile p{};p.frames=success?1:0;if(success&&!blank)++host;++id;assert(T8::Profile::snapshots.PublishOutcome(p,0,0,0,1,id,blank,success,host));}++steps;}}
 int lift_vc_presentation_snapshot(LiftVcPresentationSnapshot*p){return T8::Profile::snapshots.ReadPresentation(*p);}
 int lift_vc_profile_snapshot(LiftVcProfile*p){return T8::Profile::snapshots.Read(*p);}
 int lift_vc_profile_error_snapshot(LiftVcProfileError*p){*p={};return 0;}
@@ -28,6 +28,6 @@ extern "C" uint64_t bank_image_sequence(){LiftVcPresentationSnapshot p{};T8::Pro
 extern "C" void bank_joint_publish(){
  static uint64_t trace_id;LiftVcPresentationSnapshot p{};T8::Profile::snapshots.ReadPresentation(p);
  LiftVcProfile f{};f.frames=1;++trace_id;
- assert(T8::Profile::snapshots.PublishOutcome(f,2,trace_id,1,1,p.last_sequence+1,false,true,p.host_sequence+1));
+ assert(T8::Profile::snapshots.PublishOutcome(f,1,trace_id,1,1,p.last_sequence+1,false,true,p.host_sequence+1));
 }
 extern "C" void bank_present_start(){T3059::Start("present-waits.jsonl");T3059::Mark();}
