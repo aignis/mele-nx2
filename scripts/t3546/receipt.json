@@ -1,0 +1,78 @@
+{
+  "task": "T3546",
+  "decision": "PARK_CLEAR_DIRECT_F4_REGRESSION_NO_EXTENSION",
+  "completed_legs": 2,
+  "ns_tree_traversal": {
+    "f4": [
+      459.379421658
+    ],
+    "inline": [
+      1107.691731771
+    ]
+  },
+  "candidate_minus_control_percent": 141.127851955819,
+  "delta_ns_per_tree": 648.312310113,
+  "windows": [
+    {
+      "leg": 0,
+      "mode": "f4",
+      "timing": {
+        "kind": "timing",
+        "traversals": 36864,
+        "ns": 16934563,
+        "ns_per_traversal": 459.379421658,
+        "checksum": 6115682304,
+        "diagnostics": false
+      },
+      "elapsed_s": 225.33182560000023,
+      "binary_sha256": "9454b5cd6a5888a5799e73f749640b98a987f2579a5ac11a61a0ced3fceca063",
+      "stdout_sha256": "062c53ad7badb567d7441159ba29399b86f9983d6c701087eb862e0b846a81bc",
+      "clocks_sha256": "46e6395d96602472c6cf9cf90665b8593b23ccd874fc9b0cb5cef5470b1aa840",
+      "policy0_endpoint_khz": [
+        2016000,
+        1555200
+      ]
+    },
+    {
+      "leg": 1,
+      "mode": "inline",
+      "timing": {
+        "kind": "timing",
+        "traversals": 36864,
+        "ns": 40833948,
+        "ns_per_traversal": 1107.691731771,
+        "checksum": 6115682304,
+        "diagnostics": false
+      },
+      "elapsed_s": 226.13490979999915,
+      "binary_sha256": "602b8be475b97994b65f8b29327b8bb46e9a940fe605768dbe74a72374038df2",
+      "stdout_sha256": "273c3b8604515c082f8618b0475eacc74a73a6030b6d308c37722d48ce46de50",
+      "clocks_sha256": "6e36549a660a0eb825eb4f741198eefb5dc96fa601154c7c1d6f47c39a51f614",
+      "policy0_endpoint_khz": [
+        2016000,
+        2016000
+      ]
+    }
+  ],
+  "previous_result_preserved": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2980\\receipt.json",
+    "sha256": "c72713da180314e5a647fea9aae3bb739783c4d2949fec39062a46de6e2c292c",
+    "median_regression_percent": 168.9085593980202
+  },
+  "equivalence": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3538\\equivalence.json",
+    "sha256": "a2b89b6a5a7020da202f60781dd7b981bf21f5df129988ca183d7856a453ecf3"
+  },
+  "limits": [
+    "Early stopping for a large observed regression; no eight-pair or statistical acceptance claim.",
+    "Same full 1152 cases/functions/providers/effects, 32 repeats; checksums/context/memory assertions pass.",
+    "30s stabilization and CPU mask 1; frequency sampled only before/after, not held fixed.",
+    "ns per tree traversal measured with CLOCK_MONOTONIC_RAW, includes two reads and F4 native context bridge.",
+    "No whole-thread CPU ms/publication or physical Switch speed inference.",
+    "No expansion: >=30 percent reduction versus F4 not met; no NRO composition or modification."
+  ],
+  "early_stop": {
+    "path": "V:/masseffect/me1-sw2/out/t3546/early-stop.json",
+    "reason": "Stopped own supervisor during stabilization before leg 2; no remote t3546 process remained"
+  }
+}
