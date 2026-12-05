@@ -5,7 +5,7 @@ import subprocess,os,json,hashlib,shutil,re,time,argparse
 P=argparse.ArgumentParser();P.add_argument('--cache-identity',type=Path);P.add_argument('--root',default='/tmp/me1-build/t3639');P.add_argument('--output',default='/mnt/v/masseffect/me1-sw2/out/t3639');a=P.parse_args()
 T=Path(a.root);O=Path(a.output);H=Path('/home/icasula/e2-ouncevk-va-reserve-06d7dbd');R=Path('/home/icasula/e3-ouncevk');C='68c926c2a31b6cf05e7c10df814d878ef84247cf'
 if T.exists() or O.exists():raise SystemExit('Refuse existing root/output; choose fresh paths')
-T.mkdir(parents=True);O.mkdir(parents=True,exist_ok=True);S=T/'source';B=T/'build';env=dict(os.environ);env.update(CARGO_NET_OFFLINE='true',TMPDIR=str(T),RUSTUP_TOOLCHAIN='nightly-2026-07-02');env.pop('CARGO_TARGET_DIR',None);env['PATH']='/home/icasula/.cargo/bin:'+env['PATH']
+T.mkdir(parents=True);O.mkdir(parents=True,exist_ok=True);S=T/'source';B=T/'build';env=dict(os.environ);env.update(CARGO_NET_OFFLINE='true',TMPDIR=str(T),RUSTUP_TOOLCHAIN='nightly-2026-07-02');env.pop('CARGO_TARGET_DIR',None);env['PATH']=str(H/'cargo/bin')+':'+env['PATH'];env.update(CARGO_HOME=str(H/'cargo'),RUSTUP_HOME=str(H/'rustup'))
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(n,d): (O/n).write_text(json.dumps(d,indent=2)+'\n')
 lock=json.loads((Path(__file__).parent/'inputs.lock.json').read_text())
@@ -58,5 +58,6 @@ run(['python3',Path(__file__).parent/'audit.py',T,O],'audit')
 run(['python3',Path(__file__).parent/'verify_sources.py',S,C,O],'source-identity')
 save('result.json',dict(commit=C,library_sha256=sha(lib),library_bytes=lib.stat().st_size,seconds=time.time()-start,exports_identical=True,git_sha1=(B/'src/git_sha1.h').read_text(),old_git_sha1=(H/'src/build/native-headless/src/git_sha1.h').read_text(),limits=['SDK pinned by bytes; SDK source commit unavailable','Host generators rebuilt from the declared driver commit; system LLVM and SDK retained by hash']))
 print('PASS',sha(lib),flush=True)
+
 
 
