@@ -7176,7 +7176,10 @@
       "profile": "renderer",
       "status": "tracked",
       "reason": null,
-      "name": "src__video_core__buffer_cache__buffer_cache.cpp.o"
+      "name": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "extra_flags_template": [
+        "-I{source}/renderer/base133/fallback-f952"
+      ]
     },
     {
       "source": "renderer/base133/layers/01/fault_manager.cpp",
@@ -7207,7 +7210,10 @@
       "profile": "renderer",
       "status": "tracked",
       "reason": null,
-      "name": "src__video_core__amdgpu__liverpool.cpp.o"
+      "name": "src__video_core__amdgpu__liverpool.cpp.o",
+      "extra_flags_template": [
+        "-I{source}/renderer/base133/fallback-f952"
+      ]
     },
     {
       "source": "renderer/base133/base/video_core/amdgpu/tiling.cpp",
@@ -7702,5 +7708,15 @@
       "/home/icasula/e3-t5-f952-20261123/upstream/src"
     ],
     "policy": "Selected T3602 effective options and search order. Header aliases use current commit bytes. External header dependencies use exact historical pins; async OFF selected separately. Virtual macro paths preserved."
+  },
+  "renderer_final_fallback": {
+    "path": "renderer/base133/fallback-f952",
+    "applies_to": [
+      "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "src__video_core__amdgpu__liverpool.cpp.o"
+    ],
+    "position": "last include",
+    "recommendation": "T3646",
+    "existing_providers_replaced": false
   }
 }
