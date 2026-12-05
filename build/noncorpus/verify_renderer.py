@@ -14,9 +14,12 @@ manifest = load(O/'configured-inputs.json')
 here = Path(__file__).resolve().parent
 delivery_config = load(here/'config.json')
 snapshot_config = load(Path(manifest['units'][0]['object']).parents[1]/'source/build/noncorpus/config.json')
-for key in ('renderer_header_aliases', 'renderer_configuration_reference'):
-    assert delivery_config[key] == snapshot_config[key]
+for key in ('renderer_header_aliases', 'renderer_configuration_reference', 'renderer_final_fallback'):
+    assert delivery_config.get(key) == snapshot_config.get(key)
 assert delivery_config['profiles']['renderer'] == snapshot_config['profiles']['renderer']
+def renderer_roles(cfg):
+    return [(u['name'], u['source'], u.get('extra_flags_template', [])) for u in cfg['sources'] if u['profile'] == 'renderer']
+assert renderer_roles(delivery_config) == renderer_roles(snapshot_config)
 delivery_commit = subprocess.check_output(['git', '--git-dir='+str(R/'.git'), 'rev-parse', args.delivery_ref], text=True).strip()
 assert not subprocess.check_output(['git', '--git-dir='+str(R/'.git'), 'diff', '--name-only', manifest['source_commit'], delivery_commit, '--', 'renderer', 'runtime', 'third_party']).strip(), 'delivery sources changed after tested snapshot'
 units = [u for u in manifest['units'] if u['source'].startswith('renderer/')]
@@ -46,7 +49,7 @@ assert len(providers) == 1
 required = ['renderer/base133/layers/01/t3157_hooks.h', 'renderer/base133/layers/01/t3018_profile.h', 'renderer/base133/base/common/types.h']
 assert all(path in headers for path in required), [path for path in required if path not in headers]
 registry = load(here/'providers.json'); assert not registry['pending']
-result = dict(status='PASS_RENDERER_CONFIGURATION_AND_INPUT_ABI_ONLY', source_commit=manifest['source_commit'], units=105, objects=proofs, unique_dependency_paths=len(headers), shared_control_abi=abi, snapshots_bytes=0x480, snapshot_consumers=snapshots, unique_strong_presentation_provider=providers, required_header_identity={path:next(iter(headers[path])) for path in required}, provider_registry_sha256=sha(here/'providers.json'), linked_providers=registry['providers'], pending=['complete source build', 'final clean link and control comparison', 'check_nro and final relocated ISA'], full_build=False, corpus_regenerated=False)
+result = dict(status='PASS_RENDERER_CONFIGURATION_AND_INPUT_ABI_ONLY', source_commit=manifest['source_commit'], units=105, objects=proofs, unique_dependency_paths=len(headers), shared_control_abi=abi, snapshots_bytes=0x480, snapshot_consumers=snapshots, unique_strong_presentation_provider=providers, required_header_identity={path:next(iter(headers[path])) for path in required}, provider_registry_sha256=sha(here/'providers.json'), bound_providers=registry['providers'], pending=['complete source build', 'final clean link and control comparison', 'check_nro and final relocated ISA'], full_build=False, corpus_regenerated=False)
 result['delivery_commit'] = delivery_commit
 result['delivery_source_and_effective_renderer_configuration_equivalent'] = True
 (O/'renderer-contract.json').write_text(json.dumps(result, indent=2)+'\n')

@@ -7549,8 +7549,7 @@
     }
   ],
   "unresolved": [
-    "Renderer compile/ABI contract must be validated against selected T3602 configuration",
-    "Final clean link, comparison with a09f313e, check_nro and final relocated ISA pending renderer header closure"
+    "Hito #164 pending: complete source build, final clean link/control comparison, check_nro and final relocated ISA"
   ],
   "pins": {
     "runtime/switch/frozen_aux/selected/dispatch_gen_patched.c": "5bc51de691368406243d3541627469e19cd7a5e1473c3826ddf9dbbec669ea59",
@@ -7718,5 +7717,6 @@
     "position": "last include",
     "recommendation": "T3646",
     "existing_providers_replaced": false
-  }
+  },
+  "renderer_configuration_closed_by": "T3650"
 }

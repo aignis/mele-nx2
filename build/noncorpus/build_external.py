@@ -13,7 +13,7 @@ manifest = json.loads((a.evidence/'configured-inputs.json').read_text())
 prefix, expected = ('third_party/noncorpus/', 82) if a.group == 'external' else ('renderer/', 105)
 units = [u for u in manifest['units'] if u['source'].startswith(prefix)]
 assert len(units) == expected
-command = ['ninja', '-C', str(a.build), '-j'+str(a.jobs), '-k0', *[u['object'] for u in units]]
+command = ['ninja', '-d', 'keepdepfile', '-C', str(a.build), '-j'+str(a.jobs), '-k0', *[u['object'] for u in units]]
 environment = dict(os.environ)
 if a.object_cache:
     cache_receipt = json.loads((a.object_cache/'receipt.json').read_text())
