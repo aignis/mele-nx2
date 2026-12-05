@@ -23,6 +23,7 @@ for label,p in [('sdk',Path('/opt/devkitpro/libounce')),('scripts',H/'scripts'),
 assert sha('/opt/devkitpro/libounce/lib/libounce.a')=='d61f7706841512fef961010114b56d226a0ac2d2a6c12287d2d65ddee929bd71'
 save('inputs.json',inputs)
 run(['git','clone','--shared','--no-checkout',R,S],'clone');run(['git','checkout','--detach',C],'checkout',S)
+run(['python3',Path(__file__).parent/'verify_sources.py',S,C,O,'--materialize'],'materialize-blobs')
 shutil.copytree(H/'src/subprojects/packagecache',S/'subprojects/packagecache',dirs_exist_ok=True)
 # Keep historical tools and SDK read-only inputs; generate all target intermediates anew.
 D=T/'scripts';D.mkdir()

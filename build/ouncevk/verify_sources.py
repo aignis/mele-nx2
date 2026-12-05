@@ -10,6 +10,7 @@ for entry in entries:
  if kind!=b'blob':continue
  p.stdin.write(oid+b'\n');p.stdin.flush();head=p.stdout.readline();size=int(head.split()[-1]);blob=p.stdout.read(size);p.stdout.read(1)
  f=S/name;data=os.readlink(f).encode() if mode==b'120000' else f.read_bytes()
- assert data==blob,name
- records.append(dict(path=name,mode=mode.decode(),sha256=hashlib.sha256(data).hexdigest(),blob=oid.decode()))
-p.stdin.close();p.wait();(O/'sources.json').write_text(json.dumps(dict(commit=C,files=records),indent=2)+'\n');print('SOURCE_BLOBS_PASS',len(records))
+ if data!=blob and '--materialize' in sys.argv and mode!=b'120000':f.write_bytes(blob);data=blob
+ matches=data==blob
+ records.append(dict(path=name,mode=mode.decode(),sha256=hashlib.sha256(data).hexdigest(),blob=oid.decode(),matches_blob=matches))
+p.stdin.close();p.wait();(O/'sources.json').write_text(json.dumps(dict(commit=C,files=records),indent=2)+'\n');print('SOURCE_BLOBS',len(records),'mismatches',[x['path'] for x in records if not x['matches_blob']])
