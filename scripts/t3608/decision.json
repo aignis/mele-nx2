@@ -1,0 +1,126 @@
+{
+  "task": "T3608",
+  "deadline_madrid": "2026-12-05T15:44:00+01:00",
+  "status": "NO_PROVEN_NONTRIVIAL_ASYNC_GATE; EXPERIMENT_REQUIRES_EXPLICIT_RISK_DECISION",
+  "scope": "Only T3604 memory and four cycles. No implementation, instrumentation, compilation or CP repair changes.",
+  "predicate_assessment": [
+    {
+      "predicate": "Root owners valid; one owned GFX batch; no active ASC observed",
+      "verifiable_part": "T2004 copies and owns roots; Liverpool can observe idle under submit_mutex",
+      "missing": "Roots reference live indirects and resources; no-active-ASC does not certify GFX resource ownership or subsequent producers. No complete public per-image producer/owner certificate.",
+      "result": "REJECT as sufficient early-return condition"
+    },
+    {
+      "predicate": "No IndirectBuffer opcode in copied roots",
+      "verifiable_part": "Root packet bytes are captured",
+      "missing": "Direct draw/dispatch and descriptors can still reference mutable guest buffers/images and imported memory; checking roots does not establish transitive ownership. A full PM4/resource classifier would exceed a minimal existing condition.",
+      "result": "REJECT; no new classifier proposed"
+    },
+    {
+      "predicate": "T1285 enabled && !uncertain && Untouched(range)",
+      "verifiable_part": "Existing optional snapshot eligibility checks and bounded staging pool",
+      "missing": "Per-consumer preparation only; partial copies with exclusion/pressure paths. Untouched tracks recorded writer ranges, not a certificate that every future principal store or alias is excluded; does not cover all images, dirty ranges, indirect streams or ASC.",
+      "result": "REJECT as global memory guarantee"
+    },
+    {
+      "predicate": "Try-lock bridge/API + pending.empty or IsGpuIdle",
+      "verifiable_part": "Existing host serialization and instant CP-idle observation",
+      "missing": "Try-lock gives exclusion from API mutation, not guest CPU stores. Instant idle does not snapshot source image or promise future memory lifetime. cp_stopped is cancellation.",
+      "result": "REJECT as memory certificate; if relevant ticket already completed there is no remaining measured ticket interval to overlap"
+    },
+    {
+      "predicate": "Complete F4 preparation and retain an independent Frame through ready_tick/present_done before handoff",
+      "verifiable_part": "Upstream mechanism and existing output-slot ticks provide a design for later presentation",
+      "missing": "Without a guest resource ownership certificate, conservative source/GPU read completion must precede reuse. In any case F4 preparation has already waited the measured ticket.",
+      "result": "Does not produce a proven fast path for the 61.3722304ms ticket; any post-preparation presentation overlap is a different target and is not pursued"
+    },
+    {
+      "predicate": "Per-request proof of all dynamic input lifetime plus unchanged producer progress",
+      "verifiable_part": "A sufficient logical contract can be stated",
+      "missing": "No such complete certificate exists in the selected runtime. A boolean inferred from one counter or from root ownership is unsound.",
+      "result": "A fallback can reject uncertified requests, but no nontrivial accepted path is accredited from these sources"
+    }
+  ],
+  "four_cycle_disposition": [
+    {
+      "id": 1,
+      "risk": "A later principal submission waiting for the current flip label enters pending/global idle before the current flip can publish completion.",
+      "bounded_design": "Before returning admission, worker acquires the exact bridge and backend API serialization held by synchronous F4 present; acknowledge the handoff only after this boundary. Subsequent principal submit/register/invalidate encounters the same serialized boundary. Do not drain a freely growing shared pending list after returning without this handshake.",
+      "qualification": "This avoids introducing the later principal submit into that present; it retains a submit stall later and may eliminate the performance benefit. It is not a memory-store barrier and not a per-image producer proof."
+    },
+    {
+      "id": 2,
+      "risk": "ASC needs a later flag/GFX/callback but a new global FIFO barrier or retained producer lock prevents it.",
+      "bounded_design": "Preserve exactly the baseline producer/lock boundary rather than adding global epoch exclusion. Keep external producers and signal-only guest execution on their original paths; CP yields, round-robin and deferred callbacks remain runnable. Never queue every producer behind a waiting present service.",
+      "qualification": "Baseline bridge/API locking already excludes some API producers. Moving those same exclusions to a worker does not prove arbitrary ASC termination, but does not require the stronger future-admission freeze rejected by T3528. Any newly gated producer requires proof; otherwise fallback before publication. No existing dependency classifier can prove a more permissive fast path."
+    },
+    {
+      "id": 3,
+      "risk": "CP callback waits for its own ticket/idle.",
+      "bounded_design": "Run the complete waiting present on a separate host coordinator. CP callbacks remain nonblocking with respect to CP completion; retain SendCommand<true> capture lifetime inside the coordinator.",
+      "qualification": "Structurally avoidable; do not put WaitGpuIdle/pending.Wait inside SendCommand, including its inline gpu_id case."
+    },
+    {
+      "id": 4,
+      "risk": "Backpressure/close waits while holding locks required by the service; request or callback borrows dead stack.",
+      "bounded_design": "Reserve a bounded owned request before publication; worker alone acquires bridge/API locks; producer waits for handoff without those locks. Full queue chooses synchronous path before any async side effect, without retaining VO/render/bridge/API locks across the wait. Close joins only after unlocking shared producer locks.",
+      "qualification": "Structurally avoidable in a coherent delta. Preserve VO status/labels/event completion order; never enqueue then re-run synchronously as fallback (duplicate flip/completion)."
+    }
+  ],
+  "residual_memory_risk": [
+    "Copied roots survive but indirect bytes, descriptors, resource contents and ASC rings remain guest data. Principal can execute raw stores/free/reuse during the newly exposed interval. API locks do not intercept those stores.",
+    "Imported guest buffers may be read after CP completion by GPU. Mapping retention and QueueFlush do not ensure content immutability. Existing snapshot machinery does not certify complete coverage.",
+    "Holding principal until all dependent input has been consumed is a conservative fallback, but consumes the same ticket interval. No source-backed positive early-return predicate was found.",
+    "These are capability/correctness risks, not observed overwrite or deadlock in ME1. T3519 is an explicit suspended-ASC fixture, not evidence that the game uses that dependency."
+  ],
+  "experiment_for_orchestrator_consultation": {
+    "decision_needed": "If pursuing this candidate, ask the user to accept an isolated experiment with unproven guest input lifetime. Do not describe it as a guaranteed safe fallback design.",
+    "suggested_scope": "Separate opt-in variant over current F4+Blackbox; one pending owned request, baseline bridge/API handoff boundary, coordinator outside CP, retained CP drain and existing GPU fences, coherent delayed completion guest. All CP repair artifacts remain independent. No implementation authorized by this assessment.",
+    "residual_risks_to_disclose": "Stale/corrupted indirect or resource reads; guest address reuse before a deferred write; CP stall if a newly gated producer is required; labels/events published at the wrong point; increased stalls at next submit. Process crash/hang or corrupt output remain possible despite passing directed fixtures.",
+    "fallback_contract": "Choose sync before async publication whenever ownership/progress prerequisites are unknown. This guaranteed rule currently admits no useful general fast path. Any experimental bypass must be explicitly identified as unproven, not silently counted as a proven predicate.",
+    "directed_tests": [
+      {
+        "case": "Existing ASC counterexample",
+        "available": "out/t3522/cross_queue.py + worker-bank.json; T3519 closure/worker-bank; scripts/t2004/worker_bank.py",
+        "assertions": "Suspended queue-1 writer is not consumed/released after own ticket+callback; retained drain sees the completed write",
+        "status": "Historical PASS of detector/baseline only; not rerun and not an async candidate PASS"
+      },
+      {
+        "case": "Ownership and cancellation baseline",
+        "available": "scripts/t2004/worker_bank.py production worker extraction",
+        "assertions": "FIFO markers, independent tickets/flush, partial publication failure and cancellation join before owner release",
+        "status": "Existing fixture; apply to a future implementation, no new run now"
+      },
+      {
+        "case": "Newly exposed memory overwrite",
+        "available": "Extend existing fake PM4/worker fixture; new case not yet written",
+        "assertions": "Delay CP after admission; overwrite original roots (copy must hold), then mutate referenced indirect/payload and exercise guest address reuse. Either snapshot/owner contract protects the read or fast path rejects before returning",
+        "status": "Required directed coverage before experiment; no proof from root-only tests"
+      },
+      {
+        "case": "Cycle 1 and cycle 2 progress",
+        "available": "Extend existing suspended-writer worker fixture; new cases not yet written",
+        "assertions": "Next submission waits prior label; external ASC needs later CPU flag/callback/GFX. Timed completion, unchanged producer reachability and no early completion; both async and pre-publication sync fallback",
+        "status": "Required; historical fixture does not test the async admission handoff"
+      },
+      {
+        "case": "Cycle 3 and cycle 4 ownership/locks",
+        "available": "Existing worker/cancellation fixture plus future handoff harness; new cases not yet written",
+        "assertions": "CP-caller path cannot self-wait; full queue/close/cancel never hold a producer lock needed by service; no duplicate completion and no borrowed stack after return",
+        "status": "Required; no new instrumentation or harness created now"
+      },
+      {
+        "case": "Deferred GPU data and completion",
+        "available": "Existing Vulkan scheduler/slot code plus future selected-platform validation",
+        "assertions": "Keep imported-resource lifetime and source snapshot/label ordering through last GPU consumer, aliases and slot reuse",
+        "status": "CPU fixtures cannot prove Vulkan/guest correctness; Switch validation remains necessary if experiment is authorized"
+      }
+    ]
+  },
+  "bound": {
+    "ticket_envelope_ms_per_presentation": 61.3722304,
+    "credited_global_gain": null,
+    "constraint": "At most attributable ticket time hidden by independent useful principal CPU before next dependency, minus new stalls/costs. No addition of unrelated waits; no residual total or incompatible-window percentages. Handshake may move all waiting to the next API call."
+  },
+  "conclusion": "No useful fully verified asynchronous admission+sync fallback condition is established. Stop this source-only line without waiting for CP. Send the residual risks and directed-test prerequisites to the orchestrator for the experimental decision required by #887."
+}
