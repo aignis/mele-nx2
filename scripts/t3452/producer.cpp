@@ -28,6 +28,7 @@ extern "C" int __wrap_clock_gettime(clockid_t id,struct timespec* t){static std:
 struct Worker {std::mutex m;std::condition_variable cv;std::function<void()> job;bool stop=false;std::thread t;Worker():t([this]{std::unique_lock l(m);for(;;){cv.wait(l,[&]{return stop||bool(job);});if(stop)return;auto f=std::move(job);job={};l.unlock();f();l.lock();}}){}~Worker(){{std::lock_guard l(m);stop=true;}cv.notify_one();t.join();}void run(std::function<void()> f){std::promise<void> done;auto future=done.get_future();{std::lock_guard l(m);job=[&]{f();done.set_value();};}cv.notify_one();future.get();}};
 static Worker* frame_cp;
 extern "C" void bank_counts(unsigned*,unsigned*,unsigned*,unsigned*);
+extern "C" const char* lift_r0v3_status_text();
 static unsigned final_count;
 static void hud(uint64_t ms){
  char text[768]={};assert(lift_overlay_capture_lines(text,sizeof text,ms*1000000));assert(*text);
@@ -104,6 +105,7 @@ int main(int argc,char**argv){
  if(!arm_negative&&!missing)lift_off_bench_poll(101003);
  lift_off_bench_poll(132000);hud(132000);lift_r0v3_stop();
  LiftCaptureArm retained{};assert(lift_capture_cp_arm_snapshot(&retained));assert(retained.generation==lift_capture_reserved_generation());assert(retained.admitted==(arm_negative?0:3));assert(!lift_capture_exit_poll(132000));assert(final_count==1);lift_capture_exit_presented(132000);assert(lift_capture_exit_poll(134000)&&lift_capture_exit_poll(134001)&&final_count==1);
+ FILE*life=fopen("lifecycle.json","w");assert(life);fprintf(life,"{\"result_presented\":true,\"auto_exit\":true,\"closed\":%s,\"error\":%d,\"finalized\":%u}\n",lift_capture_exit_closed()?"true":"false",lift_capture_exit_error(),final_count);fclose(life);
  FILE*f=fopen("counters.json","w");fprintf(f,"{\"expected\":11,\"started\":11,\"finished\":11,\"opened\":0,\"finalize\":%u,\"error\":%d}\n",final_count,lift_capture_exit_error());fclose(f);puts("PASS real producer: expected=11 started=11 finished=11 opened=0 finalize=1");
 }
 
