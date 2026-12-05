@@ -1,0 +1,34 @@
+{
+  "task": "T3564",
+  "status": "PASS_THREE_LINKED_ISA",
+  "variants": [
+    {
+      "variant": "F4",
+      "nro_sha256": "a087f3b8b86755368fb76c36d386927a823f65748346a9dc96efd67bbc7d1be0",
+      "verdict": "/mnt/v/masseffect/me1-sw2/out/t3564/F4/verdict.json",
+      "verdict_sha256": "eccd9bfdd3f3e402ca8874c32ed59ccbab191b3d64605d03a61dc021e95b45c4",
+      "linked_executable_spans": 25,
+      "unchanged_inputs": 564,
+      "elf_nro_identical_executable_bytes": 114427176
+    },
+    {
+      "variant": "BLACKBOX",
+      "nro_sha256": "44072a5130d2fcbd34f6ceef544f91f3b228e3ccced339840d50ba8752e55e2d",
+      "verdict": "/mnt/v/masseffect/me1-sw2/out/t3564/BLACKBOX/verdict.json",
+      "verdict_sha256": "55078421390e69a43a840492d35c624fd361d190b75a1306e29c5234e37db4c0",
+      "linked_executable_spans": 25,
+      "unchanged_inputs": 564,
+      "elf_nro_identical_executable_bytes": 114423784
+    },
+    {
+      "variant": "F1",
+      "nro_sha256": "1eae7d72f98164d3b1bcde3912864687c532c76769c2748057851715953916bf",
+      "verdict": "/mnt/v/masseffect/me1-sw2/out/t3564/F1/verdict.json",
+      "verdict_sha256": "95d625946b564b49672372e377187163ca78e423abd6cc38307699e1dec68a56",
+      "linked_executable_spans": 25,
+      "unchanged_inputs": 564,
+      "elf_nro_identical_executable_bytes": 114426984
+    }
+  ],
+  "limits": "ISA gate only; no crash resolution, physical correctness/performance, ASC synchronization or full provenance claim."
+}
