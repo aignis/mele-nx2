@@ -1,0 +1,16 @@
+﻿"""Prepare E4 receipt without authorizing upload before exact-NRO review and ISA."""
+import hashlib,json
+from pathlib import Path
+R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3577';O.mkdir(exist_ok=True)
+def sha(p):
+ with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def bind(p):return dict(path=str(p),sha256=sha(p),bytes=p.stat().st_size)
+d=json.loads((R/'out/t3573/delivery.json').read_text());nro=Path(d['nro']);assert sha(nro)==d['sha256']=='63975d12c3f240b0cc829229dcad75d9d8e1b867db3a308b7318811a226ec8be'
+artifacts=['out/t3573/delivery.json','out/t3573/check_nro.log','out/t3573/link.log','out/t3573/interception.json','out/t3573/link-interception.txt','out/t3573/review-isa-inputs.json','out/t3573/source-verification.json','out/t3573/protected-after.json','out/t3567/lift_mutex_failure.o','out/t3567/lift_mutex_failure.o.receipt.json','out/t3567/handoff.json','out/t3567/qemu.log','out/t3567/test.elf']
+q=(R/'out/t3567/qemu.log').read_text();assert q.startswith('PASS success silent; two injected errors preserved; original abort decisions unchanged;')
+h=json.loads((R/'out/t3567/handoff.json').read_text());assert sha(R/'out/t3567/test.elf')==h['test_elf_sha256']
+receipt=dict(task='T3577',candidate_task='T3573',nro=bind(nro),composition_commit='e8230d33b9afea7f942f0966802fd9820e825353',base_sha256=d['base_sha256'],classification='DIAGNOSTIC_ONLY_NOT_RUNTIME_REPAIR',delivery_enabled=False,review=dict(status='PENDING',required_nro_sha256=d['sha256']),ISA=dict(status='PENDING',required_nro_sha256=d['sha256']),configuration=dict(cp_diagnostic='OFF',cfg='/switch/me1-r0v3.cfg',required_state='ABSENT',autonomy='Inherited corrected F4: 100 s autonomous interval, visible progress, data persistence and launcher return; an original fatal abort can still interrupt completion'),
+ evidence=[bind(R/p)for p in artifacts],directed_tests=dict(result=q.strip(),scope='E1 ARM64 QEMU injection at SVC boundary, not a physical kernel failure; no duplicated test run',linked_checks='Real mutexLock call reaches observer; 50 selected mutex instructions identical except BL relocations; original Result saved and returned; original svcBreak retained'),
+ collection=dict(terminal='/me1/runs/<build>/<run>/terminal.log',events=['mutex_failure: a=Result b=mutex c=owner d=requester','mutex_state: a=state b=state_valid c=tid d=caller','mutex_frame: a=index b=frame_pointer c=return_address','mutex_trace_end: a=frames b=stop c=12'],expected_abort='Original svcBreak may follow observer records. Missing RUN_END means incomplete run, not successful automatic closure.',fallback='First snapshot retained in global lift_mutex_failure for a possible crash dump; svcOutputDebugString best effort. Sink failure can leave terminal records absent.',trace_limit='At most 12 frame-pointer entries; frameless callers and concurrent memory changes limit completeness; only first failure retained'),
+ interpretation=dict(repair=False,performance_comparison_allowed=False,success='Collect original arbitration Result, mutex/owner/requester and bounded caller chain; diagnose root cause later',limits='No physical validation or root-cause repair proven; original abort is deliberately preserved'),FTP=False)
+(O/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print('Receipt prepared; delivery disabled pending exact-SHA review and ISA')
