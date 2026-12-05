@@ -1,0 +1,19 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "finished": true,
+  "complete": true,
+  "t_start": "2026-12-05T11:39:29.647098+00:00",
+  "runs": [
+    {
+      "source": "/me1/runs/91efb108039c9b15f6709e63734da608/1f8fd792542bc9eefc7e8dff96ac5f1e",
+      "destination": "/me1/runs-old/91efb108039c9b15f6709e63734da608/1f8fd792542bc9eefc7e8dff96ac5f1e",
+      "manifest": "V:\\masseffect\\me1-sw2\\out\\t3555\\manifest.sha256.json",
+      "manifest_sha256": "8d7b69306f6c3f321de72f856ee225262371f44fe0d9ecbec15d220ae6c5a18f",
+      "file_count": 21,
+      "total_bytes": 1856442,
+      "archived": true
+    }
+  ],
+  "t_end": "2026-12-05T11:40:04.493309+00:00"
+}

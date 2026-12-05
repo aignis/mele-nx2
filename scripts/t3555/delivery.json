@@ -1,0 +1,94 @@
+{
+  "task": "T3555",
+  "complete": true,
+  "runs": [
+    {
+      "task": "T3264",
+      "nro": "out\\t3264\\T3264-OFF-ME1.nro",
+      "nro_sha256": "92df15994906d3a939c3ea4fbbb4b57a7919f9cd1586b2e63cae67b8e746782f",
+      "build": "65178eb6e6ade5d7d99832f2025fa575",
+      "run": "950a732ea91cf6ba5c5aae38a816dbc8",
+      "remote": "/me1/runs/65178eb6e6ade5d7d99832f2025fa575/950a732ea91cf6ba5c5aae38a816dbc8",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3555\\collection\\trees\\0\\950a732ea91cf6ba5c5aae38a816dbc8",
+      "files": 17,
+      "bytes": 152678,
+      "last_terminal": "TERMINAL schema=1 build=65178eb6e6ade5d7d99832f2025fa575 run=950a732ea91cf6ba5c5aae38a816dbc8 anchor=0x000000000e50e700 seq=25 ns=330635043381120 tid=7682 slot=4 generation=6 event=svcBreak io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=none site=0x0000000000000000 caller=0x0000000000000000 arg0=0x0000000000000000 result=0x0000000000000000 returned=0 payload_length=84 truncated=0 payload= a=0x0000000000000001 b=0x0000000000000000 c=0x0000000000000000 d=0x000000000ece7254",
+      "last_session": "build=65178eb6e6ade5d7d99832f2025fa575 run=950a732ea91cf6ba5c5aae38a816dbc8 phase=CACHE_PREP phase=complete keys=252/252 prepared=252 rejected=0 failed=0 uncovered=unknown fallback=enabled",
+      "test_finished_basis": "P57 console in launcher confirmed by orchestrator; partial files retained",
+      "run_end": false
+    },
+    {
+      "task": "T3490",
+      "nro": "out\\t3490\\T3490-BLACKBOX-AUTO-ME1.nro",
+      "nro_sha256": "af2f789623005a4951752c05cb66d82a583bc5f001ee8337f4413cff2e65caee",
+      "build": "91efb108039c9b15f6709e63734da608",
+      "run": "1f8fd792542bc9eefc7e8dff96ac5f1e",
+      "remote": "/me1/runs/91efb108039c9b15f6709e63734da608/1f8fd792542bc9eefc7e8dff96ac5f1e",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3555\\collection\\trees\\1\\1f8fd792542bc9eefc7e8dff96ac5f1e",
+      "files": 21,
+      "bytes": 1856442,
+      "last_terminal": "TERMINAL schema=1 build=91efb108039c9b15f6709e63734da608 run=1f8fd792542bc9eefc7e8dff96ac5f1e anchor=0x000000000e50e700 seq=201 ns=330833784857408 tid=7687 slot=-1 generation=0 event=stderr_critical io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=none site=0x0000000000000000 caller=0x0000000000000000 arg0=0x0000000000000000 result=0x0000000000000000 returned=0 payload_length=10 truncated=0 payload= io_error=",
+      "last_session": "build=91efb108039c9b15f6709e63734da608 run=1f8fd792542bc9eefc7e8dff96ac5f1e phase=CACHE_PREP phase=uncovered_no_keys keys=0/0 prepared=0 rejected=0 failed=0 uncovered=unknown fallback=enabled",
+      "test_finished_basis": "P57 console in launcher confirmed by orchestrator; partial files retained",
+      "run_end": false
+    }
+  ],
+  "manifest": "V:\\masseffect\\me1-sw2\\out\\t3555\\manifest.sha256.json",
+  "cfg": {
+    "path": "/switch/me1-r0v3.cfg",
+    "state": "ABSENT",
+    "evidence": [
+      "collection/receipt.json RETR 550 File unavailable",
+      "crash-locations.json /switch listing exact name absent"
+    ],
+    "modified": false
+  },
+  "f1_uploaded": false,
+  "cp_config_installed": false,
+  "recipients": [
+    "E2/T3551",
+    "E1/T3554"
+  ],
+  "photo_observation": "T3490 OFF 1796139362/100 S; photo supplied by orchestrator",
+  "archive_receipt": "out/t3555/archive-blackbox.json",
+  "auxiliary_logs": {
+    "rex": "out/t3555/system-logs/trees/0/rex_stderr.log",
+    "rex_bytes": 0,
+    "kaidump": {
+      "remote": "/switch/KaiDump/KaiDump.log",
+      "local": "out\\t3555\\kaidump-log\\files\\0\\KaiDump.log",
+      "complete": true,
+      "verified": false,
+      "bytes": 77163,
+      "sha256": "fb60ce4695747ed0e07bbcb55e450c8524a188a3f8283d2582eee12ef3955bb2",
+      "expected": {},
+      "verification": "transfer_only"
+    },
+    "kaidump_size_verified": true,
+    "kaidump_note": "Export log for other games; no ME1 dump available in listed dumps directory",
+    "atmosphere_crash_reports": "550 Directory unavailable",
+    "inventory": "out/t3555/crash-dumps-inventory.json"
+  },
+  "verification": {
+    "run_files": 38,
+    "run_bytes": 2009120,
+    "remote_size_verified": true,
+    "local_sha256_rechecked": true,
+    "remote_hash_available": false,
+    "cfg_absent_listing": "out/t3555/crash-locations.json"
+  },
+  "archive": {
+    "control": {
+      "archived": false,
+      "error": "ValueError: Archive destination already exists: /me1/runs-old/65178eb6e6ade5d7d99832f2025fa575/950a732ea91cf6ba5c5aae38a816dbc8",
+      "evidence": "out/t3555/archive-collision.json",
+      "source_preserved": true
+    },
+    "blackbox": {
+      "receipt": "out/t3555/archive-blackbox.json",
+      "archived": true,
+      "destination": "/me1/runs-old/91efb108039c9b15f6709e63734da608/1f8fd792542bc9eefc7e8dff96ac5f1e"
+    }
+  },
+  "complete_scope": "Both local attempts preserved and verified; control archival blocked by existing destination; no performance completion asserted"
+}

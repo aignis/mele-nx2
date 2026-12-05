@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-12-05T11:38:42.937086+00:00",
+  "host": "192.168.1.36",
+  "remote_modified": false,
+  "directories": [
+    {
+      "remote": "/me1/runs-old/65178eb6e6ade5d7d99832f2025fa575",
+      "entries": [
+        "950a732ea91cf6ba5c5aae38a816dbc8",
+        "ccbca4d2c68bd0592509841fe856c989",
+        "ed35fec6812ca20ceffed1c164e50870"
+      ]
+    },
+    {
+      "remote": "/me1/runs/65178eb6e6ade5d7d99832f2025fa575",
+      "entries": [
+        "950a732ea91cf6ba5c5aae38a816dbc8"
+      ]
+    }
+  ]
+}

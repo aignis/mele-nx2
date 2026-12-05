@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-12-05T11:36:31.271458+00:00",
+  "host": "192.168.1.36",
+  "remote_modified": false,
+  "directories": [
+    {
+      "remote": "/switch/KaiDump/dumps",
+      "entries": [
+        "PICO PARK 2 [010035101E1CC000]"
+      ]
+    },
+    {
+      "remote": "/switch/logs/rex",
+      "entries": [
+        "rex_stderr.log"
+      ]
+    }
+  ]
+}
