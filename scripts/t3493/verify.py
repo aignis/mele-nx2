@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,subprocess
 R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3493';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
-backend=json.loads((O/'objects.json').read_text()); rebuilt=json.loads((O/'closure.json').read_text()); selected={r['member']:r for r in json.loads((R/'out/t3376/objects.json').read_text())['objects'] if r['enabled']==1};selected.update({r['member']:r for r in rebuilt});selected['backend.cpp.o']=backend
+backend=json.loads((O/'objects.json').read_text());backend['consumers']='Use delivery.json complete selection including four rebuilt consumers'; rebuilt=json.loads((O/'closure.json').read_text()); selected={r['member']:r for r in json.loads((R/'out/t3376/objects.json').read_text())['objects'] if r['enabled']==1};selected.update({r['member']:r for r in rebuilt});selected['backend.cpp.o']=backend
 family={'blackbox116.h','commands116.h','capture116.h','render116.h','t8_frame_profile.h','lift_vc_profile.h','t8_fps_hud.h'};seen={};proof=[]
 for member,row in selected.items():
  assert sha(row['path'])==row['sha256'];assert sha(row['receipt'])==row['receipt_sha256'];rec=json.loads(Path(row['receipt']).read_text())
