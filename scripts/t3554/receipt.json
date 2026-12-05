@@ -1,0 +1,115 @@
+{
+  "task": "T3554",
+  "status": "PASS_REPRODUCED_SPLIT_CLOCK_AND_MINIMAL_FIX",
+  "nro_sha256": "af2f789623005a4951752c05cb66d82a583bc5f001ee8337f4413cff2e65caee",
+  "selection_sha256": "8f5e62447f0e955520549aaa45917ccbb257285ee1488b38eaf8968f8938061e",
+  "exact_objects": [
+    {
+      "member": "lift_off_bench.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3264/lift_off_bench.o",
+      "sha256": "dd7826bc93c1bc226bfdef94e9e500e37dc2e71b4fd505346e04d1e4d5d4b8f3",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3264/lift_off_bench.o.receipt.json",
+      "receipt_sha256": "6a6bfb62d00eb5d3c821400eee0cc3ba50b253415ed2b763d0e7f81bfb95c95c",
+      "source_commit": "3e1a735c0907bc05d26fddff113fee4fc65f15db"
+    },
+    {
+      "member": "lift_autobench.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3264/lift_autobench.o",
+      "sha256": "97802d42d0910eb5313d2ee987dec7ca40cf6bd4e47b467b49615f8d5403ceb0",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3264/lift_autobench.o.receipt.json",
+      "receipt_sha256": "756ec43bb91d4d01abab630528620f79b317358a9da43f0d61de491b95df1fa8",
+      "source_commit": "3e1a735c0907bc05d26fddff113fee4fc65f15db"
+    },
+    {
+      "member": "lift_capture_exit.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3216/lift_capture_exit.o",
+      "sha256": "c7258acd2b9236b43d79559fbd1a8fbbcd28f919c71a52f52d00da1e97ed03d8",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3216/lift_capture_exit.o.receipt.json",
+      "receipt_sha256": "d70f3dbf58c62765262aa0d0f340f2dfd57c13a6b1576cf71b00236c9464ef5a",
+      "dependencies": "/mnt/v/masseffect/me1-sw2/out/t3216/lift_capture_exit.o.dependencies.json",
+      "dependencies_sha256": "478bf3269bc06339702497b46bf3259528216911b18512036c5bf730612ecef5",
+      "source_commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
+      "source_sha256": "43947e75433d2c33738a75055f57aacba6be842d9a5577763f70a9b643007fc9"
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3264/lift_overlay.o",
+      "sha256": "6622dfeb63aaa4393d733ce8e958d97d2d5a629e7cf39402847ce488842f4fcc",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3264/lift_overlay.o.receipt.json",
+      "receipt_sha256": "5999176d966cead19fe0402e204ffb38ea2887f4a9ace4570604fd404baed4e6",
+      "source_commit": "3e1a735c0907bc05d26fddff113fee4fc65f15db"
+    },
+    {
+      "member": "runtime_lift.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3264/runtime_lift.o",
+      "sha256": "bab45c03687625c2379d577e053320183e66864ae820371e5497791eb6072c31",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t3264/runtime_lift.o.receipt.json",
+      "receipt_sha256": "6ea52c015b30de54f5e261947ca9570d4641eeba759fa9feba00fe021c8bbc5b",
+      "source_commit": "3e1a735c0907bc05d26fddff113fee4fc65f15db"
+    }
+  ],
+  "clock_provider": "libounce.a(newlib.o) __syscall_clock_gettime at 0x6cd6200: IDs 1/4 share counter delta plus epoch base; libsysbase clock_gettime calls it",
+  "source_patch": "runtime/switch/source/lift_overlay.c runtime_now: native arm ticks on Switch",
+  "selected_source_for_E2": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t3554/selected_overlay.c",
+    "sha256": "450bef725cccf37c48a406735e92dcc5e2adc0b092e57e4ecc33396b9d346f22",
+    "scope": "Exact selected T3264 overlay with only runtime_now replaced; no other integration overlay changes"
+  },
+  "compiled_sources": {
+    "fixture.c": "10022b05bd15e6bd20f50cedd2a1ab6dba72d2517f12ed460355b29984caf7a2",
+    "clock_before.inc": "52d062f1b94ddeec20f1379da08012184de0de274097126520468adfb4101c05",
+    "clock_after.inc": "67ac956bb5fcc32f9d3619d82b87d9f15ea313c50f0e512b6bc03f46ca5a6491",
+    "runtime/switch/source/lift_autobench.h": "5e029f9b7f2b21bfaf250ee9298878e8b60e97820f35489fb877b8638fcd7219",
+    "runtime/switch/source/partial-mode.h": "16786ce949500b745f1c886d4b239c5b9ba69ff5407d94081680960a20b1de24",
+    "runtime/switch/source/lift_overlay.c": "3b81fb80c5a8cb9dd1401cf0a7d68c792c0c94e1151e2dbe09bf5b992bc3a984",
+    "runtime/switch/source/lift_capture_context.h": "20fd9ada8b4b24b31ebf467b44af92f88942e984b6869a5eb5c9d8ac4d83d995",
+    "runtime/switch/source/lift_capture_exit.c": "43947e75433d2c33738a75055f57aacba6be842d9a5577763f70a9b643007fc9",
+    "runtime/switch/source/lift_diag.h": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+    "runtime/switch/source/lift_capture_exit.h": "a36baab58110d90fa2dfeee79fb51850a98b2fd4f96a05429efe35a87912f16c",
+    "runtime/switch/source/lift_overlay.h": "05a0d4f3fafad3d1d831ade5dbbe4170ba086b0e24e54928597f0a4cc1cb0c3b",
+    "runtime/switch/source/lift_hle_io.h": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f",
+    "runtime/switch/source/lift_frame_accounting.h": "420f633a47d7a17c98029a03767e84c58e24795eac37943bd8e77633680bd494",
+    "runtime/switch/source/lift_guest_arena.h": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac",
+    "runtime/switch/source/lift_off_bench.c": "9655a73928054573cfe586d9b0ae5a2256fadb8a27d72d7f4e6f7c1922bc541a",
+    "runtime/switch/source/terminal_record.h": "8904dfadbf8d3220947203fcb29786b50d9e9a01e20eea407dec18a5b1ca5b46",
+    "runtime/switch/source/lift_autobench.c": "461db339d393e7ddead1c6492677d4e85490a1b2b0defc0d1399a83b1ddb9b1a",
+    "runtime/switch/source/lift_terminal_runtime.h": "5e8afe1e8dde9a6a9a5506abbb090877068b309275eb1c5b95e346ad5fc8926b",
+    "runtime/switch/source/lift_session.h": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1",
+    "runtime/switch/source/lift_rumble.h": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329",
+    "runtime/switch/source/runtime_lift.c": "861ba2a734c51461c464a7b09b7d2acd81e241bd205befc82a114ec260519f54",
+    "runtime/switch/source/lift_off_bench.h": "385e10ba49f63ce9ca3ec04e81d69ca18c36f6ea7edea0eac148cb5b8925a54b",
+    "runtime/switch/source/lift_exit_chord.h": "a3367bc106d43e548edf4a4b054fe011203f17d9a12184aee5e2f6538c391b78",
+    "runtime/switch/profiler/profiler.h": "433f49f75941f0c57fe2db619c87eedca1dfdf0a81d2f6fda353eafa0bd7b882",
+    "runtime/switch/profiler/capture.h": "b6218d6a9dff9606ae98934b56213ff195a63dadb0e2ddc91136676672519e3e"
+  },
+  "command": [
+    "/usr/lib/llvm-19/bin/clang",
+    "--target=aarch64-linux-gnu",
+    "--gcc-toolchain=/usr",
+    "-static",
+    "-O2",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-I/tmp/me1-build/t3554/source",
+    "-I/tmp/me1-build/t3554/source/runtime/switch/source",
+    "/tmp/me1-build/t3554/source/fixture.c",
+    "/tmp/me1-build/t3554/source/runtime/switch/source/lift_off_bench.c",
+    "/tmp/me1-build/t3554/source/runtime/switch/source/lift_autobench.c",
+    "/tmp/me1-build/t3554/source/runtime/switch/source/lift_capture_exit.c",
+    "-Wl,--gc-sections",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t3554/clock-test.elf"
+  ],
+  "binary_sha256": "c660147184385f39e53a1d053e84b93e291d3777c1f7a8363a8b45e68fbc58d0",
+  "qemu": "REPRODUCED OFF: MIDIENDO 1796139362/100 s\nFIXED OFF: MIDIENDO 0/100 s\nPASS 99999/100000 ms closure, revision acknowledgement, 2000 ms result dwell, one finalization; CP guards untouched\n",
+  "clock_disassembly_sha256": "d8f11927095459d6bb80d506f01dde9b73cc74c96954a299f8cad081948a80d1",
+  "closure": "Selected OFF producer closes at mark+100000ms, actual selected exit finalizes once and exits after matching HUD revision acknowledgement plus 2000ms",
+  "limits": [
+    "Injected clock epochs and native ticks; not physical clock sampling or Switch validation.",
+    "Huge HUD number reproduced exactly; it does not prove that native OFF polling or automatic exit failed physically.",
+    "Closure reproduction uses successful file writes, diag OFF and renderer acknowledgement fixture.",
+    "SCENE rejection/CP OFF and crash diagnosis remain separate; no CP guard changed.",
+    "No NRO recomposed and no physical test requested.",
+    "Single overlay source fix still requires production object compile, review/ISA and E2 recomposition before console delivery."
+  ]
+}
