@@ -1,0 +1,120 @@
+{
+  "task": "T2333",
+  "pending_review_task": "T2331",
+  "review_repeated": false,
+  "candidate_commit": "250ab94f359c80131d2d9630987256ca1aac991c",
+  "source_commit": "062e7c2a",
+  "generator_commit": "59d35b1ab73177231cc789ef0fd2f7902054fdcc",
+  "artifact": "out/t2330-af/F3-AF-ME1.nro",
+  "sha256": "13f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d",
+  "bytes": 164868152,
+  "verdict": "PASS_CANDIDATE_CONDITIONAL_ON_PARALLEL_ISA_AND_CFG0",
+  "global_provenance": "PARTIAL_WITH_EXPLICIT_GENERATOR_EOL_TRANSFORMATION",
+  "ISA_repeated": false,
+  "scope": "Single complete-candidate delta review versus F3; AF solver/lowering, live flags, PF restoration, saved CFG/JumpTables, effective corpus selection, directed equivalence banks and Normandy/THOR-2 correspondence. Existing F3 runtime/renderer review retained by input hash equality.",
+  "observations": {
+    "artifact_hashes_verified": [
+      "F3-AF-ME1.elf",
+      "F3-AF-ME1-nx2.elf",
+      "F3-AF-ME1.nro",
+      "F3-AF-ME1.map"
+    ],
+    "link_inputs_hashed": 537,
+    "response_files_hashed": 1,
+    "corpus_objects_per_target": 466,
+    "recompiled_per_target": 461,
+    "preserved_per_target": 5,
+    "dispatch": 1,
+    "noncorpus_inputs_unchanged_vs_F3": 71,
+    "JumpTables_equal": 8300,
+    "emitted_numbered_chunks": 465,
+    "AF_stores_before": 528221,
+    "AF_stores_after": 293270,
+    "AF_stores_eliminated": 234951,
+    "PF_stores_before": 445954,
+    "PF_stores_after": 445966,
+    "emitted_context_calls_before": 773571,
+    "emitted_context_calls_after": 538620,
+    "PF_plus12": "Twelve copies of guest CMP 0x125138d in code_305 gain PF computation/store; conservative preservation at mixed local/external exits. No PF writer removed; not a pure AF change.",
+    "solver": "Independent flagAF/AuxiliaryDead; defined AF overwrites kill; LAHF/PUSHF/CALL/BCD and unknown operations read; REP comparisons preserve possible zero-count input; undefined AF not a killer; all exits and mixed external edges preserve PF/AF. Existing CF/OF annotations restored by wrapper.",
+    "lowering": "AF and PF stores independently gated; context call removed only when both unnecessary; per-instruction state reset; existing NZCV convention unchanged.",
+    "QEMU_AF": {
+      "cases": 144,
+      "states_per_mode": 18432,
+      "native_off_on_outputs_equal": true,
+      "raw_NZCV_off_on_equal": true,
+      "scope": "16 GPRs,64 memory bytes,defined flags mask0x8d5 via PUSHFQ; helper model outputs x16 only."
+    },
+    "QEMU64": {
+      "cases": 64,
+      "native_arm_outputs_equal": true,
+      "fresh_source_and_excerpt_hashes_verified": true,
+      "scope": "Two exact regenerated-corpus table-dispatch excerpts; not whole-corpus equivalence."
+    },
+    "Thor": {
+      "ELF_sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3",
+      "evidence_hashes_verified": [
+        "snapshots.jsonl",
+        "results.json",
+        "comparison.json",
+        "top20.json",
+        "startup-proof.json",
+        "device/startup.log.gz",
+        "perf-raw.txt",
+        "cpu.perf"
+      ],
+      "typed_snapshots": 8,
+      "typed_stable_seconds": 214.76138499984518,
+      "map": "MapNOR01",
+      "restored_transform_unchanged": true,
+      "windows_seconds": [
+        60.70766739989631,
+        60.727883300045505,
+        60.67895139986649
+      ],
+      "SubmitFlip_per_s_mean": 24.297912784248354,
+      "SubmitFlip_per_s_sd": 0.06591802435069737,
+      "delta_F3_percent": 10.707530538562482,
+      "CPU_main_ms_per_frame": 27.736780883514154,
+      "CPU_draw_ms_per_frame": 32.25085274882845
+    }
+  },
+  "provenance_finding": {
+    "manifest": "out/t2328-af-variant/generator-sources.json",
+    "affected_Go_module_files": 143,
+    "finding": "blob_sha256 records git-archive working-tree bytes with CRLF, not raw committed LF blob bytes. Independently compared raw git cat-file blobs and build snapshot: all143 differ by exact LF->CRLF conversion only; zero semantic/non-newline differences. Repository core.autocrlf=true; generator snapshot and emitted/compiler binding hashes otherwise match.",
+    "required_metadata_followup": "Distinguish raw Git blob hash from archive/compiled-source hash; declare LF->CRLF as explicit transformation. Do not claim exact raw source-to-blob equality or global provenance PASS.",
+    "functional_delta_review": "No additional semantic source difference found; explicit transformed-source provenance retained as a limit."
+  },
+  "evidence": [
+    "out/t2330-af/verification.json",
+    "out/t2330-af/link-index.json",
+    "out/t2330-af/link-command.json",
+    "out/t2330-af/dispatch-binding.json",
+    "out/t2328-af-variant/delivery-manifest.json",
+    "out/t2328-af-variant/emission-comparison.json",
+    "out/t2328-af-variant/inventory.json",
+    "out/t2328-af-variant/af-bank.json",
+    "out/t2328-af-variant/qemu64.json",
+    "out/t2328-af-variant/results.json",
+    "out/t2328-af-variant/result.json",
+    "out/t2328-af-variant/startup-proof.json"
+  ],
+  "limits": [
+    "Parallel ISA and installed cfg0 remain separate gates; neither repeated nor inspected on console here.",
+    "Directed AF bank and QEMU64 excerpts are not whole-harness, whole-corpus or exhaustive PF/AF equivalence. Precise asynchronous observation/intermediate fault callbacks are outside demonstrated local-elimination contract.",
+    "Five objects preserved per target retain original compiler receipts; equality and selection checked, not recompiled by reviewer.",
+    "Reused F3 soft-TLS dispatch selected instead of newly received dispatch without -mtp=soft; generated C hash matches. Runtime/support/renderer inherited by hash; no complete renewed global provenance claim.",
+    "Pre-run Thor manifest status/claims remain historical NOT_RUN/false; acceptance uses subsequent result/startup/snapshot evidence tied to exact AF ELF. Thor scope text says preserved F3 ELF generically; actual binary hash is the new AF ELF.",
+    "Thor is CPU Linux bank, not Switch NRO/platform/graphics validation. SubmitFlip requests are not rendered FPS. AF also restores PF at mixed exits; no isolated pure-AF causal gain or physical improvement claimed.",
+    "Per-frame HLE/fast-HLE/lookup counters unavailable/null, not zero."
+  ],
+  "optimization_accepted": false,
+  "physical_validation": "PENDING",
+  "delivery_branch": "entrega/2333-af-review",
+  "created_utc": "2026-12-03T00:34:22.315788+00:00",
+  "disk_free_bytes": {
+    "C:/": 245420953600,
+    "V:/": 234804215808
+  }
+}

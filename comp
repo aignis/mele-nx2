@@ -1,0 +1,100 @@
+441:    if (!(c->frame_flags & 0x40000) || cbp) {
+467:    int *LTdc = c->prev_idc[FFMAX(c->mb_pos - 1, 0)].dc[c->comp];
+468:    int *Tdc = c->prev_idc[c->mb_pos].dc[c->comp];
+469:    int *Ldc = c->current_idc[FFMAX(c->mb_pos - 1, 0)].dc[c->comp];
+470:    int *dc = c->current_idc[c->mb_pos].dc[c->comp];
+617:                skip = get_vlc2(gb, skip_vlc->table, skip_vlc->bits, 1);
+648:    int *dc = c->current_idc[c->mb_pos].dc[c->comp];
+664:            bink2g_idct_put(dst + (luma_repos[i * 4 + j] & 3) * 8 +
+665:                            (luma_repos[i * 4 + j] >> 2) * 8 * stride, stride, block[j]);
+678:    int *dc = c->current_idc[c->mb_pos].dc[c->comp];
+706:    int *dc = c->current_idc[c->mb_pos].dc[c->comp];
+722:            bink2g_idct_add(dst + (luma_repos[i * 4 + j] & 3) * 8 +
+723:                            (luma_repos[i * 4 + j] >> 2) * 8 * stride,
+737:    int *dc = c->current_idc[c->mb_pos].dc[c->comp];
+761:    MVectors *c_mv = &c->current_mv[c->mb_pos].mv;
+762:    MVectors *l_mv = &c->current_mv[FFMAX(c->mb_pos - 1, 0)].mv;
+763:    MVectors *lt_mv = &c->prev_mv[FFMAX(c->mb_pos - 1, 0)].mv;
+764:    MVectors *t_mv = &c->prev_mv[c->mb_pos].mv;
+872:        *intra_q = c->current_q[c->mb_pos - 1].intra_q + dq;
+874:        *intra_q = c->prev_q[c->mb_pos].intra_q + dq;
+876:        *intra_q = mid_pred(c->prev_q[c->mb_pos].intra_q,
+877:                            c->current_q[c->mb_pos - 1].intra_q,
+878:                            c->prev_q[c->mb_pos - 1].intra_q) + dq;
+886:        *inter_q = c->current_q[c->mb_pos - 1].inter_q + dq;
+888:        *inter_q = c->prev_q[c->mb_pos].inter_q + dq;
+890:        *inter_q = mid_pred(c->prev_q[c->mb_pos].inter_q,
+891:                            c->current_q[c->mb_pos - 1].inter_q,
+892:                            c->prev_q[c->mb_pos - 1].inter_q) + dq;
+1087:    MVectors *mv = &c->current_mv[c->mb_pos].mv;
+1169:    MVectors *mv = &c->current_mv[c->mb_pos].mv;
+1233:        int I = luma_repos[i];
+1245:    GetBitContext *gb = &c->gb;
+1246:    int w = c->avctx->width;
+1247:    int h = c->avctx->height;
+1250:    memset(c->prev_q, 0, ((c->avctx->width + 31) / 32) * sizeof(*c->prev_q));
+1251:    memset(c->prev_mv, 0, ((c->avctx->width + 31) / 32) * sizeof(*c->prev_mv));
+1258:        memset(c->current_q, 0, ((c->avctx->width + 31) / 32) * sizeof(*c->current_q));
+1259:        memset(c->current_mv, 0, ((c->avctx->width + 31) / 32) * sizeof(*c->current_mv));
+1261:        for (int x = 0; x < c->avctx->width; x += 32) {
+1263:            int8_t *intra_q = &c->current_q[x / 32].intra_q;
+1264:            int8_t *inter_q = &c->current_q[x / 32].inter_q;
+1267:            c->mb_pos = x / 32;
+1268:            c->current_idc[c->mb_pos].block_type = type;
+1276:            if (x + 32 >= c->avctx->width)
+1280:                if (!(flags & 0xA0) && c->prev_idc[c->mb_pos - 1].block_type != INTRA_BLOCK) {
+1281:                    bink2g_average_luma  (c, x  -32, -32, dst[0], stride[0], c->prev_idc[c->mb_pos - 1].dc[0]);
+1282:                    bink2g_average_chroma(c, x/2-16, -16, dst[2], stride[2], c->prev_idc[c->mb_pos - 1].dc[1]);
+1283:                    bink2g_average_chroma(c, x/2-16, -16, dst[1], stride[1], c->prev_idc[c->mb_pos - 1].dc[2]);
+1284:                    if (c->has_alpha)
+1285:                        bink2g_average_luma(c, x-32, -32, dst[3], stride[3], c->prev_idc[c->mb_pos - 1].dc[3]);
+1287:                if (!(flags & 0x20) && c->current_idc[c->mb_pos - 1].block_type != INTRA_BLOCK) {
+1288:                    bink2g_average_luma  (c, x  -32, 0, dst[0], stride[0], c->current_idc[c->mb_pos - 1].dc[0]);
+1289:                    bink2g_average_chroma(c, x/2-16, 0, dst[2], stride[2], c->current_idc[c->mb_pos - 1].dc[1]);
+1290:                    bink2g_average_chroma(c, x/2-16, 0, dst[1], stride[1], c->current_idc[c->mb_pos - 1].dc[2]);
+1291:                    if (c->has_alpha)
+1292:                        bink2g_average_luma(c, x-32, 0, dst[3], stride[3], c->current_idc[c->mb_pos - 1].dc[3]);
+1294:                if ((flags & 0x20) && !(flags & 0x80) && c->prev_idc[c->mb_pos + 1].block_type != INTRA_BLOCK) {
+1295:                    bink2g_average_luma  (c, x  +32, -32, dst[0], stride[0], c->prev_idc[c->mb_pos + 1].dc[0]);
+1296:                    bink2g_average_chroma(c, x/2+16, -16, dst[2], stride[2], c->prev_idc[c->mb_pos + 1].dc[1]);
+1297:                    bink2g_average_chroma(c, x/2+16, -16, dst[1], stride[1], c->prev_idc[c->mb_pos + 1].dc[2]);
+1298:                    if (c->has_alpha)
+1299:                        bink2g_average_luma(c, x+32, -32, dst[3], stride[3], c->prev_idc[c->mb_pos + 1].dc[3]);
+1301:                if (!(flags & 0x80) && c->prev_idc[c->mb_pos].block_type != INTRA_BLOCK) {
+1302:                    bink2g_average_luma  (c, x,   -32, dst[0], stride[0], c->prev_idc[c->mb_pos].dc[0]);
+1303:                    bink2g_average_chroma(c, x/2, -16, dst[2], stride[2], c->prev_idc[c->mb_pos].dc[1]);
+1304:                    bink2g_average_chroma(c, x/2, -16, dst[1], stride[1], c->prev_idc[c->mb_pos].dc[2]);
+1305:                    if (c->has_alpha)
+1306:                        bink2g_average_luma(c, x, -32, dst[3], stride[3], c->prev_idc[c->mb_pos].dc[3]);
+1317:                c->comp = 0;
+1318:                ret = bink2g_decode_intra_luma(c, gb, c->iblock, &y_cbp_intra, *intra_q, dst[0] + x, stride[0], flags);
+1321:                c->comp = 1;
+1322:                ret = bink2g_decode_intra_chroma(c, gb, c->iblock, &u_cbp_intra, *intra_q, dst[2] + x/2, stride[2], flags);
+1325:                c->comp = 2;
+1326:                ret = bink2g_decode_intra_chroma(c, gb, c->iblock, &v_cbp_intra, *intra_q, dst[1] + x/2, stride[1], flags);
+1329:                if (c->has_alpha) {
+1330:                    c->comp = 3;
+1331:                    ret = bink2g_decode_intra_luma(c, gb, c->iblock, &a_cbp_intra, *intra_q, dst[3] + x, stride[3], flags);
+1347:                if (c->has_alpha) {
+1361:                c->comp = 0;
+1368:                c->comp = 1;
+1375:                c->comp = 2;
+1382:                if (c->has_alpha) {
+1383:                    c->comp = 3;
+1404:                c->comp = 0;
+1411:                c->comp = 1;
+1418:                c->comp = 2;
+1425:                if (c->has_alpha) {
+1426:                    c->comp = 3;
+1434:                c->comp = 0;
+1435:                ret = bink2g_decode_inter_luma(c, gb, c->iblock, &y_cbp_inter, *inter_q, dst[0] + x, stride[0], flags);
+1439:                    c->comp = 1;
+1440:                    ret = bink2g_decode_inter_chroma(c, gb, c->iblock, &u_cbp_inter, *inter_q, dst[2] + x/2, stride[2], flags);
+1443:                    c->comp = 2;
+1444:                    ret = bink2g_decode_inter_chroma(c, gb, c->iblock, &v_cbp_inter, *inter_q, dst[1] + x/2, stride[1], flags);
+1451:                if (c->has_alpha) {
+1452:                    c->comp = 3;
+1453:                    ret = bink2g_decode_inter_luma(c, gb, c->iblock, &a_cbp_inter, *inter_q, dst[3] + x, stride[3], flags);
+1468:        FFSWAP(MVPredict *, c->current_mv, c->prev_mv);
+1469:        FFSWAP(QuantPredict *, c->current_q, c->prev_q);
+1470:        FFSWAP(DCIPredict *, c->current_idc, c->prev_idc);

@@ -1,0 +1,208 @@
+/* SPDX-License-Identifier: MIT
+ *
+ * Guest heap for the lifted corpus (NRO + host bench), outside runtime/bare.
+ *
+ * Why: runtime/bare/libc_shims.c serves malloc/free with a bump pointer plus a first-fit free list that never
+ * splits or coalesces blocks (and scans the list linearly). With ME1's allocation churn the 768 MiB guest heap
+ * (0x10000000..0x40000000) filled with holes although only ~415 MB were live, malloc(0x40) returned 0 and the
+ * guest died (PROGRESS.md, "Heap del guest"). lift_heap_dispatch() serves the whole malloc family with the
+ * allocator of lift_heap_core.c (boundary tags, split + coalesce, segregated lists). host_shim_hit calls it
+ * before hle_dispatch, so runtime/bare is untouched; it is a weak call: a build that does not link this file
+ * behaves as before.
+ *
+ * lift_heap_observe(): optional diagnostics (lift_heap_stats_on): a shadow table pointer -> requested size and one
+ * HEAP_STAT line per second (live bytes/blocks, total requested, call counts, the serving allocator's top).
+ */
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include "lift_guest_arena.h"
+#include "lift_heap_core.h"
+#ifdef __SWITCH__
+#include <switch.h>
+#else
+#include <time.h>
+#endif
+
+int lift_heap_stats_on;
+int lift_heap_enabled = 1;
+extern uint64_t me1_heap_top(void);
+
+static LiftHeap g_heap;
+static int g_ready;
+
+#define HEAP_START 0x10001000ull
+#define HEAP_LIMIT 0x40000000ull     /* start of the direct-memory arena */
+
+uint64_t lift_heap_top(void) { return g_ready ? g_heap.top : 0; }
+
+static LiftHeap *heap(void) {
+    if (!g_ready) {
+        uint64_t b = me1_heap_top();            /* bare's bump pointer: anything it already handed out stays */
+        if (b < HEAP_START) b = HEAP_START;
+        uint64_t end = HEAP_LIMIT < LIFT_GUEST_SIZE ? HEAP_LIMIT : LIFT_GUEST_SIZE;
+        lift_heap_init(&g_heap, guest, b, end);
+        g_ready = 1;
+        printf("LIFT_HEAP_INIT base=0x%llx end=0x%llx size=%llu\n", (unsigned long long)g_heap.base,
+               (unsigned long long)g_heap.end, (unsigned long long)(g_heap.end - g_heap.base));
+    }
+    return &g_heap;
+}
+
+/* a[5]=rdi a[4]=rsi a[3]=rdx a[2]=rcx (shim_args order of host_shim_hit). Returns 1 if the call was served. */
+int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
+    if (!lift_heap_enabled || !name) return 0;
+    const char *op = name;
+    uint64_t p0 = a[5], p1 = a[4], p2 = a[3];
+    int ms = 0;
+    if (!strncmp(name, "sceLibcMspace", 13)) { op = name + 13; ms = 1; p0 = a[4]; p1 = a[3]; p2 = a[2]; }
+    if (ms ? (!strcmp(op, "Malloc")) : (!strcmp(op, "malloc"))) { *ret = lift_heap_malloc(heap(), p0); return 1; }
+    if (ms ? (!strcmp(op, "Free")) : (!strcmp(op, "free"))) {
+        LiftHeap *h = heap();
+        if (p0 && !lift_heap_free(h, p0)) {            /* not a live block of this heap: ignored, but say so (first 24) */
+            static unsigned bad;
+            if (bad++ < 24) {
+                uint64_t hs = (p0 >= h->base + 16 && p0 < h->top) ? *(uint64_t *)(void *)(guest + p0 - 16) : 0;
+                printf("LIFT_HEAP_BAD_FREE p=0x%llx base=0x%llx top=0x%llx hdr=0x%llx via=%s\n", (unsigned long long)p0,
+                       (unsigned long long)h->base, (unsigned long long)h->top, (unsigned long long)hs, name);
+            }
+        }
+        *ret = 0;
+        return 1;
+    }
+    if (ms ? (!strcmp(op, "Calloc")) : (!strcmp(op, "calloc"))) { *ret = lift_heap_calloc(heap(), p0, p1); return 1; }
+    if (ms ? (!strcmp(op, "Realloc")) : (!strcmp(op, "realloc"))) {
+        LiftHeap *h = heap();
+        uint64_t bad0 = h->n_bad_free;
+        *ret = lift_heap_realloc(h, p0, p1);
+        if (h->n_bad_free != bad0) {                    /* realloc of a pointer that is not a live block here */
+            static unsigned badr;
+            if (badr++ < 24) printf("LIFT_HEAP_BAD_REALLOC p=0x%llx n=0x%llx top=0x%llx via=%s%s", (unsigned long long)p0,
+                                    (unsigned long long)p1, (unsigned long long)h->top, name, "\n");
+        }
+        return 1;
+    }
+    if (ms ? (!strcmp(op, "Memalign")) : (!strcmp(op, "memalign") || !strcmp(op, "aligned_alloc"))) {
+        *ret = lift_heap_memalign(heap(), p0, p1);
+        return 1;
+    }
+    if (!ms) {
+        if (!strcmp(op, "malloc_usable_size")) { *ret = lift_heap_usable_size(heap(), p0); return 1; }
+        return 0;
+    }
+    if (!strcmp(op, "Reallocalign")) {                          /* (msp, ptr, size, align) */
+        LiftHeap *h = heap();
+        if (!p0) { *ret = lift_heap_memalign(h, p2, p1); return 1; }
+        uint64_t old = lift_heap_usable_size(h, p0);
+        uint64_t np = lift_heap_memalign(h, p2, p1);
+        if (np) {
+            memcpy(guest + np, guest + p0, old < p1 ? old : p1);
+            lift_heap_free(h, p0);
+        }
+        *ret = np;
+        return 1;
+    }
+    if (!strcmp(op, "PosixMemalign")) {                         /* (msp, void **out, align, size) */
+        uint64_t pp = lift_heap_memalign(heap(), p1, p2);
+        if (p0 && p0 + 8 <= LIFT_GUEST_SIZE) *(uint64_t *)(void *)(guest + p0) = pp;
+        *ret = pp ? 0 : 12;                                     /* ENOMEM */
+        return 1;
+    }
+    if (!strcmp(op, "MallocUsableSize")) { *ret = lift_heap_usable_size(heap(), p0); return 1; }
+    return 0;                                                   /* Create/Destroy/MallocStats...: bare, no allocation */
+}
+
+/* ------------------------------------------------------------------------------------ shadow statistics */
+#define SH_BITS 22u
+#define SH_SIZE (1u << SH_BITS)
+typedef struct { uint64_t ptr, size; } ShEntry;       /* ptr 0 = empty, ~0 = tombstone */
+static ShEntry *g_sh;
+static uint64_t g_live_bytes, g_live_blocks, g_total_req, g_peak_live, g_calls_alloc, g_calls_free, g_calls_realloc;
+static uint64_t g_fail, g_unknown_free, g_largest;
+static uint64_t g_last_sec;
+
+static unsigned sh_hash(uint64_t p) { return (unsigned)(((p >> 4) * 0x9E3779B97F4A7C15ull) >> (64 - SH_BITS)); }
+static void sh_put(uint64_t p, uint64_t n) {
+    unsigned i = sh_hash(p);
+    for (unsigned k = 0; k < SH_SIZE; k++, i = (i + 1) & (SH_SIZE - 1)) {
+        if (g_sh[i].ptr == p) { g_live_bytes += n - g_sh[i].size; g_sh[i].size = n; return; }
+        if (g_sh[i].ptr == 0 || g_sh[i].ptr == ~0ull) {
+            g_sh[i].ptr = p; g_sh[i].size = n; g_live_bytes += n; g_live_blocks++; return;
+        }
+    }
+}
+static int sh_del(uint64_t p) {
+    unsigned i = sh_hash(p);
+    for (unsigned k = 0; k < SH_SIZE; k++, i = (i + 1) & (SH_SIZE - 1)) {
+        if (g_sh[i].ptr == p) { g_live_bytes -= g_sh[i].size; g_live_blocks--; g_sh[i].ptr = ~0ull; return 1; }
+        if (g_sh[i].ptr == 0) return 0;
+    }
+    return 0;
+}
+
+static uint64_t now_sec(void) {
+#ifdef __SWITCH__
+    return armTicksToNs(armGetSystemTick()) / 1000000000ull;
+#else
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec;
+#endif
+}
+
+static void report(void) {
+    printf("HEAP_STAT live_bytes=%llu live_blocks=%llu total_req=%llu peak_live=%llu largest=%llu calls_alloc=%llu "
+           "calls_free=%llu calls_realloc=%llu fail=%llu unknown_free=%llu heap_top=0x%llx",
+           (unsigned long long)g_live_bytes, (unsigned long long)g_live_blocks, (unsigned long long)g_total_req,
+           (unsigned long long)g_peak_live, (unsigned long long)g_largest, (unsigned long long)g_calls_alloc,
+           (unsigned long long)g_calls_free, (unsigned long long)g_calls_realloc, (unsigned long long)g_fail,
+           (unsigned long long)g_unknown_free, (unsigned long long)me1_heap_top());
+    if (g_ready)
+        printf(" core_live=%llu core_free=%llu core_free_blocks=%llu core_peak_top=0x%llx bad_free=%llu",
+               (unsigned long long)g_heap.live_bytes, (unsigned long long)g_heap.free_bytes,
+               (unsigned long long)g_heap.free_blocks, (unsigned long long)g_heap.peak_top,
+               (unsigned long long)g_heap.n_bad_free);
+    printf("%s", "\n");
+}
+
+void lift_heap_observe(const char *name, const uint64_t *a, uint64_t ret) {
+    if (!lift_heap_stats_on || !name) return;
+    if (!g_sh) {
+        g_sh = (ShEntry *)calloc(SH_SIZE, sizeof(ShEntry));
+        if (!g_sh) { lift_heap_stats_on = 0; return; }
+        g_last_sec = now_sec();
+    }
+    const char *op = name;
+    uint64_t arg0 = a[5], arg1 = a[4], arg2 = a[3];
+    if (!strncmp(name, "sceLibcMspace", 13)) { op = name + 13; arg0 = a[4]; arg1 = a[3]; arg2 = a[2]; }
+    uint64_t n = 0;
+    if (!strcmp(op, "malloc") || !strcmp(op, "Malloc")) {
+        n = arg0 ? arg0 : 1; g_calls_alloc++;
+        if (ret) { sh_put(ret, n); g_total_req += n; } else g_fail++;
+    } else if (!strcmp(op, "calloc") || !strcmp(op, "Calloc")) {
+        n = arg0 * arg1; g_calls_alloc++;
+        if (ret) { sh_put(ret, n); g_total_req += n; } else g_fail++;
+    } else if (!strcmp(op, "memalign") || !strcmp(op, "aligned_alloc") || !strcmp(op, "Memalign")) {
+        n = arg1; g_calls_alloc++;
+        if (ret) { sh_put(ret, n); g_total_req += n; } else g_fail++;
+    } else if (!strcmp(op, "Reallocalign")) {
+        n = arg1; g_calls_realloc++;
+        if (arg0 && arg0 != ret) sh_del(arg0);
+        if (ret) { sh_put(ret, n); g_total_req += n; } else g_fail++;
+    } else if (!strcmp(op, "realloc") || !strcmp(op, "Realloc")) {
+        n = arg1; g_calls_realloc++;
+        if (arg0 && arg0 != ret) sh_del(arg0);
+        if (ret) { sh_put(ret, n); g_total_req += n; } else if (n) g_fail++;
+    } else if (!strcmp(op, "free") || !strcmp(op, "Free")) {
+        g_calls_free++;
+        if (arg0 && !sh_del(arg0)) g_unknown_free++;
+    } else {
+        (void)arg2;
+        return;
+    }
+    if (n > g_largest) g_largest = n;
+    if (g_live_bytes > g_peak_live) g_peak_live = g_live_bytes;
+    uint64_t s = now_sec();
+    if (s != g_last_sec) { g_last_sec = s; report(); }
+}

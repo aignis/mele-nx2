@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
 #include "lift_guest_arena.h"
 
 #define THREAD_MAX 48
@@ -211,4 +212,35 @@ int me1_sema_wait(int id, int tries) {
     }
     thread_event("sema_wait_timeout", me1_current_slot(), id);
     return timeout;
+}
+
+/* Guest timeout is a pointer to microseconds; a null pointer means no deadline. */
+int me1_sema_wait_guest(int id, int needed, uint64_t timeout_ptr) {
+    if (id <= 0 || id >= SEMA_MAX || !g_semas[id].used || needed <= 0) return -1;
+    if (timeout_ptr && timeout_ptr > LIFT_GUEST_SIZE - sizeof(uint32_t)) return -1;
+    uint32_t timeout_us = 0;
+    struct timespec ts;
+    uint64_t deadline = 0;
+    if (timeout_ptr) {
+        memcpy(&timeout_us, guest + timeout_ptr, sizeof timeout_us);
+        clock_gettime(CLOCK_MONOTONIC, &ts);
+        deadline = (uint64_t)ts.tv_sec * 1000000000ull + (uint64_t)ts.tv_nsec + (uint64_t)timeout_us * 1000ull;
+    }
+    for (;;) {
+        if (g_semas[id].count >= needed) {
+            g_semas[id].count -= needed;
+            thread_event("sema_wait_ok", me1_current_slot(), id);
+            return 0;
+        }
+        if (timeout_ptr) {
+            clock_gettime(CLOCK_MONOTONIC, &ts);
+            if ((uint64_t)ts.tv_sec * 1000000000ull + (uint64_t)ts.tv_nsec >= deadline) {
+                uint32_t zero = 0;
+                memcpy(guest + timeout_ptr, &zero, sizeof zero);
+                thread_event("sema_wait_timeout", me1_current_slot(), id);
+                return (int)0x8002003c;
+            }
+        }
+        me1_yield();
+    }
 }
