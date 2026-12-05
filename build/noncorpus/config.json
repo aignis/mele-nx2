@@ -7544,8 +7544,7 @@
   ],
   "unresolved": [
     "Renderer compile/ABI contract must be validated against selected T3602 configuration",
-    "OunceVK source rebuild and SDK boundary pending T3639",
-    "Final clean link, comparison with a09f313e, check_nro and final relocated ISA pending complete provider closure"
+    "Final clean link, comparison with a09f313e, check_nro and final relocated ISA pending renderer header closure"
   ],
   "pins": {
     "runtime/switch/frozen_aux/selected/dispatch_gen_patched.c": "5bc51de691368406243d3541627469e19cd7a5e1473c3826ddf9dbbec669ea59",

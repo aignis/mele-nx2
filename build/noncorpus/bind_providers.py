@@ -27,6 +27,12 @@ providers = {
     'libgcc.a': dict(path=str(O/'libgcc/libgcc.a'), sha256=q['archive_sha256'], scope='Fresh unwind-dw2.o; 407 unmodified installed SDK members explicitly frozen', changed_member_sha256=q['object_sha256'], installed_sdk_sha256=d['libgcc']['installed_sha256']),
 }
 result = dict(status='PASS_TWO_PROVIDER_BINDINGS_ONLY', providers=providers, build_recipe='scripts/t3637/build.py', rebuild_recipe_commit='27269f451372c3245ba1ea8195eb983d2fc41f78', build_receipt=dict(path=str(O/'receipt.json'), sha256=sha(O/'receipt.json')), unwinder_tests=dict(path=str(R/'out/t3640/receipt.json'), sha256=sha(R/'out/t3640/receipt.json'), commit='5ba5efde3b08322497d666c17216cbf128882d90', repeated=False), pending=['libouncevk.a'], full_build=False)
+ounce_path = HERE/'ouncevk-provider.json'
+if ounce_path.exists():
+    ounce = load(ounce_path); assert ounce['status'] == 'PASS_OUNCEVK_BINDING_ONLY'
+    assert sha(ounce['provider']['path']) == ounce['provider']['sha256'] == 'a6ac6f045b11006cf4cee14b6280e424ee8fdba0f146f348329c6e51ac6bc84e'
+    result['providers']['libouncevk.a'] = ounce['provider']
+    result.update(status='PASS_THREE_PROVIDER_BINDINGS_ONLY', pending=[], ouncevk_binding=dict(path=str(R/'out/t3622/r1/ouncevk-binding.json'), sha256=sha(R/'out/t3622/r1/ouncevk-binding.json')))
 (HERE/'providers.json').write_text(json.dumps(result, indent=2)+'\n')
 out = R/'out/t3622/r1/providers.json'; out.write_text(json.dumps(result, indent=2)+'\n')
-print('PASS profiler OFF and libgcc bindings; existing tests reused; OunceVK pending')
+print('PASS provider bindings', len(result['providers']), 'pending', result['pending'], '; existing tests reused')

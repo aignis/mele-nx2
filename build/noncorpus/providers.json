@@ -1,5 +1,5 @@
 {
-  "status": "PASS_TWO_PROVIDER_BINDINGS_ONLY",
+  "status": "PASS_THREE_PROVIDER_BINDINGS_ONLY",
   "providers": {
     "libguest_profiler_switch.a": {
       "path": "/mnt/v/masseffect/me1-sw2/out/t3637/libguest_profiler_switch.a",
@@ -16,6 +16,15 @@
       "scope": "Fresh unwind-dw2.o; 407 unmodified installed SDK members explicitly frozen",
       "changed_member_sha256": "588e7f462093ff5d7bdb1100bfaadef570925ccfa1980ea7b5248c4ea5378303",
       "installed_sdk_sha256": "0e3e6fcb85dc96548fc6421f0b756c7b55776c360300e83795e6280b3475f2db"
+    },
+    "libouncevk.a": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3639/r4/driver/lib/libouncevk.a",
+      "sha256": "a6ac6f045b11006cf4cee14b6280e424ee8fdba0f146f348329c6e51ac6bc84e",
+      "bytes": 23118190,
+      "source_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+      "recipe": "build/ouncevk/rebuild.py",
+      "recipe_commit": "9a49c9769d6adcc03edd30696465835f9cd7b2bf",
+      "scope": "Source-built T3639 driver; SDK retained and verified by bytes"
     }
   },
   "build_recipe": "scripts/t3637/build.py",
@@ -30,8 +39,10 @@
     "commit": "5ba5efde3b08322497d666c17216cbf128882d90",
     "repeated": false
   },
-  "pending": [
-    "libouncevk.a"
-  ],
-  "full_build": false
+  "pending": [],
+  "full_build": false,
+  "ouncevk_binding": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t3622/r1/ouncevk-binding.json",
+    "sha256": "cec37c4b55263fa7c8a60d656838c7d7608854e743c18e3f01ec375ebb7a2737"
+  }
 }

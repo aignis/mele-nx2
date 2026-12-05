@@ -1,0 +1,67 @@
+{
+  "status": "PASS_OUNCEVK_BINDING_ONLY",
+  "provider": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t3639/r4/driver/lib/libouncevk.a",
+    "sha256": "a6ac6f045b11006cf4cee14b6280e424ee8fdba0f146f348329c6e51ac6bc84e",
+    "bytes": 23118190,
+    "source_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+    "recipe": "build/ouncevk/rebuild.py",
+    "recipe_commit": "9a49c9769d6adcc03edd30696465835f9cd7b2bf",
+    "scope": "Source-built T3639 driver; SDK retained and verified by bytes"
+  },
+  "delivery_receipt": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t3639/delivery.json",
+    "sha256": "758e73bd8befcf8a7ace230240efdf4d764c9d3e7fa66bd83b81a072459e66a9"
+  },
+  "archived_artifacts": {
+    "inputs.json": "1a0cf15064d3415e6bd41867fac936cea530b07b5f579ef2f32397d998dc0e0c",
+    "commands.json": "001b04318c8ef9b5dde7749a26ff8a230fa2b611a92433ebd9702391d875bb34",
+    "sources.json": "6110fdd6ecebf2c504a87ad77e798e234394f57873870dbbca375b2095aeec55",
+    "exports.json": "56d56798190ca97055bec949195c2db3896c98b7dd2d89388673086e69c16dee",
+    "generated.json": "7e95cdb3165bb079fd629adb43ba989cb4663173653fd8ca92259d7b1b23e128",
+    "rust-sysroot.json": "7da7bf5bc7372310dd1871da1a36618f663cc1dd2e46c423898f221bdee186bd",
+    "compile-receipts.json": "a41158b9acc24d2615e6502297f3cf09c1f6e0fd256c868401d1293159f9286a",
+    "cache-contract.json": "9ca1aac50041eb60f7b72beed006346c1893ad6164a5a3e60e8152c617e24b15",
+    "result.json": "72c2087bf5b4c25f746a9393f904c412c7c843c5a3a840d19dc6842e3539ee90"
+  },
+  "source_blobs_verified": 12939,
+  "compile_records": 1383,
+  "rust_records": 16,
+  "dependency_records": 2855,
+  "locked_files_verified": 4229,
+  "final_lock_sha256": "f900bb86332feaf1e02d62edd738d11ea8f1836a71b2ccdac9e0e5fc911282e1",
+  "recorded_build_lock_sha256": "7f6bd7c13507ab77d5d8f01154903966e723119d0b3715d57cdcefe2cf72fe5f",
+  "sdk_files_verified": 229,
+  "sdk_source_version": "UNAVAILABLE; byte identity only",
+  "exports_identical": true,
+  "cache_contract": {
+    "native_mem_sync_to_gpu": {
+      "opcode": "0xd50b7a20",
+      "dsb_sy": true
+    },
+    "native_mem_sync_from_gpu": {
+      "opcode": "0xd50b7e20",
+      "dsb_sy": true
+    },
+    "native_host_mem_sync_to_gpu": {
+      "opcode": "0xd50b7a20",
+      "dsb_sy": true
+    },
+    "native_host_mem_sync_from_gpu": {
+      "opcode": "0xd50b7e20",
+      "dsb_sy": true
+    }
+  },
+  "identity": {
+    "regenerated": "#define MESA_GIT_SHA1 \" (git-68c926c2a3)\"",
+    "historical": "#define MESA_GIT_SHA1 \" (git-a904c24b81)\"",
+    "explanation": "git_sha1.h is generated from the declared 68c926c2 driver checkout. The historical package retained a904c24b81 metadata; the rebuild regenerates truthful identity rather than copying that generated header."
+  },
+  "limitations": [
+    "Temporary build tree disappeared externally after successful build and initial audit; no cleanup by T3639",
+    "Archived intermediate/dependency associations verified by receipt hashes; vanished temporary objects are not independently rehashed",
+    "SDK byte identity does not establish SDK source provenance",
+    "Full link, image equivalence and final relocated ISA remain pending"
+  ],
+  "rebuilt_here": false
+}

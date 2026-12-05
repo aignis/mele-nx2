@@ -1769,9 +1769,7 @@
       "option": "-Wl,--wrap=threadWaitForExit"
     }
   ],
-  "unresolved_provider_boundaries": [
-    "libouncevk.a"
-  ],
+  "unresolved_provider_boundaries": [],
   "complete": false,
   "policy": "No reference runtime object is reused; unit roles resolve exclusively to source build outputs. Corpus retained by hash. External providers require explicit source or SDK boundary closure.",
   "provider_registry": "build/noncorpus/providers.json"
