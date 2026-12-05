@@ -23,17 +23,6 @@ int lift_vc_profile_error_snapshot(LiftVcProfileError *out);
 int lift_vc_profile_snapshot(LiftVcProfile *out);
 /* state: 0 unpublished/unarmed, 1 valid, 2 failed, 4 loss, 8 discontinuity. */
 typedef struct {LiftVcProfile profile;uint64_t generation,present_id,state;} LiftVcPresentSnapshot;
-/* Version 1: coherent cumulative renderer outcomes, NOT guest frames/scanout.
- * generation/last_sequence identify terminal attempts (including failures).
- * completed == images + blanks. host_sequence counts successful image Presents.
- * Blank means accepted VideoOut index -1: no swapchain Present is performed.
- * Duplicate/old attempts change nothing; state=8 marks a sequence gap.
- * profile retains the historical lift_vc_present publication count unchanged. */
-typedef struct {
- uint64_t size,version,generation,last_sequence,completed,images,blanks,failed,host_sequence,state;
- LiftVcProfile profile;
-} LiftVcPresentationSnapshot;
-int lift_vc_presentation_snapshot(LiftVcPresentationSnapshot *out);
 int lift_vc_present_snapshot(LiftVcPresentSnapshot *out);
 void lift_vc_bridge_profile_snapshot(LiftVcBridgeProfile *out);
 #ifdef __cplusplus
