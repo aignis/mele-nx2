@@ -10,7 +10,9 @@ def build(name,old,src,extra=[]):
  h=json.loads((B/old).read_text());maps={};inputs=[]
  for rec in h['headers']:
   if rec['origin']!='git':continue
-  gp=rec['git_path'];orig=rec['local_path'];p=W/'inputs'/orig.lstrip('/');p.parent.mkdir(parents=True,exist_ok=True)
+  gp=rec['git_path'];orig=rec['local_path'];
+  if gp=='runtime/switch/source/lift_runtime_trace.h':continue
+  p=W/'inputs'/orig.lstrip('/');p.parent.mkdir(parents=True,exist_ok=True)
   commit=rev
   # Every source/header comes from the same declared task commit. Receipts supply command/alias paths only.
   if gp=='renderer/base133/base/video_core/amdgpu/liverpool.h':commit=rev
