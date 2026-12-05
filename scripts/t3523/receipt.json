@@ -1,0 +1,198 @@
+{
+  "task": "T3523",
+  "status": "READY_FOR_REVIEW_UNCHANGED_DIAGNOSTIC",
+  "nro": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\T3457-JOINT-ME1.nro",
+    "sha256": "24da1132807b6817baf1dc65cb46b7cacdb7f7735294e2729ee1d616697ad809"
+  },
+  "selection": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\link-selection.json",
+    "sha256": "ff13158e06c63766440ec683bf0759656ce75973c39b6fe017cc9f54f7691673"
+  },
+  "elf": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\switch-nx2.elf",
+    "sha256": "181def9d29bf18e12fef7394428bc7be1bf5e149ec4e3f2d3b5a7423474a32b9"
+  },
+  "ISA": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3461\\receipt.json",
+    "sha256": "5fb51ed7cd0f61e8993a47d97f34d673e900fcf8772d468d09c254c1aebd5eb3"
+  },
+  "check_nro": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\check_nro.log",
+    "sha256": "69f43f4be4f1754372d2a423552baa3b6746a4a05b067c3c8f3a6832285daaea"
+  },
+  "directed_reader": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\reader-tests.json",
+    "sha256": "0d4d32bf0d6717f2a91988c08f306cf67b830bbda2004409b60074161c466b2b"
+  },
+  "identity_negative": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\identity-negative.json",
+    "sha256": "83a39edc34012e5d29d9f3f45bdd5d76d661030ef7797ddd0395d6a16b12ab13"
+  },
+  "cases": [
+    {
+      "case": "complete",
+      "acquisition_eligible": true,
+      "lifecycle": {
+        "result_presented": true,
+        "auto_exit": true,
+        "closed": true,
+        "error": 0,
+        "finalized": 1
+      },
+      "hud": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\producer\\complete-1796456930559004253\\runs\\6594214bd66d4f7b279ec260c4bdc2c2\\d64449b42301f0c522acbf45e84cd3a2\\hud-progress.log",
+        "sha256": "dd28630dc8a6d7180c820145a06b139c9f0856567c73acf1088a89442a60c59b"
+      }
+    },
+    {
+      "case": "missing-C3",
+      "acquisition_eligible": false,
+      "lifecycle": {
+        "result_presented": true,
+        "auto_exit": true,
+        "closed": true,
+        "error": 110,
+        "finalized": 1
+      },
+      "hud": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\producer\\missing-C3-1796456931458593307\\runs\\6594214bd66d4f7b279ec260c4bdc2c2\\d64449b42301f0c522acbf45e84cd3a2\\hud-progress.log",
+        "sha256": "590a50add8419400f85b186d3974061cccc89acc515d2744c9c0a7cfa916660a"
+      }
+    },
+    {
+      "case": "consumed-success",
+      "acquisition_eligible": true,
+      "lifecycle": {
+        "result_presented": true,
+        "auto_exit": true,
+        "closed": true,
+        "error": 0,
+        "finalized": 1
+      },
+      "hud": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\producer\\consumed-success-1796456932311637439\\runs\\6594214bd66d4f7b279ec260c4bdc2c2\\d64449b42301f0c522acbf45e84cd3a2\\hud-progress.log",
+        "sha256": "dd28630dc8a6d7180c820145a06b139c9f0856567c73acf1088a89442a60c59b"
+      }
+    },
+    {
+      "case": "invalid-config",
+      "acquisition_eligible": false,
+      "lifecycle": {
+        "result_presented": true,
+        "auto_exit": true,
+        "closed": true,
+        "error": 22,
+        "finalized": 1
+      },
+      "hud": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\producer\\invalid-config-1796456933178840796\\runs\\6594214bd66d4f7b279ec260c4bdc2c2\\d64449b42301f0c522acbf45e84cd3a2\\hud-progress.log",
+        "sha256": "f8fa8f79689f00c1cfee666b0327470657ac986e3337944063967f8a352f100f"
+      }
+    },
+    {
+      "case": "reject",
+      "acquisition_eligible": false,
+      "lifecycle": {
+        "result_presented": true,
+        "auto_exit": true,
+        "closed": true,
+        "error": 2,
+        "finalized": 1
+      },
+      "hud": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\producer\\reject-1796456933780955618\\runs\\6594214bd66d4f7b279ec260c4bdc2c2\\d64449b42301f0c522acbf45e84cd3a2\\hud-progress.log",
+        "sha256": "f8fa8f79689f00c1cfee666b0327470657ac986e3337944063967f8a352f100f"
+      }
+    },
+    {
+      "case": "bad-mode",
+      "acquisition_eligible": false,
+      "lifecycle": {
+        "result_presented": true,
+        "auto_exit": true,
+        "closed": true,
+        "error": 22,
+        "finalized": 1
+      },
+      "hud": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\producer\\bad-mode-1796456934338408037\\runs\\6594214bd66d4f7b279ec260c4bdc2c2\\d64449b42301f0c522acbf45e84cd3a2\\hud-progress.log",
+        "sha256": "f8fa8f79689f00c1cfee666b0327470657ac986e3337944063967f8a352f100f"
+      }
+    },
+    {
+      "case": "unconsumed-timeout",
+      "acquisition_eligible": false,
+      "lifecycle": {
+        "result_presented": true,
+        "auto_exit": true,
+        "closed": true,
+        "error": 110,
+        "finalized": 1
+      },
+      "hud": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\producer\\unconsumed-timeout-1796456934987216007\\runs\\6594214bd66d4f7b279ec260c4bdc2c2\\d64449b42301f0c522acbf45e84cd3a2\\hud-progress.log",
+        "sha256": "5e5e6d2cc1844d54fbb0ac4112aa909109083c36127326b53a49b17134999299"
+      }
+    },
+    {
+      "case": "no-admission-timeout",
+      "acquisition_eligible": false,
+      "lifecycle": {
+        "result_presented": true,
+        "auto_exit": true,
+        "closed": true,
+        "error": 110,
+        "finalized": 1
+      },
+      "hud": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\producer\\no-admission-timeout-1796456935600833053\\runs\\6594214bd66d4f7b279ec260c4bdc2c2\\d64449b42301f0c522acbf45e84cd3a2\\hud-progress.log",
+        "sha256": "19a5c3ca118fe53f8e4f3718920778e5255019443fc33e7c4d83438a4812df20"
+      }
+    }
+  ],
+  "source_binding": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3457\\bank-source-binding.json",
+    "sha256": "0c943c71f2c96cd36b05ce5bcc9bab29d466171f1db9acde4dce079b1b4db341"
+  },
+  "provenance": "PARTIAL_DIAGNOSTIC: inherited objects conserved by hash, not full source attribution",
+  "bank_uncovered_consumers": [
+    "runtime_lift.o",
+    "backend.cpp.o"
+  ],
+  "recomposition": false,
+  "console": {
+    "config_path": "/switch/me1-r0v3.cfg",
+    "config": "3\n",
+    "hud": "enabled",
+    "sequence": "Separate diagnostic launch; one marker starts joint coordinator; OFF benchmarks are separate launches",
+    "expected": "config=51 mode=6; 3 admitted/completed tickets and RV_FRAME C0..C3; all 11 writers closed; RUN_END; result and automatic launcher return",
+    "collect_directory": "/me1/runs/<NRO-build-id>/<actual-console-run-id>/",
+    "collect": [
+      "emergency.log",
+      "frame-cpu-waits.jsonl",
+      "joint-main.jsonl",
+      "r0v3-1000000000.bin.segments.json",
+      "r0v3-1000000000.bin.tickets.json",
+      "t8-telemetry.log",
+      "*.bin",
+      "*.bin.*.json",
+      "scene.ppm",
+      "scene.json",
+      "scene-mark.json",
+      "present-waits.jsonl",
+      "session.json",
+      "all other files in the exact run directory"
+    ],
+    "reader": "python3 scripts/t3299/read.py <console-spec.json> <console-result.json>; spec bound to actual build/run/marker/generation and this NRO SHA; bank spec is an example, never physical evidence"
+  },
+  "limits": [
+    "No graphical PC PASS required or claimed. Switch validates final graphical route and HUD legibility.",
+    "Controlled producer bank is not final NRO execution.",
+    "No physical acquisition, scene readiness or performance improvement claimed.",
+    "Acquisition success, visual validity and contextual identification are separate.",
+    "Missing C3, losses, foreign identity or incomplete writers must reject complete evidence.",
+    "30s joint timeout, 10s transition/drain limits; blocked pending writers prevent safe exit and must be reported, never assumed closed.",
+    "Read entire console run after exit; verify sizes/hashes and archive with tools/sw2_ftp RNFR/RNTO per #739."
+  ]
+}
