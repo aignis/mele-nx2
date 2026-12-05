@@ -1,4 +1,4 @@
-﻿"""Isolated N3.3 composition; structural validation only, R0/review/ISA pending."""
+"""Isolated N3.3 composition; structural validation only, R0/review/ISA pending."""
 from pathlib import Path
 import hashlib,json,subprocess,shutil,shlex,os,tempfile
 R=Path('/mnt/v/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2];O=R/'out/t3439';O.mkdir(exist_ok=True);B=Path('/mnt/v/masseffect/build/t3439');B.mkdir(parents=True,exist_ok=True)
@@ -6,7 +6,7 @@ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 load=lambda p:json.loads(Path(p).read_text())
 def run(cmd,name):
  p=subprocess.run(list(map(str,cmd)),capture_output=True,text=True);(O/name).write_text(p.stdout+p.stderr);assert p.returncode==0,(name,p.stderr[-2000:]);return p.stdout
-G=['git','-C',str(W)];C=subprocess.check_output(G+['rev-parse','HEAD'],text=True).strip()
+G=['git','--git-dir='+str(R/'.git')];C=subprocess.check_output(G+['rev-parse','integration/me1'],text=True).strip()
 d=load(R/'out/t2643/identity.json');closure=load(R/'out/t3376/objects.json');rows=[x for x in closure['objects'] if x['enabled']==1];assert len(rows)==13
 oldarchive=R/'out/t2181-f2/libvideocore-f2.a';archive=O/'libvideocore-t3439.a';assert sha(oldarchive)==d['selected']['switch'][str(oldarchive)]
 for p,h in d['selected']['switch'].items():assert sha(p)==h,p
