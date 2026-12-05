@@ -61,6 +61,10 @@ def read(spec):
  import importlib.util as _iu
  if 'renderer_report'not in result:
   _p=BASE/'t3336/contracts.py';_s=_iu.spec_from_file_location('renderer_contract',_p);_m=_iu.module_from_spec(_s);_s.loader.exec_module(_m);_m.integrate(spec,result,module,require)
+ _p=BASE/'t3299/control.py';_s=_iu.spec_from_file_location('capture_control',_p);_m=_iu.module_from_spec(_s);_s.loader.exec_module(_m)
+ try:result['acquisition_control']=_m.read(spec)
+ except (ValueError,KeyError,TypeError,OSError) as e:result['acquisition_control']=dict(status='record_incomplete',eligible=False,reasons=[str(e)])
+ if not result['acquisition_control']['eligible']:result['issues'].append('acquisition control: '+result['acquisition_control']['status']+' '+str(result['acquisition_control']['reasons']))
  result['clock_coverage']=False
  try:
   clock=module('t3310');expected=dict(build=spec['build'],run=spec['run'],marker=spec['marker'],phase=spec['phase'],epoch=spec['epoch'],generation=spec['generation'])
@@ -74,7 +78,7 @@ def read(spec):
     require(len(intervals)==1 and intervals[0]['cpu_ns']==f['main_cpu_ns'],'common clock main interval does not match native cut CPU')
   if not result['clock_coverage']:result['issues'].append('common clock concurrency incomplete')
  except (ValueError,KeyError,TypeError,OSError)as e:result['clock_coverage']=False;result['issues'].append('common clock: '+str(e))
- result['complete']=result['clock_coverage'] and result['core_complete'] and result['image_interval_complete'] and result['presentation_cut_coverage'] and result['scene_coverage'] and not result['issues']
+ result['complete']=result['acquisition_control']['eligible'] and result['clock_coverage'] and result['core_complete'] and result['image_interval_complete'] and result['presentation_cut_coverage'] and result['scene_coverage'] and not result['issues']
  result['limits']=['CP and main CPU may overlap; overlap duration is unknown from endpoint totals.','Registry coverage only; unregistered threads not accredited.','CP opcode timing is distinct from CP thread CPU; no division by admitted or waited tickets.','Images/blanks/failed remain independent from RV_FRAME until original per-cut producer mapping validates.']
  return result
 if __name__=='__main__':
