@@ -10,6 +10,7 @@ static uint64_t armGetSystemTick(void){return native_ns;}
 static uint64_t armTicksToNs(uint64_t t){return t;}
 static int clock_fixture(int clock,struct timespec*t){(void)clock;t->tv_sec=epoch_ns/1000000000ull;t->tv_nsec=epoch_ns%1000000000ull;return 0;}
 #define clock_gettime clock_fixture
+#define __SWITCH__ 1
 #include "clock_before.inc"
 #include "clock_after.inc"
 int lift_diag_enabled(void){return 0;}
