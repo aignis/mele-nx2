@@ -8,7 +8,7 @@ with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(G+['archive',c,'ren
 for p in ['video_core/texture_cache/texture_cache.h','video_core/amdgpu/liverpool.h','video_core/renderer_vulkan/vk_rasterizer.h']:
  d=S/'header-overlay'/p;d.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(S/'renderer/base133/base'/p,d)
 sys.path.insert(0,str(S/'scripts/t1987'));from compile_with_receipt import compile_with_receipt
-plan=json.loads((R/'out/t3602/plan.json').read_text());templates={r['member']:r for r in plan['units']};units=list(templates);rows=[]
+plan=json.loads((R/'out/t3602/plan.json').read_text());templates={r['member']:r for r in plan['units']};units=sys.argv[1:] or list(templates);rows=json.loads((O/'objects.json').read_text())['objects'] if (O/'objects.json').exists() else [];rows=[x for x in rows if x['member']not in units]
 import compile_with_receipt as wrapper
 original_record=wrapper._record_git_file_before
 for name in units:

@@ -5,7 +5,7 @@ NM='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm'
 def load(p):return json.loads(pathlib.Path(p).read_text())
 def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 cp=load(R/'out/t3597/link-selection.json');ctl=load(R/'out/t3591/link-selection.json');archive=R/'out/t3490/libvideocore-t3490.a';members=archive_hashes(archive);templates={};receipts=[]
-for task in ['t3177-build','t3179','t3183-build','t3213','t3216','t3264','t3376','t3493','t3452/consumers','t3350','t3453','t3592/objects']:
+for task in ['t3169','t3204','t3177-build','t3179','t3183-build','t3213','t3216','t3264','t3376','t3493','t3452/consumers','t3350','t3453','t3592/objects']:
  for rp in (R/'out'/task).glob('*.receipt.json'):
   rec=load(rp)
   if rec.get('producer_kind')!='compile_wrapper':continue
