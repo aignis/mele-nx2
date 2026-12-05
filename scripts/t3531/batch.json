@@ -21,8 +21,8 @@
     {
       "local": "V:\\masseffect\\me1-sw2\\out\\t3450\\GUIA-MATINAL.txt",
       "remote": "/switch/GUIA-MATINAL.txt",
-      "sha256": "5fd71dee7f5947a4210e088bf39c29761d27717eb1ca8d44bbc6933a51e5a11d",
-      "bytes": 1407
+      "sha256": "930466cfc421dd572025d405406106b1621d923308f1f3b06557e98315f644a9",
+      "bytes": 1565
     }
   ],
   "require_off": true,
@@ -41,7 +41,7 @@
     },
     {
       "remote": "/switch/GUIA-MATINAL.txt",
-      "bytes": 1407
+      "bytes": 1565
     }
   ],
   "record_inventory": true,
@@ -182,5 +182,12 @@
     "task": "T3531",
     "eligibility": "T3529 approved by orchestrator",
     "scope": "three NRO and guide only; no physical request; do not modify me1-r0v3.cfg"
+  },
+  "preserve_existing_targets": true,
+  "configuration_intervention": {
+    "decision": "T3533/T3532",
+    "performance": "r0v3.cfg absent for BOTH OFF runs",
+    "diagnostic": "E4 installs 3+LF ONLY after both performance runs finish",
+    "installed_now": false
   }
 }

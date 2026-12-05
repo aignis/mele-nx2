@@ -248,6 +248,38 @@ def verify_remote_sha256(ftp, remote, expected_bytes, expected_sha):
                 sha256=actual, verified=True, local_copy_created=False)
 
 
+
+def prepare_joint_profile(ftp, output, receipt, save):
+    """Preserve all opt-ins before installing manual joint capture; never delete."""
+    output=Path(output); output.mkdir(parents=True,exist_ok=False)
+    token=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%f')
+    records=[]
+    for i,path in enumerate(OFF_PATHS):
+        entries={e['name']:e for e in directory_entries(ftp,posixpath.dirname(path))}
+        entry=entries.get(posixpath.basename(path));rec=dict(remote=path,exists=entry is not None,saved=path+'.saved-T3238-'+token)
+        if posixpath.basename(rec['saved']) in entries:raise ValueError('Occupied joint backup')
+        if entry:
+            if entry['directory'] or entry['bytes'] is None or entry['bytes']>1048576:raise ValueError('Unbounded joint opt-in')
+            backup=download_file(ftp,path,output/'originals'/str(i),{'bytes':entry['bytes']})
+            if not backup['complete'] or not backup['verified']:raise ValueError('Joint opt-in backup failed')
+            rec.update(bytes=backup['bytes'],sha256=backup['sha256'],local=backup['local'])
+        records.append(rec)
+    receipt['capture_configuration']=dict(originals=records,complete=False,actions=[]);save()
+    for rec in records:
+        if rec['exists']:
+            receipt['capture_configuration']['actions'].append(dict(source=rec['remote'],destination=rec['saved'],status='requested'));save()
+            ftp.rename(rec['remote'],rec['saved']);receipt['capture_configuration']['actions'][-1]['status']='moved';save()
+    payloads={'/switch/me1-r0v3.cfg':b'3\n','/switch/me1-r0v3.scene':b'MANUAL_JOINT_CAPTURE_T3238\n'}
+    for path,data in payloads.items():
+        ftp.storbinary('STOR '+path,io.BytesIO(data),blocksize=65536)
+        check=download_file(ftp,path,output/posixpath.basename(path),{'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+        if not check['complete'] or not check['verified']:raise ValueError('Joint opt-in readback failed')
+    for path in OFF_PATHS:
+        entries={e['name'] for e in directory_entries(ftp,posixpath.dirname(path))}
+        if (posixpath.basename(path) in entries)!=(path in payloads):raise ValueError('Joint opt-in presence mismatch')
+    receipt['capture_configuration'].update(complete=True,active=list(payloads),restore_policy='After capture collection prepare/check OFF for both controls, then restore OFF state followed by these originals via verified RNFR/RNTO; do not restore now');save()
+
+
 def cmd_put_batch(args):
     """Preflight the whole batch; publish each verified temporary with RNFR/RNTO."""
     import uuid
@@ -323,27 +355,57 @@ def cmd_put_batch(args):
             write_json(args.receipt, receipt)
             mkdir_components(ftp, posixpath.dirname(record['remote']))
             temporary = posixpath.basename(record['temporary'])
-            with Path(record['local']).open('rb') as stream:
-                ftp.storbinary('STOR ' + temporary, stream, blocksize=65536)
+            resume = record['input'].get('resume_temporary')
+            if resume:
+                if (posixpath.dirname(resume) != posixpath.dirname(record['remote']) or
+                        not resume.startswith(record['remote'] + '.partial-')):
+                    raise ValueError('Invalid resume temporary')
+                temporary = posixpath.basename(resume)
+                record['temporary'] = resume
+                record['resumed_transfer'] = True
+            else:
+                with Path(record['local']).open('rb') as stream:
+                    ftp.storbinary('STOR ' + temporary, stream, blocksize=65536)
             record['remote_size'] = ftp_size(ftp, temporary)
             if record['remote_size'] != record['bytes']:
                 raise ValueError("SIZE mismatch: " + record['temporary'])
             record['status'] = 'publishing'
             write_json(args.receipt, receipt)
+            if batch.get('preserve_existing_targets'):
+                target = posixpath.basename(record['remote'])
+                if target in list_entries(ftp, posixpath.dirname(record['remote'])):
+                    backup = '/switch/old/' + target + '.saved-' + token
+                    record['previous_target_backup'] = backup
+                    write_json(args.receipt, receipt)
+                    mkdir_components(ftp, '/switch/old')
+                    ftp.rename(record['remote'], backup)
+                    cwd_components(ftp, posixpath.dirname(record['remote']))
             ftp.rename(temporary, posixpath.basename(record['remote']))
             if getattr(args, 'verify_remote_sha256', False):
                 record['integrity'] = verify_remote_sha256(ftp, record['remote'], record['bytes'], record['sha256'])
             record.update(status='published', published=True)
             write_json(args.receipt, receipt)
         current = None
+        if batch.get('capture_profile'):
+            prepare_joint_profile(ftp,batch['capture_profile'],receipt,lambda:write_json(args.receipt,receipt))
+        receipt['verified_sizes']=[]
+        for item in batch.get('verify_sizes',[]):
+            actual=ftp_size(ftp,item['remote'])
+            receipt['verified_sizes'].append(dict(remote=item['remote'],expected=item['bytes'],actual=actual))
+            write_json(args.receipt,receipt)
+            if actual!=item['bytes']:raise ValueError('Final remote SIZE mismatch: '+item['remote'])
+        if batch.get('archive_inactive'):
+            keep=set(batch['archive_inactive'])
+            archives.extend(n for n in list_entries(ftp,'/switch') if n.lower().endswith('.nro') and n not in keep and not n.startswith('133'))
+            mkdir_components(ftp,'/switch/old')
         if archives:
             source = set(list_entries(ftp, '/switch'))
             destination = set(list_entries(ftp, '/switch/old'))
-            if any(n not in source or n in destination for n in archives):
+            if any(n not in source for n in archives):
                 raise ValueError('Archive source missing or destination occupied')
             receipt['archives'] = []
             for name in archives:
-                rec = dict(source='/switch/'+name, destination='/switch/old/'+name, status='requested')
+                rec = dict(source='/switch/'+name, destination='/switch/old/'+name+('.saved-T3238-'+token if name in destination else ''), status='requested')
                 receipt['archives'].append(rec)
                 write_json(args.receipt, receipt)
                 ftp.rename(rec['source'], rec['destination'])
@@ -1047,6 +1109,10 @@ def cmd_read_batch(args):
 
 
 def cmd_probe_profile(args):
+    if getattr(args, 'off_action', None):
+        if args.cp or args.calibration or args.restore or args.snapshot:
+            raise ValueError('OFF batch cannot mix activation/legacy restore options')
+        return cmd_off_profile(args)
     """Fixed two-probe opt-in; preserve originals remotely, restore without deletion."""
     paths = ['/switch/me1-drv0.cfg', '/switch/me1-gpu-timestamp.cfg',
              '/switch/me1-drv0-interactive.cfg']
@@ -1161,13 +1227,233 @@ def cmd_probe_profile(args):
     return 0 if receipt['complete'] else 3
 
 
+
+OFF_PATHS = ('/me1/calibration.enable', '/me1/autobench.cfg',
+             '/switch/me1-r0v3.cfg', '/switch/me1-r0v3.scene',
+             '/switch/me1-gpu-scale.cfg', '/switch/me1-drv0.cfg',
+             '/switch/me1-gpu-timestamp.cfg', '/switch/me1-drv0-interactive.cfg')
+
+
+def cmd_off_profile(args):
+    """Journalled quarantine using the probe-profile backup/rename/readback operation.
+
+    Reuse --output for retries and final restore. No STOR or deletion; a rename
+    whose reply was lost is reconciled from both paths and verified bytes.
+    """
+    root = Path(args.output).resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    journal = root/'off-state.json'
+    state = json.loads(journal.read_text()) if journal.exists() else None
+    action = args.off_action
+    if action != 'prepare' and state is None:
+        raise ValueError('OFF state missing; prepare first')
+    if state is not None and (state.get('paths') != list(OFF_PATHS) or
+                             state.get('host') != args.host):
+        raise ValueError('OFF state host/path mismatch')
+    if action == 'prepare' and state and state['phase'] in ('restoring','restored'):
+        raise ValueError('Use a new output directory for another batch')
+    def save():
+        # Atomic replacement preserves the previous durable intent on interruption.
+        temp = journal.with_suffix('.tmp')
+        with temp.open('w', encoding='utf-8') as f:
+            json.dump(state, f, indent=2); f.flush(); os.fsync(f.fileno())
+        os.replace(temp, journal)
+    conn = ftp_connect(args.host, args.port, args.timeout)
+    try:
+        def entries(path):
+            return {e['name']:e for e in directory_entries(conn,posixpath.dirname(path))}
+        def exists(path):
+            return posixpath.basename(path) in entries(path)
+        def verify(path, rec, tag):
+            result = download_file(conn,path,root/'readback'/tag,
+                                   {'bytes':rec['bytes'],'sha256':rec['sha256']})
+            if not result['complete'] or not result['verified']:
+                raise ValueError('OFF bytes mismatch: '+path)
+        if state is None:
+            token = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%f')
+            records = []
+            # Snapshot ALL originals before first mutation; never infer original
+            # absence from a partially executed preparation.
+            for i,path in enumerate(OFF_PATHS):
+                listing = entries(path); entry = listing.get(posixpath.basename(path))
+                rec = dict(remote=path,saved=path+'.saved-OFF-'+token,exists=entry is not None)
+                if posixpath.basename(rec['saved']) in listing:
+                    raise ValueError('OFF backup occupied')
+                if entry:
+                    if entry['directory'] or entry['bytes'] is None or entry['bytes'] > 1048576:
+                        raise ValueError('Unbounded OFF marker: '+path)
+                    backup = download_file(conn,path,root/'originals'/str(i),{'bytes':entry['bytes']})
+                    if not backup['complete'] or not backup['verified']:
+                        raise ValueError('OFF backup failed: '+path)
+                    rec.update(bytes=backup['bytes'],sha256=backup['sha256'],local=backup['local'])
+                records.append(rec)
+            state = dict(paths=list(OFF_PATHS),host=args.host,port=conn.port,phase='preparing',originals=records,checks=[])
+            save()
+        if action in ('prepare','restore'):
+            if action == 'restore':
+                state['phase']='restoring';save()
+            # Preflight the WHOLE inventory before any rename. Both-present or
+            # both-missing states are conflicts, never guesses about lost replies.
+            moves=[]
+            for i,rec in enumerate(state['originals']):
+                source,dest = ((rec['remote'],rec['saved']) if action=='prepare'
+                               else (rec['saved'],rec['remote']))
+                src,dst=exists(source),exists(dest)
+                if not rec['exists']:
+                    if src or dst:raise ValueError('Unexpected OFF path: '+rec['remote'])
+                    continue
+                if src == dst:raise ValueError('Ambiguous OFF paths: '+rec['remote'])
+                verify(source if src else dest,rec,str(i))
+                if src:moves.append((source,dest))
+            for source,dest in moves:
+                conn.rename(source,dest)
+            for i,rec in enumerate(state['originals']):
+                active,saved=exists(rec['remote']),exists(rec['saved'])
+                if action=='prepare':
+                    if active or saved != rec['exists']:raise ValueError('OFF final presence mismatch')
+                else:
+                    if saved or active != rec['exists']:raise ValueError('Restore final presence mismatch')
+                    if active:verify(rec['remote'],rec,'restored-'+str(i))
+            state['phase']='off' if action=='prepare' else 'restored';save()
+        else:
+            if state['phase'] != 'off':raise ValueError('OFF preparation not complete')
+            if not args.run:raise ValueError('--run control or t3143 required')
+            absent={path:not exists(path) for path in OFF_PATHS}
+            check=dict(run=args.run,utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),absent=absent,complete=all(absent.values()))
+            state['checks'].append(check);save()
+            if not check['complete']:raise ValueError('OFF launch gate failed')
+        print('OFF_PROFILE '+action+' PASS '+str(journal))
+        return 0
+    finally:
+        conn.close()
+
+
+def save_priority_receipt(output, receipt):
+    temp=Path(output)/'receipt.tmp'
+    with temp.open('w') as f:
+        json.dump(receipt,f,indent=2);f.flush();os.fsync(f.fileno())
+    for attempt in range(3):
+        try:
+            os.replace(temp,Path(output)/'receipt.json');return
+        except PermissionError:
+            if attempt==2:raise
+            time.sleep(0.2)
+
+
+def priority_entries(entries):
+    """Keep the manifest immutable; runtime path is the reconciliation key."""
+    return sorted(entries,key=lambda e:(e['path'].startswith('FillerFiles/') and e['path'].endswith('.jnk'),e['path']!='default.xex'))
+
+
+def priority_checkpoint(prior, rows, entries):
+    bypath={e['path']:e for e in entries}
+    if len(bypath)!=len(entries):raise ValueError('Duplicate manifest path')
+    owned={}
+    for row in rows:
+        rel=row['path'];e=bypath[rel]
+        if rel in owned or row['bytes']!=e['bytes'] or row['remote_size']!=e['bytes'] or row['local_sha256']!=e['sha256']:raise ValueError('Prior path checkpoint mismatch')
+        owned[rel]=row
+    if len(rows)!=prior['files_verified'] or sum(r['bytes'] for r in rows)!=prior['bytes_verified']:raise ValueError('Prior totals mismatch')
+    current=prior.get('current',{})
+    if current.get('status') in ('uploading','publishing'):
+        e=bypath[current['path']]
+        if e['bytes']!=current['bytes']:raise ValueError('Prior current path mismatch')
+        owned[e['path']]=current
+    return owned
+
+
+def cmd_priority_tree(args):
+    """Resume by route and SIZE, sending actual game files before filler."""
+    import uuid
+    prior_dir=Path(args.previous).resolve();prior=json.loads((prior_dir/'receipt.json').read_text())
+    output=Path(args.output).resolve()
+    if output.exists():raise ValueError('Refuse existing output')
+    output.mkdir(parents=True)
+    receipt=dict(complete=False,files_verified=0,bytes_verified=0,connections=0,previous=str(prior_dir),started=datetime.datetime.now(datetime.timezone.utc).isoformat(),manifest=prior['manifest'],manifest_sha256=prior['manifest_sha256'],source=prior['source'],nro_directory=prior['nro_directory'],game_data_directory=prior['game_data_directory'],preserved_partials=[],order='default.xex, real manifest routes, FillerFiles/*.jnk last',stop_file=str(output/'STOP_AFTER_FILE'))
+    ftp=None
+    def save():
+        save_priority_receipt(output,receipt)
+    try:
+        manifest=Path(prior['manifest']);source=Path(prior['source']).resolve()
+        if sha256_file(manifest)!=prior['manifest_sha256']:raise ValueError('Manifest changed')
+        entries=json.loads(manifest.read_text());rows=[json.loads(l) for l in (prior_dir/'progress.jsonl').read_text().splitlines()]
+        owned=priority_checkpoint(prior,rows,entries)
+        ancestor=prior.get('previous');seen={str(prior_dir)}
+        while ancestor:
+            ancestor_dir=Path(ancestor).resolve()
+            if str(ancestor_dir) in seen:raise ValueError('Cyclic checkpoint ancestry')
+            seen.add(str(ancestor_dir));parent=json.loads((ancestor_dir/'receipt.json').read_text())
+            if parent['manifest_sha256']!=prior['manifest_sha256'] or parent['source']!=prior['source'] or parent['game_data_directory']!=prior['game_data_directory']:raise ValueError('Checkpoint ancestor identity mismatch')
+            parent_rows=[json.loads(l) for l in (ancestor_dir/'progress.jsonl').read_text().splitlines()]
+            for rel,row in priority_checkpoint(parent,parent_rows,entries).items():owned.setdefault(rel,row)
+            ancestor=parent.get('previous')
+        root=norm_remote(prior['game_data_directory'])
+        if root!='/switch/me-nx-ru-t3022/game_root':raise ValueError('Unexpected namespace')
+        for e in entries:
+            rel=e['path'];parts=rel.split('/')
+            if not rel or any(x in ('','.','..') for x in parts) or any(c in rel for c in '\\\r\n:'):raise ValueError('Unsafe manifest path')
+            local=source.joinpath(*parts).resolve()
+            if not local.is_relative_to(source) or local.stat().st_size!=e['bytes']:raise ValueError('Local path/size mismatch')
+        entries=priority_entries(entries)
+        receipt.update(files_total=len(entries),bytes_total=sum(e['bytes'] for e in entries),inherited_routes=len(rows),real_bytes_total=sum(e['bytes'] for e in entries if not(e['path'].startswith('FillerFiles/') and e['path'].endswith('.jnk'))))
+        save();ftp=ftp_connect(args.host,args.port,args.timeout);receipt.update(connections=1,port=ftp.port);save()
+        ftp.voidcmd('TYPE I');listings={};token=uuid.uuid4().hex
+        with (output/'progress.jsonl').open('x',buffering=1) as progress:
+            for e in entries:
+                if (output/'STOP_AFTER_FILE').exists():receipt['stopped_after_file']=True;break
+                rel=e['path'];local=source.joinpath(*rel.split('/'))
+                if sha256_file(local)!=e['sha256']:raise ValueError('Local SHA mismatch: '+rel)
+                remote=root+'/'+rel;directory=posixpath.dirname(remote);name=posixpath.basename(remote)
+                receipt['current']=dict(path=rel,bytes=e['bytes'],status='uploading');save()
+                if directory not in listings:
+                    mkdir_components(ftp,directory);listings[directory]=set(list_entries(ftp,directory))
+                names=listings[directory];cwd_components(ftp,directory)
+                exists=name in names
+                if exists and rel not in owned:raise ValueError('Foreign existing target preserved: '+remote)
+                size=retry(lambda:ftp.size(name)) if exists else None
+                action='reconciled_SIZE' if exists and size==e['bytes'] else 'uploaded_SIZE'
+                transfer_seconds=None
+                if action=='uploaded_SIZE':
+                    temp=name+'.partial-priority-'+token;backup=name+'.preserved-'+token
+                    if temp in names or backup in names:raise ValueError('Occupied temporary/backup')
+                    receipt['current']['temporary']=directory+'/'+temp;save()
+                    def upload():
+                        with local.open('rb') as stream:ftp.storbinary('STOR '+temp,stream,blocksize=65536)
+                    start=time.monotonic();retry(upload);transfer_seconds=time.monotonic()-start
+                    size=retry(lambda:ftp.size(temp))
+                    if size!=e['bytes']:raise ValueError('Temporary SIZE mismatch: '+remote)
+                    receipt['current']['status']='publishing';save()
+                    if exists:
+                        ftp.rename(name,backup);names.remove(name);names.add(backup)
+                        receipt['preserved_partials'].append(dict(source=remote,preserved=directory+'/'+backup));save()
+                    ftp.rename(temp,name);names.add(name);size=retry(lambda:ftp.size(name))
+                    if size!=e['bytes']:raise ValueError('Published SIZE mismatch: '+remote)
+                rec=dict(path=rel,remote=remote,bytes=e['bytes'],remote_size=size,local_sha256=e['sha256'],status='size_verified',action=action,transfer_seconds=transfer_seconds,time=datetime.datetime.now(datetime.timezone.utc).isoformat())
+                progress.write(json.dumps(rec)+'\n');progress.flush();os.fsync(progress.fileno())
+                receipt['files_verified']+=1;receipt['bytes_verified']+=e['bytes'];receipt['current']=rec;save()
+                print('VERIFIED '+str(receipt['files_verified'])+'/'+str(len(entries))+' bytes='+str(receipt['bytes_verified'])+' '+action+' '+rel+' seconds='+str(transfer_seconds),flush=True)
+            else:receipt['complete']=True
+    except Exception as exc:
+        receipt['error']=type(exc).__name__+': '+str(exc);print(receipt['error'],file=sys.stderr,flush=True)
+    finally:
+        if ftp is not None:ftp.close()
+        receipt['ended']=datetime.datetime.now(datetime.timezone.utc).isoformat();save()
+    return 0 if receipt['complete'] or receipt.get('stopped_after_file') else 3
+
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sw2_ftp", description="Switch 2 (kaiHEN) FTP CLI (never deletes remote files)")
     p.add_argument("--host", default=DEFAULT_HOST, help=f"FTP host (default: {DEFAULT_HOST})")
     p.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"FTP port (default: {DEFAULT_PORT})")
     p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
     sub = p.add_subparsers(dest="cmd", required=True)
+    priority=sub.add_parser('priority-tree',help='Resume by path/SIZE, real data before filler')
+    priority.add_argument('--previous',required=True);priority.add_argument('--output',required=True)
+    priority.set_defaults(func=cmd_priority_tree)
     pp = sub.add_parser('probe-profile', help='Activate/restore exact independent probe markers with verified originals and no deletion')
+    pp.add_argument('--off-action', choices=['prepare','check','restore'], help='Reversible full OFF batch; reuse --output for retries/restore')
+    pp.add_argument('--run', choices=['control','t3143'], help='Label a fresh OFF launch check')
     pp.add_argument('--cp', action='store_true', help='Use bounded CP capture opt-in only')
     pp.add_argument('--calibration', action='store_true', help='Use calibration opt-in and quarantine autobench instead of independent probes')
     pp.add_argument('--snapshot', help='Completed configuration snapshot receipt for live revalidation')
