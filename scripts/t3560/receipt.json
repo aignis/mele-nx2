@@ -1,0 +1,200 @@
+{
+  "task": "T3560",
+  "decision": "DISCARD_AS_COMPLETE_100S_PERFORMANCE_MEASUREMENT",
+  "identity": {
+    "build": "91efb108039c9b15f6709e63734da608",
+    "run": "1f8fd792542bc9eefc7e8dff96ac5f1e",
+    "nro_sha256": "af2f789623005a4951752c05cb66d82a583bc5f001ee8337f4413cff2e65caee"
+  },
+  "manifest": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3555\\manifest.sha256.json",
+    "sha256": "8d7b69306f6c3f321de72f856ee225262371f44fe0d9ecbec15d220ae6c5a18f",
+    "verified_files": [
+      {
+        "name": "emergency.log",
+        "bytes": 12030,
+        "sha256": "1657c152363dd4b55a36a93d9ff21236203261fed06f578da4b08e1015d14025"
+      },
+      {
+        "name": "t8-fatal.log",
+        "bytes": 337,
+        "sha256": "270e736094319d24f8751cf33935b9e043319c01db78a2542e4cdb94d67fbee9"
+      },
+      {
+        "name": "session.partial",
+        "bytes": 744,
+        "sha256": "dfb8fce93290bec9a6a99eee24571e38a417227dfd927b3411473175b8d4ed60"
+      },
+      {
+        "name": "t8-telemetry.log",
+        "bytes": 549205,
+        "sha256": "8f90f224a5240cc1ea509d74b5bfc0ae65ae9f4c4a7ebe59690287ba9d20e9dd"
+      },
+      {
+        "name": "terminal.log",
+        "bytes": 240300,
+        "sha256": "9a68d9c0b6666ba00c43543436dce853900740ca9afad51a65a591946a08c83a"
+      },
+      {
+        "name": "t272-stages.log",
+        "bytes": 186,
+        "sha256": "48ca079d52020b330d3007a41b0333f81fe1f259852285cd2a2cae4e53b49590"
+      },
+      {
+        "name": "t8-buffer.log",
+        "bytes": 649898,
+        "sha256": "e288c1b135abc001099fba0b0302adad249e7b050840dbffb200f753391608fb"
+      },
+      {
+        "name": "t8-upstream.log",
+        "bytes": 147217,
+        "sha256": "ee80f2aa90c172b734e1ad9dc3ce7edf12d661bd073cd961143560fe5e18d126"
+      },
+      {
+        "name": "present-waits.jsonl",
+        "bytes": 87660,
+        "sha256": "464b10a2e0a1124ab5dde45d309edcb86e3561bf977eee79f0e48d688070d9ba"
+      },
+      {
+        "name": "candidate116-blackbox.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "candidate116-blackbox.bin.status",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "candidate1354-va.log",
+        "bytes": 124811,
+        "sha256": "8d8392bb3fd3d83d381ab5bfbe771adbe4a389a463cae81ce96bd4f656f45fc6"
+      },
+      {
+        "name": "candidate115.log",
+        "bytes": 514,
+        "sha256": "9de7a1a3e1305a9dd4057e01bb84e702da1709efdada75d6dd8ef04ccc8ca756"
+      },
+      {
+        "name": "candidate115-journal.log",
+        "bytes": 27845,
+        "sha256": "76f76676fc64a6c7f7aef994879d03a6c466b8fc1929161ddf7f7c5f44083e85"
+      },
+      {
+        "name": "candidate115-final.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "t8-oom.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "overlay.log",
+        "bytes": 7321,
+        "sha256": "20564c17225d0a7540853d373d1d2fb86b9f4cf61d2282bb861e3d57a38c0e70"
+      },
+      {
+        "name": "scene-menu.json",
+        "bytes": 2694,
+        "sha256": "19b339d23ca06757af12ace310597dcb7c0490cb97e83dc7d967793f2c001801"
+      },
+      {
+        "name": "scene-loading.json",
+        "bytes": 2814,
+        "sha256": "57dbc7cd80399ca3e5ec48c44e23a34bb3b0f2bbfe64041f6ec9e8c802a5088d"
+      },
+      {
+        "name": "off-autobench.jsonl",
+        "bytes": 58,
+        "sha256": "eef999e8c73b104721128a33faa6236392b5181c54c3d649a4ac0748591c09e6"
+      },
+      {
+        "name": "scene-mark.json",
+        "bytes": 2808,
+        "sha256": "b46fa974ba776f4eb0e52284b6fc721869bc141f3cf52f265368c186403ee8f3"
+      }
+    ]
+  },
+  "context": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3555\\delivery.json",
+    "sha256": "83002f6a30f790b6cb2f4e7c3bf568b0aa37ea5c8c923767a0deb6cd52032866"
+  },
+  "mark": {
+    "off_record": {
+      "event": "MARK",
+      "mark_ms": 330758094,
+      "duration_ms": 100000
+    },
+    "overlay": {
+      "line": 31,
+      "text": "OVERLAY MARK tramo=1 ts=330758094713184"
+    },
+    "timestamp_ns": 330758094713184,
+    "agreement": "floor(ns/1e6) equals OFF mark_ms"
+  },
+  "duration": {
+    "required_ms": 100000,
+    "deadline_ms": 330858094,
+    "last_persisted_terminal": {
+      "line": 201,
+      "ns": 330833784857408,
+      "event": "stderr_critical"
+    },
+    "observed_span_from_mark_s": 75.690144224,
+    "shortfall_to_deadline_s": 24.309855776000006,
+    "complete_interval_accredited": false,
+    "scope": "Last persisted event bounds observed evidence, not actual death time or exact physical session duration"
+  },
+  "hud": {
+    "photo": "1796139362/100 S reported in T3555 context; not independently image-validated here",
+    "defect": "T3554: overlay runtime_now uses epoch-based libounce clock_gettime, whereas MARK/OFF poll use native tick ms; HUD arithmetic is not the timer input",
+    "clock_fix": "T3554/T3556 correct overlay runtime_now only; cannot retroactively complete this attempt"
+  },
+  "done": {
+    "records": 0,
+    "off_file_bytes": 58
+  },
+  "ack": {
+    "accredited": false,
+    "reason": "No final OFF result/closure witness; per-draw revision acknowledgement is not individually serialized in these originals, so absence does not prove callback never ran"
+  },
+  "exit": {
+    "run_end": false,
+    "physical_return_to_launcher": "P57 console in launcher confirmed by orchestrator; partial files retained",
+    "automatic_clean_exit_accredited": false,
+    "last_terminal_event": "stderr_critical",
+    "cause": "Not attributed here; crash diagnosis belongs to E2"
+  },
+  "presentations": {
+    "closed_record": {
+      "state": "closed",
+      "frames": 457,
+      "retained": 457,
+      "dropped": 0,
+      "present_ns": 28170935232,
+      "ticket_wait_ns": 27905010592,
+      "wait_gpu_idle_ns": 140352
+    },
+    "records": 457,
+    "scope": "Only present-waits trace closed; not OFF timer DONE, full acquisition closure, 100s interval or new guest frames"
+  },
+  "sampler": {
+    "samples": 0,
+    "final_samples": 0
+  },
+  "scene": {
+    "file": "scene-mark.json",
+    "identity_valid": 1,
+    "anchors_match": 1,
+    "config": "absent per E4 verified collection; CP OFF is separate from OFF clock issue"
+  },
+  "limits": [
+    "No complete performance interval or valid control/candidate comparison from this attempt.",
+    "Partial original evidence is retained for diagnosis, never extrapolate 457 publications to 100s.",
+    "The huge HUD counter is independently reproduced by T3554; it does not establish a real duration or closure defect.",
+    "Persisted evidence stops before deadline; truncation, later unrecorded execution and exact cause remain uncertain.",
+    "No tests repeated, NRO/source changed, FTP performed or new physical run requested."
+  ]
+}
