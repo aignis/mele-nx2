@@ -18,7 +18,7 @@ for row in rows:
  for x in rec['sources']+rec['headers']:
   assert x['git_blob_sha256']==x['sha256_before']==x['sha256_after']
   gp=x['git_path']
-  if gp not in blobs:blobs[gp]=hashlib.sha256(subprocess.check_output(G+['show',C+':'+gp])).hexdigest()
+  if gp not in blobs:blobs[gp]=hashlib.sha256(subprocess.check_output(G+['show',closure['source_commit']+':'+gp])).hexdigest()
   assert blobs[gp]==x['sha256_before'],gp
  dis=run(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump','-drC',row['path']],row['member']+'.dis.txt')
  proof.append(dict(member=row['member'],guard_relocations=dis.count('R_AARCH64_CALL26\tlift_diag_enabled'),sha256=row['sha256']))
@@ -35,7 +35,7 @@ for m in members:
 assert set(changed)<=set(closure['consumer_closure'])
 del d['selected']['switch'][str(oldarchive)];d['selected']['switch'][str(archive)]=sha(archive)
 cmd=[str(archive)if x==str(oldarchive)else x for x in d['commands']['switch']];cmd[cmd.index('-o')+1]=str(B/'switch.elf');cmd=[('-Wl,-Map,'+str(B/'switch.map')if x.startswith('-Wl,-Map,')else x)for x in cmd]
-d.update(task='T3439',source_commit=C,commands={'switch':cmd},archive=dict(archive=str(archive),archive_sha256=sha(archive)),objects=rows,replacements={str(oldarchive):str(archive)})
+d.update(task='T3439',source_commit=C,compiled_source_commit=closure['source_commit'],commands={'switch':cmd},archive=dict(archive=str(archive),archive_sha256=sha(archive)),objects=rows,replacements={str(oldarchive):str(archive)})
 (O/'link-selection.json').write_text(json.dumps(d,indent=2));(O/'run-link.sh').write_text('#!/bin/sh\nset -eu\n'+shlex.join(cmd)+'\n');os.environ.update(load(R/'out/t2438-f4-switch/link-command.json')['env']);run(['sh',O/'run-link.sh'],'link.log')
 s=(W/'scripts/t3232/package.py').read_text().replace('t3232','t3439').replace('T3158-T3232-ME1.nro','T3439-N3.3-BLACKBOX-ME1.nro');exec(compile(s,'package','exec'),dict(__file__=str(W/'scripts/t3439/compose.py')))
 (O/'isolation.json').write_text(json.dumps(dict(commit=C,base='out/t2643/identity.json',base_sha256=sha(R/'out/t2643/identity.json'),changed_archive_members=changed,consumer_proof=proof,verified_blobs=len(blobs),limits=['R0 or approved alternative required','Review and ISA pending','No functional validation or gain claimed','Inherited base retained by hash; partial provenance']),indent=2))
