@@ -16,6 +16,7 @@
 #include <thread>
 #include <unistd.h>
 #include <sys/syscall.h>
+#include <sys/stat.h>
 #include <atomic>
 #include <time.h>
 extern "C" int __wrap_clock_gettime(clockid_t id,struct timespec* t){static std::atomic<unsigned long long> tick{1000000};auto v=tick.fetch_add(10000);if(id==CLOCK_THREAD_CPUTIME_ID)v/=4;t->tv_sec=v/1000000000;t->tv_nsec=v%1000000000;return 0;}
@@ -49,8 +50,9 @@ int main(int argc,char**argv){
  assert(lift_capture_mark_prepare(1,1000000000));assert(!lift_capture_mark_prepare(2,2000000000));lift_capture_mark_commit();lift_capture_mark_commit();
  count(11,1,0,1);assert(!lift_capture_image_arm(999));uint64_t mark=0;assert(!lift_capture_image_claim(&mark));
  lift_r0v3_admit(99,1);assert(!lift_r0v3_ticket_capture());lift_off_bench_poll(100999);assert(lift_capture_phase()==LIFT_CAPTURE_OFF);
- bool arm_negative=strcmp(argv[1],"complete")!=0;
+ bool arm_negative=strcmp(argv[1],"complete")&&strcmp(argv[1],"consumed-success");
  if(!strcmp(argv[1],"reject"))std::filesystem::remove("sdmc:/switch/me1-r0v3.cfg");
+ if(!strcmp(argv[1],"invalid-config"))std::ofstream("sdmc:/switch/me1-r0v3.cfg")<<"3";
  if(!strcmp(argv[1],"bad-mode"))std::ofstream("sdmc:/switch/me1-r0v3.cfg")<<"2\n";
  bool early=!strcmp(argv[1],"early"),missing=!strcmp(argv[1],"missing-C3"),drain=!strcmp(argv[1],"drain-timeout");
  if(early){lift_off_bench_finish(100999);lift_capture_sequence_abort(100999,"premature_user_exit");}
@@ -59,9 +61,14 @@ int main(int argc,char**argv){
   lift_off_bench_poll(101000);assert(lift_capture_phase()==LIFT_CAPTURE_TRANSITION);assert(!lift_capture_image_claim(&mark));
   lift_off_bench_poll(101001);assert(lift_capture_phase()==LIFT_CAPTURE_JOINT);
   LiftCaptureArm a{};assert(lift_capture_cp_arm_snapshot(&a));assert(a.state==LIFT_ARM_REQUESTED&&a.generation==lift_capture_reserved_generation()&&a.admitted==0);
-  if(strcmp(argv[1],"unconsumed-timeout"))lift_r0v3_poll_capture();
+  if(!strcmp(argv[1],"consumed-success")){
+   assert(!unlink("sdmc:/switch/me1-r0v3.cfg"));assert(!mkfifo("sdmc:/switch/me1-r0v3.cfg",0600));
+   std::thread presentation([]{lift_r0v3_poll_capture();});
+   for(unsigned i=0;i<2000;++i){assert(lift_capture_cp_arm_snapshot(&a));if(a.state==LIFT_ARM_CONSUMED)break;std::this_thread::sleep_for(std::chrono::milliseconds(1));}
+   assert(a.state==LIFT_ARM_CONSUMED&&!a.admitted);std::ofstream("sdmc:/switch/me1-r0v3.cfg")<<"3\n";presentation.join();
+  }else if(strcmp(argv[1],"unconsumed-timeout"))lift_r0v3_poll_capture();
   assert(lift_capture_cp_arm_snapshot(&a));
-  if(!strcmp(argv[1],"reject")||!strcmp(argv[1],"bad-mode")){assert(a.state==LIFT_ARM_REJECTED&&a.error);lift_off_bench_poll(101002);assert(!strcmp(lift_capture_phase_reason(),"arm_rejected"));}
+  if(!strcmp(argv[1],"reject")||!strcmp(argv[1],"bad-mode")||!strcmp(argv[1],"invalid-config")){assert(a.state==LIFT_ARM_REJECTED&&a.error);lift_off_bench_poll(101002);assert(!strcmp(lift_capture_phase_reason(),"arm_rejected"));}
   else if(arm_negative){assert(a.state==(!strcmp(argv[1],"unconsumed-timeout")?LIFT_ARM_REQUESTED:LIFT_ARM_ACCEPTED));assert(!a.admitted);lift_off_bench_poll(131001);assert(!strcmp(lift_capture_phase_reason(),!strcmp(argv[1],"unconsumed-timeout")?"arm_request_not_consumed_timeout":"joint_no_admission_timeout"));}
   else{assert(a.state==LIFT_ARM_ACCEPTED&&a.config=='3'&&a.mode==6&&!a.error&&!a.admitted);
   // Old sample belongs to an earlier generation and must be discarded.

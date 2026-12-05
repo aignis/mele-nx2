@@ -293,7 +293,7 @@ extern "C" void lift_r0v3_arm(){
  bool good=n==2&&config&&b[1]=='\n'&&!ferror(marker);
  int error=ferror(marker)?(errno?errno:EIO):EINVAL;
  if(fclose(marker)){good=false;error=errno?errno:EIO;}
- if(!good){visible.store(5);if(explicit_admission_arm)arm_result(LIFT_ARM_REJECTED,config,r0p_mode(),error);return;}
+ if(!good){visible.store(5);if(explicit_admission_arm)arm_result(LIFT_ARM_REJECTED,0,r0p_mode(),error);return;}
  r0p_configure(b[0]=='3'?6:b[0]=='2'?5:0);
  if(explicit_admission_arm&&(config!='3'||r0p_mode()!=6)){visible=5;arm_result(LIFT_ARM_REJECTED,config,r0p_mode(),EINVAL);return;}
  const auto tick=lift_capture_reserved_id()?lift_capture_reserved_id():uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
