@@ -39,7 +39,8 @@ while index < len(cmd):
     flags.append(token); index += 1
 count = 0
 for row in config['sources']:
-    if row['profile'] == 'renderer': row['flags_template'] = flags; count += 1
+    if row['profile'] == 'renderer': row.pop('flags_template', None); count += 1
+config['profiles']['renderer']['flags_template'] = flags
 config['renderer_header_aliases'] = {h['local_path'].split('/header-overlay/')[1]: h['git_path'] for h in rec['headers'] if '/header-overlay/' in h['local_path']}
 assert len(config['renderer_header_aliases']) == 3
 config['renderer_configuration_reference'] = dict(receipt='out/t3602/objects/backend.cpp.o.receipt.json', sha256=hashlib.sha256(rp.read_bytes()).hexdigest(), units=count, flags=flags, removed_unused_search_roots=dropped, policy='Selected T3602 effective options and search order. Header aliases use current commit bytes. External header dependencies use exact historical pins; async OFF selected separately. Virtual macro paths preserved.')

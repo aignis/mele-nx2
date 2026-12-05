@@ -78,8 +78,9 @@ def main():
         flags += ['-I'+str(s/p) for p in cfg['includes']]+['-I'+p for p in cfg['sdk_includes']]
         if source.endswith('nro_filelist.S'):
             flags += ['-Wa,-I'+str(s/'runtime/switch/frozen_aux')]
-        if 'flags_template' in row:
-            flags = [x.replace('{source}', str(s)).replace('{overlay}', str(overlay)) for x in row['flags_template']]
+        template = row.get('flags_template', profile.get('flags_template'))
+        if template is not None:
+            flags = [x.replace('{source}', str(s)).replace('{overlay}', str(overlay)) for x in template]
             if 'reference_source_sha256' in row:
                 assert sha(s/path) == row['reference_source_sha256'], ('external source differs from selected inventory', source)
         assert not any(x.startswith('-flto') for x in flags), 'LTO prohibited in phase 1'
