@@ -1,67 +1,57 @@
 {
   "status": "PASS_OUNCEVK_BINDING_ONLY",
   "provider": {
-    "path": "/mnt/v/masseffect/me1-sw2/out/t3639/r4/driver/lib/libouncevk.a",
-    "sha256": "a6ac6f045b11006cf4cee14b6280e424ee8fdba0f146f348329c6e51ac6bc84e",
+    "path": "/mnt/v/masseffect/me1-sw2/out/t3678/ouncevk-r3/driver/lib/libouncevk.a",
+    "sha256": "90754ee94033f2b60c91781c0694fb09154ddc0e8e8fe796f4f0c7393f3fd7a8",
     "bytes": 23118190,
     "source_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
     "recipe": "build/ouncevk/rebuild.py",
-    "recipe_commit": "9a49c9769d6adcc03edd30696465835f9cd7b2bf",
-    "scope": "Source-built T3639 driver; SDK retained and verified by bytes"
+    "scope": "T3678 source reconstruction with effective T2602 cache identities; SDK/Rust/generated provenance limits retained"
   },
-  "delivery_receipt": {
-    "path": "/mnt/v/masseffect/me1-sw2/out/t3639/delivery.json",
-    "sha256": "758e73bd8befcf8a7ace230240efdf4d764c9d3e7fa66bd83b81a072459e66a9"
+  "cache_identity": {
+    "config": {
+      "mesa_source_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+      "MESA_GIT_SHA1": " (git-a904c24b81)",
+      "NVK_HORIZON_BUILD_STAMP": "1796050505624815729",
+      "reference_library": "/mnt/v/masseffect/me1-sw2/out/t2602/driver/lib/libouncevk.a",
+      "reference_sha256": "64c0ef32",
+      "evidence": "Both strings decoded from the effective T2602 archive; regenerate.py copies historical generated build headers; source commit remains 68c926c2"
+    },
+    "reference_library_sha256": "64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568",
+    "generated": {
+      "src/git_sha1.h": {
+        "content": "#define MESA_GIT_SHA1 \" (git-a904c24b81)\"\n",
+        "sha256": "e362fa622353022a457a301a9649bf850a83febd80e1ed595a119afcb6e46aef"
+      },
+      "src/nouveau/vulkan/nvk_horizon_build_stamp.h": {
+        "content": "#define NVK_HORIZON_BUILD_STAMP \"1796050505624815729\"\n",
+        "sha256": "f6396dc41508a49a12724722db44833c7e7a967a02072b8d655f5c5a93e4225c"
+      }
+    },
+    "source_blobs_modified": false,
+    "build_graph_pinned": true
   },
-  "archived_artifacts": {
-    "inputs.json": "1a0cf15064d3415e6bd41867fac936cea530b07b5f579ef2f32397d998dc0e0c",
-    "commands.json": "001b04318c8ef9b5dde7749a26ff8a230fa2b611a92433ebd9702391d875bb34",
+  "build_result": {
+    "commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+    "library_sha256": "90754ee94033f2b60c91781c0694fb09154ddc0e8e8fe796f4f0c7393f3fd7a8",
+    "library_bytes": 23118190,
+    "seconds": 259.5879292488098,
+    "exports_identical": true,
+    "git_sha1": "#define MESA_GIT_SHA1 \" (git-a904c24b81)\"\n",
+    "old_git_sha1": "#define MESA_GIT_SHA1 \" (git-a904c24b81)\"",
+    "limits": [
+      "SDK pinned by bytes; SDK source commit unavailable",
+      "Host generators rebuilt from the declared driver commit; system LLVM and SDK retained by hash"
+    ]
+  },
+  "artifacts": {
+    "result.json": "47f8a7e9b1ed632d77868f10ecf5fddc6af24ae05f7d9353f929a0effcd057f0",
+    "cache-identity.json": "9e7d8afb2caa68a9e764f3f349f9c35f4863683f4318e0fefec5c96d17266a97",
+    "compile-receipts.json": "e5c8cc3c7afe7b7886e2c53e2f2c9fcf4ff976900ab6eaa054dcb73a41027e32",
     "sources.json": "6110fdd6ecebf2c504a87ad77e798e234394f57873870dbbca375b2095aeec55",
+    "inputs.json": "1a0cf15064d3415e6bd41867fac936cea530b07b5f579ef2f32397d998dc0e0c",
+    "commands.json": "a9f9b60000d5e803e5851ca684f5dd3c213d7c8c8d1fc3c910ae699d04371632",
     "exports.json": "56d56798190ca97055bec949195c2db3896c98b7dd2d89388673086e69c16dee",
-    "generated.json": "7e95cdb3165bb079fd629adb43ba989cb4663173653fd8ca92259d7b1b23e128",
-    "rust-sysroot.json": "7da7bf5bc7372310dd1871da1a36618f663cc1dd2e46c423898f221bdee186bd",
-    "compile-receipts.json": "a41158b9acc24d2615e6502297f3cf09c1f6e0fd256c868401d1293159f9286a",
-    "cache-contract.json": "9ca1aac50041eb60f7b72beed006346c1893ad6164a5a3e60e8152c617e24b15",
-    "result.json": "72c2087bf5b4c25f746a9393f904c412c7c843c5a3a840d19dc6842e3539ee90"
-  },
-  "source_blobs_verified": 12939,
-  "compile_records": 1383,
-  "rust_records": 16,
-  "dependency_records": 2855,
-  "locked_files_verified": 4229,
-  "final_lock_sha256": "f900bb86332feaf1e02d62edd738d11ea8f1836a71b2ccdac9e0e5fc911282e1",
-  "recorded_build_lock_sha256": "7f6bd7c13507ab77d5d8f01154903966e723119d0b3715d57cdcefe2cf72fe5f",
-  "sdk_files_verified": 229,
-  "sdk_source_version": "UNAVAILABLE; byte identity only",
-  "exports_identical": true,
-  "cache_contract": {
-    "native_mem_sync_to_gpu": {
-      "opcode": "0xd50b7a20",
-      "dsb_sy": true
-    },
-    "native_mem_sync_from_gpu": {
-      "opcode": "0xd50b7e20",
-      "dsb_sy": true
-    },
-    "native_host_mem_sync_to_gpu": {
-      "opcode": "0xd50b7a20",
-      "dsb_sy": true
-    },
-    "native_host_mem_sync_from_gpu": {
-      "opcode": "0xd50b7e20",
-      "dsb_sy": true
-    }
-  },
-  "identity": {
-    "regenerated": "#define MESA_GIT_SHA1 \" (git-68c926c2a3)\"",
-    "historical": "#define MESA_GIT_SHA1 \" (git-a904c24b81)\"",
-    "explanation": "git_sha1.h is generated from the declared 68c926c2 driver checkout. The historical package retained a904c24b81 metadata; the rebuild regenerates truthful identity rather than copying that generated header."
-  },
-  "limitations": [
-    "Temporary build tree disappeared externally after successful build and initial audit; no cleanup by T3639",
-    "Archived intermediate/dependency associations verified by receipt hashes; vanished temporary objects are not independently rehashed",
-    "SDK byte identity does not establish SDK source provenance",
-    "Full link, image equivalence and final relocated ISA remain pending"
-  ],
-  "rebuilt_here": false
+    "cache-contract.json": "9ca1aac50041eb60f7b72beed006346c1893ad6164a5a3e60e8152c617e24b15"
+  }
 }

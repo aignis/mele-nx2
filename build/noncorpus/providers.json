@@ -18,13 +18,12 @@
       "installed_sdk_sha256": "0e3e6fcb85dc96548fc6421f0b756c7b55776c360300e83795e6280b3475f2db"
     },
     "libouncevk.a": {
-      "path": "/mnt/v/masseffect/me1-sw2/out/t3639/r4/driver/lib/libouncevk.a",
-      "sha256": "a6ac6f045b11006cf4cee14b6280e424ee8fdba0f146f348329c6e51ac6bc84e",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3678/ouncevk-r3/driver/lib/libouncevk.a",
+      "sha256": "90754ee94033f2b60c91781c0694fb09154ddc0e8e8fe796f4f0c7393f3fd7a8",
       "bytes": 23118190,
       "source_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
       "recipe": "build/ouncevk/rebuild.py",
-      "recipe_commit": "9a49c9769d6adcc03edd30696465835f9cd7b2bf",
-      "scope": "Source-built T3639 driver; SDK retained and verified by bytes"
+      "scope": "T3678 source reconstruction with effective T2602 cache identities; SDK/Rust/generated provenance limits retained"
     }
   },
   "build_recipe": "scripts/t3637/build.py",
@@ -42,7 +41,16 @@
   "pending": [],
   "full_build": false,
   "ouncevk_binding": {
-    "path": "/mnt/v/masseffect/me1-sw2/out/t3622/r1/ouncevk-binding.json",
-    "sha256": "cec37c4b55263fa7c8a60d656838c7d7608854e743c18e3f01ec375ebb7a2737"
+    "path": "/mnt/v/masseffect/me1-sw2/out/t3678/ouncevk-r3/binding.json",
+    "sha256": "efa281f9201b55340515b496c91bbb8019394798c30eddc26ab3df838fbffc9e",
+    "previous_provider": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t3639/r4/driver/lib/libouncevk.a",
+      "sha256": "a6ac6f045b11006cf4cee14b6280e424ee8fdba0f146f348329c6e51ac6bc84e",
+      "bytes": 23118190,
+      "source_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+      "recipe": "build/ouncevk/rebuild.py",
+      "recipe_commit": "9a49c9769d6adcc03edd30696465835f9cd7b2bf",
+      "scope": "Source-built T3639 driver; SDK retained and verified by bytes"
+    }
   }
 }
