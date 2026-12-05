@@ -383,11 +383,15 @@
       "name": "lift_audio_core.o"
     },
     {
-      "source": "runtime/switch/source/lift_vc_pthread_stack.c",
+      "source": "runtime/switch/source/selected/t3666/lift_vc_pthread_stack/lift_vc_pthread_stack.c",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
-      "name": "lift_vc_pthread_stack.o"
+      "name": "lift_vc_pthread_stack.o",
+      "flags": [
+        "-DLIFT_RUNTIME_TRACE=0",
+        "-DT2217_TRACE=0"
+      ]
     },
     {
       "source": "runtime/bare/ooz/ooz_glue.cpp",
@@ -670,11 +674,15 @@
       "name": "lift_sync.o"
     },
     {
-      "source": "runtime/switch/source/lift_threads.c",
+      "source": "runtime/switch/source/selected/t3666/lift_threads/lift_threads.c",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
-      "name": "lift_threads.o"
+      "name": "lift_threads.o",
+      "flags": [
+        "-DLIFT_RUNTIME_TRACE=0",
+        "-DT2217_TRACE=0"
+      ]
     },
     {
       "source": "runtime/switch/source/lift_fs_guard.c",
@@ -7474,11 +7482,15 @@
       "name": "lift_capture_exit.o"
     },
     {
-      "source": "runtime/switch/source/lift_calibration.c",
+      "source": "runtime/switch/source/selected/t3666/lift_calibration/lift_calibration.c",
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
-      "name": "lift_calibration.o"
+      "name": "lift_calibration.o",
+      "flags": [
+        "-DLIFT_RUNTIME_TRACE=1",
+        "-DT2217_TRACE=1"
+      ]
     },
     {
       "source": "runtime/switch/source/lift_scene_observe.c",
@@ -7561,7 +7573,34 @@
     "runtime/switch/source/lift_runtime_trace.h": "996af93114f3b3dbe94dc4b580a80f511d736da3e5d2040b2e6e722d51984cbd",
     "runtime/switch/source/lift_mutex_failure.c": "ad2484f32361874caeffa7adba29e29f143cd7b4380d2899f17a7ff900f4a294",
     "runtime/bare/ooz/ooz_glue.cpp": "7dee9e8a10d9148c8618fe1adf3782aa41dbd926b66dc24c592a1c7969af4784",
-    "runtime/switch/source/lift_hle_oodle.c": "c84036c13b85ff35779d6fa981bf85b654d1fb2f8733d5dd3432aed021c986c3"
+    "runtime/switch/source/lift_hle_oodle.c": "c84036c13b85ff35779d6fa981bf85b654d1fb2f8733d5dd3432aed021c986c3",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_threads.c": "c602c947192706a8a080fc5fed24ec41b80ce5f8177dc752f15bda4af2cb9476",
+    "runtime/switch/source/selected/t3666/lift_threads/partial-mode.h": "16786ce949500b745f1c886d4b239c5b9ba69ff5407d94081680960a20b1de24",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_terminal_runtime.h": "5e8afe1e8dde9a6a9a5506abbb090877068b309275eb1c5b95e346ad5fc8926b",
+    "runtime/switch/source/selected/t3666/lift_threads/terminal_record.h": "8904dfadbf8d3220947203fcb29786b50d9e9a01e20eea407dec18a5b1ca5b46",
+    "runtime/switch/source/selected/t3666/lift_threads/profiler.h": "433f49f75941f0c57fe2db619c87eedca1dfdf0a81d2f6fda353eafa0bd7b882",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_2c0.h": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_affinity_policy.h": "b88c601f75cde0028847cab7694ae5ab8be4b3af55cc0d1974d2c74d8c3fbb97",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_thread_cpu_fmt.h": "7dca8da127898539a7a9fcd98666b72f2c93469b795677b268c8ac2f4a767136",
+    "runtime/switch/source/selected/t3666/lift_threads/guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+    "runtime/switch/source/selected/t3666/lift_threads/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_thread_state.h": "0e4cada7173da416ac96958dfbbbe04a2cb52ce6a5d2c4afb4acf29749b90a2c",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_sync.h": "bd9540bcbbb1eec2ddb5961193bb56463dcb66089c02869fa778fcea33b9f29a",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_frame_accounting.h": "420f633a47d7a17c98029a03767e84c58e24795eac37943bd8e77633680bd494",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_service_owner.h": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_wait_graph.h": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_diag.h": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_wait_profile.h": "d4c7111cb3a8c58e6b3dca65b7dfe28eacdba8d1ece551e9f0750295e25f2faa",
+    "runtime/switch/source/selected/t3666/lift_threads/t3192_join.h": "665b30552e619a4087c00cab1de42335513d404e43b3de1bae0c6a12f176040d",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_audio_timing.h": "acb211d63c0ba0b0d865521261e5c0fb1337c55401889df5ec2ab87d7945c987",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_hle_observer.h": "0e164bbc40d99f41e0092f3a6d1e5e3f6d63eeac7d6902cea9f6b04ac3e2e56e",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_guest_arena.h": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac",
+    "runtime/switch/source/selected/t3666/lift_threads/lift_joint_capture.h": "3717cd7e5c4cf64d1df7287d576ae0e5ee164c06dac3020ee8abf3c035c7907c",
+    "runtime/switch/source/selected/t3666/lift_threads/t3192_registry.h": "ef82a103a2da0083e9bebbb4e4e3992fb8063e741c652d088dd73af05e64d982",
+    "runtime/switch/source/selected/t3666/lift_vc_pthread_stack/lift_vc_pthread_stack.c": "bd7c6eba2cc9f6151ed4e62acf392432c19fe95dd5859187b011b3a6b11c5b79",
+    "runtime/switch/source/selected/t3666/lift_vc_pthread_stack/lift_frame_accounting.h": "420f633a47d7a17c98029a03767e84c58e24795eac37943bd8e77633680bd494",
+    "runtime/switch/source/selected/t3666/lift_calibration/lift_calibration.c": "88fa5beed81617f5402cdf21bb27be2744bb239ad2d996d31352b5b760714619",
+    "runtime/switch/source/selected/t3666/lift_calibration/lift_calibration.h": "468d39c4291a225c4e3248155c02f6e1f8bd590d98030a163ce6fcfc8406c301"
   },
   "renderer_header_aliases": {
     "video_core/amdgpu/liverpool.h": "renderer/base133/base/video_core/amdgpu/liverpool.h",
