@@ -43,10 +43,11 @@ def main():
         save(pin, dict(commit=commit))
     for path, digest in cfg.get('pins', {}).items():
         assert sha(s/path) == digest, ('selected input pin mismatch', path)
-    external_pins = s/'build/noncorpus/external-pins.json'
-    if external_pins.exists():
-        for item in read(external_pins)['files']:
-            assert sha(s/item['path']) == item['sha256'], ('external import pin mismatch', item['path'])
+    for pin_name in ('external-pins.json', 'renderer-header-pins.json'):
+        external_pins = s/'build/noncorpus'/pin_name
+        if external_pins.exists():
+            for item in read(external_pins)['files']:
+                assert sha(s/item['path']) == item['sha256'], ('external import pin mismatch', item['path'])
     problems = list(cfg['unresolved']); seen = set(); units = []
     for row in cfg['sources']:
         source = row['source']
