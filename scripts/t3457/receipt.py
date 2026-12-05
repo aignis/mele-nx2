@@ -1,4 +1,4 @@
-﻿"""Pin exact composition and bank provenance without promoting physical coverage."""
+"""Pin exact composition and bank provenance without promoting physical coverage."""
 import hashlib,json,subprocess
 from pathlib import Path
 R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3457';W=Path(__file__).resolve().parents[2]
@@ -16,7 +16,10 @@ for name in members:
  old=hashlib.sha256(subprocess.check_output([ar,'p',a,name])).hexdigest();new=hashlib.sha256(subprocess.check_output([ar,'p',b,name])).hexdigest()
  assert old==new or name=='backend.cpp.o',name
  archive.append(dict(member=name,old=old,selected=new,changed=old!=new))
-selection=dict(task='T3457',nro=next(x for x in d['files']if x['path'].endswith('.nro')),elf=next(x for x in d['files']if x['path'].endswith('switch-nx2.elf')),selection_sha256=sha(O/'link-selection.json'),required_objects=rows,changed_inputs=changed,reused_inputs=reused,archive_members=archive,optional_Blackbox_added=False,reference='T3350',provenance='PARTIAL_DIAGNOSTIC',limits=['Unchanged inputs conserved by hash only; prior attribution limitations retained.'])
+deltas=[]
+for row in rows:
+ old=next(x for x in base['objects']if x['member']==row['member']);deltas.append(dict(member=row['member'],reference_sha256=old['sha256'],selected_sha256=row['sha256'],bytes_changed=old['sha256']!=row['sha256']))
+selection=dict(object_deltas=deltas,task='T3457',nro=next(x for x in d['files']if x['path'].endswith('.nro')),elf=next(x for x in d['files']if x['path'].endswith('switch-nx2.elf')),selection_sha256=sha(O/'link-selection.json'),required_objects=rows,changed_inputs=changed,reused_inputs=reused,archive_members=archive,optional_Blackbox_added=False,reference='T3350',provenance='PARTIAL_DIAGNOSTIC',limits=['Unchanged inputs conserved by hash only; prior attribution limitations retained.'])
 (O/'review-isa-inputs.json').write_text(json.dumps(selection,indent=2))
 print(json.dumps(dict(nro=selection['nro'],elf=selection['elf'],selection_sha256=selection['selection_sha256'],changed_inputs=len(changed),archive_changed=[x['member']for x in archive if x['changed']]),indent=2),flush=True)
 if not (O/'reader-tests.json').exists():raise SystemExit(0)
