@@ -37,14 +37,14 @@ import os
 natural=os.environ.get('T3324_NATURAL')=='1'
 elf=B/('natural.elf'if natural else 'producer.elf');subprocess.run(['aarch64-linux-gnu-gcc','-pthread',*(['-Wl,--wrap=clock_gettime']if not natural else []),*objects,'/home/icasula/e3-t235-arm-toolchain/root/usr/lib/gcc-cross/aarch64-linux-gnu/13/libstdc++.a','-lm','-o',str(elf)],check=True)
 results=[]
-for case,reason in {'complete':'complete','reject':'arm_rejected','bad-mode':'arm_rejected','unconsumed-timeout':'arm_request_not_consumed_timeout','no-admission-timeout':'joint_no_admission_timeout'}.items():
+for case,reason in {'complete':'complete','consumed-success':'complete','invalid-config':'arm_rejected','reject':'arm_rejected','bad-mode':'arm_rejected','unconsumed-timeout':'arm_request_not_consumed_timeout','no-admission-timeout':'joint_no_admission_timeout'}.items():
  import time
  d=O/(case+'-'+str(time.time_ns()));d.mkdir()
  p=subprocess.run(['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu',str(elf),case],cwd=d,capture_output=True,text=True,timeout=30)
  (d/'qemu.log').write_text(p.stdout+p.stderr);assert p.returncode==0,(case,p.stderr[-3000:])
  lines=(d/'scene-lines.log').read_text().splitlines();control=[dict(item.split('=',1)for item in line.split()[1:])for line in lines if line.startswith('CAPTURE_CONTROL ')]
  final=control[-1];assert final['phase']=='5' and final['close_reason']==reason,(case,final)
- assert (final['acquisition_success']=='1')==(case=='complete')
+ assert (final['acquisition_success']=='1')==(reason=='complete')
  assert any(x['event']=='arm_request'for x in control)
  results.append(dict(case=case,reason=reason,result=final,log=str(d/'scene-lines.log')));print('PASS',case,reason,flush=True)
 (O/'tests.json').write_text(json.dumps(dict(status='PASS',commit=c,cases=results,scope='Real capture.cpp request/poll/arm/r0v3_begin/admit and runtime T3436 coordinator; actual profile/segments/joint/frame/exit writers. T3350 scene/presentation/OS adapters; no NRO or physical run.'),indent=2))
