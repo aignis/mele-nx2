@@ -1,0 +1,46 @@
+{
+  "task": "T3567",
+  "status": "DIAGNOSTIC_ONLY_ROOT_CAUSE_UNKNOWN",
+  "commit": "f46aca2d52d4b23027f168adc6a73dc838b9c231",
+  "object": "/mnt/v/masseffect/me1-sw2/out/t3567/lift_mutex_failure.o",
+  "sha256": "67fdafa8a47713af3f5adca818bd6298142f08eda8927cdc7942c24364f8e8d8",
+  "receipt_sha256": "5e68df4c5cb1de78580f3d4e322b547b2eb9f929a3f67bb709b6e48c7edd3244",
+  "test_command": [
+    "/usr/lib/llvm-19/bin/clang",
+    "--target=aarch64-linux-gnu",
+    "--gcc-toolchain=/usr",
+    "-static",
+    "-O2",
+    "-fno-omit-frame-pointer",
+    "-fno-optimize-sibling-calls",
+    "-I/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t3567",
+    "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t3567/test.c",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t3567/test.elf"
+  ],
+  "test_elf_sha256": "fa66f457ef73fc045f21124265a8e6d08442f6c48058a6198b0946b2777a3644",
+  "qemu": "PASS success silent; two injected errors preserved; original abort decisions unchanged; owner/requester/state/tid/bounded frames; sink reentry bounded\n",
+  "libounce_sha256": "d61f7706841512fef961010114b56d226a0ac2d2a6c12287d2d65ddee929bd71",
+  "mutex_member_sha256": "5fd033ec7344db95441eed2074f4364d1bb57a23504d265c6aa7c166cac66c27",
+  "binding_sha256": "570834c9370707bbb375c4ace847609d2a2194ef2e98d1472f2f654f1ebc2bf4",
+  "integration": "Add object and -Wl,--wrap=svcArbitrateLock; retain existing svcBreak wrapper and original libounce mutex.o",
+  "missing": [
+    "Physical Result; mutex address; owner/requester handles; caller chain and worker role remain unknown until captured.",
+    "No true kernel failure reproduced: QEMU test injects errors at SVC boundary.",
+    "No NRO or physical validation. Frame-pointer trace may stop at frameless callers; queried memory can change concurrently.",
+    "Terminal sink may fail or recurse; first snapshot is retained before sink I/O and debug string is best effort.",
+    "Future link must verify wrapper relocation in selected ELF and keep object out of timing comparisons."
+  ],
+  "cp_overlay_unchanged": "55093066fade12eb4af3d3ba1526330868a0671138ff0c17a97ba1c2c9056c2a",
+  "selected_mutex_instructions_equal_except_bl_relocations": 50,
+  "selected_nro_context": "T3264; cf3c75c3 E2 symbolication, original selected libounce mutex.o, not upstream replacement",
+  "test_sources_sha256": {
+    "scripts/t3567/test.c": "4c874e397bcbf8fe37279c6f7409b0122e7723304030062d7812846d3968eb94",
+    "scripts/t3567/switch_stub.h": "bb7ad8d6dd6e00232d1e84670918c34c4a14e7a1d49a35dd150bb73fafc87d34",
+    "runtime/switch/source/lift_mutex_failure.c": "f3039708c9d4954ac43d1833f9f0db70b1394561e408d27424b2861843aae8d5"
+  },
+  "free_bytes": {
+    "C:/": 228083363840,
+    "V:/": 72240070656
+  }
+}
