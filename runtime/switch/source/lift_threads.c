@@ -86,6 +86,15 @@ static LiftMutex sema_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
 static uint64_t thread_epoch;
 static LiftCond thread_changed,sema_changed;
 static int thread_cond_ready,sema_cond_ready;
+/* T3441: immutable startup switch, independent of cooperative scheduling.
+ * Conditions live for the process, including deletion/reuse of a slot. All
+ * initialization, predicate publication and broadcasts retain sema_lock. */
+#define SEMA_MAX 512
+static int native_sema_by_id;
+static LiftCond native_sema_changed[SEMA_MAX];
+static int native_sema_ready[SEMA_MAX];
+static uint64_t native_sema_id_waits,native_sema_id_wakes;
+
 static uint64_t wait_now_ns(void) { struct timespec ts;clock_gettime(CLOCK_MONOTONIC,&ts);return (uint64_t)ts.tv_sec*1000000000ull+ts.tv_nsec; }
 static uint64_t wait_deadline(uint64_t ns) { uint64_t now=wait_now_ns();return ns>UINT64_MAX-now ? UINT64_MAX : now+ns; }
 static uint64_t wait_left(uint64_t until) { uint64_t now=wait_now_ns();return until==UINT64_MAX ? UINT64_MAX : now<until?until-now:0; }
@@ -400,6 +409,8 @@ void me1_threads_activate_main(void) {
 }
 
 void me1_threads_init(uint64_t tls_base) {
+    const char *per_id=getenv("ME1_NATIVE_SEMA_BY_ID");
+    native_sema_by_id=per_id && !strcmp(per_id,"1");
     lift_mutex_lock(&thread_lock);
     /* Cooperative fibers stay the default. Native OS threads are opt-in: the env var
      * (host/QEMU) or a ME1_NATIVE_1CORE=1 build (Switch has no launch environment). */
@@ -647,7 +658,6 @@ uint64_t me1_key_get(int key) {
  * Kept cooperative deviations (not needed for C1/C2): cooperative waits poll with
  * at most `tries` yields and then time out, ignore the timeout value and never
  * write back the remaining time; handles stay small slot integers. */
-#define SEMA_MAX 512
 #define SEMA_PENDING 1
 #define SCE_SEMA_OK 0
 #define SCE_SEMA_ESRCH ((int)0x80020003)
@@ -665,7 +675,11 @@ static struct { int count, used, max, init, fifo; uint64_t generation; SemaWaite
 static uint64_t sema_epoch;
 static int main_ps4_priority = 700;
 static int sema_valid(int id) { return id>0 && id<SEMA_MAX && g_semas[id].used; }
-static void sema_wake_all(void) { if(sema_cond_ready)lift_cond_broadcast(&sema_changed); }
+static void sema_wake_all(int id) {
+ if(native_sema_by_id){
+  if(native_sema_ready[id]){++native_sema_id_wakes;lift_cond_broadcast(&native_sema_changed[id]);}
+ } else if(sema_cond_ready)lift_cond_broadcast(&sema_changed);
+}
 /* Snapshot at entry, before sema_lock: setters own thread_lock. Never nest
  * the thread/service locks or re-sort an already queued waiter on Setprio. */
 static int sema_snapshot_priority(void) {
@@ -688,7 +702,7 @@ static void sema_remove_waiter(int id,SemaWaiter *w) {
 /* Resolve every waiter of a slot with `result` (Cancel/Delete). Returns how many there were. */
 static int sema_release_all(int id,int result) {
  int n=0;for(SemaWaiter *w=g_semas[id].waiters,*next;w;w=next){next=w->next;w->next=NULL;w->result=result;n++;}
- g_semas[id].waiters=NULL;if(n)sema_wake_all();return n;
+ g_semas[id].waiters=NULL;if(n)sema_wake_all(id);return n;
 }
 int me1_sema_create_ex(int initial,int max,int fifo) {
  lift_mutex_lock(&sema_lock);for(int i=1;i<SEMA_MAX;i++)if(!g_semas[i].used) {
@@ -708,7 +722,7 @@ int me1_sema_signal_n(int id,int n) {
   SemaWaiter *w=*p;if(w->need>g_semas[id].count){p=&w->next;continue;}
   *p=w->next;w->next=NULL;g_semas[id].count-=w->need;w->result=SCE_SEMA_OK;granted++;
  }
- if(granted)sema_wake_all();
+ if(granted)sema_wake_all(id);
  thread_event("sema_signal",me1_current_slot(),id);lift_mutex_unlock(&sema_lock);return SCE_SEMA_OK;
 }
 int me1_sema_signal(int id) { return me1_sema_signal_n(id,1)==SCE_SEMA_OK?0:-1; }
@@ -724,7 +738,7 @@ int me1_sema_cancel(int id,int set_count,int *num_waiters) {
 int me1_sema_delete(int id) {
  lift_mutex_lock(&sema_lock);if(!sema_valid(id)){lift_mutex_unlock(&sema_lock);return -1;}
  sema_release_all(id,SCE_SEMA_EACCES);g_semas[id].used=0;g_semas[id].count=0;g_semas[id].generation=++sema_epoch;
- sema_wake_all();lift_mutex_unlock(&sema_lock);return 0;
+ sema_wake_all(id);lift_mutex_unlock(&sema_lock);return 0;
 }
 /* Core wait. ns: native relative timeout (UINT64_MAX infinite, 0 immediate). coop_tries: cooperative yield
  * bound. *elapsed_ns (optional) receives the native wait time for the timeout write-back. */
@@ -744,7 +758,8 @@ static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tri
 #endif
  sema_add_waiter(id,&w);
  if(lift_preemptive_mode) {
-  LiftCond *cond=lift_cond_ensure(&sema_changed,&sema_cond_ready);
+  LiftCond *cond=native_sema_by_id?lift_cond_ensure(&native_sema_changed[id],&native_sema_ready[id]):lift_cond_ensure(&sema_changed,&sema_cond_ready);
+  if(native_sema_by_id)++native_sema_id_waits;
   while(w.result==SEMA_PENDING) {
    uint64_t left=wait_left(until);if(!left)break;
    uint64_t audio_wait_start=g_current_idx==18?wait_now_ns():0;
