@@ -31,3 +31,8 @@ for i,c in enumerate([cmd,['timeout','10',str(w/'bank')]]):
 off=['clang-19','-std=gnu11','-pthread','-I'+str(r/'runtime/switch/source'),str(r/'runtime/switch/source/lift_async_present.c'),str(w/'off.c'),'-o',str(w/'off')]
 for c in [off,[str(w/'off')]]:subprocess.run(c,check=True,timeout=20)
 print('PASS OFF default: no worker or callback')
+
+# CPU-only AArch64 directed fixture: no graphics or hosrun claim.
+cross=['aarch64-linux-gnu-gcc','-std=gnu11','-O1','-g','-pthread','-DLIFT_EXPERIMENT_ASYNC_PRESENT=1','-I'+str(r/'runtime/switch/source'),str(r/'runtime/switch/source/lift_async_present.c'),str(w/'bank.c'),'-o',str(w/'bank-aarch64')]
+for i,c in enumerate([cross,['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu',str(w/'bank-aarch64')]]):
+ p=subprocess.run(c,capture_output=True,text=True,timeout=30);(o/f'qemu-{i}.log').write_text(p.stdout+p.stderr);print('AArch64',i,p.returncode,p.stdout,p.stderr[-1000:]);assert p.returncode==0
