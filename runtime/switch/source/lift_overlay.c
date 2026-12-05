@@ -328,7 +328,16 @@ static uint64_t g_io_bytes, g_last_frame, g_low, g_frame;
 static unsigned g_present_lock;
 static int g_battery=-1, g_temp=-100000, g_docked=-1;
 extern unsigned lift_overlay_shader_count(void) __attribute__((weak));
-static uint64_t runtime_now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC,&t); return (uint64_t)t.tv_sec*1000000000ull+(uint64_t)t.tv_nsec; }
+static uint64_t runtime_now(void) {
+#ifdef __SWITCH__
+ /* Match runtime_input, OFF polling and renderer acknowledgements. libounce's
+  * CLOCK_MONOTONIC shares the epoch-based clock_gettime implementation. */
+ return armTicksToNs(armGetSystemTick());
+#else
+ struct timespec t={0}; if(clock_gettime(CLOCK_MONOTONIC,&t))return 0;
+ return (uint64_t)t.tv_sec*1000000000ull+(uint64_t)t.tv_nsec;
+#endif
+}
 void lift_overlay_runtime_init(void) {
  lift_overlay_init(&g_ui); lift_overlay_init(&g_present);
  char path[512]; if(lift_session_path(path,sizeof(path),"overlay.log")) g_overlay_log=fopen(path,"a");
