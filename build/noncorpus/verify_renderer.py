@@ -7,6 +7,14 @@ def load(p): return json.loads(Path(p).read_text())
 def sha(p):
     with Path(p).open('rb') as f: return hashlib.file_digest(f, 'sha256').hexdigest()
 manifest = load(O/'configured-inputs.json')
+here = Path(__file__).resolve().parent
+delivery_config = load(here/'config.json')
+snapshot_config = load(Path(manifest['units'][0]['object']).parents[1]/'source/build/noncorpus/config.json')
+for key in ('renderer_header_aliases', 'renderer_configuration_reference'):
+    assert delivery_config[key] == snapshot_config[key]
+assert delivery_config['profiles']['renderer'] == snapshot_config['profiles']['renderer']
+delivery_commit = subprocess.check_output(['git', '--git-dir='+str(R/'.git'), 'rev-parse', 'e2/t3622-source-build'], text=True).strip()
+assert not subprocess.check_output(['git', '--git-dir='+str(R/'.git'), 'diff', '--name-only', manifest['source_commit'], delivery_commit, '--', 'renderer', 'runtime', 'third_party']).strip(), 'delivery sources changed after tested snapshot'
 units = [u for u in manifest['units'] if u['source'].startswith('renderer/')]
 assert len(units) == 105
 headers = {}; proofs = []; objects = []
@@ -34,5 +42,7 @@ assert len(providers) == 1
 required = ['renderer/base133/layers/01/t3157_hooks.h', 'renderer/base133/layers/01/t3018_profile.h', 'renderer/base133/base/common/types.h']
 assert all(path in headers for path in required), [path for path in required if path not in headers]
 result = dict(status='PASS_RENDERER_CONFIGURATION_AND_INPUT_ABI_ONLY', source_commit=manifest['source_commit'], units=105, objects=proofs, unique_dependency_paths=len(headers), shared_control_abi=abi, snapshots_bytes=0x480, snapshot_consumers=snapshots, unique_strong_presentation_provider=providers, required_header_identity={path:next(iter(headers[path])) for path in required}, pending=['OunceVK provider', 'final clean link and control comparison', 'check_nro and final relocated ISA'], full_build=False, corpus_regenerated=False)
+result['delivery_commit'] = delivery_commit
+result['delivery_source_and_effective_renderer_configuration_equivalent'] = True
 (O/'renderer-contract.json').write_text(json.dumps(result, indent=2)+'\n')
 print('PASS renderer configuration, 105 receipts, unique dependency bytes, selected 0x480 ABI and unique strong provider')

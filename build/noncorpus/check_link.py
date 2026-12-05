@@ -23,4 +23,12 @@ options = [t['option'] for t in link['tokens'] if 'option' in t]
 assert '-Wl,--wrap=svcArbitrateLock' in options
 assert any('--wrap=svcBreak' in t for t in options)
 assert not link['complete'], 'provider closure must precede executable link'
-print(json.dumps(dict(status='PASS_INVENTORY_ONLY', frozen_corpus=len(selected), source_roles=len(roles), unresolved_providers=link['unresolved_provider_boundaries'], link_executed=False)))
+closed = {}
+if link.get('provider_registry'):
+    registry = json.loads((here.parents[1]/link['provider_registry']).read_text())
+    for name, row in registry['providers'].items():
+        with Path(row['path']).open('rb') as stream:
+            assert hashlib.file_digest(stream, 'sha256').hexdigest() == row['sha256'], name
+        closed[name] = row['sha256']
+    assert set(registry['pending']) == set(link['unresolved_provider_boundaries'])
+print(json.dumps(dict(status='PASS_INVENTORY_ONLY', frozen_corpus=len(selected), source_roles=len(roles), source_built_providers=closed, unresolved_providers=link['unresolved_provider_boundaries'], link_executed=False)))

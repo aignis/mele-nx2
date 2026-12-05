@@ -1,5 +1,5 @@
 """Compile only the 82 pinned external units with the common Ninja graph."""
-import argparse, datetime, json, subprocess, time
+import argparse, datetime, json, os, subprocess, time
 from pathlib import Path
 
 ap = argparse.ArgumentParser(description=__doc__)
@@ -7,15 +7,21 @@ ap.add_argument('--build', type=Path, required=True)
 ap.add_argument('--evidence', type=Path, required=True)
 ap.add_argument('--jobs', type=int, default=12)
 ap.add_argument('--group', choices=['external', 'renderer'], default='external')
+ap.add_argument('--object-cache', type=Path)
 a = ap.parse_args()
 manifest = json.loads((a.evidence/'configured-inputs.json').read_text())
 prefix, expected = ('third_party/noncorpus/', 82) if a.group == 'external' else ('renderer/', 105)
 units = [u for u in manifest['units'] if u['source'].startswith(prefix)]
 assert len(units) == expected
 command = ['ninja', '-C', str(a.build), '-j'+str(a.jobs), '-k0', *[u['object'] for u in units]]
+environment = dict(os.environ)
+if a.object_cache:
+    cache_receipt = json.loads((a.object_cache/'receipt.json').read_text())
+    assert cache_receipt['commit'] == manifest['source_commit'] and cache_receipt['tree_identical']
+    environment['GIT_OBJECT_DIRECTORY'] = str(a.object_cache.resolve())
 start = time.monotonic(); utc = datetime.datetime.now(datetime.timezone.utc).isoformat(); samples = []
 with (a.evidence/(a.group+'-build.log')).open('w') as log:
-    process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
+    process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env=environment)
     while process.poll() is None:
         present = sum(Path(u['object']).exists() for u in units)
         memory = next(l.strip() for l in Path('/proc/meminfo').read_text().splitlines() if l.startswith('MemAvailable:'))
@@ -37,6 +43,7 @@ if not failures and process.returncode == 0:
     probe = subprocess.run(['ninja', '-n', '-C', str(a.build), *[u['object'] for u in units]], capture_output=True, text=True)
     assert probe.returncode == 0 and 'no work to do' in probe.stdout, probe.stdout
     result['incremental_noop'] = True
+if a.object_cache: result['git_object_cache'] = cache_receipt
 (a.evidence/(a.group+'-result.json')).write_text(json.dumps(result, indent=2)+'\n')
 print(result['status'], len(passed), 'PASS', len(failures), 'FAIL', flush=True)
 raise SystemExit(process.returncode or bool(failures))
