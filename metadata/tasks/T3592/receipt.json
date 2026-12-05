@@ -1,0 +1,57 @@
+{
+  "task": "T3592",
+  "branch": "entrega/3592-cp-coordinator",
+  "delivery": "out/t3592/delivery.json",
+  "delivery_sha256": "8a69a8afce1db85fd8748cf33c7a9fcb7859feb2fba74dafc2190f3b3f2330e5",
+  "source_commits": [
+    "941013013f006581ad6258bbf72ad7ea26c3d95a",
+    "f00cde94001ad0fb9b4f9ac94a985044dbf8d88c"
+  ],
+  "objects": [
+    {
+      "member": "r0v3_capture.o",
+      "sha256": "5c9fd5f1b9dd9ffe867c09de3021799eeb87a3c7a49235a4bedeb4e514e765ac",
+      "receipt_sha256": "3692b03e279996394cc5fd0d9774bc5470e7d45660ea54823007834d1a8d2225",
+      "source_commit": "f00cde94001ad0fb9b4f9ac94a985044dbf8d88c"
+    },
+    {
+      "member": "t3018_profile.o",
+      "sha256": "d0862658ca051fef642a3ec56cfaef94dfdd9c0b6229bedd77febb21cd898547",
+      "receipt_sha256": "1a31becab43f78c28684840a885ba4b6985bcb07b46f748e738734d0dff1bcab",
+      "source_commit": "f00cde94001ad0fb9b4f9ac94a985044dbf8d88c"
+    },
+    {
+      "member": "lift_capture_exit.o",
+      "sha256": "c3ffec58b0da6301bc40edd07e368fd35b8000de29aabec27739eae1757e693c",
+      "receipt_sha256": "7f8fa0b90c551419cd5e46bdaa25ee27aec4ab14f44fce22bee858a9c4a42fae",
+      "source_commit": "f00cde94001ad0fb9b4f9ac94a985044dbf8d88c"
+    },
+    {
+      "member": "lift_session.o",
+      "sha256": "7c95bd293d7efcce60e1fd72fa67a5623151b24fc67aebcf63c5a3af95cb2c56",
+      "receipt_sha256": "310882413faa4c521fc9d378faa7603b5aa001bffd4cfcc0254b24f89ed8b668",
+      "source_commit": "f00cde94001ad0fb9b4f9ac94a985044dbf8d88c"
+    },
+    {
+      "member": "lift_capture_context.o",
+      "sha256": "ba460c0f0a350f038bd58c3b266803ff5aecac8748cf84bb45290eaab8dc74e5",
+      "receipt_sha256": "0747a58e7153ee20911eadbc742a21a3749bb0d06acb3bde30f4f4d42b05cef5",
+      "source_commit": "941013013f006581ad6258bbf72ad7ea26c3d95a"
+    }
+  ],
+  "tests": {
+    "sequence": "/mnt/v/masseffect/me1-sw2/out/t3592/local/tests.json",
+    "sequence_sha256": "9cc5cb12ddefd03e8dda1aa5262cb77e61e91b8b58a5cce81a656a0e7123a8e5",
+    "identity_errors": "/mnt/v/masseffect/me1-sw2/out/t3592/checks/tests.json",
+    "identity_errors_sha256": "3e24a3de812dae99281a01bd05dbd118f7e2845302b99174710307c01dbad2f7"
+  },
+  "status": "READY_FOR_E2_COMPOSITION_REVIEW_ISA_AND_SWITCH_VALIDATION",
+  "physical_validation": "Pending Switch; no graphics bank or FTP",
+  "disk": {
+    "utc": "2026-12-05T13:10:28.545521+00:00",
+    "free_gib": {
+      "C": 211.57,
+      "V": 64.85
+    }
+  }
+}
