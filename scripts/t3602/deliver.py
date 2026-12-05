@@ -1,5 +1,5 @@
 """Compose only a replacement archive; verify ABI census/receipts, never link NRO."""
-import pathlib,json,subprocess,hashlib,shutil,sys,datetime
+import pathlib,json,subprocess,hashlib,shutil,sys,datetime,difflib
 W=pathlib.Path(__file__).resolve().parents[2];R=pathlib.Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3602';sys.path.insert(0,str(W/'scripts/t3177'));from check import definitions,archive_hashes
 NM='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm';AR='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar'
 def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -14,6 +14,8 @@ for row in rows:
  oldguards={x['git_path']:x['sha256_before']for x in old['headers']if pathlib.Path(x['git_path']).name in ['blackbox116.h','commands116.h']};newguards={x['git_path']:x['sha256_before']for x in rec['headers']if pathlib.Path(x['git_path']).name in ['blackbox116.h','commands116.h']};assert oldguards==newguards
  if '-DT3367_BLACKBOX_GUARD=1'in old['command']:assert '-DT3367_BLACKBOX_GUARD=1'in rec['command']
  if row['member']!='backend.cpp.o':assert old['sources'][0]['sha256_before']==rec['sources'][0]['sha256_before']
+ if row['member']=='backend.cpp.o':
+  a=old['sources'][0];b=rec['sources'][0];git=['git','--git-dir='+str(R/'.git'),'show'];oldsource=subprocess.check_output(git+[a['commit']+':'+a['git_path']]).decode();newsource=subprocess.check_output(git+[b['commit']+':'+b['git_path']]).decode();(O/'selected-backend.patch').write_text(''.join(difflib.unified_diff(oldsource.splitlines(True),newsource.splitlines(True),fromfile='selected-Blackbox/backend.cpp',tofile='T3602/backend.cpp')))
  checks.append(dict(member=row['member'],headers_unified=True,source_preserved=row['member']!='backend.cpp.o',guards_preserved=True))
 archive=O/'libvideocore-t3602.a';assert sha(plan['archive'])==plan['archive_sha256'];shutil.copyfile(plan['archive'],archive)
 subprocess.run([AR,'r',str(archive)]+[x['path']for x in rows if x['kind']=='archive'],check=True);subprocess.run([AR,'s',str(archive)],check=True)
