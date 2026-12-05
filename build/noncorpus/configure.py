@@ -43,6 +43,10 @@ def main():
         save(pin, dict(commit=commit))
     for path, digest in cfg.get('pins', {}).items():
         assert sha(s/path) == digest, ('selected input pin mismatch', path)
+    external_pins = s/'build/noncorpus/external-pins.json'
+    if external_pins.exists():
+        for item in read(external_pins)['files']:
+            assert sha(s/item['path']) == item['sha256'], ('external import pin mismatch', item['path'])
     problems = list(cfg['unresolved']); seen = set(); units = []
     for row in cfg['sources']:
         source = row['source']
@@ -64,6 +68,9 @@ def main():
         flags += ['-I'+str(s/p) for p in cfg['includes']]+['-I'+p for p in cfg['sdk_includes']]
         if source.endswith('nro_filelist.S'):
             flags += ['-Wa,-I'+str(s/'runtime/switch/frozen_aux')]
+        if 'flags_template' in row:
+            flags = [x.replace('{source}', str(s)) for x in row['flags_template']]
+            assert sha(s/path) == row['reference_source_sha256'], ('external source differs from selected inventory', source)
         assert not any(x.startswith('-flto') for x in flags), 'LTO prohibited in phase 1'
         command = [compiler, *flags, '-MMD', '-MP', '-MF', str(dep), '-c', str(s/path), '-o', str(obj)]
         wrapper = s/'scripts/t1987/compile_with_receipt.py'
