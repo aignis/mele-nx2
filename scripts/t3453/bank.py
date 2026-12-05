@@ -38,6 +38,8 @@ for i,src in enumerate(C+CPP):
 import os
 natural=os.environ.get('T3324_NATURAL')=='1'
 elf=B/('natural.elf'if natural else 'producer.elf');subprocess.run(['aarch64-linux-gnu-gcc','-pthread','-Wl,--gc-sections',*(['-Wl,--wrap=clock_gettime']if not natural else []),*objects,'/home/icasula/e3-t235-arm-toolchain/root/usr/lib/gcc-cross/aarch64-linux-gnu/13/libstdc++.a','-lm','-o',str(elf)],check=True)
+shutil.copyfile(elf,O/'producer.arm64.elf')
+(O/'binary.json').write_text(json.dumps(dict(commit=c,sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),path=str(O/'producer.arm64.elf'),scope='ARM64 QEMU bank, not NRO'),indent=2))
 results=[]
 for case,reason in {'complete':'complete','missing-C3':'joint_timeout_missing_tickets_or_C3','consumed-success':'complete','invalid-config':'arm_rejected','reject':'arm_rejected','bad-mode':'arm_rejected','unconsumed-timeout':'arm_request_not_consumed_timeout','no-admission-timeout':'joint_no_admission_timeout'}.items():
  import time
