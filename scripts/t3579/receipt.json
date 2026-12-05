@@ -1,0 +1,21 @@
+{
+  "task": "T3579",
+  "command": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-plan-runtime/scripts/t3579/read.py /mnt/v/masseffect/me1-sw2/out/RECOGIDA/RUN --elf /mnt/v/masseffect/me1-sw2/out/t3573/switch.elf --out /mnt/v/masseffect/me1-sw2/out/t3579/physical.json",
+  "format": {
+    "mutex_failure": "a=Result b=mutex c=owner d=requester",
+    "mutex_state": "a=state b=state_valid c=tid d=caller",
+    "mutex_frame": "a=index b=fp c=lr",
+    "mutex_trace_end": "a=count b=stop c=limit"
+  },
+  "limits": [
+    "Existing injected output contains PASS only; numeric example reconstructed and labelled synthetic.",
+    "No physical cause inferred; no NRO changed or compiled; no banks repeated."
+  ],
+  "examples": {
+    "example.json": "8d4816956cc8db000ac3dfe7fdfd2e5205d179f24e8ceee55a359ce9d0e297a1",
+    "missing-example.json": "d2b86941e0e4c5d03147014bb95fdb07c90c0ea6d896d525480bce6f53e0adcb",
+    "existing-injected-output.json": "c2a31e6e73a1933c62b60bdc22e26124eee2705e01b8f9a96f3239a7b7da424a",
+    "preobserver-run.json": "9b024dd46fb71f284f743127c8b0199c0364ed5bd703b64686a92681bd8355ce",
+    "symbolication-example.json": "40ca66112ccf8278711c91e3663f6715db7986abb756e7d73ca67ba38ec05ebc"
+  }
+}
