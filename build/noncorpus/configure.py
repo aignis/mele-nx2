@@ -23,7 +23,19 @@ def main():
     commit = subprocess.check_output(git+['rev-parse', a.commit], text=True).strip()
     s = b/'source'; pin = b/'source-commit.json'
     if pin.exists():
-        assert read(pin)['commit'] == commit, 'new commit requires a fresh build root'
+        previous = read(pin)['commit']
+        if previous != commit:
+            changes = subprocess.check_output(git+['diff', '--name-status', '--no-renames', previous, commit, '--', 'runtime', 'renderer', 'scripts', 'third_party', 'build/noncorpus'], text=True)
+            for line in changes.splitlines():
+                status, name = line.split('\t')
+                target = s/name
+                assert target.resolve().is_relative_to(s.resolve()), name
+                if status == 'D':
+                    target.unlink(missing_ok=True)
+                else:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(subprocess.check_output(git+['show', commit+':'+name]))
+            save(pin, dict(commit=commit, previous=previous))
     else:
         assert not s.exists(), 'unidentified snapshot'
         with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(git+['archive', commit, 'runtime', 'renderer', 'scripts', 'third_party', 'build/noncorpus']))) as archive:
@@ -48,6 +60,7 @@ def main():
         language = 'cxx' if path.suffix in ['.cpp', '.cc', '.cxx'] else 'c'
         compiler = cfg['toolchain']+('g++' if language == 'cxx' else 'gcc')
         flags = cfg['common']+profile['flags']+(profile[language] if path.suffix not in ['.s', '.S'] else [])
+        flags += row.get('flags', [])
         flags += ['-I'+str(s/p) for p in cfg['includes']]+['-I'+p for p in cfg['sdk_includes']]
         if source.endswith('nro_filelist.S'):
             flags += ['-Wa,-I'+str(s/'runtime/switch/frozen_aux')]
@@ -61,11 +74,14 @@ def main():
             generated.parent.mkdir(exist_ok=True)
             script = s/'build/noncorpus/transform.py'
             spec = dict(name=row['transform'], script=dict(git_path='build/noncorpus/transform.py', local_path=str(script)), inputs=[dict(git_path=source, local_path=str(s/path))], outputs=[str(generated)], command=[sys.executable, str(script), row['transform'], str(s/path), str(generated)])
+            for name in row.get('transform_inputs', []):
+                spec['inputs'].append(dict(git_path=name, local_path=str(s/name)))
             specpath = b/'generated'/(path.name+'.transform.json')
             save(specpath, spec)
             command[command.index(str(s/path))] = str(generated)
             split = invoke.index('--'); invoke = invoke[:split]+['--generated-source', str(generated), '--transform-spec', str(specpath)]+['--', *command]
             dependencies = [str(script), str(specpath)]
+            dependencies += [str(s/name) for name in row.get('transform_inputs', [])]
         if source.endswith('nro_filelist.S'):
             filelist = 'runtime/switch/frozen_aux/filelist.txt'
             split = invoke.index('--'); invoke[split:split] = ['--header', filelist+'='+str(s/filelist)]

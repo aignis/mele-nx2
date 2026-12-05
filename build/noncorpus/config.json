@@ -98,7 +98,8 @@
     "renderer/base133/layers/13",
     "renderer/base133/base",
     "runtime/switch/savedata",
-    "runtime/switch/frozen_aux/calibration"
+    "runtime/switch/frozen_aux/calibration",
+    "runtime/bare/gnm"
   ],
   "sdk_includes": [
     "/opt/devkitpro/libounce/include",
@@ -452,10 +453,19 @@
       "reason": null
     },
     {
-      "source": "sw_gnm_driver.c",
+      "source": "runtime/bare/gnm/gnm_driver.c",
       "profile": "runtime",
-      "status": "unresolved",
-      "reason": "existing source transformation needs versioned declaration"
+      "status": "tracked",
+      "reason": null,
+      "transform": "gnm",
+      "flags": [
+        "-fno-strict-aliasing"
+      ],
+      "transform_inputs": [
+        "runtime/switch/Makefile.runtime-lift",
+        "runtime/host/host_timer_patch.sed",
+        "scripts/patch_pm4_driver.py"
+      ]
     },
     {
       "source": "runtime/switch/source/lift_videocore_bridge.c",
