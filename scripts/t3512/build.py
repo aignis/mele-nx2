@@ -7,9 +7,9 @@ j=json.loads((R/'out/t2592-thor-01/sw_libc_shims.receipt.json').read_text())
 assert all(shutil.disk_usage(p).free>40e9 for p in ['/mnt/c','/mnt/v','/tmp'])
 for x in j['sources']+j['headers']:
  assert h(x['local_path'])==x['sha256_after'],x['local_path']
- if x['origin']=='git':assert hashlib.sha256(subprocess.check_output(['git','show',x['commit']+':'+x['git_path']],cwd=W)).hexdigest()==x['sha256_after']
-src=W/'scripts/t3512/f4_libc.c';commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=W,text=True).strip()
-assert src.read_bytes()==subprocess.check_output(['git','show',commit+':scripts/t3512/f4_libc.c'],cwd=W)
+ if x['origin']=='git':assert hashlib.sha256(subprocess.check_output(['git','--git-dir='+str(R/'.git'),'show',x['commit']+':'+x['git_path']],cwd=W)).hexdigest()==x['sha256_after']
+src=W/'scripts/t3512/f4_libc.c';commit=subprocess.check_output(['git','--git-dir='+str(R/'.git'),'rev-parse','e1/t3512-hle-switch'],cwd=W,text=True).strip()
+assert src.read_bytes()==subprocess.check_output(['git','--git-dir='+str(R/'.git'),'show',commit+':scripts/t3512/f4_libc.c'],cwd=W)
 assert h(j['toolchain']['compiler_realpath'])==j['toolchain']['compiler_sha256']
 cmd=j['command'][:];obj=T/'sw_libc_shims.o';dep=T/'sw_libc_shims.d';cmd[cmd.index('-c')+1]=str(src);cmd[cmd.index('-o')+1]=str(obj);cmd[cmd.index('-MF')+1]=str(dep)
 before={x['local_path']:h(x['local_path']) for x in j['headers']};before[str(src)]=h(src)
