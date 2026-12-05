@@ -2,7 +2,7 @@
 import io,tarfile,json,subprocess,hashlib,sys,shutil
 from pathlib import Path
 W=Path(__file__).resolve().parents[2]; R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3493';O.mkdir(exist_ok=True);B=Path('/tmp/me1-build/t3493');S=B/'source';S.mkdir(parents=True,exist_ok=True)
-G=['git','-C',str(W)];C=subprocess.check_output(G+['rev-parse','HEAD'],text=True).strip(); sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+G=['git','--git-dir='+str(R/'.git')];C=subprocess.check_output(G+['rev-parse','refs/heads/entrega/3493-blackbox-backend'],text=True).strip(); sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 for p in ['/mnt/c','/mnt/v','/tmp']:assert shutil.disk_usage(p).free>40*1024**3
 with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(G+['archive',C,'renderer','runtime','scripts/t1987'])))as t:t.extractall(S,filter='data')
 for p in ['video_core/texture_cache/texture_cache.h','video_core/amdgpu/liverpool.h','video_core/renderer_vulkan/vk_rasterizer.h']:
@@ -16,7 +16,7 @@ headers=[]
 for p in dep.read_text().replace('\\\n',' ').split(':',1)[1].split():
  q=Path(p).resolve()
  if q.is_file()and q.is_relative_to(S)and q!=src:headers.append((q.relative_to(S).as_posix().replace('header-overlay/','renderer/base133/base/'),str(q)))
-rp=O/'backend.cpp.o.receipt.json';receipt,rc,stdout,stderr=compile_with_receipt(object_path=str(obj),object_name='backend.cpp.o',receipt_path=str(rp),command=cmd,source_repo=str(W),source_commit=C,sources=[(gp,str(src))],headers=headers,depfile=str(dep),depfile_repo_root=str(S));(O/'compile.log').write_text(stdout+stderr);assert rc==0,stderr[-3000:];assert all(x['git_blob_sha256']==x['sha256_before']==x['sha256_after'] for x in receipt['sources']+receipt['headers']);target=O/obj.name;shutil.copyfile(obj,target)
+rp=O/'backend.cpp.o.receipt.json';receipt,rc,stdout,stderr=compile_with_receipt(object_path=str(obj),object_name='backend.cpp.o',receipt_path=str(rp),command=cmd,source_repo=str(R),source_commit=C,sources=[(gp,str(src))],headers=headers,depfile=str(dep),depfile_repo_root=str(S));(O/'compile.log').write_text(stdout+stderr);assert rc==0,stderr[-3000:];assert all(x['git_blob_sha256']==x['sha256_before']==x['sha256_after'] for x in receipt['sources']+receipt['headers']);target=O/obj.name;shutil.copyfile(obj,target)
 nm='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm'
 def symbols(path):return subprocess.check_output([nm,'-g','--defined-only',str(path)],text=True)
 a=symbols(R/'out/t3179/backend.cpp.o');b=symbols(target);(O/'symbols.txt').write_text(b)
