@@ -1,0 +1,17 @@
+{
+  "task": "T3571",
+  "status": "PASS_INCREMENTAL_INPUT_AND_LINKED_ISA",
+  "nro_sha256": "c8069db199cac43d06876dd6fe5fe1dec0ee51f8cdae31dba7af2761dc0a5367",
+  "elf_sha256": "3db11890e83def528f02d4b3cefa455d76191f64e7b70248ca6e03c652ed6ce3",
+  "overlay_sha256": "55093066fade12eb4af3d3ba1526330868a0671138ff0c17a97ba1c2c9056c2a",
+  "unchanged_inputs": 564,
+  "elf_nro_identical_executable_bytes": 114448808,
+  "limits": [
+    "Inherited ISA reused only for exact input hashes against accepted base census.",
+    "First 128 NRO header bytes and trailing alignment excluded from payload comparison.",
+    "No physical performance, crash resolution, ASC synchronization or full provenance claim."
+  ],
+  "verdict": "out/t3571/verdict.json",
+  "verdict_sha256": "5980d4c7a3b32058c85e1b8e645e3cfa0906954c3789302f59039b564a1eee6f",
+  "linked_executable_spans": 29
+}
