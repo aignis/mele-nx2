@@ -1,0 +1,75 @@
+{
+  "task": "T3504",
+  "milestone": 144,
+  "status": "PROPOSAL_ONLY_NO_COMPILATION",
+  "base": "F4-V1+T2592",
+  "profile": {
+    "path": "out/t3074/guest-profile.json",
+    "sha256": "9932a3d49502a4104b79724f3434516bfb0d1a3f57d8bf40eadb42904cd3cbce",
+    "scope": "Linux CPU bank, renderer absent; no Switch timings",
+    "samples": 9257,
+    "hle_body_samples": 258,
+    "indirect_samples": 445,
+    "hle_samples": 703
+  },
+  "comparison": {
+    "39": {
+      "commit": "045f588d",
+      "paired_mean_percent": 0.23458327493057346,
+      "CI95": [
+        -2.138623407668907,
+        2.6077899575300543
+      ],
+      "decision": "Do not repeat unchanged row-cache variant; no measured reduction"
+    },
+    "40_LTO": {
+      "commit": "d00135af",
+      "paired_mean_percent": 1.447524993203532,
+      "CI95": [
+        -0.09128224760992576,
+        2.9863322340169898
+      ],
+      "decision": "Do not repeat unchanged LTO variant"
+    },
+    "148": {
+      "commit": "dbb4ed3c",
+      "paired_median_percent": 168.9085593980202,
+      "decision": "Preserve adverse evidence; no automatic sincosf restart"
+    }
+  },
+  "selected": {
+    "line": 40,
+    "file": "runtime/switch/source/sw_libc_shims125.c",
+    "function": "hle_dispatch_body",
+    "change": "switch(operation) only in tail after me1_math_dispatch_op; grouped cases and original default fallback",
+    "preserve": [
+      "savedata/GNM/math preamble",
+      "early fast paths",
+      "first-match priority of duplicate operations",
+      "provider locks and HleServiceActivation",
+      "callback and reentry behavior",
+      "all result fields and guest memory effects"
+    ],
+    "estimate": {
+      "model": "hypothetical saving of 10?25% of body self samples; not measured dispatch attribution",
+      "body_percent": 2.7870800475315978,
+      "principal_reduction_percent": [
+        0.27870800475315977,
+        0.6967700118828994
+      ],
+      "at_22ms_reduction_ms": [
+        0.06131576104569515,
+        0.15328940261423787
+      ],
+      "lower_bound_guaranteed": 0,
+      "risk": "zero gain or regression; Thor physical CPU profile has no Switch renderer timings"
+    }
+  },
+  "review": "Independent read-only review confirms scope; duplicate operations require first-match semantics",
+  "next_gates": [
+    "differential results/memory/ABI/reentry",
+    "QEMU",
+    "8 serial Thor AB/BA pairs vs exact F4; CPU principal per publication and dispersion",
+    "only measured improvement eligible for E2 composition/check_nro; no current batch changes"
+  ]
+}
