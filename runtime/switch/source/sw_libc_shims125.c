@@ -1404,21 +1404,31 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
     }
 
     /* --- string / memory primitives (honest implementations) --- */
-    if ((operation==LIFT_OP_strlen)) {
+    switch (operation) { /* T3512 contiguous pure tests */
+case LIFT_OP_strlen: {
+{
         if (!gok(rdi, 1)) return 0;
         const uint8_t *p = gmem(rdi);
         uint64_t n = 0;
         while (n < 0x100000 && p[n]) n++;
         return n;
     }
-    if ((operation==LIFT_OP_strnlen)) {
+ break;
+}
+
+    case LIFT_OP_strnlen: {
+{
         if (!gok(rdi, 1)) return 0;
         const uint8_t *p = gmem(rdi);
         uint64_t n = 0;
         while (n < rsi && p[n]) n++;
         return n;
     }
-    if ((operation==LIFT_OP_memcpy)) {
+ break;
+}
+
+    case LIFT_OP_memcpy: {
+{
         if (!gok(rdi, rdx) || !gok(rsi, rdx)) return 0;
         { extern void me1_memcpy_note(uint64_t); me1_memcpy_note(rdx); }
 #if defined(__aarch64__)
@@ -1430,7 +1440,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         for (uint64_t i = 0; i < rdx; i++) d[i] = s[i];
         return rdi;
     }
-    if ((operation==LIFT_OP_memmove)) {
+ break;
+}
+
+    case LIFT_OP_memmove: {
+{
         if (!gok(rdi, rdx) || !gok(rsi, rdx)) return 0;
         const uint8_t *s = gmem(rsi);
         uint8_t *d = gmem(rdi);
@@ -1441,27 +1455,43 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return rdi;
     }
-    if ((operation==LIFT_OP_memset)) {
+ break;
+}
+
+    case LIFT_OP_memset: {
+{
         if (!gok(rdi, rdx)) return 0;
         uint8_t *d = gmem(rdi);
         for (uint64_t i = 0; i < rdx; i++) d[i] = (uint8_t)rsi;
         return rdi;
     }
-    if ((operation==LIFT_OP_memcmp)) {
+ break;
+}
+
+    case LIFT_OP_memcmp: {
+{
         if (!gok(rdi, rdx) || !gok(rsi, rdx)) return 0;
         const uint8_t *x = gmem(rdi), *y = gmem(rsi);
         for (uint64_t i = 0; i < rdx; i++)
             if (x[i] != y[i]) return (uint64_t)((int)x[i] - (int)y[i]);
         return 0;
     }
-    if ((operation==LIFT_OP_strcmp)) {
+ break;
+}
+
+    case LIFT_OP_strcmp: {
+{
         if (!gok(rdi, 1) || !gok(rsi, 1)) return 0;
         const uint8_t *x = gmem(rdi), *y = gmem(rsi);
         for (uint64_t i = 0;; i++)
             if (x[i] != y[i] || !x[i]) return (uint64_t)((int)x[i] - (int)y[i]);
         return 0;
     }
-    if ((operation==LIFT_OP_strncmp)) {
+ break;
+}
+
+    case LIFT_OP_strncmp: {
+{
         if (!gok(rdi, rdx) || !gok(rsi, rdx)) return 0;
         const uint8_t *x = gmem(rdi), *y = gmem(rsi);
         for (uint64_t i = 0; i < rdx; i++) {
@@ -1470,7 +1500,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return 0;
     }
-    if ((operation==LIFT_OP_strcpy)) {
+ break;
+}
+
+    case LIFT_OP_strcpy: {
+{
         /* RDX is not an argument here: a residual value must not limit the copy. The
          * terminator is part of the contract (contract test: strcpy-terminator). */
         if (!gok(rsi, 1) || !gok(rdi, 1)) return 0;
@@ -1485,7 +1519,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         d[i] = 0;
         return rdi;
     }
-    if ((operation==LIFT_OP_strncpy)) {
+ break;
+}
+
+    case LIFT_OP_strncpy: {
+{
         if (!gok(rdi, rdx ? rdx : 1) || !gok(rsi, 1)) return 0;
         uint8_t *d = gmem(rdi);
         const uint8_t *s = gmem(rsi);
@@ -1494,6 +1532,9 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         for (; i < rdx; i++) d[i] = 0;
         return rdi;
     }
+ break;
+}
+
 
     /* --- C++ guards: 1 means "you must initialize", 0 means "already done".
      * Returning 0 for everything skipped every static initializer in the game. --- */
@@ -1504,7 +1545,8 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
      * the shader name map was wiped before every insertion and all 335 global shaders in
      * GlobalShaderCache-Orbis.bin resolved to NULL ("Missing global shader ..."). Byte 1
      * marks "initialisation in progress" for the cooperative threads. */
-    if ((operation==LIFT_OP___cxa_guard_acquire)) {
+    case LIFT_OP___cxa_guard_acquire: {
+{
         if (!rdi || !gok(rdi, 8)) return 0;
         volatile uint8_t *g = gmem(rdi);
         if (__atomic_load_n(&g[0],__ATOMIC_ACQUIRE)) return 0;                     /* already constructed */
@@ -1512,33 +1554,63 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         g[1] = 1;
         return 1;
     }
-    if ((operation==LIFT_OP___cxa_guard_release)) {
+ break;
+}
+
+    case LIFT_OP___cxa_guard_release: {
+{
         if (rdi && gok(rdi, 8)) { volatile uint8_t *g = gmem(rdi); __atomic_store_n(&g[0],1,__ATOMIC_RELEASE); g[1] = 0; }
         return 0;
     }
-    if ((operation==LIFT_OP___cxa_guard_abort)) {
+ break;
+}
+
+    case LIFT_OP___cxa_guard_abort: {
+{
         if (rdi && gok(rdi, 8)) { volatile uint8_t *g = gmem(rdi); g[1] = 0; }
         return 0;
     }
-    if ((operation==LIFT_OP___cxa_pure_virtual) || (operation==LIFT_OP___cxa_deleted_virtual)) return 0;
-    if ((operation==LIFT_OP___cxa_atexit)) return 0;
+ break;
+}
+
+    case LIFT_OP___cxa_pure_virtual:
+case LIFT_OP___cxa_deleted_virtual: {
+return 0;
+ break;
+}
+
+    case LIFT_OP___cxa_atexit: {
+return 0;
+ break;
+}
+
 
     /* --- wide strings (PS4 wchar_t is 2 bytes, the image holds UTF-16) --- */
-    if ((operation==LIFT_OP_wcslen)) {
+    case LIFT_OP_wcslen: {
+{
         if (!gok(rdi, 2)) return 0;
         const uint16_t *p = (const uint16_t *)(void *)(guest + rdi);
         uint64_t n = 0, max = wmax(rdi);
         while (n < 0x100000 && n < max && p[n]) n++;
         return n;
     }
-    if ((operation==LIFT_OP_wcsnlen)) {
+ break;
+}
+
+    case LIFT_OP_wcsnlen: {
+{
         if (!gok(rdi, 2)) return 0;
         const uint16_t *p = (const uint16_t *)(void *)(guest + rdi);
         uint64_t n = 0;
         while (n < rsi && p[n]) n++;
         return n;
     }
-    if ((operation==LIFT_OP_wcsncpy) || (operation==LIFT_OP_wcscpy)) {
+ break;
+}
+
+    case LIFT_OP_wcsncpy:
+case LIFT_OP_wcscpy: {
+{
         int cpy = (operation==LIFT_OP_wcscpy);
         uint64_t dmax = wmax(rdi), smax = wmax(rsi);
         /* wcsncpy: reject a count that does not fit in the window before it is scaled */
@@ -1566,7 +1638,12 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return rdi;
     }
-    if ((operation==LIFT_OP_wcscmp) || (operation==LIFT_OP_wcsncmp)) {
+ break;
+}
+
+    case LIFT_OP_wcscmp:
+case LIFT_OP_wcsncmp: {
+{
         const uint16_t *x = (const uint16_t *)(void *)(guest + rdi);
         const uint16_t *y = (const uint16_t *)(void *)(guest + rsi);
         uint64_t lim = (operation==LIFT_OP_wcscmp) ? 0x100000 : rdx;
@@ -1576,10 +1653,15 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return 0;
     }
+ break;
+}
+
     /* --- P-D35: string, ctype and number-parsing imports that used to fall through to
      * `return 0`. Unknown names return 0 silently, so "not implemented" looked like
      * "not found" / NULL to the engine (wcsstr, strchr, the ctype tables...). */
-    if ((operation==LIFT_OP_wcschr) || (operation==LIFT_OP_wcsrchr)) {
+    case LIFT_OP_wcschr:
+case LIFT_OP_wcsrchr: {
+{
         uint16_t ch = (uint16_t)rsi;
         uint64_t hit = 0;
         for (uint64_t i = 0; gok(rdi + i * 2, 2) && i < 0x100000; i++) {
@@ -1589,7 +1671,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return hit;
     }
-    if ((operation==LIFT_OP_wcsstr)) {
+ break;
+}
+
+    case LIFT_OP_wcsstr: {
+{
         if (!gok(rdi, 2) || !gok(rsi, 2)) return 0;
         const uint16_t *h = (const uint16_t *)(void *)(guest + rdi);
         const uint16_t *n = (const uint16_t *)(void *)(guest + rsi);
@@ -1602,7 +1688,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return 0;
     }
-    if ((operation==LIFT_OP_wcscat)) {
+ break;
+}
+
+    case LIFT_OP_wcscat: {
+{
         if (!gok(rdi, 2) || !gok(rsi, 2)) return rdi;
         uint16_t *d = (uint16_t *)(void *)(guest + rdi);
         const uint16_t *s = (const uint16_t *)(void *)(guest + rsi);
@@ -1614,7 +1704,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return rdi;
     }
-    if ((operation==LIFT_OP_wcstok)) {
+ break;
+}
+
+    case LIFT_OP_wcstok: {
+{
         /* wchar_t *wcstok(wchar_t *s, const wchar_t *delim, wchar_t **save) */
         uint64_t s = rdi, save = rdx;
         if (!gok(save, 8)) return 0;
@@ -1633,8 +1727,14 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
 #undef WIS_DELIM
         return s + start * 2;
     }
-    if ((operation==LIFT_OP__Towctrans) || (operation==LIFT_OP_towctrans) ||
-        (operation==LIFT_OP_towlower) || (operation==LIFT_OP_towupper)) {
+ break;
+}
+
+    case LIFT_OP__Towctrans:
+case LIFT_OP_towctrans:
+case LIFT_OP_towlower:
+case LIFT_OP_towupper: {
+{
         /* Dinkumware: _Towctrans(wc, desc) with desc 1 = tolower, 2 = toupper. Latin-1
          * range only; everything else maps to itself. */
         uint32_t c = (uint32_t)rdi & 0xffff;
@@ -1643,7 +1743,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (!up && ((c >= 'A' && c <= 'Z') || (c >= 0xc0 && c <= 0xde && c != 0xd7))) return c + 32;
         return c;
     }
-    if ((operation==LIFT_OP__Iswctype)) {
+ break;
+}
+
+    case LIFT_OP__Iswctype: {
+{
         /* _Iswctype(wc, desc). Dinkumware descriptor order (1-based): alnum alpha cntrl
          * digit graph lower print punct space upper xdigit blank. ASCII classification. */
         uint32_t c = (uint32_t)rdi & 0xffff;
@@ -1668,8 +1772,18 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         default: return 0;
         }
     }
-    if ((operation==LIFT_OP__Wctob)) return ((uint32_t)rdi & 0xffff) < 0x100 ? ((uint32_t)rdi & 0xff) : (uint64_t)-1;
-    if ((operation==LIFT_OP__Getpctype) || (operation==LIFT_OP__Getptolower) || (operation==LIFT_OP__Getptoupper)) {
+ break;
+}
+
+    case LIFT_OP__Wctob: {
+return ((uint32_t)rdi & 0xffff) < 0x100 ? ((uint32_t)rdi & 0xff) : (uint64_t)-1;
+ break;
+}
+
+    case LIFT_OP__Getpctype:
+case LIFT_OP__Getptolower:
+case LIFT_OP__Getptoupper: {
+{
         /* Dinkumware returns a pointer to entry [1] of a 257-entry short table (entry [0] is
          * EOF). Returning NULL turned tolower(c) into a read of image byte c. Bits:
          * _XD 0x01 _UP 0x02 _SP 0x04 _PU 0x08 _LO 0x10 _DI 0x20 _CN 0x40 _BB 0x80. */
@@ -1698,11 +1812,15 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         uint64_t base = tables + ((operation==LIFT_OP__Getpctype) ? 0 : (operation==LIFT_OP__Getptolower) ? 514 : 1028);
         return base + 2;   /* &table[1] */
     }
+ break;
+}
+
 
     /* qsort(base, n, size, cmp) (P-D36): appQsort sorts through it, and "return 0" left
      * every array unsorted. Heapsort; the guest comparator runs via call_guest_cb on the
      * guest stack below the caller's frame (beyond the 128-byte red zone). */
-    if ((operation==LIFT_OP_qsort)) {
+    case LIFT_OP_qsort: {
+{
 #if defined(__aarch64__)
         extern void *recomp_lookup_guest(uint64_t rip);
         extern uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp,
@@ -1742,10 +1860,14 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
 #endif
         return 0;
     }
+ break;
+}
+
     /* std::_Execute_once(once_flag &flag, int (*cb)(void *, void *, void **), void *pv)
      * (Dinkumware call_once): run cb(NULL, pv, NULL) once, mark the flag when it returns
      * non-zero. Returning without calling skipped the initialisation it guards (P-D36). */
-    if ((operation==LIFT_OP__ZSt13_Execute_onceRSt9once_flagPFiPvS1_PS1_ES1_)) {
+    case LIFT_OP__ZSt13_Execute_onceRSt9once_flagPFiPvS1_PS1_ES1_: {
+{
 #if defined(__aarch64__) || defined(ME1_EXECUTE_ONCE_TEST)
         extern void *recomp_lookup_guest(uint64_t rip);
         extern uint64_t call_guest_cb(void *,uint64_t,uint64_t,uint64_t,uint64_t,uint64_t,uint64_t);
@@ -1770,8 +1892,14 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         return 0;
 #endif
     }
+ break;
+}
+
     /* narrow strings */
-    if ((operation==LIFT_OP_strchr) || (operation==LIFT_OP_strrchr) || (operation==LIFT_OP_memchr)) {
+    case LIFT_OP_strchr:
+case LIFT_OP_strrchr:
+case LIFT_OP_memchr: {
+{
         uint8_t ch = (uint8_t)rsi;
         int is_mem = (operation==LIFT_OP_memchr);
         uint64_t hit = 0;
@@ -1782,7 +1910,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return hit;
     }
-    if ((operation==LIFT_OP_strstr)) {
+ break;
+}
+
+    case LIFT_OP_strstr: {
+{
         if (!gok(rdi, 1) || !gok(rsi, 1)) return 0;
         const uint8_t *h = gmem(rdi), *n = gmem(rsi);
         if (!n[0]) return rdi;
@@ -1793,7 +1925,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return 0;
     }
-    if ((operation==LIFT_OP_strcat)) {
+ break;
+}
+
+    case LIFT_OP_strcat: {
+{
         if (!gok(rdi, 1) || !gok(rsi, 1)) return rdi;
         uint8_t *d = gmem(rdi);
         const uint8_t *s = gmem(rsi);
@@ -1802,7 +1938,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         do { d[n + i] = s[i]; } while (s[i++]);
         return rdi;
     }
-    if ((operation==LIFT_OP_strlcpy)) {
+ break;
+}
+
+    case LIFT_OP_strlcpy: {
+{
         if (!gok(rsi, 1)) return 0;
         const uint8_t *s = gmem(rsi);
         uint64_t n = 0;
@@ -1815,7 +1955,12 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return n;
     }
-    if ((operation==LIFT_OP_strspn) || (operation==LIFT_OP_strcspn)) {
+ break;
+}
+
+    case LIFT_OP_strspn:
+case LIFT_OP_strcspn: {
+{
         if (!gok(rdi, 1) || !gok(rsi, 1)) return 0;
         const uint8_t *s = gmem(rdi), *set = gmem(rsi);
         int want = (operation==LIFT_OP_strspn);
@@ -1827,7 +1972,12 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return i;
     }
-    if ((operation==LIFT_OP_strcasecmp) || (operation==LIFT_OP_strncasecmp)) {
+ break;
+}
+
+    case LIFT_OP_strcasecmp:
+case LIFT_OP_strncasecmp: {
+{
         if (!gok(rdi, 1) || !gok(rsi, 1)) return 0;
         const uint8_t *x = gmem(rdi), *y = gmem(rsi);
         uint64_t lim = (operation==LIFT_OP_strcasecmp) ? 0x1000000 : rdx;
@@ -1839,7 +1989,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return 0;
     }
-    if ((operation==LIFT_OP_strtok_r)) {
+ break;
+}
+
+    case LIFT_OP_strtok_r: {
+{
         uint64_t s = rdi, save = rdx;
         if (!gok(save, 8)) return 0;
         if (!s) s = *(uint64_t *)(void *)(guest + save);
@@ -1857,10 +2011,18 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
 #undef NIS_DELIM
         return s + start;
     }
+ break;
+}
+
     /* integer parsing: strtol/strtoll/strtoull(const char *s, char **end, int base);
      * Dinkumware _Stoul/_Stoull(s, end, base) and _WStoul(const wchar_t *, wchar_t **, base) */
-    if ((operation==LIFT_OP_strtol) || (operation==LIFT_OP_strtoll) || (operation==LIFT_OP_strtoull) ||
-        (operation==LIFT_OP__Stoul) || (operation==LIFT_OP__Stoull) || (operation==LIFT_OP__WStoul)) {
+    case LIFT_OP_strtol:
+case LIFT_OP_strtoll:
+case LIFT_OP_strtoull:
+case LIFT_OP__Stoul:
+case LIFT_OP__Stoull:
+case LIFT_OP__WStoul: {
+{
         int wide = (operation==LIFT_OP__WStoul);
         int cs = wide ? 2 : 1;
         uint64_t p = rdi;
@@ -1889,12 +2051,18 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return neg ? (uint64_t)0 - v : v;
     }
+ break;
+}
+
     /* --- heap: first-fit allocator with a free list -------------------------------
      * A pure bump allocator ran out (the game asks for 32 MB blocks) and malloc then
      * returned NULL inside a retry loop, which span at 200% CPU. Blocks carry a 16-byte
      * header {size, next}; free() returns them to a free list and malloc() reuses them.
      * Sizes that overflow or cannot fit still return NULL (contracts P-C10). */
-    if ((operation==LIFT_OP_malloc) || (operation==LIFT_OP_memalign) || (operation==LIFT_OP_aligned_alloc)) {
+    case LIFT_OP_malloc:
+case LIFT_OP_memalign:
+case LIFT_OP_aligned_alloc: {
+{
         uint64_t n = (operation==LIFT_OP_malloc) ? rdi : rsi;
         uint64_t need;
         if (n == 0) n = 1;
@@ -1925,7 +2093,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         heap_next += need + 16;
         return out;
     }
-    if ((operation==LIFT_OP_calloc)) {
+ break;
+}
+
+    case LIFT_OP_calloc: {
+{
         uint64_t total;
         if (rdi != 0 && rsi > (GUEST_SIZE / rdi)) return 0;
         total = rdi * rsi;
@@ -1949,7 +2121,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         for (uint64_t i = 0; i < total; i++) p[i] = 0;
         return out;
     }
-    if ((operation==LIFT_OP_free)) {
+ break;
+}
+
+    case LIFT_OP_free: {
+{
         /* Only blocks this heap handed out may enter the free list. */
         if (rdi < HEAP_OFF + 16u || rdi >= heap_next || (rdi & 15u)) return 0;
         heap_blk *b = (heap_blk *)(void *)(guest + rdi - 16u);
@@ -1957,7 +2133,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         free_list = b;
         return 0;
     }
-    if ((operation==LIFT_OP_realloc)) {
+ break;
+}
+
+    case LIFT_OP_realloc: {
+{
         /* P-D35: this used to call hle_dispatch_same(activation,"malloc", a) with the caller's registers,
          * and malloc reads its size from RDI - i.e. from the OLD POINTER. realloc(NULL, n)
          * became malloc(0) and every growing realloc asked for ~0x24930000 bytes, failed and
@@ -1982,6 +2162,10 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         free_list = nb;
         return np;
     }
+ break;
+}
+default: break;
+}
     if (str_pref(name, "malloc_stats"))
         return 0;
     /* --- formatted output: never leave the caller's buffer uninitialised ---------
@@ -1990,7 +2174,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
      * terminated string is wrong for real formatting but safe and deterministic. */
     /* Wide forms are real now (P-D35, see wpf_format). Annex K signature, checked at the
      * call site 0x1624812..0x1624826: RDI=buf, RSI=n (wchar_t units), RDX=fmt, RCX=va_list. */
-    if ((operation==LIFT_OP_vsnwprintf_s) || (operation==LIFT_OP_vswprintf) || (operation==LIFT_OP_vswprintf_s)) {
+    switch (operation) { /* T3512 contiguous pure tests */
+case LIFT_OP_vsnwprintf_s:
+case LIFT_OP_vswprintf:
+case LIFT_OP_vswprintf_s: {
+{
         wpf_args ap = {0};
         ap.is_va = 1;
         ap.va = rcx;
@@ -1999,7 +2187,12 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if ((operation==LIFT_OP_vswprintf) && need >= rsi) return (uint64_t)-1;
         return need;
     }
-    if ((operation==LIFT_OP_swprintf) || (operation==LIFT_OP_swprintf_s)) {
+ break;
+}
+
+    case LIFT_OP_swprintf:
+case LIFT_OP_swprintf_s: {
+{
         /* variadic: RCX, R8, R9, then the guest stack above the return address */
         uint64_t regs[3] = { rcx, a[10], a[11] };
         wpf_args ap = {0};
@@ -2010,10 +2203,16 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if ((operation==LIFT_OP_swprintf) && need >= rsi) return (uint64_t)-1;
         return need;
     }
+ break;
+}
+
     /* narrow printf family (P-D36): same formatter, 1-byte format and output.
      *   vsnprintf(buf, n, fmt, va)   vsnprintf_s(buf, size, count, fmt, va)  vsprintf(buf, fmt, va)
      *   snprintf(buf, n, fmt, ...)   sprintf(buf, fmt, ...)   sprintf_s(buf, size, fmt, ...) */
-    if ((operation==LIFT_OP_vsnprintf) || (operation==LIFT_OP_vsprintf) || (operation==LIFT_OP_vsnprintf_s)) {
+    case LIFT_OP_vsnprintf:
+case LIFT_OP_vsprintf:
+case LIFT_OP_vsnprintf_s: {
+{
         wpf_args ap = {0};
         ap.is_va = 1;
         uint64_t cap = rsi, fmt = rdx;
@@ -2022,7 +2221,13 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         else ap.va = rcx;
         return wpf_format_x(rdi, cap, fmt, &ap, 1, 1);
     }
-    if ((operation==LIFT_OP_sprintf) || (operation==LIFT_OP_snprintf) || (operation==LIFT_OP_sprintf_s)) {
+ break;
+}
+
+    case LIFT_OP_sprintf:
+case LIFT_OP_snprintf:
+case LIFT_OP_sprintf_s: {
+{
         wpf_args ap = {0};
         int nf = (operation==LIFT_OP_sprintf);
         uint64_t regs[4];
@@ -2032,8 +2237,16 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         ap.stack = a[7] + 8;
         return wpf_format_x(rdi, nf ? 0x100000 : rsi, nf ? rsi : rdx, &ap, 1, 1);
     }
-    if ((operation==LIFT_OP_printf) || (operation==LIFT_OP_puts) || (operation==LIFT_OP_fprintf) ||
-        (operation==LIFT_OP_fputs) || (operation==LIFT_OP_perror) || (operation==LIFT_OP_wprintf)) {
+ break;
+}
+
+    case LIFT_OP_printf:
+case LIFT_OP_puts:
+case LIFT_OP_fprintf:
+case LIFT_OP_fputs:
+case LIFT_OP_perror:
+case LIFT_OP_wprintf: {
+{
         /* console output: format into a scratch buffer and send it to the UART log */
         uint8_t line[512];
         if ((operation==LIFT_OP_puts) || (operation==LIFT_OP_perror)) { me1_puts("[guest] "); if (gok(rdi, 1)) me1_puts((const char *)gmem(rdi)); me1_puts("\n"); return 0; }
@@ -2051,6 +2264,10 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         me1_puts("[guest] "); me1_puts((const char *)gmem(scratch));
         return n;
     }
+ break;
+}
+default: break;
+}
     /* --- Fios2 (P-D35) -------------------------------------------------------------
      * Signatures follow the FIOS2 API (args: RDI, RSI, RDX, RCX, R8 = a[5], a[4], a[3],
      * a[2], a[10]). The previous shims took the out-pointers from the wrong registers
@@ -2277,10 +2494,16 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
      * the game saw a zero-sized/zero-address mapping and hit a UD2. Physical and virtual
      * addresses are made identical: everything is one flat guest buffer.
      * a[] layout: 0..8 = x19..x26, x30; 10..17 = x8..x15, so r8 = a[10] and r9 = a[11]. */
-    if ((operation==LIFT_OP_sceKernelGetDirectMemorySize)) {
+    switch (operation) { /* T3512 contiguous pure tests */
+case LIFT_OP_sceKernelGetDirectMemorySize: {
+{
         return DIRECT_END - DIRECT_OFF;   /* size_t sceKernelGetDirectMemorySize(void) */
     }
-    if ((operation==LIFT_OP_sceKernelAllocateDirectMemory)) {
+ break;
+}
+
+    case LIFT_OP_sceKernelAllocateDirectMemory: {
+{
         /* (searchStart, searchEnd, len, alignment, memoryType, *physAddrOut) */
         uint64_t len = a[3];   /* rdx: length */
         uint64_t align = a[2]; /* rcx: alignment */
@@ -2298,8 +2521,13 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (out && gok(out, 8)) *(uint64_t *)(void *)(guest + out) = phys;
         return 0;
     }
-    if ((operation==LIFT_OP_sceKernelMapDirectMemory) || (operation==LIFT_OP_sceKernelMapNamedDirectMemory) ||
-        (operation==LIFT_OP_sceKernelMapFlexibleMemory)) {   /* Named: the v1 arguments + a trailing name */
+ break;
+}
+
+    case LIFT_OP_sceKernelMapDirectMemory:
+case LIFT_OP_sceKernelMapNamedDirectMemory:
+case LIFT_OP_sceKernelMapFlexibleMemory: {
+{   /* Named: the v1 arguments + a trailing name */
         /* sceKernelMapDirectMemory(void **addr, size_t len, int prot, int flags,
          *                          off_t directMemoryStart, size_t alignment)
          * -> R8 (a[10]) is the physical start; R9 (a[11]) is the ALIGNMENT. Reading R9
@@ -2320,10 +2548,17 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (addr_out && gok(addr_out, 8)) *(uint64_t *)(void *)(guest + addr_out) = phys;
         return 0;
     }
-    if ((operation==LIFT_OP_sceKernelReleaseDirectMemory) ||
-        (operation==LIFT_OP_sceKernelUnmapDirectMemory) ||
-        (operation==LIFT_OP_sceKernelSetVirtualRangeName) || (operation==LIFT_OP_sceKernelBatchMap))
-        return 0;
+ break;
+}
+
+    case LIFT_OP_sceKernelReleaseDirectMemory:
+case LIFT_OP_sceKernelUnmapDirectMemory:
+case LIFT_OP_sceKernelSetVirtualRangeName:
+case LIFT_OP_sceKernelBatchMap: {
+return 0;
+ break;
+}
+
 
     /* --- time: a real monotonic source ---
      * Returning 0 for the counter frequency makes every "wait until time advances" loop
@@ -2334,13 +2569,26 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
      * freshly built allocator object, its vtable became 0x3b9aca00 (QEMU's 1 GHz counter
      * frequency) and every allocation through it called address 0. ClockGettime's
      * timespec is the SECOND argument; writing through RDI (the clock id) hit guest 0. */
-    if ((operation==LIFT_OP_sceKernelGetProcessTimeCounterFrequency)) return cnt_freq();
-    if ((operation==LIFT_OP_sceKernelGetProcessTimeCounter)) { uint64_t _me1_t = cnt_value(); me1_time_yield(_me1_t); return _me1_t; }
-    if ((operation==LIFT_OP_sceKernelGetProcessTime)) {
+    case LIFT_OP_sceKernelGetProcessTimeCounterFrequency: {
+return cnt_freq();
+ break;
+}
+
+    case LIFT_OP_sceKernelGetProcessTimeCounter: {
+{ uint64_t _me1_t = cnt_value(); me1_time_yield(_me1_t); return _me1_t; }
+ break;
+}
+
+    case LIFT_OP_sceKernelGetProcessTime: {
+{
         uint64_t c = cnt_value(); me1_time_yield(c); uint64_t f = cnt_freq();
         return f ? (c / f) * 1000000u + (c % f) * 1000000u / f : c;
     }
-    if ((operation==LIFT_OP_sceKernelGettimeofday)) {        /* (SceKernelTimeval *tp) */
+ break;
+}
+
+    case LIFT_OP_sceKernelGettimeofday: {
+{        /* (SceKernelTimeval *tp) */
         uint64_t c = cnt_value(); me1_time_yield(c); uint64_t f = cnt_freq();
         if (!f) f = 1;
         if (rdi && gok(rdi, 16)) {
@@ -2349,7 +2597,12 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return 0;
     }
-    if ((operation==LIFT_OP_sceKernelClockGettime) || (operation==LIFT_OP_clock_gettime)) {   /* (clockid, timespec *) */
+ break;
+}
+
+    case LIFT_OP_sceKernelClockGettime:
+case LIFT_OP_clock_gettime: {
+{   /* (clockid, timespec *) */
         uint64_t c = cnt_value(); me1_time_yield(c); uint64_t f = cnt_freq();
         if (!f) f = 1;
         uint64_t sec = c / f, ns = (c % f) * 1000000000u / f;
@@ -2360,22 +2613,42 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return 0;
     }
-    if ((operation==LIFT_OP_scePthreadYield) || (operation==LIFT_OP_sched_yield)) {
+ break;
+}
+
+    case LIFT_OP_scePthreadYield:
+case LIFT_OP_sched_yield: {
+{
         hle_service_yield(activation);
         return 0;
     }
+ break;
+}
+
     /* Sleeps wait until a deadline on the HLE clock, yielding to the other cooperative
      * threads meanwhile (they used to be a single yield, so timed polling loops ran
      * far faster than the engine expects). */
-    if ((operation==LIFT_OP_sceKernelUsleep) || (operation==LIFT_OP_usleep)) {
+    case LIFT_OP_sceKernelUsleep:
+case LIFT_OP_usleep: {
+{
         if (!rdi) me1_yield(); else me1_sleep_ns(rdi * 1000u);
         return 0;
     }
-    if ((operation==LIFT_OP_sceKernelSleep) || (operation==LIFT_OP_sleep)) {
+ break;
+}
+
+    case LIFT_OP_sceKernelSleep:
+case LIFT_OP_sleep: {
+{
         me1_sleep_ns((uint64_t)(uint32_t)rdi * 1000000000ull);
         return 0;
     }
-    if ((operation==LIFT_OP_sceKernelNanosleep) || (operation==LIFT_OP_nanosleep)) {
+ break;
+}
+
+    case LIFT_OP_sceKernelNanosleep:
+case LIFT_OP_nanosleep: {
+{
         /* (const SceKernelTimespec *rqtp, SceKernelTimespec *rmtp); {int64 sec, int64 nsec} */
         if (!gok(rdi, 16)) return 0x80020016ull;                    /* EINVAL */
         int64_t sec = *(int64_t *)(void *)(guest + rdi);
@@ -2388,11 +2661,18 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return 0;
     }
+ break;
+}
+default: break;
+}
 
     /* Native scheduling fields remain guest metadata, never OS priority/affinity. */
     if(me1_thread_metadata){uint64_t r;if(me1_thread_metadata(name,a,&r))return r;}
     /* --- threads: return a guest TCB pointer rather than a null id --- */
-    if ((operation==LIFT_OP_scePthreadCreate) || (operation==LIFT_OP_pthread_create)) {
+    switch (operation) { /* T3512 contiguous pure tests */
+case LIFT_OP_scePthreadCreate:
+case LIFT_OP_pthread_create: {
+{
         /* rdi = &thread handle, rsi = attr, rdx = entry, rcx = arg, r8 = name.
          * a[] holds x19,x20,x21,x22,x23,x24,x25,x26,x30, so RDX = a[3], RCX = a[2]. */
         uint64_t entry = a[3], arg = a[2], out = a[5];
@@ -2409,7 +2689,12 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
          * Bink publishes its queue state after pthread_create returns. */
         return 0;
     }
-    if ((operation==LIFT_OP_scePthreadJoin) || (operation==LIFT_OP_pthread_join)) {
+ break;
+}
+
+    case LIFT_OP_scePthreadJoin:
+case LIFT_OP_pthread_join: {
+{
         uint64_t h = a[5], outp = a[4];
         int idx = (int)h - 1;
         if(me1_native_threads_enabled && me1_native_threads_enabled() && me1_thread_join_value) {
@@ -2422,22 +2707,45 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (outp && gok(outp, 8)) *(uint64_t *)(void *)(guest + outp) = (uint64_t)(int64_t)rc;
         return 0;
     }
-    if ((operation==LIFT_OP_scePthreadDetach) || (operation==LIFT_OP_pthread_detach)) {
+ break;
+}
+
+    case LIFT_OP_scePthreadDetach:
+case LIFT_OP_pthread_detach: {
+{
         me1_thread_detach((int)a[5] - 1);
         return 0;
     }
-    if ((operation==LIFT_OP_scePthreadKeyCreate) || (operation==LIFT_OP_pthread_key_create)) {
+ break;
+}
+
+    case LIFT_OP_scePthreadKeyCreate:
+case LIFT_OP_pthread_key_create: {
+{
         int k = me1_key_create();
         if (rdi && gok(rdi, 4)) *(uint32_t *)(void *)(guest + rdi) = (uint32_t)k;
         return k > 0 ? 0 : 11;
     }
-    if ((operation==LIFT_OP_scePthreadSetspecific) || (operation==LIFT_OP_pthread_setspecific)) {
+ break;
+}
+
+    case LIFT_OP_scePthreadSetspecific:
+case LIFT_OP_pthread_setspecific: {
+{
         me1_key_set((int)rdi, rsi);
         return 0;
     }
-    if ((operation==LIFT_OP_scePthreadGetspecific) || (operation==LIFT_OP_pthread_getspecific))
-        return me1_key_get((int)rdi);
-    if ((operation==LIFT_OP_sceKernelCreateSema)) {
+ break;
+}
+
+    case LIFT_OP_scePthreadGetspecific:
+case LIFT_OP_pthread_getspecific: {
+return me1_key_get((int)rdi);
+ break;
+}
+
+    case LIFT_OP_sceKernelCreateSema: {
+{
         /* int sceKernelCreateSema(SceKernelSema *sema, const char *name, uint32_t attr,
          *                          int init, int max, const SceKernelSemaOptParam *opt)
          * Validation and attr==1 FIFO follow shadPS4 f952 sceKernelCreateSema. */
@@ -2453,11 +2761,19 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (rdi && gok(rdi, 4)) *(uint32_t *)(void *)(guest + rdi) = (uint32_t)id;
         return id > 0 ? 0 : 11;
     }
-    if ((operation==LIFT_OP_sceKernelSignalSema)) {
+ break;
+}
+
+    case LIFT_OP_sceKernelSignalSema: {
+{
         if (me1_sema_signal_n) return (uint32_t)me1_sema_signal_n((int)rdi, (int)(int32_t)rsi);
         return me1_sema_signal((int)a[5]) ? 0 : 0;
     }
-    if ((operation==LIFT_OP_sceKernelWaitSema)) {
+ break;
+}
+
+    case LIFT_OP_sceKernelWaitSema: {
+{
         /* (sema, needCount, SceKernelUseconds *timeout): NULL = infinite; remaining time written back. */
         if (me1_sema_wait_full) {
             uint32_t us = 0, *tp = NULL;
@@ -2473,8 +2789,14 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return me1_sema_wait((int)a[5],64);
     }
+ break;
+}
+default: break;
+}
     if ((operation==LIFT_OP_sceKernelPollSema) && me1_sema_poll) return (uint32_t)me1_sema_poll((int)rdi, (int)(int32_t)rsi);
-    if ((operation==LIFT_OP_sceKernelCreateEqueue)) {
+    switch (operation) { /* T3512 contiguous pure tests */
+case LIFT_OP_sceKernelCreateEqueue: {
+{
         /* (SceKernelEqueue *eq, const char *name): slot i -> handle 0xE000 + i. When the
          * table is full the caller still gets a valid-looking handle (EQ_NONE) that
          * behaves like the old stub: waits on it always time out. */
@@ -2489,13 +2811,25 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         me1_log("[equeue] create h=", h);
         return 0;
     }
-    if ((operation==LIFT_OP_sceKernelDeleteEqueue)) {
+ break;
+}
+
+    case LIFT_OP_sceKernelDeleteEqueue: {
+{
         int i = eq_slot(rdi);
         if (i >= 0) eq_tab[i].used = 0;
         return 0;
     }
-    if ((operation==LIFT_OP_sceKernelTriggerEqueue)) return 0;
-    if ((operation==LIFT_OP_sceVideoOutAddFlipEvent)) {
+ break;
+}
+
+    case LIFT_OP_sceKernelTriggerEqueue: {
+return 0;
+ break;
+}
+
+    case LIFT_OP_sceVideoOutAddFlipEvent: {
+{
         /* (SceKernelEqueue eq, int32_t handle, void *udata) */
         int i = eq_slot(rdi);
         if (i < 0) return 0x80020009ull;                  /* EBADF */
@@ -2505,12 +2839,20 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         me1_log("[equeue] flip event registered eq=", rdi);
         return 0;
     }
-    if ((operation==LIFT_OP_sceVideoOutSetFlipRate)) {
+ break;
+}
+
+    case LIFT_OP_sceVideoOutSetFlipRate: {
+{
         /* (int32_t handle, int32_t rate): 0 = 60 Hz, 1 = 30 Hz, 2 = 20 Hz. Recorded only. */
         me1_vo_flip_rate = (uint32_t)rsi;
         return 0;
     }
-    if ((operation==LIFT_OP_sceKernelWaitEqueue)) {
+ break;
+}
+
+    case LIFT_OP_sceKernelWaitEqueue: {
+{
         /* (eq, SceKernelEvent *ev, int num, int *out, SceKernelUseconds *timeout): the count
          * goes to RCX (this used to write through RBX, a random callee-saved value); the
          * timeout pointer is R8 (a[10]), NULL = wait forever. Waiting yields to the other
@@ -2551,13 +2893,23 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             hle_service_yield(activation);
         }
     }
-    if ((operation==LIFT_OP_scePthreadSelf) || (operation==LIFT_OP_pthread_self)) {
+ break;
+}
+
+    case LIFT_OP_scePthreadSelf:
+case LIFT_OP_pthread_self: {
+{
         /* the handle scePthreadCreate handed out (slot + 1); the main thread gets 0x100.
          * It used to be one constant for every thread, which defeats ownership checks. */
         int slot = me1_current_slot();
         return slot < 0 ? 0x100u : (uint64_t)(slot + 1);
     }
-    if ((operation==LIFT_OP_scePthreadGetthreadid) || (operation==LIFT_OP_pthread_getthreadid_np)) {
+ break;
+}
+
+    case LIFT_OP_scePthreadGetthreadid:
+case LIFT_OP_pthread_getthreadid_np: {
+{
         /* int scePthreadGetthreadid(void): NO arguments, the id comes back in EAX (shadPS4:
          * `return g_curthread->tid`). The previous version wrote the id through RDI, i.e.
          * through whatever the caller left there: at hits=35875 RDI was the engine's global
@@ -2566,14 +2918,22 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
          * NULL (FAR = "/libexe..." bytes). Distinct, non-zero ids per cooperative thread. */
         return (uint64_t)(0x100 + me1_current_slot());
     }
-    if ((operation==LIFT_OP_scePthreadGetname)) {
+ break;
+}
+
+    case LIFT_OP_scePthreadGetname: {
+{
         /* (ScePthread thread, char *name): the buffer is RSI; RDI is the thread (TCB). */
         if (rsi && gok(rsi, 8)) *(uint64_t *)(void *)(guest + rsi) = 0x64616572685455ull; /* "UThread" */
         return 0;
     }
+ break;
+}
+
     /* --- P-D36: kernel/libc imports that used to return 0 silently ------------------ */
     /* event flags: (SceKernelEventFlag *ef, name, attr, initPattern, opt) ... */
-    if ((operation==LIFT_OP_sceKernelCreateEventFlag)) {
+    case LIFT_OP_sceKernelCreateEventFlag: {
+{
         for (int i = 0; i < 64; i++)
             if (!evf_used[i]) {
                 evf_used[i] = 1;
@@ -2584,9 +2944,16 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             }
         return 0x8002000cull;   /* ENOMEM */
     }
-    if ((operation==LIFT_OP_sceKernelDeleteEventFlag) || (operation==LIFT_OP_sceKernelSetEventFlag) ||
-        (operation==LIFT_OP_sceKernelClearEventFlag) || (operation==LIFT_OP_sceKernelPollEventFlag) ||
-        (operation==LIFT_OP_sceKernelWaitEventFlag) || (operation==LIFT_OP_sceKernelCancelEventFlag)) {
+ break;
+}
+
+    case LIFT_OP_sceKernelDeleteEventFlag:
+case LIFT_OP_sceKernelSetEventFlag:
+case LIFT_OP_sceKernelClearEventFlag:
+case LIFT_OP_sceKernelPollEventFlag:
+case LIFT_OP_sceKernelWaitEventFlag:
+case LIFT_OP_sceKernelCancelEventFlag: {
+{
         int i = (int)rdi - 1;
         if (i < 0 || i >= 64 || !evf_used[i]) return 0x80020003ull;   /* ESRCH */
         if ((operation==LIFT_OP_sceKernelDeleteEventFlag)) { evf_used[i] = 0; evf_notify(); return 0; }
@@ -2627,15 +2994,47 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             } else hle_service_yield(activation);
         }
     }
-    if ((operation==LIFT_OP_sceKernelGetTscFrequency)) return cnt_freq();
-    if ((operation==LIFT_OP_sceKernelReadTsc)) return cnt_value();
-    if ((operation==LIFT_OP_sceKernelIsNeoMode)) return 0;     /* base PS4 profile */
-    if ((operation==LIFT_OP_sceKernelGetCpumode)) return 0;
-    if ((operation==LIFT_OP_sceKernelGetCurrentCpu)) return (uint64_t)(me1_current_slot() % 7);
-    if ((operation==LIFT_OP_sceKernelClose) || (operation==LIFT_OP_sceKernelFcntl)) return 0;
+ break;
+}
+
+    case LIFT_OP_sceKernelGetTscFrequency: {
+return cnt_freq();
+ break;
+}
+
+    case LIFT_OP_sceKernelReadTsc: {
+return cnt_value();
+ break;
+}
+
+    case LIFT_OP_sceKernelIsNeoMode: {
+return 0;
+ break;
+}
+     /* base PS4 profile */
+    case LIFT_OP_sceKernelGetCpumode: {
+return 0;
+ break;
+}
+
+    case LIFT_OP_sceKernelGetCurrentCpu: {
+return (uint64_t)(me1_current_slot() % 7);
+ break;
+}
+
+    case LIFT_OP_sceKernelClose:
+case LIFT_OP_sceKernelFcntl: {
+return 0;
+ break;
+}
+
     /* time: wall clock = 2026-01-01T00:00:00Z + elapsed counter time */
-    if ((operation==LIFT_OP_time) || (operation==LIFT_OP_gettimeofday) || (operation==LIFT_OP_clock) ||
-        (operation==LIFT_OP_sceRtcGetCurrentClock) || (operation==LIFT_OP_sceRtcGetCurrentClockLocalTime)) {
+    case LIFT_OP_time:
+case LIFT_OP_gettimeofday:
+case LIFT_OP_clock:
+case LIFT_OP_sceRtcGetCurrentClock:
+case LIFT_OP_sceRtcGetCurrentClockLocalTime: {
+{
         uint64_t f = cnt_freq(), c = cnt_value();
         if (!f) f = 1;
         uint64_t secs = 1767225600ull + c / f, usec = (c % f) * 1000000ull / f;
@@ -2667,7 +3066,13 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return 0;
     }
-    if ((operation==LIFT_OP_gmtime) || (operation==LIFT_OP_localtime) || (operation==LIFT_OP_localtime_s)) {
+ break;
+}
+
+    case LIFT_OP_gmtime:
+case LIFT_OP_localtime:
+case LIFT_OP_localtime_s: {
+{
         /* struct tm (FreeBSD): 9 ints, long tm_gmtoff, char *tm_zone */
         uint64_t tp = (operation==LIFT_OP_localtime_s) ? rsi : LIBC_TABLES_OFF + 0x1800;
         uint64_t t = (rdi && gok(rdi, 8)) ? *(uint64_t *)(void *)(guest + rdi) : 0;
@@ -2689,7 +3094,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         *(uint64_t *)(void *)(guest + tp + 48) = 0;
         return tp;
     }
-    if ((operation==LIFT_OP_mktime)) {
+ break;
+}
+
+    case LIFT_OP_mktime: {
+{
         if (!gok(rdi, 36)) return (uint64_t)-1;
         int32_t *tm = (int32_t *)(void *)(guest + rdi);
         int64_t y = tm[5] + 1900, m = tm[4] + 1;
@@ -2702,16 +3111,36 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         int64_t days = era * 146097 + doe - 719468;
         return (uint64_t)(days * 86400 + tm[2] * 3600 + tm[1] * 60 + tm[0]);
     }
-    if ((operation==LIFT_OP_srand)) { rand_state = (uint32_t)rdi; return 0; }
-    if ((operation==LIFT_OP_rand)) { rand_state = rand_state * 1103515245u + 12345u; return (rand_state >> 1) & 0x7fffffff; }
-    if ((operation==LIFT_OP_getpid)) return 1;
-    if ((operation==LIFT_OP_sceRtcGetDayOfWeek)) {
+ break;
+}
+
+    case LIFT_OP_srand: {
+{ rand_state = (uint32_t)rdi; return 0; }
+ break;
+}
+
+    case LIFT_OP_rand: {
+{ rand_state = rand_state * 1103515245u + 12345u; return (rand_state >> 1) & 0x7fffffff; }
+ break;
+}
+
+    case LIFT_OP_getpid: {
+return 1;
+ break;
+}
+
+    case LIFT_OP_sceRtcGetDayOfWeek: {
+{
         /* (year, month, day) -> 0 = Sunday (Sakamoto) */
         static const int t[12] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};
         int y = (int)rdi, mo = (int)rsi, d = (int)rdx;
         if (mo < 3) y--;
         return (uint64_t)((y + y / 4 - y / 100 + y / 400 + t[(mo - 1) % 12] + d) % 7);
     }
+ break;
+}
+default: break;
+}
     /* sceLibcMspace*: route every mspace onto the runtime heap */
     if (str_pref(name, "sceLibcMspace")) {
         uint64_t m[40];
@@ -2811,31 +3240,57 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return 0;   /* GetModuleInfo / GetModuleList / ... */
     }
-    if ((operation==LIFT_OP_sceAppContentInitialize)) {
+    switch (operation) { /* T3512 contiguous pure tests */
+case LIFT_OP_sceAppContentInitialize: {
+{
         /* (const SceAppContentInitParam *init, SceAppContentBootParam *boot): no add-on
          * content, plain boot. Must succeed (not ENOENT). */
         if (rsi && gok(rsi, 40)) { uint8_t *p = gmem(rsi); for (int i = 0; i < 40; i++) p[i] = 0; }
         return 0;
     }
-    if ((operation==LIFT_OP_sceAppContentAppParamGetInt)) {   /* (paramId, int32 *value): no app params -> 0 */
+ break;
+}
+
+    case LIFT_OP_sceAppContentAppParamGetInt: {
+{   /* (paramId, int32 *value): no app params -> 0 */
         if (rsi && gok(rsi, 4)) *(int32_t *)(void *)(guest + rsi) = 0;
         return 0;
     }
-    if ((operation==LIFT_OP_sceAppContentGetAddcontInfoList)) {
+ break;
+}
+
+    case LIFT_OP_sceAppContentGetAddcontInfoList: {
+{
         /* (serviceLabel, SceAppContentAddcontInfo *list, u32 listNum, u32 *hitNum): no DLC */
         if (rcx && gok(rcx, 4)) *(uint32_t *)(void *)(guest + rcx) = 0;
         return 0;
     }
-    if ((operation==LIFT_OP_sceAppContentTemporaryDataMount2)) {
+ break;
+}
+
+    case LIFT_OP_sceAppContentTemporaryDataMount2: {
+{
         /* (option, SceAppContentMountPoint *mountPoint, 16 bytes): empty mount point */
         if (rsi && gok(rsi, 16)) guest[rsi] = 0;
         return 0;
     }
+ break;
+}
+
     /* Raw kernel file I/O is not modelled (the engine reads through FIOS / libc above).
      * Fail explicitly instead of faking success: a fake fd 0 / 0-byte read hid misses. */
-    if ((operation==LIFT_OP_sceKernelOpen) || (operation==LIFT_OP_sceKernelStat))
-        return 0x80020002ull;                             /* SCE_KERNEL_ERROR_ENOENT */
-    if ((operation==LIFT_OP_sceKernelRead)) return 0x80020009ull;   /* SCE_KERNEL_ERROR_EBADF */
+    case LIFT_OP_sceKernelOpen:
+case LIFT_OP_sceKernelStat: {
+return 0x80020002ull;
+ break;
+}
+                             /* SCE_KERNEL_ERROR_ENOENT */
+    case LIFT_OP_sceKernelRead: {
+return 0x80020009ull;
+ break;
+}
+default: break;
+}   /* SCE_KERNEL_ERROR_EBADF */
     if (str_pref(name, "sceSystemService")) {
         if ((operation==LIFT_OP_sceSystemServiceParamGetInt)) {      /* (paramId, int *value) */
             if (!rsi || !gok(rsi, 4)) return SCE_SYSTEM_SERVICE_ERROR_PARAMETER;
@@ -3391,28 +3846,80 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
     }
     /* --- P-AUDIT (tools/audit_imports.py): libc/pthread/kernel imports that used to fall through --------
      * errno: FreeBSD's __error() returns an int*; the NULL it returned was dereferenced by the caller. */
-    if ((operation==LIFT_OP___error)) return LIBC_ERRNO_OFF;
+    switch (operation) { /* T3512 contiguous pure tests */
+case LIFT_OP___error: {
+return LIBC_ERRNO_OFF;
+ break;
+}
+
     /* C stdio: no filesystem behind it (the game reads through FIOS / sceKernel*). Every open fails with ENOENT, so
      * no FILE* is ever handed out; only the pre-opened streams exist, and writes to them are discarded. */
-    if ((operation==LIFT_OP_fopen) || (operation==LIFT_OP_freopen) || (operation==LIFT_OP_tmpfile)) {
+    case LIFT_OP_fopen:
+case LIFT_OP_freopen:
+case LIFT_OP_tmpfile: {
+{
         if (gok(LIBC_ERRNO_OFF, 4)) *(uint32_t *)(void *)(guest + LIBC_ERRNO_OFF) = 2;   /* ENOENT */
         return 0;
     }
-    if ((operation==LIFT_OP_fwrite)) return rdx;                       /* (ptr, size, nmemb, stream): all items "written" */
-    if ((operation==LIFT_OP_fread)) return 0;                          /* 0 items: EOF */
-    if ((operation==LIFT_OP_fclose) || (operation==LIFT_OP_fflush) || (operation==LIFT_OP_rewind) || (operation==LIFT_OP_fwide) ||
-        (operation==LIFT_OP_ferror) || (operation==LIFT_OP_clearerr) || (operation==LIFT_OP_setvbuf) || (operation==LIFT_OP_setbuf))
-        return 0;
-    if ((operation==LIFT_OP_fseek) || (operation==LIFT_OP_fseeko) || (operation==LIFT_OP_ftell) || (operation==LIFT_OP_ftello) ||
-        (operation==LIFT_OP_fgetc) || (operation==LIFT_OP_getc) || (operation==LIFT_OP_ungetc) || (operation==LIFT_OP_fgets))
-        return (operation==LIFT_OP_fgets) ? 0 : (uint64_t)-1;          /* -1 / EOF / NULL */
-    if ((operation==LIFT_OP_feof)) return 1;
-    if ((operation==LIFT_OP_fputc) || (operation==LIFT_OP_putc)) return rdi & 0xff;
-    if ((operation==LIFT_OP_atexit)) return 0;                         /* handlers never run: the process is killed, not exited */
+ break;
+}
+
+    case LIFT_OP_fwrite: {
+return rdx;
+ break;
+}
+                       /* (ptr, size, nmemb, stream): all items "written" */
+    case LIFT_OP_fread: {
+return 0;
+ break;
+}
+                          /* 0 items: EOF */
+    case LIFT_OP_fclose:
+case LIFT_OP_fflush:
+case LIFT_OP_rewind:
+case LIFT_OP_fwide:
+case LIFT_OP_ferror:
+case LIFT_OP_clearerr:
+case LIFT_OP_setvbuf:
+case LIFT_OP_setbuf: {
+return 0;
+ break;
+}
+
+    case LIFT_OP_fseek:
+case LIFT_OP_fseeko:
+case LIFT_OP_ftell:
+case LIFT_OP_ftello:
+case LIFT_OP_fgetc:
+case LIFT_OP_getc:
+case LIFT_OP_ungetc:
+case LIFT_OP_fgets: {
+return (operation==LIFT_OP_fgets) ? 0 : (uint64_t)-1;
+ break;
+}
+          /* -1 / EOF / NULL */
+    case LIFT_OP_feof: {
+return 1;
+ break;
+}
+
+    case LIFT_OP_fputc:
+case LIFT_OP_putc: {
+return rdi & 0xff;
+ break;
+}
+
+    case LIFT_OP_atexit: {
+return 0;
+ break;
+}
+                         /* handlers never run: the process is killed, not exited */
     /* pthread/kernel: the cooperative scheduler has no priorities, affinity or cancellation, so these succeed as
      * no-ops (attribute objects are never read back by the runtime). */
-    if ((operation==LIFT_OP_scePthreadAttrGetstack) || (operation==LIFT_OP_pthread_attr_getstack) ||
-        (operation==LIFT_OP_scePthreadAttrGetstackaddr)) {
+    case LIFT_OP_scePthreadAttrGetstack:
+case LIFT_OP_pthread_attr_getstack:
+case LIFT_OP_scePthreadAttrGetstackaddr: {
+{
         /* (attr, void **addr, size_t *size): the calling thread's guest stack. Slot i owns 1 MB at
          * 0x06000000 + i*0x100000 (threads.c); the main thread gets the 1 MB window around its RSP. */
         int slot = me1_current_slot();
@@ -3421,6 +3928,10 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (!(operation==LIFT_OP_scePthreadAttrGetstackaddr) && rdx && gok(rdx, 8)) *(uint64_t *)(void *)(guest + rdx) = 0x100000ull;
         return 0;
     }
+ break;
+}
+default: break;
+}
     if (str_pref(name, "scePthreadAttr") || str_pref(name, "pthread_attr_") ||
         str_pref(name, "scePthreadMutexattr") || str_pref(name, "pthread_mutexattr_") ||
         str_pref(name, "scePthreadCondattr") || str_pref(name, "pthread_condattr_") ||
@@ -3431,8 +3942,15 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         (operation==LIFT_OP_scePthreadRename) || (operation==LIFT_OP_scePthreadSetcancelstate) ||
         (operation==LIFT_OP_scePthreadCancel) || (operation==LIFT_OP_scePthreadKeyDelete))
         return 0;
-    if ((operation==LIFT_OP_scePthreadEqual) || (operation==LIFT_OP_pthread_equal)) return rdi == rsi;
-    if ((operation==LIFT_OP_sceRandomGetRandomNumber)) {                /* (void *buf, size_t size): xorshift64 bytes, 0 = ok */
+    switch (operation) { /* T3512 contiguous pure tests */
+case LIFT_OP_scePthreadEqual:
+case LIFT_OP_pthread_equal: {
+return rdi == rsi;
+ break;
+}
+
+    case LIFT_OP_sceRandomGetRandomNumber: {
+{                /* (void *buf, size_t size): xorshift64 bytes, 0 = ok */
         if (!rsi || rsi > (1u << 20) || !gok(rdi, rsi)) return 0x80020016ull;   /* EINVAL */
         static uint64_t rs = 0x9e3779b97f4a7c15ull;
         for (uint64_t i = 0; i < rsi; i++) {
@@ -3441,15 +3959,31 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return 0;
     }
-    if ((operation==LIFT_OP_sceKernelCancelSema)) {                    /* (sema, setCount, int *pNumWaitThreads) */
+ break;
+}
+
+    case LIFT_OP_sceKernelCancelSema: {
+{                    /* (sema, setCount, int *pNumWaitThreads) */
         if (!me1_sema_cancel) return 0;
         int n = 0, rc = me1_sema_cancel((int)rdi, (int)(int32_t)rsi, &n);
         if (!rc && rdx && gok(rdx, 4)) __builtin_memcpy(guest + rdx, &n, 4);
         return (uint32_t)rc;
     }
-    if ((operation==LIFT_OP_sceKernelIsProspero)) return 0;           /* bool, not an error code: this is a base PS4 */
+ break;
+}
+
+    case LIFT_OP_sceKernelIsProspero: {
+return 0;
+ break;
+}
+           /* bool, not an error code: this is a base PS4 */
     /* lift_dispatch.c routes DeleteSema to me1_sema_delete first; direct callers get the same result. */
-    if ((operation==LIFT_OP_sceKernelDeleteSema)) return me1_sema_delete ? (me1_sema_delete((int)rdi) ? 0x80020003u : 0) : 0;
+    case LIFT_OP_sceKernelDeleteSema: {
+return me1_sema_delete ? (me1_sema_delete((int)rdi) ? 0x80020003u : 0) : 0;
+ break;
+}
+default: break;
+}
 
     /* No handler matched: the import has no implementation. Say so once and return something defined
      * (success for pthread attr/sched no-ops, ENOSYS for other sce* imports, 0/NULL for libc symbols)
