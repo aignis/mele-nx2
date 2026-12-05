@@ -48,3 +48,21 @@ for B in [T/'build',T/'host-build']:
 (O/'compile-receipts.json').write_text(json.dumps(dict(records=rows,dependencies=files,missing=sorted(set(missing)),lock_sha256=sha(recipe/'inputs.lock.json'),recipe_sha256=sha(recipe/'rebuild.py')),indent=2)+'\n')
 assert not missing,sorted(set(missing))[:10]
 print('RECEIPTS',len(rows),'dependencies',len(files),'locked',len(lock['files']))
+
+# T2602 cache contract, decoded directly from the packaged ELF member.
+import struct
+raw=(O/'driver/lib/libouncevk.a').read_bytes();pos=8
+while pos<len(raw):
+ size=int(raw[pos+48:pos+58]);body=raw[pos+60:pos+60+size]
+ if body.startswith(b'\x7fELF'):break
+ pos+=60+size+(size&1)
+off=struct.unpack_from('<Q',body,40)[0];ent,num,strings=struct.unpack_from('<HHH',body,58)
+headers=[struct.unpack_from('<IIQQQQIIQQ',body,off+i*ent) for i in range(num)]
+h=headers[strings];names=body[h[4]:h[4]+h[5]];sections={names[x[0]:].split(b'\0',1)[0].decode():body[x[4]:x[4]+x[5]] for x in headers}
+cache={}
+for name,op in [('native_mem_sync_to_gpu',0xd50b7a20),('native_mem_sync_from_gpu',0xd50b7e20),('native_host_mem_sync_to_gpu',0xd50b7a20),('native_host_mem_sync_from_gpu',0xd50b7e20)]:
+ words=[x[0] for x in struct.iter_unpack('<I',sections['.text.'+name])]
+ assert any(w&0xffffffe0==op for w in words),name
+ assert 0xd5033f9f in words,name
+ cache[name]=dict(opcode=hex(op),dsb_sy=True)
+(O/'cache-contract.json').write_text(json.dumps(cache,indent=2)+'\n')
