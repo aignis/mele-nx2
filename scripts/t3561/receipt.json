@@ -1,0 +1,32 @@
+{
+  "task": "T3561",
+  "commit": "7e8c6c6e3c3bac4db620063463fa31002daa675f",
+  "status": "PASS_ONE_SWITCH_OBJECT_MINIMAL_DELTA",
+  "member": "lift_overlay.o",
+  "path": "/mnt/v/masseffect/me1-sw2/out/t3561/lift_overlay.o",
+  "sha256": "55093066fade12eb4af3d3ba1526330868a0671138ff0c17a97ba1c2c9056c2a",
+  "receipt": "/mnt/v/masseffect/me1-sw2/out/t3561/lift_overlay.o.receipt.json",
+  "receipt_sha256": "700e51aba60ba4a76ee986d3613f137e4441e7ba96a28b799ee80f941942ce28",
+  "source_sha256": "eebe9a4e80b3c773b88f06e0c98cf7a870601185fd5fe4f11c6d014bb9517514",
+  "headers_identical_to_selected": true,
+  "only_runtime_now_changed": true,
+  "original_receipt_sha256": "7ad77161c942561f08f5229260c3169bef37668290a03dfe67e3666fe4a429d6",
+  "qemu_reused": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t3554/receipt.json",
+    "sha256": "d726bd18a3c278453d32d987bb7a45dde271bdf4ecf077401aeb448f6bd8dde2"
+  },
+  "limits": [
+    "No NRO relink or physical closure PASS",
+    "E2 must select this object, then review/ISA/check_nro"
+  ],
+  "selected_cp_nro_sha256": "24da1132807b6817baf1dc65cb46b7cacdb7f7735294e2729ee1d616697ad809",
+  "selected_overlay_sha256": "ae678ea4c0354eb1676a305f101b2f46634335a8049722fab6a07697a6ca1bd7",
+  "abi_global_symbols_equal": true,
+  "cp_clock_disassembly_sha256": "3e04d8b88821a5307cf5a72ee4090c88b96b2b03244d3d8c843c9f1ca9ac0419",
+  "performance_object_reusable": false,
+  "reason": "CP source and headers differ; preserve capture-specific code. Same epoch-based clock provider confirmed in selected CP ELF.",
+  "free_bytes": {
+    "/mnt/c": 228130541568,
+    "/mnt/v": 73458515968
+  }
+}
