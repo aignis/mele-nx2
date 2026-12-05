@@ -1,6 +1,7 @@
 from pathlib import Path
 import subprocess,json,hashlib,sys,shutil
 R=Path('/mnt/v/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2];O=R/'out/t3567';B=Path('/tmp/me1-build/t3567');G=['git','--git-dir='+str(R/'.git')];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+B.mkdir(parents=True,exist_ok=True);O.mkdir(parents=True,exist_ok=True)
 assert all(shutil.disk_usage(p).free>40e9 for p in ['/mnt/c','/mnt/v','/tmp'])
 c=subprocess.check_output(G+['rev-parse','e1/t3567-mutex-error'],text=True).strip()
 wrapper=B/'compile_with_receipt.py';wrapper.write_bytes(subprocess.check_output(G+['show','d51d6c1:scripts/t1987/compile_with_receipt.py']));sys.path.insert(0,str(B));from compile_with_receipt import compile_with_receipt
