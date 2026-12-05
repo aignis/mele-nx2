@@ -1,0 +1,37 @@
+{
+  "commit": "fdf671d48a3d8735b35b360f9f241825404f0fd7",
+  "object": "/mnt/v/masseffect/me1-sw2/out/t3610/t3187_frame.o",
+  "sha256": "80fe13b9a25e3504aebec73847f3d67f6de0be3d46db025030e7162e0373cfcc",
+  "pins": {
+    "runtime/switch/source/t3187_frame.cpp": "fdf671d48a3d8735b35b360f9f241825404f0fd7",
+    "renderer/base133/layers/02/t8_guest_memory.h": "bbdcfd6ef2e023b0c0def34485dee47c5422ace9",
+    "runtime/switch/source/lift_capture_exit.h": "bbdcfd6ef2e023b0c0def34485dee47c5422ace9",
+    "runtime/switch/source/t3187_ledger.h": "bbdcfd6ef2e023b0c0def34485dee47c5422ace9",
+    "runtime/switch/source/lift_frame_accounting.h": "bbdcfd6ef2e023b0c0def34485dee47c5422ace9",
+    "runtime/switch/source/t3318_clock.h": "fdf671d48a3d8735b35b360f9f241825404f0fd7",
+    "runtime/switch/source/lift_capture_context.h": "fdf671d48a3d8735b35b360f9f241825404f0fd7",
+    "runtime/switch/source/lift_session.h": "fdf671d48a3d8735b35b360f9f241825404f0fd7",
+    "runtime/switch/source/lift_2c0.h": "fdf671d48a3d8735b35b360f9f241825404f0fd7"
+  },
+  "receipt": "/mnt/v/masseffect/me1-sw2/out/t3610/frame.receipt.json",
+  "replaces": "/mnt/v/masseffect/me1-sw2/out/t3228/t3187_frame.o",
+  "old_sha256": "809be764097254c0ec46e8913ea3852318f55562f0a81d18d2ea3f5f3f3c381d",
+  "tests": {
+    "status": "PASS",
+    "real_frame_endpoint": true,
+    "checks": [
+      "missing/wrong capture/cut/null rejected",
+      "same stored clock reused byte-for-byte",
+      "ledger CPU and wall endpoint identical",
+      "registry lifetime generation retained",
+      "identity mismatch rc=0xffff3325",
+      "phase revision race rc=0xffff3319",
+      "Switch relocatable link actual T3602 joint resolves endpoint once"
+    ],
+    "graphics": false,
+    "clock": "Switch: armGetSystemTick CNTPCT_EL0 and CNTFRQ_EL0; CPU svcGetInfo ThreadTickCount Total; host test uses CLOCK_MONOTONIC and CLOCK_THREAD_CPUTIME_ID, not Switch validation"
+  },
+  "receipt_sha256": "6e24675bdf1970dcedfec82c1c49e6ee614d2250a2952fd25bf9c7a45dc676be",
+  "scope": "CONTROL only; replace exact T3228 frame object. No CP or asynchronous changes. Full control link, check_nro and ISA remain E2 gates.",
+  "preservation": "Frame source differs from selected T3228 only by existing shared endpoint changes from T3324; original T3228 header pins retained, clock-related headers added from source commit."
+}
