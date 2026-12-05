@@ -1,0 +1,112 @@
+{
+  "task": "T3624",
+  "runtime": [
+    {
+      "path": "runtime/switch/source/lift_trace_capture.c",
+      "commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
+      "sha256": "d6a6c7d281be34a073fbfcfbaf1ce2528795ce2d648474781fa10f9a6c411903"
+    },
+    {
+      "path": "runtime/switch/source/lift_trace_capture.h",
+      "commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
+      "sha256": "c4f4e7d9c6247cc3555aa55b90477ef27b32326e9b9473705b66a66283dd39fe"
+    },
+    {
+      "path": "runtime/switch/source/lift_trace_capture_switch.c",
+      "commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
+      "sha256": "4904742a7eb0e3da70c15fb2b6351673311ffe5ceb78115ffc463f68905dc877"
+    },
+    {
+      "path": "runtime/switch/source/lift_scene_switch.c",
+      "commit": "74a4f16aaecb601c365e3b412446fa0b5e565aa1",
+      "sha256": "867b9b48f9c40d04d65b6bde5357a3c26c544f299474887de49c034327d19812"
+    }
+  ],
+  "generated": [
+    {
+      "path": "runtime/switch/frozen_aux/codex-imports/final/import_map.c",
+      "original_path": "out/codex-imports/final/import_map.c",
+      "sha256": "cc73ec6345a358d3653d8382df5287bbd01c0b90655b5847220387cca7986a99",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 335782
+    },
+    {
+      "path": "runtime/switch/frozen_aux/codex-imports/final/import_map.h",
+      "original_path": "out/codex-imports/final/import_map.h",
+      "sha256": "8d840033e0bd09a2394277c543f897f0e4f4341067faba9fcdd1021333710f84",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 1060
+    },
+    {
+      "path": "runtime/switch/frozen_aux/lift-gen/dispatch_gen.c",
+      "original_path": "out/lift-gen/dispatch_gen.c",
+      "sha256": "a5487af87b7b565df5729a7880f7bff267db773e7a9e91a05007fab314048d73",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 5813065
+    },
+    {
+      "path": "runtime/switch/frozen_aux/lift-gen/dispatch_gen.h",
+      "original_path": "out/lift-gen/dispatch_gen.h",
+      "sha256": "7d0a88d353b64033ed50d1ee558c035b695ebc29503812df6f63e7a76806167b",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 132
+    },
+    {
+      "path": "runtime/switch/frozen_aux/lift-gen/shims_gen.c",
+      "original_path": "out/lift-gen/shims_gen.c",
+      "sha256": "556b1cab0d78eaf631a50ecbd09153667380e22b796472310cb1333ee48833b1",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 188735
+    },
+    {
+      "path": "runtime/switch/frozen_aux/pd3-gen/dispatch_gen.c",
+      "original_path": "out/pd3-gen/dispatch_gen.c",
+      "sha256": "9f604125804342e31fa840a44aa1e80d9966be38e6c5c38ad834741bc2a1dc88",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 5963740
+    },
+    {
+      "path": "runtime/switch/frozen_aux/pd3-gen/dispatch_gen.h",
+      "original_path": "out/pd3-gen/dispatch_gen.h",
+      "sha256": "db640de15c5fd168e9df9978413a4c6595b937bbb11287f0762aac1fdc39f6ef",
+      "pin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+      "bytes": 136
+    }
+  ],
+  "historical_receipts": [
+    {
+      "path": "metadata/tasks/T3624/receipts/lift_trace_capture.o.receipt.json",
+      "original_path": "V:/masseffect/me1-sw2/out/t2309-f3/lift_trace_capture.o.receipt.json",
+      "sha256": "aff5cfd0e2758a4802c97fb90b732ffb5fa37b02b837a7164aff2c8d97f669f7",
+      "source_matches": true
+    },
+    {
+      "path": "metadata/tasks/T3624/receipts/lift_trace_capture_switch.o.receipt.json",
+      "original_path": "V:/masseffect/me1-sw2/out/t2309-f3/lift_trace_capture_switch.o.receipt.json",
+      "sha256": "db274bae1c9ca82732e7d725aee7fccfc8420817e6f87b58e5b84cb8c6751ec0",
+      "source_matches": true
+    },
+    {
+      "path": "metadata/tasks/T3624/receipts/lift_scene_switch.o.receipt.json",
+      "original_path": "V:/masseffect/me1-sw2/out/t3179/lift_scene_switch.o.receipt.json",
+      "sha256": "f8cef25c17ef82de33e07cca635a4e6963555db8bf995960a61dd6e928fca6da",
+      "source_matches": true
+    }
+  ],
+  "filelist": {
+    "path": "runtime/switch/frozen_aux/filelist.txt",
+    "original_path": "out/pd3-gen/filelist.txt",
+    "sha256": "c15afad4113e0af864e0ab886c5b527a2629e7505c7e8aeea2dda72a93a59765",
+    "use": "Frozen input to separate gen_filelist assembly; do not regenerate or embed guest payloads"
+  },
+  "limits": [
+    "Recovered inputs only, no compilation/link validation",
+    "Historical receipts do not certify new objects",
+    "Generated inputs retain separate lift-gen/pd3-gen identities; no T72/T2048 substitutions",
+    "Build configuration, backend and shared current headers untouched"
+  ],
+  "missing": [
+    "T3623 report/receipt not available at out/t3623 or current integration metadata; generated compile receipts cited there not independently located. T1958 final-input pins preserved; fresh compile receipts remain required."
+  ],
+  "mapping": "Stage frozen_aux/lift-gen, pd3-gen and codex-imports under their original out/ logical paths in an isolated build snapshot; do not overwrite current headers or modify corpus."
+}

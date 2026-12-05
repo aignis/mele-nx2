@@ -1,0 +1,75 @@
+{
+  "origin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+  "inputs": [
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/codex-imports/final/import_map.c",
+      "sha256_before": "cc73ec6345a358d3653d8382df5287bbd01c0b90655b5847220387cca7986a99",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/codex-imports/final/import_map.c",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "cc73ec6345a358d3653d8382df5287bbd01c0b90655b5847220387cca7986a99",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/codex-imports/final/import_map.h",
+      "sha256_before": "8d840033e0bd09a2394277c543f897f0e4f4341067faba9fcdd1021333710f84",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/codex-imports/final/import_map.h",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "8d840033e0bd09a2394277c543f897f0e4f4341067faba9fcdd1021333710f84",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/lift-gen/dispatch_gen.c",
+      "sha256_before": "a5487af87b7b565df5729a7880f7bff267db773e7a9e91a05007fab314048d73",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/lift-gen/dispatch_gen.c",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "a5487af87b7b565df5729a7880f7bff267db773e7a9e91a05007fab314048d73",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/lift-gen/dispatch_gen.h",
+      "sha256_before": "7d0a88d353b64033ed50d1ee558c035b695ebc29503812df6f63e7a76806167b",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/lift-gen/dispatch_gen.h",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "7d0a88d353b64033ed50d1ee558c035b695ebc29503812df6f63e7a76806167b",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/lift-gen/shims_gen.c",
+      "sha256_before": "556b1cab0d78eaf631a50ecbd09153667380e22b796472310cb1333ee48833b1",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/lift-gen/shims_gen.c",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "556b1cab0d78eaf631a50ecbd09153667380e22b796472310cb1333ee48833b1",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/pd3-gen/dispatch_gen.c",
+      "sha256_before": "9f604125804342e31fa840a44aa1e80d9966be38e6c5c38ad834741bc2a1dc88",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/pd3-gen/dispatch_gen.c",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "9f604125804342e31fa840a44aa1e80d9966be38e6c5c38ad834741bc2a1dc88",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/pd3-gen/dispatch_gen.h",
+      "sha256_before": "db640de15c5fd168e9df9978413a4c6595b937bbb11287f0762aac1fdc39f6ef",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/pd3-gen/dispatch_gen.h",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "db640de15c5fd168e9df9978413a4c6595b937bbb11287f0762aac1fdc39f6ef",
+      "unchanged": true
+    }
+  ]
+}
