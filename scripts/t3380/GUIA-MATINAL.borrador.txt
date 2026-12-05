@@ -1,5 +1,5 @@
 ﻿GUIA MATINAL - UNICA TANDA 05-DIC-2026. BORRADOR NO PUBLICADO; NO ES PETICION DE PRUEBA.
-Seleccion exclusiva a las 12:00 Europe/Madrid (11:00 UTC): A solo si captura y lector completos estan validados antes del corte; en otro caso B, SIN CAPTURA DIAGNOSTICA. No esperar candidatas opcionales: incluir solo las aprobadas al cerrar el lote.
+Una sola tanda y una sola peticion: puede adelantarse antes de las 12:00 si hay una mejora validada y todas sus puertas aprobadas. Elegir A si captura y lector completos estan validados al entregar; en otro caso B, SIN CAPTURA DIAGNOSTICA. Las 12:00 Europe/Madrid (11:00 UTC) son el limite de decision si aun no se ha entregado. No esperar candidatas opcionales: incluir solo las aprobadas al cerrar el lote.
 
 OPCION A - CAPTURA COMPLETA VALIDADA + RENDIMIENTO (cinco pasos para toda la tanda).
 1. E4 verifica identidades/SHA/SIZE, puertas de cada NRO y contrato de configuracion de la captura final; conserva originales. Confirmar mismo guardado Normandy, camara, alimentacion, modo y relojes efectivos para toda la tanda.
@@ -8,7 +8,7 @@ OPCION A - CAPTURA COMPLETA VALIDADA + RENDIMIENTO (cinco pasos para toda la tan
 4. Ejecutar control T3264 (F4-V1+T2592), despues Blackbox y semaforos solo si aprobados: mismo guardado/camara/alimentacion/relojes; diagnostico OFF. En cada NRO: HUD ZL+ZR+Minus 1 s > Opciones > Marcar tramo [A] UNA vez; cerrar con B antes de 5 s; progreso visible de 100 s autonomos, resultado, guardado y salida automatica. No repetir marca.
 5. E4 recoge/verifica originales y parciales terminados antes de otra ejecucion que pueda sobrescribirlos; conserva fallos, identifica build/run y archiva sin borrar. Verifica restauracion y OFF entre variantes; una prueba fallida no se repite en esta tanda.
 
-OPCION B - SOLO RENDIMIENTO A PARTIR DE LAS 12:00; SIN CAPTURA DIAGNOSTICA.
+OPCION B - SOLO RENDIMIENTO; SIN CAPTURA DIAGNOSTICA.
 1. E4 cierra el lote con control T3264 y solo Blackbox/semaforos con puertas aprobadas; comprueba SHA/SIZE y estado OFF en vivo, conservando configuraciones originales. No activar captura ni sondas.
 2. Mantener el mismo guardado Normandy, camara, alimentacion, modo y relojes efectivos en control y variantes; no mover personaje ni camara.
 3. Orden: T3264-OFF-ME1.nro (SHA 92df1599, 137326648 bytes), Blackbox aprobada, semaforos aprobada. Para cada prueba: HUD ZL+ZR+Minus 1 s > Opciones > Marcar tramo [A] UNA vez; cerrar con B antes de 5 s.
