@@ -1,0 +1,392 @@
+diff --git a/scripts/build_affinity.py b/scripts/build_affinity.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..4dc6bdca65edc3ff6239706cf776110ae3e53ffc
+--- /dev/null
++++ b/scripts/build_affinity.py
+@@ -0,0 +1,19 @@
++from pathlib import Path
++import subprocess,tarfile,io,json,hashlib,shutil
++W=Path(__file__).resolve().parents[1];O=Path('/mnt/v/masseffect/me1-sw2/out/t3468');B=Path('/tmp/me1-build/t3468');S=B/'source';S.mkdir(parents=True,exist_ok=True)
++c=subprocess.check_output(['git','-C',str(W),'rev-parse','HEAD'],text=True).strip()
++with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(['git','-C',str(W),'archive',c])))as t:t.extractall(S,filter='data')
++cmds=[['cmake','-S',str(S),'-B',str(B/'clean'),'-DCMAKE_TOOLCHAIN_FILE='+str(S/'cmake/aarch64-linux-gnu.cmake'),'-DS2PC_BUILD_TESTS=ON','-DCMAKE_DISABLE_FIND_PACKAGE_X11=TRUE'],['cmake','--build',str(B/'clean'),'--target','hos_cpu','test_affinity','-j4']]
++for i,cmd in enumerate(cmds):
++ p=subprocess.run(cmd,capture_output=True,text=True,timeout=120);(O/('clean-build-'+str(i)+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr[-1500:]
++lib=B/'clean/shims/hos_cpu/libhos_cpu.so';shutil.copyfile(lib,O/'libhos_cpu.so')
++p=subprocess.run(['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu',str(B/'clean/tests/test_affinity')],env=dict(__import__('os').environ,HOS_CPU_CORES='6'),capture_output=True,text=True,timeout=30);(O/'full-library-test.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
++(O/'build-receipt.json').write_text(json.dumps(dict(commit=c,commands=cmds,library_sha256=hashlib.sha256(lib.read_bytes()).hexdigest(),library=str(O/'libhos_cpu.so'),scope='Clean git archive; only hos_cpu and standalone SVC affinity test targets. Existing unrelated dirty applet.c excluded.'),indent=2));print('PASS clean hos_cpu build',c,p.stdout,flush=True)
++
++if '--integration' in __import__('sys').argv:
++ cmd=['cmake','--build',str(B/'clean'),'--target','test_svc','-j4']
++ p=subprocess.run(cmd,capture_output=True,text=True,timeout=120);(O/'svc-integration-build.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr[-1500:]
++ p=subprocess.run(['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu',str(B/'clean/tests/test_svc')],env=dict(__import__('os').environ,HOS_CPU_CORES='4'),capture_output=True,text=True,timeout=60);(O/'svc-integration.log').write_text(p.stdout+p.stderr);print('INTEGRATION',p.returncode,p.stdout[-1200:],p.stderr[-1200:],flush=True)
++
++ assert p.returncode==0, 'full SVC regression failed; see svc-integration.log'
++ receipt=json.loads((O/'build-receipt.json').read_text());receipt['integration_returncode']=p.returncode;receipt['integration_log_sha256']=hashlib.sha256((O/'svc-integration.log').read_bytes()).hexdigest();(O/'build-receipt.json').write_text(json.dumps(receipt,indent=2))
+diff --git a/scripts/prepare_affinity_recipe.py b/scripts/prepare_affinity_recipe.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..8eb28471ea03455307795b2a70cd6a074c61a243
+--- /dev/null
++++ b/scripts/prepare_affinity_recipe.py
+@@ -0,0 +1,17 @@
++"""Prepare one common six-core loader recipe; never writes or patches an NRO."""
++from pathlib import Path
++import hashlib,json,shutil
++R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3468';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
++build=json.loads((O/'build-receipt.json').read_text());loader=R/'out/t2130-qemu/loader/src/hosrun';qemu=Path('/usr/bin/qemu-aarch64-static');base=json.loads((R/'out/t3454/receipt.json').read_text());assert sha(loader)==base['loader']['sha256']
++common=['HOS_CPU_CORES=6','LD_LIBRARY_PATH='+str(O),'HOS_LOG_LEVEL=trace']
++rows=[]
++for row in base['runs']:
++ label=row['label'];nro=Path(row['command'][-1]);d=O/('nro-'+label);d.mkdir(exist_ok=True)
++ # Both arms receive a fresh copy of the same original control SD fixture.
++ sdmc=d/'sdmc'
++ if not sdmc.exists():shutil.copytree(R/'out/t3454/control/sdmc',sdmc,symlinks=True)
++ cmd=[str(qemu),'-L','/usr/aarch64-linux-gnu']
++ for value in common:cmd+=['-E',value]
++ cmd += [str(loader),'--sdmc',str(sdmc),str(nro)]
++ assert sha(nro)==row['nro_sha256'];rows.append(dict(label=label,nro_sha256=sha(nro),command=cmd,cwd=str(d),executed=False))
++(O/'recipe.json').write_text(json.dumps(dict(switch2pc_commit=build['commit'],library_sha256=build['library_sha256'],loader_sha256=sha(loader),qemu_sha256=sha(qemu),runs=rows,limits=['Recipe prepared, exact NRO executions not performed by this task.','Effective affinity validated by native and AArch64 SVC tests, not whole NRO/Horizon validation.','Requires at least six allowed Linux CPUs. Process startup rejects fewer; no core-mask-only shortcut.','Original switch2pc MIT (2026 switch2pc contributors). Existing NROs unmodified.']),indent=2));print('PREPARED identical six-core loader recipe; NROs intact')
+diff --git a/scripts/test_affinity.py b/scripts/test_affinity.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..e0e2ab553deefd64c2de1e84dfb901f75a120ddd
+--- /dev/null
++++ b/scripts/test_affinity.py
+@@ -0,0 +1,15 @@
++from pathlib import Path
++import subprocess,json,hashlib,os
++W=Path(__file__).resolve().parents[1];O=Path('/mnt/v/masseffect/me1-sw2/out/t3468');O.mkdir(exist_ok=True);B=Path('/tmp/me1-build/t3468');B.mkdir(parents=True,exist_ok=True)
++base=['-D_GNU_SOURCE','-std=c11','-O2','-Wall','-Wextra','-Werror','-ffunction-sections','-fdata-sections','-pthread','-I'+str(W/'shims/hos_cpu'),'-I'+str(W/'src')]
++inputs=[W/'shims/hos_cpu/cpu_affinity.c',W/'tests/test_affinity.c',W/'src/common/hos_log.c'];results=[]
++for arch,cc in [('native','gcc'),('aarch64','aarch64-linux-gnu-gcc')]:
++ src=inputs+([W/'shims/hos_cpu/svc_misc.c']if arch=='aarch64'else[]);exe=B/arch
++ p=subprocess.run([cc,*base,*map(str,src),'-Wl,--gc-sections','-o',str(exe)],capture_output=True,text=True);(O/(arch+'-compile.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
++ runner=['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu']if arch=='aarch64'else[]
++ for insufficient in [False,True]:
++  cmd=[*runner,str(exe),*(['--insufficient']if insufficient else[])];env=dict(os.environ,HOS_CPU_CORES='6')
++  if insufficient:cmd=['taskset','-c',','.join(map(str,sorted(os.sched_getaffinity(0))[:5])),*cmd]
++  p=subprocess.run(cmd,env=env,capture_output=True,text=True,timeout=20);name=arch+('-restricted'if insufficient else'');(O/(name+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,(cmd,p.stdout,p.stderr)
++  print(name,p.stdout.strip(),flush=True);results.append(dict(case=name,command=cmd,stdout=p.stdout,stderr=p.stderr))
++(O/'tests.json').write_text(json.dumps(dict(status='PASS_EFFECTIVE_HOST_AND_ARM64_SVC',cases=results,source_sha256={str(p.relative_to(W)):hashlib.sha256(p.read_bytes()).hexdigest()for p in inputs+[W/'shims/hos_cpu/svc_misc.c']}),indent=2))
+diff --git a/shims/hos_cpu/CMakeLists.txt b/shims/hos_cpu/CMakeLists.txt
+index 472c0099d9132ef0ba36bfba52a49d604301209c..62f5992648ecfac211aaff133c4e7cd5c68338f9 100644
+--- a/shims/hos_cpu/CMakeLists.txt
++++ b/shims/hos_cpu/CMakeLists.txt
+@@ -1,5 +1,6 @@
+ # libhos_cpu.so: supervisor calls, threads, synchronisation, memory map, IPC transport.
+ add_library(hos_cpu SHARED
++    cpu_affinity.c
+     cpu_init.c
+     cpu_thread.c
+     handles.c
+diff --git a/shims/hos_cpu/cpu_affinity.c b/shims/hos_cpu/cpu_affinity.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..ab3e02bb77ab1db8a9c29a6f24ce4aeace907075
+--- /dev/null
++++ b/shims/hos_cpu/cpu_affinity.c
+@@ -0,0 +1,85 @@
++/* SPDX-License-Identifier: MIT
++ * Stable logical guest->host CPU mapping, frozen before guest threads start.
++ * HOS_CPU_CORES=6 is an explicit six-core bank; unavailable CPUs fail startup.
++ * No claim of physical cores or Horizon scheduling semantics. */
++#include <errno.h>
++#include <sched.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include "cpu_internal.h"
++static int host_cpu[6],cores;
++static pthread_mutex_t affinity_lock=PTHREAD_MUTEX_INITIALIZER;
++uint64_t hos_affinity_allowed(void) { return cores ? (1ull<<cores)-1 : 0; }
++hos_result hos_affinity_init(void) {
++    pthread_mutex_lock(&affinity_lock);
++    if (cores) { pthread_mutex_unlock(&affinity_lock); return HOS_RESULT_SUCCESS; }
++    const char *env=getenv("HOS_CPU_CORES");int requested=4;
++    if (env) {
++        if (!strcmp(env,"6")) requested=6;
++        else if (strcmp(env,"4")) { pthread_mutex_unlock(&affinity_lock);return HOS_KERNEL_INVALID_COMBINATION; }
++    }
++    cpu_set_t allowed;CPU_ZERO(&allowed);
++    if (sched_getaffinity(0,sizeof allowed,&allowed)) { pthread_mutex_unlock(&affinity_lock);return HOS_KERNEL_INVALID_STATE; }
++    int n=0;
++    for (int i=0;i<CPU_SETSIZE && n<requested;i++) if (CPU_ISSET(i,&allowed)) host_cpu[n++]=i;
++    if (n!=requested) {
++        fprintf(stderr,"HOS_AFFINITY unavailable requested=%d allowed=%d; refusing guest startup\n",requested,CPU_COUNT(&allowed));
++        pthread_mutex_unlock(&affinity_lock);return HOS_KERNEL_INVALID_STATE;
++    }
++    cores=requested;
++    fprintf(stderr,"HOS_AFFINITY effective cores=%d mask=%#llx host=",cores,(unsigned long long)hos_affinity_allowed());
++    for (int i=0;i<cores;i++) fprintf(stderr,"%s%d",i?",":"",host_cpu[i]);
++    fputc('\n',stderr);
++    pthread_mutex_unlock(&affinity_lock);return HOS_RESULT_SUCCESS;
++}
++static hos_result resolve(int32_t *core,uint64_t *mask,int32_t previous) {
++    if (!cores) return HOS_KERNEL_INVALID_STATE;
++    if (*core==-2) { *core=0;*mask=1; }
++    if (*core==-3) *core=previous;
++    if (*core < -1 || *core>=cores) return HOS_KERNEL_INVALID_CORE_ID;
++    if (!*mask || (*mask & ~hos_affinity_allowed()) || (*core>=0 && !(*mask&(1ull<<*core)))) return HOS_KERNEL_INVALID_COMBINATION;
++    return HOS_RESULT_SUCCESS;
++}
++static void translate(uint64_t mask,cpu_set_t *set) {
++    CPU_ZERO(set);for (int i=0;i<cores;i++) if (mask&(1ull<<i)) CPU_SET(host_cpu[i],set);
++}
++static hos_result effective(pthread_t thread,uint64_t *mask) {
++    cpu_set_t set;CPU_ZERO(&set);
++    if (pthread_getaffinity_np(thread,sizeof set,&set)) return HOS_KERNEL_INVALID_STATE;
++    *mask=0;
++    for (int i=0;i<cores;i++) if (CPU_ISSET(host_cpu[i],&set)) { *mask|=1ull<<i;CPU_CLR(host_cpu[i],&set); }
++    return CPU_COUNT(&set) || !*mask ? HOS_KERNEL_INVALID_STATE : HOS_RESULT_SUCCESS;
++}
++hos_result hos_affinity_initial(hos_thread *t,int32_t core) {
++    uint64_t mask=core>=0 && core<cores ? 1ull<<core : 1;
++    hos_result r=resolve(&core,&mask,0);if (HOS_OK(r)) { t->core=core;t->affinity_mask=mask; }return r;
++}
++hos_result hos_affinity_attr(hos_thread *t,pthread_attr_t *attr) {
++    cpu_set_t set;translate(t->affinity_mask,&set);
++    return pthread_attr_setaffinity_np(attr,sizeof set,&set) ? HOS_KERNEL_INVALID_STATE : HOS_RESULT_SUCCESS;
++}
++hos_result hos_affinity_set(hos_thread *t,int32_t core,uint64_t mask) {
++    pthread_mutex_lock(&affinity_lock);
++    hos_result r=resolve(&core,&mask,t->core);
++    if (HOS_OK(r)) {
++        cpu_set_t set,old;translate(mask,&set);
++        int rc=pthread_getaffinity_np(t->pt,sizeof old,&old);
++        if (!rc) rc=pthread_setaffinity_np(t->pt,sizeof set,&set);
++        uint64_t observed=0;
++        if (rc) r=HOS_KERNEL_INVALID_STATE;
++        else if (HOS_FAILED(effective(t->pt,&observed)) || observed!=mask) {
++            if (pthread_setaffinity_np(t->pt,sizeof old,&old)) abort();
++            r=HOS_KERNEL_INVALID_STATE;
++        } else { t->core=core;t->affinity_mask=observed; }
++    }
++    pthread_mutex_unlock(&affinity_lock);return r;
++}
++hos_result hos_affinity_get(hos_thread *t,int32_t *core,uint64_t *mask) {
++    pthread_mutex_lock(&affinity_lock);hos_result r=effective(t->pt,mask);
++    if (HOS_OK(r)) { if (*mask!=t->affinity_mask) r=HOS_KERNEL_INVALID_STATE;else *core=t->core; }
++    pthread_mutex_unlock(&affinity_lock);return r;
++}
++int hos_affinity_processor(void) {
++    int cpu=sched_getcpu();for (int i=0;i<cores;i++) if (cpu==host_cpu[i]) return i;return -1;
++}
+diff --git a/shims/hos_cpu/cpu_init.c b/shims/hos_cpu/cpu_init.c
+index 3141f172f3c5986bca719c815170bf53f42a3757..859cbeac2dd2f94e8785a0cb9015fb3f3c72564d 100644
+--- a/shims/hos_cpu/cpu_init.c
++++ b/shims/hos_cpu/cpu_init.c
+@@ -20,7 +20,8 @@ hos_result hos_cpu_init(const hos_cpu_params *p) {
+         return HOS_KERNEL_OUT_OF_RANGE;
+     }
+     hos_params = *p;
+-    hos_result r = hos_mem_init();
++    hos_result r = hos_affinity_init();
++    if (HOS_OK(r)) r = hos_mem_init();
+     if (HOS_OK(r)) {
+         r = hos_tls_arena_init();
+     }
+diff --git a/shims/hos_cpu/cpu_internal.h b/shims/hos_cpu/cpu_internal.h
+index 343fb4b0c00f086fc36c149b48625a0866672a33..c3720247a7d5ffe6f113d852053e0d870552fb00 100644
+--- a/shims/hos_cpu/cpu_internal.h
++++ b/shims/hos_cpu/cpu_internal.h
+@@ -56,6 +56,7 @@ typedef struct hos_thread {
+     uint32_t tid; /* host thread id */
+     int32_t priority;
+     int32_t core;
++    uint64_t affinity_mask;
+     int is_main;
+     int exited;         /* set under the sync lock; waitable condition */
+     int finished;       /* host thread is done with the struct; under the thread lock */
+@@ -94,6 +95,15 @@ HOS_HIDDEN void hos_trap_entry(int sig, siginfo_t *si, void *uc);
+ HOS_HIDDEN void hos_trap_install(void);
+ HOS_HIDDEN void hos_trap_c(int sig, siginfo_t *si, void *uc, int in_game);
+ 
++/* Linux affinity: guest core numbers map to distinct allowed host CPUs. */
++HOS_HIDDEN hos_result hos_affinity_init(void);
++HOS_HIDDEN uint64_t hos_affinity_allowed(void);
++HOS_HIDDEN hos_result hos_affinity_initial(hos_thread *t, int32_t core);
++HOS_HIDDEN hos_result hos_affinity_attr(hos_thread *t, pthread_attr_t *attr);
++HOS_HIDDEN hos_result hos_affinity_set(hos_thread *t, int32_t core, uint64_t mask);
++HOS_HIDDEN hos_result hos_affinity_get(hos_thread *t, int32_t *core, uint64_t *mask);
++HOS_HIDDEN int hos_affinity_processor(void);
++
+ /* cpu_thread.c */
+ HOS_HIDDEN uint64_t hos_tls_alloc(void);
+ HOS_HIDDEN void hos_tls_free(uint64_t tls);
+diff --git a/shims/hos_cpu/cpu_thread.c b/shims/hos_cpu/cpu_thread.c
+index 625e23930413fe8277493d726d2a6d490e3599a5..93924bca7d16f522dfee86aeda957b88c9d52a68 100644
+--- a/shims/hos_cpu/cpu_thread.c
++++ b/shims/hos_cpu/cpu_thread.c
+@@ -88,6 +88,8 @@ static void thread_free(hos_thread *t) {
+ 
+ /* Make the calling host thread the owner of `t` and prepare it to run game code. */
+ static hos_result bind_current(hos_thread *t) {
++    hos_result affinity = hos_affinity_set(t, t->core, t->affinity_mask);
++    if (HOS_FAILED(affinity)) return affinity;
+     t->tid = (uint32_t)syscall(SYS_gettid);
+     hos_current_thread = t;
+ 
+@@ -181,7 +183,8 @@ hos_result hos_thread_create(uint64_t entry, uint64_t arg, uint64_t stack_top, i
+     t->arg = arg;
+     t->stack_top = stack_top;
+     t->priority = priority;
+-    t->core = core;
++    hos_result affinity = hos_affinity_initial(t, core);
++    if (HOS_FAILED(affinity)) { munmap(t, sizeof(*t)); return affinity; }
+     t->tls = hos_tls_alloc();
+     if (!t->tls) {
+         munmap(t, sizeof(*t));
+@@ -199,7 +202,8 @@ hos_result hos_thread_create(uint64_t entry, uint64_t arg, uint64_t stack_top, i
+     pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
+     /* The host stack only carries shim frames; game code runs on stack_top. */
+     pthread_attr_setstacksize(&attr, 256 * 1024);
+-    int rc = pthread_create(&t->pt, &attr, thread_main, t);
++    hos_result attr_result = hos_affinity_attr(t, &attr);
++    int rc = HOS_FAILED(attr_result) ? EINVAL : pthread_create(&t->pt, &attr, thread_main, t);
+     pthread_attr_destroy(&attr);
+     if (rc != 0) {
+         HOS_LOGE(MOD, "pthread_create: %s", strerror(rc));
+@@ -253,6 +257,8 @@ static hos_thread *make_bound_thread(int is_main, uint64_t entry, uint64_t stack
+     t->tls = hos_tls_alloc();
+     t->handle = hos_handle_alloc(HOS_OBJ_THREAD, t);
+     t->pt = pthread_self();
++    t->core = -1;
++    t->affinity_mask = hos_affinity_allowed();
+     sem_init(&t->start_sem, 0, 0);
+     if (!t->tls || !t->handle || HOS_FAILED(bind_current(t))) {
+         return NULL;
+diff --git a/shims/hos_cpu/svc_misc.c b/shims/hos_cpu/svc_misc.c
+index 1dcb7fa7237daf8388078a725bd1e8cd5301dc97..96c6813ca608fcf43f179e79780ef115675b1308 100644
+--- a/shims/hos_cpu/svc_misc.c
++++ b/shims/hos_cpu/svc_misc.c
+@@ -126,24 +126,20 @@ void svc_get_thread_core_mask(hos_svc_regs *r) {
+         r->x[0] = HOS_KERNEL_INVALID_HANDLE;
+         return;
+     }
+-    r->x[0] = HOS_RESULT_SUCCESS;
+-    r->x[1] = (uint64_t)(int64_t)t->core;
+-    r->x[2] = 0xF;
++    int32_t core;uint64_t mask;
++    r->x[0] = hos_affinity_get(t, &core, &mask);
++    if (HOS_OK(r->x[0])) { r->x[1] = (uint64_t)(int64_t)core; r->x[2] = mask; }
+ }
+ 
+ void svc_set_thread_core_mask(hos_svc_regs *r) {
+     hos_thread *t = hos_thread_from_handle((uint32_t)r->x[0]);
+-    if (!t) {
+-        r->x[0] = HOS_KERNEL_INVALID_HANDLE;
+-        return;
+-    }
+-    t->core = (int32_t)r->x[1];
+-    r->x[0] = HOS_RESULT_SUCCESS;
++    r->x[0] = t ? hos_affinity_set(t, (int32_t)r->x[1], r->x[2]) : HOS_KERNEL_INVALID_HANDLE;
+ }
+ 
+ void svc_get_current_processor_number(hos_svc_regs *r) {
+-    int cpu = sched_getcpu();
+-    r->x[0] = (uint64_t)(cpu < 0 ? 0 : cpu & 3);
++    int cpu = hos_affinity_processor();
++    if (cpu < 0) { HOS_LOGE(MOD, "host CPU outside effective guest affinity"); abort(); }
++    r->x[0] = (uint64_t)cpu;
+ }
+ 
+ /* svcCloseHandle(w0): drop the handle and release whatever it referenced. */
+@@ -267,7 +263,7 @@ void svc_get_info(hos_svc_regs *r) {
+ 
+     switch (id) {
+     case INFO_CORE_MASK:
+-        v = 0xF;
++        v = hos_affinity_allowed();
+         break;
+     case INFO_PRIORITY_MASK:
+         v = 0xFFFFFFFFFFFFFFF0ull; /* priorities 4..63 */
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index 075db6e6678508d16023a9631ede9213e77ccee0..27de2a2708a6a1b1b055286ff86a10fdbbae4b5f 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -39,6 +39,17 @@ file(GLOB s2pc_dksh ${CMAKE_SOURCE_DIR}/examples/*/romfs/shaders/*.dksh
+      ${CMAKE_SOURCE_DIR}/build/deko_examples/romfs/shaders/*.dksh)
+ add_test(NAME test_shader_group COMMAND test_shader_group ${s2pc_dksh})
+ 
++# Effective Linux affinity bank; ARM64 additionally exercises SVC wrappers.
++s2pc_add_test(test_affinity s2pc_common pthread)
++target_sources(test_affinity PRIVATE ${CMAKE_SOURCE_DIR}/shims/hos_cpu/cpu_affinity.c)
++target_include_directories(test_affinity PRIVATE ${CMAKE_SOURCE_DIR}/shims/hos_cpu)
++if(S2PC_ARM64)
++    target_sources(test_affinity PRIVATE ${CMAKE_SOURCE_DIR}/shims/hos_cpu/svc_misc.c)
++endif()
++target_compile_options(test_affinity PRIVATE -ffunction-sections -fdata-sections)
++target_link_options(test_affinity PRIVATE -Wl,--gc-sections)
++set_tests_properties(test_affinity PROPERTIES ENVIRONMENT "HOS_CPU_CORES=6")
++
+ # Runtime: ARM64 only (qemu-user through CMAKE_CROSSCOMPILING_EMULATOR when cross-building).
+ if(S2PC_ARM64)
+     set(runtime_libs hos_cpu -Wl,--no-as-needed ${S2PC_SERVICE_LIBS} -Wl,--as-needed s2pc_common)
+diff --git a/tests/test_affinity.c b/tests/test_affinity.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..188fca86df52dcecbf47010dc084d76547bf608a
+--- /dev/null
++++ b/tests/test_affinity.c
+@@ -0,0 +1,64 @@
++#ifdef NDEBUG
++#undef NDEBUG
++#endif
++#include <assert.h>
++#include <sched.h>
++#include <stdatomic.h>
++#include <stdio.h>
++#include <string.h>
++#include "cpu_internal.h"
++static hos_thread main_thread,child;
++static atomic_int release_child;
++hos_cpu_params hos_params;
++uint64_t hos_heap_size,hos_main_stack_size;
++hos_thread *hos_thread_from_handle(uint32_t h) { return h==1?&main_thread:h==2?&child:NULL; }
++static hos_result set(hos_thread *t,int core,uint64_t mask) {
++#ifdef __aarch64__
++ hos_svc_regs r={0};r.x[0]=t==&main_thread?1:2;r.x[1]=(uint64_t)(int64_t)core;r.x[2]=mask;svc_set_thread_core_mask(&r);return r.x[0];
++#else
++ return hos_affinity_set(t,core,mask);
++#endif
++}
++static void check(hos_thread *t,int core,uint64_t mask) {
++ int32_t got;uint64_t bits;
++#ifdef __aarch64__
++ hos_svc_regs r={0};r.x[2]=t==&main_thread?1:2;svc_get_thread_core_mask(&r);assert(!r.x[0]);got=(int32_t)r.x[1];bits=r.x[2];
++#else
++ assert(!hos_affinity_get(t,&got,&bits));
++#endif
++ assert(got==core && bits==mask);
++}
++static int observed(void) {
++#ifdef __aarch64__
++ hos_svc_regs r={0};svc_get_current_processor_number(&r);return (int)r.x[0];
++#else
++ return hos_affinity_processor();
++#endif
++}
++static void *worker(void *p) {
++ (void)p;while(!atomic_load(&release_child))sched_yield();
++ for(int i=0;i<100;i++){assert(observed()==4);sched_yield();}return NULL;
++}
++int main(int argc,char **argv) {
++ if(argc==2 && !strcmp(argv[1],"--insufficient")){assert(HOS_FAILED(hos_affinity_init()));puts("PASS explicit insufficient CPUs");return 0;}
++ assert(!hos_affinity_init());assert(hos_affinity_allowed()==0x3f);
++#ifdef __aarch64__
++ hos_svc_regs info={0};info.x[1]=0;svc_get_info(&info);assert(!info.x[0]&&info.x[1]==0x3f);
++#endif
++ main_thread.pt=pthread_self();main_thread.core=-1;main_thread.affinity_mask=0x3f;
++ for(int c=0;c<6;c++){
++  assert(!set(&main_thread,c,1ull<<c));check(&main_thread,c,1ull<<c);
++  for(int n=0;n<100;n++){assert(observed()==c);sched_yield();}
++  printf("PASS effective core=%d mask=%#llx\n",c,(unsigned long long)(1ull<<c));
++ }
++ assert(HOS_FAILED(set(&main_thread,0,0)));assert(HOS_FAILED(set(&main_thread,6,64)));
++ assert(HOS_FAILED(set(&main_thread,0,64)));assert(HOS_FAILED(set(&main_thread,0,2)));
++ assert(HOS_FAILED(set(&main_thread,-4,1)));check(&main_thread,5,32);assert(observed()==5);
++ assert(!set(&main_thread,-3,0x30));check(&main_thread,5,0x30);
++ assert(!set(&main_thread,-2,~0ull));check(&main_thread,0,1);assert(observed()==0);
++ assert(!set(&main_thread,-1,0x3f));check(&main_thread,-1,0x3f);
++ assert(!hos_affinity_initial(&child,5));pthread_attr_t attr;assert(!pthread_attr_init(&attr));assert(!hos_affinity_attr(&child,&attr));
++ assert(!pthread_create(&child.pt,&attr,worker,NULL));pthread_attr_destroy(&attr);
++ check(&child,5,32);assert(!set(&child,4,16));check(&child,4,16);atomic_store(&release_child,1);assert(!pthread_join(child.pt,NULL));
++ puts("PASS invalid masks retain affinity; sentinels, remote thread, effective readback");return 0;
++}
