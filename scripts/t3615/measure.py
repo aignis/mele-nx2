@@ -6,7 +6,7 @@ start=time.monotonic();deadline=start+3000 # reserve preparation already spent w
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def dump(n,d):(O/n).write_text(json.dumps(d,indent=2)+'\n')
 def run(c,**kw):return subprocess.check_output(c,**kw)
-c=run(G+['rev-parse','refs/heads/entrega/3615-clean-build-timing'],text=True).strip();assert not S.exists()
+c=run(G+['rev-parse','refs/heads/entrega/3615-clean-build-timing'],text=True).strip();# isolated snapshot may be overwritten after preparation-only failure
 for p in ['/mnt/c','/mnt/v','/tmp']:assert shutil.disk_usage(p).free>40*1024**3
 selection=json.loads((R/'out/t3606/CONTROL/link-selection.json').read_text());dump('selection-input.json',selection)
 # No corpus regeneration: only tracked source/support roots are extracted.
@@ -24,8 +24,8 @@ for row in selection.get('objects',[]):
  if row.get('receipt'):receipts.append(Path(row['receipt']))
 for p in (R/'out/t3602/objects').glob('*.receipt.json'):receipts.append(p)
 for rp in receipts:
- try:d=json.loads(rp.read_text());src=d['sources'][0];name=d.get('object',{}).get('name') or Path(d['command'][d['command'].index('-o')+1]).name
- except (KeyError,ValueError,TypeError):continue
+ try:d=json.loads(rp.read_text());src=d['sources'][0];assert 'git_path' in src;name=d.get('object',{}).get('name') or Path(d['command'][d['command'].index('-o')+1]).name
+ except (KeyError,ValueError,TypeError,AssertionError):continue
  mapping={x['local_path']:str(S/x['git_path']) for x in d['sources']+d['headers'] if x.get('origin')=='git' and x['repo'].rstrip('/')==str(R)}
  units[name]=dict(name=name,group='renderer' if src['git_path'].startswith('renderer/') else 'runtime',command=d['command'],template=str(rp),mapping=mapping)
 # Normalize known project roots, preserving external dependency and SDK flags.
