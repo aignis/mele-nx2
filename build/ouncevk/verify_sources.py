@@ -14,3 +14,5 @@ for entry in entries:
  matches=data==blob
  records.append(dict(path=name,mode=mode.decode(),sha256=hashlib.sha256(data).hexdigest(),blob=oid.decode(),matches_blob=matches))
 p.stdin.close();p.wait();(O/'sources.json').write_text(json.dumps(dict(commit=C,files=records),indent=2)+'\n');print('SOURCE_BLOBS',len(records),'mismatches',[x['path'] for x in records if not x['matches_blob']])
+
+assert all(x['matches_blob'] for x in records), 'Source tree differs from declared Git blobs'
