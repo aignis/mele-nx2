@@ -1,0 +1,141 @@
+{
+  "task": "T3574",
+  "files": [
+    {
+      "variant": "F4",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3557\\F4\\T3557-F4-OVERLAY-FIX-ME1.nro",
+      "remote": "/switch/T3557-F4-OVERLAY-FIX-ME1.nro",
+      "sha256": "a087f3b8b86755368fb76c36d386927a823f65748346a9dc96efd67bbc7d1be0",
+      "bytes": 137326648,
+      "ISA": {
+        "path": "out\\t3564\\F4\\verdict.json",
+        "sha256": "eccd9bfdd3f3e402ca8874c32ed59ccbab191b3d64605d03a61dc021e95b45c4"
+      },
+      "review": "T3563 favorable per orchestrator",
+      "risk": null
+    },
+    {
+      "variant": "BLACKBOX",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3557\\BLACKBOX\\T3557-BLACKBOX-OVERLAY-FIX-ME1.nro",
+      "remote": "/switch/T3557-BLACKBOX-OVERLAY-FIX-ME1.nro",
+      "sha256": "44072a5130d2fcbd34f6ceef544f91f3b228e3ccced339840d50ba8752e55e2d",
+      "bytes": 137322552,
+      "ISA": {
+        "path": "out\\t3564\\BLACKBOX\\verdict.json",
+        "sha256": "55078421390e69a43a840492d35c624fd361d190b75a1306e29c5234e37db4c0"
+      },
+      "review": "T3563 favorable per orchestrator",
+      "risk": null
+    },
+    {
+      "variant": "F1",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3557\\F1\\T3557-F1-OVERLAY-FIX-ME1.nro",
+      "remote": "/switch/T3557-F1-OVERLAY-FIX-ME1.nro",
+      "sha256": "1eae7d72f98164d3b1bcde3912864687c532c76769c2748057851715953916bf",
+      "bytes": 137326648,
+      "ISA": {
+        "path": "out\\t3564\\F1\\verdict.json",
+        "sha256": "95d625946b564b49672372e377187163ca78e423abd6cc38307699e1dec68a56"
+      },
+      "review": "T3563 favorable per orchestrator",
+      "risk": "#882 experimental isolated ASC removal; closure not demonstrated; physical gain unmeasured"
+    },
+    {
+      "variant": "CP",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3569\\CP\\T3569-CP-OVERLAY-FIX-ME1.nro",
+      "remote": "/switch/T3569-CP-OVERLAY-FIX-ME1.nro",
+      "sha256": "c8069db199cac43d06876dd6fe5fe1dec0ee51f8cdae31dba7af2761dc0a5367",
+      "bytes": 137355320,
+      "ISA": {
+        "path": "out\\t3571\\verdict.json",
+        "sha256": "5980d4c7a3b32058c85e1b8e645e3cfa0906954c3789302f59039b564a1eee6f"
+      },
+      "review": "T3570 favorable per orchestrator",
+      "risk": null
+    }
+  ],
+  "require_off": true,
+  "configuration": {
+    "path": "/switch/me1-r0v3.cfg",
+    "required": "absent",
+    "remote_checked_now": false,
+    "scope": "performance passes only"
+  },
+  "test_template": {
+    "order": [
+      "F4",
+      "BLACKBOX",
+      "F1"
+    ],
+    "duration_seconds": 100,
+    "diagnostics": "OFF",
+    "autonomous": true,
+    "visible_progress": true,
+    "automatic_exit": true,
+    "metric": "ms/publication"
+  },
+  "delivery_authorized": false,
+  "pending_gates": [
+    "resolve mutex diagnostic delivery T3573",
+    "final delivery authorization"
+  ],
+  "FTP": false,
+  "physical_request": false,
+  "CP": {
+    "task": "T3569",
+    "nro": {
+      "variant": "CP",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t3569\\CP\\T3569-CP-OVERLAY-FIX-ME1.nro",
+      "remote": "/switch/T3569-CP-OVERLAY-FIX-ME1.nro",
+      "sha256": "c8069db199cac43d06876dd6fe5fe1dec0ee51f8cdae31dba7af2761dc0a5367",
+      "bytes": 137355320,
+      "ISA": {
+        "path": "out\\t3571\\verdict.json",
+        "sha256": "5980d4c7a3b32058c85e1b8e645e3cfa0906954c3789302f59039b564a1eee6f"
+      },
+      "review": "T3570 favorable per orchestrator",
+      "risk": null
+    },
+    "console": {
+      "config_path": "/switch/me1-r0v3.cfg",
+      "config": "3\n",
+      "hud": "enabled",
+      "sequence": "Separate diagnostic launch; one marker starts joint coordinator; OFF benchmarks are separate launches",
+      "expected": "config=51 mode=6; 3 admitted/completed tickets and RV_FRAME C0..C3; all 11 writers closed; RUN_END; result and automatic launcher return",
+      "collect_directory": "/me1/runs/<NRO-build-id>/<actual-console-run-id>/",
+      "collect": [
+        "emergency.log",
+        "frame-cpu-waits.jsonl",
+        "joint-main.jsonl",
+        "r0v3-1000000000.bin.segments.json",
+        "r0v3-1000000000.bin.tickets.json",
+        "t8-telemetry.log",
+        "*.bin",
+        "*.bin.*.json",
+        "scene.ppm",
+        "scene.json",
+        "scene-mark.json",
+        "present-waits.jsonl",
+        "session.json",
+        "all other files in the exact run directory"
+      ],
+      "reader": "python3 scripts/t3299/read.py <console-spec.json> <console-result.json>; bind actual build/run/marker/generation and CP SHA c8069db199cac43d06876dd6fe5fe1dec0ee51f8cdae31dba7af2761dc0a5367; never reuse synthetic spec"
+    },
+    "blocks_batch": false,
+    "separate_execution": true,
+    "intervention": "Only after performance runs finished and collected: E4 FTP installs exact bytes 33 0a, verifies then confirms CP may open"
+  },
+  "preserve_previous_artifacts": true,
+  "scope": "overlay clock correction only; startup crash remains under diagnosis",
+  "guide": {
+    "local": "V:\\masseffect\\me1-sw2\\out\\t3574\\GUIA-MATINAL.txt",
+    "sha256": "1a41f126b8be832970e98d4cbeebca79195499957934fbbe23cec2029681d314"
+  },
+  "pending_diagnostic": {
+    "task": "T3573",
+    "identity": null,
+    "enabled": false,
+    "status": "pending mutex diagnostic delivery"
+  },
+  "require_off_scope": "Performance uploads and passes; CP configuration installed later by separate intervention"
+}

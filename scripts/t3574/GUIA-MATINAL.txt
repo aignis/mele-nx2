@@ -1,0 +1,14 @@
+GUIA PREPARADA - NO LIBERADA PARA PRUEBA NI FTP
+Lote T3557: solo corrige el reloj del overlay. El crash de arranque del control sigue en diagnostico; entrega pendiente de resolverlo. No iniciar esta tanda todavia.
+Orden previsto: F4 -> BLACKBOX -> F1. Conservar referencia 133 y todos los artefactos anteriores.
+Antes de CADA pase: /switch/me1-r0v3.cfg AUSENTE, diagnostico OFF. Ausencia requerida; se comprobara en la entrega, sin afirmar estado remoto actual.
+Mismo guardado, camara, alimentacion y relojes. HUD ZL+ZR+Minus 1 s > Opciones > Marcar tramo [A] UNA vez; cerrar B antes de 5 s. Cada pase mide 100 s autonomos, muestra progreso/resultado y vuelve al lanzador. No repetir la marca. Comparar ms/publicacion, sin afirmar cuadros nuevos.
+El rechazo SCENE no bloquea la medicion OFF; no acredita contexto visual completo.
+F1: variante experimental aislada sobre F4, retirada T3518; #882 autoriza el riesgo sin cierre ASC demostrado. Ganancia fisica pendiente. No pedir probar F1 todavia.
+Si crashea, se bloquea, falta progreso o no vuelve: conservar datos y avisar; recoger originales, parciales y errores. No sobrescribir.
+CP corregido T3569: ejecucion separada DESPUES de terminar y recoger los rendimientos. Detenerse y avisar; E4 instalara por FTP exactamente 33 0a en /switch/me1-r0v3.cfg y verificara antes de confirmar apertura. No abrir CP antes de esa confirmacion. HUD > Opciones > Marcar tramo [A] UNA vez; cerrar menu; esperar progreso, resultado y salida automatica. Recoger TODO el run real, incluidos parciales y errores. Conservar protocolo conjunto y lector ligados a la identidad real; no reutilizar datos sinteticos.
+T3573 diagnostico mutex: entrada reservada, identidad pendiente; NO habilitado. Toda prueba sigue bloqueada hasta resolver la entrega diagnostica.
+F4: T3557-F4-OVERLAY-FIX-ME1.nro | 137326648 bytes | SHA256 a087f3b8b86755368fb76c36d386927a823f65748346a9dc96efd67bbc7d1be0
+BLACKBOX: T3557-BLACKBOX-OVERLAY-FIX-ME1.nro | 137322552 bytes | SHA256 44072a5130d2fcbd34f6ceef544f91f3b228e3ccced339840d50ba8752e55e2d
+F1: T3557-F1-OVERLAY-FIX-ME1.nro | 137326648 bytes | SHA256 1eae7d72f98164d3b1bcde3912864687c532c76769c2748057851715953916bf
+CP: T3569-CP-OVERLAY-FIX-ME1.nro | 137355320 bytes | SHA256 c8069db199cac43d06876dd6fe5fe1dec0ee51f8cdae31dba7af2761dc0a5367
