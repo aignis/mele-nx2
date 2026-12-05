@@ -26,6 +26,7 @@ def main():
         previous = read(pin)['commit']
         if previous != commit:
             changes = subprocess.check_output(git+['diff', '--name-status', '--no-renames', previous, commit, '--', 'runtime', 'renderer', 'scripts', 'third_party', 'build/noncorpus'], text=True)
+            updated = []
             for line in changes.splitlines():
                 status, name = line.split('\t')
                 target = s/name
@@ -33,8 +34,10 @@ def main():
                 if status == 'D':
                     target.unlink(missing_ok=True)
                 else:
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    target.write_bytes(subprocess.check_output(git+['show', commit+':'+name]))
+                    updated.append(name)
+            if updated:
+                with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(git+['archive', commit, '--', *updated]))) as archive:
+                    archive.extractall(s, filter='data')
             save(pin, dict(commit=commit, previous=previous))
     else:
         assert not s.exists(), 'unidentified snapshot'
@@ -48,6 +51,12 @@ def main():
         if external_pins.exists():
             for item in read(external_pins)['files']:
                 assert sha(s/item['path']) == item['sha256'], ('external import pin mismatch', item['path'])
+    overlay = b/'header-overlay'; aliases = []
+    for alias, original in cfg.get('renderer_header_aliases', {}).items():
+        dest = overlay/alias; dest.parent.mkdir(parents=True, exist_ok=True)
+        payload = (s/original).read_bytes()
+        if not dest.exists() or dest.read_bytes() != payload: dest.write_bytes(payload)
+        aliases.append((original, dest))
     problems = list(cfg['unresolved']); seen = set(); units = []
     for row in cfg['sources']:
         source = row['source']
@@ -70,13 +79,19 @@ def main():
         if source.endswith('nro_filelist.S'):
             flags += ['-Wa,-I'+str(s/'runtime/switch/frozen_aux')]
         if 'flags_template' in row:
-            flags = [x.replace('{source}', str(s)) for x in row['flags_template']]
-            assert sha(s/path) == row['reference_source_sha256'], ('external source differs from selected inventory', source)
+            flags = [x.replace('{source}', str(s)).replace('{overlay}', str(overlay)) for x in row['flags_template']]
+            if 'reference_source_sha256' in row:
+                assert sha(s/path) == row['reference_source_sha256'], ('external source differs from selected inventory', source)
         assert not any(x.startswith('-flto') for x in flags), 'LTO prohibited in phase 1'
         command = [compiler, *flags, '-MMD', '-MP', '-MF', str(dep), '-c', str(s/path), '-o', str(obj)]
         wrapper = s/'scripts/t1987/compile_with_receipt.py'
         invoke = [sys.executable, str(wrapper), '--object', str(obj), '--output-receipt', str(receipt), '--source-repo', str(root), '--source-commit', commit, '--source', source+'='+str(s/path), '--depfile', str(dep), '--depfile-repo-root', str(s), '--', *command]
         dependencies = []
+        if row['profile'] == 'renderer':
+            split = invoke.index('--')
+            for original, dest in aliases:
+                invoke[split:split] = ['--header', original+'='+str(dest)]
+                split += 2; dependencies.append(str(dest))
         if row.get('transform'):
             generated = b/'generated'/path.name
             generated.parent.mkdir(exist_ok=True)
