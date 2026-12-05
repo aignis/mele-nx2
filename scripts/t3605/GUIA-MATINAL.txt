@@ -1,0 +1,9 @@
+GUIA PREPARADA T3605 - NO LIBERADA PARA FTP NI PRUEBA
+Control T3591 separado: SHA 43698ca6, 137322552 bytes; condicionado al censo de compatibilidad de E3. No abrir hasta liberacion. CP OFF y /switch/me1-r0v3.cfg AUSENTE, verificado por intervencion previa; ultimo estado conocido 33 0a.
+CP T3597/72951d9a SUSTITUIDO Y NO ENTREGABLE: revision T3598 RECHAZADA por Snapshots incompatible y proveedor ausente. ISA T3599 PASS no levanta el rechazo. Conservar binario y evidencias; no abrir ni subir ese CP.
+Reemplazo CP T3602: identidad, fichero, SHA y tamano PENDIENTES; DESHABILITADO hasta enlace/check_nro, revision e ISA favorables de su identidad final.
+Secuencia futura, solo tras liberacion: control -> PAUSA para recogida e intervencion -> CP reemplazo. Ambos sobre F4+Blackbox con mutex que conserva Result y aborto; F1 excluida, sin NRO mutex separado.
+Control: una marca HUD > Opciones > Marcar tramo [A], cerrar menu; 100 s autonomos, progreso/resultado y salida automatica; medir ms/publicacion. Mismo guardado, camara, alimentacion y relojes.
+CP: configuracion 33 0a instalada y releida POR SEPARADO antes de confirmar apertura. Una marca, cerrar menu, esperar progreso/resultado y salida automatica. Exigir identidad real build/run/marca/generacion, reloj comun, tres tickets admitidos/completados, cortes RV_FRAME C0..C3 reales, escritores cerrados y RUN_END. Sin esos datos, captura incompleta. Lector ligado a identidad real y SHA final del reemplazo.
+Ante error, crash, bloqueo, falta de progreso o salida: detener tanda, conservar estado y avisar; no abrir otro pase ni sobrescribir datos. Recoger TODO cada run con binarios, indices, logs, errores y parciales; verificar y archivar sin borrar tras terminar.
+Esta actualizacion es documental: no modifica binarios ni configuracion; no autoriza FTP ni peticion fisica.
