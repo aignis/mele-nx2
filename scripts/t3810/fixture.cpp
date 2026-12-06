@@ -3,8 +3,8 @@
 #include <cassert>
 #include <cstdint>
 #include <cstring>
+#include <pthread.h>
 #include <sys/syscall.h>
-#include <thread>
 #include <unistd.h>
 
 namespace {
@@ -107,6 +107,19 @@ DEFINE_FN(9)
 DEFINE_FN(10)
 DEFINE_FN(11)
 
+__attribute__((no_instrument_function)) void* foreign_thread_entry(void*) {
+  fn_b();
+  return nullptr;
+}
+
+__attribute__((no_instrument_function)) void run_foreign_thread() {
+  pthread_t tid{};
+  const int rc_create = pthread_create(&tid, nullptr, foreign_thread_entry, nullptr);
+  assert(rc_create == 0);
+  const int rc_join = pthread_join(tid, nullptr);
+  assert(rc_join == 0);
+}
+
 __attribute__((no_instrument_function)) int main(int argc, char** argv) {
   assert(argc == 3);
   const char* mode = argv[2];
@@ -138,10 +151,7 @@ __attribute__((no_instrument_function)) int main(int argc, char** argv) {
     fn_pause_test();
   } else if (std::strcmp(mode, "foreign_thread") == 0) {
     fn_c();
-    std::thread t([]() {
-      fn_b();
-    });
-    t.join();
+    run_foreign_thread();
   } else if (std::strcmp(mode, "overflow_stack") == 0) {
     fn_recurse(8);
   } else if (std::strcmp(mode, "overflow_table") == 0) {

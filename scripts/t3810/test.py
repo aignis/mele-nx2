@@ -161,6 +161,10 @@ for mode, elf in cases:
             assert d['foreign_threads'][0]['calls'] >= 2, d['foreign_threads']
             assert d['foreign_threads'][0]['cpu_ticks'] is None, d['foreign_threads']
             assert len(d['functions']) == 1, d['functions']
+            fn0 = d['functions'][0]
+            assert fn0['calls'] == 1 and fn0['self']['cpu_ticks'] == 30 and fn0['self']['wall_ns'] == 60, (
+                f'expected only main-thread fn_c (calls=1 cpu=30 wall=60), got {fn0}'
+            )
 
         elif mode == 'overflow_stack':
             assert d['complete'] is False, f"expected complete=False, got {d['complete']}"
