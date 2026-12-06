@@ -10,11 +10,11 @@ O.mkdir(parents=True, exist_ok=True)
 B = Path('/tmp/me1-build/t3810')
 B.mkdir(parents=True, exist_ok=True)
 
+gxx = '/home/icasula/e3-t235-arm-toolchain/root/usr/bin/aarch64-linux-gnu-g++-13'
 prefix = Path('/home/icasula/e3-t235-arm-toolchain/root/usr/aarch64-linux-gnu')
 inc = prefix / 'include/c++/13'
 base_flags = [
-    'clang++-19',
-    '--target=aarch64-linux-gnu',
+    gxx,
     '-std=c++23',
     '-O1',
     '-Wall',
