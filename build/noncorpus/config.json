@@ -8142,7 +8142,8 @@
     "runtime/switch/source/selected/t3670/t3161_joint/lift_frame_accounting.h": "bcb2eab0f347b04b13f4589d0c7ee649ae0c274215e0ba1ab853a057a25f421a",
     "runtime/switch/source/selected/t3670/t3161_joint/t3161_joint.h": "f2cab5cc2eb796df80ac86c4cd2bb454743576e6ec10ed8bd41dbb2bb1bcb568",
     "runtime/switch/source/selected/t3670/t3161_joint/lift_joint_capture.h": "3717cd7e5c4cf64d1df7287d576ae0e5ee164c06dac3020ee8abf3c035c7907c",
-    "runtime/switch/source/selected/t3670/t3161_joint/lift_vc_profile.h": "53c47a2aa06a9f4ace87f8c78d32a745c8261829c1d3c4d3d3553c1654631817"
+    "runtime/switch/source/selected/t3670/t3161_joint/lift_vc_profile.h": "53c47a2aa06a9f4ace87f8c78d32a745c8261829c1d3c4d3d3553c1654631817",
+    "renderer/base133/layers/09/video_core/amdgpu/pm4_cmds.h": "830de3d49b61661ba0ff8d7dd80593586178e71ba593924d8d384725c97cb9c9"
   },
   "renderer_header_aliases": {
     "video_core/amdgpu/liverpool.h": "renderer/base133/base/video_core/amdgpu/liverpool.h",
