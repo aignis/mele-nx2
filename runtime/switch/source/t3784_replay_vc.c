@@ -44,6 +44,14 @@ extern int r0fn_closed_ok(void);
 #define R0FN_ENABLED 0
 #endif
 
+#if R0FN_ENABLED
+#define R0_REPLAY_META_PATH "sdmc:/me1/r0-replay-on.meta.json"
+#define R0_REPLAY_PROF_PREFIX "sdmc:/me1/r0-replay-on-prof"
+#else
+#define R0_REPLAY_META_PATH "sdmc:/me1/r0-replay-off.meta.json"
+#define R0_REPLAY_PROF_PREFIX "sdmc:/me1/r0-replay-off-prof"
+#endif
+
 #define ME1_GUEST_SIZE (3584ull << 20)
 #define MAX_BRIDGE_SPANS 256u
 
@@ -391,10 +399,10 @@ int main(int argc, char **argv) {
     uint64_t p0_0[11] = {0}, p0_1[11] = {0};
     t8_phase0_counters(p0_0, 11);
 
-    const char *prof_prefix = "sdmc:/me1/r0-replay-prof";
-    remove("sdmc:/me1/r0-replay-prof.profile.json");
-    remove("sdmc:/me1/r0-replay-prof.cpu.json");
-    remove("sdmc:/me1/r0-replay-prof.fn_profile.json");
+    const char *prof_prefix = R0_REPLAY_PROF_PREFIX;
+    remove(R0_REPLAY_PROF_PREFIX ".profile.json");
+    remove(R0_REPLAY_PROF_PREFIX ".cpu.json");
+    remove(R0_REPLAY_PROF_PREFIX ".fn_profile.json");
     r0p_configure(0);
     r0s_configure(0, 0);
     r0fn_configure(R0FN_ENABLED ? 1u : 0u);
@@ -446,17 +454,17 @@ int main(int argc, char **argv) {
     uint64_t total_draws = (uint64_t)draws * completed_frames;
 
     TopEntry top_wall[20];
-    size_t n_wall = parse_r0p_top20("sdmc:/me1/r0-replay-prof.profile.json", top_wall, 20);
+    size_t n_wall = parse_r0p_top20(R0_REPLAY_PROF_PREFIX ".profile.json", top_wall, 20);
     TopEntry top_cpu[20];
     uint64_t cpu_freq_hz = 0;
-    size_t n_cpu = parse_r0s_top20("sdmc:/me1/r0-replay-prof.cpu.json", top_cpu, 20, &cpu_freq_hz);
+    size_t n_cpu = parse_r0s_top20(R0_REPLAY_PROF_PREFIX ".cpu.json", top_cpu, 20, &cpu_freq_hz);
     FnTopEntry top_fn[20];
     uint64_t fn_freq_hz = 0;
-    size_t n_fn = R0FN_ENABLED ? parse_r0fn_top20("sdmc:/me1/r0-replay-prof.fn_profile.json", top_fn, 20, &fn_freq_hz) : 0;
+    size_t n_fn = R0FN_ENABLED ? parse_r0fn_top20(R0_REPLAY_PROF_PREFIX ".fn_profile.json", top_fn, 20, &fn_freq_hz) : 0;
 
     lift_vc_bridge_stop();
 
-    FILE *mf = fopen("sdmc:/me1/r0-replay.meta.json", "wb");
+    FILE *mf = fopen(R0_REPLAY_META_PATH, "wb");
     if (mf) {
         fprintf(mf,
                 "{\"spans\":%u,\"pkts\":%u,\"draws_per_frame\":%u,\"dispatches_per_frame\":%u,"
