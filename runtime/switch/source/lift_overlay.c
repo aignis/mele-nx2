@@ -14,8 +14,7 @@
 extern void lift_vc_present_mark(void) __attribute__((weak));
 extern void lift_profile_mark(uint64_t);
 extern unsigned lift_r0v3_status_revision(void) __attribute__((weak));
-extern const char* lift_r0v3_status_text(void) __attribute__((weak));
-extern const char* lift_scene_status_text(void) __attribute__((weak));
+extern int lift_jobdump_get_status(char *buf, size_t cap) __attribute__((weak));
 extern void lift_r0v3_ack_status(void) __attribute__((weak));
 extern void t8_diag_reset(void) __attribute__((weak));
 extern unsigned lift_overlay_diagnostic_count(void) __attribute__((weak));
@@ -106,20 +105,42 @@ int lift_overlay_format(const LiftOverlayConfig *c,char *dst,size_t n) { return 
 /* Single writer (overlay input thread). Never replace a destination with rename:
  * Horizon rejects that operation. .bak remains the recovery copy across commit
  * and readback, including a boot which itself recovered from .bak. */
-/* T3317: coordinator state takes priority over CP prompts and monitor mode.
- * Disk closure is evidence saved, never a comparability decision. */
+/* Minimal console overlay: unambiguous test/capture state + progress + ms/pub. */
 int lift_overlay_capture_lines(char *out,size_t cap,uint64_t now_ns){
- unsigned phase=lift_capture_phase();if(phase==LIFT_CAPTURE_IDLE)return 0;
- const char *reason=lift_capture_phase_reason();char progress[128]={0};
- switch(phase){
- case LIFT_CAPTURE_OFF:lift_off_bench_text(progress,sizeof progress,now_ns/1000000ull);break;
- case LIFT_CAPTURE_TRANSITION:snprintf(progress,sizeof progress,"Transicion OFF -> conjunta");break;
- case LIFT_CAPTURE_JOINT:snprintf(progress,sizeof progress,"Captura conjunta en curso");break;
- case LIFT_CAPTURE_DRAIN:snprintf(progress,sizeof progress,"Guardando - esperando imagen y archivos");break;
- case LIFT_CAPTURE_CLOSED:snprintf(progress,sizeof progress,"%s",lift_capture_exit_error()?"Captura incompleta - ERROR":"Datos guardados - validez por verificar");break;
- default:snprintf(progress,sizeof progress,"ERROR - captura incompleta");break;
+ if(!out||!cap)return 0;
+ unsigned phase=lift_capture_phase();
+ if(phase==LIFT_CAPTURE_IDLE)return 0;
+ if(lift_capture_exit_error()){
+  const char *stage=lift_capture_exit_error_stage();
+  if(stage&&*stage)snprintf(out,cap,"PRUEBA: ERROR - REINICIAR (%.40s)",stage);
+  else snprintf(out,cap,"PRUEBA: ERROR - REINICIAR");
+  return 1;
  }
- snprintf(out,cap,"%s\n%.60s%s\n%s",progress,reason?reason:"estado desconocido",lift_capture_exit_error()?" - ERROR":"",lift_capture_exit_error()?lift_capture_exit_error_stage():phase==LIFT_CAPTURE_CLOSED?"Salida automatica":"Una marca - secuencia automatica");
+ switch(phase){
+ case LIFT_CAPTURE_OFF:{
+  char prog[96]={0};
+  lift_off_bench_text(prog,sizeof prog,now_ns/1000000ull);
+  const char *p=prog,*prefix="OFF: MIDIENDO ";
+  size_t plen=strlen(prefix);
+  if(!strncmp(p,prefix,plen))p+=plen;
+  if(*p)snprintf(out,cap,"PRUEBA: GRABANDO %.48s",p);
+  else snprintf(out,cap,"PRUEBA: GRABANDO");
+  break;
+ }
+ case LIFT_CAPTURE_TRANSITION:
+ case LIFT_CAPTURE_JOINT:
+  snprintf(out,cap,"PRUEBA: GRABANDO (CP)");
+  break;
+ case LIFT_CAPTURE_DRAIN:
+  snprintf(out,cap,"PRUEBA: GRABANDO (guardando)");
+  break;
+ case LIFT_CAPTURE_CLOSED:
+  snprintf(out,cap,"PRUEBA: OK");
+  break;
+ default:
+  snprintf(out,cap,"PRUEBA: ERROR - REINICIAR");
+  break;
+ }
  return 1;
 }
 /* T3260: optional T3258 provider; mark/poll belong to the session/timer.
@@ -127,27 +148,9 @@ int lift_overlay_capture_lines(char *out,size_t cap,uint64_t now_ns){
 extern int lift_off_bench_active(void) __attribute__((weak));
 extern unsigned lift_off_bench_revision(void) __attribute__((weak));
 extern void lift_off_bench_text(char *,size_t,uint64_t) __attribute__((weak));
-static const char* capture_status_text(void) {
- const char* text=lift_r0v3_status_text?lift_r0v3_status_text():"";
- if(lift_off_bench_active && lift_off_bench_active() && strstr(text,"Marcar tramo [A]"))return "";
- return text;
-}
 static unsigned autobench_revision(void) {
  return lift_off_bench_active && lift_off_bench_active() && lift_off_bench_revision
   ? lift_off_bench_revision() : 0;
-}
-static void autobench_append(char *dst,size_t n,uint64_t now_ns) {
- if(!lift_off_bench_active || !lift_off_bench_active() || !lift_off_bench_text)return;
- char raw[128]={0},line[160]={0};lift_off_bench_text(raw,sizeof raw,now_ns/1000000ull);
- const char* measuring="OFF: MIDIENDO ";
- if(!strncmp(raw,measuring,strlen(measuring)))snprintf(line,sizeof line,"Captura en curso %s",raw+strlen(measuring));
- else snprintf(line,sizeof line,"%s",raw);
- size_t used=strlen(dst);
- if(*line && used<n)snprintf(dst+used,n-used,"%s%s",used?"\n":"",line);
- /* Producer completion precedes session/telemetry flush. Only shared closure
-  * certifies the final result; the renderer acks its pre-draw revision. */
- used=strlen(dst);
- if(used<n && (autobench_revision() || lift_capture_exit_error()))snprintf(dst+used,n-used,"\nOFF %s",lift_capture_exit_error()?"Incompleta - ERROR E/S":lift_capture_exit_closed()?"Guardada":"Guardando");
 }
 
 static int config_error(const char *stage,int error,unsigned rc) {
@@ -369,7 +372,11 @@ void lift_overlay_note_disk_read(size_t bytes) { if(bytes) __atomic_fetch_add(&g
 uint64_t lift_overlay_disk_read_bytes(void) { return __atomic_load_n(&g_io_bytes,__ATOMIC_RELAXED); }
 unsigned lift_overlay_selected_row(void) { return __atomic_load_n(&g_open,__ATOMIC_ACQUIRE) ? __atomic_load_n(&g_selected,__ATOMIC_RELAXED) : (unsigned)-1; }
 unsigned lift_overlay_is_open(void) {return __atomic_load_n(&g_open,__ATOMIC_ACQUIRE);}
-unsigned lift_overlay_revision(void) { return __atomic_load_n(&g_revision,__ATOMIC_ACQUIRE) ^ (lift_capture_exit_revision()<<24) ^ (lift_capture_exit_closed()?0x40000000u:0) ^ (lift_r0v3_status_revision?lift_r0v3_status_revision():0) ^ autobench_revision(); }
+unsigned lift_overlay_revision(void) {
+ unsigned job_rev=0;
+ if(lift_jobdump_get_status){char jbuf[64]={0};int jst=lift_jobdump_get_status(jbuf,sizeof jbuf);job_rev=((unsigned)(jst+2)&0xfu)<<16;}
+ return __atomic_load_n(&g_revision,__ATOMIC_ACQUIRE) ^ (lift_capture_exit_revision()<<24) ^ (lift_capture_exit_closed()?0x40000000u:0) ^ (lift_r0v3_status_revision?lift_r0v3_status_revision():0) ^ autobench_revision() ^ job_rev;
+}
 unsigned lift_overlay_hud_mode(void) { return __atomic_load_n(&g_hud,__ATOMIC_ACQUIRE); }
 unsigned lift_overlay_apm_mode(void) { return __atomic_load_n(&g_apm,__ATOMIC_ACQUIRE); }
 void lift_overlay_set_apm_result(int active,unsigned rc) { __atomic_store_n(&g_apm_active,(unsigned)active,__ATOMIC_RELAXED); __atomic_store_n(&g_apm_rc,rc,__ATOMIC_RELEASE); }
@@ -386,50 +393,73 @@ void lift_overlay_present(uint64_t now) {
  }
     __atomic_store_n(&g_present_lock,0,__ATOMIC_RELEASE);
 }
+static void append_line(char *dst,size_t n,const char *line) {
+ if(!dst||!n||!line||!*line)return;
+ size_t used=strlen(dst);
+ if(used<n)snprintf(dst+used,n-used,"%s%s",used?"\n":"",line);
+}
 void lift_overlay_get_hud_lines(char *dst,size_t n) {
- if(lift_overlay_capture_lines(dst,n,runtime_now()))return;
  if(!dst||!n)return;
- static uint64_t last_sample, low, frame, gpu_clock;
- static unsigned shaders, cpu, gpu, emc, clkrc;
- static int b=-1,t=-100000,dock=-1;
+ dst[0]=0;
  uint64_t now=runtime_now();
- if(!last_sample || now-last_sample>=(uint64_t)lift_overlay_refresh_ms()*1000000ull) {
-  last_sample=now; low=__atomic_load_n(&g_low,__ATOMIC_RELAXED); frame=__atomic_load_n(&g_frame,__ATOMIC_RELAXED);
-  shaders=lift_overlay_shader_count?lift_overlay_shader_count():0;
-  b=__atomic_load_n(&g_battery,__ATOMIC_RELAXED); t=__atomic_load_n(&g_temp,__ATOMIC_RELAXED); dock=__atomic_load_n(&g_docked,__ATOMIC_RELAXED);
-  extern void lift_perf_clock_format(char *,size_t); char clocks[160]; lift_perf_clock_format(clocks,sizeof clocks);
-  (void)sscanf(clocks,"clk_cpu_mhz=%u clk_gpu_mhz=%u clk_emc_mhz=%u clk_rc=0x%x",&cpu,&gpu,&emc,&clkrc);
-  gpu_clock=lift_overlay_clk_gpu_mhz();
- }
+ uint64_t frame=__atomic_load_n(&g_frame,__ATOMIC_RELAXED);
  unsigned mode=lift_overlay_hud_mode(),open=__atomic_load_n(&g_open,__ATOMIC_ACQUIRE);
- if(!mode && !open) { snprintf(dst,n,"%s\n%s",capture_status_text(),lift_scene_status_text?lift_scene_status_text():""); autobench_append(dst,n,now); return; }
- unsigned fps=__atomic_load_n(&g_fps,__ATOMIC_RELAXED), apm=lift_overlay_apm_mode(),rc=__atomic_load_n(&g_apm_rc,__ATOMIC_ACQUIRE),active=__atomic_load_n(&g_apm_active,__ATOMIC_RELAXED);
- char bat[24],temp[24];
- if(b<0) snprintf(bat,sizeof(bat),"--"); else snprintf(bat,sizeof(bat),"%d%%",b);
- if(t==-100000) snprintf(temp,sizeof(temp),"--"); else snprintf(temp,sizeof(temp),"%dC",t/1000);
 
- snprintf(dst,n,"%sFPS %.1f %.1fms 1%%LOW %.1f SHADERS(%u)\n%s%s%s%s%s",open?"Menu rapido\n":"",frame?1000000000.0/(double)frame:0.0,(double)frame/1000000.0,low?1000000000.0/(double)low:0.0,shaders,mode==2?(dock<0?"MODE -- ":dock?"DOCK ":"PORTABLE "):"",mode==2?"APM ":"",mode==2?(active==3?"-- ":active==2?"FASTLOAD ":active==1?"TYPE2 ":"NORMAL "):"",mode==2?bat:"",mode==2?temp:"");
- if(mode==2) { size_t used=strlen(dst); if(used<n) snprintf(dst+used,n-used," rc=%08x",rc); }
- { size_t used=strlen(dst); if(used<n)snprintf(dst+used,n-used,"\nCPU %u GPU %u EMC %u MHZ RC %08X",cpu,gpu,emc,clkrc); }
- if(open) {
-  extern uint64_t lift_overlay_clk_gpu_mhz(void);
-  snprintf(dst,n,"Menu rapido\nFPS %.1f %.1fms GPU %lluMHz BAT %s",frame?1000000000.0/(double)frame:0.0,(double)frame/1000000.0,(unsigned long long)gpu_clock,bat);
-  unsigned sel=__atomic_load_n(&g_selected,__ATOMIC_RELAXED), sub=__atomic_load_n(&g_submenu,__ATOMIC_RELAXED); char rows[11+T2624_TRACE][128]={{0}};
-  if(!sub){snprintf(rows[0],128,"Monitor < %s >",mode==0?"Oculto":mode==1?"Basico":"Completo");snprintf(rows[1],128,"Energia < %s > rc %08x",apm==0?"Normal":apm==1?"Alto":"Carga",rc);snprintf(rows[2],128,"Limite FPS < %u >",fps);snprintf(rows[3],128,"%s",lift_off_bench_active && lift_off_bench_active()?"Captura en curso":"Marcar tramo [A]");snprintf(rows[4],128,"Avanzado >");snprintf(rows[5],128,"Por defecto [A]");}
-  else {static const char *names[]={"Espera GPU","Control texturas","Refresco compute","Limpieza memoria","Shaders color","Volcar informe [A]"};for(unsigned i=0;i<6;i++){char val[96]={0};if(i<5 && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(i,val,sizeof val);snprintf(rows[i],128,"%s %s",names[i],val);}}
+ char job_line[128]={0};
+ int job_active=0;
+ if(lift_jobdump_get_status){
+  char jbuf[96]={0};
+  int jst=lift_jobdump_get_status(jbuf,sizeof jbuf);
+  jbuf[sizeof(jbuf)-1]=0;
+  for(size_t i=0;jbuf[i];i++)if(jbuf[i]=='\n'||jbuf[i]=='\r')jbuf[i]=' ';
+  const char *jlabel=(jst==2)?"OK":(jst==1)?"GRABANDO":(jst<0)?"ERROR - REINICIAR":"ESPERA";
+  job_active=(jst!=0);
+  if(jbuf[0])snprintf(job_line,sizeof job_line,"CAPTURA: %s (%.48s)",jlabel,jbuf);
+  else snprintf(job_line,sizeof job_line,"CAPTURA: %s",jlabel);
+ }
+
+ char cap_line[128]={0};
+ int has_cap=lift_overlay_capture_lines(cap_line,sizeof cap_line,now);
+ if(!has_cap){
+  if(lift_capture_exit_error()){
+   const char *stage=lift_capture_exit_error_stage();
+   if(stage&&*stage)snprintf(cap_line,sizeof cap_line,"PRUEBA: ERROR - REINICIAR (%.40s)",stage);
+   else snprintf(cap_line,sizeof cap_line,"PRUEBA: ERROR - REINICIAR");
+   has_cap=1;
+  } else if(lift_off_bench_active&&lift_off_bench_active()){
+   snprintf(cap_line,sizeof cap_line,"PRUEBA: GRABANDO");
+   has_cap=1;
+  }
+ }
+
+ if(!mode&&!open&&!has_cap&&!job_active)return;
+
+ if(has_cap)append_line(dst,n,cap_line);
+ else append_line(dst,n,"PRUEBA: ESPERA");
+
+ if(job_line[0])append_line(dst,n,job_line);
+
+ char perf_line[64];
+ double ms=(double)frame/1000000.0;
+ double fps=frame?1000000000.0/(double)frame:0.0;
+ snprintf(perf_line,sizeof perf_line,"%.1f ms/pub (%.1f FPS)",ms,fps);
+ append_line(dst,n,perf_line);
+
+ if(open){
+  unsigned fps_lim=__atomic_load_n(&g_fps,__ATOMIC_RELAXED),apm=lift_overlay_apm_mode(),rc=__atomic_load_n(&g_apm_rc,__ATOMIC_ACQUIRE);
+  unsigned sel=__atomic_load_n(&g_selected,__ATOMIC_RELAXED),sub=__atomic_load_n(&g_submenu,__ATOMIC_RELAXED);
+  char rows[11+T2624_TRACE][128]={{0}};
+  if(!sub){snprintf(rows[0],128,"Monitor < %s >",mode==0?"Oculto":mode==1?"Basico":"Completo");snprintf(rows[1],128,"Energia < %s > rc %08x",apm==0?"Normal":apm==1?"Alto":"Carga",rc);snprintf(rows[2],128,"Limite FPS < %u >",fps_lim);snprintf(rows[3],128,"%s",lift_off_bench_active&&lift_off_bench_active()?"Captura en curso":"Marcar tramo [A]");snprintf(rows[4],128,"Avanzado >");snprintf(rows[5],128,"Por defecto [A]");}
+  else {static const char *names[]={"Espera GPU","Control texturas","Refresco compute","Limpieza memoria","Shaders color","Volcar informe [A]"};for(unsigned i=0;i<6;i++){char val[96]={0};if(i<5&&lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(i,val,sizeof val);snprintf(rows[i],128,"%s %s",names[i],val);}}
   if(sub)snprintf(rows[6],128,"Refresco del monitor < %s s >",lift_overlay_refresh_ms()==500?"0,5":lift_overlay_refresh_ms()==2000?"2":"1");
   if(sub){char val[96]={0};if(lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(7,val,sizeof val);snprintf(rows[7],128,"Capturar progreso GPU [A] %s",val);}
-  if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(8,rows[8],128);
-  if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(9,rows[9],128);
+  if(sub&&lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(8,rows[8],128);
+  if(sub&&lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(9,rows[9],128);
   if(sub)lift_overlay_resolution_line(rows[10],128,__atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE),g_resolution_applied);
   overlay_menu_rows(dst,n,rows,sub,sel);
-  size_t used;
-  if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR config no guardada; reintente cambio");}
-  if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR perfil rechazado; ver log");}
+  if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE))append_line(dst,n,"ERROR config no guardada; reintente cambio");
+  if(sub&&__atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE))append_line(dst,n,"ERROR perfil rechazado; ver log");
  }
- {const char* scene=lift_scene_status_text?lift_scene_status_text():"";size_t used=strlen(dst);if(*scene&&used<n)snprintf(dst+used,n-used,"\n%s",scene);}
- {const char* capture=capture_status_text();size_t used=strlen(dst);if(*capture&&used<n)snprintf(dst+used,n-used,"\n%s",capture);}
- autobench_append(dst,n,now);
 }
 
 void lift_overlay_sample_system(void) {
