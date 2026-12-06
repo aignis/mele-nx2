@@ -22,6 +22,7 @@ extern int lift_log_fd(void);
 /* Leave ample room for the formatter and the libnx exception entry itself. */
 alignas(16) u8 __nx_exception_stack[0x20000];
 u64 __nx_exception_stack_size = sizeof(__nx_exception_stack);
+u32 __nx_exception_ignoredebug = 1;
 
 static ThreadExceptionDump g_dump;
 static volatile int g_in_handler;

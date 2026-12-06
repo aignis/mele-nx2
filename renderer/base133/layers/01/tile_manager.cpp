@@ -17,6 +17,9 @@
 #include <magic_enum/magic_enum.hpp>
 #include <vk_mem_alloc.h>
 
+extern "C" void lift_terminal_values(const char* event, uint64_t a, uint64_t b, uint64_t c,
+                                     uint64_t d) __attribute__((weak));
+
 namespace VideoCore {
 
 struct TilingInfo {
@@ -175,15 +178,39 @@ vk::Pipeline TileManager::GetTilingPipeline(const ImageInfo& info, bool is_tiler
         defines.emplace_back(fmt::format("IS_TILER=1"));
     }
 
+    static int t3728_thin1d8_logged = 0;
+    const bool trace_thin1d8 =
+        !is_tiler && info.tile_mode == AmdGpu::TileMode::Thin1DThin && info.num_bits == 8 &&
+        lift_terminal_values != nullptr &&
+        __atomic_exchange_n(&t3728_thin1d8_logged, 1, __ATOMIC_ACQ_REL) == 0;
+    if (trace_thin1d8) {
+        lift_terminal_values("t3728_thin1d8_compile_enter", pl_id, info.num_bits,
+                             u64(info.array_mode), u64(micro_tile_mode));
+    }
+
     const auto& module = Vulkan::Compile(HostShaders::TILING_COMP,
                                          vk::ShaderStageFlagBits::eCompute, device, defines);
+    const uint64_t module_handle =
+        static_cast<uint64_t>(reinterpret_cast<uintptr_t>(static_cast<VkShaderModule>(module)));
+    if (trace_thin1d8) {
+        lift_terminal_values("t3728_thin1d8_compile_leave", pl_id, module_handle, defines.size(),
+                             0);
+    }
     const auto module_name = fmt::format("{}_{} {}", magic_enum::enum_name(info.tile_mode),
                                          info.num_bits, is_tiler ? "tiler" : "detiler");
     LOG_INFO(Render_Vulkan, "Compiling shader {}", module_name);
     for (const auto& def : defines) {
         LOG_INFO(Render_Vulkan, "#define {}", def);
     }
+    if (trace_thin1d8) {
+        const uint64_t device_handle =
+            static_cast<uint64_t>(reinterpret_cast<uintptr_t>(static_cast<VkDevice>(device)));
+        lift_terminal_values("t3728_thin1d8_setname_enter", pl_id, module_handle, device_handle, 0);
+    }
     Vulkan::SetObjectName(device, module, module_name);
+    if (trace_thin1d8) {
+        lift_terminal_values("t3728_thin1d8_setname_leave", pl_id, module_handle, 0, 0);
+    }
     const vk::PipelineShaderStageCreateInfo shader_ci = {
         .stage = vk::ShaderStageFlagBits::eCompute,
         .module = module,
@@ -193,8 +220,21 @@ vk::Pipeline TileManager::GetTilingPipeline(const ImageInfo& info, bool is_tiler
         .stage = shader_ci,
         .layout = *pl_layout,
     };
+    if (trace_thin1d8) {
+        const uint64_t layout_handle = static_cast<uint64_t>(
+            reinterpret_cast<uintptr_t>(static_cast<VkPipelineLayout>(*pl_layout)));
+        lift_terminal_values("t3728_thin1d8_pipeline_enter", pl_id, module_handle, layout_handle,
+                             0);
+    }
     auto [result, pipeline] =
         device.createComputePipelineUnique(VK_NULL_HANDLE, compute_pipeline_ci);
+    if (trace_thin1d8) {
+        const uint64_t pipeline_handle = static_cast<uint64_t>(
+            reinterpret_cast<uintptr_t>(static_cast<VkPipeline>(*pipeline)));
+        lift_terminal_values("t3728_thin1d8_pipeline_leave", pl_id,
+                             static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(result))),
+                             pipeline_handle, 0);
+    }
     ASSERT_MSG(result == vk::Result::eSuccess, "Detiler pipeline creation failed {}",
                vk::to_string(result));
     tiling_pipelines[pl_id] = std::move(pipeline);
