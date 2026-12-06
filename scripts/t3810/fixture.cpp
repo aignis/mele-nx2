@@ -2,7 +2,7 @@
 #include "t3810_fn_profile.h"
 #include <cassert>
 #include <cstdint>
-#include <string>
+#include <cstring>
 #include <sys/syscall.h>
 #include <thread>
 #include <unistd.h>
@@ -107,7 +107,7 @@ DEFINE_FN(11)
 
 __attribute__((no_instrument_function)) int main(int argc, char** argv) {
   assert(argc == 3);
-  const std::string mode = argv[2];
+  const char* mode = argv[2];
   g_owner_tid = uint64_t(syscall(SYS_gettid));
   T3810::injected = fake_clock;
 
@@ -115,7 +115,7 @@ __attribute__((no_instrument_function)) int main(int argc, char** argv) {
   fn_c();
   assert(g_clock_reads == 0);
 
-  if (mode == "off") {
+  if (std::strcmp(mode, "off") == 0) {
     r0fn_begin(argv[1]);
     fn_a(0);
     fn_waits_and_driver();
@@ -128,21 +128,21 @@ __attribute__((no_instrument_function)) int main(int argc, char** argv) {
   r0fn_configure(1);
   r0fn_begin(argv[1]);
 
-  if (mode == "nesting") {
+  if (std::strcmp(mode, "nesting") == 0) {
     fn_a(0);
-  } else if (mode == "waits") {
+  } else if (std::strcmp(mode, "waits") == 0) {
     fn_waits_and_driver();
-  } else if (mode == "pause_resume") {
+  } else if (std::strcmp(mode, "pause_resume") == 0) {
     fn_pause_test();
-  } else if (mode == "foreign_thread") {
+  } else if (std::strcmp(mode, "foreign_thread") == 0) {
     fn_c();
     std::thread t([]() {
       fn_b();
     });
     t.join();
-  } else if (mode == "overflow_stack") {
+  } else if (std::strcmp(mode, "overflow_stack") == 0) {
     fn_recurse(8);
-  } else if (mode == "overflow_table") {
+  } else if (std::strcmp(mode, "overflow_table") == 0) {
     fn_table_0(); fn_table_1(); fn_table_2(); fn_table_3();
     fn_table_4(); fn_table_5(); fn_table_6(); fn_table_7();
     fn_table_8(); fn_table_9(); fn_table_10(); fn_table_11();
@@ -151,7 +151,7 @@ __attribute__((no_instrument_function)) int main(int argc, char** argv) {
   }
 
   r0fn_end();
-  assert(r0fn_closed_ok() == 1 || mode.rfind("overflow_", 0) == 0);
+  assert(r0fn_closed_ok() == 1 || std::strncmp(mode, "overflow_", 9) == 0);
 
   // Disabled again after r0fn_end().
   const uint64_t reads_after = g_clock_reads;

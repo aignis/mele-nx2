@@ -22,7 +22,6 @@ base_flags = [
     '-pthread',
     '-DR0V3_TEST',
     '-DR0FN_STANDALONE',
-    '-D_GLIBCXX_EXTERN_TEMPLATE=0',
     '-nostdinc++',
     '-isystem', str(inc),
     '-isystem', str(inc / 'aarch64-linux-gnu'),
@@ -45,6 +44,7 @@ def build_elf(tag: str, extra_defs: list[str]) -> Path:
     p2 = subprocess.run(cmd_pr, capture_output=True, text=True)
     (O / f'compile_pr_{tag}.log').write_text(p2.stdout + p2.stderr)
     assert p2.returncode == 0, p2.stderr
+    # fn_profile.cpp uses no libstdc++ symbols; libstdc++.a + -pthread are needed only for std::thread in fixture.cpp.
     link = ['aarch64-linux-gnu-gcc', '-pthread', str(fx_obj), str(pr_obj), libstdcxx, '-lm', '-o', str(elf)]
     subprocess.run(link, check=True)
     return elf
