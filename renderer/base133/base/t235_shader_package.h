@@ -18,6 +18,9 @@ inline std::filesystem::path package;
 inline std::set<std::string> files;
 inline void Open(const void* profile,size_t size) {
  package.clear();files.clear();
+ (void)profile;(void)size;
+ std::fprintf(stderr,"T235_PACKAGE disabled\n");
+ return;
 #if defined(__SWITCH__) && !defined(T235_PACKAGE_HOST_TEST)
  const char* root="sdmc:/switch/me1-shader-package";
 #else
