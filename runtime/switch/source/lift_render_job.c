@@ -8,6 +8,9 @@
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef __SWITCH__
+#include <switch.h>
+#endif
 #endif
 
 #define LIFT_RENDER_MAX_SPANS 256u   /* streams per frame; generous (a UE3 frame submits a handful) */
@@ -25,11 +28,17 @@ static uint64_t g_guest_size;
 #define JOBDUMP_MAX_RANGES 16384u
 #define JOBDUMP_SHADER_BYTES (1u << 20)
 #define JOBDUMP_POINTER_BYTES (1u << 16)
+#define JOBDUMP_CHUNK_BYTES (1u << 20)
+#define JOBDUMP_LOG_STEP_BYTES (256ULL << 20)
 typedef struct JobDumpRange { uint64_t addr, size; } JobDumpRange;
 extern uint64_t me1_heap_top(void) __attribute__((weak));
 extern uint64_t me1_direct_top(void) __attribute__((weak));
 extern void lift_session_log_line(const char *line) __attribute__((weak));
 extern void lift_terminal_record(const char *event, const void *payload, size_t length) __attribute__((weak));
+#ifndef __SWITCH__
+extern int lift_jobdump_query_memory(uintptr_t ptr, uint64_t *region_base,
+                                     uint64_t *region_size, int *readable) __attribute__((weak));
+#endif
 static void count_pm4(const uint8_t *guest, uint64_t size, uint64_t addr, uint64_t dwords, int depth,
                       uint32_t *pkts, uint32_t *draws, uint32_t *disp);
 
@@ -243,6 +252,86 @@ static int jobdump_range_cmp(const void *a, const void *b) {
 }
 
 static JobDumpRange g_jobdump_ranges[JOBDUMP_MAX_RANGES];
+static JobDumpRange g_jobdump_filtered[JOBDUMP_MAX_RANGES];
+
+static int jobdump_query_mem(uintptr_t ptr, uint64_t *region_base,
+                             uint64_t *region_size, int *readable) {
+#ifdef __SWITCH__
+    MemoryInfo mi;
+    u32 page_info = 0;
+    Result rc = svcQueryMemory(&mi, &page_info, (u64)ptr);
+    if (R_FAILED(rc) || mi.size == 0 || (uint64_t)ptr < mi.addr) return 0;
+    *region_base = mi.addr;
+    *region_size = mi.size;
+    *readable = (mi.perm & Perm_R) ? 1 : 0;
+    return 1;
+#else
+    if (lift_jobdump_query_memory) {
+        return lift_jobdump_query_memory(ptr, region_base, region_size, readable);
+    }
+    return 0;
+#endif
+}
+
+static int jobdump_filter_readable(JobDumpRange *ranges, uint32_t *nranges, uint64_t flip) {
+#ifndef __SWITCH__
+    if (!lift_jobdump_query_memory) return 1;
+#endif
+    uint32_t in_count = *nranges;
+    uint32_t out_count = 0;
+    uint32_t holes = 0;
+    uint64_t skipped_bytes = 0;
+
+    for (uint32_t i = 0; i < in_count; ++i) {
+        uint64_t cur = ranges[i].addr;
+        const uint64_t end = cur + ranges[i].size;
+        while (cur < end) {
+            const uintptr_t ptr = (uintptr_t)g_guest + (uintptr_t)cur;
+            if ((uint64_t)ptr < (uint64_t)(uintptr_t)g_guest) {
+                holes++;
+                skipped_bytes += end - cur;
+                break;
+            }
+            uint64_t base = 0, rsize = 0;
+            int readable = 0;
+            if (!jobdump_query_mem(ptr, &base, &rsize, &readable) ||
+                rsize == 0 || (uint64_t)ptr < base || (uint64_t)ptr - base >= rsize) {
+                holes++;
+                skipped_bytes += end - cur;
+                break;
+            }
+            const uint64_t avail = rsize - ((uint64_t)ptr - base);
+            uint64_t step = end - cur;
+            if (avail < step) step = avail;
+            if (readable) {
+                if (out_count > 0 &&
+                    g_jobdump_filtered[out_count - 1].addr + g_jobdump_filtered[out_count - 1].size == cur) {
+                    g_jobdump_filtered[out_count - 1].size += step;
+                } else {
+                    if (out_count >= JOBDUMP_MAX_RANGES) {
+                        jobdump_logf("jobdump_filter", "error=overflow flip=%llu in=%u out=%u",
+                                     (unsigned long long)flip, in_count, out_count);
+                        return 0;
+                    }
+                    g_jobdump_filtered[out_count++] = (JobDumpRange){cur, step};
+                }
+            } else {
+                holes++;
+                skipped_bytes += step;
+            }
+            cur += step;
+        }
+    }
+
+    if (out_count > 0) {
+        memcpy(ranges, g_jobdump_filtered, (size_t)out_count * sizeof(ranges[0]));
+    }
+    *nranges = out_count;
+    jobdump_logf("jobdump_filter", "flip=%llu before=%u after=%u holes=%u skipped=%llu",
+                 (unsigned long long)flip, in_count, out_count, holes,
+                 (unsigned long long)skipped_bytes);
+    return 1;
+}
 
 static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t span_count) {
 #ifndef ME1_SWITCH_JOBDUMP
@@ -324,6 +413,23 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
     nranges = merged;
     jobdump_logf("jobdump_write", "ranges_merged flip=%llu nranges=%u", (unsigned long long)flip, nranges);
 
+    if (!jobdump_filter_readable(ranges, &nranges, flip)) {
+        jobdump_set_statusf(-1, "error: range_overflow_filter");
+        jobdump_logf("jobdump_write", "error=range_overflow_filter flip=%llu nranges=%u",
+                     (unsigned long long)flip, nranges);
+        return;
+    }
+    if (nranges == 0) {
+        jobdump_set_statusf(-1, "error: no_readable_ranges");
+        jobdump_logf("jobdump_write", "error=no_readable_ranges flip=%llu", (unsigned long long)flip);
+        return;
+    }
+
+    uint64_t total_bytes = 0;
+    for (uint32_t i = 0; i < nranges; ++i) total_bytes += ranges[i].size;
+    const double total_mb = (double)total_bytes / (1024.0 * 1024.0);
+    jobdump_set_statusf(1, "0.0/%.1f MB", total_mb);
+
     char path[1024];
 #ifdef ME1_SWITCH_JOBDUMP
     snprintf(path, sizeof(path), "sdmc:/me1/r0-normandy.me1cap");
@@ -345,22 +451,57 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
         printf("JOBDUMP flip=%llu error=open_failed errno=%d\n", (unsigned long long)flip, err);
         return;
     }
+    (void)setvbuf(f, NULL, _IONBF, 0);
+    int write_err = 0;
     const uint32_t header[6] = {0x4631454d, 0x454d4152, 1, span_count, nranges, 0};
     int ok = fwrite(header, sizeof(header), 1, f) == 1;
+    if (!ok) write_err = errno;
     for (uint32_t i = 0; ok && i < span_count; ++i) {
         const uint64_t submit[4] = {spans[i].addr, (uint64_t)spans[i].dwords * 4, 0, 0};
         ok = fwrite(submit, sizeof(submit), 1, f) == 1;
+        if (!ok) write_err = errno;
     }
     uint64_t bytes = 0;
+    uint64_t next_log_bytes = JOBDUMP_LOG_STEP_BYTES;
     for (uint32_t i = 0; ok && i < nranges; ++i) {
-        const uint64_t range[2] = {ranges[i].addr, ranges[i].size};
-        ok = fwrite(range, sizeof(range), 1, f) == 1 &&
-             fwrite(g_guest + ranges[i].addr, 1, (size_t)ranges[i].size, f) == ranges[i].size;
-        bytes += ranges[i].size;
+        const uint64_t raddr = ranges[i].addr;
+        const uint64_t rsize = ranges[i].size;
+        jobdump_logf("jobdump_range", "idx=%u/%u addr=0x%llx size=%llu",
+                     i, nranges, (unsigned long long)raddr, (unsigned long long)rsize);
+        const uint64_t range[2] = {raddr, rsize};
+        if (fwrite(range, sizeof(range), 1, f) != 1) {
+            write_err = errno;
+            ok = 0;
+            break;
+        }
+        uint64_t off = 0;
+        while (off < rsize) {
+            const size_t chunk = (rsize - off > JOBDUMP_CHUNK_BYTES)
+                ? JOBDUMP_CHUNK_BYTES : (size_t)(rsize - off);
+            const size_t wrote = fwrite(g_guest + raddr + off, 1, chunk, f);
+            bytes += wrote;
+            if (wrote != chunk) {
+                write_err = errno;
+                ok = 0;
+                break;
+            }
+            off += chunk;
+            const double done_mb = (double)bytes / (1024.0 * 1024.0);
+            jobdump_set_statusf(1, "%.1f/%.1f MB", done_mb, total_mb);
+            if (bytes >= next_log_bytes) {
+                jobdump_logf("jobdump_progress", "bytes=%llu/%llu mb=%.1f/%.1f",
+                             (unsigned long long)bytes, (unsigned long long)total_bytes,
+                             done_mb, total_mb);
+                while (next_log_bytes <= bytes) next_log_bytes += JOBDUMP_LOG_STEP_BYTES;
+            }
+        }
     }
-    if (fclose(f) != 0) ok = 0;
+    if (fclose(f) != 0) {
+        if (ok) write_err = errno;
+        ok = 0;
+    }
     if (!ok) {
-        int err = errno;
+        int err = write_err ? write_err : errno;
         jobdump_set_statusf(-1, "error: write_failed errno=%d", err);
         jobdump_logf("jobdump_write", "error=write_failed errno=%d flip=%llu bytes=%llu path=%s",
                      err, (unsigned long long)flip, (unsigned long long)bytes, path);
