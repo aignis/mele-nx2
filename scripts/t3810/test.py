@@ -94,88 +94,119 @@ for mode, elf in cases:
     dest = O / f'{mode}-{run_id}-{tag}'
     out = Path(str(dest) + '.fn_profile.json')
     assert not out.exists()
-    p = subprocess.run(
-        ['qemu-aarch64-static', '-cpu', 'cortex-a53', '-L', '/usr/aarch64-linux-gnu', str(elf), str(dest), mode],
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    (O / f'{mode}.log').write_text(p.stdout + p.stderr)
-    assert p.returncode == 0, p.stderr
+    d = None
+    try:
+        p = subprocess.run(
+            ['qemu-aarch64-static', '-cpu', 'cortex-a53', '-L', '/usr/aarch64-linux-gnu', str(elf), str(dest), mode],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        (O / f'{mode}.log').write_text(p.stdout + p.stderr)
+        assert p.returncode == 0, f'rc={p.returncode}: {p.stderr}'
 
-    if mode == 'off':
-        assert not out.exists()
-        rows.append(dict(mode=mode, status='PASS'))
+        if mode == 'off':
+            assert not out.exists(), f'unexpected output file {out}'
+            rows.append(dict(mode=mode, status='PASS'))
+            print('PASS', mode, flush=True)
+            continue
+
+        d = json.loads(out.read_text())
+        assert_reconciled(d)
+        assert d['clock']['cpu'] != d['clock']['wall'], f"clocks must differ: {d['clock']}"
+
+        if mode == 'nesting':
+            assert d['complete'] is True, f"expected complete=True, got {d['complete']}"
+            fns = sorted(d['functions'], key=lambda r: r['self']['cpu_ticks'], reverse=True)
+            assert len(fns) == 3, f'expected 3 functions, got {len(fns)}'
+            assert fns[0]['calls'] == 2 and fns[0]['self']['cpu_ticks'] == 240 and fns[0]['self']['wall_ns'] == 480, (
+                f"expected fn0 calls=2 cpu=240 wall=480, got {fns[0]}"
+            )
+            assert fns[1]['calls'] == 1 and fns[1]['self']['cpu_ticks'] == 50 and fns[1]['self']['wall_ns'] == 100, (
+                f"expected fn1 calls=1 cpu=50 wall=100, got {fns[1]}"
+            )
+            assert fns[2]['calls'] == 1 and fns[2]['self']['cpu_ticks'] == 30 and fns[2]['self']['wall_ns'] == 60, (
+                f"expected fn2 calls=1 cpu=30 wall=60, got {fns[2]}"
+            )
+            assert d['hook_cost']['cpu_ticks'] > 0, f"expected hook_cost.cpu_ticks > 0, got {d['hook_cost']}"
+            assert d['hook_cost']['wall_ns'] > d['hook_cost']['cpu_ticks'], (
+                f"expected hook_cost.wall_ns > cpu_ticks, got {d['hook_cost']}"
+            )
+
+        elif mode == 'waits':
+            assert d['complete'] is True, f"expected complete=True, got {d['complete']}"
+            assert d['waits']['wait_reg_mem']['calls'] == 1, d['waits']
+            assert d['waits']['wait_reg_mem']['wall_ns'] >= 1000, d['waits']
+            assert d['waits']['wait_reg_mem']['cpu_ticks'] < d['waits']['wait_reg_mem']['wall_ns'], d['waits']
+            assert d['waits']['scheduler_wait']['calls'] == 1, d['waits']
+            assert d['waits']['queue_flush']['calls'] == 1, d['waits']
+            assert d['driver_cost']['calls'] == 1, d['driver_cost']
+            assert d['driver_cost']['cpu_ticks'] >= 80, d['driver_cost']
+            assert d['driver_cost']['wall_ns'] >= 160, d['driver_cost']
+            wait_fns = [f for f in d['functions'] if f['wait']['cpu_ticks'] > 0]
+            drv_fns = [f for f in d['functions'] if f['driver']['cpu_ticks'] > 0]
+            assert len(wait_fns) >= 1 and any(f['self']['cpu_ticks'] == 0 for f in wait_fns), wait_fns
+            assert len(drv_fns) >= 1 and any(f['self']['cpu_ticks'] == 0 and f['driver']['cpu_ticks'] >= 80 for f in drv_fns), drv_fns
+
+        elif mode == 'pause_resume':
+            assert d['complete'] is True, f"expected complete=True, got {d['complete']}"
+            assert d['gap']['cpu_ticks'] >= 500, d['gap']
+            assert d['gap']['wall_ns'] >= 5000, d['gap']
+            self_cpu = sum(f['self']['cpu_ticks'] for f in d['functions'])
+            assert self_cpu == 40, f'expected self_cpu=40, got {self_cpu}'
+
+        elif mode == 'foreign_thread':
+            assert d['complete'] is True, f"expected complete=True, got {d['complete']}"
+            assert len(d['foreign_threads']) == 1, d['foreign_threads']
+            assert d['foreign_threads'][0]['calls'] >= 2, d['foreign_threads']
+            assert d['foreign_threads'][0]['cpu_ticks'] is None, d['foreign_threads']
+            assert len(d['functions']) == 1, d['functions']
+
+        elif mode == 'overflow_stack':
+            assert d['complete'] is False, f"expected complete=False, got {d['complete']}"
+            assert d['overflow'] is True, d['overflow']
+            assert d['stack_overflow'] is True, d['stack_overflow']
+            assert d['stack_underflow'] is False, d['stack_underflow']
+            assert d['stack_mismatch'] is False, d['stack_mismatch']
+            assert d['overflow_counts']['stack_depth_calls'] == 4, d['overflow_counts']
+
+        elif mode == 'overflow_table':
+            assert d['complete'] is False, f"expected complete=False, got {d['complete']}"
+            assert d['overflow'] is True, d['overflow']
+            assert d['table_overflow'] is True, d['table_overflow']
+            assert d['overflow_counts']['table_full_calls'] > 0, d['overflow_counts']
+            assert d['overflow_fn']['calls'] > 0, d['overflow_fn']
+            assert len(d['functions']) <= 8, len(d['functions'])
+
+        rows.append(dict(
+            mode=mode,
+            status='PASS',
+            complete=d['complete'],
+            functions=len(d['functions']),
+            evidence=str(out),
+            sha256=hashlib.sha256(out.read_bytes()).hexdigest(),
+        ))
         print('PASS', mode, flush=True)
-        continue
+    except Exception as exc:
+        row = dict(
+            mode=mode,
+            status='FAIL',
+            error=str(exc),
+            evidence=str(out) if out.exists() else None,
+        )
+        if d is not None:
+            row['actual_summary'] = dict(
+                complete=d.get('complete'),
+                functions=d.get('functions'),
+                hook_cost=d.get('hook_cost'),
+                unattributed=d.get('unattributed'),
+                gap=d.get('gap'),
+            )
+        rows.append(row)
+        print('FAIL', mode, exc, flush=True)
 
-    d = json.loads(out.read_text())
-    assert_reconciled(d)
-    assert d['clock']['cpu'] != d['clock']['wall']
-
-    if mode == 'nesting':
-        assert d['complete'] is True
-        fns = sorted(d['functions'], key=lambda r: r['self']['cpu_ticks'], reverse=True)
-        assert len(fns) == 3
-        assert fns[0]['calls'] == 2 and fns[0]['self']['cpu_ticks'] == 240 and fns[0]['self']['wall_ns'] == 480
-        assert fns[1]['calls'] == 1 and fns[1]['self']['cpu_ticks'] == 50 and fns[1]['self']['wall_ns'] == 100
-        assert fns[2]['calls'] == 1 and fns[2]['self']['cpu_ticks'] == 30 and fns[2]['self']['wall_ns'] == 60
-        assert d['hook_cost']['cpu_ticks'] > 0
-        assert d['hook_cost']['wall_ns'] > d['hook_cost']['cpu_ticks']
-
-    elif mode == 'waits':
-        assert d['complete'] is True
-        assert d['waits']['wait_reg_mem']['calls'] == 1
-        assert d['waits']['wait_reg_mem']['wall_ns'] >= 1000
-        assert d['waits']['wait_reg_mem']['cpu_ticks'] < d['waits']['wait_reg_mem']['wall_ns']
-        assert d['waits']['scheduler_wait']['calls'] == 1
-        assert d['waits']['queue_flush']['calls'] == 1
-        assert d['driver_cost']['calls'] == 1
-        assert d['driver_cost']['cpu_ticks'] >= 80
-        assert d['driver_cost']['wall_ns'] >= 160
-        wait_fns = [f for f in d['functions'] if f['wait']['cpu_ticks'] > 0]
-        drv_fns = [f for f in d['functions'] if f['driver']['cpu_ticks'] > 0]
-        assert len(wait_fns) >= 1 and any(f['self']['cpu_ticks'] == 0 for f in wait_fns)
-        assert len(drv_fns) >= 1 and any(f['self']['cpu_ticks'] == 0 and f['driver']['cpu_ticks'] >= 80 for f in drv_fns)
-
-    elif mode == 'pause_resume':
-        assert d['complete'] is True
-        assert d['gap']['cpu_ticks'] >= 500
-        assert d['gap']['wall_ns'] >= 5000
-        assert sum(f['self']['cpu_ticks'] for f in d['functions']) == 40
-
-    elif mode == 'foreign_thread':
-        assert d['complete'] is True
-        assert len(d['foreign_threads']) == 1
-        assert d['foreign_threads'][0]['calls'] >= 2
-        assert d['foreign_threads'][0]['cpu_ticks'] is None
-        assert len(d['functions']) == 1
-
-    elif mode == 'overflow_stack':
-        assert d['complete'] is False
-        assert d['overflow'] is True
-        assert d['stack_overflow'] is True
-        assert d['stack_underflow'] is False
-        assert d['stack_mismatch'] is False
-        assert d['overflow_counts']['stack_depth_calls'] == 4
-
-    elif mode == 'overflow_table':
-        assert d['complete'] is False
-        assert d['overflow'] is True
-        assert d['table_overflow'] is True
-        assert d['overflow_counts']['table_full_calls'] > 0
-        assert d['overflow_fn']['calls'] > 0
-        assert len(d['functions']) <= 8
-
-    rows.append(dict(
-        mode=mode,
-        status='PASS',
-        complete=d['complete'],
-        functions=len(d['functions']),
-        evidence=str(out),
-        sha256=hashlib.sha256(out.read_bytes()).hexdigest(),
-    ))
-    print('PASS', mode, flush=True)
-
-(O / 'test.json').write_text(json.dumps(dict(status='PASS_QEMU', rows=rows), indent=2) + '\n')
-print('ALL_PASS', len(rows))
+all_pass = all(r['status'] == 'PASS' for r in rows)
+(O / 'test.json').write_text(json.dumps(dict(status='PASS_QEMU' if all_pass else 'FAIL_QEMU', rows=rows), indent=2) + '\n')
+print('ALL_PASS' if all_pass else 'HAS_FAILURES', len(rows))
+if not all_pass:
+    raise SystemExit(1)

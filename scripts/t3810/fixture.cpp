@@ -17,10 +17,12 @@ uint64_t g_owner_tid = 0;
 T3157::Point fake_clock() noexcept __attribute__((no_instrument_function));
 T3157::Point fake_clock() noexcept {
   ++g_clock_reads;
-  // Every clock read advances slightly to simulate non-zero hook/read cost,
-  // with distinct CPU vs wall rates.
-  g_cpu += 2;
-  g_wall += 5;
+  // Advance only on hook-exit reads (odd reads >= 3) so hook overhead lands in
+  // hook_cost without charging clock-read latency to the active function.
+  if (g_clock_reads >= 3 && (g_clock_reads % 2) == 1) {
+    g_cpu += 2;
+    g_wall += 5;
+  }
   return {g_cpu, g_wall, 1000000000ULL, g_owner_tid, 0};
 }
 
