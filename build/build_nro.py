@@ -7,6 +7,16 @@ def load(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
 def save(p,x):Path(p).write_text(json.dumps(x,indent=2)+'\n')
 def sha(p):
  with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+RENDERER_TIERS=('layers/01','layers/02','layers/03','layers/04','layers/05','layers/06','layers/08','layers/09','base','fallback-f952')
+def header_shadowed(source_root,git_path):
+ prefix='renderer/base133/'
+ if not git_path.startswith(prefix):return False
+ rest=git_path[len(prefix):]
+ for idx,tier in enumerate(RENDERER_TIERS):
+  if rest.startswith(tier+'/'):
+   rel=rest[len(tier)+1:]
+   return any((source_root/prefix/higher/rel).exists() for higher in RENDERER_TIERS[:idx])
+ return False
 
 
 def parse_variants(raw):
@@ -50,7 +60,7 @@ def main():
    records=r['sources']+r['headers']+[t['script'] for t in r.get('transformations',[]) if t.get('script')]
    for x in records:
     if digest(x['local_path'])!=x['sha256_after'] or x['sha256_before']!=x['sha256_after']:return False
-    if x['origin']=='git' and (x['git_blob_sha256']!=x['sha256_after'] or digest(B/'source'/x['git_path'])!=x['sha256_after']):return False
+    if x['origin']=='git' and (header_shadowed(B/'source',x['git_path']) or x['git_blob_sha256']!=x['sha256_after'] or digest(B/'source'/x['git_path'])!=x['sha256_after']):return False
    return True
   except (OSError,KeyError,ValueError):return False
  for variant in selected:

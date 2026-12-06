@@ -3,6 +3,16 @@ import argparse, hashlib, io, json, shlex, subprocess, sys, tarfile
 from pathlib import Path
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+RENDERER_TIERS = ('layers/01', 'layers/02', 'layers/03', 'layers/04', 'layers/05', 'layers/06', 'layers/08', 'layers/09', 'base', 'fallback-f952')
+def header_shadowed(source_root, git_path):
+    prefix = 'renderer/base133/'
+    if not git_path.startswith(prefix): return False
+    rest = git_path[len(prefix):]
+    for idx, tier in enumerate(RENDERER_TIERS):
+        if rest.startswith(tier + '/'):
+            rel = rest[len(tier) + 1:]
+            return any((source_root / prefix / higher / rel).exists() for higher in RENDERER_TIERS[:idx])
+    return False
 def read(p): return json.loads(Path(p).read_text())
 def save(p, x): Path(p).write_text(json.dumps(x, indent=2)+'\n')
 def esc(s): return str(s).replace('$', '$$').replace(' ', '$ ').replace(':', '$:')
@@ -137,6 +147,7 @@ def main():
             valid = valid and content(previous_receipt['toolchain']['compiler_realpath']) == previous_receipt['toolchain']['compiler_sha256']
             for record in previous_receipt['sources']+previous_receipt['headers']:
                 if record['origin'] != 'git': valid = False; break
+                if header_shadowed(s, record['git_path']): valid = False; break
                 expected_file = s/record['git_path']
                 if not expected_file.exists() or not Path(record['local_path']).exists(): valid = False; break
                 valid = valid and record['git_blob_sha256'] == record['sha256_before'] == record['sha256_after'] == content(expected_file) == content(record['local_path'])
