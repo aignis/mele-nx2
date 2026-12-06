@@ -52,6 +52,7 @@ int lift_boot_debug(void) { return 0; }
 void lift_overlay_log(const char *fmt, ...) { (void)fmt; }
 void lift_incident_note(const char *msg) { (void)msg; }
 void pf_switch_failure(const char *msg) { (void)msg; }
+void lift_async_present_handoff(void) {}
 
 typedef struct {
     uint64_t addr;
