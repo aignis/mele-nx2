@@ -3,7 +3,7 @@
 #include "lift_diag.h"
 #include "lift_sync.h"
 #include <stdio.h>
-#if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
+#if (defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)) || defined(ME1_SWITCH_JOBDUMP)
 #include <stdlib.h>
 #include <string.h>
 #endif
@@ -19,13 +19,17 @@ static void *g_sink_user;
 static const uint8_t *g_guest;
 static uint64_t g_guest_size;
 
-#if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
+#if (defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)) || defined(ME1_SWITCH_JOBDUMP)
 #define JOBDUMP_MAX_RANGES 1024u
 #define JOBDUMP_SHADER_BYTES (1u << 20)
 #define JOBDUMP_POINTER_BYTES (1u << 16)
 typedef struct JobDumpRange { uint64_t addr, size; } JobDumpRange;
 extern uint64_t me1_heap_top(void) __attribute__((weak));
+extern uint64_t me1_direct_top(void) __attribute__((weak));
+static void count_pm4(const uint8_t *guest, uint64_t size, uint64_t addr, uint64_t dwords, int depth,
+                      uint32_t *pkts, uint32_t *draws, uint32_t *disp);
 
+#ifndef ME1_SWITCH_JOBDUMP
 /* ME1_JOBDUMP_FLIPS="2500,4000,4800" overrides the default selection (flips 1, 2, 3, 50, 300). */
 extern unsigned me1_pad_edge_count __attribute__((weak));
 /* ME1_JOBDUMP_PADEDGE=N: dump the flip N flips after each scripted-pad event (first read, every press/release). */
@@ -38,7 +42,31 @@ static int jobdump_pad_edge(uint64_t flip) {
     if (due && flip >= due) { due = 0; return 1; }
     return 0;
 }
+#endif
 
+#ifdef ME1_SWITCH_JOBDUMP
+static int g_jobdump_req = 0;
+static int g_jobdump_done = 0;
+void lift_jobdump_request(void) {
+    if (__atomic_load_n(&g_jobdump_done, __ATOMIC_RELAXED)) return;
+    FILE *cfg = fopen("sdmc:/switch/me1-jobdump.cfg", "rb");
+    if (!cfg) return;
+    fclose(cfg);
+    __atomic_store_n(&g_jobdump_req, 1, __ATOMIC_RELEASE);
+}
+extern void __real_lift_capture_mark_commit(void);
+void __wrap_lift_capture_mark_commit(void) {
+    __real_lift_capture_mark_commit();
+    lift_jobdump_request();
+}
+static int jobdump_selected(uint64_t flip) {
+    (void)flip;
+    if (g_span_count == 0) return 0;
+    if (__atomic_load_n(&g_jobdump_done, __ATOMIC_RELAXED)) return 0;
+    if (!__atomic_exchange_n(&g_jobdump_req, 0, __ATOMIC_ACQ_REL)) return 0;
+    return !__atomic_exchange_n(&g_jobdump_done, 1, __ATOMIC_ACQ_REL);
+}
+#else
 static int jobdump_selected(uint64_t flip) {
     if (jobdump_pad_edge(flip)) return 1;
     const char *list = getenv("ME1_JOBDUMP_FLIPS");
@@ -54,6 +82,7 @@ static int jobdump_selected(uint64_t flip) {
     }
     return flip == 1 || flip == 2 || flip == 3 || flip == 50 || flip == 300;
 }
+#endif
 
 static int jobdump_add_range(JobDumpRange *ranges, uint32_t *count,
                              uint64_t addr, uint64_t size) {
@@ -116,9 +145,11 @@ static int jobdump_range_cmp(const void *a, const void *b) {
 }
 
 static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t span_count) {
+#ifndef ME1_SWITCH_JOBDUMP
     const char *dir = getenv("ME1_JOBDUMP_DIR");
     const char *enabled = getenv("ME1_JOBDUMP");
     if (!dir || !*dir || !enabled || !*enabled || *enabled == '0') return;
+#endif
 
     JobDumpRange ranges[JOBDUMP_MAX_RANGES];
     uint32_t nranges = 0;
@@ -128,6 +159,16 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
         if (top > heap_end && top <= g_guest_size) heap_end = top;
     }
     if (!jobdump_add_range(ranges, &nranges, 0, heap_end)) return;
+#ifdef ME1_SWITCH_JOBDUMP
+    uint64_t direct_end = 0x40000000ull;
+    if (me1_direct_top) {
+        const uint64_t dtop = me1_direct_top();
+        if (dtop > direct_end && dtop <= g_guest_size) {
+            direct_end = dtop;
+            if (!jobdump_add_range(ranges, &nranges, 0x40000000ull, direct_end - 0x40000000ull)) return;
+        }
+    }
+#endif
     /* Early loading jobs keep PS texture data and small resource buffers in the
      * GPU-visible arena. Capture that range so PC replay has both. */
     if (0x4f000000ull < g_guest_size) {
@@ -157,12 +198,16 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
     nranges = merged;
 
     char path[1024];
+#ifdef ME1_SWITCH_JOBDUMP
+    snprintf(path, sizeof(path), "sdmc:/me1/r0-normandy.me1cap");
+#else
     const int path_len = snprintf(path, sizeof(path), "%s/flip_%03llu.me1cap", dir,
                                   (unsigned long long)flip);
     if (path_len < 0 || (size_t)path_len >= sizeof(path)) {
         printf("JOBDUMP flip=%llu error=path_too_long\n", (unsigned long long)flip);
         return;
     }
+#endif
     FILE *f = fopen(path, "wb");
     if (!f) {
         printf("JOBDUMP flip=%llu error=open_failed\n", (unsigned long long)flip);
@@ -182,9 +227,25 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
         bytes += ranges[i].size;
     }
     if (fclose(f) != 0) ok = 0;
+#ifdef ME1_SWITCH_JOBDUMP
+    uint32_t pkts = 0, draws = 0, disp = 0;
+    for (uint32_t i = 0; i < span_count; i++)
+        count_pm4(g_guest, g_guest_size, spans[i].addr, spans[i].dwords, 0, &pkts, &draws, &disp);
+    FILE *mf = fopen("sdmc:/me1/r0-normandy.meta.json", "wb");
+    if (mf) {
+        fprintf(mf, "{\"flip\":%llu,\"ok\":%d,\"spans\":%u,\"pkts\":%u,\"draws\":%u,\"dispatches\":%u,\"ranges\":%u,\"bytes\":%llu,\"heap_end\":%llu,\"direct_end\":%llu}\n",
+                (unsigned long long)flip, ok, span_count, pkts, draws, disp, nranges,
+                (unsigned long long)bytes, (unsigned long long)heap_end, (unsigned long long)direct_end);
+        fclose(mf);
+    }
+    printf("JOBDUMP flip=%llu %s spans=%u pkts=%u draws=%u dispatches=%u ranges=%u bytes=%llu path=%s\n",
+           (unsigned long long)flip, ok ? "OK" : "WRITE_FAILED", span_count, pkts, draws, disp, nranges,
+           (unsigned long long)bytes, path);
+#else
     printf("JOBDUMP flip=%llu %s ranges=%u bytes=%llu path=%s\n",
            (unsigned long long)flip, ok ? "OK" : "WRITE_FAILED", nranges,
            (unsigned long long)bytes, path);
+#endif
 }
 #endif
 
@@ -233,7 +294,7 @@ void lift_render_set_flip_addr(uint64_t addr) { lift_mutex_lock(&g_render_lock);
 static void render_flip(int32_t buffer_index,int64_t flip_arg,uint64_t addr,int explicit_addr) {
     LiftRenderSpan spans[LIFT_RENDER_MAX_SPANS];
     lift_mutex_lock(&g_render_lock);
-#if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
+#if (defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)) || defined(ME1_SWITCH_JOBDUMP)
     if (g_guest && jobdump_selected(g_flips + 1)) jobdump_write(g_flips + 1, g_spans, g_span_count);
 #endif
     if (g_stats && g_guest) {
