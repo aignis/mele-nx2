@@ -239,6 +239,9 @@ vk::Pipeline TileManager::GetTilingPipeline(const ImageInfo& info, bool is_tiler
                vk::to_string(result));
     tiling_pipelines[pl_id] = std::move(pipeline);
     device.destroyShaderModule(module);
+    if (trace_thin1d8) {
+        lift_terminal_values("t3754_thin1d8_destroy_leave", pl_id, module_handle, 0, 0);
+    }
     return *tiling_pipelines[pl_id];
 }
 
@@ -272,6 +275,12 @@ TileManager::Result TileManager::DetileImage(vk::Buffer in_buffer, u32 in_offset
     const auto [out_buffer, out_allocation] = GetScratchBuffer(info.guest_size);
 
     scheduler.EndRendering();
+
+    static int t3754_thin1d8_detile_logged = 0;
+    const bool trace_thin1d8_detile =
+        info.tile_mode == AmdGpu::TileMode::Thin1DThin && info.num_bits == 8 &&
+        lift_terminal_values != nullptr &&
+        __atomic_exchange_n(&t3754_thin1d8_detile_logged, 1, __ATOMIC_ACQ_REL) == 0;
 
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, GetTilingPipeline(info, false));
@@ -314,6 +323,12 @@ TileManager::Result TileManager::DetileImage(vk::Buffer in_buffer, u32 in_offset
             .pBufferInfo = &params_buffer_info,
         },
     }};
+    if (trace_thin1d8_detile) {
+        lift_terminal_values("t3754_thin1d8_pushdesc_enter", info.guest_size,
+                             uint64_t(reinterpret_cast<uintptr_t>(VkCommandBuffer(cmdbuf))),
+                             uint64_t(reinterpret_cast<uintptr_t>(VkPipelineLayout(*pl_layout))),
+                             0);
+    }
     cmdbuf.pushDescriptorSetKHR(vk::PipelineBindPoint::eCompute, *pl_layout, 0, set_writes);
 
     const auto texels_per_thread = info.num_bits == 8 ? 4u : 1u;
@@ -321,6 +336,9 @@ TileManager::Result TileManager::DetileImage(vk::Buffer in_buffer, u32 in_offset
     const auto group_texels = 64 * texels_per_thread;
     const auto dim_x = (texels + group_texels - 1) / group_texels;
     cmdbuf.dispatch(dim_x, 1, 1);
+    if (trace_thin1d8_detile) {
+        lift_terminal_values("t3754_thin1d8_dispatch_leave", info.guest_size, dim_x, 0, 0);
+    }
     if (stencil) T487::EndCategory(scheduler);
     return {out_buffer, 0};
 }
