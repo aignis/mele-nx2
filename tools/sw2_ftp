@@ -20,6 +20,11 @@ DEFAULT_HOST = os.environ.get("SW2_FTP_HOST", "192.168.1.36")
 DEFAULT_PORT = int(os.environ.get("SW2_FTP_PORT", "5000"))
 DEFAULT_TIMEOUT = float(os.environ.get("SW2_FTP_TIMEOUT", "15"))
 
+OFF_PATHS = ('/me1/calibration.enable', '/me1/autobench.cfg',
+             '/switch/me1-r0v3.cfg', '/switch/me1-r0v3.scene',
+             '/switch/me1-gpu-scale.cfg', '/switch/me1-drv0.cfg',
+             '/switch/me1-gpu-timestamp.cfg', '/switch/me1-drv0-interactive.cfg')
+
 
 def norm_remote(path: str) -> str:
     if not path:
@@ -807,10 +812,16 @@ def put_batch_self_test():
     import tempfile
     from unittest.mock import patch
     class BatchFTP:
-        def __init__(self, fail=None):
+        def __init__(self, fail=None, dirs=None):
             self.fail, self.stored, self.moved = fail, [], []
             self.data = {}
-        def cwd(self, path): pass
+            self.dirs, self._cwd = dirs or {}, '/'
+        def cwd(self, path):
+            self._cwd = '/' if path == '/' else posixpath.join(self._cwd, path)
+        def retrlines(self, cmd, cb):
+            assert cmd == 'LIST'
+            for name in self.dirs.get(self._cwd, ()):
+                cb(f"-rw-r--r-- 1 owner group 0 Jan 1 00:00 {name}")
         def voidcmd(self, cmd): assert cmd == 'TYPE I'
         def storbinary(self, cmd, stream, blocksize):
             name = cmd.removeprefix('STOR ')
@@ -832,10 +843,13 @@ def put_batch_self_test():
             entries.append(dict(local=str(i), remote='/switch/' + str(i),
                                 sha256=hashlib.sha256(data).hexdigest(), bytes=len(data)))
         manifest, receipt = root/'manifest.json', root/'receipt.json'
-        def run(items, failure=None):
-            write_json(manifest, dict(files=items))
+        def run(items, failure=None, extra=None, dirs=None):
+            payload = dict(files=items)
+            if extra:
+                payload.update(extra)
+            write_json(manifest, payload)
             args = build_parser().parse_args(['put-batch', str(manifest), '--receipt', str(receipt), '--attempts', '1'])
-            ftp = BatchFTP(failure)
+            ftp = BatchFTP(failure, dirs)
             with patch(__name__ + '.ftp_connect', return_value=ftp) as connect:
                 result = cmd_put_batch(args)
                 connect.assert_called_once_with(args.host, args.port, args.timeout, attempts=1)
@@ -873,7 +887,15 @@ def put_batch_self_test():
             raise AssertionError('multiple attempts accepted')
         except SystemExit as exc:
             assert exc.code == 2
-    print('PASS put-batch: binary two files/one connection; SIZE mismatch; intermediate failure stops; preflight; single attempt')
+        result, ftp, report = run(entries[:2], extra=dict(require_off=True), dirs={'/me1': [], '/switch': ['other.nro']})
+        assert result == 0 and report['complete'] and len(ftp.stored) == len(ftp.moved) == 2
+        assert len(report['off_absent']) == 8 and all(report['off_absent'].values())
+        for present in OFF_PATHS:
+            parent, base = posixpath.dirname(present), posixpath.basename(present)
+            result, ftp, report = run(entries[:2], extra=dict(require_off=True), dirs={parent: [base]})
+            assert result == 3 and not report['complete'] and not ftp.stored and not ftp.moved
+            assert not report['off_absent'][present] and 'OFF delivery requires all eight opt-ins absent' in report['error']
+    print('PASS put-batch: binary two files/one connection; SIZE mismatch; intermediate failure stops; preflight; single attempt; require_off')
 
 
 def cmd_self_test(_args):
