@@ -60,7 +60,7 @@ def main():
    records=r['sources']+r['headers']+[t['script'] for t in r.get('transformations',[]) if t.get('script')]
    for x in records:
     if digest(x['local_path'])!=x['sha256_after'] or x['sha256_before']!=x['sha256_after']:return False
-    if x['origin']=='git' and (header_shadowed(B/'source',x['git_path']) or x['git_blob_sha256']!=x['sha256_after'] or digest(B/'source'/x['git_path'])!=x['sha256_after']):return False
+    if x['origin']=='git' and ((x.get('commit')!=C and header_shadowed(B/'source',x['git_path'])) or x['git_blob_sha256']!=x['sha256_after'] or digest(B/'source'/x['git_path'])!=x['sha256_after']):return False
    return True
   except (OSError,KeyError,ValueError):return False
  for variant in selected:

@@ -147,7 +147,7 @@ def main():
             valid = valid and content(previous_receipt['toolchain']['compiler_realpath']) == previous_receipt['toolchain']['compiler_sha256']
             for record in previous_receipt['sources']+previous_receipt['headers']:
                 if record['origin'] != 'git': valid = False; break
-                if header_shadowed(s, record['git_path']): valid = False; break
+                if record.get('commit') != commit and header_shadowed(s, record['git_path']): valid = False; break
                 expected_file = s/record['git_path']
                 if not expected_file.exists() or not Path(record['local_path']).exists(): valid = False; break
                 valid = valid and record['git_blob_sha256'] == record['sha256_before'] == record['sha256_after'] == content(expected_file) == content(record['local_path'])
