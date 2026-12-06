@@ -42,7 +42,7 @@ RUNTIME_OBJECTS = [
     'out/t3224/switch/r0v3_capture.o',
     'out/t3179/t3018_profile.o',
     'out/t3216/t3161_joint.o',
-    'out/t3179/lift_capture_context.o',
+    'out/t3615/objects/lift_capture_context.o',
     'out/t3216/lift_capture_exit.o',
     'out/t3179/lift_calibration.o',
     'out/t3179/lift_scene_observe.o',
