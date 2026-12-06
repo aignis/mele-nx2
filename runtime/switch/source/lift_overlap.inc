@@ -15,7 +15,7 @@ typedef struct { uint64_t ns,tid,id,value; unsigned kind,ready; } OverlapRow;
 _Static_assert(sizeof(OverlapRow)==40,"overlap memory budget");
 static OverlapRow overlap_rows[LIFT_OVERLAP_CAPACITY];
 static unsigned overlap_on,overlap_used,overlap_marked,overlap_writers;
-static uint64_t overlap_ids,overlap_mark_ns;
+static uint64_t overlap_ids,overlap_mark_ns,overlap_cp_wait_main_ns;
 static _Thread_local uint64_t overlap_context,overlap_tid;
 static _Thread_local int overlap_pending;
 static uint64_t overlap_now(void){
@@ -25,11 +25,15 @@ static uint64_t overlap_now(void){
  struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;
 #endif
 }
+uint64_t lift_overlap_now(void){return overlap_now();}
+void lift_overlap_cp_wait_add(uint64_t ns){__atomic_fetch_add(&overlap_cp_wait_main_ns,ns,__ATOMIC_RELAXED);}
+uint64_t lift_overlap_cp_wait_ns(void){return __atomic_load_n(&overlap_cp_wait_main_ns,__ATOMIC_RELAXED);}
 uint64_t lift_overlap_id(void){return overlap_context;}
 void lift_overlap_bind(uint64_t id){overlap_context=id;overlap_pending=0;}
 void lift_overlap_mark(void){
  if(__atomic_exchange_n(&overlap_marked,1,__ATOMIC_ACQ_REL))return;
  overlap_mark_ns=overlap_now();
+ __atomic_store_n(&overlap_cp_wait_main_ns,0,__ATOMIC_RELAXED);
  __atomic_store_n(&overlap_on,1,__ATOMIC_RELEASE);
  fprintf(stderr,"T3694 OVERLAP ON capacity=%u clock=host_monotonic_ns\n",LIFT_OVERLAP_CAPACITY);
 }
@@ -76,7 +80,7 @@ int lift_overlap_dump(FILE *f){
   OverlapRow *v=&overlap_rows[i];if(!__atomic_load_n(&v->ready,__ATOMIC_ACQUIRE))continue;++published;
   error|=fprintf(f,"{\"overlap\":1,\"seq\":%u,\"ns\":%llu,\"tid\":%llu,\"id\":%llu,\"kind\":%u,\"value\":%llu}\n",i,(unsigned long long)v->ns,(unsigned long long)v->tid,(unsigned long long)v->id,v->kind,(unsigned long long)v->value)<0;
  }
- error|=fprintf(f,"{\"overlap_closed\":1,\"marked\":%u,\"reserved\":%u,\"published\":%u,\"capacity\":%u,\"writers_at_close\":%u,\"mark_ns\":%llu,\"close_ns\":%llu,\"clock\":\"host_monotonic_ns\"}\n",overlap_marked,reserved,published,LIFT_OVERLAP_CAPACITY,writers,(unsigned long long)overlap_mark_ns,(unsigned long long)overlap_now())<0;
+ error|=fprintf(f,"{\"overlap_closed\":1,\"marked\":%u,\"reserved\":%u,\"published\":%u,\"capacity\":%u,\"writers_at_close\":%u,\"mark_ns\":%llu,\"close_ns\":%llu,\"cp_wait_main_ns\":%llu,\"clock\":\"host_monotonic_ns\"}\n",overlap_marked,reserved,published,LIFT_OVERLAP_CAPACITY,writers,(unsigned long long)overlap_mark_ns,(unsigned long long)overlap_now(),(unsigned long long)lift_overlap_cp_wait_ns())<0;
  fprintf(stderr,"T3694 OVERLAP CLOSED reserved=%u published=%u io_error=%d\n",reserved,published,error);
  return error || writers || reserved!=published || reserved>LIFT_OVERLAP_CAPACITY;
  /* The existing T3059 owner checks stream errors and closes through capture IO. */

@@ -7,6 +7,9 @@
 extern int t8_diag_get_breakdown(T8DiagBreakdown*) __attribute__((weak));
 extern void t8_phase0_counters(uint64_t*, size_t) __attribute__((weak));
 extern void t497_cp_counters(uint64_t*, size_t) __attribute__((weak));
+#if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
+extern uint64_t lift_overlap_cp_wait_ns(void) __attribute__((weak));
+#endif
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -82,6 +85,9 @@ static int snapshot(char *out,size_t cap,void *unused) {
       T8DiagBreakdown d={0};
       if(!t8_diag_get_breakdown(&d) && !append(out,cap,&n," cp_ms=%.6f game_ms=%.6f gpu_ms=%.6f vma_mb=%.6f",d.cp_ms,d.game_ms,d.gpu_ms,d.vma_mb)) return (int)cap;
     }
+#if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
+    if(lift_overlap_cp_wait_ns && !append(out,cap,&n," cp_wait_main_ns=%llu",(unsigned long long)lift_overlap_cp_wait_ns())) return (int)cap;
+#endif
     return (int)n;
 }
 static void fatal_write(char *payload) {

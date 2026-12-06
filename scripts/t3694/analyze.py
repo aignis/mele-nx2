@@ -58,7 +58,7 @@ def analyze(path):
     if t:tickets.append((t['ns'],e['ns']))
   intersection=sum(max(0,min(end,d['ns'])-max(start,b['ns'])) for start,end in tickets)
   samples.append(dict(return_ns=b['ns'],first_dependency_ns=d['ns'],present_end_ns=ks[4][0]['ns'],handoff_ns=ks[3][0]['ns'] if ks[3] else None,waits=waits,labels=[dict(ns=e['ns'],tid=e['tid'],slot=e['value']>>32,value=e['value']&0xffffffff) for e in ks[17]],id=ident,principal_tid=a['tid'],ticket_tids=sorted({e['tid'] for e in ks[5]}),admission_ns=b['ns']-a['ns'],opportunity_wall_ns=d['ns']-b['ns'],ticket_overlap_wall_ns=intersection,first_dependency_kind=d['value']))
- return dict(complete=not errors,errors=errors,error_flips=failed,blank_flips=blank,tail_without_next_dependency=tails,events=len(events),samples=samples,limits='Wall opportunity only; no CPU-useful-work claim, no GPU execution timing. Uninstrumented guest polling remains outside coverage.')
+ return dict(complete=not errors,errors=errors,error_flips=failed,blank_flips=blank,tail_without_next_dependency=tails,events=len(events),cp_wait_main_ns=f.get('cp_wait_main_ns'),samples=samples,limits='Wall opportunity only; no CPU-useful-work claim, no GPU execution timing. Uninstrumented guest polling remains outside coverage.')
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('trace',type=Path);p.add_argument('--output',type=Path);a=p.parse_args();r=analyze(a.trace);s=json.dumps(r,indent=2);print(s)
  if a.output:a.output.write_text(s+'\n')

@@ -3,6 +3,7 @@
 #include "t3018_profile.h"
 #include "t2736_hooks.h"
 #include "candidate115.h"
+#include "lift_overlap.h"
 #ifdef T8_DRAIN_TEST
 #include <chrono>
 #include <cstdlib>
@@ -149,8 +150,20 @@ void Liverpool::Process(std::stop_token stoken) {
     while (!stoken.stop_requested()) {
         {
             std::unique_lock lk{submit_mutex};
+#if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
+            const bool waiting_for_submit = !(num_commands || num_submits || submit_done) && !stoken.stop_requested();
+            const uint64_t wait_start_ns = waiting_for_submit ? lift_overlap_now() : 0;
+#endif
             Common::CondvarWait(submit_cv, lk, stoken,
                                 [this] { return num_commands || num_submits || submit_done; });
+#if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
+            if (waiting_for_submit && !stoken.stop_requested()) {
+                const uint64_t wait_end_ns = lift_overlap_now();
+                if (wait_end_ns > wait_start_ns) {
+                    lift_overlap_cp_wait_add(wait_end_ns - wait_start_ns);
+                }
+            }
+#endif
             if (!stoken.stop_requested()) cp_processing = true;
         }
         if (stoken.stop_requested()) {
@@ -1627,8 +1640,20 @@ void Liverpool::Process(std::stop_token stoken) {
     while (!stoken.stop_requested()) {
         {
             std::unique_lock lk{submit_mutex};
+#if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
+            const bool waiting_for_submit = !(num_commands || num_submits || submit_done) && !stoken.stop_requested();
+            const uint64_t wait_start_ns = waiting_for_submit ? lift_overlap_now() : 0;
+#endif
             Common::CondvarWait(submit_cv, lk, stoken,
                                 [this] { return num_commands || num_submits || submit_done; });
+#if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
+            if (waiting_for_submit && !stoken.stop_requested()) {
+                const uint64_t wait_end_ns = lift_overlap_now();
+                if (wait_end_ns > wait_start_ns) {
+                    lift_overlap_cp_wait_add(wait_end_ns - wait_start_ns);
+                }
+            }
+#endif
             if (!stoken.stop_requested()) cp_processing = true;
         }
         if (stoken.stop_requested()) {

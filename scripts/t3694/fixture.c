@@ -9,8 +9,22 @@
 static uint64_t now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
 static pthread_mutex_t gate=PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t cv=PTHREAD_COND_INITIALIZER;
-static int released;
+static int released,cp_submit_ready;
 static atomic_int completions;
+static pthread_mutex_t cp_gate=PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t cp_cv=PTHREAD_COND_INITIALIZER;
+static void *cp_waiter(void *p){
+ (void)p;
+ pthread_mutex_lock(&cp_gate);
+ while(!cp_submit_ready){
+  const uint64_t t0=lift_overlap_now();
+  pthread_cond_wait(&cp_cv,&cp_gate);
+  const uint64_t t1=lift_overlap_now();
+  if(t1>t0)lift_overlap_cp_wait_add(t1-t0);
+ }
+ pthread_mutex_unlock(&cp_gate);
+ return 0;
+}
 static void *producer(void *p){(void)p;lift_overlap_admit(1);for(int i=0;i<2000;i++)lift_overlap_event(OV_LABEL,i);lift_overlap_return(0);return 0;}
 int lift_vc_is_cp_thread(void){return 0;}
 void lift_render_flip_at(int32_t i,int64_t a,uint64_t addr){
@@ -31,6 +45,10 @@ int main(int argc,char **argv){
  else if(mode==3){uint64_t start=now();pthread_t threads[4];for(int i=0;i<4;i++)assert(!pthread_create(&threads[i],0,producer,0));for(int i=0;i<4;i++)assert(!pthread_join(threads[i],0));fprintf(stderr,"HOTPATH_8008_EVENTS_NS=%llu\n",(unsigned long long)(now()-start));}
  else if(mode==2){for(int i=0;i<100;i++){lift_overlap_admit(1);lift_overlap_return(0);}}
  else {
+  pthread_t cp;assert(!pthread_create(&cp,0,cp_waiter,0));
+  struct timespec ts={0,3000000};nanosleep(&ts,0);
+  pthread_mutex_lock(&cp_gate);cp_submit_ready=1;pthread_cond_broadcast(&cp_cv);pthread_mutex_unlock(&cp_gate);
+  assert(!pthread_join(cp,0));
   LiftAsyncPresent p={0};p.index=mode?9:0;
   lift_overlap_admit(1);assert(!lift_async_present_submit(&p,done));lift_overlap_return(0);
   assert(!atomic_load(&completions)); /* return precedes CP ticket completion */
