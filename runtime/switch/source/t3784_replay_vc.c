@@ -35,6 +35,14 @@ extern void r0p_frame(void);
 extern void r0p_end(void);
 extern void r0s_configure(unsigned log_period, uint64_t seed);
 extern void r0s_begin_capture(const char *prefix, unsigned enabled);
+extern void r0fn_configure(unsigned enabled);
+extern void r0fn_begin(const char *path);
+extern void r0fn_end(void);
+extern int r0fn_closed_ok(void);
+
+#ifndef R0FN_ENABLED
+#define R0FN_ENABLED 0
+#endif
 
 #define ME1_GUEST_SIZE (3584ull << 20)
 #define MAX_BRIDGE_SPANS 256u
@@ -218,6 +226,76 @@ static size_t parse_r0s_top20(const char *path, TopEntry *out, size_t max_out, u
     return n;
 }
 
+typedef struct {
+    uint64_t addr;
+    uint64_t calls;
+    uint64_t self_ticks;
+    uint64_t self_wall_ns;
+} FnTopEntry;
+
+static int cmp_fn_top_desc(const void *a, const void *b) {
+    const FnTopEntry *ea = (const FnTopEntry *)a;
+    const FnTopEntry *eb = (const FnTopEntry *)b;
+    if (eb->self_ticks > ea->self_ticks) return 1;
+    if (eb->self_ticks < ea->self_ticks) return -1;
+    if (eb->self_wall_ns > ea->self_wall_ns) return 1;
+    if (eb->self_wall_ns < ea->self_wall_ns) return -1;
+    return 0;
+}
+
+static size_t parse_r0fn_top20(const char *path, FnTopEntry *out, size_t max_out, uint64_t *out_freq_hz) {
+    FILE *f = fopen(path, "rb");
+    if (!f) return 0;
+    fseek(f, 0, SEEK_END);
+    long sz = ftell(f);
+    fseek(f, 0, SEEK_SET);
+    if (sz <= 0 || sz > (32L << 20)) { fclose(f); return 0; }
+    char *buf = (char *)malloc((size_t)sz + 1);
+    if (!buf) { fclose(f); return 0; }
+    size_t rd = fread(buf, 1, (size_t)sz, f);
+    fclose(f);
+    buf[rd] = '\0';
+
+    const char *fp = strstr(buf, "\"frequency_hz\":");
+    if (fp && out_freq_hz) *out_freq_hz = strtoull(fp + 15, NULL, 10);
+
+    size_t n = 0;
+    const size_t cap = 4096u;
+    FnTopEntry *all = (FnTopEntry *)malloc(cap * sizeof(FnTopEntry));
+    const char *fns_p = strstr(buf, "\"functions\":[");
+    const char *for_p = fns_p ? strstr(fns_p, "],\"foreign_threads\":[") : NULL;
+    if (all && fns_p && for_p) {
+        const char *p = fns_p + 13;
+        while (p < for_p && n < cap) {
+            const char *ap = strstr(p, "\"addr\":\"0x");
+            if (!ap || ap >= for_p) break;
+            const char *next_ap = strstr(ap + 10, "\"addr\":\"0x");
+            const char *entry_end = (next_ap && next_ap < for_p) ? next_ap : for_p;
+            uint64_t addr = strtoull(ap + 8, NULL, 16);
+            uint64_t calls = 0, self_ticks = 0, self_wall_ns = 0;
+            const char *cp = strstr(ap, "\"calls\":");
+            if (cp && cp < entry_end) calls = strtoull(cp + 8, NULL, 10);
+            const char *sp = strstr(ap, "\"self\":{");
+            if (sp && sp < entry_end) {
+                const char *tp = strstr(sp, "\"cpu_ticks\":");
+                const char *wp = strstr(sp, "\"wall_ns\":");
+                if (tp && tp < entry_end) self_ticks = strtoull(tp + 12, NULL, 10);
+                if (wp && wp < entry_end) self_wall_ns = strtoull(wp + 10, NULL, 10);
+            }
+            if (self_ticks > 0 || self_wall_ns > 0) {
+                all[n++] = (FnTopEntry){addr, calls, self_ticks, self_wall_ns};
+            }
+            p = entry_end;
+        }
+        qsort(all, n, sizeof(FnTopEntry), cmp_fn_top_desc);
+        if (n > max_out) n = max_out;
+        memcpy(out, all, n * sizeof(FnTopEntry));
+    }
+    free(all);
+    free(buf);
+    return n;
+}
+
 int main(int argc, char **argv) {
     const char *cap_path = (argc > 1 && argv[1] && argv[1][0]) ? argv[1] : "sdmc:/me1/r0-normandy.me1cap";
     FILE *f = fopen(cap_path, "rb");
@@ -315,11 +393,14 @@ int main(int argc, char **argv) {
     const char *prof_prefix = "sdmc:/me1/r0-replay-prof";
     remove("sdmc:/me1/r0-replay-prof.profile.json");
     remove("sdmc:/me1/r0-replay-prof.cpu.json");
+    remove("sdmc:/me1/r0-replay-prof.fn_profile.json");
     r0p_configure(0);
     r0s_configure(0, 0);
+    r0fn_configure(R0FN_ENABLED ? 1u : 0u);
     r0p_begin(prof_prefix);
     /* r0p_configure(0) passes enabled=(mode==6)=0 to r0s_begin_capture; enable r0s explicitly. */
     r0s_begin_capture(prof_prefix, 1);
+    if (R0FN_ENABLED) r0fn_begin(prof_prefix);
 
     int failed_frames = 0;
     uint64_t t0 = armGetSystemTick();
@@ -333,6 +414,11 @@ int main(int argc, char **argv) {
     uint64_t t1 = armGetSystemTick();
 
     r0p_end();
+    int fn_closed_ok = 0;
+    if (R0FN_ENABLED) {
+        r0fn_end();
+        fn_closed_ok = r0fn_closed_ok();
+    }
     (void)lift_vc_profile_snapshot(&prof1);
     t497_cp_counters(cp1, 6);
     t8_phase0_counters(p0_1, 11);
@@ -363,6 +449,9 @@ int main(int argc, char **argv) {
     TopEntry top_cpu[20];
     uint64_t cpu_freq_hz = 0;
     size_t n_cpu = parse_r0s_top20("sdmc:/me1/r0-replay-prof.cpu.json", top_cpu, 20, &cpu_freq_hz);
+    FnTopEntry top_fn[20];
+    uint64_t fn_freq_hz = 0;
+    size_t n_fn = R0FN_ENABLED ? parse_r0fn_top20("sdmc:/me1/r0-replay-prof.fn_profile.json", top_fn, 20, &fn_freq_hz) : 0;
 
     lift_vc_bridge_stop();
 
@@ -400,6 +489,19 @@ int main(int argc, char **argv) {
                     i ? "," : "", top_cpu[i].route, top_cpu[i].opcode,
                     (unsigned long long)top_cpu[i].value, (unsigned long long)top_cpu[i].extra);
         }
+        fprintf(mf, "],\"fn_enabled\":%d,\"fn_closed_ok\":%d,\"fn_freq_hz\":%llu,\"main_addr\":\"0x%llx\",\"top20_fn_self\":[",
+                R0FN_ENABLED ? 1 : 0, fn_closed_ok, (unsigned long long)fn_freq_hz,
+                (unsigned long long)(uintptr_t)main);
+        for (size_t i = 0; i < n_fn; ++i) {
+            double upd_cpu = (total_draws && fn_freq_hz)
+                ? (((double)top_fn[i].self_ticks * 1000000.0 / (double)fn_freq_hz) / (double)total_draws) : 0.0;
+            double upd_wall = total_draws
+                ? (((double)top_fn[i].self_wall_ns / 1000.0) / (double)total_draws) : 0.0;
+            fprintf(mf, "%s{\"addr\":\"0x%llx\",\"calls\":%llu,\"self_ticks\":%llu,\"self_wall_ns\":%llu,\"us_per_draw_cpu\":%.4f,\"us_per_draw_wall\":%.4f}",
+                    i ? "," : "", (unsigned long long)top_fn[i].addr, (unsigned long long)top_fn[i].calls,
+                    (unsigned long long)top_fn[i].self_ticks, (unsigned long long)top_fn[i].self_wall_ns,
+                    upd_cpu, upd_wall);
+        }
         fprintf(mf, "]}\n");
         fclose(mf);
     }
@@ -420,6 +522,18 @@ int main(int argc, char **argv) {
         printf("REPLAY_R0_TOP_CPU #%zu route=%u opcode=0x%02x self_ticks=%llu valid=%llu\n",
                i + 1, top_cpu[i].route, top_cpu[i].opcode,
                (unsigned long long)top_cpu[i].value, (unsigned long long)top_cpu[i].extra);
+    }
+    printf("REPLAY_R0_FN enabled=%d closed_ok=%d top_count=%zu freq_hz=%llu\n",
+           R0FN_ENABLED ? 1 : 0, fn_closed_ok, n_fn, (unsigned long long)fn_freq_hz);
+    for (size_t i = 0; i < n_fn; ++i) {
+        double upd_cpu = (total_draws && fn_freq_hz)
+            ? (((double)top_fn[i].self_ticks * 1000000.0 / (double)fn_freq_hz) / (double)total_draws) : 0.0;
+        double upd_wall = total_draws
+            ? (((double)top_fn[i].self_wall_ns / 1000.0) / (double)total_draws) : 0.0;
+        printf("REPLAY_R0_TOP_FN #%zu addr=0x%llx calls=%llu self_ticks=%llu self_wall_ns=%llu us_per_draw_cpu=%.4f us_per_draw_wall=%.4f\n",
+               i + 1, (unsigned long long)top_fn[i].addr, (unsigned long long)top_fn[i].calls,
+               (unsigned long long)top_fn[i].self_ticks, (unsigned long long)top_fn[i].self_wall_ns,
+               upd_cpu, upd_wall);
     }
 
     free(dcb_spans);
