@@ -4,6 +4,8 @@
 #include "lift_sync.h"
 #include <stdio.h>
 #if (defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)) || defined(ME1_SWITCH_JOBDUMP)
+#include <errno.h>
+#include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
 #endif
@@ -20,14 +22,58 @@ static const uint8_t *g_guest;
 static uint64_t g_guest_size;
 
 #if (defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)) || defined(ME1_SWITCH_JOBDUMP)
-#define JOBDUMP_MAX_RANGES 1024u
+#define JOBDUMP_MAX_RANGES 16384u
 #define JOBDUMP_SHADER_BYTES (1u << 20)
 #define JOBDUMP_POINTER_BYTES (1u << 16)
 typedef struct JobDumpRange { uint64_t addr, size; } JobDumpRange;
 extern uint64_t me1_heap_top(void) __attribute__((weak));
 extern uint64_t me1_direct_top(void) __attribute__((weak));
+extern void lift_session_log_line(const char *line) __attribute__((weak));
+extern void lift_terminal_record(const char *event, const void *payload, size_t length) __attribute__((weak));
 static void count_pm4(const uint8_t *guest, uint64_t size, uint64_t addr, uint64_t dwords, int depth,
                       uint32_t *pkts, uint32_t *draws, uint32_t *disp);
+
+static int g_jobdump_status_lock = 0;
+static int g_jobdump_state = 0;
+static char g_jobdump_msg[128] = "idle";
+
+static void jobdump_set_statusf(int state, const char *fmt, ...) {
+    char msg[128];
+    va_list ap;
+    va_start(ap, fmt);
+    int n = vsnprintf(msg, sizeof(msg), fmt, ap);
+    va_end(ap);
+    if (n < 0) msg[0] = '\0';
+    while (__atomic_exchange_n(&g_jobdump_status_lock, 1, __ATOMIC_ACQUIRE)) {}
+    g_jobdump_state = state;
+    snprintf(g_jobdump_msg, sizeof(g_jobdump_msg), "%s", msg);
+    __atomic_store_n(&g_jobdump_status_lock, 0, __ATOMIC_RELEASE);
+}
+
+int lift_jobdump_get_status(char *buf, size_t cap) {
+    while (__atomic_exchange_n(&g_jobdump_status_lock, 1, __ATOMIC_ACQUIRE)) {}
+    int state = g_jobdump_state;
+    if (buf && cap > 0) snprintf(buf, cap, "%s", g_jobdump_msg);
+    __atomic_store_n(&g_jobdump_status_lock, 0, __ATOMIC_RELEASE);
+    return state;
+}
+
+static void jobdump_logf(const char *event, const char *fmt, ...) {
+    char detail[256];
+    va_list ap;
+    va_start(ap, fmt);
+    int dn = vsnprintf(detail, sizeof(detail), fmt, ap);
+    va_end(ap);
+    if (dn < 0) detail[0] = '\0';
+    size_t dlen = strlen(detail);
+    if (lift_terminal_record) lift_terminal_record(event, detail, dlen);
+    if (lift_session_log_line) {
+        char line[320];
+        if (dlen > 0) snprintf(line, sizeof(line), "%s %s", event, detail);
+        else snprintf(line, sizeof(line), "%s", event);
+        lift_session_log_line(line);
+    }
+}
 
 #ifndef ME1_SWITCH_JOBDUMP
 /* ME1_JOBDUMP_FLIPS="2500,4000,4800" overrides the default selection (flips 1, 2, 3, 50, 300). */
@@ -47,12 +93,22 @@ static int jobdump_pad_edge(uint64_t flip) {
 #ifdef ME1_SWITCH_JOBDUMP
 static int g_jobdump_req = 0;
 static int g_jobdump_done = 0;
+static int g_jobdump_logged_no_req = 0;
+static int g_jobdump_logged_done = 0;
 void lift_jobdump_request(void) {
-    if (__atomic_load_n(&g_jobdump_done, __ATOMIC_RELAXED)) return;
+    if (__atomic_load_n(&g_jobdump_done, __ATOMIC_RELAXED)) {
+        jobdump_logf("jobdump_request", "skip=already_done");
+        return;
+    }
     FILE *cfg = fopen("sdmc:/switch/me1-jobdump.cfg", "rb");
-    if (!cfg) return;
+    if (!cfg) {
+        jobdump_logf("jobdump_request", "skip=no_cfg errno=%d", errno);
+        return;
+    }
     fclose(cfg);
+    __atomic_store_n(&g_jobdump_logged_no_req, 0, __ATOMIC_RELAXED);
     __atomic_store_n(&g_jobdump_req, 1, __ATOMIC_RELEASE);
+    jobdump_logf("jobdump_request", "armed=1");
 }
 extern void __real_lift_capture_mark_commit(void);
 void __wrap_lift_capture_mark_commit(void) {
@@ -60,27 +116,57 @@ void __wrap_lift_capture_mark_commit(void) {
     lift_jobdump_request();
 }
 static int jobdump_selected(uint64_t flip) {
-    (void)flip;
-    if (g_span_count == 0) return 0;
-    if (__atomic_load_n(&g_jobdump_done, __ATOMIC_RELAXED)) return 0;
-    if (!__atomic_exchange_n(&g_jobdump_req, 0, __ATOMIC_ACQ_REL)) return 0;
-    return !__atomic_exchange_n(&g_jobdump_done, 1, __ATOMIC_ACQ_REL);
+    if (__atomic_load_n(&g_jobdump_done, __ATOMIC_RELAXED)) {
+        if (!__atomic_exchange_n(&g_jobdump_logged_done, 1, __ATOMIC_RELAXED))
+            jobdump_logf("jobdump_selected", "skip=already_done flip=%llu", (unsigned long long)flip);
+        return 0;
+    }
+    if (!__atomic_load_n(&g_jobdump_req, __ATOMIC_ACQUIRE)) {
+        if (!__atomic_exchange_n(&g_jobdump_logged_no_req, 1, __ATOMIC_RELAXED))
+            jobdump_logf("jobdump_selected", "skip=no_req flip=%llu", (unsigned long long)flip);
+        return 0;
+    }
+    if (g_span_count == 0) {
+        jobdump_logf("jobdump_selected", "skip=span_count_0 flip=%llu", (unsigned long long)flip);
+        return 0;
+    }
+    if (!__atomic_exchange_n(&g_jobdump_req, 0, __ATOMIC_ACQ_REL)) {
+        jobdump_logf("jobdump_selected", "skip=req_consumed flip=%llu", (unsigned long long)flip);
+        return 0;
+    }
+    if (__atomic_exchange_n(&g_jobdump_done, 1, __ATOMIC_ACQ_REL)) {
+        jobdump_logf("jobdump_selected", "skip=race_done flip=%llu", (unsigned long long)flip);
+        return 0;
+    }
+    jobdump_logf("jobdump_selected", "selected=1 flip=%llu spans=%u", (unsigned long long)flip, g_span_count);
+    return 1;
 }
 #else
 static int jobdump_selected(uint64_t flip) {
-    if (jobdump_pad_edge(flip)) return 1;
+    if (jobdump_pad_edge(flip)) {
+        jobdump_logf("jobdump_selected", "selected=1 reason=pad_edge flip=%llu", (unsigned long long)flip);
+        return 1;
+    }
     const char *list = getenv("ME1_JOBDUMP_FLIPS");
     if (list && *list) {
         for (const char *p = list; *p;) {
             char *end;
             unsigned long long v = strtoull(p, &end, 10);
             if (end == p) break;
-            if (v == flip) return 1;
+            if (v == flip) {
+                jobdump_logf("jobdump_selected", "selected=1 reason=flips_env flip=%llu", (unsigned long long)flip);
+                return 1;
+            }
             p = (*end == ',' || *end == '+' || *end == ':') ? end + 1 : end;   /* ',' splits qemu -E: use '+' there */
         }
+        jobdump_logf("jobdump_selected", "skip=flips_env flip=%llu", (unsigned long long)flip);
         return 0;
     }
-    return flip == 1 || flip == 2 || flip == 3 || flip == 50 || flip == 300;
+    if (flip == 1 || flip == 2 || flip == 3 || flip == 50 || flip == 300) {
+        jobdump_logf("jobdump_selected", "selected=1 reason=default flip=%llu", (unsigned long long)flip);
+        return 1;
+    }
+    return 0;
 }
 #endif
 
@@ -92,11 +178,23 @@ static int jobdump_add_range(JobDumpRange *ranges, uint32_t *count,
     return 1;
 }
 
+static int jobdump_add_pm4_range(JobDumpRange *ranges, uint32_t *count,
+                                 uint64_t addr, uint64_t size, uint64_t direct_end) {
+    if (direct_end > 0x40000000ull && addr >= 0x40000000ull && addr < direct_end) {
+        if (size <= direct_end - addr) return 1;
+        const uint64_t skip = direct_end - addr;
+        addr += skip;
+        size -= skip;
+    }
+    return jobdump_add_range(ranges, count, addr, size);
+}
+
 static int jobdump_walk_pm4(JobDumpRange *ranges, uint32_t *count,
-                            uint64_t addr, uint64_t dwords, unsigned depth) {
+                            uint64_t addr, uint64_t dwords, unsigned depth,
+                            uint64_t direct_end) {
     if (depth > 4 || !dwords || addr >= g_guest_size ||
         dwords > (g_guest_size - addr) / 4) return 1;
-    if (!jobdump_add_range(ranges, count, addr, dwords * 4)) return 0;
+    if (!jobdump_add_pm4_range(ranges, count, addr, dwords * 4, direct_end)) return 0;
     const uint32_t *p = (const uint32_t *)(const void *)(g_guest + addr);
     const uint32_t *end = p + dwords;
     while (p < end) {
@@ -117,7 +215,7 @@ static int jobdump_walk_pm4(JobDumpRange *ranges, uint32_t *count,
                 if (code < g_guest_size) {
                     const uint64_t bytes = g_guest_size - code < JOBDUMP_SHADER_BYTES
                         ? g_guest_size - code : JOBDUMP_SHADER_BYTES;
-                    if (!jobdump_add_range(ranges, count, code, bytes)) return 0;
+                    if (!jobdump_add_pm4_range(ranges, count, code, bytes, direct_end)) return 0;
                 }
             }
             for (uint32_t i = 1; i + 1 < n; ++i) {
@@ -125,13 +223,13 @@ static int jobdump_walk_pm4(JobDumpRange *ranges, uint32_t *count,
                 if (pointer < 0x40000000ull || pointer >= g_guest_size) continue;
                 const uint64_t bytes = g_guest_size - pointer < JOBDUMP_POINTER_BYTES
                     ? g_guest_size - pointer : JOBDUMP_POINTER_BYTES;
-                if (!jobdump_add_range(ranges, count, pointer, bytes)) return 0;
+                if (!jobdump_add_pm4_range(ranges, count, pointer, bytes, direct_end)) return 0;
             }
         }
         if (op == 0x3f && n >= 3) {
             const uint64_t ib_addr = p[0] | ((uint64_t)(p[1] & 0xffff) << 32);
             const uint64_t ib_dw = p[2] & 0xfffff;
-            if (!jobdump_walk_pm4(ranges, count, ib_addr, ib_dw, depth + 1)) return 0;
+            if (!jobdump_walk_pm4(ranges, count, ib_addr, ib_dw, depth + 1, direct_end)) return 0;
         }
         p += n;
     }
@@ -144,47 +242,75 @@ static int jobdump_range_cmp(const void *a, const void *b) {
     return ra->addr < rb->addr ? -1 : ra->addr > rb->addr ? 1 : 0;
 }
 
+static JobDumpRange g_jobdump_ranges[JOBDUMP_MAX_RANGES];
+
 static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t span_count) {
 #ifndef ME1_SWITCH_JOBDUMP
     const char *dir = getenv("ME1_JOBDUMP_DIR");
     const char *enabled = getenv("ME1_JOBDUMP");
-    if (!dir || !*dir || !enabled || !*enabled || *enabled == '0') return;
+    if (!dir || !*dir || !enabled || !*enabled || *enabled == '0') {
+        jobdump_logf("jobdump_write", "skip=disabled flip=%llu", (unsigned long long)flip);
+        return;
+    }
 #endif
 
-    JobDumpRange ranges[JOBDUMP_MAX_RANGES];
+    jobdump_set_statusf(1, "writing");
+    jobdump_logf("jobdump_write", "begin flip=%llu spans=%u", (unsigned long long)flip, span_count);
+
+    JobDumpRange *ranges = g_jobdump_ranges;
     uint32_t nranges = 0;
     uint64_t heap_end = 0x10000000ull;
     if (me1_heap_top) {
         const uint64_t top = me1_heap_top();
         if (top > heap_end && top <= g_guest_size) heap_end = top;
     }
-    if (!jobdump_add_range(ranges, &nranges, 0, heap_end)) return;
-#ifdef ME1_SWITCH_JOBDUMP
+    if (!jobdump_add_range(ranges, &nranges, 0, heap_end)) {
+        jobdump_set_statusf(-1, "error: range_overflow_heap");
+        jobdump_logf("jobdump_write", "error=range_overflow_heap flip=%llu nranges=%u", (unsigned long long)flip, nranges);
+        return;
+    }
     uint64_t direct_end = 0x40000000ull;
     if (me1_direct_top) {
         const uint64_t dtop = me1_direct_top();
         if (dtop > direct_end && dtop <= g_guest_size) {
             direct_end = dtop;
-            if (!jobdump_add_range(ranges, &nranges, 0x40000000ull, direct_end - 0x40000000ull)) return;
+            if (!jobdump_add_range(ranges, &nranges, 0x40000000ull, direct_end - 0x40000000ull)) {
+                jobdump_set_statusf(-1, "error: range_overflow_direct");
+                jobdump_logf("jobdump_write", "error=range_overflow_direct flip=%llu nranges=%u", (unsigned long long)flip, nranges);
+                return;
+            }
         }
     }
-#endif
     /* Early loading jobs keep PS texture data and small resource buffers in the
      * GPU-visible arena. Capture that range so PC replay has both. */
     if (0x4f000000ull < g_guest_size) {
         const uint64_t bytes = g_guest_size - 0x4f000000ull < 0x0c000000ull
             ? g_guest_size - 0x4f000000ull : 0x0c000000ull;
-        if (!jobdump_add_range(ranges, &nranges, 0x4f000000ull, bytes)) return;
+        if (!jobdump_add_range(ranges, &nranges, 0x4f000000ull, bytes)) {
+            jobdump_set_statusf(-1, "error: range_overflow_4f");
+            jobdump_logf("jobdump_write", "error=range_overflow_4f flip=%llu nranges=%u", (unsigned long long)flip, nranges);
+            return;
+        }
     }
     /* UI frames sample textures that live higher in the direct-memory arena (PS T# bases seen at 0x6c86c400,
      * 0x6cc70400, 0x6ee3c000): capture 0x6a000000..0x86000000 as one more header range. */
     if (0x6a000000ull < g_guest_size) {
         const uint64_t bytes = g_guest_size - 0x6a000000ull < 0x1c000000ull
             ? g_guest_size - 0x6a000000ull : 0x1c000000ull;
-        if (!jobdump_add_range(ranges, &nranges, 0x6a000000ull, bytes)) return;
+        if (!jobdump_add_range(ranges, &nranges, 0x6a000000ull, bytes)) {
+            jobdump_set_statusf(-1, "error: range_overflow_6a");
+            jobdump_logf("jobdump_write", "error=range_overflow_6a flip=%llu nranges=%u", (unsigned long long)flip, nranges);
+            return;
+        }
     }
-    for (uint32_t i = 0; i < span_count; ++i)
-        if (!jobdump_walk_pm4(ranges, &nranges, spans[i].addr, spans[i].dwords, 0)) return;
+    for (uint32_t i = 0; i < span_count; ++i) {
+        if (!jobdump_walk_pm4(ranges, &nranges, spans[i].addr, spans[i].dwords, 0, direct_end)) {
+            jobdump_set_statusf(-1, "error: range_overflow_pm4");
+            jobdump_logf("jobdump_write", "error=range_overflow_pm4 flip=%llu span=%u nranges=%u",
+                         (unsigned long long)flip, i, nranges);
+            return;
+        }
+    }
 
     qsort(ranges, nranges, sizeof(ranges[0]), jobdump_range_cmp);
     uint32_t merged = 0;
@@ -196,6 +322,7 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
         } else ranges[merged++] = ranges[i];
     }
     nranges = merged;
+    jobdump_logf("jobdump_write", "ranges_merged flip=%llu nranges=%u", (unsigned long long)flip, nranges);
 
     char path[1024];
 #ifdef ME1_SWITCH_JOBDUMP
@@ -204,13 +331,18 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
     const int path_len = snprintf(path, sizeof(path), "%s/flip_%03llu.me1cap", dir,
                                   (unsigned long long)flip);
     if (path_len < 0 || (size_t)path_len >= sizeof(path)) {
+        jobdump_set_statusf(-1, "error: path_too_long");
+        jobdump_logf("jobdump_write", "error=path_too_long flip=%llu", (unsigned long long)flip);
         printf("JOBDUMP flip=%llu error=path_too_long\n", (unsigned long long)flip);
         return;
     }
 #endif
     FILE *f = fopen(path, "wb");
     if (!f) {
-        printf("JOBDUMP flip=%llu error=open_failed\n", (unsigned long long)flip);
+        int err = errno;
+        jobdump_set_statusf(-1, "error: open_failed errno=%d", err);
+        jobdump_logf("jobdump_write", "error=open_failed errno=%d flip=%llu path=%s", err, (unsigned long long)flip, path);
+        printf("JOBDUMP flip=%llu error=open_failed errno=%d\n", (unsigned long long)flip, err);
         return;
     }
     const uint32_t header[6] = {0x4631454d, 0x454d4152, 1, span_count, nranges, 0};
@@ -227,6 +359,17 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
         bytes += ranges[i].size;
     }
     if (fclose(f) != 0) ok = 0;
+    if (!ok) {
+        int err = errno;
+        jobdump_set_statusf(-1, "error: write_failed errno=%d", err);
+        jobdump_logf("jobdump_write", "error=write_failed errno=%d flip=%llu bytes=%llu path=%s",
+                     err, (unsigned long long)flip, (unsigned long long)bytes, path);
+    } else {
+        double mb = (double)bytes / (1024.0 * 1024.0);
+        jobdump_set_statusf(2, "ok %.1f MB", mb);
+        jobdump_logf("jobdump_write", "ok flip=%llu spans=%u ranges=%u bytes=%llu path=%s",
+                     (unsigned long long)flip, span_count, nranges, (unsigned long long)bytes, path);
+    }
 #ifdef ME1_SWITCH_JOBDUMP
     uint32_t pkts = 0, draws = 0, disp = 0;
     for (uint32_t i = 0; i < span_count; i++)
@@ -246,6 +389,11 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
            (unsigned long long)flip, ok ? "OK" : "WRITE_FAILED", nranges,
            (unsigned long long)bytes, path);
 #endif
+}
+#else
+int lift_jobdump_get_status(char *buf, size_t cap) {
+    if (buf && cap > 0) snprintf(buf, cap, "idle");
+    return 0;
 }
 #endif
 

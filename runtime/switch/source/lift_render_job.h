@@ -16,6 +16,7 @@
  */
 #ifndef LIFT_RENDER_JOB_H
 #define LIFT_RENDER_JOB_H
+#include <stddef.h>
 #include <stdint.h>
 
 #ifdef __cplusplus
@@ -50,6 +51,8 @@ void lift_render_set_flip_addr(uint64_t addr);   /* VideoOut: address of the buf
 /* Counters for diagnostics/tests. */
 uint64_t lift_render_flips(void);
 uint64_t lift_render_dropped_spans(void);   /* spans lost because the ring was full */
+/* Jobdump status for minimal overlay: 0=idle, 1=writing, 2=ok (with MB), -1=error (with reason). */
+int lift_jobdump_get_status(char *buf, size_t cap);
 
 #ifdef __cplusplus
 }
