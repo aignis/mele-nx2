@@ -18,9 +18,11 @@ inline std::filesystem::path package;
 inline std::set<std::string> files;
 inline void Open(const void* profile,size_t size) {
  package.clear();files.clear();
+#ifdef ME1_DISABLE_SHADER_IMPORT
  (void)profile;(void)size;
- std::fprintf(stderr,"T235_PACKAGE disabled\n");
+ std::fprintf(stderr,"T235_PACKAGE disabled=compile_option\n");
  return;
+#else
 #if defined(__SWITCH__) && !defined(T235_PACKAGE_HOST_TEST)
  const char* root="sdmc:/switch/me1-shader-package";
 #else
@@ -67,6 +69,7 @@ inline void Open(const void* profile,size_t size) {
   reject("profile-capabilities");return;
  }
  package=dir;std::fprintf(stderr,"T235_PACKAGE accepted files=%zu path=%s\n",files.size(),root);
+#endif
 }
 inline std::filesystem::path Select(const std::filesystem::path& writable) {
  const auto name=writable.filename().string();

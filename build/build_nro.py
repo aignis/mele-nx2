@@ -21,7 +21,7 @@ def header_shadowed(source_root,git_path):
 
 def parse_variants(raw):
  items=[x.strip() for x in raw.split(',') if x.strip()]
- assert items and all(x in ('control','async') for x in items) and len(set(items))==len(items) and 'control' in items,'invalid --variants (allowed: control or control,async)'
+ assert items and all(x in ('control','async','no-shader-import') for x in items) and len(set(items))==len(items),'invalid --variants (allowed: control, async, no-shader-import)'
  return items
 
 
@@ -32,7 +32,7 @@ def main():
  ap.add_argument('--build',type=Path,default=Path('/home/icasula/me1-build/t3622-r1'))
  ap.add_argument('--output',type=Path,required=True)
  ap.add_argument('--overlap-diagnostic',action='store_true')
- ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; minimal single-control: control)')
+ ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; allowed: control, async, no-shader-import)')
  ap.add_argument('--task',default='T3682')
  a=ap.parse_args();selected=parse_variants(a.variants);has_async='async' in selected;W=Path(__file__).resolve().parents[1];R=a.repo.resolve();B=a.build.resolve();O=a.output.resolve();HERE=W/'build/noncorpus';git=['git','--git-dir='+str(R/'.git')]
  C=subprocess.check_output(git+['rev-parse',a.commit],text=True).strip()
@@ -73,8 +73,10 @@ def main():
   builds[variant]=dict(compiled=[u['name'] for u in stale],reused=len(m['units'])-len(stale),seconds=time.monotonic()-t)
   save(E/'build-result.json',builds[variant]);manifests[variant]=m
   print(variant,'compiled',len(stale),'reused',builds[variant]['reused'],flush=True)
- control={u['name']:u for u in manifests['control']['units']};differences=[]
+ differences=[]
  if has_async:
+  assert 'control' in manifests,'async variant requires control in the same batch'
+  control={u['name']:u for u in manifests['control']['units']}
   # Qualification: the coherent six sources behind T3619/60af5f78 must still be
   # present in this commit. No historical task objects enter either link.
   historic=load(R/'out/t3620/delivery.json');qualification=[]
@@ -99,7 +101,7 @@ def main():
     differences.append(dict(control=name,async_role=other,control_sha256=digest(u['object']),async_sha256=digest(v['object']),source=u['source'],define=dict(control=0,async_value=1)))
   assert len(on)==len(control) and len(differences)==1,'async selection must change exactly one role'
  shared=O/'shared';shared.mkdir()
- run(['python3',HERE/'archive.py','--build',B,'--evidence',shared,'--manifest',O/'control/configured-inputs.json'],shared/'archive.log')
+ run(['python3',HERE/'archive.py','--build',B,'--evidence',shared,'--manifest',O/selected[0]/'configured-inputs.json'],shared/'archive.log')
  archive=load(shared/'archive-receipt.json')
  for variant,m in manifests.items():
   units={u['name']:u for u in m['units']}
@@ -116,7 +118,7 @@ def main():
   run(['python3',HERE/'seal.py','--repo',R,'--worktree',W,'--evidence',E],O/(variant+'-seal.log'))
  assert subprocess.check_output(git+['rev-parse','integration/me1'],text=True).strip()==C,'integration changed during batch'
  deliveries={v:load(O/v/'delivery.json') for v in selected}
- batch_status='PASS_TWO_VARIANTS_LINK_CHECK_NRO_AND_SEALED_RECEIPTS' if has_async else 'PASS_CONTROL_ONLY_LINK_CHECK_NRO_AND_SEALED_RECEIPTS'
+ batch_status='PASS_TWO_VARIANTS_LINK_CHECK_NRO_AND_SEALED_RECEIPTS' if has_async else f"PASS_{selected[0].upper().replace('-','_')}_ONLY_LINK_CHECK_NRO_AND_SEALED_RECEIPTS"
  batch_doc=dict(status=batch_status,selected_variants=selected,source_commit=C,overlap_diagnostic=a.overlap_diagnostic,seconds=time.monotonic()-start,variants=deliveries,builds=builds,review_inputs={v:dict(path=str(O/v/'review-isa-inputs.json'),sha256=sha(O/v/'review-isa-inputs.json')) for v in deliveries},FTP=False,review='PENDING',ISA='PENDING')
  if has_async:
   batch_doc.update(selection_diff_sha256=sha(O/'selection-diff.json'),qualification_sha256=sha(O/'async-source-qualification.json'))
