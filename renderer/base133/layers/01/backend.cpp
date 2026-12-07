@@ -737,6 +737,17 @@ extern "C" void lift_vc_shutdown(){
 #endif
 }
 
+extern "C" int lift_vc_is_cp_thread(void);
+extern "C" int lift_vc_drain_cp(void){
+ if(lift_vc_is_cp_thread())return -EDEADLK;
+ return invoke("drain_cp",[&]{
+  if(!context)return;
+  auto& c=active();
+  c.wait_pending();
+  if(c.gpu)c.gpu->WaitGpuIdle();
+ });
+}
+
 #endif // !T8B_SUBMIT_TEST
 
 // Independent cumulative counters: no change to the shared LiftVcProfile ABI.

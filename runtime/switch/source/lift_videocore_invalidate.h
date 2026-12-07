@@ -29,7 +29,9 @@ static inline void lift_vc_note_hle_result(const char *name, const uint64_t *a, 
     if ((!strcmp(name, "sceFiosFHReadSync") || !strcmp(name, "sceFiosFHPreadSync")) &&
         (int64_t)ret > 0 && ret <= a[2])
         lift_vc_invalidate_checked(a[3], ret);
-    if ((!strcmp(name, "sceKernelMunmap") || !strcmp(name, "sceKernelUnmapDirectMemory")) && ret == 0)
+    if ((!strcmp(name, "sceKernelMunmap") || !strcmp(name, "sceKernelUnmapDirectMemory") ||
+         !strcmp(name, "sceKernelReleaseDirectMemory") || !strcmp(name, "sceKernelReleaseFlexibleMemory") ||
+         !strcmp(name, "sceKernelCheckedReleaseDirectMemory") || !strcmp(name, "munmap")) && ret == 0)
         lift_vc_invalidate_checked(a[5], a[4]);
 }
 #else

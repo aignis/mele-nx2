@@ -70,6 +70,8 @@ void me1_yield(void);
 void me1_time_yield(uint64_t value);
 #include "hle_service_locks.h"
 #include "lift_hle_route.h"
+extern void lift_async_present_drain_all(void) __attribute__((weak));
+extern int lift_vc_drain_cp(void) __attribute__((weak));
 int me1_current_slot(void);
 void me1_log(const char *s, uint64_t v);
 void me1_puts(const char *s);
@@ -2391,6 +2393,10 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
     }
     if ((operation==LIFT_OP_sceKernelReleaseDirectMemory) ||
         (operation==LIFT_OP_sceKernelUnmapDirectMemory) ||
+        (operation==LIFT_OP_sceKernelMunmap) ||
+        (operation==LIFT_OP_sceKernelReleaseFlexibleMemory) ||
+        (operation==LIFT_OP_sceKernelCheckedReleaseDirectMemory) ||
+        (operation==LIFT_OP_munmap) ||
         (operation==LIFT_OP_sceKernelSetVirtualRangeName) || (operation==LIFT_OP_sceKernelBatchMap))
         return 0;
 
@@ -3738,6 +3744,7 @@ void hle_resolve_route(const char *name,LiftHleRoute *route) {
 {"memmove",LIFT_OP_memmove},
 {"memset",LIFT_OP_memset},
 {"mktime",LIFT_OP_mktime},
+{"munmap",LIFT_OP_munmap},
 {"nanosleep",LIFT_OP_nanosleep},
 {"perror",LIFT_OP_perror},
 {"printf",LIFT_OP_printf},
@@ -3834,12 +3841,14 @@ void hle_resolve_route(const char *name,LiftHleRoute *route) {
 {"sceGnmInsertWaitFlipDone",LIFT_OP_sceGnmInsertWaitFlipDone},
 {"sceGnmSubmitAndFlipCommandBuffers",LIFT_OP_sceGnmSubmitAndFlipCommandBuffers},
 {"sceGnmSubmitAndFlipCommandBuffersForWorkload",LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload},
+{"sceGnmUnmapComputeQueue",LIFT_OP_sceGnmUnmapComputeQueue},
 {"sceKernelAddUserEvent",LIFT_OP_sceKernelAddUserEvent},
 {"sceKernelAddUserEventEdge",LIFT_OP_sceKernelAddUserEventEdge},
 {"sceKernelAllocateDirectMemory",LIFT_OP_sceKernelAllocateDirectMemory},
 {"sceKernelBatchMap",LIFT_OP_sceKernelBatchMap},
 {"sceKernelCancelEventFlag",LIFT_OP_sceKernelCancelEventFlag},
 {"sceKernelCancelSema",LIFT_OP_sceKernelCancelSema},
+{"sceKernelCheckedReleaseDirectMemory",LIFT_OP_sceKernelCheckedReleaseDirectMemory},
 {"sceKernelClearEventFlag",LIFT_OP_sceKernelClearEventFlag},
 {"sceKernelClockGettime",LIFT_OP_sceKernelClockGettime},
 {"sceKernelClose",LIFT_OP_sceKernelClose},
@@ -3869,6 +3878,7 @@ void hle_resolve_route(const char *name,LiftHleRoute *route) {
 {"sceKernelMapDirectMemory",LIFT_OP_sceKernelMapDirectMemory},
 {"sceKernelMapFlexibleMemory",LIFT_OP_sceKernelMapFlexibleMemory},
 {"sceKernelMapNamedDirectMemory",LIFT_OP_sceKernelMapNamedDirectMemory},
+{"sceKernelMunmap",LIFT_OP_sceKernelMunmap},
 {"sceKernelNanosleep",LIFT_OP_sceKernelNanosleep},
 {"sceKernelOpen",LIFT_OP_sceKernelOpen},
 {"sceKernelPollEventFlag",LIFT_OP_sceKernelPollEventFlag},
@@ -3876,6 +3886,7 @@ void hle_resolve_route(const char *name,LiftHleRoute *route) {
 {"sceKernelRead",LIFT_OP_sceKernelRead},
 {"sceKernelReadTsc",LIFT_OP_sceKernelReadTsc},
 {"sceKernelReleaseDirectMemory",LIFT_OP_sceKernelReleaseDirectMemory},
+{"sceKernelReleaseFlexibleMemory",LIFT_OP_sceKernelReleaseFlexibleMemory},
 {"sceKernelSetEventFlag",LIFT_OP_sceKernelSetEventFlag},
 {"sceKernelSetVirtualRangeName",LIFT_OP_sceKernelSetVirtualRangeName},
 {"sceKernelSignalSema",LIFT_OP_sceKernelSignalSema},
@@ -4148,6 +4159,16 @@ void hle_resolve_route(const char *name,LiftHleRoute *route) {
  if(!c) {route->operation=table[mid].op;break;} if(c<0)hi=mid;else lo=mid+1;}}
  if(route->operation==LIFT_OP_UNKNOWN) route->operation=me1_math_resolve(name);
 }
+static int is_cp_drain_op(uint32_t op) {
+ return op==LIFT_OP_sceKernelReleaseDirectMemory ||
+        op==LIFT_OP_sceKernelUnmapDirectMemory ||
+        op==LIFT_OP_sceKernelMunmap ||
+        op==LIFT_OP_sceKernelReleaseFlexibleMemory ||
+        op==LIFT_OP_sceKernelCheckedReleaseDirectMemory ||
+        op==LIFT_OP_sceKernelBatchMap ||
+        op==LIFT_OP_munmap ||
+        op==LIFT_OP_sceGnmUnmapComputeQueue;
+}
 uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult *result) {
  LiftHleRoute route;hle_resolve_route(name,&route);return hle_dispatch_route(name,args,result,&route);
 }
@@ -4181,6 +4202,12 @@ uint64_t hle_dispatch_route(const char *name,const uint64_t *args,LiftHleResult 
 #ifdef LIFT_WG_ENABLED
  LiftWgFrame wg_frame;uint64_t wg_ret=0;if(gok(args[7],8))memcpy(&wg_ret,guest+args[7],8);lift_wg_enter(name,args,wg_ret,&wg_frame);
 #endif
+ /* Drain async present and in-flight CP before acquiring HLE service locks. */
+ if(is_cp_drain_op(op)) {
+  lift_sync_assert_unlocked();
+  if(lift_async_present_drain_all) lift_async_present_drain_all();
+  else if(lift_vc_drain_cp) lift_vc_drain_cp();
+ }
  HleServiceActivation activation={route->lock};
  if(activation.lock) {
 #if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP

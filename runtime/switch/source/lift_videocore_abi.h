@@ -37,6 +37,7 @@ typedef struct {
 typedef void (*LiftVcFlipDone)(const LiftVcFlip*, int success, uint64_t cp_ticket, uint64_t wait_ns);
 int lift_vc_present_flip(uint32_t index, uint64_t arg, const LiftVcFlip*, LiftVcFlipDone);
 void lift_vc_invalidate_memory(uint64_t guest_addr, size_t size);
+int lift_vc_drain_cp(void);
 void lift_vc_shutdown(void);
 #ifdef __cplusplus
 }

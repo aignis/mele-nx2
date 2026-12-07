@@ -73,6 +73,12 @@ void lift_async_present_drain(void){
  pthread_mutex_unlock(&mutex);
  if(waited){lift_main_waits_leave(&mw);lift_overlap_event(OV_DRAIN_END,0);}
 }
+extern int lift_vc_drain_cp(void) __attribute__((weak));
+void lift_async_present_drain_all(void){
+ /* Drain async present worker first, then wait on any queued CP submits/idle. */
+ if(LIFT_EXPERIMENT_ASYNC_PRESENT)lift_async_present_drain();
+ if(lift_vc_drain_cp)lift_vc_drain_cp();
+}
 void lift_async_present_close(void){
  if(servicing || (LIFT_EXPERIMENT_ASYNC_PRESENT && lift_vc_is_cp_thread())){fprintf(stderr,"T3609 invalid coordinator close from CP/service\n");abort();}
  pthread_mutex_lock(&mutex);
