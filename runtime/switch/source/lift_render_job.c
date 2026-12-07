@@ -38,14 +38,16 @@ unsigned lift_render_span_count(void) {
 #define JOBDUMP_MAX_RANGES 16384u
 #define JOBDUMP_SHADER_MAX_BYTES (512u << 10)
 #define JOBDUMP_SHADER_FALLBACK_BYTES (128u << 10)
-#define JOBDUMP_POINTER_BYTES (64u << 10)
-#define JOBDUMP_SRT_SCAN_BYTES 4096u
+#define JOBDUMP_POINTER_BYTES 4096u
+#define JOBDUMP_SRT_SCAN_BYTES 512u
 #define JOBDUMP_CHUNK_BYTES (1u << 20)
 #define JOBDUMP_LOG_STEP_BYTES (64ULL << 20)
 #define JOBDUMP_MIN_FREE_BYTES (1ULL << 20)
 #define JOBDUMP_MAX_BYTES (1536ULL << 20)
 #define JOBDUMP_MAX_IB_SEEN 128u
-#define JOBDUMP_MAX_PTR_SEEN 512u
+#define JOBDUMP_SEEN_HASH_CAP 8192u
+#define JOBDUMP_MAX_TEX_BYTES (64ULL << 20)
+#define JOBDUMP_MAX_BUF_BYTES (64ULL << 20)
 #define JOBDUMP_SH_REG_COUNT 0x300u
 #define JOBDUMP_CTX_REG_COUNT 0x400u
 typedef struct JobDumpRange { uint64_t addr, size; } JobDumpRange;
@@ -268,8 +270,10 @@ typedef struct JobDumpWalkState {
     uint64_t seen_ib_addr[JOBDUMP_MAX_IB_SEEN];
     uint32_t seen_ib_dw[JOBDUMP_MAX_IB_SEEN];
     uint32_t seen_ib_count;
-    uint64_t seen_ptrs[JOBDUMP_MAX_PTR_SEEN];
-    uint32_t seen_ptr_count;
+    uint64_t seen_hash[JOBDUMP_SEEN_HASH_CAP];
+    uint32_t seen_hash_count;
+    uint32_t last_stage_sh[6][20];
+    uint8_t last_stage_valid[6];
     JobDumpMemCache cache;
 } JobDumpWalkState;
 
@@ -447,21 +451,43 @@ static uint32_t jobdump_data_format_bytes(uint32_t dfmt) {
     }
 }
 
-static void jobdump_mark_seen_ptr(JobDumpWalkState *ws, uint64_t ptr, int *already) {
-    for (uint32_t i = 0; i < ws->seen_ptr_count; ++i) {
-        if (ws->seen_ptrs[i] == ptr) {
+static uint32_t jobdump_hash_u64(uint64_t key) {
+    key ^= key >> 33;
+    key *= 0xff51afd7ed558ccdULL;
+    key ^= key >> 33;
+    key *= 0xc4ceb9fe1a85ec53ULL;
+    key ^= key >> 33;
+    return (uint32_t)(key & (JOBDUMP_SEEN_HASH_CAP - 1u));
+}
+
+static void jobdump_mark_seen_ptr(JobDumpWalkState *ws, uint64_t key, int *already) {
+    if (key == 0ULL || ws->seen_hash_count >= JOBDUMP_SEEN_HASH_CAP) {
+        *already = 1;
+        return;
+    }
+    uint32_t idx = jobdump_hash_u64(key);
+    for (uint32_t probe = 0; probe < JOBDUMP_SEEN_HASH_CAP; ++probe) {
+        const uint64_t cur = ws->seen_hash[idx];
+        if (cur == key) {
             *already = 1;
             return;
         }
+        if (cur == 0ULL) {
+            ws->seen_hash[idx] = key;
+            ws->seen_hash_count++;
+            *already = 0;
+            return;
+        }
+        idx = (idx + 1u) & (JOBDUMP_SEEN_HASH_CAP - 1u);
     }
-    *already = 0;
-    if (ws->seen_ptr_count < JOBDUMP_MAX_PTR_SEEN) {
-        ws->seen_ptrs[ws->seen_ptr_count++] = ptr;
-    }
+    *already = 1;
 }
 
 static int jobdump_add_shader(JobDumpWalkState *ws, JobDumpRange *ranges, uint32_t *count, uint64_t code) {
     if (code < 0x10000ull || code >= g_guest_size) return 1;
+    int already = 0;
+    jobdump_mark_seen_ptr(ws, code | 1ULL, &already);
+    if (already) return 1;
     const uint64_t max_scan = (g_guest_size - code < JOBDUMP_SHADER_MAX_BYTES)
         ? (g_guest_size - code) : JOBDUMP_SHADER_MAX_BYTES;
     uint64_t shader_size = (max_scan < JOBDUMP_SHADER_FALLBACK_BYTES) ? max_scan : JOBDUMP_SHADER_FALLBACK_BYTES;
@@ -478,16 +504,15 @@ static int jobdump_add_shader(JobDumpWalkState *ws, JobDumpRange *ranges, uint32
 
 static int jobdump_walk_descriptors(JobDumpWalkState *ws, JobDumpRange *ranges, uint32_t *count,
                                     const uint32_t *words, uint32_t dword_count, unsigned depth) {
-    if (depth > 3 || !words || dword_count == 0) return 1;
+    if (depth > 1u || !words || dword_count == 0u) return 1;
     for (uint32_t i = 0; i < dword_count; ++i) {
         /* T# Image descriptor (8 dwords, type >= 8 in w3[28..31]) */
-        if (i + 8 <= dword_count) {
+        if (i + 8u <= dword_count) {
             const uint32_t *w = &words[i];
             const uint32_t type = (w[3] >> 28) & 0xfu;
             const uint32_t dfmt = (w[1] >> 20) & 0x3fu;
             const uint64_t base = (((uint64_t)(w[1] & 0x3fu) << 32) | (uint64_t)w[0]) << 8;
-            if (type >= 8u && dfmt != 0u && base >= 0x10000ull && base < g_guest_size &&
-                jobdump_guest_readable(ws, base, 64)) {
+            if (type >= 8u && dfmt != 0u && base >= 0x10000ull && base < g_guest_size) {
                 const uint64_t width = (uint64_t)(w[2] & 0x3fffu) + 1u;
                 const uint64_t height = (uint64_t)((w[2] >> 14) & 0x3fffu) + 1u;
                 const uint64_t pitch = (uint64_t)((w[4] >> 13) & 0x3fffu) + 1u;
@@ -497,52 +522,66 @@ static int jobdump_walk_descriptors(JobDumpWalkState *ws, JobDumpRange *ranges, 
                 const uint32_t last_arr = (w[5] >> 13) & 0x1fffu;
                 const uint64_t slices = (last_arr >= base_arr) ? (uint64_t)(last_arr - base_arr + 1u) : 1u;
                 const uint32_t last_lvl = (w[3] >> 16) & 0xfu;
-                const uint64_t bpp = jobdump_data_format_bytes(dfmt);
-                uint64_t tex_bytes = (w_px * height * depth3d * slices * bpp * (last_lvl > 0 ? 4ULL : 3ULL)) / 3ULL + 4096ULL;
-                if (tex_bytes > g_guest_size - base) tex_bytes = g_guest_size - base;
-                if (!jobdump_add_range(ranges, count, base, tex_bytes)) return 0;
+                if (width <= 8192u && height <= 8192u && depth3d <= 256u &&
+                    slices <= 64u && last_lvl <= 13u) {
+                    const uint64_t bpp = jobdump_data_format_bytes(dfmt);
+                    const uint64_t tex_bytes = (w_px * height * depth3d * slices * bpp *
+                                                (last_lvl > 0u ? 4ULL : 3ULL)) / 3ULL + 4096ULL;
+                    if (tex_bytes <= JOBDUMP_MAX_TEX_BYTES && tex_bytes <= g_guest_size - base &&
+                        jobdump_guest_readable(ws, base, 64u)) {
+                        if (!jobdump_add_range(ranges, count, base, tex_bytes)) return 0;
+                        i += 7u;
+                        continue;
+                    }
+                }
             }
         }
         /* V# Buffer descriptor (4 dwords, type == 0 in w3[30..31], padding == 0) */
-        if (i + 4 <= dword_count) {
+        if (i + 4u <= dword_count) {
             const uint32_t *w = &words[i];
             const uint32_t type = (w[3] >> 30) & 3u;
             const uint32_t pad0 = (w[1] >> 8) & 0xffu;
             const uint32_t pad1 = (w[3] >> 23) & 0x3fu;
             const uint32_t num_records = w[2];
             const uint64_t base = ((uint64_t)(w[1] & 0xffu) << 32) | (uint64_t)w[0];
+            const uint64_t stride = (uint64_t)((w[1] >> 16) & 0x3fffu);
             if (type == 0u && pad0 == 0u && pad1 == 0u && num_records > 0u &&
-                base >= 0x10000ull && base < g_guest_size && jobdump_guest_readable(ws, base, 4)) {
-                const uint64_t stride = (uint64_t)((w[1] >> 16) & 0x3fffu);
+                stride <= 4096u && base >= 0x10000ull && base < g_guest_size) {
                 const uint32_t dfmt = (w[3] >> 12) & 0xfu;
                 const uint64_t elem = stride ? stride : (dfmt ? 4ULL : 1ULL);
-                uint64_t buf_bytes = (num_records <= UINT64_MAX / elem) ? (uint64_t)num_records * elem : (g_guest_size - base);
-                if (buf_bytes > g_guest_size - base) buf_bytes = g_guest_size - base;
-                if (!jobdump_add_range(ranges, count, base, buf_bytes)) return 0;
+                if (num_records <= JOBDUMP_MAX_BUF_BYTES / elem) {
+                    const uint64_t buf_bytes = (uint64_t)num_records * elem;
+                    if (buf_bytes <= JOBDUMP_MAX_BUF_BYTES && buf_bytes <= g_guest_size - base &&
+                        jobdump_guest_readable(ws, base, 4u)) {
+                        if (!jobdump_add_range(ranges, count, base, buf_bytes)) return 0;
+                        i += 3u;
+                        continue;
+                    }
+                }
             }
         }
         /* 64-bit aligned guest pointer -> SRT / constant buffer / descriptor table */
-        if (i + 1 < dword_count) {
-            const uint64_t ptr = (uint64_t)words[i] | ((uint64_t)words[i + 1] << 32);
+        if (i + 1u < dword_count) {
+            const uint64_t ptr = (uint64_t)words[i] | ((uint64_t)words[i + 1u] << 32);
             if (ptr >= 0x10000ull && ptr < g_guest_size && (ptr & 3u) == 0u) {
                 int already = 0;
                 jobdump_mark_seen_ptr(ws, ptr, &already);
-                if (!already && jobdump_guest_readable(ws, ptr, 16)) {
+                if (!already && jobdump_guest_readable(ws, ptr, 16u)) {
                     const uint64_t cap_bytes = (g_guest_size - ptr < JOBDUMP_POINTER_BYTES)
                         ? (g_guest_size - ptr) : JOBDUMP_POINTER_BYTES;
                     if (!jobdump_add_range(ranges, count, ptr, cap_bytes)) return 0;
-                    if (depth < 3) {
-                        uint32_t scan_words[JOBDUMP_SRT_SCAN_BYTES / 4];
+                    if (depth < 1u) {
+                        uint32_t scan_words[JOBDUMP_SRT_SCAN_BYTES / 4u];
                         const uint64_t scan_bytes = (cap_bytes < JOBDUMP_SRT_SCAN_BYTES) ? cap_bytes : JOBDUMP_SRT_SCAN_BYTES;
                         uint32_t valid_dw = 0;
-                        for (uint64_t off = 0; off + 4 <= scan_bytes; off += 4) {
+                        for (uint64_t off = 0; off + 4u <= scan_bytes; off += 4u) {
                             int ok = 0;
                             scan_words[valid_dw] = jobdump_read_u32(ws, ptr + off, &ok);
                             if (!ok) break;
                             valid_dw++;
                         }
-                        if (valid_dw >= 2 &&
-                            !jobdump_walk_descriptors(ws, ranges, count, scan_words, valid_dw, depth + 1)) {
+                        if (valid_dw >= 2u &&
+                            !jobdump_walk_descriptors(ws, ranges, count, scan_words, valid_dw, depth + 1u)) {
                             return 0;
                         }
                     }
@@ -558,6 +597,12 @@ static int jobdump_emit_draw_state(JobDumpWalkState *ws, JobDumpRange *ranges, u
     const uint32_t stages[6] = {0x08u, 0x48u, 0x88u, 0xc8u, 0x108u, 0x148u};
     for (unsigned s = 0; s < 6; ++s) {
         const uint32_t b = stages[s];
+        if (ws->last_stage_valid[s] &&
+            memcmp(ws->last_stage_sh[s], &ws->sh[b], 20u * sizeof(uint32_t)) == 0) {
+            continue;
+        }
+        memcpy(ws->last_stage_sh[s], &ws->sh[b], 20u * sizeof(uint32_t));
+        ws->last_stage_valid[s] = 1u;
         const uint64_t code = ((uint64_t)(ws->sh[b + 1] & 0xffu) << 40) | ((uint64_t)ws->sh[b] << 8);
         if (code >= 0x10000ull && code < g_guest_size) {
             if (!jobdump_add_shader(ws, ranges, count, code)) return 0;
