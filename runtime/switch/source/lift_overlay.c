@@ -374,7 +374,12 @@ unsigned lift_overlay_selected_row(void) { return __atomic_load_n(&g_open,__ATOM
 unsigned lift_overlay_is_open(void) {return __atomic_load_n(&g_open,__ATOMIC_ACQUIRE);}
 unsigned lift_overlay_revision(void) {
  unsigned job_rev=0;
- if(lift_jobdump_get_status){char jbuf[64]={0};int jst=lift_jobdump_get_status(jbuf,sizeof jbuf);job_rev=((unsigned)(jst+2)&0xfu)<<16;}
+ if(lift_jobdump_get_status){
+  char jbuf[96]={0};int jst=lift_jobdump_get_status(jbuf,sizeof jbuf);
+  unsigned h=(unsigned)(jst+2)&0xfu;
+  for(size_t i=0;jbuf[i];i++)h=(h*33u)^(unsigned char)jbuf[i];
+  job_rev=(h&0xffffu)<<8;
+ }
  return __atomic_load_n(&g_revision,__ATOMIC_ACQUIRE) ^ (lift_capture_exit_revision()<<24) ^ (lift_capture_exit_closed()?0x40000000u:0) ^ (lift_r0v3_status_revision?lift_r0v3_status_revision():0) ^ autobench_revision() ^ job_rev;
 }
 unsigned lift_overlay_hud_mode(void) { return __atomic_load_n(&g_hud,__ATOMIC_ACQUIRE); }
@@ -412,7 +417,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   int jst=lift_jobdump_get_status(jbuf,sizeof jbuf);
   jbuf[sizeof(jbuf)-1]=0;
   for(size_t i=0;jbuf[i];i++)if(jbuf[i]=='\n'||jbuf[i]=='\r')jbuf[i]=' ';
-  const char *jlabel=(jst==2)?"OK":(jst==1)?"GRABANDO":(jst<0)?"ERROR - REINICIAR":"ESPERA";
+  const char *jlabel=(jst==2)?"OK":(jst==1)?"GRABANDO":(jst<0)?"ERROR":"ESPERA";
   job_active=(jst!=0);
   if(jbuf[0])snprintf(job_line,sizeof job_line,"CAPTURA: %s (%.48s)",jlabel,jbuf);
   else snprintf(job_line,sizeof job_line,"CAPTURA: %s",jlabel);

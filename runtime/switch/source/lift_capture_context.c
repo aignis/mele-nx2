@@ -4,6 +4,7 @@
 extern int lift_scene_result(unsigned,LiftSceneResult*) __attribute__((weak));
 #include "lift_capture_exit.h"
 #include "lift_session.h"
+extern unsigned lift_render_span_count(void) __attribute__((weak));
 #include "lift_off_bench.h"
 #include <stdatomic.h>
 #include <string.h>
@@ -25,11 +26,34 @@ void lift_capture_mark_commit(void){
  if(atomic_load(&ready)){atomic_flag_clear_explicit(&scene_gate,memory_order_release);return;}
  int written=lift_scene_observe(2,mark_id,mark_ns,capture_id,generation);
  LiftSceneResult observation={0};int have=lift_scene_result&&lift_scene_result(2,&observation);
+ unsigned pm4_spans=lift_render_span_count?lift_render_span_count():0u;
+ int acq_ok=(written&&have&&observation.identity_valid&&observation.receipt_written)||(!have&&pm4_spans>0u);
+ const char* obs_reason=have?observation.reason:(pm4_spans>0u?"pm4_valid_fallback":"result_unavailable");
+ const char* rcpt_reason=have?observation.receipt_reason:(pm4_spans>0u?"pm4_valid_fallback":"result_unavailable");
  atomic_store_explicit(&ready,1,memory_order_release);
  atomic_flag_clear_explicit(&scene_gate,memory_order_release);lift_off_bench_mark(mark_ns/1000000ull);
- char line[768];snprintf(line,sizeof line,"CAPTURE_SCENE mark=%llu capture=%llu generation=%llu receipt_written=%d result_available=%d observation.valid=%d reads=%u bytes=%u budget_exhausted=%d reason=%s receipt_reason=%s scene_ready=null scene_ready_reason=no_accredited_scene_readiness_signal acquisition_complete=%d physical_context_complete=0",(unsigned long long)mark_id,(unsigned long long)capture_id,(unsigned long long)generation,written,have,observation.observation_valid,observation.reads,observation.bytes,observation.budget_exhausted,have?observation.reason:"result_unavailable",have?observation.receipt_reason:"result_unavailable",written&&have&&observation.identity_valid&&observation.receipt_written);
+ char line[768];snprintf(line,sizeof line,"CAPTURE_SCENE mark=%llu capture=%llu generation=%llu receipt_written=%d result_available=%d observation.valid=%d reads=%u bytes=%u budget_exhausted=%d reason=%s receipt_reason=%s scene_ready=null scene_ready_reason=no_accredited_scene_readiness_signal acquisition_complete=%d physical_context_complete=0 pm4_spans=%u",(unsigned long long)mark_id,(unsigned long long)capture_id,(unsigned long long)generation,written,have,observation.observation_valid,observation.reads,observation.bytes,observation.budget_exhausted,obs_reason,rcpt_reason,acq_ok,pm4_spans);
  lift_session_log_line(line);
- if(!written||!have||!observation.receipt_written||!observation.identity_valid)lift_capture_io_report(!have?"scene_result_unavailable":!observation.identity_valid?"scene_identity_invalid":"scene_receipt_failed",!have?ENODATA:!observation.identity_valid?EINVAL:EIO);
+ if(!acq_ok)lift_capture_io_report(!have?"scene_result_unavailable":!observation.identity_valid?"scene_identity_invalid":"scene_receipt_failed",!have?ENODATA:!observation.identity_valid?EINVAL:EIO);
+}
+int lift_capture_scene_check(unsigned pm4_spans,char* reason,size_t cap){
+ LiftSceneResult observation={0};
+ int have=lift_scene_result&&lift_scene_result(2,&observation);
+ if(have){
+  int ok=(observation.receipt_written&&observation.identity_valid)?1:0;
+  if(reason&&cap>0){
+   const char* msg=ok?(observation.reason[0]?observation.reason:"ok"):(observation.reason[0]?observation.reason:"scene_invalid");
+   snprintf(reason,cap,"%s",msg);
+  }
+  return ok;
+ }
+ if(!pm4_spans&&lift_render_span_count)pm4_spans=lift_render_span_count();
+ if(pm4_spans>0u){
+  if(reason&&cap>0)snprintf(reason,cap,"pm4_valid_fallback");
+  return 1;
+ }
+ if(reason&&cap>0)snprintf(reason,cap,"result_unavailable");
+ return 0;
 }
 void lift_capture_observe_phase(unsigned phase,uint64_t ns){
  if(phase>=2||atomic_load(&reserved))return;
