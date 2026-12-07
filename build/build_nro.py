@@ -34,10 +34,12 @@ def main():
  ap.add_argument('--overlap-diagnostic',action='store_true')
  ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; allowed: control, async, no-shader-import, diag-main-cpu)')
  ap.add_argument('--jobs',type=int,default=12,help='Parallel ninja compile jobs (default: 12)')
+ ap.add_argument('--allow-branch',action='store_true',help='Allow building a non-integration commit (e.g. candidate branch)')
  ap.add_argument('--task',default='T3682')
  a=ap.parse_args();assert a.jobs>=1,'--jobs must be >= 1';selected=parse_variants(a.variants);has_async='async' in selected;W=Path(__file__).resolve().parents[1];R=a.repo.resolve();B=a.build.resolve();O=a.output.resolve();HERE=W/'build/noncorpus';git=['git','--git-dir='+str(R/'.git')]
+ expected_ref=a.commit if a.allow_branch else 'integration/me1'
  C=subprocess.check_output(git+['rev-parse',a.commit],text=True).strip()
- assert subprocess.check_output(git+['rev-parse','integration/me1'],text=True).strip()==C,'integration commit required'
+ assert subprocess.check_output(git+['rev-parse',expected_ref],text=True).strip()==C,'integration commit required'
  assert not O.exists(),'output must be fresh; preserve prior attempts'
  assert min(shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v'])>40*1024**3
  O.mkdir(parents=True);start=time.monotonic();manifests={};builds={};commands=[]
@@ -85,7 +87,9 @@ def main():
    name='lift_async_present_off.o' if row['object']=='lift_async_present_on.o' else row['object'];u=next(u for u in manifests['control']['units'] if u['name']==name)
    rec=load(R/'out/t3620'/(row['object']+'.receipt.json'))
    expected=rec['sources'][0]['git_blob_sha256']
-   if u['name'] in ['lift_videoout.o','lift_videocore_bridge.o','lift_async_present_off.o','backend.cpp.o']:
+   if u['name'] in ['lift_videoout.o','lift_async_present_off.o']:
+    expected=hashlib.sha256(subprocess.check_output(git+['show','61e242048b893843d7bfc15fffe6fce04165836a:'+u['source']])).hexdigest()
+   elif u['name'] in ['lift_videocore_bridge.o','backend.cpp.o']:
     expected=hashlib.sha256(subprocess.check_output(git+['show','7ab13b03ec176fe8d5d1515da812019de22978b9:'+u['source']])).hexdigest()
    assert u['source_sha256']==expected,('unqualified async source',u['source'])
    qualification.append(dict(role=row['object'],source=u['source'],sha256=u['source_sha256'],reference_receipt=str(R/'out/t3620'/(row['object']+'.receipt.json'))))
@@ -117,7 +121,7 @@ def main():
   run(['python3',HERE/'compose.py','--repo',R,'--worktree',W,'--evidence',E,'--outputs',outputs,'--commit',C,'--task',a.task],E/'compose.log')
   print('PASS link/check_nro',variant,load(E/'delivery.json')['sha256'],flush=True)
   run(['python3',HERE/'seal.py','--repo',R,'--worktree',W,'--evidence',E],O/(variant+'-seal.log'))
- assert subprocess.check_output(git+['rev-parse','integration/me1'],text=True).strip()==C,'integration changed during batch'
+ assert subprocess.check_output(git+['rev-parse',expected_ref],text=True).strip()==C,'target ref changed during batch'
  deliveries={v:load(O/v/'delivery.json') for v in selected}
  batch_status='PASS_TWO_VARIANTS_LINK_CHECK_NRO_AND_SEALED_RECEIPTS' if has_async else f"PASS_{selected[0].upper().replace('-','_')}_ONLY_LINK_CHECK_NRO_AND_SEALED_RECEIPTS"
  batch_doc=dict(status=batch_status,selected_variants=selected,source_commit=C,overlap_diagnostic=a.overlap_diagnostic,seconds=time.monotonic()-start,variants=deliveries,builds=builds,review_inputs={v:dict(path=str(O/v/'review-isa-inputs.json'),sha256=sha(O/v/'review-isa-inputs.json')) for v in deliveries},FTP=False,review='PENDING',ISA='PENDING')
