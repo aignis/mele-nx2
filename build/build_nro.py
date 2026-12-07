@@ -33,8 +33,9 @@ def main():
  ap.add_argument('--output',type=Path,required=True)
  ap.add_argument('--overlap-diagnostic',action='store_true')
  ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; allowed: control, async, no-shader-import)')
+ ap.add_argument('--jobs',type=int,default=12,help='Parallel ninja compile jobs (default: 12)')
  ap.add_argument('--task',default='T3682')
- a=ap.parse_args();selected=parse_variants(a.variants);has_async='async' in selected;W=Path(__file__).resolve().parents[1];R=a.repo.resolve();B=a.build.resolve();O=a.output.resolve();HERE=W/'build/noncorpus';git=['git','--git-dir='+str(R/'.git')]
+ a=ap.parse_args();assert a.jobs>=1,'--jobs must be >= 1';selected=parse_variants(a.variants);has_async='async' in selected;W=Path(__file__).resolve().parents[1];R=a.repo.resolve();B=a.build.resolve();O=a.output.resolve();HERE=W/'build/noncorpus';git=['git','--git-dir='+str(R/'.git')]
  C=subprocess.check_output(git+['rev-parse',a.commit],text=True).strip()
  assert subprocess.check_output(git+['rev-parse','integration/me1'],text=True).strip()==C,'integration commit required'
  assert not O.exists(),'output must be fresh; preserve prior attempts'
@@ -68,7 +69,7 @@ def main():
   run(['python3',HERE/'configure.py','--repo',R,'--commit',C,'--build',B,'--evidence',E,'--variant',variant,'--prepare']+(['--overlap-diagnostic'] if a.overlap_diagnostic else []),E/'configure.log')
   m=load(E/'configured-inputs.json');assert m['source_commit']==C
   stale=[u for u in m['units'] if not valid(u)];t=time.monotonic()
-  if stale:run(['ninja','-d','keepdepfile','-C',B,'-j3',*[u['object'] for u in stale]],E/'compile.log')
+  if stale:run(['ninja','-d','keepdepfile','-C',B,f'-j{a.jobs}',*[u['object'] for u in stale]],E/'compile.log')
   assert all(valid(u) for u in m['units']),'invalid generated compile receipt'
   builds[variant]=dict(compiled=[u['name'] for u in stale],reused=len(m['units'])-len(stale),seconds=time.monotonic()-t)
   save(E/'build-result.json',builds[variant]);manifests[variant]=m
