@@ -9,6 +9,10 @@
 #endif
 extern void lift_render_flip_at(int32_t,int64_t,uint64_t);
 #include "lift_overlap.inc"
+#include "lift_main_waits.h"
+#if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
+#include "lift_main_waits.inc"
+#endif
 static pthread_mutex_t mutex=PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t cv=PTHREAD_COND_INITIALIZER;
 static pthread_t worker;
@@ -58,14 +62,16 @@ int lift_async_present_submit(const LiftAsyncPresent *value,LiftAsyncComplete do
  if(!created){int rc=pthread_create(&worker,NULL,run,NULL);if(rc){pthread_mutex_unlock(&mutex);return -rc;}created=1;}
  const uint64_t my_seq=++seq;
  request_overlap=lift_overlap_id();request=*value;complete=done;busy=1;pthread_cond_broadcast(&cv);
- while(handed_seq<my_seq)pthread_cond_wait(&cv,&mutex);
+ if(handed_seq<my_seq){LiftMainWaitsScope mw={0};lift_main_waits_enter(&mw,LIFT_MW_VO);while(handed_seq<my_seq)pthread_cond_wait(&cv,&mutex);lift_main_waits_leave(&mw);}
  pthread_mutex_unlock(&mutex);return 0;
 }
 void lift_async_present_drain(void){
  if(servicing || lift_vc_is_cp_thread()){fprintf(stderr,"T3609 invalid coordinator drain from CP/service\n");abort();}
- lift_overlap_dependency(OV_DRAIN_BEGIN);
- pthread_mutex_lock(&mutex);while(busy)pthread_cond_wait(&cv,&mutex);pthread_mutex_unlock(&mutex);
- lift_overlap_event(OV_DRAIN_END,0);
+ int waited=0;LiftMainWaitsScope mw={0};
+ if(pthread_mutex_trylock(&mutex)!=0){waited=1;lift_overlap_dependency(OV_DRAIN_BEGIN);lift_main_waits_enter(&mw,LIFT_MW_VO);pthread_mutex_lock(&mutex);}
+ if(busy){if(!waited){waited=1;lift_overlap_dependency(OV_DRAIN_BEGIN);lift_main_waits_enter(&mw,LIFT_MW_VO);}while(busy)pthread_cond_wait(&cv,&mutex);}
+ pthread_mutex_unlock(&mutex);
+ if(waited){lift_main_waits_leave(&mw);lift_overlap_event(OV_DRAIN_END,0);}
 }
 void lift_async_present_close(void){
  if(servicing || (LIFT_EXPERIMENT_ASYNC_PRESENT && lift_vc_is_cp_thread())){fprintf(stderr,"T3609 invalid coordinator close from CP/service\n");abort();}

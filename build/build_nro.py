@@ -21,7 +21,7 @@ def header_shadowed(source_root,git_path):
 
 def parse_variants(raw):
  items=[x.strip() for x in raw.split(',') if x.strip()]
- assert items and all(x in ('control','async','no-shader-import','diag-main-cpu') for x in items) and len(set(items))==len(items),'invalid --variants (allowed: control, async, no-shader-import, diag-main-cpu)'
+ assert items and all(x in ('control','async','async-mw','no-shader-import','diag-main-cpu') for x in items) and len(set(items))==len(items),'invalid --variants (allowed: control, async, async-mw, no-shader-import, diag-main-cpu)'
  return items
 
 
@@ -32,7 +32,7 @@ def main():
  ap.add_argument('--build',type=Path,default=Path('/home/icasula/me1-build/t3622-r1'))
  ap.add_argument('--output',type=Path,required=True)
  ap.add_argument('--overlap-diagnostic',action='store_true')
- ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; allowed: control, async, no-shader-import, diag-main-cpu)')
+ ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; allowed: control, async, async-mw, no-shader-import, diag-main-cpu)')
  ap.add_argument('--jobs',type=int,default=12,help='Parallel ninja compile jobs (default: 12)')
  ap.add_argument('--allow-branch',action='store_true',help='Allow building a non-integration commit (e.g. candidate branch)')
  ap.add_argument('--task',default='T3682')

@@ -66,7 +66,7 @@ void lift_overlap_admit(unsigned op){
  overlap_context=__atomic_add_fetch(&overlap_ids,1,__ATOMIC_RELAXED);overlap_pending=0;
  lift_overlap_event(OV_ADMIT,op);
 }
-void lift_overlap_return(uint64_t rc){lift_overlap_event(OV_RETURN,rc);overlap_pending=1;}
+void lift_overlap_return(uint64_t rc){lift_overlap_event(OV_RETURN,rc);overlap_pending=overlap_context?1:0;}
 int lift_overlap_dump(FILE *f){
  __atomic_exchange_n(&overlap_on,0,__ATOMIC_SEQ_CST);
  const unsigned writers=__atomic_load_n(&overlap_writers,__ATOMIC_SEQ_CST);
