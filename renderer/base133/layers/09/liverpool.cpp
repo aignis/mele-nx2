@@ -128,11 +128,17 @@ Liverpool::~Liverpool() {
 }
 
 void Liverpool::ProcessCommands() {
+    if (num_commands.load(std::memory_order_relaxed) == 0) [[likely]] {
+        return;
+    }
     // Process incoming commands with high priority
-    while (num_commands) {
+    while (num_commands.load(std::memory_order_relaxed) != 0) {
         Common::UniqueFunction<void> callback{};
         {
             std::scoped_lock lk{submit_mutex};
+            if (command_queue.empty()) {
+                break;
+            }
             callback = std::move(command_queue.front());
             command_queue.pop();
             --num_commands;
@@ -162,7 +168,12 @@ void Liverpool::Process(std::stop_token stoken) {
         curr_qid = -1;
 
         while ((num_submits || num_commands) && !stoken.stop_requested()) {
-            ProcessCommands();
+            if (num_commands.load(std::memory_order_relaxed) != 0) [[unlikely]] {
+                ProcessCommands();
+            }
+            if (num_submits.load(std::memory_order_acquire) == 0) {
+                continue;
+            }
 
             curr_qid = (curr_qid + 1) % num_mapped_queues.load(std::memory_order_acquire);
 
@@ -229,7 +240,9 @@ Liverpool::Task Liverpool::ProcessCeUpdate(std::span<const u32> ccb) {
     T2736::Emit(RV_STREAM,this,nullptr,&ccb,0,ccb.data(),ccb.size(),0,1);
 
     while (!ccb.empty()) {
-        ProcessCommands();
+        if (num_commands.load(std::memory_order_relaxed) != 0) [[unlikely]] {
+            ProcessCommands();
+        }
 
         T2736::Packet(this,&ccb,ccb.data(),ccb.size(),1);
         T3018::Packet r0p_packet(1,*ccb.data());
@@ -319,7 +332,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
 
     const auto base_addr = reinterpret_cast<uintptr_t>(dcb.data());
     while (!dcb.empty()) {
-        ProcessCommands();
+        if (num_commands.load(std::memory_order_relaxed) != 0) [[unlikely]] {
+            ProcessCommands();
+        }
 
         T2736::Packet(this,&dcb,dcb.data(),dcb.size(),0);
         T3018::Packet r0p_packet(0,*dcb.data());
@@ -1045,7 +1060,9 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
     auto base_addr = reinterpret_cast<VAddr>(acb.data());
     size_t acb_size = acb.size_bytes();
     while (!acb.empty()) {
-        ProcessCommands();
+        if (num_commands.load(std::memory_order_relaxed) != 0) [[unlikely]] {
+            ProcessCommands();
+        }
 
         T2736::Packet(this,&acb,acb.data(),acb.size(),2);
         auto* header = reinterpret_cast<const PM4Header*>(acb.data());
@@ -1606,11 +1623,17 @@ Liverpool::~Liverpool() {
 }
 
 void Liverpool::ProcessCommands() {
+    if (num_commands.load(std::memory_order_relaxed) == 0) [[likely]] {
+        return;
+    }
     // Process incoming commands with high priority
-    while (num_commands) {
+    while (num_commands.load(std::memory_order_relaxed) != 0) {
         Common::UniqueFunction<void> callback{};
         {
             std::scoped_lock lk{submit_mutex};
+            if (command_queue.empty()) {
+                break;
+            }
             callback = std::move(command_queue.front());
             command_queue.pop();
             --num_commands;
@@ -1640,7 +1663,12 @@ void Liverpool::Process(std::stop_token stoken) {
         curr_qid = -1;
 
         while ((num_submits || num_commands) && !stoken.stop_requested()) {
-            ProcessCommands();
+            if (num_commands.load(std::memory_order_relaxed) != 0) [[unlikely]] {
+                ProcessCommands();
+            }
+            if (num_submits.load(std::memory_order_acquire) == 0) {
+                continue;
+            }
 
             curr_qid = (curr_qid + 1) % num_mapped_queues.load(std::memory_order_acquire);
 
@@ -1705,7 +1733,9 @@ Liverpool::Task Liverpool::ProcessCeUpdate(std::span<const u32> ccb) {
 
     while (!ccb.empty()) {
         T3018::Packet r0p_packet(1,*ccb.data());
-        ProcessCommands();
+        if (num_commands.load(std::memory_order_relaxed) != 0) [[unlikely]] {
+            ProcessCommands();
+        }
 
         const auto* header = reinterpret_cast<const PM4Header*>(ccb.data());
         const u32 type = header->type;
@@ -1787,7 +1817,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
     const auto base_addr = reinterpret_cast<uintptr_t>(dcb.data());
     while (!dcb.empty()) {
         T3018::Packet r0p_packet(0,*dcb.data());
-        ProcessCommands();
+        if (num_commands.load(std::memory_order_relaxed) != 0) [[unlikely]] {
+            ProcessCommands();
+        }
 
         const auto* header = reinterpret_cast<const PM4Header*>(dcb.data());
         const u32 type = header->type;
@@ -2481,7 +2513,9 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
     auto base_addr = reinterpret_cast<VAddr>(acb.data());
     size_t acb_size = acb.size_bytes();
     while (!acb.empty()) {
-        ProcessCommands();
+        if (num_commands.load(std::memory_order_relaxed) != 0) [[unlikely]] {
+            ProcessCommands();
+        }
 
         auto* header = reinterpret_cast<const PM4Header*>(acb.data());
         u32 next_dw_off = header->type3.NumWords() + 1;

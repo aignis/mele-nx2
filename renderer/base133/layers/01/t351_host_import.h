@@ -13,7 +13,7 @@
 #include "ouncevk_channel_tap.h"
 #endif
 namespace T351 {
-struct Imported { VkDevice dev{}; VkDeviceMemory mem{}; VkBuffer buffer{}; VkDeviceSize size{},atom{}; bool mapped{}; VkBufferUsageFlags va_usage{}; };
+struct Imported { VkDevice dev{}; VkDeviceMemory mem{}; VkBuffer buffer{}; VkDeviceSize size{},atom{}; bool mapped{}; bool host_coherent{}; VkBufferUsageFlags va_usage{}; };
 inline Imported imported;
 inline bool enabled=false;
 inline bool Create(VkPhysicalDevice physical,VkDevice device,void* host,uint64_t size,VkBufferUsageFlags usage,bool available=true) {
@@ -51,7 +51,8 @@ inline bool Create(VkPhysicalDevice physical,VkDevice device,void* host,uint64_t
  result=query(device,VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT,host,&ptr);
  if(result!=VK_SUCCESS){d.vkDestroyBuffer(device,b,nullptr);return report("vkGetMemoryHostPointerPropertiesEXT",result,false);}
  VkPhysicalDeviceMemoryProperties mp{};d.vkGetPhysicalDeviceMemoryProperties(physical,&mp);uint32_t bits=req.memoryTypeBits&ptr.memoryTypeBits;
- for(uint32_t i=0;i<mp.memoryTypeCount;i++)if((bits&(1u<<i))&&(mp.memoryTypes[i].propertyFlags&VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT)){type=i;if(mp.memoryTypes[i].propertyFlags&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)break;}
+ bool host_coherent=false;
+ for(uint32_t i=0;i<mp.memoryTypeCount;i++)if((bits&(1u<<i))&&(mp.memoryTypes[i].propertyFlags&VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT)){type=i;host_coherent=(mp.memoryTypes[i].propertyFlags&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)!=0;if(host_coherent)break;}
  if(type==UINT32_MAX){d.vkDestroyBuffer(device,b,nullptr);return report("memory_type",VK_ERROR_FEATURE_NOT_PRESENT,false);}
  VkMemoryAllocateFlagsInfo flags{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_FLAGS_INFO,nullptr,VK_MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT};
  VkImportMemoryHostPointerInfoEXT imp{VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT,&flags,VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT,host};
@@ -59,8 +60,18 @@ inline bool Create(VkPhysicalDevice physical,VkDevice device,void* host,uint64_t
  result=d.vkAllocateMemory(device,&ai,nullptr,&mem);if(result!=VK_SUCCESS){d.vkDestroyBuffer(device,b,nullptr);return report("vkAllocateMemory",result,false);}
  result=d.vkBindBufferMemory(device,b,mem,0);if(result!=VK_SUCCESS){d.vkDestroyBuffer(device,b,nullptr);d.vkFreeMemory(device,mem,nullptr);return report("vkBindBufferMemory",result,false);}
  void* map{};result=d.vkMapMemory(device,mem,0,req.size,0,&map);if(result!=VK_SUCCESS){d.vkDestroyBuffer(device,b,nullptr);d.vkFreeMemory(device,mem,nullptr);return report("vkMapMemory",result,false);}
- imported={device,mem,b,req.size,limits.atom,true};
- imported.va_usage=bc.usage;
+ imported={device,mem,b,req.size,limits.atom,true,host_coherent,bc.usage};
+ static std::once_flag host_coherent_log_once;
+ std::call_once(host_coherent_log_once, [host_coherent] {
+  char hc_line[64];
+  int hc_n=std::snprintf(hc_line,sizeof hc_line,"t351.host_coherent=%d\n",host_coherent?1:0);
+#ifdef __SWITCH__
+  LOG_INFO(Render_Vulkan, "t351.host_coherent={}", host_coherent?1:0);
+  if(hc_n>0) lift_session_fatal_write(hc_line,(unsigned long)(hc_n<(int)sizeof hc_line?hc_n:(int)sizeof hc_line-1));
+#else
+  if(hc_n>0) std::fputs(hc_line,stderr);
+#endif
+ });
 #ifdef __SWITCH__
  lo_ouncevk_channel_range((uintptr_t)host,req.size,(uint64_t)b,1);
 #endif
@@ -69,12 +80,14 @@ inline bool Create(VkPhysicalDevice physical,VkDevice device,void* host,uint64_t
 inline std::vector<Range> pending_ranges;
 inline std::mutex pending_mutex;
 inline bool QueueFlush(uint64_t offset,uint64_t size) {
+ if(imported.host_coherent)return true;
  T8::Profile::CpScope timer{T8::Profile::cp_t351_flush_ns};
  if(!size)return true;
  Range r{};if(!AlignRange(offset,size,imported.size,imported.atom,r))return false;
  std::lock_guard lock(pending_mutex);pending_ranges.push_back(r);return true;
 }
 inline bool FlushPending(std::vector<Range>& local) {
+ if(imported.host_coherent){local.clear();return true;}
  T8::Profile::CpScope timer{T8::Profile::cp_t351_flush_ns};
  {std::lock_guard lock(pending_mutex);local.swap(pending_ranges);}
  if(local.empty())return true;
@@ -86,7 +99,7 @@ inline bool FlushPending(std::vector<Range>& local) {
  ++T376::flushes;T376::flush_bytes+=bytes;return true;
 }
 inline void Submitted() {}
-inline void SubmitFailed(const std::vector<Range>& local) {std::lock_guard lock(pending_mutex);pending_ranges.insert(pending_ranges.end(),local.begin(),local.end());}
+inline void SubmitFailed(const std::vector<Range>& local) {if(imported.host_coherent||local.empty())return;std::lock_guard lock(pending_mutex);pending_ranges.insert(pending_ranges.end(),local.begin(),local.end());}
 inline void Destroy() { VA1354::Retire((uint64_t)imported.buffer);{std::lock_guard lock(pending_mutex);pending_ranges.clear();}auto &d=VULKAN_HPP_DEFAULT_DISPATCHER;if(!imported.buffer)return;
 #ifdef __SWITCH__
  lo_ouncevk_channel_range(0,0,(uint64_t)imported.buffer,0);

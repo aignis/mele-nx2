@@ -832,8 +832,15 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                                     bool is_texel_buffer) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
-        ASSERT_MSG(T351::QueueFlush(device_addr-imported_bias,size),"host arena flush failed");
-        memory_tracker->ForEachUploadRange(device_addr,size,is_written,[](u64,u64){},[]{});
+        memory_tracker->ForEachUploadRange(
+            device_addr, size, is_written,
+            [](u64 device_addr_out, u64 range_size) {
+                if (!T351::imported.host_coherent) {
+                    ASSERT_MSG(T351::QueueFlush(device_addr_out - imported_bias, range_size),
+                               "host arena flush failed");
+                }
+            },
+            []{});
         if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);
         return false;
     }
@@ -1947,8 +1954,15 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                                     bool is_texel_buffer) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
-        ASSERT_MSG(T351::QueueFlush(device_addr-imported_bias,size),"host arena flush failed");
-        memory_tracker->ForEachUploadRange(device_addr,size,is_written,[](u64,u64){},[]{});
+        memory_tracker->ForEachUploadRange(
+            device_addr, size, is_written,
+            [](u64 device_addr_out, u64 range_size) {
+                if (!T351::imported.host_coherent) {
+                    ASSERT_MSG(T351::QueueFlush(device_addr_out - imported_bias, range_size),
+                               "host arena flush failed");
+                }
+            },
+            []{});
         if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);
         return false;
     }
