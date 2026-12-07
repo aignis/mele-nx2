@@ -51,6 +51,8 @@ extern int me1_current_slot(void) __attribute__((weak));
 extern void me1_time_yield(uint64_t) __attribute__((weak));
 extern void lift_hle_enter(void) __attribute__((weak));
 extern void lift_hle_leave(void) __attribute__((weak));
+extern int me1_wait_concurrent(void) __attribute__((weak));
+extern void me1_yield(void) __attribute__((weak));
 uint64_t lift_fast_threadid(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
     (void)g;(void)a;(void)b;(void)c;
     if (!me1_current_slot) return UINT64_MAX;
@@ -58,10 +60,7 @@ uint64_t lift_fast_threadid(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
 }
 extern uint64_t me1_sync_state[] __attribute__((weak));
 
-uint64_t lift_fast_timecounter(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
-    (void)g;(void)a;(void)b;(void)c;
-    if (!me1_time_yield || !lift_hle_enter || !lift_hle_leave) return UINT64_MAX;
-    lift_hle_enter();
+static inline uint64_t fast_read_cnt(void) {
     uint64_t value;
 #if defined(__SWITCH__)
     __asm__ volatile("mrs %0, cntpct_el0" : "=r"(value));
@@ -70,6 +69,23 @@ uint64_t lift_fast_timecounter(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
 #else
     value = 0;
 #endif
+    return value;
+}
+
+static _Thread_local unsigned fast_time_reads;
+
+uint64_t lift_fast_timecounter(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
+    (void)g;(void)a;(void)b;(void)c;
+    if (me1_wait_concurrent && me1_wait_concurrent()) {
+        uint64_t value = fast_read_cnt();
+        /* Space periodic yields to every 1024 reads per thread to cut counter-poll overhead while preserving anti-starvation. */
+        if ((++fast_time_reads & 1023u) == 0 && me1_yield) me1_yield();
+        TIER2_COUNT(1);
+        return value;
+    }
+    if (!me1_time_yield || !lift_hle_enter || !lift_hle_leave) return UINT64_MAX;
+    lift_hle_enter();
+    uint64_t value = fast_read_cnt();
     me1_time_yield(value); lift_hle_leave(); TIER2_COUNT(1); return value;
 }
 

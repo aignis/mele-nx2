@@ -588,10 +588,7 @@ int me1_thread_count(void) { int n=0;for(int i=0;i<THREAD_MAX;i++)n+=__atomic_lo
  * immediately after a few unchanged reads. */
 void me1_time_yield(uint64_t value) {
  if (lift_preemptive_mode) {
-  if((++native_time_ticks&63u)==0)native_owner_yield();
-#if defined(__aarch64__)
-  else __asm__ volatile("isb" ::: "memory");
-#endif
+  if((++native_time_ticks&1023u)==0)native_owner_yield();
   return;
  }
  lift_mutex_lock(&thread_lock);int yield=0;
