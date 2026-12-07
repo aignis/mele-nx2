@@ -1,0 +1,369 @@
+/* Directed multithreaded test for F1 minimum async overlap (T3941).
+ * Compiles against runtime/switch/source/{lift_async_present,lift_videoout,lift_sync}.c
+ * in both LIFT_EXPERIMENT_ASYNC_PRESENT=0 (default OFF) and =1 (ON). */
+#include "lift_async_present.h"
+#include "lift_overlap.h"
+#include <assert.h>
+#include <errno.h>
+#include <pthread.h>
+#include <stdatomic.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+#define VO_OK 0u
+#define VO_E_INVALID_VALUE 0x80290001u
+#define VO_E_INVALID_INDEX 0x8029000Au
+#define VO_E_INVALID_HANDLE 0x8029000Bu
+
+int lift_videoout_dispatch(const char *name, const uint64_t *a, uint64_t *ret);
+uint64_t lift_videoout_test_tsc(void) { return 0x1234ull; }
+
+uint8_t *guest;
+static uint64_t heap_ptr = 0x100000ull;
+static _Thread_local int tls_is_cp;
+int lift_vc_is_cp_thread(void) { return tls_is_cp; }
+
+static pthread_mutex_t render_mu = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t render_cv = PTHREAD_COND_INITIALIZER;
+static int hold_render;
+static int render_entered;
+static int render_sleep_us;
+static atomic_int render_calls;
+static atomic_int flip_events;
+static atomic_long last_event_arg;
+static atomic_int gnm_calls;
+static atomic_int direct_done_calls;
+static atomic_int direct_done_fail;
+
+uint64_t hle_dispatch(const char *name, const uint64_t *a) {
+    if (strcmp(name, "malloc") == 0) {
+        uint64_t p = heap_ptr;
+        heap_ptr += (a[5] + 15ull) & ~15ull;
+        return p;
+    }
+    return 0;
+}
+
+int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
+    (void)name;
+    (void)a;
+    atomic_fetch_add(&gnm_calls, 1);
+    *ret = 0;
+    return 1;
+}
+
+void lift_equeue_trigger_flip(int32_t handle, uint64_t flip_arg) {
+    (void)handle;
+    atomic_store(&last_event_arg, (long)(int64_t)flip_arg);
+    atomic_fetch_add(&flip_events, 1);
+}
+
+void me1_yield(void) { usleep(50); }
+
+void lift_render_flip_at(int32_t index, int64_t arg, uint64_t addr) {
+    (void)index;
+    (void)arg;
+    (void)addr;
+    atomic_fetch_add(&render_calls, 1);
+    lift_async_present_handoff();
+    pthread_mutex_lock(&render_mu);
+    render_entered++;
+    pthread_cond_broadcast(&render_cv);
+    while (hold_render) pthread_cond_wait(&render_cv, &render_mu);
+    int delay = render_sleep_us;
+    pthread_mutex_unlock(&render_mu);
+    if (delay > 0) usleep((useconds_t)delay);
+}
+
+static uint64_t vo_call(const char *name, uint64_t rdi, uint64_t rsi, uint64_t rdx,
+                        uint64_t rcx, uint64_t r8, uint64_t r9, uint64_t sp) {
+    uint64_t a[38] = {0}, r = 0xdeadbeefull;
+    a[5] = rdi;
+    a[4] = rsi;
+    a[3] = rdx;
+    a[2] = rcx;
+    a[10] = r8;
+    a[11] = r9;
+    a[7] = sp;
+    assert(lift_videoout_dispatch(name, a, &r) == 1);
+    return r;
+}
+
+static uint64_t g64(uint64_t p) {
+    uint64_t v;
+    memcpy(&v, guest + p, 8);
+    return v;
+}
+
+static uint32_t g32(uint64_t p) {
+    uint32_t v;
+    memcpy(&v, guest + p, 4);
+    return v;
+}
+
+static void s64(uint64_t p, uint64_t v) { memcpy(guest + p, &v, 8); }
+static void s32(uint64_t p, uint32_t v) { memcpy(guest + p, &v, 4); }
+
+static void direct_done(const LiftAsyncPresent *p, int rc) {
+    (void)p;
+    if (rc) atomic_store(&direct_done_fail, rc);
+    atomic_fetch_add(&direct_done_calls, 1);
+}
+
+typedef struct {
+    int id;
+    int count;
+} DirectSubmitArgs;
+
+static void *direct_submit_worker(void *arg) {
+    const DirectSubmitArgs *cfg = (const DirectSubmitArgs *)arg;
+    for (int i = 0; i < cfg->count; i++) {
+        LiftAsyncPresent p = {1, i % 2, (int64_t)(cfg->id * 1000 + i), 0x200000ull, (uint64_t)i};
+        int rc = lift_async_present_submit(&p, direct_done);
+        assert(rc == 0);
+    }
+    return NULL;
+}
+
+typedef struct {
+    uint64_t handle;
+    atomic_int stop;
+    atomic_int ok_flips;
+    atomic_int err_flips;
+} FlipHammerArgs;
+
+static void *flip_hammer_worker(void *arg) {
+    FlipHammerArgs *st = (FlipHammerArgs *)arg;
+    int64_t seq = 1;
+    while (!atomic_load(&st->stop)) {
+        uint64_t rc = vo_call("sceVideoOutSubmitFlip", st->handle, (uint64_t)(seq & 1), 1, (uint64_t)seq, 0, 0, 0);
+        if (rc == VO_OK) {
+            atomic_fetch_add(&st->ok_flips, 1);
+        } else {
+            assert(rc == VO_E_INVALID_INDEX || rc == VO_E_INVALID_HANDLE);
+            atomic_fetch_add(&st->err_flips, 1);
+            break;
+        }
+        seq++;
+    }
+    return NULL;
+}
+
+static void test_off_default(void) {
+    assert(!lift_async_present_enabled());
+    LiftAsyncPresent p = {1, 0, 1, 0, 1};
+    assert(lift_async_present_submit(&p, direct_done) == -ENOTSUP);
+    lift_async_present_drain();
+
+    uint64_t h = vo_call("sceVideoOutOpen", 0xff, 0, 0, 0, 0, 0, 0);
+    assert(h == 1);
+    const uint64_t ATTR = 0x1000, ADDRS = 0x2000, OUT = 0x5000;
+    s32(ATTR + 0, 0x80000000u); s32(ATTR + 12, 1920); s32(ATTR + 16, 1080); s32(ATTR + 20, 1920);
+    s64(ADDRS, 0xb520000); s64(ADDRS + 8, 0xb520000 + 1920ull * 1080 * 4);
+    assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 2, ATTR, 0, 0) == 0);
+    assert(vo_call("sceVideoOutGetBufferLabelAddress", h, OUT, 0, 0, 0, 0, 0) == 16);
+    assert(vo_call("sceVideoOutSubmitFlip", h, 0, 1, 10, 0, 0, 0) == VO_OK);
+    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 0);
+    assert(atomic_load(&flip_events) == 1);
+    assert(vo_call("sceVideoOutClose", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+    lift_async_present_close();
+    puts("PASS test_off_default");
+}
+
+static void test_async_overlap(void) {
+    assert(lift_async_present_enabled());
+    lift_overlap_mark();
+
+    /* 1. Direct coordinator: CP -EDEADLK, no -EBUSY on back-to-back or multithreaded submits. */
+    LiftAsyncPresent p = {1, 0, 42, 0x10000, 1};
+    tls_is_cp = 1;
+    assert(lift_async_present_submit(&p, direct_done) == -EDEADLK);
+    tls_is_cp = 0;
+
+    pthread_mutex_lock(&render_mu);
+    hold_render = 1;
+    int before_enter = render_entered;
+    pthread_mutex_unlock(&render_mu);
+
+    assert(lift_async_present_submit(&p, direct_done) == 0);
+    pthread_mutex_lock(&render_mu);
+    while (render_entered == before_enter) pthread_cond_wait(&render_cv, &render_mu);
+    pthread_mutex_unlock(&render_mu);
+    assert(atomic_load(&direct_done_calls) == 0);
+
+    /* Concurrent submit from another thread blocks on backpressure (never -EBUSY). */
+    DirectSubmitArgs backpressure_arg = {9, 1};
+    pthread_t bp_tid;
+    assert(pthread_create(&bp_tid, NULL, direct_submit_worker, &backpressure_arg) == 0);
+    usleep(5000);
+    assert(atomic_load(&direct_done_calls) == 0);
+
+    pthread_mutex_lock(&render_mu);
+    hold_render = 0;
+    pthread_cond_broadcast(&render_cv);
+    pthread_mutex_unlock(&render_mu);
+    assert(pthread_join(bp_tid, NULL) == 0);
+    lift_async_present_drain();
+    assert(atomic_load(&direct_done_calls) == 2);
+    assert(atomic_load(&direct_done_fail) == 0);
+
+    /* Multithreaded hammer: 4 threads x 50 direct submits = 200 without -EBUSY. */
+    atomic_store(&direct_done_calls, 0);
+    pthread_t workers[4];
+    DirectSubmitArgs wargs[4];
+    for (int i = 0; i < 4; i++) {
+        wargs[i] = (DirectSubmitArgs){i, 50};
+        assert(pthread_create(&workers[i], NULL, direct_submit_worker, &wargs[i]) == 0);
+    }
+    for (int i = 0; i < 4; i++) assert(pthread_join(workers[i], NULL) == 0);
+    lift_async_present_drain();
+    assert(atomic_load(&direct_done_calls) == 200);
+
+    /* 2. VideoOut integration: overlap, label_set/event in async_complete, internal drain, CP check. */
+    uint64_t h = vo_call("sceVideoOutOpen", 0xff, 0, 0, 0, 0, 0, 0);
+    assert(h == 1);
+    const uint64_t ATTR = 0x1000, ADDRS = 0x2000, STATUS = 0x4000, OUT = 0x5000, SP = 0x6000;
+    s32(ATTR + 0, 0x80000000u); s32(ATTR + 12, 1920); s32(ATTR + 16, 1080); s32(ATTR + 20, 1920);
+    s64(ADDRS, 0xb520000); s64(ADDRS + 8, 0xb520000 + 1920ull * 1080 * 4);
+    assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 2, ATTR, 0, 0) == 0);
+    assert(vo_call("sceVideoOutGetBufferLabelAddress", h, OUT, 0, 0, 0, 0, 0) == 16);
+    uint64_t labels = g64(OUT);
+
+    /* CP thread rejected by VideoOut dispatch without deadlock. */
+    tls_is_cp = 1;
+    assert(vo_call("sceVideoOutSubmitFlip", h, 0, 1, 999, 0, 0, 0) == VO_E_INVALID_VALUE);
+    tls_is_cp = 0;
+
+    /* Hold Flip 1 in flight to verify pending status, label=1, delayed flip event, and backpressure. */
+    atomic_store(&flip_events, 0);
+    pthread_mutex_lock(&render_mu);
+    hold_render = 1;
+    before_enter = render_entered;
+    pthread_mutex_unlock(&render_mu);
+
+    assert(vo_call("sceVideoOutSubmitFlip", h, 0, 1, 100, 0, 0, 0) == VO_OK);
+    pthread_mutex_lock(&render_mu);
+    while (render_entered == before_enter) pthread_cond_wait(&render_cv, &render_mu);
+    pthread_mutex_unlock(&render_mu);
+
+    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 1);
+    assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
+    assert(g32(STATUS + 48) == 1 && g32(STATUS + 52) == 1); /* gc_queue_num=1, flip_pending_num=1 */
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 1);
+    assert(atomic_load(&flip_events) == 0);
+
+    /* Submit Flip 2 while Flip 1 is active: must drain internally (releasing g_vo_lock) rather than BUSY. */
+    FlipHammerArgs single = {.handle = h};
+    atomic_store(&single.stop, 0);
+    /* Submit one flip from another thread and verify it waits until Flip 1 is released. */
+    pthread_t bp_flip_tid;
+    /* Let's run a 1-shot submit via a small wrapper or reuse flip_hammer_worker stopped after Flip 1 releases. */
+    atomic_store(&single.stop, 0);
+    assert(pthread_create(&bp_flip_tid, NULL, flip_hammer_worker, &single) == 0);
+    usleep(5000);
+    assert(atomic_load(&single.ok_flips) == 0);
+    assert(atomic_load(&flip_events) == 0);
+
+    /* Release Flip 1; Flip 1's async_complete acquires g_vo_lock, clears label, fires event, unblocks Flip 2. */
+    pthread_mutex_lock(&render_mu);
+    hold_render = 0;
+    pthread_cond_broadcast(&render_cv);
+    pthread_mutex_unlock(&render_mu);
+    while (atomic_load(&single.ok_flips) < 1) usleep(200);
+    atomic_store(&single.stop, 1);
+    assert(pthread_join(bp_flip_tid, NULL) == 0);
+    assert(atomic_load(&single.err_flips) == 0);
+
+    /* Wait for idle by querying status after a brief yield or running another flip / unregister. */
+    assert(vo_call("sceVideoOutSubmitChangeBufferAttribute", h, 0, ATTR, 0, 0, 0, 0) == VO_OK);
+    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 0);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 0);
+
+    /* 3. N=500 consecutive flips across SubmitFlip, SubmitEopFlip, and sceGnmSubmitAndFlipCommandBuffers. */
+    atomic_store(&flip_events, 0);
+    assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
+    uint64_t base_flips = g64(STATUS + 0);
+    for (int i = 0; i < 500; i++) {
+        pthread_mutex_lock(&render_mu);
+        /* Mix fast (0 us, stresses done()-before-busy=0 race) and delayed presents. */
+        render_sleep_us = (i % 5 == 0) ? 150 : 0;
+        pthread_mutex_unlock(&render_mu);
+
+        uint64_t rc;
+        int buf = i % 2;
+        if (i % 3 == 0) {
+            rc = vo_call("sceVideoOutSubmitFlip", h, (uint64_t)buf, 1, (uint64_t)(2000 + i), 0, 0, 0);
+        } else if (i % 3 == 1) {
+            rc = vo_call("sceVideoOutSubmitEopFlip", h, (uint64_t)buf, 1, (uint64_t)(2000 + i), 0, 0, 0);
+        } else {
+            s64(SP + 8, (uint64_t)buf);
+            s64(SP + 16, 1);
+            s64(SP + 24, (uint64_t)(2000 + i));
+            rc = vo_call("sceGnmSubmitAndFlipCommandBuffers", 0, 0, 0, 0, 0, h, SP);
+        }
+        assert(rc == VO_OK);
+    }
+    /* Drain via SubmitChangeBufferAttribute (or Close/Unregister) and verify exact count and events. */
+    assert(vo_call("sceVideoOutSubmitChangeBufferAttribute", h, 0, ATTR, 0, 0, 0, 0) == VO_OK);
+    assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
+    assert(g64(STATUS + 0) == base_flips + 500);
+    assert(atomic_load(&flip_events) == 500);
+    assert(atomic_load(&last_event_arg) == 2499);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 0);
+
+    /* 4. UnregisterBuffers under continuous flip load. */
+    pthread_mutex_lock(&render_mu);
+    render_sleep_us = 100;
+    pthread_mutex_unlock(&render_mu);
+    FlipHammerArgs unreg_args = {.handle = h};
+    pthread_t hammer_tid;
+    assert(pthread_create(&hammer_tid, NULL, flip_hammer_worker, &unreg_args) == 0);
+    while (atomic_load(&unreg_args.ok_flips) < 20) usleep(200);
+    assert(vo_call("sceVideoOutUnregisterBuffers", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+    /* Wait until hammer stops with VO_E_INVALID_INDEX (or stop if somehow missed). */
+    assert(pthread_join(hammer_tid, NULL) == 0);
+    assert(atomic_load(&unreg_args.ok_flips) >= 20);
+    assert(atomic_load(&unreg_args.err_flips) == 1);
+    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 0);
+
+    /* 5. Re-register and Close under continuous flip load, then Re-Open. */
+    assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 2, ATTR, 0, 0) == 0);
+    FlipHammerArgs close_args = {.handle = h};
+    assert(pthread_create(&hammer_tid, NULL, flip_hammer_worker, &close_args) == 0);
+    while (atomic_load(&close_args.ok_flips) < 20) usleep(200);
+    assert(vo_call("sceVideoOutClose", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+    assert(pthread_join(hammer_tid, NULL) == 0);
+    assert(atomic_load(&close_args.ok_flips) >= 20);
+    assert(atomic_load(&close_args.err_flips) == 1);
+
+    /* Re-open works cleanly after Close under load. */
+    h = vo_call("sceVideoOutOpen", 0xff, 0, 0, 0, 0, 0, 0);
+    assert(h == 1);
+    assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 2, ATTR, 0, 0) == 0);
+    assert(vo_call("sceVideoOutSubmitFlip", h, 0, 1, 7777, 0, 0, 0) == VO_OK);
+    assert(vo_call("sceVideoOutClose", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+
+    /* 6. Shutdown close + overlap dump clean. */
+    lift_async_present_close();
+    assert(lift_async_present_submit(&p, direct_done) == -ECANCELED);
+
+    FILE *f = fopen("/dev/null", "w");
+    assert(f);
+    assert(lift_overlap_dump(f) == 0);
+    fclose(f);
+    puts("PASS test_async_overlap");
+}
+
+int main(void) {
+    guest = calloc(1, 64ull << 20);
+    assert(guest);
+    if (lift_async_present_enabled()) test_async_overlap();
+    else test_off_default();
+    free(guest);
+    return 0;
+}
