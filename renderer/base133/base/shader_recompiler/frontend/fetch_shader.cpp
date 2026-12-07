@@ -2,11 +2,103 @@
 // SPDX-FileCopyrightText: Copyright 2024 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <bit>
+#include <cstring>
+#include <xxhash.h>
+
 #include "common/assert.h"
 #include "shader_recompiler/frontend/decode.h"
 #include "shader_recompiler/frontend/fetch_shader.h"
 
 namespace Shader::Gcn {
+
+namespace detail {
+
+inline std::atomic<u64> g_fetch_shader_epoch{1};
+
+struct FetchShaderCacheEntry {
+    static constexpr u32 MaxInlineBytes = 256;
+    bool valid = false;
+    const u32* code{};
+    u64 epoch{};
+    u32 user_data_size{};
+    u32 size_bytes{};
+    u64 code_hash{};
+    std::array<u32, MaxInlineBytes / sizeof(u32)> inline_words{};
+    FetchShaderData data{};
+
+    [[nodiscard]] bool Matches(const u32* target_code, u64 cur_epoch, u32 ud_size,
+                               size_t avail_bytes) const noexcept {
+        if (!valid || code != target_code || epoch != cur_epoch || user_data_size != ud_size ||
+            size_bytes == 0 || size_bytes > avail_bytes) {
+            return false;
+        }
+        if (size_bytes <= MaxInlineBytes) {
+            return std::memcmp(inline_words.data(), target_code, size_bytes) == 0;
+        }
+        return std::memcmp(inline_words.data(), target_code, MaxInlineBytes) == 0 &&
+               XXH3_64bits(target_code, size_bytes) == code_hash;
+    }
+
+    void Store(const u32* target_code, u64 cur_epoch, u32 ud_size, const FetchShaderData& parsed) {
+        valid = true;
+        code = target_code;
+        epoch = cur_epoch;
+        user_data_size = ud_size;
+        size_bytes = parsed.size;
+        const u32 copy_bytes = std::min(parsed.size, MaxInlineBytes);
+        std::memcpy(inline_words.data(), target_code, copy_bytes);
+        code_hash = parsed.size > MaxInlineBytes ? XXH3_64bits(target_code, parsed.size) : 0;
+        data = parsed;
+    }
+};
+
+struct FetchShaderCache {
+    static constexpr size_t NumSets = 16;
+    static constexpr size_t Ways = 2;
+    std::array<FetchShaderCacheEntry, NumSets * Ways> entries{};
+    std::array<u8, NumSets> next_victim{};
+
+    const FetchShaderData* Lookup(const u32* code, u64 epoch, u32 ud_size,
+                                  size_t avail_bytes) const noexcept {
+        const size_t set_idx = (std::bit_cast<std::uintptr_t>(code) >> 2) & (NumSets - 1);
+        const size_t base = set_idx * Ways;
+        for (size_t w = 0; w < Ways; ++w) {
+            if (entries[base + w].Matches(code, epoch, ud_size, avail_bytes)) {
+                return &entries[base + w].data;
+            }
+        }
+        return nullptr;
+    }
+
+    void Insert(const u32* code, u64 epoch, u32 ud_size, const FetchShaderData& parsed) {
+        if (parsed.size == 0) {
+            return;
+        }
+        const size_t set_idx = (std::bit_cast<std::uintptr_t>(code) >> 2) & (NumSets - 1);
+        const size_t base = set_idx * Ways;
+        for (size_t w = 0; w < Ways; ++w) {
+            if (!entries[base + w].valid || entries[base + w].code == code) {
+                entries[base + w].Store(code, epoch, ud_size, parsed);
+                return;
+            }
+        }
+        const size_t victim = next_victim[set_idx] & 1u;
+        next_victim[set_idx] = static_cast<u8>(victim ^ 1u);
+        entries[base + victim].Store(code, epoch, ud_size, parsed);
+    }
+};
+
+inline thread_local FetchShaderCache tls_fetch_shader_cache{};
+
+} // namespace detail
+
+void InvalidateFetchShaderCache() noexcept {
+    detail::g_fetch_shader_epoch.fetch_add(1, std::memory_order_release);
+}
 
 /**
  * s_load_dwordx4 s[8:11], s[2:3], 0x00
@@ -64,9 +156,17 @@ std::optional<FetchShaderData> ParseFetchShader(const Shader::Info& info) {
     for (const auto range : T8::mapped)
         if (range.begin <= address && address < range.end) end = std::max(end, range.end);
     end = std::min(end, T8::guest_size);
+    const size_t avail_bytes = static_cast<size_t>(end - address);
+    const u32 ud_size = static_cast<u32>(info.user_data.size());
+    const u64 cur_epoch = detail::g_fetch_shader_epoch.load(std::memory_order_acquire);
+    if (const auto* cached =
+            detail::tls_fetch_shader_cache.Lookup(code, cur_epoch, ud_size, avail_bytes)) {
+        return *cached;
+    }
     const u32* ptr = code;
     const u32* limit = code + (end - address) / sizeof(u32);
-    struct VsharpLoad { u32 dword_offset{}; u32 base_sgpr{}; bool valid{}; };
+    struct VsharpLoad { u32 dword_offset{}; u32 base_sgpr{}; };
+    std::array<bool, 104> loads_valid{};
     std::array<VsharpLoad, 104> loads{};
     FetchShaderData data{};
     while (ptr < limit) {
@@ -76,6 +176,7 @@ std::optional<FetchShaderData> ParseFetchShader(const Shader::Info& info) {
             if (OpcodeSOP1((word0 >> 8) & 0xff) != OpcodeSOP1::S_SETPC_B64)
                 return std::nullopt;
             data.size = (ptr - code) * sizeof(u32);
+            detail::tls_fetch_shader_cache.Insert(code, cur_epoch, ud_size, data);
             return data;
         } else if (encoding == InstEncoding::SMRD) {
             const u32 sdst = (word0 >> 15) & 0x7f;
@@ -83,7 +184,8 @@ std::optional<FetchShaderData> ParseFetchShader(const Shader::Info& info) {
             if (OpcodeSMRD((word0 >> 22) & 0x1f) != OpcodeSMRD::S_LOAD_DWORDX4 ||
                 !(word0 & 0x100) || sdst >= loads.size() ||
                 sbase + 1 >= info.user_data.size()) return std::nullopt;
-            loads[sdst] = {word0 & 0xff, sbase, true};
+            loads[sdst] = {word0 & 0xff, sbase};
+            loads_valid[sdst] = true;
         } else if (encoding == InstEncoding::VOP2) {
             const u32 src0 = word0 & 0x1ff;
             const u32 vsrc1 = (word0 >> 9) & 0xff;
@@ -98,7 +200,7 @@ std::optional<FetchShaderData> ParseFetchShader(const Shader::Info& info) {
             if (ptr == limit) return std::nullopt;
             const u32 word1 = *ptr++;
             const u32 srsrc = ((word1 >> 16) & 0x1f) * 4;
-            if (srsrc >= loads.size() || !loads[srsrc].valid ||
+            if (srsrc >= loads.size() || !loads_valid[srsrc] ||
                 data.attributes.size() >= 256) return std::nullopt;
             auto& attrib = data.attributes.emplace_back();
             attrib.semantic = data.attributes.size() - 1;
@@ -139,11 +241,103 @@ std::optional<FetchShaderData> ParseFetchShader(const Shader::Info& info) {
 // SPDX-FileCopyrightText: Copyright 2024 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <bit>
+#include <cstring>
+#include <xxhash.h>
+
 #include "common/assert.h"
 #include "shader_recompiler/frontend/decode.h"
 #include "shader_recompiler/frontend/fetch_shader.h"
 
 namespace Shader::Gcn {
+
+namespace detail {
+
+inline std::atomic<u64> g_fetch_shader_epoch{1};
+
+struct FetchShaderCacheEntry {
+    static constexpr u32 MaxInlineBytes = 256;
+    bool valid = false;
+    const u32* code{};
+    u64 epoch{};
+    u32 user_data_size{};
+    u32 size_bytes{};
+    u64 code_hash{};
+    std::array<u32, MaxInlineBytes / sizeof(u32)> inline_words{};
+    FetchShaderData data{};
+
+    [[nodiscard]] bool Matches(const u32* target_code, u64 cur_epoch, u32 ud_size,
+                               size_t avail_bytes) const noexcept {
+        if (!valid || code != target_code || epoch != cur_epoch || user_data_size != ud_size ||
+            size_bytes == 0 || size_bytes > avail_bytes) {
+            return false;
+        }
+        if (size_bytes <= MaxInlineBytes) {
+            return std::memcmp(inline_words.data(), target_code, size_bytes) == 0;
+        }
+        return std::memcmp(inline_words.data(), target_code, MaxInlineBytes) == 0 &&
+               XXH3_64bits(target_code, size_bytes) == code_hash;
+    }
+
+    void Store(const u32* target_code, u64 cur_epoch, u32 ud_size, const FetchShaderData& parsed) {
+        valid = true;
+        code = target_code;
+        epoch = cur_epoch;
+        user_data_size = ud_size;
+        size_bytes = parsed.size;
+        const u32 copy_bytes = std::min(parsed.size, MaxInlineBytes);
+        std::memcpy(inline_words.data(), target_code, copy_bytes);
+        code_hash = parsed.size > MaxInlineBytes ? XXH3_64bits(target_code, parsed.size) : 0;
+        data = parsed;
+    }
+};
+
+struct FetchShaderCache {
+    static constexpr size_t NumSets = 16;
+    static constexpr size_t Ways = 2;
+    std::array<FetchShaderCacheEntry, NumSets * Ways> entries{};
+    std::array<u8, NumSets> next_victim{};
+
+    const FetchShaderData* Lookup(const u32* code, u64 epoch, u32 ud_size,
+                                  size_t avail_bytes) const noexcept {
+        const size_t set_idx = (std::bit_cast<std::uintptr_t>(code) >> 2) & (NumSets - 1);
+        const size_t base = set_idx * Ways;
+        for (size_t w = 0; w < Ways; ++w) {
+            if (entries[base + w].Matches(code, epoch, ud_size, avail_bytes)) {
+                return &entries[base + w].data;
+            }
+        }
+        return nullptr;
+    }
+
+    void Insert(const u32* code, u64 epoch, u32 ud_size, const FetchShaderData& parsed) {
+        if (parsed.size == 0) {
+            return;
+        }
+        const size_t set_idx = (std::bit_cast<std::uintptr_t>(code) >> 2) & (NumSets - 1);
+        const size_t base = set_idx * Ways;
+        for (size_t w = 0; w < Ways; ++w) {
+            if (!entries[base + w].valid || entries[base + w].code == code) {
+                entries[base + w].Store(code, epoch, ud_size, parsed);
+                return;
+            }
+        }
+        const size_t victim = next_victim[set_idx] & 1u;
+        next_victim[set_idx] = static_cast<u8>(victim ^ 1u);
+        entries[base + victim].Store(code, epoch, ud_size, parsed);
+    }
+};
+
+inline thread_local FetchShaderCache tls_fetch_shader_cache{};
+
+} // namespace detail
+
+void InvalidateFetchShaderCache() noexcept {
+    detail::g_fetch_shader_epoch.fetch_add(1, std::memory_order_release);
+}
 
 /**
  * s_load_dwordx4 s[8:11], s[2:3], 0x00
@@ -178,6 +372,9 @@ static bool IsTypedBufferLoad(const Gcn::GcnInst& inst) {
 }
 
 const u32* GetFetchShaderCode(const Info& info, u32 sgpr_base) {
+    if (sgpr_base >= info.user_data.size() || info.user_data.size() - sgpr_base < 2) {
+        return nullptr;
+    }
     const u32* code;
     std::memcpy(&code, &info.user_data[sgpr_base], sizeof(code));
     return code;
@@ -189,6 +386,15 @@ std::optional<FetchShaderData> ParseFetchShader(const Shader::Info& info) {
     }
 
     const auto* code = GetFetchShaderCode(info, info.fetch_shader_sgpr_base);
+    if (!code) {
+        return std::nullopt;
+    }
+    const u32 ud_size = static_cast<u32>(info.user_data.size());
+    const u64 cur_epoch = detail::g_fetch_shader_epoch.load(std::memory_order_acquire);
+    if (const auto* cached = detail::tls_fetch_shader_cache.Lookup(
+            code, cur_epoch, ud_size, std::numeric_limits<size_t>::max())) {
+        return *cached;
+    }
     FetchShaderData data{};
     GcnCodeSlice code_slice(code, code + std::numeric_limits<u32>::max());
     GcnDecodeContext decoder;
@@ -246,6 +452,7 @@ std::optional<FetchShaderData> ParseFetchShader(const Shader::Info& info) {
         }
     }
 
+    detail::tls_fetch_shader_cache.Insert(code, cur_epoch, ud_size, data);
     return data;
 }
 

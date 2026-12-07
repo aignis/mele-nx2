@@ -4,6 +4,11 @@
 
 #pragma once
 
+#include <array>
+#include <atomic>
+#include <bit>
+#include <cstdint>
+
 #include "common/assert.h"
 #include "common/types.h"
 #include "shader_recompiler/params.h"
@@ -210,7 +215,47 @@ struct ComputeProgram {
     }
 };
 
-static constexpr const BinaryInfo& SearchBinaryInfo(const u32* code) {
+namespace detail {
+
+inline std::atomic<u64> g_binary_info_epoch{1};
+
+struct BinaryInfoCacheEntry {
+    const u32* code{};
+    const BinaryInfo* bininfo{};
+    u64 epoch{};
+    u64 shader_hash{};
+    u32 length{};
+    u32 crc32{};
+    u32 head0{};
+    u32 head1{};
+    u32 mid_offset{};
+    u32 mid_word{};
+    u32 tail_offset{};
+    u32 tail_word{};
+
+    [[nodiscard]] bool Matches(const u32* target_code, u64 cur_epoch) const noexcept {
+        if (code != target_code || epoch != cur_epoch || bininfo == nullptr) {
+            return false;
+        }
+        if (target_code[0] != head0 || target_code[1] != head1 ||
+            target_code[mid_offset] != mid_word || target_code[tail_offset] != tail_word) {
+            return false;
+        }
+        return bininfo->Valid() && bininfo->shader_hash == shader_hash &&
+               bininfo->length == length && bininfo->crc32 == crc32;
+    }
+};
+
+struct BinaryInfoCache {
+    static constexpr size_t NumSets = 32;
+    static constexpr size_t Ways = 2;
+    std::array<BinaryInfoCacheEntry, NumSets * Ways> entries{};
+    std::array<u8, NumSets> next_victim{};
+};
+
+inline thread_local BinaryInfoCache tls_binary_info_cache{};
+
+constexpr const BinaryInfo& ScanBinaryInfo(const u32* code) {
     constexpr u32 token_mov_vcchi = 0xBEEB03FF;
     if (code[0] == token_mov_vcchi) {
         const auto* info = std::bit_cast<const BinaryInfo*>(code + (code[1] + 1) * 2);
@@ -218,7 +263,6 @@ static constexpr const BinaryInfo& SearchBinaryInfo(const u32* code) {
             return *info;
         }
     }
-    constexpr u32 signature_size = sizeof(BinaryInfo::signature_ref) / sizeof(u8);
     constexpr u32 search_limit = 0x4000;
     const u32* end = code + search_limit;
     for (const u32* it = code; it < end; ++it) {
@@ -227,6 +271,53 @@ static constexpr const BinaryInfo& SearchBinaryInfo(const u32* code) {
         }
     }
     UNREACHABLE_MSG("Shader binary info not found.");
+}
+
+} // namespace detail
+
+inline void InvalidateBinaryInfoCache() noexcept {
+    detail::g_binary_info_epoch.fetch_add(1, std::memory_order_release);
+}
+
+static constexpr const BinaryInfo& SearchBinaryInfo(const u32* code) {
+    if consteval {
+        return detail::ScanBinaryInfo(code);
+    }
+    const u64 cur_epoch = detail::g_binary_info_epoch.load(std::memory_order_acquire);
+    const size_t set_idx = (std::bit_cast<std::uintptr_t>(code) >> 2) &
+                           (detail::BinaryInfoCache::NumSets - 1);
+    auto& cache = detail::tls_binary_info_cache;
+    const size_t base = set_idx * detail::BinaryInfoCache::Ways;
+    for (size_t w = 0; w < detail::BinaryInfoCache::Ways; ++w) {
+        const auto& entry = cache.entries[base + w];
+        if (entry.Matches(code, cur_epoch)) {
+            return *entry.bininfo;
+        }
+    }
+
+    const BinaryInfo& info = detail::ScanBinaryInfo(code);
+    const auto* info_words = std::bit_cast<const u32*>(&info);
+    const size_t dwords = info_words >= code ? static_cast<size_t>(info_words - code) : 0;
+    const u32 tail_off = dwords > 0 ? static_cast<u32>(dwords - 1) : 0;
+    const u32 mid_off = static_cast<u32>(dwords / 2);
+
+    const size_t victim = cache.next_victim[set_idx] & 1u;
+    cache.next_victim[set_idx] = static_cast<u8>(victim ^ 1u);
+    cache.entries[base + victim] = detail::BinaryInfoCacheEntry{
+        .code = code,
+        .bininfo = &info,
+        .epoch = cur_epoch,
+        .shader_hash = info.shader_hash,
+        .length = info.length,
+        .crc32 = info.crc32,
+        .head0 = code[0],
+        .head1 = code[1],
+        .mid_offset = mid_off,
+        .mid_word = code[mid_off],
+        .tail_offset = tail_off,
+        .tail_word = code[tail_off],
+    };
+    return info;
 }
 
 static constexpr Shader::ShaderParams GetParams(const auto& sh) {
@@ -247,6 +338,11 @@ static constexpr Shader::ShaderParams GetParams(const auto& sh) {
 
 #pragma once
 
+#include <array>
+#include <atomic>
+#include <bit>
+#include <cstdint>
+
 #include "common/assert.h"
 #include "common/types.h"
 #include "shader_recompiler/params.h"
@@ -453,7 +549,47 @@ struct ComputeProgram {
     }
 };
 
-static constexpr const BinaryInfo& SearchBinaryInfo(const u32* code) {
+namespace detail {
+
+inline std::atomic<u64> g_binary_info_epoch{1};
+
+struct BinaryInfoCacheEntry {
+    const u32* code{};
+    const BinaryInfo* bininfo{};
+    u64 epoch{};
+    u64 shader_hash{};
+    u32 length{};
+    u32 crc32{};
+    u32 head0{};
+    u32 head1{};
+    u32 mid_offset{};
+    u32 mid_word{};
+    u32 tail_offset{};
+    u32 tail_word{};
+
+    [[nodiscard]] bool Matches(const u32* target_code, u64 cur_epoch) const noexcept {
+        if (code != target_code || epoch != cur_epoch || bininfo == nullptr) {
+            return false;
+        }
+        if (target_code[0] != head0 || target_code[1] != head1 ||
+            target_code[mid_offset] != mid_word || target_code[tail_offset] != tail_word) {
+            return false;
+        }
+        return bininfo->Valid() && bininfo->shader_hash == shader_hash &&
+               bininfo->length == length && bininfo->crc32 == crc32;
+    }
+};
+
+struct BinaryInfoCache {
+    static constexpr size_t NumSets = 32;
+    static constexpr size_t Ways = 2;
+    std::array<BinaryInfoCacheEntry, NumSets * Ways> entries{};
+    std::array<u8, NumSets> next_victim{};
+};
+
+inline thread_local BinaryInfoCache tls_binary_info_cache{};
+
+constexpr const BinaryInfo& ScanBinaryInfo(const u32* code) {
     constexpr u32 token_mov_vcchi = 0xBEEB03FF;
     if (code[0] == token_mov_vcchi) {
         const auto* info = std::bit_cast<const BinaryInfo*>(code + (code[1] + 1) * 2);
@@ -461,7 +597,6 @@ static constexpr const BinaryInfo& SearchBinaryInfo(const u32* code) {
             return *info;
         }
     }
-    constexpr u32 signature_size = sizeof(BinaryInfo::signature_ref) / sizeof(u8);
     constexpr u32 search_limit = 0x4000;
     const u32* end = code + search_limit;
     for (const u32* it = code; it < end; ++it) {
@@ -470,6 +605,53 @@ static constexpr const BinaryInfo& SearchBinaryInfo(const u32* code) {
         }
     }
     UNREACHABLE_MSG("Shader binary info not found.");
+}
+
+} // namespace detail
+
+inline void InvalidateBinaryInfoCache() noexcept {
+    detail::g_binary_info_epoch.fetch_add(1, std::memory_order_release);
+}
+
+static constexpr const BinaryInfo& SearchBinaryInfo(const u32* code) {
+    if consteval {
+        return detail::ScanBinaryInfo(code);
+    }
+    const u64 cur_epoch = detail::g_binary_info_epoch.load(std::memory_order_acquire);
+    const size_t set_idx = (std::bit_cast<std::uintptr_t>(code) >> 2) &
+                           (detail::BinaryInfoCache::NumSets - 1);
+    auto& cache = detail::tls_binary_info_cache;
+    const size_t base = set_idx * detail::BinaryInfoCache::Ways;
+    for (size_t w = 0; w < detail::BinaryInfoCache::Ways; ++w) {
+        const auto& entry = cache.entries[base + w];
+        if (entry.Matches(code, cur_epoch)) {
+            return *entry.bininfo;
+        }
+    }
+
+    const BinaryInfo& info = detail::ScanBinaryInfo(code);
+    const auto* info_words = std::bit_cast<const u32*>(&info);
+    const size_t dwords = info_words >= code ? static_cast<size_t>(info_words - code) : 0;
+    const u32 tail_off = dwords > 0 ? static_cast<u32>(dwords - 1) : 0;
+    const u32 mid_off = static_cast<u32>(dwords / 2);
+
+    const size_t victim = cache.next_victim[set_idx] & 1u;
+    cache.next_victim[set_idx] = static_cast<u8>(victim ^ 1u);
+    cache.entries[base + victim] = detail::BinaryInfoCacheEntry{
+        .code = code,
+        .bininfo = &info,
+        .epoch = cur_epoch,
+        .shader_hash = info.shader_hash,
+        .length = info.length,
+        .crc32 = info.crc32,
+        .head0 = code[0],
+        .head1 = code[1],
+        .mid_offset = mid_off,
+        .mid_word = code[mid_off],
+        .tail_offset = tail_off,
+        .tail_word = code[tail_off],
+    };
+    return info;
 }
 
 static constexpr Shader::ShaderParams GetParams(const auto& sh) {

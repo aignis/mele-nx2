@@ -393,23 +393,396 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
 
 PipelineCache::~PipelineCache() = default;
 
-const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
-    T8_CP_PROF_SCOPE(PipelineCache_GetGraphicsPipeline);
-    if (!RefreshGraphicsKey()) {
+static constexpr u32 PackVsOutputMiscMask(const AmdGpu::VsOutputControl& ctl) noexcept {
+    return (u32(ctl.vs_out_misc_enable) << 0) | (u32(ctl.vs_out_ccdist0_enable) << 1) |
+           (u32(ctl.vs_out_ccdist1_enable) << 2) | (u32(ctl.use_vtx_point_size) << 3) |
+           (u32(ctl.use_vtx_edge_flag) << 4) | (u32(ctl.use_vtx_gs_cut_flag) << 5) |
+           (u32(ctl.use_vtx_kill_flag) << 6) | (u32(ctl.use_vtx_render_target_idx) << 7) |
+           (u32(ctl.use_vtx_viewport_idx) << 8);
+}
+
+static constexpr u64 PackProgramSettings(const AmdGpu::ShaderProgram& pgm) noexcept {
+    const auto& s = pgm.settings;
+    return (u64(s.num_user_regs) << 0) | (u64(s.vgpr_comp_cnt) << 6) | (u64(s.num_vgprs) << 8) |
+           (u64(u32(s.fp_denorm_mode32)) << 16) | (u64(u32(s.fp_denorm_mode64)) << 18) |
+           (u64(u32(s.fp_round_mode32)) << 20) | (u64(u32(s.fp_round_mode64)) << 22) |
+           (u64(s.oc_lds_en) << 24);
+}
+
+void PipelineCache::InvalidateMemory(VAddr, u64) {
+    AmdGpu::InvalidateBinaryInfoCache();
+    Shader::Gcn::InvalidateFetchShaderCache();
+    InvalidateLastGraphicsPipeline();
+}
+
+void PipelineCache::InvalidateLastGraphicsPipeline() noexcept {
+    invalidate_epoch.fetch_add(1, std::memory_order_release);
+    last_graphics.Invalidate();
+}
+
+const GraphicsPipeline* PipelineCache::TryGetLastGraphicsPipeline() {
+    if (!last_graphics.valid) {
         return nullptr;
     }
+    const u64 cur_epoch = invalidate_epoch.load(std::memory_order_acquire);
+    if (last_graphics.epoch != cur_epoch) {
+        return nullptr;
+    }
+    const auto& regs = liverpool->regs;
+    const auto& s = last_graphics;
+
+    if (regs.stage_enable.raw != s.stage_enable_raw) {
+        return nullptr;
+    }
+    const bool db_depth_valid = regs.depth_buffer.DepthValid();
+    const bool db_stencil_valid = regs.depth_buffer.StencilValid();
+    if (db_depth_valid != s.db_depth_valid || db_stencil_valid != s.db_stencil_valid) {
+        return nullptr;
+    }
+    if (db_depth_valid && regs.depth_buffer.z_info.format != s.z_format) {
+        return nullptr;
+    }
+    if (db_stencil_valid && regs.depth_buffer.stencil_info.format != s.stencil_format) {
+        return nullptr;
+    }
+    if ((db_depth_valid || db_stencil_valid) &&
+        static_cast<u8>(regs.depth_buffer.NumSamples()) != s.depth_samples) {
+        return nullptr;
+    }
+    if (static_cast<bool>(regs.depth_render_override.disable_viewport_clamp) !=
+            s.disable_viewport_clamp ||
+        regs.clipper_control.ZclipEnable() != s.depth_clip_enable ||
+        regs.clipper_control.clip_space != s.clip_space ||
+        regs.IsClipDisabled() != s.clip_disable ||
+        regs.clipper_control.user_clip_plane_enable != s.user_clip_plane_enable ||
+        regs.polygon_control.provoking_vtx_last != s.provoking_vtx_last ||
+        regs.polygon_control.PolyMode() != s.polygon_mode ||
+        regs.primitive_type != s.prim_type || regs.color_control.rop3 != s.logic_op ||
+        regs.color_control.mode != s.color_mode ||
+        regs.color_shader_mask.raw != s.cb_shader_mask_raw ||
+        regs.color_target_mask.raw != s.color_target_mask_raw ||
+        regs.color_export_format.raw != s.color_export_format_raw ||
+        regs.vs_output_control.clip_distance_enable != s.vs_output_clip_dist_enable ||
+        regs.vs_output_control.cull_distance_enable != s.vs_output_cull_dist_enable ||
+        PackVsOutputMiscMask(regs.vs_output_control) != s.vs_output_misc_mask ||
+        regs.vgt_instance_step_rate_0 != s.step_rate_0 ||
+        regs.vgt_instance_step_rate_1 != s.step_rate_1) {
+        return nullptr;
+    }
+    if (regs.stage_enable.hs_en) {
+        if (regs.ls_hs_config.hs_input_control_points != s.hs_input_control_points ||
+            regs.ls_hs_config.hs_output_control_points != s.hs_output_control_points ||
+            regs.tess_config.type != s.tess_type ||
+            regs.tess_config.topology != s.tess_topology ||
+            regs.tess_config.partitioning != s.tess_partitioning) {
+            return nullptr;
+        }
+    }
+    if (regs.stage_enable.raw == AmdGpu::ShaderStageEnable::VgtStages::EsGs ||
+        regs.stage_enable.raw == AmdGpu::ShaderStageEnable::VgtStages::LsHsEsGs) {
+        if (std::bit_cast<u32>(regs.vgt_gs_mode) != s.gs_mode ||
+            regs.vgt_strmout_config.raw != s.strmout_config_raw ||
+            regs.vgt_esgs_ring_itemsize != s.esgs_ring_itemsize ||
+            regs.vgt_gs_vert_itemsize[0] != s.gs_vert_itemsize0 ||
+            std::bit_cast<u32>(regs.vgt_gs_out_prim_type) != s.gs_out_prim_type_raw ||
+            static_cast<u32>(regs.vgt_gs_max_vert_out) != s.gs_max_vert_out ||
+            std::bit_cast<u32>(regs.vgt_gs_instance_cnt) != s.gs_instance_cnt_raw) {
+            return nullptr;
+        }
+        if (regs.stage_enable.raw == AmdGpu::ShaderStageEnable::VgtStages::EsGs) {
+            const auto* vs_copy_code = regs.vs_program.Address<u32*>();
+            if (!vs_copy_code || regs.vs_program.address != s.vs_copy_addr ||
+                AmdGpu::SearchBinaryInfo(vs_copy_code).shader_hash != s.vs_copy_hash) {
+                return nullptr;
+            }
+        }
+    }
+    if (s.color_mode != AmdGpu::ColorControl::OperationMode::Disable) {
+        for (u32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS; ++cb) {
+            const auto& col_buf = regs.color_buffers[cb];
+            const auto& cached_cb = s.color_buffers[cb];
+            const bool active = static_cast<bool>(col_buf);
+            if (active != cached_cb.active) {
+                return nullptr;
+            }
+            if (active) {
+                if (col_buf.info.format != cached_cb.format ||
+                    col_buf.info.number_type != cached_cb.number_type ||
+                    static_cast<u32>(col_buf.info.comp_swap) != cached_cb.comp_swap ||
+                    static_cast<bool>(col_buf.info.blend_bypass) != cached_cb.blend_bypass ||
+                    static_cast<u8>(col_buf.attrib.num_fragments_log2) !=
+                        cached_cb.num_fragments_log2 ||
+                    !(regs.blend_control[cb] == cached_cb.blend_control)) {
+                    return nullptr;
+                }
+            }
+        }
+    }
+    if (s.stages[u32(LogicalStage::Fragment)].active) {
+        const u8 mrtz_mask =
+            regs.depth_shader_control.z_export_enable |
+            ((regs.depth_shader_control.stencil_op_val_export_enable |
+              regs.depth_shader_control.stencil_test_val_export_enable)
+             << 1) |
+            (regs.depth_shader_control.mask_export_enable << 2) |
+            (regs.depth_shader_control.coverage_to_mask_enable << 3);
+        if (!(regs.ps_input_ena == s.ps_input_ena) ||
+            !(regs.ps_input_addr == s.ps_input_addr) ||
+            regs.num_interp != s.num_interp ||
+            regs.z_export_format != s.z_export_format ||
+            mrtz_mask != s.mrtz_mask) {
+            return nullptr;
+        }
+        for (u32 i = 0; i < regs.num_interp; ++i) {
+            const auto& in = regs.ps_inputs[i];
+            const auto& cin = s.ps_inputs[i];
+            if (in.input_offset != cin.input_offset ||
+                static_cast<bool>(in.use_default) != cin.use_default ||
+                static_cast<bool>(in.flat_shade) != cin.flat_shade ||
+                in.default_value != cin.default_value) {
+                return nullptr;
+            }
+        }
+    }
+
+    // Validate all active shader stage programs before checking/refreshing specializations.
+    bool any_user_data_changed = false;
+    bool any_fetch_or_srt = false;
+    for (size_t l = 0; l < MaxShaderStages; ++l) {
+        const auto& st = s.stages[l];
+        if (l == u32(LogicalStage::Fragment)) {
+            const bool ps_en = regs.stage_enable.IsStageEnabled(u32(Stage::Fragment));
+            const auto* ps_pgm = ps_en ? regs.ProgramForStage(u32(Stage::Fragment)) : nullptr;
+            const bool ps_active = ps_pgm && ps_pgm->Address<u32*>();
+            if (ps_active != st.active) {
+                return nullptr;
+            }
+            if (!ps_active) {
+                continue;
+            }
+        } else if (!st.active) {
+            continue;
+        }
+        const auto* pgm = regs.ProgramForStage(u32(st.stage_in));
+        const auto* code = pgm ? pgm->Address<u32*>() : nullptr;
+        if (!code || pgm->address != st.pgm_addr || PackProgramSettings(*pgm) != st.settings_bits ||
+            !st.program || st.perm_idx >= st.program->modules.size()) {
+            return nullptr;
+        }
+        const auto& bininfo = AmdGpu::SearchBinaryInfo(code);
+        if (bininfo.shader_hash != st.shader_hash) {
+            return nullptr;
+        }
+        if (pgm->user_data != st.user_data) {
+            any_user_data_changed = true;
+        }
+        if (st.program->info.has_fetch_shader || !st.program->info.srt_info.program.empty()) {
+            any_fetch_or_srt = true;
+        }
+    }
+
+    if (any_user_data_changed || any_fetch_or_srt || s.has_tess_constants) {
+        for (size_t l = 0; l < MaxShaderStages; ++l) {
+            auto& st = last_graphics.stages[l];
+            if (!st.active) {
+                continue;
+            }
+            const auto* pgm = regs.ProgramForStage(u32(st.stage_in));
+            auto& info = st.program->info;
+            info.pgm_base = VAddr(pgm->address) << 8;
+            info.user_data = pgm->user_data;
+            info.RefreshFlatBuf();
+            if (!st.program->modules[st.perm_idx].spec.MatchesInfo(info)) {
+                return nullptr;
+            }
+        }
+        if (s.has_tess_constants) {
+            const auto* hull_prog = s.stages[u32(LogicalStage::TessellationControl)].program;
+            Shader::TessellationDataConstantBuffer cur_tess{};
+            hull_prog->info.ReadTessConstantBuffer(cur_tess);
+            if (std::memcmp(&cur_tess, &s.tess_constants, sizeof(cur_tess)) != 0) {
+                return nullptr;
+            }
+        }
+        if (s.has_vbuf_formats && !instance.IsVertexInputDynamicState()) {
+            const auto& vs_stage = s.stages[u32(LogicalStage::Vertex)];
+            const auto& spec = vs_stage.program->modules[vs_stage.perm_idx].spec;
+            if (!spec.fetch_shader_data) {
+                return nullptr;
+            }
+            u32 vertex_binding = 0;
+            for (const auto& attrib : spec.fetch_shader_data->attributes) {
+                const auto buffer = attrib.GetSharp(vs_stage.program->info);
+                if (Vulkan::LiverpoolToVK::SurfaceFormat(buffer.GetDataFmt(),
+                                                         buffer.GetNumberFmt()) !=
+                    s.vbuf_formats[vertex_binding++]) {
+                    return nullptr;
+                }
+            }
+        }
+        for (size_t l = 0; l < MaxShaderStages; ++l) {
+            auto& st = last_graphics.stages[l];
+            if (st.active) {
+                st.user_data = regs.ProgramForStage(u32(st.stage_in))->user_data;
+            }
+        }
+    }
+
+    ++r11_stats.fast_path_hits;
 #ifdef __SWITCH__
-    t33_graphics(std::hash<GraphicsPipelineKey>{}(graphics_key));
+    t33_graphics(last_graphics.pipeline_hash);
 #endif
-    const auto [it, is_new] = graphics_pipelines.try_emplace(graphics_key);
-    if (is_new) {
-        const auto pipeline_hash = std::hash<GraphicsPipelineKey>{}(graphics_key);
+    return last_graphics.pipeline;
+}
+
+void PipelineCache::UpdateLastGraphicsPipeline(const GraphicsPipeline* pipeline,
+                                               u64 pipeline_hash) {
+    const auto& regs = liverpool->regs;
+    auto& s = last_graphics;
+    s.valid = true;
+    s.epoch = invalidate_epoch.load(std::memory_order_acquire);
+    s.pipeline_hash = pipeline_hash;
+    s.pipeline = pipeline;
+    s.stage_enable_raw = regs.stage_enable.raw;
+    s.db_depth_valid = regs.depth_buffer.DepthValid();
+    s.db_stencil_valid = regs.depth_buffer.StencilValid();
+    s.z_format = s.db_depth_valid ? regs.depth_buffer.z_info.format
+                                  : AmdGpu::DepthBuffer::ZFormat::Invalid;
+    s.stencil_format = s.db_stencil_valid ? regs.depth_buffer.stencil_info.format
+                                          : AmdGpu::DepthBuffer::StencilFormat::Invalid;
+    s.depth_samples =
+        (s.db_depth_valid || s.db_stencil_valid) ? static_cast<u8>(regs.depth_buffer.NumSamples()) : 1;
+    s.disable_viewport_clamp = static_cast<bool>(regs.depth_render_override.disable_viewport_clamp);
+    s.depth_clip_enable = regs.clipper_control.ZclipEnable();
+    s.clip_space = regs.clipper_control.clip_space;
+    s.clip_disable = regs.IsClipDisabled();
+    s.user_clip_plane_enable = regs.clipper_control.user_clip_plane_enable;
+    s.provoking_vtx_last = regs.polygon_control.provoking_vtx_last;
+    s.polygon_mode = regs.polygon_control.PolyMode();
+    s.prim_type = regs.primitive_type;
+    s.logic_op = regs.color_control.rop3;
+    s.color_mode = regs.color_control.mode;
+    s.cb_shader_mask_raw = regs.color_shader_mask.raw;
+    s.color_target_mask_raw = regs.color_target_mask.raw;
+    s.color_export_format_raw = regs.color_export_format.raw;
+    s.vs_output_clip_dist_enable = regs.vs_output_control.clip_distance_enable;
+    s.vs_output_cull_dist_enable = regs.vs_output_control.cull_distance_enable;
+    s.vs_output_misc_mask = PackVsOutputMiscMask(regs.vs_output_control);
+    s.step_rate_0 = regs.vgt_instance_step_rate_0;
+    s.step_rate_1 = regs.vgt_instance_step_rate_1;
+    s.hs_input_control_points = regs.ls_hs_config.hs_input_control_points;
+    s.hs_output_control_points = regs.ls_hs_config.hs_output_control_points;
+    s.tess_type = regs.tess_config.type;
+    s.tess_topology = regs.tess_config.topology;
+    s.tess_partitioning = regs.tess_config.partitioning;
+    s.gs_mode = std::bit_cast<u32>(regs.vgt_gs_mode);
+    s.strmout_config_raw = regs.vgt_strmout_config.raw;
+    s.esgs_ring_itemsize = regs.vgt_esgs_ring_itemsize;
+    s.gs_vert_itemsize0 = regs.vgt_gs_vert_itemsize[0];
+    s.gs_out_prim_type_raw = std::bit_cast<u32>(regs.vgt_gs_out_prim_type);
+    s.gs_max_vert_out = regs.vgt_gs_max_vert_out;
+    s.gs_instance_cnt_raw = std::bit_cast<u32>(regs.vgt_gs_instance_cnt);
+    if (regs.stage_enable.raw == AmdGpu::ShaderStageEnable::VgtStages::EsGs) {
+        const auto* vs_copy_code = regs.vs_program.Address<u32*>();
+        s.vs_copy_addr = regs.vs_program.address;
+        s.vs_copy_hash = vs_copy_code ? AmdGpu::SearchBinaryInfo(vs_copy_code).shader_hash : 0;
+    } else {
+        s.vs_copy_addr = 0;
+        s.vs_copy_hash = 0;
+    }
+    s.ps_input_ena = regs.ps_input_ena;
+    s.ps_input_addr = regs.ps_input_addr;
+    s.num_interp = regs.num_interp;
+    s.z_export_format = regs.z_export_format;
+    s.mrtz_mask =
+        regs.depth_shader_control.z_export_enable |
+        ((regs.depth_shader_control.stencil_op_val_export_enable |
+          regs.depth_shader_control.stencil_test_val_export_enable)
+         << 1) |
+        (regs.depth_shader_control.mask_export_enable << 2) |
+        (regs.depth_shader_control.coverage_to_mask_enable << 3);
+    for (u32 i = 0; i < regs.num_interp; ++i) {
+        const auto& in = regs.ps_inputs[i];
+        s.ps_inputs[i] = {
+            .input_offset = static_cast<u8>(in.input_offset),
+            .use_default = static_cast<bool>(in.use_default),
+            .flat_shade = static_cast<bool>(in.flat_shade),
+            .default_value = static_cast<u8>(in.default_value),
+        };
+    }
+    for (u32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS; ++cb) {
+        const auto& col_buf = regs.color_buffers[cb];
+        auto& dst = s.color_buffers[cb];
+        dst.active = static_cast<bool>(col_buf);
+        if (dst.active) {
+            dst.format = col_buf.info.format;
+            dst.number_type = col_buf.info.number_type;
+            dst.comp_swap = static_cast<u32>(col_buf.info.comp_swap);
+            dst.blend_bypass = static_cast<bool>(col_buf.info.blend_bypass);
+            dst.num_fragments_log2 = static_cast<u8>(col_buf.attrib.num_fragments_log2);
+            dst.blend_control = regs.blend_control[cb];
+        }
+    }
+    for (size_t l = 0; l < MaxShaderStages; ++l) {
+        auto& dst = s.stages[l];
+        dst = {};
+        Program* prog = last_bound_programs[l];
+        if (!prog) {
+            continue;
+        }
+        const auto stage_in = prog->info.stage;
+        const auto* pgm = regs.ProgramForStage(u32(stage_in));
+        if (!pgm || !pgm->Address<u32*>()) {
+            s.Invalidate();
+            return;
+        }
+        dst.active = true;
+        dst.stage_in = stage_in;
+        dst.program = prog;
+        dst.perm_idx = last_bound_perms[l];
+        dst.pgm_addr = pgm->address;
+        dst.settings_bits = PackProgramSettings(*pgm);
+        dst.shader_hash = prog->info.pgm_hash;
+        dst.user_data = pgm->user_data;
+    }
+    s.has_tess_constants = regs.stage_enable.hs_en &&
+                           s.stages[u32(LogicalStage::TessellationControl)].active;
+    if (s.has_tess_constants) {
+        s.stages[u32(LogicalStage::TessellationControl)].program->info.ReadTessConstantBuffer(
+            s.tess_constants);
+    }
+    s.vbuf_formats = graphics_key.vertex_buffer_formats;
+    const auto& vs_st = s.stages[u32(LogicalStage::Vertex)];
+    s.has_vbuf_formats = vs_st.active && vs_st.program &&
+                         vs_st.perm_idx < vs_st.program->modules.size() &&
+                         vs_st.program->modules[vs_st.perm_idx].spec.fetch_shader_data.has_value();
+}
+
+const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
+    T8_CP_PROF_SCOPE(PipelineCache_GetGraphicsPipeline);
+    if (const auto* cached = TryGetLastGraphicsPipeline()) {
+        return cached;
+    }
+    ++r11_stats.fast_path_misses;
+    if (!RefreshGraphicsKey()) {
+        last_graphics.Invalidate();
+        return nullptr;
+    }
+    const auto pipeline_hash = std::hash<GraphicsPipelineKey>{}(graphics_key);
+    ++r11_stats.graphics_xxh3_calls;
+#ifdef __SWITCH__
+    t33_graphics(pipeline_hash);
+#endif
+    auto it = graphics_pipelines.find(graphics_key, pipeline_hash);
+    if (it == graphics_pipelines.end()) {
+        ++r11_stats.graphics_cache_misses;
         LOG_INFO(Render_Vulkan, "Compiling graphics pipeline {:#x}", pipeline_hash);
 
         GraphicsPipeline::SerializationSupport sdata{};
-        it.value() = std::make_unique<GraphicsPipeline>(
+        auto pipeline = std::make_unique<GraphicsPipeline>(
             instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
             runtime_infos, fetch_shader, modules, sdata, false);
+        it = graphics_pipelines.emplace(graphics_key, std::move(pipeline)).first;
 
         RegisterPipelineData(graphics_key, pipeline_hash, sdata);
         ++num_new_pipelines;
@@ -424,8 +797,12 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
             }
         }
         fetch_shader.reset();
+    } else {
+        ++r11_stats.graphics_cache_hits;
     }
-    return it->second.get();
+    const GraphicsPipeline* result = it->second.get();
+    UpdateLastGraphicsPipeline(result, pipeline_hash);
+    return result;
 }
 
 const ComputePipeline* PipelineCache::GetComputePipeline() {
@@ -433,18 +810,19 @@ const ComputePipeline* PipelineCache::GetComputePipeline() {
     if (!RefreshComputeKey()) {
         return nullptr;
     }
+    const auto pipeline_hash = std::hash<ComputePipelineKey>{}(compute_key);
 #ifdef __SWITCH__
-    t33_compute(std::hash<ComputePipelineKey>{}(compute_key));
+    t33_compute(pipeline_hash);
 #endif
-    const auto [it, is_new] = compute_pipelines.try_emplace(compute_key);
-    if (is_new) {
-        const auto pipeline_hash = std::hash<ComputePipelineKey>{}(compute_key);
+    auto it = compute_pipelines.find(compute_key, pipeline_hash);
+    if (it == compute_pipelines.end()) {
         LOG_INFO(Render_Vulkan, "Compiling compute pipeline {:#x}", pipeline_hash);
 
         ComputePipeline::SerializationSupport sdata{};
-        it.value() = std::make_unique<ComputePipeline>(instance, scheduler, desc_heap, profile,
-                                                       *pipeline_cache, compute_key, *infos[0],
-                                                       modules[0], sdata, false);
+        auto pipeline = std::make_unique<ComputePipeline>(
+            instance, scheduler, desc_heap, profile, *pipeline_cache, compute_key, *infos[0],
+            modules[0], sdata, false);
+        it = compute_pipelines.emplace(compute_key, std::move(pipeline)).first;
         RegisterPipelineData(compute_key, sdata);
         ++num_new_pipelines;
         T521::pipelines.fetch_add(1,std::memory_order_relaxed);
@@ -590,6 +968,8 @@ bool PipelineCache::RefreshGraphicsStages() {
 
     infos.fill(nullptr);
     modules.fill(nullptr);
+    last_bound_programs.fill(nullptr);
+    last_bound_perms.fill(0);
 
     bind_stage(Stage::Fragment, LogicalStage::Fragment);
 
@@ -738,6 +1118,8 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
 
         RegisterShaderMeta(program->info, spec.fetch_shader_data, spec, perm_hash, 0);
         program->AddPermut(module, std::move(spec));
+        last_bound_programs[u32(l_stage)] = program.get();
+        last_bound_perms[u32(l_stage)] = 0;
         return std::make_tuple(&program->info, module, program->modules[0].spec.fetch_shader_data,
                                perm_hash);
     }
@@ -747,6 +1129,24 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
     info.pgm_base = params.Base(); // Needs to be actualized for inline cbuffer address fixup
     info.user_data = params.user_data;
     info.RefreshFlatBuf();
+
+    if (info.l_stage != LogicalStage::TessellationControl &&
+        info.l_stage != LogicalStage::TessellationEval) {
+        for (size_t i = 0; i < program->modules.size(); ++i) {
+            const auto& m = program->modules[i];
+            if (m.spec.runtime_info == runtime_info &&
+                (m.spec.bitset.none() || m.spec.start == binding) &&
+                m.spec.MatchesInfo(info)) {
+                last_bound_programs[u32(l_stage)] = program.get();
+                last_bound_perms[u32(l_stage)] = static_cast<u32>(i);
+                info.AddBindings(binding);
+                const u64 perm_hash = HashCombine(params.hash, i);
+                return std::make_tuple(&program->info, m.module, m.spec.fetch_shader_data,
+                                       perm_hash);
+            }
+        }
+    }
+
     auto spec = Shader::StageSpecialization(info, runtime_info, profile, binding);
 
     size_t perm_idx = program->modules.size();
@@ -767,6 +1167,8 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
         perm_idx = std::distance(program->modules.begin(), it);
         perm_hash = HashCombine(params.hash, perm_idx);
     }
+    last_bound_programs[u32(l_stage)] = program.get();
+    last_bound_perms[u32(l_stage)] = static_cast<u32>(perm_idx);
     return std::make_tuple(&program->info, module,
                            program->modules[perm_idx].spec.fetch_shader_data, perm_hash);
 }
@@ -796,6 +1198,7 @@ std::optional<vk::ShaderModule> PipelineCache::ReplaceShader(vk::ShaderModule mo
             }
         }
     }
+    InvalidateLastGraphicsPipeline();
     return new_module;
 }
 
@@ -1173,23 +1576,396 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
 
 PipelineCache::~PipelineCache() = default;
 
-const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
-    T8_CP_PROF_SCOPE(PipelineCache_GetGraphicsPipeline);
-    if (!RefreshGraphicsKey()) {
+static constexpr u32 PackVsOutputMiscMask(const AmdGpu::VsOutputControl& ctl) noexcept {
+    return (u32(ctl.vs_out_misc_enable) << 0) | (u32(ctl.vs_out_ccdist0_enable) << 1) |
+           (u32(ctl.vs_out_ccdist1_enable) << 2) | (u32(ctl.use_vtx_point_size) << 3) |
+           (u32(ctl.use_vtx_edge_flag) << 4) | (u32(ctl.use_vtx_gs_cut_flag) << 5) |
+           (u32(ctl.use_vtx_kill_flag) << 6) | (u32(ctl.use_vtx_render_target_idx) << 7) |
+           (u32(ctl.use_vtx_viewport_idx) << 8);
+}
+
+static constexpr u64 PackProgramSettings(const AmdGpu::ShaderProgram& pgm) noexcept {
+    const auto& s = pgm.settings;
+    return (u64(s.num_user_regs) << 0) | (u64(s.vgpr_comp_cnt) << 6) | (u64(s.num_vgprs) << 8) |
+           (u64(u32(s.fp_denorm_mode32)) << 16) | (u64(u32(s.fp_denorm_mode64)) << 18) |
+           (u64(u32(s.fp_round_mode32)) << 20) | (u64(u32(s.fp_round_mode64)) << 22) |
+           (u64(s.oc_lds_en) << 24);
+}
+
+void PipelineCache::InvalidateMemory(VAddr, u64) {
+    AmdGpu::InvalidateBinaryInfoCache();
+    Shader::Gcn::InvalidateFetchShaderCache();
+    InvalidateLastGraphicsPipeline();
+}
+
+void PipelineCache::InvalidateLastGraphicsPipeline() noexcept {
+    invalidate_epoch.fetch_add(1, std::memory_order_release);
+    last_graphics.Invalidate();
+}
+
+const GraphicsPipeline* PipelineCache::TryGetLastGraphicsPipeline() {
+    if (!last_graphics.valid) {
         return nullptr;
     }
+    const u64 cur_epoch = invalidate_epoch.load(std::memory_order_acquire);
+    if (last_graphics.epoch != cur_epoch) {
+        return nullptr;
+    }
+    const auto& regs = liverpool->regs;
+    const auto& s = last_graphics;
+
+    if (regs.stage_enable.raw != s.stage_enable_raw) {
+        return nullptr;
+    }
+    const bool db_depth_valid = regs.depth_buffer.DepthValid();
+    const bool db_stencil_valid = regs.depth_buffer.StencilValid();
+    if (db_depth_valid != s.db_depth_valid || db_stencil_valid != s.db_stencil_valid) {
+        return nullptr;
+    }
+    if (db_depth_valid && regs.depth_buffer.z_info.format != s.z_format) {
+        return nullptr;
+    }
+    if (db_stencil_valid && regs.depth_buffer.stencil_info.format != s.stencil_format) {
+        return nullptr;
+    }
+    if ((db_depth_valid || db_stencil_valid) &&
+        static_cast<u8>(regs.depth_buffer.NumSamples()) != s.depth_samples) {
+        return nullptr;
+    }
+    if (static_cast<bool>(regs.depth_render_override.disable_viewport_clamp) !=
+            s.disable_viewport_clamp ||
+        regs.clipper_control.ZclipEnable() != s.depth_clip_enable ||
+        regs.clipper_control.clip_space != s.clip_space ||
+        regs.IsClipDisabled() != s.clip_disable ||
+        regs.clipper_control.user_clip_plane_enable != s.user_clip_plane_enable ||
+        regs.polygon_control.provoking_vtx_last != s.provoking_vtx_last ||
+        regs.polygon_control.PolyMode() != s.polygon_mode ||
+        regs.primitive_type != s.prim_type || regs.color_control.rop3 != s.logic_op ||
+        regs.color_control.mode != s.color_mode ||
+        regs.color_shader_mask.raw != s.cb_shader_mask_raw ||
+        regs.color_target_mask.raw != s.color_target_mask_raw ||
+        regs.color_export_format.raw != s.color_export_format_raw ||
+        regs.vs_output_control.clip_distance_enable != s.vs_output_clip_dist_enable ||
+        regs.vs_output_control.cull_distance_enable != s.vs_output_cull_dist_enable ||
+        PackVsOutputMiscMask(regs.vs_output_control) != s.vs_output_misc_mask ||
+        regs.vgt_instance_step_rate_0 != s.step_rate_0 ||
+        regs.vgt_instance_step_rate_1 != s.step_rate_1) {
+        return nullptr;
+    }
+    if (regs.stage_enable.hs_en) {
+        if (regs.ls_hs_config.hs_input_control_points != s.hs_input_control_points ||
+            regs.ls_hs_config.hs_output_control_points != s.hs_output_control_points ||
+            regs.tess_config.type != s.tess_type ||
+            regs.tess_config.topology != s.tess_topology ||
+            regs.tess_config.partitioning != s.tess_partitioning) {
+            return nullptr;
+        }
+    }
+    if (regs.stage_enable.raw == AmdGpu::ShaderStageEnable::VgtStages::EsGs ||
+        regs.stage_enable.raw == AmdGpu::ShaderStageEnable::VgtStages::LsHsEsGs) {
+        if (std::bit_cast<u32>(regs.vgt_gs_mode) != s.gs_mode ||
+            regs.vgt_strmout_config.raw != s.strmout_config_raw ||
+            regs.vgt_esgs_ring_itemsize != s.esgs_ring_itemsize ||
+            regs.vgt_gs_vert_itemsize[0] != s.gs_vert_itemsize0 ||
+            std::bit_cast<u32>(regs.vgt_gs_out_prim_type) != s.gs_out_prim_type_raw ||
+            static_cast<u32>(regs.vgt_gs_max_vert_out) != s.gs_max_vert_out ||
+            std::bit_cast<u32>(regs.vgt_gs_instance_cnt) != s.gs_instance_cnt_raw) {
+            return nullptr;
+        }
+        if (regs.stage_enable.raw == AmdGpu::ShaderStageEnable::VgtStages::EsGs) {
+            const auto* vs_copy_code = regs.vs_program.Address<u32*>();
+            if (!vs_copy_code || regs.vs_program.address != s.vs_copy_addr ||
+                AmdGpu::SearchBinaryInfo(vs_copy_code).shader_hash != s.vs_copy_hash) {
+                return nullptr;
+            }
+        }
+    }
+    if (s.color_mode != AmdGpu::ColorControl::OperationMode::Disable) {
+        for (u32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS; ++cb) {
+            const auto& col_buf = regs.color_buffers[cb];
+            const auto& cached_cb = s.color_buffers[cb];
+            const bool active = static_cast<bool>(col_buf);
+            if (active != cached_cb.active) {
+                return nullptr;
+            }
+            if (active) {
+                if (col_buf.info.format != cached_cb.format ||
+                    col_buf.info.number_type != cached_cb.number_type ||
+                    static_cast<u32>(col_buf.info.comp_swap) != cached_cb.comp_swap ||
+                    static_cast<bool>(col_buf.info.blend_bypass) != cached_cb.blend_bypass ||
+                    static_cast<u8>(col_buf.attrib.num_fragments_log2) !=
+                        cached_cb.num_fragments_log2 ||
+                    !(regs.blend_control[cb] == cached_cb.blend_control)) {
+                    return nullptr;
+                }
+            }
+        }
+    }
+    if (s.stages[u32(LogicalStage::Fragment)].active) {
+        const u8 mrtz_mask =
+            regs.depth_shader_control.z_export_enable |
+            ((regs.depth_shader_control.stencil_op_val_export_enable |
+              regs.depth_shader_control.stencil_test_val_export_enable)
+             << 1) |
+            (regs.depth_shader_control.mask_export_enable << 2) |
+            (regs.depth_shader_control.coverage_to_mask_enable << 3);
+        if (!(regs.ps_input_ena == s.ps_input_ena) ||
+            !(regs.ps_input_addr == s.ps_input_addr) ||
+            regs.num_interp != s.num_interp ||
+            regs.z_export_format != s.z_export_format ||
+            mrtz_mask != s.mrtz_mask) {
+            return nullptr;
+        }
+        for (u32 i = 0; i < regs.num_interp; ++i) {
+            const auto& in = regs.ps_inputs[i];
+            const auto& cin = s.ps_inputs[i];
+            if (in.input_offset != cin.input_offset ||
+                static_cast<bool>(in.use_default) != cin.use_default ||
+                static_cast<bool>(in.flat_shade) != cin.flat_shade ||
+                in.default_value != cin.default_value) {
+                return nullptr;
+            }
+        }
+    }
+
+    // Validate all active shader stage programs before checking/refreshing specializations.
+    bool any_user_data_changed = false;
+    bool any_fetch_or_srt = false;
+    for (size_t l = 0; l < MaxShaderStages; ++l) {
+        const auto& st = s.stages[l];
+        if (l == u32(LogicalStage::Fragment)) {
+            const bool ps_en = regs.stage_enable.IsStageEnabled(u32(Stage::Fragment));
+            const auto* ps_pgm = ps_en ? regs.ProgramForStage(u32(Stage::Fragment)) : nullptr;
+            const bool ps_active = ps_pgm && ps_pgm->Address<u32*>();
+            if (ps_active != st.active) {
+                return nullptr;
+            }
+            if (!ps_active) {
+                continue;
+            }
+        } else if (!st.active) {
+            continue;
+        }
+        const auto* pgm = regs.ProgramForStage(u32(st.stage_in));
+        const auto* code = pgm ? pgm->Address<u32*>() : nullptr;
+        if (!code || pgm->address != st.pgm_addr || PackProgramSettings(*pgm) != st.settings_bits ||
+            !st.program || st.perm_idx >= st.program->modules.size()) {
+            return nullptr;
+        }
+        const auto& bininfo = AmdGpu::SearchBinaryInfo(code);
+        if (bininfo.shader_hash != st.shader_hash) {
+            return nullptr;
+        }
+        if (pgm->user_data != st.user_data) {
+            any_user_data_changed = true;
+        }
+        if (st.program->info.has_fetch_shader || !st.program->info.srt_info.program.empty()) {
+            any_fetch_or_srt = true;
+        }
+    }
+
+    if (any_user_data_changed || any_fetch_or_srt || s.has_tess_constants) {
+        for (size_t l = 0; l < MaxShaderStages; ++l) {
+            auto& st = last_graphics.stages[l];
+            if (!st.active) {
+                continue;
+            }
+            const auto* pgm = regs.ProgramForStage(u32(st.stage_in));
+            auto& info = st.program->info;
+            info.pgm_base = VAddr(pgm->address) << 8;
+            info.user_data = pgm->user_data;
+            info.RefreshFlatBuf();
+            if (!st.program->modules[st.perm_idx].spec.MatchesInfo(info)) {
+                return nullptr;
+            }
+        }
+        if (s.has_tess_constants) {
+            const auto* hull_prog = s.stages[u32(LogicalStage::TessellationControl)].program;
+            Shader::TessellationDataConstantBuffer cur_tess{};
+            hull_prog->info.ReadTessConstantBuffer(cur_tess);
+            if (std::memcmp(&cur_tess, &s.tess_constants, sizeof(cur_tess)) != 0) {
+                return nullptr;
+            }
+        }
+        if (s.has_vbuf_formats && !instance.IsVertexInputDynamicState()) {
+            const auto& vs_stage = s.stages[u32(LogicalStage::Vertex)];
+            const auto& spec = vs_stage.program->modules[vs_stage.perm_idx].spec;
+            if (!spec.fetch_shader_data) {
+                return nullptr;
+            }
+            u32 vertex_binding = 0;
+            for (const auto& attrib : spec.fetch_shader_data->attributes) {
+                const auto buffer = attrib.GetSharp(vs_stage.program->info);
+                if (Vulkan::LiverpoolToVK::SurfaceFormat(buffer.GetDataFmt(),
+                                                         buffer.GetNumberFmt()) !=
+                    s.vbuf_formats[vertex_binding++]) {
+                    return nullptr;
+                }
+            }
+        }
+        for (size_t l = 0; l < MaxShaderStages; ++l) {
+            auto& st = last_graphics.stages[l];
+            if (st.active) {
+                st.user_data = regs.ProgramForStage(u32(st.stage_in))->user_data;
+            }
+        }
+    }
+
+    ++r11_stats.fast_path_hits;
 #ifdef __SWITCH__
-    t33_graphics(std::hash<GraphicsPipelineKey>{}(graphics_key));
+    t33_graphics(last_graphics.pipeline_hash);
 #endif
-    const auto [it, is_new] = graphics_pipelines.try_emplace(graphics_key);
-    if (is_new) {
-        const auto pipeline_hash = std::hash<GraphicsPipelineKey>{}(graphics_key);
+    return last_graphics.pipeline;
+}
+
+void PipelineCache::UpdateLastGraphicsPipeline(const GraphicsPipeline* pipeline,
+                                               u64 pipeline_hash) {
+    const auto& regs = liverpool->regs;
+    auto& s = last_graphics;
+    s.valid = true;
+    s.epoch = invalidate_epoch.load(std::memory_order_acquire);
+    s.pipeline_hash = pipeline_hash;
+    s.pipeline = pipeline;
+    s.stage_enable_raw = regs.stage_enable.raw;
+    s.db_depth_valid = regs.depth_buffer.DepthValid();
+    s.db_stencil_valid = regs.depth_buffer.StencilValid();
+    s.z_format = s.db_depth_valid ? regs.depth_buffer.z_info.format
+                                  : AmdGpu::DepthBuffer::ZFormat::Invalid;
+    s.stencil_format = s.db_stencil_valid ? regs.depth_buffer.stencil_info.format
+                                          : AmdGpu::DepthBuffer::StencilFormat::Invalid;
+    s.depth_samples =
+        (s.db_depth_valid || s.db_stencil_valid) ? static_cast<u8>(regs.depth_buffer.NumSamples()) : 1;
+    s.disable_viewport_clamp = static_cast<bool>(regs.depth_render_override.disable_viewport_clamp);
+    s.depth_clip_enable = regs.clipper_control.ZclipEnable();
+    s.clip_space = regs.clipper_control.clip_space;
+    s.clip_disable = regs.IsClipDisabled();
+    s.user_clip_plane_enable = regs.clipper_control.user_clip_plane_enable;
+    s.provoking_vtx_last = regs.polygon_control.provoking_vtx_last;
+    s.polygon_mode = regs.polygon_control.PolyMode();
+    s.prim_type = regs.primitive_type;
+    s.logic_op = regs.color_control.rop3;
+    s.color_mode = regs.color_control.mode;
+    s.cb_shader_mask_raw = regs.color_shader_mask.raw;
+    s.color_target_mask_raw = regs.color_target_mask.raw;
+    s.color_export_format_raw = regs.color_export_format.raw;
+    s.vs_output_clip_dist_enable = regs.vs_output_control.clip_distance_enable;
+    s.vs_output_cull_dist_enable = regs.vs_output_control.cull_distance_enable;
+    s.vs_output_misc_mask = PackVsOutputMiscMask(regs.vs_output_control);
+    s.step_rate_0 = regs.vgt_instance_step_rate_0;
+    s.step_rate_1 = regs.vgt_instance_step_rate_1;
+    s.hs_input_control_points = regs.ls_hs_config.hs_input_control_points;
+    s.hs_output_control_points = regs.ls_hs_config.hs_output_control_points;
+    s.tess_type = regs.tess_config.type;
+    s.tess_topology = regs.tess_config.topology;
+    s.tess_partitioning = regs.tess_config.partitioning;
+    s.gs_mode = std::bit_cast<u32>(regs.vgt_gs_mode);
+    s.strmout_config_raw = regs.vgt_strmout_config.raw;
+    s.esgs_ring_itemsize = regs.vgt_esgs_ring_itemsize;
+    s.gs_vert_itemsize0 = regs.vgt_gs_vert_itemsize[0];
+    s.gs_out_prim_type_raw = std::bit_cast<u32>(regs.vgt_gs_out_prim_type);
+    s.gs_max_vert_out = regs.vgt_gs_max_vert_out;
+    s.gs_instance_cnt_raw = std::bit_cast<u32>(regs.vgt_gs_instance_cnt);
+    if (regs.stage_enable.raw == AmdGpu::ShaderStageEnable::VgtStages::EsGs) {
+        const auto* vs_copy_code = regs.vs_program.Address<u32*>();
+        s.vs_copy_addr = regs.vs_program.address;
+        s.vs_copy_hash = vs_copy_code ? AmdGpu::SearchBinaryInfo(vs_copy_code).shader_hash : 0;
+    } else {
+        s.vs_copy_addr = 0;
+        s.vs_copy_hash = 0;
+    }
+    s.ps_input_ena = regs.ps_input_ena;
+    s.ps_input_addr = regs.ps_input_addr;
+    s.num_interp = regs.num_interp;
+    s.z_export_format = regs.z_export_format;
+    s.mrtz_mask =
+        regs.depth_shader_control.z_export_enable |
+        ((regs.depth_shader_control.stencil_op_val_export_enable |
+          regs.depth_shader_control.stencil_test_val_export_enable)
+         << 1) |
+        (regs.depth_shader_control.mask_export_enable << 2) |
+        (regs.depth_shader_control.coverage_to_mask_enable << 3);
+    for (u32 i = 0; i < regs.num_interp; ++i) {
+        const auto& in = regs.ps_inputs[i];
+        s.ps_inputs[i] = {
+            .input_offset = static_cast<u8>(in.input_offset),
+            .use_default = static_cast<bool>(in.use_default),
+            .flat_shade = static_cast<bool>(in.flat_shade),
+            .default_value = static_cast<u8>(in.default_value),
+        };
+    }
+    for (u32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS; ++cb) {
+        const auto& col_buf = regs.color_buffers[cb];
+        auto& dst = s.color_buffers[cb];
+        dst.active = static_cast<bool>(col_buf);
+        if (dst.active) {
+            dst.format = col_buf.info.format;
+            dst.number_type = col_buf.info.number_type;
+            dst.comp_swap = static_cast<u32>(col_buf.info.comp_swap);
+            dst.blend_bypass = static_cast<bool>(col_buf.info.blend_bypass);
+            dst.num_fragments_log2 = static_cast<u8>(col_buf.attrib.num_fragments_log2);
+            dst.blend_control = regs.blend_control[cb];
+        }
+    }
+    for (size_t l = 0; l < MaxShaderStages; ++l) {
+        auto& dst = s.stages[l];
+        dst = {};
+        Program* prog = last_bound_programs[l];
+        if (!prog) {
+            continue;
+        }
+        const auto stage_in = prog->info.stage;
+        const auto* pgm = regs.ProgramForStage(u32(stage_in));
+        if (!pgm || !pgm->Address<u32*>()) {
+            s.Invalidate();
+            return;
+        }
+        dst.active = true;
+        dst.stage_in = stage_in;
+        dst.program = prog;
+        dst.perm_idx = last_bound_perms[l];
+        dst.pgm_addr = pgm->address;
+        dst.settings_bits = PackProgramSettings(*pgm);
+        dst.shader_hash = prog->info.pgm_hash;
+        dst.user_data = pgm->user_data;
+    }
+    s.has_tess_constants = regs.stage_enable.hs_en &&
+                           s.stages[u32(LogicalStage::TessellationControl)].active;
+    if (s.has_tess_constants) {
+        s.stages[u32(LogicalStage::TessellationControl)].program->info.ReadTessConstantBuffer(
+            s.tess_constants);
+    }
+    s.vbuf_formats = graphics_key.vertex_buffer_formats;
+    const auto& vs_st = s.stages[u32(LogicalStage::Vertex)];
+    s.has_vbuf_formats = vs_st.active && vs_st.program &&
+                         vs_st.perm_idx < vs_st.program->modules.size() &&
+                         vs_st.program->modules[vs_st.perm_idx].spec.fetch_shader_data.has_value();
+}
+
+const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
+    T8_CP_PROF_SCOPE(PipelineCache_GetGraphicsPipeline);
+    if (const auto* cached = TryGetLastGraphicsPipeline()) {
+        return cached;
+    }
+    ++r11_stats.fast_path_misses;
+    if (!RefreshGraphicsKey()) {
+        last_graphics.Invalidate();
+        return nullptr;
+    }
+    const auto pipeline_hash = std::hash<GraphicsPipelineKey>{}(graphics_key);
+    ++r11_stats.graphics_xxh3_calls;
+#ifdef __SWITCH__
+    t33_graphics(pipeline_hash);
+#endif
+    auto it = graphics_pipelines.find(graphics_key, pipeline_hash);
+    if (it == graphics_pipelines.end()) {
+        ++r11_stats.graphics_cache_misses;
         LOG_INFO(Render_Vulkan, "Compiling graphics pipeline {:#x}", pipeline_hash);
 
         GraphicsPipeline::SerializationSupport sdata{};
-        it.value() = std::make_unique<GraphicsPipeline>(
+        auto pipeline = std::make_unique<GraphicsPipeline>(
             instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
             runtime_infos, fetch_shader, modules, sdata, false);
+        it = graphics_pipelines.emplace(graphics_key, std::move(pipeline)).first;
 
         RegisterPipelineData(graphics_key, pipeline_hash, sdata);
         ++num_new_pipelines;
@@ -1204,8 +1980,12 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
             }
         }
         fetch_shader.reset();
+    } else {
+        ++r11_stats.graphics_cache_hits;
     }
-    return it->second.get();
+    const GraphicsPipeline* result = it->second.get();
+    UpdateLastGraphicsPipeline(result, pipeline_hash);
+    return result;
 }
 
 const ComputePipeline* PipelineCache::GetComputePipeline() {
@@ -1213,18 +1993,19 @@ const ComputePipeline* PipelineCache::GetComputePipeline() {
     if (!RefreshComputeKey()) {
         return nullptr;
     }
+    const auto pipeline_hash = std::hash<ComputePipelineKey>{}(compute_key);
 #ifdef __SWITCH__
-    t33_compute(std::hash<ComputePipelineKey>{}(compute_key));
+    t33_compute(pipeline_hash);
 #endif
-    const auto [it, is_new] = compute_pipelines.try_emplace(compute_key);
-    if (is_new) {
-        const auto pipeline_hash = std::hash<ComputePipelineKey>{}(compute_key);
+    auto it = compute_pipelines.find(compute_key, pipeline_hash);
+    if (it == compute_pipelines.end()) {
         LOG_INFO(Render_Vulkan, "Compiling compute pipeline {:#x}", pipeline_hash);
 
         ComputePipeline::SerializationSupport sdata{};
-        it.value() = std::make_unique<ComputePipeline>(instance, scheduler, desc_heap, profile,
-                                                       *pipeline_cache, compute_key, *infos[0],
-                                                       modules[0], sdata, false);
+        auto pipeline = std::make_unique<ComputePipeline>(
+            instance, scheduler, desc_heap, profile, *pipeline_cache, compute_key, *infos[0],
+            modules[0], sdata, false);
+        it = compute_pipelines.emplace(compute_key, std::move(pipeline)).first;
         RegisterPipelineData(compute_key, sdata);
         ++num_new_pipelines;
         T521::pipelines.fetch_add(1,std::memory_order_relaxed);
@@ -1370,6 +2151,8 @@ bool PipelineCache::RefreshGraphicsStages() {
 
     infos.fill(nullptr);
     modules.fill(nullptr);
+    last_bound_programs.fill(nullptr);
+    last_bound_perms.fill(0);
 
     bind_stage(Stage::Fragment, LogicalStage::Fragment);
 
@@ -1518,6 +2301,8 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
 
         RegisterShaderMeta(program->info, spec.fetch_shader_data, spec, perm_hash, 0);
         program->AddPermut(module, std::move(spec));
+        last_bound_programs[u32(l_stage)] = program.get();
+        last_bound_perms[u32(l_stage)] = 0;
         return std::make_tuple(&program->info, module, program->modules[0].spec.fetch_shader_data,
                                perm_hash);
     }
@@ -1527,6 +2312,24 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
     info.pgm_base = params.Base(); // Needs to be actualized for inline cbuffer address fixup
     info.user_data = params.user_data;
     info.RefreshFlatBuf();
+
+    if (info.l_stage != LogicalStage::TessellationControl &&
+        info.l_stage != LogicalStage::TessellationEval) {
+        for (size_t i = 0; i < program->modules.size(); ++i) {
+            const auto& m = program->modules[i];
+            if (m.spec.runtime_info == runtime_info &&
+                (m.spec.bitset.none() || m.spec.start == binding) &&
+                m.spec.MatchesInfo(info)) {
+                last_bound_programs[u32(l_stage)] = program.get();
+                last_bound_perms[u32(l_stage)] = static_cast<u32>(i);
+                info.AddBindings(binding);
+                const u64 perm_hash = HashCombine(params.hash, i);
+                return std::make_tuple(&program->info, m.module, m.spec.fetch_shader_data,
+                                       perm_hash);
+            }
+        }
+    }
+
     auto spec = Shader::StageSpecialization(info, runtime_info, profile, binding);
 
     size_t perm_idx = program->modules.size();
@@ -1547,6 +2350,8 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
         perm_idx = std::distance(program->modules.begin(), it);
         perm_hash = HashCombine(params.hash, perm_idx);
     }
+    last_bound_programs[u32(l_stage)] = program.get();
+    last_bound_perms[u32(l_stage)] = static_cast<u32>(perm_idx);
     return std::make_tuple(&program->info, module,
                            program->modules[perm_idx].spec.fetch_shader_data, perm_hash);
 }
@@ -1576,6 +2381,7 @@ std::optional<vk::ShaderModule> PipelineCache::ReplaceShader(vk::ShaderModule mo
             }
         }
     }
+    InvalidateLastGraphicsPipeline();
     return new_module;
 }
 
