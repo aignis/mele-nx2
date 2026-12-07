@@ -268,6 +268,7 @@ void Scheduler::BeginRendering(const RenderState& new_state) {
     EndRendering();
     is_rendering = true;
     render_state = new_state;
+    ++render_pass_gen;
 
     std::array<vk::RenderingAttachmentInfo, 8> color_attachments;
     for (u32 i = 0; i < render_state.num_color_attachments; ++i) {
@@ -323,6 +324,7 @@ void Scheduler::EndRendering() {
         return;
     }
     is_rendering = false;
+    ++render_pass_gen;
     current_cmdbuf.endRendering();
     T577RenderEnd(*this);
     if (T487::Active()) T487::EndRender(*this);
@@ -813,6 +815,7 @@ void Scheduler::BeginRendering(const RenderState& new_state) {
     EndRendering();
     is_rendering = true;
     render_state = new_state;
+    ++render_pass_gen;
 
     std::array<vk::RenderingAttachmentInfo, 8> color_attachments;
     for (u32 i = 0; i < render_state.num_color_attachments; ++i) {
@@ -867,6 +870,7 @@ void Scheduler::EndRendering() {
         return;
     }
     is_rendering = false;
+    ++render_pass_gen;
     current_cmdbuf.endRendering();
 }
 

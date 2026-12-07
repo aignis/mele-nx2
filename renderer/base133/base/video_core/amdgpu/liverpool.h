@@ -161,6 +161,40 @@ public:
         return mapped_queues[curr_qid].cs_state;
     }
 
+    [[nodiscard]] u64 GetGraphicsPipelineGen() const noexcept {
+        return graphics_pipeline_gen;
+    }
+
+    void MarkGraphicsPipelineDirty() noexcept {
+        ++graphics_pipeline_gen;
+    }
+
+    void OnPm4ClearState() {
+        regs.SetDefaults();
+        MarkGraphicsPipelineDirty();
+    }
+
+    void OnPm4SetContextReg(u32 reg_offset, u32 num_words) noexcept {
+        if (Regs::ContextRegAffectsGraphicsPipeline(Regs::ContextRegWordOffset + reg_offset,
+                                                  num_words)) {
+            MarkGraphicsPipelineDirty();
+        }
+    }
+
+    void OnPm4SetShReg(u32 reg_offset, u32 num_words) noexcept {
+        if (num_words > 0 && !(reg_offset >= 0x200 &&
+                               reg_offset <= (0x200 + sizeof(ComputeProgram) / 4))) {
+            MarkGraphicsPipelineDirty();
+        }
+    }
+
+    void OnPm4SetUconfigReg(u32 reg_offset, u32 num_words) noexcept {
+        if (Regs::UconfigRegAffectsGraphicsPipeline(Regs::UconfigRegWordOffset + reg_offset,
+                                                  num_words)) {
+            MarkGraphicsPipelineDirty();
+        }
+    }
+
     struct AscQueueInfo {
         static constexpr size_t Pm4BufferSize = 1024;
         VAddr map_addr;
@@ -272,6 +306,7 @@ private:
     // Completion state is protected by submit_mutex; appended to preserve prior field offsets.
     u64 cp_submit_requested{}, cp_submit_completed{};
     bool cp_processing{}, cp_stopped{};
+    u64 graphics_pipeline_gen{1};
 };
 
 } // namespace AmdGpu

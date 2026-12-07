@@ -381,6 +381,11 @@ public:
         return render_state;
     }
 
+    /// Returns a generation counter incremented on renderpass start/end transitions.
+    [[nodiscard]] u64 GetRenderPassGeneration() const noexcept {
+        return render_pass_gen;
+    }
+
     /// Returns the current pipeline dynamic state tracking.
     DynamicState& GetDynamicState() {
         return dynamic_state;
@@ -455,6 +460,7 @@ private:
     std::jthread priority_pending_ops_thread;
     RenderState render_state;
     bool is_rendering = false;
+    u64 render_pass_gen{1};
     tracy::VkCtxScope* profiler_scope{};
 };
 

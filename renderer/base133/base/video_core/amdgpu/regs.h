@@ -184,6 +184,83 @@ union Regs {
         return clipper_control.clip_disable || primitive_type == PrimitiveType::RectList;
     }
 
+    static constexpr u32 ContextPipelineMaskOffset = ContextRegWordOffset;
+    static constexpr u32 ContextPipelineMaskWords = 16; // 1024 context regs: 0xA000..0xA3FF
+    static constexpr std::array<u64, ContextPipelineMaskWords> ContextPipelineMask = []() {
+        std::array<u64, ContextPipelineMaskWords> mask{};
+        const auto mark = [&](u32 reg_begin, u32 reg_end) {
+            for (u32 r = reg_begin; r < reg_end; ++r) {
+                const u32 idx = r - ContextPipelineMaskOffset;
+                mask[idx >> 6] |= (u64{1} << (idx & 63u));
+            }
+        };
+        // Depth render control/view/override/htile, clear & screen scissor, depth buffer
+        mark(0xA000, 0xA008);
+        mark(0xA00A, 0xA018);
+        // Window/scissor/color masks/viewports/viewport scissors & depths
+        mark(0xA080, 0xA0D4);
+        mark(0xA10F, 0xA16F);
+        // PS inputs, shader formats, blend control
+        mark(0xA191, 0xA1E8);
+        // Depth/color/shader/clipper/polygon/viewport/vs_output controls
+        mark(0xA200, 0xA208);
+        // Tessellation & geometry stage configs, step rates, ring item sizes
+        mark(0xA287, 0xA29C);
+        mark(0xA2A8, 0xA2AD);
+        mark(0xA2CE, 0xA2DC);
+        mark(0xA2E4, 0xA2E7);
+        mark(0xA2F8, 0xA2F9);
+        // Color buffers 0..7
+        mark(0xA318, 0xA390);
+        return mask;
+    }();
+
+    static constexpr bool ContextRegAffectsGraphicsPipeline(u32 reg_addr, u32 num_words) noexcept {
+        if (num_words == 0) {
+            return false;
+        }
+        const u32 end_addr = reg_addr + num_words;
+        const u32 lo = reg_addr > ContextPipelineMaskOffset ? reg_addr : ContextPipelineMaskOffset;
+        const u32 hi_limit = ContextPipelineMaskOffset + ContextPipelineMaskWords * 64u;
+        const u32 hi = end_addr < hi_limit ? end_addr : hi_limit;
+        if (lo >= hi) {
+            return false;
+        }
+        const u32 start = lo - ContextPipelineMaskOffset;
+        const u32 end = hi - ContextPipelineMaskOffset;
+        const u32 first_word = start >> 6;
+        const u32 last_word = (end - 1) >> 6;
+        if (first_word == last_word) {
+            const u32 width = end - start;
+            const u64 bits = (width == 64u) ? ~u64{0} : ((u64{1} << width) - 1u) << (start & 63u);
+            return (ContextPipelineMask[first_word] & bits) != 0;
+        }
+        const u64 head_bits = ~u64{0} << (start & 63u);
+        if ((ContextPipelineMask[first_word] & head_bits) != 0) {
+            return true;
+        }
+        for (u32 w = first_word + 1; w < last_word; ++w) {
+            if (ContextPipelineMask[w] != 0) {
+                return true;
+            }
+        }
+        const u32 tail_count = ((end - 1) & 63u) + 1u;
+        const u64 tail_bits = (tail_count == 64u) ? ~u64{0} : ((u64{1} << tail_count) - 1u);
+        return (ContextPipelineMask[last_word] & tail_bits) != 0;
+    }
+
+    static constexpr bool UconfigRegAffectsGraphicsPipeline(u32 reg_addr, u32 num_words) noexcept {
+        if (num_words == 0) {
+            return false;
+        }
+        const u32 end_addr = reg_addr + num_words;
+        // vgt_esgs_ring_size (0xC240), vgt_gsvs_ring_size (0xC241), primitive_type (0xC242),
+        // vgt_tf_memory_base (0xC250..0xC251)
+        const bool overlaps_prim = (reg_addr < 0xC243u) && (end_addr > 0xC240u);
+        const bool overlaps_tf = (reg_addr < 0xC252u) && (end_addr > 0xC250u);
+        return overlaps_prim || overlaps_tf;
+    }
+
     void SetDefaults();
 };
 

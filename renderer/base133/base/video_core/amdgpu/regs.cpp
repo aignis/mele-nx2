@@ -129,6 +129,40 @@ static_assert(GFX6_3D_REG_INDEX(primitive_type) == 0xC242);
 static_assert(GFX6_3D_REG_INDEX(num_instances) == 0xC24D);
 static_assert(GFX6_3D_REG_INDEX(vgt_tf_memory_base) == 0xc250);
 
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(depth_view), 1));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(depth_render_override), 1));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(depth_buffer), sizeof(DepthBuffer) / 4));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(color_target_mask), 1));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(color_shader_mask), 1));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(viewports), sizeof(ViewportBounds) / 4));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(viewport_scissors), 2));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(viewport_control), 1));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(ps_inputs), 1));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(ps_input_ena), 1));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(blend_control), sizeof(BlendControl) / 4));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(depth_control), 1));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(color_control), 1));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(clipper_control), 1));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(polygon_control), 1));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(vs_output_control), 1));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(stage_enable), 1));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(color_buffers[0]), sizeof(ColorBuffer) / 4));
+static_assert(Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(color_buffers[7]), sizeof(ColorBuffer) / 4));
+
+static_assert(!Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(depth_bounds_min), 2));
+static_assert(!Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(ta_bc_base), 2));
+static_assert(!Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(index_offset), 2));
+static_assert(!Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(blend_constants), 4));
+static_assert(!Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(stencil_control), 3));
+static_assert(!Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(clip_user_data), 24));
+static_assert(!Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(index_base_address), 4));
+static_assert(!Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(line_control), 1));
+static_assert(!Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(index_size), 5));
+static_assert(!Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(poly_offset), 5));
+
+static_assert(Regs::UconfigRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(primitive_type), 1));
+static_assert(!Regs::UconfigRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(num_indices), 2));
+
 #undef GFX6_3D_REG_INDEX
 
 } // namespace AmdGpu

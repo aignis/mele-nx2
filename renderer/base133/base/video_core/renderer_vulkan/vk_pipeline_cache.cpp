@@ -393,21 +393,33 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
 PipelineCache::~PipelineCache() = default;
 
 const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
+    const u64 regs_gen = liverpool->GetGraphicsPipelineGen();
+    const u64 rp_gen = scheduler.GetRenderPassGeneration();
+    const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
+    if (cached_graphics.valid && cached_graphics.regs_gen == regs_gen &&
+        cached_graphics.render_pass_gen == rp_gen && cached_graphics.cache_epoch == epoch) {
+        ++graphics_cache_stats.hits;
+        return cached_graphics.pipeline;
+    }
+    ++graphics_cache_stats.misses;
+
     if (!RefreshGraphicsKey()) {
+        cached_graphics.Invalidate();
         return nullptr;
     }
+    const auto pipeline_hash = std::hash<GraphicsPipelineKey>{}(graphics_key);
 #ifdef __SWITCH__
-    t33_graphics(std::hash<GraphicsPipelineKey>{}(graphics_key));
+    t33_graphics(pipeline_hash);
 #endif
-    const auto [it, is_new] = graphics_pipelines.try_emplace(graphics_key);
-    if (is_new) {
-        const auto pipeline_hash = std::hash<GraphicsPipelineKey>{}(graphics_key);
+    auto it = graphics_pipelines.find(graphics_key, pipeline_hash);
+    if (it == graphics_pipelines.end()) {
         LOG_INFO(Render_Vulkan, "Compiling graphics pipeline {:#x}", pipeline_hash);
 
         GraphicsPipeline::SerializationSupport sdata{};
-        it.value() = std::make_unique<GraphicsPipeline>(
+        auto pipeline = std::make_unique<GraphicsPipeline>(
             instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
             runtime_infos, fetch_shader, modules, sdata, false);
+        it = graphics_pipelines.emplace(graphics_key, std::move(pipeline)).first;
 
         RegisterPipelineData(graphics_key, pipeline_hash, sdata);
         ++num_new_pipelines;
@@ -423,7 +435,14 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
         }
         fetch_shader.reset();
     }
-    return it->second.get();
+    const GraphicsPipeline* result = it->second.get();
+    cached_graphics.stages = infos;
+    cached_graphics.pipeline = result;
+    cached_graphics.regs_gen = regs_gen;
+    cached_graphics.render_pass_gen = rp_gen;
+    cached_graphics.cache_epoch = epoch;
+    cached_graphics.valid = true;
+    return result;
 }
 
 const ComputePipeline* PipelineCache::GetComputePipeline() {
@@ -767,6 +786,7 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
 
 std::optional<vk::ShaderModule> PipelineCache::ReplaceShader(vk::ShaderModule module,
                                                              std::span<const u32> spv_code) {
+    InvalidateGraphicsCache();
     std::optional<vk::ShaderModule> new_module{};
     for (const auto& [_, program] : program_cache) {
         for (auto& m : program->modules) {
@@ -1168,21 +1188,33 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
 PipelineCache::~PipelineCache() = default;
 
 const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
+    const u64 regs_gen = liverpool->GetGraphicsPipelineGen();
+    const u64 rp_gen = scheduler.GetRenderPassGeneration();
+    const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
+    if (cached_graphics.valid && cached_graphics.regs_gen == regs_gen &&
+        cached_graphics.render_pass_gen == rp_gen && cached_graphics.cache_epoch == epoch) {
+        ++graphics_cache_stats.hits;
+        return cached_graphics.pipeline;
+    }
+    ++graphics_cache_stats.misses;
+
     if (!RefreshGraphicsKey()) {
+        cached_graphics.Invalidate();
         return nullptr;
     }
+    const auto pipeline_hash = std::hash<GraphicsPipelineKey>{}(graphics_key);
 #ifdef __SWITCH__
-    t33_graphics(std::hash<GraphicsPipelineKey>{}(graphics_key));
+    t33_graphics(pipeline_hash);
 #endif
-    const auto [it, is_new] = graphics_pipelines.try_emplace(graphics_key);
-    if (is_new) {
-        const auto pipeline_hash = std::hash<GraphicsPipelineKey>{}(graphics_key);
+    auto it = graphics_pipelines.find(graphics_key, pipeline_hash);
+    if (it == graphics_pipelines.end()) {
         LOG_INFO(Render_Vulkan, "Compiling graphics pipeline {:#x}", pipeline_hash);
 
         GraphicsPipeline::SerializationSupport sdata{};
-        it.value() = std::make_unique<GraphicsPipeline>(
+        auto pipeline = std::make_unique<GraphicsPipeline>(
             instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
             runtime_infos, fetch_shader, modules, sdata, false);
+        it = graphics_pipelines.emplace(graphics_key, std::move(pipeline)).first;
 
         RegisterPipelineData(graphics_key, pipeline_hash, sdata);
         ++num_new_pipelines;
@@ -1198,7 +1230,14 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
         }
         fetch_shader.reset();
     }
-    return it->second.get();
+    const GraphicsPipeline* result = it->second.get();
+    cached_graphics.stages = infos;
+    cached_graphics.pipeline = result;
+    cached_graphics.regs_gen = regs_gen;
+    cached_graphics.render_pass_gen = rp_gen;
+    cached_graphics.cache_epoch = epoch;
+    cached_graphics.valid = true;
+    return result;
 }
 
 const ComputePipeline* PipelineCache::GetComputePipeline() {
@@ -1542,6 +1581,7 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
 
 std::optional<vk::ShaderModule> PipelineCache::ReplaceShader(vk::ShaderModule module,
                                                              std::span<const u32> spv_code) {
+    InvalidateGraphicsCache();
     std::optional<vk::ShaderModule> new_module{};
     for (const auto& [_, program] : program_cache) {
         for (auto& m : program->modules) {

@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <variant>
 #include <tsl/robin_map.h>
 #include "shader_recompiler/profile.h"
@@ -119,6 +120,38 @@ public:
         return *pipeline_cache;
     }
 
+    struct CachedGraphicsState {
+        std::array<const Shader::Info*, MaxShaderStages> stages{};
+        const GraphicsPipeline* pipeline{};
+        u64 regs_gen{};
+        u64 render_pass_gen{};
+        u64 cache_epoch{};
+        bool valid{};
+
+        void Invalidate() noexcept {
+            valid = false;
+            pipeline = nullptr;
+            stages.fill(nullptr);
+        }
+    };
+
+    struct GraphicsCacheStats {
+        u64 hits{};
+        u64 misses{};
+    };
+
+    void InvalidateGraphicsCache() noexcept {
+        graphics_cache_epoch.fetch_add(1, std::memory_order_release);
+    }
+
+    [[nodiscard]] const CachedGraphicsState& GetCachedGraphicsState() const noexcept {
+        return cached_graphics;
+    }
+
+    [[nodiscard]] const GraphicsCacheStats& GetGraphicsCacheStats() const noexcept {
+        return graphics_cache_stats;
+    }
+
 private:
     const Instance& instance;
     Scheduler& scheduler;
@@ -137,6 +170,9 @@ private:
     std::optional<Shader::Gcn::FetchShaderData> fetch_shader{};
     GraphicsPipelineKey graphics_key{};
     ComputePipelineKey compute_key{};
+    CachedGraphicsState cached_graphics{};
+    std::atomic<u64> graphics_cache_epoch{1};
+    GraphicsCacheStats graphics_cache_stats{};
     u32 num_new_pipelines{}; // new pipelines added to the cache since the game start
 
     // Only if Config::collectShadersForDebug()
@@ -153,6 +189,7 @@ private:
 
 #pragma once
 
+#include <atomic>
 #include <variant>
 #include <tsl/robin_map.h>
 #include "shader_recompiler/profile.h"
@@ -263,6 +300,39 @@ private:
         return num_new_pipelines > 0;
     }
 
+public:
+    struct CachedGraphicsState {
+        std::array<const Shader::Info*, MaxShaderStages> stages{};
+        const GraphicsPipeline* pipeline{};
+        u64 regs_gen{};
+        u64 render_pass_gen{};
+        u64 cache_epoch{};
+        bool valid{};
+
+        void Invalidate() noexcept {
+            valid = false;
+            pipeline = nullptr;
+            stages.fill(nullptr);
+        }
+    };
+
+    struct GraphicsCacheStats {
+        u64 hits{};
+        u64 misses{};
+    };
+
+    void InvalidateGraphicsCache() noexcept {
+        graphics_cache_epoch.fetch_add(1, std::memory_order_release);
+    }
+
+    [[nodiscard]] const CachedGraphicsState& GetCachedGraphicsState() const noexcept {
+        return cached_graphics;
+    }
+
+    [[nodiscard]] const GraphicsCacheStats& GetGraphicsCacheStats() const noexcept {
+        return graphics_cache_stats;
+    }
+
 private:
     const Instance& instance;
     Scheduler& scheduler;
@@ -281,6 +351,9 @@ private:
     std::optional<Shader::Gcn::FetchShaderData> fetch_shader{};
     GraphicsPipelineKey graphics_key{};
     ComputePipelineKey compute_key{};
+    CachedGraphicsState cached_graphics{};
+    std::atomic<u64> graphics_cache_epoch{1};
+    GraphicsCacheStats graphics_cache_stats{};
     u32 num_new_pipelines{}; // new pipelines added to the cache since the game start
 
     // Only if Config::collectShadersForDebug()

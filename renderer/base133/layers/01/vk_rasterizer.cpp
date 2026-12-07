@@ -1360,6 +1360,7 @@ void Rasterizer::UnmapMemory(VAddr addr, u64 size) {
     dirty_scanner.OnUnmap(addr, size);
     buffer_cache.InvalidateMemory(addr, size);
     texture_cache.UnmapMemory(addr, size);
+    pipeline_cache.InvalidateGraphicsCache();
     page_manager.OnGpuUnmap(addr, size);
     {
         std::scoped_lock lock{mapped_ranges_mutex};
@@ -3021,6 +3022,7 @@ void Rasterizer::UnmapMemory(VAddr addr, u64 size) {
     dirty_scanner.OnUnmap(addr, size);
     buffer_cache.InvalidateMemory(addr, size);
     texture_cache.UnmapMemory(addr, size);
+    pipeline_cache.InvalidateGraphicsCache();
     page_manager.OnGpuUnmap(addr, size);
     {
         std::scoped_lock lock{mapped_ranges_mutex};
