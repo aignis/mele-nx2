@@ -5,6 +5,7 @@
 #include "lift_vc_profile.h"
 #include "lift_main_waits.h"
 #include "../../../renderer/switch_videocore/include/t8_diag_switches.h"
+extern int lift_videoout_buf_count(void) __attribute__((weak));
 extern int t8_diag_get_breakdown(T8DiagBreakdown*) __attribute__((weak));
 extern void t8_phase0_counters(uint64_t*, size_t) __attribute__((weak));
 extern void t497_cp_counters(uint64_t*, size_t) __attribute__((weak));
@@ -84,6 +85,7 @@ static int snapshot(char *out,size_t cap,void *unused) {
       if(!t8_diag_get_breakdown(&d) && !append(out,cap,&n," cp_ms=%.6f game_ms=%.6f gpu_ms=%.6f vma_mb=%.6f",d.cp_ms,d.game_ms,d.gpu_ms,d.vma_mb)) return (int)cap;
     }
 #if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
+    if(lift_videoout_buf_count && !append(out,cap,&n," vo_buf_count=%d",lift_videoout_buf_count())) return (int)cap;
     {
       LiftMainWaitsSample mw={0};
       int mw_ok=lift_main_waits_sample(&mw);

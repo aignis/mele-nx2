@@ -95,6 +95,8 @@ static struct {
     uint8_t group_used[VO_GROUPS];
     uint8_t group_attr[VO_GROUPS][VO_ATTR_SIZE];
     int32_t prev_index;
+    int32_t buf_count;
+    int32_t async_inflight, async_early_notify;
     int32_t flip_rate;
     uint64_t t0_ns;
     /* FlipStatus */
@@ -169,6 +171,16 @@ static void reset_port(void) {
     if (labels) for(int i=0;i<VO_BUFFERS;i++) label_set(i,0);
 }
 
+static void vo_recount_buffers(void) {
+    int32_t count = 0;
+    for (int i = 0; i < VO_BUFFERS; i++) if (vo.slot_group[i] != -1) count++;
+    __atomic_store_n(&vo.buf_count, count, __ATOMIC_RELEASE);
+}
+
+int lift_videoout_buf_count(void) {
+    return __atomic_load_n(&vo.buf_count, __ATOMIC_ACQUIRE);
+}
+
 /* sceVideoOutOpen(userId, busType, index, param) -> handle */
 static uint64_t vo_open(const uint64_t *a) {
     if ((int32_t)RSI != 0 || (int32_t)RDX != 0) return VO_E_INVALID_VALUE;   /* main bus, index 0 */
@@ -216,18 +228,22 @@ static uint64_t vo_register(const uint64_t *a) {
         vo.slot_group[start + i] = g;
         vo.slot_addr[start + i] = get64(addrs + 8u * (unsigned)i);
         label_set(start + i, 0);        /* registering resets the flip label */
-        LIFT_DIAG_PRINTF("[vo2] RegisterBuffers slot=%d addr=0x%llx group=%d %ux%u pitch=%u\n", start + i,
-               (unsigned long long)vo.slot_addr[start + i], g, width, get32(attr + 16), pitch);
+    }
+    vo_recount_buffers();
+    for (int i = 0; i < num; i++) {
+        LIFT_DIAG_PRINTF("[vo2] RegisterBuffers slot=%d addr=0x%llx group=%d %ux%u pitch=%u buf_count=%d\n", start + i,
+               (unsigned long long)vo.slot_addr[start + i], g, width, get32(attr + 16), pitch, vo.buf_count);
     }
 #ifdef LIFT_VIDEOCORE
     if (__atomic_load_n(&lift_vc_active, __ATOMIC_ACQUIRE)) {
         LiftVcBufferAttr vc_attr = {get32(attr), tiling, width, get32(attr + 16), pitch};
         uint64_t addresses[VO_BUFFERS];
         memcpy(addresses,&vo.slot_addr[start],(size_t)num*sizeof(addresses[0]));
+        int32_t buf_count = vo.buf_count;
         lift_mutex_unlock(&g_vo_lock);
         lift_sync_assert_unlocked();
         int rc=lift_vc_register_buffers((uint32_t)start,(uint32_t)num,addresses,&vc_attr);
-        fprintf(stderr,"LIFT_VC_REGISTER start=%d count=%d rc=%d\n",start,num,rc);
+        fprintf(stderr,"LIFT_VC_REGISTER start=%d count=%d buf_count=%d rc=%d\n",start,num,buf_count,rc);
         lift_mutex_lock(&g_vo_lock);
     }
 #endif
@@ -241,6 +257,7 @@ static uint64_t vo_unregister(const uint64_t *a) {
     if (g < 0 || g >= VO_GROUPS || !vo.group_used[g]) return VO_E_INVALID_VALUE;
     vo.group_used[g] = 0;
     for (int i = 0; i < VO_BUFFERS; i++) if (vo.slot_group[i] == g) vo.slot_group[i] = -1;
+    vo_recount_buffers();
     return VO_OK;
 }
 
@@ -274,18 +291,22 @@ static uint64_t vo_change_attr(const uint64_t *a) {
 static int async_failed;
 static void async_complete(const LiftAsyncPresent *p,int rc) {
  lift_mutex_lock(&g_vo_lock);
- vo.flip_pending_num=0;vo.gc_queue_num=0;
- if(rc)async_failed=rc;
+ int early=vo.async_early_notify;
+ vo.async_inflight=0;vo.async_early_notify=0;
+ if(rc){vo.flip_pending_num=0;vo.gc_queue_num=0;async_failed=rc;}
  else {
-  vo.submit_tsc=p->submit_tsc;vo.flip_count++;
-  vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
-  vo.flip_arg=p->arg;vo.current_buffer=p->index;
+  if(!early){
+   vo.flip_pending_num=0;vo.gc_queue_num=0;
+   vo.submit_tsc=p->submit_tsc;vo.flip_count++;
+   vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
+   vo.flip_arg=p->arg;vo.current_buffer=p->index;
+  }
   if(vo.prev_index!=-1)label_set(vo.prev_index,0);
   if(p->index!=-1)label_set(p->index,0);
   vo.prev_index=p->index;
  }
  lift_mutex_unlock(&g_vo_lock);
- if(!rc)lift_equeue_trigger_flip(p->handle,(uint64_t)p->arg);
+ if(!rc && !early)lift_equeue_trigger_flip(p->handle,(uint64_t)p->arg);
 }
 /* Synchronous flip (driver.cpp SubmitFlip + Flip): status, then release the previous label. */
 static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
@@ -296,7 +317,7 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     if(lift_async_present_enabled()) {
         if(lift_vc_is_cp_thread())return VO_E_INVALID_VALUE;
         if(async_failed)return VO_E_INVALID_VALUE;
-        while(vo.flip_pending_num) {
+        while(vo.async_inflight) {
             lift_mutex_unlock(&g_vo_lock);
             lift_sync_assert_unlocked();
             lift_async_present_drain();
@@ -305,7 +326,9 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
             if(index!=-1 && vo.slot_group[index]<0)return VO_E_INVALID_INDEX;
             if(async_failed)return VO_E_INVALID_VALUE;
         }
+        const int opt_c=vo.buf_count>=2;
         LiftAsyncPresent p={handle,index,arg,index>=0?vo.slot_addr[index]:0,vo_tsc()};
+        vo.async_inflight=1;vo.async_early_notify=opt_c;
         vo.flip_pending_num=1;vo.gc_queue_num=1;
         if(index>=0)label_set(index,1);
         lift_mutex_unlock(&g_vo_lock);lift_sync_assert_unlocked();
@@ -315,7 +338,16 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
         if(lift_pm4_resume)lift_pm4_resume();
         int rc=lift_async_present_submit(&p,async_complete);
         lift_mutex_lock(&g_vo_lock);
-        if(rc){vo.flip_pending_num=0;vo.gc_queue_num=0;if(index>=0)label_set(index,0);return VO_E_INVALID_VALUE;}
+        if(rc){vo.async_inflight=0;vo.async_early_notify=0;vo.flip_pending_num=0;vo.gc_queue_num=0;if(index>=0)label_set(index,0);return VO_E_INVALID_VALUE;}
+        if(opt_c && !async_failed) {
+            vo.flip_pending_num=0;vo.gc_queue_num=0;
+            vo.submit_tsc=p.submit_tsc;vo.flip_count++;
+            vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
+            vo.flip_arg=arg;vo.current_buffer=index;
+            lift_mutex_unlock(&g_vo_lock);lift_sync_assert_unlocked();
+            lift_equeue_trigger_flip(handle,(uint64_t)arg);
+            lift_mutex_lock(&g_vo_lock);
+        }
         return async_failed?VO_E_INVALID_VALUE:VO_OK;
     }
     vo.submit_tsc = vo_tsc();

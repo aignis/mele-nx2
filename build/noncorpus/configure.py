@@ -91,8 +91,8 @@ def main():
             problems.append(dict(source=source, reason='missing in pinned integration commit')); continue
         async_unit = a.variant in ('async', 'async-mw') and row.get('name') == 'lift_async_present_off.o'
         no_shader_import_unit = a.variant == 'no-shader-import' and row.get('name') == 'src__video_core__cache_storage.cpp.o'
-        diag_main_cpu_unit = a.variant == 'diag-main-cpu' and path.name in ['lift_dispatch.c', 'sw_trampoline.S', 'lift_nro_io.c', 'lift_session.c']
-        async_mw_unit = a.variant == 'async-mw' and (async_unit or path.name in overlap_files)
+        diag_main_cpu_unit = a.variant in ('diag-main-cpu', 'async-mw') and path.name in ['lift_dispatch.c', 'sw_trampoline.S', 'lift_nro_io.c', 'lift_session.c']
+        async_mw_unit = a.variant == 'async-mw' and (async_unit or diag_main_cpu_unit or path.name in overlap_files)
         unit_name = 'lift_async_present_on.o' if async_unit else row.get('name', path.name)
         suffix = '#async-mw' if async_mw_unit else ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ('#diag-main-cpu' if diag_main_cpu_unit else '')))
         object_key = source + suffix
