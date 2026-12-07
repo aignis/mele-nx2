@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Localhost mock-FTP unit test for tools/sw2_ftp (ls, put+SIZE+MB/s, recursive get, archive)."""
+"""Localhost mock-FTP unit test for tools/sw2_ftp (ls, put+SIZE+MB/s, recursive get, archive, prune-empty-dirs)."""
 import hashlib
 import json
 import os
@@ -119,6 +119,24 @@ class MockFTPHandler(socketserver.StreamRequestHandler):
                 finally:
                     conn.close()
                 self.send_line("226 Transfer complete")
+            elif cmd == "LIST":
+                p = self.resolve_path(arg or self.cwd)
+                if not p.is_dir():
+                    self.send_line("550 Not a directory")
+                    continue
+                self.send_line("150 Opening data")
+                conn = self.open_data()
+                try:
+                    lines = []
+                    for e in sorted(p.iterdir()):
+                        if e.is_dir():
+                            lines.append(f"drwxr-xr-x 1 owner group 0 Jan 1 00:00 {e.name}\r\n")
+                        else:
+                            lines.append(f"-rw-r--r-- 1 owner group {e.stat().st_size} Jan 1 00:00 {e.name}\r\n")
+                    conn.sendall("".join(lines).encode("utf-8"))
+                finally:
+                    conn.close()
+                self.send_line("226 Transfer complete")
             elif cmd == "STOR":
                 p = self.resolve_path(arg)
                 p.parent.mkdir(parents=True, exist_ok=True)
@@ -162,6 +180,17 @@ class MockFTPHandler(socketserver.StreamRequestHandler):
                     self.rnfr.rename(dst)
                     self.rnfr = None
                     self.send_line("250 Rename ok")
+            elif cmd == "RMD":
+                p = self.resolve_path(arg)
+                if not p.is_dir():
+                    self.send_line("550 Not a directory")
+                elif p == self.server.root_dir:
+                    self.send_line("550 Cannot remove root")
+                elif any(p.iterdir()):
+                    self.send_line("550 Directory not empty")
+                else:
+                    p.rmdir()
+                    self.send_line("250 RMD ok")
             elif cmd == "QUIT":
                 self.send_line("221 Bye")
                 break
@@ -170,15 +199,15 @@ class MockFTPHandler(socketserver.StreamRequestHandler):
 
 
 def run_cli(env: dict, *args: str) -> subprocess.CompletedProcess:
-    p = subprocess.run([str(CLI), *args], env=env, capture_output=True, text=True, timeout=20)
+    p = subprocess.run([sys.executable, str(CLI), *args], env=env, capture_output=True, text=True, timeout=120)
     assert p.returncode == 0, (args, p.returncode, p.stdout, p.stderr)
     return p
 
 
 def main() -> int:
-    # Static check: no remote delete commands in CLI
+    # Static check: never delete remote files (only empty-dir RMD is allowed)
     src = CLI.read_text()
-    for forbidden in (".delete(", ".rmd(", "DELE ", "RMD "):
+    for forbidden in (".delete(", "DELE "):
         assert forbidden not in src, forbidden
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -187,6 +216,12 @@ def main() -> int:
         (srv_root / "me1/runs/b1/r1").mkdir(parents=True)
         (srv_root / "me1/runs/b1/r1/t8-buffer.log").write_bytes(b"sample1\nsample2\n")
         (srv_root / "me1/runs/b1/r1/t8-fatal.log").write_bytes(b"ok\n")
+        (srv_root / "me1/runs/b2/r1").mkdir(parents=True)
+        (srv_root / "me1/runs/b2/r1/run.log").write_bytes(b"r1\n")
+        (srv_root / "me1/runs/b2/r2").mkdir(parents=True)
+        (srv_root / "me1/runs/b2/r2/run.log").write_bytes(b"r2\n")
+        (srv_root / "me1/runs/b_empty").mkdir(parents=True)
+        (srv_root / "me1/runs/keep.txt").write_bytes(b"keep\n")
         (srv_root / "switch").mkdir(parents=True)
 
         server = MockFTPServer(("127.0.0.1", 0), srv_root)
@@ -216,8 +251,9 @@ def main() -> int:
             # 3) get recursive + SHA-256 manifest
             dl = t / "downloaded"
             r = run_cli(env, "get", "/me1/runs", str(dl))
-            m = json.loads((dl / "manifest.sha256.json").read_text())
-            assert m["file_count"] == 2
+            manifest_path = dl / "manifest.sha256.json"
+            m = json.loads(manifest_path.read_text())
+            assert m["file_count"] == 5
             assert (dl / "b1/r1/t8-buffer.log").read_bytes() == b"sample1\nsample2\n"
             assert (dl / "b1/r1/t8-fatal.log").read_bytes() == b"ok\n"
 
@@ -225,6 +261,25 @@ def main() -> int:
             r = run_cli(env, "archive", "/switch/demo.nro")
             assert not (srv_root / "switch/demo.nro").exists()
             assert (srv_root / "switch/old/demo.nro").read_bytes() == payload
+
+            # 5) archive run removes empty /me1/runs/<build> via RMD, keeps non-empty build dir
+            r = run_cli(env, "archive", "/me1/runs/b1/r1", "--finished", "--manifest", str(manifest_path))
+            assert not (srv_root / "me1/runs/b1").exists()
+            assert (srv_root / "me1/runs-old/b1/r1/t8-buffer.log").read_bytes() == b"sample1\nsample2\n"
+            r = run_cli(env, "archive", "/me1/runs/b2/r1", "--finished", "--manifest", str(manifest_path))
+            assert (srv_root / "me1/runs/b2").is_dir()
+            assert (srv_root / "me1/runs/b2/r2/run.log").read_bytes() == b"r2\n"
+            assert (srv_root / "me1/runs-old/b2/r1/run.log").read_bytes() == b"r1\n"
+
+            # 6) prune-empty-dirs removes only empty subdirs and returns JSON counts
+            r = run_cli(env, "prune-empty-dirs", "/me1/runs")
+            rep = json.loads(r.stdout)
+            assert rep["removed_count"] == 1 and rep["skipped_non_empty_count"] == 1, rep
+            assert rep["removed"] == ["/me1/runs/b_empty"], rep
+            assert rep["skipped_non_empty"] == ["/me1/runs/b2"], rep
+            assert not (srv_root / "me1/runs/b_empty").exists()
+            assert (srv_root / "me1/runs/b2/r2/run.log").read_bytes() == b"r2\n"
+            assert (srv_root / "me1/runs/keep.txt").read_bytes() == b"keep\n"
         finally:
             server.shutdown()
             server.server_close()

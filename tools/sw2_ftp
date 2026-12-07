@@ -466,6 +466,21 @@ def download_tree(ftp, remote, local_dir, records, metadata=None, root=None):
             records.append(download_file(ftp, child, local_dir / entry['name'], expected))
 
 
+def rmd_if_empty(ftp, remote_dir):
+    """Remove remote_dir via RMD only if empty; ignore non-empty permission errors."""
+    target = norm_remote(remote_dir)
+    if target == '/':
+        raise ValueError("Refusing to RMD root")
+    if list_entries(ftp, target):
+        return False
+    cwd_components(ftp, posixpath.dirname(target))
+    try:
+        retry(lambda: ftp.rmd(posixpath.basename(target)))
+        return True
+    except ftplib.error_perm:
+        return False
+
+
 def archive_run(ftp, remote):
     parts = norm_remote(remote).split('/')
     if len(parts) != 5 or parts[1:3] != ['me1', 'runs']:
@@ -475,9 +490,43 @@ def archive_run(ftp, remote):
     # Refuse collision rather than overwrite an earlier collected run.
     if posixpath.basename(dest) in list_entries(ftp, posixpath.dirname(dest)):
         raise ValueError(f"Archive destination already exists: {dest}")
-    cwd_components(ftp, posixpath.dirname(remote))
+    build_dir = posixpath.dirname(norm_remote(remote))
+    cwd_components(ftp, build_dir)
     ftp.rename(posixpath.basename(remote), dest)
+    rmd_if_empty(ftp, build_dir)
     return dest
+
+
+def cmd_prune_empty_dirs(args):
+    """List remote_parent and remove only empty subdirectories with RMD (never DELE)."""
+    parent = norm_remote(args.remote_parent)
+    removed, skipped_non_empty, skipped_files = [], [], []
+    with ftp_connect(args.host, args.port, args.timeout) as ftp:
+        port = ftp.port
+        for entry in directory_entries(ftp, parent):
+            child = posixpath.join(parent, entry['name'])
+            if not entry['directory']:
+                skipped_files.append(child)
+                continue
+            if rmd_if_empty(ftp, child):
+                removed.append(child)
+            else:
+                skipped_non_empty.append(child)
+    report = dict(
+        remote_parent=parent,
+        host=args.host,
+        port=port,
+        removed_count=len(removed),
+        skipped_non_empty_count=len(skipped_non_empty),
+        removed=removed,
+        skipped_non_empty=skipped_non_empty,
+    )
+    if skipped_files:
+        report["skipped_files"] = skipped_files
+    if getattr(args, "receipt", None):
+        write_json(args.receipt, report)
+    print(json.dumps(report, indent=2))
+    return 0
 
 
 def verify_inventory(ftp, remote, files):
@@ -951,6 +1000,15 @@ def cmd_self_test(_args):
         def sendcmd(self, cmd): raise AssertionError('RETR must not require MDTM')
         def rename(self, source, dest):
             self.moved.append((self.path(source), dest))
+        def rmd(self, name):
+            assert '/' not in name, name
+            path = self.path(name)
+            self.commands.append(('RMD', path))
+            if path not in self.dirs:
+                raise ftplib.error_perm('550 Not a directory')
+            if any(posixpath.dirname(x) == path for x in (self.dirs - {'/'}) | set(self.files)):
+                raise ftplib.error_perm('550 Directory not empty')
+            self.dirs.remove(path)
     checks = []
     with tempfile.TemporaryDirectory() as temp:
         temp = Path(temp)
@@ -1027,6 +1085,50 @@ def cmd_self_test(_args):
             ftp_connect('localhost', 12345, 1)
             assert ports == [12345]
         checks.append('5000 fallback to 1337; successful connection reused by batch')
+        prune_ftp = FakeFTP()
+        prune_ftp.dirs.update({'/me1/runs/b_empty', '/me1/runs/b_only', '/me1/runs/b_only/r1', '/me1/runs/b_keep', '/me1/runs/b_keep/r1'})
+        prune_ftp.files['/me1/runs/b_only/r1/a.log'] = b'ok'
+        prune_ftp.files['/me1/runs/b_keep/r1/b.log'] = b'ok'
+        prune_ftp.files['/me1/runs/note.txt'] = b'keep'
+        def mutating_rename(source, dest):
+            src = prune_ftp.path(source)
+            dst = norm_remote(dest)
+            prune_ftp.moved.append((src, dst))
+            if src in prune_ftp.dirs:
+                prune_ftp.dirs.remove(src)
+                prune_ftp.dirs.add(dst)
+                for p in list(prune_ftp.dirs):
+                    if p.startswith(src + '/'):
+                        prune_ftp.dirs.remove(p)
+                        prune_ftp.dirs.add(dst + p[len(src):])
+                for p in list(prune_ftp.files):
+                    if p.startswith(src + '/'):
+                        prune_ftp.files[dst + p[len(src):]] = prune_ftp.files.pop(p)
+        prune_ftp.rename = mutating_rename
+        assert archive_run(prune_ftp, '/me1/runs/b_only/r1') == '/me1/runs-old/b_only/r1'
+        assert '/me1/runs/b_only' not in prune_ftp.dirs
+        assert archive_run(prune_ftp, '/me1/runs/b/yes') == '/me1/runs-old/b/yes'
+        assert '/me1/runs/b' in prune_ftp.dirs and '/me1/runs/b/no' in prune_ftp.dirs
+        # Simulate RMD 550 non-empty failure being ignored without deleting anything
+        orig_rmd = prune_ftp.rmd
+        prune_ftp.dirs.add('/me1/runs/b_race')
+        def race_rmd(name):
+            if prune_ftp.path(name) == '/me1/runs/b_race':
+                raise ftplib.error_perm('550 Directory not empty')
+            return orig_rmd(name)
+        prune_ftp.rmd = race_rmd
+        assert not rmd_if_empty(prune_ftp, '/me1/runs/b_race')
+        assert '/me1/runs/b_race' in prune_ftp.dirs
+        prune_ftp.rmd = orig_rmd
+        with patch(__name__ + '.ftp_connect', return_value=prune_ftp), patch('time.sleep'):
+            prune_receipt = temp / 'prune.json'
+            assert cmd_prune_empty_dirs(build_parser().parse_args(['prune-empty-dirs', '/me1/runs', '--receipt', str(prune_receipt)])) == 0
+        rep = json.loads(prune_receipt.read_text())
+        assert rep['removed_count'] == 2 and rep['skipped_non_empty_count'] == 2
+        assert sorted(rep['removed']) == ['/me1/runs/b_empty', '/me1/runs/b_race']
+        assert sorted(rep['skipped_non_empty']) == ['/me1/runs/b', '/me1/runs/b_keep']
+        assert '/me1/runs/note.txt' in prune_ftp.files
+        checks.append('archive RMD empty build dir, ignore non-empty RMD error, and prune-empty-dirs JSON')
     for check in checks:
         print('PASS ' + check)
     print('SW2_FTP_SELF_TEST_PASS')
@@ -1269,6 +1371,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_an.add_argument("--name", action="append", default=[], metavar="BASENAME", help="Repeatable project NRO basename")
     p_an.add_argument("--receipt", required=True)
     p_an.set_defaults(func=cmd_archive_nro_batch)
+
+    p_prune = sub.add_parser("prune-empty-dirs", help="Remove empty subdirectories under a remote parent via RMD (never DELE)")
+    p_prune.add_argument("remote_parent", help="Remote parent directory whose empty subdirectories will be pruned")
+    p_prune.add_argument("--receipt", default=None, help="Optional JSON receipt output path")
+    p_prune.set_defaults(func=cmd_prune_empty_dirs)
     return p
 
 
