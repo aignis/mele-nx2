@@ -538,5 +538,10 @@ LIFT_OP_strtof=516,
 LIFT_OP_abs=517,
 LIFT_OP_labs=518,
 LIFT_OP_llabs=519,
+LIFT_OP_munmap=520,
+LIFT_OP_sceGnmUnmapComputeQueue=521,
+LIFT_OP_sceKernelCheckedReleaseDirectMemory=522,
+LIFT_OP_sceKernelMunmap=523,
+LIFT_OP_sceKernelReleaseFlexibleMemory=524,
 };
 #endif

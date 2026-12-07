@@ -27,6 +27,7 @@ static int mock_submit_gfx(const LiftVcSpan *d,uint32_t nd,const LiftVcSpan *c,u
 static int mock_present(uint32_t index,uint64_t arg){(void)arg;uint64_t flip=lift_render_flips();if(!active||busy||index>=16||flip<=last_present_flip){bad("present");return -1;}last_present_flip=flip;presents++;return 0;}
 static void mock_invalidate_memory(uint64_t a,size_t n){if(!active)return;/* Match backend.cpp after shutdown: no cache remains. */if(busy||!n||a<0x40000000ull||a>=arena_size||n>arena_size-a){bad("invalidate");return;}invalidates++;if(getenv("ME1_VC_DISPATCH_TEST"))printf("VC_MOCK_INVALIDATE %llx %zu\n",(unsigned long long)a,n);}
 static void mock_shutdown(void){if(!active||busy)bad("shutdown");active=0;printf("VC_MOCK_FILTERED %llu\n",__atomic_load_n(&lift_vc_mock_filtered,__ATOMIC_RELAXED));printf("VC_MOCK_SUMMARY submits=%u presents=%u invalidates=%u max_pairs=%u violations=%u\n",submits,presents,invalidates,max_pairs,violations);fflush(stdout);}
+static int mock_drain_cp(void){if(!active)return 0;if(busy){bad("drain_cp");return -1;}return 0;}
 
 /* Same serialized ABI boundary as the real backend's api_mutex; guest callers
  * may be concurrent, but each submit still drains before releasing this lock. */
@@ -35,4 +36,5 @@ int lift_vc_register_buffers(uint32_t s,uint32_t n,const uint64_t*a,const LiftVc
 int lift_vc_submit_gfx(const LiftVcSpan*d,uint32_t nd,const LiftVcSpan*c,uint32_t nc){pthread_mutex_lock(&mock_api_mutex);int r=mock_submit_gfx(d,nd,c,nc);pthread_mutex_unlock(&mock_api_mutex);return r;}
 int lift_vc_present(uint32_t i,uint64_t a){pthread_mutex_lock(&mock_api_mutex);int r=mock_present(i,a);pthread_mutex_unlock(&mock_api_mutex);return r;}
 void lift_vc_invalidate_memory(uint64_t a,size_t n){pthread_mutex_lock(&mock_api_mutex);mock_invalidate_memory(a,n);pthread_mutex_unlock(&mock_api_mutex);}
+int lift_vc_drain_cp(void){pthread_mutex_lock(&mock_api_mutex);int r=mock_drain_cp();pthread_mutex_unlock(&mock_api_mutex);return r;}
 void lift_vc_shutdown(void){pthread_mutex_lock(&mock_api_mutex);mock_shutdown();pthread_mutex_unlock(&mock_api_mutex);}

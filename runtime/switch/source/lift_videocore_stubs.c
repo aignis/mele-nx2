@@ -8,4 +8,5 @@ WEAK int lift_vc_register_buffers(uint32_t start, uint32_t count, const uint64_t
 WEAK int lift_vc_submit_gfx(const LiftVcSpan *d, uint32_t dc, const LiftVcSpan *c, uint32_t cc) { (void)d;(void)dc;(void)c;(void)cc; NOTE(); return -1; }
 WEAK int lift_vc_present(uint32_t i, uint64_t a) { (void)i;(void)a; NOTE(); return -1; }
 WEAK void lift_vc_invalidate_memory(uint64_t a, size_t n) { (void)a;(void)n; NOTE(); }
+WEAK int lift_vc_drain_cp(void) { NOTE(); return 0; }
 WEAK void lift_vc_shutdown(void) { NOTE(); }

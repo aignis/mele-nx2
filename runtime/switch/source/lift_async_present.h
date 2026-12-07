@@ -11,6 +11,7 @@ int lift_async_present_enabled(void);
 /* reserve -> publish -> handoff -> completion; never hold VO/bridge/API locks here. */
 int lift_async_present_submit(const LiftAsyncPresent*,LiftAsyncComplete);
 void lift_async_present_drain(void);
+void lift_async_present_drain_all(void);
 void lift_async_present_close(void);
 void lift_async_present_handoff(void);
 void lift_async_present_result(int);

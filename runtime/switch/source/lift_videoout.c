@@ -612,7 +612,7 @@ int lift_videoout_dispatch_op(unsigned operation,const char *name,const uint64_t
     before taking the gate; it cannot wait for itself through close/backpressure. */
  static pthread_mutex_t admission=PTHREAD_MUTEX_INITIALIZER;
  const int experiment=lift_async_present_enabled();
- const int drain_op=experiment && (operation==LIFT_OP_sceVideoOutOpen || operation==LIFT_OP_sceVideoOutClose || operation==LIFT_OP_sceVideoOutRegisterBuffers || operation==LIFT_OP_sceVideoOutUnregisterBuffers || operation==LIFT_OP_sceVideoOutSubmitChangeBufferAttribute);
+ const int drain_op=operation==LIFT_OP_sceVideoOutOpen || operation==LIFT_OP_sceVideoOutClose || operation==LIFT_OP_sceVideoOutRegisterBuffers || operation==LIFT_OP_sceVideoOutUnregisterBuffers || operation==LIFT_OP_sceVideoOutSubmitChangeBufferAttribute;
  const int serialize=drain_op || (experiment && diag_flip);
  if(serialize && lift_vc_is_cp_thread()){*ret=VO_E_INVALID_VALUE;if(diag_flip)lift_overlap_return(*ret);return 1;}
  if(serialize){
@@ -622,7 +622,7 @@ int lift_videoout_dispatch_op(unsigned operation,const char *name,const uint64_t
    pthread_mutex_lock(&admission);
    lift_main_waits_leave(&adm_mw);lift_overlap_event(OV_GATE_END,0);
   }
-  if(drain_op)lift_async_present_drain();
+  if(drain_op)lift_async_present_drain_all();
  }
  const int query=vo_is_nonblocking_query(operation);
  if(!lift_mutex_try_lock(&g_vo_lock)){
