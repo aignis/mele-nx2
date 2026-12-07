@@ -281,7 +281,10 @@
       "status": "tracked",
       "reason": null,
       "transform": "dispatch",
-      "name": "bare_dispatch_guest.o"
+      "name": "bare_dispatch_guest.o",
+      "flags": [
+        "-DLIFT_INDIRECT_CACHE=1"
+      ]
     },
     {
       "source": "runtime/switch/source/crash_report.c",

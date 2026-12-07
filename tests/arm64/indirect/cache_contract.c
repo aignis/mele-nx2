@@ -4,7 +4,8 @@
 #include <string.h>
 struct Capture { uint64_t x[31], nzcv, fpcr, fpsr; unsigned char q[32][16]; } captured;
 uint64_t expected_lr, test_context[128];
-unsigned lift_quota_left=100,lift_fast_diag_block,recomp_sample_enabled;
+_Thread_local unsigned lift_quota_left=100,lift_preemptive_mode;
+unsigned lift_fast_diag_block,recomp_sample_enabled;
 static unsigned long lookups,diag_calls;
 #ifdef LIFT_INDIRECT_STATS
 extern uint64_t recomp_indirect_hits;
@@ -32,8 +33,11 @@ int main(void){
  recomp_sample_enabled=1;cache_call(0x100);assert(lookups==5 && lift_quota_left==99);
  recomp_sample_enabled=0;lift_fast_diag_block=1;cache_call(0x100);assert(lookups==6 && lift_quota_left==98);
  lift_fast_diag_block=0;lift_quota_left=0;cache_call(0x100);assert(lookups==7 && lift_quota_left==100);
+ lift_preemptive_mode=1;lift_quota_left=1;cache_call(0x100);inspect(0x100);assert(lookups==7 && lift_quota_left==1);
+ lift_quota_left=0;cache_jump(0x100);inspect(0x100);assert(lookups==7 && lift_quota_left==0);
+ lift_preemptive_mode=0;lift_quota_left=100;
 #ifdef LIFT_INDIRECT_STATS
- assert(recomp_indirect_hits==3);
+ assert(recomp_indirect_hits==5);
 #endif
  puts("INDIRECT_CACHE_CONTRACT_PASS");return 0;
 }
