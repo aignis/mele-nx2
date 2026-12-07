@@ -319,10 +319,112 @@ static uint32_t jobdump_read_u32(JobDumpWalkState *ws, uint64_t addr, int *ok) {
     return v;
 }
 
+static uint32_t g_jobdump_coalesce_count = 0;
+
+static uint64_t jobdump_page_floor(uint64_t addr) {
+    return addr & ~4095ULL;
+}
+
+static uint64_t jobdump_page_ceil(uint64_t end) {
+    return (end > UINT64_MAX - 4095ULL) ? UINT64_MAX : ((end + 4095ULL) & ~4095ULL);
+}
+
+static void jobdump_sift_down(JobDumpRange *ranges, uint32_t start, uint32_t end) {
+    uint32_t root = start;
+    while (root * 2u + 1u <= end) {
+        uint32_t child = root * 2u + 1u;
+        uint32_t sw = root;
+        if (ranges[sw].addr < ranges[child].addr ||
+            (ranges[sw].addr == ranges[child].addr && ranges[sw].size < ranges[child].size)) {
+            sw = child;
+        }
+        if (child + 1u <= end &&
+            (ranges[sw].addr < ranges[child + 1u].addr ||
+             (ranges[sw].addr == ranges[child + 1u].addr && ranges[sw].size < ranges[child + 1u].size))) {
+            sw = child + 1u;
+        }
+        if (sw == root) return;
+        JobDumpRange tmp = ranges[root];
+        ranges[root] = ranges[sw];
+        ranges[sw] = tmp;
+        root = sw;
+    }
+}
+
+static void jobdump_sort_ranges(JobDumpRange *ranges, uint32_t count) {
+    if (count < 2u) return;
+    for (uint32_t start = (count - 2u) / 2u;; --start) {
+        jobdump_sift_down(ranges, start, count - 1u);
+        if (start == 0u) break;
+    }
+    for (uint32_t end = count - 1u; end > 0u; --end) {
+        JobDumpRange tmp = ranges[end];
+        ranges[end] = ranges[0];
+        ranges[0] = tmp;
+        jobdump_sift_down(ranges, 0u, end - 1u);
+    }
+}
+
+/* Sort ranges in-place and coalesce duplicates, overlaps, and 4 KiB page-adjacent ranges. */
+static void jobdump_coalesce_ranges(JobDumpRange *ranges, uint32_t *count, int page_adjacent) {
+    uint32_t n = *count;
+    if (n < 2u) return;
+    jobdump_sort_ranges(ranges, n);
+    uint32_t merged = 0;
+    for (uint32_t i = 0; i < n; ++i) {
+        const uint64_t addr = ranges[i].addr;
+        const uint64_t size = ranges[i].size;
+        if (!size) continue;
+        const uint64_t end = (size > UINT64_MAX - addr) ? UINT64_MAX : (addr + size);
+        if (merged > 0u) {
+            JobDumpRange *prev = &ranges[merged - 1u];
+            const uint64_t prev_end = (prev->size > UINT64_MAX - prev->addr) ? UINT64_MAX : (prev->addr + prev->size);
+            const uint64_t limit = page_adjacent ? jobdump_page_ceil(prev_end) : prev_end;
+            const uint64_t cur_start = page_adjacent ? jobdump_page_floor(addr) : addr;
+            if (cur_start <= limit) {
+                if (end > prev_end) prev->size = end - prev->addr;
+                continue;
+            }
+        }
+        ranges[merged++] = ranges[i];
+    }
+    *count = merged;
+}
+
 static int jobdump_add_range(JobDumpRange *ranges, uint32_t *count,
                              uint64_t addr, uint64_t size) {
     if (!size || addr >= g_guest_size || size > g_guest_size - addr) return 1;
-    if (*count >= JOBDUMP_MAX_RANGES) return 0;
+    if (*count >= JOBDUMP_MAX_RANGES) {
+        jobdump_coalesce_ranges(ranges, count, 1);
+        g_jobdump_coalesce_count++;
+        if (*count >= JOBDUMP_MAX_RANGES) {
+            uint32_t lo = 0, hi = *count;
+            while (lo < hi) {
+                uint32_t mid = lo + (hi - lo) / 2u;
+                if (ranges[mid].addr <= addr) lo = mid + 1u;
+                else hi = mid;
+            }
+            const uint64_t end = addr + size;
+            if (lo > 0u) {
+                JobDumpRange *prev = &ranges[lo - 1u];
+                const uint64_t prev_end = prev->addr + prev->size;
+                if (jobdump_page_floor(addr) <= jobdump_page_ceil(prev_end)) {
+                    if (end > prev_end) prev->size = end - prev->addr;
+                    return 1;
+                }
+            }
+            if (lo < *count) {
+                JobDumpRange *next = &ranges[lo];
+                const uint64_t next_end = next->addr + next->size;
+                if (jobdump_page_floor(next->addr) <= jobdump_page_ceil(end)) {
+                    next->addr = addr;
+                    next->size = ((end > next_end) ? end : next_end) - addr;
+                    return 1;
+                }
+            }
+            return 0;
+        }
+    }
     ranges[(*count)++] = (JobDumpRange){addr, size};
     return 1;
 }
@@ -659,34 +761,6 @@ static int jobdump_walk_pm4(JobDumpWalkState *ws, JobDumpRange *ranges, uint32_t
     return 1;
 }
 
-static void jobdump_sift_down(JobDumpRange *ranges, uint32_t start, uint32_t end) {
-    uint32_t root = start;
-    while (root * 2u + 1u <= end) {
-        uint32_t child = root * 2u + 1u;
-        uint32_t sw = root;
-        if (ranges[sw].addr < ranges[child].addr) sw = child;
-        if (child + 1u <= end && ranges[sw].addr < ranges[child + 1u].addr) sw = child + 1u;
-        if (sw == root) return;
-        JobDumpRange tmp = ranges[root];
-        ranges[root] = ranges[sw];
-        ranges[sw] = tmp;
-        root = sw;
-    }
-}
-
-static void jobdump_sort_ranges(JobDumpRange *ranges, uint32_t count) {
-    if (count < 2u) return;
-    for (uint32_t start = (count - 2u) / 2u;; --start) {
-        jobdump_sift_down(ranges, start, count - 1u);
-        if (start == 0u) break;
-    }
-    for (uint32_t end = count - 1u; end > 0u; --end) {
-        JobDumpRange tmp = ranges[end];
-        ranges[end] = ranges[0];
-        ranges[0] = tmp;
-        jobdump_sift_down(ranges, 0u, end - 1u);
-    }
-}
 
 static int jobdump_filter_readable(JobDumpRange *ranges, uint32_t *nranges, uint64_t flip) {
     if (!jobdump_mem_enforced()) return 1;
@@ -823,6 +897,7 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
 
     JobDumpRange *ranges = g_jobdump_ranges;
     uint32_t nranges = 0;
+    g_jobdump_coalesce_count = 0;
     memset(&g_jobdump_walk, 0, sizeof(g_jobdump_walk));
     g_jobdump_walk.index_bytes = 2u;
 
@@ -842,19 +917,9 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
         return;
     }
 
-    jobdump_sort_ranges(ranges, nranges);
-    uint32_t merged = 0;
-    for (uint32_t i = 0; i < nranges; ++i) {
-        const uint64_t end = ranges[i].addr + ranges[i].size;
-        if (merged && ranges[i].addr <= ranges[merged - 1u].addr + ranges[merged - 1u].size) {
-            const uint64_t prev_end = ranges[merged - 1u].addr + ranges[merged - 1u].size;
-            if (end > prev_end) ranges[merged - 1u].size = end - ranges[merged - 1u].addr;
-        } else {
-            ranges[merged++] = ranges[i];
-        }
-    }
-    nranges = merged;
-    jobdump_logf("jobdump_write", "ranges_merged flip=%llu nranges=%u", (unsigned long long)flip, nranges);
+    jobdump_coalesce_ranges(ranges, &nranges, 1);
+    jobdump_logf("jobdump_write", "ranges_merged flip=%llu nranges=%u coalesces=%u",
+                 (unsigned long long)flip, nranges, g_jobdump_coalesce_count);
 
     if (!jobdump_filter_readable(ranges, &nranges, flip)) {
         jobdump_set_statusf(-1, "desborde filtro mem");

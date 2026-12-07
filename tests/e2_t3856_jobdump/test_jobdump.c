@@ -77,6 +77,8 @@ static int g_saw_normandy_fallback = 0;
 static int g_range_logs = 0;
 static int g_progress_logs = 0;
 static int g_query_calls = 0;
+static unsigned g_last_merged_ranges = 0;
+static unsigned g_last_coalesces = 0;
 
 void lift_session_log_line(const char *line) {
     g_session_logs++;
@@ -92,6 +94,12 @@ void lift_session_log_line(const char *line) {
         strstr(line, "acquisition_complete=1")) {
         g_saw_normandy_fallback = 1;
         g_last_capture_scene_ok = 1;
+    }
+    if (strstr(line, "jobdump_write ranges_merged ")) {
+        const char *nr = strstr(line, "nranges=");
+        const char *co = strstr(line, "coalesces=");
+        if (nr) g_last_merged_ranges = (unsigned)strtoul(nr + 8, NULL, 10);
+        if (co) g_last_coalesces = (unsigned)strtoul(co + 10, NULL, 10);
     }
     if (strstr(line, "jobdump_range ")) g_range_logs++;
     if (strstr(line, "jobdump_progress ")) g_progress_logs++;
@@ -425,10 +433,50 @@ int main(void) {
     lift_render_flip(0, 0);
     assert(lift_render_flips() == 6ull);
 
+    /* CASE 5: >40,000 repeated/overlapping/4KiB-adjacent PM4 references in 1 flip (0 errors, 0 heap allocs) */
+    const uint64_t pm4_5_addr = 0x10000000ull;
+    uint32_t *pm4_5 = (uint32_t *)(void *)(guest + pm4_5_addr);
+    uint32_t dw5 = 0;
+    const uint32_t n_refs = 45000u;
+    for (uint32_t i = 0; i < n_refs; ++i) {
+        const uint64_t ref_addr = ((i & 1u) == 0u)
+            ? (0x11000000ull + (uint64_t)((i >> 1) % 18000u) * 1024ull)
+            : (0x13000000ull + (uint64_t)((i >> 1) % 200u) * 8192ull);
+        pm4_5[dw5++] = (3u << 30) | (4u << 16) | (0x27u << 8);
+        pm4_5[dw5++] = 256u;
+        pm4_5[dw5++] = (uint32_t)(ref_addr & 0xffffffffu);
+        pm4_5[dw5++] = (uint32_t)(ref_addr >> 32);
+        pm4_5[dw5++] = 256u;
+        pm4_5[dw5++] = 0u;
+    }
+    setenv("ME1_JOBDUMP_DIR", dir, 1);
+    setenv("ME1_JOBDUMP_FLIPS", "1+2+3+4+5+7", 1);
+    g_saw_ok_log = 0;
+    g_last_merged_ranges = 0;
+    g_last_coalesces = 0;
+    g_heap_allocs = 0;
+    g_track_heap = 1;
+    lift_render_note_pm4(pm4_5_addr, dw5);
+    lift_render_flip(0, 0);
+    g_track_heap = 0;
+    st = lift_jobdump_get_status(status, sizeof(status));
+    printf("CASE 5 (>40k PM4 refs coalesced): st=%d msg='%s' merged=%u coalesces=%u heap_allocs=%d\n",
+           st, status, g_last_merged_ranges, g_last_coalesces, g_heap_allocs);
+    assert(st == 2);
+    assert(g_heap_allocs == 0);
+    assert(g_saw_ok_log == 1);
+    assert(g_last_coalesces >= 2u);
+    assert(g_last_merged_ranges > 0u && g_last_merged_ranges <= 205u);
+    assert(lift_render_flips() == 7ull);
+    char cap7[512];
+    snprintf(cap7, sizeof(cap7), "%s/flip_007.me1cap", dir);
+    check_me1cap_ranges(cap7, g_hole_start, g_hole_end, g_hole2_start, g_hole2_end, 0x11000000ull, unref_4f);
+    unlink(cap7);
+
     rmdir(dir);
     mprotect(guest + g_hole_start, (size_t)page_sz, PROT_READ | PROT_WRITE);
     mprotect(guest + g_hole2_start, (size_t)page_sz, PROT_READ | PROT_WRITE);
     munmap(guest, (size_t)guest_size);
-    printf("ALL 4 SCENARIOS PASS (flips=%llu)\n", (unsigned long long)lift_render_flips());
+    printf("ALL 5 SCENARIOS PASS (flips=%llu)\n", (unsigned long long)lift_render_flips());
     return 0;
 }
