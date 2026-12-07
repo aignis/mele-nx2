@@ -41,7 +41,6 @@
         "-DLIFT_TRACE_RING=0",
         "-DME1_AUDIO",
         "-DLIFT_NATIVE_2CORE",
-        "-DLIFT_SYNC_CHECKS",
         "-DLIFT_T73_SIX_CORE",
         "-DLIFT_YIELD_QUOTA=4096",
         "-DLIFT_GFX=1",
@@ -442,8 +441,7 @@
       "reason": null,
       "name": "runtime_lift.o",
       "flags": [
-        "-DLIFT_RUNTIME_TRACE=1",
-        "-DT2217_TRACE=1"
+        "-DLIFT_RUNTIME_TRACE=0"
       ]
     },
     {
@@ -520,8 +518,7 @@
       "reason": null,
       "name": "lift_overlay.o",
       "flags": [
-        "-DLIFT_RUNTIME_TRACE=1",
-        "-DT2217_TRACE=1"
+        "-DLIFT_RUNTIME_TRACE=0"
       ]
     },
     {
@@ -7575,7 +7572,6 @@
         "-I{source}/third_party/noncorpus/headers/vulkan-headers/include",
         "-I{source}/renderer/base133/base",
         "-DLIFT_T73_SIX_CORE",
-        "-DLIFT_SYNC_CHECKS",
         "-std=gnu++23",
         "-O2",
         "-DNDEBUG",
@@ -7646,7 +7642,6 @@
         "-include",
         "{source}/runtime/switch/source/selected/t3670/t3039/t8_guest_memory.h",
         "-DLIFT_T73_SIX_CORE",
-        "-DLIFT_SYNC_CHECKS",
         "-DT292_BUFFER_GC=1",
         "-DT292_BUDGET_MIB=0",
         "-DR0V3_SOURCE_COMMIT=\"c9c2285594cae4c1e9c90ceb191421e46f8eaadb\""
@@ -7666,8 +7661,7 @@
       "reason": null,
       "name": "lift_capture_context.o",
       "flags": [
-        "-DLIFT_RUNTIME_TRACE=1",
-        "-DT2217_TRACE=1"
+        "-DLIFT_RUNTIME_TRACE=0"
       ]
     },
     {
@@ -7677,8 +7671,7 @@
       "reason": null,
       "name": "lift_capture_exit.o",
       "flags": [
-        "-DLIFT_RUNTIME_TRACE=1",
-        "-DT2217_TRACE=1"
+        "-DLIFT_RUNTIME_TRACE=0"
       ]
     },
     {
@@ -7688,8 +7681,7 @@
       "reason": null,
       "name": "lift_calibration.o",
       "flags": [
-        "-DLIFT_RUNTIME_TRACE=1",
-        "-DT2217_TRACE=1"
+        "-DLIFT_RUNTIME_TRACE=0"
       ]
     },
     {
@@ -7736,7 +7728,6 @@
         "-I{source}/third_party/noncorpus/headers/vulkan-headers/include",
         "-I{source}/renderer/base133/base",
         "-DLIFT_T73_SIX_CORE",
-        "-DLIFT_SYNC_CHECKS",
         "-std=gnu++23",
         "-O2",
         "-DNDEBUG",
@@ -7832,7 +7823,6 @@
         "-I{source}/third_party/noncorpus/headers/vulkan-headers/include",
         "-I{source}/renderer/base133/base",
         "-DLIFT_T73_SIX_CORE",
-        "-DLIFT_SYNC_CHECKS",
         "-std=gnu++23",
         "-O2",
         "-DNDEBUG",
@@ -7919,8 +7909,7 @@
       "reason": null,
       "name": "lift_off_bench.o",
       "flags": [
-        "-DLIFT_RUNTIME_TRACE=1",
-        "-DT2217_TRACE=1"
+        "-DLIFT_RUNTIME_TRACE=0"
       ]
     },
     {
@@ -7946,7 +7935,6 @@
         "-I{source}/third_party/noncorpus/headers/vulkan-headers/include",
         "-I{source}/renderer/base133/base",
         "-DLIFT_T73_SIX_CORE",
-        "-DLIFT_SYNC_CHECKS",
         "-std=gnu++23",
         "-O2",
         "-DNDEBUG",

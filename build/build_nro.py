@@ -110,8 +110,16 @@ def main():
  archive=load(shared/'archive-receipt.json')
  for variant,m in manifests.items():
   units={u['name']:u for u in m['units']}
-  for member in archive['members']:assert digest(units[member['member']]['object'])==member['sha256']
-  save(O/variant/'archive-receipt.json',archive)
+  if all(digest(units[member['member']]['object'])==member['sha256'] for member in archive['members']):
+   save(O/variant/'archive-receipt.json',archive)
+  else:
+   for stale in (B/'archive-inputs',B/'libvideocore-source.a'):
+    if stale.is_symlink() or stale.is_file():stale.unlink()
+    elif stale.is_dir():shutil.rmtree(stale)
+   E=O/variant
+   run(['python3',HERE/'archive.py','--build',B,'--evidence',E,'--manifest',E/'configured-inputs.json'],E/'archive.log')
+   v_archive=load(E/'archive-receipt.json')
+   for member in v_archive['members']:assert digest(units[member['member']]['object'])==member['sha256']
  if has_async:
   diff=dict(status='PASS_ASYNC_ONLY_SELECTION_DELTA',source_commit=C,changed=differences,identical_units=len(control)-1,shared_archive_sha256=archive['sha256'],shared_archive_members=len(archive['members']),providers_sha256=digest(HERE/'providers.json'),corpus_sha256=digest(HERE/'corpus.json'),link_options_sha256=digest(HERE/'link.json'),inherited_limits='Experimental async admission risks and SDK/generated/Rust provenance limits retained; review/ISA/graphics pending')
   save(O/'selection-diff.json',diff)
