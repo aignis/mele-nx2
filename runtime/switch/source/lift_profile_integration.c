@@ -3,7 +3,9 @@
 #include "lift_wait_profile.h"
 #include "lift_2c0.h"
 #include "lift_vc_profile.h"
+#include "lift_main_waits.h"
 #include "../../../renderer/switch_videocore/include/t8_diag_switches.h"
+extern int lift_videoout_buf_count(void) __attribute__((weak));
 extern int t8_diag_get_breakdown(T8DiagBreakdown*) __attribute__((weak));
 extern void t8_phase0_counters(uint64_t*, size_t) __attribute__((weak));
 extern void t497_cp_counters(uint64_t*, size_t) __attribute__((weak));
@@ -82,6 +84,19 @@ static int snapshot(char *out,size_t cap,void *unused) {
       T8DiagBreakdown d={0};
       if(!t8_diag_get_breakdown(&d) && !append(out,cap,&n," cp_ms=%.6f game_ms=%.6f gpu_ms=%.6f vma_mb=%.6f",d.cp_ms,d.game_ms,d.gpu_ms,d.vma_mb)) return (int)cap;
     }
+#if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
+    if(lift_videoout_buf_count && !append(out,cap,&n," vo_buf_count=%d",lift_videoout_buf_count())) return (int)cap;
+    {
+      LiftMainWaitsSample mw={0};
+      int mw_ok=lift_main_waits_sample(&mw);
+      if(!append(out,cap,&n," mw_valid=%d mw_wall_ns=%llu mw_cpu_ns=%llu mw_wait_ns=%llu mw_desched_ns=%llu mw_skew_ns=%llu mw_mutex_ns=%llu mw_cond_ns=%llu mw_sema_ns=%llu mw_evf_ns=%llu mw_hle_ns=%llu mw_join_ns=%llu mw_eq_ns=%llu mw_vo_ns=%llu mw_slp_ns=%llu mw_yld_ns=%llu mw_cnt_mutex=%llu mw_cnt_cond=%llu mw_cnt_sema=%llu mw_cnt_evf=%llu mw_cnt_hle=%llu mw_cnt_join=%llu mw_cnt_eq=%llu mw_cnt_vo=%llu mw_cnt_slp=%llu mw_cnt_yld=%llu",
+        mw_ok?mw.valid:0,(unsigned long long)mw.wall_ns,(unsigned long long)mw.cpu_ns,(unsigned long long)mw.total_wait_ns,(unsigned long long)mw.desched_ns,(unsigned long long)mw.skew_ns,
+        (unsigned long long)mw.kind_ns[LIFT_MW_MUTEX],(unsigned long long)mw.kind_ns[LIFT_MW_COND],(unsigned long long)mw.kind_ns[LIFT_MW_SEMA],(unsigned long long)mw.kind_ns[LIFT_MW_EVF],(unsigned long long)mw.kind_ns[LIFT_MW_HLE_LOCK],
+        (unsigned long long)mw.kind_ns[LIFT_MW_JOIN],(unsigned long long)mw.kind_ns[LIFT_MW_EQUEUE],(unsigned long long)mw.kind_ns[LIFT_MW_VO],(unsigned long long)mw.kind_ns[LIFT_MW_SLEEP],(unsigned long long)mw.kind_ns[LIFT_MW_YIELD],
+        (unsigned long long)mw.kind_count[LIFT_MW_MUTEX],(unsigned long long)mw.kind_count[LIFT_MW_COND],(unsigned long long)mw.kind_count[LIFT_MW_SEMA],(unsigned long long)mw.kind_count[LIFT_MW_EVF],(unsigned long long)mw.kind_count[LIFT_MW_HLE_LOCK],
+        (unsigned long long)mw.kind_count[LIFT_MW_JOIN],(unsigned long long)mw.kind_count[LIFT_MW_EQUEUE],(unsigned long long)mw.kind_count[LIFT_MW_VO],(unsigned long long)mw.kind_count[LIFT_MW_SLEEP],(unsigned long long)mw.kind_count[LIFT_MW_YIELD])) return (int)cap;
+    }
+#endif
     return (int)n;
 }
 static void fatal_write(char *payload) {
@@ -99,6 +114,7 @@ static void shutdown_fatal(const LiftVcShutdownStatus *s,void *unused) {
     if(append(data,sizeof data,&n,"FATAL_SHUTDOWN apply_attempted=%u apply_failed=%u drain_attempted=%u drain_completed=%u drain_failed=%u abandoned=%u apply_error=%.192s drain_error=%.192s",s->apply_attempted,s->apply_failed,s->drain_attempted,s->drain_completed,s->drain_failed,s->resources_abandoned,s->apply_error,s->drain_error))fatal_write(data);
 }
 void lift_profile_integration_register(void) {
+    lift_main_waits_init_baseline();
     lift_profile_register(snapshot,NULL);
     lift_2c0_set_fatal_sink(affinity_fatal,NULL);
     lift_vc_shutdown_set_fatal_sink(shutdown_fatal,NULL);

@@ -222,13 +222,13 @@ static void test_async_overlap(void) {
     lift_async_present_drain();
     assert(atomic_load(&direct_done_calls) == 200);
 
-    /* 2. VideoOut integration: overlap, label_set/event in async_complete, internal drain, CP check. */
+    /* 2a. buf_count < 2 preserves deferred event & pending status until async_complete. */
     uint64_t h = vo_call("sceVideoOutOpen", 0xff, 0, 0, 0, 0, 0, 0);
     assert(h == 1);
     const uint64_t ATTR = 0x1000, ADDRS = 0x2000, STATUS = 0x4000, OUT = 0x5000, SP = 0x6000;
     s32(ATTR + 0, 0x80000000u); s32(ATTR + 12, 1920); s32(ATTR + 16, 1080); s32(ATTR + 20, 1920);
     s64(ADDRS, 0xb520000); s64(ADDRS + 8, 0xb520000 + 1920ull * 1080 * 4);
-    assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 2, ATTR, 0, 0) == 0);
+    assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 1, ATTR, 0, 0) == 0);
     assert(vo_call("sceVideoOutGetBufferLabelAddress", h, OUT, 0, 0, 0, 0, 0) == 16);
     uint64_t labels = g64(OUT);
 
@@ -237,7 +237,36 @@ static void test_async_overlap(void) {
     assert(vo_call("sceVideoOutSubmitFlip", h, 0, 1, 999, 0, 0, 0) == VO_E_INVALID_VALUE);
     tls_is_cp = 0;
 
-    /* Hold Flip 1 in flight to verify pending status, label=1, delayed flip event, and backpressure. */
+    /* Hold Flip 1 with buf_count=1: pending=1, label=1, event delayed until async_complete. */
+    atomic_store(&flip_events, 0);
+    pthread_mutex_lock(&render_mu);
+    hold_render = 1;
+    before_enter = render_entered;
+    pthread_mutex_unlock(&render_mu);
+
+    assert(vo_call("sceVideoOutSubmitFlip", h, 0, 1, 99, 0, 0, 0) == VO_OK);
+    pthread_mutex_lock(&render_mu);
+    while (render_entered == before_enter) pthread_cond_wait(&render_cv, &render_mu);
+    pthread_mutex_unlock(&render_mu);
+
+    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 1);
+    assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
+    assert(g32(STATUS + 48) == 1 && g32(STATUS + 52) == 1);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 1);
+    assert(atomic_load(&flip_events) == 0);
+
+    pthread_mutex_lock(&render_mu);
+    hold_render = 0;
+    pthread_cond_broadcast(&render_cv);
+    pthread_mutex_unlock(&render_mu);
+    assert(vo_call("sceVideoOutUnregisterBuffers", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 0);
+    assert(atomic_load(&flip_events) == 1);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
+
+    /* 2b. Solape opcion c (buf_count >= 2): VO_EV_FLIP + flip_pending_num=0 at handoff,
+     * label_set(buf, 0) deferred to async_complete, and drain on 2nd flip in flight. */
+    assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 2, ATTR, 0, 0) == 0);
     atomic_store(&flip_events, 0);
     pthread_mutex_lock(&render_mu);
     hold_render = 1;
@@ -249,25 +278,22 @@ static void test_async_overlap(void) {
     while (render_entered == before_enter) pthread_cond_wait(&render_cv, &render_mu);
     pthread_mutex_unlock(&render_mu);
 
-    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 1);
+    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 0);
     assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
-    assert(g32(STATUS + 48) == 1 && g32(STATUS + 52) == 1); /* gc_queue_num=1, flip_pending_num=1 */
-    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 1);
-    assert(atomic_load(&flip_events) == 0);
+    assert(g32(STATUS + 48) == 0 && g32(STATUS + 52) == 0); /* gc_queue_num=0, flip_pending_num=0 */
+    assert(atomic_load(&flip_events) == 1);                 /* VO_EV_FLIP already fired at handoff */
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 1); /* label cleared only in async_complete */
 
-    /* Submit Flip 2 while Flip 1 is active: must drain internally (releasing g_vo_lock) rather than BUSY. */
+    /* Submit Flip 2 while Flip 1 is active: must drain on async_inflight rather than BUSY. */
     FlipHammerArgs single = {.handle = h};
     atomic_store(&single.stop, 0);
-    /* Submit one flip from another thread and verify it waits until Flip 1 is released. */
     pthread_t bp_flip_tid;
-    /* Let's run a 1-shot submit via a small wrapper or reuse flip_hammer_worker stopped after Flip 1 releases. */
-    atomic_store(&single.stop, 0);
     assert(pthread_create(&bp_flip_tid, NULL, flip_hammer_worker, &single) == 0);
     usleep(5000);
     assert(atomic_load(&single.ok_flips) == 0);
-    assert(atomic_load(&flip_events) == 0);
+    assert(atomic_load(&flip_events) == 1);
 
-    /* Release Flip 1; Flip 1's async_complete acquires g_vo_lock, clears label, fires event, unblocks Flip 2. */
+    /* Release Flip 1; async_complete clears label 0 and unblocks Flip 2 (fires 2nd VO_EV_FLIP). */
     pthread_mutex_lock(&render_mu);
     hold_render = 0;
     pthread_cond_broadcast(&render_cv);
@@ -276,6 +302,7 @@ static void test_async_overlap(void) {
     atomic_store(&single.stop, 1);
     assert(pthread_join(bp_flip_tid, NULL) == 0);
     assert(atomic_load(&single.err_flips) == 0);
+    assert(atomic_load(&flip_events) >= 2);
 
     /* Wait for idle by querying status after a brief yield or running another flip / unregister. */
     assert(vo_call("sceVideoOutSubmitChangeBufferAttribute", h, 0, ATTR, 0, 0, 0, 0) == VO_OK);

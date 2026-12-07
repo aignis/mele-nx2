@@ -474,7 +474,7 @@ static void lift_diag_writer_json_str(LiftDiagWriter *w, const char *s) {
     lift_diag_writer_put(w, "\"", 1);
 }
 
-static void lift_diag_select_top_hle(uint32_t *out_idx, uint32_t *out_count) {
+static void lift_diag_select_top_hle(uint32_t *out_idx, uint32_t *out_count, int by_ticks) {
     uint32_t n = 0;
     for (uint32_t i = 0; i < LIFT_DIAG_HLE_TBL_CAP; i++) {
         if (!g_diag_main_cpu.hle_tbl[i].used) continue;
@@ -483,7 +483,10 @@ static void lift_diag_select_top_hle(uint32_t *out_idx, uint32_t *out_count) {
         uint32_t pos = n;
         for (uint32_t j = 0; j < n; j++) {
             const LiftDiagHleEntry *cur = &g_diag_main_cpu.hle_tbl[out_idx[j]];
-            if (c > cur->calls || (c == cur->calls && t > cur->ticks)) {
+            int better = by_ticks
+                ? (t > cur->ticks || (t == cur->ticks && c > cur->calls))
+                : (c > cur->calls || (c == cur->calls && t > cur->ticks));
+            if (better) {
                 pos = j;
                 break;
             }
@@ -496,6 +499,22 @@ static void lift_diag_select_top_hle(uint32_t *out_idx, uint32_t *out_count) {
         }
     }
     *out_count = n;
+}
+
+static void lift_diag_write_top_hle(LiftDiagWriter *w, const uint32_t *idx, uint32_t n, uint64_t freq) {
+    for (uint32_t i = 0; i < n; i++) {
+        const LiftDiagHleEntry *e = &g_diag_main_cpu.hle_tbl[idx[i]];
+        uint64_t ens = lift_diag_ticks_to_ns(e->ticks, freq);
+        lift_diag_writer_lit(w, "    {\"name\": ");
+        lift_diag_writer_json_str(w, e->name);
+        lift_diag_writer_fmt(w,
+            ", \"subsys\": \"%s\", \"calls\": %llu, \"ticks\": %llu, \"ns\": %llu}%s\n",
+            g_diag_subsys_names[e->subsys],
+            (unsigned long long)e->calls,
+            (unsigned long long)e->ticks,
+            (unsigned long long)ens,
+            (i + 1u < n) ? "," : "");
+    }
 }
 
 static void lift_diag_select_top_indirect(uint32_t *out_idx, uint32_t *out_count) {
@@ -617,20 +636,14 @@ int lift_diag_main_cpu_dump(const char *json_path, void (*log_fn)(const char *))
 
     uint32_t top_hle[LIFT_DIAG_TOP_K];
     uint32_t top_hle_n = 0;
-    lift_diag_select_top_hle(top_hle, &top_hle_n);
-    for (uint32_t i = 0; i < top_hle_n; i++) {
-        const LiftDiagHleEntry *e = &g_diag_main_cpu.hle_tbl[top_hle[i]];
-        uint64_t ens = lift_diag_ticks_to_ns(e->ticks, freq);
-        lift_diag_writer_lit(&w, "    {\"name\": ");
-        lift_diag_writer_json_str(&w, e->name);
-        lift_diag_writer_fmt(&w,
-            ", \"subsys\": \"%s\", \"calls\": %llu, \"ticks\": %llu, \"ns\": %llu}%s\n",
-            g_diag_subsys_names[e->subsys],
-            (unsigned long long)e->calls,
-            (unsigned long long)e->ticks,
-            (unsigned long long)ens,
-            (i + 1u < top_hle_n) ? "," : "");
-    }
+    lift_diag_select_top_hle(top_hle, &top_hle_n, 0);
+    lift_diag_write_top_hle(&w, top_hle, top_hle_n, freq);
+
+    lift_diag_writer_lit(&w, "  ],\n  \"top_hle_by_ticks\": [\n");
+    uint32_t top_hle_ticks[LIFT_DIAG_TOP_K];
+    uint32_t top_hle_ticks_n = 0;
+    lift_diag_select_top_hle(top_hle_ticks, &top_hle_ticks_n, 1);
+    lift_diag_write_top_hle(&w, top_hle_ticks, top_hle_ticks_n, freq);
 
     lift_diag_writer_lit(&w, "  ],\n  \"top_indirect\": [\n");
 
