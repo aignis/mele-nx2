@@ -17,6 +17,7 @@ extern void me1_time_yield(uint64_t);
 #include <string.h>
 #include "hle_call.h"
 #include "lift_savedata.h"
+#include "lift_main_waits.h"
 
 #if defined(ME1_FIOS_TEST)
 #define GUEST_SIZE 4096u
@@ -232,8 +233,11 @@ static void me1_sleep_ns(uint64_t ns) {
 #ifdef __SWITCH__
     uint64_t wt=lift_wait_enter(LIFT_WAIT_SLEEP);
 #endif
+    LiftMainWaitsScope mw = {0};
+    lift_main_waits_enter(&mw, LIFT_MW_SLEEP);
     uint64_t t0 = cnt_value();
     while (cnt_value() - t0 < ticks) me1_yield();
+    lift_main_waits_leave(&mw);
 #ifdef __SWITCH__
     lift_wait_leave(LIFT_WAIT_SLEEP,wt);
 #endif
@@ -1508,7 +1512,12 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (!rdi || !gok(rdi, 8)) return 0;
         volatile uint8_t *g = gmem(rdi);
         if (__atomic_load_n(&g[0],__ATOMIC_ACQUIRE)) return 0;                     /* already constructed */
-        while (g[1]) { hle_service_yield(activation); if (__atomic_load_n(&g[0],__ATOMIC_ACQUIRE)) return 0; }   /* another thread is building it */
+        if (g[1]) {
+            LiftMainWaitsScope mw = {0};
+            lift_main_waits_enter(&mw, LIFT_MW_JOIN);
+            while (g[1]) { hle_service_yield(activation); if (__atomic_load_n(&g[0],__ATOMIC_ACQUIRE)) { lift_main_waits_leave(&mw); return 0; } }   /* another thread is building it */
+            lift_main_waits_leave(&mw);
+        }
         g[1] = 1;
         return 1;
     }
@@ -1755,7 +1764,17 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             lift_mutex_lock(&sync_lock);
             if (__atomic_load_n(&g[0],__ATOMIC_ACQUIRE)) {lift_mutex_unlock(&sync_lock);return 1;}
             if (!g[1]) {g[1]=1;lift_mutex_unlock(&sync_lock);break;}
-            lift_mutex_unlock(&sync_lock);lift_sync_assert_unlocked();me1_yield();
+            {
+                LiftMainWaitsScope mw={0};
+                lift_main_waits_enter(&mw,LIFT_MW_JOIN);
+                while (g[1] && !__atomic_load_n(&g[0],__ATOMIC_ACQUIRE)) {
+                    lift_mutex_unlock(&sync_lock);lift_sync_assert_unlocked();me1_yield();
+                    lift_mutex_lock(&sync_lock);
+                }
+                lift_main_waits_leave(&mw);
+            }
+            if (__atomic_load_n(&g[0],__ATOMIC_ACQUIRE)) {lift_mutex_unlock(&sync_lock);return 1;}
+            lift_mutex_unlock(&sync_lock);
         }
         /* Same in-progress byte as __cxa_guard, but never hold a service lock
          * over callback execution. A zero result releases the claim for retry. */
@@ -2361,14 +2380,22 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         return 0;
     }
     if ((operation==LIFT_OP_scePthreadYield) || (operation==LIFT_OP_sched_yield)) {
+        LiftMainWaitsScope mw = {0};
+        lift_main_waits_enter(&mw, LIFT_MW_YIELD);
         hle_service_yield(activation);
+        lift_main_waits_leave(&mw);
         return 0;
     }
     /* Sleeps wait until a deadline on the HLE clock, yielding to the other cooperative
      * threads meanwhile (they used to be a single yield, so timed polling loops ran
      * far faster than the engine expects). */
     if ((operation==LIFT_OP_sceKernelUsleep) || (operation==LIFT_OP_usleep)) {
-        if (!rdi) me1_yield(); else me1_sleep_ns(rdi * 1000u);
+        if (!rdi) {
+            LiftMainWaitsScope mw = {0};
+            lift_main_waits_enter(&mw, LIFT_MW_YIELD);
+            me1_yield();
+            lift_main_waits_leave(&mw);
+        } else me1_sleep_ns(rdi * 1000u);
         return 0;
     }
     if ((operation==LIFT_OP_sceKernelSleep) || (operation==LIFT_OP_sleep)) {
@@ -2413,12 +2440,17 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         uint64_t h = a[5], outp = a[4];
         int idx = (int)h - 1;
         if(me1_native_threads_enabled && me1_native_threads_enabled() && me1_thread_join_value) {
-            uint64_t value=0;int status=me1_thread_join_value(idx,&value);
+            uint64_t value=0;
+            LiftMainWaitsScope mw={0}; lift_main_waits_enter(&mw, LIFT_MW_JOIN);
+            int status=me1_thread_join_value(idx,&value);
+            lift_main_waits_leave(&mw);
             if(status)return 0x80020003u;
             if(outp && gok(outp,8))*(uint64_t *)(void *)(guest+outp)=value;
             return 0;
         }
+        LiftMainWaitsScope mw={0}; lift_main_waits_enter(&mw, LIFT_MW_JOIN);
         int rc = me1_thread_join(idx);
+        lift_main_waits_leave(&mw);
         if (outp && gok(outp, 8)) *(uint64_t *)(void *)(guest + outp) = (uint64_t)(int64_t)rc;
         return 0;
     }
@@ -2462,16 +2494,25 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (me1_sema_wait_full) {
             uint32_t us = 0, *tp = NULL;
             if (rdx) { if (!gok(rdx, 4)) return 0x8002000eull; __builtin_memcpy(&us, guest + rdx, 4); tp = &us; }
+            LiftMainWaitsScope mw = {0};
+            lift_main_waits_enter(&mw, LIFT_MW_SEMA);
             int rc = me1_sema_wait_full((int)rdi, (int)(int32_t)rsi, tp, 64);
+            lift_main_waits_leave(&mw);
             if (tp && lift_wait_concurrent() && (uint32_t)rc != 0x80020003u) __builtin_memcpy(guest + rdx, &us, 4);
             return (uint32_t)rc;
         }
         if(lift_wait_concurrent() && me1_sema_wait_ns) {
             uint64_t ns=UINT64_MAX;
             if(rdx){if(!gok(rdx,4))return 0x8002000eull;uint32_t us;__builtin_memcpy(&us,guest+rdx,4);ns=(uint64_t)us*1000;}
-            return (uint32_t)me1_sema_wait_ns((int)rdi,ns);
+            LiftMainWaitsScope mw={0};lift_main_waits_enter(&mw,LIFT_MW_SEMA);
+            int rc=me1_sema_wait_ns((int)rdi,ns);
+            lift_main_waits_leave(&mw);
+            return (uint32_t)rc;
         }
-        return me1_sema_wait((int)a[5],64);
+        LiftMainWaitsScope mw={0};lift_main_waits_enter(&mw,LIFT_MW_SEMA);
+        int rc=me1_sema_wait((int)a[5],64);
+        lift_main_waits_leave(&mw);
+        return (uint32_t)rc;
     }
     if ((operation==LIFT_OP_sceKernelPollSema) && me1_sema_poll) return (uint32_t)me1_sema_poll((int)rdi, (int)(int32_t)rsi);
     if ((operation==LIFT_OP_sceKernelCreateEqueue)) {
@@ -2606,11 +2647,14 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         uint64_t limit = us == ~0ull ? ~0ull : (us * f) / 1000000u;   /* us < 2^32 */
         uint64_t native_deadline=UINT64_MAX;
         if(lift_wait_concurrent() && us!=~0ull)native_deadline=native_until(us*1000ull);
+        int evf_waited = 0;
+        LiftMainWaitsScope mw = {0};
         for (unsigned spin = 0;; spin++) {
-            if(!evf_used[i] || evf_generation[i]!=generation) return 0x80020003ull;
+            if(!evf_used[i] || evf_generation[i]!=generation) { if (evf_waited) lift_main_waits_leave(&mw); return 0x80020003ull; }
             uint64_t cur = evf_bits[i];
             int ok = (mode & 1) ? ((cur & pat) == pat) : ((cur & pat) != 0);
             if (ok) {
+                if (evf_waited) lift_main_waits_leave(&mw);
                 if (res && gok(res, 8)) *(uint64_t *)(void *)(guest + res) = cur;
                 if (mode & 0x10) evf_bits[i] = 0;
                 else if (mode & 0x20) evf_bits[i] &= ~pat;
@@ -2618,12 +2662,14 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             }
             if (!wait) return 0x80020010ull;                  /* EBUSY */
             if (us == 0 || (lift_wait_concurrent()?native_left(native_deadline)==0:(spin >= EVF_MAX_YIELDS || cnt_value() - t0 >= limit))) {
+                if (evf_waited) lift_main_waits_leave(&mw);
                 if (res && gok(res, 8)) *(uint64_t *)(void *)(guest + res) = cur;
                 return 0x8002003cull;                         /* ETIMEDOUT */
             }
+            if (!evf_waited) { evf_waited = 1; lift_main_waits_enter(&mw, LIFT_MW_EVF); }
             if(lift_wait_concurrent()) {
                 int rc=hle_service_wait(activation,lift_cond_ensure(&evf_changed,&evf_cond_ready),native_left(native_deadline));
-                if(rc && rc!=ETIMEDOUT)return 0x80020016ull;
+                if(rc && rc!=ETIMEDOUT){if(evf_waited)lift_main_waits_leave(&mw);return 0x80020016ull;}
             } else hle_service_yield(activation);
         }
     }
@@ -3299,19 +3345,26 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                 int timed = (operation==LIFT_OP_scePthreadMutexTimedlock || operation==LIFT_OP_pthread_MutexTimedlock) || (operation==LIFT_OP_scePthreadmutex_timedlock || operation==LIFT_OP_pthread_mutex_timedlock);
                 uint64_t until=UINT64_MAX;
                 if(lift_wait_concurrent() && timed) { int bad=0;until=native_until(native_timeout_ns(posix,rsi,&bad));if(bad)return posix?22u:0x80020016ull; }
+                int mtx_waited = 0;
+                LiftMainWaitsScope mw = {0};
+                if (sync_owner[h] != SYNC_FREE && sync_owner[h] != me) {
+                    mtx_waited = 1;
+                    lift_main_waits_enter(&mw, LIFT_MW_MUTEX);
+                }
                 for (unsigned spin = 0; sync_owner[h] != SYNC_FREE && sync_owner[h] != me; spin++) {
-                    if (!lift_wait_concurrent() && timed && spin > 256) return 0x8002003cull;    /* ETIMEDOUT */
+                    if (!lift_wait_concurrent() && timed && spin > 256) { if (mtx_waited) lift_main_waits_leave(&mw); return 0x8002003cull; }    /* ETIMEDOUT */
                     if (spin == 4000000u) {
                         me1_log("[sync] lock held too long, owner=", (uint64_t)(int64_t)sync_owner[h]);
                         me1_log("[sync]   waiter=", (uint64_t)(int64_t)me);
                     }
                     if(lift_wait_concurrent()) {
-                        uint64_t left=native_left(until);if(!left)return posix?60u:0x8002003cull;
+                        uint64_t left=native_left(until);if(!left){if(mtx_waited)lift_main_waits_leave(&mw);return posix?60u:0x8002003cull;}
                         int rc=hle_service_wait(activation,lift_cond_ensure(&sync_changed[h],&sync_cond_ready[h]),left);
-                        if(rc && rc!=ETIMEDOUT)return posix?22u:0x80020016ull;
+                        if(rc && rc!=ETIMEDOUT){if(mtx_waited)lift_main_waits_leave(&mw);return posix?22u:0x80020016ull;}
                     } else hle_service_yield(activation);
-                    if(!sync_used[h] || sync_generation[h]!=generation) return 0x80020016ull;
+                    if(!sync_used[h] || sync_generation[h]!=generation) { if (mtx_waited) lift_main_waits_leave(&mw); return 0x80020016ull; }
                 }
+                if (mtx_waited) lift_main_waits_leave(&mw);
                 sync_owner[h] = me;
                 sync_count[h]++;
                 return 0;
@@ -3361,6 +3414,8 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             uint64_t res = 0;
             cond_waits++;
             cond_log(timed ? "timedwait" : "wait", rdi, me, rsi);
+            LiftMainWaitsScope mw = {0};
+            lift_main_waits_enter(&mw, LIFT_MW_COND);
             for (unsigned spin = 0; sync_count[h] == seq; spin++) {
                 /* timed waits: the timeout in usec is RDX (sce) - yields stand in for time */
                 if (!lift_wait_concurrent() && timed && spin > 32) { res = posix ? 60u : 0x8002003cull; break; }
@@ -3372,18 +3427,19 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                     sync_undepend(&dependency);
                     if(rc && rc!=ETIMEDOUT){res=posix?22u:0x80020016ull;break;}
                 } else hle_service_yield(activation);
-                if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;
+                if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) { lift_main_waits_leave(&mw); return 0x80020016ull; }
             }
-            if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;
+            if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) { lift_main_waits_leave(&mw); return 0x80020016ull; }
             if (res) cond_timeouts++; else cond_wakes++;
             cond_log(res ? "timeout" : "wake", rdi, me, rsi);
             while (sync_owner[m] != SYNC_FREE && sync_owner[m] != me) {
                 if(lift_wait_concurrent()) {
                     int rc=hle_service_wait(activation,lift_cond_ensure(&sync_changed[m],&sync_cond_ready[m]),UINT64_MAX);
-                    if(rc)return posix?22u:0x80020016ull;
+                    if(rc){lift_main_waits_leave(&mw);return posix?22u:0x80020016ull;}
                 } else hle_service_yield(activation);
-                if(!sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;
+                if(!sync_used[m] || sync_generation[m]!=mutex_generation) { lift_main_waits_leave(&mw); return 0x80020016ull; }
             }
+            lift_main_waits_leave(&mw);
             if (saved) { sync_owner[m] = me; sync_count[m] = saved; }
             return res;
         }
@@ -3977,7 +4033,11 @@ uint64_t hle_dispatch_route(const char *name,const uint64_t *args,LiftHleResult 
  LiftWgFrame wg_frame;uint64_t wg_ret=0;if(gok(args[7],8))memcpy(&wg_ret,guest+args[7],8);lift_wg_enter(name,args,wg_ret,&wg_frame);
 #endif
  HleServiceActivation activation={route->lock};
- if(activation.lock) lift_mutex_lock(activation.lock);
+ if(activation.lock && !lift_mutex_try_lock(activation.lock)) {
+  LiftMainWaitsScope mw={0}; lift_main_waits_enter(&mw, LIFT_MW_HLE_LOCK);
+  lift_mutex_lock(activation.lock);
+  lift_main_waits_leave(&mw);
+ }
  uint64_t value=hle_dispatch_body(name,args,result,&activation,route->operation);
  if(activation.lock) lift_mutex_unlock(activation.lock);
 #ifdef LIFT_WG_ENABLED

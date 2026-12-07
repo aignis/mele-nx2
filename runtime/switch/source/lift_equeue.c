@@ -2,6 +2,8 @@
 #include "lift_diag.h"
 #include "lift_sync.h"
 #include "lift_wait_profile.h"
+#include "lift_overlap.h"
+#include "lift_main_waits.h"
 static LiftMutex g_equeue_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_EQ);
 static LiftCond equeue_changed;
 static int equeue_cond_ready;
@@ -215,7 +217,7 @@ static int collect(int qi, uint64_t out, int num) {
 }
 
 /* sceKernelWaitEqueue(eq, SceKernelEvent *ev, int num, int *out, SceKernelUseconds *timo) */
-static uint64_t wait_equeue(const uint64_t *a) {
+static uint64_t wait_equeue(const uint64_t *a, int video) {
     int qi = qidx(RDI);
     uint64_t ev = RSI, outp = RCX, timo = R8;
     uint64_t generation = qi >= 0 ? q[qi].generation : 0;
@@ -228,6 +230,8 @@ static uint64_t wait_equeue(const uint64_t *a) {
     uint32_t us = has_timo && gok(timo, 4) ? get32(timo) : 0;
     uint64_t deadline = (has_timo && us) ? now_ns() + (uint64_t)us * 1000u : 0;
     int count;
+    int waited = 0;
+    LiftMainWaitsScope mw = {0};
     for (;;) {
         poll_vblank(qi);
         count = collect(qi, ev, num);
@@ -239,13 +243,21 @@ static uint64_t wait_equeue(const uint64_t *a) {
                        (unsigned long long)RDI, q[qi].name, q[qi].n);
             break;
         }
+        if (!waited) {
+            waited = 1;
+            if (video) lift_overlap_dependency(OV_VO_BEGIN);
+            lift_main_waits_enter(&mw, LIFT_MW_EQUEUE);
+        }
         if (lift_wait_concurrent()) {
             uint64_t now=now_ns(),ns=deadline?(deadline>now?deadline-now:0):UINT64_MAX;
             /* Vblank remains clock-produced; wake to sample it even without a producer thread. */
             if(has_vblank_source(qi) && ns>16683334ull)ns=16683334ull;
             LiftCond *cond=lift_cond_ensure(&equeue_changed,&equeue_cond_ready);
             int rc=lift_cond_wait_ns(cond,&g_equeue_lock,ns);
-            if(rc && rc!=ETIMEDOUT)return K_EINVAL;
+            if(rc && rc!=ETIMEDOUT) {
+                if (waited) { lift_main_waits_leave(&mw); if (video) lift_overlap_event(OV_VO_END, 0); }
+                return K_EINVAL;
+            }
         } else {
             lift_mutex_unlock(&g_equeue_lock);
             lift_sync_assert_unlocked();
@@ -253,9 +265,14 @@ static uint64_t wait_equeue(const uint64_t *a) {
             lift_mutex_lock(&g_equeue_lock);
         }
         if (qidx(RDI)!=qi || q[qi].generation!=generation) {
+            if (waited) { lift_main_waits_leave(&mw); if (video) lift_overlap_event(OV_VO_END, 0); }
             if (gok(outp,4)) put32(outp,0);
             return K_EBADF;
         }
+    }
+    if (waited) {
+        lift_main_waits_leave(&mw);
+        if (video) lift_overlap_event(OV_VO_END, 0);
     }
     if (gok(outp, 4)) put32(outp, (uint32_t)count);
     return count ? K_OK : K_ETIMEDOUT;
@@ -293,7 +310,7 @@ static int equeue_dispatch_locked(const char *name, const uint64_t *a, uint64_t 
         else if ((operation==LIFT_OP_sceKernelWaitEqueue)) {
             qi=qidx(RDI); int video=0;
             if(qi>=0) for(int j=0;j<q[qi].n;j++) if(q[qi].ev[j].filter==F_VIDEOOUT) {video=1;break;}
-            uint64_t wt=video?lift_wait_enter(LIFT_WAIT_EQUEUE_FLIP):0; r=wait_equeue(a); lift_wait_leave(LIFT_WAIT_EQUEUE_FLIP,wt);
+            uint64_t wt=video?lift_wait_enter(LIFT_WAIT_EQUEUE_FLIP):0; r=wait_equeue(a, video); lift_wait_leave(LIFT_WAIT_EQUEUE_FLIP,wt);
         }
         else if ((operation==LIFT_OP_sceKernelAddUserEvent) || (operation==LIFT_OP_sceKernelAddUserEventEdge)) {
             qi = qidx(RDI);
@@ -404,7 +421,11 @@ unsigned lift_equeue_resolve(const char *name) {
 int lift_equeue_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {return lift_equeue_dispatch_op(lift_equeue_resolve(name),name,a,ret);}
 int lift_equeue_dispatch_op(unsigned operation,const char *name,const uint64_t *a,uint64_t *ret) {
  if(!operation)return 0;
- lift_mutex_lock(&g_equeue_lock);
+ if(!lift_mutex_try_lock(&g_equeue_lock)){
+  LiftMainWaitsScope eq_mw={0};lift_main_waits_enter(&eq_mw,LIFT_MW_EQUEUE);
+  lift_mutex_lock(&g_equeue_lock);
+  lift_main_waits_leave(&eq_mw);
+ }
  int result=equeue_dispatch_locked(name,a,ret,operation);
  if(result && equeue_cond_ready && (operation==LIFT_OP_sceKernelAddUserEvent || operation==LIFT_OP_sceKernelAddUserEventEdge || operation==LIFT_OP_sceKernelDeleteEqueue || operation==LIFT_OP_sceKernelDeleteUserEvent || operation==LIFT_OP_sceKernelTriggerUserEvent || operation==LIFT_OP_sceVideoOutAddFlipEvent || operation==LIFT_OP_sceVideoOutAddVblankEvent || operation==LIFT_OP_sceVideoOutDeleteFlipEvent || operation==LIFT_OP_sceVideoOutDeleteVblankEvent))lift_cond_broadcast(&equeue_changed);
  lift_mutex_unlock(&g_equeue_lock); return result;

@@ -1,5 +1,6 @@
 #include "lift_async_present.h"
 #include "lift_overlap.h"
+#include "lift_main_waits.h"
 #include <pthread.h>
 #include "lift_hle_route.h"
 #include "lift_diag.h"
@@ -145,8 +146,14 @@ uint64_t lift_videoout_vblank_count(void) {
  lift_mutex_unlock(&g_vo_lock); return count;
 }
 int lift_videoout_label_pending(uint64_t addr) {
-    lift_overlap_dependency(OV_VO_BEGIN);
-    lift_mutex_lock(&g_vo_lock);lift_overlap_event(OV_VO_END,0);
+    if (!lift_mutex_try_lock(&g_vo_lock)) {
+        lift_overlap_dependency(OV_VO_BEGIN);
+        LiftMainWaitsScope mw = {0};
+        lift_main_waits_enter(&mw, LIFT_MW_VO);
+        lift_mutex_lock(&g_vo_lock);
+        lift_main_waits_leave(&mw);
+        lift_overlap_event(OV_VO_END, 0);
+    }
     int pending=vo.open && vo.prev_index >= 0 && addr == vo.labels + 8u * (unsigned)vo.prev_index && __atomic_load_n((uint64_t *)(void *)(guest+addr),__ATOMIC_ACQUIRE) != 0;
     lift_mutex_unlock(&g_vo_lock);if(pending)lift_overlap_label_dependency(addr);return pending;
 }
@@ -381,9 +388,16 @@ static uint64_t vo_wait_vblank(const uint64_t *a) {
     uint64_t target = (vo_vblank_count() + 1) * VO_VBLANK_NS + vo.t0_ns;
     lift_mutex_unlock(&g_vo_lock);
     lift_sync_assert_unlocked();
-    uint64_t wt=lift_wait_enter(LIFT_WAIT_VBLANK);
-    while (vo_now_ns() < target) me1_yield();
-    lift_wait_leave(LIFT_WAIT_VBLANK,wt);
+    if (vo_now_ns() < target) {
+        lift_overlap_dependency(OV_VO_BEGIN);
+        LiftMainWaitsScope mw = {0};
+        lift_main_waits_enter(&mw, LIFT_MW_VO);
+        uint64_t wt=lift_wait_enter(LIFT_WAIT_VBLANK);
+        while (vo_now_ns() < target) me1_yield();
+        lift_wait_leave(LIFT_WAIT_VBLANK,wt);
+        lift_main_waits_leave(&mw);
+        lift_overlap_event(OV_VO_END, 0);
+    }
     lift_mutex_lock(&g_vo_lock);
     return VO_OK;
 }
@@ -452,8 +466,8 @@ static uint64_t gnm_submit_and_flip(const char *name, const uint64_t *a, int wor
 static int videoout_dispatch_locked(const char *name, const uint64_t *a, uint64_t *ret,unsigned operation) {
     if (name[0] != 's' || name[1] != 'c' || name[2] != 'e') return 0;
     if ((operation==LIFT_OP_sceGnmInsertWaitFlipDone)) return gnm_wait_flip_done(a, ret);
-    if ((operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffers)) { uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 0); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); return 1; }
-    if ((operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload)) { uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 1); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); return 1; }
+    if ((operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffers)) { LiftMainWaitsScope mw={0}; lift_main_waits_enter(&mw,LIFT_MW_VO); uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 0); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); lift_main_waits_leave(&mw); return 1; }
+    if ((operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload)) { LiftMainWaitsScope mw={0}; lift_main_waits_enter(&mw,LIFT_MW_VO); uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 1); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); lift_main_waits_leave(&mw); return 1; }
     if (strncmp(name, "sceVideoOut", 11) != 0) return 0;
     const char *n = name + 11;
     uint64_t r, ignored;
@@ -472,14 +486,18 @@ static int videoout_dispatch_locked(const char *name, const uint64_t *a, uint64_
     }
     else if ((operation==LIFT_OP_sceVideoOutSubmitFlip)) {
         /* (handle, bufferIndex, flipMode, flipArg) */
+        LiftMainWaitsScope mw={0}; lift_main_waits_enter(&mw,LIFT_MW_VO);
         uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP);
         r = vo_flip((int32_t)RDI, (int32_t)RSI, (int64_t)RCX, 0);
         lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt);
+        lift_main_waits_leave(&mw);
         if (r == VO_OK) (void)vo_gnm_unlocked(name, a, &ignored);      /* hash, live feed, flip event */
     }
     else if ((operation==LIFT_OP_sceVideoOutSubmitEopFlip)) {
         /* (handle, buf_id, mode, flip_arg, void **unk) */
+        LiftMainWaitsScope mw={0}; lift_main_waits_enter(&mw,LIFT_MW_VO);
         r = vo_flip((int32_t)RDI, (int32_t)RSI, (int64_t)RCX, 1);
+        lift_main_waits_leave(&mw);
     }
     else if ((operation==LIFT_OP_sceVideoOutGetFlipStatus)) r = vo_flip_status(a);
     else if ((operation==LIFT_OP_sceVideoOutIsFlipPending)) r = port_ok(RDI) ? (uint64_t)(uint32_t)vo.flip_pending_num : VO_E_INVALID_HANDLE;
@@ -531,6 +549,17 @@ unsigned lift_videoout_resolve(const char *name) {
  return 0;
 }
 int lift_videoout_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {return lift_videoout_dispatch_op(lift_videoout_resolve(name),name,a,ret);}
+static int vo_is_nonblocking_query(unsigned operation) {
+ return operation==LIFT_OP_sceGnmInsertWaitFlipDone ||
+        operation==LIFT_OP_sceVideoOutGetFlipStatus ||
+        operation==LIFT_OP_sceVideoOutIsFlipPending ||
+        operation==LIFT_OP_sceVideoOutGetVblankStatus ||
+        operation==LIFT_OP_sceVideoOutGetResolutionStatus ||
+        operation==LIFT_OP_sceVideoOutGetBufferLabelAddress ||
+        operation==LIFT_OP_sceVideoOutConfigureOutputMode_ ||
+        operation==LIFT_OP_sceVideoOutModeSetAny_ ||
+        operation==LIFT_OP_sceVideoOutGetDeviceCapabilityInfo_;
+}
 int lift_videoout_dispatch_op(unsigned operation,const char *name,const uint64_t *a,uint64_t *ret) {
  if(!operation)return 0;
  const int diag_flip=operation==LIFT_OP_sceVideoOutSubmitFlip || operation==LIFT_OP_sceVideoOutSubmitEopFlip || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffers || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload;
@@ -541,9 +570,23 @@ int lift_videoout_dispatch_op(unsigned operation,const char *name,const uint64_t
  const int experiment=lift_async_present_enabled();
  const int serialize=experiment && (operation==LIFT_OP_sceVideoOutOpen || operation==LIFT_OP_sceVideoOutClose || operation==LIFT_OP_sceVideoOutRegisterBuffers || operation==LIFT_OP_sceVideoOutUnregisterBuffers || operation==LIFT_OP_sceVideoOutSubmitChangeBufferAttribute || operation==LIFT_OP_sceVideoOutSubmitFlip || operation==LIFT_OP_sceVideoOutSubmitEopFlip || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffers || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload);
  if(serialize && lift_vc_is_cp_thread()){*ret=VO_E_INVALID_VALUE;if(diag_flip)lift_overlap_return(*ret);return 1;}
- if(serialize){lift_overlap_dependency(OV_GATE_BEGIN);pthread_mutex_lock(&admission);lift_overlap_event(OV_GATE_END,0);lift_async_present_drain();}
- lift_overlap_dependency(OV_VO_BEGIN);
- lift_mutex_lock(&g_vo_lock);lift_overlap_event(OV_VO_END,0);
+ if(serialize){
+  if(pthread_mutex_trylock(&admission)!=0){
+   lift_overlap_dependency(OV_GATE_BEGIN);
+   LiftMainWaitsScope adm_mw={0};lift_main_waits_enter(&adm_mw,LIFT_MW_VO);
+   pthread_mutex_lock(&admission);
+   lift_main_waits_leave(&adm_mw);lift_overlap_event(OV_GATE_END,0);
+  }
+  lift_async_present_drain();
+ }
+ const int query=vo_is_nonblocking_query(operation);
+ if(!lift_mutex_try_lock(&g_vo_lock)){
+  if(!query)lift_overlap_dependency(OV_VO_BEGIN);
+  LiftMainWaitsScope vo_mw={0};lift_main_waits_enter(&vo_mw,LIFT_MW_VO);
+  lift_mutex_lock(&g_vo_lock);
+  lift_main_waits_leave(&vo_mw);
+  if(!query)lift_overlap_event(OV_VO_END,0);
+ }
  int handled=videoout_dispatch_locked(name,a,ret,operation);
  lift_mutex_unlock(&g_vo_lock);
  if(serialize)pthread_mutex_unlock(&admission);
