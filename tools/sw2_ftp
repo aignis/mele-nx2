@@ -42,11 +42,10 @@ def sha256_file(path: Path) -> str:
 
 
 class PacedFTP(ftplib.FTP):
-    """Pace every control command, including commands hidden inside ftplib."""
+    """FTP control client without artificial inter-command delay."""
     last_command = 0.0
 
     def putcmd(self, line):
-        time.sleep(max(0.0, 1.0 - (time.monotonic() - self.last_command)))
         self.last_command = time.monotonic()
         return super().putcmd(line)
 
@@ -620,6 +619,56 @@ def cmd_archive(args):
     return 0
 
 
+def cmd_rename(args):
+    """Move one remote file to another /switch path via RNFR/RNTO; never deletes."""
+    source, dest = norm_remote(args.source), norm_remote(args.dest)
+    for path in (source, dest):
+        if not path.startswith('/switch') or path == '/switch' or any(c in path for c in ('\r', '\n', '\\')):
+            raise ValueError("rename only supports canonical /switch paths")
+    receipt = dict(source=source, destination=dest, renamed=False,
+                   t_start=datetime.datetime.now(datetime.timezone.utc).isoformat())
+    with ftp_connect(args.host, args.port, args.timeout) as ftp:
+        receipt['port'] = ftp.port
+        if posixpath.basename(source) not in list_entries(ftp, posixpath.dirname(source)):
+            raise ValueError("source missing: " + source)
+        mkdir_components(ftp, posixpath.dirname(dest))
+        if posixpath.basename(dest) in list_entries(ftp, posixpath.dirname(dest)):
+            raise ValueError("destination exists: " + dest)
+        cwd_components(ftp, posixpath.dirname(source))
+        ftp.rename(posixpath.basename(source), dest)
+    receipt['renamed'] = True
+    receipt['t_end'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    if args.receipt:
+        write_json(args.receipt, receipt)
+    print(f"RENAME {source} -> {dest}")
+    return 0
+
+
+def cmd_rmd_empty(args):
+    """RMD only empty /me1/runs/<build> directories after archiving (#912)."""
+    builds = []
+    for raw in args.build:
+        if '/' in raw or raw in ('.', '..') or not raw:
+            raise ValueError(f"Invalid build: {raw!r}")
+        builds.append(raw)
+    receipt = dict(host=args.host, results=[], complete=False)
+    with ftp_connect(args.host, args.port, args.timeout) as ftp:
+        receipt['port'] = ftp.port
+        for b in builds:
+            remote = '/me1/runs/' + b
+            entries = [e for e in list_entries(ftp, remote) if e not in ('.', '..')]
+            if entries:
+                receipt['results'].append(dict(remote=remote, removed=False, error=f'not empty ({len(entries)})'))
+                continue
+            ftp.cwd('/')
+            ftp.rmd(remote)
+            receipt['results'].append(dict(remote=remote, removed=True))
+    receipt['complete'] = all(r['removed'] for r in receipt['results'])
+    write_json(Path(args.receipt), receipt)
+    print(f"RMD-EMPTY removed={sum(r['removed'] for r in receipt['results'])}/{len(builds)} receipt={args.receipt}")
+    return 0 if receipt['complete'] else 3
+
+
 def cmd_archive_batch(args):
     """Archive multiple verified completed runs in one FTP connection (#739/#747)."""
     if not args.finished:
@@ -929,6 +978,11 @@ def cmd_self_test(_args):
             self.here = dest
         def pwd(self): return self.here
         def mkd(self, name): self.dirs.add(self.path(name))
+        def rmd(self, name):
+            target = self.path(name)
+            if any(posixpath.dirname(x) == target for x in (self.dirs | self.files.keys()) if x != target):
+                raise ftplib.error_perm('550 Directory not empty')
+            self.dirs.remove(target)
         def children(self):
             return sorted(x for x in self.dirs | self.files.keys()
                           if x != '/' and posixpath.dirname(x) == self.here)
@@ -998,6 +1052,16 @@ def cmd_self_test(_args):
                 raise AssertionError('archive collision allowed')
             except ValueError: pass
             checks.append('byte mismatch and archive collision refused')
+            ftp.dirs.add('/me1/runs/empty')
+            rmd_receipt = temp/'rmd-empty.json'
+            assert cmd_rmd_empty(build_parser().parse_args(['rmd-empty', 'empty', 'b', '--receipt', str(rmd_receipt)])) == 3
+            rmd_report = json.loads(rmd_receipt.read_text())
+            assert '/me1/runs/empty' not in ftp.dirs and '/me1/runs/b' in ftp.dirs
+            assert rmd_report['results'] == [
+                dict(remote='/me1/runs/empty', removed=True),
+                dict(remote='/me1/runs/b', removed=False, error='not empty (2)'),
+            ]
+            checks.append('rmd-empty removes empty build dir and refuses non-empty')
         delays = []
         attempts = []
         def unstable():
@@ -1010,8 +1074,8 @@ def cmd_self_test(_args):
             paced = PacedFTP()
             paced.last_command = 10
             paced.putcmd('NOOP')
-            sleep.assert_called_once_with(0.75)
-        checks.append('two retries maximum with 5 s wait; control command pacing >= 1 s')
+            sleep.assert_not_called()
+        checks.append('two retries maximum with 5 s wait; no 1 s control command pacing')
         ports, closed = [], []
         class ConnectFTP:
             def connect(self, host, port, timeout):
@@ -1259,11 +1323,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_arch.add_argument("--receipt")
     p_arch.set_defaults(func=cmd_archive)
 
+    p_ren = sub.add_parser("rename", help="Move one remote file within /switch via RNFR/RNTO; never deletes")
+    p_ren.add_argument("source")
+    p_ren.add_argument("dest")
+    p_ren.add_argument("--receipt")
+    p_ren.set_defaults(func=cmd_rename)
+
     p_ab = sub.add_parser("archive-batch", help="Archive multiple verified runs to /me1/runs-old/ in one FTP connection")
     p_ab.add_argument("--finished", action="store_true")
     p_ab.add_argument("--item", action="append", default=[], metavar="REMOTE=MANIFEST", help="Repeatable /me1/runs/<build>/<run>=<manifest.sha256.json>")
     p_ab.add_argument("--receipt", required=True)
     p_ab.set_defaults(func=cmd_archive_batch)
+
+    p_rd = sub.add_parser("rmd-empty", help="RMD empty /me1/runs/<build> dirs after archiving (never touches non-empty)")
+    p_rd.add_argument("build", nargs="+")
+    p_rd.add_argument("--receipt", required=True)
+    p_rd.set_defaults(func=cmd_rmd_empty)
 
     p_an = sub.add_parser("archive-nro-batch", help="Archive classified NROs to /switch/old in one FTP connection")
     p_an.add_argument("--name", action="append", default=[], metavar="BASENAME", help="Repeatable project NRO basename")
