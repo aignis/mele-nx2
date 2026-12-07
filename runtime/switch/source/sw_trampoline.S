@@ -200,11 +200,18 @@ _recomp_call_shim:
     ldr x16,[sp]
     add sp,sp,#16
 #endif
+#if defined(LIFT_DIAG_MAIN_CPU) && LIFT_DIAG_MAIN_CPU
+    mrs x9, cntpct_el0
+    stp x16, x9, [sp, #-16]!
+#endif
     mov x0, x28
     mov x1, x24
     mov x2, x23
     mov x3, x22
     blr x16
+#if defined(LIFT_DIAG_MAIN_CPU) && LIFT_DIAG_MAIN_CPU
+    ldp x16, x17, [sp], #16
+#endif
     tbz x29, #63, .Lfast_success
     cmn x0, #1
     b.ne .Lfast_success
@@ -239,6 +246,13 @@ _recomp_call_shim:
     b .Lfast_slow
 .Lfast_success:
     mov x19, x0
+#if defined(LIFT_DIAG_MAIN_CPU) && LIFT_DIAG_MAIN_CPU
+    and x0, x29, #0x7fffffffffffffff
+    mov x1, x16
+    mov x2, x17
+    mrs x3, cntpct_el0
+    bl lift_diag_main_cpu_fast_hle
+#endif
 #ifdef LIFT_CALL_DIAGNOSTICS
     bl lift_terminal_fast_leave
     bl lift_fast_count_local

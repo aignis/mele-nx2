@@ -13,6 +13,7 @@
 #endif
 #include "lift_wait_graph.h"
 #include "lift_hle_observer_impl.h"
+#include "lift_diag_main_cpu.inc"
 /* Dispatch layer for the lifted corpus, shared by the NRO and the host bench.
  * Replaces what runtime/bare/pd3_entry.c does around trampoline.S (not edited):
  *   host_shim_hit  : name resolution + hle_dispatch + visible HOST_HLE_CALL trace
@@ -204,7 +205,12 @@ static const char *resolve_name(const void *shim, uint64_t site, const char **ni
 
 extern void lift_hle_enter(void);
 extern void lift_hle_leave(void);
+#if LIFT_DIAG_MAIN_CPU
+static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *call,
+                                const char **out_name, LiftDiagSubsys *out_subsys);
+#else
 static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *call);
+#endif
 /* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site.  The depth counter tells the dispatch
  * quota (lift_threads.c) that this fiber is inside an HLE and must not be preempted by it. */
 void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
@@ -219,7 +225,16 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
     lift_hle_observer_enter(me1_current_slot(), (uint64_t)(uintptr_t)shim, site, &observed);
 #endif
     lift_hle_enter();
+#if LIFT_DIAG_MAIN_CPU
+    LiftDiagHleFrame diag_frame;
+    const char *diag_name = NULL;
+    LiftDiagSubsys diag_subsys = LIFT_DIAG_SUBSYS_REST;
+    lift_diag_main_cpu_hle_enter(&diag_frame);
+    host_shim_hit_inner(shim, site, call, &diag_name, &diag_subsys);
+    lift_diag_main_cpu_hle_leave(&diag_frame, site, diag_name, diag_subsys);
+#else
     host_shim_hit_inner(shim, site, call);
+#endif
     lift_hle_leave();
     lift_partial_leave();
 #ifdef LIFT_WG_ENABLED
@@ -230,7 +245,12 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
     lift_hle_observer_leave(&observed);
 #endif
 }
+#if LIFT_DIAG_MAIN_CPU
+static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *call,
+                                const char **out_name, LiftDiagSubsys *out_subsys) {
+#else
 static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *call) {
+#endif
     const uint64_t *A = call->args;
     const char *nid = "?";
     static _Thread_local uint64_t nc_site[4096];
@@ -242,6 +262,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
            F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024, F_AUDIO_EVENT = 2048 };
     static _Thread_local unsigned short nc_flags[4096];
     static _Thread_local LiftHleRoute nc_route[4096];
+#if LIFT_DIAG_MAIN_CPU
+    static _Thread_local unsigned char nc_subsys[4096];
+#endif
 #ifdef ME1_AUDIO
     static _Thread_local unsigned short nc_audio[4096];
     static _Thread_local unsigned char nc_audio_timing[4096];
@@ -287,8 +310,15 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         else if((operation=lift_equeue_resolve(name))) route.provider=lift_equeue_dispatch_op;
         /* All resolvers share the immutable operation namespace. */
         nc_route[h]=route;
+#if LIFT_DIAG_MAIN_CPU
+        nc_subsys[h] = (unsigned char)lift_diag_main_cpu_classify(name);
+#endif
         nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid; nc_flags[h] = (unsigned short)fl;
     }
+#if LIFT_DIAG_MAIN_CPU
+    if (out_name) *out_name = name;
+    if (out_subsys) *out_subsys = (LiftDiagSubsys)nc_subsys[h];
+#endif
 #ifdef ME1_AUDIO
     const unsigned audio_index = nc_audio[h];
     const unsigned audio_timing_op = nc_audio_timing[h];
@@ -572,3 +602,29 @@ int lift_patch_imports(void) {
 }
 
 const char *lift_terminal_resolve_fast(uint64_t site) {const char *name=me1_name_for(site);if(name)return name;const Me1Import *imp=me1_import_by_entry(site);return imp?imp->resolved_name:NULL;}
+
+#if LIFT_DIAG_MAIN_CPU
+void lift_diag_main_cpu_fast_hle(uint64_t site, const void *fn_ptr,
+                                 uint64_t t0, uint64_t t1) {
+    const char *name = NULL;
+    LiftDiagSubsys subsys = LIFT_DIAG_SUBSYS_REST;
+    if (fn_ptr == (const void *)lift_fast_memcpy) { name = "memcpy"; subsys = LIFT_DIAG_SUBSYS_MEMORY; }
+    else if (fn_ptr == (const void *)lift_fast_memmove) { name = "memmove"; subsys = LIFT_DIAG_SUBSYS_MEMORY; }
+    else if (fn_ptr == (const void *)lift_fast_memset) { name = "memset"; subsys = LIFT_DIAG_SUBSYS_MEMORY; }
+    else if (fn_ptr == (const void *)lift_fast_memcmp) { name = "memcmp"; subsys = LIFT_DIAG_SUBSYS_MEMORY; }
+    else if (fn_ptr == (const void *)lift_fast_heap_malloc) { name = "malloc"; subsys = LIFT_DIAG_SUBSYS_MEMORY; }
+    else if (fn_ptr == (const void *)lift_fast_heap_free) { name = "free"; subsys = LIFT_DIAG_SUBSYS_MEMORY; }
+    else if (fn_ptr == (const void *)lift_fast_heap_realloc) { name = "realloc"; subsys = LIFT_DIAG_SUBSYS_MEMORY; }
+    else if (fn_ptr == (const void *)lift_fast_heap_calloc) { name = "calloc"; subsys = LIFT_DIAG_SUBSYS_MEMORY; }
+    else if (fn_ptr == (const void *)lift_fast_threadid) { name = "scePthreadGetthreadid"; subsys = LIFT_DIAG_SUBSYS_SYNC_THREADS; }
+    else if (fn_ptr == (const void *)lift_fast_timecounter) { name = "sceKernelGetProcessTimeCounter"; subsys = LIFT_DIAG_SUBSYS_REST; }
+    else if (fn_ptr == (const void *)lift_fast_strlen) { name = "strlen"; subsys = LIFT_DIAG_SUBSYS_REST; }
+    else if (fn_ptr == (const void *)lift_fast_wcslen) { name = "wcslen"; subsys = LIFT_DIAG_SUBSYS_REST; }
+    else if (fn_ptr == (const void *)lift_fast_wcscmp) { name = "wcscmp"; subsys = LIFT_DIAG_SUBSYS_REST; }
+    else {
+        name = lift_terminal_resolve_fast(site);
+        subsys = lift_diag_main_cpu_classify(name);
+    }
+    lift_diag_record_fast_resolved(site, name, subsys, t0, t1);
+}
+#endif
