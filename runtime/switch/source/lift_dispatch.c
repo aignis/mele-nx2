@@ -259,7 +259,8 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     /* perf1: everything that depends only on the name is decided once per call site (cache miss) instead of
      * strcmp/strstr chains on every HLE crossing. */
     enum { F_STK = 1, F_PEXIT = 2, F_SEMADEL = 4, F_USLEEP = 8, F_WAIT = 16, F_SYNC = 32,
-           F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024, F_AUDIO_EVENT = 2048 };
+           F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024,
+           F_AUDIO_EVENT = 2048, F_MATH = 4096 };
     static _Thread_local unsigned short nc_flags[4096];
     static _Thread_local LiftHleRoute nc_route[4096];
 #if LIFT_DIAG_MAIN_CPU
@@ -304,10 +305,13 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         hle_resolve_route(name,&route);
         extern unsigned lift_heap_resolve(const char *) __attribute__((weak));
         extern int lift_heap_dispatch_op(unsigned,const char *,const uint64_t *,uint64_t *) __attribute__((weak));
+        extern unsigned me1_math_resolve(const char *) __attribute__((weak));
+        extern int me1_math_dispatch_op(unsigned,const uint64_t *,uint64_t *,uint64_t,LiftHleResult *) __attribute__((weak));
         unsigned operation;
         if(lift_heap_resolve && lift_heap_dispatch_op && (operation=lift_heap_resolve(name))) route.provider=lift_heap_dispatch_op;
         else if((operation=lift_videoout_resolve(name))) route.provider=lift_videoout_dispatch_op;
         else if((operation=lift_equeue_resolve(name))) route.provider=lift_equeue_dispatch_op;
+        else if(me1_math_resolve && me1_math_dispatch_op && me1_math_resolve(name)) fl |= F_MATH;
         /* All resolvers share the immutable operation namespace. */
         nc_route[h]=route;
 #if LIFT_DIAG_MAIN_CPU
@@ -408,7 +412,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         uint64_t vo_ret;
         /* malloc family: lift_heap.c (split/coalescing allocator) in front of bare's bump+first-fit heap */
         extern int me1_sema_delete(int);
+        extern int me1_math_dispatch_op(unsigned,const uint64_t *,uint64_t *,uint64_t,LiftHleResult *) __attribute__((weak));
         if (fl & F_SEMADEL) call->result.value = me1_sema_delete((int)A[5]) ? 0x80020003u : 0;
+        else if ((fl & F_MATH) && me1_math_dispatch_op && me1_math_dispatch_op(route.operation, A, &vo_ret, LIFT_GUEST_SIZE, &call->result)) call->result.value = vo_ret;
         else if (route.provider && route.provider(route.operation,name,A,&vo_ret)) call->result.value=vo_ret;
         else call->result.value = hle_dispatch_route(name,A,&call->result,&route);
     }
@@ -516,6 +522,15 @@ extern uint64_t lift_fast_strlen(uint8_t *,uint64_t,uint64_t,uint64_t);
 extern uint64_t lift_fast_wcslen(uint8_t *,uint64_t,uint64_t,uint64_t);
 extern uint64_t lift_fast_heap_realloc(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
 extern uint64_t lift_fast_heap_calloc(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern uint64_t lift_fast_towctrans(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern uint64_t lift_fast_towlower(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern uint64_t lift_fast_towupper(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern uint64_t lift_fast_pthread_mutex_lock(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern uint64_t lift_fast_pthread_mutex_unlock(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern uint64_t lift_fast_pthread_mutex_trylock(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern uint64_t lift_fast_sce_mutex_lock(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern uint64_t lift_fast_sce_mutex_unlock(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern uint64_t lift_fast_sce_mutex_trylock(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
 #define FAST_TABLE_SIZE 8192u
 uintptr_t lift_fast_tbl[FAST_TABLE_SIZE];
 uint64_t lift_fast_plt_base, lift_fast_tbl_count;
@@ -559,6 +574,15 @@ static void lift_fast_init(void) {
         else if (tier2 && !strcmp(m->resolved_name,"memcmp")) f=lift_fast_memcmp;
         else if (tier2 && !strcmp(m->resolved_name,"strlen")) {f=lift_fast_strlen; heap=1;}
         else if (tier2 && !strcmp(m->resolved_name,"wcslen")) f=lift_fast_wcslen;
+        else if (tier2 && (!strcmp(m->resolved_name,"_Towctrans") || !strcmp(m->resolved_name,"towctrans"))) f=lift_fast_towctrans;
+        else if (tier2 && !strcmp(m->resolved_name,"towlower")) f=lift_fast_towlower;
+        else if (tier2 && !strcmp(m->resolved_name,"towupper")) f=lift_fast_towupper;
+        else if (tier2 && (!strcmp(m->resolved_name,"pthread_mutex_lock") || !strcmp(m->resolved_name,"pthread_MutexLock"))) {f=lift_fast_pthread_mutex_lock; heap=1;}
+        else if (tier2 && (!strcmp(m->resolved_name,"pthread_mutex_unlock") || !strcmp(m->resolved_name,"pthread_MutexUnlock"))) {f=lift_fast_pthread_mutex_unlock; heap=1;}
+        else if (tier2 && (!strcmp(m->resolved_name,"pthread_mutex_trylock") || !strcmp(m->resolved_name,"pthread_MutexTrylock"))) {f=lift_fast_pthread_mutex_trylock; heap=1;}
+        else if (tier2 && (!strcmp(m->resolved_name,"scePthreadMutexLock") || !strcmp(m->resolved_name,"scePthreadmutex_lock"))) {f=lift_fast_sce_mutex_lock; heap=1;}
+        else if (tier2 && (!strcmp(m->resolved_name,"scePthreadMutexUnlock") || !strcmp(m->resolved_name,"scePthreadmutex_unlock"))) {f=lift_fast_sce_mutex_unlock; heap=1;}
+        else if (tier2 && (!strcmp(m->resolved_name,"scePthreadMutexTrylock") || !strcmp(m->resolved_name,"scePthreadmutex_trylock"))) {f=lift_fast_sce_mutex_trylock; heap=1;}
         if (f && !((uintptr_t)f & 3)) lift_fast_tbl[index]=(uintptr_t)f|heap;
         if (index+1>lift_fast_tbl_count) lift_fast_tbl_count=index+1;
     }
@@ -621,6 +645,15 @@ void lift_diag_main_cpu_fast_hle(uint64_t site, const void *fn_ptr,
     else if (fn_ptr == (const void *)lift_fast_strlen) { name = "strlen"; subsys = LIFT_DIAG_SUBSYS_REST; }
     else if (fn_ptr == (const void *)lift_fast_wcslen) { name = "wcslen"; subsys = LIFT_DIAG_SUBSYS_REST; }
     else if (fn_ptr == (const void *)lift_fast_wcscmp) { name = "wcscmp"; subsys = LIFT_DIAG_SUBSYS_REST; }
+    else if (fn_ptr == (const void *)lift_fast_towctrans) { name = "_Towctrans"; subsys = LIFT_DIAG_SUBSYS_REST; }
+    else if (fn_ptr == (const void *)lift_fast_towlower) { name = "towlower"; subsys = LIFT_DIAG_SUBSYS_REST; }
+    else if (fn_ptr == (const void *)lift_fast_towupper) { name = "towupper"; subsys = LIFT_DIAG_SUBSYS_REST; }
+    else if (fn_ptr == (const void *)lift_fast_pthread_mutex_lock) { name = "pthread_mutex_lock"; subsys = LIFT_DIAG_SUBSYS_SYNC_THREADS; }
+    else if (fn_ptr == (const void *)lift_fast_pthread_mutex_unlock) { name = "pthread_mutex_unlock"; subsys = LIFT_DIAG_SUBSYS_SYNC_THREADS; }
+    else if (fn_ptr == (const void *)lift_fast_pthread_mutex_trylock) { name = "pthread_mutex_trylock"; subsys = LIFT_DIAG_SUBSYS_SYNC_THREADS; }
+    else if (fn_ptr == (const void *)lift_fast_sce_mutex_lock) { name = "scePthreadMutexLock"; subsys = LIFT_DIAG_SUBSYS_SYNC_THREADS; }
+    else if (fn_ptr == (const void *)lift_fast_sce_mutex_unlock) { name = "scePthreadMutexUnlock"; subsys = LIFT_DIAG_SUBSYS_SYNC_THREADS; }
+    else if (fn_ptr == (const void *)lift_fast_sce_mutex_trylock) { name = "scePthreadMutexTrylock"; subsys = LIFT_DIAG_SUBSYS_SYNC_THREADS; }
     else {
         name = lift_terminal_resolve_fast(site);
         subsys = lift_diag_main_cpu_classify(name);

@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "lift_videocore_invalidate.h"
+#include "lift_sync_fast.h"
 
 #define FAST_GUEST_SIZE UINT64_C(0xe0000000)
 extern unsigned hle_guard_hits;
@@ -55,6 +56,8 @@ uint64_t lift_fast_threadid(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
     if (!me1_current_slot) return UINT64_MAX;
     uint64_t id=(uint64_t)(0x100+me1_current_slot()); TIER2_COUNT(0); return id;
 }
+extern uint64_t me1_sync_state[] __attribute__((weak));
+
 uint64_t lift_fast_timecounter(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
     (void)g;(void)a;(void)b;(void)c;
     if (!me1_time_yield || !lift_hle_enter || !lift_hle_leave) return UINT64_MAX;
@@ -62,10 +65,63 @@ uint64_t lift_fast_timecounter(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
     uint64_t value;
 #if defined(__SWITCH__)
     __asm__ volatile("mrs %0, cntpct_el0" : "=r"(value));
-#else
+#elif defined(__aarch64__)
     __asm__ volatile("mrs %0, cntvct_el0" : "=r"(value));
+#else
+    value = 0;
 #endif
     me1_time_yield(value); lift_hle_leave(); TIER2_COUNT(1); return value;
+}
+
+uint64_t lift_fast_towctrans(uint8_t *g, uint64_t rdi, uint64_t rsi, uint64_t rdx) {
+    (void)g; (void)rdx;
+    return lift_fast_towctrans_eval(rdi, rsi);
+}
+uint64_t lift_fast_towlower(uint8_t *g, uint64_t rdi, uint64_t rsi, uint64_t rdx) {
+    (void)g; (void)rsi; (void)rdx;
+    return lift_fast_towctrans_eval(rdi, 1u);
+}
+uint64_t lift_fast_towupper(uint8_t *g, uint64_t rdi, uint64_t rsi, uint64_t rdx) {
+    (void)g; (void)rsi; (void)rdx;
+    return lift_fast_towctrans_eval(rdi, 2u);
+}
+
+static inline uint64_t lift_fast_mutex_lock_common(uint8_t *g, uint64_t rdi) {
+    if (!me1_current_slot) return UINT64_MAX;
+    return lift_fast_mutex_lock_state(me1_sync_state, (int32_t)me1_current_slot(), g, FAST_GUEST_SIZE, rdi);
+}
+static inline uint64_t lift_fast_mutex_unlock_common(uint8_t *g, uint64_t rdi) {
+    if (!me1_current_slot) return UINT64_MAX;
+    return lift_fast_mutex_unlock_state(me1_sync_state, (int32_t)me1_current_slot(), g, FAST_GUEST_SIZE, rdi);
+}
+static inline uint64_t lift_fast_mutex_trylock_common(uint8_t *g, uint64_t rdi, uint64_t ebusy) {
+    if (!me1_current_slot) return UINT64_MAX;
+    return lift_fast_mutex_trylock_state(me1_sync_state, (int32_t)me1_current_slot(), g, FAST_GUEST_SIZE, rdi, ebusy);
+}
+
+uint64_t lift_fast_pthread_mutex_lock(uint8_t *g, uint64_t rdi, uint64_t rsi, uint64_t rdx) {
+    (void)rsi; (void)rdx;
+    return lift_fast_mutex_lock_common(g, rdi);
+}
+uint64_t lift_fast_pthread_mutex_unlock(uint8_t *g, uint64_t rdi, uint64_t rsi, uint64_t rdx) {
+    (void)rsi; (void)rdx;
+    return lift_fast_mutex_unlock_common(g, rdi);
+}
+uint64_t lift_fast_pthread_mutex_trylock(uint8_t *g, uint64_t rdi, uint64_t rsi, uint64_t rdx) {
+    (void)rsi; (void)rdx;
+    return lift_fast_mutex_trylock_common(g, rdi, 16u);
+}
+uint64_t lift_fast_sce_mutex_lock(uint8_t *g, uint64_t rdi, uint64_t rsi, uint64_t rdx) {
+    (void)rsi; (void)rdx;
+    return lift_fast_mutex_lock_common(g, rdi);
+}
+uint64_t lift_fast_sce_mutex_unlock(uint8_t *g, uint64_t rdi, uint64_t rsi, uint64_t rdx) {
+    (void)rsi; (void)rdx;
+    return lift_fast_mutex_unlock_common(g, rdi);
+}
+uint64_t lift_fast_sce_mutex_trylock(uint8_t *g, uint64_t rdi, uint64_t rsi, uint64_t rdx) {
+    (void)rsi; (void)rdx;
+    return lift_fast_mutex_trylock_common(g, rdi, 0x80020010ull);
 }
 uint64_t lift_fast_memcmp(uint8_t *g,uint64_t a,uint64_t b,uint64_t n) {
     TIER2_COUNT(4);

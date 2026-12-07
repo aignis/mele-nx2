@@ -306,44 +306,89 @@ unsigned me1_math_resolve(const char *name) {
     return LIFT_OP_UNKNOWN;
 }
 
-/* Returns 1 when `name` is a math import it handled; *ret is the integer return (RAX). */
+static uint32_t mth_fmodf_bits(uint32_t ux, uint32_t uy) {
+    uint32_t ax = ux & 0x7fffffffu, ay = uy & 0x7fffffffu;
+    if (ay == 0u || ax >= 0x7f800000u || ay > 0x7f800000u) return 0x7fc00000u;
+    if (ax < ay) return ux;
+    if (ax == ay) return ux & 0x80000000u;
+    uint32_t ex = ax >> 23, ey = ay >> 23;
+    if (ex != 0u && ey != 0u && (ex - ey) <= 24u) {
+        double ax_d = (double)bits2f(ax), ay_d = (double)bits2f(ay);
+        uint32_t q = (uint32_t)(ax_d / ay_d);
+        double r = ax_d - (double)q * ay_d;
+        if (r < 0.0) r += ay_d;
+        else if (r >= ay_d) r -= ay_d;
+        return (ux & 0x80000000u) | f2bits((float)r);
+    }
+    return f2bits((float)mth_fmod((double)bits2f(ux), (double)bits2f(uy)));
+}
+
+/* Returns 1 when `operation` is a math import it handled; *ret is the integer return (RAX). */
 int me1_math_dispatch_op(unsigned operation, const uint64_t *a, uint64_t *ret, uint64_t gsize, LiftHleResult *result) {
     const uint64_t rdi = a[5], rsi = a[4];
-    double x0 = bits2d(a[22]), x1 = bits2d(a[24]);
-    float f0 = bits2f((uint32_t)a[22]), f1 = bits2f((uint32_t)a[24]);
     int is_f = 0;
     double r = 0;
     *ret = 0;
-#define EQ(s) (operation == LIFT_OP_##s)
-#define D1(nm, fn) if (EQ(nm)) { r = fn(x0); goto out_d; } if (EQ(nm##f)) { r = fn((double)f0); is_f = 1; goto out_d; }
-    D1(sin, mth_sin) D1(cos, mth_cos) D1(tan, mth_tan) D1(asin, mth_asin)
-    D1(acos, mth_acos) D1(atan, mth_atan) D1(exp, mth_exp) D1(log, mth_log)
-    D1(log10, mth_log10) D1(sqrt, mth_sqrt) D1(floor, m_floor) D1(round, m_round)
-    D1(trunc, m_trunc)
-    if (EQ(atan2)) { r = mth_atan2(x0, x1); goto out_d; }
-    if (EQ(atan2f)) { r = mth_atan2(f0, f1); is_f = 1; goto out_d; }
-    if (EQ(pow)) { r = mth_pow(x0, x1); goto out_d; }
-    if (EQ(powf)) { r = mth_pow(f0, f1); is_f = 1; goto out_d; }
-    if (EQ(fmod)) { r = mth_fmod(x0, x1); goto out_d; }
-    if (EQ(fmodf)) { r = mth_fmod(f0, f1); is_f = 1; goto out_d; }
-    if (EQ(exp2f)) { r = mth_exp((double)f0 * M_LN2_); is_f = 1; goto out_d; }
-    if (EQ(exp2)) { r = mth_exp(x0 * M_LN2_); goto out_d; }
-    if (EQ(ceil)) { r = -m_floor(-x0); goto out_d; }
-    if (EQ(ceilf)) { r = -m_floor(-(double)f0); is_f = 1; goto out_d; }
-    if (EQ(fabs)) { r = m_fabs(x0); goto out_d; }
-    if (EQ(fabsf)) { r = m_fabs(f0); is_f = 1; goto out_d; }
-    if (EQ(ldexp)) { r = m_ldexp(x0, (int)(int32_t)rdi); goto out_d; }
-    if (EQ(ldexpf)) { r = m_ldexp(f0, (int)(int32_t)rdi); is_f = 1; goto out_d; }
-    if (EQ(frexp) || EQ(frexpf)) {
+    switch (operation) {
+    case LIFT_OP___isnanf:    *ret = ((uint32_t)a[22] & 0x7fffffffu) > 0x7f800000u; return 1;
+    case LIFT_OP___isfinitef: *ret = ((uint32_t)a[22] & 0x7f800000u) != 0x7f800000u; return 1;
+    case LIFT_OP___isnan:     *ret = (a[22] & 0x7fffffffffffffffull) > 0x7ff0000000000000ull; return 1;
+    case LIFT_OP___isfinite:  *ret = (a[22] & 0x7ff0000000000000ull) != 0x7ff0000000000000ull; return 1;
+    case LIFT_OP_fmodf:
+        result->fp_bits = (uint64_t)mth_fmodf_bits((uint32_t)a[22], (uint32_t)a[24]);
+        result->fp_set = 1;
+        return 1;
+    case LIFT_OP_fmod:   r = mth_fmod(bits2d(a[22]), bits2d(a[24])); goto out_d;
+    case LIFT_OP_sin:    r = mth_sin(bits2d(a[22])); goto out_d;
+    case LIFT_OP_sinf:   r = mth_sin((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_cos:    r = mth_cos(bits2d(a[22])); goto out_d;
+    case LIFT_OP_cosf:   r = mth_cos((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_tan:    r = mth_tan(bits2d(a[22])); goto out_d;
+    case LIFT_OP_tanf:   r = mth_tan((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_asin:   r = mth_asin(bits2d(a[22])); goto out_d;
+    case LIFT_OP_asinf:  r = mth_asin((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_acos:   r = mth_acos(bits2d(a[22])); goto out_d;
+    case LIFT_OP_acosf:  r = mth_acos((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_atan:   r = mth_atan(bits2d(a[22])); goto out_d;
+    case LIFT_OP_atanf:  r = mth_atan((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_exp:    r = mth_exp(bits2d(a[22])); goto out_d;
+    case LIFT_OP_expf:   r = mth_exp((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_log:    r = mth_log(bits2d(a[22])); goto out_d;
+    case LIFT_OP_logf:   r = mth_log((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_log10:  r = mth_log10(bits2d(a[22])); goto out_d;
+    case LIFT_OP_log10f: r = mth_log10((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_sqrt:   r = mth_sqrt(bits2d(a[22])); goto out_d;
+    case LIFT_OP_sqrtf:  r = mth_sqrt((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_floor:  r = m_floor(bits2d(a[22])); goto out_d;
+    case LIFT_OP_floorf: r = m_floor((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_round:  r = m_round(bits2d(a[22])); goto out_d;
+    case LIFT_OP_roundf: r = m_round((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_trunc:  r = m_trunc(bits2d(a[22])); goto out_d;
+    case LIFT_OP_truncf: r = m_trunc((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_atan2:  r = mth_atan2(bits2d(a[22]), bits2d(a[24])); goto out_d;
+    case LIFT_OP_atan2f: r = mth_atan2((double)bits2f((uint32_t)a[22]), (double)bits2f((uint32_t)a[24])); is_f = 1; goto out_d;
+    case LIFT_OP_pow:    r = mth_pow(bits2d(a[22]), bits2d(a[24])); goto out_d;
+    case LIFT_OP_powf:   r = mth_pow((double)bits2f((uint32_t)a[22]), (double)bits2f((uint32_t)a[24])); is_f = 1; goto out_d;
+    case LIFT_OP_exp2f:  r = mth_exp((double)bits2f((uint32_t)a[22]) * M_LN2_); is_f = 1; goto out_d;
+    case LIFT_OP_exp2:   r = mth_exp(bits2d(a[22]) * M_LN2_); goto out_d;
+    case LIFT_OP_ceil:   r = -m_floor(-bits2d(a[22])); goto out_d;
+    case LIFT_OP_ceilf:  r = -m_floor(-(double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_fabs:   r = m_fabs(bits2d(a[22])); goto out_d;
+    case LIFT_OP_fabsf:  r = m_fabs((double)bits2f((uint32_t)a[22])); is_f = 1; goto out_d;
+    case LIFT_OP_ldexp:  r = m_ldexp(bits2d(a[22]), (int)(int32_t)rdi); goto out_d;
+    case LIFT_OP_ldexpf: r = m_ldexp((double)bits2f((uint32_t)a[22]), (int)(int32_t)rdi); is_f = 1; goto out_d;
+    case LIFT_OP_frexp:
+    case LIFT_OP_frexpf: {
         int e;
-        is_f = EQ(frexpf);
-        r = m_frexp(is_f ? (double)f0 : x0, &e);
+        is_f = (operation == LIFT_OP_frexpf);
+        r = m_frexp(is_f ? (double)bits2f((uint32_t)a[22]) : bits2d(a[22]), &e);
         if (rdi && rdi + 4 <= gsize) *(int32_t *)(void *)(guest + rdi) = e;
         goto out_d;
     }
-    if (EQ(modf) || EQ(modff)) {
-        is_f = EQ(modff);
-        double v = is_f ? (double)f0 : x0, ip = m_trunc(v);
+    case LIFT_OP_modf:
+    case LIFT_OP_modff: {
+        is_f = (operation == LIFT_OP_modff);
+        double v = is_f ? (double)bits2f((uint32_t)a[22]) : bits2d(a[22]), ip = m_trunc(v);
         if (rdi) {
             if (is_f && rdi + 4 <= gsize) *(uint32_t *)(void *)(guest + rdi) = f2bits((float)ip);
             if (!is_f && rdi + 8 <= gsize) *(uint64_t *)(void *)(guest + rdi) = d2bits(ip);
@@ -351,9 +396,10 @@ int me1_math_dispatch_op(unsigned operation, const uint64_t *a, uint64_t *ret, u
         r = m_isinf(v) ? 0 : v - ip;
         goto out_d;
     }
-    if (EQ(sincos) || EQ(sincosf)) {
-        is_f = EQ(sincosf);
-        double v = is_f ? (double)f0 : x0, s = mth_sin(v), c = mth_cos(v);
+    case LIFT_OP_sincos:
+    case LIFT_OP_sincosf: {
+        is_f = (operation == LIFT_OP_sincosf);
+        double v = is_f ? (double)bits2f((uint32_t)a[22]) : bits2d(a[22]), s = mth_sin(v), c = mth_cos(v);
         if (is_f) {
             if (rdi && rdi + 4 <= gsize) *(uint32_t *)(void *)(guest + rdi) = f2bits((float)s);
             if (rsi && rsi + 4 <= gsize) *(uint32_t *)(void *)(guest + rsi) = f2bits((float)c);
@@ -363,23 +409,22 @@ int me1_math_dispatch_op(unsigned operation, const uint64_t *a, uint64_t *ret, u
         }
         return 1;   /* void */
     }
-    if (EQ(__isnanf)) { *ret = f0 != f0; return 1; }
-    if (EQ(__isfinitef)) { *ret = !(f0 != f0) && !m_isinf(f0); return 1; }
-    if (EQ(__isnan)) { *ret = m_isnan(x0); return 1; }
-    if (EQ(__isfinite)) { *ret = !m_isnan(x0) && !m_isinf(x0); return 1; }
-    if (EQ(atof)) { r = m_strtod(rdi, 0, 0, gsize); goto out_d; }
-    if (EQ(strtod) || EQ(wcstod) || EQ(strtof)) {
+    case LIFT_OP_atof: r = m_strtod(rdi, 0, 0, gsize); goto out_d;
+    case LIFT_OP_strtod:
+    case LIFT_OP_wcstod:
+    case LIFT_OP_strtof: {
         uint64_t end = 0;
-        r = m_strtod(rdi, EQ(wcstod), &end, gsize);
+        r = m_strtod(rdi, operation == LIFT_OP_wcstod, &end, gsize);
         if (rsi && rsi + 8 <= gsize) *(uint64_t *)(void *)(guest + rsi) = end;
-        if (EQ(strtof)) is_f = 1;
+        if (operation == LIFT_OP_strtof) is_f = 1;
         goto out_d;
     }
-    if (EQ(abs)) { int32_t v = (int32_t)rdi; *ret = (uint32_t)(v < 0 ? -v : v); return 1; }
-    if (EQ(labs) || EQ(llabs)) { int64_t v = (int64_t)rdi; *ret = (uint64_t)(v < 0 ? -v : v); return 1; }
-    return 0;
-#undef D1
-#undef EQ
+    case LIFT_OP_abs:   { int32_t v = (int32_t)rdi; *ret = (uint32_t)(v < 0 ? -v : v); return 1; }
+    case LIFT_OP_labs:
+    case LIFT_OP_llabs: { int64_t v = (int64_t)rdi; *ret = (uint64_t)(v < 0 ? -v : v); return 1; }
+    default:
+        return 0;
+    }
 out_d:
     result->fp_bits = is_f ? (uint64_t)f2bits((float)r) : d2bits(r);
     result->fp_set = 1;

@@ -489,4 +489,18 @@ static int dispatch(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*
  *r=0x8002002d;return 1;
 }
 
-int lift_savedata_hle(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*r){if(!n||!a||!g||!r)return 0;pthread_mutex_lock(&mutex);int handled=dispatch(n,a,g,s,r);pthread_mutex_unlock(&mutex);return handled;}
+static int is_savedata_or_kernel_io(const char *n) {
+ if (!n || n[0] != 's' || n[1] != 'c' || n[2] != 'e') return 0;
+ if (!strncmp(n + 3, "SaveData", 8)) return 1;
+ if (!strncmp(n + 3, "Kernel", 6)) {
+  const char *k = n + 9;
+  return !strcmp(k, "Stat") || !strcmp(k, "Open") || !strcmp(k, "Read") || !strcmp(k, "Write") ||
+         !strcmp(k, "Close") || !strcmp(k, "Lseek") || !strcmp(k, "Fsync");
+ }
+ return 0;
+}
+
+int lift_savedata_hle(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*r){
+ if(!is_savedata_or_kernel_io(n)||!a||!g||!r)return 0;
+ pthread_mutex_lock(&mutex);int handled=dispatch(n,a,g,s,r);pthread_mutex_unlock(&mutex);return handled;
+}
