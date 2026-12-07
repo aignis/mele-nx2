@@ -163,6 +163,9 @@ struct State {
     uint64_t unmatched_count = 0;
     uint64_t start_wall_ticks = 0;
     uint64_t end_wall_ticks = 0;
+    std::atomic<uint64_t> reset_req_seq{0};
+    std::atomic<uint64_t> reset_ack_seq{0};
+    std::atomic<uint64_t> reset_wall_ticks{0};
     Entry entries[kMaxScopes]{};
     Frame stack[kMaxDepth]{};
 };
@@ -214,7 +217,7 @@ inline void BindCpThread() noexcept {
     }
 }
 
-inline void Reset() noexcept {
+inline void ResetStorageNow(uint64_t start_ticks) noexcept {
     g_state.finalized.store(0, std::memory_order_relaxed);
     g_state.stack_depth = 0;
     g_state.draws = 0;
@@ -222,26 +225,63 @@ inline void Reset() noexcept {
     g_state.submits = 0;
     g_state.overflow_count = 0;
     g_state.unmatched_count = 0;
-    g_state.start_wall_ticks = g_state.cp_thread_bound.load(std::memory_order_relaxed) ? ReadTicks() : 0;
+    g_state.start_wall_ticks = start_ticks;
     g_state.end_wall_ticks = 0;
     for (auto& e : g_state.entries) { e = Entry{}; }
     for (auto& f : g_state.stack) { f = Frame{}; }
 }
 
+inline void DrainPendingReset() noexcept {
+    const uint64_t req = g_state.reset_req_seq.load(std::memory_order_acquire);
+    if (req != g_state.reset_ack_seq.load(std::memory_order_relaxed)) {
+        const uint64_t start_t =
+            g_state.cp_thread_bound.load(std::memory_order_relaxed) ? ReadTicks() : 0;
+        ResetStorageNow(start_t);
+        g_state.reset_ack_seq.store(req, std::memory_order_release);
+    }
+}
+
+inline void RequestReset() noexcept {
+    g_state.reset_wall_ticks.store(ReadTicks(), std::memory_order_relaxed);
+    g_state.reset_req_seq.fetch_add(1, std::memory_order_release);
+}
+
+inline void Reset() noexcept {
+    if (!g_state.cp_thread_bound.load(std::memory_order_acquire) ||
+        (tls_is_cp_thread && g_state.stack_depth == 0)) {
+        const uint64_t req = g_state.reset_req_seq.fetch_add(1, std::memory_order_acq_rel) + 1;
+        const uint64_t start_t =
+            g_state.cp_thread_bound.load(std::memory_order_relaxed) ? ReadTicks() : 0;
+        ResetStorageNow(start_t);
+        g_state.reset_ack_seq.store(req, std::memory_order_release);
+        return;
+    }
+    RequestReset();
+}
+
 inline void RecordDraw() noexcept {
-    if (tls_is_cp_thread && g_state.enabled.load(std::memory_order_relaxed)) {
+    if (g_state.enabled.load(std::memory_order_relaxed) && tls_is_cp_thread) {
+        if (g_state.stack_depth == 0) {
+            DrainPendingReset();
+        }
         ++g_state.draws;
     }
 }
 
 inline void RecordDispatch() noexcept {
-    if (tls_is_cp_thread && g_state.enabled.load(std::memory_order_relaxed)) {
+    if (g_state.enabled.load(std::memory_order_relaxed) && tls_is_cp_thread) {
+        if (g_state.stack_depth == 0) {
+            DrainPendingReset();
+        }
         ++g_state.dispatches;
     }
 }
 
 inline void RecordSubmit() noexcept {
-    if (tls_is_cp_thread && g_state.enabled.load(std::memory_order_relaxed)) {
+    if (g_state.enabled.load(std::memory_order_relaxed) && tls_is_cp_thread) {
+        if (g_state.stack_depth == 0) {
+            DrainPendingReset();
+        }
         ++g_state.submits;
     }
 }
@@ -249,8 +289,11 @@ inline void RecordSubmit() noexcept {
 class Scope {
 public:
     explicit Scope(ScopeId id) noexcept {
-        if (!tls_is_cp_thread || !g_state.enabled.load(std::memory_order_relaxed)) {
+        if (!g_state.enabled.load(std::memory_order_relaxed) || !tls_is_cp_thread) {
             return;
+        }
+        if (g_state.stack_depth == 0) {
+            DrainPendingReset();
         }
         const uint32_t d = g_state.stack_depth;
         if (d >= kMaxDepth) {
@@ -296,6 +339,9 @@ public:
             g_state.stack[expected - 1].child_ticks += elapsed;
         }
         g_state.stack_depth = expected;
+        if (expected == 0) {
+            DrainPendingReset();
+        }
     }
 
     Scope(const Scope&) = delete;
@@ -331,12 +377,23 @@ inline Snapshot CaptureSnapshot(bool disable_after = true) noexcept {
     std::atomic_thread_fence(std::memory_order_acquire);
     snap.enabled = (was != 0);
     snap.cp_bound = (g_state.cp_thread_bound.load(std::memory_order_relaxed) != 0);
+    const uint64_t end_t = ReadTicks();
+    if (g_state.reset_req_seq.load(std::memory_order_acquire) !=
+        g_state.reset_ack_seq.load(std::memory_order_relaxed)) {
+        const uint64_t reset_t = g_state.reset_wall_ticks.load(std::memory_order_relaxed);
+        if (reset_t && end_t >= reset_t) {
+            snap.wall_ns = TicksToNs(end_t - reset_t);
+        }
+        for (uint16_t i = 0; i < kNumScopes; ++i) {
+            snap.order[i] = i;
+        }
+        return snap;
+    }
     snap.draws = g_state.draws;
     snap.dispatches = g_state.dispatches;
     snap.submits = g_state.submits;
     snap.overflow = g_state.overflow_count;
     snap.unmatched = g_state.unmatched_count;
-    const uint64_t end_t = ReadTicks();
     if (g_state.start_wall_ticks && end_t >= g_state.start_wall_ticks) {
         snap.wall_ns = TicksToNs(end_t - g_state.start_wall_ticks);
     }

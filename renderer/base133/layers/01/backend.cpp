@@ -698,7 +698,7 @@ extern "C" int lift_vc_profile_error_snapshot(LiftVcProfileError* out){
  return out && T8::Profile::snapshots.ReadError(*out);
 }
 extern "C" int lift_capture_present_trace_adopt(){std::lock_guard g(T3059::mutex);T3059::capture_tracked=true;return lift_capture_io_adopt(T3059::file);}
-extern "C" void lift_vc_present_mark(){T3059::Mark();}
+extern "C" void lift_vc_present_mark(){T3059::Mark();T8::CpProf::Reset();}
 extern "C" void lift_vc_present_close(){T3059::Close();}
 extern "C" int lift_vc_present_boundary(uint64_t* id){return id && T3059::Boundary(id);}
 extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot* out){return out && T8::Profile::snapshots.ReadPresent(*out);}
