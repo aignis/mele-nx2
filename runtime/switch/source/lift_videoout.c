@@ -287,8 +287,17 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     if (index != -1 && vo.slot_group[index] < 0) return VO_E_INVALID_INDEX;
     lift_overlap_event(OV_REQUEST,(uint64_t)(int64_t)index);
     if(lift_async_present_enabled()) {
+        if(lift_vc_is_cp_thread())return VO_E_INVALID_VALUE;
         if(async_failed)return VO_E_INVALID_VALUE;
-        if(vo.flip_pending_num)return VO_E_RESOURCE_BUSY;
+        while(vo.flip_pending_num) {
+            lift_mutex_unlock(&g_vo_lock);
+            lift_sync_assert_unlocked();
+            lift_async_present_drain();
+            lift_mutex_lock(&g_vo_lock);
+            if(!port_ok((uint64_t)(uint32_t)handle))return VO_E_INVALID_HANDLE;
+            if(index!=-1 && vo.slot_group[index]<0)return VO_E_INVALID_INDEX;
+            if(async_failed)return VO_E_INVALID_VALUE;
+        }
         LiftAsyncPresent p={handle,index,arg,index>=0?vo.slot_addr[index]:0,vo_tsc()};
         vo.flip_pending_num=1;vo.gc_queue_num=1;
         if(index>=0)label_set(index,1);
@@ -539,9 +548,10 @@ int lift_videoout_dispatch_op(unsigned operation,const char *name,const uint64_t
     before taking the gate; it cannot wait for itself through close/backpressure. */
  static pthread_mutex_t admission=PTHREAD_MUTEX_INITIALIZER;
  const int experiment=lift_async_present_enabled();
- const int serialize=experiment && (operation==LIFT_OP_sceVideoOutOpen || operation==LIFT_OP_sceVideoOutClose || operation==LIFT_OP_sceVideoOutRegisterBuffers || operation==LIFT_OP_sceVideoOutUnregisterBuffers || operation==LIFT_OP_sceVideoOutSubmitChangeBufferAttribute || operation==LIFT_OP_sceVideoOutSubmitFlip || operation==LIFT_OP_sceVideoOutSubmitEopFlip || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffers || operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload);
+ const int drain_op=experiment && (operation==LIFT_OP_sceVideoOutOpen || operation==LIFT_OP_sceVideoOutClose || operation==LIFT_OP_sceVideoOutRegisterBuffers || operation==LIFT_OP_sceVideoOutUnregisterBuffers || operation==LIFT_OP_sceVideoOutSubmitChangeBufferAttribute);
+ const int serialize=drain_op || (experiment && diag_flip);
  if(serialize && lift_vc_is_cp_thread()){*ret=VO_E_INVALID_VALUE;if(diag_flip)lift_overlap_return(*ret);return 1;}
- if(serialize){lift_overlap_dependency(OV_GATE_BEGIN);pthread_mutex_lock(&admission);lift_overlap_event(OV_GATE_END,0);lift_async_present_drain();}
+ if(serialize){lift_overlap_dependency(OV_GATE_BEGIN);pthread_mutex_lock(&admission);lift_overlap_event(OV_GATE_END,0);if(drain_op)lift_async_present_drain();}
  lift_overlap_dependency(OV_VO_BEGIN);
  lift_mutex_lock(&g_vo_lock);lift_overlap_event(OV_VO_END,0);
  int handled=videoout_dispatch_locked(name,a,ret,operation);
