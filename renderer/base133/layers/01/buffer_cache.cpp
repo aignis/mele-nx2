@@ -2,6 +2,7 @@
 #include "candidate115.h"
 #include "t1285_snapshot.h"
 #include "t8_diag_switches.h"
+#include "t8_cp_scope_prof.h"
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2024 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -96,6 +97,7 @@ BufferCache::~BufferCache() {
 }
 
 void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
+    T8_CP_PROF_SCOPE(BufferCache_InvalidateMemory);
     if (!IsRegionRegistered(device_addr, size)) {
         return;
     }
@@ -104,6 +106,7 @@ void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
 }
 
 void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
+    T8_CP_PROF_SCOPE(BufferCache_ReadMemory);
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size)) {
         ++T376::read_memory_calls;
@@ -141,6 +144,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
 
 template <bool async>
 void BufferCache::DownloadBufferMemory(Buffer& buffer, VAddr device_addr, u64 size) {
+    T8_CP_PROF_SCOPE(BufferCache_DownloadBufferMemory);
     boost::container::small_vector<vk::BufferCopy, 1> copies;
     u64 total_size_bytes = 0;
     memory_tracker->ForEachDownloadRange<false>(
@@ -210,6 +214,7 @@ void BufferCache::DownloadBufferMemory(Buffer& buffer, VAddr device_addr, u64 si
 void BufferCache::BindVertexBuffers(
     const Vulkan::GraphicsPipeline& pipeline,
     boost::container::small_vector<vk::BufferMemoryBarrier2, 16>& barriers) {
+    T8_CP_PROF_SCOPE(BufferCache_BindVertexBuffers);
     const auto& regs = liverpool->regs;
     // T249: from here to the draw, vertex input/binding state lives in the current
     // command buffer; M1 must not switch command buffers.
@@ -319,6 +324,7 @@ void BufferCache::BindVertexBuffers(
 
 void BufferCache::BindIndexBuffer(
     u32 index_offset, boost::container::small_vector<vk::BufferMemoryBarrier2, 16>& barriers) {
+    T8_CP_PROF_SCOPE(BufferCache_BindIndexBuffer);
     const auto& regs = liverpool->regs;
 
     // Figure out index type and size.
@@ -464,6 +470,7 @@ void BufferCache::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, 
 
 std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, bool is_written,
                                                   bool is_texel_buffer, BufferId buffer_id) {
+    T8_CP_PROF_SCOPE(BufferCache_ObtainBuffer);
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size)) {
         if (T1285::enabled && T1285::consumer && T1285::preparation && !T1285::preparation->recorded) {
@@ -520,6 +527,7 @@ std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, b
 }
 
 std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 size, bool gpu_written) {
+    T8_CP_PROF_SCOPE(BufferCache_ObtainBufferForImage);
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,gpu_addr,size)) {
         const u64 offset = gpu_addr-imported_bias;
@@ -830,6 +838,7 @@ void BufferCache::ChangeRegister(BufferId buffer_id) {
 
 bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size, bool is_written,
                                     bool is_texel_buffer) {
+    T8_CP_PROF_SCOPE(BufferCache_SynchronizeBuffer);
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
         ASSERT_MSG(T351::QueueFlush(device_addr-imported_bias,size),"host arena flush failed");
@@ -1005,6 +1014,7 @@ bool BufferCache::SynchronizeBufferFromImage(Buffer& buffer, VAddr device_addr, 
 }
 
 void BufferCache::SynchronizeBuffersInRange(VAddr device_addr, u64 size) {
+    T8_CP_PROF_SCOPE(BufferCache_SynchronizeBuffersInRange);
     const VAddr device_addr_end = device_addr + size;
     ForEachBufferInRange(device_addr, size, [&](BufferId buffer_id, Buffer& buffer) {
         RENDERER_TRACE;
@@ -1075,6 +1085,7 @@ void BufferCache::WriteDataBuffer(Buffer& buffer, VAddr address, const void* val
 }
 
 void BufferCache::RunGarbageCollector() {
+    T8_CP_PROF_SCOPE(BufferCache_RunGarbageCollector);
 #ifdef T292_PC_BANK
     if (T292::bank_pending) { T292::bank_pending=false; T292::bank(std::getenv("T292_PROTECTION") != nullptr); }
 #endif
@@ -1238,6 +1249,7 @@ BufferCache::~BufferCache() {
 }
 
 void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
+    T8_CP_PROF_SCOPE(BufferCache_InvalidateMemory);
     if (!IsRegionRegistered(device_addr, size)) {
         return;
     }
@@ -1246,6 +1258,7 @@ void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
 }
 
 void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
+    T8_CP_PROF_SCOPE(BufferCache_ReadMemory);
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size)) {
         ++T376::read_memory_calls;
@@ -1283,6 +1296,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
 
 template <bool async>
 void BufferCache::DownloadBufferMemory(Buffer& buffer, VAddr device_addr, u64 size) {
+    T8_CP_PROF_SCOPE(BufferCache_DownloadBufferMemory);
     boost::container::small_vector<vk::BufferCopy, 1> copies;
     u64 total_size_bytes = 0;
     memory_tracker->ForEachDownloadRange<false>(
@@ -1352,6 +1366,7 @@ void BufferCache::DownloadBufferMemory(Buffer& buffer, VAddr device_addr, u64 si
 void BufferCache::BindVertexBuffers(
     const Vulkan::GraphicsPipeline& pipeline,
     boost::container::small_vector<vk::BufferMemoryBarrier2, 16>& barriers) {
+    T8_CP_PROF_SCOPE(BufferCache_BindVertexBuffers);
     const auto& regs = liverpool->regs;
     Vulkan::VertexInputs<vk::VertexInputAttributeDescription2EXT> attributes;
     Vulkan::VertexInputs<vk::VertexInputBindingDescription2EXT> bindings;
@@ -1458,6 +1473,7 @@ void BufferCache::BindVertexBuffers(
 
 void BufferCache::BindIndexBuffer(
     u32 index_offset, boost::container::small_vector<vk::BufferMemoryBarrier2, 16>& barriers) {
+    T8_CP_PROF_SCOPE(BufferCache_BindIndexBuffer);
     const auto& regs = liverpool->regs;
 
     // Figure out index type and size.
@@ -1603,6 +1619,7 @@ void BufferCache::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, 
 
 std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, bool is_written,
                                                   bool is_texel_buffer, BufferId buffer_id) {
+    T8_CP_PROF_SCOPE(BufferCache_ObtainBuffer);
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size)) {
         if (T1285::enabled && T1285::consumer && T1285::preparation && !T1285::preparation->recorded) {
@@ -1659,6 +1676,7 @@ std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, b
 }
 
 std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 size, bool gpu_written) {
+    T8_CP_PROF_SCOPE(BufferCache_ObtainBufferForImage);
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,gpu_addr,size)) {
         const u64 offset = gpu_addr-imported_bias;
@@ -1945,6 +1963,7 @@ void BufferCache::ChangeRegister(BufferId buffer_id) {
 
 bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size, bool is_written,
                                     bool is_texel_buffer) {
+    T8_CP_PROF_SCOPE(BufferCache_SynchronizeBuffer);
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
         ASSERT_MSG(T351::QueueFlush(device_addr-imported_bias,size),"host arena flush failed");
@@ -2120,6 +2139,7 @@ bool BufferCache::SynchronizeBufferFromImage(Buffer& buffer, VAddr device_addr, 
 }
 
 void BufferCache::SynchronizeBuffersInRange(VAddr device_addr, u64 size) {
+    T8_CP_PROF_SCOPE(BufferCache_SynchronizeBuffersInRange);
     const VAddr device_addr_end = device_addr + size;
     ForEachBufferInRange(device_addr, size, [&](BufferId buffer_id, Buffer& buffer) {
         RENDERER_TRACE;
@@ -2190,6 +2210,7 @@ void BufferCache::WriteDataBuffer(Buffer& buffer, VAddr address, const void* val
 }
 
 void BufferCache::RunGarbageCollector() {
+    T8_CP_PROF_SCOPE(BufferCache_RunGarbageCollector);
 #ifdef T292_PC_BANK
     if (T292::bank_pending) { T292::bank_pending=false; T292::bank(std::getenv("T292_PROTECTION") != nullptr); }
 #endif

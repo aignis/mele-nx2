@@ -944,6 +944,10 @@ static void sampler_main(void *arg) {
 
 void lift_profile_final(void) {
     (void)lift_profile_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 1);
+    extern void t8_cp_prof_finalize_and_emit(void) __attribute__((weak));
+    if (t8_cp_prof_finalize_and_emit) {
+        t8_cp_prof_finalize_and_emit();
+    }
 }
 
 void lift_sampler_stop(void) {

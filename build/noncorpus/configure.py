@@ -25,7 +25,7 @@ def main():
     ap.add_argument('--evidence', type=Path, required=True)
     ap.add_argument('--prepare', action='store_true')
     ap.add_argument('--overlap-diagnostic', action='store_true')
-    ap.add_argument('--variant', choices=['control', 'async', 'no-shader-import'], default='control')
+    ap.add_argument('--variant', choices=['control', 'async', 'no-shader-import', 'cp-top20'], default='control')
     a = ap.parse_args()
     cfgpath = Path(__file__).with_name('config.json'); cfg = read(cfgpath)
     b = a.build.resolve(); e = a.evidence.resolve(); root = a.repo.resolve()
@@ -89,8 +89,9 @@ def main():
             problems.append(dict(source=source, reason='missing in pinned integration commit')); continue
         async_unit = a.variant == 'async' and row.get('name') == 'lift_async_present_off.o'
         no_shader_import_unit = a.variant == 'no-shader-import' and row.get('name') == 'src__video_core__cache_storage.cpp.o'
+        cp_top20_unit = a.variant == 'cp-top20' and row.get('name') == 'backend.cpp.o'
         unit_name = 'lift_async_present_on.o' if async_unit else row.get('name', path.name)
-        object_key = source + ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ''))
+        object_key = source + ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ('#cp-top20' if cp_top20_unit else '')))
         obj = b/'objects'/(hashlib.sha256(object_key.encode()).hexdigest()[:16]+'.o')
         obj.parent.mkdir(exist_ok=True); dep = obj.with_suffix('.d'); receipt = obj.with_suffix('.receipt.json')
         profile = cfg['profiles'][row['profile']]
@@ -115,6 +116,8 @@ def main():
             flags.append('-DLIFT_EXPERIMENT_ASYNC_PRESENT=1')
         if no_shader_import_unit:
             flags.append('-DME1_DISABLE_SHADER_IMPORT=1')
+        if cp_top20_unit:
+            flags.append('-DT8_CP_PROF_DEFAULT=1')
         command = [compiler, *flags, '-MMD', '-MP', '-MF', str(dep), '-c', str(s/path), '-o', str(obj)]
         wrapper = s/'scripts/t1987/compile_with_receipt.py'
         invoke = [sys.executable, str(wrapper), '--object', str(obj), '--output-receipt', str(receipt), '--source-repo', str(root), '--source-commit', commit, '--source', source+'='+str(s/path), '--depfile', str(dep), '--depfile-repo-root', str(s), '--', *command]
