@@ -58,6 +58,7 @@ public:
     static constexpr u64 TrackedBytes = 3584ull * 1024 * 1024;
     static constexpr u64 BitmapWords = TrackedBytes / PageSize / 64;
     static constexpr u64 SafetyFrames = 32;
+    static_assert((SafetyFrames & (SafetyFrames - 1)) == 0 && SafetyFrames > 0);
     static_assert(std::atomic<u64>::is_always_lock_free);
     static_assert(sizeof(std::atomic<u64>) * BitmapWords == 112 * 1024);
 
@@ -153,7 +154,15 @@ public:
         ++g_gen;
         ++T8::Diag::frame;
         ++scan_frame;
-        scanned_images.clear();
+        if ((scan_frame & 63) == 0 && scanned_images.size() > 4096) {
+            for (auto it = scanned_images.begin(); it != scanned_images.end();) {
+                if (scan_frame - it->second.last_seen_frame > SafetyFrames * 4) {
+                    it = scanned_images.erase(it);
+                } else {
+                    ++it;
+                }
+            }
+        }
     }
 
     void ScanImage(u64 uid, VAddr addr, u64 size) {
@@ -171,18 +180,42 @@ public:
         // Independent of ConsumeDirty and last_ext (a buffer Scan may consume both).
         DrainImageWrites();
         if (!size) return;
-        const auto it = scanned_images.find(uid);
-        if (it != scanned_images.end() && it->second.addr == addr && it->second.size == size)
-            return;
+        const bool tracked_mode = (mode == T8_HASH_TRACKED);
+        bool safety_due = false;
+        if (const auto it = scanned_images.find(uid);
+            it != scanned_images.end() && it->second.addr == addr && it->second.size == size) {
+            it->second.last_seen_frame = scan_frame;
+            if (it->second.verified_gen == g_gen) {
+                return;
+            }
+            if (tracked_mode && it->second.all_verified && IsTrackedRange(addr, size)) {
+                safety_due = scan_frame >= it->second.next_safety_frame;
+                if (!safety_due) {
+                    return;
+                }
+            }
+        }
         // Install before scanning: writes published during hash remain queued and
         // remove this review on the next call, including a same-frame rewrite.
-        scanned_images[uid] = {addr, size};
-        Scan(addr, size);
+        scanned_images[uid] = ImageReview{addr, size, g_gen, 0, scan_frame, false};
+        const bool all_verified = ScanImpl(addr, size, safety_due);
+        if (const auto it = scanned_images.find(uid);
+            it != scanned_images.end() && it->second.addr == addr && it->second.size == size) {
+            it->second.verified_gen = g_gen;
+            it->second.next_safety_frame = NextSafetyFrame(uid, scan_frame);
+            it->second.last_seen_frame = scan_frame;
+            it->second.all_verified = all_verified;
+        }
     }
 
     void Scan(VAddr addr, u64 size) {
+        (void)ScanImpl(addr, size, false);
+    }
+
+private:
+    bool ScanImpl(VAddr addr, u64 size, bool force_safety) {
         if (!size || !rasterizer || !invalidate_fn) {
-            return;
+            return false;
         }
         T8::Profile::Scope timer{T8::Profile::scan};
         AssertGpuThread("Scan");
@@ -202,14 +235,16 @@ public:
                                  ? std::numeric_limits<u64>::max()
                                  : (addr + size);
         if (end_addr <= start_page) {
-            return;
+            return false;
         }
         const u64 last_page = (end_addr - 1) & ~PageMask;
+        bool all_verified = IsTrackedRange(addr, size);
 
         for (u64 p = start_page;; p += PageSize) {
             ++flip_counters.pages_visited;
             ++total_counters.pages_visited;
             if (!IsPageReadable(p)) {
+                all_verified = false;
                 ++flip_counters.t8_scan_unmapped;
                 ++total_counters.t8_scan_unmapped;
                 if (p == last_page) {
@@ -222,6 +257,7 @@ public:
             // turn an imported-buffer GPU write into a CpuDirty image invalidation.
             // Leave the shadow untouched so a later ownership release is rechecked.
             if (is_gpu_image_modified_fn && is_gpu_image_modified_fn(rasterizer, p, PageSize)) {
+                all_verified = false;
                 if (p == last_page) break;
                 continue;
             }
@@ -229,7 +265,7 @@ public:
             ShadowEntry& entry = GetOrCreateEntry(p);
             const bool tracked = T8::Diag::Get(T8_DIAG_HASH) == T8_HASH_TRACKED;
             const bool marked = tracked && ConsumeDirty(p);
-            const bool safety_due = scan_frame - entry.verified_frame >= SafetyFrames;
+            const bool safety_due = force_safety || (scan_frame - entry.verified_frame >= SafetyFrames);
             if (entry.state == PageState::KNOWN && !marked &&
                 (entry.gen == g_gen || (tracked && !safety_due))) {
                 ++flip_counters.gen_skips;
@@ -264,6 +300,7 @@ public:
                     ++flip_counters.invalidations;
                     ++total_counters.invalidations;
                 } else {
+                    all_verified = false;
                     ++flip_counters.t8_scan_unmapped;
                     ++total_counters.t8_scan_unmapped;
                 }
@@ -280,6 +317,7 @@ public:
                         ++flip_counters.invalidations;
                         ++total_counters.invalidations;
                     } else {
+                        all_verified = false;
                         if (tracked) MarkDirty(p, PageSize);
                         ++flip_counters.t8_scan_unmapped;
                         ++total_counters.t8_scan_unmapped;
@@ -291,7 +329,10 @@ public:
                 break;
             }
         }
+        return all_verified;
     }
+
+public:
 
     void OnUploadStaged(VAddr device_addr, const u8* staging_ptr, u64 size) {
         if (!size || !staging_ptr) {
@@ -342,8 +383,34 @@ public:
 #endif
 
 private:
-    struct ImageRange { VAddr addr; u64 size; };
+    struct WriteRange { VAddr addr; u64 size; };
+    struct ImageReview {
+        VAddr addr{};
+        u64 size{};
+        u64 verified_gen{};
+        u64 next_safety_frame{};
+        u64 last_seen_frame{};
+        bool all_verified{false};
+    };
     static constexpr size_t MaxPendingImageWrites = 256;
+
+    static constexpr bool IsTrackedRange(VAddr addr, u64 size) noexcept {
+        return size > 0 && addr < TrackedBytes && size <= TrackedBytes - addr;
+    }
+
+    static constexpr u64 ImageSafetySlot(u64 uid) noexcept {
+        u64 x = uid * 0x9e3779b97f4a7c15ULL;
+        x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
+        x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
+        x ^= (x >> 31);
+        return x & (SafetyFrames - 1);
+    }
+
+    static constexpr u64 NextSafetyFrame(u64 uid, u64 frame) noexcept {
+        const u64 slot = ImageSafetySlot(uid);
+        const u64 rem = (slot + SafetyFrames - (frame % SafetyFrames)) % SafetyFrames;
+        return frame + (rem ? rem : SafetyFrames);
+    }
 
     // Bounded producer channel: no allocation in noexcept NotifyWrite. Overflow
     // and arithmetic overflow preserve the old global-reset behaviour.
@@ -362,7 +429,7 @@ private:
 
     void DrainImageWrites() {
         if (!has_image_writes.load(std::memory_order_acquire)) return;
-        std::array<ImageRange, MaxPendingImageWrites> writes;
+        std::array<WriteRange, MaxPendingImageWrites> writes;
         size_t count;
         bool reset;
         {
@@ -550,7 +617,7 @@ private:
     std::vector<std::unique_ptr<L2Table>> l1;
     std::array<std::atomic<u64>, BitmapWords> dirty_pages{};
     bool invalidating_from_scan{};
-    std::unordered_map<u64, ImageRange> scanned_images;
+    std::unordered_map<u64, ImageReview> scanned_images;
     u64 hash_revision{~u64{0}};
     u64 scan_frame{};
     u64 g_gen{1};
@@ -561,7 +628,7 @@ private:
     // Cross-thread notification channel only.
     std::atomic<u64> g_ext_epoch{0};
     std::mutex image_writes_mutex;
-    std::array<ImageRange, MaxPendingImageWrites> pending_image_writes{};
+    std::array<WriteRange, MaxPendingImageWrites> pending_image_writes{};
     size_t pending_image_write_count{};
     bool reset_image_reviews{};
     std::atomic<bool> has_image_writes{false};

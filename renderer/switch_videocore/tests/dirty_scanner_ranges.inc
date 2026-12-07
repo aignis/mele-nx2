@@ -73,7 +73,54 @@ static void regressions(){
     { Fixture e; e.image(1,0); // concurrent producer burst stays bounded, then exact post-join hash.
       std::thread writer([&]{for(unsigned i=0;i<10000;++i)e.scanner.NotifyWrite(e.a(0),1);});
       for(unsigned i=0;i<10000;++i)e.image(1,0);writer.join();e.write(0,0x61);e.image(1,0);require(e.invalidated[e.a(0)]==2,"concurrent notifications lost"); }
-    std::cout<<"REGRESSIONS_PASS disjoint overlap rewrite buffer-before-image shared-page remap queue-overflow arithmetic-overflow unknown-reset GPU-ownership R1 R3b R4 concurrent mode-reset SafetyFrames UID-range\n";
+    { Fixture e; constexpr unsigned N=64,Pages=4; // R1.2a: cross-frame O(1) skip + staggered SafetyFrames + untracked catch.
+      for(unsigned i=0;i<N;++i)e.image(100+i,Pages*i,Pages);
+      auto c0=e.scanner.GetTotalCounters();
+      require(c0.scan_calls==N&&c0.pages_visited==N*Pages,"R1.2a initial scan count mismatch");
+      for(unsigned i=0;i<N;++i)*(u8*)e.a(Pages*i)^=0xff;
+      u64 max_per_frame=0;
+      for(unsigned f=0;f<Scanner::SafetyFrames;++f){
+          e.scanner.AdvanceFrame();
+          auto before=e.scanner.GetTotalCounters().scan_calls;
+          for(unsigned i=0;i<N;++i)e.image(100+i,Pages*i,Pages);
+          auto step=e.scanner.GetTotalCounters().scan_calls-before;
+          if(step>max_per_frame)max_per_frame=step;
+      }
+      auto c1=e.scanner.GetTotalCounters();
+      require(max_per_frame<N,"R1.2a safety scan spiked instead of staggering");
+      require(c1.scan_calls-c0.scan_calls==N,"R1.2a cross-frame skip or safety count mismatch");
+      require(c1.pages_visited-c0.pages_visited==N*Pages,"R1.2a visited unexpected pages during skip window");
+      require(c1.invalidations-c0.invalidations==N,"R1.2a staggered safety missed untracked mutations");
+      u64 max_steady=0;
+      for(unsigned f=0;f<Scanner::SafetyFrames;++f){
+          e.scanner.AdvanceFrame();
+          auto before=e.scanner.GetTotalCounters().scan_calls;
+          for(unsigned i=0;i<N;++i)e.image(100+i,Pages*i,Pages);
+          auto step=e.scanner.GetTotalCounters().scan_calls-before;
+          if(step>max_steady)max_steady=step;
+      }
+      auto c2=e.scanner.GetTotalCounters();
+      require(max_steady<N,"R1.2a steady-state safety scan spiked");
+      require(c2.scan_calls-c1.scan_calls==N,"R1.2a steady-state skip count mismatch");
+      require(c2.invalidations==c1.invalidations,"R1.2a unexpected invalidation on clean frames"); }
+    { Fixture e; e.image(1,0);e.image(2,8); // R1.2a: zero false negatives across frames, GPU ownership, SAMPLED mode.
+      e.write(0,0x42);e.scanner.AdvanceFrame();
+      auto c0=e.scanner.GetTotalCounters();
+      e.image(2,8);
+      require(e.scanner.GetTotalCounters().scan_calls==c0.scan_calls,"R1.2a disjoint clean image lost across frame");
+      e.image(1,0);
+      require(e.scanner.GetTotalCounters().scan_calls==c0.scan_calls+1,"R1.2a dirty image skipped across frame");
+      require(e.invalidated[e.a(0)]==2,"R1.2a cross-frame write missed"); }
+    { Fixture e; e.gpu_owned=true;e.image(1,0);e.gpu_owned=false;e.scanner.AdvanceFrame();
+      auto c0=e.scanner.GetTotalCounters();e.image(1,0);
+      require(e.scanner.GetTotalCounters().scan_calls==c0.scan_calls+1,"R1.2a GPU-owned skipped across frame");
+      require(e.invalidated[e.a(0)]==1,"R1.2a GPU-owned release missed across frame"); }
+    { Fixture e; T8::Diag::options[T8_DIAG_HASH]=T8_HASH_SAMPLED;++T8::Diag::hash_revision;T8::Diag::frame.store(0);
+      e.image(1,0);auto h0=e.scanner.GetTotalCounters().bytes_hashed;
+      for(unsigned f=0;f<4;++f)e.scanner.AdvanceFrame();
+      e.image(1,0);require(e.scanner.GetTotalCounters().bytes_hashed==h0+4096,"R1.2a SAMPLED skipped across frame");
+      T8::Diag::options[T8_DIAG_HASH]=T8_HASH_TRACKED;++T8::Diag::hash_revision; }
+    std::cout<<"REGRESSIONS_PASS disjoint overlap rewrite buffer-before-image shared-page remap queue-overflow arithmetic-overflow unknown-reset GPU-ownership R1 R3b R4 concurrent mode-reset SafetyFrames UID-range R1.2a-skip R1.2a-safety R1.2a-modes\n";
 #endif
 }
 static void benchmark(){Fixture e;constexpr unsigned Images=128,Pages=4,Rounds=600;
