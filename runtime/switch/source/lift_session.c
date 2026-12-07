@@ -2,6 +2,7 @@
 #include "capture.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "lift_session.h"
+#include "lift_diag_main_cpu.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -45,6 +46,7 @@ void lift_profile_mark(uint64_t tick){
  unlock(&sample_lock);
  extern void lift_off_bench_mark(uint64_t) __attribute__((weak));
  if(first&&lift_off_bench_mark)lift_off_bench_mark(tick);
+ if(first)lift_diag_main_cpu_mark_tramo(1);
 }
 static int session_write_all(int fd, const char *p, size_t n);
 static int session_line(const char *kind, int fd);
@@ -307,6 +309,14 @@ void lift_session_end(void) {
     if (lift_sampler_stop) lift_sampler_stop();
     extern void lift_profile_final(void) __attribute__((weak));
     if (lift_profile_final) lift_profile_final();
+#if LIFT_DIAG_MAIN_CPU
+    {
+        char diag_path[512];
+        if (lift_session_path(diag_path, sizeof diag_path, "diag-main-cpu.json")) {
+            (void)lift_diag_main_cpu_dump(diag_path, lift_session_log_line);
+        }
+    }
+#endif
     lock(&sample_lock);
     lock(&profile_lock);
     (void)sampler_flush_locked();
@@ -336,6 +346,7 @@ int lift_session_start(const char *path,const char *build,uint64_t a,uint64_t b)
     if(!path || !build || strlen(path)>=sizeof session_path || strlen(build)!=32) return 0;
     for(unsigned i=0;i<32;i++) if(!((build[i]>='0' && build[i]<='9') || (build[i]>='a' && build[i]<='f'))) return 0;
     strcpy(session_path,path); strcpy(session_build,build);
+    lift_diag_main_cpu_session_reset();
     int run_length=snprintf(session_run,sizeof session_run,"%016llx%016llx",(unsigned long long)a,(unsigned long long)b);
     lift_session_boot_trace("start.run.format",run_length,run_length<0?errno:0,path);
     lift_session_boot_trace("start.identity",1,0,session_path);

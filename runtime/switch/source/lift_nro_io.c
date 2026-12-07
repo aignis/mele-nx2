@@ -16,6 +16,7 @@
  *                    thread so a freeze is visible (blocks_delta=0) without a debugger. */
 #include <switch.h>
 #include "lift_sync.h"
+#include "lift_diag_main_cpu.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -29,6 +30,7 @@
 #include "lift_diag.h"
 #include "lift_session.h"
 #include "lift_sync.h"
+#include "lift_diag_main_cpu.h"
 #ifdef ME1_AUDIO
 extern void lift_audio_session_sample(uint64_t ms, int final);
 #endif
@@ -839,7 +841,21 @@ extern void lift_quota_tick(void);
 extern uint64_t me1_diag_block(uint64_t block);
 #endif
 void lift_diag_block(uint64_t block) {
-    if (!lift_diag_enabled()) { lift_quota_tick(); return; }
+#if LIFT_DIAG_MAIN_CPU
+    uint64_t diag_t0 = 0;
+    int diag_sample = lift_diag_main_cpu_indirect_begin(block, &diag_t0);
+#endif
+    if (!lift_diag_enabled()) {
+        lift_quota_tick();
+#if LIFT_DIAG_MAIN_CPU
+        if (diag_sample) {
+            extern void *recomp_lookup_guest(uint64_t) __attribute__((weak));
+            if (recomp_lookup_guest) (void)recomp_lookup_guest(block);
+            lift_diag_main_cpu_indirect_end(block, diag_t0);
+        }
+#endif
+        return;
+    }
     int s = me1_current_slot() + 1;
     if (s < 0 || s >= DIAG_SLOTS) s = DIAG_SLOTS - 1;
     __atomic_add_fetch(&g_blocks[s], 1, __ATOMIC_RELAXED);
@@ -858,6 +874,13 @@ void lift_diag_block(uint64_t block) {
     me1_diag_block(block);   /* samples the guest path, then ticks the quota */
 #else
     lift_quota_tick();
+#endif
+#if LIFT_DIAG_MAIN_CPU
+    if (diag_sample) {
+        extern void *recomp_lookup_guest(uint64_t) __attribute__((weak));
+        if (recomp_lookup_guest) (void)recomp_lookup_guest(block);
+        lift_diag_main_cpu_indirect_end(block, diag_t0);
+    }
 #endif
 }
 

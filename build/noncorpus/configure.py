@@ -25,7 +25,7 @@ def main():
     ap.add_argument('--evidence', type=Path, required=True)
     ap.add_argument('--prepare', action='store_true')
     ap.add_argument('--overlap-diagnostic', action='store_true')
-    ap.add_argument('--variant', choices=['control', 'async', 'no-shader-import'], default='control')
+    ap.add_argument('--variant', choices=['control', 'async', 'no-shader-import', 'diag-main-cpu'], default='control')
     a = ap.parse_args()
     cfgpath = Path(__file__).with_name('config.json'); cfg = read(cfgpath)
     b = a.build.resolve(); e = a.evidence.resolve(); root = a.repo.resolve()
@@ -89,8 +89,9 @@ def main():
             problems.append(dict(source=source, reason='missing in pinned integration commit')); continue
         async_unit = a.variant == 'async' and row.get('name') == 'lift_async_present_off.o'
         no_shader_import_unit = a.variant == 'no-shader-import' and row.get('name') == 'src__video_core__cache_storage.cpp.o'
+        diag_main_cpu_unit = a.variant == 'diag-main-cpu' and path.name in ['lift_dispatch.c', 'sw_trampoline.S', 'lift_nro_io.c', 'lift_session.c']
         unit_name = 'lift_async_present_on.o' if async_unit else row.get('name', path.name)
-        object_key = source + ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ''))
+        object_key = source + ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ('#diag-main-cpu' if diag_main_cpu_unit else '')))
         obj = b/'objects'/(hashlib.sha256(object_key.encode()).hexdigest()[:16]+'.o')
         obj.parent.mkdir(exist_ok=True); dep = obj.with_suffix('.d'); receipt = obj.with_suffix('.receipt.json')
         profile = cfg['profiles'][row['profile']]
@@ -115,6 +116,8 @@ def main():
             flags.append('-DLIFT_EXPERIMENT_ASYNC_PRESENT=1')
         if no_shader_import_unit:
             flags.append('-DME1_DISABLE_SHADER_IMPORT=1')
+        if diag_main_cpu_unit:
+            flags.append('-DLIFT_DIAG_MAIN_CPU=1')
         command = [compiler, *flags, '-MMD', '-MP', '-MF', str(dep), '-c', str(s/path), '-o', str(obj)]
         wrapper = s/'scripts/t1987/compile_with_receipt.py'
         invoke = [sys.executable, str(wrapper), '--object', str(obj), '--output-receipt', str(receipt), '--source-repo', str(root), '--source-commit', commit, '--source', source+'='+str(s/path), '--depfile', str(dep), '--depfile-repo-root', str(s), '--', *command]
@@ -158,8 +161,8 @@ def main():
                 compiled_commit = previous_receipt['sources'][0]['commit']
                 invoke[invoke.index('--source-commit')+1] = compiled_commit
                 reused = True
-        units.append(dict(variable_object=path.name in ['lift_async_present.c','lift_videoout.c','lift_videocore_bridge.c','backend.cpp'], name=unit_name, source=source, source_sha256=sha(s/path), object=str(obj), depfile=str(dep), receipt=str(receipt), command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
-    variant = dict(cfg['variant'], overlap_diagnostic=a.overlap_diagnostic, name=a.variant, async_present='ON' if a.variant == 'async' else 'OFF', shader_import='OFF' if a.variant == 'no-shader-import' else 'ON')
+        units.append(dict(variable_object=diag_main_cpu_unit or path.name in ['lift_async_present.c','lift_videoout.c','lift_videocore_bridge.c','backend.cpp'], name=unit_name, source=source, source_sha256=sha(s/path), object=str(obj), depfile=str(dep), receipt=str(receipt), command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
+    variant = dict(cfg['variant'], overlap_diagnostic=a.overlap_diagnostic, diagnostic='ON' if a.variant == 'diag-main-cpu' or a.overlap_diagnostic else cfg['variant']['diagnostic'], name=a.variant, async_present='ON' if a.variant == 'async' else 'OFF', shader_import='OFF' if a.variant == 'no-shader-import' else 'ON')
     manifest = dict(source_commit=commit, config_sha256=sha(cfgpath), reference_sha256=cfg['reference_nro_sha256'], variant=variant, link_role_map={'lift_async_present_off.o': 'lift_async_present_on.o'} if a.variant == 'async' else {}, units=units, blockers=problems, complete=False, required_symbols=cfg['required_symbols'], corpus_regenerated=False, historical_objects_selected=False)
     save(e/'configured-inputs.json', manifest)
     graph = ['ninja_required_version = 1.10', 'rule compile', '  command = $cmd', '  depfile = $dep', '  deps = gcc', '  description = COMPILE $in', 'rule incomplete', '  command = python3 -c '+shlex.quote('raise SystemExit("source/link contract incomplete; see configured-inputs.json")')]
