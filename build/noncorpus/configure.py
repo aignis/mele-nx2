@@ -27,6 +27,7 @@ def main():
     ap.add_argument('--evidence', type=Path, required=True)
     ap.add_argument('--prepare', action='store_true')
     ap.add_argument('--overlap-diagnostic', action='store_true')
+    ap.add_argument('--early-flip', action='store_true')
     ap.add_argument('--variant', choices=['control', 'async', 'async-mw', 'no-shader-import', 'diag-main-cpu'], default='control')
     ap.add_argument('--object-cache-dir', type=Path)
     ap.add_argument('--no-object-cache', action='store_true')
@@ -125,6 +126,8 @@ def main():
         flags += [x.replace('{source}', str(s)) for x in row.get('extra_flags_template', [])]
         if overlap_diag and path.name in overlap_files:
             flags += ['-DLIFT_DIAG_OVERLAP=1']
+        if a.early_flip and path.name == 'lift_videoout.c':
+            flags.append('-DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1')
         assert not any(x.startswith('-flto') for x in flags), 'LTO prohibited in phase 1'
         if async_unit:
             flags = [f for f in flags if not f.startswith('-DLIFT_EXPERIMENT_ASYNC_PRESENT=')]
@@ -183,7 +186,7 @@ def main():
             invoke[invoke.index('--source-commit')+1] = compiled_commit
             reused = True
         units.append(dict(variable_object=diag_main_cpu_unit or path.name in overlap_files, name=unit_name, source=source, source_sha256=src_sha, object=str(obj), depfile=str(dep), receipt=str(receipt), cache_bucket=bucket, transform_commands=t_cmds, command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
-    variant = dict(cfg['variant'], overlap_diagnostic=overlap_diag, diagnostic='ON' if a.variant == 'diag-main-cpu' or overlap_diag else cfg['variant']['diagnostic'], name=a.variant, async_present='ON' if a.variant in ('async', 'async-mw') else 'OFF', shader_import='OFF' if a.variant == 'no-shader-import' else 'ON')
+    variant = dict(cfg['variant'], overlap_diagnostic=overlap_diag, early_flip='ON' if a.early_flip else 'OFF', diagnostic='ON' if a.variant == 'diag-main-cpu' or overlap_diag else cfg['variant']['diagnostic'], name=a.variant, async_present='ON' if a.variant in ('async', 'async-mw') else 'OFF', shader_import='OFF' if a.variant == 'no-shader-import' else 'ON')
     manifest = dict(source_commit=commit, config_sha256=sha(cfgpath), reference_sha256=cfg['reference_nro_sha256'], variant=variant, link_role_map={'lift_async_present_off.o': 'lift_async_present_on.o'} if a.variant in ('async', 'async-mw') else {}, units=units, blockers=problems, complete=False, required_symbols=cfg['required_symbols'], corpus_regenerated=False, historical_objects_selected=False)
     save(e/'configured-inputs.json', manifest)
     graph = ['ninja_required_version = 1.10', 'rule compile', '  command = $cmd', '  depfile = $dep', '  deps = gcc', '  description = COMPILE $in', 'rule incomplete', '  command = python3 -c '+shlex.quote('raise SystemExit("source/link contract incomplete; see configured-inputs.json")')]
