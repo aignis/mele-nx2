@@ -179,6 +179,7 @@ private:
         Shader::ImageResource image_desc{};
         bool is_storage{};
         bool has_desc{};
+        bool view_info_mutated{};
     };
     boost::container::static_vector<ImageBindingInfo, Shader::NUM_IMAGES> image_bindings;
 
