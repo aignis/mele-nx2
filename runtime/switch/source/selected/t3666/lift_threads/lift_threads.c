@@ -9,6 +9,7 @@
 #include "guest_context.h"
 #include "lift_thread_state.h"
 #include "lift_sync.h"
+#include "lift_sema_lock_release.h"
 #include "lift_diag.h"
 #include "lift_wait_profile.h"
 #include "lift_frame_accounting.h"
@@ -611,8 +612,9 @@ static inline void sema_lock_acquire(void) {
  sema_lock_touch();
 }
 static inline void sema_lock_release(void) {
- if(lift_mutex_watch_release)lift_mutex_watch_release(&sema_lock,sema_thread_tag());
- lift_mutex_unlock(&sema_lock);
+ /* T4065/T4067: only the thread the kernel attributes sema_lock to may unlock
+  * it; T4067 emits sema_lock_foreign_release to the terminal sink on refusal. */
+ lift_sema_lock_release(&sema_lock,sema_thread_tag(),me1_current_slot());
 }
 uint64_t me1_threads_current_guest_fn(void) { int s=me1_current_slot();return s<0?UINT64_C(0x80):__atomic_load_n(&g_threads[s].guest_fn,__ATOMIC_ACQUIRE); }
 int me1_thread_count(void) { int n=0;for(int i=0;i<THREAD_MAX;i++)n+=__atomic_load_n(&g_threads[i].state,__ATOMIC_ACQUIRE)!=TH_FREE;return n; }
