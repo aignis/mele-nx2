@@ -283,8 +283,9 @@ static void test_async_overlap(void) {
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
 
     /* 2b. PS4 overlap (buf_count == 2): SubmitFlip(0) & SubmitFlip(1) return without blocking,
-     * VO_EV_FLIP + flip_pending_num-- + flip_count++ + label_set(0) occur right when wait_pending
-     * completes (before output_buffer/finish), and repeated SubmitFlip(0) or queue-full drains. */
+     * VO_EV_FLIP + flip_pending_num-- + flip_count++ + current_buffer occur at vo_flip admission,
+     * label_set(index, 0) occurs right when wait_pending completes (before output_buffer/finish),
+     * and repeated SubmitFlip(0) or queue-full drains until async_finish. */
     assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 2, ATTR, 0, 0) == 0);
     assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
     uint64_t ps4_base_flips = g64(STATUS + 0);
@@ -303,12 +304,14 @@ static void test_async_overlap(void) {
     while (render_entered == before_enter) pthread_cond_wait(&render_cv, &render_mu);
     pthread_mutex_unlock(&render_mu);
 
-    /* Both 0 and 1 queued cleanly; wait_pending(0) has NOT finished yet. */
-    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 2);
+    /* Both 0 and 1 queued cleanly; VO_EV_FLIP & status already updated at admission while labels stay 1. */
+    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 0);
     assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
-    assert(g64(STATUS + 0) == ps4_base_flips);
-    assert(g32(STATUS + 48) == 2 && g32(STATUS + 52) == 2);
-    assert(atomic_load(&flip_events) == 0);
+    assert(g64(STATUS + 0) == ps4_base_flips + 2);
+    assert(g32(STATUS + 48) == 0 && g32(STATUS + 52) == 0);
+    assert(g32(STATUS + 56) == 1);
+    assert(atomic_load(&flip_events) == 2);
+    assert(atomic_load(&last_event_arg) == 101);
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 1);
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 1);
 
@@ -319,10 +322,10 @@ static void test_async_overlap(void) {
     assert(pthread_create(&bp_flip_tid, NULL, flip_hammer_worker, &single) == 0);
     usleep(5000);
     assert(atomic_load(&single.ok_flips) == 0);
-    assert(atomic_load(&flip_events) == 0);
+    assert(atomic_load(&flip_events) == 2);
 
     /* Complete wait_pending(0) only, keeping output_buffer(0) held:
-     * VO_EV_FLIP(0), flip_count++, flip_pending_num-- (2->1), and label 0 -> 0 happen immediately,
+     * label 0 -> 0 happens immediately without duplicate VO_EV_FLIP or flip_count change,
      * while flip_hammer_worker (index 0 / queue full) remains blocked until output_buffer(0) finishes. */
     pthread_mutex_lock(&render_mu);
     hold_render = 0;
@@ -332,11 +335,11 @@ static void test_async_overlap(void) {
     pthread_mutex_unlock(&render_mu);
 
     usleep(2000);
-    assert(atomic_load(&flip_events) == 1);
-    assert(atomic_load(&last_event_arg) == 100);
+    assert(atomic_load(&flip_events) == 2);
     assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
-    assert(g64(STATUS + 0) == ps4_base_flips + 1);
-    assert(g32(STATUS + 48) == 1 && g32(STATUS + 52) == 1);
+    assert(g64(STATUS + 0) == ps4_base_flips + 2);
+    assert(g32(STATUS + 48) == 0 && g32(STATUS + 52) == 0);
+    assert(g32(STATUS + 56) == 1);
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 1);
     assert(atomic_load(&single.ok_flips) == 0);
@@ -347,7 +350,7 @@ static void test_async_overlap(void) {
     pthread_cond_broadcast(&render_cv);
     pthread_mutex_unlock(&render_mu);
     while (atomic_load(&single.ok_flips) < 1) usleep(200);
-    assert(atomic_load(&flip_events) == 1);
+    assert(atomic_load(&flip_events) >= 3);
 
     /* Release remaining work cleanly and drain. */
     atomic_store(&single.stop, 1);
@@ -385,7 +388,9 @@ static void test_async_overlap(void) {
     pthread_mutex_lock(&render_mu);
     while (render_entered == before_enter) pthread_cond_wait(&render_cv, &render_mu);
     pthread_mutex_unlock(&render_mu);
-    assert(atomic_load(&flip_events) == 0);
+    assert(atomic_load(&flip_events) == 2);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 1);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 16), __ATOMIC_ACQUIRE) == 1);
 
     FlipHammerArgs same_idx = {.handle = h, .fixed_index = 0};
     assert(pthread_create(&bp_flip_tid, NULL, flip_hammer_worker, &same_idx) == 0);

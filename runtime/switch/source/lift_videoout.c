@@ -98,6 +98,7 @@ static struct {
     int32_t buf_count;
     int32_t async_inflight;
     uint32_t async_inflight_mask;
+    int32_t async_early_notify;
     int32_t flip_rate;
     uint64_t t0_ns;
     /* FlipStatus */
@@ -300,19 +301,24 @@ static int g_vo_async_cv_init;
 static int async_failed;
 static void async_cp_done(const LiftAsyncPresent *p,int rc) {
  lift_mutex_lock(&g_vo_lock);
- if(vo.flip_pending_num>0)vo.flip_pending_num--;
- if(vo.gc_queue_num>0)vo.gc_queue_num--;
+ const int early=vo.async_early_notify;
+ if(!early){
+  if(vo.flip_pending_num>0)vo.flip_pending_num--;
+  if(vo.gc_queue_num>0)vo.gc_queue_num--;
+ }
  if(rc){async_failed=rc;}
  else {
-  vo.submit_tsc=p->submit_tsc;vo.flip_count++;
-  vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
-  vo.flip_arg=p->arg;vo.current_buffer=p->index;
+  if(!early){
+   vo.submit_tsc=p->submit_tsc;vo.flip_count++;
+   vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
+   vo.flip_arg=p->arg;vo.current_buffer=p->index;
+  }
   if(vo.prev_index!=-1 && !(vo.async_inflight_mask & (1u<<(unsigned)vo.prev_index)))label_set(vo.prev_index,0);
   if(p->index!=-1)label_set(p->index,0);
   vo.prev_index=p->index;
  }
  lift_mutex_unlock(&g_vo_lock);
- if(!rc)lift_equeue_trigger_flip(p->handle,(uint64_t)p->arg);
+ if(!rc && !early)lift_equeue_trigger_flip(p->handle,(uint64_t)p->arg);
 }
 static void async_finish(const LiftAsyncPresent *p,int rc) {
  lift_mutex_lock(&g_vo_lock);
@@ -342,8 +348,10 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
             cap=vo.buf_count>1?(vo.buf_count>VO_BUFFERS?VO_BUFFERS:vo.buf_count):1;
         }
         if(waited){lift_main_waits_leave(&mw);lift_overlap_event(OV_DRAIN_END,0);}
+        const int early=cap>=2;
         LiftAsyncPresent p={handle,index,arg,index>=0?vo.slot_addr[index]:0,vo_tsc()};
         vo.async_inflight++;
+        vo.async_early_notify=early;
         if(index>=0){vo.async_inflight_mask|=(1u<<(unsigned)index);label_set(index,1);}
         vo.flip_pending_num++;vo.gc_queue_num++;
         lift_mutex_unlock(&g_vo_lock);lift_sync_assert_unlocked();
@@ -359,6 +367,18 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
             if(vo.flip_pending_num>0)vo.flip_pending_num--;
             if(vo.gc_queue_num>0)vo.gc_queue_num--;
             return VO_E_INVALID_VALUE;
+        }
+        if(early){
+            if(vo.flip_pending_num>0)vo.flip_pending_num--;
+            if(vo.gc_queue_num>0)vo.gc_queue_num--;
+            if(!async_failed){
+                vo.submit_tsc=p.submit_tsc;vo.flip_count++;
+                vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
+                vo.flip_arg=arg;vo.current_buffer=index;
+                lift_mutex_unlock(&g_vo_lock);lift_sync_assert_unlocked();
+                lift_equeue_trigger_flip(handle,(uint64_t)arg);
+                lift_mutex_lock(&g_vo_lock);
+            }
         }
         return async_failed?VO_E_INVALID_VALUE:VO_OK;
     }

@@ -577,8 +577,46 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  auto measurement=T3059::Begin(T8::Profile::Now);measurement.stage=1;
  LiftVcProfile delta{};
  lift_joint_present_begin(measurement.generation,measurement.frame);
- const int present_result=invoke("present",[&]{lift_async_present_handoff();auto& c=active();if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending(measurement);if(lift_async_present_complete_flip)lift_async_present_complete_flip();measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});measurement.stage=4;
-  output_buffer(c,index,"present",true,&image_presented,&presentation_host_sequence);
+ int present_result=0;
+ {
+  char message[256]{};
+  try {
+   std::vector<uint64_t> tickets;
+   AmdGpu::Liverpool* gpu=nullptr;
+   std::optional<ApiLock> lock(std::in_place,api_mutex);
+   lift_async_present_handoff();
+   {
+    auto& c=active();
+    if(lift_r0v3_poll_capture)lift_r0v3_poll_capture();
+    apply_invalidations(c);
+    require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
+    c.pending.Retire(*c.gpu);
+    tickets=c.pending.PendingTickets();
+    for(uint64_t ticket:tickets){
+     if(!ticket)throw std::runtime_error("CP ticket did not complete; retain command owners");
+    }
+    gpu=c.gpu.get();
+   }
+   measurement.stage=2;
+   if(!tickets.empty()){
+    lock.reset();
+    for(uint64_t ticket:tickets){
+     lift_joint_wait(ticket);
+     if(!measurement.WaitTicket(ticket,[&]{return gpu->WaitSubmitTicket(ticket);})){
+      throw std::runtime_error("CP ticket did not complete; retain command owners");
+     }
+    }
+    lock.emplace(api_mutex);
+   }
+   auto& c=active();
+   c.pending.Retire(*c.gpu);
+   apply_invalidations(c);
+   require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
+   if(lift_async_present_complete_flip)lift_async_present_complete_flip();
+   measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});
+   c.pending.Retire(*c.gpu);
+   measurement.stage=4;
+   output_buffer(c,index,"present",true,&image_presented,&presentation_host_sequence);
   T3077::Frame();
   T2736::Emit(RV_FRAME);
   VideoCore::DirtyScanner::Counters dc{};
@@ -629,7 +667,15 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
    T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),
    dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned};
    c.cache_boundary=true;measurement.stage=5;
- });
+  }catch(const std::exception& error){
+   std::snprintf(message,sizeof(message),"%s",error.what());
+   present_result=-EIO;
+  }
+  if(present_result){
+   T2736::Emit(RV_ERROR,nullptr,nullptr,nullptr,0,nullptr,0,0,0,8,message,std::strlen(message));T2736::Fail(8);
+   T8::Profile::snapshots.Error("present",message);
+  }
+ }
  auto identity=T3059::End(measurement,present_result);
  T8::Profile::snapshots.PublishOutcome(delta,identity.generation,identity.id,identity.state,1,sequence,false,image_presented,presentation_host_sequence);
  lift_joint_present_end(identity.generation,identity.id,identity.state);return present_result;
@@ -684,6 +730,7 @@ extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
 extern "C" void lift_vc_shutdown_set_fatal_sink(LiftVcShutdownFatalSink sink,void* ctx){T8::Profile::snapshots.SetFatalSink(sink,ctx);}
 extern "C" int lift_vc_shutdown_snapshot(LiftVcShutdownStatus* out){return out&&T8::Profile::snapshots.ReadShutdown(*out);}
 extern "C" void lift_vc_shutdown(){
+ std::lock_guard serial(presentation_mutex);
  T3059::Stop();
  LiftVcShutdownStatus shutdown{};
  {ApiLock lock(api_mutex);

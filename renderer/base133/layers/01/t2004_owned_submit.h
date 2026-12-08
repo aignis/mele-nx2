@@ -32,6 +32,12 @@ public:
     bool empty() const { return batches.empty(); }
     size_t Size() const { return batches.size(); }
     size_t Bytes() const { return bytes; }
+    std::vector<uint64_t> PendingTickets() const {
+        std::vector<uint64_t> out;
+        out.reserve(batches.size());
+        for (const auto& b : batches) out.push_back(b.ticket);
+        return out;
+    }
     void Retire(Gpu& gpu) {
         while (!batches.empty() && batches.front().ticket &&
                gpu.IsSubmitComplete(batches.front().ticket)) {
