@@ -26,6 +26,7 @@ inline std::atomic<uint64_t> scan{},upload{},finish{},cp{};
 inline std::atomic<uint64_t> cp_pm4_ns{}, cp_t351_flush_ns{}, cp_upload_ns{}, cp_detile_ns{}, cp_stencil_ns{}, cp_submit_ns{};
 inline std::atomic<uint64_t> gpu_ns{}, gpu_ts_submits{}, unmap_bumps{}, pages_never{}, pages_known_rehash{};
 inline std::atomic<uint64_t> cp_wall_ns{}, last_cp_elapsed_ns{}, last_cp_elapsed_ts_ns{};
+inline uint64_t prev_cp_wall_ns{}, prev_gpu_ns{}, prev_gpu_submits{};
 // Cumulative counters. Finish scopes are thread-local, never cross asynchronous callbacks.
 enum class FinishSite { Other, Eop, Relmem, Buffer, Image, Present };
 inline thread_local FinishSite finish_site = FinishSite::Other;
@@ -55,7 +56,6 @@ class Snapshots {
  LiftVcProfileError error{};
  LiftVcShutdownStatus shutdown{};
  LiftVcShutdownFatalSink fatal_sink=nullptr;void* fatal_context=nullptr;
- uint64_t prev_cp_wall_ns=0, prev_gpu_ns=0, prev_gpu_submits=0;
 public:
  void Add(const LiftVcProfile& f) {
   total.frames+=f.frames;total.F_ns+=f.F_ns;total.R_cp_ns+=f.R_cp_ns;
