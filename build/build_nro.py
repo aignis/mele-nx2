@@ -102,12 +102,11 @@ def main():
    name='lift_async_present_off.o' if row['object']=='lift_async_present_on.o' else row['object'];u=next(u for u in manifests['control']['units'] if u['name']==name)
    rec=load(R/'out/t3620'/(row['object']+'.receipt.json'))
    expected=rec['sources'][0]['git_blob_sha256']
-   if u['name'] in ['lift_videoout.o','lift_async_present_off.o']:
-    expected=hashlib.sha256(subprocess.check_output(git+['show','61e242048b893843d7bfc15fffe6fce04165836a:'+u['source']])).hexdigest()
-   elif u['name'] in ['lift_videocore_bridge.o','backend.cpp.o']:
-    expected=hashlib.sha256(subprocess.check_output(git+['show','7ab13b03ec176fe8d5d1515da812019de22978b9:'+u['source']])).hexdigest()
+   if u['name'] in ['lift_videoout.o','lift_async_present_off.o','lift_videocore_bridge.o','backend.cpp.o']:
+    # T4052/T4058 moved the coherent async sources; pin them to the T4058 async base.
+    expected=hashlib.sha256(subprocess.check_output(git+['show','7049baee46c622d3a219bad6dd938242942316a0:'+u['source']])).hexdigest()
    assert u['source_sha256']==expected,('unqualified async source',u['source'])
-   qualification.append(dict(role=row['object'],source=u['source'],sha256=u['source_sha256'],reference_receipt=str(R/'out/t3620'/(row['object']+'.receipt.json'))))
+   qualification.append(dict(role=row['object'],source=u['source'],sha256=u['source_sha256'],reference_receipt=str(R/'out/t3620'/(row['object']+'.receipt.json')),reference_commit='7049baee46c622d3a219bad6dd938242942316a0'))
   save(O/'async-source-qualification.json',dict(reference_nro='60af5f78e93a05b709ae733bb102b13519fcaa948e8502048f4c1f481a145e9d',same_commit=C,units=qualification))
   on={u['name']:u for u in manifests['async']['units']}
   for name,u in control.items():
