@@ -18,6 +18,7 @@
 #include <cstdint>
 #include <atomic>
 #include "lift_capture_exit.h"
+#include "t3985_slow_frames.h"
 namespace T3059 {
 using Clock=uint64_t(*)();
 struct Span {uint64_t& value;Clock clock;uint64_t start;Span(uint64_t& v,Clock c):value(v),clock(c),start(c()){}~Span(){value+=clock()-start;}};
@@ -46,6 +47,7 @@ inline bool armed{},pending{},closing{},closed{};
 inline const char* status="PRESENT TRACE INACTIVE";
 inline void Activate(){if(pending&&!active){pending=false;armed=true;T3694_MARK();++generation;sequence=0;completed=failed=0;used=0;dropped=total_frames=total_ns=ticket_ns=gpu_ns=0;status=T3694_ON_TEXT;}}
 inline void Start(const char* path){
+ T3985::SlowFrames::Instance().StartFromPresentPath(path);
  std::lock_guard g(mutex);if(file)return;
  file=path?std::fopen(path,"wx"):nullptr;used=0;dropped=total_frames=total_ns=ticket_ns=gpu_ns=0;sequence=0;
  active=completed=failed=0;armed=pending=closing=closed=false;status=file?"PRESENT TRACE ARMED AT MARK":"PRESENT TRACE OPEN FAILED";
@@ -56,6 +58,7 @@ inline void Mark(){std::lock_guard g(mutex);if(file&&!armed&&!pending&&!closed){
 inline void Stop();
 inline Frame Begin(Clock clock){std::lock_guard g(mutex);Activate();++active;Frame r{};r.generation=generation;r.clock=clock;r.start=clock();r.recorded=armed&&!closing;r.frame=r.recorded?sequence.fetch_add(1)+1:0;return r;}
 inline Identity End(Frame r,int rc){T3694_EVENT(OV_PRESENT_END,(uint64_t)(int64_t)rc);r.total_ns=r.clock()-r.start;r.result=rc;
+ T3985::SlowFrames::Instance().SetLastPresent(r.total_ns,r.ticket_ns);
  std::unique_lock g(mutex);--active;if(!r.recorded){Activate();if(closing&&!active&&file){g.unlock();Stop();}return {};}completed=r.frame;if(rc || r.stage!=5)++failed;++total_frames;total_ns+=r.total_ns;ticket_ns+=r.ticket_ns;gpu_ns+=r.gpu_idle_ns;
  if(file&&used<Capacity)rows[used++]=r;else ++dropped;
  if(dropped)status=file?"PRESENT TRACE FULL":"PRESENT TRACE OPEN FAILED";
@@ -64,7 +67,7 @@ inline Identity End(Frame r,int rc){T3694_EVENT(OV_PRESENT_END,(uint64_t)(int64_
  return identity;
 }
 inline int Boundary(uint64_t* id){std::lock_guard g(mutex);*id=completed;return (file||closed) && armed && !active && !failed && !dropped && completed==sequence.load() ? 1:0;}
-inline void Stop(){std::lock_guard g(mutex);if(!file)return;closing=true;
+inline void Stop(){T3985::SlowFrames::Instance().Stop();std::lock_guard g(mutex);if(!file)return;closing=true;
  if(dropped||T3059::failed)lift_capture_io_report("present_trace_loss",5);
  bool failed=false;
  if(T3694_DUMP(file)){failed=true;lift_capture_io_report("overlap_trace_loss",5);}

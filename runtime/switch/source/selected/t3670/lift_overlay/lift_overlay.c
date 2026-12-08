@@ -263,7 +263,13 @@ static void runtime_save(void) {
 void lift_overlay_resolution_result(int accepted) {__atomic_store_n(&g_resolution_error,!accepted,__ATOMIC_RELEASE);}
 unsigned lift_overlay_resolution_mode(void) {return g_resolution_applied;}
 static unsigned g_apm_rc, g_apm_active=3;
-static uint64_t g_io_bytes, g_last_frame, g_low, g_frame;
+static uint64_t g_io_bytes, g_last_frame, g_low, g_frame, g_guest_elapsed_ns, g_guest_elapsed_ts_ns;
+uint64_t lift_overlay_guest_elapsed_ns(uint64_t *ts_ns_out) {
+ uint64_t ts=__atomic_load_n(&g_guest_elapsed_ts_ns,__ATOMIC_ACQUIRE);
+ uint64_t ns=__atomic_load_n(&g_guest_elapsed_ns,__ATOMIC_RELAXED);
+ if(ts_ns_out) *ts_ns_out=ts;
+ return ns;
+}
 static unsigned g_present_lock;
 static int g_battery=-1, g_temp=-100000, g_docked=-1;
 extern unsigned lift_overlay_shader_count(void) __attribute__((weak));
@@ -322,7 +328,7 @@ void lift_overlay_set_apm_result(int active,unsigned rc) { __atomic_store_n(&g_a
 void lift_overlay_present(uint64_t now) {
  unsigned fps=__atomic_load_n(&g_fps,__ATOMIC_ACQUIRE); if(g_present.config.fps!=fps) {g_present.config.fps=fps;g_present.next_frame=0;}
  uint64_t wait=lift_overlay_pace(&g_present,now); if(wait){uint64_t token=lf_enter(LF_TIMER);svcSleepThread((s64)wait);lf_leave(token);}
- now=runtime_now(); if(g_last_frame && now>g_last_frame) { lift_overlay_frame(&g_present,now-g_last_frame); } g_last_frame=now;
+ now=runtime_now(); if(g_last_frame && now>g_last_frame) { uint64_t dt=now-g_last_frame; lift_overlay_frame(&g_present,dt); __atomic_store_n(&g_guest_elapsed_ns,dt,__ATOMIC_RELAXED); __atomic_store_n(&g_guest_elapsed_ts_ns,now,__ATOMIC_RELEASE); } g_last_frame=now;
  /* Only additions per frame; division and sorting occur at monitor cadence. */
  if(g_present.interval_ns >= (uint64_t)lift_overlay_refresh_ms()*1000000ull) {
   __atomic_store_n(&g_frame,g_present.interval_ns/g_present.interval_frames,__ATOMIC_RELAXED);
