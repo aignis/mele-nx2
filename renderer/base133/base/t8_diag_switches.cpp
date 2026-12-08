@@ -2,7 +2,7 @@
 #include "t63_submit_gate.h"
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "t8_diag_switches.h"
-#include "t8_frame_profile.h"
+#include <t8_frame_profile.h>
 #include "t487_gpu_passes.h"
 extern "C" {
 #include "lift_wait_profile.h"
