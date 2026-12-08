@@ -7,6 +7,8 @@
  * uncontended fast path does (mutex.c): CAS the word to requester|bit30 and return
  * success, then emit mutex_recovered. Re-arbitrating through the SVC with wait_tag 0
  * is wrong: the kernel does not acquire on tag 0, it reports a bad owner again.
+ * If another contender wins that CAS first, we re-read the published tag and retry
+ * the SVC with it, up to four rounds.
  * The retained snapshot names the slot/handle that lift_mutex_watch_* last saw
  * acquiring the mutex. Any other failure keeps the old first-failure retention and
  * lets libnx abort. Frame-pointer trace is bounded and may be incomplete for
@@ -91,15 +93,24 @@ __attribute__((noinline)) Result __wrap_svcArbitrateLock(Handle owner,u32 *mutex
  if(R_SUCCEEDED(rc))return rc;
  if(mutex && rc==LIFT_MUTEX_INVALID_HANDLE && owner){
   int saved=errno;
-  u32 word=__atomic_load_n(mutex,__ATOMIC_ACQUIRE);
-  /* Only steal the exact stale word the caller arbitrated against. The desired
-   * value is libnx's fast-path store: requester tag plus the existing contention
-   * bit, so a queued waiter is still handed off by the next mutexUnlock. */
-  if((word&LIFT_MUTEX_TAG_MASK)==(u32)owner){
-   u32 desired=(u32)requester|(word&LIFT_MUTEX_CONTENTION);
-   if(__atomic_compare_exchange_n(mutex,&word,desired,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE)){
-    report_recovered(mutex,owner,requester);errno=saved;return 0;
+  /* T4059: two contenders can arbitrate on the same dead tag. Repeat a few times:
+   * steal the exact stale word with libnx's fast-path store (requester tag plus the
+   * existing contention bit, so a queued waiter is still handed off by the next
+   * mutexUnlock); if another thread won that CAS first, re-read the published tag
+   * and arbitrate again through the SVC with it. Give up after four rounds. */
+  for(unsigned attempt=0;attempt<4 && rc==LIFT_MUTEX_INVALID_HANDLE;attempt++){
+   u32 word=__atomic_load_n(mutex,__ATOMIC_ACQUIRE);
+   u32 current=word&LIFT_MUTEX_TAG_MASK;
+   if(current==0 || current==(u32)owner){
+    u32 desired=(u32)requester|(word&LIFT_MUTEX_CONTENTION);
+    if(__atomic_compare_exchange_n(mutex,&word,desired,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE)){
+     if(current)report_recovered(mutex,owner,requester);
+     errno=saved;return 0;
+    }
+    continue; /* another thread recovered or released first: re-read the word */
    }
+   rc=__real_svcArbitrateLock(current,mutex,requester);
+   if(R_SUCCEEDED(rc)){errno=saved;return rc;}
   }
   errno=saved;
  }

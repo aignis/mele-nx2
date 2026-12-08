@@ -8030,7 +8030,7 @@
     "runtime/switch/frozen_aux/filelist.txt": "c15afad4113e0af864e0ab886c5b527a2629e7505c7e8aeea2dda72a93a59765",
     "runtime/switch/frozen_aux/calibration/cal_layout.h": "1eedab42da239a026fcf40864aff4df91e113fa692271b956c7df5b5dac180f8",
     "runtime/switch/source/lift_runtime_trace.h": "996af93114f3b3dbe94dc4b580a80f511d736da3e5d2040b2e6e722d51984cbd",
-    "runtime/switch/source/lift_mutex_failure.c": "692cf51fb3b0e02def8c7acc04be74642b625ca441ed21c2fd51dc9dc9390616",
+    "runtime/switch/source/lift_mutex_failure.c": "36ba47ae586815a8157a6b8aecf4648d6216ceb8dd9df75f38d87fa715cac107",
     "runtime/bare/ooz/ooz_glue.cpp": "7dee9e8a10d9148c8618fe1adf3782aa41dbd926b66dc24c592a1c7969af4784",
     "runtime/switch/source/lift_hle_oodle.c": "c84036c13b85ff35779d6fa981bf85b654d1fb2f8733d5dd3432aed021c986c3",
     "runtime/switch/source/selected/t3666/lift_threads/lift_threads.c": "ce775fef8c509e741d4dd7a2abd869944ecf6523ae7d1ba314e9f3b64156bf83",

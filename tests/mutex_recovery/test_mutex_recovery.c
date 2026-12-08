@@ -67,7 +67,24 @@ int main(void){
  CHECK(word==(SELF_TAG|CONTENTION));
  CHECK(real_calls==1);
 
- /* 3: a live owner is untouched (normal fast-fail path of the model). */
+ /* 3: two contenders on the same dead tag: the CAS winner recovers, the loser
+  * re-reads the published tag and acquires through the SVC without a failure. */
+ live_tag=0x22;
+ word=STALE_TAG;real_calls=0;recovered_events=0;
+ rc=__wrap_svcArbitrateLock(STALE_TAG,&word,0x22);
+ CHECK(rc==0);
+ CHECK(word==0x22);
+ CHECK(recovered_events==1);
+ CHECK(real_calls==1);
+ real_calls=0;
+ rc=__wrap_svcArbitrateLock(STALE_TAG,&word,0x33);
+ CHECK(rc==0);
+ CHECK(word==0x33);
+ CHECK(recovered_events==1);
+ CHECK(real_calls==2);
+
+ /* 4: a live owner is untouched (normal fast-fail path of the model). */
+ live_tag=0x11;
  word=live_tag;real_calls=0;recovered_events=0;
  rc=__wrap_svcArbitrateLock(live_tag,&word,SELF_TAG);
  CHECK(rc==0);
@@ -75,7 +92,7 @@ int main(void){
  CHECK(real_calls==1);
  CHECK(recovered_events==0);
 
- /* 4: other errors are not swallowed; the original retention path still runs. */
+ /* 5: other errors are not swallowed; the original retention path still runs. */
  word=STALE_TAG;real_calls=0;failure_events=0;forced_error=0x1234;
  rc=__wrap_svcArbitrateLock(STALE_TAG,&word,SELF_TAG);
  CHECK(rc==0x1234);
@@ -83,7 +100,7 @@ int main(void){
  CHECK(failure_events==1);
  forced_error=0;
 
- /* 5: a released holder is not blamed for a later recovery. */
+ /* 6: a released holder is not blamed for a later recovery. */
  word=STALE_TAG;recovered_events=0;
  lift_mutex_watch_acquire(&word,3,STALE_TAG);
  lift_mutex_watch_release(&word,STALE_TAG);
