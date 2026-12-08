@@ -236,10 +236,15 @@ private:
 
     // Per-cmdbuf vertex input/binding cache for BindVertexBuffers
     vk::CommandBuffer last_vb_cmdbuf{VK_NULL_HANDLE};
+    u64 last_vb_tick{0};
     const Vulkan::GraphicsPipeline* last_vb_pipeline{};
     u32 last_vb_step_rate_0{};
     u32 last_vb_step_rate_1{};
     boost::container::small_vector<std::array<u32, 4>, 16> last_vb_vsharps;
+    boost::container::small_vector<vk::Buffer, 16> last_vb_host_buffers;
+    boost::container::small_vector<vk::DeviceSize, 16> last_vb_host_offsets;
+    boost::container::small_vector<vk::DeviceSize, 16> last_vb_host_sizes;
+    boost::container::small_vector<vk::DeviceSize, 16> last_vb_host_strides;
 
     // Per-tick/cmdbuf flushed-range filter for T351 non-coherent host-imported read-only buffers
     struct FlushedRange {

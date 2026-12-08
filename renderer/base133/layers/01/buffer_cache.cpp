@@ -97,12 +97,12 @@ BufferCache::~BufferCache() {
 }
 
 void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
-    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     if (!IsRegionRegistered(device_addr, size)) {
         return;
     }
     memory_tracker->InvalidateRegion(
         device_addr, size, [this, device_addr, size] { ReadMemory(device_addr, size, true); });
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
 }
 
 void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
@@ -111,7 +111,10 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
         ++T376::read_memory_calls;
         liverpool->SendCommand<true>([this,device_addr,size,is_write] {
             if (!gpu_modified_ranges.Intersects(device_addr,size)) {
-                if(is_write) memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                if(is_write) {
+                    memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                    cpu_write_epoch.fetch_add(1, std::memory_order_release);
+                }
                 return;
             }
             scheduler.EndRendering();
@@ -119,7 +122,10 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
             Blackbox116::Command(scheduler.CommandBuffer()).pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
             { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); } ASSERT_MSG(T351::Sync(device_addr-imported_bias,size,false),"host arena invalidate failed");
             gpu_modified_ranges.Subtract(device_addr,size); memory_tracker->UnmarkRegionAsGpuModified(device_addr,size);
-            if(is_write)memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+            if(is_write) {
+                memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                cpu_write_epoch.fetch_add(1, std::memory_order_release);
+            }
         }); return;
     }
 #endif
@@ -137,6 +143,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
         DownloadBufferMemory<false>(buffer, window_start, window_end - window_start);
         if (is_write) {
             memory_tracker->MarkRegionAsCpuModified(device_addr, size);
+            cpu_write_epoch.fetch_add(1, std::memory_order_release);
         }
     });
 }
@@ -217,57 +224,64 @@ void BufferCache::BindVertexBuffers(
     // command buffer; M1 must not switch command buffers.
     T249::OnVertexStateRecorded();
     const auto cmdbuf = scheduler.CommandBuffer();
-    if (cmdbuf != last_vb_cmdbuf) {
+    const u64 current_tick = scheduler.CurrentTick();
+    if (cmdbuf != last_vb_cmdbuf || current_tick != last_vb_tick) {
         last_vb_cmdbuf = cmdbuf;
+        last_vb_tick = current_tick;
         last_vb_pipeline = nullptr;
         last_vb_vsharps.clear();
+        last_vb_host_buffers.clear();
+        last_vb_host_offsets.clear();
+        last_vb_host_sizes.clear();
+        last_vb_host_strides.clear();
     }
+    bool input_matches = false;
     if (last_vb_pipeline == &pipeline && last_vb_step_rate_0 == regs.vgt_instance_step_rate_0 &&
         last_vb_step_rate_1 == regs.vgt_instance_step_rate_1) {
         const auto& fetch_shader = pipeline.GetFetchShader();
         if (!fetch_shader || fetch_shader->attributes.empty()) {
-            if (last_vb_vsharps.empty()) {
-                return;
-            }
+            input_matches = last_vb_vsharps.empty();
         } else if (fetch_shader->attributes.size() == last_vb_vsharps.size()) {
             const auto& vs_info = pipeline.GetStage(Shader::LogicalStage::Vertex);
-            bool vsharps_match = true;
+            input_matches = true;
             for (size_t i = 0; i < fetch_shader->attributes.size(); ++i) {
                 const auto vsharp =
                     std::bit_cast<std::array<u32, 4>>(fetch_shader->attributes[i].GetSharp(vs_info));
                 if (vsharp != last_vb_vsharps[i]) {
-                    vsharps_match = false;
+                    input_matches = false;
                     break;
                 }
-            }
-            if (vsharps_match) {
-                return;
             }
         }
     }
 
-    Vulkan::VertexInputs<vk::VertexInputAttributeDescription2EXT> attributes;
-    Vulkan::VertexInputs<vk::VertexInputBindingDescription2EXT> bindings;
-    Vulkan::VertexInputs<vk::VertexInputBindingDivisorDescriptionEXT> divisors;
     Vulkan::VertexInputs<AmdGpu::Buffer> guest_buffers;
-    pipeline.GetVertexInputs(attributes, bindings, divisors, guest_buffers,
-                             regs.vgt_instance_step_rate_0, regs.vgt_instance_step_rate_1);
+    if (!input_matches) {
+        Vulkan::VertexInputs<vk::VertexInputAttributeDescription2EXT> attributes;
+        Vulkan::VertexInputs<vk::VertexInputBindingDescription2EXT> bindings;
+        Vulkan::VertexInputs<vk::VertexInputBindingDivisorDescriptionEXT> divisors;
+        pipeline.GetVertexInputs(attributes, bindings, divisors, guest_buffers,
+                                 regs.vgt_instance_step_rate_0, regs.vgt_instance_step_rate_1);
 
-    if (instance.IsVertexInputDynamicState()) {
-        // Update current vertex inputs.
-        cmdbuf.setVertexInputEXT(bindings, attributes);
+        if (instance.IsVertexInputDynamicState()) {
+            // Update current vertex inputs.
+            cmdbuf.setVertexInputEXT(bindings, attributes);
+        }
+
+        last_vb_pipeline = &pipeline;
+        last_vb_step_rate_0 = regs.vgt_instance_step_rate_0;
+        last_vb_step_rate_1 = regs.vgt_instance_step_rate_1;
+        last_vb_vsharps.clear();
+        for (const auto& gb : guest_buffers) {
+            last_vb_vsharps.push_back(std::bit_cast<std::array<u32, 4>>(gb));
+        }
+    } else {
+        for (const auto& vsharp : last_vb_vsharps) {
+            guest_buffers.push_back(std::bit_cast<AmdGpu::Buffer>(vsharp));
+        }
     }
 
-    last_vb_cmdbuf = cmdbuf;
-    last_vb_pipeline = &pipeline;
-    last_vb_step_rate_0 = regs.vgt_instance_step_rate_0;
-    last_vb_step_rate_1 = regs.vgt_instance_step_rate_1;
-    last_vb_vsharps.clear();
-    for (const auto& gb : guest_buffers) {
-        last_vb_vsharps.push_back(std::bit_cast<std::array<u32, 4>>(gb));
-    }
-
-    if (bindings.empty()) {
+    if (guest_buffers.empty()) {
         // If there are no bindings, there is nothing further to do.
         return;
     }
@@ -346,6 +360,20 @@ void BufferCache::BindVertexBuffers(
         host_sizes.push_back(buffer.GetSize());
         host_strides.push_back(buffer.GetStride());
     }
+
+    const bool vb_bindings_match =
+        host_buffers.size() == last_vb_host_buffers.size() &&
+        std::equal(host_buffers.begin(), host_buffers.end(), last_vb_host_buffers.begin()) &&
+        std::equal(host_offsets.begin(), host_offsets.end(), last_vb_host_offsets.begin()) &&
+        std::equal(host_sizes.begin(), host_sizes.end(), last_vb_host_sizes.begin()) &&
+        std::equal(host_strides.begin(), host_strides.end(), last_vb_host_strides.begin());
+    if (vb_bindings_match) {
+        return;
+    }
+    last_vb_host_buffers.assign(host_buffers.begin(), host_buffers.end());
+    last_vb_host_offsets.assign(host_offsets.begin(), host_offsets.end());
+    last_vb_host_sizes.assign(host_sizes.begin(), host_sizes.end());
+    last_vb_host_strides.assign(host_strides.begin(), host_strides.end());
 
     const auto num_buffers = guest_buffers.size();
     if (instance.IsVertexInputDynamicState()) {
@@ -1321,12 +1349,12 @@ BufferCache::~BufferCache() {
 }
 
 void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
-    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     if (!IsRegionRegistered(device_addr, size)) {
         return;
     }
     memory_tracker->InvalidateRegion(
         device_addr, size, [this, device_addr, size] { ReadMemory(device_addr, size, true); });
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
 }
 
 void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
@@ -1335,7 +1363,10 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
         ++T376::read_memory_calls;
         liverpool->SendCommand<true>([this,device_addr,size,is_write] {
             if (!gpu_modified_ranges.Intersects(device_addr,size)) {
-                if(is_write) memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                if(is_write) {
+                    memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                    cpu_write_epoch.fetch_add(1, std::memory_order_release);
+                }
                 return;
             }
             scheduler.EndRendering();
@@ -1343,7 +1374,10 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
             Blackbox116::Command(scheduler.CommandBuffer()).pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
             { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); } ASSERT_MSG(T351::Sync(device_addr-imported_bias,size,false),"host arena invalidate failed");
             gpu_modified_ranges.Subtract(device_addr,size); memory_tracker->UnmarkRegionAsGpuModified(device_addr,size);
-            if(is_write)memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+            if(is_write) {
+                memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                cpu_write_epoch.fetch_add(1, std::memory_order_release);
+            }
         }); return;
     }
 #endif
@@ -1361,6 +1395,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
         DownloadBufferMemory<false>(buffer, window_start, window_end - window_start);
         if (is_write) {
             memory_tracker->MarkRegionAsCpuModified(device_addr, size);
+            cpu_write_epoch.fetch_add(1, std::memory_order_release);
         }
     });
 }
@@ -1438,57 +1473,64 @@ void BufferCache::BindVertexBuffers(
     boost::container::small_vector<vk::BufferMemoryBarrier2, 16>& barriers) {
     const auto& regs = liverpool->regs;
     const auto cmdbuf = scheduler.CommandBuffer();
-    if (cmdbuf != last_vb_cmdbuf) {
+    const u64 current_tick = scheduler.CurrentTick();
+    if (cmdbuf != last_vb_cmdbuf || current_tick != last_vb_tick) {
         last_vb_cmdbuf = cmdbuf;
+        last_vb_tick = current_tick;
         last_vb_pipeline = nullptr;
         last_vb_vsharps.clear();
+        last_vb_host_buffers.clear();
+        last_vb_host_offsets.clear();
+        last_vb_host_sizes.clear();
+        last_vb_host_strides.clear();
     }
+    bool input_matches = false;
     if (last_vb_pipeline == &pipeline && last_vb_step_rate_0 == regs.vgt_instance_step_rate_0 &&
         last_vb_step_rate_1 == regs.vgt_instance_step_rate_1) {
         const auto& fetch_shader = pipeline.GetFetchShader();
         if (!fetch_shader || fetch_shader->attributes.empty()) {
-            if (last_vb_vsharps.empty()) {
-                return;
-            }
+            input_matches = last_vb_vsharps.empty();
         } else if (fetch_shader->attributes.size() == last_vb_vsharps.size()) {
             const auto& vs_info = pipeline.GetStage(Shader::LogicalStage::Vertex);
-            bool vsharps_match = true;
+            input_matches = true;
             for (size_t i = 0; i < fetch_shader->attributes.size(); ++i) {
                 const auto vsharp =
                     std::bit_cast<std::array<u32, 4>>(fetch_shader->attributes[i].GetSharp(vs_info));
                 if (vsharp != last_vb_vsharps[i]) {
-                    vsharps_match = false;
+                    input_matches = false;
                     break;
                 }
-            }
-            if (vsharps_match) {
-                return;
             }
         }
     }
 
-    Vulkan::VertexInputs<vk::VertexInputAttributeDescription2EXT> attributes;
-    Vulkan::VertexInputs<vk::VertexInputBindingDescription2EXT> bindings;
-    Vulkan::VertexInputs<vk::VertexInputBindingDivisorDescriptionEXT> divisors;
     Vulkan::VertexInputs<AmdGpu::Buffer> guest_buffers;
-    pipeline.GetVertexInputs(attributes, bindings, divisors, guest_buffers,
-                             regs.vgt_instance_step_rate_0, regs.vgt_instance_step_rate_1);
+    if (!input_matches) {
+        Vulkan::VertexInputs<vk::VertexInputAttributeDescription2EXT> attributes;
+        Vulkan::VertexInputs<vk::VertexInputBindingDescription2EXT> bindings;
+        Vulkan::VertexInputs<vk::VertexInputBindingDivisorDescriptionEXT> divisors;
+        pipeline.GetVertexInputs(attributes, bindings, divisors, guest_buffers,
+                                 regs.vgt_instance_step_rate_0, regs.vgt_instance_step_rate_1);
 
-    if (instance.IsVertexInputDynamicState()) {
-        // Update current vertex inputs.
-        cmdbuf.setVertexInputEXT(bindings, attributes);
+        if (instance.IsVertexInputDynamicState()) {
+            // Update current vertex inputs.
+            cmdbuf.setVertexInputEXT(bindings, attributes);
+        }
+
+        last_vb_pipeline = &pipeline;
+        last_vb_step_rate_0 = regs.vgt_instance_step_rate_0;
+        last_vb_step_rate_1 = regs.vgt_instance_step_rate_1;
+        last_vb_vsharps.clear();
+        for (const auto& gb : guest_buffers) {
+            last_vb_vsharps.push_back(std::bit_cast<std::array<u32, 4>>(gb));
+        }
+    } else {
+        for (const auto& vsharp : last_vb_vsharps) {
+            guest_buffers.push_back(std::bit_cast<AmdGpu::Buffer>(vsharp));
+        }
     }
 
-    last_vb_cmdbuf = cmdbuf;
-    last_vb_pipeline = &pipeline;
-    last_vb_step_rate_0 = regs.vgt_instance_step_rate_0;
-    last_vb_step_rate_1 = regs.vgt_instance_step_rate_1;
-    last_vb_vsharps.clear();
-    for (const auto& gb : guest_buffers) {
-        last_vb_vsharps.push_back(std::bit_cast<std::array<u32, 4>>(gb));
-    }
-
-    if (bindings.empty()) {
+    if (guest_buffers.empty()) {
         // If there are no bindings, there is nothing further to do.
         return;
     }
@@ -1567,6 +1609,20 @@ void BufferCache::BindVertexBuffers(
         host_sizes.push_back(buffer.GetSize());
         host_strides.push_back(buffer.GetStride());
     }
+
+    const bool vb_bindings_match =
+        host_buffers.size() == last_vb_host_buffers.size() &&
+        std::equal(host_buffers.begin(), host_buffers.end(), last_vb_host_buffers.begin()) &&
+        std::equal(host_offsets.begin(), host_offsets.end(), last_vb_host_offsets.begin()) &&
+        std::equal(host_sizes.begin(), host_sizes.end(), last_vb_host_sizes.begin()) &&
+        std::equal(host_strides.begin(), host_strides.end(), last_vb_host_strides.begin());
+    if (vb_bindings_match) {
+        return;
+    }
+    last_vb_host_buffers.assign(host_buffers.begin(), host_buffers.end());
+    last_vb_host_offsets.assign(host_offsets.begin(), host_offsets.end());
+    last_vb_host_sizes.assign(host_sizes.begin(), host_sizes.end());
+    last_vb_host_strides.assign(host_strides.begin(), host_strides.end());
 
     const auto num_buffers = guest_buffers.size();
     if (instance.IsVertexInputDynamicState()) {
