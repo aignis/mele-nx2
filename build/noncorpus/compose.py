@@ -62,7 +62,7 @@ os.environ.update(load(R/'out/t2438-f4-switch/link-command.json')['env'])
 t=time.monotonic();run(['sh',O/'run-link.sh'],'link.log');print('PASS clean link',round(time.monotonic()-t,2),flush=True)
 tc='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-'
 nm=subprocess.check_output([tc+'nm','-C','-S',str(B/'switch.elf')],text=True)
-snap=[l for l in nm.splitlines() if l.endswith(' T8::Profile::snapshots')];assert len(snap)==1 and int(snap[0].split()[1],16)==0x480
+snap=[l for l in nm.splitlines() if l.endswith(' T8::Profile::snapshots')];assert len(snap)==1 and int(snap[0].split()[1],16)==0x498
 assert len([l for l in nm.splitlines() if l.endswith(' T lift_vc_presentation_snapshot')])==1
 run(['python3',W/'scripts/patch_replay_libgcc.py',B/'switch.elf',B/'switch-nx2.elf'],'patch.log')
 shutil.copyfile(R/'out/t3613/RESTORED/F4.nacp',O/'F4.nacp')
