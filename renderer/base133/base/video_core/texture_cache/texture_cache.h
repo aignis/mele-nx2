@@ -4,6 +4,7 @@
 #pragma once
 
 #include <algorithm>
+#include <atomic>
 #include <condition_variable>
 #include <mutex>
 #include <thread>
@@ -204,11 +205,20 @@ public:
         return false;
     }
 
+    [[nodiscard]] u64 GetEpoch() const noexcept {
+        return epoch.load(std::memory_order_acquire);
+    }
+
+    void BumpEpoch() noexcept {
+        epoch.fetch_add(1, std::memory_order_release);
+    }
+
     /// Clears all slices of the specified metadata surface.
     bool ClearMeta(VAddr address) {
         auto it = surface_metas.find(address);
         if (it != surface_metas.end()) {
             it.value().clear_mask = u32(-1);
+            BumpEpoch();
             return true;
         }
         return false;
@@ -218,10 +228,14 @@ public:
     bool TouchMeta(VAddr address, u32 slice, bool is_clear) {
         auto it = surface_metas.find(address);
         if (it != surface_metas.end()) {
+            const s32 prev = it.value().clear_mask;
             if (is_clear) {
                 it.value().clear_mask |= 1u << slice;
             } else {
                 it.value().clear_mask &= ~(1u << slice);
+            }
+            if (it.value().clear_mask != prev) {
+                BumpEpoch();
             }
             return true;
         }
@@ -370,6 +384,7 @@ private:
     };
     tsl::robin_map<VAddr, MetaDataInfo> surface_metas;
     DirtyScanner* dirty_scanner{};
+    std::atomic<u64> epoch{1};
 };
 
 } // namespace VideoCore

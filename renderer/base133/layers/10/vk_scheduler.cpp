@@ -325,6 +325,7 @@ void Scheduler::EndRendering() {
     }
     is_rendering = false;
     ++render_pass_gen;
+    last_graphics_pipeline = VK_NULL_HANDLE;
     current_cmdbuf.endRendering();
     T577RenderEnd(*this);
     if (T487::Active()) T487::EndRender(*this);
@@ -392,6 +393,7 @@ void Scheduler::AllocateWorkerCommandBuffers() {
 
     // Invalidate dynamic state so it gets applied to the new command buffer.
     dynamic_state.Invalidate();
+    last_graphics_pipeline = VK_NULL_HANDLE;
 
 #if TRACY_GPU_ENABLED
     auto* profiler_ctx = instance.GetProfilerContext();
@@ -871,6 +873,7 @@ void Scheduler::EndRendering() {
     }
     is_rendering = false;
     ++render_pass_gen;
+    last_graphics_pipeline = VK_NULL_HANDLE;
     current_cmdbuf.endRendering();
 }
 
@@ -928,6 +931,7 @@ void Scheduler::AllocateWorkerCommandBuffers() {
 
     // Invalidate dynamic state so it gets applied to the new command buffer.
     dynamic_state.Invalidate();
+    last_graphics_pipeline = VK_NULL_HANDLE;
 
 #if TRACY_GPU_ENABLED
     auto* profiler_ctx = instance.GetProfilerContext();
