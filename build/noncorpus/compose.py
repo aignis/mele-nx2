@@ -2,6 +2,7 @@
 import hashlib,json,os,shlex,shutil,subprocess,time
 from pathlib import Path
 import argparse
+import object_cache
 ap=argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--repo',type=Path,required=True)
 ap.add_argument('--worktree',type=Path,required=True)
@@ -31,12 +32,17 @@ units={u['name']:u for u in m['units']};assert len(units)==270
 checked=[];changes=[];baseline=load(R/'out/t3613/RESTORED/link-selection.json')
 old={Path(p).name:(p,h) for p,h in baseline['selected']['switch'].items()}
 for u in units.values():
- rec=load(u['receipt']);assert rec['command']==u['command'] and rec['compile_returncode']==0,u['name']
+ build_root=Path(u['object']).parents[1]
+ rec=load(u['receipt']);assert object_cache.commands_equivalent(rec,u['command'],build_root) and rec['compile_returncode']==0,u['name']
  body={k:v for k,v in rec.items() if k!='receipt_digest_sha256'}
  assert hashlib.sha256(json.dumps(body,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest()==rec['receipt_digest_sha256']
  assert sha(u['object'])==rec['object']['sha256']
  for row in rec['sources']+rec['headers']:
-  assert row['sha256_before']==row['sha256_after']==sha(row['local_path'])
+  if row['origin']=='generated':
+   gen=object_cache.resolve_receipt_path(row,build_root)
+   assert row['sha256_before']==row['sha256_after'] and (not gen.exists() or sha(gen)==row['sha256_after'])
+  else:
+   assert row['sha256_before']==row['sha256_after']==sha(object_cache.resolve_receipt_path(row,build_root))
   if row['origin']=='git':assert row['git_blob_sha256']==row['sha256_after']
  checked.append(dict(name=u['name'],object=u['object'],sha256=sha(u['object']),receipt=u['receipt'],receipt_sha256=sha(u['receipt'])))
  if u['name'] in old:changes.append(dict(name=u['name'],reference_object=old[u['name']][0],reference_sha256=old[u['name']][1],new_sha256=sha(u['object']),identical=old[u['name']][1]==sha(u['object'])))

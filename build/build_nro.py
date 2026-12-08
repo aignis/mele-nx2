@@ -1,6 +1,9 @@
 ﻿"""Build and seal control and async NROs from one immutable integration commit."""
-import argparse,hashlib,json,shutil,subprocess,time
+import argparse,hashlib,json,shutil,subprocess,sys,time
 from pathlib import Path
+
+sys.path.insert(0,str(Path(__file__).resolve().parent/'noncorpus'))
+import object_cache
 
 
 def load(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
@@ -36,7 +39,11 @@ def main():
  ap.add_argument('--jobs',type=int,default=12,help='Parallel ninja compile jobs (default: 12)')
  ap.add_argument('--allow-branch',action='store_true',help='Allow building a non-integration commit (e.g. candidate branch)')
  ap.add_argument('--task',default='T3682')
+ ap.add_argument('--object-cache-dir',type=Path)
+ ap.add_argument('--no-object-cache',action='store_true')
+ ap.add_argument('--dry-run',action='store_true',help='Prepare and report cache hits/stale units without compiling or linking')
  a=ap.parse_args();assert a.jobs>=1,'--jobs must be >= 1';selected=parse_variants(a.variants);has_async='async' in selected;W=Path(__file__).resolve().parents[1];R=a.repo.resolve();B=a.build.resolve();O=a.output.resolve();HERE=W/'build/noncorpus';git=['git','--git-dir='+str(R/'.git')]
+ cache_dir=None if a.no_object_cache else (a.object_cache_dir.resolve() if a.object_cache_dir else object_cache.default_object_cache_dir(B))
  expected_ref=a.commit if a.allow_branch else 'integration/me1'
  C=subprocess.check_output(git+['rev-parse',a.commit],text=True).strip()
  assert subprocess.check_output(git+['rev-parse',expected_ref],text=True).strip()==C,'integration commit required'
@@ -56,26 +63,30 @@ def main():
   return cache[key]
  def valid(u):
   try:
-   r=load(u['receipt']);body={k:v for k,v in r.items() if k!='receipt_digest_sha256'}
-   if hashlib.sha256(json.dumps(body,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest()!=r['receipt_digest_sha256']:return False
-   if r['compile_returncode'] or r['command']!=u['command'] or digest(u['object'])!=r['object']['sha256']:return False
-   if digest(r['toolchain']['compiler_realpath'])!=r['toolchain']['compiler_sha256']:return False
-   records=r['sources']+r['headers']+[t['script'] for t in r.get('transformations',[]) if t.get('script')]
-   for x in records:
-    if digest(x['local_path'])!=x['sha256_after'] or x['sha256_before']!=x['sha256_after']:return False
-    if x['origin']=='git' and ((x.get('commit')!=C and header_shadowed(B/'source',x['git_path'])) or x['git_blob_sha256']!=x['sha256_after'] or digest(B/'source'/x['git_path'])!=x['sha256_after']):return False
-   return True
+   return object_cache.validate_receipt(load(u['receipt']),u['object'],u['command'],B,commit=C,header_shadowed_fn=header_shadowed,digest_fn=digest,transform_cmds=u.get('transform_commands'))
   except (OSError,KeyError,ValueError):return False
  for variant in selected:
   E=O/variant;E.mkdir()
-  run(['python3',HERE/'configure.py','--repo',R,'--commit',C,'--build',B,'--evidence',E,'--variant',variant,'--prepare']+(['--overlap-diagnostic'] if a.overlap_diagnostic else []),E/'configure.log')
+  cfg_cmd=['python3',HERE/'configure.py','--repo',R,'--commit',C,'--build',B,'--evidence',E,'--variant',variant,'--prepare']
+  if a.overlap_diagnostic:cfg_cmd.append('--overlap-diagnostic')
+  if a.no_object_cache:cfg_cmd.append('--no-object-cache')
+  elif a.object_cache_dir:cfg_cmd+=['--object-cache-dir',cache_dir]
+  run(cfg_cmd,E/'configure.log')
   m=load(E/'configured-inputs.json');assert m['source_commit']==C
   stale=[u for u in m['units'] if not valid(u)];t=time.monotonic()
-  if stale:run(['ninja','-d','keepdepfile','-C',B,f'-j{a.jobs}',*[u['object'] for u in stale]],E/'compile.log')
-  assert all(valid(u) for u in m['units']),'invalid generated compile receipt'
-  builds[variant]=dict(compiled=[u['name'] for u in stale],reused=len(m['units'])-len(stale),seconds=time.monotonic()-t)
+  if not a.dry_run:
+   if stale:run(['ninja','-d','keepdepfile','-C',B,f'-j{a.jobs}',*[u['object'] for u in stale]],E/'compile.log')
+   assert all(valid(u) for u in m['units']),'invalid generated compile receipt'
+   if cache_dir:
+    for u in m['units']:
+     if u.get('cache_bucket'):object_cache.store_cached_object(cache_dir,u['cache_bucket'],u['object'],u['receipt'],load(u['receipt']))
+  builds[variant]=dict(compiled=[u['name'] for u in stale],reused=len(m['units'])-len(stale),seconds=time.monotonic()-t,dry_run=a.dry_run)
   save(E/'build-result.json',builds[variant]);manifests[variant]=m
   print(variant,'compiled',len(stale),'reused',builds[variant]['reused'],flush=True)
+ if a.dry_run:
+  save(O/'batch.json',dict(status='PASS_DRY_RUN',selected_variants=selected,source_commit=C,builds=builds))
+  print('PASS dry-run',C,flush=True)
+  return
  differences=[]
  if has_async:
   assert 'control' in manifests,'async variant requires control in the same batch'

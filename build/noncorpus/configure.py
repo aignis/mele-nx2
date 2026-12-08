@@ -1,6 +1,8 @@
 ﻿"""Prepare source-based incremental Ninja graph; no corpus generation or task objects."""
-import argparse, hashlib, io, json, shlex, subprocess, sys, tarfile
+import argparse, hashlib, io, json, os, shlex, shutil, subprocess, sys, tarfile
 from pathlib import Path
+
+import object_cache
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 RENDERER_TIERS = ('layers/01', 'layers/02', 'layers/03', 'layers/04', 'layers/05', 'layers/06', 'layers/08', 'layers/09', 'base', 'fallback-f952')
@@ -26,6 +28,8 @@ def main():
     ap.add_argument('--prepare', action='store_true')
     ap.add_argument('--overlap-diagnostic', action='store_true')
     ap.add_argument('--variant', choices=['control', 'async', 'async-mw', 'no-shader-import', 'diag-main-cpu'], default='control')
+    ap.add_argument('--object-cache-dir', type=Path)
+    ap.add_argument('--no-object-cache', action='store_true')
     a = ap.parse_args()
     cfgpath = Path(__file__).with_name('config.json'); cfg = read(cfgpath)
     b = a.build.resolve(); e = a.evidence.resolve(); root = a.repo.resolve()
@@ -72,11 +76,18 @@ def main():
         if not dest.exists() or dest.read_bytes() != payload: dest.write_bytes(payload)
         aliases.append((original, dest))
     problems = list(cfg['unresolved']); seen = set(); units = []
+    cache_dir = None if a.no_object_cache else (a.object_cache_dir.resolve() if a.object_cache_dir else object_cache.default_object_cache_dir(b))
     content_cache = {}
     def content(path):
         path = Path(path); info = path.stat(); key = (str(path), info.st_size, info.st_mtime_ns)
         if key not in content_cache: content_cache[key] = sha(path)
         return content_cache[key]
+    compiler_sha_cache = {}
+    def compiler_sha(comp):
+        if comp not in compiler_sha_cache:
+            resolved = shutil.which(comp) or comp
+            compiler_sha_cache[comp] = content(os.path.realpath(resolved))
+        return compiler_sha_cache[comp]
     overlap_diag = a.overlap_diagnostic or a.variant == 'async-mw'
     overlap_files = ['lift_async_present.c', 'lift_videoout.c', 'lift_videocore_bridge.c', 'backend.cpp', 'sw_libc_shims125.c', 'lift_profile_integration.c', 'lift_equeue.c']
     for row in cfg['sources']:
@@ -149,23 +160,29 @@ def main():
             split = invoke.index('--'); invoke[split:split] = ['--header', filelist+'='+str(s/filelist)]
             dependencies.append(str(s/filelist))
         compiled_commit = commit; reused = False
-        if not row.get('transform') and receipt.exists() and obj.exists():
-            previous_receipt = read(receipt)
-            body = {k:v for k,v in previous_receipt.items() if k != 'receipt_digest_sha256'}
-            valid = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest() == previous_receipt.get('receipt_digest_sha256')
-            valid = valid and previous_receipt.get('compile_returncode') == 0 and previous_receipt.get('command') == list(map(str, command)) and content(obj) == previous_receipt['object']['sha256']
-            valid = valid and content(previous_receipt['toolchain']['compiler_realpath']) == previous_receipt['toolchain']['compiler_sha256']
-            for record in previous_receipt['sources']+previous_receipt['headers']:
-                if record['origin'] != 'git': valid = False; break
-                if record.get('commit') != commit and header_shadowed(s, record['git_path']): valid = False; break
-                expected_file = s/record['git_path']
-                if not expected_file.exists() or not Path(record['local_path']).exists(): valid = False; break
-                valid = valid and record['git_blob_sha256'] == record['sha256_before'] == record['sha256_after'] == content(expected_file) == content(record['local_path'])
-            if valid:
-                compiled_commit = previous_receipt['sources'][0]['commit']
-                invoke[invoke.index('--source-commit')+1] = compiled_commit
-                reused = True
-        units.append(dict(variable_object=diag_main_cpu_unit or path.name in overlap_files, name=unit_name, source=source, source_sha256=sha(s/path), object=str(obj), depfile=str(dep), receipt=str(receipt), command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
+        src_sha = content(s/path)
+        norm_cmd = object_cache.normalize_command(command, b)
+        bucket = object_cache.cache_bucket(object_key, norm_cmd, src_sha, compiler_sha(compiler))
+        t_cmds = [spec['command']] if row.get('transform') else []
+        previous_receipt = None
+        if receipt.exists() and obj.exists():
+            try:
+                cand = read(receipt)
+            except (OSError, ValueError):
+                cand = None
+            if cand and object_cache.validate_receipt(
+                cand, obj, command, b, commit=commit, header_shadowed_fn=header_shadowed, digest_fn=content, transform_cmds=t_cmds
+            ):
+                previous_receipt = cand
+        if previous_receipt is None and cache_dir:
+            previous_receipt = object_cache.restore_cached_object(
+                cache_dir, bucket, obj, receipt, command, b, commit=commit, header_shadowed_fn=header_shadowed, digest_fn=content, transform_cmds=t_cmds
+            )
+        if previous_receipt is not None:
+            compiled_commit = previous_receipt['sources'][0]['commit']
+            invoke[invoke.index('--source-commit')+1] = compiled_commit
+            reused = True
+        units.append(dict(variable_object=diag_main_cpu_unit or path.name in overlap_files, name=unit_name, source=source, source_sha256=src_sha, object=str(obj), depfile=str(dep), receipt=str(receipt), cache_bucket=bucket, transform_commands=t_cmds, command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
     variant = dict(cfg['variant'], overlap_diagnostic=overlap_diag, diagnostic='ON' if a.variant == 'diag-main-cpu' or overlap_diag else cfg['variant']['diagnostic'], name=a.variant, async_present='ON' if a.variant in ('async', 'async-mw') else 'OFF', shader_import='OFF' if a.variant == 'no-shader-import' else 'ON')
     manifest = dict(source_commit=commit, config_sha256=sha(cfgpath), reference_sha256=cfg['reference_nro_sha256'], variant=variant, link_role_map={'lift_async_present_off.o': 'lift_async_present_on.o'} if a.variant in ('async', 'async-mw') else {}, units=units, blockers=problems, complete=False, required_symbols=cfg['required_symbols'], corpus_regenerated=False, historical_objects_selected=False)
     save(e/'configured-inputs.json', manifest)

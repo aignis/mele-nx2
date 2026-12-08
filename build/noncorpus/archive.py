@@ -1,6 +1,7 @@
 """Assemble video_core solely from the 187 freshly compiled source unit roles."""
 import argparse, hashlib, json, os, shutil, subprocess
 from pathlib import Path
+import object_cache
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--build', type=Path, required=True)
 ap.add_argument('--evidence', type=Path, required=True)
@@ -19,10 +20,10 @@ selected = []
 for name in names:
     u = units[name]; source = Path(u['object']).resolve(); assert source.is_relative_to(b/'objects')
     receipt = load(u['receipt']); assert receipt['compile_returncode'] == 0
-    assert receipt['command'] == u['command'], ('compile options changed', name)
+    assert object_cache.commands_equivalent(receipt, u['command'], b), ('compile options changed', name)
     for row in receipt['sources']+receipt['headers']:
         if row['origin'] == 'git':
-            assert row['git_blob_sha256'] == row['sha256_before'] == row['sha256_after'] == sha(row['local_path']), (name, row['git_path'])
+            assert row['git_blob_sha256'] == row['sha256_before'] == row['sha256_after'] == sha(object_cache.resolve_receipt_path(row, b)), (name, row['git_path'])
     digest = sha(source); assert digest == receipt['object']['sha256']
     target = stage/name
     if target.exists() and sha(target) != digest: target.unlink()

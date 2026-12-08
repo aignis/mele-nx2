@@ -1,6 +1,7 @@
 """Check compiled renderer configuration, dependency identity and selected ABI."""
 import argparse, hashlib, json, subprocess
 from pathlib import Path
+import object_cache
 R = Path('/mnt/v/masseffect/me1-sw2')
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--evidence', type=Path, default=R/'out/t3622/r1')
@@ -33,7 +34,7 @@ for u in units:
     for row in rec['sources']+rec['headers']:
         if row['origin'] != 'git': continue
         assert row['commit'] == u.get('compiled_source_commit', manifest['source_commit'])
-        assert row['git_blob_sha256'] == row['sha256_before'] == row['sha256_after'] == sha(row['local_path']), row['git_path']
+        assert row['git_blob_sha256'] == row['sha256_before'] == row['sha256_after'] == sha(object_cache.resolve_receipt_path(row, Path(u['object']).parents[1])), row['git_path']
         headers.setdefault(row['git_path'], set()).add(row['git_blob_sha256'])
     proofs.append(dict(name=u['name'], object=u['object'], sha256=sha(u['object']), receipt=u['receipt'], receipt_sha256=sha(u['receipt'])))
     objects.append(u['object'])
