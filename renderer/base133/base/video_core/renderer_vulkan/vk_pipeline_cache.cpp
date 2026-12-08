@@ -414,6 +414,9 @@ bool PipelineCache::TryReuseCachedGraphicsPipeline(u64 sh_ud_gen) {
 
         const auto& cached_spec = cached_graphics.stage_specs[s];
         if (info->has_fetch_shader) {
+            if (!instance.IsVertexInputDynamicState()) {
+                return false;
+            }
             const u32* fs_ptr = Shader::Gcn::GetFetchShaderCode(*info, info->fetch_shader_sgpr_base);
             if (fs_ptr != cached_graphics.fetch_shader_ptrs[s]) {
                 return false;
@@ -426,13 +429,25 @@ bool PipelineCache::TryReuseCachedGraphicsPipeline(u64 sh_ud_gen) {
                 for (size_t i = 0; i < attrs.size(); ++i) {
                     const auto sharp = attrs[i].GetSharp(*info);
                     if (!sharp) {
-                        if (cached_spec.vs_attribs[i].num_class != AmdGpu::NumberClass{} ||
+                        if (cached_spec.vs_attribs[i].divisor != 0 ||
+                            cached_spec.vs_attribs[i].num_class != AmdGpu::NumberClass{} ||
                             cached_spec.vs_attribs[i].dst_select != AmdGpu::CompMapping{}) {
                             return false;
                         }
                         continue;
                     }
-                    if (AmdGpu::GetNumberClass(sharp.GetNumberFmt()) !=
+                    using InstanceIdType = Shader::Gcn::VertexAttribute::InstanceIdType;
+                    u32 divisor{};
+                    if (const auto step_rate = attrs[i].GetStepRate();
+                        step_rate != InstanceIdType::None) {
+                        divisor = step_rate == InstanceIdType::OverStepRate0
+                                      ? cached_spec.runtime_info.vs_info.step_rate_0
+                                      : (step_rate == InstanceIdType::OverStepRate1
+                                             ? cached_spec.runtime_info.vs_info.step_rate_1
+                                             : 1);
+                    }
+                    if (divisor != cached_spec.vs_attribs[i].divisor ||
+                        AmdGpu::GetNumberClass(sharp.GetNumberFmt()) !=
                             cached_spec.vs_attribs[i].num_class ||
                         sharp.DstSelect() != cached_spec.vs_attribs[i].dst_select) {
                         return false;
@@ -548,8 +563,16 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
     if (cached_graphics.valid && cached_graphics.regs_gen == regs_gen &&
         cached_graphics.render_pass_gen == rp_gen && cached_graphics.cache_epoch == epoch) {
-        if (cached_graphics.sh_user_data_gen == sh_ud_gen ||
-            TryReuseCachedGraphicsPipeline(sh_ud_gen)) {
+        bool has_srt = false;
+        for (u32 s = 0; s < MaxShaderStages; ++s) {
+            if (const Shader::Info* s_info = cached_graphics.stages[s];
+                s_info && !s_info->srt_info.program.empty()) {
+                has_srt = true;
+                break;
+            }
+        }
+        if (!has_srt && (cached_graphics.sh_user_data_gen == sh_ud_gen ||
+                         TryReuseCachedGraphicsPipeline(sh_ud_gen))) {
             ++graphics_cache_stats.hits;
             return cached_graphics.pipeline;
         }
@@ -1383,6 +1406,9 @@ bool PipelineCache::TryReuseCachedGraphicsPipeline(u64 sh_ud_gen) {
 
         const auto& cached_spec = cached_graphics.stage_specs[s];
         if (info->has_fetch_shader) {
+            if (!instance.IsVertexInputDynamicState()) {
+                return false;
+            }
             const u32* fs_ptr = Shader::Gcn::GetFetchShaderCode(*info, info->fetch_shader_sgpr_base);
             if (fs_ptr != cached_graphics.fetch_shader_ptrs[s]) {
                 return false;
@@ -1395,13 +1421,25 @@ bool PipelineCache::TryReuseCachedGraphicsPipeline(u64 sh_ud_gen) {
                 for (size_t i = 0; i < attrs.size(); ++i) {
                     const auto sharp = attrs[i].GetSharp(*info);
                     if (!sharp) {
-                        if (cached_spec.vs_attribs[i].num_class != AmdGpu::NumberClass{} ||
+                        if (cached_spec.vs_attribs[i].divisor != 0 ||
+                            cached_spec.vs_attribs[i].num_class != AmdGpu::NumberClass{} ||
                             cached_spec.vs_attribs[i].dst_select != AmdGpu::CompMapping{}) {
                             return false;
                         }
                         continue;
                     }
-                    if (AmdGpu::GetNumberClass(sharp.GetNumberFmt()) !=
+                    using InstanceIdType = Shader::Gcn::VertexAttribute::InstanceIdType;
+                    u32 divisor{};
+                    if (const auto step_rate = attrs[i].GetStepRate();
+                        step_rate != InstanceIdType::None) {
+                        divisor = step_rate == InstanceIdType::OverStepRate0
+                                      ? cached_spec.runtime_info.vs_info.step_rate_0
+                                      : (step_rate == InstanceIdType::OverStepRate1
+                                             ? cached_spec.runtime_info.vs_info.step_rate_1
+                                             : 1);
+                    }
+                    if (divisor != cached_spec.vs_attribs[i].divisor ||
+                        AmdGpu::GetNumberClass(sharp.GetNumberFmt()) !=
                             cached_spec.vs_attribs[i].num_class ||
                         sharp.DstSelect() != cached_spec.vs_attribs[i].dst_select) {
                         return false;
@@ -1517,8 +1555,16 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
     if (cached_graphics.valid && cached_graphics.regs_gen == regs_gen &&
         cached_graphics.render_pass_gen == rp_gen && cached_graphics.cache_epoch == epoch) {
-        if (cached_graphics.sh_user_data_gen == sh_ud_gen ||
-            TryReuseCachedGraphicsPipeline(sh_ud_gen)) {
+        bool has_srt = false;
+        for (u32 s = 0; s < MaxShaderStages; ++s) {
+            if (const Shader::Info* s_info = cached_graphics.stages[s];
+                s_info && !s_info->srt_info.program.empty()) {
+                has_srt = true;
+                break;
+            }
+        }
+        if (!has_srt && (cached_graphics.sh_user_data_gen == sh_ud_gen ||
+                         TryReuseCachedGraphicsPipeline(sh_ud_gen))) {
             ++graphics_cache_stats.hits;
             return cached_graphics.pipeline;
         }
