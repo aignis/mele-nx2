@@ -122,6 +122,7 @@ __attribute__((noinline)) Result __wrap_svcArbitrateLock(Handle owner,u32 *mutex
   errno=saved;
  }
  if(__atomic_exchange_n(&reporting,1,__ATOMIC_ACQ_REL))return rc;
+ /* Reporting block: only the first unrecovered failure is retained/reported. */
  int saved=errno;
  /* No mutex/heap/stdio needed to retain the original failure. */
  lift_mutex_failure.sequence++;
@@ -131,14 +132,6 @@ __attribute__((noinline)) Result __wrap_svcArbitrateLock(Handle owner,u32 *mutex
  u64 tid=0;svcGetThreadId(&tid,CUR_THREAD_HANDLE);lift_mutex_failure.tid=tid;
  lift_mutex_failure.state_valid=readable((uintptr_t)mutex,sizeof(*mutex));
  lift_mutex_failure.state=lift_mutex_failure.state_valid?__atomic_load_n(mutex,__ATOMIC_RELAXED):0;
- /* T4065: name the owner the lock still carries. lift_wg_owner (host wait
-  * graph) gives its native tid; the T4051 watch record gives slot + KThread
-  * handle on Switch, where the wait graph is not compiled. */
- u32 holder_handle=0;int holder_slot=watch_holder(mutex,&holder_handle);
- uint64_t wg_owner=lift_wg_owner?lift_wg_owner(mutex):0;
- lift_mutex_failure.wg_owner=wg_owner;
- lift_mutex_failure.holder=holder_handle;
- lift_mutex_failure.holder_slot=holder_slot<0?UINT32_MAX:(uint32_t)holder_slot;
  uintptr_t *fp=__builtin_frame_address(0);unsigned n=0,stop=0;
  while(n<12){
   uintptr_t a=(uintptr_t)fp;
@@ -147,6 +140,15 @@ __attribute__((noinline)) Result __wrap_svcArbitrateLock(Handle owner,u32 *mutex
   if(next<=a || next-a>1024*1024){stop=2;break;}fp=(uintptr_t*)next;
  }
  lift_mutex_failure.frames=n;lift_mutex_failure.stop=stop;
+ /* T4067: name the owner the lock still carries, computed inside the reporting
+  * block right before its sink event. lift_wg_owner (host wait graph) gives its
+  * native tid; the T4051 watch record gives slot + KThread handle on Switch,
+  * where the wait graph is not compiled. */
+ u32 holder_handle=0;int holder_slot=watch_holder(mutex,&holder_handle);
+ uint64_t wg_owner=lift_wg_owner?lift_wg_owner(mutex):0;
+ lift_mutex_failure.wg_owner=wg_owner;
+ lift_mutex_failure.holder=holder_handle;
+ lift_mutex_failure.holder_slot=holder_slot<0?UINT32_MAX:(uint32_t)holder_slot;
  svcOutputDebugString("ME1 mutex arbitration failed; retained lift_mutex_failure",56);
  lift_terminal_values("mutex_failure",rc,(uintptr_t)mutex,owner,requester);
  lift_terminal_values("mutex_state",lift_mutex_failure.state,lift_mutex_failure.state_valid,tid,lift_mutex_failure.caller);

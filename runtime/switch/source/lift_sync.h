@@ -161,13 +161,6 @@ static inline void lift_mutex_unlock(LiftMutex *m) {
     if (pthread_mutex_unlock(&m->native)) abort();
 #endif
 }
-/* T4065: release only when the kernel attributes the lock to this thread.
- * Returns 1 when the unlock happened, 0 when it was refused. */
-static inline int lift_mutex_unlock_if_owned(LiftMutex *m) {
-    if (!lift_mutex_owned_by_current(m)) return 0;
-    lift_mutex_unlock(m);
-    return 1;
-}
 static inline int lift_mutex_destroy(LiftMutex *m) {
 #if defined(__SWITCH__) || defined(LIFT_SYNC_KERNEL_STUB)
     (void)m; return 0;

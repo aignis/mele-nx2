@@ -19,6 +19,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "lift_sync.h"
+#include "lift_sema_lock_release.h"
 
 /* Provided by runtime/switch/source/lift_mutex_failure.c. */
 extern Result __wrap_svcArbitrateLock(Handle,u32*,Handle);
@@ -107,23 +108,26 @@ uint64_t lift_wg_owner(const void *m){(void)m;return wg_owner_tid;}
 static char last_event[64];
 static uint64_t ev_a,ev_b,ev_c,ev_d;
 static uint64_t wg_a,wg_b,wg_c,wg_d;
-static int wg_owner_events,failure_events;
+static uint64_t fr_a,fr_b,fr_c,fr_d;
+static int wg_owner_events,failure_events,foreign_events;
 void lift_terminal_values(const char *event,uint64_t a,uint64_t b,uint64_t c,uint64_t d){
  snprintf(last_event,sizeof(last_event),"%s",event);
  ev_a=a;ev_b=b;ev_c=c;ev_d=d;
  if(!strcmp(event,"mutex_wg_owner")){wg_owner_events++;wg_a=a;wg_b=b;wg_c=c;wg_d=d;}
  if(!strcmp(event,"mutex_failure"))failure_events++;
+ if(!strcmp(event,"sema_lock_foreign_release")){foreign_events++;fr_a=a;fr_b=b;fr_c=c;fr_d=d;}
 }
 
 static int fails;
 #define CHECK(cond) do{if(!(cond)){printf("FAIL %s:%d %s\n",__FILE__,__LINE__,#cond);fails++;}}while(0)
 
-static void reset(void){foreign_unlock=lock_aborts=cond_releases=0;wg_owner_events=failure_events=0;forced_error=0;}
+static void reset(void){foreign_unlock=lock_aborts=cond_releases=0;wg_owner_events=failure_events=foreign_events=0;forced_error=0;}
 
 int main(void){
  LiftCond cond;condvarInit(&cond.native);
 
- /* 1: the wait's own re-lock recovers the dead tag; the invariant holds. */
+ /* 1: the wait's own re-lock recovers the dead tag; the production release
+  * (lift_sema_lock_release, exactly what sema_lock_release calls) unlocks. */
  {LiftMutex m=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);reset();cond_relock_skipped=0;
   lift_mutex_lock(&m);
   CHECK(lift_sync_depth==1);
@@ -131,9 +135,10 @@ int main(void){
   CHECK(rc==0);
   CHECK(mutexIsLockedByCurrentThread(&m.native));
   CHECK(lift_sync_depth==1);
-  CHECK(lift_mutex_unlock_if_owned(&m)==1);
+  lift_sema_lock_release(&m,self_tag,1);
   CHECK(lift_sync_depth==0);
   CHECK(m.native.word==0);
+  CHECK(foreign_events==0);
   CHECK(foreign_unlock==0 && lock_aborts==0 && cond_releases==1);}
 
  /* 2: the internal re-lock returns without the lock (E401 path). The caller
@@ -144,19 +149,31 @@ int main(void){
   CHECK(rc==0);
   CHECK(mutexIsLockedByCurrentThread(&m.native)); /* T4065 completion path */
   CHECK(lift_sync_depth==1);
-  CHECK(lift_mutex_unlock_if_owned(&m)==1);
+  lift_sema_lock_release(&m,self_tag,2);
   CHECK(lift_sync_depth==0);
   CHECK(m.native.word==0);
+  CHECK(foreign_events==0);
   CHECK(foreign_unlock==0 && lock_aborts==0);}
 
- /* 3: a release while the word names another (dead) thread is refused. */
+ /* 3: production release while the word names another (dead) thread: refused,
+  * reported to the terminal sink, lock untouched, and the dead tag stays
+  * recoverable by the normal svcArbitrateLock path. */
  {LiftMutex m=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);reset();
   __atomic_store_n(&m.native.word,DEAD_TAG,__ATOMIC_RELEASE);
-  CHECK(lift_mutex_unlock_if_owned(&m)==0);
+  lift_sema_lock_release(&m,self_tag,3);
   CHECK(lift_sync_depth==0);
-  CHECK(m.native.word==DEAD_TAG);
+  CHECK(m.native.word==DEAD_TAG);        /* no unlock of a foreign lock */
   CHECK(foreign_unlock==0);
-  __atomic_store_n(&m.native.word,0u,__ATOMIC_RELEASE);}
+  CHECK(foreign_events==1);
+  CHECK(!strcmp(last_event,"sema_lock_foreign_release"));
+  CHECK(fr_a==1);                        /* refusal count */
+  CHECK(fr_b==(uint64_t)(uintptr_t)&m);  /* mutex address */
+  CHECK(fr_c==self_tag);                 /* current KThread tag */
+  CHECK(fr_d==3);                        /* guest slot */
+  Result rc=__wrap_svcArbitrateLock(DEAD_TAG,&m.native.word,self_tag);
+  CHECK(rc==0);
+  CHECK((m.native.word&TAG_MASK)==self_tag); /* dead tag recovered */
+  mutexUnlock(&m.native);}
 
  /* 4: a hard failure is retained and names the owner: wait-graph tid plus the
   * watch slot/KThread handle that last held the mutex. */
