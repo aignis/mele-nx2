@@ -236,6 +236,48 @@ union Regs {
         return mask;
     }();
 
+    static constexpr std::array<u64, ContextPipelineMaskWords> ContextDynStateMask = []() {
+        std::array<u64, ContextPipelineMaskWords> mask{};
+        const auto mark = [&](u32 reg_begin, u32 reg_end) {
+            for (u32 r = reg_begin; r < reg_end; ++r) {
+                const u32 idx = r - ContextPipelineMaskOffset;
+                mask[idx >> 6] |= (u64{1} << (idx & 63u));
+            }
+        };
+        // depth_render_control (0xA000)
+        mark(0xA000, 0xA001);
+        // depth_bounds_min, depth_bounds_max (0xA008..0xA009)
+        mark(0xA008, 0xA00A);
+        // screen_scissor (0xA00C..0xA00D)
+        mark(0xA00C, 0xA00E);
+        // depth_buffer (0xA010..0xA017)
+        mark(0xA010, 0xA018);
+        // window_offset, window_scissor (0xA080..0xA082)
+        mark(0xA080, 0xA083);
+        // generic_scissor (0xA090..0xA091)
+        mark(0xA090, 0xA092);
+        // viewport_scissors, viewport_depths (0xA094..0xA0D3)
+        mark(0xA094, 0xA0D4);
+        // primitive_restart_index (0xA103)
+        mark(0xA103, 0xA104);
+        // blend_constants (0xA105..0xA108)
+        mark(0xA105, 0xA109);
+        // stencil_control, stencil_ref_front, stencil_ref_back (0xA10B..0xA10D)
+        mark(0xA10B, 0xA10E);
+        // viewports (0xA10F..0xA16E)
+        mark(0xA10F, 0xA16F);
+        // depth_control (0xA200), clipper_control..viewport_control (0xA204..0xA206)
+        mark(0xA200, 0xA201);
+        mark(0xA204, 0xA207);
+        // line_control (0xA282), mode_control (0xA292), enable_primitive_restart (0xA2A5)
+        mark(0xA282, 0xA283);
+        mark(0xA292, 0xA293);
+        mark(0xA2A5, 0xA2A6);
+        // poly_offset (0xA2DF..0xA2E3)
+        mark(0xA2DF, 0xA2E4);
+        return mask;
+    }();
+
     static constexpr bool ContextRegAffectsMask(const std::array<u64, ContextPipelineMaskWords>& mask,
                                                 u32 reg_addr, u32 num_words) noexcept {
         if (num_words == 0) {
@@ -277,6 +319,10 @@ union Regs {
 
     static constexpr bool ContextRegAffectsRenderTarget(u32 reg_addr, u32 num_words) noexcept {
         return ContextRegAffectsMask(ContextRenderTargetMask, reg_addr, num_words);
+    }
+
+    static constexpr bool ContextRegAffectsDynState(u32 reg_addr, u32 num_words) noexcept {
+        return ContextRegAffectsMask(ContextDynStateMask, reg_addr, num_words);
     }
 
     static constexpr bool UconfigRegAffectsGraphicsPipeline(u32 reg_addr, u32 num_words) noexcept {

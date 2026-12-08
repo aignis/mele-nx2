@@ -221,6 +221,17 @@ private:
         RenderState state{};
     } rs_cache;
 
+    struct DynStateCache {
+        bool valid{false};
+        u64 dyn_state_gen{};
+        const GraphicsPipeline* pipeline{};
+        bool is_indexed{};
+        bool feedback_loop_enabled{};
+        vk::CommandBuffer cmdbuf{VK_NULL_HANDLE};
+        u64 tick{};
+    };
+    mutable DynStateCache dyn_state_cache{};
+
     bool fault_process_pending{};
     bool attachment_feedback_loop{};
 };

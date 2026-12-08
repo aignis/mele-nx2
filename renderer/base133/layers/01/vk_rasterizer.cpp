@@ -1599,6 +1599,16 @@ void Rasterizer::UnmapMemory(VAddr addr, u64 size) {
 }
 
 void Rasterizer::UpdateDynamicState(const GraphicsPipeline* pipeline, const bool is_indexed) const {
+    const u64 dyn_state_gen = liverpool->GetDynStateGen();
+    const vk::CommandBuffer cmdbuf = scheduler.CommandBuffer();
+    const u64 tick = scheduler.CurrentTick();
+    if (dyn_state_cache.valid && dyn_state_cache.dyn_state_gen == dyn_state_gen &&
+        dyn_state_cache.pipeline == pipeline && dyn_state_cache.is_indexed == is_indexed &&
+        dyn_state_cache.feedback_loop_enabled == attachment_feedback_loop &&
+        dyn_state_cache.cmdbuf == cmdbuf && dyn_state_cache.tick == tick) {
+        return;
+    }
+
     UpdateViewportScissorState();
     UpdateDepthStencilState();
     UpdatePrimitiveState(is_indexed);
@@ -1606,7 +1616,17 @@ void Rasterizer::UpdateDynamicState(const GraphicsPipeline* pipeline, const bool
     UpdateColorBlendingState(pipeline);
 
     auto& dynamic_state = scheduler.GetDynamicState();
-    dynamic_state.Commit(instance, scheduler.CommandBuffer());
+    dynamic_state.Commit(instance, cmdbuf);
+
+    dyn_state_cache = {
+        .valid = true,
+        .dyn_state_gen = dyn_state_gen,
+        .pipeline = pipeline,
+        .is_indexed = is_indexed,
+        .feedback_loop_enabled = attachment_feedback_loop,
+        .cmdbuf = cmdbuf,
+        .tick = tick,
+    };
 }
 
 void Rasterizer::UpdateViewportScissorState() const {
@@ -3491,6 +3511,16 @@ void Rasterizer::UnmapMemory(VAddr addr, u64 size) {
 }
 
 void Rasterizer::UpdateDynamicState(const GraphicsPipeline* pipeline, const bool is_indexed) const {
+    const u64 dyn_state_gen = liverpool->GetDynStateGen();
+    const vk::CommandBuffer cmdbuf = scheduler.CommandBuffer();
+    const u64 tick = scheduler.CurrentTick();
+    if (dyn_state_cache.valid && dyn_state_cache.dyn_state_gen == dyn_state_gen &&
+        dyn_state_cache.pipeline == pipeline && dyn_state_cache.is_indexed == is_indexed &&
+        dyn_state_cache.feedback_loop_enabled == attachment_feedback_loop &&
+        dyn_state_cache.cmdbuf == cmdbuf && dyn_state_cache.tick == tick) {
+        return;
+    }
+
     UpdateViewportScissorState();
     UpdateDepthStencilState();
     UpdatePrimitiveState(is_indexed);
@@ -3498,7 +3528,17 @@ void Rasterizer::UpdateDynamicState(const GraphicsPipeline* pipeline, const bool
     UpdateColorBlendingState(pipeline);
 
     auto& dynamic_state = scheduler.GetDynamicState();
-    dynamic_state.Commit(instance, scheduler.CommandBuffer());
+    dynamic_state.Commit(instance, cmdbuf);
+
+    dyn_state_cache = {
+        .valid = true,
+        .dyn_state_gen = dyn_state_gen,
+        .pipeline = pipeline,
+        .is_indexed = is_indexed,
+        .feedback_loop_enabled = attachment_feedback_loop,
+        .cmdbuf = cmdbuf,
+        .tick = tick,
+    };
 }
 
 void Rasterizer::UpdateViewportScissorState() const {

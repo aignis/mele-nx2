@@ -177,10 +177,19 @@ public:
         ++render_target_gen;
     }
 
+    [[nodiscard]] u64 GetDynStateGen() const noexcept {
+        return dyn_state_gen;
+    }
+
+    void MarkDynStateDirty() noexcept {
+        ++dyn_state_gen;
+    }
+
     void OnPm4ClearState() {
         regs.SetDefaults();
         MarkGraphicsPipelineDirty();
         MarkRenderTargetDirty();
+        MarkDynStateDirty();
     }
 
     void OnPm4SetContextReg(u32 reg_offset, u32 num_words) noexcept {
@@ -190,6 +199,9 @@ public:
         }
         if (Regs::ContextRegAffectsRenderTarget(reg_addr, num_words)) {
             MarkRenderTargetDirty();
+        }
+        if (Regs::ContextRegAffectsDynState(reg_addr, num_words)) {
+            MarkDynStateDirty();
         }
     }
 
@@ -201,9 +213,12 @@ public:
     }
 
     void OnPm4SetUconfigReg(u32 reg_offset, u32 num_words) noexcept {
-        if (Regs::UconfigRegAffectsGraphicsPipeline(Regs::UconfigRegWordOffset + reg_offset,
-                                                  num_words)) {
+        const u32 reg_addr = Regs::UconfigRegWordOffset + reg_offset;
+        if (Regs::UconfigRegAffectsGraphicsPipeline(reg_addr, num_words)) {
             MarkGraphicsPipelineDirty();
+        }
+        if (num_words > 0 && reg_addr <= 0xC242u && (reg_addr + num_words) > 0xC242u) {
+            MarkDynStateDirty();
         }
     }
 
@@ -320,6 +335,7 @@ private:
     bool cp_processing{}, cp_stopped{};
     u64 graphics_pipeline_gen{1};
     u64 render_target_gen{1};
+    u64 dyn_state_gen{1};
 };
 
 } // namespace AmdGpu

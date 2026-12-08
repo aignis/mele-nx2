@@ -370,9 +370,13 @@ void Scheduler::PopPendingOperations() {
         pending_ops.front().callback();
         pending_ops.pop();
     }
+    has_pending_ops.store(!pending_ops.empty(), std::memory_order_release);
 }
 
 void Scheduler::PopPendingOperationsCached() {
+    if (!has_pending_ops.load(std::memory_order_acquire)) {
+        return;
+    }
     std::unique_lock lk(pending_ops_mutex);
     T249::OnPop();
     T249::CallbackScope callback_scope;
@@ -380,6 +384,7 @@ void Scheduler::PopPendingOperationsCached() {
         pending_ops.front().callback();
         pending_ops.pop();
     }
+    has_pending_ops.store(!pending_ops.empty(), std::memory_order_release);
 }
 
 void Scheduler::AllocateWorkerCommandBuffers() {
@@ -913,11 +918,15 @@ void Scheduler::PopPendingOperations() {
 }
 
 void Scheduler::PopPendingOperationsCached() {
+    if (!has_pending_ops.load(std::memory_order_acquire)) {
+        return;
+    }
     std::unique_lock lk(pending_ops_mutex);
     while (!pending_ops.empty() && master_semaphore.IsFree(pending_ops.front().gpu_tick)) {
         pending_ops.front().callback();
         pending_ops.pop();
     }
+    has_pending_ops.store(!pending_ops.empty(), std::memory_order_release);
 }
 
 void Scheduler::AllocateWorkerCommandBuffers() {
