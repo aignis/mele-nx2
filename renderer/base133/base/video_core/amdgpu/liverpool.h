@@ -169,6 +169,14 @@ public:
         ++graphics_pipeline_gen;
     }
 
+    [[nodiscard]] u64 GetShUserDataGen() const noexcept {
+        return sh_user_data_gen;
+    }
+
+    void MarkShUserDataDirty() noexcept {
+        ++sh_user_data_gen;
+    }
+
     [[nodiscard]] u64 GetRenderTargetGen() const noexcept {
         return render_target_gen;
     }
@@ -188,6 +196,7 @@ public:
     void OnPm4ClearState() {
         regs.SetDefaults();
         MarkGraphicsPipelineDirty();
+        MarkShUserDataDirty();
         MarkRenderTargetDirty();
         MarkDynStateDirty();
     }
@@ -206,10 +215,22 @@ public:
     }
 
     void OnPm4SetShReg(u32 reg_offset, u32 num_words) noexcept {
-        if (num_words > 0 && !(reg_offset >= 0x200 &&
+        if (num_words == 0 || (reg_offset >= 0x200 &&
                                reg_offset <= (0x200 + sizeof(ComputeProgram) / 4))) {
-            MarkGraphicsPipelineDirty();
+            return;
         }
+        // Graphics ShaderProgram blocks sit at ShReg offsets 0x08 + 0x40 * stage (stages 0..5),
+        // with user_data at words [4, 20) within each 20-word ShaderProgram.
+        if (reg_offset >= 0x08u && (reg_offset + num_words) <= 0x15Cu) {
+            const u32 first_rel = reg_offset - 0x08u;
+            const u32 last_rel = reg_offset + num_words - 1u - 0x08u;
+            if ((first_rel >> 6) == (last_rel >> 6) && (first_rel & 0x3Fu) >= 4u &&
+                (last_rel & 0x3Fu) < 20u) {
+                MarkShUserDataDirty();
+                return;
+            }
+        }
+        MarkGraphicsPipelineDirty();
     }
 
     void OnPm4SetUconfigReg(u32 reg_offset, u32 num_words) noexcept {
@@ -334,6 +355,7 @@ private:
     u64 cp_submit_requested{}, cp_submit_completed{};
     bool cp_processing{}, cp_stopped{};
     u64 graphics_pipeline_gen{1};
+    u64 sh_user_data_gen{1};
     u64 render_target_gen{1};
     u64 dyn_state_gen{1};
 };
