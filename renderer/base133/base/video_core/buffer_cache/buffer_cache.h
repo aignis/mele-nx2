@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <array>
+#include <atomic>
 #include <boost/container/small_vector.hpp>
 #include "common/lru_cache.h"
 #include "common/slot_vector.h"
@@ -231,6 +233,41 @@ private:
     SplitRangeMap<BufferId> buffer_ranges;
     PageTable page_table;
     DirtyScanner* dirty_scanner{};
+
+    // Per-cmdbuf vertex input/binding cache for BindVertexBuffers
+    vk::CommandBuffer last_vb_cmdbuf{VK_NULL_HANDLE};
+    u64 last_vb_tick{0};
+    const Vulkan::GraphicsPipeline* last_vb_pipeline{};
+    u32 last_vb_step_rate_0{};
+    u32 last_vb_step_rate_1{};
+    boost::container::small_vector<std::array<u32, 4>, 16> last_vb_vsharps;
+    boost::container::small_vector<vk::Buffer, 16> last_vb_host_buffers;
+    boost::container::small_vector<vk::DeviceSize, 16> last_vb_host_offsets;
+    boost::container::small_vector<vk::DeviceSize, 16> last_vb_host_sizes;
+    boost::container::small_vector<vk::DeviceSize, 16> last_vb_host_strides;
+
+    // Per-cmdbuf index buffer cache for BindIndexBuffer
+    bool last_ib_valid{false};
+    vk::CommandBuffer last_ib_cmdbuf{VK_NULL_HANDLE};
+    u64 last_ib_tick{0};
+    VAddr last_ib_address{0};
+    u32 last_ib_size{0};
+    vk::IndexType last_ib_type{vk::IndexType::eUint16};
+    u64 last_ib_cpu_write_epoch{0};
+
+    // Per-tick/cmdbuf flushed-range filter for T351 non-coherent host-imported read-only buffers
+    struct FlushedRange {
+        VAddr addr{};
+        u32 size{};
+    };
+    static constexpr size_t FLUSH_FILTER_SIZE = 32;
+    std::array<FlushedRange, FLUSH_FILTER_SIZE> flushed_ranges{};
+    size_t flushed_count{0};
+    size_t flushed_cursor{0};
+    u64 flushed_tick{0};
+    vk::CommandBuffer flushed_cmdbuf{VK_NULL_HANDLE};
+    u64 flushed_write_epoch{0};
+    std::atomic<u64> cpu_write_epoch{0};
 };
 
 } // namespace VideoCore

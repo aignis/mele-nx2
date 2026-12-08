@@ -392,14 +392,190 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
 
 PipelineCache::~PipelineCache() = default;
 
+bool PipelineCache::TryReuseCachedGraphicsPipeline(u64 sh_ud_gen) {
+    const auto& regs = liverpool->regs;
+    for (u32 s = 0; s < MaxShaderStages; ++s) {
+        Shader::Info* info = cached_graphics.mutable_stages[s];
+        if (!info) {
+            continue;
+        }
+        if (info->l_stage == LogicalStage::TessellationControl ||
+            info->l_stage == LogicalStage::TessellationEval) {
+            return false;
+        }
+        const auto* pgm = regs.ProgramForStage(static_cast<u32>(cached_graphics.stage_inputs[s]));
+        if (!pgm || !pgm->Address<u32*>()) {
+            return false;
+        }
+        const auto params = AmdGpu::GetParams(*pgm);
+        info->pgm_base = params.Base();
+        info->user_data = params.user_data;
+        info->RefreshFlatBuf();
+
+        const auto& cached_spec = cached_graphics.stage_specs[s];
+        if (info->has_fetch_shader) {
+            if (!instance.IsVertexInputDynamicState()) {
+                return false;
+            }
+            const u32* fs_ptr = Shader::Gcn::GetFetchShaderCode(*info, info->fetch_shader_sgpr_base);
+            if (fs_ptr != cached_graphics.fetch_shader_ptrs[s]) {
+                return false;
+            }
+            if (info->stage == Stage::Vertex && cached_spec.fetch_shader_data) {
+                const auto& attrs = cached_spec.fetch_shader_data->attributes;
+                if (attrs.size() != cached_spec.vs_attribs.size()) {
+                    return false;
+                }
+                for (size_t i = 0; i < attrs.size(); ++i) {
+                    const auto sharp = attrs[i].GetSharp(*info);
+                    if (!sharp) {
+                        if (cached_spec.vs_attribs[i].divisor != 0 ||
+                            cached_spec.vs_attribs[i].num_class != AmdGpu::NumberClass{} ||
+                            cached_spec.vs_attribs[i].dst_select != AmdGpu::CompMapping{}) {
+                            return false;
+                        }
+                        continue;
+                    }
+                    using InstanceIdType = Shader::Gcn::VertexAttribute::InstanceIdType;
+                    u32 divisor{};
+                    if (const auto step_rate = attrs[i].GetStepRate();
+                        step_rate != InstanceIdType::None) {
+                        divisor = step_rate == InstanceIdType::OverStepRate0
+                                      ? cached_spec.runtime_info.vs_info.step_rate_0
+                                      : (step_rate == InstanceIdType::OverStepRate1
+                                             ? cached_spec.runtime_info.vs_info.step_rate_1
+                                             : 1);
+                    }
+                    if (divisor != cached_spec.vs_attribs[i].divisor ||
+                        AmdGpu::GetNumberClass(sharp.GetNumberFmt()) !=
+                            cached_spec.vs_attribs[i].num_class ||
+                        sharp.DstSelect() != cached_spec.vs_attribs[i].dst_select) {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        u32 binding{};
+        auto check_sharps = [&](const auto& desc_list, const auto& spec_list,
+                                auto&& matches_fn) -> bool {
+            if (desc_list.size() != spec_list.size()) {
+                return false;
+            }
+            for (size_t i = 0; i < desc_list.size(); ++i) {
+                const auto sharp = desc_list[i].GetSharp(*info);
+                const bool active = static_cast<bool>(sharp);
+                if (active != cached_spec.bitset.test(binding++)) {
+                    return false;
+                }
+                if (active && !matches_fn(spec_list[i], desc_list[i], sharp)) {
+                    return false;
+                }
+            }
+            return true;
+        };
+
+        if (!check_sharps(info->buffers, cached_spec.buffers,
+                          [](const Shader::BufferSpecialization& spec, const auto& desc,
+                             AmdGpu::Buffer sharp) {
+                              if (spec.stride != sharp.GetStride() ||
+                                  spec.is_formatted != desc.is_formatted ||
+                                  spec.swizzle_enable != sharp.swizzle_enable) {
+                                  return false;
+                              }
+                              if (spec.is_formatted &&
+                                  (spec.data_format != static_cast<u32>(sharp.GetDataFmt()) ||
+                                   spec.num_format != static_cast<u32>(sharp.GetNumberFmt()) ||
+                                   spec.dst_select != sharp.DstSelect() ||
+                                   spec.num_conversion != sharp.GetNumberConversion())) {
+                                  return false;
+                              }
+                              if (spec.swizzle_enable &&
+                                  (spec.index_stride != sharp.index_stride ||
+                                   spec.element_size != sharp.element_size)) {
+                                  return false;
+                              }
+                              return true;
+                          })) {
+            return false;
+        }
+
+        if (!check_sharps(info->images, cached_spec.images,
+                          [&](const Shader::ImageSpecialization& spec, const auto& desc,
+                              AmdGpu::Image sharp) {
+                              if (spec.type != sharp.GetViewType(desc.is_array) ||
+                                  spec.is_integer != AmdGpu::IsInteger(sharp.GetNumberFmt()) ||
+                                  spec.is_storage != desc.is_written ||
+                                  spec.is_cube != sharp.IsCube() ||
+                                  spec.num_conversion != sharp.GetNumberConversion() ||
+                                  spec.num_bindings != desc.NumBindings(*info)) {
+                                  return false;
+                              }
+                              if (spec.is_storage) {
+                                  if (spec.dst_select != sharp.DstSelect()) {
+                                      return false;
+                                  }
+                              } else {
+                                  if (spec.is_srgb !=
+                                      (sharp.GetNumberFmt() == AmdGpu::NumberFormat::Srgb)) {
+                                      return false;
+                                  }
+                              }
+                              return true;
+                          })) {
+            return false;
+        }
+
+        if (!check_sharps(info->fmasks, cached_spec.fmasks,
+                          [](const Shader::FMaskSpecialization& spec, const auto&,
+                             AmdGpu::Image sharp) {
+                              return spec.width == sharp.width && spec.height == sharp.height;
+                          })) {
+            return false;
+        }
+
+        if (info->samplers.size() != cached_spec.samplers.size()) {
+            return false;
+        }
+        for (size_t i = 0; i < info->samplers.size(); ++i) {
+            const auto sharp = info->samplers[i].GetSharp(*info);
+            if (!sharp) {
+                if (cached_spec.samplers[i].force_unnormalized ||
+                    cached_spec.samplers[i].force_degamma) {
+                    return false;
+                }
+                continue;
+            }
+            if (cached_spec.samplers[i].force_unnormalized != sharp.force_unnormalized ||
+                cached_spec.samplers[i].force_degamma != sharp.force_degamma) {
+                return false;
+            }
+        }
+    }
+    cached_graphics.sh_user_data_gen = sh_ud_gen;
+    return true;
+}
+
 const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     const u64 regs_gen = liverpool->GetGraphicsPipelineGen();
+    const u64 sh_ud_gen = liverpool->GetShUserDataGen();
     const u64 rp_gen = scheduler.GetRenderPassGeneration();
     const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
     if (cached_graphics.valid && cached_graphics.regs_gen == regs_gen &&
         cached_graphics.render_pass_gen == rp_gen && cached_graphics.cache_epoch == epoch) {
-        ++graphics_cache_stats.hits;
-        return cached_graphics.pipeline;
+        bool has_srt = false;
+        for (u32 s = 0; s < MaxShaderStages; ++s) {
+            if (const Shader::Info* s_info = cached_graphics.stages[s];
+                s_info && !s_info->srt_info.program.empty()) {
+                has_srt = true;
+                break;
+            }
+        }
+        if (!has_srt && (cached_graphics.sh_user_data_gen == sh_ud_gen ||
+                         TryReuseCachedGraphicsPipeline(sh_ud_gen))) {
+            ++graphics_cache_stats.hits;
+            return cached_graphics.pipeline;
+        }
     }
     ++graphics_cache_stats.misses;
 
@@ -437,8 +613,19 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     }
     const GraphicsPipeline* result = it->second.get();
     cached_graphics.stages = infos;
+    cached_graphics.mutable_stages = mutable_infos;
+    cached_graphics.stage_inputs = stage_inputs;
+    cached_graphics.stage_specs = stage_specs;
+    for (u32 s = 0; s < MaxShaderStages; ++s) {
+        const Shader::Info* s_info = infos[s];
+        cached_graphics.fetch_shader_ptrs[s] =
+            (s_info && s_info->has_fetch_shader)
+                ? Shader::Gcn::GetFetchShaderCode(*s_info, s_info->fetch_shader_sgpr_base)
+                : nullptr;
+    }
     cached_graphics.pipeline = result;
     cached_graphics.regs_gen = regs_gen;
+    cached_graphics.sh_user_data_gen = sh_ud_gen;
     cached_graphics.render_pass_gen = rp_gen;
     cached_graphics.cache_epoch = epoch;
     cached_graphics.valid = true;
@@ -581,6 +768,7 @@ bool PipelineCache::RefreshGraphicsStages() {
         if (!regs.stage_enable.IsStageEnabled(stage_in_idx)) {
             key.stage_hashes[stage_out_idx] = 0;
             infos[stage_out_idx] = nullptr;
+            mutable_infos[stage_out_idx] = nullptr;
             return false;
         }
 
@@ -588,6 +776,7 @@ bool PipelineCache::RefreshGraphicsStages() {
         if (!pgm || !pgm->Address<u32*>()) {
             key.stage_hashes[stage_out_idx] = 0;
             infos[stage_out_idx] = nullptr;
+            mutable_infos[stage_out_idx] = nullptr;
             return false;
         }
 
@@ -596,6 +785,11 @@ bool PipelineCache::RefreshGraphicsStages() {
         std::tie(infos[stage_out_idx], modules[stage_out_idx], fetch_shader_,
                  key.stage_hashes[stage_out_idx]) =
             GetProgram(stage_in, stage_out, params, binding);
+        stage_inputs[stage_out_idx] = stage_in;
+        mutable_infos[stage_out_idx] = const_cast<Shader::Info*>(infos[stage_out_idx]);
+        if (last_program_spec) {
+            stage_specs[stage_out_idx] = *last_program_spec;
+        }
         if (fetch_shader_) {
             fetch_shader = fetch_shader_;
         }
@@ -603,6 +797,7 @@ bool PipelineCache::RefreshGraphicsStages() {
     };
 
     infos.fill(nullptr);
+    mutable_infos.fill(nullptr);
     modules.fill(nullptr);
 
     bind_stage(Stage::Fragment, LogicalStage::Fragment);
@@ -751,6 +946,7 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
 
         RegisterShaderMeta(program->info, spec.fetch_shader_data, spec, perm_hash, 0);
         program->AddPermut(module, std::move(spec));
+        last_program_spec = &program->modules[0].spec;
         return std::make_tuple(&program->info, module, program->modules[0].spec.fetch_shader_data,
                                perm_hash);
     }
@@ -780,6 +976,7 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
         perm_idx = std::distance(program->modules.begin(), it);
         perm_hash = HashCombine(params.hash, perm_idx);
     }
+    last_program_spec = &program->modules[perm_idx].spec;
     return std::make_tuple(&program->info, module,
                            program->modules[perm_idx].spec.fetch_shader_data, perm_hash);
 }
@@ -1187,14 +1384,190 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
 
 PipelineCache::~PipelineCache() = default;
 
+bool PipelineCache::TryReuseCachedGraphicsPipeline(u64 sh_ud_gen) {
+    const auto& regs = liverpool->regs;
+    for (u32 s = 0; s < MaxShaderStages; ++s) {
+        Shader::Info* info = cached_graphics.mutable_stages[s];
+        if (!info) {
+            continue;
+        }
+        if (info->l_stage == LogicalStage::TessellationControl ||
+            info->l_stage == LogicalStage::TessellationEval) {
+            return false;
+        }
+        const auto* pgm = regs.ProgramForStage(static_cast<u32>(cached_graphics.stage_inputs[s]));
+        if (!pgm || !pgm->Address<u32*>()) {
+            return false;
+        }
+        const auto params = AmdGpu::GetParams(*pgm);
+        info->pgm_base = params.Base();
+        info->user_data = params.user_data;
+        info->RefreshFlatBuf();
+
+        const auto& cached_spec = cached_graphics.stage_specs[s];
+        if (info->has_fetch_shader) {
+            if (!instance.IsVertexInputDynamicState()) {
+                return false;
+            }
+            const u32* fs_ptr = Shader::Gcn::GetFetchShaderCode(*info, info->fetch_shader_sgpr_base);
+            if (fs_ptr != cached_graphics.fetch_shader_ptrs[s]) {
+                return false;
+            }
+            if (info->stage == Stage::Vertex && cached_spec.fetch_shader_data) {
+                const auto& attrs = cached_spec.fetch_shader_data->attributes;
+                if (attrs.size() != cached_spec.vs_attribs.size()) {
+                    return false;
+                }
+                for (size_t i = 0; i < attrs.size(); ++i) {
+                    const auto sharp = attrs[i].GetSharp(*info);
+                    if (!sharp) {
+                        if (cached_spec.vs_attribs[i].divisor != 0 ||
+                            cached_spec.vs_attribs[i].num_class != AmdGpu::NumberClass{} ||
+                            cached_spec.vs_attribs[i].dst_select != AmdGpu::CompMapping{}) {
+                            return false;
+                        }
+                        continue;
+                    }
+                    using InstanceIdType = Shader::Gcn::VertexAttribute::InstanceIdType;
+                    u32 divisor{};
+                    if (const auto step_rate = attrs[i].GetStepRate();
+                        step_rate != InstanceIdType::None) {
+                        divisor = step_rate == InstanceIdType::OverStepRate0
+                                      ? cached_spec.runtime_info.vs_info.step_rate_0
+                                      : (step_rate == InstanceIdType::OverStepRate1
+                                             ? cached_spec.runtime_info.vs_info.step_rate_1
+                                             : 1);
+                    }
+                    if (divisor != cached_spec.vs_attribs[i].divisor ||
+                        AmdGpu::GetNumberClass(sharp.GetNumberFmt()) !=
+                            cached_spec.vs_attribs[i].num_class ||
+                        sharp.DstSelect() != cached_spec.vs_attribs[i].dst_select) {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        u32 binding{};
+        auto check_sharps = [&](const auto& desc_list, const auto& spec_list,
+                                auto&& matches_fn) -> bool {
+            if (desc_list.size() != spec_list.size()) {
+                return false;
+            }
+            for (size_t i = 0; i < desc_list.size(); ++i) {
+                const auto sharp = desc_list[i].GetSharp(*info);
+                const bool active = static_cast<bool>(sharp);
+                if (active != cached_spec.bitset.test(binding++)) {
+                    return false;
+                }
+                if (active && !matches_fn(spec_list[i], desc_list[i], sharp)) {
+                    return false;
+                }
+            }
+            return true;
+        };
+
+        if (!check_sharps(info->buffers, cached_spec.buffers,
+                          [](const Shader::BufferSpecialization& spec, const auto& desc,
+                             AmdGpu::Buffer sharp) {
+                              if (spec.stride != sharp.GetStride() ||
+                                  spec.is_formatted != desc.is_formatted ||
+                                  spec.swizzle_enable != sharp.swizzle_enable) {
+                                  return false;
+                              }
+                              if (spec.is_formatted &&
+                                  (spec.data_format != static_cast<u32>(sharp.GetDataFmt()) ||
+                                   spec.num_format != static_cast<u32>(sharp.GetNumberFmt()) ||
+                                   spec.dst_select != sharp.DstSelect() ||
+                                   spec.num_conversion != sharp.GetNumberConversion())) {
+                                  return false;
+                              }
+                              if (spec.swizzle_enable &&
+                                  (spec.index_stride != sharp.index_stride ||
+                                   spec.element_size != sharp.element_size)) {
+                                  return false;
+                              }
+                              return true;
+                          })) {
+            return false;
+        }
+
+        if (!check_sharps(info->images, cached_spec.images,
+                          [&](const Shader::ImageSpecialization& spec, const auto& desc,
+                              AmdGpu::Image sharp) {
+                              if (spec.type != sharp.GetViewType(desc.is_array) ||
+                                  spec.is_integer != AmdGpu::IsInteger(sharp.GetNumberFmt()) ||
+                                  spec.is_storage != desc.is_written ||
+                                  spec.is_cube != sharp.IsCube() ||
+                                  spec.num_conversion != sharp.GetNumberConversion() ||
+                                  spec.num_bindings != desc.NumBindings(*info)) {
+                                  return false;
+                              }
+                              if (spec.is_storage) {
+                                  if (spec.dst_select != sharp.DstSelect()) {
+                                      return false;
+                                  }
+                              } else {
+                                  if (spec.is_srgb !=
+                                      (sharp.GetNumberFmt() == AmdGpu::NumberFormat::Srgb)) {
+                                      return false;
+                                  }
+                              }
+                              return true;
+                          })) {
+            return false;
+        }
+
+        if (!check_sharps(info->fmasks, cached_spec.fmasks,
+                          [](const Shader::FMaskSpecialization& spec, const auto&,
+                             AmdGpu::Image sharp) {
+                              return spec.width == sharp.width && spec.height == sharp.height;
+                          })) {
+            return false;
+        }
+
+        if (info->samplers.size() != cached_spec.samplers.size()) {
+            return false;
+        }
+        for (size_t i = 0; i < info->samplers.size(); ++i) {
+            const auto sharp = info->samplers[i].GetSharp(*info);
+            if (!sharp) {
+                if (cached_spec.samplers[i].force_unnormalized ||
+                    cached_spec.samplers[i].force_degamma) {
+                    return false;
+                }
+                continue;
+            }
+            if (cached_spec.samplers[i].force_unnormalized != sharp.force_unnormalized ||
+                cached_spec.samplers[i].force_degamma != sharp.force_degamma) {
+                return false;
+            }
+        }
+    }
+    cached_graphics.sh_user_data_gen = sh_ud_gen;
+    return true;
+}
+
 const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     const u64 regs_gen = liverpool->GetGraphicsPipelineGen();
+    const u64 sh_ud_gen = liverpool->GetShUserDataGen();
     const u64 rp_gen = scheduler.GetRenderPassGeneration();
     const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
     if (cached_graphics.valid && cached_graphics.regs_gen == regs_gen &&
         cached_graphics.render_pass_gen == rp_gen && cached_graphics.cache_epoch == epoch) {
-        ++graphics_cache_stats.hits;
-        return cached_graphics.pipeline;
+        bool has_srt = false;
+        for (u32 s = 0; s < MaxShaderStages; ++s) {
+            if (const Shader::Info* s_info = cached_graphics.stages[s];
+                s_info && !s_info->srt_info.program.empty()) {
+                has_srt = true;
+                break;
+            }
+        }
+        if (!has_srt && (cached_graphics.sh_user_data_gen == sh_ud_gen ||
+                         TryReuseCachedGraphicsPipeline(sh_ud_gen))) {
+            ++graphics_cache_stats.hits;
+            return cached_graphics.pipeline;
+        }
     }
     ++graphics_cache_stats.misses;
 
@@ -1232,8 +1605,19 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     }
     const GraphicsPipeline* result = it->second.get();
     cached_graphics.stages = infos;
+    cached_graphics.mutable_stages = mutable_infos;
+    cached_graphics.stage_inputs = stage_inputs;
+    cached_graphics.stage_specs = stage_specs;
+    for (u32 s = 0; s < MaxShaderStages; ++s) {
+        const Shader::Info* s_info = infos[s];
+        cached_graphics.fetch_shader_ptrs[s] =
+            (s_info && s_info->has_fetch_shader)
+                ? Shader::Gcn::GetFetchShaderCode(*s_info, s_info->fetch_shader_sgpr_base)
+                : nullptr;
+    }
     cached_graphics.pipeline = result;
     cached_graphics.regs_gen = regs_gen;
+    cached_graphics.sh_user_data_gen = sh_ud_gen;
     cached_graphics.render_pass_gen = rp_gen;
     cached_graphics.cache_epoch = epoch;
     cached_graphics.valid = true;
@@ -1376,6 +1760,7 @@ bool PipelineCache::RefreshGraphicsStages() {
         if (!regs.stage_enable.IsStageEnabled(stage_in_idx)) {
             key.stage_hashes[stage_out_idx] = 0;
             infos[stage_out_idx] = nullptr;
+            mutable_infos[stage_out_idx] = nullptr;
             return false;
         }
 
@@ -1383,6 +1768,7 @@ bool PipelineCache::RefreshGraphicsStages() {
         if (!pgm || !pgm->Address<u32*>()) {
             key.stage_hashes[stage_out_idx] = 0;
             infos[stage_out_idx] = nullptr;
+            mutable_infos[stage_out_idx] = nullptr;
             return false;
         }
 
@@ -1391,6 +1777,11 @@ bool PipelineCache::RefreshGraphicsStages() {
         std::tie(infos[stage_out_idx], modules[stage_out_idx], fetch_shader_,
                  key.stage_hashes[stage_out_idx]) =
             GetProgram(stage_in, stage_out, params, binding);
+        stage_inputs[stage_out_idx] = stage_in;
+        mutable_infos[stage_out_idx] = const_cast<Shader::Info*>(infos[stage_out_idx]);
+        if (last_program_spec) {
+            stage_specs[stage_out_idx] = *last_program_spec;
+        }
         if (fetch_shader_) {
             fetch_shader = fetch_shader_;
         }
@@ -1398,6 +1789,7 @@ bool PipelineCache::RefreshGraphicsStages() {
     };
 
     infos.fill(nullptr);
+    mutable_infos.fill(nullptr);
     modules.fill(nullptr);
 
     bind_stage(Stage::Fragment, LogicalStage::Fragment);
@@ -1546,6 +1938,7 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
 
         RegisterShaderMeta(program->info, spec.fetch_shader_data, spec, perm_hash, 0);
         program->AddPermut(module, std::move(spec));
+        last_program_spec = &program->modules[0].spec;
         return std::make_tuple(&program->info, module, program->modules[0].spec.fetch_shader_data,
                                perm_hash);
     }
@@ -1575,6 +1968,7 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
         perm_idx = std::distance(program->modules.begin(), it);
         perm_hash = HashCombine(params.hash, perm_idx);
     }
+    last_program_spec = &program->modules[perm_idx].spec;
     return std::make_tuple(&program->info, module,
                            program->modules[perm_idx].spec.fetch_shader_data, perm_hash);
 }

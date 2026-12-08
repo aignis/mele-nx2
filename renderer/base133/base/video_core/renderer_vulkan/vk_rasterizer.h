@@ -9,6 +9,7 @@
 #include "video_core/buffer_cache/buffer_cache.h"
 #include "video_core/page_manager.h"
 #include "video_core/renderer_vulkan/vk_pipeline_cache.h"
+#include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/texture_cache/texture_cache.h"
 
 namespace AmdGpu {
@@ -168,8 +169,69 @@ private:
 
     using BufferBindingInfo = std::tuple<VideoCore::BufferId, AmdGpu::Buffer, u64>;
     boost::container::static_vector<BufferBindingInfo, Shader::NUM_BUFFERS> buffer_bindings;
-    using ImageBindingInfo = std::pair<VideoCore::ImageId, VideoCore::TextureCache::ImageDesc>;
+    struct ImageBindingInfo {
+        VideoCore::ImageId image_id{};
+        VideoCore::TextureCache::ImageDesc desc{};
+        vk::ImageView vk_view{VK_NULL_HANDLE};
+        VideoCore::SubresourceRange range{};
+        std::array<u64, 4> tsharp_words{};
+        AmdGpu::Image tsharp{};
+        Shader::ImageResource image_desc{};
+        bool is_storage{};
+        bool has_desc{};
+        bool view_info_mutated{};
+    };
     boost::container::static_vector<ImageBindingInfo, Shader::NUM_IMAGES> image_bindings;
+
+    struct TexL1Entry {
+        u64 epoch{};
+        std::array<u64, 4> tsharp_words{};
+        VideoCore::ImageViewInfo view_info{};
+        VideoCore::ImageId image_id{};
+        vk::ImageView vk_image_view{VK_NULL_HANDLE};
+    };
+    static constexpr size_t TEX_L1_SETS = 128;
+    static constexpr size_t TEX_L1_WAYS = 2;
+    std::array<std::array<TexL1Entry, TEX_L1_WAYS>, TEX_L1_SETS> tex_l1_cache{};
+    std::array<u8, TEX_L1_SETS> tex_l1_next_way{};
+
+    struct SamplerL1Entry {
+        u64 epoch{};
+        std::array<u64, 2> ssharp_words{};
+        VAddr ta_bc_addr{};
+        vk::Sampler vk_sampler{VK_NULL_HANDLE};
+    };
+    static constexpr size_t SAMPLER_L1_SETS = 32;
+    static constexpr size_t SAMPLER_L1_WAYS = 2;
+    std::array<std::array<SamplerL1Entry, SAMPLER_L1_WAYS>, SAMPLER_L1_SETS> sampler_l1_cache{};
+    std::array<u8, SAMPLER_L1_SETS> sampler_l1_next_way{};
+    void InvalidateRenderStateCache() noexcept {
+        rs_cache.valid = false;
+    }
+
+    struct RenderStateCache {
+        bool valid{false};
+        u64 rt_gen{};
+        u64 tc_epoch{};
+        u64 rp_gen{};
+        u32 mrt_mask{};
+        std::array<u8, AmdGpu::NUM_COLOR_BUFFERS> color_samples{};
+        std::array<VideoCore::ImageId, AmdGpu::NUM_COLOR_BUFFERS> cb_ids{};
+        VideoCore::ImageId db_id{};
+        RenderState state{};
+    } rs_cache;
+
+    struct DynStateCache {
+        bool valid{false};
+        u64 dyn_state_gen{};
+        const GraphicsPipeline* pipeline{};
+        bool is_indexed{};
+        bool feedback_loop_enabled{};
+        vk::CommandBuffer cmdbuf{VK_NULL_HANDLE};
+        u64 tick{};
+    };
+    mutable DynStateCache dyn_state_cache{};
+
     bool fault_process_pending{};
     bool attachment_feedback_loop{};
 };

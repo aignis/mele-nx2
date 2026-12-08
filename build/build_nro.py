@@ -38,6 +38,7 @@ def main():
  ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; allowed: control, async, async-mw, no-shader-import, diag-main-cpu)')
  ap.add_argument('--jobs',type=int,default=12,help='Parallel ninja compile jobs (default: 12)')
  ap.add_argument('--allow-branch',action='store_true',help='Allow building a non-integration commit (e.g. candidate branch)')
+ ap.add_argument('--skip-async-qualification',action='store_true',help='Allow standalone async variant without control/t3620 qualification')
  ap.add_argument('--task',default='T3682')
  ap.add_argument('--object-cache-dir',type=Path)
  ap.add_argument('--no-object-cache',action='store_true')
@@ -88,7 +89,7 @@ def main():
   print('PASS dry-run',C,flush=True)
   return
  differences=[]
- if has_async:
+ if has_async and not a.skip_async_qualification:
   assert 'control' in manifests,'async variant requires control in the same batch'
   control={u['name']:u for u in manifests['control']['units']}
   # Qualification: the coherent six sources behind T3619/60af5f78 must still be
@@ -131,7 +132,7 @@ def main():
    run(['python3',HERE/'archive.py','--build',B,'--evidence',E,'--manifest',E/'configured-inputs.json'],E/'archive.log')
    v_archive=load(E/'archive-receipt.json')
    for member in v_archive['members']:assert digest(units[member['member']]['object'])==member['sha256']
- if has_async:
+ if has_async and not a.skip_async_qualification:
   diff=dict(status='PASS_ASYNC_ONLY_SELECTION_DELTA',source_commit=C,changed=differences,identical_units=len(control)-1,shared_archive_sha256=archive['sha256'],shared_archive_members=len(archive['members']),providers_sha256=digest(HERE/'providers.json'),corpus_sha256=digest(HERE/'corpus.json'),link_options_sha256=digest(HERE/'link.json'),inherited_limits='Experimental async admission risks and SDK/generated/Rust provenance limits retained; review/ISA/graphics pending')
   save(O/'selection-diff.json',diff)
  # Selected manifests (and bounded delta when async is selected) exist before clean link.
@@ -142,9 +143,9 @@ def main():
   run(['python3',HERE/'seal.py','--repo',R,'--worktree',W,'--evidence',E],O/(variant+'-seal.log'))
  assert subprocess.check_output(git+['rev-parse',expected_ref],text=True).strip()==C,'target ref changed during batch'
  deliveries={v:load(O/v/'delivery.json') for v in selected}
- batch_status='PASS_TWO_VARIANTS_LINK_CHECK_NRO_AND_SEALED_RECEIPTS' if has_async else f"PASS_{selected[0].upper().replace('-','_')}_ONLY_LINK_CHECK_NRO_AND_SEALED_RECEIPTS"
+ batch_status='PASS_TWO_VARIANTS_LINK_CHECK_NRO_AND_SEALED_RECEIPTS' if (has_async and 'control' in manifests) else f"PASS_{selected[0].upper().replace('-','_')}_ONLY_LINK_CHECK_NRO_AND_SEALED_RECEIPTS"
  batch_doc=dict(status=batch_status,selected_variants=selected,source_commit=C,overlap_diagnostic=a.overlap_diagnostic,seconds=time.monotonic()-start,variants=deliveries,builds=builds,review_inputs={v:dict(path=str(O/v/'review-isa-inputs.json'),sha256=sha(O/v/'review-isa-inputs.json')) for v in deliveries},FTP=False,review='PENDING',ISA='PENDING')
- if has_async:
+ if has_async and not a.skip_async_qualification:
   batch_doc.update(selection_diff_sha256=sha(O/'selection-diff.json'),qualification_sha256=sha(O/'async-source-qualification.json'))
  save(O/'batch.json',batch_doc)
  print('PASS one execution,',('two variants, one commit, async-only delta' if has_async else 'control-only variant, one commit'),C,flush=True)

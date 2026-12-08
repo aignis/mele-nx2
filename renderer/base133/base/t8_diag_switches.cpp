@@ -2,7 +2,7 @@
 #include "t63_submit_gate.h"
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "t8_diag_switches.h"
-#include "t8_frame_profile.h"
+#include <t8_frame_profile.h>
 #include "t487_gpu_passes.h"
 extern "C" {
 #include "lift_wait_profile.h"
@@ -146,4 +146,16 @@ extern "C" void t63_gate_format(char* dst,size_t size) {
  snprintf(dst,size,"T63 scope=global req=%u bink_active=%u effective=%u default=%u transitions=%llu open=%llu close=%llu submit=%llu eligible=%llu wait=%llu returned=%llu attempts=%llu ok=%llu timeout=%llu error=%llu result=%d tick=%llu wait_tick=%llu duplicate=%llu dcb_begin=%llu dcb_end=%llu dcb_live=%llu dcb_submit=%llu dcb_wait=%llu row_tick=%llu row_dcb=%llu row_live=%llu row_wait=%llu row_attempts=%llu row_result=%d",
  requested,active,requested,T537_BINK_FINISH_DEFAULT,C(changes),C(opens),C(closes),C(submits),C(eligible),C(waits),C(returned),C(attempts),C(success),C(timeout),C(errors),T63::last_result.load(),C(last_tick),C(wait_tick),C(duplicates),C(dcb_begin),C(dcb_end),C(dcb_live),C(dcb_submits),C(dcb_waits),(unsigned long long)row.tick,(unsigned long long)row.dcb,(unsigned long long)row.live,(unsigned long long)row.waits,(unsigned long long)row.attempts,row.result);
 #undef C
+}
+
+extern "C" uint64_t t8_profile_now_ns(void) {
+ return T8::Profile::Now();
+}
+
+extern "C" int t8_cp_elapsed_snapshot(uint64_t* ns_out, uint64_t* ts_ns_out) {
+ const uint64_t ts = T8::Profile::last_cp_elapsed_ts_ns.load(std::memory_order_acquire);
+ const uint64_t ns = T8::Profile::last_cp_elapsed_ns.load(std::memory_order_relaxed);
+ if (ts_ns_out) *ts_ns_out = ts;
+ if (ns_out) *ns_out = ns;
+ return ts != 0 ? 1 : 0;
 }

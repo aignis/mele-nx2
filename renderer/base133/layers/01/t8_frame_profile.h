@@ -5,6 +5,9 @@
 #include <mutex>
 #include <cstdio>
 #include "lift_vc_profile.h"
+#include "t8_hud_measurements.h"
+#include "t3985_slow_frames.h"
+extern "C" uint64_t lift_overlay_guest_elapsed_ns(uint64_t* ts_ns_out) __attribute__((weak));
 #ifdef __SWITCH__
 #define u128 nx_u128
 #include <switch.h>
@@ -22,6 +25,7 @@ inline uint64_t Now() {
 inline std::atomic<uint64_t> scan{},upload{},finish{},cp{};
 inline std::atomic<uint64_t> cp_pm4_ns{}, cp_t351_flush_ns{}, cp_upload_ns{}, cp_detile_ns{}, cp_stencil_ns{}, cp_submit_ns{};
 inline std::atomic<uint64_t> gpu_ns{}, gpu_ts_submits{}, unmap_bumps{}, pages_never{}, pages_known_rehash{};
+inline std::atomic<uint64_t> cp_wall_ns{}, last_cp_elapsed_ns{}, last_cp_elapsed_ts_ns{};
 // Cumulative counters. Finish scopes are thread-local, never cross asynchronous callbacks.
 enum class FinishSite { Other, Eop, Relmem, Buffer, Image, Present };
 inline thread_local FinishSite finish_site = FinishSite::Other;
@@ -51,6 +55,7 @@ class Snapshots {
  LiftVcProfileError error{};
  LiftVcShutdownStatus shutdown{};
  LiftVcShutdownFatalSink fatal_sink=nullptr;void* fatal_context=nullptr;
+ uint64_t prev_cp_wall_ns=0, prev_gpu_ns=0, prev_gpu_submits=0;
 public:
  void Add(const LiftVcProfile& f) {
   total.frames+=f.frames;total.F_ns+=f.F_ns;total.R_cp_ns+=f.R_cp_ns;
@@ -74,6 +79,35 @@ public:
   presentation.last_sequence=id;presentation.host_sequence=host_sequence;
   if(success){++presentation.completed;if(blank)++presentation.blanks;else ++presentation.images;}
   else ++presentation.failed;
+  const uint64_t cp_wall_total=cp_wall_ns.load(std::memory_order_relaxed);
+  const uint64_t cp_wall_delta=cp_wall_total>=prev_cp_wall_ns?cp_wall_total-prev_cp_wall_ns:0;
+  prev_cp_wall_ns=cp_wall_total;
+  last_cp_elapsed_ns.store(cp_wall_delta,std::memory_order_relaxed);
+  last_cp_elapsed_ts_ns.store(Now(),std::memory_order_release);
+  const uint64_t g_ns_total=gpu_ns.load(std::memory_order_relaxed);
+  const uint64_t g_sub_total=gpu_ts_submits.load(std::memory_order_relaxed);
+  const uint64_t g_ns_delta=g_ns_total>=prev_gpu_ns?g_ns_total-prev_gpu_ns:0;
+  const uint64_t g_sub_delta=g_sub_total>=prev_gpu_submits?g_sub_total-prev_gpu_submits:0;
+  prev_gpu_ns=g_ns_total;
+  prev_gpu_submits=g_sub_total;
+  if(f.F_ns>T3985::SlowFrames::kThresholdNs){
+   T3985::SlowFrameSample sample{};
+   sample.frame=total.frames;
+   sample.total_ns=f.F_ns;
+   sample.main_wall_ns=lift_overlay_guest_elapsed_ns?lift_overlay_guest_elapsed_ns(nullptr):0;
+   if(t8_hud_measurements_snapshot){
+    T8HudMeasurements hm{};
+    if(t8_hud_measurements_snapshot(&hm)&&hm.size==sizeof(hm)&&hm.version==1&&(hm.valid&T8HudGuestCpu))
+     sample.main_cpu_ns=hm.frames?hm.guest_cpu_ns/hm.frames:hm.guest_cpu_ns;
+   }
+   sample.cp_wall_ns=cp_wall_delta;
+   sample.cp_cpu_ns=f.R_cp_ns;
+   sample.scan_ns=f.S_scan_ns;
+   sample.gpu_ns=g_ns_delta;
+   sample.gpu_submits=g_sub_delta;
+   T3985::SlowFrames::Instance().ReadLastPresent(sample.present_ns,sample.ticket_wait_ns);
+   T3985::SlowFrames::Instance().Record(sample);
+  }
   return true;
  }
  bool ReadPresentation(LiftVcPresentationSnapshot& out){std::lock_guard lock(mutex);out=presentation;out.profile=total;return out.generation!=0;}
@@ -99,7 +133,7 @@ public:
  void PersistFatal(const LiftVcShutdownStatus& s){LiftVcShutdownFatalSink fn;void* ctx;
   {std::lock_guard lock(mutex);fn=fatal_sink;ctx=fatal_context;}if(fn)fn(&s,ctx);
  }
- void Reset(){std::lock_guard lock(mutex);total={};publication={};presentation={sizeof(LiftVcPresentationSnapshot),1};error={};shutdown={};}
+ void Reset(){std::lock_guard lock(mutex);total={};publication={};presentation={sizeof(LiftVcPresentationSnapshot),1};error={};shutdown={};prev_cp_wall_ns=cp_wall_ns.load(std::memory_order_relaxed);prev_gpu_ns=gpu_ns.load(std::memory_order_relaxed);prev_gpu_submits=gpu_ts_submits.load(std::memory_order_relaxed);}
 };
 inline Snapshots snapshots;
 struct Scope {std::atomic<uint64_t>& sum;uint64_t start=Now();~Scope(){sum.fetch_add(Now()-start,std::memory_order_relaxed);}};

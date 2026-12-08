@@ -215,7 +215,71 @@ union Regs {
         return mask;
     }();
 
-    static constexpr bool ContextRegAffectsGraphicsPipeline(u32 reg_addr, u32 num_words) noexcept {
+    static constexpr std::array<u64, ContextPipelineMaskWords> ContextRenderTargetMask = []() {
+        std::array<u64, ContextPipelineMaskWords> mask{};
+        const auto mark = [&](u32 reg_begin, u32 reg_end) {
+            for (u32 r = reg_begin; r < reg_end; ++r) {
+                const u32 idx = r - ContextPipelineMaskOffset;
+                mask[idx >> 6] |= (u64{1} << (idx & 63u));
+            }
+        };
+        // depth_render_control, depth_view, depth_htile_data_base, stencil_clear, depth_clear,
+        // depth_buffer (0xA000..0xA017)
+        mark(0xA000, 0xA018);
+        // color_target_mask (0xA08E)
+        mark(0xA08E, 0xA08F);
+        // depth_control (0xA200), color_control (0xA202)
+        mark(0xA200, 0xA201);
+        mark(0xA202, 0xA203);
+        // color_buffers[0..7] (0xA318..0xA38F)
+        mark(0xA318, 0xA390);
+        return mask;
+    }();
+
+    static constexpr std::array<u64, ContextPipelineMaskWords> ContextDynStateMask = []() {
+        std::array<u64, ContextPipelineMaskWords> mask{};
+        const auto mark = [&](u32 reg_begin, u32 reg_end) {
+            for (u32 r = reg_begin; r < reg_end; ++r) {
+                const u32 idx = r - ContextPipelineMaskOffset;
+                mask[idx >> 6] |= (u64{1} << (idx & 63u));
+            }
+        };
+        // depth_render_control (0xA000)
+        mark(0xA000, 0xA001);
+        // depth_bounds_min, depth_bounds_max (0xA008..0xA009)
+        mark(0xA008, 0xA00A);
+        // screen_scissor (0xA00C..0xA00D)
+        mark(0xA00C, 0xA00E);
+        // depth_buffer (0xA010..0xA017)
+        mark(0xA010, 0xA018);
+        // window_offset, window_scissor (0xA080..0xA082)
+        mark(0xA080, 0xA083);
+        // generic_scissor (0xA090..0xA091)
+        mark(0xA090, 0xA092);
+        // viewport_scissors, viewport_depths (0xA094..0xA0D3)
+        mark(0xA094, 0xA0D4);
+        // primitive_restart_index (0xA103)
+        mark(0xA103, 0xA104);
+        // blend_constants (0xA105..0xA108)
+        mark(0xA105, 0xA109);
+        // stencil_control, stencil_ref_front, stencil_ref_back (0xA10B..0xA10D)
+        mark(0xA10B, 0xA10E);
+        // viewports (0xA10F..0xA16E)
+        mark(0xA10F, 0xA16F);
+        // depth_control (0xA200), clipper_control..viewport_control (0xA204..0xA206)
+        mark(0xA200, 0xA201);
+        mark(0xA204, 0xA207);
+        // line_control (0xA282), mode_control (0xA292), enable_primitive_restart (0xA2A5)
+        mark(0xA282, 0xA283);
+        mark(0xA292, 0xA293);
+        mark(0xA2A5, 0xA2A6);
+        // poly_offset (0xA2DF..0xA2E3)
+        mark(0xA2DF, 0xA2E4);
+        return mask;
+    }();
+
+    static constexpr bool ContextRegAffectsMask(const std::array<u64, ContextPipelineMaskWords>& mask,
+                                                u32 reg_addr, u32 num_words) noexcept {
         if (num_words == 0) {
             return false;
         }
@@ -233,20 +297,32 @@ union Regs {
         if (first_word == last_word) {
             const u32 width = end - start;
             const u64 bits = (width == 64u) ? ~u64{0} : ((u64{1} << width) - 1u) << (start & 63u);
-            return (ContextPipelineMask[first_word] & bits) != 0;
+            return (mask[first_word] & bits) != 0;
         }
         const u64 head_bits = ~u64{0} << (start & 63u);
-        if ((ContextPipelineMask[first_word] & head_bits) != 0) {
+        if ((mask[first_word] & head_bits) != 0) {
             return true;
         }
         for (u32 w = first_word + 1; w < last_word; ++w) {
-            if (ContextPipelineMask[w] != 0) {
+            if (mask[w] != 0) {
                 return true;
             }
         }
         const u32 tail_count = ((end - 1) & 63u) + 1u;
         const u64 tail_bits = (tail_count == 64u) ? ~u64{0} : ((u64{1} << tail_count) - 1u);
-        return (ContextPipelineMask[last_word] & tail_bits) != 0;
+        return (mask[last_word] & tail_bits) != 0;
+    }
+
+    static constexpr bool ContextRegAffectsGraphicsPipeline(u32 reg_addr, u32 num_words) noexcept {
+        return ContextRegAffectsMask(ContextPipelineMask, reg_addr, num_words);
+    }
+
+    static constexpr bool ContextRegAffectsRenderTarget(u32 reg_addr, u32 num_words) noexcept {
+        return ContextRegAffectsMask(ContextRenderTargetMask, reg_addr, num_words);
+    }
+
+    static constexpr bool ContextRegAffectsDynState(u32 reg_addr, u32 num_words) noexcept {
+        return ContextRegAffectsMask(ContextDynStateMask, reg_addr, num_words);
     }
 
     static constexpr bool UconfigRegAffectsGraphicsPipeline(u32 reg_addr, u32 num_words) noexcept {

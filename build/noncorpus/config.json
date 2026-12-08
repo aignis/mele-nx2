@@ -8097,7 +8097,7 @@
     "runtime/switch/source/selected/t3670/runtime_lift/lift_rumble.h": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329",
     "runtime/switch/source/selected/t3670/runtime_lift/lift_exit_chord.h": "a3367bc106d43e548edf4a4b054fe011203f17d9a12184aee5e2f6538c391b78",
     "runtime/switch/source/selected/t3670/runtime_lift/lift_diag.h": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
-    "runtime/switch/source/selected/t3670/lift_overlay/lift_overlay.c": "450bef725cccf37c48a406735e92dcc5e2adc0b092e57e4ecc33396b9d346f22",
+    "runtime/switch/source/selected/t3670/lift_overlay/lift_overlay.c": "a579a7a1277dec9bc4a27d8ed70ff936c018fb2d45108e8b1be8296b02ebc9a1",
     "runtime/switch/source/selected/t3670/lift_overlay/lift_frame_accounting.h": "420f633a47d7a17c98029a03767e84c58e24795eac37943bd8e77633680bd494",
     "runtime/switch/source/selected/t3670/lift_overlay/lift_overlay.h": "05a0d4f3fafad3d1d831ade5dbbe4170ba086b0e24e54928597f0a4cc1cb0c3b",
     "runtime/switch/source/selected/t3670/lift_overlay/lift_capture_context.h": "20fd9ada8b4b24b31ebf467b44af92f88942e984b6869a5eb5c9d8ac4d83d995",

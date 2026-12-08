@@ -7,6 +7,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <algorithm>
+#include <bit>
 #include <magic_enum/magic_enum.hpp>
 #include "common/alignment.h"
 #include "common/debug.h"
@@ -101,6 +102,7 @@ void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
     }
     memory_tracker->InvalidateRegion(
         device_addr, size, [this, device_addr, size] { ReadMemory(device_addr, size, true); });
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
 }
 
 void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
@@ -109,7 +111,10 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
         ++T376::read_memory_calls;
         liverpool->SendCommand<true>([this,device_addr,size,is_write] {
             if (!gpu_modified_ranges.Intersects(device_addr,size)) {
-                if(is_write) memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                if(is_write) {
+                    memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                    cpu_write_epoch.fetch_add(1, std::memory_order_release);
+                }
                 return;
             }
             scheduler.EndRendering();
@@ -117,7 +122,10 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
             Blackbox116::Command(scheduler.CommandBuffer()).pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
             { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); } ASSERT_MSG(T351::Sync(device_addr-imported_bias,size,false),"host arena invalidate failed");
             gpu_modified_ranges.Subtract(device_addr,size); memory_tracker->UnmarkRegionAsGpuModified(device_addr,size);
-            if(is_write)memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+            if(is_write) {
+                memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                cpu_write_epoch.fetch_add(1, std::memory_order_release);
+            }
         }); return;
     }
 #endif
@@ -135,6 +143,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
         DownloadBufferMemory<false>(buffer, window_start, window_end - window_start);
         if (is_write) {
             memory_tracker->MarkRegionAsCpuModified(device_addr, size);
+            cpu_write_epoch.fetch_add(1, std::memory_order_release);
         }
     });
 }
@@ -214,20 +223,65 @@ void BufferCache::BindVertexBuffers(
     // T249: from here to the draw, vertex input/binding state lives in the current
     // command buffer; M1 must not switch command buffers.
     T249::OnVertexStateRecorded();
-    Vulkan::VertexInputs<vk::VertexInputAttributeDescription2EXT> attributes;
-    Vulkan::VertexInputs<vk::VertexInputBindingDescription2EXT> bindings;
-    Vulkan::VertexInputs<vk::VertexInputBindingDivisorDescriptionEXT> divisors;
-    Vulkan::VertexInputs<AmdGpu::Buffer> guest_buffers;
-    pipeline.GetVertexInputs(attributes, bindings, divisors, guest_buffers,
-                             regs.vgt_instance_step_rate_0, regs.vgt_instance_step_rate_1);
-
-    if (instance.IsVertexInputDynamicState()) {
-        // Update current vertex inputs.
-        const auto cmdbuf = scheduler.CommandBuffer();
-        cmdbuf.setVertexInputEXT(bindings, attributes);
+    const auto cmdbuf = scheduler.CommandBuffer();
+    const u64 current_tick = scheduler.CurrentTick();
+    if (cmdbuf != last_vb_cmdbuf || current_tick != last_vb_tick) {
+        last_vb_cmdbuf = cmdbuf;
+        last_vb_tick = current_tick;
+        last_vb_pipeline = nullptr;
+        last_vb_vsharps.clear();
+        last_vb_host_buffers.clear();
+        last_vb_host_offsets.clear();
+        last_vb_host_sizes.clear();
+        last_vb_host_strides.clear();
+    }
+    bool input_matches = false;
+    if (last_vb_pipeline == &pipeline && last_vb_step_rate_0 == regs.vgt_instance_step_rate_0 &&
+        last_vb_step_rate_1 == regs.vgt_instance_step_rate_1) {
+        const auto& fetch_shader = pipeline.GetFetchShader();
+        if (!fetch_shader || fetch_shader->attributes.empty()) {
+            input_matches = last_vb_vsharps.empty();
+        } else if (fetch_shader->attributes.size() == last_vb_vsharps.size()) {
+            const auto& vs_info = pipeline.GetStage(Shader::LogicalStage::Vertex);
+            input_matches = true;
+            for (size_t i = 0; i < fetch_shader->attributes.size(); ++i) {
+                const auto vsharp =
+                    std::bit_cast<std::array<u32, 4>>(fetch_shader->attributes[i].GetSharp(vs_info));
+                if (vsharp != last_vb_vsharps[i]) {
+                    input_matches = false;
+                    break;
+                }
+            }
+        }
     }
 
-    if (bindings.empty()) {
+    Vulkan::VertexInputs<AmdGpu::Buffer> guest_buffers;
+    if (!input_matches) {
+        Vulkan::VertexInputs<vk::VertexInputAttributeDescription2EXT> attributes;
+        Vulkan::VertexInputs<vk::VertexInputBindingDescription2EXT> bindings;
+        Vulkan::VertexInputs<vk::VertexInputBindingDivisorDescriptionEXT> divisors;
+        pipeline.GetVertexInputs(attributes, bindings, divisors, guest_buffers,
+                                 regs.vgt_instance_step_rate_0, regs.vgt_instance_step_rate_1);
+
+        if (instance.IsVertexInputDynamicState()) {
+            // Update current vertex inputs.
+            cmdbuf.setVertexInputEXT(bindings, attributes);
+        }
+
+        last_vb_pipeline = &pipeline;
+        last_vb_step_rate_0 = regs.vgt_instance_step_rate_0;
+        last_vb_step_rate_1 = regs.vgt_instance_step_rate_1;
+        last_vb_vsharps.clear();
+        for (const auto& gb : guest_buffers) {
+            last_vb_vsharps.push_back(std::bit_cast<std::array<u32, 4>>(gb));
+        }
+    } else {
+        for (const auto& vsharp : last_vb_vsharps) {
+            guest_buffers.push_back(std::bit_cast<AmdGpu::Buffer>(vsharp));
+        }
+    }
+
+    if (guest_buffers.empty()) {
         // If there are no bindings, there is nothing further to do.
         return;
     }
@@ -307,7 +361,20 @@ void BufferCache::BindVertexBuffers(
         host_strides.push_back(buffer.GetStride());
     }
 
-    const auto cmdbuf = scheduler.CommandBuffer();
+    const bool vb_bindings_match =
+        host_buffers.size() == last_vb_host_buffers.size() &&
+        std::equal(host_buffers.begin(), host_buffers.end(), last_vb_host_buffers.begin()) &&
+        std::equal(host_offsets.begin(), host_offsets.end(), last_vb_host_offsets.begin()) &&
+        std::equal(host_sizes.begin(), host_sizes.end(), last_vb_host_sizes.begin()) &&
+        std::equal(host_strides.begin(), host_strides.end(), last_vb_host_strides.begin());
+    if (vb_bindings_match) {
+        return;
+    }
+    last_vb_host_buffers.assign(host_buffers.begin(), host_buffers.end());
+    last_vb_host_offsets.assign(host_offsets.begin(), host_offsets.end());
+    last_vb_host_sizes.assign(host_sizes.begin(), host_sizes.end());
+    last_vb_host_strides.assign(host_strides.begin(), host_strides.end());
+
     const auto num_buffers = guest_buffers.size();
     if (instance.IsVertexInputDynamicState()) {
         cmdbuf.bindVertexBuffers(0, num_buffers, host_buffers.data(), host_offsets.data());
@@ -330,14 +397,33 @@ void BufferCache::BindIndexBuffer(
 
     // Bind index buffer.
     const u32 index_buffer_size = regs.num_indices * index_size;
+    const bool gpu_modified = IsRegionGpuModified(index_address, index_buffer_size);
+    const auto cmdbuf = scheduler.CommandBuffer();
+    const u64 current_tick = scheduler.CurrentTick();
+    const u64 write_epoch = cpu_write_epoch.load(std::memory_order_acquire);
+    if (!gpu_modified && last_ib_valid && cmdbuf == last_ib_cmdbuf &&
+        current_tick == last_ib_tick && index_address == last_ib_address &&
+        index_buffer_size == last_ib_size && index_type == last_ib_type &&
+        write_epoch == last_ib_cpu_write_epoch) {
+        return;
+    }
+
     const auto [vk_buffer, offset] = ObtainBuffer(index_address, index_buffer_size, false);
-    if (IsRegionGpuModified(index_address, index_buffer_size)) {
+    if (gpu_modified) {
         if (auto barrier = vk_buffer->GetBarrier(vk::AccessFlagBits2::eIndexRead,
                                                  vk::PipelineStageFlagBits2::eIndexInput)) {
             barriers.emplace_back(*barrier);
         }
+        last_ib_valid = false;
+    } else {
+        last_ib_valid = true;
+        last_ib_cmdbuf = cmdbuf;
+        last_ib_tick = current_tick;
+        last_ib_address = index_address;
+        last_ib_size = index_buffer_size;
+        last_ib_type = index_type;
+        last_ib_cpu_write_epoch = write_epoch;
     }
-    const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.bindIndexBuffer(vk_buffer->Handle(), offset, index_type);
 }
 
@@ -832,6 +918,29 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                                     bool is_texel_buffer) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
+        const bool use_flush_filter =
+            !is_written && !is_texel_buffer && !T351::imported.host_coherent;
+        if (use_flush_filter) {
+            const u64 current_tick = scheduler.CurrentTick();
+            const auto cmdbuf = scheduler.CommandBuffer();
+            const u64 write_epoch = cpu_write_epoch.load(std::memory_order_acquire);
+            if (current_tick != flushed_tick || cmdbuf != flushed_cmdbuf ||
+                write_epoch != flushed_write_epoch) {
+                flushed_tick = current_tick;
+                flushed_cmdbuf = cmdbuf;
+                flushed_write_epoch = write_epoch;
+                flushed_count = 0;
+                flushed_cursor = 0;
+            } else {
+                const VAddr req_end = device_addr + size;
+                for (size_t i = 0; i < flushed_count; ++i) {
+                    const auto& r = flushed_ranges[i];
+                    if (r.addr <= device_addr && req_end <= r.addr + r.size) {
+                        return false;
+                    }
+                }
+            }
+        }
         memory_tracker->ForEachUploadRange(
             device_addr, size, is_written,
             [](u64 device_addr_out, u64 range_size) {
@@ -841,6 +950,16 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                 }
             },
             []{});
+        if (use_flush_filter) {
+            flushed_ranges[flushed_cursor] = {device_addr, size};
+            flushed_cursor = (flushed_cursor + 1) % FLUSH_FILTER_SIZE;
+            if (flushed_count < FLUSH_FILTER_SIZE) {
+                ++flushed_count;
+            }
+        } else if (is_written) {
+            flushed_count = 0;
+            flushed_cursor = 0;
+        }
         if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);
         return false;
     }
@@ -1024,6 +1143,7 @@ void BufferCache::SynchronizeBuffersInRange(VAddr device_addr, u64 size) {
 }
 
 void BufferCache::WriteDataBuffer(Buffer& buffer, VAddr address, const void* value, u32 num_bytes) {
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     T31::Peak(T31::staging_peak, num_bytes);
     vk::BufferCopy copy = {
         .srcOffset = 0,
@@ -1126,6 +1246,8 @@ void BufferCache::TouchBuffer(const Buffer& buffer) {
 }
 
 void BufferCache::DeleteBuffer(BufferId buffer_id) {
+    last_vb_cmdbuf = VK_NULL_HANDLE;
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     Buffer& buffer = slot_buffers[buffer_id];
     T292::last_use.erase(&buffer);
     Unregister(buffer_id);
@@ -1161,6 +1283,7 @@ void BufferCache::DeleteBuffer(BufferId buffer_id) {
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <algorithm>
+#include <bit>
 #include <magic_enum/magic_enum.hpp>
 #include "common/alignment.h"
 #include "common/debug.h"
@@ -1250,6 +1373,7 @@ void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
     }
     memory_tracker->InvalidateRegion(
         device_addr, size, [this, device_addr, size] { ReadMemory(device_addr, size, true); });
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
 }
 
 void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
@@ -1258,7 +1382,10 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
         ++T376::read_memory_calls;
         liverpool->SendCommand<true>([this,device_addr,size,is_write] {
             if (!gpu_modified_ranges.Intersects(device_addr,size)) {
-                if(is_write) memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                if(is_write) {
+                    memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                    cpu_write_epoch.fetch_add(1, std::memory_order_release);
+                }
                 return;
             }
             scheduler.EndRendering();
@@ -1266,7 +1393,10 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
             Blackbox116::Command(scheduler.CommandBuffer()).pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
             { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); } ASSERT_MSG(T351::Sync(device_addr-imported_bias,size,false),"host arena invalidate failed");
             gpu_modified_ranges.Subtract(device_addr,size); memory_tracker->UnmarkRegionAsGpuModified(device_addr,size);
-            if(is_write)memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+            if(is_write) {
+                memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                cpu_write_epoch.fetch_add(1, std::memory_order_release);
+            }
         }); return;
     }
 #endif
@@ -1284,6 +1414,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
         DownloadBufferMemory<false>(buffer, window_start, window_end - window_start);
         if (is_write) {
             memory_tracker->MarkRegionAsCpuModified(device_addr, size);
+            cpu_write_epoch.fetch_add(1, std::memory_order_release);
         }
     });
 }
@@ -1360,20 +1491,65 @@ void BufferCache::BindVertexBuffers(
     const Vulkan::GraphicsPipeline& pipeline,
     boost::container::small_vector<vk::BufferMemoryBarrier2, 16>& barriers) {
     const auto& regs = liverpool->regs;
-    Vulkan::VertexInputs<vk::VertexInputAttributeDescription2EXT> attributes;
-    Vulkan::VertexInputs<vk::VertexInputBindingDescription2EXT> bindings;
-    Vulkan::VertexInputs<vk::VertexInputBindingDivisorDescriptionEXT> divisors;
-    Vulkan::VertexInputs<AmdGpu::Buffer> guest_buffers;
-    pipeline.GetVertexInputs(attributes, bindings, divisors, guest_buffers,
-                             regs.vgt_instance_step_rate_0, regs.vgt_instance_step_rate_1);
-
-    if (instance.IsVertexInputDynamicState()) {
-        // Update current vertex inputs.
-        const auto cmdbuf = scheduler.CommandBuffer();
-        cmdbuf.setVertexInputEXT(bindings, attributes);
+    const auto cmdbuf = scheduler.CommandBuffer();
+    const u64 current_tick = scheduler.CurrentTick();
+    if (cmdbuf != last_vb_cmdbuf || current_tick != last_vb_tick) {
+        last_vb_cmdbuf = cmdbuf;
+        last_vb_tick = current_tick;
+        last_vb_pipeline = nullptr;
+        last_vb_vsharps.clear();
+        last_vb_host_buffers.clear();
+        last_vb_host_offsets.clear();
+        last_vb_host_sizes.clear();
+        last_vb_host_strides.clear();
+    }
+    bool input_matches = false;
+    if (last_vb_pipeline == &pipeline && last_vb_step_rate_0 == regs.vgt_instance_step_rate_0 &&
+        last_vb_step_rate_1 == regs.vgt_instance_step_rate_1) {
+        const auto& fetch_shader = pipeline.GetFetchShader();
+        if (!fetch_shader || fetch_shader->attributes.empty()) {
+            input_matches = last_vb_vsharps.empty();
+        } else if (fetch_shader->attributes.size() == last_vb_vsharps.size()) {
+            const auto& vs_info = pipeline.GetStage(Shader::LogicalStage::Vertex);
+            input_matches = true;
+            for (size_t i = 0; i < fetch_shader->attributes.size(); ++i) {
+                const auto vsharp =
+                    std::bit_cast<std::array<u32, 4>>(fetch_shader->attributes[i].GetSharp(vs_info));
+                if (vsharp != last_vb_vsharps[i]) {
+                    input_matches = false;
+                    break;
+                }
+            }
+        }
     }
 
-    if (bindings.empty()) {
+    Vulkan::VertexInputs<AmdGpu::Buffer> guest_buffers;
+    if (!input_matches) {
+        Vulkan::VertexInputs<vk::VertexInputAttributeDescription2EXT> attributes;
+        Vulkan::VertexInputs<vk::VertexInputBindingDescription2EXT> bindings;
+        Vulkan::VertexInputs<vk::VertexInputBindingDivisorDescriptionEXT> divisors;
+        pipeline.GetVertexInputs(attributes, bindings, divisors, guest_buffers,
+                                 regs.vgt_instance_step_rate_0, regs.vgt_instance_step_rate_1);
+
+        if (instance.IsVertexInputDynamicState()) {
+            // Update current vertex inputs.
+            cmdbuf.setVertexInputEXT(bindings, attributes);
+        }
+
+        last_vb_pipeline = &pipeline;
+        last_vb_step_rate_0 = regs.vgt_instance_step_rate_0;
+        last_vb_step_rate_1 = regs.vgt_instance_step_rate_1;
+        last_vb_vsharps.clear();
+        for (const auto& gb : guest_buffers) {
+            last_vb_vsharps.push_back(std::bit_cast<std::array<u32, 4>>(gb));
+        }
+    } else {
+        for (const auto& vsharp : last_vb_vsharps) {
+            guest_buffers.push_back(std::bit_cast<AmdGpu::Buffer>(vsharp));
+        }
+    }
+
+    if (guest_buffers.empty()) {
         // If there are no bindings, there is nothing further to do.
         return;
     }
@@ -1453,7 +1629,20 @@ void BufferCache::BindVertexBuffers(
         host_strides.push_back(buffer.GetStride());
     }
 
-    const auto cmdbuf = scheduler.CommandBuffer();
+    const bool vb_bindings_match =
+        host_buffers.size() == last_vb_host_buffers.size() &&
+        std::equal(host_buffers.begin(), host_buffers.end(), last_vb_host_buffers.begin()) &&
+        std::equal(host_offsets.begin(), host_offsets.end(), last_vb_host_offsets.begin()) &&
+        std::equal(host_sizes.begin(), host_sizes.end(), last_vb_host_sizes.begin()) &&
+        std::equal(host_strides.begin(), host_strides.end(), last_vb_host_strides.begin());
+    if (vb_bindings_match) {
+        return;
+    }
+    last_vb_host_buffers.assign(host_buffers.begin(), host_buffers.end());
+    last_vb_host_offsets.assign(host_offsets.begin(), host_offsets.end());
+    last_vb_host_sizes.assign(host_sizes.begin(), host_sizes.end());
+    last_vb_host_strides.assign(host_strides.begin(), host_strides.end());
+
     const auto num_buffers = guest_buffers.size();
     if (instance.IsVertexInputDynamicState()) {
         cmdbuf.bindVertexBuffers(0, num_buffers, host_buffers.data(), host_offsets.data());
@@ -1476,14 +1665,33 @@ void BufferCache::BindIndexBuffer(
 
     // Bind index buffer.
     const u32 index_buffer_size = regs.num_indices * index_size;
+    const bool gpu_modified = IsRegionGpuModified(index_address, index_buffer_size);
+    const auto cmdbuf = scheduler.CommandBuffer();
+    const u64 current_tick = scheduler.CurrentTick();
+    const u64 write_epoch = cpu_write_epoch.load(std::memory_order_acquire);
+    if (!gpu_modified && last_ib_valid && cmdbuf == last_ib_cmdbuf &&
+        current_tick == last_ib_tick && index_address == last_ib_address &&
+        index_buffer_size == last_ib_size && index_type == last_ib_type &&
+        write_epoch == last_ib_cpu_write_epoch) {
+        return;
+    }
+
     const auto [vk_buffer, offset] = ObtainBuffer(index_address, index_buffer_size, false);
-    if (IsRegionGpuModified(index_address, index_buffer_size)) {
+    if (gpu_modified) {
         if (auto barrier = vk_buffer->GetBarrier(vk::AccessFlagBits2::eIndexRead,
                                                  vk::PipelineStageFlagBits2::eIndexInput)) {
             barriers.emplace_back(*barrier);
         }
+        last_ib_valid = false;
+    } else {
+        last_ib_valid = true;
+        last_ib_cmdbuf = cmdbuf;
+        last_ib_tick = current_tick;
+        last_ib_address = index_address;
+        last_ib_size = index_buffer_size;
+        last_ib_type = index_type;
+        last_ib_cpu_write_epoch = write_epoch;
     }
-    const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.bindIndexBuffer(vk_buffer->Handle(), offset, index_type);
 }
 
@@ -1954,6 +2162,29 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                                     bool is_texel_buffer) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
+        const bool use_flush_filter =
+            !is_written && !is_texel_buffer && !T351::imported.host_coherent;
+        if (use_flush_filter) {
+            const u64 current_tick = scheduler.CurrentTick();
+            const auto cmdbuf = scheduler.CommandBuffer();
+            const u64 write_epoch = cpu_write_epoch.load(std::memory_order_acquire);
+            if (current_tick != flushed_tick || cmdbuf != flushed_cmdbuf ||
+                write_epoch != flushed_write_epoch) {
+                flushed_tick = current_tick;
+                flushed_cmdbuf = cmdbuf;
+                flushed_write_epoch = write_epoch;
+                flushed_count = 0;
+                flushed_cursor = 0;
+            } else {
+                const VAddr req_end = device_addr + size;
+                for (size_t i = 0; i < flushed_count; ++i) {
+                    const auto& r = flushed_ranges[i];
+                    if (r.addr <= device_addr && req_end <= r.addr + r.size) {
+                        return false;
+                    }
+                }
+            }
+        }
         memory_tracker->ForEachUploadRange(
             device_addr, size, is_written,
             [](u64 device_addr_out, u64 range_size) {
@@ -1963,6 +2194,16 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                 }
             },
             []{});
+        if (use_flush_filter) {
+            flushed_ranges[flushed_cursor] = {device_addr, size};
+            flushed_cursor = (flushed_cursor + 1) % FLUSH_FILTER_SIZE;
+            if (flushed_count < FLUSH_FILTER_SIZE) {
+                ++flushed_count;
+            }
+        } else if (is_written) {
+            flushed_count = 0;
+            flushed_cursor = 0;
+        }
         if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);
         return false;
     }
@@ -2146,6 +2387,7 @@ void BufferCache::SynchronizeBuffersInRange(VAddr device_addr, u64 size) {
 }
 
 void BufferCache::WriteDataBuffer(Buffer& buffer, VAddr address, const void* value, u32 num_bytes) {
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     T31::Peak(T31::staging_peak, num_bytes);
     vk::BufferCopy copy = {
         .srcOffset = 0,
@@ -2248,6 +2490,8 @@ void BufferCache::TouchBuffer(const Buffer& buffer) {
 }
 
 void BufferCache::DeleteBuffer(BufferId buffer_id) {
+    last_vb_cmdbuf = VK_NULL_HANDLE;
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     Buffer& buffer = slot_buffers[buffer_id];
     T292::last_use.erase(&buffer);
     Unregister(buffer_id);

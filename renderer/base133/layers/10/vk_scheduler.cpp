@@ -325,6 +325,7 @@ void Scheduler::EndRendering() {
     }
     is_rendering = false;
     ++render_pass_gen;
+    last_graphics_pipeline = VK_NULL_HANDLE;
     current_cmdbuf.endRendering();
     T577RenderEnd(*this);
     if (T487::Active()) T487::EndRender(*this);
@@ -369,9 +370,13 @@ void Scheduler::PopPendingOperations() {
         pending_ops.front().callback();
         pending_ops.pop();
     }
+    has_pending_ops.store(!pending_ops.empty(), std::memory_order_release);
 }
 
 void Scheduler::PopPendingOperationsCached() {
+    if (!has_pending_ops.load(std::memory_order_acquire)) {
+        return;
+    }
     std::unique_lock lk(pending_ops_mutex);
     T249::OnPop();
     T249::CallbackScope callback_scope;
@@ -379,6 +384,7 @@ void Scheduler::PopPendingOperationsCached() {
         pending_ops.front().callback();
         pending_ops.pop();
     }
+    has_pending_ops.store(!pending_ops.empty(), std::memory_order_release);
 }
 
 void Scheduler::AllocateWorkerCommandBuffers() {
@@ -392,6 +398,7 @@ void Scheduler::AllocateWorkerCommandBuffers() {
 
     // Invalidate dynamic state so it gets applied to the new command buffer.
     dynamic_state.Invalidate();
+    last_graphics_pipeline = VK_NULL_HANDLE;
 
 #if TRACY_GPU_ENABLED
     auto* profiler_ctx = instance.GetProfilerContext();
@@ -871,6 +878,7 @@ void Scheduler::EndRendering() {
     }
     is_rendering = false;
     ++render_pass_gen;
+    last_graphics_pipeline = VK_NULL_HANDLE;
     current_cmdbuf.endRendering();
 }
 
@@ -910,11 +918,15 @@ void Scheduler::PopPendingOperations() {
 }
 
 void Scheduler::PopPendingOperationsCached() {
+    if (!has_pending_ops.load(std::memory_order_acquire)) {
+        return;
+    }
     std::unique_lock lk(pending_ops_mutex);
     while (!pending_ops.empty() && master_semaphore.IsFree(pending_ops.front().gpu_tick)) {
         pending_ops.front().callback();
         pending_ops.pop();
     }
+    has_pending_ops.store(!pending_ops.empty(), std::memory_order_release);
 }
 
 void Scheduler::AllocateWorkerCommandBuffers() {
@@ -928,6 +940,7 @@ void Scheduler::AllocateWorkerCommandBuffers() {
 
     // Invalidate dynamic state so it gets applied to the new command buffer.
     dynamic_state.Invalidate();
+    last_graphics_pipeline = VK_NULL_HANDLE;
 
 #if TRACY_GPU_ENABLED
     auto* profiler_ctx = instance.GetProfilerContext();

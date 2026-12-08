@@ -122,8 +122,13 @@ public:
 
     struct CachedGraphicsState {
         std::array<const Shader::Info*, MaxShaderStages> stages{};
+        std::array<Shader::Info*, MaxShaderStages> mutable_stages{};
+        std::array<Shader::Stage, MaxShaderStages> stage_inputs{};
+        std::array<Shader::StageSpecialization, MaxShaderStages> stage_specs{};
+        std::array<const u32*, MaxShaderStages> fetch_shader_ptrs{};
         const GraphicsPipeline* pipeline{};
         u64 regs_gen{};
+        u64 sh_user_data_gen{};
         u64 render_pass_gen{};
         u64 cache_epoch{};
         bool valid{};
@@ -132,6 +137,8 @@ public:
             valid = false;
             pipeline = nullptr;
             stages.fill(nullptr);
+            mutable_stages.fill(nullptr);
+            fetch_shader_ptrs.fill(nullptr);
         }
     };
 
@@ -164,8 +171,14 @@ private:
     tsl::robin_map<size_t, std::unique_ptr<Program>> program_cache;
     tsl::robin_map<ComputePipelineKey, std::unique_ptr<ComputePipeline>> compute_pipelines;
     tsl::robin_map<GraphicsPipelineKey, std::unique_ptr<GraphicsPipeline>> graphics_pipelines;
+    bool TryReuseCachedGraphicsPipeline(u64 sh_ud_gen);
+
     std::array<Shader::RuntimeInfo, MaxShaderStages> runtime_infos{};
     std::array<const Shader::Info*, MaxShaderStages> infos{};
+    std::array<Shader::Info*, MaxShaderStages> mutable_infos{};
+    std::array<Shader::Stage, MaxShaderStages> stage_inputs{};
+    std::array<Shader::StageSpecialization, MaxShaderStages> stage_specs{};
+    const Shader::StageSpecialization* last_program_spec{};
     std::array<vk::ShaderModule, MaxShaderStages> modules{};
     std::optional<Shader::Gcn::FetchShaderData> fetch_shader{};
     GraphicsPipelineKey graphics_key{};
@@ -303,8 +316,13 @@ private:
 public:
     struct CachedGraphicsState {
         std::array<const Shader::Info*, MaxShaderStages> stages{};
+        std::array<Shader::Info*, MaxShaderStages> mutable_stages{};
+        std::array<Shader::Stage, MaxShaderStages> stage_inputs{};
+        std::array<Shader::StageSpecialization, MaxShaderStages> stage_specs{};
+        std::array<const u32*, MaxShaderStages> fetch_shader_ptrs{};
         const GraphicsPipeline* pipeline{};
         u64 regs_gen{};
+        u64 sh_user_data_gen{};
         u64 render_pass_gen{};
         u64 cache_epoch{};
         bool valid{};
@@ -313,6 +331,8 @@ public:
             valid = false;
             pipeline = nullptr;
             stages.fill(nullptr);
+            mutable_stages.fill(nullptr);
+            fetch_shader_ptrs.fill(nullptr);
         }
     };
 
@@ -345,8 +365,14 @@ private:
     tsl::robin_map<size_t, std::unique_ptr<Program>> program_cache;
     tsl::robin_map<ComputePipelineKey, std::unique_ptr<ComputePipeline>> compute_pipelines;
     tsl::robin_map<GraphicsPipelineKey, std::unique_ptr<GraphicsPipeline>> graphics_pipelines;
+    bool TryReuseCachedGraphicsPipeline(u64 sh_ud_gen);
+
     std::array<Shader::RuntimeInfo, MaxShaderStages> runtime_infos{};
     std::array<const Shader::Info*, MaxShaderStages> infos{};
+    std::array<Shader::Info*, MaxShaderStages> mutable_infos{};
+    std::array<Shader::Stage, MaxShaderStages> stage_inputs{};
+    std::array<Shader::StageSpecialization, MaxShaderStages> stage_specs{};
+    const Shader::StageSpecialization* last_program_spec{};
     std::array<vk::ShaderModule, MaxShaderStages> modules{};
     std::optional<Shader::Gcn::FetchShaderData> fetch_shader{};
     GraphicsPipelineKey graphics_key{};
