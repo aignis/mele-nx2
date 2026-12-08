@@ -472,7 +472,10 @@ private:
             if (ok) {
                 entry.hash = h;
                 entry.gen = g_gen;
-                entry.next_verify_frame = scan_frame + 1 + (page_idx & (SafetyFrames - 1));
+                // Block-phase stagger: all pages of a 256 KiB word expire together, so
+                // 31 of every 32 frames take the word-level O(1) skip.
+                entry.next_verify_frame =
+                    scan_frame + 1 + ((page_idx >> 6) & (SafetyFrames - 1));
                 entry.state = PageState::KNOWN;
                 if (w < BitmapWords) {
                     known_bitmap[w] |= (u64{1} << (page_idx & 63));

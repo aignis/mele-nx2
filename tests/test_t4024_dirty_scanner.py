@@ -154,47 +154,55 @@ struct Harness {
 
 void test_staggered_32_frame_phases_and_renewal() {
     Harness h;
-    constexpr unsigned Pages = 64; // 256 KiB block
+    constexpr unsigned Pages = 128; // two 256 KiB blocks with distinct phases
     h.scanner.Scan(h.page(0), Pages * Harness::PageSize);
     assert(h.scanner.GetTotalCounters().bytes_hashed == Pages * Harness::PageSize);
     assert(h.invalidated.size() == Pages);
 
-    for (unsigned i = 0; i < Pages; ++i) {
+    // The stagger is per 256 KiB block (word index), shared by its 64 pages.
+    for (unsigned i = 0; i < 64; ++i) {
         const auto* e = h.scanner.InspectEntryForTest(h.page(i));
         assert(e != nullptr);
         assert(e->state == VideoCore::DirtyScanner::PageState::KNOWN);
-        const u64 expected_next = 1 + (((h.page(i) >> 12)) & 31);
-        assert(e->next_verify_frame == expected_next);
+        assert(e->next_verify_frame == 1);
+    }
+    for (unsigned i = 64; i < Pages; ++i) {
+        const auto* e = h.scanner.InspectEntryForTest(h.page(i));
+        assert(e != nullptr);
+        assert(e->state == VideoCore::DirtyScanner::PageState::KNOWN);
+        assert(e->next_verify_frame == 2);
     }
 
-    // Advance frames 1..32: each frame must re-hash ONLY 2 pages (8192 B), zero 64-page spikes.
+    // Frames 1..32: each block renews its 64 pages on its own phase frame; on the
+    // other 31 frames the whole block is skipped in O(1). Same-frame repeats skip
+    // both blocks in O(1).
     for (unsigned f = 1; f <= 32; ++f) {
         h.scanner.AdvanceFrame();
         const u64 hashed_before = h.scanner.GetTotalCounters().bytes_hashed;
         h.scanner.Scan(h.page(0), Pages * Harness::PageSize);
-        const u64 hashed_delta = h.scanner.GetTotalCounters().bytes_hashed - hashed_before;
-        assert(hashed_delta == 2 * Harness::PageSize);
-        // Same-frame repeat scan must skip the entire 256 KiB block in O(1).
+        const unsigned expected_pages = (f == 1 || f == 2) ? 64 : 0;
+        assert(h.scanner.GetTotalCounters().bytes_hashed - hashed_before ==
+               expected_pages * Harness::PageSize);
+        // Same-frame repeat scan must skip both blocks in O(1).
         const u64 hashed_mid = h.scanner.GetTotalCounters().bytes_hashed;
         const u64 skips_mid = h.scanner.GetTotalCounters().gen_skips;
         h.scanner.Scan(h.page(0), Pages * Harness::PageSize);
         assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_mid);
         assert(h.scanner.GetTotalCounters().gen_skips == skips_mid + Pages);
-        // Verify expired pages renewed to scan_frame + SafetyFrames.
-        for (unsigned i = 0; i < Pages; ++i) {
-            if ((i & 31) == (f - 1)) {
-                const auto* e = h.scanner.InspectEntryForTest(h.page(i));
-                assert(e->next_verify_frame == f + VideoCore::DirtyScanner::SafetyFrames);
-            }
-        }
     }
+    assert(h.scanner.InspectEntryForTest(h.page(0))->next_verify_frame ==
+           1 + VideoCore::DirtyScanner::SafetyFrames);
+    assert(h.scanner.InspectEntryForTest(h.page(64))->next_verify_frame ==
+           2 + VideoCore::DirtyScanner::SafetyFrames);
 
-    // Second 32-frame cycle (33..64): still staggered 2 pages/frame.
+    // Second 32-frame cycle (33..64): phases stay 33 and 34.
     for (unsigned f = 33; f <= 64; ++f) {
         h.scanner.AdvanceFrame();
         const u64 hashed_before = h.scanner.GetTotalCounters().bytes_hashed;
         h.scanner.Scan(h.page(0), Pages * Harness::PageSize);
-        assert(h.scanner.GetTotalCounters().bytes_hashed - hashed_before == 2 * Harness::PageSize);
+        const unsigned expected_pages = (f == 33 || f == 34) ? 64 : 0;
+        assert(h.scanner.GetTotalCounters().bytes_hashed - hashed_before ==
+               expected_pages * Harness::PageSize);
     }
     std::printf("[t4024] PASS test_staggered_32_frame_phases_and_renewal\n");
 }
@@ -246,59 +254,79 @@ void test_block_skip_256k_and_hoisted_invariants() {
 
 void test_notify_write_and_word_min_expiry() {
     Harness h;
-    // Register pages 4..7: next_verify_frame = 5, 6, 7, 8 -> word_min = 5.
-    h.scanner.Scan(h.page(4), 4 * Harness::PageSize);
-    assert(h.scanner.InspectEntryForTest(h.page(4))->next_verify_frame == 5);
-    assert(h.scanner.InspectEntryForTest(h.page(7))->next_verify_frame == 8);
+    const u64 PageSize = Harness::PageSize;
 
-    // Frames 1..4: word_min is 5, so scan_frame < 5 skips O(1) with zero hashes.
-    const u64 hashed_base = h.scanner.GetTotalCounters().bytes_hashed;
-    for (unsigned f = 1; f <= 4; ++f) {
-        h.scanner.AdvanceFrame();
-        h.scanner.Scan(h.page(4), 4 * Harness::PageSize);
-        assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_base);
-    }
+    // Frame 0: pages 4 and 5 (word 0, phase 0) start NEVER -> due at frame 1.
+    h.scanner.Scan(h.page(4), 2 * PageSize);
+    assert(h.scanner.InspectEntryForTest(h.page(4))->next_verify_frame == 1);
+    assert(h.scanner.InspectEntryForTest(h.page(5))->next_verify_frame == 1);
 
-    // Frame 4: NotifyWrite on page 4 (which currently holds word_min = 5) with changed content.
-    h.write_byte(4, 0x77);
+    // Frame 1: both expire together and renew to 1 + SafetyFrames (33).
+    h.scanner.AdvanceFrame();
+    const u64 hashed_f1 = h.scanner.GetTotalCounters().bytes_hashed;
+    h.scanner.Scan(h.page(4), 2 * PageSize);
+    assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_f1 + 2 * PageSize);
+    assert(h.scanner.InspectEntryForTest(h.page(4))->next_verify_frame ==
+           1 + VideoCore::DirtyScanner::SafetyFrames);
+
+    // Frame 2: register page 50 (same word) -> next 3; word_min drops from 33 to 3.
+    h.scanner.AdvanceFrame();
+    h.scanner.Scan(h.page(50), PageSize);
+    assert(h.scanner.InspectEntryForTest(h.page(50))->next_verify_frame == 3);
+
+    // Frame 3: page 50 is due while page 4 is not; the word skip must not fire with a
+    // stale min, so page 4 is only skipped per entry (zero hashes).
+    h.scanner.AdvanceFrame();
+    const u64 hashed_f3 = h.scanner.GetTotalCounters().bytes_hashed;
+    const u64 skips_f3 = h.scanner.GetTotalCounters().gen_skips;
+    h.scanner.Scan(h.page(4), PageSize);
+    assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_f3);
+    assert(h.scanner.GetTotalCounters().gen_skips == skips_f3 + 1);
+
+    // Still frame 3: page 50 expires, renews to 35; word_min recomputes to 33 (page 4).
+    const u64 hashed_f3b = h.scanner.GetTotalCounters().bytes_hashed;
+    h.scanner.Scan(h.page(50), PageSize);
+    assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_f3b + PageSize);
+    assert(h.scanner.InspectEntryForTest(h.page(50))->next_verify_frame ==
+           3 + VideoCore::DirtyScanner::SafetyFrames);
+
+    // Frame 4: word_min is 33, so the 2-page range skips in O(1) without hashes.
+    h.scanner.AdvanceFrame();
+    const u64 hashed_f4 = h.scanner.GetTotalCounters().bytes_hashed;
+    const u64 skips_f4 = h.scanner.GetTotalCounters().gen_skips;
+    h.scanner.Scan(h.page(4), 2 * PageSize);
+    assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_f4);
+    assert(h.scanner.GetTotalCounters().gen_skips == skips_f4 + 2);
+
+    // NotifyWrite on page 4 with changed content: only that page is rehashed and
+    // renewed to 36; page 5 keeps its still-valid entry.
     const u64 inv_before = h.invalidated[h.page(4)];
-    h.scanner.Scan(h.page(4), 4 * Harness::PageSize);
-    assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_base + Harness::PageSize);
+    h.write_byte(4, 0x77);
+    const u64 hashed_f4b = h.scanner.GetTotalCounters().bytes_hashed;
+    h.scanner.Scan(h.page(4), 2 * PageSize);
+    assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_f4b + PageSize);
     assert(h.invalidated[h.page(4)] == inv_before + 1);
     assert(h.scanner.InspectEntryForTest(h.page(4))->next_verify_frame ==
            4 + VideoCore::DirtyScanner::SafetyFrames);
 
-    // word_min must now have advanced from 5 to 6 (page 5). So frame 5 skips O(1)!
-    h.scanner.AdvanceFrame(); // frame 5
+    // Frame 5: the range skips O(1) again.
+    h.scanner.AdvanceFrame();
     const u64 hashed_f5 = h.scanner.GetTotalCounters().bytes_hashed;
-    h.scanner.Scan(h.page(4), 4 * Harness::PageSize);
+    const u64 skips_f5 = h.scanner.GetTotalCounters().gen_skips;
+    h.scanner.Scan(h.page(4), 2 * PageSize);
     assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_f5);
+    assert(h.scanner.GetTotalCounters().gen_skips == skips_f5 + 2);
 
-    // Frame 6: page 5 expires (next_verify_frame == 6) -> hashes ONLY page 5 and renews to 38.
-    h.scanner.AdvanceFrame(); // frame 6
-    h.scanner.Scan(h.page(4), 4 * Harness::PageSize);
-    assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_f5 + Harness::PageSize);
-    assert(h.scanner.InspectEntryForTest(h.page(5))->next_verify_frame ==
-           6 + VideoCore::DirtyScanner::SafetyFrames);
-
-    // Unmap page 6 (currently min = 7): known_bitmap clears bit 6, word_min advances to 8 (page 7).
-    h.scanner.OnUnmap(h.page(6), Harness::PageSize);
-    assert(h.scanner.InspectEntryForTest(h.page(6))->state ==
+    // Unmap page 4: known_bitmap clears bit 4 and page 5 remains the word min (36).
+    h.scanner.OnUnmap(h.page(4), PageSize);
+    assert(h.scanner.InspectEntryForTest(h.page(4))->state ==
            VideoCore::DirtyScanner::PageState::NEVER);
-    // Re-scan pages 4..5 & 7 (skipping unmapped 6 via sub-ranges) at frame 7: must skip O(1)!
-    h.scanner.AdvanceFrame(); // frame 7
-    const u64 hashed_f7 = h.scanner.GetTotalCounters().bytes_hashed;
-    h.scanner.Scan(h.page(4), 2 * Harness::PageSize);
-    h.scanner.Scan(h.page(7), Harness::PageSize);
-    assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_f7);
-
-    // NotifyWrite on page 50 (same word, outside pages 4..5 mask) must NOT corrupt or lose page 50 write.
-    h.write_byte(50, 0x99);
-    h.scanner.Scan(h.page(4), 2 * Harness::PageSize);
-    assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_f7); // 4..5 untouched, skipped per-entry
-    h.scanner.Scan(h.page(50), Harness::PageSize);
-    assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_f7 + Harness::PageSize);
-    assert(h.invalidated[h.page(50)] == 1);
+    h.scanner.AdvanceFrame();
+    const u64 hashed_f6 = h.scanner.GetTotalCounters().bytes_hashed;
+    const u64 skips_f6 = h.scanner.GetTotalCounters().gen_skips;
+    h.scanner.Scan(h.page(5), PageSize);
+    assert(h.scanner.GetTotalCounters().bytes_hashed == hashed_f6);
+    assert(h.scanner.GetTotalCounters().gen_skips == skips_f6 + 1);
 
     std::printf("[t4024] PASS test_notify_write_and_word_min_expiry\n");
 }
