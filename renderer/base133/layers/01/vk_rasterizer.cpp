@@ -145,6 +145,48 @@ bool Rasterizer::FilterDraw() {
 void Rasterizer::PrepareRenderState(const GraphicsPipeline* pipeline) {
     // Prefetch render targets to handle overlaps with bound textures (e.g. mipgen)
     const auto& key = pipeline->GetGraphicsKey();
+    const u64 rt_gen = liverpool->GetRenderTargetGen();
+    const u64 tc_epoch = texture_cache.GetEpoch();
+    const u64 rp_gen = scheduler.GetRenderPassGen();
+    const u32 num_cbs = std::bit_width(key.mrt_mask);
+    if (rs_cache.valid && rs_cache.rt_gen == rt_gen && rs_cache.tc_epoch == tc_epoch &&
+        rs_cache.rp_gen == rp_gen && rs_cache.mrt_mask == key.mrt_mask &&
+        rs_cache.color_samples == key.color_samples) {
+        bool rebind = false;
+        for (u32 cb = 0; cb < num_cbs; ++cb) {
+            const auto image_id = rs_cache.cb_ids[cb];
+            cb_descs[cb].first = image_id;
+            if (image_id) {
+                auto& image = texture_cache.GetImage(image_id);
+                if (image.binding.needs_rebind) {
+                    rebind = true;
+                    break;
+                }
+                bound_images.emplace_back(image_id);
+                image.binding.is_target = 1u;
+                T1285::Written(image.info.guest_address,image.info.guest_size);
+            }
+        }
+        if (!rebind) {
+            db_desc.first = rs_cache.db_id;
+            if (rs_cache.db_id) {
+                auto& image = texture_cache.GetImage(rs_cache.db_id);
+                if (image.binding.needs_rebind) {
+                    rebind = true;
+                } else {
+                    bound_images.emplace_back(rs_cache.db_id);
+                    image.binding.is_target = 1u;
+                    T1285::Written(image.info.guest_address,image.info.guest_size);
+                }
+            }
+        }
+        if (!rebind) {
+            return;
+        }
+        InvalidateRenderStateCache();
+        ResetBindings();
+    }
+
     const auto& regs = liverpool->regs;
     if (regs.color_control.degamma_enable) {
         LOG_WARNING(Render_Vulkan, "Color buffers require gamma correction");
@@ -202,6 +244,7 @@ static std::pair<u32, u32> GetDrawOffsets(
 
 void Rasterizer::EliminateFastClear() {
     Candidate115::Preparation preparation115{scheduler};
+    InvalidateRenderStateCache();
     auto& col_buf = liverpool->regs.color_buffers[0];
     if (!col_buf || !col_buf.info.fast_clear) {
         return;
@@ -257,6 +300,9 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     pipeline->BindResources(set_writes, buffer_barriers, push_data);
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
+    if (rs_cache.valid) {
+        rs_cache.rp_gen = scheduler.GetRenderPassGen();
+    }
     if (T487::Active()) {
         const auto* ps = pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)];
         T487::Draw(ps ? ps->pgm_hash : 0);
@@ -267,7 +313,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     const auto [vertex_offset, instance_offset] = GetDrawOffsets(regs, vs_info, fetch_shader);
 
     const auto cmdbuf = scheduler.CommandBuffer();
-    cmdbuf.bindPipeline(vk::PipelineBindPoint::eGraphics, pipeline->Handle());
+    scheduler.BindGraphicsPipeline(pipeline->Handle());
 
     if (is_indexed) {
         cmdbuf.drawIndexed(regs.num_indices, regs.num_instances.NumInstances(), 0,
@@ -340,6 +386,9 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     pipeline->BindResources(set_writes, buffer_barriers, push_data);
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
+    if (rs_cache.valid) {
+        rs_cache.rp_gen = scheduler.GetRenderPassGen();
+    }
     if (T487::Active()) {
         const auto* ps = pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)];
         T487::Draw(ps ? ps->pgm_hash : 0);
@@ -349,7 +398,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     // instance offsets will be automatically applied by Vulkan from indirect args buffer.
 
     const auto cmdbuf = scheduler.CommandBuffer();
-    cmdbuf.bindPipeline(vk::PipelineBindPoint::eGraphics, pipeline->Handle());
+    scheduler.BindGraphicsPipeline(pipeline->Handle());
 
     if (is_indexed) {
         ASSERT(sizeof(VkDrawIndexedIndirectCommand) == stride);
@@ -564,7 +613,8 @@ bool Rasterizer::BindResources(const Pipeline* pipeline) {
     // Texture uploads can merge cached buffers. Resolve every stage's textures
     // before taking the buffer handles that the draw/dispatch will consume.
     Shader::Backend::Bindings binding{};
-    std::vector<std::pair<const Shader::Info*, Shader::Backend::Bindings>> buffer_stages;
+    boost::container::static_vector<std::pair<const Shader::Info*, Shader::Backend::Bindings>, 6>
+        buffer_stages;
     push_data = MakeUserData(liverpool->regs);
     for (const auto* stage : pipeline->GetStages()) {
         if (!stage) {
@@ -1035,6 +1085,34 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
     const auto& regs = liverpool->regs;
     const auto& key = pipeline->GetGraphicsKey();
     const bool resolution_sample = T633::Begin();
+    const u64 rt_gen = liverpool->GetRenderTargetGen();
+    const u64 tc_epoch = texture_cache.GetEpoch();
+    const u64 rp_gen = scheduler.GetRenderPassGen();
+    const u32 num_cbs = std::bit_width(key.mrt_mask);
+    if (!resolution_sample && rs_cache.valid && rs_cache.rt_gen == rt_gen &&
+        rs_cache.tc_epoch == tc_epoch && rs_cache.rp_gen == rp_gen &&
+        rs_cache.mrt_mask == key.mrt_mask && rs_cache.color_samples == key.color_samples) {
+        bool can_reuse = true;
+        for (u32 cb = 0; cb < num_cbs; ++cb) {
+            const auto image_id = cb_descs[cb].first;
+            if (image_id) {
+                auto& image = texture_cache.GetImage(image_id);
+                if (image.binding.is_bound || image.binding.needs_rebind) {
+                    can_reuse = false;
+                    break;
+                }
+            }
+        }
+        if (can_reuse && db_desc.first) {
+            auto& image = texture_cache.GetImage(db_desc.first);
+            if (image.binding.is_bound || image.binding.needs_rebind) {
+                can_reuse = false;
+            }
+        }
+        if (can_reuse) {
+            return rs_cache.state;
+        }
+    }
     RenderState state;
     state.width = instance.GetMaxFramebufferWidth();
     state.height = instance.GetMaxFramebufferHeight();
@@ -1175,6 +1253,27 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
         auto& sample = T633::collector.pending;
         sample.width=state.width; sample.height=state.height; sample.layers=state.num_layers;
         sample.colors=state.num_color_attachments;
+    }
+    bool any_clear = state.depth_stencil_attachment.depth_clear ||
+                     state.depth_stencil_attachment.stencil_clear;
+    for (u32 cb = 0; cb < state.num_color_attachments; ++cb) {
+        any_clear |= (state.color_attachments[cb].is_clear != 0);
+    }
+    if (!resolution_sample && !any_clear && !attachment_feedback_loop) {
+        rs_cache.valid = true;
+        rs_cache.rt_gen = rt_gen;
+        rs_cache.tc_epoch = texture_cache.GetEpoch();
+        rs_cache.rp_gen = rp_gen;
+        rs_cache.mrt_mask = key.mrt_mask;
+        rs_cache.color_samples = key.color_samples;
+        for (u32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS; ++cb) {
+            rs_cache.cb_ids[cb] =
+                cb < state.num_color_attachments ? cb_descs[cb].first : VideoCore::ImageId{};
+        }
+        rs_cache.db_id = db_desc.first;
+        rs_cache.state = state;
+    } else {
+        rs_cache.valid = false;
     }
     return state;
 }
@@ -1828,6 +1927,48 @@ bool Rasterizer::FilterDraw() {
 void Rasterizer::PrepareRenderState(const GraphicsPipeline* pipeline) {
     // Prefetch render targets to handle overlaps with bound textures (e.g. mipgen)
     const auto& key = pipeline->GetGraphicsKey();
+    const u64 rt_gen = liverpool->GetRenderTargetGen();
+    const u64 tc_epoch = texture_cache.GetEpoch();
+    const u64 rp_gen = scheduler.GetRenderPassGen();
+    const u32 num_cbs = std::bit_width(key.mrt_mask);
+    if (rs_cache.valid && rs_cache.rt_gen == rt_gen && rs_cache.tc_epoch == tc_epoch &&
+        rs_cache.rp_gen == rp_gen && rs_cache.mrt_mask == key.mrt_mask &&
+        rs_cache.color_samples == key.color_samples) {
+        bool rebind = false;
+        for (u32 cb = 0; cb < num_cbs; ++cb) {
+            const auto image_id = rs_cache.cb_ids[cb];
+            cb_descs[cb].first = image_id;
+            if (image_id) {
+                auto& image = texture_cache.GetImage(image_id);
+                if (image.binding.needs_rebind) {
+                    rebind = true;
+                    break;
+                }
+                bound_images.emplace_back(image_id);
+                image.binding.is_target = 1u;
+                T1285::Written(image.info.guest_address,image.info.guest_size);
+            }
+        }
+        if (!rebind) {
+            db_desc.first = rs_cache.db_id;
+            if (rs_cache.db_id) {
+                auto& image = texture_cache.GetImage(rs_cache.db_id);
+                if (image.binding.needs_rebind) {
+                    rebind = true;
+                } else {
+                    bound_images.emplace_back(rs_cache.db_id);
+                    image.binding.is_target = 1u;
+                    T1285::Written(image.info.guest_address,image.info.guest_size);
+                }
+            }
+        }
+        if (!rebind) {
+            return;
+        }
+        InvalidateRenderStateCache();
+        ResetBindings();
+    }
+
     const auto& regs = liverpool->regs;
     if (regs.color_control.degamma_enable) {
         LOG_WARNING(Render_Vulkan, "Color buffers require gamma correction");
@@ -1885,6 +2026,7 @@ static std::pair<u32, u32> GetDrawOffsets(
 
 void Rasterizer::EliminateFastClear() {
     Candidate115::Preparation preparation115{scheduler};
+    InvalidateRenderStateCache();
     auto& col_buf = liverpool->regs.color_buffers[0];
     if (!col_buf || !col_buf.info.fast_clear) {
         return;
@@ -1939,13 +2081,16 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     pipeline->BindResources(set_writes, buffer_barriers, push_data);
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
+    if (rs_cache.valid) {
+        rs_cache.rp_gen = scheduler.GetRenderPassGen();
+    }
 
     const auto& vs_info = pipeline->GetStage(Shader::LogicalStage::Vertex);
     const auto& fetch_shader = pipeline->GetFetchShader();
     const auto [vertex_offset, instance_offset] = GetDrawOffsets(regs, vs_info, fetch_shader);
 
     const auto cmdbuf = scheduler.CommandBuffer();
-    cmdbuf.bindPipeline(vk::PipelineBindPoint::eGraphics, pipeline->Handle());
+    scheduler.BindGraphicsPipeline(pipeline->Handle());
 
     if (is_indexed) {
         cmdbuf.drawIndexed(regs.num_indices, regs.num_instances.NumInstances(), 0,
@@ -2016,12 +2161,15 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     pipeline->BindResources(set_writes, buffer_barriers, push_data);
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
+    if (rs_cache.valid) {
+        rs_cache.rp_gen = scheduler.GetRenderPassGen();
+    }
 
     // We can safely ignore both SGPR UD indices and results of fetch shader parsing, as vertex and
     // instance offsets will be automatically applied by Vulkan from indirect args buffer.
 
     const auto cmdbuf = scheduler.CommandBuffer();
-    cmdbuf.bindPipeline(vk::PipelineBindPoint::eGraphics, pipeline->Handle());
+    scheduler.BindGraphicsPipeline(pipeline->Handle());
 
     if (is_indexed) {
         ASSERT(sizeof(VkDrawIndexedIndirectCommand) == stride);
@@ -2226,7 +2374,8 @@ bool Rasterizer::BindResources(const Pipeline* pipeline) {
     // Texture uploads can merge cached buffers. Resolve every stage's textures
     // before taking the buffer handles that the draw/dispatch will consume.
     Shader::Backend::Bindings binding{};
-    std::vector<std::pair<const Shader::Info*, Shader::Backend::Bindings>> buffer_stages;
+    boost::container::static_vector<std::pair<const Shader::Info*, Shader::Backend::Bindings>, 6>
+        buffer_stages;
     push_data = MakeUserData(liverpool->regs);
     for (const auto* stage : pipeline->GetStages()) {
         if (!stage) {
@@ -2697,6 +2846,34 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
     const auto& regs = liverpool->regs;
     const auto& key = pipeline->GetGraphicsKey();
     const bool resolution_sample = T633::Begin();
+    const u64 rt_gen = liverpool->GetRenderTargetGen();
+    const u64 tc_epoch = texture_cache.GetEpoch();
+    const u64 rp_gen = scheduler.GetRenderPassGen();
+    const u32 num_cbs = std::bit_width(key.mrt_mask);
+    if (!resolution_sample && rs_cache.valid && rs_cache.rt_gen == rt_gen &&
+        rs_cache.tc_epoch == tc_epoch && rs_cache.rp_gen == rp_gen &&
+        rs_cache.mrt_mask == key.mrt_mask && rs_cache.color_samples == key.color_samples) {
+        bool can_reuse = true;
+        for (u32 cb = 0; cb < num_cbs; ++cb) {
+            const auto image_id = cb_descs[cb].first;
+            if (image_id) {
+                auto& image = texture_cache.GetImage(image_id);
+                if (image.binding.is_bound || image.binding.needs_rebind) {
+                    can_reuse = false;
+                    break;
+                }
+            }
+        }
+        if (can_reuse && db_desc.first) {
+            auto& image = texture_cache.GetImage(db_desc.first);
+            if (image.binding.is_bound || image.binding.needs_rebind) {
+                can_reuse = false;
+            }
+        }
+        if (can_reuse) {
+            return rs_cache.state;
+        }
+    }
     RenderState state;
     state.width = instance.GetMaxFramebufferWidth();
     state.height = instance.GetMaxFramebufferHeight();
@@ -2837,6 +3014,27 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
         auto& sample = T633::collector.pending;
         sample.width=state.width; sample.height=state.height; sample.layers=state.num_layers;
         sample.colors=state.num_color_attachments;
+    }
+    bool any_clear = state.depth_stencil_attachment.depth_clear ||
+                     state.depth_stencil_attachment.stencil_clear;
+    for (u32 cb = 0; cb < state.num_color_attachments; ++cb) {
+        any_clear |= (state.color_attachments[cb].is_clear != 0);
+    }
+    if (!resolution_sample && !any_clear && !attachment_feedback_loop) {
+        rs_cache.valid = true;
+        rs_cache.rt_gen = rt_gen;
+        rs_cache.tc_epoch = texture_cache.GetEpoch();
+        rs_cache.rp_gen = rp_gen;
+        rs_cache.mrt_mask = key.mrt_mask;
+        rs_cache.color_samples = key.color_samples;
+        for (u32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS; ++cb) {
+            rs_cache.cb_ids[cb] =
+                cb < state.num_color_attachments ? cb_descs[cb].first : VideoCore::ImageId{};
+        }
+        rs_cache.db_id = db_desc.first;
+        rs_cache.state = state;
+    } else {
+        rs_cache.valid = false;
     }
     return state;
 }

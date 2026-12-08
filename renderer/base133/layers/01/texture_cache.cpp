@@ -141,7 +141,9 @@ void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
     std::scoped_lock lock{mutex};
     const auto pages_start = PageManager::GetPageAddr(addr);
     const auto pages_end = PageManager::GetNextPageAddr(addr + size - 1);
+    bool touched = false;
     ForEachImageInRegion(pages_start, pages_end - pages_start, [&](ImageId image_id, Image& image) {
+        touched = true;
         const auto image_begin = image.info.guest_address;
         const auto image_end = image.info.guest_address + image.info.guest_size;
         if (image.Overlaps(addr, size)) {
@@ -166,6 +168,9 @@ void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
             MarkAsMaybeDirty(image_id, image);
         }
     });
+    if (touched) {
+        BumpEpoch();
+    }
 }
 
 void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
@@ -177,13 +182,18 @@ void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
         t450_gpu_dirty_marks.store(0, std::memory_order_relaxed);
         t450_gpu_dirty_frame.store(profile.frames, std::memory_order_relaxed);
     }
+    bool touched = false;
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
         if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) return;
         t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
         ++T8::Profile::t450_gpu_dirty_marks;
         // Ensure image is reuploaded when accessed again.
         image.flags |= ImageFlagBits::GpuDirty;
+        touched = true;
     });
+    if (touched) {
+        BumpEpoch();
+    }
 }
 
 void TextureCache::UnmapMemory(VAddr cpu_addr, size_t size) {
@@ -967,6 +977,7 @@ vk::Sampler TextureCache::GetSampler(const AmdGpu::Sampler& sampler,
 
 void TextureCache::RegisterImage(ImageId image_id) {
     ++T31::registered;
+    BumpEpoch();
     Image& image = slot_images[image_id];
     ASSERT_MSG(False(image.flags & ImageFlagBits::Registered),
                "Trying to register an already registered image");
@@ -980,6 +991,7 @@ void TextureCache::RegisterImage(ImageId image_id) {
 
 void TextureCache::UnregisterImage(ImageId image_id) {
     --T31::registered;
+    BumpEpoch();
     Image& image = slot_images[image_id];
     ASSERT_MSG(True(image.flags & ImageFlagBits::Registered),
                "Trying to unregister an already unregistered image");
@@ -1220,6 +1232,7 @@ void TextureCache::GarbageCollectSamplers() {
         const size_t lru_id = samplers.at(hash).lru_id;
         samplers.erase(hash);
         sampler_lru_cache.Free(lru_id);
+        BumpEpoch();
         return false;
     };
 
@@ -1248,6 +1261,7 @@ void TextureCache::TouchImage(const Image& image) {
 }
 
 void TextureCache::DeleteImage(ImageId image_id) {
+    BumpEpoch();
     Image& image = slot_images[image_id];
     Blackbox116::Life(2,3,Blackbox116::Id(image.GetImage()),0,image.info.guest_size,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
     ASSERT_MSG(!image.IsTracked(), "Image was not untracked");
@@ -1422,7 +1436,9 @@ void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
     std::scoped_lock lock{mutex};
     const auto pages_start = PageManager::GetPageAddr(addr);
     const auto pages_end = PageManager::GetNextPageAddr(addr + size - 1);
+    bool touched = false;
     ForEachImageInRegion(pages_start, pages_end - pages_start, [&](ImageId image_id, Image& image) {
+        touched = true;
         const auto image_begin = image.info.guest_address;
         const auto image_end = image.info.guest_address + image.info.guest_size;
         if (image.Overlaps(addr, size)) {
@@ -1447,17 +1463,25 @@ void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
             MarkAsMaybeDirty(image_id, image);
         }
     });
+    if (touched) {
+        BumpEpoch();
+    }
 }
 
 void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     std::scoped_lock lock{mutex};
+    bool touched = false;
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
         if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) return;
         t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
         ++T8::Profile::t450_gpu_dirty_marks;
         // Ensure image is reuploaded when accessed again.
         image.flags |= ImageFlagBits::GpuDirty;
+        touched = true;
     });
+    if (touched) {
+        BumpEpoch();
+    }
 }
 
 void TextureCache::UnmapMemory(VAddr cpu_addr, size_t size) {
@@ -2225,6 +2249,7 @@ vk::Sampler TextureCache::GetSampler(const AmdGpu::Sampler& sampler,
 
 void TextureCache::RegisterImage(ImageId image_id) {
     ++T31::registered;
+    BumpEpoch();
     Image& image = slot_images[image_id];
     ASSERT_MSG(False(image.flags & ImageFlagBits::Registered),
                "Trying to register an already registered image");
@@ -2238,6 +2263,7 @@ void TextureCache::RegisterImage(ImageId image_id) {
 
 void TextureCache::UnregisterImage(ImageId image_id) {
     --T31::registered;
+    BumpEpoch();
     Image& image = slot_images[image_id];
     ASSERT_MSG(True(image.flags & ImageFlagBits::Registered),
                "Trying to unregister an already unregistered image");
@@ -2461,6 +2487,7 @@ void TextureCache::GarbageCollectSamplers() {
         const size_t lru_id = samplers.at(hash).lru_id;
         samplers.erase(hash);
         sampler_lru_cache.Free(lru_id);
+        BumpEpoch();
         return false;
     };
 
@@ -2489,6 +2516,7 @@ void TextureCache::TouchImage(const Image& image) {
 }
 
 void TextureCache::DeleteImage(ImageId image_id) {
+    BumpEpoch();
     Image& image = slot_images[image_id];
     Blackbox116::Life(2,3,Blackbox116::Id(image.GetImage()),0,image.info.guest_size,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
     ASSERT_MSG(!image.IsTracked(), "Image was not untracked");

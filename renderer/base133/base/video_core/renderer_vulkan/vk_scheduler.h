@@ -396,6 +396,17 @@ public:
         return current_cmdbuf;
     }
 
+    [[nodiscard]] u64 GetRenderPassGen() const noexcept {
+        return render_pass_gen;
+    }
+
+    void BindGraphicsPipeline(vk::Pipeline pipeline) {
+        if (last_graphics_pipeline != pipeline) {
+            last_graphics_pipeline = pipeline;
+            current_cmdbuf.bindPipeline(vk::PipelineBindPoint::eGraphics, pipeline);
+        }
+    }
+
     /// Returns the current command buffer tick.
     [[nodiscard]] u64 CurrentTick() const noexcept {
         return master_semaphore.CurrentTick();
@@ -461,6 +472,7 @@ private:
     RenderState render_state;
     bool is_rendering = false;
     u64 render_pass_gen{1};
+    vk::Pipeline last_graphics_pipeline{VK_NULL_HANDLE};
     tracy::VkCtxScope* profiler_scope{};
 };
 

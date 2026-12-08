@@ -163,6 +163,21 @@ static_assert(!Regs::ContextRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(poly_of
 static_assert(Regs::UconfigRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(primitive_type), 1));
 static_assert(!Regs::UconfigRegAffectsGraphicsPipeline(GFX6_3D_REG_INDEX(num_indices), 2));
 
+static_assert(Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(depth_render_control), 1));
+static_assert(Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(depth_view), 1));
+static_assert(Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(depth_htile_data_base), sizeof(Address) / 4));
+static_assert(Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(stencil_clear), 1));
+static_assert(Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(depth_clear), 1));
+static_assert(Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(depth_buffer), sizeof(DepthBuffer) / 4));
+static_assert(Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(color_target_mask), 1));
+static_assert(Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(depth_control), 1));
+static_assert(Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(color_control), 1));
+static_assert(Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(color_buffers[0]), sizeof(ColorBuffer) / 4));
+static_assert(Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(color_buffers[7]), sizeof(ColorBuffer) / 4));
+static_assert(!Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(viewports), sizeof(ViewportBounds) / 4));
+static_assert(!Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(blend_control), sizeof(BlendControl) / 4));
+static_assert(!Regs::ContextRegAffectsRenderTarget(GFX6_3D_REG_INDEX(blend_constants), 4));
+
 #undef GFX6_3D_REG_INDEX
 
 } // namespace AmdGpu

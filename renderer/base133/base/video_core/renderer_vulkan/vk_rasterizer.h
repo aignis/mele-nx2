@@ -9,6 +9,7 @@
 #include "video_core/buffer_cache/buffer_cache.h"
 #include "video_core/page_manager.h"
 #include "video_core/renderer_vulkan/vk_pipeline_cache.h"
+#include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/texture_cache/texture_cache.h"
 
 namespace AmdGpu {
@@ -170,6 +171,22 @@ private:
     boost::container::static_vector<BufferBindingInfo, Shader::NUM_BUFFERS> buffer_bindings;
     using ImageBindingInfo = std::pair<VideoCore::ImageId, VideoCore::TextureCache::ImageDesc>;
     boost::container::static_vector<ImageBindingInfo, Shader::NUM_IMAGES> image_bindings;
+    void InvalidateRenderStateCache() noexcept {
+        rs_cache.valid = false;
+    }
+
+    struct RenderStateCache {
+        bool valid{false};
+        u64 rt_gen{};
+        u64 tc_epoch{};
+        u64 rp_gen{};
+        u32 mrt_mask{};
+        std::array<u8, AmdGpu::NUM_COLOR_BUFFERS> color_samples{};
+        std::array<VideoCore::ImageId, AmdGpu::NUM_COLOR_BUFFERS> cb_ids{};
+        VideoCore::ImageId db_id{};
+        RenderState state{};
+    } rs_cache;
+
     bool fault_process_pending{};
     bool attachment_feedback_loop{};
 };
