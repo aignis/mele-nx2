@@ -7,6 +7,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <algorithm>
+#include <bit>
 #include <magic_enum/magic_enum.hpp>
 #include "common/alignment.h"
 #include "common/debug.h"
@@ -96,6 +97,7 @@ BufferCache::~BufferCache() {
 }
 
 void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     if (!IsRegionRegistered(device_addr, size)) {
         return;
     }
@@ -214,6 +216,36 @@ void BufferCache::BindVertexBuffers(
     // T249: from here to the draw, vertex input/binding state lives in the current
     // command buffer; M1 must not switch command buffers.
     T249::OnVertexStateRecorded();
+    const auto cmdbuf = scheduler.CommandBuffer();
+    if (cmdbuf != last_vb_cmdbuf) {
+        last_vb_cmdbuf = cmdbuf;
+        last_vb_pipeline = nullptr;
+        last_vb_vsharps.clear();
+    }
+    if (last_vb_pipeline == &pipeline && last_vb_step_rate_0 == regs.vgt_instance_step_rate_0 &&
+        last_vb_step_rate_1 == regs.vgt_instance_step_rate_1) {
+        const auto& fetch_shader = pipeline.GetFetchShader();
+        if (!fetch_shader || fetch_shader->attributes.empty()) {
+            if (last_vb_vsharps.empty()) {
+                return;
+            }
+        } else if (fetch_shader->attributes.size() == last_vb_vsharps.size()) {
+            const auto& vs_info = pipeline.GetStage(Shader::LogicalStage::Vertex);
+            bool vsharps_match = true;
+            for (size_t i = 0; i < fetch_shader->attributes.size(); ++i) {
+                const auto vsharp =
+                    std::bit_cast<std::array<u32, 4>>(fetch_shader->attributes[i].GetSharp(vs_info));
+                if (vsharp != last_vb_vsharps[i]) {
+                    vsharps_match = false;
+                    break;
+                }
+            }
+            if (vsharps_match) {
+                return;
+            }
+        }
+    }
+
     Vulkan::VertexInputs<vk::VertexInputAttributeDescription2EXT> attributes;
     Vulkan::VertexInputs<vk::VertexInputBindingDescription2EXT> bindings;
     Vulkan::VertexInputs<vk::VertexInputBindingDivisorDescriptionEXT> divisors;
@@ -223,8 +255,16 @@ void BufferCache::BindVertexBuffers(
 
     if (instance.IsVertexInputDynamicState()) {
         // Update current vertex inputs.
-        const auto cmdbuf = scheduler.CommandBuffer();
         cmdbuf.setVertexInputEXT(bindings, attributes);
+    }
+
+    last_vb_cmdbuf = cmdbuf;
+    last_vb_pipeline = &pipeline;
+    last_vb_step_rate_0 = regs.vgt_instance_step_rate_0;
+    last_vb_step_rate_1 = regs.vgt_instance_step_rate_1;
+    last_vb_vsharps.clear();
+    for (const auto& gb : guest_buffers) {
+        last_vb_vsharps.push_back(std::bit_cast<std::array<u32, 4>>(gb));
     }
 
     if (bindings.empty()) {
@@ -307,7 +347,6 @@ void BufferCache::BindVertexBuffers(
         host_strides.push_back(buffer.GetStride());
     }
 
-    const auto cmdbuf = scheduler.CommandBuffer();
     const auto num_buffers = guest_buffers.size();
     if (instance.IsVertexInputDynamicState()) {
         cmdbuf.bindVertexBuffers(0, num_buffers, host_buffers.data(), host_offsets.data());
@@ -832,6 +871,29 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                                     bool is_texel_buffer) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
+        const bool use_flush_filter =
+            !is_written && !is_texel_buffer && !T351::imported.host_coherent;
+        if (use_flush_filter) {
+            const u64 current_tick = scheduler.CurrentTick();
+            const auto cmdbuf = scheduler.CommandBuffer();
+            const u64 write_epoch = cpu_write_epoch.load(std::memory_order_acquire);
+            if (current_tick != flushed_tick || cmdbuf != flushed_cmdbuf ||
+                write_epoch != flushed_write_epoch) {
+                flushed_tick = current_tick;
+                flushed_cmdbuf = cmdbuf;
+                flushed_write_epoch = write_epoch;
+                flushed_count = 0;
+                flushed_cursor = 0;
+            } else {
+                const VAddr req_end = device_addr + size;
+                for (size_t i = 0; i < flushed_count; ++i) {
+                    const auto& r = flushed_ranges[i];
+                    if (r.addr <= device_addr && req_end <= r.addr + r.size) {
+                        return false;
+                    }
+                }
+            }
+        }
         memory_tracker->ForEachUploadRange(
             device_addr, size, is_written,
             [](u64 device_addr_out, u64 range_size) {
@@ -841,6 +903,16 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                 }
             },
             []{});
+        if (use_flush_filter) {
+            flushed_ranges[flushed_cursor] = {device_addr, size};
+            flushed_cursor = (flushed_cursor + 1) % FLUSH_FILTER_SIZE;
+            if (flushed_count < FLUSH_FILTER_SIZE) {
+                ++flushed_count;
+            }
+        } else if (is_written) {
+            flushed_count = 0;
+            flushed_cursor = 0;
+        }
         if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);
         return false;
     }
@@ -1024,6 +1096,7 @@ void BufferCache::SynchronizeBuffersInRange(VAddr device_addr, u64 size) {
 }
 
 void BufferCache::WriteDataBuffer(Buffer& buffer, VAddr address, const void* value, u32 num_bytes) {
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     T31::Peak(T31::staging_peak, num_bytes);
     vk::BufferCopy copy = {
         .srcOffset = 0,
@@ -1126,6 +1199,8 @@ void BufferCache::TouchBuffer(const Buffer& buffer) {
 }
 
 void BufferCache::DeleteBuffer(BufferId buffer_id) {
+    last_vb_cmdbuf = VK_NULL_HANDLE;
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     Buffer& buffer = slot_buffers[buffer_id];
     T292::last_use.erase(&buffer);
     Unregister(buffer_id);
@@ -1161,6 +1236,7 @@ void BufferCache::DeleteBuffer(BufferId buffer_id) {
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <algorithm>
+#include <bit>
 #include <magic_enum/magic_enum.hpp>
 #include "common/alignment.h"
 #include "common/debug.h"
@@ -1245,6 +1321,7 @@ BufferCache::~BufferCache() {
 }
 
 void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     if (!IsRegionRegistered(device_addr, size)) {
         return;
     }
@@ -1360,6 +1437,36 @@ void BufferCache::BindVertexBuffers(
     const Vulkan::GraphicsPipeline& pipeline,
     boost::container::small_vector<vk::BufferMemoryBarrier2, 16>& barriers) {
     const auto& regs = liverpool->regs;
+    const auto cmdbuf = scheduler.CommandBuffer();
+    if (cmdbuf != last_vb_cmdbuf) {
+        last_vb_cmdbuf = cmdbuf;
+        last_vb_pipeline = nullptr;
+        last_vb_vsharps.clear();
+    }
+    if (last_vb_pipeline == &pipeline && last_vb_step_rate_0 == regs.vgt_instance_step_rate_0 &&
+        last_vb_step_rate_1 == regs.vgt_instance_step_rate_1) {
+        const auto& fetch_shader = pipeline.GetFetchShader();
+        if (!fetch_shader || fetch_shader->attributes.empty()) {
+            if (last_vb_vsharps.empty()) {
+                return;
+            }
+        } else if (fetch_shader->attributes.size() == last_vb_vsharps.size()) {
+            const auto& vs_info = pipeline.GetStage(Shader::LogicalStage::Vertex);
+            bool vsharps_match = true;
+            for (size_t i = 0; i < fetch_shader->attributes.size(); ++i) {
+                const auto vsharp =
+                    std::bit_cast<std::array<u32, 4>>(fetch_shader->attributes[i].GetSharp(vs_info));
+                if (vsharp != last_vb_vsharps[i]) {
+                    vsharps_match = false;
+                    break;
+                }
+            }
+            if (vsharps_match) {
+                return;
+            }
+        }
+    }
+
     Vulkan::VertexInputs<vk::VertexInputAttributeDescription2EXT> attributes;
     Vulkan::VertexInputs<vk::VertexInputBindingDescription2EXT> bindings;
     Vulkan::VertexInputs<vk::VertexInputBindingDivisorDescriptionEXT> divisors;
@@ -1369,8 +1476,16 @@ void BufferCache::BindVertexBuffers(
 
     if (instance.IsVertexInputDynamicState()) {
         // Update current vertex inputs.
-        const auto cmdbuf = scheduler.CommandBuffer();
         cmdbuf.setVertexInputEXT(bindings, attributes);
+    }
+
+    last_vb_cmdbuf = cmdbuf;
+    last_vb_pipeline = &pipeline;
+    last_vb_step_rate_0 = regs.vgt_instance_step_rate_0;
+    last_vb_step_rate_1 = regs.vgt_instance_step_rate_1;
+    last_vb_vsharps.clear();
+    for (const auto& gb : guest_buffers) {
+        last_vb_vsharps.push_back(std::bit_cast<std::array<u32, 4>>(gb));
     }
 
     if (bindings.empty()) {
@@ -1453,7 +1568,6 @@ void BufferCache::BindVertexBuffers(
         host_strides.push_back(buffer.GetStride());
     }
 
-    const auto cmdbuf = scheduler.CommandBuffer();
     const auto num_buffers = guest_buffers.size();
     if (instance.IsVertexInputDynamicState()) {
         cmdbuf.bindVertexBuffers(0, num_buffers, host_buffers.data(), host_offsets.data());
@@ -1954,6 +2068,29 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                                     bool is_texel_buffer) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
+        const bool use_flush_filter =
+            !is_written && !is_texel_buffer && !T351::imported.host_coherent;
+        if (use_flush_filter) {
+            const u64 current_tick = scheduler.CurrentTick();
+            const auto cmdbuf = scheduler.CommandBuffer();
+            const u64 write_epoch = cpu_write_epoch.load(std::memory_order_acquire);
+            if (current_tick != flushed_tick || cmdbuf != flushed_cmdbuf ||
+                write_epoch != flushed_write_epoch) {
+                flushed_tick = current_tick;
+                flushed_cmdbuf = cmdbuf;
+                flushed_write_epoch = write_epoch;
+                flushed_count = 0;
+                flushed_cursor = 0;
+            } else {
+                const VAddr req_end = device_addr + size;
+                for (size_t i = 0; i < flushed_count; ++i) {
+                    const auto& r = flushed_ranges[i];
+                    if (r.addr <= device_addr && req_end <= r.addr + r.size) {
+                        return false;
+                    }
+                }
+            }
+        }
         memory_tracker->ForEachUploadRange(
             device_addr, size, is_written,
             [](u64 device_addr_out, u64 range_size) {
@@ -1963,6 +2100,16 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                 }
             },
             []{});
+        if (use_flush_filter) {
+            flushed_ranges[flushed_cursor] = {device_addr, size};
+            flushed_cursor = (flushed_cursor + 1) % FLUSH_FILTER_SIZE;
+            if (flushed_count < FLUSH_FILTER_SIZE) {
+                ++flushed_count;
+            }
+        } else if (is_written) {
+            flushed_count = 0;
+            flushed_cursor = 0;
+        }
         if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);
         return false;
     }
@@ -2146,6 +2293,7 @@ void BufferCache::SynchronizeBuffersInRange(VAddr device_addr, u64 size) {
 }
 
 void BufferCache::WriteDataBuffer(Buffer& buffer, VAddr address, const void* value, u32 num_bytes) {
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     T31::Peak(T31::staging_peak, num_bytes);
     vk::BufferCopy copy = {
         .srcOffset = 0,
@@ -2248,6 +2396,8 @@ void BufferCache::TouchBuffer(const Buffer& buffer) {
 }
 
 void BufferCache::DeleteBuffer(BufferId buffer_id) {
+    last_vb_cmdbuf = VK_NULL_HANDLE;
+    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     Buffer& buffer = slot_buffers[buffer_id];
     T292::last_use.erase(&buffer);
     Unregister(buffer_id);
