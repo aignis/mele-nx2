@@ -168,6 +168,7 @@ void Liverpool::Process(std::stop_token stoken) {
         curr_qid = -1;
 
         while ((num_submits || num_commands) && !stoken.stop_requested()) {
+            T8::Profile::Scope cp_iter_scope{T8::Profile::cp_wall_ns};
             if (num_commands.load(std::memory_order_relaxed) != 0) [[unlikely]] {
                 ProcessCommands();
             }
@@ -1666,6 +1667,7 @@ void Liverpool::Process(std::stop_token stoken) {
         curr_qid = -1;
 
         while ((num_submits || num_commands) && !stoken.stop_requested()) {
+            T8::Profile::Scope cp_iter_scope{T8::Profile::cp_wall_ns};
             if (num_commands.load(std::memory_order_relaxed) != 0) [[unlikely]] {
                 ProcessCommands();
             }
