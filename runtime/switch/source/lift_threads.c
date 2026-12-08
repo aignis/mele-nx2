@@ -580,6 +580,29 @@ int me1_thread_detach(int idx) {
  lift_mutex_unlock(&thread_lock);return 0;
 }
 int me1_current_slot(void) { return __atomic_load_n(&g_current_idx,__ATOMIC_RELAXED); }
+/* T4051: remember which slot/KThread tag holds sema_lock so a mutex_recovered
+ * event names the thread that exited without unlocking. The hooks live in
+ * lift_mutex_failure.c and are weak for host links that omit that unit. */
+extern void lift_mutex_watch_acquire(const void*,int,uint32_t) __attribute__((weak));
+extern void lift_mutex_watch_release(const void*,uint32_t) __attribute__((weak));
+static inline uint32_t sema_thread_tag(void) {
+#ifdef __SWITCH__
+ return (uint32_t)threadGetCurHandle();
+#else
+ return (uint32_t)(uintptr_t)pthread_self();
+#endif
+}
+static inline void sema_lock_touch(void) {
+ if(lift_mutex_watch_acquire)lift_mutex_watch_acquire(&sema_lock,me1_current_slot(),sema_thread_tag());
+}
+static inline void sema_lock_acquire(void) {
+ lift_mutex_lock(&sema_lock);
+ sema_lock_touch();
+}
+static inline void sema_lock_release(void) {
+ if(lift_mutex_watch_release)lift_mutex_watch_release(&sema_lock,sema_thread_tag());
+ lift_mutex_unlock(&sema_lock);
+}
 uint64_t me1_threads_current_guest_fn(void) { int s=me1_current_slot();return s<0?UINT64_C(0x80):__atomic_load_n(&g_threads[s].guest_fn,__ATOMIC_ACQUIRE); }
 int me1_thread_count(void) { int n=0;for(int i=0;i<THREAD_MAX;i++)n+=__atomic_load_n(&g_threads[i].state,__ATOMIC_ACQUIRE)!=TH_FREE;return n; }
 
@@ -688,40 +711,40 @@ static int sema_release_all(int id,int result) {
  g_semas[id].waiters=NULL;if(n)sema_wake_all();return n;
 }
 int me1_sema_create_ex(int initial,int max,int fifo) {
- lift_mutex_lock(&sema_lock);for(int i=1;i<SEMA_MAX;i++)if(!g_semas[i].used) {
+ sema_lock_acquire();for(int i=1;i<SEMA_MAX;i++)if(!g_semas[i].used) {
   g_semas[i].used=1;g_semas[i].count=initial;g_semas[i].init=initial;g_semas[i].max=max;g_semas[i].fifo=fifo;
   g_semas[i].waiters=NULL;g_semas[i].generation=++sema_epoch;
-  thread_event("sema_create",me1_current_slot(),i);lift_mutex_unlock(&sema_lock);return i;
+  thread_event("sema_create",me1_current_slot(),i);sema_lock_release();return i;
  }
- lift_mutex_unlock(&sema_lock);return -1;
+ sema_lock_release();return -1;
 }
 /* Legacy runtime entry: unbounded maximum, FIFO grant order. */
 int me1_sema_create(int initial) { return me1_sema_create_ex(initial,0x7fffffff,1); }
 int me1_sema_signal_n(int id,int n) {
- lift_mutex_lock(&sema_lock);if(!sema_valid(id)){lift_mutex_unlock(&sema_lock);return SCE_SEMA_ESRCH;}
- if((int64_t)g_semas[id].count+n>(int64_t)g_semas[id].max){lift_mutex_unlock(&sema_lock);return SCE_SEMA_EINVAL;}
+ sema_lock_acquire();if(!sema_valid(id)){sema_lock_release();return SCE_SEMA_ESRCH;}
+ if((int64_t)g_semas[id].count+n>(int64_t)g_semas[id].max){sema_lock_release();return SCE_SEMA_EINVAL;}
  g_semas[id].count+=n;int granted=0;
  for(SemaWaiter **p=&g_semas[id].waiters;*p;) {
   SemaWaiter *w=*p;if(w->need>g_semas[id].count){p=&w->next;continue;}
   *p=w->next;w->next=NULL;g_semas[id].count-=w->need;w->result=SCE_SEMA_OK;granted++;
  }
  if(granted)sema_wake_all();
- thread_event("sema_signal",me1_current_slot(),id);lift_mutex_unlock(&sema_lock);return SCE_SEMA_OK;
+ thread_event("sema_signal",me1_current_slot(),id);sema_lock_release();return SCE_SEMA_OK;
 }
 int me1_sema_signal(int id) { return me1_sema_signal_n(id,1)==SCE_SEMA_OK?0:-1; }
 int me1_sema_cancel(int id,int set_count,int *num_waiters) {
- lift_mutex_lock(&sema_lock);if(!sema_valid(id)){lift_mutex_unlock(&sema_lock);return SCE_SEMA_ESRCH;}
+ sema_lock_acquire();if(!sema_valid(id)){sema_lock_release();return SCE_SEMA_ESRCH;}
  int n=sema_release_all(id,SCE_SEMA_ECANCELED);if(num_waiters)*num_waiters=n;
  g_semas[id].count=set_count<0?g_semas[id].init:set_count;
- lift_mutex_unlock(&sema_lock);return SCE_SEMA_OK;
+ sema_lock_release();return SCE_SEMA_OK;
 }
 /* sceKernelDeleteSema used to be an unhandled stub: handles were never recycled, the table filled up,
  * sceKernelCreateSema failed and the guest spun on sceKernelWaitSema(-1) (long2: slot 29 starved).
  * Delete now also resolves parked waiters with EACCES, as OrbisSem::Delete. */
 int me1_sema_delete(int id) {
- lift_mutex_lock(&sema_lock);if(!sema_valid(id)){lift_mutex_unlock(&sema_lock);return -1;}
+ sema_lock_acquire();if(!sema_valid(id)){sema_lock_release();return -1;}
  sema_release_all(id,SCE_SEMA_EACCES);g_semas[id].used=0;g_semas[id].count=0;g_semas[id].generation=++sema_epoch;
- sema_wake_all();lift_mutex_unlock(&sema_lock);return 0;
+ sema_wake_all();sema_lock_release();return 0;
 }
 /* Core wait. ns: native relative timeout (UINT64_MAX infinite, 0 immediate). coop_tries: cooperative yield
  * bound. *elapsed_ns (optional) receives the native wait time for the timeout write-back. */
@@ -730,11 +753,11 @@ static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tri
  int priority=sema_snapshot_priority();
  uint64_t start=wait_now_ns(),until=wait_deadline(ns);
  if(elapsed_ns)*elapsed_ns=0;
- lift_mutex_lock(&sema_lock);
- if(!sema_valid(id)){lift_mutex_unlock(&sema_lock);return SCE_SEMA_ESRCH;}
- if(g_semas[id].count>=need){g_semas[id].count-=need;thread_event("sema_wait_ok",me1_current_slot(),id);lift_mutex_unlock(&sema_lock);return SCE_SEMA_OK;}
- if(!can_block){lift_mutex_unlock(&sema_lock);return SCE_SEMA_EBUSY;}
- if(lift_preemptive_mode && ns==0){lift_mutex_unlock(&sema_lock);return SCE_SEMA_ETIMEDOUT;}
+ sema_lock_acquire();
+ if(!sema_valid(id)){sema_lock_release();return SCE_SEMA_ESRCH;}
+ if(g_semas[id].count>=need){g_semas[id].count-=need;thread_event("sema_wait_ok",me1_current_slot(),id);sema_lock_release();return SCE_SEMA_OK;}
+ if(!can_block){sema_lock_release();return SCE_SEMA_EBUSY;}
+ if(lift_preemptive_mode && ns==0){sema_lock_release();return SCE_SEMA_ETIMEDOUT;}
  SemaWaiter w={NULL,need,g_semas[id].fifo?0:priority,SEMA_PENDING};
 #ifdef LIFT_WG_ENABLED
  w.diag_slot=me1_current_slot();w.diag_deadline=until;
@@ -746,18 +769,19 @@ static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tri
    uint64_t left=wait_left(until);if(!left)break;
    uint64_t audio_wait_start=g_current_idx==18?wait_now_ns():0;
    int rc=lift_cond_wait_ns(cond,&sema_lock,left);
+   sema_lock_touch(); /* condvar re-acquired sema_lock for this owner */
    if(audio_wait_start)audio_observed_wait_ns+=wait_now_ns()-audio_wait_start;
    if(rc && rc!=ETIMEDOUT)break;
   }
  } else {
   for(int k=0;k<coop_tries && w.result==SEMA_PENDING;k++) {
-   thread_event("sema_wait_yield",me1_current_slot(),id);lift_mutex_unlock(&sema_lock);me1_yield();lift_mutex_lock(&sema_lock);
+   thread_event("sema_wait_yield",me1_current_slot(),id);sema_lock_release();me1_yield();sema_lock_acquire();
   }
  }
  /* Still pending means still linked in this slot's list: Cancel/Delete would have resolved it. */
  if(w.result==SEMA_PENDING){sema_remove_waiter(id,&w);w.result=SCE_SEMA_ETIMEDOUT;thread_event("sema_wait_timeout",me1_current_slot(),id);}
  if(elapsed_ns)*elapsed_ns=wait_now_ns()-start;
- lift_mutex_unlock(&sema_lock);return w.result;
+ sema_lock_release();return w.result;
 }
 /* sceKernelWaitSema: timeout_us NULL = infinite; remaining time written back like OrbisSem::WaitingThread::Wait. */
 int me1_sema_wait_full(int id,int need,uint32_t *timeout_us,int coop_tries) {
@@ -1025,10 +1049,11 @@ void me1_wg_dump_threads(void){
   lift_mutex_unlock(&thread_lock);
  }else dprintf(1,"WG_DOMAIN name=thread snapshot=busy native_owner_tid=%llu\n",(unsigned long long)lift_wg_owner(&thread_lock));
  if(lift_mutex_try_lock(&sema_lock)){
+  sema_lock_touch();
   for(int i=1;i<SEMA_MAX;i++)if(g_semas[i].used && g_semas[i].waiters){
    dprintf(1,"WG_SEMA id=%d count=%d max=%d generation=%llu fifo=%d owner=none\n",i,g_semas[i].count,g_semas[i].max,(unsigned long long)g_semas[i].generation,g_semas[i].fifo);
    for(SemaWaiter *q=g_semas[i].waiters;q;q=q->next)dprintf(1,"WG_SEMA_WAIT slot=%d id=%d need=%d count=%d predicate_count_ge_need=%d priority_snapshot=%d result=%d deadline_ns=%llu\n",q->diag_slot,i,q->need,g_semas[i].count,g_semas[i].count>=q->need,q->priority,q->result,(unsigned long long)q->diag_deadline);
-  }lift_mutex_unlock(&sema_lock);
+  }sema_lock_release();
  }else dprintf(1,"WG_DOMAIN name=sema snapshot=busy native_owner_tid=%llu\n",(unsigned long long)lift_wg_owner(&sema_lock));
 }
 #endif

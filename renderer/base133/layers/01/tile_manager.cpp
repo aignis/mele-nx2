@@ -20,6 +20,34 @@
 extern "C" void lift_terminal_values(const char* event, uint64_t a, uint64_t b, uint64_t c,
                                      uint64_t d) __attribute__((weak));
 
+/* T4052: pipeline-creation checkpoints with slot and frame. OFF by default (macro
+ * vanishes); rebuild with -DLIFT_PRESENT_TRACE=1 so a hang inside GetTilingPipeline
+ * leaves present_pipeline_enter and no matching present_pipeline_leave in terminal.log. */
+#ifndef LIFT_PRESENT_TRACE
+#define LIFT_PRESENT_TRACE 0
+#endif
+#if LIFT_PRESENT_TRACE
+extern "C" int me1_current_slot(void) __attribute__((weak));
+extern "C" int lift_async_present_slot(void) __attribute__((weak));
+extern "C" uint64_t lift_present_frame(void) __attribute__((weak));
+static uint32_t present_slot() {
+    int slot = me1_current_slot ? me1_current_slot() : -1;
+    if (slot < 0 && lift_async_present_slot) slot = lift_async_present_slot();
+    return slot < 0 ? UINT32_MAX : uint32_t(slot);
+}
+static uint64_t present_frame() { return lift_present_frame ? lift_present_frame() : 0; }
+#define PRESENT_TRACE(name, a, b, c, d)                                                    \
+    do {                                                                                   \
+        if (lift_terminal_values)                                                          \
+            lift_terminal_values((name), (uint64_t)(a), (uint64_t)(b), (uint64_t)(c),      \
+                                 (uint64_t)(d));                                           \
+    } while (0)
+#else
+static inline uint32_t present_slot() { return UINT32_MAX; }
+static inline uint64_t present_frame() { return 0; }
+#define PRESENT_TRACE(name, a, b, c, d) ((void)0)
+#endif
+
 namespace VideoCore {
 
 struct TilingInfo {
@@ -144,8 +172,10 @@ TileManager::ScratchBuffer TileManager::GetScratchBuffer(u32 size) {
 
 vk::Pipeline TileManager::GetTilingPipeline(const ImageInfo& info, bool is_tiler) {
     const u32 pl_id = u32(info.tile_mode) * NUM_BPPS + std::bit_width(info.num_bits) - 4;
+    PRESENT_TRACE("present_pipeline_enter", present_slot(), present_frame(), pl_id, is_tiler);
     auto& tiling_pipelines = is_tiler ? tilers : detilers;
     if (auto pipeline = *tiling_pipelines[pl_id]; pipeline != VK_NULL_HANDLE) {
+        PRESENT_TRACE("present_pipeline_leave", present_slot(), present_frame(), pl_id, 1);
         return pipeline;
     }
 
@@ -242,6 +272,7 @@ vk::Pipeline TileManager::GetTilingPipeline(const ImageInfo& info, bool is_tiler
     if (trace_thin1d8) {
         lift_terminal_values("t3754_thin1d8_destroy_leave", pl_id, module_handle, 0, 0);
     }
+    PRESENT_TRACE("present_pipeline_leave", present_slot(), present_frame(), pl_id, 0);
     return *tiling_pipelines[pl_id];
 }
 

@@ -12,6 +12,7 @@
 #include <switch.h>
 #include "lift_session.h"
 #include "lift_abort_context.h"
+#include "lift_cpu_fault.h"
 #include <stdalign.h>
 #include <stdint.h>
 #include <string.h>
@@ -108,6 +109,21 @@ __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDum
     if (g_fd >= 0) fsync(g_fd);
     svcExitProcess();
     for (;;) {}
+}
+
+/* T4052: CPU/JIT faults (unsupported recompiled instruction, incomplete runtime
+ * helper) only reached the weak no-op sink in lift_cpu_fault.c, so the process
+ * exited with the record still in RAM. Persist it through the terminal sink
+ * before svcExitProcess, like every other terminal cause. */
+__attribute__((used)) void lift_cpu_fault_notify(const LiftCpuFault *fault) {
+    if (!fault) return;
+    lift_terminal_values("cpu_fault", fault->kind, fault->site, fault->function, fault->host_return);
+    char detail[sizeof fault->helper + sizeof fault->message + 3];
+    size_t n = 0;
+    for (const char *s = fault->helper; s && *s && n + 3 < sizeof detail; ++s) detail[n++] = *s;
+    if (n + 3 < sizeof detail) { detail[n++] = ' '; detail[n++] = '|'; detail[n++] = ' '; }
+    for (const char *s = fault->message; s && *s && n + 1 < sizeof detail; ++s) detail[n++] = *s;
+    lift_terminal_record("cpu_fault_detail", detail, n);
 }
 
 /* Abort is not a CPU exception: persist the entry snapshot explicitly before

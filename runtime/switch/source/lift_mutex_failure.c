@@ -1,6 +1,16 @@
 /* Error-only SVC observer. Link with --wrap=svcArbitrateLock.
- * Does not replace mutexLock, retry arbitration, change the lock or swallow errors.
- * Frame-pointer trace is bounded and may be incomplete for frameless callers. */
+ * T4051: libnx stores the owner tag in the single _LOCK_T word (bits 0..29; bit 30
+ * is libnx's contention flag). A worker can die while still owning a LiftMutex and
+ * its KThread handle is closed afterwards, so the next contender passes that dead
+ * handle as wait_tag and svcArbitrateLock returns KernelError_InvalidHandle (0xE401);
+ * mutexLock then svcBreaks. On exactly that result we do in user space what libnx's
+ * uncontended fast path does (mutex.c): CAS the word to requester|bit30 and return
+ * success, then emit mutex_recovered. Re-arbitrating through the SVC with wait_tag 0
+ * is wrong: the kernel does not acquire on tag 0, it reports a bad owner again.
+ * The retained snapshot names the slot/handle that lift_mutex_watch_* last saw
+ * acquiring the mutex. Any other failure keeps the old first-failure retention and
+ * lets libnx abort. Frame-pointer trace is bounded and may be incomplete for
+ * frameless callers. */
 #include <stdint.h>
 #include <stddef.h>
 #include <errno.h>
@@ -11,20 +21,89 @@
 #endif
 extern Result __real_svcArbitrateLock(Handle,u32*,Handle);
 extern void lift_terminal_values(const char*,uint64_t,uint64_t,uint64_t,uint64_t);
-static unsigned reporting; /* First failure only: also prevents sink recursion. */
+extern int me1_current_slot(void) __attribute__((weak));
+#define LIFT_MUTEX_INVALID_HANDLE 0xE401u
+#define LIFT_MUTEX_CONTENTION 0x40000000u
+#define LIFT_MUTEX_TAG_MASK 0x3FFFFFFFu
+#define LIFT_MUTEX_WATCH_MAX 4
+#define LIFT_MUTEX_RECOVERED_REPORTS 8
+static unsigned reporting; /* First unrecovered failure only: also prevents sink recursion. */
 /* Retained even if the terminal sink fails/reenters. Read from a crash dump. */
 volatile struct {
  uint64_t sequence,mutex,caller,tid,fp[12],lr[12];
  uint32_t result,owner,requester,state,state_valid,frames,stop;
+ /* T4051: last successful stale-owner recovery. */
+ uint32_t recovered,recovered_slot,recovered_owner,recovered_requester;
+ uint64_t recovered_mutex;
 } lift_mutex_failure;
+/* Last holder seen by the sema_lock acquire/release hooks; the holder updates it
+ * while it owns the mutex, so entries for the same address never race. */
+static struct { const void *mutex; int slot; uint32_t handle,valid; } lift_mutex_watch[LIFT_MUTEX_WATCH_MAX];
+static uint32_t lift_mutex_recoveries;
 static int readable(uintptr_t p,size_t n){
  MemoryInfo m;u32 page;
  if(!p || p+n<p || R_FAILED(svcQueryMemory(&m,&page,p)))return 0;
  return (m.perm&Perm_R) && p>=m.addr && p-m.addr<=m.size && n<=m.size-(p-m.addr);
 }
+static const void *watch_mutex(unsigned i){ return __atomic_load_n(&lift_mutex_watch[i].mutex,__ATOMIC_ACQUIRE); }
+static unsigned watch_slot(const void *mutex){
+ for(unsigned i=0;i<LIFT_MUTEX_WATCH_MAX;i++)if(watch_mutex(i)==mutex)return i;
+ for(unsigned i=0;i<LIFT_MUTEX_WATCH_MAX;i++){
+  const void *empty=NULL;
+  if(!watch_mutex(i) && __atomic_compare_exchange_n(&lift_mutex_watch[i].mutex,&empty,mutex,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE))return i;
+ }
+ return LIFT_MUTEX_WATCH_MAX;
+}
+/* Called by the owner right after it acquired the mutex. */
+void lift_mutex_watch_acquire(const void *mutex,int slot,uint32_t handle){
+ unsigned i=watch_slot(mutex);if(i==LIFT_MUTEX_WATCH_MAX)return;
+ __atomic_store_n(&lift_mutex_watch[i].slot,slot,__ATOMIC_RELAXED);
+ __atomic_store_n(&lift_mutex_watch[i].handle,handle,__ATOMIC_RELAXED);
+ __atomic_store_n(&lift_mutex_watch[i].valid,1u,__ATOMIC_RELEASE);
+}
+/* Called by the owner right before it releases the mutex. */
+void lift_mutex_watch_release(const void *mutex,uint32_t handle){
+ unsigned i=watch_slot(mutex);if(i==LIFT_MUTEX_WATCH_MAX)return;
+ if(__atomic_load_n(&lift_mutex_watch[i].valid,__ATOMIC_ACQUIRE) &&
+    __atomic_load_n(&lift_mutex_watch[i].handle,__ATOMIC_RELAXED)==handle)
+  __atomic_store_n(&lift_mutex_watch[i].valid,0u,__ATOMIC_RELEASE);
+}
+static int watch_holder(const void *mutex,uint32_t *handle){
+ unsigned i=watch_slot(mutex);if(i==LIFT_MUTEX_WATCH_MAX)return -1;
+ if(!__atomic_load_n(&lift_mutex_watch[i].valid,__ATOMIC_ACQUIRE))return -1;
+ *handle=__atomic_load_n(&lift_mutex_watch[i].handle,__ATOMIC_RELAXED);
+ return __atomic_load_n(&lift_mutex_watch[i].slot,__ATOMIC_RELAXED);
+}
+static void report_recovered(const void *mutex,Handle owner,Handle requester){
+ uint32_t stale_owner=0;int slot=watch_holder(mutex,&stale_owner);
+ if(stale_owner!=owner)slot=-1; /* Holder already changed hands: only the raw handle is certain. */
+ uint32_t n=__atomic_add_fetch(&lift_mutex_recoveries,1,__ATOMIC_RELAXED);
+ lift_mutex_failure.recovered=n;
+ lift_mutex_failure.recovered_slot=(uint32_t)slot;
+ lift_mutex_failure.recovered_owner=owner;
+ lift_mutex_failure.recovered_requester=requester;
+ lift_mutex_failure.recovered_mutex=(uintptr_t)mutex;
+ if(n<=LIFT_MUTEX_RECOVERED_REPORTS)
+  lift_terminal_values("mutex_recovered",slot<0?UINT32_MAX:(uint32_t)slot,owner,requester,(uintptr_t)mutex);
+}
 __attribute__((noinline)) Result __wrap_svcArbitrateLock(Handle owner,u32 *mutex,Handle requester){
  Result rc=__real_svcArbitrateLock(owner,mutex,requester);
- if(R_SUCCEEDED(rc) || __atomic_exchange_n(&reporting,1,__ATOMIC_ACQ_REL))return rc;
+ if(R_SUCCEEDED(rc))return rc;
+ if(mutex && rc==LIFT_MUTEX_INVALID_HANDLE && owner){
+  int saved=errno;
+  u32 word=__atomic_load_n(mutex,__ATOMIC_ACQUIRE);
+  /* Only steal the exact stale word the caller arbitrated against. The desired
+   * value is libnx's fast-path store: requester tag plus the existing contention
+   * bit, so a queued waiter is still handed off by the next mutexUnlock. */
+  if((word&LIFT_MUTEX_TAG_MASK)==(u32)owner){
+   u32 desired=(u32)requester|(word&LIFT_MUTEX_CONTENTION);
+   if(__atomic_compare_exchange_n(mutex,&word,desired,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE)){
+    report_recovered(mutex,owner,requester);errno=saved;return 0;
+   }
+  }
+  errno=saved;
+ }
+ if(__atomic_exchange_n(&reporting,1,__ATOMIC_ACQ_REL))return rc;
  int saved=errno;
  /* No mutex/heap/stdio needed to retain the original failure. */
  lift_mutex_failure.sequence++;
