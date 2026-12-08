@@ -431,6 +431,11 @@ public:
         return resource_bind_cache;
     }
 
+    void InvalidateResourceBindCache() noexcept {
+        resource_bind_cache.has_push_descriptors = false;
+        resource_bind_cache.has_push_constants = false;
+    }
+
     void BindGraphicsPipeline(vk::Pipeline pipeline) {
         if (last_graphics_pipeline != pipeline) {
             last_graphics_pipeline = pipeline;

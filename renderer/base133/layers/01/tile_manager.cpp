@@ -330,6 +330,7 @@ TileManager::Result TileManager::DetileImage(vk::Buffer in_buffer, u32 in_offset
                              0);
     }
     cmdbuf.pushDescriptorSetKHR(vk::PipelineBindPoint::eCompute, *pl_layout, 0, set_writes);
+    scheduler.InvalidateResourceBindCache();
 
     const auto texels_per_thread = info.num_bits == 8 ? 4u : 1u;
     const auto texels = info.guest_size / (info.num_bits / 8);
@@ -419,6 +420,7 @@ void TileManager::TileImage(Image& in_image, std::span<vk::BufferImageCopy> buff
         },
     }};
     cmdbuf.pushDescriptorSetKHR(vk::PipelineBindPoint::eCompute, *pl_layout, 0, set_writes);
+    scheduler.InvalidateResourceBindCache();
 
     const auto dim_x = (info.guest_size / (info.num_bits / 8)) / 64;
     cmdbuf.dispatch(dim_x, 1, 1);
