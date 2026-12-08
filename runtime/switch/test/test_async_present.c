@@ -121,7 +121,7 @@ typedef struct {
 static void *direct_submit_worker(void *arg) {
     const DirectSubmitArgs *cfg = (const DirectSubmitArgs *)arg;
     for (int i = 0; i < cfg->count; i++) {
-        LiftAsyncPresent p = {1, i % 2, (int64_t)(cfg->id * 1000 + i), 0x200000ull, (uint64_t)i};
+        LiftAsyncPresent p = {1, i % 2, (int64_t)(cfg->id * 1000 + i), 0x200000ull, (uint64_t)i, 0};
         int rc = lift_async_present_submit(&p, direct_done);
         assert(rc == 0);
     }
@@ -154,7 +154,7 @@ static void *flip_hammer_worker(void *arg) {
 
 static void test_off_default(void) {
     assert(!lift_async_present_enabled());
-    LiftAsyncPresent p = {1, 0, 1, 0, 1};
+    LiftAsyncPresent p = {1, 0, 1, 0, 1, 0};
     assert(lift_async_present_submit(&p, direct_done) == -ENOTSUP);
     lift_async_present_drain();
 
@@ -178,7 +178,7 @@ static void test_async_overlap(void) {
     lift_overlap_mark();
 
     /* 1. Direct coordinator: CP -EDEADLK, no -EBUSY on back-to-back or multithreaded submits. */
-    LiftAsyncPresent p = {1, 0, 42, 0x10000, 1};
+    LiftAsyncPresent p = {1, 0, 42, 0x10000, 1, 0};
     tls_is_cp = 1;
     assert(lift_async_present_submit(&p, direct_done) == -EDEADLK);
     tls_is_cp = 0;

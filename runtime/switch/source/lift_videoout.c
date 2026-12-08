@@ -59,6 +59,27 @@ extern void lift_render_flip(int32_t buffer_index, int64_t flip_arg) __attribute
 extern void lift_render_set_flip_addr(uint64_t addr) __attribute__((weak));
 extern void lift_render_flip_at(int32_t index,int64_t arg,uint64_t addr) __attribute__((weak));
 
+/* T4052: present/async checkpoints. OFF by default: the macro expands to nothing,
+ * so the flip path pays no terminal I/O; diagnostic variants rebuild with
+ * -DLIFT_PRESENT_TRACE=1 to leave the last reached checkpoint in terminal.log. */
+#ifndef LIFT_PRESENT_TRACE
+#define LIFT_PRESENT_TRACE 0
+#endif
+#if LIFT_PRESENT_TRACE
+extern void lift_terminal_values(const char*,uint64_t,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern int me1_current_slot(void) __attribute__((weak));
+#define PRESENT_TRACE(name,a,b,c,d) do{ if(lift_terminal_values)lift_terminal_values((name),(uint64_t)(a),(uint64_t)(b),(uint64_t)(c),(uint64_t)(d)); }while(0)
+static inline uint32_t present_slot_value(void){int s=me1_current_slot?me1_current_slot():-1;return s<0?UINT32_MAX:(uint32_t)s;}
+#define PRESENT_SLOT() present_slot_value()
+static uint64_t present_frame_seq;
+uint64_t lift_present_frame(void){return __atomic_load_n(&present_frame_seq,__ATOMIC_RELAXED);}
+static inline void present_frame_advance(void){__atomic_add_fetch(&present_frame_seq,1,__ATOMIC_RELAXED);}
+#else
+#define PRESENT_TRACE(name,a,b,c,d) ((void)0)
+#define PRESENT_SLOT() (-1)
+static inline void present_frame_advance(void){}
+#endif
+
 /* shim_args layout (trampoline.S): a[0..7] = RAX RBX RCX RDX RSI RDI RBP RSP, a[10]/a[11] = R8/R9 */
 #define RDI (a[5])
 #define RSI (a[4])
@@ -290,14 +311,19 @@ static uint64_t vo_change_attr(const uint64_t *a) {
 
 static int async_failed;
 static void async_complete(const LiftAsyncPresent *p,int rc) {
+ uint64_t frame=0;
  lift_mutex_lock(&g_vo_lock);
  int early=vo.async_early_notify;
+#if LIFT_PRESENT_TRACE
+ frame=vo.flip_count+(early?0:1);
+#endif
+ (void)frame;
  vo.async_inflight=0;vo.async_early_notify=0;
  if(rc){vo.flip_pending_num=0;vo.gc_queue_num=0;async_failed=rc;}
  else {
   if(!early){
    vo.flip_pending_num=0;vo.gc_queue_num=0;
-   vo.submit_tsc=p->submit_tsc;vo.flip_count++;
+   vo.submit_tsc=p->submit_tsc;vo.flip_count++;present_frame_advance();
    vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
    vo.flip_arg=p->arg;vo.current_buffer=p->index;
   }
@@ -306,7 +332,12 @@ static void async_complete(const LiftAsyncPresent *p,int rc) {
   vo.prev_index=p->index;
  }
  lift_mutex_unlock(&g_vo_lock);
- if(!rc && !early)lift_equeue_trigger_flip(p->handle,(uint64_t)p->arg);
+ PRESENT_TRACE("present_async_cp_done",p->slot,frame,p->index,(uint32_t)(int32_t)rc);
+ if(!rc && !early){
+  PRESENT_TRACE("present_flip_trigger_enter",p->slot,frame,p->handle,p->index);
+  lift_equeue_trigger_flip(p->handle,(uint64_t)p->arg);
+  PRESENT_TRACE("present_flip_trigger_leave",p->slot,frame,p->handle,p->index);
+ }
 }
 /* Synchronous flip (driver.cpp SubmitFlip + Flip): status, then release the previous label. */
 static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
@@ -327,7 +358,11 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
             if(async_failed)return VO_E_INVALID_VALUE;
         }
         const int opt_c=vo.buf_count>=2;
-        LiftAsyncPresent p={handle,index,arg,index>=0?vo.slot_addr[index]:0,vo_tsc()};
+        LiftAsyncPresent p={handle,index,arg,index>=0?vo.slot_addr[index]:0,vo_tsc(),
+#if LIFT_PRESENT_TRACE
+                            PRESENT_SLOT()
+#endif
+                           };
         vo.async_inflight=1;vo.async_early_notify=opt_c;
         vo.flip_pending_num=1;vo.gc_queue_num=1;
         if(index>=0)label_set(index,1);
@@ -341,17 +376,22 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
         if(rc){vo.async_inflight=0;vo.async_early_notify=0;vo.flip_pending_num=0;vo.gc_queue_num=0;if(index>=0)label_set(index,0);return VO_E_INVALID_VALUE;}
         if(opt_c && !async_failed) {
             vo.flip_pending_num=0;vo.gc_queue_num=0;
-            vo.submit_tsc=p.submit_tsc;vo.flip_count++;
+            vo.submit_tsc=p.submit_tsc;vo.flip_count++;present_frame_advance();
             vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
             vo.flip_arg=arg;vo.current_buffer=index;
+#if LIFT_PRESENT_TRACE
+            uint64_t opt_frame=vo.flip_count;
+#endif
             lift_mutex_unlock(&g_vo_lock);lift_sync_assert_unlocked();
+            PRESENT_TRACE("present_flip_trigger_enter",PRESENT_SLOT(),opt_frame,handle,index);
             lift_equeue_trigger_flip(handle,(uint64_t)arg);
+            PRESENT_TRACE("present_flip_trigger_leave",PRESENT_SLOT(),opt_frame,handle,index);
             lift_mutex_lock(&g_vo_lock);
         }
         return async_failed?VO_E_INVALID_VALUE:VO_OK;
     }
     vo.submit_tsc = vo_tsc();
-    vo.flip_count++;
+    vo.flip_count++;present_frame_advance();
 #ifdef LIFT_WG_ENABLED
     uint64_t wg_flip_seq=vo.flip_count;
     lift_wg_flip(wg_flip_seq,index,0);

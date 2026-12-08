@@ -7,6 +7,9 @@
 #ifndef LIFT_EXPERIMENT_ASYNC_PRESENT
 #define LIFT_EXPERIMENT_ASYNC_PRESENT 0
 #endif
+#ifndef LIFT_PRESENT_TRACE
+#define LIFT_PRESENT_TRACE 0
+#endif
 extern void lift_render_flip_at(int32_t,int64_t,uint64_t);
 #include "lift_overlap.inc"
 #include "lift_main_waits.h"
@@ -23,6 +26,11 @@ static uint64_t request_overlap;
 static LiftAsyncComplete complete;
 static _Thread_local int servicing,result;
 int lift_async_present_enabled(void){return LIFT_EXPERIMENT_ASYNC_PRESENT;}
+#if LIFT_PRESENT_TRACE
+static int32_t request_slot;
+/* Submitter slot of the request being served, readable from the coordinator thread. */
+int lift_async_present_slot(void){return __atomic_load_n(&request_slot,__ATOMIC_RELAXED);}
+#endif
 void lift_async_present_handoff(void){
  if(!servicing)return;
  pthread_mutex_lock(&mutex);
@@ -61,7 +69,11 @@ int lift_async_present_submit(const LiftAsyncPresent *value,LiftAsyncComplete do
  if(stopping || failed){int rc=failed?failed:-ECANCELED;pthread_mutex_unlock(&mutex);return rc;}
  if(!created){int rc=pthread_create(&worker,NULL,run,NULL);if(rc){pthread_mutex_unlock(&mutex);return -rc;}created=1;}
  const uint64_t my_seq=++seq;
- request_overlap=lift_overlap_id();request=*value;complete=done;busy=1;pthread_cond_broadcast(&cv);
+ request_overlap=lift_overlap_id();request=*value;complete=done;busy=1;
+#if LIFT_PRESENT_TRACE
+ __atomic_store_n(&request_slot,value->slot,__ATOMIC_RELAXED);
+#endif
+ pthread_cond_broadcast(&cv);
  if(handed_seq<my_seq){LiftMainWaitsScope mw={0};lift_main_waits_enter(&mw,LIFT_MW_VO);while(handed_seq<my_seq)pthread_cond_wait(&cv,&mutex);lift_main_waits_leave(&mw);}
  pthread_mutex_unlock(&mutex);return 0;
 }
