@@ -1,4 +1,7 @@
 #include "lift_async_present.h"
+#ifndef LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+#define LIFT_EXPERIMENT_ASYNC_EARLY_FLIP 0
+#endif
 #include "lift_overlap.h"
 #include "lift_main_waits.h"
 #include <pthread.h>
@@ -96,7 +99,9 @@ static struct {
     uint8_t group_attr[VO_GROUPS][VO_ATTR_SIZE];
     int32_t prev_index;
     int32_t buf_count;
-    int32_t async_inflight, async_early_notify;
+    int32_t async_inflight;
+    uint32_t async_inflight_mask;
+    int32_t async_early_notify;
     int32_t flip_rate;
     uint64_t t0_ns;
     /* FlipStatus */
@@ -156,7 +161,13 @@ int lift_videoout_label_pending(uint64_t addr) {
         lift_main_waits_leave(&mw);
         lift_overlap_event(OV_VO_END, 0);
     }
-    int pending=vo.open && vo.prev_index >= 0 && addr == vo.labels + 8u * (unsigned)vo.prev_index && __atomic_load_n((uint64_t *)(void *)(guest+addr),__ATOMIC_ACQUIRE) != 0;
+    int pending=0;
+    if(vo.open && vo.labels && addr>=vo.labels && addr<vo.labels+8u*VO_BUFFERS && ((addr-vo.labels)&7u)==0){
+        int idx=(int)((addr-vo.labels)/8u);
+        if(idx==vo.prev_index || (lift_async_present_enabled() && (vo.async_inflight_mask & (1u<<(unsigned)idx)))){
+            pending=__atomic_load_n((uint64_t *)(void *)(guest+addr),__ATOMIC_ACQUIRE) != 0;
+        }
+    }
     lift_mutex_unlock(&g_vo_lock);if(pending)lift_overlap_label_dependency(addr);return pending;
 }
 
@@ -288,25 +299,37 @@ static uint64_t vo_change_attr(const uint64_t *a) {
     return VO_OK;
 }
 
+static LiftCond g_vo_async_cv;
+static int g_vo_async_cv_init;
 static int async_failed;
-static void async_complete(const LiftAsyncPresent *p,int rc) {
+static void async_cp_done(const LiftAsyncPresent *p,int rc) {
  lift_mutex_lock(&g_vo_lock);
- int early=vo.async_early_notify;
- vo.async_inflight=0;vo.async_early_notify=0;
- if(rc){vo.flip_pending_num=0;vo.gc_queue_num=0;async_failed=rc;}
+ const int early=vo.async_early_notify;
+ if(!early){
+  if(vo.flip_pending_num>0)vo.flip_pending_num--;
+  if(vo.gc_queue_num>0)vo.gc_queue_num--;
+ }
+ if(rc){async_failed=rc;}
  else {
   if(!early){
-   vo.flip_pending_num=0;vo.gc_queue_num=0;
    vo.submit_tsc=p->submit_tsc;vo.flip_count++;
    vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
    vo.flip_arg=p->arg;vo.current_buffer=p->index;
   }
-  if(vo.prev_index!=-1)label_set(vo.prev_index,0);
+  if(vo.prev_index!=-1 && !(vo.async_inflight_mask & (1u<<(unsigned)vo.prev_index)))label_set(vo.prev_index,0);
   if(p->index!=-1)label_set(p->index,0);
   vo.prev_index=p->index;
  }
  lift_mutex_unlock(&g_vo_lock);
  if(!rc && !early)lift_equeue_trigger_flip(p->handle,(uint64_t)p->arg);
+}
+static void async_finish(const LiftAsyncPresent *p,int rc) {
+ lift_mutex_lock(&g_vo_lock);
+ if(vo.async_inflight>0)vo.async_inflight--;
+ if(p->index>=0 && p->index<VO_BUFFERS)vo.async_inflight_mask&=~(1u<<(unsigned)p->index);
+ if(rc)async_failed=rc;
+ lift_cond_broadcast(lift_cond_ensure(&g_vo_async_cv,&g_vo_async_cv_init));
+ lift_mutex_unlock(&g_vo_lock);
 }
 /* Synchronous flip (driver.cpp SubmitFlip + Flip): status, then release the previous label. */
 static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
@@ -317,36 +340,48 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     if(lift_async_present_enabled()) {
         if(lift_vc_is_cp_thread())return VO_E_INVALID_VALUE;
         if(async_failed)return VO_E_INVALID_VALUE;
-        while(vo.async_inflight) {
-            lift_mutex_unlock(&g_vo_lock);
-            lift_sync_assert_unlocked();
-            lift_async_present_drain();
-            lift_mutex_lock(&g_vo_lock);
-            if(!port_ok((uint64_t)(uint32_t)handle))return VO_E_INVALID_HANDLE;
-            if(index!=-1 && vo.slot_group[index]<0)return VO_E_INVALID_INDEX;
-            if(async_failed)return VO_E_INVALID_VALUE;
+        int32_t cap=vo.buf_count>1?(vo.buf_count>VO_BUFFERS?VO_BUFFERS:vo.buf_count):1;
+        int waited=0;LiftMainWaitsScope mw={0};
+        while(vo.async_inflight>=cap || (index>=0 && (vo.async_inflight_mask & (1u<<(unsigned)index)))) {
+            if(!waited){waited=1;lift_overlap_dependency(OV_DRAIN_BEGIN);lift_main_waits_enter(&mw,LIFT_MW_VO);}
+            lift_cond_wait_ns(lift_cond_ensure(&g_vo_async_cv,&g_vo_async_cv_init),&g_vo_lock,UINT64_MAX);
+            if(!port_ok((uint64_t)(uint32_t)handle)){if(waited){lift_main_waits_leave(&mw);lift_overlap_event(OV_DRAIN_END,0);}return VO_E_INVALID_HANDLE;}
+            if(index!=-1 && vo.slot_group[index]<0){if(waited){lift_main_waits_leave(&mw);lift_overlap_event(OV_DRAIN_END,0);}return VO_E_INVALID_INDEX;}
+            if(async_failed){if(waited){lift_main_waits_leave(&mw);lift_overlap_event(OV_DRAIN_END,0);}return VO_E_INVALID_VALUE;}
+            cap=vo.buf_count>1?(vo.buf_count>VO_BUFFERS?VO_BUFFERS:vo.buf_count):1;
         }
-        const int opt_c=vo.buf_count>=2;
+        if(waited){lift_main_waits_leave(&mw);lift_overlap_event(OV_DRAIN_END,0);}
+        const int early=LIFT_EXPERIMENT_ASYNC_EARLY_FLIP && cap>=2;
         LiftAsyncPresent p={handle,index,arg,index>=0?vo.slot_addr[index]:0,vo_tsc()};
-        vo.async_inflight=1;vo.async_early_notify=opt_c;
-        vo.flip_pending_num=1;vo.gc_queue_num=1;
-        if(index>=0)label_set(index,1);
+        vo.async_inflight++;
+        vo.async_early_notify=early;
+        if(index>=0){vo.async_inflight_mask|=(1u<<(unsigned)index);label_set(index,1);}
+        vo.flip_pending_num++;vo.gc_queue_num++;
         lift_mutex_unlock(&g_vo_lock);lift_sync_assert_unlocked();
 #ifdef __SWITCH__
         { extern void lift_overlay_present(uint64_t); lift_overlay_present(vo_now_ns()); }
 #endif
         if(lift_pm4_resume)lift_pm4_resume();
-        int rc=lift_async_present_submit(&p,async_complete);
+        int rc=lift_async_present_submit_ex(&p,async_cp_done,async_finish);
         lift_mutex_lock(&g_vo_lock);
-        if(rc){vo.async_inflight=0;vo.async_early_notify=0;vo.flip_pending_num=0;vo.gc_queue_num=0;if(index>=0)label_set(index,0);return VO_E_INVALID_VALUE;}
-        if(opt_c && !async_failed) {
-            vo.flip_pending_num=0;vo.gc_queue_num=0;
-            vo.submit_tsc=p.submit_tsc;vo.flip_count++;
-            vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
-            vo.flip_arg=arg;vo.current_buffer=index;
-            lift_mutex_unlock(&g_vo_lock);lift_sync_assert_unlocked();
-            lift_equeue_trigger_flip(handle,(uint64_t)arg);
-            lift_mutex_lock(&g_vo_lock);
+        if(rc){
+            if(vo.async_inflight>0)vo.async_inflight--;
+            if(index>=0){vo.async_inflight_mask&=~(1u<<(unsigned)index);label_set(index,0);}
+            if(vo.flip_pending_num>0)vo.flip_pending_num--;
+            if(vo.gc_queue_num>0)vo.gc_queue_num--;
+            return VO_E_INVALID_VALUE;
+        }
+        if(early){
+            if(vo.flip_pending_num>0)vo.flip_pending_num--;
+            if(vo.gc_queue_num>0)vo.gc_queue_num--;
+            if(!async_failed){
+                vo.submit_tsc=p.submit_tsc;vo.flip_count++;
+                vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
+                vo.flip_arg=arg;vo.current_buffer=index;
+                lift_mutex_unlock(&g_vo_lock);lift_sync_assert_unlocked();
+                lift_equeue_trigger_flip(handle,(uint64_t)arg);
+                lift_mutex_lock(&g_vo_lock);
+            }
         }
         return async_failed?VO_E_INVALID_VALUE:VO_OK;
     }

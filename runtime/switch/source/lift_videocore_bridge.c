@@ -143,10 +143,11 @@ void lift_vc_bridge_submit_failed(void) { fprintf(stderr,"LIFT_VC_HLE_FAILED_AFT
 static void bridge_sink(const LiftRenderJob *job,void *unused) {
     (void)unused;
     LOCK();
-    int failed=started && job->buffer_index!=-1 &&
+    const int active=started && __atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE);
+    UNLOCK();
+    int failed=active && job->buffer_index!=-1 &&
         (job->buffer_index<0 || lift_vc_present((uint32_t)job->buffer_index,(uint64_t)job->flip_arg));
     lift_async_present_result(failed ? -1 : 0);
-    UNLOCK();
     if(failed) __atomic_fetch_add(&bridge_errors,1,__ATOMIC_RELAXED);
 }
 void lift_vc_bridge_profile_snapshot(LiftVcBridgeProfile *out) {
