@@ -24,6 +24,10 @@
 extern Result __real_svcArbitrateLock(Handle,u32*,Handle);
 extern void lift_terminal_values(const char*,uint64_t,uint64_t,uint64_t,uint64_t);
 extern int me1_current_slot(void) __attribute__((weak));
+/* T4065: the opt-in host wait graph records the native tid owning a mutex.
+ * Switch builds do not compile it, so the reference is weak there and the
+ * retained watch entry (slot + KThread handle) names the dead owner instead. */
+extern uint64_t lift_wg_owner(const void*) __attribute__((weak));
 #define LIFT_MUTEX_INVALID_HANDLE 0xE401u
 #define LIFT_MUTEX_CONTENTION 0x40000000u
 #define LIFT_MUTEX_TAG_MASK 0x3FFFFFFFu
@@ -37,6 +41,9 @@ volatile struct {
  /* T4051: last successful stale-owner recovery. */
  uint32_t recovered,recovered_slot,recovered_owner,recovered_requester;
  uint64_t recovered_mutex;
+ /* T4065: who the failing lock names as owner. */
+ uint64_t wg_owner;
+ uint32_t holder,holder_slot;
 } lift_mutex_failure;
 /* Last holder seen by the sema_lock acquire/release hooks; the holder updates it
  * while it owns the mutex, so entries for the same address never race. */
@@ -124,6 +131,14 @@ __attribute__((noinline)) Result __wrap_svcArbitrateLock(Handle owner,u32 *mutex
  u64 tid=0;svcGetThreadId(&tid,CUR_THREAD_HANDLE);lift_mutex_failure.tid=tid;
  lift_mutex_failure.state_valid=readable((uintptr_t)mutex,sizeof(*mutex));
  lift_mutex_failure.state=lift_mutex_failure.state_valid?__atomic_load_n(mutex,__ATOMIC_RELAXED):0;
+ /* T4065: name the owner the lock still carries. lift_wg_owner (host wait
+  * graph) gives its native tid; the T4051 watch record gives slot + KThread
+  * handle on Switch, where the wait graph is not compiled. */
+ u32 holder_handle=0;int holder_slot=watch_holder(mutex,&holder_handle);
+ uint64_t wg_owner=lift_wg_owner?lift_wg_owner(mutex):0;
+ lift_mutex_failure.wg_owner=wg_owner;
+ lift_mutex_failure.holder=holder_handle;
+ lift_mutex_failure.holder_slot=holder_slot<0?UINT32_MAX:(uint32_t)holder_slot;
  uintptr_t *fp=__builtin_frame_address(0);unsigned n=0,stop=0;
  while(n<12){
   uintptr_t a=(uintptr_t)fp;
@@ -135,6 +150,7 @@ __attribute__((noinline)) Result __wrap_svcArbitrateLock(Handle owner,u32 *mutex
  svcOutputDebugString("ME1 mutex arbitration failed; retained lift_mutex_failure",56);
  lift_terminal_values("mutex_failure",rc,(uintptr_t)mutex,owner,requester);
  lift_terminal_values("mutex_state",lift_mutex_failure.state,lift_mutex_failure.state_valid,tid,lift_mutex_failure.caller);
+ lift_terminal_values("mutex_wg_owner",wg_owner,lift_mutex_failure.holder_slot,holder_handle,(uintptr_t)mutex);
  for(unsigned i=0;i<n;i++)lift_terminal_values("mutex_frame",i,lift_mutex_failure.fp[i],lift_mutex_failure.lr[i],0);
  lift_terminal_values("mutex_trace_end",n,stop,12,0);
  errno=saved;return rc; /* mutexLock still performs its original svcBreak. */

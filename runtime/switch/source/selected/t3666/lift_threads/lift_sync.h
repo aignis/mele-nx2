@@ -34,6 +34,18 @@ typedef struct { pthread_cond_t native; } LiftCond;
 #define LIFT_NATIVE_MUTEX_INIT PTHREAD_MUTEX_INITIALIZER
 #define LIFT_MUTEX_INITIALIZER(r) {PTHREAD_MUTEX_INITIALIZER, (r) LIFT_OWNER_INIT}
 #endif
+/* T4065: the real owner of a LiftMutex, as the kernel sees it. A condvar wait
+ * re-acquires the native mutex before returning; when that re-lock met a stale
+ * owner tag (closed KThread handle -> svcArbitrateLock E401) this thread does
+ * not hold the lock even though the wait path used to record it as acquired.
+ * Callers must not unlock a lock that the kernel does not attribute to them. */
+static inline int lift_mutex_owned_by_current(const LiftMutex *m) {
+#ifdef __SWITCH__
+    return mutexIsLockedByCurrentThread(&m->native);
+#else
+    (void)m; return 1;
+#endif
+}
 enum { LIFT_LOCK_IO=4, LIFT_LOCK_BRIDGE=5, LIFT_LOCK_RENDER=10, LIFT_LOCK_GNM=18, LIFT_LOCK_PM4=20, LIFT_LOCK_EQ=30,
        LIFT_LOCK_VO=40, LIFT_LOCK_SERVICE=50, LIFT_LOCK_FD=51, LIFT_LOCK_THREAD=60,
        LIFT_LOCK_HEAP=70, LIFT_LOCK_LOG=80 };
@@ -184,6 +196,14 @@ static inline int lift_cond_wait_ns(LiftCond *c,LiftMutex *m,uint64_t ns) {
         until.tv_sec+=(time_t)(n/1000000000ull); until.tv_nsec=(long)(n%1000000000ull);
         rc=pthread_cond_timedwait(&c->native,&m->native,&until);
     }
+#endif
+#ifdef __SWITCH__
+    /* T4065: the wait must return holding m. If its internal re-lock stopped on
+     * a stale owner tag (E401 from a closed KThread handle) the word still names
+     * the dead thread; finish the re-lock through the normal path so the
+     * svcArbitrateLock wrapper recovers it. The depth/WG bookkeeping below then
+     * describes a lock this thread really owns. */
+    if(!lift_mutex_owned_by_current(m)) mutexLock(&m->native);
 #endif
     lf_leave(frame_wait);
     lift_sync_acquired(m);

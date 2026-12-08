@@ -599,7 +599,12 @@ static inline void sema_lock_acquire(void) {
  lift_mutex_lock(&sema_lock);
  sema_lock_touch();
 }
+static unsigned sema_lock_foreign_release;
 static inline void sema_lock_release(void) {
+ /* T4065: never unlock sema_lock unless the kernel attributes it to this thread.
+  * A condvar re-lock that failed on a dead owner (E401, P91) used to arrive here
+  * and unlock the dead thread's lock; the release is refused and counted. */
+ if(!lift_mutex_owned_by_current(&sema_lock)){sema_lock_foreign_release++;return;}
  if(lift_mutex_watch_release)lift_mutex_watch_release(&sema_lock,sema_thread_tag());
  lift_mutex_unlock(&sema_lock);
 }

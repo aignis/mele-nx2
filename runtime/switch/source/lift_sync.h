@@ -19,7 +19,15 @@
 #define LIFT_OWNER_INIT
 #define LIFT_NAMED_MUTEX_INITIALIZER(r,n) LIFT_MUTEX_INITIALIZER(r)
 #endif
-#ifdef __SWITCH__
+#if defined(LIFT_SYNC_KERNEL_STUB)
+/* Test-only branch: host unit tests link a faithful model of the Horizon lock
+ * (owner tag word, E401 on a closed KThread handle) instead of libnx. */
+#include "lift_sync_kernel_stub.h"
+typedef struct { Mutex native; unsigned rank; LIFT_OWNER_FIELDS } LiftMutex;
+typedef struct { CondVar native; } LiftCond;
+#define LIFT_NATIVE_MUTEX_INIT {0}
+#define LIFT_MUTEX_INITIALIZER(r) {{0}, (r) LIFT_OWNER_INIT}
+#elif defined(__SWITCH__)
 #include <switch.h> /* libnx also supplies extern C linkage for C++ callers. */
 typedef struct { Mutex native; unsigned rank; LIFT_OWNER_FIELDS } LiftMutex;
 typedef struct { CondVar native; } LiftCond;
@@ -33,6 +41,20 @@ typedef struct { pthread_cond_t native; } LiftCond;
 #define LIFT_NATIVE_MUTEX_INIT PTHREAD_MUTEX_INITIALIZER
 #define LIFT_MUTEX_INITIALIZER(r) {PTHREAD_MUTEX_INITIALIZER, (r) LIFT_OWNER_INIT}
 #endif
+/* T4065: the real owner of a LiftMutex, as the kernel sees it. A condvar wait
+ * re-acquires the native mutex before returning; when that re-lock met a stale
+ * owner tag (closed KThread handle -> svcArbitrateLock E401) this thread does
+ * not hold the lock even though the wait path used to record it as acquired.
+ * Callers must not unlock a lock that the kernel does not attribute to them.
+ * Host production builds use pthread, whose ownership query is not portable
+ * here; the cooperative path always holds the lock it releases. */
+static inline int lift_mutex_owned_by_current(const LiftMutex *m) {
+#if defined(__SWITCH__) || defined(LIFT_SYNC_KERNEL_STUB)
+    return mutexIsLockedByCurrentThread(&m->native);
+#else
+    (void)m; return 1;
+#endif
+}
 enum { LIFT_LOCK_IO=4, LIFT_LOCK_BRIDGE=5, LIFT_LOCK_RENDER=10, LIFT_LOCK_GNM=18, LIFT_LOCK_PM4=20, LIFT_LOCK_EQ=30,
        LIFT_LOCK_VO=40, LIFT_LOCK_SERVICE=50, LIFT_LOCK_FD=51, LIFT_LOCK_THREAD=60,
        LIFT_LOCK_HEAP=70, LIFT_LOCK_LOG=80 };
@@ -100,7 +122,7 @@ static inline int lift_mutex_init(LiftMutex *m,unsigned rank) {
 #ifdef LIFT_SYNC_CHECKS
     m->service_owner.owner=0;m->service_owner.depth=0;m->service_name="dynamic";
 #endif
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(LIFT_SYNC_KERNEL_STUB)
     mutexInit(&m->native); return 0;
 #else
     return pthread_mutex_init(&m->native,NULL);
@@ -108,7 +130,7 @@ static inline int lift_mutex_init(LiftMutex *m,unsigned rank) {
 }
 static inline void lift_mutex_lock(LiftMutex *m) {
     lift_sync_before_lock(m);
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(LIFT_SYNC_KERNEL_STUB)
     mutexLock(&m->native);
 #else
     if (pthread_mutex_lock(&m->native)) abort();
@@ -119,7 +141,7 @@ static inline void lift_mutex_lock(LiftMutex *m) {
 }
 static inline int lift_mutex_try_lock(LiftMutex *m) {
     lift_sync_before_lock(m);
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(LIFT_SYNC_KERNEL_STUB)
     int ok=mutexTryLock(&m->native);
 #else
     int rc=pthread_mutex_trylock(&m->native);
@@ -133,21 +155,28 @@ static inline void lift_mutex_unlock(LiftMutex *m) {
     lift_mutex_service_leave(m);
     lift_sync_released(m);
     LIFT_WG_LOCK(m,0);
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(LIFT_SYNC_KERNEL_STUB)
     mutexUnlock(&m->native);
 #else
     if (pthread_mutex_unlock(&m->native)) abort();
 #endif
 }
+/* T4065: release only when the kernel attributes the lock to this thread.
+ * Returns 1 when the unlock happened, 0 when it was refused. */
+static inline int lift_mutex_unlock_if_owned(LiftMutex *m) {
+    if (!lift_mutex_owned_by_current(m)) return 0;
+    lift_mutex_unlock(m);
+    return 1;
+}
 static inline int lift_mutex_destroy(LiftMutex *m) {
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(LIFT_SYNC_KERNEL_STUB)
     (void)m; return 0;
 #else
     return pthread_mutex_destroy(&m->native);
 #endif
 }
 static inline int lift_cond_init(LiftCond *c) {
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(LIFT_SYNC_KERNEL_STUB)
     condvarInit(&c->native); return 0;
 #else
     pthread_condattr_t attr;
@@ -169,9 +198,15 @@ static inline int lift_cond_wait_ns(LiftCond *c,LiftMutex *m,uint64_t ns) {
     lift_sync_assert_unlocked();
     LIFT_WG_WAIT(1); LIFT_WG_LOCK(m,0);
     int rc;
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(LIFT_SYNC_KERNEL_STUB)
     Result res=condvarWaitTimeout(&c->native,&m->native,ns);
     rc=res==0xEA01 ? ETIMEDOUT : (int)res;
+    /* T4065: the wait must return holding m. If its internal re-lock stopped on
+     * a stale owner tag (E401 from a closed KThread handle) the word still names
+     * the dead thread; finish the re-lock through the normal path so the
+     * svcArbitrateLock wrapper recovers it. The depth/WG bookkeeping below then
+     * describes a lock this thread really owns. */
+    if(!lift_mutex_owned_by_current(m)) mutexLock(&m->native);
 #else
     if(ns==UINT64_MAX) rc=pthread_cond_wait(&c->native,&m->native);
     else {
@@ -188,14 +223,14 @@ static inline int lift_cond_wait_ns(LiftCond *c,LiftMutex *m,uint64_t ns) {
     return rc;
 }
 static inline void lift_cond_signal(LiftCond *c) {
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(LIFT_SYNC_KERNEL_STUB)
     condvarWakeOne(&c->native);
 #else
     if(pthread_cond_signal(&c->native)) abort();
 #endif
 }
 static inline void lift_cond_broadcast(LiftCond *c) {
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(LIFT_SYNC_KERNEL_STUB)
     condvarWakeAll(&c->native);
 #else
     if(pthread_cond_broadcast(&c->native)) abort();
