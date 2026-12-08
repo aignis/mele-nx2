@@ -246,6 +246,15 @@ private:
     boost::container::small_vector<vk::DeviceSize, 16> last_vb_host_sizes;
     boost::container::small_vector<vk::DeviceSize, 16> last_vb_host_strides;
 
+    // Per-cmdbuf index buffer cache for BindIndexBuffer
+    bool last_ib_valid{false};
+    vk::CommandBuffer last_ib_cmdbuf{VK_NULL_HANDLE};
+    u64 last_ib_tick{0};
+    VAddr last_ib_address{0};
+    u32 last_ib_size{0};
+    vk::IndexType last_ib_type{vk::IndexType::eUint16};
+    u64 last_ib_cpu_write_epoch{0};
+
     // Per-tick/cmdbuf flushed-range filter for T351 non-coherent host-imported read-only buffers
     struct FlushedRange {
         VAddr addr{};

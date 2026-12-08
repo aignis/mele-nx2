@@ -397,14 +397,33 @@ void BufferCache::BindIndexBuffer(
 
     // Bind index buffer.
     const u32 index_buffer_size = regs.num_indices * index_size;
+    const bool gpu_modified = IsRegionGpuModified(index_address, index_buffer_size);
+    const auto cmdbuf = scheduler.CommandBuffer();
+    const u64 current_tick = scheduler.CurrentTick();
+    const u64 write_epoch = cpu_write_epoch.load(std::memory_order_acquire);
+    if (!gpu_modified && last_ib_valid && cmdbuf == last_ib_cmdbuf &&
+        current_tick == last_ib_tick && index_address == last_ib_address &&
+        index_buffer_size == last_ib_size && index_type == last_ib_type &&
+        write_epoch == last_ib_cpu_write_epoch) {
+        return;
+    }
+
     const auto [vk_buffer, offset] = ObtainBuffer(index_address, index_buffer_size, false);
-    if (IsRegionGpuModified(index_address, index_buffer_size)) {
+    if (gpu_modified) {
         if (auto barrier = vk_buffer->GetBarrier(vk::AccessFlagBits2::eIndexRead,
                                                  vk::PipelineStageFlagBits2::eIndexInput)) {
             barriers.emplace_back(*barrier);
         }
+        last_ib_valid = false;
+    } else {
+        last_ib_valid = true;
+        last_ib_cmdbuf = cmdbuf;
+        last_ib_tick = current_tick;
+        last_ib_address = index_address;
+        last_ib_size = index_buffer_size;
+        last_ib_type = index_type;
+        last_ib_cpu_write_epoch = write_epoch;
     }
-    const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.bindIndexBuffer(vk_buffer->Handle(), offset, index_type);
 }
 
@@ -1646,14 +1665,33 @@ void BufferCache::BindIndexBuffer(
 
     // Bind index buffer.
     const u32 index_buffer_size = regs.num_indices * index_size;
+    const bool gpu_modified = IsRegionGpuModified(index_address, index_buffer_size);
+    const auto cmdbuf = scheduler.CommandBuffer();
+    const u64 current_tick = scheduler.CurrentTick();
+    const u64 write_epoch = cpu_write_epoch.load(std::memory_order_acquire);
+    if (!gpu_modified && last_ib_valid && cmdbuf == last_ib_cmdbuf &&
+        current_tick == last_ib_tick && index_address == last_ib_address &&
+        index_buffer_size == last_ib_size && index_type == last_ib_type &&
+        write_epoch == last_ib_cpu_write_epoch) {
+        return;
+    }
+
     const auto [vk_buffer, offset] = ObtainBuffer(index_address, index_buffer_size, false);
-    if (IsRegionGpuModified(index_address, index_buffer_size)) {
+    if (gpu_modified) {
         if (auto barrier = vk_buffer->GetBarrier(vk::AccessFlagBits2::eIndexRead,
                                                  vk::PipelineStageFlagBits2::eIndexInput)) {
             barriers.emplace_back(*barrier);
         }
+        last_ib_valid = false;
+    } else {
+        last_ib_valid = true;
+        last_ib_cmdbuf = cmdbuf;
+        last_ib_tick = current_tick;
+        last_ib_address = index_address;
+        last_ib_size = index_buffer_size;
+        last_ib_type = index_type;
+        last_ib_cpu_write_epoch = write_epoch;
     }
-    const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.bindIndexBuffer(vk_buffer->Handle(), offset, index_type);
 }
 

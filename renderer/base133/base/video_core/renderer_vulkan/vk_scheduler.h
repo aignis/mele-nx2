@@ -3,11 +3,14 @@
 
 #pragma once
 
+#include <array>
 #include <atomic>
 #include <condition_variable>
 #include <mutex>
 #include <thread>
 #include <queue>
+
+#include <boost/container/small_vector.hpp>
 
 #include "common/unique_function.h"
 #include "video_core/amdgpu/regs_color.h"
@@ -401,6 +404,33 @@ public:
         return render_pass_gen;
     }
 
+    struct ResourceBindCache {
+        vk::CommandBuffer cmdbuf{VK_NULL_HANDLE};
+        u64 tick{0};
+        vk::PipelineLayout pipeline_layout{VK_NULL_HANDLE};
+        vk::ShaderStageFlags push_const_stages{};
+        std::array<u8, 128> push_const_bytes{};
+        u32 push_const_size{0};
+        bool has_push_constants{false};
+
+        vk::PipelineBindPoint desc_bind_point{vk::PipelineBindPoint::eGraphics};
+        bool has_push_descriptors{false};
+        struct CachedWrite {
+            u32 dst_binding{};
+            u32 dst_array_element{};
+            u32 descriptor_count{};
+            vk::DescriptorType descriptor_type{};
+        };
+        boost::container::small_vector<CachedWrite, 32> desc_writes;
+        boost::container::small_vector<vk::DescriptorImageInfo, 32> image_infos;
+        boost::container::small_vector<vk::DescriptorBufferInfo, 32> buffer_infos;
+        boost::container::small_vector<vk::BufferView, 16> texel_views;
+    };
+
+    ResourceBindCache& GetResourceBindCache() noexcept {
+        return resource_bind_cache;
+    }
+
     void BindGraphicsPipeline(vk::Pipeline pipeline) {
         if (last_graphics_pipeline != pipeline) {
             last_graphics_pipeline = pipeline;
@@ -476,6 +506,7 @@ private:
     bool is_rendering = false;
     u64 render_pass_gen{1};
     vk::Pipeline last_graphics_pipeline{VK_NULL_HANDLE};
+    ResourceBindCache resource_bind_cache{};
     tracy::VkCtxScope* profiler_scope{};
 };
 
