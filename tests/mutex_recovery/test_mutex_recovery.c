@@ -1,6 +1,8 @@
 /* Host test for the T4051 svcArbitrateLock recovery:
- * a stale owner tag (closed KThread handle) must be cleared and retried once,
- * and the terminal event must name the slot/handle that left the lock held. */
+ * a stale owner tag (closed KThread handle) must be replaced in user space by the
+ * requester tag and reported, and the terminal event must name the slot/handle
+ * that left the lock held. The kernel model does NOT acquire on wait_tag 0, so a
+ * retry through the SVC is not a valid recovery. */
 #include <stdio.h>
 #include <string.h>
 #include "switch_stub.h"
@@ -20,11 +22,12 @@ static int real_calls,recovered_events,failure_events;
 static char last_event[64];
 static uint64_t last_a,last_b,last_c,last_d;
 
-/* libnx-like model: wait_tag must be the live owner (or 0 on an unlocked word). */
+/* Kernel model: wait_tag must be the live owner. Tag 0 never acquires, even on an
+ * unlocked word (that is why the old clear-then-retry-SVC recovery could not work). */
 Result __real_svcArbitrateLock(Handle wait_tag,u32 *word,Handle self){
  real_calls++;
  if(forced_error)return forced_error;
- if(wait_tag && wait_tag!=live_tag)return INVALID_HANDLE;
+ if(wait_tag==0 || wait_tag!=live_tag)return INVALID_HANDLE;
  if(*word==wait_tag){*word=self;return 0;}
  return INVALID_HANDLE;
 }
@@ -39,13 +42,20 @@ static int fails;
 
 int main(void){
  live_tag=0x11;
- /* 1: stale owner is cleared, retried once and reported with slot+handle. */
+ /* 0: the kernel does not take a mutex for wait_tag 0; the old recovery path failed here. */
+ u32 zero=0;real_calls=0;
+ Result rc=__real_svcArbitrateLock(0,&zero,SELF_TAG);
+ CHECK(rc==INVALID_HANDLE);
+ CHECK(zero==0);
+ CHECK(real_calls==1);
+
+ /* 1: stale owner is replaced in user space by requester|contention and reported. */
  u32 word=STALE_TAG;real_calls=0;recovered_events=0;
  lift_mutex_watch_acquire(&word,7,STALE_TAG);
- Result rc=__wrap_svcArbitrateLock(STALE_TAG,&word,SELF_TAG);
+ rc=__wrap_svcArbitrateLock(STALE_TAG,&word,SELF_TAG);
  CHECK(rc==0);
  CHECK(word==SELF_TAG);
- CHECK(real_calls==2);
+ CHECK(real_calls==1);
  CHECK(recovered_events==1);
  CHECK(!strcmp(last_event,"mutex_recovered"));
  CHECK(last_a==7 && last_b==STALE_TAG && last_c==SELF_TAG && last_d==(uintptr_t)&word);
@@ -55,7 +65,7 @@ int main(void){
  rc=__wrap_svcArbitrateLock(STALE_TAG,&word,SELF_TAG);
  CHECK(rc==0);
  CHECK(word==(SELF_TAG|CONTENTION));
- CHECK(real_calls==2);
+ CHECK(real_calls==1);
 
  /* 3: a live owner is untouched (normal fast-fail path of the model). */
  word=live_tag;real_calls=0;recovered_events=0;

@@ -3,11 +3,14 @@
  * is libnx's contention flag). A worker can die while still owning a LiftMutex and
  * its KThread handle is closed afterwards, so the next contender passes that dead
  * handle as wait_tag and svcArbitrateLock returns KernelError_InvalidHandle (0xE401);
- * mutexLock then svcBreaks. On exactly that result we atomically clear the stale word
- * and retry once with wait_tag 0, then emit mutex_recovered. The retained snapshot
- * also names the slot/handle that lift_mutex_watch_* last saw acquiring the mutex.
- * Any other failure keeps the old first-failure retention and lets libnx abort.
- * Frame-pointer trace is bounded and may be incomplete for frameless callers. */
+ * mutexLock then svcBreaks. On exactly that result we do in user space what libnx's
+ * uncontended fast path does (mutex.c): CAS the word to requester|bit30 and return
+ * success, then emit mutex_recovered. Re-arbitrating through the SVC with wait_tag 0
+ * is wrong: the kernel does not acquire on tag 0, it reports a bad owner again.
+ * The retained snapshot names the slot/handle that lift_mutex_watch_* last saw
+ * acquiring the mutex. Any other failure keeps the old first-failure retention and
+ * lets libnx abort. Frame-pointer trace is bounded and may be incomplete for
+ * frameless callers. */
 #include <stdint.h>
 #include <stddef.h>
 #include <errno.h>
@@ -89,15 +92,13 @@ __attribute__((noinline)) Result __wrap_svcArbitrateLock(Handle owner,u32 *mutex
  if(mutex && rc==LIFT_MUTEX_INVALID_HANDLE && owner){
   int saved=errno;
   u32 word=__atomic_load_n(mutex,__ATOMIC_ACQUIRE);
-  /* Only steal the exact stale word the caller arbitrated against. */
-  if((word&LIFT_MUTEX_TAG_MASK)==(u32)owner &&
-     __atomic_compare_exchange_n(mutex,&word,0u,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE)){
-   Result retried=__real_svcArbitrateLock(0u,mutex,requester);
-   if(R_SUCCEEDED(retried)){
-    /* Keep libnx's contention flag: if live waiters were queued on the stale
-     * owner, mutexUnlock must still reach svcArbitrateUnlock to hand off. */
-    if(word&LIFT_MUTEX_CONTENTION)__atomic_fetch_or(mutex,LIFT_MUTEX_CONTENTION,__ATOMIC_RELEASE);
-    report_recovered(mutex,owner,requester);errno=saved;return retried;
+  /* Only steal the exact stale word the caller arbitrated against. The desired
+   * value is libnx's fast-path store: requester tag plus the existing contention
+   * bit, so a queued waiter is still handed off by the next mutexUnlock. */
+  if((word&LIFT_MUTEX_TAG_MASK)==(u32)owner){
+   u32 desired=(u32)requester|(word&LIFT_MUTEX_CONTENTION);
+   if(__atomic_compare_exchange_n(mutex,&word,desired,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE)){
+    report_recovered(mutex,owner,requester);errno=saved;return 0;
    }
   }
   errno=saved;
