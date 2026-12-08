@@ -169,8 +169,41 @@ private:
 
     using BufferBindingInfo = std::tuple<VideoCore::BufferId, AmdGpu::Buffer, u64>;
     boost::container::static_vector<BufferBindingInfo, Shader::NUM_BUFFERS> buffer_bindings;
-    using ImageBindingInfo = std::pair<VideoCore::ImageId, VideoCore::TextureCache::ImageDesc>;
+    struct ImageBindingInfo {
+        VideoCore::ImageId image_id{};
+        VideoCore::TextureCache::ImageDesc desc{};
+        vk::ImageView vk_view{VK_NULL_HANDLE};
+        VideoCore::SubresourceRange range{};
+        std::array<u64, 4> tsharp_words{};
+        AmdGpu::Image tsharp{};
+        Shader::ImageResource image_desc{};
+        bool is_storage{};
+        bool has_desc{};
+    };
     boost::container::static_vector<ImageBindingInfo, Shader::NUM_IMAGES> image_bindings;
+
+    struct TexL1Entry {
+        u64 epoch{};
+        std::array<u64, 4> tsharp_words{};
+        VideoCore::ImageViewInfo view_info{};
+        VideoCore::ImageId image_id{};
+        vk::ImageView vk_image_view{VK_NULL_HANDLE};
+    };
+    static constexpr size_t TEX_L1_SETS = 128;
+    static constexpr size_t TEX_L1_WAYS = 2;
+    std::array<std::array<TexL1Entry, TEX_L1_WAYS>, TEX_L1_SETS> tex_l1_cache{};
+    std::array<u8, TEX_L1_SETS> tex_l1_next_way{};
+
+    struct SamplerL1Entry {
+        u64 epoch{};
+        std::array<u64, 2> ssharp_words{};
+        VAddr ta_bc_addr{};
+        vk::Sampler vk_sampler{VK_NULL_HANDLE};
+    };
+    static constexpr size_t SAMPLER_L1_SETS = 32;
+    static constexpr size_t SAMPLER_L1_WAYS = 2;
+    std::array<std::array<SamplerL1Entry, SAMPLER_L1_WAYS>, SAMPLER_L1_SETS> sampler_l1_cache{};
+    std::array<u8, SAMPLER_L1_SETS> sampler_l1_next_way{};
     void InvalidateRenderStateCache() noexcept {
         rs_cache.valid = false;
     }

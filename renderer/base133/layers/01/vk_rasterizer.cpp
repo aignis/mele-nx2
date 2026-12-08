@@ -908,9 +908,45 @@ void Rasterizer::BindBuffers(const Shader::Info& stage, Shader::Backend::Binding
     }
 }
 
+namespace {
+
+static_assert(sizeof(AmdGpu::Image) == 32);
+static_assert(sizeof(AmdGpu::Sampler) == 16);
+
+[[nodiscard]] inline u64 HashTexL1Key(const std::array<u64, 4>& tsharp_words,
+                                      const VideoCore::ImageViewInfo& view_info) noexcept {
+    u64 h = tsharp_words[0] ^ (tsharp_words[1] * 0x9e3779b97f4a7c15ULL) ^
+            (tsharp_words[2] * 0xbf58476d1ce4e5b9ULL) ^
+            (tsharp_words[3] * 0x94d049bb133111ebULL);
+    h ^= static_cast<u64>(view_info.type) << 1;
+    h ^= static_cast<u64>(view_info.format) << 9;
+    h ^= static_cast<u64>(view_info.range.base.level) << 21;
+    h ^= static_cast<u64>(view_info.range.extent.levels) << 27;
+    h ^= static_cast<u64>(view_info.range.base.layer) << 33;
+    h ^= static_cast<u64>(view_info.range.extent.layers) << 45;
+    h ^= static_cast<u64>(view_info.is_storage) << 63;
+    h ^= h >> 30;
+    h *= 0xbf58476d1ce4e5b9ULL;
+    h ^= h >> 27;
+    return h;
+}
+
+[[nodiscard]] inline u64 HashSamplerL1Key(const std::array<u64, 2>& ssharp_words,
+                                          VAddr ta_bc_addr) noexcept {
+    u64 h = ssharp_words[0] ^ (ssharp_words[1] * 0x9e3779b97f4a7c15ULL) ^
+            (ta_bc_addr * 0xbf58476d1ce4e5b9ULL);
+    h ^= h >> 33;
+    h *= 0xff51afd7ed558ccdULL;
+    h ^= h >> 33;
+    return h;
+}
+
+} // namespace
+
 void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindings& binding) {
     image_bindings.clear();
     const u32 first_image_idx = image_infos.size();
+    const u64 tc_epoch = texture_cache.GetEpoch();
     // For loading/storing to explicit mip levels, when no native instruction support, bind an array
     // of descriptors consecutively, 1 for each mip level. The shader can index this with LOD
     // operand.
@@ -927,7 +963,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         const auto data_fmt = tsharp.GetDataFmt();
         const auto num_fmt = tsharp.GetNumberFmt();
         if (tsharp.Address() == 0 || data_fmt == AmdGpu::DataFormat::FormatInvalid) {
-            image_bindings.emplace_back(std::piecewise_construct, std::tuple{}, std::tuple{});
+            image_bindings.emplace_back();
             image_descriptor_array_sizes.push_back(1);
             continue;
         }
@@ -939,28 +975,64 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                         "data_format={}, num_format={}",
                         tsharp.Address(), tsharp.pitch, tsharp.width, static_cast<u32>(data_fmt),
                         static_cast<u32>(num_fmt));
-            image_bindings.emplace_back(std::piecewise_construct, std::tuple{}, std::tuple{});
+            image_bindings.emplace_back();
             image_descriptor_array_sizes.push_back(1);
             continue;
         }
 
         const Shader::MipStorageFallbackMode mip_fallback_mode = image_desc.mip_fallback_mode;
         const u32 num_bindings = image_desc.NumBindings(stage);
+        const auto tsharp_words = std::bit_cast<std::array<u64, 4>>(tsharp);
+        const VideoCore::ImageViewInfo base_view_info{tsharp, image_desc};
 
         for (auto i = 0; i < num_bindings; i++) {
-            auto& [image_id, desc] = image_bindings.emplace_back(
-                std::piecewise_construct, std::tuple{}, std::tuple{tsharp, image_desc});
+            auto& entry_binding = image_bindings.emplace_back();
+            entry_binding.is_storage = image_desc.is_written;
+            entry_binding.tsharp_words = tsharp_words;
+            entry_binding.tsharp = tsharp;
+            entry_binding.image_desc = image_desc;
 
+            VideoCore::ImageViewInfo view_info = base_view_info;
             if (mip_fallback_mode == Shader::MipStorageFallbackMode::ConstantIndex) {
                 ASSERT(num_bindings == 1);
-                desc.view_info.range.base.level += image_desc.constant_mip_index;
-                desc.view_info.range.extent.levels = 1;
+                view_info.range.base.level += image_desc.constant_mip_index;
+                view_info.range.extent.levels = 1;
             } else if (mip_fallback_mode == Shader::MipStorageFallbackMode::DynamicIndex) {
-                desc.view_info.range.base.level += i;
-                desc.view_info.range.extent.levels = 1;
+                view_info.range.base.level += i;
+                view_info.range.extent.levels = 1;
+            }
+            entry_binding.range = view_info.range;
+
+            const size_t set_idx = HashTexL1Key(tsharp_words, view_info) & (TEX_L1_SETS - 1);
+            const auto& set = tex_l1_cache[set_idx];
+            bool l1_hit = false;
+            for (size_t w = 0; w < TEX_L1_WAYS; ++w) {
+                const auto& l1 = set[w];
+                if (l1.epoch == tc_epoch && l1.tsharp_words == tsharp_words &&
+                    l1.view_info == view_info) {
+                    auto& image = texture_cache.GetImage(l1.image_id);
+                    if (!image.binding.needs_rebind) {
+                        if (image.binding.is_bound) {
+                            image.binding.force_general |= image_desc.is_written;
+                        }
+                        image.binding.is_bound = 1u;
+                        T1285::Written(image.info.guest_address, image.info.guest_size);
+                        entry_binding.image_id = l1.image_id;
+                        entry_binding.vk_view = l1.vk_image_view;
+                        l1_hit = true;
+                    }
+                    break;
+                }
+            }
+            if (l1_hit) {
+                continue;
             }
 
-            image_id = texture_cache.FindImage(desc);
+            std::construct_at(&entry_binding.desc, tsharp, image_desc);
+            entry_binding.desc.view_info = view_info;
+            entry_binding.has_desc = true;
+
+            auto image_id = texture_cache.FindImage(entry_binding.desc);
             auto* image = &texture_cache.GetImage(image_id);
             if (auto depth_image_id = texture_cache.GetAssociatedDepth(*image)) {
                 // If this image has an associated depth image, it's a stencil attachment.
@@ -975,27 +1047,54 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
             }
             image->binding.is_bound = 1u;
             T1285::Written(image->info.guest_address,image->info.guest_size);
+            entry_binding.image_id = image_id;
         }
 
         image_descriptor_array_sizes.push_back(num_bindings);
     }
 
     // Second pass to re-bind images that were updated after binding
-    for (auto& [image_id, desc] : image_bindings) {
-        bool is_storage = desc.type == VideoCore::TextureCache::BindingType::Storage;
-        if (!image_id) {
+    for (auto& b : image_bindings) {
+        if (!b.image_id) {
             image_infos.emplace_back(VK_NULL_HANDLE, VK_NULL_HANDLE, vk::ImageLayout::eGeneral);
         } else {
-            if (auto& old_image = texture_cache.GetImage(image_id);
+            if (auto& old_image = texture_cache.GetImage(b.image_id);
                 old_image.binding.needs_rebind) {
                 old_image.binding = {};
-                image_id = texture_cache.FindImage(desc);
+                if (!b.has_desc) {
+                    std::construct_at(&b.desc, b.tsharp, b.image_desc);
+                    b.desc.view_info.range = b.range;
+                    b.has_desc = true;
+                }
+                b.image_id = texture_cache.FindImage(b.desc);
+                b.vk_view = VK_NULL_HANDLE;
             }
 
-            bound_images.emplace_back(image_id);
+            bound_images.emplace_back(b.image_id);
 
-            auto& image = texture_cache.GetImage(image_id);
-            auto& image_view = texture_cache.FindTexture(image_id, desc);
+            auto& image = texture_cache.GetImage(b.image_id);
+            vk::ImageView vk_view = b.vk_view;
+            if (!vk_view) {
+                if (!b.has_desc) {
+                    std::construct_at(&b.desc, b.tsharp, b.image_desc);
+                    b.desc.view_info.range = b.range;
+                    b.has_desc = true;
+                }
+                auto& image_view = texture_cache.FindTexture(b.image_id, b.desc);
+                vk_view = *image_view.image_view;
+
+                const size_t set_idx =
+                    HashTexL1Key(b.tsharp_words, b.desc.view_info) & (TEX_L1_SETS - 1);
+                const u8 way = tex_l1_next_way[set_idx];
+                tex_l1_next_way[set_idx] = (way + 1) & (TEX_L1_WAYS - 1);
+                tex_l1_cache[set_idx][way] = {
+                    .epoch = texture_cache.GetEpoch(),
+                    .tsharp_words = b.tsharp_words,
+                    .view_info = b.desc.view_info,
+                    .image_id = b.image_id,
+                    .vk_image_view = vk_view,
+                };
+            }
 
             // The image is either bound as storage in a separate descriptor or bound as render
             // target in feedback loop. Depth images are excluded because they can't be bound as
@@ -1009,39 +1108,36 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                               SelectForceGeneralAccessMask(image.binding.is_target),
                               {});
             } else {
-                if (is_storage) {
+                if (b.is_storage) {
                     image.Transit(vk::ImageLayout::eGeneral,
                                   vk::AccessFlagBits2::eShaderRead |
                                       vk::AccessFlagBits2::eShaderWrite,
-                                  desc.view_info.range);
+                                  b.range);
                 } else {
                     const auto new_layout = image.info.props.is_depth
                                                 ? vk::ImageLayout::eDepthStencilReadOnlyOptimal
                                                 : vk::ImageLayout::eShaderReadOnlyOptimal;
-                    image.Transit(new_layout, vk::AccessFlagBits2::eShaderRead,
-                                  desc.view_info.range);
+                    image.Transit(new_layout, vk::AccessFlagBits2::eShaderRead, b.range);
                 }
             }
-            image.usage.storage |= is_storage;
-            image.usage.texture |= !is_storage;
+            image.usage.storage |= b.is_storage;
+            image.usage.texture |= !b.is_storage;
 
-            image_infos.emplace_back(VK_NULL_HANDLE, *image_view.image_view,
-                                     image.backing->state.layout);
+            image_infos.emplace_back(VK_NULL_HANDLE, vk_view, image.backing->state.layout);
         }
     }
 
     u32 image_info_idx = first_image_idx;
     u32 image_binding_idx = 0;
     for (u32 array_size : image_descriptor_array_sizes) {
-        const auto& [_, desc] = image_bindings[image_binding_idx];
-        const bool is_storage = desc.type == VideoCore::TextureCache::BindingType::Storage;
+        const auto& b = image_bindings[image_binding_idx];
         auto& set_write = set_writes[set_write_index++];
         set_write.dstSet = VK_NULL_HANDLE;
         set_write.dstBinding = binding.unified;
         set_write.dstArrayElement = 0;
         set_write.descriptorCount = array_size;
         set_write.descriptorType =
-            is_storage ? vk::DescriptorType::eStorageImage : vk::DescriptorType::eSampledImage;
+            b.is_storage ? vk::DescriptorType::eStorageImage : vk::DescriptorType::eSampledImage;
         set_write.pImageInfo = &image_infos[image_info_idx];
 
         image_info_idx += array_size;
@@ -1049,6 +1145,8 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         binding.unified += array_size;
     }
 
+    const VAddr ta_bc_addr = liverpool->regs.ta_bc_base.Address();
+    const u64 sampler_epoch = texture_cache.GetEpoch();
     for (const auto& sampler : stage.samplers) {
         auto ssharp = sampler.GetSharp(stage);
         const auto sampled_image = stage.images[sampler.associated_image].GetSharp(stage);
@@ -1068,7 +1166,29 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                 ssharp.max_aniso.Assign(AmdGpu::AnisoRatio::One);
             }
         }
-        const auto vk_sampler = texture_cache.GetSampler(ssharp, liverpool->regs.ta_bc_base);
+        const auto ssharp_words = std::bit_cast<std::array<u64, 2>>(ssharp);
+        const size_t set_idx = HashSamplerL1Key(ssharp_words, ta_bc_addr) & (SAMPLER_L1_SETS - 1);
+        const auto& set = sampler_l1_cache[set_idx];
+        vk::Sampler vk_sampler = VK_NULL_HANDLE;
+        for (size_t w = 0; w < SAMPLER_L1_WAYS; ++w) {
+            const auto& l1 = set[w];
+            if (l1.epoch == sampler_epoch && l1.ssharp_words == ssharp_words &&
+                l1.ta_bc_addr == ta_bc_addr) {
+                vk_sampler = l1.vk_sampler;
+                break;
+            }
+        }
+        if (!vk_sampler) {
+            vk_sampler = texture_cache.GetSampler(ssharp, liverpool->regs.ta_bc_base);
+            const u8 way = sampler_l1_next_way[set_idx];
+            sampler_l1_next_way[set_idx] = (way + 1) & (SAMPLER_L1_WAYS - 1);
+            sampler_l1_cache[set_idx][way] = {
+                .epoch = texture_cache.GetEpoch(),
+                .ssharp_words = ssharp_words,
+                .ta_bc_addr = ta_bc_addr,
+                .vk_sampler = vk_sampler,
+            };
+        }
         image_infos.emplace_back(vk_sampler, VK_NULL_HANDLE, vk::ImageLayout::eGeneral);
         auto& set_write = set_writes[set_write_index++];
         set_write.dstSet = VK_NULL_HANDLE;
@@ -2669,9 +2789,45 @@ void Rasterizer::BindBuffers(const Shader::Info& stage, Shader::Backend::Binding
     }
 }
 
+namespace {
+
+static_assert(sizeof(AmdGpu::Image) == 32);
+static_assert(sizeof(AmdGpu::Sampler) == 16);
+
+[[nodiscard]] inline u64 HashTexL1Key(const std::array<u64, 4>& tsharp_words,
+                                      const VideoCore::ImageViewInfo& view_info) noexcept {
+    u64 h = tsharp_words[0] ^ (tsharp_words[1] * 0x9e3779b97f4a7c15ULL) ^
+            (tsharp_words[2] * 0xbf58476d1ce4e5b9ULL) ^
+            (tsharp_words[3] * 0x94d049bb133111ebULL);
+    h ^= static_cast<u64>(view_info.type) << 1;
+    h ^= static_cast<u64>(view_info.format) << 9;
+    h ^= static_cast<u64>(view_info.range.base.level) << 21;
+    h ^= static_cast<u64>(view_info.range.extent.levels) << 27;
+    h ^= static_cast<u64>(view_info.range.base.layer) << 33;
+    h ^= static_cast<u64>(view_info.range.extent.layers) << 45;
+    h ^= static_cast<u64>(view_info.is_storage) << 63;
+    h ^= h >> 30;
+    h *= 0xbf58476d1ce4e5b9ULL;
+    h ^= h >> 27;
+    return h;
+}
+
+[[nodiscard]] inline u64 HashSamplerL1Key(const std::array<u64, 2>& ssharp_words,
+                                          VAddr ta_bc_addr) noexcept {
+    u64 h = ssharp_words[0] ^ (ssharp_words[1] * 0x9e3779b97f4a7c15ULL) ^
+            (ta_bc_addr * 0xbf58476d1ce4e5b9ULL);
+    h ^= h >> 33;
+    h *= 0xff51afd7ed558ccdULL;
+    h ^= h >> 33;
+    return h;
+}
+
+} // namespace
+
 void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindings& binding) {
     image_bindings.clear();
     const u32 first_image_idx = image_infos.size();
+    const u64 tc_epoch = texture_cache.GetEpoch();
     // For loading/storing to explicit mip levels, when no native instruction support, bind an array
     // of descriptors consecutively, 1 for each mip level. The shader can index this with LOD
     // operand.
@@ -2688,7 +2844,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         const auto data_fmt = tsharp.GetDataFmt();
         const auto num_fmt = tsharp.GetNumberFmt();
         if (tsharp.Address() == 0 || data_fmt == AmdGpu::DataFormat::FormatInvalid) {
-            image_bindings.emplace_back(std::piecewise_construct, std::tuple{}, std::tuple{});
+            image_bindings.emplace_back();
             image_descriptor_array_sizes.push_back(1);
             continue;
         }
@@ -2700,28 +2856,64 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                         "data_format={}, num_format={}",
                         tsharp.Address(), tsharp.pitch, tsharp.width, static_cast<u32>(data_fmt),
                         static_cast<u32>(num_fmt));
-            image_bindings.emplace_back(std::piecewise_construct, std::tuple{}, std::tuple{});
+            image_bindings.emplace_back();
             image_descriptor_array_sizes.push_back(1);
             continue;
         }
 
         const Shader::MipStorageFallbackMode mip_fallback_mode = image_desc.mip_fallback_mode;
         const u32 num_bindings = image_desc.NumBindings(stage);
+        const auto tsharp_words = std::bit_cast<std::array<u64, 4>>(tsharp);
+        const VideoCore::ImageViewInfo base_view_info{tsharp, image_desc};
 
         for (auto i = 0; i < num_bindings; i++) {
-            auto& [image_id, desc] = image_bindings.emplace_back(
-                std::piecewise_construct, std::tuple{}, std::tuple{tsharp, image_desc});
+            auto& entry_binding = image_bindings.emplace_back();
+            entry_binding.is_storage = image_desc.is_written;
+            entry_binding.tsharp_words = tsharp_words;
+            entry_binding.tsharp = tsharp;
+            entry_binding.image_desc = image_desc;
 
+            VideoCore::ImageViewInfo view_info = base_view_info;
             if (mip_fallback_mode == Shader::MipStorageFallbackMode::ConstantIndex) {
                 ASSERT(num_bindings == 1);
-                desc.view_info.range.base.level += image_desc.constant_mip_index;
-                desc.view_info.range.extent.levels = 1;
+                view_info.range.base.level += image_desc.constant_mip_index;
+                view_info.range.extent.levels = 1;
             } else if (mip_fallback_mode == Shader::MipStorageFallbackMode::DynamicIndex) {
-                desc.view_info.range.base.level += i;
-                desc.view_info.range.extent.levels = 1;
+                view_info.range.base.level += i;
+                view_info.range.extent.levels = 1;
+            }
+            entry_binding.range = view_info.range;
+
+            const size_t set_idx = HashTexL1Key(tsharp_words, view_info) & (TEX_L1_SETS - 1);
+            const auto& set = tex_l1_cache[set_idx];
+            bool l1_hit = false;
+            for (size_t w = 0; w < TEX_L1_WAYS; ++w) {
+                const auto& l1 = set[w];
+                if (l1.epoch == tc_epoch && l1.tsharp_words == tsharp_words &&
+                    l1.view_info == view_info) {
+                    auto& image = texture_cache.GetImage(l1.image_id);
+                    if (!image.binding.needs_rebind) {
+                        if (image.binding.is_bound) {
+                            image.binding.force_general |= image_desc.is_written;
+                        }
+                        image.binding.is_bound = 1u;
+                        T1285::Written(image.info.guest_address, image.info.guest_size);
+                        entry_binding.image_id = l1.image_id;
+                        entry_binding.vk_view = l1.vk_image_view;
+                        l1_hit = true;
+                    }
+                    break;
+                }
+            }
+            if (l1_hit) {
+                continue;
             }
 
-            image_id = texture_cache.FindImage(desc);
+            std::construct_at(&entry_binding.desc, tsharp, image_desc);
+            entry_binding.desc.view_info = view_info;
+            entry_binding.has_desc = true;
+
+            auto image_id = texture_cache.FindImage(entry_binding.desc);
             auto* image = &texture_cache.GetImage(image_id);
             if (auto depth_image_id = texture_cache.GetAssociatedDepth(*image)) {
                 // If this image has an associated depth image, it's a stencil attachment.
@@ -2736,27 +2928,54 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
             }
             image->binding.is_bound = 1u;
             T1285::Written(image->info.guest_address,image->info.guest_size);
+            entry_binding.image_id = image_id;
         }
 
         image_descriptor_array_sizes.push_back(num_bindings);
     }
 
     // Second pass to re-bind images that were updated after binding
-    for (auto& [image_id, desc] : image_bindings) {
-        bool is_storage = desc.type == VideoCore::TextureCache::BindingType::Storage;
-        if (!image_id) {
+    for (auto& b : image_bindings) {
+        if (!b.image_id) {
             image_infos.emplace_back(VK_NULL_HANDLE, VK_NULL_HANDLE, vk::ImageLayout::eGeneral);
         } else {
-            if (auto& old_image = texture_cache.GetImage(image_id);
+            if (auto& old_image = texture_cache.GetImage(b.image_id);
                 old_image.binding.needs_rebind) {
                 old_image.binding = {};
-                image_id = texture_cache.FindImage(desc);
+                if (!b.has_desc) {
+                    std::construct_at(&b.desc, b.tsharp, b.image_desc);
+                    b.desc.view_info.range = b.range;
+                    b.has_desc = true;
+                }
+                b.image_id = texture_cache.FindImage(b.desc);
+                b.vk_view = VK_NULL_HANDLE;
             }
 
-            bound_images.emplace_back(image_id);
+            bound_images.emplace_back(b.image_id);
 
-            auto& image = texture_cache.GetImage(image_id);
-            auto& image_view = texture_cache.FindTexture(image_id, desc);
+            auto& image = texture_cache.GetImage(b.image_id);
+            vk::ImageView vk_view = b.vk_view;
+            if (!vk_view) {
+                if (!b.has_desc) {
+                    std::construct_at(&b.desc, b.tsharp, b.image_desc);
+                    b.desc.view_info.range = b.range;
+                    b.has_desc = true;
+                }
+                auto& image_view = texture_cache.FindTexture(b.image_id, b.desc);
+                vk_view = *image_view.image_view;
+
+                const size_t set_idx =
+                    HashTexL1Key(b.tsharp_words, b.desc.view_info) & (TEX_L1_SETS - 1);
+                const u8 way = tex_l1_next_way[set_idx];
+                tex_l1_next_way[set_idx] = (way + 1) & (TEX_L1_WAYS - 1);
+                tex_l1_cache[set_idx][way] = {
+                    .epoch = texture_cache.GetEpoch(),
+                    .tsharp_words = b.tsharp_words,
+                    .view_info = b.desc.view_info,
+                    .image_id = b.image_id,
+                    .vk_image_view = vk_view,
+                };
+            }
 
             // The image is either bound as storage in a separate descriptor or bound as render
             // target in feedback loop. Depth images are excluded because they can't be bound as
@@ -2770,39 +2989,36 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                               SelectForceGeneralAccessMask(image.binding.is_target),
                               {});
             } else {
-                if (is_storage) {
+                if (b.is_storage) {
                     image.Transit(vk::ImageLayout::eGeneral,
                                   vk::AccessFlagBits2::eShaderRead |
                                       vk::AccessFlagBits2::eShaderWrite,
-                                  desc.view_info.range);
+                                  b.range);
                 } else {
                     const auto new_layout = image.info.props.is_depth
                                                 ? vk::ImageLayout::eDepthStencilReadOnlyOptimal
                                                 : vk::ImageLayout::eShaderReadOnlyOptimal;
-                    image.Transit(new_layout, vk::AccessFlagBits2::eShaderRead,
-                                  desc.view_info.range);
+                    image.Transit(new_layout, vk::AccessFlagBits2::eShaderRead, b.range);
                 }
             }
-            image.usage.storage |= is_storage;
-            image.usage.texture |= !is_storage;
+            image.usage.storage |= b.is_storage;
+            image.usage.texture |= !b.is_storage;
 
-            image_infos.emplace_back(VK_NULL_HANDLE, *image_view.image_view,
-                                     image.backing->state.layout);
+            image_infos.emplace_back(VK_NULL_HANDLE, vk_view, image.backing->state.layout);
         }
     }
 
     u32 image_info_idx = first_image_idx;
     u32 image_binding_idx = 0;
     for (u32 array_size : image_descriptor_array_sizes) {
-        const auto& [_, desc] = image_bindings[image_binding_idx];
-        const bool is_storage = desc.type == VideoCore::TextureCache::BindingType::Storage;
+        const auto& b = image_bindings[image_binding_idx];
         auto& set_write = set_writes[set_write_index++];
         set_write.dstSet = VK_NULL_HANDLE;
         set_write.dstBinding = binding.unified;
         set_write.dstArrayElement = 0;
         set_write.descriptorCount = array_size;
         set_write.descriptorType =
-            is_storage ? vk::DescriptorType::eStorageImage : vk::DescriptorType::eSampledImage;
+            b.is_storage ? vk::DescriptorType::eStorageImage : vk::DescriptorType::eSampledImage;
         set_write.pImageInfo = &image_infos[image_info_idx];
 
         image_info_idx += array_size;
@@ -2810,6 +3026,8 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         binding.unified += array_size;
     }
 
+    const VAddr ta_bc_addr = liverpool->regs.ta_bc_base.Address();
+    const u64 sampler_epoch = texture_cache.GetEpoch();
     for (const auto& sampler : stage.samplers) {
         auto ssharp = sampler.GetSharp(stage);
         const auto sampled_image = stage.images[sampler.associated_image].GetSharp(stage);
@@ -2829,7 +3047,29 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                 ssharp.max_aniso.Assign(AmdGpu::AnisoRatio::One);
             }
         }
-        const auto vk_sampler = texture_cache.GetSampler(ssharp, liverpool->regs.ta_bc_base);
+        const auto ssharp_words = std::bit_cast<std::array<u64, 2>>(ssharp);
+        const size_t set_idx = HashSamplerL1Key(ssharp_words, ta_bc_addr) & (SAMPLER_L1_SETS - 1);
+        const auto& set = sampler_l1_cache[set_idx];
+        vk::Sampler vk_sampler = VK_NULL_HANDLE;
+        for (size_t w = 0; w < SAMPLER_L1_WAYS; ++w) {
+            const auto& l1 = set[w];
+            if (l1.epoch == sampler_epoch && l1.ssharp_words == ssharp_words &&
+                l1.ta_bc_addr == ta_bc_addr) {
+                vk_sampler = l1.vk_sampler;
+                break;
+            }
+        }
+        if (!vk_sampler) {
+            vk_sampler = texture_cache.GetSampler(ssharp, liverpool->regs.ta_bc_base);
+            const u8 way = sampler_l1_next_way[set_idx];
+            sampler_l1_next_way[set_idx] = (way + 1) & (SAMPLER_L1_WAYS - 1);
+            sampler_l1_cache[set_idx][way] = {
+                .epoch = texture_cache.GetEpoch(),
+                .ssharp_words = ssharp_words,
+                .ta_bc_addr = ta_bc_addr,
+                .vk_sampler = vk_sampler,
+            };
+        }
         image_infos.emplace_back(vk_sampler, VK_NULL_HANDLE, vk::ImageLayout::eGeneral);
         auto& set_write = set_writes[set_write_index++];
         set_write.dstSet = VK_NULL_HANDLE;
