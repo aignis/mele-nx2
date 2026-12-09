@@ -27,6 +27,13 @@ int lift_vc_submit_gfx(const LiftVcSpan *dcb_spans, uint32_t dcb_count, const Li
  int lift_vc_submit_gfx_capture(const LiftVcSpan*, uint32_t, const LiftVcSpan*, uint32_t,
                               LiftVcCapture, LiftVcRelease, void*);
 int lift_vc_present(uint32_t buffer_index, uint64_t flip_arg);
+/* T4098: presentation watermark fixed when the guest admitted the flip. The backend
+ * waits only CP batches published at or before it; UINT64_MAX keeps lift_vc_present
+ * semantics (wait every ticket pending at present entry). */
+int lift_vc_present_at(uint32_t buffer_index, uint64_t flip_arg, uint64_t wait_generation);
+/* Lock-free read of the publication watermark; safe from the guest thread (no lock,
+ * does not touch the renderer context). Returns UINT64_MAX when unavailable. */
+uint64_t lift_vc_presentation_generation(void);
 /* Value descriptor copied before admission. Callback runs exactly once, including
  * rejection/skipped FIFO work (success=0). No borrowed runtime/job pointers. */
 typedef struct {

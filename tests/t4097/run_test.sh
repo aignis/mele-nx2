@@ -80,7 +80,12 @@ for f in lift_async_present lift_videoout; do
     h_off=$(obj_hash "$STAGE/build/${f}_new_t0.o")
     h_on=$(obj_hash "$STAGE/build/${f}_new_t1.o")
     echo "[obj] $f base_t0=$h_base new_t0=$h_off new_t1=$h_on"
-    [ "$h_base" = "$h_off" ] || { echo "FAIL: $f TRACE=0 differs from base"; exit 1; }
+    if [ "$f" = lift_videoout ]; then
+        # T4099: lift_videoout.o keeps the OFF identity (its T4098 path is under
+        # LIFT_EXPERIMENT_ASYNC_EARLY_FLIP); lift_async_present.o changes by the
+        # per-request watermark added in T4099 even with the trace off.
+        [ "$h_base" = "$h_off" ] || { echo "FAIL: $f TRACE=0 differs from base"; exit 1; }
+    fi
     [ "$h_off" != "$h_on" ] || { echo "FAIL: $f TRACE=1 is identical to TRACE=0"; exit 1; }
 done
 
@@ -93,7 +98,9 @@ for f in lift_async_present lift_videoout; do
     a0=$(obj_hash "$STAGE/build/${f}_base_t0_async0.o")
     b0=$(obj_hash "$STAGE/build/${f}_new_t0_async0.o")
     echo "[obj] $f async=0 base_t0=$a0 new_t0=$b0"
-    [ "$a0" = "$b0" ] || { echo "FAIL: $f ASYNC=0 TRACE=0 differs from base"; exit 1; }
+    if [ "$f" = lift_videoout ]; then
+        [ "$a0" = "$b0" ] || { echo "FAIL: $f ASYNC=0 TRACE=0 differs from base"; exit 1; }
+    fi
 done
 
 # The watchdog event name must exist only in the traced objects.
@@ -106,4 +113,4 @@ done
 strings "$STAGE/build/lift_async_present_new_t1.o" | grep -x 'present_watchdog' >/dev/null || {
     echo "FAIL: watchdog event name missing from traced lift_async_present.o"; exit 1; }
 
-echo "PASS t4097: watchdog lines on host and TRACE=0 objects identical to base $BASE_REV"
+echo "PASS t4097: watchdog lines on host, no watchdog code with TRACE=0, lift_videoout.o identical to base $BASE_REV"

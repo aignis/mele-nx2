@@ -13,6 +13,9 @@ int lift_async_present_enabled(void);
 /* reserve -> publish -> handoff -> completion; never hold VO/bridge/API locks here. */
 int lift_async_present_submit(const LiftAsyncPresent*,LiftAsyncComplete);
 int lift_async_present_submit_ex(const LiftAsyncPresent*,LiftAsyncComplete,LiftAsyncComplete);
+/* T4098: same admission but with the publication watermark fixed when the guest
+ * admitted the flip (lift_videoout.c). UINT64_MAX == submit_ex (old behaviour). */
+int lift_async_present_submit_ex_gen(const LiftAsyncPresent*,uint64_t,LiftAsyncComplete,LiftAsyncComplete);
 void lift_async_present_complete_flip(void);
 void lift_async_present_drain(void);
 void lift_async_present_drain_all(void);

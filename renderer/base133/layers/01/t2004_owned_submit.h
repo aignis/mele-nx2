@@ -2,6 +2,7 @@
 #include "t3077_admission.h"
 #pragma once
 #include "../../../../runtime/switch/source/lift_joint_capture.h"
+#include <atomic>
 #include <deque>
 #include <memory>
 #include <span>
@@ -17,6 +18,13 @@ inline constexpr size_t MaxQueuedBytes = 64u*1024u*1024u;
 inline constexpr size_t MaxBatches = 4;
 inline constexpr unsigned MaxSpans = 256;
 
+/* T4098: monotonic publication watermark. A batch takes the next value after its
+ * ticket is published; a flip reads the counter at admission (guest thread, lock
+ * free) and waits only the FIFO prefix with generation <= that value, i.e. every
+ * batch published before the flip. Later submissions get a higher generation and
+ * are deliberately not waited (PS4 SubmitFlip semantics, #143). */
+inline std::atomic<uint64_t> publication_generation{0};
+
 // CPU command storage only. GPU resources continue to use scheduler timelines.
 template<class Gpu> class Queue {
     struct Batch {
@@ -24,6 +32,7 @@ template<class Gpu> class Queue {
         std::vector<typename Gpu::CmdBuffer> pairs;
         std::shared_ptr<void> owner;
         uint64_t ticket{};
+        uint64_t generation{};   /* T4098: assigned after SubmitOwnedGfx, monotonic */
         size_t bytes{};
     };
     std::deque<Batch> batches;
@@ -37,6 +46,24 @@ public:
         out.reserve(batches.size());
         for (const auto& b : batches) out.push_back(b.ticket);
         return out;
+    }
+    /* T4098: publication watermark read at flip admission. */
+    static uint64_t Generation() { return publication_generation.load(std::memory_order_acquire); }
+    /* FIFO prefix published at or before a flip admission. The queue is generation
+     * ordered (assigned under api_mutex in Enqueue order), so the first higher
+     * generation ends the prefix: this is exactly "submitted before the flip". */
+    std::vector<uint64_t> PendingTicketsThrough(uint64_t max_generation) const {
+        std::vector<uint64_t> out;
+        out.reserve(batches.size());
+        for (const auto& b : batches) {
+            if (b.generation > max_generation) break;
+            out.push_back(b.ticket);
+        }
+        return out;
+    }
+    /* Cheap post-wait invariant: no batch published before the flip is still queued. */
+    bool HasTicketsThrough(uint64_t max_generation) const {
+        return !batches.empty() && batches.front().generation <= max_generation;
     }
     void Retire(Gpu& gpu) {
         while (!batches.empty() && batches.front().ticket &&
@@ -111,6 +138,7 @@ public:
             }
             T3077::Record admission(batch.dcb.data(),nd,batch.ccb.data(),nc);
             batch.ticket=gpu.SubmitOwnedGfx(batch.pairs,published);
+            batch.generation=publication_generation.fetch_add(1,std::memory_order_acq_rel)+1;
             admission.Publish(batch.ticket);
             lift_joint_admit(batch.ticket);
         } catch (...) {

@@ -65,6 +65,11 @@ extern void lift_pm4_resume(void) __attribute__((weak));
 extern void lift_render_flip(int32_t buffer_index, int64_t flip_arg) __attribute__((weak));   /* lift_render_job.c */
 extern void lift_render_set_flip_addr(uint64_t addr) __attribute__((weak));
 extern void lift_render_flip_at(int32_t index,int64_t arg,uint64_t addr) __attribute__((weak));
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+/* T4098: lock-free publication watermark of the renderer queue. Weak: without the
+ * backend (or on host tests) UINT64_MAX keeps the pre-T4098 "wait what is pending". */
+extern uint64_t lift_vc_presentation_generation(void) __attribute__((weak));
+#endif
 
 /* T4052: present/async checkpoints. OFF by default: the macro expands to nothing,
  * so the flip path pays no terminal I/O; diagnostic variants rebuild with
@@ -418,7 +423,17 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
         { extern void lift_overlay_present(uint64_t); lift_overlay_present(vo_now_ns()); }
 #endif
         if(lift_pm4_resume)lift_pm4_resume();
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+        /* T4098: freeze the publication watermark at admission, before the guest
+         * can enqueue the work the early flip is meant to overlap. New batches get
+         * a higher generation, so the worker waits exactly what was submitted
+         * before this flip and nothing later (PS4 SubmitFlip semantics). */
+        const uint64_t wait_generation = early && lift_vc_presentation_generation
+                                       ? lift_vc_presentation_generation() : UINT64_MAX;
+        int rc=lift_async_present_submit_ex_gen(&p,wait_generation,async_cp_done,async_finish);
+#else
         int rc=lift_async_present_submit_ex(&p,async_cp_done,async_finish);
+#endif
         lift_mutex_lock(&g_vo_lock);
         if(rc){
             if(vo.async_inflight>0)vo.async_inflight--;

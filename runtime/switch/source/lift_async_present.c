@@ -17,6 +17,8 @@
 #endif
 #endif
 extern void lift_render_flip_at(int32_t,int64_t,uint64_t);
+/* T4098: generation-aware flip entry; weak so older host stubs keep linking. */
+extern void lift_render_flip_at_gen(int32_t,int64_t,uint64_t,uint64_t) __attribute__((weak));
 #include "lift_overlap.inc"
 #include "lift_main_waits.h"
 #if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
@@ -28,6 +30,7 @@ typedef struct {
  LiftAsyncComplete cp_done;
  LiftAsyncComplete finish;
  uint64_t overlap;
+ uint64_t wait_generation;   /* T4098: publication watermark fixed at admission */
 } LiftAsyncSlot;
 static pthread_mutex_t mutex=PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t cv=PTHREAD_COND_INITIALIZER;
@@ -118,7 +121,10 @@ static void *run(void *unused){
 #if LIFT_PRESENT_TRACE
  __atomic_store_n(&request_slot,slot.value.slot,__ATOMIC_RELAXED);
 #endif
-  lift_render_flip_at(slot.value.index,slot.value.arg,slot.value.address);
+  if(lift_render_flip_at_gen)
+   lift_render_flip_at_gen(slot.value.index,slot.value.arg,slot.value.address,slot.wait_generation);
+  else
+   lift_render_flip_at(slot.value.index,slot.value.arg,slot.value.address);
   const int rc=result;
   /* Failure/blank paths can finish without entering the backend present hook. */
   lift_async_present_handoff();
@@ -138,7 +144,7 @@ static void *run(void *unused){
  }
  pthread_mutex_unlock(&mutex);return NULL;
 }
-int lift_async_present_submit_ex(const LiftAsyncPresent *value,LiftAsyncComplete cp_done,LiftAsyncComplete finish){
+static int submit_ex_impl(const LiftAsyncPresent *value,uint64_t wait_generation,LiftAsyncComplete cp_done,LiftAsyncComplete finish){
  if(!LIFT_EXPERIMENT_ASYNC_PRESENT)return -ENOTSUP;
  if(!value || !cp_done)return -EINVAL;
  /* CP must never wait for a coordinator that waits for CP. No sync retry after publish. */
@@ -155,6 +161,7 @@ int lift_async_present_submit_ex(const LiftAsyncPresent *value,LiftAsyncComplete
  queue[q_tail].cp_done=cp_done;
  queue[q_tail].finish=finish;
  queue[q_tail].overlap=lift_overlap_id();
+ queue[q_tail].wait_generation=wait_generation;
  q_tail=(q_tail+1u)%LIFT_ASYNC_QUEUE_CAP;
  q_count++;
 #if LIFT_PRESENT_TRACE
@@ -166,8 +173,14 @@ int lift_async_present_submit_ex(const LiftAsyncPresent *value,LiftAsyncComplete
  pthread_mutex_unlock(&mutex);
  return 0;
 }
+int lift_async_present_submit_ex(const LiftAsyncPresent *value,LiftAsyncComplete cp_done,LiftAsyncComplete finish){
+ return submit_ex_impl(value,UINT64_MAX,cp_done,finish);
+}
+int lift_async_present_submit_ex_gen(const LiftAsyncPresent *value,uint64_t wait_generation,LiftAsyncComplete cp_done,LiftAsyncComplete finish){
+ return submit_ex_impl(value,wait_generation,cp_done,finish);
+}
 int lift_async_present_submit(const LiftAsyncPresent *value,LiftAsyncComplete done){
- return lift_async_present_submit_ex(value,done,NULL);
+ return submit_ex_impl(value,UINT64_MAX,done,NULL);
 }
 void lift_async_present_drain(void){
  if(!LIFT_EXPERIMENT_ASYNC_PRESENT)return;
