@@ -7464,7 +7464,7 @@
       "status": "tracked",
       "reason": null,
       "name": "src__video_core__texture_cache__texture_cache.cpp.o",
-      "flags": [
+      "extra_flags_template": [
         "-DT292_GC_TRACE=1"
       ]
     },
