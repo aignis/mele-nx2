@@ -7,7 +7,7 @@ extern "C" {
 #endif
 /* slot: guest slot of the submitting thread, kept so a completion trace names it
  * even when the callback runs on the coordinator thread. */
-typedef struct {int32_t handle,index; int64_t arg; uint64_t address,submit_tsc; int32_t slot;} LiftAsyncPresent;
+typedef struct {int32_t handle,index; int64_t arg; uint64_t address,submit_tsc; int32_t slot; int32_t early_notify;} LiftAsyncPresent;
 typedef void (*LiftAsyncComplete)(const LiftAsyncPresent*,int);
 int lift_async_present_enabled(void);
 /* reserve -> publish -> handoff -> completion; never hold VO/bridge/API locks here. */

@@ -23,6 +23,7 @@
 
 int lift_videoout_dispatch(const char *name, const uint64_t *a, uint64_t *ret);
 uint64_t lift_videoout_test_tsc(void) { return 0x1234ull; }
+extern int lift_videoout_test_early_override;   /* T4091 host seam in lift_videoout.c */
 
 uint8_t *guest;
 static uint64_t heap_ptr = 0x100000ull;
@@ -192,6 +193,69 @@ static void test_off_default(void) {
     assert(vo_call("sceVideoOutClose", h, 0, 0, 0, 0, 0, 0) == VO_OK);
     lift_async_present_close();
     puts("PASS test_off_default");
+}
+
+/* T4091: the early decision is per request. Register/Unregister drain, so
+ * buf_count (and thus the cap rule) cannot change between two overlapping
+ * admissions; the host seam forces A's decision to 0 and B's to 1 while both are
+ * in flight. A's completion must take its own deferred path (pending--,
+ * flip_count++, VO_EV_FLIP). Before the fix it read vo.async_early_notify (=1,
+ * written by B's admit) and skipped all three. */
+static void test_early_notify_per_request(void) {
+    const uint64_t ATTR = 0x7000, ADDRS = 0x8000, STATUS = 0x9000, OUT = 0xA000;
+    s32(ATTR + 0, 0x80000000u); s32(ATTR + 12, 1920); s32(ATTR + 16, 1080); s32(ATTR + 20, 1920);
+    s64(ADDRS, 0xb520000); s64(ADDRS + 8, 0xb520000 + 1920ull * 1080 * 4);
+    uint64_t h = vo_call("sceVideoOutOpen", 0xff, 0, 0, 0, 0, 0, 0);
+    assert(h == 1);
+    assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 2, ATTR, 0, 0) == 0);
+    assert(vo_call("sceVideoOutGetBufferLabelAddress", h, OUT, 0, 0, 0, 0, 0) == 16);
+    uint64_t labels = g64(OUT);
+    assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
+    uint64_t base_flips = g64(STATUS + 0);
+    atomic_store(&flip_events, 0);
+
+    pthread_mutex_lock(&render_mu);
+    hold_render = 1; hold_output = 0; use_split_complete = 0; render_sleep_us = 0;
+    int before_enter = render_entered;
+    pthread_mutex_unlock(&render_mu);
+
+    /* A: decision forced to 0; VO_EV_FLIP/flip_count/current_buffer wait for completion. */
+    lift_videoout_test_early_override = 0;
+    assert(vo_call("sceVideoOutSubmitFlip", h, 0, 1, 300, 0, 0, 0) == VO_OK);
+    pthread_mutex_lock(&render_mu);
+    while (render_entered == before_enter) pthread_cond_wait(&render_cv, &render_mu);
+    pthread_mutex_unlock(&render_mu);
+    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 1);
+
+    /* B: decision forced to 1 while A (decision 0) is still in flight. */
+    lift_videoout_test_early_override = 1;
+    assert(vo_call("sceVideoOutSubmitFlip", h, 1, 1, 301, 0, 0, 0) == VO_OK);
+    lift_videoout_test_early_override = -1;
+
+    pthread_mutex_lock(&render_mu);
+    hold_render = 0;
+    pthread_cond_broadcast(&render_cv);
+    pthread_mutex_unlock(&render_mu);
+
+    /* Drain both presents and check each one advanced status/events exactly once. */
+    assert(vo_call("sceVideoOutSubmitChangeBufferAttribute", h, 0, ATTR, 0, 0, 0, 0) == VO_OK);
+    assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
+    assert(g64(STATUS + 0) == base_flips + 2);
+    assert(g32(STATUS + 48) == 0 && g32(STATUS + 52) == 0);
+    assert(atomic_load(&flip_events) == 2);
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+    assert(g32(STATUS + 56) == 0);                    /* A's completion is the last status write */
+    assert(atomic_load(&last_event_arg) == 300);      /* A's deferred VO_EV_FLIP arrived */
+#else
+    assert(g32(STATUS + 56) == 1);                    /* B completes last */
+    assert(atomic_load(&last_event_arg) == 301);
+#endif
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 0);
+
+    assert(vo_call("sceVideoOutUnregisterBuffers", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+    assert(vo_call("sceVideoOutClose", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+    puts("PASS test_early_notify_per_request");
 }
 
 static void test_async_overlap(void) {
@@ -497,6 +561,9 @@ static void test_async_overlap(void) {
     assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 2, ATTR, 0, 0) == 0);
     assert(vo_call("sceVideoOutSubmitFlip", h, 0, 1, 7777, 0, 0, 0) == VO_OK);
     assert(vo_call("sceVideoOutClose", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+
+    /* T4091: per-request early flag with two presents in flight (cap changes mid-flight). */
+    test_early_notify_per_request();
 
     /* 6. Shutdown close + overlap dump clean. */
     lift_async_present_close();

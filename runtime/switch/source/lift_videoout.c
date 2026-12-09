@@ -47,6 +47,10 @@ extern int lift_vc_active;
 
 #ifdef LIFT_VIDEOOUT_TEST
 extern uint8_t *guest;
+/* Host-test seam: -1 keeps the cap rule. A test sets 0/1 to hold two presents
+ * with different early decisions in flight at once (Register/Unregister drain,
+ * so buf_count cannot change between two overlapping admissions). */
+int lift_videoout_test_early_override = -1;
 #define VO_GUEST_SIZE (64ull * 1024ull * 1024ull)
 #else
 #include "lift_guest_arena.h"
@@ -326,7 +330,16 @@ static int async_failed;
 static void async_cp_done(const LiftAsyncPresent *p,int rc) {
  uint64_t frame=0;
  lift_mutex_lock(&g_vo_lock);
+ /* T4091: the early decision belongs to the request, not to the port. With more
+  * than one present in flight the completion of request A must not read the flag
+  * another request B overwrote at admission. vo.async_early_notify stays as
+  * telemetry (last admitted request) and is no longer read for control flow.
+  * Compiled only with the experiment on so the OFF object is unchanged. */
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+ const int early=p->early_notify;
+#else
  const int early=vo.async_early_notify;
+#endif
 #if LIFT_PRESENT_TRACE
  frame=vo.flip_count+(early?0:1);
 #endif
@@ -382,14 +395,22 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
             cap=vo.buf_count>1?(vo.buf_count>VO_BUFFERS?VO_BUFFERS:vo.buf_count):1;
         }
         if(waited){lift_main_waits_leave(&mw);lift_overlap_event(OV_DRAIN_END,0);}
+#ifdef LIFT_VIDEOOUT_TEST
+        const int early=LIFT_EXPERIMENT_ASYNC_EARLY_FLIP &&
+                        (lift_videoout_test_early_override >= 0 ? lift_videoout_test_early_override : cap>=2);
+#else
         const int early=LIFT_EXPERIMENT_ASYNC_EARLY_FLIP && cap>=2;
+#endif
         LiftAsyncPresent p={handle,index,arg,index>=0?vo.slot_addr[index]:0,vo_tsc(),
 #if LIFT_PRESENT_TRACE
                             PRESENT_SLOT()
 #endif
                            };
         vo.async_inflight++;
-        vo.async_early_notify=early;
+        vo.async_early_notify=early;   /* telemetry only: last admit; never read for control flow */
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+        p.early_notify=early;          /* T4091: this request completes with its own decision */
+#endif
         if(index>=0){vo.async_inflight_mask|=(1u<<(unsigned)index);label_set(index,1);}
         vo.flip_pending_num++;vo.gc_queue_num++;
         lift_mutex_unlock(&g_vo_lock);lift_sync_assert_unlocked();
