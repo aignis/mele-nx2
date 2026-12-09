@@ -32,10 +32,11 @@ def main():
                          'lift_async_present.c and tile_manager.cpp')
     ap.add_argument('--early-flip', action='store_true',
                     help='Add -DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1 only to lift_videoout.c')
-    ap.add_argument('--cp-prof', choices=['on', 'off'], default='on',
-                    help='Enable T8::CpProf by default; the -DT8_CP_PROF_DEFAULT=1 '
-                         'flag is local to backend.cpp.o, the only unit that reads it')
-    ap.add_argument('--variant', choices=['control', 'async', 'async-mw', 'no-shader-import', 'diag-main-cpu'], default='control')
+    ap.add_argument('--cp-prof', choices=['on', 'off'], default='off',
+                    help='Enable T8::CpProf; the -DT8_CP_PROF_DEFAULT=1 flag is local '
+                         'to backend.cpp.o, the only unit that reads it (default: off; '
+                         'the --variant cp-prof batch enables it explicitly)')
+    ap.add_argument('--variant', choices=['control', 'async', 'async-mw', 'no-shader-import', 'diag-main-cpu', 'cp-prof'], default='control')
     ap.add_argument('--object-cache-dir', type=Path)
     ap.add_argument('--no-object-cache', action='store_true')
     a = ap.parse_args()
@@ -114,9 +115,10 @@ def main():
         present_trace_unit = a.present_trace and path.name in ['lift_videoout.c', 'lift_async_present.c', 'tile_manager.cpp']
         early_flip_unit = a.early_flip and path.name == 'lift_videoout.c'
         async_mw_unit = a.variant == 'async-mw' and (async_unit or diag_main_cpu_unit or path.name in overlap_files)
-        cp_prof_unit = a.cp_prof == 'on' and row.get('name') == 'backend.cpp.o'
+        cp_prof_variant = a.variant == 'cp-prof'
+        cp_prof_unit = (a.cp_prof == 'on' or cp_prof_variant) and row.get('name') == 'backend.cpp.o'
         unit_name = 'lift_async_present_on.o' if async_unit else row.get('name', path.name)
-        suffix = '#async-mw' if async_mw_unit else ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ('#diag-main-cpu' if diag_main_cpu_unit else '')))
+        suffix = '#async-mw' if async_mw_unit else ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ('#diag-main-cpu' if diag_main_cpu_unit else ('#cp-prof' if cp_prof_variant and cp_prof_unit else ''))))
         object_key = source + suffix
         obj = b/'objects'/(hashlib.sha256(object_key.encode()).hexdigest()[:16]+'.o')
         obj.parent.mkdir(exist_ok=True); dep = obj.with_suffix('.d'); receipt = obj.with_suffix('.receipt.json')
