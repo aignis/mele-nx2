@@ -5,6 +5,7 @@
 #include "candidate115.h"
 #include "t487_gpu_passes.h"
 #include "t8_diag_switches.h"
+#include "t8_cp_scope_prof.h"
 #ifndef __SWITCH__
 #include <atomic>
 extern "C" { std::atomic<uint64_t> t450_gpu_dirty_marks{0}; }
@@ -138,6 +139,7 @@ void TextureCache::MarkAsMaybeDirty(ImageId image_id, Image& image) {
 }
 
 void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
+    T8_CP_PROF_SCOPE(TextureCache_InvalidateMemory);
     std::scoped_lock lock{mutex};
     const auto pages_start = PageManager::GetPageAddr(addr);
     const auto pages_end = PageManager::GetNextPageAddr(addr + size - 1);
@@ -535,6 +537,7 @@ ImageId TextureCache::ExpandImage(const ImageInfo& info, ImageId image_id) {
 }
 
 ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
+    T8_CP_PROF_SCOPE(TextureCache_FindImage);
     const auto& info = desc.info;
     ASSERT(info.guest_address != 0);
 
@@ -668,6 +671,7 @@ ImageId TextureCache::FindImageFromRange(VAddr address, size_t size, bool ensure
 }
 
 ImageView& TextureCache::FindTexture(ImageId image_id, const ImageDesc& desc) {
+    T8_CP_PROF_SCOPE(TextureCache_FindTexture);
     Image& image = slot_images[image_id];
     if (desc.type == BindingType::Storage) {
         image.flags |= ImageFlagBits::GpuModified;
@@ -682,6 +686,7 @@ ImageView& TextureCache::FindTexture(ImageId image_id, const ImageDesc& desc) {
 }
 
 ImageView& TextureCache::FindRenderTarget(ImageId image_id, const ImageDesc& desc) {
+    T8_CP_PROF_SCOPE(TextureCache_FindRenderTarget);
     Image& image = slot_images[image_id];
     image.flags |= ImageFlagBits::GpuModified;
     if (readback_linear_images && (!image.info.props.is_tiled || image.info.size.width <= 8)) {
@@ -708,6 +713,7 @@ ImageView& TextureCache::FindRenderTarget(ImageId image_id, const ImageDesc& des
 }
 
 ImageView& TextureCache::FindDepthTarget(ImageId image_id, const ImageDesc& desc) {
+    T8_CP_PROF_SCOPE(TextureCache_FindDepthTarget);
     Image& image = slot_images[image_id];
     image.flags |= ImageFlagBits::GpuModified;
     image.usage.depth_target = 1u;
@@ -763,6 +769,7 @@ bool TextureCache::HasGpuModifiedImageInRegion(VAddr addr, size_t size) {
 }
 
 void TextureCache::RefreshImage(Image& image) {
+    T8_CP_PROF_SCOPE(TextureCache_RefreshImage);
     T3157::Scope scope(T3157::Textures);
     // Stencil is tracked by a proxy image because guest depth and stencil have
     // separate allocations. Buffer writes must refresh only its associated aspect.
@@ -1248,6 +1255,7 @@ void TextureCache::GarbageCollectSamplers() {
 }
 
 void TextureCache::RunGarbageCollector() {
+    T8_CP_PROF_SCOPE(TextureCache_RunGarbageCollector);
     SCOPE_EXIT {
         ++gc_tick;
     };
@@ -1433,6 +1441,7 @@ void TextureCache::MarkAsMaybeDirty(ImageId image_id, Image& image) {
 }
 
 void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
+    T8_CP_PROF_SCOPE(TextureCache_InvalidateMemory);
     std::scoped_lock lock{mutex};
     const auto pages_start = PageManager::GetPageAddr(addr);
     const auto pages_end = PageManager::GetNextPageAddr(addr + size - 1);
@@ -1823,6 +1832,7 @@ ImageId TextureCache::ExpandImage(const ImageInfo& info, ImageId image_id) {
 }
 
 ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
+    T8_CP_PROF_SCOPE(TextureCache_FindImage);
     const auto& info = desc.info;
     ASSERT(info.guest_address != 0);
 
@@ -1940,6 +1950,7 @@ ImageId TextureCache::FindImageFromRange(VAddr address, size_t size, bool ensure
 }
 
 ImageView& TextureCache::FindTexture(ImageId image_id, const ImageDesc& desc) {
+    T8_CP_PROF_SCOPE(TextureCache_FindTexture);
     Image& image = slot_images[image_id];
     if (desc.type == BindingType::Storage) {
         image.flags |= ImageFlagBits::GpuModified;
@@ -1954,6 +1965,7 @@ ImageView& TextureCache::FindTexture(ImageId image_id, const ImageDesc& desc) {
 }
 
 ImageView& TextureCache::FindRenderTarget(ImageId image_id, const ImageDesc& desc) {
+    T8_CP_PROF_SCOPE(TextureCache_FindRenderTarget);
     Image& image = slot_images[image_id];
     image.flags |= ImageFlagBits::GpuModified;
     if (readback_linear_images && (!image.info.props.is_tiled || image.info.size.width <= 8)) {
@@ -1980,6 +1992,7 @@ ImageView& TextureCache::FindRenderTarget(ImageId image_id, const ImageDesc& des
 }
 
 ImageView& TextureCache::FindDepthTarget(ImageId image_id, const ImageDesc& desc) {
+    T8_CP_PROF_SCOPE(TextureCache_FindDepthTarget);
     Image& image = slot_images[image_id];
     image.flags |= ImageFlagBits::GpuModified;
     image.usage.depth_target = 1u;
@@ -2035,6 +2048,7 @@ bool TextureCache::HasGpuModifiedImageInRegion(VAddr addr, size_t size) {
 }
 
 void TextureCache::RefreshImage(Image& image) {
+    T8_CP_PROF_SCOPE(TextureCache_RefreshImage);
     T3157::Scope scope(T3157::Textures);
     // Stencil is tracked by a proxy image because guest depth and stencil have
     // separate allocations. Buffer writes must refresh only its associated aspect.
@@ -2503,6 +2517,7 @@ void TextureCache::GarbageCollectSamplers() {
 }
 
 void TextureCache::RunGarbageCollector() {
+    T8_CP_PROF_SCOPE(TextureCache_RunGarbageCollector);
     SCOPE_EXIT {
         ++gc_tick;
     };

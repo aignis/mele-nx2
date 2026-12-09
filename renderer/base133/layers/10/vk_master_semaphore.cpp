@@ -3,6 +3,7 @@
 #include "journal115.h"
 #include "t272_stage_diag.h"
 #include "t63_submit_gate.h"
+#include "t8_cp_scope_prof.h"
 // SPDX-FileCopyrightText: Copyright 2020 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -40,6 +41,7 @@ MasterSemaphore::MasterSemaphore(const Instance& instance_) : instance{instance_
 MasterSemaphore::~MasterSemaphore() = default;
 
 void MasterSemaphore::Refresh() {
+    T8_CP_PROF_SCOPE(MasterSemaphore_Refresh);
     u64 this_tick{};
     u64 counter{};
     do {
@@ -68,6 +70,7 @@ void MasterSemaphore::Wait(u64 tick) {
 }
 
 vk::Result MasterSemaphore::Wait(u64 tick, u64 timeout_ns) {
+    T8_CP_PROF_SCOPE(MasterSemaphore_Wait);
     if (IsFree(tick)) { T63::Result(0); return vk::Result::eSuccess; }
     Refresh();
     if (IsFree(tick)) { T63::Result(0); return vk::Result::eSuccess; }

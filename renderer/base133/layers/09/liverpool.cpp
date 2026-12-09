@@ -3,6 +3,7 @@
 #include "t3018_profile.h"
 #include "t2736_hooks.h"
 #include "candidate115.h"
+#include "t8_cp_scope_prof.h"
 #ifdef T8_DRAIN_TEST
 #include <chrono>
 #include <cstdlib>
@@ -88,7 +89,7 @@ static const char* acb_task_name[] = NAME_ARRAY(ACB_TASK, MAX_NAMES);
     FIBER_EXIT;                                                                                    \
     { auto r0p_parent = T3018::Pause();                                                         \
     T3018::Enter(r0p_parent.ticket,T2736::Id(task.handle.address()));                                                                        \
-    task.handle.resume();                                                                          \
+    { T8_CP_PROF_SCOPE(Liverpool_ProcessCeStep); task.handle.resume(); }                                                                          \
     T3018::Leave(); T3018::Resume(r0p_parent); }                                                                          \
     FIBER_ENTER(name);
 
@@ -128,6 +129,7 @@ Liverpool::~Liverpool() {
 }
 
 void Liverpool::ProcessCommands() {
+    T8_CP_PROF_SCOPE(Liverpool_ProcessCommands);
     if (num_commands.load(std::memory_order_relaxed) == 0) [[likely]] {
         return;
     }
@@ -150,6 +152,7 @@ void Liverpool::ProcessCommands() {
 void Liverpool::Process(std::stop_token stoken) {
     Common::SetCurrentThreadName("shadPS4:GpuCommandProcessor");
     gpu_id = std::this_thread::get_id();
+    T8::CpProf::BindCpThread();
 
     bool capture_open = false;
     while (!stoken.stop_requested()) {
@@ -192,7 +195,10 @@ void Liverpool::Process(std::stop_token stoken) {
             T3018::Leave(); // Close before r0p_ticket mutates the profiling context.
             T3018::Enter(r0p_ticket(T2736::Id(task.address())),T2736::Id(task.address()));
             T2736::Enter(this,task.address(),static_cast<unsigned>(curr_qid));
-            task.resume();
+            {
+                T8::CpProf::Scope _t8_cp_step(curr_qid == 0 ? T8::CpProf::ID_Liverpool_ProcessGfxStep : T8::CpProf::ID_Liverpool_ProcessComputeStep);
+                task.resume();
+            }
             T2736::Leave(this,task.address());
             T3018::Leave();
 
@@ -1587,7 +1593,7 @@ static const char* acb_task_name[] = NAME_ARRAY(ACB_TASK, MAX_NAMES);
     FIBER_EXIT;                                                                                    \
     { auto r0p_parent = T3018::Pause();                                                         \
     T3018::Enter(r0p_parent.ticket,T2736::Id(task.handle.address()));                                                                        \
-    task.handle.resume();                                                                          \
+    { T8_CP_PROF_SCOPE(Liverpool_ProcessCeStep); task.handle.resume(); }                                                                          \
     T3018::Leave(); T3018::Resume(r0p_parent); }                                                                          \
     FIBER_ENTER(name);
 
@@ -1627,6 +1633,7 @@ Liverpool::~Liverpool() {
 }
 
 void Liverpool::ProcessCommands() {
+    T8_CP_PROF_SCOPE(Liverpool_ProcessCommands);
     if (num_commands.load(std::memory_order_relaxed) == 0) [[likely]] {
         return;
     }
@@ -1649,6 +1656,7 @@ void Liverpool::ProcessCommands() {
 void Liverpool::Process(std::stop_token stoken) {
     Common::SetCurrentThreadName("shadPS4:GpuCommandProcessor");
     gpu_id = std::this_thread::get_id();
+    T8::CpProf::BindCpThread();
 
     bool capture_open = false;
     while (!stoken.stop_requested()) {

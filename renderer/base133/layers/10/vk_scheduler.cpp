@@ -9,6 +9,7 @@ extern "C" void t33_submit(uint64_t,unsigned);
 extern "C" void t33_fatal(const char*,int32_t);
 #endif
 #include "t8_frame_profile.h"
+#include "t8_cp_scope_prof.h"
 #include "t487_gpu_passes.h"
 #include <unordered_map>
 #ifdef __SWITCH__
@@ -262,6 +263,7 @@ Scheduler::~Scheduler() {
 }
 
 void Scheduler::BeginRendering(const RenderState& new_state) {
+    T8_CP_PROF_SCOPE(Scheduler_BeginRendering);
     if (is_rendering && render_state == new_state) {
         return;
     }
@@ -320,6 +322,7 @@ void Scheduler::BeginRendering(const RenderState& new_state) {
 }
 
 void Scheduler::EndRendering() {
+    T8_CP_PROF_SCOPE(Scheduler_EndRendering);
     if (!is_rendering) {
         return;
     }
@@ -332,6 +335,7 @@ void Scheduler::EndRendering() {
 }
 
 void Scheduler::Flush(SubmitInfo& info) {
+    T8_CP_PROF_SCOPE(Scheduler_Flush);
     // When flushing, we only send data to the driver; no waiting is necessary.
     SubmitExecution(info);
 }
@@ -342,6 +346,7 @@ void Scheduler::Flush() {
 }
 
 void Scheduler::Finish() {
+    T8_CP_PROF_SCOPE(Scheduler_Finish);
     T8::Profile::CountFinish();
     T8::Profile::Scope frame_finish{T8::Profile::finish};
     // When finishing, we need to wait for the submission to have executed on the device.
@@ -373,6 +378,7 @@ void Scheduler::PopPendingOperations() {
 }
 
 void Scheduler::PopPendingOperationsCached() {
+    T8_CP_PROF_SCOPE(Scheduler_PopPendingOperationsCached);
     std::unique_lock lk(pending_ops_mutex);
     T249::OnPop();
     T249::CallbackScope callback_scope;
@@ -383,6 +389,7 @@ void Scheduler::PopPendingOperationsCached() {
 }
 
 void Scheduler::AllocateWorkerCommandBuffers() {
+    T8_CP_PROF_SCOPE(Scheduler_AllocateWorkerCommandBuffers);
     const vk::CommandBufferBeginInfo begin_info = {
         .flags = vk::CommandBufferUsageFlagBits::eOneTimeSubmit,
     };
@@ -406,6 +413,8 @@ void Scheduler::AllocateWorkerCommandBuffers() {
 }
 
 void Scheduler::SubmitExecution(SubmitInfo& info) {
+    T8_CP_PROF_SCOPE(Scheduler_SubmitExecution);
+    T8::CpProf::RecordSubmit();
     ++T8::Profile::submits;
     std::scoped_lock lk{submit_mutex};
     T249::SubmitScope submit_scope;
@@ -457,7 +466,7 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     ASSERT_MSG(T351::FlushPending(flushed_ranges),"host arena batch flush failed");
 #endif
     vk::Result submit_result;
-    { T8::Profile::CpScope timer{T8::Profile::cp_submit_ns}; submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence); }
+    { T8::Profile::CpScope timer{T8::Profile::cp_submit_ns}; T8_CP_PROF_SCOPE(Scheduler_VulkanQueueSubmit); submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence); }
 #if ME1_HOST_IMPORT_BUFFERS
     TerminalGPU::Error("gpu.submit",int(submit_result));
     if (submit_result == vk::Result::eSuccess) T351::Submitted();
@@ -811,6 +820,7 @@ Scheduler::~Scheduler() {
 }
 
 void Scheduler::BeginRendering(const RenderState& new_state) {
+    T8_CP_PROF_SCOPE(Scheduler_BeginRendering);
     if (is_rendering && render_state == new_state) {
         return;
     }
@@ -868,6 +878,7 @@ void Scheduler::BeginRendering(const RenderState& new_state) {
 }
 
 void Scheduler::EndRendering() {
+    T8_CP_PROF_SCOPE(Scheduler_EndRendering);
     if (!is_rendering) {
         return;
     }
@@ -878,6 +889,7 @@ void Scheduler::EndRendering() {
 }
 
 void Scheduler::Flush(SubmitInfo& info) {
+    T8_CP_PROF_SCOPE(Scheduler_Flush);
     // When flushing, we only send data to the driver; no waiting is necessary.
     SubmitExecution(info);
 }
@@ -888,6 +900,7 @@ void Scheduler::Flush() {
 }
 
 void Scheduler::Finish() {
+    T8_CP_PROF_SCOPE(Scheduler_Finish);
     T8::Profile::CountFinish();
     T8::Profile::Scope frame_finish{T8::Profile::finish};
     // When finishing, we need to wait for the submission to have executed on the device.
@@ -913,6 +926,7 @@ void Scheduler::PopPendingOperations() {
 }
 
 void Scheduler::PopPendingOperationsCached() {
+    T8_CP_PROF_SCOPE(Scheduler_PopPendingOperationsCached);
     std::unique_lock lk(pending_ops_mutex);
     while (!pending_ops.empty() && master_semaphore.IsFree(pending_ops.front().gpu_tick)) {
         pending_ops.front().callback();
@@ -921,6 +935,7 @@ void Scheduler::PopPendingOperationsCached() {
 }
 
 void Scheduler::AllocateWorkerCommandBuffers() {
+    T8_CP_PROF_SCOPE(Scheduler_AllocateWorkerCommandBuffers);
     const vk::CommandBufferBeginInfo begin_info = {
         .flags = vk::CommandBufferUsageFlagBits::eOneTimeSubmit,
     };
@@ -944,6 +959,8 @@ void Scheduler::AllocateWorkerCommandBuffers() {
 }
 
 void Scheduler::SubmitExecution(SubmitInfo& info) {
+    T8_CP_PROF_SCOPE(Scheduler_SubmitExecution);
+    T8::CpProf::RecordSubmit();
     ++T8::Profile::submits;
     std::scoped_lock lk{submit_mutex};
     const u64 signal_value = master_semaphore.NextTick();
