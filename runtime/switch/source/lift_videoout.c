@@ -734,3 +734,16 @@ int lift_videoout_dispatch_op(unsigned operation,const char *name,const uint64_t
  if(diag_flip)lift_overlap_return(*ret);
  return handled;
 }
+
+#if LIFT_PRESENT_TRACE
+/* T4097: read-only snapshot for the async-present watchdog thread (lift_async_present.c).
+ * No lock and no GPU call on purpose: a stopped CP may hold g_vo_lock forever and the
+ * line still has to say whether the process is alive. Racy by design, diagnostic only. */
+void lift_videoout_present_trace(uint64_t *flips,uint64_t *pending,uint64_t *inflight,uint64_t *mask)
+{
+ *flips=__atomic_load_n(&vo.flip_count,__ATOMIC_RELAXED);
+ *pending=(uint64_t)(uint32_t)__atomic_load_n(&vo.flip_pending_num,__ATOMIC_RELAXED);
+ *inflight=(uint64_t)(uint32_t)__atomic_load_n(&vo.async_inflight,__ATOMIC_RELAXED);
+ *mask=(uint64_t)__atomic_load_n(&vo.async_inflight_mask,__ATOMIC_RELAXED);
+}
+#endif
