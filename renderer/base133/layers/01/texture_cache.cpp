@@ -1137,7 +1137,6 @@ void TextureCache::GarbageCollectImages() {
     const auto read_budget=[&] {
         ASSERT_MSG(t514_budget_snapshot(1,sizeof(budget),&budget)==0 && budget.initialized,
                    "T1406 admission snapshot unavailable");
-        total_used_memory=T292::BlockBytes(instance.GetAllocator());
     };
     read_budget();
     const auto all=Recovery1403::Compute(budget.total_limit,mode);
