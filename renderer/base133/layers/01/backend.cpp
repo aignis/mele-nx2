@@ -95,8 +95,22 @@ extern "C" __attribute__((noinline)) bool t488_present_requires_finish(unsigned 
 }
 #include "t8_invalidation_queue.h"
 #include "t8_frame_profile.h"
+#define T8_CP_PROF_DEFINE_STATE
+#include "t8_cp_scope_prof.h"
 #include "t487_gpu_passes.h"
 #include "t400_metrics.h"
+#include <fcntl.h>
+#include <unistd.h>
+#ifndef T8_CP_PROF_DEFAULT
+#define T8_CP_PROF_DEFAULT 0
+#endif
+extern "C" {
+int lift_session_path(char* out, size_t capacity, const char* name) __attribute__((weak));
+const char* lift_session_build(void) __attribute__((weak));
+const char* lift_session_run(void) __attribute__((weak));
+int lift_session_append_profile(const char* data, unsigned long size, int final) __attribute__((weak));
+}
+extern "C" void t8_cp_prof_finalize_and_emit(void);
 #include "t8_shutdown_guard.h"
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
@@ -493,6 +507,18 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
   VA1354::FreezeGuard("sdmc:/switch/me1-sparse-guard.cfg");
   Candidate115::Freeze("sdmc:/switch/me1-115-a.cfg", "sdmc:/switch/me1-115-b.cfg");
   Candidate115::Evidence("115 copy frozen enabled=%u default=OFF robustness2=exact104\n",unsigned(T1285::enabled));
+  {
+    bool cp_prof_on = (T8_CP_PROF_DEFAULT != 0);
+    if (!cp_prof_on) {
+      if (std::FILE* f = std::fopen("sdmc:/switch/me1-cp-prof.cfg", "r")) {
+        char c = 0;
+        const size_t n = std::fread(&c, 1, 1, f);
+        std::fclose(f);
+        if (n == 1 && (c == '1' || c == 'y' || c == 'Y')) { cp_prof_on = true; }
+      }
+    }
+    T8::CpProf::SetEnabled(cp_prof_on);
+  }
   next->gpu=std::make_unique<AmdGpu::Liverpool>();next->gpu->ReserveCopyBufferSpace();next->gpu->SetVoPort(&next->port);
   next->instance=std::make_unique<Vulkan::Instance>(next->window,0,false,false);
   {
@@ -719,7 +745,7 @@ extern "C" int lift_vc_profile_error_snapshot(LiftVcProfileError* out){
  return out && T8::Profile::snapshots.ReadError(*out);
 }
 extern "C" int lift_capture_present_trace_adopt(){std::lock_guard g(T3059::mutex);T3059::capture_tracked=true;return lift_capture_io_adopt(T3059::file);}
-extern "C" void lift_vc_present_mark(){T3059::Mark();}
+extern "C" void lift_vc_present_mark(){T3059::Mark();T8::CpProf::Reset();}
 extern "C" void lift_vc_present_close(){T3059::Close();}
 extern "C" int lift_vc_present_boundary(uint64_t* id){return id && T3059::Boundary(id);}
 extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot* out){return out && T8::Profile::snapshots.ReadPresent(*out);}
@@ -731,6 +757,7 @@ extern "C" void lift_vc_shutdown_set_fatal_sink(LiftVcShutdownFatalSink sink,voi
 extern "C" int lift_vc_shutdown_snapshot(LiftVcShutdownStatus* out){return out&&T8::Profile::snapshots.ReadShutdown(*out);}
 extern "C" void lift_vc_shutdown(){
  std::lock_guard serial(presentation_mutex);
+ t8_cp_prof_finalize_and_emit();
  T3059::Stop();
  LiftVcShutdownStatus shutdown{};
  {ApiLock lock(api_mutex);
@@ -833,3 +860,66 @@ extern "C" void t497_cp_counters(uint64_t* dst, size_t count) {
 }
 
 extern "C" int lift_vc_is_cp_thread(void){return context && context->gpu && context->gpu->IsCpThread();}
+
+extern "C" void t8_cp_prof_finalize_and_emit(void) {
+  if (T8::CpProf::g_state.finalized.exchange(1, std::memory_order_acq_rel) != 0) {
+    return;
+  }
+  const T8::CpProf::Snapshot snap = T8::CpProf::CaptureSnapshot(true);
+  if (!snap.enabled) {
+    return;
+  }
+  const char* build = lift_session_build ? lift_session_build() : "unknown";
+  const char* run = lift_session_run ? lift_session_run() : "unknown";
+  char json[8192];
+  const size_t jlen = T8::CpProf::FormatJson(snap, build, run, json, sizeof(json));
+  char path[512];
+  if (jlen > 0 && lift_session_path && lift_session_path(path, sizeof(path), "r0-cp-top20.json")) {
+    const int fd = ::open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    if (fd >= 0) {
+      size_t off = 0;
+      while (off < jlen) {
+        const ssize_t w = ::write(fd, json + off, jlen - off);
+        if (w <= 0) { break; }
+        off += static_cast<size_t>(w);
+      }
+      ::fsync(fd);
+      ::close(fd);
+    }
+  }
+  if (lift_session_append_profile) {
+    char line[512];
+    const double self_us = static_cast<double>(snap.total_self_ns) / 1000.0;
+    const double us_draw = snap.draws ? (self_us / static_cast<double>(snap.draws)) : 0.0;
+    int n = std::snprintf(
+        line, sizeof(line),
+        "build=%s run=%s CP_TOP20 enabled=1 draws=%llu dispatches=%llu submits=%llu self_us=%.1f us_draw=%.2f ovf=%llu unm=%llu\n",
+        build ? build : "unknown", run ? run : "unknown",
+        static_cast<unsigned long long>(snap.draws),
+        static_cast<unsigned long long>(snap.dispatches),
+        static_cast<unsigned long long>(snap.submits),
+        self_us, us_draw,
+        static_cast<unsigned long long>(snap.overflow),
+        static_cast<unsigned long long>(snap.unmatched));
+    if (n > 0 && static_cast<size_t>(n) < sizeof(line)) {
+      (void)lift_session_append_profile(line, static_cast<unsigned long>(n), 1);
+    }
+    uint32_t emitted = 0;
+    for (uint16_t i = 0; i < T8::CpProf::kNumScopes && emitted < 20; ++i) {
+      const uint16_t id = snap.order[i];
+      if (snap.calls[id] == 0) { continue; }
+      const double su = static_cast<double>(snap.self_ns[id]) / 1000.0;
+      const double tu = static_cast<double>(snap.total_ns[id]) / 1000.0;
+      const double ud = snap.draws ? (su / static_cast<double>(snap.draws)) : 0.0;
+      n = std::snprintf(
+          line, sizeof(line),
+          "CP_TOP20_ROW rank=%u name=%s self_us=%.1f total_us=%.1f calls=%llu us_draw=%.3f\n",
+          emitted + 1, T8::CpProf::kScopeNames[id], su, tu,
+          static_cast<unsigned long long>(snap.calls[id]), ud);
+      if (n > 0 && static_cast<size_t>(n) < sizeof(line)) {
+        (void)lift_session_append_profile(line, static_cast<unsigned long>(n), 1);
+      }
+      ++emitted;
+    }
+  }
+}

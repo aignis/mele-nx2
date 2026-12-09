@@ -1,4 +1,5 @@
 #include "t8_diag_switches.h"
+#include "t8_cp_scope_prof.h"
 #ifdef __SWITCH__
 #include <cstdint>
 extern "C" void t33_graphics(uint64_t);
@@ -393,6 +394,7 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
 PipelineCache::~PipelineCache() = default;
 
 const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
+    T8_CP_PROF_SCOPE(PipelineCache_GetGraphicsPipeline);
     const u64 regs_gen = liverpool->GetGraphicsPipelineGen();
     const u64 rp_gen = scheduler.GetRenderPassGeneration();
     const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
@@ -446,6 +448,7 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
 }
 
 const ComputePipeline* PipelineCache::GetComputePipeline() {
+    T8_CP_PROF_SCOPE(PipelineCache_GetComputePipeline);
     if (!RefreshComputeKey()) {
         return nullptr;
     }
@@ -474,6 +477,7 @@ const ComputePipeline* PipelineCache::GetComputePipeline() {
 }
 
 bool PipelineCache::RefreshGraphicsKey() {
+    T8_CP_PROF_SCOPE(PipelineCache_RefreshGraphicsKey);
     std::memset(&graphics_key, 0, sizeof(GraphicsPipelineKey));
     const auto& regs = liverpool->regs;
     auto& key = graphics_key;
@@ -570,6 +574,7 @@ bool PipelineCache::RefreshGraphicsKey() {
 }
 
 bool PipelineCache::RefreshGraphicsStages() {
+    T8_CP_PROF_SCOPE(PipelineCache_RefreshGraphicsStages);
     const auto& regs = liverpool->regs;
     auto& key = graphics_key;
     fetch_shader = std::nullopt;
@@ -693,6 +698,7 @@ bool PipelineCache::RefreshGraphicsStages() {
 }
 
 bool PipelineCache::RefreshComputeKey() {
+    T8_CP_PROF_SCOPE(PipelineCache_RefreshComputeKey);
     Shader::Backend::Bindings binding{};
     const auto& cs_pgm = liverpool->GetCsRegs();
     const auto cs_params = AmdGpu::GetParams(cs_pgm);
@@ -1188,6 +1194,7 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
 PipelineCache::~PipelineCache() = default;
 
 const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
+    T8_CP_PROF_SCOPE(PipelineCache_GetGraphicsPipeline);
     const u64 regs_gen = liverpool->GetGraphicsPipelineGen();
     const u64 rp_gen = scheduler.GetRenderPassGeneration();
     const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
@@ -1241,6 +1248,7 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
 }
 
 const ComputePipeline* PipelineCache::GetComputePipeline() {
+    T8_CP_PROF_SCOPE(PipelineCache_GetComputePipeline);
     if (!RefreshComputeKey()) {
         return nullptr;
     }
@@ -1269,6 +1277,7 @@ const ComputePipeline* PipelineCache::GetComputePipeline() {
 }
 
 bool PipelineCache::RefreshGraphicsKey() {
+    T8_CP_PROF_SCOPE(PipelineCache_RefreshGraphicsKey);
     std::memset(&graphics_key, 0, sizeof(GraphicsPipelineKey));
     const auto& regs = liverpool->regs;
     auto& key = graphics_key;
@@ -1365,6 +1374,7 @@ bool PipelineCache::RefreshGraphicsKey() {
 }
 
 bool PipelineCache::RefreshGraphicsStages() {
+    T8_CP_PROF_SCOPE(PipelineCache_RefreshGraphicsStages);
     const auto& regs = liverpool->regs;
     auto& key = graphics_key;
     fetch_shader = std::nullopt;
@@ -1488,6 +1498,7 @@ bool PipelineCache::RefreshGraphicsStages() {
 }
 
 bool PipelineCache::RefreshComputeKey() {
+    T8_CP_PROF_SCOPE(PipelineCache_RefreshComputeKey);
     Shader::Backend::Bindings binding{};
     const auto& cs_pgm = liverpool->GetCsRegs();
     const auto cs_params = AmdGpu::GetParams(cs_pgm);
