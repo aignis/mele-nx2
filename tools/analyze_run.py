@@ -24,6 +24,7 @@ import argparse
 import json
 import math
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -208,12 +209,52 @@ def label_of(run):
         return run.name[:16]
 
 
+def slow_stage_stats(run):
+    p = run / 'slow-frames.jsonl'
+    if not p.is_file():
+        return None
+    fields = (
+        ('main_cpu_ns', 'main_cpu'),
+        ('cp_cpu_ns', 'cp_cpu'),
+        ('scan_ns', 'scan'),
+        ('gpu_ns', 'gpu'),
+        ('present_ns', 'present_ns'),
+        ('ticket_wait_ns', 'ticket_wait_ns'),
+    )
+    buckets = {k: [] for _, k in fields}
+    count = 0
+    for line in p.read_text(errors='replace').splitlines():
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(d.get('frame'), int):
+            continue
+        count += 1
+        for src_k, dst_k in fields:
+            v = d.get(src_k)
+            if isinstance(v, (int, float)):
+                buckets[dst_k].append(v / 1e6)
+    if not count:
+        return None
+    out = {'count': count}
+    for _, dst_k in fields:
+        vals = buckets[dst_k]
+        if vals:
+            out[dst_k] = {
+                'mean': round(statistics.mean(vals), 2),
+                'median': round(statistics.median(vals), 2),
+            }
+    return out
+
+
 def analyze(run, args):
     win = window_metrics(run, args)
     slow = slow_stats(run, win)
     out = dict(label=label_of(run), path=str(run))
     out.update(win)
     out.update(slow)
+    out['slow_stages'] = slow_stage_stats(run)
     out['present'] = present_stats(run)
     out['cp'] = cp_profile(run)
     return out
@@ -262,32 +303,43 @@ METRICS = (('ms_pub', 'ms/pub', 3), ('fps', 'fps', 2), ('p99_ms', 'p99 ms', 2),
            ('low1_ms', '1% low ms', 2), ('frames_over_50', '>50ms frames', 0))
 
 
+STAGES = (
+    ('main_cpu', 'main_cpu ms (m/med)'),
+    ('cp_cpu', 'cp_cpu ms (m/med)'),
+    ('scan', 'scan ms (m/med)'),
+    ('gpu', 'gpu ms (m/med)'),
+    ('present_ns', 'present_ns (m/med)'),
+    ('ticket_wait_ns', 'ticket_wait (m/med)'),
+)
+
+
+def _fmt_pair(st):
+    if not st:
+        return 'n/a'
+    return '%6.2f/%6.2f' % (st['mean'], st['median'])
+
+
+def _fmt_pair_delta(sc, sb):
+    if not sc or not sb:
+        return 'n/a'
+    return '%+6.2f/%+6.2f' % (sb['mean'] - sc['mean'], sb['median'] - sc['median'])
+
+
 def print_compare(ctrl, b):
-    print('COMPARE B vs control (same window method)')
-    print(' %-14s %14s %14s %14s' % ('metric', 'control', 'B', 'delta'))
+    print('COMPARE %s vs %s' % (b['label'], ctrl['label']))
+    print(' %-20s %14s %14s %18s' % ('metric', 'control', 'B', 'delta'))
     for key, name, nd in METRICS:
         c, v = ctrl.get(key), b.get(key)
         if c is None or v is None:
-            print(' %-14s %14s %14s %14s' % (name, fmt(c, nd), fmt(v, nd), 'n/a'))
+            print(' %-20s %14s %14s %18s' % (name, fmt(c, nd), fmt(v, nd), 'n/a'))
             continue
         d = v - c
         pct = 100.0 * d / c if c else float('nan')
-        print(' %-14s %14.*f %14.*f %+14.*f (%+.2f%%)' % (name, nd, c, nd, v, nd, d, pct))
-    pc, pb = ctrl.get('present') or {}, b.get('present') or {}
-    if pc.get('records') and pb.get('records'):
-        d = pb['mean_ms'] - pc['mean_ms']
-        print(' %-14s %14.2f %14.2f %+14.2f' % ('present mean ms', pc['mean_ms'], pb['mean_ms'], d))
-    cc, cb = ctrl.get('cp'), b.get('cp')
-    if cc and cb and cc.get('top') and cb.get('top'):
-        cmap = {e.get('name'): e.get('us_per_draw') for e in cc['top']}
-        rows = [e for e in cb['top'] if e.get('name') in cmap]
-        if rows:
-            print(' CP us/draw (shared top scopes, B order):')
-            print('  %-52s %10s %10s %10s' % ('scope', 'control', 'B', 'delta'))
-            for e in rows[:20]:
-                c, v = cmap[e['name']], e.get('us_per_draw')
-                print('  %-52s %10s %10s %+10s' % (
-                    (e['name'] or '')[:52], fmt(c, 3), fmt(v, 3), fmt((v or 0) - (c or 0), 3)))
+        print(' %-20s %14.*f %14.*f %+9.*f (%+.2f%%)' % (name, nd, c, nd, v, nd, d, pct))
+    sc_all, sb_all = ctrl.get('slow_stages') or {}, b.get('slow_stages') or {}
+    for key, label in STAGES:
+        sc, sb = sc_all.get(key), sb_all.get(key)
+        print(' %-20s %14s %14s %18s' % (label, _fmt_pair(sc), _fmt_pair(sb), _fmt_pair_delta(sc, sb)))
 
 
 def main():
@@ -296,6 +348,7 @@ def main():
     ap.add_argument('--start-ms', type=float, default=None, help='window start (uptime ms)')
     ap.add_argument('--duration-ms', type=float, default=None, help='window duration (ms)')
     ap.add_argument('--json', action='store_true', help='machine-readable output')
+    ap.add_argument('-v', '--verbose', action='store_true', help='print per-run details when comparing')
     a = ap.parse_args()
     if len(a.runs) > 2:
         ap.error('at most two runs (control, B)')
@@ -308,9 +361,10 @@ def main():
                                            for k, _, _ in METRICS})
         print(json.dumps(doc, indent=2))
         return
-    for r in results:
-        print_run(r)
-        print()
+    if len(results) == 1 or a.verbose:
+        for r in results:
+            print_run(r)
+            print()
     if len(results) == 2:
         print_compare(results[0], results[1])
 
