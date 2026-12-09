@@ -65,6 +65,11 @@ extern void lift_pm4_resume(void) __attribute__((weak));
 extern void lift_render_flip(int32_t buffer_index, int64_t flip_arg) __attribute__((weak));   /* lift_render_job.c */
 extern void lift_render_set_flip_addr(uint64_t addr) __attribute__((weak));
 extern void lift_render_flip_at(int32_t index,int64_t arg,uint64_t addr) __attribute__((weak));
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+/* T4098: lock-free publication watermark of the renderer queue. Weak: without the
+ * backend (or on host tests) UINT64_MAX keeps the pre-T4098 "wait what is pending". */
+extern uint64_t lift_vc_presentation_generation(void) __attribute__((weak));
+#endif
 
 /* T4052: present/async checkpoints. OFF by default: the macro expands to nothing,
  * so the flip path pays no terminal I/O; diagnostic variants rebuild with
@@ -418,7 +423,17 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
         { extern void lift_overlay_present(uint64_t); lift_overlay_present(vo_now_ns()); }
 #endif
         if(lift_pm4_resume)lift_pm4_resume();
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+        /* T4098: freeze the publication watermark at admission, before the guest
+         * can enqueue the work the early flip is meant to overlap. New batches get
+         * a higher generation, so the worker waits exactly what was submitted
+         * before this flip and nothing later (PS4 SubmitFlip semantics). */
+        const uint64_t wait_generation = early && lift_vc_presentation_generation
+                                       ? lift_vc_presentation_generation() : UINT64_MAX;
+        int rc=lift_async_present_submit_ex_gen(&p,wait_generation,async_cp_done,async_finish);
+#else
         int rc=lift_async_present_submit_ex(&p,async_cp_done,async_finish);
+#endif
         lift_mutex_lock(&g_vo_lock);
         if(rc){
             if(vo.async_inflight>0)vo.async_inflight--;
@@ -734,3 +749,16 @@ int lift_videoout_dispatch_op(unsigned operation,const char *name,const uint64_t
  if(diag_flip)lift_overlap_return(*ret);
  return handled;
 }
+
+#if LIFT_PRESENT_TRACE
+/* T4097: read-only snapshot for the async-present watchdog thread (lift_async_present.c).
+ * No lock and no GPU call on purpose: a stopped CP may hold g_vo_lock forever and the
+ * line still has to say whether the process is alive. Racy by design, diagnostic only. */
+void lift_videoout_present_trace(uint64_t *flips,uint64_t *pending,uint64_t *inflight,uint64_t *mask)
+{
+ *flips=__atomic_load_n(&vo.flip_count,__ATOMIC_RELAXED);
+ *pending=(uint64_t)(uint32_t)__atomic_load_n(&vo.flip_pending_num,__ATOMIC_RELAXED);
+ *inflight=(uint64_t)(uint32_t)__atomic_load_n(&vo.async_inflight,__ATOMIC_RELAXED);
+ *mask=(uint64_t)__atomic_load_n(&vo.async_inflight_mask,__ATOMIC_RELAXED);
+}
+#endif

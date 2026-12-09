@@ -230,7 +230,7 @@ static uint64_t g_flip_addr;
 extern uint32_t me1_ime_note_flip(uint64_t flip) __attribute__((weak));
 void lift_render_set_flip_addr(uint64_t addr) { lift_mutex_lock(&g_render_lock); g_flip_addr=addr; lift_mutex_unlock(&g_render_lock); }
 
-static void render_flip(int32_t buffer_index,int64_t flip_arg,uint64_t addr,int explicit_addr) {
+static void render_flip(int32_t buffer_index,int64_t flip_arg,uint64_t addr,int explicit_addr,uint64_t wait_generation) {
     LiftRenderSpan spans[LIFT_RENDER_MAX_SPANS];
     lift_mutex_lock(&g_render_lock);
 #if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
@@ -255,6 +255,7 @@ static void render_flip(int32_t buffer_index,int64_t flip_arg,uint64_t addr,int 
     job.spans = spans;
     job.guest = g_guest;
     job.guest_size = g_guest_size;
+    job.wait_generation = wait_generation;   /* T4098: per-request, fixed at admission */
     LiftRenderSink sink=g_sink; void *user=g_sink_user;
     g_span_count=0; /* new submissions belong to the next activation */
     lift_mutex_unlock(&g_render_lock);
@@ -266,5 +267,8 @@ static void render_flip(int32_t buffer_index,int64_t flip_arg,uint64_t addr,int 
 
 }
 
-void lift_render_flip(int32_t index,int64_t arg) { render_flip(index,arg,0,0); }
-void lift_render_flip_at(int32_t index,int64_t arg,uint64_t addr) { render_flip(index,arg,addr,1); }
+void lift_render_flip(int32_t index,int64_t arg) { render_flip(index,arg,0,0,UINT64_MAX); }
+void lift_render_flip_at(int32_t index,int64_t arg,uint64_t addr) { render_flip(index,arg,addr,1,UINT64_MAX); }
+void lift_render_flip_at_gen(int32_t index,int64_t arg,uint64_t addr,uint64_t wait_generation) {
+    render_flip(index,arg,addr,1,wait_generation);
+}

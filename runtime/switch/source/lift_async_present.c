@@ -10,7 +10,15 @@
 #ifndef LIFT_PRESENT_TRACE
 #define LIFT_PRESENT_TRACE 0
 #endif
+#if LIFT_PRESENT_TRACE
+#include <time.h>
+#ifdef __SWITCH__
+#include <switch.h>
+#endif
+#endif
 extern void lift_render_flip_at(int32_t,int64_t,uint64_t);
+/* T4098: generation-aware flip entry; weak so older host stubs keep linking. */
+extern void lift_render_flip_at_gen(int32_t,int64_t,uint64_t,uint64_t) __attribute__((weak));
 #include "lift_overlap.inc"
 #include "lift_main_waits.h"
 #if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
@@ -22,6 +30,7 @@ typedef struct {
  LiftAsyncComplete cp_done;
  LiftAsyncComplete finish;
  uint64_t overlap;
+ uint64_t wait_generation;   /* T4098: publication watermark fixed at admission */
 } LiftAsyncSlot;
 static pthread_mutex_t mutex=PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t cv=PTHREAD_COND_INITIALIZER;
@@ -37,6 +46,48 @@ int lift_async_present_enabled(void){return LIFT_EXPERIMENT_ASYNC_PRESENT;}
 static int32_t request_slot;
 /* Submitter slot of the request being served, readable from the coordinator thread. */
 int lift_async_present_slot(void){return __atomic_load_n(&request_slot,__ATOMIC_RELAXED);}
+/* T4097: liveness watchdog. Writes the async-present state every ~500 ms from a
+ * thread of its own so a run whose CP or driver stopped still proves whether the
+ * process is alive. It only reads atomics and never takes the queue/VO locks or
+ * calls into the GPU, so a hard block elsewhere cannot silence it. */
+static uint64_t trace_admitted,trace_completed;
+static unsigned trace_queued,trace_active;
+static pthread_t watchdog;
+static int watchdog_created,watchdog_stop;
+extern void lift_terminal_values(const char*,uint64_t,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern void lift_videoout_present_trace(uint64_t*,uint64_t*,uint64_t*,uint64_t*) __attribute__((weak));
+static void watchdog_sleep(void){
+#ifdef __SWITCH__
+ svcSleepThread(500000000ll);
+#else
+ struct timespec ts={0,500000000};nanosleep(&ts,NULL);
+#endif
+}
+static void *watchdog_run(void *unused){
+ (void)unused;
+ while(!__atomic_load_n(&watchdog_stop,__ATOMIC_ACQUIRE)){
+  uint64_t flips=0,pending=0,inflight=0,mask=0;
+  if(lift_videoout_present_trace)lift_videoout_present_trace(&flips,&pending,&inflight,&mask);
+  if(lift_terminal_values){
+   lift_terminal_values("present_watchdog",
+    __atomic_load_n(&trace_admitted,__ATOMIC_RELAXED),
+    __atomic_load_n(&trace_completed,__ATOMIC_RELAXED),
+    __atomic_load_n(&trace_queued,__ATOMIC_RELAXED),
+    __atomic_load_n(&trace_active,__ATOMIC_RELAXED));
+   lift_terminal_values("present_watchdog_vo",flips,pending,inflight,mask);
+  }
+  watchdog_sleep();
+ }
+ return NULL;
+}
+static void watchdog_start(void){
+ if(watchdog_created)return;
+ if(pthread_create(&watchdog,NULL,watchdog_run,NULL)==0)watchdog_created=1;
+}
+static void watchdog_finish(void){
+ if(!watchdog_created || __atomic_exchange_n(&watchdog_stop,1,__ATOMIC_ACQ_REL))return;
+ pthread_join(watchdog,NULL);
+}
 #endif
 void lift_async_present_handoff(void){
  if(!LIFT_EXPERIMENT_ASYNC_PRESENT || !servicing)return;
@@ -59,6 +110,10 @@ static void *run(void *unused){
   q_head=(q_head+1u)%LIFT_ASYNC_QUEUE_CAP;
   q_count--;
   active=1;
+#if LIFT_PRESENT_TRACE
+  __atomic_store_n(&trace_queued,q_count,__ATOMIC_RELAXED);
+  __atomic_store_n(&trace_active,1u,__ATOMIC_RELAXED);
+#endif
   pthread_mutex_unlock(&mutex);
   lift_overlap_bind(slot.overlap);
   servicing=1;servicing_cp_done=0;result=0;
@@ -66,7 +121,10 @@ static void *run(void *unused){
 #if LIFT_PRESENT_TRACE
  __atomic_store_n(&request_slot,slot.value.slot,__ATOMIC_RELAXED);
 #endif
-  lift_render_flip_at(slot.value.index,slot.value.arg,slot.value.address);
+  if(lift_render_flip_at_gen)
+   lift_render_flip_at_gen(slot.value.index,slot.value.arg,slot.value.address,slot.wait_generation);
+  else
+   lift_render_flip_at(slot.value.index,slot.value.arg,slot.value.address);
   const int rc=result;
   /* Failure/blank paths can finish without entering the backend present hook. */
   lift_async_present_handoff();
@@ -77,11 +135,16 @@ static void *run(void *unused){
   }
   if(slot.finish)slot.finish(&slot.value,rc);
   servicing=0;active_cp_done=NULL;
-  pthread_mutex_lock(&mutex);if(rc)failed=rc;active=0;pthread_cond_broadcast(&cv);
+  pthread_mutex_lock(&mutex);if(rc)failed=rc;active=0;
+#if LIFT_PRESENT_TRACE
+  __atomic_add_fetch(&trace_completed,1,__ATOMIC_RELAXED);
+  __atomic_store_n(&trace_active,0u,__ATOMIC_RELAXED);
+#endif
+  pthread_cond_broadcast(&cv);
  }
  pthread_mutex_unlock(&mutex);return NULL;
 }
-int lift_async_present_submit_ex(const LiftAsyncPresent *value,LiftAsyncComplete cp_done,LiftAsyncComplete finish){
+static int submit_ex_impl(const LiftAsyncPresent *value,uint64_t wait_generation,LiftAsyncComplete cp_done,LiftAsyncComplete finish){
  if(!LIFT_EXPERIMENT_ASYNC_PRESENT)return -ENOTSUP;
  if(!value || !cp_done)return -EINVAL;
  /* CP must never wait for a coordinator that waits for CP. No sync retry after publish. */
@@ -98,14 +161,26 @@ int lift_async_present_submit_ex(const LiftAsyncPresent *value,LiftAsyncComplete
  queue[q_tail].cp_done=cp_done;
  queue[q_tail].finish=finish;
  queue[q_tail].overlap=lift_overlap_id();
+ queue[q_tail].wait_generation=wait_generation;
  q_tail=(q_tail+1u)%LIFT_ASYNC_QUEUE_CAP;
  q_count++;
+#if LIFT_PRESENT_TRACE
+ __atomic_add_fetch(&trace_admitted,1,__ATOMIC_RELAXED);
+ __atomic_store_n(&trace_queued,q_count,__ATOMIC_RELAXED);
+ watchdog_start();
+#endif
  pthread_cond_broadcast(&cv);
  pthread_mutex_unlock(&mutex);
  return 0;
 }
+int lift_async_present_submit_ex(const LiftAsyncPresent *value,LiftAsyncComplete cp_done,LiftAsyncComplete finish){
+ return submit_ex_impl(value,UINT64_MAX,cp_done,finish);
+}
+int lift_async_present_submit_ex_gen(const LiftAsyncPresent *value,uint64_t wait_generation,LiftAsyncComplete cp_done,LiftAsyncComplete finish){
+ return submit_ex_impl(value,wait_generation,cp_done,finish);
+}
 int lift_async_present_submit(const LiftAsyncPresent *value,LiftAsyncComplete done){
- return lift_async_present_submit_ex(value,done,NULL);
+ return submit_ex_impl(value,UINT64_MAX,done,NULL);
 }
 void lift_async_present_drain(void){
  if(!LIFT_EXPERIMENT_ASYNC_PRESENT)return;
@@ -128,5 +203,8 @@ void lift_async_present_close(void){
  if(joining){while(!joined)pthread_cond_wait(&cv,&mutex);pthread_mutex_unlock(&mutex);return;}
  joining=1;stopping=1;pthread_cond_broadcast(&cv);int join=created;pthread_mutex_unlock(&mutex);
  if(join)pthread_join(worker,NULL);
+#if LIFT_PRESENT_TRACE
+ watchdog_finish();
+#endif
  pthread_mutex_lock(&mutex);joined=1;pthread_cond_broadcast(&cv);pthread_mutex_unlock(&mutex);
 }

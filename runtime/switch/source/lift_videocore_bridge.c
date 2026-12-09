@@ -140,13 +140,19 @@ int lift_vc_bridge_capture_submit(const char *name,const uint64_t *a,const uint8
     return result ? -1 : 1;
 }
 void lift_vc_bridge_submit_failed(void) { fprintf(stderr,"LIFT_VC_HLE_FAILED_AFTER_SUBMIT\n"); }
+/* T4098: generation-aware present. Weak so consumers that still provide only
+ * lift_vc_present (older host fixtures, alternate backends) keep linking and
+ * fall back to the pre-T4098 "wait what is pending" path. */
+extern int lift_vc_present_at(uint32_t,uint64_t,uint64_t) __attribute__((weak));
 static void bridge_sink(const LiftRenderJob *job,void *unused) {
     (void)unused;
     LOCK();
     const int active=started && __atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE);
     UNLOCK();
     int failed=active && job->buffer_index!=-1 &&
-        (job->buffer_index<0 || lift_vc_present((uint32_t)job->buffer_index,(uint64_t)job->flip_arg));
+        (job->buffer_index<0 || (lift_vc_present_at
+            ? lift_vc_present_at((uint32_t)job->buffer_index,(uint64_t)job->flip_arg,job->wait_generation)
+            : lift_vc_present((uint32_t)job->buffer_index,(uint64_t)job->flip_arg)));
     lift_async_present_result(failed ? -1 : 0);
     if(failed) __atomic_fetch_add(&bridge_errors,1,__ATOMIC_RELAXED);
 }

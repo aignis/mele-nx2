@@ -593,10 +593,19 @@ extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,con
 extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftVcSpan* ccbs,uint32_t nc){
  return lift_vc_submit_gfx_capture(dcbs,nd,ccbs,nc,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr);
 }
+/* T4098: lock-free watermark read from the guest thread (vo_flip admission). It
+ * only touches the queue's atomic counter, never `context` or api_mutex, so it is
+ * safe while the renderer is busy. */
+extern "C" uint64_t lift_vc_presentation_generation(void){
+ return T2004::Queue<AmdGpu::Liverpool>::Generation();
+}
 #ifndef T8B_SUBMIT_TEST
 static std::mutex presentation_mutex;
 static uint64_t presentation_sequence=0,presentation_host_sequence=0;
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
+ return lift_vc_present_at(index,flip_arg,UINT64_MAX);
+}
+extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait_generation){
  std::lock_guard serial(presentation_mutex);
  const uint64_t sequence=++presentation_sequence;
  bool image_presented=false;
@@ -617,7 +626,9 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
     apply_invalidations(c);
     require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
     c.pending.Retire(*c.gpu);
-    tickets=c.pending.PendingTickets();
+    /* T4098: wait only the FIFO prefix published at or before this flip's
+     * admission. UINT64_MAX preserves the previous "all pending" behaviour. */
+    tickets=c.pending.PendingTicketsThrough(wait_generation);
     for(uint64_t ticket:tickets){
      if(!ticket)throw std::runtime_error("CP ticket did not complete; retain command owners");
     }
@@ -636,6 +647,12 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
    }
    auto& c=active();
    c.pending.Retire(*c.gpu);
+   /* T4098: every batch published before this flip carries gen<=wait_generation and
+    * was waited above; later submits carry a higher generation, so this cheap check
+    * closes the old api_mutex window (600-609) without rescanning at wake-up. Skip
+    * it on the UINT64_MAX sentinel: there it keeps today's semantics by design. */
+   require(wait_generation==UINT64_MAX || !c.pending.HasTicketsThrough(wait_generation),
+           "CP batch published before this flip did not complete");
    apply_invalidations(c);
    require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
    if(lift_async_present_complete_flip)lift_async_present_complete_flip();
