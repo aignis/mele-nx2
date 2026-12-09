@@ -7463,7 +7463,10 @@
       "profile": "renderer",
       "status": "tracked",
       "reason": null,
-      "name": "src__video_core__texture_cache__texture_cache.cpp.o"
+      "name": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "flags": [
+        "-DT292_GC_TRACE=1"
+      ]
     },
     {
       "source": "renderer/base133/base/video_core/texture_cache/blit_helper.cpp",

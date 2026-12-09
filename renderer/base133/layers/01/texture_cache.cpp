@@ -1184,7 +1184,7 @@ void TextureCache::GarbageCollectImages() {
             DownloadImageMemory(image_id);
         }
         --num_deletions;
-        ++T31::evicted;
+        ++T31::evicted; T292_GC_EVICT(image_id, image, download, aggresive ? "critical" : pressured ? "pressure" : "normal", budget.total_committed, budget.host_visible_committed, total_used_memory, T292::BlockBytes(instance.GetAllocator()));
         FreeImage(image_id);
         read_budget();
         if (!levels().critical) {

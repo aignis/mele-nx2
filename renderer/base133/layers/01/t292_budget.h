@@ -56,3 +56,27 @@ inline void RecordEvicted(uint64_t bytes) {
     if (bytes && t305_gc_record_evicted) t305_gc_record_evicted(bytes);
 }
 }
+
+// T4109 GC eviction telemetry (off by default; config.json enables it only for
+// texture_cache.cpp.o in the VRAM candidate). The macro expands to nothing when
+// T292_GC_TRACE is 0, so the default object keeps the exact fix-only code.
+#ifndef T292_GC_TRACE
+#define T292_GC_TRACE 0
+#endif
+#if T292_GC_TRACE
+#define T292_GC_EVICT(id_, img_, dl_, lvl_, total_, host_, logical_, vma_) \
+    ([&] { \
+        std::fprintf(stderr, "T292_EVICT id=%u fmt=%s %ux%u bytes=%u dl=%d lvl=%s total=%llu host=%llu logical=%llu vma=%llu\n", \
+                     (id_).index, vk::to_string((img_).info.pixel_format).c_str(), \
+                     static_cast<unsigned>((img_).info.size.width), \
+                     static_cast<unsigned>((img_).info.size.height), \
+                     static_cast<unsigned>((img_).info.guest_size), \
+                     (dl_) ? 1 : 0, (lvl_), \
+                     static_cast<unsigned long long>(total_), \
+                     static_cast<unsigned long long>(host_), \
+                     static_cast<unsigned long long>(logical_), \
+                     static_cast<unsigned long long>(vma_)); \
+    }())
+#else
+#define T292_GC_EVICT(id_, img_, dl_, lvl_, total_, host_, logical_, vma_) ((void)0)
+#endif
