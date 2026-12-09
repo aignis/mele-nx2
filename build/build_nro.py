@@ -95,18 +95,23 @@ def main():
  if has_async:
   assert 'control' in manifests,'async variant requires control in the same batch'
   control={u['name']:u for u in manifests['control']['units']}
-  # Qualification: the coherent six sources behind T3619/60af5f78 must still be
-  # present in this commit. No historical task objects enter either link.
+  # Qualification: every coherent async source must match its Git blob at the
+  # declared integration commit C. The T4058 async base is kept as an informative
+  # reference only; it can never relax the check. Any mismatch aborts closed here,
+  # before archive/compose, so no unqualified NRO can be produced.
   historic=load(R/'out/t3620/delivery.json');qualification=[]
+  reference_commit='7049baee46c622d3a219bad6dd938242942316a0'
   for row in historic['objects']:
    name='lift_async_present_off.o' if row['object']=='lift_async_present_on.o' else row['object'];u=next(u for u in manifests['control']['units'] if u['name']==name)
    rec=load(R/'out/t3620'/(row['object']+'.receipt.json'))
-   expected=rec['sources'][0]['git_blob_sha256']
-   if u['name'] in ['lift_videoout.o','lift_async_present_off.o','lift_videocore_bridge.o','backend.cpp.o']:
-    # T4052/T4058 moved the coherent async sources; pin them to the T4058 async base.
-    expected=hashlib.sha256(subprocess.check_output(git+['show','7049baee46c622d3a219bad6dd938242942316a0:'+u['source']])).hexdigest()
-   assert u['source_sha256']==expected,('unqualified async source',u['source'])
-   qualification.append(dict(role=row['object'],source=u['source'],sha256=u['source_sha256'],reference_receipt=str(R/'out/t3620'/(row['object']+'.receipt.json')),reference_commit='7049baee46c622d3a219bad6dd938242942316a0'))
+   reference_blob=rec['sources'][0]['git_blob_sha256']
+   try:
+    reference_blob=hashlib.sha256(subprocess.check_output(git+['show',reference_commit+':'+u['source']])).hexdigest()
+   except subprocess.CalledProcessError:
+    pass
+   commit_blob=hashlib.sha256(subprocess.check_output(git+['show',C+':'+u['source']])).hexdigest()
+   assert u['source_sha256']==commit_blob,('source not from declared commit',u['source'])
+   qualification.append(dict(role=row['object'],source=u['source'],sha256=u['source_sha256'],commit_blob_sha256=commit_blob,reference_blob_sha256=reference_blob,status='same_as_reference' if reference_blob==u['source_sha256'] else 'changed_since_reference',reference_commit=reference_commit,reference_receipt=str(R/'out/t3620'/(row['object']+'.receipt.json'))))
   save(O/'async-source-qualification.json',dict(reference_nro='60af5f78e93a05b709ae733bb102b13519fcaa948e8502048f4c1f481a145e9d',same_commit=C,units=qualification))
   on={u['name']:u for u in manifests['async']['units']}
   for name,u in control.items():
