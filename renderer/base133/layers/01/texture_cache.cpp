@@ -1185,7 +1185,7 @@ void TextureCache::GarbageCollectImages() {
             DownloadImageMemory(image_id);
         }
         --num_deletions;
-        ++T31::evicted;
+        ++T31::evicted; T8_SCAN_EVICT(image_id, image, download, aggresive, pressured);
         FreeImage(image_id);
         read_budget();
         if (!levels().critical) {
@@ -2448,7 +2448,7 @@ void TextureCache::GarbageCollectImages() {
             DownloadImageMemory(image_id);
         }
         --num_deletions;
-        ++T31::evicted;
+        ++T31::evicted; T8_SCAN_EVICT(image_id, image, download, aggresive, pressured);
         FreeImage(image_id);
         if (total_used_memory < critical_gc_memory) {
             if (aggresive) {

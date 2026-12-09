@@ -189,7 +189,7 @@ public:
         if (!size || !rasterizer || !invalidate_fn) {
             return;
         }
-        T8::Profile::Scope timer{T8::Profile::scan};
+        T8_SCAN_TOTAL_SCOPE();
         AssertGpuThread("Scan");
         ++flip_counters.scan_calls;
         ++total_counters.scan_calls;
@@ -215,10 +215,10 @@ public:
         const u64 span = span_valid ? (span_diff + PageSize) : 0;
 
         const bool tracked = T8::Diag::Get(T8_DIAG_HASH) == T8_HASH_TRACKED;
-        const bool all_mapped = span_valid && IsRangeReadable(start_page, span);
+        const bool all_mapped = span_valid && T8_SCAN_SPAN(IsRangeReadable(start_page, span));
         const bool range_gpu_modified =
             all_mapped && is_gpu_image_modified_fn &&
-            is_gpu_image_modified_fn(rasterizer, start_page, span);
+            T8_SCAN_SPAN(is_gpu_image_modified_fn(rasterizer, start_page, span));
 
         if (all_mapped && !range_gpu_modified) {
             u64 page_idx = start_page >> PageBits;
@@ -260,7 +260,7 @@ public:
         for (u64 p = start_page;; p += PageSize) {
             ++flip_counters.pages_visited;
             ++total_counters.pages_visited;
-            if (!IsPageReadable(p)) {
+            if (!T8_SCAN_SPAN(IsPageReadable(p))) {
                 ++flip_counters.t8_scan_unmapped;
                 ++total_counters.t8_scan_unmapped;
                 if (p == last_page) {
@@ -272,7 +272,7 @@ public:
             // GPU image bytes have no authoritative CPU hash. In particular, do not
             // turn an imported-buffer GPU write into a CpuDirty image invalidation.
             // Leave the shadow untouched so a later ownership release is rechecked.
-            if (is_gpu_image_modified_fn && is_gpu_image_modified_fn(rasterizer, p, PageSize)) {
+            if (is_gpu_image_modified_fn && T8_SCAN_SPAN(is_gpu_image_modified_fn(rasterizer, p, PageSize))) {
                 if (p == last_page) {
                     break;
                 }
@@ -402,7 +402,7 @@ private:
 
     bool InvalidateFromScan(VAddr p) {
         struct Guard { bool& flag; Guard(bool& f):flag(f){flag=true;} ~Guard(){flag=false;} } guard{invalidating_from_scan};
-        return invalidate_fn(rasterizer, p, PageSize);
+        return T8_SCAN_SPAN(invalidate_fn(rasterizer, p, PageSize));
     }
 
     void MarkDirty(VAddr addr, u64 size) noexcept {
@@ -454,7 +454,7 @@ private:
 
         if (entry.state == PageState::NEVER) ++T8::Profile::pages_never;
         else ++T8::Profile::pages_known_rehash;
-        const u64 h = XXH3_64bits(PageHostPtr(p), PageSize);
+        const u64 h = T8_SCAN_SPAN(XXH3_64bits(PageHostPtr(p), PageSize));
 #ifdef T8_DIRTY_SCANNER_TEST
         if (after_hash_hook) after_hash_hook(p);
 #endif
@@ -464,7 +464,7 @@ private:
         const u64 w = page_idx / 64;
         if (entry.state == PageState::NEVER) {
             ++T400::scan_initial;
-            if (is_gpu_modified_fn && is_gpu_modified_fn(rasterizer, p, PageSize)) {
+            if (is_gpu_modified_fn && T8_SCAN_SPAN(is_gpu_modified_fn(rasterizer, p, PageSize))) {
                 ++flip_counters.t8_never_gpu_modified;
                 ++total_counters.t8_never_gpu_modified;
             }

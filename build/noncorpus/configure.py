@@ -36,7 +36,7 @@ def main():
                     help='Enable T8::CpProf; the -DT8_CP_PROF_DEFAULT=1 flag is local '
                          'to backend.cpp.o, the only unit that reads it (default: off; '
                          'the --variant cp-prof batch enables it explicitly)')
-    ap.add_argument('--variant', choices=['control', 'async', 'async-mw', 'no-shader-import', 'diag-main-cpu', 'cp-prof'], default='control')
+    ap.add_argument('--variant', choices=['control', 'async', 'async-mw', 'no-shader-import', 'diag-main-cpu', 'cp-prof', 'scan-trace'], default='control')
     ap.add_argument('--object-cache-dir', type=Path)
     ap.add_argument('--no-object-cache', action='store_true')
     a = ap.parse_args()
@@ -117,8 +117,12 @@ def main():
         async_mw_unit = a.variant == 'async-mw' and (async_unit or diag_main_cpu_unit or path.name in overlap_files)
         cp_prof_variant = a.variant == 'cp-prof'
         cp_prof_unit = (a.cp_prof == 'on' or cp_prof_variant) and row.get('name') == 'backend.cpp.o'
+        scan_trace_variant = a.variant == 'scan-trace'
+        scan_trace_unit = scan_trace_variant and row.get('name') in (
+            'src__video_core__buffer_cache__buffer_cache.cpp.o',
+            'src__video_core__texture_cache__texture_cache.cpp.o')
         unit_name = 'lift_async_present_on.o' if async_unit else row.get('name', path.name)
-        suffix = '#async-mw' if async_mw_unit else ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ('#diag-main-cpu' if diag_main_cpu_unit else ('#cp-prof' if cp_prof_variant and cp_prof_unit else ''))))
+        suffix = '#async-mw' if async_mw_unit else ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ('#diag-main-cpu' if diag_main_cpu_unit else ('#cp-prof' if cp_prof_variant and cp_prof_unit else ('#scan-trace' if scan_trace_unit else '')))))
         object_key = source + suffix
         obj = b/'objects'/(hashlib.sha256(object_key.encode()).hexdigest()[:16]+'.o')
         obj.parent.mkdir(exist_ok=True); dep = obj.with_suffix('.d'); receipt = obj.with_suffix('.receipt.json')
@@ -152,6 +156,8 @@ def main():
             flags.append('-DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1')
         if cp_prof_unit:
             flags.append('-DT8_CP_PROF_DEFAULT=1')
+        if scan_trace_unit:
+            flags.append('-DT8_SCAN_TRACE=1')
         command = [compiler, *flags, '-MMD', '-MP', '-MF', str(dep), '-c', str(s/path), '-o', str(obj)]
         wrapper = s/'scripts/t1987/compile_with_receipt.py'
         invoke = [sys.executable, str(wrapper), '--object', str(obj), '--output-receipt', str(receipt), '--source-repo', str(root), '--source-commit', commit, '--source', source+'='+str(s/path), '--depfile', str(dep), '--depfile-repo-root', str(s), '--', *command]

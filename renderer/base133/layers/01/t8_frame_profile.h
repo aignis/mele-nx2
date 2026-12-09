@@ -149,3 +149,25 @@ struct CpScope {
  ~CpScope(){if(active)sum.fetch_add(Now()-start,std::memory_order_relaxed);}
 };
 }
+
+// T4105 scan/eviction instrumentation. These macros keep the instrumented
+// sources on exactly the same line count as the baseline, so a build with
+// T8_SCAN_TRACE off produces byte-identical objects.
+#ifdef T8_SCAN_TRACE
+#define T8_SCAN_SPAN(expr) ([&] { T8::Profile::Scope _t8_scan_span{T8::Profile::scan}; return (expr); }())
+#define T8_SCAN_TOTAL_SCOPE() ((void)0)
+#define T8_SCAN_EVICT(image_id, image, download, aggresive, pressured) \
+    ([&] { \
+        std::fprintf(stderr, "T4105_EVICT id=%u fmt=%s %ux%u bytes=%u download=%d pressure=%s\n", \
+                     (image_id).index, vk::to_string((image).info.pixel_format).c_str(), \
+                     static_cast<unsigned>((image).info.size.width), \
+                     static_cast<unsigned>((image).info.size.height), \
+                     static_cast<unsigned>((image).info.guest_size), \
+                     (download) ? 1 : 0, \
+                     (aggresive) ? "critical" : ((pressured) ? "pressure" : "normal")); \
+    }())
+#else
+#define T8_SCAN_SPAN(expr) (expr)
+#define T8_SCAN_TOTAL_SCOPE() T8::Profile::Scope _t8_scan_total{T8::Profile::scan}
+#define T8_SCAN_EVICT(image_id, image, download, aggresive, pressured) ((void)0)
+#endif
