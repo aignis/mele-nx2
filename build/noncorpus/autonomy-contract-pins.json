@@ -96,7 +96,7 @@
           "path": "runtime/switch/source/selected/t3670/runtime_lift/runtime_lift.c",
           "upstream_path": "runtime/switch/source/runtime_lift.c",
           "commit": "3e1a735c0907bc05d26fddff113fee4fc65f15db",
-          "sha256": "287024d53e826ce55f9f725432d2b08b061452f750c1dfb7d6f86748a0bb491f"
+          "sha256": "fa463cb40fb2ff8e27504d93c52d8f472076bf0b067dcedfdb4277faa421d5ef"
         },
         {
           "path": "runtime/switch/source/selected/t3670/runtime_lift/partial-mode.h",
