@@ -320,6 +320,7 @@ private:
     bool cp_processing{}, cp_stopped{};
     u64 graphics_pipeline_gen{1};
     u64 render_target_gen{1};
+    RegDirty pipe_dirty{};
 };
 
 } // namespace AmdGpu
