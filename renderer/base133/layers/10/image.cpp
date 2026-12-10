@@ -112,12 +112,113 @@ void UniqueImage::Destroy() {
     }
 }
 
+static bool IsDedicatedCompressionCandidate(const vk::ImageCreateInfo& image_ci) {
+    if (image_ci.tiling != vk::ImageTiling::eOptimal) {
+        return false;
+    }
+    const auto disallowed_flags = vk::ImageCreateFlagBits::eSparseBinding |
+                                  vk::ImageCreateFlagBits::eSparseResidency |
+                                  vk::ImageCreateFlagBits::eDisjoint;
+    if (image_ci.flags & disallowed_flags) {
+        return false;
+    }
+    // VK_IMAGE_USAGE_HOST_TRANSFER_BIT (0x00400000) disqualifies OunceVK compression.
+    if (static_cast<VkImageUsageFlags>(image_ci.usage) & 0x00400000u) {
+        return false;
+    }
+    return static_cast<bool>(image_ci.usage & (vk::ImageUsageFlagBits::eColorAttachment |
+                                               vk::ImageUsageFlagBits::eDepthStencilAttachment));
+}
+
+static VkResult CreateAllocatedImage(VmaAllocator allocator, const VkImageCreateInfo& image_ci_unsafe,
+                                     bool candidate_dedicated, VmaAllocationCreateInfo& used_alloc_info,
+                                     VkImage& out_image, VmaAllocation& out_allocation,
+                                     VkMemoryRequirements& out_requirements,
+                                     VkResult& out_query_result) {
+    out_image = VK_NULL_HANDLE;
+    out_allocation = VK_NULL_HANDLE;
+    out_requirements = {};
+    out_query_result = VK_NOT_READY;
+
+    VmaAllocatorInfo ai{};
+    vmaGetAllocatorInfo(allocator, &ai);
+
+    VkResult result = VULKAN_HPP_DEFAULT_DISPATCHER.vkCreateImage(
+        ai.device, &image_ci_unsafe, nullptr, &out_image);
+    if (result != VK_SUCCESS) {
+        return result;
+    }
+
+    VkMemoryDedicatedRequirements mem_dedicated_req{
+        .sType = VK_STRUCTURE_TYPE_MEMORY_DEDICATED_REQUIREMENTS,
+    };
+    VkMemoryRequirements2 mem_req2{
+        .sType = VK_STRUCTURE_TYPE_MEMORY_REQUIREMENTS_2,
+        .pNext = &mem_dedicated_req,
+    };
+    if (VULKAN_HPP_DEFAULT_DISPATCHER.vkGetImageMemoryRequirements2 != nullptr) {
+        const VkImageMemoryRequirementsInfo2 mem_req_info{
+            .sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_REQUIREMENTS_INFO_2,
+            .image = out_image,
+        };
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkGetImageMemoryRequirements2(
+            ai.device, &mem_req_info, &mem_req2);
+    } else {
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkGetImageMemoryRequirements(
+            ai.device, out_image, &mem_req2.memoryRequirements);
+    }
+    out_requirements = mem_req2.memoryRequirements;
+    out_query_result = VK_SUCCESS;
+
+    // OunceVK 20261118 (fe7574b) returns prefersDedicatedAllocation=true for all
+    // can_compress images (including small <2 MiB or STORAGE-tagged block textures),
+    // but compresses only >=2 MiB device-local dedicated allocations. Force dedicated
+    // allocation on eligible >=2 MiB RT/DS images (without VMA's 80% WITHIN_BUDGET
+    // cap so T514's 3200 MiB budget remains authoritative) and keep others suballocated.
+    constexpr VkDeviceSize kMinDedicatedCompressionBytes = 2ull * 1024 * 1024;
+    const bool use_dedicated =
+        mem_dedicated_req.requiresDedicatedAllocation == VK_TRUE ||
+        (candidate_dedicated &&
+         mem_dedicated_req.prefersDedicatedAllocation == VK_TRUE &&
+         out_requirements.size >= kMinDedicatedCompressionBytes);
+
+    used_alloc_info = {
+        .flags = use_dedicated ? VMA_ALLOCATION_CREATE_DEDICATED_MEMORY_BIT
+                               : VMA_ALLOCATION_CREATE_WITHIN_BUDGET_BIT,
+        .usage = VMA_MEMORY_USAGE_GPU_ONLY,
+        .requiredFlags = 0,
+        .preferredFlags = 0,
+        .pool = VK_NULL_HANDLE,
+        .pUserData = nullptr,
+    };
+
+    if (use_dedicated) {
+        result = vmaAllocateMemoryForImage(allocator, out_image, &used_alloc_info,
+                                           &out_allocation, nullptr);
+    } else {
+        result = vmaAllocateMemory(allocator, &out_requirements, &used_alloc_info,
+                                   &out_allocation, nullptr);
+    }
+    if (result == VK_SUCCESS) {
+        result = vmaBindImageMemory(allocator, out_allocation, out_image);
+    }
+    if (result != VK_SUCCESS) {
+        if (out_allocation != VK_NULL_HANDLE) {
+            vmaFreeMemory(allocator, out_allocation);
+            out_allocation = VK_NULL_HANDLE;
+        }
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkDestroyImage(ai.device, out_image, nullptr);
+        out_image = VK_NULL_HANDLE;
+    }
+    return result;
+}
+
 void UniqueImage::Create(const vk::ImageCreateInfo& image_ci) {
     this->image_ci = image_ci;
     ASSERT(!image);
-    const VmaAllocationCreateInfo alloc_info = {
+    VmaAllocationCreateInfo alloc_info = {
         .flags = VMA_ALLOCATION_CREATE_WITHIN_BUDGET_BIT,
-        .usage = VMA_MEMORY_USAGE_AUTO_PREFER_DEVICE,
+        .usage = VMA_MEMORY_USAGE_GPU_ONLY,
         .requiredFlags = 0,
         .preferredFlags = 0,
         .pool = VK_NULL_HANDLE,
@@ -125,32 +226,25 @@ void UniqueImage::Create(const vk::ImageCreateInfo& image_ci) {
     };
 
     const VkImageCreateInfo image_ci_unsafe = static_cast<VkImageCreateInfo>(image_ci);
+    const bool candidate_dedicated = IsDedicatedCompressionCandidate(image_ci);
     VkImage unsafe_image{};
+    VkMemoryRequirements requirements{};
+    VkResult query_result = VK_NOT_READY;
 #ifdef __SWITCH__
     T718::Summary summary;
     T718::Scope summary_scope{summary};
     T881::Context diagnostic;
     T881::Scope diagnostic_scope{diagnostic};
     bool oom = false;
-    VkMemoryRequirements requirements{};
-    VkResult query_result = VK_NOT_READY;
     const auto returned_before = T198::returned.load();
     const auto attempt = [&] {
-        auto result = vmaCreateImage(allocator, &image_ci_unsafe, &alloc_info,
-                                    &unsafe_image, &allocation, nullptr);
+        auto result = CreateAllocatedImage(allocator, image_ci_unsafe, candidate_dedicated,
+                                           alloc_info, unsafe_image, allocation,
+                                           requirements, query_result);
         TerminalGPU::Vma(int(result),0);
         TerminalGPU::Image(int(result),0);
-        // Query only after the first OOM; this image has no bound allocation.
         if (result == VK_ERROR_OUT_OF_DEVICE_MEMORY && !oom) {
             oom = true;
-            VmaAllocatorInfo ai{};
-            vmaGetAllocatorInfo(allocator, &ai);
-            VkImage query{};
-            query_result = VULKAN_HPP_DEFAULT_DISPATCHER.vkCreateImage(ai.device, &image_ci_unsafe, nullptr, &query);
-            if (query_result == VK_SUCCESS) {
-                VULKAN_HPP_DEFAULT_DISPATCHER.vkGetImageMemoryRequirements(ai.device, query, &requirements);
-                VULKAN_HPP_DEFAULT_DISPATCHER.vkDestroyImage(ai.device, query, nullptr);
-            }
         }
         return result;
     };
@@ -163,8 +257,9 @@ void UniqueImage::Create(const vk::ImageCreateInfo& image_ci) {
                       query_result, result, summary, T198::returned.load() - returned_before);
     }
 #else
-    VkResult result = vmaCreateImage(allocator, &image_ci_unsafe, &alloc_info, &unsafe_image,
-                                    &allocation, nullptr);
+    VkResult result = CreateAllocatedImage(allocator, image_ci_unsafe, candidate_dedicated,
+                                           alloc_info, unsafe_image, allocation,
+                                           requirements, query_result);
 #endif
     ASSERT_MSG(result == VK_SUCCESS, "Failed allocating image with error {}",
                vk::to_string(vk::Result{result}));

@@ -688,7 +688,8 @@ void Instance::CreateAllocator() {
     limits.fill(0);
     (void)T292::Budget();
     const VmaAllocatorCreateInfo allocator_info = {
-        .flags = VMA_ALLOCATOR_CREATE_BUFFER_DEVICE_ADDRESS_BIT,
+        .flags = VMA_ALLOCATOR_CREATE_BUFFER_DEVICE_ADDRESS_BIT |
+                 VMA_ALLOCATOR_CREATE_KHR_DEDICATED_ALLOCATION_BIT,
         .physicalDevice = physical_device,
         .device = *device,
         .preferredLargeHeapBlockSize = 64ull * 1024 * 1024,
@@ -1568,7 +1569,8 @@ void Instance::CreateAllocator() {
     limits.fill(0);
     (void)T292::Budget();
     const VmaAllocatorCreateInfo allocator_info = {
-        .flags = VMA_ALLOCATOR_CREATE_BUFFER_DEVICE_ADDRESS_BIT,
+        .flags = VMA_ALLOCATOR_CREATE_BUFFER_DEVICE_ADDRESS_BIT |
+                 VMA_ALLOCATOR_CREATE_KHR_DEDICATED_ALLOCATION_BIT,
         .physicalDevice = physical_device,
         .device = *device,
 
