@@ -135,6 +135,7 @@ void TextureCache::MarkAsMaybeDirty(ImageId image_id, Image& image) {
         image.hash = XXH3_64bits(addr, image.info.guest_size);
     }
     image.flags |= ImageFlagBits::MaybeCpuDirty;
+    image.pending_uniform_stencil.reset();
     UntrackImage(image_id);
 }
 
@@ -152,6 +153,7 @@ void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
             // Modified region overlaps image, so the image was definitely accessed by this fault.
             // Untrack the image, so that the range is unprotected and the guest can write freely.
             image.flags |= ImageFlagBits::CpuDirty;
+            image.pending_uniform_stencil.reset();
             UntrackImage(image_id);
         } else if (pages_end < image_end) {
             // This page access may or may not modify the image.
@@ -186,6 +188,7 @@ void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     }
     bool touched = false;
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
+        image.pending_uniform_stencil.reset();
         if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) return;
         t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
         ++T8::Profile::t450_gpu_dirty_marks;
@@ -196,6 +199,41 @@ void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     if (touched) {
         BumpEpoch();
     }
+}
+
+void TextureCache::MarkUniformStencilFill(VAddr addr, u64 size, u8 value) {
+    if (size == 0) {
+        return;
+    }
+    std::scoped_lock lock{mutex};
+    bool touched = false;
+    ForEachImageInRegion(addr, size, [&](ImageId, Image& image) {
+        if (!GetAssociatedDepth(image)) {
+            return;
+        }
+        const u64 img_size = image.info.guest_size;
+        if (img_size > 0 && size >= img_size && addr <= image.info.guest_address &&
+            (image.info.guest_address - addr) <= (size - img_size)) {
+            image.pending_uniform_stencil = value;
+            image.flags |= ImageFlagBits::GpuDirty;
+            touched = true;
+        } else {
+            image.pending_uniform_stencil.reset();
+        }
+    });
+    if (touched) {
+        BumpEpoch();
+    }
+}
+
+void TextureCache::ClearPendingUniformStencil(VAddr addr, u64 size) {
+    if (size == 0) {
+        return;
+    }
+    std::scoped_lock lock{mutex};
+    ForEachImageInRegion(addr, size, [&](ImageId, Image& image) {
+        image.pending_uniform_stencil.reset();
+    });
 }
 
 void TextureCache::UnmapMemory(VAddr cpu_addr, size_t size) {
@@ -795,6 +833,36 @@ void TextureCache::RefreshImage(Image& image) {
         if (depth.image_uid != image.depth_uid || depth.info.num_samples != 1) {
             return;
         }
+        if (image.pending_uniform_stencil.has_value()) {
+            T3157::Scope scope(T3157::Textures);
+            T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
+            scheduler.EndRendering();
+            T487::BeginCategory(scheduler, T487::Category::Stencil);
+            depth.Transit(vk::ImageLayout::eTransferDstOptimal,
+                          vk::AccessFlagBits2::eTransferWrite, {});
+            const vk::ClearDepthStencilValue clear_value{
+                .depth = 0.0f,
+                .stencil = *image.pending_uniform_stencil,
+            };
+            const vk::ImageSubresourceRange clear_range{
+                .aspectMask = vk::ImageAspectFlagBits::eStencil,
+                .baseMipLevel = 0,
+                .levelCount = 1,
+                .baseArrayLayer = 0,
+                .layerCount = depth.info.resources.layers,
+            };
+            Blackbox116::Command(scheduler.CommandBuffer()).clearDepthStencilImage(
+                depth.GetImage(), vk::ImageLayout::eTransferDstOptimal, clear_value, clear_range);
+            depth.Transit(vk::ImageLayout::eGeneral,
+                          vk::AccessFlagBits2::eDepthStencilAttachmentRead |
+                          vk::AccessFlagBits2::eDepthStencilAttachmentWrite, {});
+            T487::EndCategory(scheduler);
+            ++T8::Profile::stencil_refreshes;
+            ++T8::Profile::stencil_clear_fast;
+            image.flags &= ~ImageFlagBits::Dirty;
+            image.pending_uniform_stencil.reset();
+            return;
+        }
         T3157::Scope scope(T3157::Textures);
         T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
         scheduler.EndRendering();
@@ -839,6 +907,7 @@ void TextureCache::RefreshImage(Image& image) {
                               .layerCount = stencil_info.resources.layers},
             .imageExtent = {stencil_info.size.width, stencil_info.size.height, 1}};
         ++T8::Profile::stencil_refreshes;
+        ++T8::Profile::stencil_copy_fallback;
         T8::Profile::img_upload_bytes += image.info.guest_size;
         Blackbox116::Command(scheduler.CommandBuffer()).copyBufferToImage(buffer, depth.GetImage(),
             vk::ImageLayout::eTransferDstOptimal, copy);
@@ -1456,6 +1525,7 @@ void TextureCache::MarkAsMaybeDirty(ImageId image_id, Image& image) {
         image.hash = XXH3_64bits(addr, image.info.guest_size);
     }
     image.flags |= ImageFlagBits::MaybeCpuDirty;
+    image.pending_uniform_stencil.reset();
     UntrackImage(image_id);
 }
 
@@ -1473,6 +1543,7 @@ void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
             // Modified region overlaps image, so the image was definitely accessed by this fault.
             // Untrack the image, so that the range is unprotected and the guest can write freely.
             image.flags |= ImageFlagBits::CpuDirty;
+            image.pending_uniform_stencil.reset();
             UntrackImage(image_id);
         } else if (pages_end < image_end) {
             // This page access may or may not modify the image.
@@ -1500,6 +1571,7 @@ void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     std::scoped_lock lock{mutex};
     bool touched = false;
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
+        image.pending_uniform_stencil.reset();
         if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) return;
         t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
         ++T8::Profile::t450_gpu_dirty_marks;
@@ -1510,6 +1582,41 @@ void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     if (touched) {
         BumpEpoch();
     }
+}
+
+void TextureCache::MarkUniformStencilFill(VAddr addr, u64 size, u8 value) {
+    if (size == 0) {
+        return;
+    }
+    std::scoped_lock lock{mutex};
+    bool touched = false;
+    ForEachImageInRegion(addr, size, [&](ImageId, Image& image) {
+        if (!GetAssociatedDepth(image)) {
+            return;
+        }
+        const u64 img_size = image.info.guest_size;
+        if (img_size > 0 && size >= img_size && addr <= image.info.guest_address &&
+            (image.info.guest_address - addr) <= (size - img_size)) {
+            image.pending_uniform_stencil = value;
+            image.flags |= ImageFlagBits::GpuDirty;
+            touched = true;
+        } else {
+            image.pending_uniform_stencil.reset();
+        }
+    });
+    if (touched) {
+        BumpEpoch();
+    }
+}
+
+void TextureCache::ClearPendingUniformStencil(VAddr addr, u64 size) {
+    if (size == 0) {
+        return;
+    }
+    std::scoped_lock lock{mutex};
+    ForEachImageInRegion(addr, size, [&](ImageId, Image& image) {
+        image.pending_uniform_stencil.reset();
+    });
 }
 
 void TextureCache::UnmapMemory(VAddr cpu_addr, size_t size) {
@@ -2093,6 +2200,36 @@ void TextureCache::RefreshImage(Image& image) {
         if (depth.image_uid != image.depth_uid || depth.info.num_samples != 1) {
             return;
         }
+        if (image.pending_uniform_stencil.has_value()) {
+            T3157::Scope scope(T3157::Textures);
+            T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
+            scheduler.EndRendering();
+            T487::BeginCategory(scheduler, T487::Category::Stencil);
+            depth.Transit(vk::ImageLayout::eTransferDstOptimal,
+                          vk::AccessFlagBits2::eTransferWrite, {});
+            const vk::ClearDepthStencilValue clear_value{
+                .depth = 0.0f,
+                .stencil = *image.pending_uniform_stencil,
+            };
+            const vk::ImageSubresourceRange clear_range{
+                .aspectMask = vk::ImageAspectFlagBits::eStencil,
+                .baseMipLevel = 0,
+                .levelCount = 1,
+                .baseArrayLayer = 0,
+                .layerCount = depth.info.resources.layers,
+            };
+            Blackbox116::Command(scheduler.CommandBuffer()).clearDepthStencilImage(
+                depth.GetImage(), vk::ImageLayout::eTransferDstOptimal, clear_value, clear_range);
+            depth.Transit(vk::ImageLayout::eGeneral,
+                          vk::AccessFlagBits2::eDepthStencilAttachmentRead |
+                          vk::AccessFlagBits2::eDepthStencilAttachmentWrite, {});
+            T487::EndCategory(scheduler);
+            ++T8::Profile::stencil_refreshes;
+            ++T8::Profile::stencil_clear_fast;
+            image.flags &= ~ImageFlagBits::Dirty;
+            image.pending_uniform_stencil.reset();
+            return;
+        }
         T3157::Scope scope(T3157::Textures);
         T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
         scheduler.EndRendering();
@@ -2137,6 +2274,7 @@ void TextureCache::RefreshImage(Image& image) {
                               .layerCount = stencil_info.resources.layers},
             .imageExtent = {stencil_info.size.width, stencil_info.size.height, 1}};
         ++T8::Profile::stencil_refreshes;
+        ++T8::Profile::stencil_copy_fallback;
         T8::Profile::img_upload_bytes += image.info.guest_size;
         Blackbox116::Command(scheduler.CommandBuffer()).copyBufferToImage(buffer, depth.GetImage(),
             vk::ImageLayout::eTransferDstOptimal, copy);

@@ -871,6 +871,10 @@ extern "C" void t8_phase0_counters(uint64_t* dst, size_t count) {
  dst[8]=T8::Profile::rt_reuploads.load(std::memory_order_relaxed);
  dst[9]=T8::Profile::t450_gpu_dirty_marks.load(std::memory_order_relaxed);
  dst[10]=T8::Profile::stencil_refreshes.load(std::memory_order_relaxed);
+ if (count>=13) {
+  dst[11]=T8::Profile::stencil_clear_fast.load(std::memory_order_relaxed);
+  dst[12]=T8::Profile::stencil_copy_fallback.load(std::memory_order_relaxed);
+ }
 }
 
 extern "C" void t497_cp_counters(uint64_t* dst, size_t count) {

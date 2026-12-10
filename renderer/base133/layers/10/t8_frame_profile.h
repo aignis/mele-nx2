@@ -44,6 +44,8 @@ inline std::atomic<uint64_t> img_upload_bytes{};
 inline std::atomic<uint64_t> rt_reuploads{};
 inline std::atomic<uint64_t> t450_gpu_dirty_marks{};
 inline std::atomic<uint64_t> stencil_refreshes{};
+inline std::atomic<uint64_t> stencil_clear_fast{};
+inline std::atomic<uint64_t> stencil_copy_fallback{};
 inline void CountFinish() {
  std::atomic<uint64_t>* counts[]={&fin_other,&fin_eop,&fin_relmem,&fin_buf,&fin_img,&fin_present};
  counts[unsigned(finish_site)]->fetch_add(1,std::memory_order_relaxed);

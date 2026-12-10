@@ -119,6 +119,7 @@ struct Image {
     void DisassociateDepth() {
         depth_id = {};
         depth_uid = {};
+        pending_uniform_stencil.reset();
     }
 
     ImageView& FindView(const ImageViewInfo& view_info, bool ensure_guest_samples = true);
@@ -156,6 +157,7 @@ public:
     VAddr track_addr_end = 0;
     ImageId depth_id{};
     u64 depth_uid{};
+    std::optional<u8> pending_uniform_stencil{};
 
     // Resource state tracking
     vk::ImageUsageFlags usage_flags;

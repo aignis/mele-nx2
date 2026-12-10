@@ -429,11 +429,17 @@ void BufferCache::BindIndexBuffer(
 
 void BufferCache::FillBuffer(VAddr address, u32 num_bytes, u32 value, bool is_gds) {
     ASSERT_MSG(address % 4 == 0, "GDS offset must be dword aligned");
+    const bool uniform_bytes = ((value & 0xffu) * 0x01010101u) == value;
     if (!is_gds) {
         texture_cache.ClearMeta(address);
         if (!IsRegionGpuModified(address, num_bytes)) {
             u32* buffer = T8::GuestCast<u32*>(address);
             std::fill(buffer, buffer + num_bytes / sizeof(u32), value);
+            if (uniform_bytes) {
+                texture_cache.MarkUniformStencilFill(address, num_bytes, static_cast<u8>(value & 0xffu));
+            } else {
+                texture_cache.ClearPendingUniformStencil(address, num_bytes);
+            }
             return;
         }
     }
@@ -455,6 +461,13 @@ void BufferCache::FillBuffer(VAddr address, u32 num_bytes, u32 value, bool is_gd
             .memoryBarrierCount=1, .pMemoryBarriers=&barrier});
     }
     buffer->Fill(buffer->Offset(address), num_bytes, value);
+    if (!is_gds) {
+        if (uniform_bytes) {
+            texture_cache.MarkUniformStencilFill(address, num_bytes, static_cast<u8>(value & 0xffu));
+        } else {
+            texture_cache.ClearPendingUniformStencil(address, num_bytes);
+        }
+    }
 }
 
 void BufferCache::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, bool src_gds) {
@@ -463,6 +476,7 @@ void BufferCache::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, 
             !texture_cache.FindImageFromRange(src, num_bytes)) {
             // Both buffers were not transferred to GPU yet. Can safely copy in host memory.
             memcpy(T8::GuestCast<void*>(dst), T8::GuestCast<void*>(src), num_bytes);
+            texture_cache.ClearPendingUniformStencil(dst, num_bytes);
             return;
         }
         // Without a readback there's nothing we can do with this
@@ -1701,11 +1715,17 @@ void BufferCache::BindIndexBuffer(
 
 void BufferCache::FillBuffer(VAddr address, u32 num_bytes, u32 value, bool is_gds) {
     ASSERT_MSG(address % 4 == 0, "GDS offset must be dword aligned");
+    const bool uniform_bytes = ((value & 0xffu) * 0x01010101u) == value;
     if (!is_gds) {
         texture_cache.ClearMeta(address);
         if (!IsRegionGpuModified(address, num_bytes)) {
             u32* buffer = std::bit_cast<u32*>(address);
             std::fill(buffer, buffer + num_bytes / sizeof(u32), value);
+            if (uniform_bytes) {
+                texture_cache.MarkUniformStencilFill(address, num_bytes, static_cast<u8>(value & 0xffu));
+            } else {
+                texture_cache.ClearPendingUniformStencil(address, num_bytes);
+            }
             return;
         }
     }
@@ -1727,6 +1747,13 @@ void BufferCache::FillBuffer(VAddr address, u32 num_bytes, u32 value, bool is_gd
             .memoryBarrierCount=1, .pMemoryBarriers=&barrier});
     }
     buffer->Fill(buffer->Offset(address), num_bytes, value);
+    if (!is_gds) {
+        if (uniform_bytes) {
+            texture_cache.MarkUniformStencilFill(address, num_bytes, static_cast<u8>(value & 0xffu));
+        } else {
+            texture_cache.ClearPendingUniformStencil(address, num_bytes);
+        }
+    }
 }
 
 void BufferCache::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, bool src_gds) {
@@ -1735,6 +1762,7 @@ void BufferCache::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, 
             !texture_cache.FindImageFromRange(src, num_bytes)) {
             // Both buffers were not transferred to GPU yet. Can safely copy in host memory.
             memcpy(std::bit_cast<void*>(dst), std::bit_cast<void*>(src), num_bytes);
+            texture_cache.ClearPendingUniformStencil(dst, num_bytes);
             return;
         }
         // Without a readback there's nothing we can do with this
