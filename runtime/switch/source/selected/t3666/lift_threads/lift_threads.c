@@ -350,8 +350,10 @@ static int native_join_result_impl(int idx,uint64_t ns,uint64_t *value) {
   * and only the reserving joiner can wait for/close the OS thread. Released on every
   * early exit of this generation; a reused slot (new generation) resets it on create. */
  t->native_joining=1;
+ if(lift_leaving()){t->native_joining=0;lift_mutex_unlock(&thread_lock);return (int)0x8002003c;}
  LiftCond *cond=lift_cond_ensure(&thread_changed,&thread_cond_ready);
  while(t->state!=TH_DONE) {
+  if(lift_leaving()){t->native_joining=0;lift_mutex_unlock(&thread_lock);return (int)0x8002003c;}
   uint64_t left=wait_left(until);
   if(!left){t->native_joining=0;lift_mutex_unlock(&thread_lock);return (int)0x8002003c;}
   int rc=lift_cond_wait_ns(cond,&thread_lock,left);
@@ -470,8 +472,12 @@ static void thread_start(void) {
  LIFT_DIAG_PRINTF("LIFT_THREAD start slot=%d run=%u fn=0x%llx arg=0x%llx\n",slot,t->run_count,(unsigned long long)fn,(unsigned long long)arg);
  lift_mutex_unlock(&thread_lock);lift_sync_assert_unlocked();
  uint64_t host_fn=(uint64_t)(uintptr_t)recomp_lookup_guest(fn),result=0;
- if(host_fn) result=pf_call_guest_thread(host_fn,(uint64_t)(uintptr_t)guest,gsp,tls,arg);
- else fprintf(stderr,"LIFT_THREAD no_lifted_code fn=0x%llx\n",(unsigned long long)fn);
+ if(host_fn && !lift_leaving()) {
+  jmp_buf leave_env;
+  if(setjmp(leave_env)==0){lift_leave_set_unwind_target(&leave_env);result=pf_call_guest_thread(host_fn,(uint64_t)(uintptr_t)guest,gsp,tls,arg);}
+  lift_leave_set_unwind_target(NULL);
+ }
+ else if(!host_fn) fprintf(stderr,"LIFT_THREAD no_lifted_code fn=0x%llx\n",(unsigned long long)fn);
 #ifdef LIFT_HLE_OBSERVER
  lift_hle_observer_retire(slot);
 #endif
@@ -580,6 +586,7 @@ int me1_thread_join(int idx) {
  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[idx];uint64_t gen=t->generation;
  if(t->state==TH_FREE){lift_mutex_unlock(&thread_lock);return -1;}
  for(int guard=0;t->state!=TH_DONE && guard<100000;guard++) {
+  if(lift_leaving()){lift_mutex_unlock(&thread_lock);return -1;}
   lift_mutex_unlock(&thread_lock);me1_yield();lift_mutex_lock(&thread_lock);
   if(t->state==TH_FREE || t->generation!=gen){lift_mutex_unlock(&thread_lock);return -1;}
  }
@@ -783,6 +790,7 @@ static int sema_wait_core_impl(int id,int need,int can_block,uint64_t ns,int coo
  if(lift_preemptive_mode) {
   LiftCond *cond=lift_cond_ensure(&sema_changed,&sema_cond_ready);
   while(w.result==SEMA_PENDING) {
+   if(lift_leaving())break;
    uint64_t left=wait_left(until);if(!left)break;
    uint64_t audio_wait_start=g_current_idx==18?wait_now_ns():0;
    int rc=lift_cond_wait_ns(cond,&sema_lock,left);
@@ -792,6 +800,7 @@ static int sema_wait_core_impl(int id,int need,int can_block,uint64_t ns,int coo
   }
  } else {
   for(int k=0;k<coop_tries && w.result==SEMA_PENDING;k++) {
+   if(lift_leaving())break;
    thread_event("sema_wait_yield",me1_current_slot(),id);sema_lock_release();me1_yield();sema_lock_acquire();
   }
  }
@@ -881,8 +890,12 @@ static void native_entry_body(void *opaque) {
 #if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
  if(!lift_partial_enter())lift_partial_park();
 #endif
- if(entry)result=pf_call_guest_thread((uint64_t)(uintptr_t)entry,(uint64_t)(uintptr_t)guest,gsp,fs,arg);
- else {lift_terminal_values("native_no_entry",fn,slot,0,0);fprintf(stderr,"LIFT_NATIVE_NO_ENTRY slot=%d fn=0x%llx\n",slot,(unsigned long long)fn);abort();}
+ if(entry && !lift_leaving()) {
+  jmp_buf leave_env;
+  if(setjmp(leave_env)==0){lift_leave_set_unwind_target(&leave_env);result=pf_call_guest_thread((uint64_t)(uintptr_t)entry,(uint64_t)(uintptr_t)guest,gsp,fs,arg);}
+  lift_leave_set_unwind_target(NULL);
+ }
+ else if(!entry) {lift_terminal_values("native_no_entry",fn,slot,0,0);fprintf(stderr,"LIFT_NATIVE_NO_ENTRY slot=%d fn=0x%llx\n",slot,(unsigned long long)fn);abort();}
  lift_partial_leave();
  lift_terminal_values("worker_return",result,fn,(uintptr_t)__builtin_return_address(0),0);
  me1_threads_complete_current(result);
@@ -1186,4 +1199,120 @@ int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
  (void)buf; (void)cap; (void)final;
  return 0;
 #endif
+}
+
+/* Cooperative leave / drain / force unwind (T4229, adapted from bloodborne-ounce
+ * bb_leave.h / main.c, GPL-2.0-or-later, Ignasi Casula / shadPS4 contributors). */
+static int g_leave_state;
+static _Thread_local jmp_buf *g_leave_env;
+#define LEAVE_WAKER_MAX 16u
+static void (*g_leave_wakers[LEAVE_WAKER_MAX])(void);
+static unsigned g_leave_waker_count;
+
+int lift_leaving(void) {
+ return __atomic_load_n(&g_leave_state, __ATOMIC_ACQUIRE);
+}
+
+void lift_leave_add_waker(void (*fn)(void)) {
+ if(!fn)return;
+ lift_mutex_lock(&thread_lock);
+ for(unsigned i=0;i<g_leave_waker_count;i++)if(g_leave_wakers[i]==fn){lift_mutex_unlock(&thread_lock);return;}
+ if(g_leave_waker_count<LEAVE_WAKER_MAX)g_leave_wakers[g_leave_waker_count++]=fn;
+ lift_mutex_unlock(&thread_lock);
+}
+
+void lift_leave_wake_all(void) {
+ void (*wakers[LEAVE_WAKER_MAX])(void);
+ unsigned nw=0;
+ lift_mutex_lock(&thread_lock);
+ if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
+ nw=g_leave_waker_count;
+ for(unsigned i=0;i<nw;i++)wakers[i]=g_leave_wakers[i];
+ lift_mutex_unlock(&thread_lock);
+ sema_lock_acquire();
+ if(sema_cond_ready)lift_cond_broadcast(&sema_changed);
+ sema_lock_release();
+ for(unsigned i=0;i<nw;i++)if(wakers[i])wakers[i]();
+}
+
+void lift_leave_request(int level) {
+ int cur=__atomic_load_n(&g_leave_state,__ATOMIC_RELAXED);
+ while(cur<level && !__atomic_compare_exchange_n(&g_leave_state,&cur,level,0,__ATOMIC_ACQ_REL,__ATOMIC_RELAXED)){}
+ lift_leave_wake_all();
+}
+
+void lift_leave_set_unwind_target(jmp_buf *env) {
+ g_leave_env=env;
+}
+
+void lift_leave_at_boundary(void) {
+ int lv=lift_leaving();
+ if(!lv || !g_leave_env)return;
+ if(me1_current_slot()<0 && !lift_preemptive_mode && lv<LIFT_LEAVE_FORCE && lift_threads_unfinished()>0){
+  me1_yield();
+  return;
+ }
+ jmp_buf *env=g_leave_env;
+ g_leave_env=NULL;
+ longjmp(*env,lv);
+}
+
+int lift_threads_unfinished(void) {
+ int count=0;
+ lift_mutex_lock(&thread_lock);
+ for(int i=0;i<THREAD_MAX;i++){
+  int st=__atomic_load_n(&g_threads[i].state,__ATOMIC_ACQUIRE);
+  if(st!=TH_FREE && st!=TH_DONE)count++;
+ }
+ lift_mutex_unlock(&thread_lock);
+ return count;
+}
+
+static void leave_reap_done_native(void) {
+ for(int i=0;i<THREAD_MAX;i++){
+  lift_mutex_lock(&thread_lock);
+  LiftGuestThread *t=&g_threads[i];
+  int st=__atomic_load_n(&t->state,__ATOMIC_ACQUIRE);
+  if(st!=TH_DONE || !t->native_created || t->native_joining){lift_mutex_unlock(&thread_lock);continue;}
+  t->native_joining=1;
+  lift_mutex_unlock(&thread_lock);
+#ifdef __SWITCH__
+  Result rc=threadWaitForExit(&t->os_thread);
+  __atomic_store_n(&g_thread_os_handles[i],0u,__ATOMIC_RELEASE);
+  if(!rc)(void)threadClose(&t->os_thread);
+#else
+  (void)pthread_join(t->os_thread,NULL);
+#endif
+  lift_mutex_lock(&thread_lock);
+  t->native_created=0;t->native_joining=0;state_set(t,TH_FREE);
+  lift_mutex_unlock(&thread_lock);
+ }
+}
+
+static void leave_sleep_10ms(void) {
+#ifdef __SWITCH__
+ svcSleepThread(10000000ll);
+#else
+ struct timespec ts={0,10000000};
+ nanosleep(&ts,NULL);
+#endif
+}
+
+int lift_threads_leave_game(uint32_t drain_ms, uint32_t force_ms) {
+ lift_leave_request(LIFT_LEAVE_DRAIN);
+ uint64_t deadline=wait_deadline((uint64_t)drain_ms*1000000ull),tick=0;
+ while(lift_threads_unfinished()>0 && wait_left(deadline)>0){
+  if((++tick%10u)==0)lift_leave_wake_all();
+  leave_sleep_10ms();
+ }
+ if(lift_threads_unfinished()>0){
+  lift_leave_request(LIFT_LEAVE_FORCE);
+  deadline=wait_deadline((uint64_t)force_ms*1000000ull);tick=0;
+  while(lift_threads_unfinished()>0 && wait_left(deadline)>0){
+   if((++tick%10u)==0)lift_leave_wake_all();
+   leave_sleep_10ms();
+  }
+ }
+ leave_reap_done_native();
+ return lift_threads_unfinished();
 }
