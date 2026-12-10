@@ -4152,6 +4152,23 @@ void Rasterizer::DrainDrawPipe(u32 reason) {
     draw_pipe->Drain(reason);
 }
 
+bool Rasterizer::DrawPipeIdle() const noexcept {
+    return !draw_pipe || draw_pipe->Idle();
+}
+
+// Adapted from cpypwn/bloodborne-ounce@5e5806cd (GPLv2, vk_rasterizer.cpp RunInOrder).
+bool Rasterizer::RunInOrder(OrderedTask task, void* user, const void* data, u32 size) {
+    if (!draw_pipe || DrawPipe::OnStageB()) {
+        if (draw_pipe) {
+            DrainDrawPipe(DrawPipe::ReasonRasterizer);
+        }
+        task(this, user, static_cast<const u8*>(data), size);
+        return false;
+    }
+    draw_pipe->PushTask(task, user, data, size);
+    return true;
+}
+
 bool Rasterizer::PostDraw(bool is_indexed, u32 index_offset, const GraphicsPipeline* pipeline) {
     if (!draw_pipe || DrawPipe::OnStageB()) {
         return false;

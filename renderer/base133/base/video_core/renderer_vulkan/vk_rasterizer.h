@@ -96,8 +96,11 @@ public:
     }
 
 #ifdef T8_DRAW_PIPE
+    using OrderedTask = void (*)(void* rasterizer_ctx, void* user, const u8* data, u32 size);
     const AmdGpu::Regs& Regs() const noexcept;
     void DrainDrawPipe(u32 reason = DrawPipe::ReasonRasterizer);
+    [[nodiscard]] bool DrawPipeIdle() const noexcept;
+    bool RunInOrder(OrderedTask task, void* user, const void* data, u32 size);
 #endif
 
     template <typename Func>

@@ -329,6 +329,97 @@ Liverpool::Task Liverpool::ProcessCeUpdate(std::span<const u32> ccb) {
     FIBER_EXIT;
 }
 
+namespace {
+// Adapted from cpypwn/bloodborne-ounce@5e5806cd (GPLv2, liverpool.cpp RunEventWriteEos / RunEventWriteEop).
+void ExecEventWriteEos(Vulkan::Rasterizer* rasterizer, const PM4CmdEventWriteEos& event_eos) {
+    if (rasterizer) {
+        rasterizer->ProcessDownloadImages();
+    }
+    event_eos.SignalFence([rasterizer](void* address, u64 data, u32 num_bytes) {
+        auto* memory = Core::Memory::Instance();
+        if (!memory->TryWriteBacking(address, &data, num_bytes)) {
+            memcpy(address, &data, num_bytes);
+        }
+        std::atomic_thread_fence(std::memory_order_release);
+        if (rasterizer) {
+            rasterizer->InvalidateMemory(T8::GuestOffset(address), num_bytes);
+        }
+    });
+    if (event_eos.command == PM4CmdEventWriteEos::Command::GdsStore) {
+        ASSERT(event_eos.size == 1);
+        if (rasterizer) {
+            rasterizer->Finish();
+            const u32 value = rasterizer->ReadDataFromGds(event_eos.gds_index);
+            *event_eos.Address() = value;
+        }
+    }
+}
+
+void ExecEventWriteEop(Liverpool* lv, Vulkan::Rasterizer* rasterizer,
+                       const PM4CmdEventWriteEop& packet) {
+    if (rasterizer) {
+        rasterizer->ProcessDownloadImages();
+        auto* gpu_rasterizer = rasterizer;
+        auto& scheduler = rasterizer->GetScheduler();
+        if (T8::Diag::Get(T8_DIAG_EOP) == T8_EOP_FINISH) {
+            auto done = std::make_shared<std::binary_semaphore>(0);
+            scheduler.DeferPriorityOperation([done] { done->release(); });
+            rasterizer->Flush();
+            done->acquire();
+            {
+                T8::Profile::FinishScope site{T8::Profile::FinishSite::Eop};
+                rasterizer->Finish();
+            }
+            ++t419_eop_finishes;
+        }
+        scheduler.DeferPriorityOperation([lv, packet, gpu_rasterizer] {
+            packet.SignalFence(
+                [lv, gpu_rasterizer](void* address, u64 data, u32 size) {
+                    auto* memory = Core::Memory::Instance();
+                    if (!memory->TryWriteBacking(address, &data, size)) {
+                        std::memcpy(address, &data, size);
+                    }
+                    std::atomic_thread_fence(std::memory_order_release);
+                    const auto offset = T8::GuestOffset(address);
+                    lv->SendCommand<false>([gpu_rasterizer, offset, size] {
+                        gpu_rasterizer->InvalidateMemory(offset, size);
+                    });
+                },
+                [] {
+                    std::atomic_thread_fence(std::memory_order_release);
+                    Platform::IrqC::Instance()->Signal(Platform::InterruptId::GfxEop);
+                });
+        });
+        rasterizer->Flush();
+    } else {
+        packet.SignalFence(
+            [](void* address, u64 data, u32 size) {
+                auto* memory = Core::Memory::Instance();
+                if (!memory->TryWriteBacking(address, &data, size)) {
+                    std::memcpy(address, &data, size);
+                }
+                std::atomic_thread_fence(std::memory_order_release);
+            },
+            [] { Platform::IrqC::Instance()->Signal(Platform::InterruptId::GfxEop); });
+    }
+}
+
+#ifdef T8_DRAW_PIPE
+void RunEventWriteEosTask(void* rast_ctx, void*, const u8* data, u32 size) {
+    ASSERT(size == sizeof(PM4CmdEventWriteEos));
+    ExecEventWriteEos(static_cast<Vulkan::Rasterizer*>(rast_ctx),
+                      *reinterpret_cast<const PM4CmdEventWriteEos*>(data));
+}
+
+void RunEventWriteEopTask(void* rast_ctx, void* user, const u8* data, u32 size) {
+    ASSERT(size == sizeof(PM4CmdEventWriteEop));
+    ExecEventWriteEop(static_cast<Liverpool*>(user),
+                      static_cast<Vulkan::Rasterizer*>(rast_ctx),
+                      *reinterpret_cast<const PM4CmdEventWriteEop*>(data));
+}
+#endif
+} // namespace
+
 Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<const u32> ccb) {
     FIBER_ENTER(dcb_task_name);
     T2736::Emit(RV_STREAM,this,nullptr,&dcb,0,dcb.data(),dcb.size(),0,0);
@@ -855,75 +946,28 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             }
             case PM4ItOpcode::EventWriteEos: {
                 const auto* event_eos = reinterpret_cast<const PM4CmdEventWriteEos*>(header);
-                if (rasterizer) {
 #ifdef T8_DRAW_PIPE
-                    rasterizer->DrainDrawPipe(u32(opcode));
+                if (rasterizer) {
+                    rasterizer->RunInOrder(&RunEventWriteEosTask, nullptr, event_eos,
+                                           sizeof(*event_eos));
+                    break;
+                }
 #endif
-                    rasterizer->ProcessDownloadImages();
-                }
-                event_eos->SignalFence([this](void* address, u64 data, u32 num_bytes) {
-                    auto* memory = Core::Memory::Instance();
-                    if (!memory->TryWriteBacking(address, &data, num_bytes)) {
-                        memcpy(address, &data, num_bytes);
-                    }
-                    if(rasterizer)rasterizer->InvalidateMemory(T8::GuestOffset(address),num_bytes);
-                });
-                if (event_eos->command == PM4CmdEventWriteEos::Command::GdsStore) {
-                    ASSERT(event_eos->size == 1);
-                    if (rasterizer) {
-                        rasterizer->Finish();
-                        const u32 value = rasterizer->ReadDataFromGds(event_eos->gds_index);
-                        *event_eos->Address() = value;
-                    }
-                }
+                ExecEventWriteEos(rasterizer, *event_eos);
                 break;
             }
             case PM4ItOpcode::EventWriteEop: {
                 const auto* event_eop = reinterpret_cast<const PM4CmdEventWriteEop*>(header);
                 Candidate115::CheckDestination("EOP",(uint64_t(event_eop->address_lo)|(uint64_t(event_eop->address_hi)<<32)),
                     event_eop->data_sel.Value()==DataSelect::None ? 0 : event_eop->data_sel.Value()==DataSelect::Data32Low ? 4 : 8);
-                if (rasterizer) {
 #ifdef T8_DRAW_PIPE
-                    rasterizer->DrainDrawPipe(u32(opcode));
-#endif
-                    rasterizer->ProcessDownloadImages();
-                }
-
                 if (rasterizer) {
-                    const auto packet = *event_eop;
-                    auto* gpu_rasterizer = rasterizer;
-                    auto& scheduler = rasterizer->GetScheduler();
-                    if (T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH) {
-                        auto done=std::make_shared<std::binary_semaphore>(0);
-                        scheduler.DeferPriorityOperation([done]{done->release();});
-                        rasterizer->Flush(); done->acquire(); { T8::Profile::FinishScope site{T8::Profile::FinishSite::Eop}; rasterizer->Finish(); }
-                        ++t419_eop_finishes;
-                    }
-                    scheduler.DeferPriorityOperation([this, packet, gpu_rasterizer] {
-                        packet.SignalFence(
-                            [this, gpu_rasterizer](void* address, u64 data, u32 size) {
-                                auto* memory = Core::Memory::Instance();
-                                if (!memory->TryWriteBacking(address, &data, size))
-                                    std::memcpy(address, &data, size);
-                                std::atomic_thread_fence(std::memory_order_release);
-                                const auto offset = T8::GuestOffset(address);
-                                SendCommand<false>([gpu_rasterizer, offset, size] {
-                                    gpu_rasterizer->InvalidateMemory(offset, size);
-                                });
-                            },
-                            [] { std::atomic_thread_fence(std::memory_order_release); Platform::IrqC::Instance()->Signal(Platform::InterruptId::GfxEop); });
-                    });
-                    rasterizer->Flush();
-                } else {
-                    event_eop->SignalFence(
-                        [](void* address, u64 data, u32 size) {
-                            auto* memory = Core::Memory::Instance();
-                            if (!memory->TryWriteBacking(address, &data, size))
-                                std::memcpy(address, &data, size);
-                            std::atomic_thread_fence(std::memory_order_release);
-                        },
-                        [] { Platform::IrqC::Instance()->Signal(Platform::InterruptId::GfxEop); });
+                    rasterizer->RunInOrder(&RunEventWriteEopTask, this, event_eop,
+                                           sizeof(*event_eop));
+                    break;
                 }
+#endif
+                ExecEventWriteEop(this, rasterizer, *event_eop);
                 break;
             }
             case PM4ItOpcode::DmaData: {
@@ -1002,6 +1046,12 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     mem_semaphore->Signal();
                 } else {
                     while (!mem_semaphore->Signaled()) {
+#ifdef T8_DRAW_PIPE
+                        if (rasterizer && !rasterizer->DrawPipeIdle()) {
+                            rasterizer->DrainDrawPipe(u32(opcode));
+                            continue;
+                        }
+#endif
                         YIELD_GFX();
                     }
                     mem_semaphore->Decrement();
@@ -1018,6 +1068,12 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 }
                 const PM4CmdRewind* rewind = reinterpret_cast<const PM4CmdRewind*>(header);
                 while (!rewind->Valid()) {
+#ifdef T8_DRAW_PIPE
+                    if (!rasterizer->DrawPipeIdle()) {
+                        rasterizer->DrainDrawPipe(u32(opcode));
+                        continue;
+                    }
+#endif
                     YIELD_GFX();
                 }
                 break;
@@ -1033,10 +1089,21 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 const u64* wait_addr = wait_reg_mem->Address<u64*>();
                 if (vo_port->IsVoLabel(wait_addr) &&
                     num_submits == mapped_queues[GfxQueueId].submits.size()) {
+#ifdef T8_DRAW_PIPE
+                    if (rasterizer && !rasterizer->DrawPipeIdle()) {
+                        rasterizer->DrainDrawPipe(u32(opcode));
+                    }
+#endif
                     vo_port->WaitVoLabel([&] { return wait_reg_mem->Test(regs.reg_array); });
                     break;
                 }
                 while (!wait_reg_mem->Test(regs.reg_array)) {
+#ifdef T8_DRAW_PIPE
+                    if (rasterizer && !rasterizer->DrawPipeIdle()) {
+                        rasterizer->DrainDrawPipe(u32(opcode));
+                        continue;
+                    }
+#endif
                     YIELD_GFX();
                 }
                 break;
@@ -1367,6 +1434,12 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                 mem_semaphore->Signal();
             } else {
                 while (!mem_semaphore->Signaled()) {
+#ifdef T8_DRAW_PIPE
+                    if (rasterizer && !rasterizer->DrawPipeIdle()) {
+                        rasterizer->DrainDrawPipe(u32(opcode));
+                        continue;
+                    }
+#endif
                     YIELD_ASC(vqid);
                 }
                 mem_semaphore->Decrement();
@@ -1378,6 +1451,12 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                 const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
             ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
             while (!wait_reg_mem->Test(regs.reg_array)) {
+#ifdef T8_DRAW_PIPE
+                if (rasterizer && !rasterizer->DrawPipeIdle()) {
+                    rasterizer->DrainDrawPipe(u32(opcode));
+                    continue;
+                }
+#endif
                 YIELD_ASC(vqid);
             }
             break;
@@ -2421,10 +2500,33 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             }
             case PM4ItOpcode::EventWriteEos: {
                 const auto* event_eos = reinterpret_cast<const PM4CmdEventWriteEos*>(header);
-                if (rasterizer) {
 #ifdef T8_DRAW_PIPE
-                    rasterizer->DrainDrawPipe(u32(opcode));
+                if (rasterizer) {
+                    rasterizer->RunInOrder(
+                        [](void* rast_ctx, void*, const u8* data, u32 size) {
+                            ASSERT(size == sizeof(PM4CmdEventWriteEos));
+                            auto* r = static_cast<Vulkan::Rasterizer*>(rast_ctx);
+                            const auto& eos = *reinterpret_cast<const PM4CmdEventWriteEos*>(data);
+                            r->ProcessDownloadImages();
+                            eos.SignalFence([](void* address, u64 val, u32 num_bytes) {
+                                auto* memory = Core::Memory::Instance();
+                                if (!memory->TryWriteBacking(address, &val, num_bytes)) {
+                                    memcpy(address, &val, num_bytes);
+                                }
+                                std::atomic_thread_fence(std::memory_order_release);
+                            });
+                            if (eos.command == PM4CmdEventWriteEos::Command::GdsStore) {
+                                ASSERT(eos.size == 1);
+                                r->Finish();
+                                const u32 value = r->ReadDataFromGds(eos.gds_index);
+                                *eos.Address() = value;
+                            }
+                        },
+                        nullptr, event_eos, sizeof(*event_eos));
+                    break;
+                }
 #endif
+                if (rasterizer) {
                     rasterizer->ProcessDownloadImages();
                 }
                 event_eos->SignalFence([](void* address, u64 data, u32 num_bytes) {
@@ -2447,10 +2549,32 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 const auto* event_eop = reinterpret_cast<const PM4CmdEventWriteEop*>(header);
                 Candidate115::CheckDestination("EOP",(uint64_t(event_eop->address_lo)|(uint64_t(event_eop->address_hi)<<32)),
                     event_eop->data_sel.Value()==DataSelect::None ? 0 : event_eop->data_sel.Value()==DataSelect::Data32Low ? 4 : 8);
-                if (rasterizer) {
 #ifdef T8_DRAW_PIPE
-                    rasterizer->DrainDrawPipe(u32(opcode));
+                if (rasterizer) {
+                    rasterizer->RunInOrder(
+                        [](void* rast_ctx, void*, const u8* data, u32 size) {
+                            ASSERT(size == sizeof(PM4CmdEventWriteEop));
+                            auto* r = static_cast<Vulkan::Rasterizer*>(rast_ctx);
+                            const auto& eop = *reinterpret_cast<const PM4CmdEventWriteEop*>(data);
+                            r->ProcessDownloadImages();
+#if defined(ME1_HOST_IMPORT_BUFFERS) && ME1_HOST_IMPORT_BUFFERS
+                            r->Finish();
 #endif
+                            eop.SignalFence(
+                                [](void* address, u64 val, u32 num_bytes) {
+                                    auto* memory = Core::Memory::Instance();
+                                    if (!memory->TryWriteBacking(address, &val, num_bytes)) {
+                                        memcpy(address, &val, num_bytes);
+                                    }
+                                    std::atomic_thread_fence(std::memory_order_release);
+                                },
+                                [] { Platform::IrqC::Instance()->Signal(Platform::InterruptId::GfxEop); });
+                        },
+                        nullptr, event_eop, sizeof(*event_eop));
+                    break;
+                }
+#endif
+                if (rasterizer) {
                     rasterizer->ProcessDownloadImages();
                 }
 #if defined(ME1_HOST_IMPORT_BUFFERS) && ME1_HOST_IMPORT_BUFFERS
@@ -2540,6 +2664,12 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     mem_semaphore->Signal();
                 } else {
                     while (!mem_semaphore->Signaled()) {
+#ifdef T8_DRAW_PIPE
+                        if (rasterizer && !rasterizer->DrawPipeIdle()) {
+                            rasterizer->DrainDrawPipe(u32(opcode));
+                            continue;
+                        }
+#endif
                         YIELD_GFX();
                     }
                     mem_semaphore->Decrement();
@@ -2556,6 +2686,12 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 }
                 const PM4CmdRewind* rewind = reinterpret_cast<const PM4CmdRewind*>(header);
                 while (!rewind->Valid()) {
+#ifdef T8_DRAW_PIPE
+                    if (!rasterizer->DrawPipeIdle()) {
+                        rasterizer->DrainDrawPipe(u32(opcode));
+                        continue;
+                    }
+#endif
                     YIELD_GFX();
                 }
                 break;
@@ -2571,10 +2707,21 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 const u64* wait_addr = wait_reg_mem->Address<u64*>();
                 if (vo_port->IsVoLabel(wait_addr) &&
                     num_submits == mapped_queues[GfxQueueId].submits.size()) {
+#ifdef T8_DRAW_PIPE
+                    if (rasterizer && !rasterizer->DrawPipeIdle()) {
+                        rasterizer->DrainDrawPipe(u32(opcode));
+                    }
+#endif
                     vo_port->WaitVoLabel([&] { return wait_reg_mem->Test(regs.reg_array); });
                     break;
                 }
                 while (!wait_reg_mem->Test(regs.reg_array)) {
+#ifdef T8_DRAW_PIPE
+                    if (rasterizer && !rasterizer->DrawPipeIdle()) {
+                        rasterizer->DrainDrawPipe(u32(opcode));
+                        continue;
+                    }
+#endif
                     YIELD_GFX();
                 }
                 break;
@@ -2898,6 +3045,12 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                 mem_semaphore->Signal();
             } else {
                 while (!mem_semaphore->Signaled()) {
+#ifdef T8_DRAW_PIPE
+                    if (rasterizer && !rasterizer->DrawPipeIdle()) {
+                        rasterizer->DrainDrawPipe(u32(opcode));
+                        continue;
+                    }
+#endif
                     YIELD_ASC(vqid);
                 }
                 mem_semaphore->Decrement();
@@ -2909,6 +3062,12 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                 const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
             ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
             while (!wait_reg_mem->Test(regs.reg_array)) {
+#ifdef T8_DRAW_PIPE
+                if (rasterizer && !rasterizer->DrawPipeIdle()) {
+                    rasterizer->DrainDrawPipe(u32(opcode));
+                    continue;
+                }
+#endif
                 YIELD_ASC(vqid);
             }
             break;

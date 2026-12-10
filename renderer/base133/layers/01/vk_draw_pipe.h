@@ -62,6 +62,9 @@ class DrawPipe {
 public:
     /// Runs a packet on stage B.
     using Handler = void (*)(void* context, const u8* packet, u32 size);
+    // Adapted from cpypwn/bloodborne-ounce@5e5806cd (GPLv2, vk_rasterizer.cpp RunInOrder):
+    // queues non-draw PM4 events (e.g. EOS/EOP) in stream order onto Stage B.
+    using TaskHandler = void (*)(void* context, void* user, const u8* payload, u32 bytes);
 
     DrawPipe(Handler handler_, void* context_) : handler{handler_}, context{context_} {
         ring = std::make_unique<u8[]>(Capacity);
@@ -114,6 +117,20 @@ public:
         if (sleeping.load(std::memory_order_seq_cst)) {
             b_signal.WakeOne();
         }
+    }
+
+    /// Stage A: queues an ordered non-draw task on stage B behind preceding packets.
+    void PushTask(TaskHandler fn, void* user, const void* data, u32 bytes) {
+        ASSERT(bytes < TaskPayloadBit);
+        const u32 total = static_cast<u32>(sizeof(TaskEnvelope)) + bytes;
+        u8* dst = Begin(total);
+        auto* env = reinterpret_cast<TaskEnvelope*>(dst);
+        env->fn = fn;
+        env->user = user;
+        if (bytes != 0) {
+            std::memcpy(dst + sizeof(TaskEnvelope), data, bytes);
+        }
+        Commit(bytes | TaskPayloadBit);
     }
 
     /// Why stage A drained (statistics): a PM4 opcode, or one of these.
@@ -192,9 +209,16 @@ public:
     std::atomic<u64> busy_cycles{0};
 
 private:
+    static constexpr u32 TaskPayloadBit = 1u << 31;
+
     struct Header {
         u32 size;    ///< bytes to the next packet (0: wrap to the ring start)
-        u32 payload; ///< bytes written by the producer
+        u32 payload; ///< bytes written by the producer (MSB set => TaskEnvelope)
+    };
+
+    struct TaskEnvelope {
+        TaskHandler fn;
+        void* user;
     };
 
     struct Signal {
@@ -282,7 +306,13 @@ private:
                 continue;
             }
             const u64 start = PipeTicks();
-            handler(context, reinterpret_cast<const u8*>(header + 1), header->payload);
+            if ((header->payload & TaskPayloadBit) != 0) {
+                const auto* env = reinterpret_cast<const TaskEnvelope*>(header + 1);
+                env->fn(context, env->user, reinterpret_cast<const u8*>(env + 1),
+                        header->payload & ~TaskPayloadBit);
+            } else {
+                handler(context, reinterpret_cast<const u8*>(header + 1), header->payload);
+            }
             busy_cycles.fetch_add(PipeTicks() - start, std::memory_order_relaxed);
             at += header->size;
             consumed_packets.fetch_add(1, std::memory_order_release);
