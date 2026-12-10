@@ -222,6 +222,7 @@ void lift_audio_drain(void) {
     __atomic_sub_fetch(&drain_requests,1,__ATOMIC_ACQ_REL);
 }
 
+void lift_audio_cleanup(void) { audio_cleanup(); }
 #ifdef LIFT_AUDIO_TEST
 void lift_audio_test_shutdown(void) { audio_cleanup(); }
 #endif

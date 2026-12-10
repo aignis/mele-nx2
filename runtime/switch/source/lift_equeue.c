@@ -7,6 +7,12 @@
 static LiftMutex g_equeue_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_EQ);
 static LiftCond equeue_changed;
 static int equeue_cond_ready;
+static unsigned equeue_waker_reg;
+static void equeue_leave_wake(void){
+ lift_mutex_lock(&g_equeue_lock);
+ if(equeue_cond_ready)lift_cond_broadcast(&equeue_changed);
+ lift_mutex_unlock(&g_equeue_lock);
+}
 /* Kernel event queues (kqueue) for the lifted runtime (NRO and AArch64 host bench), outside
  * runtime/bare.
  *
@@ -237,6 +243,10 @@ static uint64_t wait_equeue(const uint64_t *a, int video) {
         count = collect(qi, ev, num);
         if (count || (has_timo && us == 0)) break;                 /* event, or poll */
         if (deadline && now_ns() >= deadline) break;               /* timeout */
+        {
+            extern int lift_leaving(void) __attribute__((weak));
+            if (lift_leaving && lift_leaving()) break;
+        }
         if (!lift_wait_concurrent() && !deadline && !me1_has_runnable_other() && !has_vblank_source(qi)) {
             if (lift_equeue_deadlocks++ < 16)
                 fprintf(stderr, "LIFT_EQUEUE_DEADLOCK eq=0x%llx name=%s events=%d: infinite wait, nothing can trigger\n",
@@ -421,6 +431,10 @@ unsigned lift_equeue_resolve(const char *name) {
 int lift_equeue_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {return lift_equeue_dispatch_op(lift_equeue_resolve(name),name,a,ret);}
 int lift_equeue_dispatch_op(unsigned operation,const char *name,const uint64_t *a,uint64_t *ret) {
  if(!operation)return 0;
+ if(!__atomic_load_n(&equeue_waker_reg,__ATOMIC_RELAXED) && !__atomic_exchange_n(&equeue_waker_reg,1u,__ATOMIC_RELAXED)){
+  extern void lift_leave_add_waker(void (*)(void)) __attribute__((weak));
+  if(lift_leave_add_waker)lift_leave_add_waker(equeue_leave_wake);
+ }
  if(!lift_mutex_try_lock(&g_equeue_lock)){
   LiftMainWaitsScope eq_mw={0};lift_main_waits_enter(&eq_mw,LIFT_MW_EQUEUE);
   lift_mutex_lock(&g_equeue_lock);

@@ -244,6 +244,10 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
     /* Captured slot + stack-local previous frame survive yields and callbacks. */
     lift_hle_observer_leave(&observed);
 #endif
+    {
+        extern void lift_leave_at_boundary(void) __attribute__((weak));
+        if (lift_leave_at_boundary) lift_leave_at_boundary();
+    }
 }
 #if LIFT_DIAG_MAIN_CPU
 static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *call,

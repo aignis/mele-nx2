@@ -31,6 +31,8 @@
 #include <time.h>
 #endif
 #include <unistd.h>
+#include <setjmp.h>
+#include "lift_thread_state.h"
 #include "lift_guest_arena.h"
 #include "lift_hle_io.h"
 #include "lift_rumble.h"
@@ -190,6 +192,66 @@ extern void lift_trace_tail_flush(void);
 static volatile int g_entry_done, g_thread_ran;
 static uint64_t g_entry_rax;
 
+static int g_tanda_auto;
+static char g_tanda_return_path[512];
+static volatile int g_watchdog_cancel;
+static unsigned g_bench_started;
+
+extern uint64_t lift_render_flips(void) __attribute__((weak));
+extern unsigned lift_overlay_shader_count(void) __attribute__((weak));
+extern void lift_savedata_activity(uint64_t *search_seq, uint64_t *mount_seq, uint64_t *read_seq) __attribute__((weak));
+extern void lift_capture_state_snapshot(const char *tag) __attribute__((weak));
+extern void lift_session_log_line(const char *line) __attribute__((weak));
+extern void lift_vc_present_mark(void) __attribute__((weak));
+extern void lift_profile_mark(uint64_t tick) __attribute__((weak));
+extern void lift_audio_cleanup(void) __attribute__((weak));
+extern void lift_trace_capture_shutdown(void) __attribute__((weak));
+extern void lift_vc_bridge_stop(void) __attribute__((weak));
+
+static void tanda_log_line(const char *line) {
+    if (!line) return;
+    lift_early_mark(line);
+    if (lift_session_log_line) lift_session_log_line(line);
+    fprintf(stderr, "%s\n", line);
+    fflush(stderr);
+    lift_log_flush();
+}
+
+static void tanda_note_state(const char *tag, uint64_t now_ms, const char *detail) {
+    char msg[320];
+    snprintf(msg, sizeof msg, "TANDA_FSM state=%s t_ms=%llu %s",
+             tag, (unsigned long long)now_ms, detail ? detail : "");
+    tanda_log_line(msg);
+    if (lift_capture_state_snapshot) lift_capture_state_snapshot(tag);
+}
+
+static void tanda_start_bench_mark(uint64_t now_ns, const char *source) {
+    if (__atomic_exchange_n(&g_bench_started, 1u, __ATOMIC_ACQ_REL)) return;
+    if (lift_off_bench_active()) return;
+    uint64_t now_ms = now_ns / 1000000ull;
+    if (!lift_capture_mark_prepare(1u, now_ns)) {
+        tanda_log_line("TANDA_MARK_PREPARE_FAILED");
+        return;
+    }
+    if (lift_vc_present_mark) lift_vc_present_mark();
+    if (lift_profile_mark) lift_profile_mark(now_ms);
+    lift_capture_mark_commit();
+    char msg[160];
+    snprintf(msg, sizeof msg, "TANDA_BENCH_MARK source=%s t_ms=%llu", source ? source : "-", (unsigned long long)now_ms);
+    tanda_log_line(msg);
+}
+
+/* Watchdog for orderly relaunch/exit (T4229, adapted from
+ * cpypwn/bloodborne-ounce@5e5806cd (GPLv2) y shadPS4, runner/bootrun/source/main.c). */
+static void tanda_watchdog_thread(void *arg) {
+    (void)arg;
+    for (int i = 0; i < 600; i++) {
+        if (__atomic_load_n(&g_watchdog_cancel, __ATOMIC_ACQUIRE)) return;
+        svcSleepThread(100000000ll);
+    }
+    svcExitProcess();
+}
+
 /* Every mark: SD .partial (open+append+close), debug string, stdout (ring -> .log / nxlink). */
 static void mark(const char *s) {
     if (!lift_diag_enabled()) {
@@ -254,12 +316,23 @@ static void runtime_thread(void *arg) {
 #if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
     if(!lift_partial_enter())lift_partial_park();
 #endif
-    g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
-                                      LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
-    lift_partial_leave();
-    pf_event(PF_END,0,0);
+    {
+        jmp_buf leave_env;
+        int unwound = 0;
+        if (setjmp(leave_env) == 0) {
+            lift_leave_set_unwind_target(&leave_env);
+            g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
+                                              LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
+            lift_leave_set_unwind_target(NULL);
+        } else {
+            lift_leave_set_unwind_target(NULL);
+            unwound = 1;
+        }
+        lift_partial_leave();
+        if (!unwound) pf_event(PF_END,0,0);
+    }
     lift_terminal_values("guest_main_return",g_entry_rax,(uintptr_t)__builtin_return_address(0),0,0);
-    g_entry_done = 1;
+    __atomic_store_n(&g_entry_done, 1, __ATOMIC_RELEASE);
 #endif
 }
 
@@ -304,6 +377,7 @@ static unsigned capture_finalized;
 void lift_capture_exit_finalize(void) {
     if(lift_capture_exit_active()&&!lift_capture_exit_closed())return;
     if(__atomic_exchange_n(&capture_finalized,1,__ATOMIC_ACQ_REL))return;
+    lift_capture_ppm_finalize();
     lift_sampler_stop();
     { extern void lift_profile_final(void); lift_profile_final(); }
     { extern void lift_session_end(void); lift_session_end(); }
@@ -313,9 +387,25 @@ void lift_capture_exit_finalize(void) {
     { extern void lift_session_close_files(void) __attribute__((weak)); if(lift_session_close_files)lift_session_close_files(); }
 }
 
-int main(void) {
+int main(int argc, char **argv) {
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "--tanda-return") == 0 && i + 1 < argc && argv[i + 1][0]) {
+            snprintf(g_tanda_return_path, sizeof g_tanda_return_path, "%s", argv[i + 1]);
+            g_tanda_auto = 1;
+            break;
+        }
+    }
+    if (!g_tanda_auto && remove("/switch/tanda/auto.flag") == 0) {
+        g_tanda_auto = 1;
+    }
     lift_session_boot_trace("main.enter",0,0,NULL);
     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log");
+    if (g_tanda_auto) {
+        char msg[600];
+        snprintf(msg, sizeof msg, "TANDA_AUTO active return=%s",
+                 g_tanda_return_path[0] ? g_tanda_return_path : "(auto.flag)");
+        tanda_log_line(msg);
+    }
     { char terminal_path[512];
       if(lift_session_path(terminal_path,sizeof terminal_path,"terminal.log") && lift_terminal_init(terminal_path,lift_session_build(),lift_session_run())) (void)lift_terminal_start_heartbeat();
       else (void)lift_session_failure("terminal","open_failed",-1,0,-1,0); } /* reserve identity before any file mark */
@@ -409,22 +499,23 @@ int main(void) {
     lift_overlay_runtime_init();
     { extern void lift_perf_boost_start(void); lift_perf_boost_start(); }
     /* ---- step 4: runtime thread (32 MiB host stack), and in the full build the jump to the guest */
+    static Thread g_runtime_thread;
+    static Result g_runtime_tr = 1;
     {
 #if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
         if(!lift_partial_start_linked())lift_partial_park();
 #endif
-        static Thread t;
         mark("LIFT_THREAD_CREATE_BEGIN");
-        Result tr = threadCreate(&t, runtime_thread, NULL, NULL, RUNTIME_STACK, 0x2E, -2);
-        markf("LIFT_THREAD_CREATE rc=0x%lx", (long)tr, 0);
-        if (R_SUCCEEDED(tr)) {
-            tr = threadStart(&t);
-            markf("LIFT_THREAD_START rc=0x%lx", (long)tr, 0);
+        g_runtime_tr = threadCreate(&g_runtime_thread, runtime_thread, NULL, NULL, RUNTIME_STACK, 0x2E, -2);
+        markf("LIFT_THREAD_CREATE rc=0x%lx", (long)g_runtime_tr, 0);
+        if (R_SUCCEEDED(g_runtime_tr)) {
+            g_runtime_tr = threadStart(&g_runtime_thread);
+            markf("LIFT_THREAD_START rc=0x%lx", (long)g_runtime_tr, 0);
         }
         if (LIFT_STOP == 4) {
             for (int i = 0; i < 100 && !g_entry_done; i++) svcSleepThread(50000000ll);
             markf("LIFT_THREAD_RAN=%ld done=%ld", g_thread_ran, g_entry_done);
-            if (R_SUCCEEDED(tr)) { threadWaitForExit(&t); threadClose(&t); }
+            if (R_SUCCEEDED(g_runtime_tr)) { threadWaitForExit(&g_runtime_thread); threadClose(&g_runtime_thread); g_runtime_tr = 1; }
             mark("LIFT_THREAD_JOINED");
             if (stop_here(4)) return 0;
         }
@@ -437,9 +528,27 @@ idle:
 #ifdef LIFT_SHEPARD_TRACE
     uint64_t last_hid = 0;
 #endif
-#ifdef LIFT_GFX
-    int diag_chord = 0;
-#endif
+    int l3r3_down = 0, l3r3_fired = 0;
+    uint64_t l3r3_since_ms = 0;
+    enum {
+        TANDA_FSM_WAIT_MENU = 0,
+        TANDA_FSM_PRESS_X,
+        TANDA_FSM_HOLD_X,
+        TANDA_FSM_VERIFY_X,
+        TANDA_FSM_WAIT_RESUME_SETTLE,
+        TANDA_FSM_WAIT_LOAD,
+        TANDA_FSM_MARKED,
+        TANDA_FSM_FAILED
+    };
+    int fsm_state = TANDA_FSM_WAIT_MENU, fsm_step = 0, fsm_attempts = 0;
+    uint64_t fsm_boot_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
+    uint64_t fsm_hold_until_ms = 0, fsm_verify_deadline_ms = 0;
+    uint64_t fsm_resume_enter_ms = 0, fsm_load_enter_ms = 0, fsm_load_enter_flips = 0;
+    uint64_t prev_flips = 0, last_flip_ms = fsm_boot_ms, stable_flips_since_ms = fsm_boot_ms, normandy_stable_since_ms = fsm_boot_ms, max_gap_since_press = 0;
+    unsigned prev_shaders = 0;
+    uint64_t last_shader_change_ms = 0;
+    uint64_t base_search = 0, base_mount = 0, base_read = 0;
+    if (g_tanda_auto) tanda_note_state("boot_wait_menu", fsm_boot_ms, "min_wait_ms=30000");
     while (appletMainLoop()) {
         padUpdate(&pad);
         /* Select only an active source; never use PadState's aggregate style
@@ -476,32 +585,169 @@ idle:
             } else break;
         }
         {
+            uint64_t loop_now_ns = armTicksToNs(armGetSystemTick());
+            uint64_t loop_now_ms = loop_now_ns / 1000000ull;
             HidAnalogStickState l = padGetStickPos(&pad, 0), r = padGetStickPos(&pad, 1);
             lift_overlay_runtime_filter_pad(&hid,&l.x,&l.y,&r.x,&r.y);
             g_hid_lx = l.x; g_hid_ly = l.y; g_hid_rx = r.x; g_hid_ry = r.y;
-#ifdef LIFT_GFX
-            const uint64_t diag_buttons = HidNpadButton_StickL | HidNpadButton_StickR;
-            if (!me1_ime_active() && (hid & diag_buttons) == diag_buttons && !diag_chord) {
-                diag_chord = 1;
-                lift_diag_toggle();
+
+            /* Manual shortcut L3+R3 (held >= 300 ms): start 100 s bench without overlay or diag. */
+            const uint64_t bench_chord = HidNpadButton_StickL | HidNpadButton_StickR;
+            if (!me1_ime_active() && (hid & bench_chord) == bench_chord) {
+                if (!l3r3_down) { l3r3_down = 1; l3r3_since_ms = loop_now_ms; }
+                else if (!l3r3_fired && (loop_now_ms - l3r3_since_ms) >= 300ull) {
+                    l3r3_fired = 1;
+                    tanda_start_bench_mark(loop_now_ns, "l3_r3");
+                }
+                hid &= ~bench_chord;
+            } else {
+                l3r3_down = 0;
+                l3r3_fired = 0;
             }
-            if (diag_chord) {
-                if (!(hid & diag_buttons)) diag_chord = 0;
-                hid &= ~diag_buttons;
+
+            uint64_t auto_hid = 0;
+            if (g_tanda_auto && fsm_state < TANDA_FSM_MARKED) {
+                uint64_t flips = lift_render_flips ? lift_render_flips() : 0;
+                unsigned shaders = lift_overlay_shader_count ? lift_overlay_shader_count() : 0;
+                uint64_t sd_search = 0, sd_mount = 0, sd_read = 0;
+                if (lift_savedata_activity) lift_savedata_activity(&sd_search, &sd_mount, &sd_read);
+
+                if (flips > prev_flips) {
+                    uint64_t delta_flips = flips - prev_flips;
+                    uint64_t gap = loop_now_ms - last_flip_ms;
+                    if (gap > max_gap_since_press) max_gap_since_press = gap;
+                    if (gap >= 2000ull || prev_flips == 0) stable_flips_since_ms = loop_now_ms;
+                    if (prev_flips == 0 || delta_flips > 1ull || gap < 45ull || gap > 300ull) {
+                        normandy_stable_since_ms = loop_now_ms;
+                    }
+                    last_flip_ms = loop_now_ms;
+                    prev_flips = flips;
+                } else {
+                    uint64_t stalled = loop_now_ms - last_flip_ms;
+                    if (stalled > max_gap_since_press) max_gap_since_press = stalled;
+                    if (flips == 0 || stalled >= 2000ull) stable_flips_since_ms = loop_now_ms;
+                    if (flips == 0 || stalled > 400ull) normandy_stable_since_ms = loop_now_ms;
+                }
+
+                if (shaders != prev_shaders) {
+                    prev_shaders = shaders;
+                    last_shader_change_ms = loop_now_ms;
+                }
+                int shaders_done = (shaders == 0 && flips > 0) ||
+                                   (last_shader_change_ms != 0 && (loop_now_ms - last_shader_change_ms) >= 5000ull);
+
+                if ((loop_now_ms - fsm_boot_ms) >= 300000ull) {
+                    static const char *const names[] = {"WAIT_MENU","PRESS_X","HOLD_X","VERIFY_X","WAIT_RESUME_SETTLE","WAIT_LOAD","MARKED","FAILED"};
+                    char err[256];
+                    snprintf(err, sizeof err,
+                             "CARGA FALLIDA timeout_300s state=%s step=%d attempts=%d flips=%llu shaders=%u sd=%llu/%llu/%llu",
+                             names[fsm_state], fsm_step, fsm_attempts, (unsigned long long)flips, shaders,
+                             (unsigned long long)sd_search, (unsigned long long)sd_mount, (unsigned long long)sd_read);
+                    tanda_log_line(err);
+                    if (lift_capture_state_snapshot) lift_capture_state_snapshot("carga_fallida");
+                    fsm_state = TANDA_FSM_FAILED;
+                } else if (fsm_state == TANDA_FSM_WAIT_MENU) {
+                    if ((loop_now_ms - fsm_boot_ms) >= 30000ull &&
+                        shaders_done &&
+                        flips > 0 && (loop_now_ms - stable_flips_since_ms) >= 5000ull) {
+                        lift_capture_observe_phase(0u, loop_now_ns);
+                        tanda_note_state("menu_detected", loop_now_ms, "ready_to_press_x");
+                        fsm_step = 0; fsm_attempts = 0;
+                        fsm_state = TANDA_FSM_PRESS_X;
+                    }
+                } else if (fsm_state == TANDA_FSM_PRESS_X) {
+                    base_search = sd_search; base_mount = sd_mount; base_read = sd_read;
+                    max_gap_since_press = 0;
+                    fsm_hold_until_ms = loop_now_ms + 250ull;
+                    auto_hid |= HidNpadButton_A;
+                    char det[96];
+                    snprintf(det, sizeof det, "step=%d attempt=%d", fsm_step, fsm_attempts + 1);
+                    tanda_note_state(fsm_step == 0 ? "press_x_menu" : "press_x_resume", loop_now_ms, det);
+                    fsm_state = TANDA_FSM_HOLD_X;
+                } else if (fsm_state == TANDA_FSM_HOLD_X) {
+                    if (loop_now_ms < fsm_hold_until_ms) {
+                        auto_hid |= HidNpadButton_A;
+                    } else {
+                        fsm_attempts++;
+                        fsm_verify_deadline_ms = loop_now_ms + 20000ull;
+                        fsm_state = TANDA_FSM_VERIFY_X;
+                    }
+                } else if (fsm_state == TANDA_FSM_VERIFY_X) {
+                    int load_io = (sd_mount > base_mount) || (sd_read > base_read);
+                    int any_sd = load_io || (sd_search > base_search);
+                    if (fsm_step == 0) {
+                        if (any_sd || max_gap_since_press >= 1000ull) {
+                            tanda_note_state(any_sd ? "menu_savedata_signal" : "menu_pause_signal", loop_now_ms, "await_resume_settle");
+                            fsm_resume_enter_ms = loop_now_ms;
+                            stable_flips_since_ms = loop_now_ms;
+                            fsm_state = TANDA_FSM_WAIT_RESUME_SETTLE;
+                        } else if (loop_now_ms >= fsm_verify_deadline_ms) {
+                            if (fsm_attempts < 4) {
+                                tanda_note_state("retry_x_menu", loop_now_ms, "no_signal_20s");
+                                fsm_state = TANDA_FSM_PRESS_X;
+                            } else {
+                                tanda_log_line("CARGA FALLIDA state=VERIFY_X_MENU max_retries=4");
+                                if (lift_capture_state_snapshot) lift_capture_state_snapshot("carga_fallida");
+                                fsm_state = TANDA_FSM_FAILED;
+                            }
+                        }
+                    } else {
+                        /* Step 1 (Resume -> Load Normandy): as soon as loading starts, stop pressing anything. */
+                        if (load_io || max_gap_since_press >= 1200ull) {
+                            lift_capture_observe_phase(1u, loop_now_ns);
+                            tanda_note_state("normandy_loading", loop_now_ms, load_io ? "signal=savedata_io" : "signal=load_pause");
+                            fsm_load_enter_ms = loop_now_ms;
+                            fsm_load_enter_flips = flips;
+                            stable_flips_since_ms = loop_now_ms;
+                            normandy_stable_since_ms = loop_now_ms;
+                            fsm_state = TANDA_FSM_WAIT_LOAD;
+                        } else if (loop_now_ms >= fsm_verify_deadline_ms) {
+                            if (fsm_attempts < 4) {
+                                tanda_note_state("retry_x_resume", loop_now_ms, "no_load_signal_20s");
+                                fsm_state = TANDA_FSM_PRESS_X;
+                            } else {
+                                tanda_log_line("CARGA FALLIDA state=VERIFY_X_RESUME max_retries=4");
+                                if (lift_capture_state_snapshot) lift_capture_state_snapshot("carga_fallida");
+                                fsm_state = TANDA_FSM_FAILED;
+                            }
+                        }
+                    }
+                } else if (fsm_state == TANDA_FSM_WAIT_RESUME_SETTLE) {
+                    if ((loop_now_ms - fsm_resume_enter_ms) >= 3000ull &&
+                        shaders_done &&
+                        flips > 0 && (loop_now_ms - stable_flips_since_ms) >= 2000ull) {
+                        fsm_step = 1; fsm_attempts = 0;
+                        fsm_state = TANDA_FSM_PRESS_X;
+                    }
+                } else if (fsm_state == TANDA_FSM_WAIT_LOAD) {
+                    /* No button injection during Normandy load.
+                     * No accredited scene_ready signal exists yet (scene-mark.json scene_ready=null),
+                     * so require >=20 s after normandy_loading plus >=5 s of consecutive 45..300 ms
+                     * frames with no >400 ms pauses or loading bursts. */
+                    if ((loop_now_ms - fsm_load_enter_ms) >= 20000ull &&
+                        flips > fsm_load_enter_flips + 10ull &&
+                        shaders_done &&
+                        (loop_now_ms - normandy_stable_since_ms) >= 5000ull) {
+                        tanda_note_state("normandy_mark", loop_now_ms, "start_100s");
+                        tanda_start_bench_mark(loop_now_ns, "tanda_auto");
+                        fsm_state = TANDA_FSM_MARKED;
+                    }
+                }
             }
-#endif
+            if (fsm_state == TANDA_FSM_FAILED) { g_hid_buttons = hid; break; }
+            uint64_t guest_hid = hid | auto_hid;
 #ifdef LIFT_SHEPARD_TRACE
-            if (hid != last_hid) {
+            if (guest_hid != last_hid) {
                 struct timespec ts;
                 clock_gettime(CLOCK_MONOTONIC, &ts); /* same clock as OrbisPadData's timestamp */
-                g_hid_buttons = hid;
+                g_hid_buttons = guest_hid;
                 LIFT_DIAG_PRINTF("SHEPARD_HID us=%llu from=0x%llx to=0x%llx\n",
                        (unsigned long long)ts.tv_sec * 1000000ull + (unsigned long long)ts.tv_nsec / 1000u,
-                       (unsigned long long)last_hid, (unsigned long long)hid);
-                last_hid = hid;
+                       (unsigned long long)last_hid, (unsigned long long)guest_hid);
+                last_hid = guest_hid;
             } else
 #endif
-            g_hid_buttons = hid;
+            g_hid_buttons = guest_hid;
         }
         if (g_entry_done && !reported) {
             reported = 1;
@@ -554,6 +800,57 @@ idle:
             if(now<begin||now-begin>=10000)break;
             svcSleepThread(8000000ll);
         }
+    }
+    if (g_tanda_auto) {
+        /* 60 s watchdog + cooperative drain/force/envSetNextLoad (T4229,
+         * adapted from cpypwn/bloodborne-ounce@5e5806cd (GPLv2) y shadPS4). */
+        static Thread wd_thread;
+        Result wd_tr = threadCreate(&wd_thread, tanda_watchdog_thread, NULL, NULL, 16u * 1024u, 0x2C, -2);
+        if (R_SUCCEEDED(wd_tr)) {
+            wd_tr = threadStart(&wd_thread);
+            if (R_FAILED(wd_tr)) (void)threadClose(&wd_thread);
+        }
+        int left_workers = lift_threads_leave_game(5000u, 3000u);
+        for (int i = 0; i < 300 && R_SUCCEEDED(g_runtime_tr) && !__atomic_load_n(&g_entry_done, __ATOMIC_ACQUIRE); i++) {
+            svcSleepThread(10000000ll);
+        }
+        int main_alive = 0;
+        if (R_SUCCEEDED(g_runtime_tr)) {
+            if (__atomic_load_n(&g_entry_done, __ATOMIC_ACQUIRE)) {
+                (void)threadWaitForExit(&g_runtime_thread);
+                (void)threadClose(&g_runtime_thread);
+                g_runtime_tr = 1;
+            } else {
+                main_alive = 1;
+            }
+        }
+        int total_alive = left_workers + main_alive;
+        if (total_alive > 0) {
+            char msg[128];
+            snprintf(msg, sizeof msg, "TANDA_EXIT alive_guest_threads=%d workers=%d main=%d -> svcExitProcess",
+                     total_alive, left_workers, main_alive);
+            tanda_log_line(msg);
+            svcExitProcess();
+        }
+        if (lift_audio_cleanup) lift_audio_cleanup();
+        lift_rumble_shutdown();
+        lift_terminal_stop_heartbeat();
+        if (lift_trace_capture_shutdown) lift_trace_capture_shutdown();
+        lift_capture_exit_finalize();
+#ifdef LIFT_VIDEOCORE
+        if (lift_vc_bridge_stop) lift_vc_bridge_stop();
+#endif
+        if (g_tanda_return_path[0] && envHasNextLoad()) {
+            char next_argv[640];
+            snprintf(next_argv, sizeof next_argv, "\"%s\" --next", g_tanda_return_path);
+            envSetNextLoad(g_tanda_return_path, next_argv);
+        }
+        __atomic_store_n(&g_watchdog_cancel, 1, __ATOMIC_RELEASE);
+        if (R_SUCCEEDED(wd_tr)) {
+            (void)threadWaitForExit(&wd_thread);
+            (void)threadClose(&wd_thread);
+        }
+        _exit(0);
     }
     lift_capture_exit_finalize();
 #ifdef LIFT_VIDEOCORE

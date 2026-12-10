@@ -21,6 +21,7 @@ int lift_savedata_set_app_root(const char *root);
  * only when Open supplied newItem. Without a response, status stays RUNNING.
  * button 1 = OK/YES, 2 = NO; canceled != 0 returns USER_CANCELED. */
 int lift_savedata_dialog_respond(uint32_t button,const char *slot,int canceled);
+void lift_savedata_activity(uint64_t *search_seq,uint64_t *mount_seq,uint64_t *read_seq);
 #ifdef __cplusplus
 }
 #endif
