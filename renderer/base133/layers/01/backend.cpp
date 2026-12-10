@@ -857,6 +857,70 @@ extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
 
 extern "C" void lift_vc_shutdown_set_fatal_sink(LiftVcShutdownFatalSink sink,void* ctx){T8::Profile::snapshots.SetFatalSink(sink,ctx);}
 extern "C" int lift_vc_shutdown_snapshot(LiftVcShutdownStatus* out){return out&&T8::Profile::snapshots.ReadShutdown(*out);}
+#ifdef T8_DRAW_PIPE
+static double draw_pipe_ticks_to_ms(u64 ticks) noexcept {
+#ifdef __SWITCH__
+ return static_cast<double>(armTicksToNs(ticks)) / 1e6;
+#else
+ return static_cast<double>(ticks) / 1e6;
+#endif
+}
+
+static const char* draw_pipe_reason_name(u32 r, char* buf, size_t cap) {
+ switch (r) {
+  case Vulkan::DrawPipe::ReasonConstRam: return "ConstRam";
+  case Vulkan::DrawPipe::ReasonCommands: return "Commands";
+  case Vulkan::DrawPipe::ReasonCompute: return "Compute";
+  case Vulkan::DrawPipe::ReasonSubmissionEnd: return "SubEnd";
+  case Vulkan::DrawPipe::ReasonDraw: return "Draw";
+  case Vulkan::DrawPipe::ReasonRasterizer: return "Rasterizer";
+  default: std::snprintf(buf, cap, "PM4_%02x", r); return buf;
+ }
+}
+
+static void emit_draw_pipe_summary(const Vulkan::DrawPipe& pipe, uint64_t frames) {
+ const uint64_t denom = frames ? frames : 1;
+ const double drain_ms_f = draw_pipe_ticks_to_ms(pipe.drain_cycles) / static_cast<double>(denom);
+ const double busy_ms_f = draw_pipe_ticks_to_ms(pipe.busy_cycles.load(std::memory_order_relaxed)) / static_cast<double>(denom);
+ std::array<std::pair<u64, u32>, 3> top{};
+ for (u32 i = 0; i < Vulkan::DrawPipe::NumReasons; ++i) {
+  const u64 c = pipe.cycles_by_reason[i];
+  if (!c) continue;
+  for (size_t k = 0; k < top.size(); ++k) {
+   if (c > top[k].first) {
+    for (size_t j = top.size() - 1; j > k; --j) top[j] = top[j - 1];
+    top[k] = {c, i};
+    break;
+   }
+  }
+ }
+ char b0[16], b1[16], b2[16];
+ const char* n0 = top[0].first ? draw_pipe_reason_name(top[0].second, b0, sizeof(b0)) : "none";
+ const char* n1 = top[1].first ? draw_pipe_reason_name(top[1].second, b1, sizeof(b1)) : "none";
+ const char* n2 = top[2].first ? draw_pipe_reason_name(top[2].second, b2, sizeof(b2)) : "none";
+ char line[512];
+ const char* build = lift_session_build ? lift_session_build() : "unknown";
+ const char* run = lift_session_run ? lift_session_run() : "unknown";
+ int n = std::snprintf(
+     line, sizeof(line),
+     "build=%s run=%s DRAW_PIPE frames=%llu packets=%llu drains=%llu drain_ms_f=%.3f busy_ms_f=%.3f top=%s:%.3f,%s:%.3f,%s:%.3f\n",
+     build ? build : "unknown", run ? run : "unknown",
+     static_cast<unsigned long long>(frames),
+     static_cast<unsigned long long>(pipe.packets),
+     static_cast<unsigned long long>(pipe.drains),
+     drain_ms_f, busy_ms_f,
+     n0, draw_pipe_ticks_to_ms(top[0].first) / static_cast<double>(denom),
+     n1, draw_pipe_ticks_to_ms(top[1].first) / static_cast<double>(denom),
+     n2, draw_pipe_ticks_to_ms(top[2].first) / static_cast<double>(denom));
+ if (n > 0 && static_cast<size_t>(n) < sizeof(line)) {
+  std::fprintf(stderr, "%s", line);
+  if (lift_session_append_profile) {
+   (void)lift_session_append_profile(line, static_cast<unsigned long>(n), 1);
+  }
+ }
+}
+#endif
+
 extern "C" void lift_vc_shutdown(){
  std::lock_guard serial(presentation_mutex);
  t8_cp_prof_finalize_and_emit();
@@ -880,6 +944,13 @@ extern "C" void lift_vc_shutdown(){
    if(std::getenv("T8_SHUTDOWN_WAIT_TEST")){context->gpu->CancelAndWaitForTest();std::fprintf(stderr,"T8_DRAIN_STOP_WAIT_OK\n");}
 #endif
    if(context->rasterizer){
+#ifdef T8_DRAW_PIPE
+    if(const auto* dp=context->rasterizer->GetDrawPipe()){
+     LiftVcProfile prof{};
+     const uint64_t frames=T3059::total_frames?T3059::total_frames:(T8::Profile::snapshots.Read(prof)?prof.frames:0);
+     emit_draw_pipe_summary(*dp,frames);
+    }
+#endif
     auto& pcache=context->rasterizer->GetPipelineCache();
     pcache.Sync();
 #if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)

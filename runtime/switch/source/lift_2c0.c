@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lift_2c0.h"
 #include "lift_affinity_policy.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #if defined(__SWITCH__) || defined(LIFT_2C0_TEST)
@@ -52,7 +53,7 @@ int lift_2c0_profile_available(void) {
  UNLOCK();return ready;
 }
 #endif
-void lift_2c0_bind_role(Lift2c0Role role){
+static void lift_2c0_bind_role_prio(Lift2c0Role role,int32_t priority_override,const char *label){
  if((unsigned)role>=LIFT_2C0_ROLES)return;
 #ifdef __SWITCH__
  { Thread *self=threadGetSelf(); if(self && self->handle) __atomic_store_n(&role_handles[role],(uint32_t)self->handle,__ATOMIC_RELEASE); }
@@ -61,7 +62,7 @@ void lift_2c0_bind_role(Lift2c0Role role){
  Lift2c0Record r={0};r.ideal=-1;r.priority=-1;
  r.info_rc=svcGetInfo(&r.process,InfoType_CoreMask,CUR_PROCESS_HANDLE,0);
  r.before_rc=svcGetThreadCoreMask(&r.ideal,&r.before,CUR_THREAD_HANDLE);
- if(role==LIFT_2C0_CP) r.priority_rc=svcSetThreadPriority(CUR_THREAD_HANDLE,0x2b);
+ if(priority_override>=0) r.priority_rc=svcSetThreadPriority(CUR_THREAD_HANDLE,(uint32_t)priority_override);
  if(!r.priority_rc) r.priority_rc=svcGetThreadPriority(&r.priority,CUR_THREAD_HANDLE);
  uint64_t g=r.process & (0-r.process),rest=r.process & ~g;
 #ifdef LIFT_T73_SIX_CORE
@@ -85,6 +86,11 @@ void lift_2c0_bind_role(Lift2c0Role role){
 #endif
  r.after_rc=svcGetThreadCoreMask(&r.ideal,&r.after,CUR_THREAD_HANDLE);
  r.core_now=svcGetCurrentProcessorNumber();r.valid=1;
+ if(label){
+  fprintf(stderr,"LIFT_2C0_BIND name=%s role=%u core=%d ideal=%d prio=%d chosen=%llx after=%llx rc=%x,%x,%x\n",
+          label,(unsigned)role,r.core_now,r.ideal,r.priority,(unsigned long long)r.chosen,
+          (unsigned long long)r.after,r.priority_rc,r.set_rc,r.after_rc);
+ }
 #if defined(LIFT_T61_SERVICE_CORE_ORDINAL) || defined(LIFT_T73_SIX_CORE)
  /* A failed or downgraded service binding invalidates a comparison, too. */
  int fatal=R_FAILED(r.info_rc)||R_FAILED(r.before_rc)||R_FAILED(r.priority_rc)||
@@ -99,8 +105,11 @@ void lift_2c0_bind_role(Lift2c0Role role){
  UNLOCK();
  if(fatal){if(sink)sink(&final,ctx);abort();}
 #else
- (void)role; /* host bench has no Horizon SVCs; getters remain available */
+ (void)role; (void)priority_override; (void)label; /* host bench has no Horizon SVCs; getters remain available */
 #endif
+}
+void lift_2c0_bind_role(Lift2c0Role role){
+ lift_2c0_bind_role_prio(role,role==LIFT_2C0_CP?0x2b:-1,NULL);
 }
 void lift_2c0_bind(const char *name,int guest){
  if(guest){lift_2c0_bind_role(LIFT_2C0_GUEST);return;}
@@ -109,7 +118,10 @@ void lift_2c0_bind(const char *name,int guest){
  else if(!strcmp(name,"shadPS4:GpuSchedPriorityPendingOpsRunner"))lift_2c0_bind_role(LIFT_2C0_PENDING_OPS);
  else if(!strcmp(name,"audio"))lift_2c0_bind_role(LIFT_2C0_AUDIO);
 #ifdef LIFT_T73_SIX_CORE
+ else if(!strcmp(name,"me1:DrawRec"))lift_2c0_bind_role_prio(LIFT_2C0_AUX,0x2b,name);
  else if(!strcmp(name,"input"))lift_2c0_bind_role(LIFT_2C0_INPUT);
  else lift_2c0_bind_role(LIFT_2C0_AUX);
+#else
+ else if(!strcmp(name,"me1:DrawRec"))lift_2c0_bind_role_prio(LIFT_2C0_PENDING_OPS,0x2b,name);
 #endif
 }
