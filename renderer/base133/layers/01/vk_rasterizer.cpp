@@ -1679,13 +1679,15 @@ u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
 }
 
 bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {
-    T8_DRAIN_DRAW_PIPE();
-    Candidate115::Preparation preparation115{scheduler};
-    dirty_scanner.NotifyWrite(addr, size);
+    // IsMapped only reads mapped_ranges under RecursiveSharedLock(mapped_ranges_mutex);
+    // avoid draining Stage B or touching scheduler/dirty_scanner state for unmapped ranges.
     if (!IsMapped(addr, size)) {
         // Not GPU mapped memory, can skip invalidation logic entirely.
         return false;
     }
+    T8_DRAIN_DRAW_PIPE();
+    Candidate115::Preparation preparation115{scheduler};
+    dirty_scanner.NotifyWrite(addr, size);
     buffer_cache.InvalidateMemory(addr, size);
     texture_cache.InvalidateMemory(addr, size);
     return true;
@@ -3700,13 +3702,15 @@ u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
 }
 
 bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {
-    T8_DRAIN_DRAW_PIPE();
-    Candidate115::Preparation preparation115{scheduler};
-    dirty_scanner.NotifyWrite(addr, size);
+    // IsMapped only reads mapped_ranges under RecursiveSharedLock(mapped_ranges_mutex);
+    // avoid draining Stage B or touching scheduler/dirty_scanner state for unmapped ranges.
     if (!IsMapped(addr, size)) {
         // Not GPU mapped memory, can skip invalidation logic entirely.
         return false;
     }
+    T8_DRAIN_DRAW_PIPE();
+    Candidate115::Preparation preparation115{scheduler};
+    dirty_scanner.NotifyWrite(addr, size);
     buffer_cache.InvalidateMemory(addr, size);
     texture_cache.InvalidateMemory(addr, size);
     return true;

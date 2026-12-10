@@ -107,7 +107,7 @@ void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
     }
     memory_tracker->InvalidateRegion(
         device_addr, size, [this, device_addr, size] { ReadMemory(device_addr, size, true); });
-    cpu_write_epoch.fetch_add(1, std::memory_order_release);
+    RecordFlushedInvalidation(device_addr, size);
 }
 
 void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
@@ -119,7 +119,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
             if (!gpu_modified_ranges.Intersects(device_addr,size)) {
                 if(is_write) {
                     memory_tracker->MarkRegionAsCpuModified(device_addr,size);
-                    cpu_write_epoch.fetch_add(1, std::memory_order_release);
+                    RecordFlushedInvalidation(device_addr, size);
                 }
                 return;
             }
@@ -130,7 +130,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
             gpu_modified_ranges.Subtract(device_addr,size); memory_tracker->UnmarkRegionAsGpuModified(device_addr,size);
             if(is_write) {
                 memory_tracker->MarkRegionAsCpuModified(device_addr,size);
-                cpu_write_epoch.fetch_add(1, std::memory_order_release);
+                RecordFlushedInvalidation(device_addr, size);
             }
         }); return;
     }
@@ -149,7 +149,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
         DownloadBufferMemory<false>(buffer, window_start, window_end - window_start);
         if (is_write) {
             memory_tracker->MarkRegionAsCpuModified(device_addr, size);
-            cpu_write_epoch.fetch_add(1, std::memory_order_release);
+            RecordFlushedInvalidation(device_addr, size);
         }
     });
 }
@@ -923,26 +923,9 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
         const bool use_flush_filter =
             !is_written && !is_texel_buffer && !T351::imported.host_coherent;
-        if (use_flush_filter) {
-            const u64 current_tick = scheduler.CurrentTick();
-            const auto cmdbuf = scheduler.CommandBuffer();
-            const u64 write_epoch = cpu_write_epoch.load(std::memory_order_acquire);
-            if (current_tick != flushed_tick || cmdbuf != flushed_cmdbuf ||
-                write_epoch != flushed_write_epoch) {
-                flushed_tick = current_tick;
-                flushed_cmdbuf = cmdbuf;
-                flushed_write_epoch = write_epoch;
-                flushed_count = 0;
-                flushed_cursor = 0;
-            } else {
-                const VAddr req_end = device_addr + size;
-                for (size_t i = 0; i < flushed_count; ++i) {
-                    const auto& r = flushed_ranges[i];
-                    if (r.addr <= device_addr && req_end <= r.addr + r.size) {
-                        return false;
-                    }
-                }
-            }
+        if (use_flush_filter &&
+            IsRangeFlushed(device_addr, size, scheduler.CurrentTick(), scheduler.CommandBuffer())) {
+            return false;
         }
         memory_tracker->ForEachUploadRange(
             device_addr, size, is_written,
@@ -954,14 +937,9 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
             },
             []{});
         if (use_flush_filter) {
-            flushed_ranges[flushed_cursor] = {device_addr, size};
-            flushed_cursor = (flushed_cursor + 1) % FLUSH_FILTER_SIZE;
-            if (flushed_count < FLUSH_FILTER_SIZE) {
-                ++flushed_count;
-            }
+            RecordFlushedRange(device_addr, size);
         } else if (is_written) {
-            flushed_count = 0;
-            flushed_cursor = 0;
+            InvalidateFlushedRange(device_addr, size);
         }
         if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);
         return false;
@@ -1147,7 +1125,6 @@ void BufferCache::SynchronizeBuffersInRange(VAddr device_addr, u64 size) {
 }
 
 void BufferCache::WriteDataBuffer(Buffer& buffer, VAddr address, const void* value, u32 num_bytes) {
-    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     T31::Peak(T31::staging_peak, num_bytes);
     vk::BufferCopy copy = {
         .srcOffset = 0,
@@ -1252,8 +1229,8 @@ void BufferCache::TouchBuffer(const Buffer& buffer) {
 
 void BufferCache::DeleteBuffer(BufferId buffer_id) {
     last_vb_cmdbuf = VK_NULL_HANDLE;
-    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     Buffer& buffer = slot_buffers[buffer_id];
+    RecordFlushedInvalidation(buffer.CpuAddr(), buffer.SizeBytes());
     T292::last_use.erase(&buffer);
     Unregister(buffer_id);
     const auto bytes = buffer.SizeBytes();
@@ -1382,7 +1359,7 @@ void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
     }
     memory_tracker->InvalidateRegion(
         device_addr, size, [this, device_addr, size] { ReadMemory(device_addr, size, true); });
-    cpu_write_epoch.fetch_add(1, std::memory_order_release);
+    RecordFlushedInvalidation(device_addr, size);
 }
 
 void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
@@ -1394,7 +1371,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
             if (!gpu_modified_ranges.Intersects(device_addr,size)) {
                 if(is_write) {
                     memory_tracker->MarkRegionAsCpuModified(device_addr,size);
-                    cpu_write_epoch.fetch_add(1, std::memory_order_release);
+                    RecordFlushedInvalidation(device_addr, size);
                 }
                 return;
             }
@@ -1405,7 +1382,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
             gpu_modified_ranges.Subtract(device_addr,size); memory_tracker->UnmarkRegionAsGpuModified(device_addr,size);
             if(is_write) {
                 memory_tracker->MarkRegionAsCpuModified(device_addr,size);
-                cpu_write_epoch.fetch_add(1, std::memory_order_release);
+                RecordFlushedInvalidation(device_addr, size);
             }
         }); return;
     }
@@ -1424,7 +1401,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
         DownloadBufferMemory<false>(buffer, window_start, window_end - window_start);
         if (is_write) {
             memory_tracker->MarkRegionAsCpuModified(device_addr, size);
-            cpu_write_epoch.fetch_add(1, std::memory_order_release);
+            RecordFlushedInvalidation(device_addr, size);
         }
     });
 }
@@ -2171,26 +2148,9 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
         const bool use_flush_filter =
             !is_written && !is_texel_buffer && !T351::imported.host_coherent;
-        if (use_flush_filter) {
-            const u64 current_tick = scheduler.CurrentTick();
-            const auto cmdbuf = scheduler.CommandBuffer();
-            const u64 write_epoch = cpu_write_epoch.load(std::memory_order_acquire);
-            if (current_tick != flushed_tick || cmdbuf != flushed_cmdbuf ||
-                write_epoch != flushed_write_epoch) {
-                flushed_tick = current_tick;
-                flushed_cmdbuf = cmdbuf;
-                flushed_write_epoch = write_epoch;
-                flushed_count = 0;
-                flushed_cursor = 0;
-            } else {
-                const VAddr req_end = device_addr + size;
-                for (size_t i = 0; i < flushed_count; ++i) {
-                    const auto& r = flushed_ranges[i];
-                    if (r.addr <= device_addr && req_end <= r.addr + r.size) {
-                        return false;
-                    }
-                }
-            }
+        if (use_flush_filter &&
+            IsRangeFlushed(device_addr, size, scheduler.CurrentTick(), scheduler.CommandBuffer())) {
+            return false;
         }
         memory_tracker->ForEachUploadRange(
             device_addr, size, is_written,
@@ -2202,14 +2162,9 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
             },
             []{});
         if (use_flush_filter) {
-            flushed_ranges[flushed_cursor] = {device_addr, size};
-            flushed_cursor = (flushed_cursor + 1) % FLUSH_FILTER_SIZE;
-            if (flushed_count < FLUSH_FILTER_SIZE) {
-                ++flushed_count;
-            }
+            RecordFlushedRange(device_addr, size);
         } else if (is_written) {
-            flushed_count = 0;
-            flushed_cursor = 0;
+            InvalidateFlushedRange(device_addr, size);
         }
         if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);
         return false;
@@ -2395,7 +2350,6 @@ void BufferCache::SynchronizeBuffersInRange(VAddr device_addr, u64 size) {
 }
 
 void BufferCache::WriteDataBuffer(Buffer& buffer, VAddr address, const void* value, u32 num_bytes) {
-    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     T31::Peak(T31::staging_peak, num_bytes);
     vk::BufferCopy copy = {
         .srcOffset = 0,
@@ -2500,8 +2454,8 @@ void BufferCache::TouchBuffer(const Buffer& buffer) {
 
 void BufferCache::DeleteBuffer(BufferId buffer_id) {
     last_vb_cmdbuf = VK_NULL_HANDLE;
-    cpu_write_epoch.fetch_add(1, std::memory_order_release);
     Buffer& buffer = slot_buffers[buffer_id];
+    RecordFlushedInvalidation(buffer.CpuAddr(), buffer.SizeBytes());
     T292::last_use.erase(&buffer);
     Unregister(buffer_id);
     Candidate115::Retire(scheduler,[this, buffer_id] { slot_buffers.erase(buffer_id); });

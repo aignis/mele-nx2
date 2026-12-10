@@ -5,6 +5,8 @@
 
 #include <array>
 #include <atomic>
+#include <limits>
+#include <mutex>
 #include <boost/container/small_vector.hpp>
 #include "common/lru_cache.h"
 #include "common/slot_vector.h"
@@ -251,7 +253,113 @@ private:
         VAddr addr{};
         u32 size{};
     };
+    struct FlushedInvalRange {
+        VAddr addr{};
+        u64 size{};
+    };
     static constexpr size_t FLUSH_FILTER_SIZE = 32;
+    static constexpr size_t MAX_PENDING_FLUSHED_INVALS = 64;
+
+    void RecordFlushedInvalidation(VAddr addr, u64 size) {
+        if (!size) {
+            return;
+        }
+        std::scoped_lock lk{flushed_inval_mutex};
+        if (!flushed_inval_reset_all) {
+            if (flushed_inval_queue.size() < MAX_PENDING_FLUSHED_INVALS) {
+                flushed_inval_queue.push_back({addr, size});
+            } else {
+                flushed_inval_queue.clear();
+                flushed_inval_reset_all = true;
+            }
+        }
+        cpu_write_epoch.fetch_add(1, std::memory_order_release);
+    }
+
+    void InvalidateFlushedRange(VAddr addr, u64 size) {
+        if (!size || flushed_count == 0) {
+            return;
+        }
+        const VAddr inv_end = (size > std::numeric_limits<VAddr>::max() - addr)
+                                  ? std::numeric_limits<VAddr>::max()
+                                  : (addr + size);
+        bool removed = false;
+        for (size_t i = 0; i < flushed_count;) {
+            const auto& r = flushed_ranges[i];
+            const VAddr r_end = r.addr + r.size;
+            if (r.addr < inv_end && addr < r_end) {
+                flushed_ranges[i] = flushed_ranges[--flushed_count];
+                removed = true;
+            } else {
+                ++i;
+            }
+        }
+        if (removed) {
+            flushed_cursor = flushed_count;
+        }
+    }
+
+    bool IsRangeFlushed(VAddr device_addr, u32 size, u64 current_tick, vk::CommandBuffer cmdbuf) {
+        const u64 write_epoch = cpu_write_epoch.load(std::memory_order_acquire);
+        if (current_tick != flushed_tick || cmdbuf != flushed_cmdbuf) {
+            flushed_tick = current_tick;
+            flushed_cmdbuf = cmdbuf;
+            flushed_count = 0;
+            flushed_cursor = 0;
+            if (write_epoch != flushed_write_epoch) {
+                std::scoped_lock lk{flushed_inval_mutex};
+                flushed_inval_queue.clear();
+                flushed_inval_reset_all = false;
+                flushed_write_epoch = cpu_write_epoch.load(std::memory_order_relaxed);
+            }
+            return false;
+        }
+        if (write_epoch != flushed_write_epoch) {
+            boost::container::small_vector<FlushedInvalRange, 16> pending;
+            bool reset_all = false;
+            {
+                std::scoped_lock lk{flushed_inval_mutex};
+                reset_all = flushed_inval_reset_all;
+                flushed_inval_reset_all = false;
+                if (!reset_all) {
+                    pending.assign(flushed_inval_queue.begin(), flushed_inval_queue.end());
+                }
+                flushed_inval_queue.clear();
+                flushed_write_epoch = cpu_write_epoch.load(std::memory_order_relaxed);
+            }
+            if (reset_all) {
+                flushed_count = 0;
+                flushed_cursor = 0;
+                return false;
+            }
+            for (const auto& inv : pending) {
+                InvalidateFlushedRange(inv.addr, inv.size);
+            }
+        }
+        if (!size || size > std::numeric_limits<VAddr>::max() - device_addr) {
+            return false;
+        }
+        const VAddr req_end = device_addr + size;
+        for (size_t i = 0; i < flushed_count; ++i) {
+            const auto& r = flushed_ranges[i];
+            if (r.addr <= device_addr && req_end <= r.addr + r.size) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void RecordFlushedRange(VAddr device_addr, u32 size) {
+        if (!size) {
+            return;
+        }
+        flushed_ranges[flushed_cursor] = {device_addr, size};
+        flushed_cursor = (flushed_cursor + 1) % FLUSH_FILTER_SIZE;
+        if (flushed_count < FLUSH_FILTER_SIZE) {
+            ++flushed_count;
+        }
+    }
+
     std::array<FlushedRange, FLUSH_FILTER_SIZE> flushed_ranges{};
     size_t flushed_count{0};
     size_t flushed_cursor{0};
@@ -259,6 +367,9 @@ private:
     vk::CommandBuffer flushed_cmdbuf{VK_NULL_HANDLE};
     u64 flushed_write_epoch{0};
     std::atomic<u64> cpu_write_epoch{0};
+    std::mutex flushed_inval_mutex;
+    boost::container::small_vector<FlushedInvalRange, 16> flushed_inval_queue;
+    bool flushed_inval_reset_all{false};
 };
 
 } // namespace VideoCore
