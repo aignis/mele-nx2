@@ -123,6 +123,14 @@ public:
         rasterizer = rasterizer_;
     }
 
+    Vulkan::Rasterizer* GetRasterizer() const noexcept {
+        return rasterizer;
+    }
+
+    RegDirty& PipeDirty() noexcept {
+        return pipe_dirty;
+    }
+
     bool IsCpThread() const { return std::this_thread::get_id() == gpu_id; }
     template <bool wait_done = false>
     void SendCommand(auto&& func) {
@@ -320,6 +328,7 @@ private:
     bool cp_processing{}, cp_stopped{};
     u64 graphics_pipeline_gen{1};
     u64 render_target_gen{1};
+    RegDirty pipe_dirty{};
 };
 
 } // namespace AmdGpu

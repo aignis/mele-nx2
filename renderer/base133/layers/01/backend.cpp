@@ -663,7 +663,11 @@ extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait
   T3077::Frame();
   T2736::Emit(RV_FRAME);
   VideoCore::DirtyScanner::Counters dc{};
-  run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
+  run_on_gpu(c,[&]{
+#ifdef T8_DRAW_PIPE
+   c.rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonSubmissionEnd);
+#endif
+   auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
    PublishHudPass();
    T633::Flush();
 #ifdef __SWITCH__

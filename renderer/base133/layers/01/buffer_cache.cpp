@@ -22,6 +22,9 @@
 #include "video_core/renderer_vulkan/vk_instance.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/texture_cache/texture_cache.h"
+#ifdef T8_DRAW_PIPE
+#include "video_core/renderer_vulkan/vk_rasterizer.h"
+#endif
 #include "t196_buffer_diag.h"
 #include "t400_metrics.h"
 #include "t209_growth.h"
@@ -224,7 +227,12 @@ void BufferCache::BindVertexBuffers(
     const Vulkan::GraphicsPipeline& pipeline,
     boost::container::small_vector<vk::BufferMemoryBarrier2, 16>& barriers) {
     T8_CP_PROF_SCOPE(BufferCache_BindVertexBuffers);
+#ifdef T8_DRAW_PIPE
+    const auto* t8_rast = liverpool->GetRasterizer();
+    const auto& regs = t8_rast ? t8_rast->Regs() : liverpool->regs;
+#else
     const auto& regs = liverpool->regs;
+#endif
     // T249: from here to the draw, vertex input/binding state lives in the current
     // command buffer; M1 must not switch command buffers.
     T249::OnVertexStateRecorded();
@@ -392,7 +400,12 @@ void BufferCache::BindVertexBuffers(
 void BufferCache::BindIndexBuffer(
     u32 index_offset, boost::container::small_vector<vk::BufferMemoryBarrier2, 16>& barriers) {
     T8_CP_PROF_SCOPE(BufferCache_BindIndexBuffer);
+#ifdef T8_DRAW_PIPE
+    const auto* t8_rast = liverpool->GetRasterizer();
+    const auto& regs = t8_rast ? t8_rast->Regs() : liverpool->regs;
+#else
     const auto& regs = liverpool->regs;
+#endif
 
     // Figure out index type and size.
     const bool is_index16 = regs.index_buffer_type.index_type == AmdGpu::IndexType::Index16;
@@ -1289,6 +1302,9 @@ void BufferCache::DeleteBuffer(BufferId buffer_id) {
 #include "video_core/renderer_vulkan/vk_instance.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/texture_cache/texture_cache.h"
+#ifdef T8_DRAW_PIPE
+#include "video_core/renderer_vulkan/vk_rasterizer.h"
+#endif
 
 #include "t292_budget.h"
 #include "t31_metrics.h"
@@ -1486,7 +1502,12 @@ void BufferCache::BindVertexBuffers(
     const Vulkan::GraphicsPipeline& pipeline,
     boost::container::small_vector<vk::BufferMemoryBarrier2, 16>& barriers) {
     T8_CP_PROF_SCOPE(BufferCache_BindVertexBuffers);
+#ifdef T8_DRAW_PIPE
+    const auto* t8_rast = liverpool->GetRasterizer();
+    const auto& regs = t8_rast ? t8_rast->Regs() : liverpool->regs;
+#else
     const auto& regs = liverpool->regs;
+#endif
     const auto cmdbuf = scheduler.CommandBuffer();
     const u64 current_tick = scheduler.CurrentTick();
     if (cmdbuf != last_vb_cmdbuf || current_tick != last_vb_tick) {
@@ -1651,7 +1672,12 @@ void BufferCache::BindVertexBuffers(
 void BufferCache::BindIndexBuffer(
     u32 index_offset, boost::container::small_vector<vk::BufferMemoryBarrier2, 16>& barriers) {
     T8_CP_PROF_SCOPE(BufferCache_BindIndexBuffer);
+#ifdef T8_DRAW_PIPE
+    const auto* t8_rast = liverpool->GetRasterizer();
+    const auto& regs = t8_rast ? t8_rast->Regs() : liverpool->regs;
+#else
     const auto& regs = liverpool->regs;
+#endif
 
     // Figure out index type and size.
     const bool is_index16 = regs.index_buffer_type.index_type == AmdGpu::IndexType::Index16;

@@ -32,6 +32,8 @@ def main():
                          'lift_async_present.c and tile_manager.cpp')
     ap.add_argument('--early-flip', action='store_true',
                     help='Add -DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1 only to lift_videoout.c')
+    ap.add_argument('--draw-pipe', action='store_true',
+                    help='Add -DT8_DRAW_PIPE=1 only to the 6 TUs that include vk_rasterizer.h')
     ap.add_argument('--cp-prof', choices=['on', 'off'], default='off',
                     help='Enable T8::CpProf; the -DT8_CP_PROF_DEFAULT=1 flag is local '
                          'to backend.cpp.o, the only unit that reads it (default: off; '
@@ -99,6 +101,14 @@ def main():
         return compiler_sha_cache[comp]
     overlap_diag = a.overlap_diagnostic or a.variant == 'async-mw'
     overlap_files = ['lift_async_present.c', 'lift_videoout.c', 'lift_videocore_bridge.c', 'backend.cpp', 'sw_libc_shims125.c', 'lift_profile_integration.c', 'lift_equeue.c']
+    draw_pipe_sources = {
+        'renderer/base133/base/video_core/page_manager.cpp',
+        'renderer/base133/layers/01/backend.cpp',
+        'renderer/base133/layers/01/buffer_cache.cpp',
+        'renderer/base133/layers/01/vk_rasterizer.cpp',
+        'renderer/base133/layers/01/vk_shader_hle.cpp',
+        'renderer/base133/layers/09/liverpool.cpp',
+    }
     for row in cfg['sources']:
         source = row['source']
         if row['status'] != 'tracked':
@@ -114,6 +124,7 @@ def main():
         diag_main_cpu_unit = a.variant in ('diag-main-cpu', 'async-mw') and path.name in ['lift_dispatch.c', 'sw_trampoline.S', 'lift_nro_io.c', 'lift_session.c']
         present_trace_unit = a.present_trace and path.name in ['lift_videoout.c', 'lift_async_present.c', 'tile_manager.cpp']
         early_flip_unit = a.early_flip and path.name == 'lift_videoout.c'
+        draw_pipe_unit = a.draw_pipe and source in draw_pipe_sources
         async_mw_unit = a.variant == 'async-mw' and (async_unit or diag_main_cpu_unit or path.name in overlap_files)
         cp_prof_variant = a.variant == 'cp-prof'
         cp_prof_unit = (a.cp_prof == 'on' or cp_prof_variant) and row.get('name') == 'backend.cpp.o'
@@ -150,6 +161,8 @@ def main():
             flags.append('-DLIFT_PRESENT_TRACE=1')
         if early_flip_unit:
             flags.append('-DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1')
+        if draw_pipe_unit:
+            flags.append('-DT8_DRAW_PIPE=1')
         if cp_prof_unit:
             flags.append('-DT8_CP_PROF_DEFAULT=1')
         command = [compiler, *flags, '-MMD', '-MP', '-MF', str(dep), '-c', str(s/path), '-o', str(obj)]
@@ -202,7 +215,7 @@ def main():
             invoke[invoke.index('--source-commit')+1] = compiled_commit
             reused = True
         units.append(dict(variable_object=diag_main_cpu_unit or path.name in overlap_files, name=unit_name, source=source, source_sha256=src_sha, object=str(obj), depfile=str(dep), receipt=str(receipt), cache_bucket=bucket, transform_commands=t_cmds, command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
-    variant = dict(cfg['variant'], overlap_diagnostic=overlap_diag, diagnostic='ON' if a.variant == 'diag-main-cpu' or overlap_diag else cfg['variant']['diagnostic'], name=a.variant, async_present='ON' if a.variant in ('async', 'async-mw') else 'OFF', shader_import='OFF' if a.variant == 'no-shader-import' else 'ON', present_trace='ON' if a.present_trace else 'OFF', early_flip='ON' if a.early_flip else 'OFF')
+    variant = dict(cfg['variant'], overlap_diagnostic=overlap_diag, diagnostic='ON' if a.variant == 'diag-main-cpu' or overlap_diag else cfg['variant']['diagnostic'], name=a.variant, async_present='ON' if a.variant in ('async', 'async-mw') else 'OFF', shader_import='OFF' if a.variant == 'no-shader-import' else 'ON', present_trace='ON' if a.present_trace else 'OFF', early_flip='ON' if a.early_flip else 'OFF', draw_pipe='ON' if a.draw_pipe else 'OFF')
     manifest = dict(source_commit=commit, config_sha256=sha(cfgpath), reference_sha256=cfg['reference_nro_sha256'], variant=variant, link_role_map={'lift_async_present_off.o': 'lift_async_present_on.o'} if a.variant in ('async', 'async-mw') else {}, units=units, blockers=problems, complete=False, required_symbols=cfg['required_symbols'], corpus_regenerated=False, historical_objects_selected=False)
     save(e/'configured-inputs.json', manifest)
     graph = ['ninja_required_version = 1.10', 'rule compile', '  command = $cmd', '  depfile = $dep', '  deps = gcc', '  description = COMPILE $in', 'rule incomplete', '  command = python3 -c '+shlex.quote('raise SystemExit("source/link contract incomplete; see configured-inputs.json")')]

@@ -47,7 +47,7 @@ struct BufferResource {
         if (inline_cbuf) {
             buffer = inline_cbuf;
             if (inline_cbuf.base_address != 1) {
-                buffer.base_address += info.pgm_base; // address fixup
+                buffer.base_address += info.ProgramBase(); // address fixup
             }
         } else {
             buffer = info.template ReadUdSharp<AmdGpu::Buffer>(sharp_idx);
