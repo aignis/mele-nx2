@@ -798,6 +798,35 @@ bool MeetState(RegState& dst, const RegState& src) {
     return changed;
 }
 
+/// Returns the fixed instruction encoding length in bytes, or 0 for illegal encodings.
+/// decode.h declares Shader::Gcn::GetEncodingLength without a definition in decode.cpp.
+u32 MinEncodingLength(Shader::Gcn::InstEncoding encoding) {
+    using Shader::Gcn::InstEncoding;
+    switch (encoding) {
+    case InstEncoding::SOP1:
+    case InstEncoding::SOPP:
+    case InstEncoding::SOPC:
+    case InstEncoding::SOPK:
+    case InstEncoding::SOP2:
+    case InstEncoding::VOP1:
+    case InstEncoding::VOPC:
+    case InstEncoding::VOP2:
+    case InstEncoding::SMRD:
+    case InstEncoding::VINTRP:
+        return sizeof(u32);
+    case InstEncoding::VOP3:
+    case InstEncoding::VOP3P:
+    case InstEncoding::MUBUF:
+    case InstEncoding::MTBUF:
+    case InstEncoding::MIMG:
+    case InstEncoding::DS:
+    case InstEncoding::EXP:
+        return sizeof(u64);
+    default:
+        return 0;
+    }
+}
+
 UniformFillPlan AnalyzeUniformFillPlan(const AmdGpu::ComputeProgram& cs_program) {
     UniformFillPlan plan;
     const auto params = AmdGpu::GetParams(cs_program);
@@ -819,7 +848,7 @@ UniformFillPlan AnalyzeUniformFillPlan(const AmdGpu::ComputeProgram& cs_program)
             return plan;
         }
         const auto enc = Shader::Gcn::GetInstructionEncoding(slice.at(0));
-        const u32 min_len = Shader::Gcn::GetEncodingLength(enc);
+        const u32 min_len = MinEncodingLength(enc);
         if (min_len == 0 || pc_bytes + min_len > code_bytes) {
             return plan;
         }
