@@ -18,12 +18,12 @@
       "installed_sdk_sha256": "0e3e6fcb85dc96548fc6421f0b756c7b55776c360300e83795e6280b3475f2db"
     },
     "libouncevk.a": {
-      "path": "/mnt/v/masseffect/me1-sw2/out/t3678/ouncevk-r3/driver/lib/libouncevk.a",
-      "sha256": "90754ee94033f2b60c91781c0694fb09154ddc0e8e8fe796f4f0c7393f3fd7a8",
-      "bytes": 23118190,
-      "source_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t4183-ovk-20261118/driver/lib/libouncevk.a",
+      "sha256": "1a0e403877203c890f5ee05b30c441f7e3fc143cd7922bc4d1b90a302dfdd437",
+      "bytes": 23261772,
+      "source_commit": "39150df119e7549fcea57f92182952e0b7f3c8d9",
       "recipe": "build/ouncevk/rebuild.py",
-      "scope": "T3678 source reconstruction with effective T2602 cache identities; SDK/Rust/generated provenance limits retained"
+      "scope": "T4183 OunceVK 20261118 build from release-20261118 with T4181 cache sync and T4183 VA/profile symbols"
     }
   },
   "build_recipe": "scripts/t3637/build.py",
