@@ -214,7 +214,12 @@ void Liverpool::Process(std::stop_token stoken) {
                     }
 #endif
                     VideoCore::EndCapture(); capture_open = false;
-                    if (rasterizer) { {T3157::Scope scope(T3157::OnSubmit,0,257,0,completed_ticket);rasterizer->OnSubmit();} {T3157::Scope scope(T3157::Flush,0,257,0,completed_ticket);rasterizer->Flush();} }
+                    if (rasterizer) {
+#ifdef T8_DRAW_PIPE
+                        rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonSubmissionEnd);
+#endif
+                        {T3157::Scope scope(T3157::OnSubmit,0,257,0,completed_ticket);rasterizer->OnSubmit();} {T3157::Scope scope(T3157::Flush,0,257,0,completed_ticket);rasterizer->Flush();}
+                    }
                 }
 
                 std::scoped_lock lock{queue.m_access};
@@ -276,6 +281,11 @@ Liverpool::Task Liverpool::ProcessCeUpdate(std::span<const u32> ccb) {
             break;
         }
         case PM4ItOpcode::DumpConstRam: {
+#ifdef T8_DRAW_PIPE
+            if (rasterizer) {
+                rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonConstRam);
+            }
+#endif
             const auto* dump_const = reinterpret_cast<const PM4DumpConstRam*>(header);
             auto* destination=dump_const->Address<void*>();
             const auto* source=cblock.constants_heap.data()+dump_const->Offset();
@@ -423,6 +433,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 const auto reg_addr = Regs::ConfigRegWordOffset + set_data->reg_offset;
                 const auto* payload = reinterpret_cast<const u32*>(header + 2);
                 std::memcpy(&regs.reg_array[reg_addr], payload, (count - 1) * sizeof(u32));
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.Mark(reg_addr, count - 1);
+#endif
                 break;
             }
             case PM4ItOpcode::SetContextReg: {
@@ -536,6 +549,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             case PM4ItOpcode::IndexType: {
                 const auto* index_type = reinterpret_cast<const PM4CmdDrawIndexType*>(header);
                 regs.index_buffer_type.raw = index_type->raw;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.index_buffer_type);
+#endif
                 break;
             }
             case PM4ItOpcode::DrawIndex2: {
@@ -545,6 +561,12 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 regs.index_base_address.base_addr_hi = draw_index->index_base_hi;
                 regs.num_indices = draw_index->index_count;
                 regs.draw_initiator = draw_index->draw_initiator;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.max_index_size);
+                pipe_dirty.MarkField(regs, regs.index_base_address);
+                pipe_dirty.MarkField(regs, regs.num_indices);
+                pipe_dirty.MarkField(regs, regs.draw_initiator);
+#endif
                 if (DebugState.DumpingCurrentReg()) {
                     DebugState.PushRegsDump(base_addr, reinterpret_cast<uintptr_t>(header), regs);
                 }
@@ -566,6 +588,11 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 regs.max_index_size = draw_index_off->max_size;
                 regs.num_indices = draw_index_off->index_count;
                 regs.draw_initiator = draw_index_off->draw_initiator;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.max_index_size);
+                pipe_dirty.MarkField(regs, regs.num_indices);
+                pipe_dirty.MarkField(regs, regs.draw_initiator);
+#endif
                 if (DebugState.DumpingCurrentReg()) {
                     DebugState.PushRegsDump(base_addr, reinterpret_cast<uintptr_t>(header), regs);
                 }
@@ -586,6 +613,10 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 const auto* draw_index = reinterpret_cast<const PM4CmdDrawIndexAuto*>(header);
                 regs.num_indices = draw_index->index_count;
                 regs.draw_initiator = draw_index->draw_initiator;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.num_indices);
+                pipe_dirty.MarkField(regs, regs.draw_initiator);
+#endif
                 if (DebugState.DumpingCurrentReg()) {
                     DebugState.PushRegsDump(base_addr, reinterpret_cast<uintptr_t>(header), regs);
                 }
@@ -769,17 +800,26 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             case PM4ItOpcode::NumInstances: {
                 const auto* num_instances = reinterpret_cast<const PM4CmdDrawNumInstances*>(header);
                 regs.num_instances.num_instances = num_instances->num_instances;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.num_instances);
+#endif
                 break;
             }
             case PM4ItOpcode::IndexBase: {
                 const auto* index_base = reinterpret_cast<const PM4CmdDrawIndexBase*>(header);
                 regs.index_base_address.base_addr_lo = index_base->addr_lo;
                 regs.index_base_address.base_addr_hi = index_base->addr_hi;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.index_base_address);
+#endif
                 break;
             }
             case PM4ItOpcode::IndexBufferSize: {
                 const auto* index_size = reinterpret_cast<const PM4CmdDrawIndexBufferSize*>(header);
                 regs.num_indices = index_size->num_indices;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.num_indices);
+#endif
                 break;
             }
             case PM4ItOpcode::SetBase: {
@@ -797,6 +837,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     // TODO: handle proper synchronization, for now signal that update is done
                     // immediately
                     regs.cp_strmout_cntl.offset_update_done = 1;
+#ifdef T8_DRAW_PIPE
+                    pipe_dirty.MarkField(regs, regs.cp_strmout_cntl);
+#endif
                 } else if (event->event_index.Value() == EventIndex::ZpassDone) {
                     if (event->event_type.Value() == EventType::PixelPipeStatDump) {
                         static constexpr u64 OcclusionCounterValidMask = 0x8000000000000000ULL;
@@ -813,6 +856,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             case PM4ItOpcode::EventWriteEos: {
                 const auto* event_eos = reinterpret_cast<const PM4CmdEventWriteEos*>(header);
                 if (rasterizer) {
+#ifdef T8_DRAW_PIPE
+                    rasterizer->DrainDrawPipe(u32(opcode));
+#endif
                     rasterizer->ProcessDownloadImages();
                 }
                 event_eos->SignalFence([this](void* address, u64 data, u32 num_bytes) {
@@ -837,6 +883,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 Candidate115::CheckDestination("EOP",(uint64_t(event_eop->address_lo)|(uint64_t(event_eop->address_hi)<<32)),
                     event_eop->data_sel.Value()==DataSelect::None ? 0 : event_eop->data_sel.Value()==DataSelect::Data32Low ? 4 : 8);
                 if (rasterizer) {
+#ifdef T8_DRAW_PIPE
+                    rasterizer->DrainDrawPipe(u32(opcode));
+#endif
                     rasterizer->ProcessDownloadImages();
                 }
 
@@ -882,6 +931,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 if (dma_data->dst_addr_lo == 0x3022C || !rasterizer) {
                     break;
                 }
+#ifdef T8_DRAW_PIPE
+                rasterizer->DrainDrawPipe(u32(opcode));
+#endif
                 if (dma_data->src_sel == DmaDataSrc::Data && dma_data->dst_sel == DmaDataDst::Gds) {
                     T2736::GpuCall(this,&dcb,0,1,[this](auto... args){rasterizer->FillBuffer(args...);},dma_data->dst_addr_lo, dma_data->NumBytes(),
                                            dma_data->data, true);
@@ -914,6 +966,11 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 break;
             }
             case PM4ItOpcode::WriteData: {
+#ifdef T8_DRAW_PIPE
+                if (rasterizer) {
+                    rasterizer->DrainDrawPipe(u32(opcode));
+                }
+#endif
                 const auto* write_data = reinterpret_cast<const PM4CmdWriteData*>(header);
                 ASSERT(write_data->dst_sel.Value() == 2 || write_data->dst_sel.Value() == 5);
                 const u32 data_size = (header->type3.count.Value() - 2) * 4;
@@ -1148,6 +1205,9 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             if (dma_data->dst_addr_lo == 0x3022C || !rasterizer) {
                 break;
             }
+#ifdef T8_DRAW_PIPE
+            rasterizer->DrainDrawPipe(u32(opcode));
+#endif
             if (dma_data->src_sel == DmaDataSrc::Data && dma_data->dst_sel == DmaDataDst::Gds) {
                 T2736::GpuCall(this,&acb,2,1,[this](auto... args){rasterizer->FillBuffer(args...);},dma_data->dst_addr_lo, dma_data->NumBytes(), dma_data->data,
                                        true);
@@ -1215,6 +1275,10 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             } else {
                 std::memcpy(&regs.reg_array[Regs::ShRegWordOffset + set_data->reg_offset],
                             header + 2, set_size);
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.Mark(Regs::ShRegWordOffset + set_data->reg_offset,
+                                header->type3.NumWords() - 1);
+#endif
             }
             break;
         }
@@ -1278,6 +1342,11 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             break;
         }
         case PM4ItOpcode::WriteData: {
+#ifdef T8_DRAW_PIPE
+            if (rasterizer) {
+                rasterizer->DrainDrawPipe(u32(opcode));
+            }
+#endif
             const auto* write_data = reinterpret_cast<const PM4CmdWriteData*>(header);
             ASSERT(write_data->dst_sel.Value() == 2 || write_data->dst_sel.Value() == 5);
             const u32 data_size = (header->type3.count.Value() - 2) * 4;
@@ -1320,6 +1389,9 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                 release_mem->data_sel.Value()==DataSelect::GdsMemStore ? uint64_t(release_mem->num_dw)*4 :
                 release_mem->data_sel.Value()==DataSelect::Data32Low ? 4 : 8);
             if (rasterizer) {
+#ifdef T8_DRAW_PIPE
+                rasterizer->DrainDrawPipe(u32(opcode));
+#endif
                 rasterizer->ProcessDownloadImages();
             }
 
@@ -1718,7 +1790,12 @@ void Liverpool::Process(std::stop_token stoken) {
                     }
 #endif
                     VideoCore::EndCapture(); capture_open = false;
-                    if (rasterizer) { {T3157::Scope scope(T3157::OnSubmit,0,257,0,completed_ticket);rasterizer->OnSubmit();} {T3157::Scope scope(T3157::Flush,0,257,0,completed_ticket);rasterizer->Flush();} }
+                    if (rasterizer) {
+#ifdef T8_DRAW_PIPE
+                        rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonSubmissionEnd);
+#endif
+                        {T3157::Scope scope(T3157::OnSubmit,0,257,0,completed_ticket);rasterizer->OnSubmit();} {T3157::Scope scope(T3157::Flush,0,257,0,completed_ticket);rasterizer->Flush();}
+                    }
                 }
 
                 std::scoped_lock lock{queue.m_access};
@@ -1776,6 +1853,11 @@ Liverpool::Task Liverpool::ProcessCeUpdate(std::span<const u32> ccb) {
             break;
         }
         case PM4ItOpcode::DumpConstRam: {
+#ifdef T8_DRAW_PIPE
+            if (rasterizer) {
+                rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonConstRam);
+            }
+#endif
             const auto* dump_const = reinterpret_cast<const PM4DumpConstRam*>(header);
             memcpy(dump_const->Address<void*>(),
                    cblock.constants_heap.data() + dump_const->Offset(), dump_const->Size());
@@ -1917,6 +1999,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 const auto reg_addr = Regs::ConfigRegWordOffset + set_data->reg_offset;
                 const auto* payload = reinterpret_cast<const u32*>(header + 2);
                 std::memcpy(&regs.reg_array[reg_addr], payload, (count - 1) * sizeof(u32));
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.Mark(reg_addr, count - 1);
+#endif
                 break;
             }
             case PM4ItOpcode::SetContextReg: {
@@ -2030,6 +2115,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             case PM4ItOpcode::IndexType: {
                 const auto* index_type = reinterpret_cast<const PM4CmdDrawIndexType*>(header);
                 regs.index_buffer_type.raw = index_type->raw;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.index_buffer_type);
+#endif
                 break;
             }
             case PM4ItOpcode::DrawIndex2: {
@@ -2039,6 +2127,12 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 regs.index_base_address.base_addr_hi = draw_index->index_base_hi;
                 regs.num_indices = draw_index->index_count;
                 regs.draw_initiator = draw_index->draw_initiator;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.max_index_size);
+                pipe_dirty.MarkField(regs, regs.index_base_address);
+                pipe_dirty.MarkField(regs, regs.num_indices);
+                pipe_dirty.MarkField(regs, regs.draw_initiator);
+#endif
                 if (DebugState.DumpingCurrentReg()) {
                     DebugState.PushRegsDump(base_addr, reinterpret_cast<uintptr_t>(header), regs);
                 }
@@ -2060,6 +2154,11 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 regs.max_index_size = draw_index_off->max_size;
                 regs.num_indices = draw_index_off->index_count;
                 regs.draw_initiator = draw_index_off->draw_initiator;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.max_index_size);
+                pipe_dirty.MarkField(regs, regs.num_indices);
+                pipe_dirty.MarkField(regs, regs.draw_initiator);
+#endif
                 if (DebugState.DumpingCurrentReg()) {
                     DebugState.PushRegsDump(base_addr, reinterpret_cast<uintptr_t>(header), regs);
                 }
@@ -2080,6 +2179,10 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 const auto* draw_index = reinterpret_cast<const PM4CmdDrawIndexAuto*>(header);
                 regs.num_indices = draw_index->index_count;
                 regs.draw_initiator = draw_index->draw_initiator;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.num_indices);
+                pipe_dirty.MarkField(regs, regs.draw_initiator);
+#endif
                 if (DebugState.DumpingCurrentReg()) {
                     DebugState.PushRegsDump(base_addr, reinterpret_cast<uintptr_t>(header), regs);
                 }
@@ -2263,17 +2366,26 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             case PM4ItOpcode::NumInstances: {
                 const auto* num_instances = reinterpret_cast<const PM4CmdDrawNumInstances*>(header);
                 regs.num_instances.num_instances = num_instances->num_instances;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.num_instances);
+#endif
                 break;
             }
             case PM4ItOpcode::IndexBase: {
                 const auto* index_base = reinterpret_cast<const PM4CmdDrawIndexBase*>(header);
                 regs.index_base_address.base_addr_lo = index_base->addr_lo;
                 regs.index_base_address.base_addr_hi = index_base->addr_hi;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.index_base_address);
+#endif
                 break;
             }
             case PM4ItOpcode::IndexBufferSize: {
                 const auto* index_size = reinterpret_cast<const PM4CmdDrawIndexBufferSize*>(header);
                 regs.num_indices = index_size->num_indices;
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.MarkField(regs, regs.num_indices);
+#endif
                 break;
             }
             case PM4ItOpcode::SetBase: {
@@ -2291,6 +2403,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     // TODO: handle proper synchronization, for now signal that update is done
                     // immediately
                     regs.cp_strmout_cntl.offset_update_done = 1;
+#ifdef T8_DRAW_PIPE
+                    pipe_dirty.MarkField(regs, regs.cp_strmout_cntl);
+#endif
                 } else if (event->event_index.Value() == EventIndex::ZpassDone) {
                     if (event->event_type.Value() == EventType::PixelPipeStatDump) {
                         static constexpr u64 OcclusionCounterValidMask = 0x8000000000000000ULL;
@@ -2307,6 +2422,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             case PM4ItOpcode::EventWriteEos: {
                 const auto* event_eos = reinterpret_cast<const PM4CmdEventWriteEos*>(header);
                 if (rasterizer) {
+#ifdef T8_DRAW_PIPE
+                    rasterizer->DrainDrawPipe(u32(opcode));
+#endif
                     rasterizer->ProcessDownloadImages();
                 }
                 event_eos->SignalFence([](void* address, u64 data, u32 num_bytes) {
@@ -2330,6 +2448,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 Candidate115::CheckDestination("EOP",(uint64_t(event_eop->address_lo)|(uint64_t(event_eop->address_hi)<<32)),
                     event_eop->data_sel.Value()==DataSelect::None ? 0 : event_eop->data_sel.Value()==DataSelect::Data32Low ? 4 : 8);
                 if (rasterizer) {
+#ifdef T8_DRAW_PIPE
+                    rasterizer->DrainDrawPipe(u32(opcode));
+#endif
                     rasterizer->ProcessDownloadImages();
                 }
 #if defined(ME1_HOST_IMPORT_BUFFERS) && ME1_HOST_IMPORT_BUFFERS
@@ -2350,6 +2471,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 if (dma_data->dst_addr_lo == 0x3022C || !rasterizer) {
                     break;
                 }
+#ifdef T8_DRAW_PIPE
+                rasterizer->DrainDrawPipe(u32(opcode));
+#endif
                 if (dma_data->src_sel == DmaDataSrc::Data && dma_data->dst_sel == DmaDataDst::Gds) {
                     rasterizer->FillBuffer(dma_data->dst_addr_lo, dma_data->NumBytes(),
                                            dma_data->data, true);
@@ -2382,6 +2506,11 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 break;
             }
             case PM4ItOpcode::WriteData: {
+#ifdef T8_DRAW_PIPE
+                if (rasterizer) {
+                    rasterizer->DrainDrawPipe(u32(opcode));
+                }
+#endif
                 const auto* write_data = reinterpret_cast<const PM4CmdWriteData*>(header);
                 ASSERT(write_data->dst_sel.Value() == 2 || write_data->dst_sel.Value() == 5);
                 const u32 data_size = (header->type3.count.Value() - 2) * 4;
@@ -2609,6 +2738,9 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             if (dma_data->dst_addr_lo == 0x3022C || !rasterizer) {
                 break;
             }
+#ifdef T8_DRAW_PIPE
+            rasterizer->DrainDrawPipe(u32(opcode));
+#endif
             if (dma_data->src_sel == DmaDataSrc::Data && dma_data->dst_sel == DmaDataDst::Gds) {
                 rasterizer->FillBuffer(dma_data->dst_addr_lo, dma_data->NumBytes(), dma_data->data,
                                        true);
@@ -2676,6 +2808,10 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             } else {
                 std::memcpy(&regs.reg_array[Regs::ShRegWordOffset + set_data->reg_offset],
                             header + 2, set_size);
+#ifdef T8_DRAW_PIPE
+                pipe_dirty.Mark(Regs::ShRegWordOffset + set_data->reg_offset,
+                                header->type3.NumWords() - 1);
+#endif
             }
             break;
         }
@@ -2739,6 +2875,11 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             break;
         }
         case PM4ItOpcode::WriteData: {
+#ifdef T8_DRAW_PIPE
+            if (rasterizer) {
+                rasterizer->DrainDrawPipe(u32(opcode));
+            }
+#endif
             const auto* write_data = reinterpret_cast<const PM4CmdWriteData*>(header);
             ASSERT(write_data->dst_sel.Value() == 2 || write_data->dst_sel.Value() == 5);
             const u32 data_size = (header->type3.count.Value() - 2) * 4;
@@ -2779,6 +2920,9 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                 release_mem->data_sel.Value()==DataSelect::GdsMemStore ? uint64_t(release_mem->num_dw)*4 :
                 release_mem->data_sel.Value()==DataSelect::Data32Low ? 4 : 8);
             if (rasterizer) {
+#ifdef T8_DRAW_PIPE
+                rasterizer->DrainDrawPipe(u32(opcode));
+#endif
                 rasterizer->ProcessDownloadImages();
             }
             release_mem->SignalFence(

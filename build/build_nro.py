@@ -37,6 +37,7 @@ def main():
  ap.add_argument('--overlap-diagnostic',action='store_true')
  ap.add_argument('--present-trace',action='store_true',help='Add -DLIFT_PRESENT_TRACE=1 only to lift_videoout.c, lift_async_present.c and tile_manager.cpp')
  ap.add_argument('--early-flip',action='store_true',help='Add -DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1 only to lift_videoout.c')
+ ap.add_argument('--draw-pipe',action='store_true',help='Add -DT8_DRAW_PIPE=1 only to the 6 TUs that include vk_rasterizer.h')
  ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; allowed: control, async, async-mw, no-shader-import, diag-main-cpu, cp-prof)')
  ap.add_argument('--jobs',type=int,default=12,help='Parallel ninja compile jobs (default: 12)')
  ap.add_argument('--allow-branch',action='store_true',help='Allow building a non-integration commit (e.g. candidate branch)')
@@ -73,6 +74,7 @@ def main():
   if a.overlap_diagnostic:cfg_cmd.append('--overlap-diagnostic')
   if a.present_trace:cfg_cmd.append('--present-trace')
   if a.early_flip:cfg_cmd.append('--early-flip')
+  if a.draw_pipe:cfg_cmd.append('--draw-pipe')
   if a.no_object_cache:cfg_cmd.append('--no-object-cache')
   elif a.object_cache_dir:cfg_cmd+=['--object-cache-dir',cache_dir]
   run(cfg_cmd,E/'configure.log')
