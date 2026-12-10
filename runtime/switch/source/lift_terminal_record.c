@@ -56,13 +56,28 @@ __attribute__((weak)) int lift_terminal_test_fsync(int fd){return fsync(fd);}
 #define RAW_WRITE write
 #define RAW_SYNC fsync
 #endif
+#ifdef __SWITCH__
+static Mutex terminal_emit_lock;
+static inline void emit_lock(void){mutexLock(&terminal_emit_lock);}
+static inline void emit_unlock(void){mutexUnlock(&terminal_emit_lock);}
+#else
+static pthread_mutex_t terminal_emit_lock=PTHREAD_MUTEX_INITIALIZER;
+static inline void emit_lock(void){pthread_mutex_lock(&terminal_emit_lock);}
+static inline void emit_unlock(void){pthread_mutex_unlock(&terminal_emit_lock);}
+#endif
 static void emit(Text *t){
  int fd=__atomic_load_n(&terminal_fd,__ATOMIC_ACQUIRE);if(fd<0)return;
  byte(t,'\n');ssize_t n=-1;int attempts=0;
+ emit_lock();
  do{n=RAW_WRITE(fd,t->data,t->n);}while(n<0 && errno==EINTR && ++attempts<2);
- if(n!=(ssize_t)t->n){__atomic_add_fetch(&io_errors,1,__ATOMIC_RELAXED);if(n>=0)__atomic_add_fetch(&short_writes,1,__ATOMIC_RELAXED);return;}
- attempts=0;int rc;do{rc=RAW_SYNC(fd);}while(rc<0 && errno==EINTR && ++attempts<2);
- if(rc<0)__atomic_add_fetch(&io_errors,1,__ATOMIC_RELAXED);
+ if(n!=(ssize_t)t->n){
+  __atomic_add_fetch(&io_errors,1,__ATOMIC_RELAXED);
+  if(n>=0)__atomic_add_fetch(&short_writes,1,__ATOMIC_RELAXED);
+ }else{
+  attempts=0;int rc;do{rc=RAW_SYNC(fd);}while(rc<0 && errno==EINTR && ++attempts<2);
+  if(rc<0)__atomic_add_fetch(&io_errors,1,__ATOMIC_RELAXED);
+ }
+ emit_unlock();
 }
 extern const char *lift_terminal_resolve_fast(uint64_t) __attribute__((weak));
 static void save_hle(const char *name,uint64_t site,uint64_t ret,uint64_t arg0,uint64_t result,unsigned returned){

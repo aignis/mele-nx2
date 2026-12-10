@@ -349,22 +349,19 @@ static void async_cp_done(const LiftAsyncPresent *p,int rc) {
  const int early=vo.async_early_notify;
 #endif
 #if LIFT_PRESENT_TRACE
- frame=vo.flip_count+(early?0:1);
+ frame=vo.flip_count+1;
 #endif
  (void)frame;
- if(!early){
-  if(vo.flip_pending_num>0)vo.flip_pending_num--;
-  if(vo.gc_queue_num>0)vo.gc_queue_num--;
- }
+ if(vo.flip_pending_num>0)vo.flip_pending_num--;
+ if(vo.gc_queue_num>0)vo.gc_queue_num--;
  if(rc){async_failed=rc;}
  else {
-  if(!early){
-   vo.submit_tsc=p->submit_tsc;vo.flip_count++;present_frame_advance();
-   vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
-   vo.flip_arg=p->arg;vo.current_buffer=p->index;
-  }
+  vo.submit_tsc=p->submit_tsc;vo.flip_count++;present_frame_advance();
+  vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
+  vo.flip_arg=p->arg;vo.current_buffer=p->index;
+  /* T4170: keep p->index occupied until the next flip completes (PS4 /
+   * bloodborne-ounce@5e5806cd driver.cpp:938-943); clear only prev_index. */
   if(vo.prev_index!=-1 && !(vo.async_inflight_mask & (1u<<(unsigned)vo.prev_index)))label_set(vo.prev_index,0);
-  if(p->index!=-1)label_set(p->index,0);
   vo.prev_index=p->index;
  }
 #if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
@@ -466,14 +463,12 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
             if(early_waited){lift_main_waits_leave(&early_mw);lift_overlap_event(OV_DRAIN_END,0);}
             if(!port_ok((uint64_t)(uint32_t)handle))return VO_E_INVALID_HANDLE;
 #endif
-            if(vo.flip_pending_num>0)vo.flip_pending_num--;
-            if(vo.gc_queue_num>0)vo.gc_queue_num--;
+            /* T4170: do not advance FlipStatus or drop pending counts here;
+             * async_cp_done publishes real completion so GetFlipStatus/IsFlipPending
+             * stay truthful while VO_EV_FLIP wakes the next frame early. */
             if(!async_failed){
-                vo.submit_tsc=p.submit_tsc;vo.flip_count++;present_frame_advance();
-                vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
-                vo.flip_arg=arg;vo.current_buffer=index;
 #if LIFT_PRESENT_TRACE
-                uint64_t opt_frame=vo.flip_count;
+                uint64_t opt_frame=vo.flip_count+1;
 #endif
                 lift_mutex_unlock(&g_vo_lock);lift_sync_assert_unlocked();
                 PRESENT_TRACE("present_flip_trigger_enter",PRESENT_SLOT(),opt_frame,handle,index);
