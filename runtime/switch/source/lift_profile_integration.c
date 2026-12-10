@@ -71,9 +71,9 @@ static int snapshot(char *out,size_t cap,void *unused) {
     uint64_t metrics[5]={0}; lift_vc_gpu_hash_metrics(metrics);
     if(!append(out,cap,&n," gpu_ns=%llu gpu_ts_submits=%llu unmap_bumps=%llu pages_never=%llu pages_known_rehash=%llu",(unsigned long long)metrics[0],(unsigned long long)metrics[1],(unsigned long long)metrics[2],(unsigned long long)metrics[3],(unsigned long long)metrics[4])) return (int)cap;
     if(t8_phase0_counters) {
-      uint64_t counts[11]={0};t8_phase0_counters(counts,11);
-      const char* names[]={"submits","fin_eop","fin_relmem","fin_buf","fin_img","fin_present","fin_other","img_upload_bytes","rt_reuploads","t450_gpu_dirty_marks","stencil_refreshes"};
-      for(unsigned i=0;i<11;++i) if(!append(out,cap,&n," %s=%llu",names[i],(unsigned long long)counts[i])) return (int)cap;
+      uint64_t counts[13]={0};t8_phase0_counters(counts,13);
+      const char* names[]={"submits","fin_eop","fin_relmem","fin_buf","fin_img","fin_present","fin_other","img_upload_bytes","rt_reuploads","t450_gpu_dirty_marks","stencil_refreshes","stencil_clear_fast","stencil_copy_fallback"};
+      for(unsigned i=0;i<13;++i) if(!append(out,cap,&n," %s=%llu",names[i],(unsigned long long)counts[i])) return (int)cap;
     }
     if(t497_cp_counters) {
       uint64_t counts[6]={0}; t497_cp_counters(counts,6);

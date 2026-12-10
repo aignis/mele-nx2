@@ -93,6 +93,13 @@ public:
     /// Marks an image as dirty if it exists at the provided address.
     void InvalidateMemoryFromGPU(VAddr address, size_t max_size);
 
+    /// Marks a stencil proxy image for fast uniform stencil clear when [addr, addr + size)
+    /// covers a stencil proxy with a valid depth_id.
+    void MarkUniformStencilFill(VAddr addr, u64 size, u8 value);
+
+    /// Clears pending uniform stencil clear state on overlapping stencil proxies.
+    void ClearPendingUniformStencil(VAddr addr, u64 size);
+
     /// Evicts any images that overlap the unmapped range.
     void UnmapMemory(VAddr cpu_addr, size_t size);
 
