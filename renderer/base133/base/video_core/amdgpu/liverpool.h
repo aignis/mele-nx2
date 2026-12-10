@@ -177,6 +177,10 @@ public:
         ++graphics_pipeline_gen;
     }
 
+    [[nodiscard]] u64 GetGraphicsUserDataGen() const noexcept {
+        return graphics_user_data_gen;
+    }
+
     [[nodiscard]] u64 GetRenderTargetGen() const noexcept {
         return render_target_gen;
     }
@@ -188,6 +192,7 @@ public:
     void OnPm4ClearState() {
         regs.SetDefaults();
         MarkGraphicsPipelineDirty();
+        ++graphics_user_data_gen;
         MarkRenderTargetDirty();
     }
 
@@ -202,9 +207,27 @@ public:
     }
 
     void OnPm4SetShReg(u32 reg_offset, u32 num_words) noexcept {
-        if (num_words > 0 && !(reg_offset >= 0x200 &&
+        if (num_words == 0 || (reg_offset >= 0x200 &&
                                reg_offset <= (0x200 + sizeof(ComputeProgram) / 4))) {
+            return;
+        }
+        const u32 reg_end = reg_offset + num_words;
+        bool touches_pgm = false;
+        bool touches_user_data = false;
+        for (u32 stage = 0; stage < 6; ++stage) {
+            const u32 base = 0x08u + stage * 0x40u;
+            if (reg_offset < base + 4u && reg_end > base) {
+                touches_pgm = true;
+            }
+            if (reg_offset < base + 20u && reg_end > base + 4u) {
+                touches_user_data = true;
+            }
+        }
+        if (touches_pgm) {
             MarkGraphicsPipelineDirty();
+        }
+        if (touches_user_data) {
+            ++graphics_user_data_gen;
         }
     }
 
@@ -327,6 +350,7 @@ private:
     u64 cp_submit_requested{}, cp_submit_completed{};
     bool cp_processing{}, cp_stopped{};
     u64 graphics_pipeline_gen{1};
+    u64 graphics_user_data_gen{1};
     u64 render_target_gen{1};
     RegDirty pipe_dirty{};
 };

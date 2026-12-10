@@ -102,6 +102,19 @@ private:
     bool RefreshGraphicsStages();
     bool RefreshComputeKey();
 
+    Result GetProgram(Shader::Stage stage, Shader::LogicalStage l_stage,
+                      const Shader::ShaderParams& params, Shader::Backend::Bindings& binding,
+                      Program** out_program, Program* cached_program);
+    template <typename ShReg>
+    Result GetProgramForShReg(Shader::Stage stage, Shader::LogicalStage l_stage, const ShReg& sh,
+                              Shader::Backend::Bindings& binding,
+                              Shader::Info** out_info = nullptr);
+    bool TryFastValidateUserData(u64 user_data_gen);
+    static u64 ComputeStageSpecHash(
+        const Shader::Info& info,
+        const std::optional<Shader::Gcn::FetchShaderData>& vs_fetch_shader,
+        bool check_vertex_formats);
+
     void DumpShader(std::span<const u32> code, u64 hash, Shader::Stage stage, size_t perm_idx,
                     std::string_view ext);
     std::optional<std::vector<u32>> GetShaderPatch(u64 hash, Shader::Stage stage, size_t perm_idx,
@@ -122,8 +135,12 @@ public:
 
     struct CachedGraphicsState {
         std::array<const Shader::Info*, MaxShaderStages> stages{};
+        std::array<Shader::Info*, MaxShaderStages> mutable_stages{};
+        std::array<u64, MaxShaderStages> stage_spec_hashes{};
+        std::optional<Shader::Gcn::FetchShaderData> fetch_shader{};
         const GraphicsPipeline* pipeline{};
         u64 regs_gen{};
+        u64 user_data_gen{};
         u64 render_pass_gen{};
         u64 cache_epoch{};
         bool valid{};
@@ -132,6 +149,9 @@ public:
             valid = false;
             pipeline = nullptr;
             stages.fill(nullptr);
+            mutable_stages.fill(nullptr);
+            stage_spec_hashes.fill(0);
+            fetch_shader.reset();
         }
     };
 
@@ -161,11 +181,22 @@ private:
     vk::UniquePipelineLayout pipeline_layout;
     Shader::Profile profile{};
     Shader::Pools pools;
+    struct PgmCacheEntry {
+        uintptr_t pgm_addr{};
+        Program* program{};
+        u64 hash{};
+        u32 length{};
+    };
+    static constexpr size_t PgmDirectCacheSize = 256;
+    std::array<PgmCacheEntry, PgmDirectCacheSize> pgm_direct_cache{};
+    tsl::robin_map<uintptr_t, PgmCacheEntry> pgm_addr_cache;
+    u64 pgm_cache_epoch{};
     tsl::robin_map<size_t, std::unique_ptr<Program>> program_cache;
     tsl::robin_map<ComputePipelineKey, std::unique_ptr<ComputePipeline>> compute_pipelines;
     tsl::robin_map<GraphicsPipelineKey, std::unique_ptr<GraphicsPipeline>> graphics_pipelines;
     std::array<Shader::RuntimeInfo, MaxShaderStages> runtime_infos{};
     std::array<const Shader::Info*, MaxShaderStages> infos{};
+    std::array<Shader::Info*, MaxShaderStages> mutable_infos{};
     std::array<vk::ShaderModule, MaxShaderStages> modules{};
     std::optional<Shader::Gcn::FetchShaderData> fetch_shader{};
     GraphicsPipelineKey graphics_key{};
@@ -287,6 +318,19 @@ private:
     bool RefreshGraphicsStages();
     bool RefreshComputeKey();
 
+    Result GetProgram(Shader::Stage stage, Shader::LogicalStage l_stage,
+                      const Shader::ShaderParams& params, Shader::Backend::Bindings& binding,
+                      Program** out_program, Program* cached_program);
+    template <typename ShReg>
+    Result GetProgramForShReg(Shader::Stage stage, Shader::LogicalStage l_stage, const ShReg& sh,
+                              Shader::Backend::Bindings& binding,
+                              Shader::Info** out_info = nullptr);
+    bool TryFastValidateUserData(u64 user_data_gen);
+    static u64 ComputeStageSpecHash(
+        const Shader::Info& info,
+        const std::optional<Shader::Gcn::FetchShaderData>& vs_fetch_shader,
+        bool check_vertex_formats);
+
     void DumpShader(std::span<const u32> code, u64 hash, Shader::Stage stage, size_t perm_idx,
                     std::string_view ext);
     std::optional<std::vector<u32>> GetShaderPatch(u64 hash, Shader::Stage stage, size_t perm_idx,
@@ -303,8 +347,12 @@ private:
 public:
     struct CachedGraphicsState {
         std::array<const Shader::Info*, MaxShaderStages> stages{};
+        std::array<Shader::Info*, MaxShaderStages> mutable_stages{};
+        std::array<u64, MaxShaderStages> stage_spec_hashes{};
+        std::optional<Shader::Gcn::FetchShaderData> fetch_shader{};
         const GraphicsPipeline* pipeline{};
         u64 regs_gen{};
+        u64 user_data_gen{};
         u64 render_pass_gen{};
         u64 cache_epoch{};
         bool valid{};
@@ -313,6 +361,9 @@ public:
             valid = false;
             pipeline = nullptr;
             stages.fill(nullptr);
+            mutable_stages.fill(nullptr);
+            stage_spec_hashes.fill(0);
+            fetch_shader.reset();
         }
     };
 
@@ -342,11 +393,22 @@ private:
     vk::UniquePipelineLayout pipeline_layout;
     Shader::Profile profile{};
     Shader::Pools pools;
+    struct PgmCacheEntry {
+        uintptr_t pgm_addr{};
+        Program* program{};
+        u64 hash{};
+        u32 length{};
+    };
+    static constexpr size_t PgmDirectCacheSize = 256;
+    std::array<PgmCacheEntry, PgmDirectCacheSize> pgm_direct_cache{};
+    tsl::robin_map<uintptr_t, PgmCacheEntry> pgm_addr_cache;
+    u64 pgm_cache_epoch{};
     tsl::robin_map<size_t, std::unique_ptr<Program>> program_cache;
     tsl::robin_map<ComputePipelineKey, std::unique_ptr<ComputePipeline>> compute_pipelines;
     tsl::robin_map<GraphicsPipelineKey, std::unique_ptr<GraphicsPipeline>> graphics_pipelines;
     std::array<Shader::RuntimeInfo, MaxShaderStages> runtime_infos{};
     std::array<const Shader::Info*, MaxShaderStages> infos{};
+    std::array<Shader::Info*, MaxShaderStages> mutable_infos{};
     std::array<vk::ShaderModule, MaxShaderStages> modules{};
     std::optional<Shader::Gcn::FetchShaderData> fetch_shader{};
     GraphicsPipelineKey graphics_key{};

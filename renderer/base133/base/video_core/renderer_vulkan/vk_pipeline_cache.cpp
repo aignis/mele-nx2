@@ -396,12 +396,16 @@ PipelineCache::~PipelineCache() = default;
 const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     T8_CP_PROF_SCOPE(PipelineCache_GetGraphicsPipeline);
     const u64 regs_gen = liverpool->GetGraphicsPipelineGen();
+    const u64 user_data_gen = liverpool->GetGraphicsUserDataGen();
     const u64 rp_gen = scheduler.GetRenderPassGeneration();
     const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
     if (cached_graphics.valid && cached_graphics.regs_gen == regs_gen &&
         cached_graphics.render_pass_gen == rp_gen && cached_graphics.cache_epoch == epoch) {
-        ++graphics_cache_stats.hits;
-        return cached_graphics.pipeline;
+        if (cached_graphics.user_data_gen == user_data_gen ||
+            TryFastValidateUserData(user_data_gen)) {
+            ++graphics_cache_stats.hits;
+            return cached_graphics.pipeline;
+        }
     }
     ++graphics_cache_stats.misses;
 
@@ -413,6 +417,7 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
 #ifdef __SWITCH__
     t33_graphics(pipeline_hash);
 #endif
+    cached_graphics.fetch_shader = fetch_shader;
     auto it = graphics_pipelines.find(graphics_key, pipeline_hash);
     if (it == graphics_pipelines.end()) {
         LOG_INFO(Render_Vulkan, "Compiling graphics pipeline {:#x}", pipeline_hash);
@@ -439,8 +444,18 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     }
     const GraphicsPipeline* result = it->second.get();
     cached_graphics.stages = infos;
+    cached_graphics.mutable_stages = mutable_infos;
+    const bool check_vertex_formats = !instance.IsVertexInputDynamicState();
+    for (size_t s = 0; s < MaxShaderStages; ++s) {
+        cached_graphics.stage_spec_hashes[s] =
+            mutable_infos[s]
+                ? ComputeStageSpecHash(*mutable_infos[s], cached_graphics.fetch_shader,
+                                       check_vertex_formats)
+                : 0;
+    }
     cached_graphics.pipeline = result;
     cached_graphics.regs_gen = regs_gen;
+    cached_graphics.user_data_gen = user_data_gen;
     cached_graphics.render_pass_gen = rp_gen;
     cached_graphics.cache_epoch = epoch;
     cached_graphics.valid = true;
@@ -586,6 +601,7 @@ bool PipelineCache::RefreshGraphicsStages() {
         if (!regs.stage_enable.IsStageEnabled(stage_in_idx)) {
             key.stage_hashes[stage_out_idx] = 0;
             infos[stage_out_idx] = nullptr;
+            mutable_infos[stage_out_idx] = nullptr;
             return false;
         }
 
@@ -593,14 +609,14 @@ bool PipelineCache::RefreshGraphicsStages() {
         if (!pgm || !pgm->Address<u32*>()) {
             key.stage_hashes[stage_out_idx] = 0;
             infos[stage_out_idx] = nullptr;
+            mutable_infos[stage_out_idx] = nullptr;
             return false;
         }
 
-        const auto params = AmdGpu::GetParams(*pgm);
         std::optional<Shader::Gcn::FetchShaderData> fetch_shader_;
         std::tie(infos[stage_out_idx], modules[stage_out_idx], fetch_shader_,
                  key.stage_hashes[stage_out_idx]) =
-            GetProgram(stage_in, stage_out, params, binding);
+            GetProgramForShReg(stage_in, stage_out, *pgm, binding, &mutable_infos[stage_out_idx]);
         if (fetch_shader_) {
             fetch_shader = fetch_shader_;
         }
@@ -608,6 +624,7 @@ bool PipelineCache::RefreshGraphicsStages() {
     };
 
     infos.fill(nullptr);
+    mutable_infos.fill(nullptr);
     modules.fill(nullptr);
 
     bind_stage(Stage::Fragment, LogicalStage::Fragment);
@@ -701,9 +718,8 @@ bool PipelineCache::RefreshComputeKey() {
     T8_CP_PROF_SCOPE(PipelineCache_RefreshComputeKey);
     Shader::Backend::Bindings binding{};
     const auto& cs_pgm = liverpool->GetCsRegs();
-    const auto cs_params = AmdGpu::GetParams(cs_pgm);
     std::tie(infos[0], modules[0], fetch_shader, compute_key.value) =
-        GetProgram(Shader::Stage::Compute, LogicalStage::Compute, cs_params, binding);
+        GetProgramForShReg(Shader::Stage::Compute, LogicalStage::Compute, cs_pgm, binding);
     return true;
 }
 
@@ -742,26 +758,223 @@ vk::ShaderModule PipelineCache::CompileModule(Shader::Info& info, Shader::Runtim
     return module;
 }
 
+u64 PipelineCache::ComputeStageSpecHash(
+    const Shader::Info& info, const std::optional<Shader::Gcn::FetchShaderData>& vs_fetch_shader,
+    bool check_vertex_formats) {
+    u64 seed = 0x9e3779b97f4a7c15ULL;
+    const auto mix = [&seed](u64 v) noexcept {
+        seed ^= v + 0x9e3779b97f4a7c15ULL + (seed << 6) + (seed >> 2);
+    };
+
+    if (info.has_fetch_shader) {
+        mix(info.user_data[info.fetch_shader_sgpr_base]);
+        mix(info.user_data[info.fetch_shader_sgpr_base + 1]);
+        if (info.stage == Shader::Stage::Vertex && vs_fetch_shader) {
+            for (const auto& attrib : vs_fetch_shader->attributes) {
+                const auto sharp = attrib.GetSharp(info);
+                mix(static_cast<u64>(static_cast<bool>(sharp)));
+                if (!sharp) {
+                    continue;
+                }
+                mix(static_cast<u64>(AmdGpu::GetNumberClass(sharp.GetNumberFmt())));
+                mix(static_cast<u64>(sharp.DstSelect()));
+                if (check_vertex_formats) {
+                    mix(static_cast<u64>(sharp.GetDataFmt()));
+                    mix(static_cast<u64>(sharp.GetNumberFmt()));
+                }
+            }
+        }
+    }
+
+    for (const auto& desc : info.buffers) {
+        const auto sharp = desc.GetSharp(info);
+        mix(static_cast<u64>(static_cast<bool>(sharp)));
+        if (!sharp) {
+            continue;
+        }
+        mix(static_cast<u64>(sharp.GetStride()));
+        mix(static_cast<u64>(desc.is_formatted));
+        mix(static_cast<u64>(sharp.swizzle_enable));
+        if (desc.is_formatted) {
+            mix(static_cast<u64>(sharp.GetDataFmt()));
+            mix(static_cast<u64>(sharp.GetNumberFmt()));
+            mix(static_cast<u64>(sharp.DstSelect()));
+            mix(static_cast<u64>(sharp.GetNumberConversion()));
+        }
+        if (sharp.swizzle_enable) {
+            mix(static_cast<u64>(sharp.index_stride));
+            mix(static_cast<u64>(sharp.element_size));
+        }
+    }
+
+    for (const auto& desc : info.images) {
+        const auto sharp = desc.GetSharp(info);
+        mix(static_cast<u64>(static_cast<bool>(sharp)));
+        if (!sharp) {
+            continue;
+        }
+        mix(static_cast<u64>(sharp.GetViewType(desc.is_array)));
+        mix(static_cast<u64>(AmdGpu::IsInteger(sharp.GetNumberFmt())));
+        mix(static_cast<u64>(desc.is_written));
+        mix(static_cast<u64>(sharp.IsCube()));
+        mix(static_cast<u64>(sharp.GetNumberConversion()));
+        if (desc.is_written) {
+            mix(static_cast<u64>(sharp.DstSelect()));
+        } else {
+            mix(static_cast<u64>(sharp.GetNumberFmt() == AmdGpu::NumberFormat::Srgb));
+        }
+    }
+
+    for (const auto& desc : info.fmasks) {
+        const auto sharp = desc.GetSharp(info);
+        mix(static_cast<u64>(static_cast<bool>(sharp)));
+        if (!sharp) {
+            continue;
+        }
+        mix(static_cast<u64>(sharp.width));
+        mix(static_cast<u64>(sharp.height));
+    }
+
+    for (const auto& desc : info.samplers) {
+        const auto sharp = desc.GetSharp(info);
+        mix(static_cast<u64>(static_cast<bool>(sharp)));
+        if (!sharp) {
+            continue;
+        }
+        mix(static_cast<u64>(sharp.force_unnormalized));
+        mix(static_cast<u64>(sharp.force_degamma));
+    }
+
+    return seed;
+}
+
+bool PipelineCache::TryFastValidateUserData(u64 user_data_gen) {
+    const auto& regs = liverpool->regs;
+    const bool check_vertex_formats = !instance.IsVertexInputDynamicState();
+    for (size_t s = 0; s < MaxShaderStages; ++s) {
+        auto* info = cached_graphics.mutable_stages[s];
+        if (!info) {
+            continue;
+        }
+        if (info->l_stage == LogicalStage::TessellationControl ||
+            info->l_stage == LogicalStage::TessellationEval) {
+            return false;
+        }
+        const auto* pgm = regs.ProgramForStage(static_cast<u32>(info->stage));
+        if (!pgm) {
+            return false;
+        }
+        info->user_data = pgm->user_data;
+        info->RefreshFlatBuf();
+        if (info->has_fetch_shader && info->fetch_shader_sgpr_base + 1 >= info->user_data.size()) {
+            return false;
+        }
+        const u64 spec_hash =
+            ComputeStageSpecHash(*info, cached_graphics.fetch_shader, check_vertex_formats);
+        if (spec_hash != cached_graphics.stage_spec_hashes[s]) {
+            return false;
+        }
+    }
+    cached_graphics.user_data_gen = user_data_gen;
+    return true;
+}
+
+template <typename ShReg>
+PipelineCache::Result PipelineCache::GetProgramForShReg(Shader::Stage stage,
+                                                        Shader::LogicalStage l_stage,
+                                                        const ShReg& sh,
+                                                        Shader::Backend::Bindings& binding,
+                                                        Shader::Info** out_info) {
+    const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
+    if (pgm_cache_epoch != epoch) {
+        pgm_direct_cache.fill({});
+        pgm_addr_cache.clear();
+        pgm_cache_epoch = epoch;
+    }
+
+    const auto* code = sh.template Address<u32*>();
+    const uintptr_t pgm_addr = reinterpret_cast<uintptr_t>(code);
+    auto& slot = pgm_direct_cache[(pgm_addr >> 8) & (PgmDirectCacheSize - 1)];
+
+    auto use_cached = [&](const PgmCacheEntry& entry) -> Result {
+        const Shader::ShaderParams params{
+            .user_data = sh.user_data,
+            .code = std::span{code, entry.length / sizeof(u32)},
+            .hash = entry.hash,
+        };
+        if (out_info) {
+            *out_info = &entry.program->info;
+        }
+        return GetProgram(stage, l_stage, params, binding, nullptr, entry.program);
+    };
+
+    if (slot.pgm_addr == pgm_addr && slot.program != nullptr) {
+        return use_cached(slot);
+    }
+
+    if (const auto it = pgm_addr_cache.find(pgm_addr);
+        it != pgm_addr_cache.end() && it->second.program != nullptr) {
+        slot = it->second;
+        return use_cached(slot);
+    }
+
+    const auto params = AmdGpu::GetParams(sh);
+    Program* pgm_ptr = nullptr;
+    auto res = GetProgram(stage, l_stage, params, binding, &pgm_ptr, nullptr);
+    if (pgm_ptr != nullptr) {
+        const PgmCacheEntry entry{
+            .pgm_addr = pgm_addr,
+            .program = pgm_ptr,
+            .hash = params.hash,
+            .length = static_cast<u32>(params.code.size_bytes()),
+        };
+        slot = entry;
+        pgm_addr_cache.insert_or_assign(pgm_addr, entry);
+        if (out_info) {
+            *out_info = &pgm_ptr->info;
+        }
+    } else if (out_info) {
+        *out_info = nullptr;
+    }
+    return res;
+}
+
 PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stage,
                                                 const Shader::ShaderParams& params,
                                                 Shader::Backend::Bindings& binding) {
-    auto runtime_info = BuildRuntimeInfo(stage, l_stage);
-    auto [it_pgm, new_program] = program_cache.try_emplace(params.hash);
-    if (new_program) {
-        it_pgm.value() = std::make_unique<Program>(stage, l_stage, params);
-        auto& program = it_pgm.value();
-        auto start = binding;
-        const auto module = CompileModule(program->info, runtime_info, params.code, 0, binding);
-        auto spec = Shader::StageSpecialization(program->info, runtime_info, profile, start);
-        const auto perm_hash = HashCombine(params.hash, 0);
+    return GetProgram(stage, l_stage, params, binding, nullptr, nullptr);
+}
 
-        RegisterShaderMeta(program->info, spec.fetch_shader_data, spec, perm_hash, 0);
-        program->AddPermut(module, std::move(spec));
-        return std::make_tuple(&program->info, module, program->modules[0].spec.fetch_shader_data,
-                               perm_hash);
+PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stage,
+                                                const Shader::ShaderParams& params,
+                                                Shader::Backend::Bindings& binding,
+                                                Program** out_program, Program* cached_program) {
+    auto runtime_info = BuildRuntimeInfo(stage, l_stage);
+    Program* program = cached_program;
+    if (program == nullptr) {
+        auto [it_pgm, new_program] = program_cache.try_emplace(params.hash);
+        if (new_program) {
+            it_pgm.value() = std::make_unique<Program>(stage, l_stage, params);
+            program = it_pgm.value().get();
+            if (out_program) {
+                *out_program = program;
+            }
+            auto start = binding;
+            const auto module = CompileModule(program->info, runtime_info, params.code, 0, binding);
+            auto spec = Shader::StageSpecialization(program->info, runtime_info, profile, start);
+            const auto perm_hash = HashCombine(params.hash, 0);
+
+            RegisterShaderMeta(program->info, spec.fetch_shader_data, spec, perm_hash, 0);
+            program->AddPermut(module, std::move(spec));
+            return std::make_tuple(&program->info, module,
+                                   program->modules[0].spec.fetch_shader_data, perm_hash);
+        }
+        program = it_pgm.value().get();
     }
 
-    auto& program = it_pgm.value();
+    if (out_program) {
+        *out_program = program;
+    }
     auto& info = program->info;
     info.pgm_base = params.Base(); // Needs to be actualized for inline cbuffer address fixup
     info.user_data = params.user_data;
@@ -1196,12 +1409,16 @@ PipelineCache::~PipelineCache() = default;
 const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     T8_CP_PROF_SCOPE(PipelineCache_GetGraphicsPipeline);
     const u64 regs_gen = liverpool->GetGraphicsPipelineGen();
+    const u64 user_data_gen = liverpool->GetGraphicsUserDataGen();
     const u64 rp_gen = scheduler.GetRenderPassGeneration();
     const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
     if (cached_graphics.valid && cached_graphics.regs_gen == regs_gen &&
         cached_graphics.render_pass_gen == rp_gen && cached_graphics.cache_epoch == epoch) {
-        ++graphics_cache_stats.hits;
-        return cached_graphics.pipeline;
+        if (cached_graphics.user_data_gen == user_data_gen ||
+            TryFastValidateUserData(user_data_gen)) {
+            ++graphics_cache_stats.hits;
+            return cached_graphics.pipeline;
+        }
     }
     ++graphics_cache_stats.misses;
 
@@ -1213,6 +1430,7 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
 #ifdef __SWITCH__
     t33_graphics(pipeline_hash);
 #endif
+    cached_graphics.fetch_shader = fetch_shader;
     auto it = graphics_pipelines.find(graphics_key, pipeline_hash);
     if (it == graphics_pipelines.end()) {
         LOG_INFO(Render_Vulkan, "Compiling graphics pipeline {:#x}", pipeline_hash);
@@ -1239,8 +1457,18 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     }
     const GraphicsPipeline* result = it->second.get();
     cached_graphics.stages = infos;
+    cached_graphics.mutable_stages = mutable_infos;
+    const bool check_vertex_formats = !instance.IsVertexInputDynamicState();
+    for (size_t s = 0; s < MaxShaderStages; ++s) {
+        cached_graphics.stage_spec_hashes[s] =
+            mutable_infos[s]
+                ? ComputeStageSpecHash(*mutable_infos[s], cached_graphics.fetch_shader,
+                                       check_vertex_formats)
+                : 0;
+    }
     cached_graphics.pipeline = result;
     cached_graphics.regs_gen = regs_gen;
+    cached_graphics.user_data_gen = user_data_gen;
     cached_graphics.render_pass_gen = rp_gen;
     cached_graphics.cache_epoch = epoch;
     cached_graphics.valid = true;
@@ -1386,6 +1614,7 @@ bool PipelineCache::RefreshGraphicsStages() {
         if (!regs.stage_enable.IsStageEnabled(stage_in_idx)) {
             key.stage_hashes[stage_out_idx] = 0;
             infos[stage_out_idx] = nullptr;
+            mutable_infos[stage_out_idx] = nullptr;
             return false;
         }
 
@@ -1393,14 +1622,14 @@ bool PipelineCache::RefreshGraphicsStages() {
         if (!pgm || !pgm->Address<u32*>()) {
             key.stage_hashes[stage_out_idx] = 0;
             infos[stage_out_idx] = nullptr;
+            mutable_infos[stage_out_idx] = nullptr;
             return false;
         }
 
-        const auto params = AmdGpu::GetParams(*pgm);
         std::optional<Shader::Gcn::FetchShaderData> fetch_shader_;
         std::tie(infos[stage_out_idx], modules[stage_out_idx], fetch_shader_,
                  key.stage_hashes[stage_out_idx]) =
-            GetProgram(stage_in, stage_out, params, binding);
+            GetProgramForShReg(stage_in, stage_out, *pgm, binding, &mutable_infos[stage_out_idx]);
         if (fetch_shader_) {
             fetch_shader = fetch_shader_;
         }
@@ -1408,6 +1637,7 @@ bool PipelineCache::RefreshGraphicsStages() {
     };
 
     infos.fill(nullptr);
+    mutable_infos.fill(nullptr);
     modules.fill(nullptr);
 
     bind_stage(Stage::Fragment, LogicalStage::Fragment);
@@ -1501,9 +1731,8 @@ bool PipelineCache::RefreshComputeKey() {
     T8_CP_PROF_SCOPE(PipelineCache_RefreshComputeKey);
     Shader::Backend::Bindings binding{};
     const auto& cs_pgm = liverpool->GetCsRegs();
-    const auto cs_params = AmdGpu::GetParams(cs_pgm);
     std::tie(infos[0], modules[0], fetch_shader, compute_key.value) =
-        GetProgram(Shader::Stage::Compute, LogicalStage::Compute, cs_params, binding);
+        GetProgramForShReg(Shader::Stage::Compute, LogicalStage::Compute, cs_pgm, binding);
     return true;
 }
 
@@ -1542,26 +1771,223 @@ vk::ShaderModule PipelineCache::CompileModule(Shader::Info& info, Shader::Runtim
     return module;
 }
 
+u64 PipelineCache::ComputeStageSpecHash(
+    const Shader::Info& info, const std::optional<Shader::Gcn::FetchShaderData>& vs_fetch_shader,
+    bool check_vertex_formats) {
+    u64 seed = 0x9e3779b97f4a7c15ULL;
+    const auto mix = [&seed](u64 v) noexcept {
+        seed ^= v + 0x9e3779b97f4a7c15ULL + (seed << 6) + (seed >> 2);
+    };
+
+    if (info.has_fetch_shader) {
+        mix(info.user_data[info.fetch_shader_sgpr_base]);
+        mix(info.user_data[info.fetch_shader_sgpr_base + 1]);
+        if (info.stage == Shader::Stage::Vertex && vs_fetch_shader) {
+            for (const auto& attrib : vs_fetch_shader->attributes) {
+                const auto sharp = attrib.GetSharp(info);
+                mix(static_cast<u64>(static_cast<bool>(sharp)));
+                if (!sharp) {
+                    continue;
+                }
+                mix(static_cast<u64>(AmdGpu::GetNumberClass(sharp.GetNumberFmt())));
+                mix(static_cast<u64>(sharp.DstSelect()));
+                if (check_vertex_formats) {
+                    mix(static_cast<u64>(sharp.GetDataFmt()));
+                    mix(static_cast<u64>(sharp.GetNumberFmt()));
+                }
+            }
+        }
+    }
+
+    for (const auto& desc : info.buffers) {
+        const auto sharp = desc.GetSharp(info);
+        mix(static_cast<u64>(static_cast<bool>(sharp)));
+        if (!sharp) {
+            continue;
+        }
+        mix(static_cast<u64>(sharp.GetStride()));
+        mix(static_cast<u64>(desc.is_formatted));
+        mix(static_cast<u64>(sharp.swizzle_enable));
+        if (desc.is_formatted) {
+            mix(static_cast<u64>(sharp.GetDataFmt()));
+            mix(static_cast<u64>(sharp.GetNumberFmt()));
+            mix(static_cast<u64>(sharp.DstSelect()));
+            mix(static_cast<u64>(sharp.GetNumberConversion()));
+        }
+        if (sharp.swizzle_enable) {
+            mix(static_cast<u64>(sharp.index_stride));
+            mix(static_cast<u64>(sharp.element_size));
+        }
+    }
+
+    for (const auto& desc : info.images) {
+        const auto sharp = desc.GetSharp(info);
+        mix(static_cast<u64>(static_cast<bool>(sharp)));
+        if (!sharp) {
+            continue;
+        }
+        mix(static_cast<u64>(sharp.GetViewType(desc.is_array)));
+        mix(static_cast<u64>(AmdGpu::IsInteger(sharp.GetNumberFmt())));
+        mix(static_cast<u64>(desc.is_written));
+        mix(static_cast<u64>(sharp.IsCube()));
+        mix(static_cast<u64>(sharp.GetNumberConversion()));
+        if (desc.is_written) {
+            mix(static_cast<u64>(sharp.DstSelect()));
+        } else {
+            mix(static_cast<u64>(sharp.GetNumberFmt() == AmdGpu::NumberFormat::Srgb));
+        }
+    }
+
+    for (const auto& desc : info.fmasks) {
+        const auto sharp = desc.GetSharp(info);
+        mix(static_cast<u64>(static_cast<bool>(sharp)));
+        if (!sharp) {
+            continue;
+        }
+        mix(static_cast<u64>(sharp.width));
+        mix(static_cast<u64>(sharp.height));
+    }
+
+    for (const auto& desc : info.samplers) {
+        const auto sharp = desc.GetSharp(info);
+        mix(static_cast<u64>(static_cast<bool>(sharp)));
+        if (!sharp) {
+            continue;
+        }
+        mix(static_cast<u64>(sharp.force_unnormalized));
+        mix(static_cast<u64>(sharp.force_degamma));
+    }
+
+    return seed;
+}
+
+bool PipelineCache::TryFastValidateUserData(u64 user_data_gen) {
+    const auto& regs = liverpool->regs;
+    const bool check_vertex_formats = !instance.IsVertexInputDynamicState();
+    for (size_t s = 0; s < MaxShaderStages; ++s) {
+        auto* info = cached_graphics.mutable_stages[s];
+        if (!info) {
+            continue;
+        }
+        if (info->l_stage == LogicalStage::TessellationControl ||
+            info->l_stage == LogicalStage::TessellationEval) {
+            return false;
+        }
+        const auto* pgm = regs.ProgramForStage(static_cast<u32>(info->stage));
+        if (!pgm) {
+            return false;
+        }
+        info->user_data = pgm->user_data;
+        info->RefreshFlatBuf();
+        if (info->has_fetch_shader && info->fetch_shader_sgpr_base + 1 >= info->user_data.size()) {
+            return false;
+        }
+        const u64 spec_hash =
+            ComputeStageSpecHash(*info, cached_graphics.fetch_shader, check_vertex_formats);
+        if (spec_hash != cached_graphics.stage_spec_hashes[s]) {
+            return false;
+        }
+    }
+    cached_graphics.user_data_gen = user_data_gen;
+    return true;
+}
+
+template <typename ShReg>
+PipelineCache::Result PipelineCache::GetProgramForShReg(Shader::Stage stage,
+                                                        Shader::LogicalStage l_stage,
+                                                        const ShReg& sh,
+                                                        Shader::Backend::Bindings& binding,
+                                                        Shader::Info** out_info) {
+    const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
+    if (pgm_cache_epoch != epoch) {
+        pgm_direct_cache.fill({});
+        pgm_addr_cache.clear();
+        pgm_cache_epoch = epoch;
+    }
+
+    const auto* code = sh.template Address<u32*>();
+    const uintptr_t pgm_addr = reinterpret_cast<uintptr_t>(code);
+    auto& slot = pgm_direct_cache[(pgm_addr >> 8) & (PgmDirectCacheSize - 1)];
+
+    auto use_cached = [&](const PgmCacheEntry& entry) -> Result {
+        const Shader::ShaderParams params{
+            .user_data = sh.user_data,
+            .code = std::span{code, entry.length / sizeof(u32)},
+            .hash = entry.hash,
+        };
+        if (out_info) {
+            *out_info = &entry.program->info;
+        }
+        return GetProgram(stage, l_stage, params, binding, nullptr, entry.program);
+    };
+
+    if (slot.pgm_addr == pgm_addr && slot.program != nullptr) {
+        return use_cached(slot);
+    }
+
+    if (const auto it = pgm_addr_cache.find(pgm_addr);
+        it != pgm_addr_cache.end() && it->second.program != nullptr) {
+        slot = it->second;
+        return use_cached(slot);
+    }
+
+    const auto params = AmdGpu::GetParams(sh);
+    Program* pgm_ptr = nullptr;
+    auto res = GetProgram(stage, l_stage, params, binding, &pgm_ptr, nullptr);
+    if (pgm_ptr != nullptr) {
+        const PgmCacheEntry entry{
+            .pgm_addr = pgm_addr,
+            .program = pgm_ptr,
+            .hash = params.hash,
+            .length = static_cast<u32>(params.code.size_bytes()),
+        };
+        slot = entry;
+        pgm_addr_cache.insert_or_assign(pgm_addr, entry);
+        if (out_info) {
+            *out_info = &pgm_ptr->info;
+        }
+    } else if (out_info) {
+        *out_info = nullptr;
+    }
+    return res;
+}
+
 PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stage,
                                                 const Shader::ShaderParams& params,
                                                 Shader::Backend::Bindings& binding) {
-    auto runtime_info = BuildRuntimeInfo(stage, l_stage);
-    auto [it_pgm, new_program] = program_cache.try_emplace(params.hash);
-    if (new_program) {
-        it_pgm.value() = std::make_unique<Program>(stage, l_stage, params);
-        auto& program = it_pgm.value();
-        auto start = binding;
-        const auto module = CompileModule(program->info, runtime_info, params.code, 0, binding);
-        auto spec = Shader::StageSpecialization(program->info, runtime_info, profile, start);
-        const auto perm_hash = HashCombine(params.hash, 0);
+    return GetProgram(stage, l_stage, params, binding, nullptr, nullptr);
+}
 
-        RegisterShaderMeta(program->info, spec.fetch_shader_data, spec, perm_hash, 0);
-        program->AddPermut(module, std::move(spec));
-        return std::make_tuple(&program->info, module, program->modules[0].spec.fetch_shader_data,
-                               perm_hash);
+PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stage,
+                                                const Shader::ShaderParams& params,
+                                                Shader::Backend::Bindings& binding,
+                                                Program** out_program, Program* cached_program) {
+    auto runtime_info = BuildRuntimeInfo(stage, l_stage);
+    Program* program = cached_program;
+    if (program == nullptr) {
+        auto [it_pgm, new_program] = program_cache.try_emplace(params.hash);
+        if (new_program) {
+            it_pgm.value() = std::make_unique<Program>(stage, l_stage, params);
+            program = it_pgm.value().get();
+            if (out_program) {
+                *out_program = program;
+            }
+            auto start = binding;
+            const auto module = CompileModule(program->info, runtime_info, params.code, 0, binding);
+            auto spec = Shader::StageSpecialization(program->info, runtime_info, profile, start);
+            const auto perm_hash = HashCombine(params.hash, 0);
+
+            RegisterShaderMeta(program->info, spec.fetch_shader_data, spec, perm_hash, 0);
+            program->AddPermut(module, std::move(spec));
+            return std::make_tuple(&program->info, module,
+                                   program->modules[0].spec.fetch_shader_data, perm_hash);
+        }
+        program = it_pgm.value().get();
     }
 
-    auto& program = it_pgm.value();
+    if (out_program) {
+        *out_program = program;
+    }
     auto& info = program->info;
     info.pgm_base = params.Base(); // Needs to be actualized for inline cbuffer address fixup
     info.user_data = params.user_data;
