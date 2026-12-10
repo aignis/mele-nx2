@@ -471,7 +471,7 @@ private:
             if (h == entry.hash) {
                 entry.gen = g_gen;
                 const u64 old_next = entry.next_verify_frame;
-                entry.next_verify_frame = scan_frame + SafetyFrames;
+                entry.next_verify_frame = scan_frame + 1 + (w & (SafetyFrames - 1));
                 if (w < BitmapWords && old_next <= word_min_next_verify_frame[w]) {
                     need_recompute_min = true;
                 }
@@ -482,7 +482,7 @@ private:
                     entry.hash = h;
                     entry.gen = g_gen;
                     const u64 old_next = entry.next_verify_frame;
-                    entry.next_verify_frame = scan_frame + SafetyFrames;
+                    entry.next_verify_frame = scan_frame + 1 + (w & (SafetyFrames - 1));
                     entry.state = PageState::KNOWN;
                     if (w < BitmapWords && old_next <= word_min_next_verify_frame[w]) {
                         need_recompute_min = true;
