@@ -97,7 +97,8 @@ public:
 
 #ifdef T8_DRAW_PIPE
     const AmdGpu::Regs& Regs() const noexcept;
-    void DrainDrawPipe(u32 reason = DrawPipe::ReasonRasterizer);
+    void DrainDrawPipe(u32 reason = DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite site = T8::CpProf::DrainSite::Unknown);
 #endif
 
     template <typename Func>

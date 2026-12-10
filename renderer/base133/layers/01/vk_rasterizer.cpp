@@ -134,26 +134,30 @@ bool Rasterizer::FilterDraw() {
     const auto& regs = T8_REGS();
     if (regs.color_control.mode == AmdGpu::ColorControl::OperationMode::EliminateFastClear) {
         // Clears the render target if FCE is launched before any draws
-        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw,
+                           T8::CpProf::DrainSite::Rasterizer_FilterEliminateFastClear);
         EliminateFastClear();
         return false;
     }
     if (regs.color_control.mode == AmdGpu::ColorControl::OperationMode::FmaskDecompress) {
         // TODO: check for a valid MRT1 to promote the draw to the resolve pass.
         LOG_TRACE(Render_Vulkan, "FMask decompression pass skipped");
-        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw,
+                           T8::CpProf::DrainSite::Rasterizer_FilterFmaskDecompress);
         ScopedMarkerInsert("FmaskDecompress");
         return false;
     }
     if (regs.color_control.mode == AmdGpu::ColorControl::OperationMode::Resolve) {
         LOG_TRACE(Render_Vulkan, "Resolve pass");
-        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw,
+                           T8::CpProf::DrainSite::Rasterizer_FilterResolve);
         Resolve();
         return false;
     }
     if (regs.primitive_type == AmdGpu::PrimitiveType::None) {
         LOG_TRACE(Render_Vulkan, "Primitive type 'None' skipped");
-        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw,
+                           T8::CpProf::DrainSite::Rasterizer_FilterPrimNone);
         ScopedMarkerInsert("PrimitiveTypeNone");
         return false;
     }
@@ -174,7 +178,8 @@ bool Rasterizer::FilterDraw() {
         // do a copy from one depth-stencil surface to another, without a pixel shader.
         // We need to detect this case and perform the copy, otherwise it will have no effect.
         LOG_TRACE(Render_Vulkan, "Performing depth-stencil override copy");
-        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw,
+                           T8::CpProf::DrainSite::Rasterizer_FilterDepthStencilCopy);
         DepthStencilCopy(depth_copy, stencil_copy);
         return false;
     }
@@ -383,7 +388,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
         if (PostDraw(is_indexed, index_offset, pipeline)) {
             return;
         }
-        DrainDrawPipe(DrawPipe::ReasonDraw);
+        DrainDrawPipe(DrawPipe::ReasonDraw, T8::CpProf::DrainSite::Rasterizer_DrawFallback);
         RecordDraw(is_indexed, index_offset, pipeline);
         return;
     }
@@ -457,7 +462,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
 void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u32 stride,
                               u32 max_count, VAddr count_address) {
     T8_CP_PROF_SCOPE(Rasterizer_DrawIndirect);
-    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw, T8::CpProf::DrainSite::Rasterizer_DrawIndirect);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -563,7 +568,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
 
 void Rasterizer::DispatchDirect() {
     T8_CP_PROF_SCOPE(Rasterizer_DispatchDirect);
-    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonCompute);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonCompute, T8::CpProf::DrainSite::Rasterizer_DispatchDirect);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -609,7 +614,8 @@ void Rasterizer::DispatchDirect() {
 
 void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     T8_CP_PROF_SCOPE(Rasterizer_DispatchIndirect);
-    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonCompute);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonCompute,
+                       T8::CpProf::DrainSite::Rasterizer_DispatchIndirect);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -670,7 +676,7 @@ void Rasterizer::FlushPeriodically() {
 
 u64 Rasterizer::Flush() {
     T8_CP_PROF_SCOPE(Rasterizer_Flush);
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer, T8::CpProf::DrainSite::Rasterizer_Flush);
     const u64 current_tick = scheduler.CurrentTick();
     SubmitInfo info{};
     scheduler.Flush(info);
@@ -678,13 +684,13 @@ u64 Rasterizer::Flush() {
 }
 
 void Rasterizer::Finish() {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer, T8::CpProf::DrainSite::Rasterizer_Finish);
     scheduler.Finish();
 }
 
 void Rasterizer::OnSubmit() {
     T8_CP_PROF_SCOPE(Rasterizer_OnSubmit);
-    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonSubmissionEnd);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonSubmissionEnd, T8::CpProf::DrainSite::Rasterizer_OnSubmit);
     const auto& journal_counts115=T1285::counts;
     Journal115::Publish({uint64_t(Candidate115::a),uint64_t(Candidate115::b),uint64_t(T1285::enabled),
         Candidate115::preparations.load(),Candidate115::kept_retirements.load(),Candidate115::rotations.load(),
@@ -1629,19 +1635,20 @@ void Rasterizer::DepthStencilCopy(bool is_depth, bool is_stencil) {
 }
 
 void Rasterizer::FillBuffer(VAddr address, u32 num_bytes, u32 value, bool is_gds) {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer, T8::CpProf::DrainSite::Rasterizer_FillBuffer);
     Candidate115::Preparation preparation115{scheduler};
     buffer_cache.FillBuffer(address, num_bytes, value, is_gds);
 }
 
 void Rasterizer::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, bool src_gds) {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer, T8::CpProf::DrainSite::Rasterizer_CopyBuffer);
     Candidate115::Preparation preparation115{scheduler};
     buffer_cache.CopyBuffer(dst, src, num_bytes, dst_gds, src_gds);
 }
 
 u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_ReadDataFromGds);
     const auto* gds = buffer_cache.GetGdsBuffer();
     ASSERT_MSG(gds_offset <= gds->SizeBytes() - sizeof(u32), "GDS read out of bounds");
     const u32 aligned_offset = gds_offset & ~3u;
@@ -1679,7 +1686,8 @@ u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
 }
 
 bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_InvalidateMemory);
     Candidate115::Preparation preparation115{scheduler};
     dirty_scanner.NotifyWrite(addr, size);
     if (!IsMapped(addr, size)) {
@@ -1692,7 +1700,7 @@ bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {
 }
 
 bool Rasterizer::ReadMemory(VAddr addr, u64 size) {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer, T8::CpProf::DrainSite::Rasterizer_ReadMemory);
     Candidate115::Preparation preparation115{scheduler};
     if (!IsMapped(addr, size)) {
         // Not GPU mapped memory, can skip invalidation logic entirely.
@@ -1703,7 +1711,8 @@ bool Rasterizer::ReadMemory(VAddr addr, u64 size) {
 }
 
 void Rasterizer::ProcessDownloadImages() {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_ProcessDownloadImages);
     Candidate115::Preparation preparation115{scheduler};
     texture_cache.ProcessDownloadImages();
 }
@@ -1732,7 +1741,7 @@ void Rasterizer::MapMemory(VAddr addr, u64 size) {
 }
 
 void Rasterizer::UnmapMemory(VAddr addr, u64 size) {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer, T8::CpProf::DrainSite::Rasterizer_UnmapMemory);
     dirty_scanner.OnUnmap(addr, size);
     buffer_cache.InvalidateMemory(addr, size);
     texture_cache.UnmapMemory(addr, size);
@@ -2031,7 +2040,8 @@ void Rasterizer::ScopeMarkerBegin(const std::string_view& str, bool from_guest) 
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_ScopeMarkerBegin);
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.beginDebugUtilsLabelEXT(vk::DebugUtilsLabelEXT{
         .pLabelName = str.data(),
@@ -2043,7 +2053,8 @@ void Rasterizer::ScopeMarkerEnd(bool from_guest) {
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_ScopeMarkerEnd);
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.endDebugUtilsLabelEXT();
 }
@@ -2053,7 +2064,8 @@ void Rasterizer::ScopedMarkerInsert(const std::string_view& str, bool from_guest
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_ScopedMarkerInsert);
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.insertDebugUtilsLabelEXT(vk::DebugUtilsLabelEXT{
         .pLabelName = str.data(),
@@ -2066,7 +2078,8 @@ void Rasterizer::ScopedMarkerInsertColor(const std::string_view& str, const u32 
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_ScopedMarkerInsertColor);
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.insertDebugUtilsLabelEXT(vk::DebugUtilsLabelEXT{
         .pLabelName = str.data(),
@@ -2182,26 +2195,30 @@ bool Rasterizer::FilterDraw() {
     const auto& regs = T8_REGS();
     if (regs.color_control.mode == AmdGpu::ColorControl::OperationMode::EliminateFastClear) {
         // Clears the render target if FCE is launched before any draws
-        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw,
+                           T8::CpProf::DrainSite::Rasterizer_FilterEliminateFastClear);
         EliminateFastClear();
         return false;
     }
     if (regs.color_control.mode == AmdGpu::ColorControl::OperationMode::FmaskDecompress) {
         // TODO: check for a valid MRT1 to promote the draw to the resolve pass.
         LOG_TRACE(Render_Vulkan, "FMask decompression pass skipped");
-        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw,
+                           T8::CpProf::DrainSite::Rasterizer_FilterFmaskDecompress);
         ScopedMarkerInsert("FmaskDecompress");
         return false;
     }
     if (regs.color_control.mode == AmdGpu::ColorControl::OperationMode::Resolve) {
         LOG_TRACE(Render_Vulkan, "Resolve pass");
-        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw,
+                           T8::CpProf::DrainSite::Rasterizer_FilterResolve);
         Resolve();
         return false;
     }
     if (regs.primitive_type == AmdGpu::PrimitiveType::None) {
         LOG_TRACE(Render_Vulkan, "Primitive type 'None' skipped");
-        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw,
+                           T8::CpProf::DrainSite::Rasterizer_FilterPrimNone);
         ScopedMarkerInsert("PrimitiveTypeNone");
         return false;
     }
@@ -2222,7 +2239,8 @@ bool Rasterizer::FilterDraw() {
         // do a copy from one depth-stencil surface to another, without a pixel shader.
         // We need to detect this case and perform the copy, otherwise it will have no effect.
         LOG_TRACE(Render_Vulkan, "Performing depth-stencil override copy");
-        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw,
+                           T8::CpProf::DrainSite::Rasterizer_FilterDepthStencilCopy);
         DepthStencilCopy(depth_copy, stencil_copy);
         return false;
     }
@@ -2425,7 +2443,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
         if (PostDraw(is_indexed, index_offset, pipeline)) {
             return;
         }
-        DrainDrawPipe(DrawPipe::ReasonDraw);
+        DrainDrawPipe(DrawPipe::ReasonDraw, T8::CpProf::DrainSite::Rasterizer_DrawFallback);
         RecordDraw(is_indexed, index_offset, pipeline);
         return;
     }
@@ -2493,7 +2511,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
 void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u32 stride,
                               u32 max_count, VAddr count_address) {
     T8_CP_PROF_SCOPE(Rasterizer_DrawIndirect);
-    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw, T8::CpProf::DrainSite::Rasterizer_DrawIndirect);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -2592,7 +2610,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
 
 void Rasterizer::DispatchDirect() {
     T8_CP_PROF_SCOPE(Rasterizer_DispatchDirect);
-    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonCompute);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonCompute, T8::CpProf::DrainSite::Rasterizer_DispatchDirect);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -2634,7 +2652,8 @@ void Rasterizer::DispatchDirect() {
 
 void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     T8_CP_PROF_SCOPE(Rasterizer_DispatchIndirect);
-    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonCompute);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonCompute,
+                       T8::CpProf::DrainSite::Rasterizer_DispatchIndirect);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -2691,7 +2710,7 @@ void Rasterizer::FlushPeriodically() {
 
 u64 Rasterizer::Flush() {
     T8_CP_PROF_SCOPE(Rasterizer_Flush);
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer, T8::CpProf::DrainSite::Rasterizer_Flush);
     const u64 current_tick = scheduler.CurrentTick();
     SubmitInfo info{};
     scheduler.Flush(info);
@@ -2699,13 +2718,13 @@ u64 Rasterizer::Flush() {
 }
 
 void Rasterizer::Finish() {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer, T8::CpProf::DrainSite::Rasterizer_Finish);
     scheduler.Finish();
 }
 
 void Rasterizer::OnSubmit() {
     T8_CP_PROF_SCOPE(Rasterizer_OnSubmit);
-    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonSubmissionEnd);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonSubmissionEnd, T8::CpProf::DrainSite::Rasterizer_OnSubmit);
     const auto& journal_counts115=T1285::counts;
     Journal115::Publish({uint64_t(Candidate115::a),uint64_t(Candidate115::b),uint64_t(T1285::enabled),
         Candidate115::preparations.load(),Candidate115::kept_retirements.load(),Candidate115::rotations.load(),
@@ -3650,19 +3669,20 @@ void Rasterizer::DepthStencilCopy(bool is_depth, bool is_stencil) {
 }
 
 void Rasterizer::FillBuffer(VAddr address, u32 num_bytes, u32 value, bool is_gds) {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer, T8::CpProf::DrainSite::Rasterizer_FillBuffer);
     Candidate115::Preparation preparation115{scheduler};
     buffer_cache.FillBuffer(address, num_bytes, value, is_gds);
 }
 
 void Rasterizer::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, bool src_gds) {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer, T8::CpProf::DrainSite::Rasterizer_CopyBuffer);
     Candidate115::Preparation preparation115{scheduler};
     buffer_cache.CopyBuffer(dst, src, num_bytes, dst_gds, src_gds);
 }
 
 u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_ReadDataFromGds);
     const auto* gds = buffer_cache.GetGdsBuffer();
     ASSERT_MSG(gds_offset <= gds->SizeBytes() - sizeof(u32), "GDS read out of bounds");
     const u32 aligned_offset = gds_offset & ~3u;
@@ -3700,7 +3720,8 @@ u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
 }
 
 bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_InvalidateMemory);
     Candidate115::Preparation preparation115{scheduler};
     dirty_scanner.NotifyWrite(addr, size);
     if (!IsMapped(addr, size)) {
@@ -3713,7 +3734,7 @@ bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {
 }
 
 bool Rasterizer::ReadMemory(VAddr addr, u64 size) {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer, T8::CpProf::DrainSite::Rasterizer_ReadMemory);
     Candidate115::Preparation preparation115{scheduler};
     if (!IsMapped(addr, size)) {
         // Not GPU mapped memory, can skip invalidation logic entirely.
@@ -3724,7 +3745,8 @@ bool Rasterizer::ReadMemory(VAddr addr, u64 size) {
 }
 
 void Rasterizer::ProcessDownloadImages() {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_ProcessDownloadImages);
     Candidate115::Preparation preparation115{scheduler};
     texture_cache.ProcessDownloadImages();
 }
@@ -3753,7 +3775,7 @@ void Rasterizer::MapMemory(VAddr addr, u64 size) {
 }
 
 void Rasterizer::UnmapMemory(VAddr addr, u64 size) {
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer, T8::CpProf::DrainSite::Rasterizer_UnmapMemory);
     dirty_scanner.OnUnmap(addr, size);
     buffer_cache.InvalidateMemory(addr, size);
     texture_cache.UnmapMemory(addr, size);
@@ -4052,7 +4074,8 @@ void Rasterizer::ScopeMarkerBegin(const std::string_view& str, bool from_guest) 
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_ScopeMarkerBegin);
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.beginDebugUtilsLabelEXT(vk::DebugUtilsLabelEXT{
         .pLabelName = str.data(),
@@ -4064,7 +4087,8 @@ void Rasterizer::ScopeMarkerEnd(bool from_guest) {
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_ScopeMarkerEnd);
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.endDebugUtilsLabelEXT();
 }
@@ -4074,7 +4098,8 @@ void Rasterizer::ScopedMarkerInsert(const std::string_view& str, bool from_guest
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_ScopedMarkerInsert);
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.insertDebugUtilsLabelEXT(vk::DebugUtilsLabelEXT{
         .pLabelName = str.data(),
@@ -4087,7 +4112,8 @@ void Rasterizer::ScopedMarkerInsertColor(const std::string_view& str, const u32 
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
-    T8_DRAIN_DRAW_PIPE();
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonRasterizer,
+                       T8::CpProf::DrainSite::Rasterizer_ScopedMarkerInsertColor);
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.insertDebugUtilsLabelEXT(vk::DebugUtilsLabelEXT{
         .pLabelName = str.data(),
@@ -4145,11 +4171,11 @@ u64 Rasterizer::RenderTargetGen() const noexcept {
     return DrawPipe::OnStageB() ? pipe_rt_gen : liverpool->GetRenderTargetGen();
 }
 
-void Rasterizer::DrainDrawPipe(u32 reason) {
+void Rasterizer::DrainDrawPipe(u32 reason, T8::CpProf::DrainSite site) {
     if (!draw_pipe || DrawPipe::OnStageB()) {
         return;
     }
-    draw_pipe->Drain(reason);
+    draw_pipe->Drain(reason, site);
 }
 
 bool Rasterizer::PostDraw(bool is_indexed, u32 index_offset, const GraphicsPipeline* pipeline) {

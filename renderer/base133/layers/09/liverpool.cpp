@@ -216,7 +216,8 @@ void Liverpool::Process(std::stop_token stoken) {
                     VideoCore::EndCapture(); capture_open = false;
                     if (rasterizer) {
 #ifdef T8_DRAW_PIPE
-                        rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonSubmissionEnd);
+                        rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonSubmissionEnd,
+                                                  T8::CpProf::DrainSite::Liverpool_SubmissionEnd);
 #endif
                         {T3157::Scope scope(T3157::OnSubmit,0,257,0,completed_ticket);rasterizer->OnSubmit();} {T3157::Scope scope(T3157::Flush,0,257,0,completed_ticket);rasterizer->Flush();}
                     }
@@ -283,7 +284,8 @@ Liverpool::Task Liverpool::ProcessCeUpdate(std::span<const u32> ccb) {
         case PM4ItOpcode::DumpConstRam: {
 #ifdef T8_DRAW_PIPE
             if (rasterizer) {
-                rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonConstRam);
+                rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonConstRam,
+                                          T8::CpProf::DrainSite::Liverpool_DumpConstRam);
             }
 #endif
             const auto* dump_const = reinterpret_cast<const PM4DumpConstRam*>(header);
@@ -857,7 +859,8 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 const auto* event_eos = reinterpret_cast<const PM4CmdEventWriteEos*>(header);
                 if (rasterizer) {
 #ifdef T8_DRAW_PIPE
-                    rasterizer->DrainDrawPipe(u32(opcode));
+                    rasterizer->DrainDrawPipe(u32(opcode),
+                                              T8::CpProf::DrainSite::Liverpool_GfxEventWriteEos);
 #endif
                     rasterizer->ProcessDownloadImages();
                 }
@@ -884,7 +887,8 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     event_eop->data_sel.Value()==DataSelect::None ? 0 : event_eop->data_sel.Value()==DataSelect::Data32Low ? 4 : 8);
                 if (rasterizer) {
 #ifdef T8_DRAW_PIPE
-                    rasterizer->DrainDrawPipe(u32(opcode));
+                    rasterizer->DrainDrawPipe(u32(opcode),
+                                              T8::CpProf::DrainSite::Liverpool_GfxEventWriteEop);
 #endif
                     rasterizer->ProcessDownloadImages();
                 }
@@ -932,7 +936,8 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     break;
                 }
 #ifdef T8_DRAW_PIPE
-                rasterizer->DrainDrawPipe(u32(opcode));
+                rasterizer->DrainDrawPipe(u32(opcode),
+                                          T8::CpProf::DrainSite::Liverpool_GfxDmaData);
 #endif
                 if (dma_data->src_sel == DmaDataSrc::Data && dma_data->dst_sel == DmaDataDst::Gds) {
                     T2736::GpuCall(this,&dcb,0,1,[this](auto... args){rasterizer->FillBuffer(args...);},dma_data->dst_addr_lo, dma_data->NumBytes(),
@@ -968,7 +973,8 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             case PM4ItOpcode::WriteData: {
 #ifdef T8_DRAW_PIPE
                 if (rasterizer) {
-                    rasterizer->DrainDrawPipe(u32(opcode));
+                    rasterizer->DrainDrawPipe(u32(opcode),
+                                              T8::CpProf::DrainSite::Liverpool_GfxWriteData);
                 }
 #endif
                 const auto* write_data = reinterpret_cast<const PM4CmdWriteData*>(header);
@@ -1206,7 +1212,7 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                 break;
             }
 #ifdef T8_DRAW_PIPE
-            rasterizer->DrainDrawPipe(u32(opcode));
+            rasterizer->DrainDrawPipe(u32(opcode), T8::CpProf::DrainSite::Liverpool_CmpDmaData);
 #endif
             if (dma_data->src_sel == DmaDataSrc::Data && dma_data->dst_sel == DmaDataDst::Gds) {
                 T2736::GpuCall(this,&acb,2,1,[this](auto... args){rasterizer->FillBuffer(args...);},dma_data->dst_addr_lo, dma_data->NumBytes(), dma_data->data,
@@ -1344,7 +1350,8 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
         case PM4ItOpcode::WriteData: {
 #ifdef T8_DRAW_PIPE
             if (rasterizer) {
-                rasterizer->DrainDrawPipe(u32(opcode));
+                rasterizer->DrainDrawPipe(u32(opcode),
+                                          T8::CpProf::DrainSite::Liverpool_CmpWriteData);
             }
 #endif
             const auto* write_data = reinterpret_cast<const PM4CmdWriteData*>(header);
@@ -1390,7 +1397,8 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                 release_mem->data_sel.Value()==DataSelect::Data32Low ? 4 : 8);
             if (rasterizer) {
 #ifdef T8_DRAW_PIPE
-                rasterizer->DrainDrawPipe(u32(opcode));
+                rasterizer->DrainDrawPipe(u32(opcode),
+                                          T8::CpProf::DrainSite::Liverpool_CmpReleaseMem);
 #endif
                 rasterizer->ProcessDownloadImages();
             }
@@ -1792,7 +1800,8 @@ void Liverpool::Process(std::stop_token stoken) {
                     VideoCore::EndCapture(); capture_open = false;
                     if (rasterizer) {
 #ifdef T8_DRAW_PIPE
-                        rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonSubmissionEnd);
+                        rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonSubmissionEnd,
+                                                  T8::CpProf::DrainSite::Liverpool_SubmissionEnd);
 #endif
                         {T3157::Scope scope(T3157::OnSubmit,0,257,0,completed_ticket);rasterizer->OnSubmit();} {T3157::Scope scope(T3157::Flush,0,257,0,completed_ticket);rasterizer->Flush();}
                     }
@@ -1855,7 +1864,8 @@ Liverpool::Task Liverpool::ProcessCeUpdate(std::span<const u32> ccb) {
         case PM4ItOpcode::DumpConstRam: {
 #ifdef T8_DRAW_PIPE
             if (rasterizer) {
-                rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonConstRam);
+                rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonConstRam,
+                                          T8::CpProf::DrainSite::Liverpool_DumpConstRam);
             }
 #endif
             const auto* dump_const = reinterpret_cast<const PM4DumpConstRam*>(header);
@@ -2423,7 +2433,8 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 const auto* event_eos = reinterpret_cast<const PM4CmdEventWriteEos*>(header);
                 if (rasterizer) {
 #ifdef T8_DRAW_PIPE
-                    rasterizer->DrainDrawPipe(u32(opcode));
+                    rasterizer->DrainDrawPipe(u32(opcode),
+                                              T8::CpProf::DrainSite::Liverpool_GfxEventWriteEos);
 #endif
                     rasterizer->ProcessDownloadImages();
                 }
@@ -2449,7 +2460,8 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     event_eop->data_sel.Value()==DataSelect::None ? 0 : event_eop->data_sel.Value()==DataSelect::Data32Low ? 4 : 8);
                 if (rasterizer) {
 #ifdef T8_DRAW_PIPE
-                    rasterizer->DrainDrawPipe(u32(opcode));
+                    rasterizer->DrainDrawPipe(u32(opcode),
+                                              T8::CpProf::DrainSite::Liverpool_GfxEventWriteEop);
 #endif
                     rasterizer->ProcessDownloadImages();
                 }
@@ -2472,7 +2484,8 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     break;
                 }
 #ifdef T8_DRAW_PIPE
-                rasterizer->DrainDrawPipe(u32(opcode));
+                rasterizer->DrainDrawPipe(u32(opcode),
+                                          T8::CpProf::DrainSite::Liverpool_GfxDmaData);
 #endif
                 if (dma_data->src_sel == DmaDataSrc::Data && dma_data->dst_sel == DmaDataDst::Gds) {
                     rasterizer->FillBuffer(dma_data->dst_addr_lo, dma_data->NumBytes(),
@@ -2508,7 +2521,8 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             case PM4ItOpcode::WriteData: {
 #ifdef T8_DRAW_PIPE
                 if (rasterizer) {
-                    rasterizer->DrainDrawPipe(u32(opcode));
+                    rasterizer->DrainDrawPipe(u32(opcode),
+                                              T8::CpProf::DrainSite::Liverpool_GfxWriteData);
                 }
 #endif
                 const auto* write_data = reinterpret_cast<const PM4CmdWriteData*>(header);
@@ -2739,7 +2753,7 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                 break;
             }
 #ifdef T8_DRAW_PIPE
-            rasterizer->DrainDrawPipe(u32(opcode));
+            rasterizer->DrainDrawPipe(u32(opcode), T8::CpProf::DrainSite::Liverpool_CmpDmaData);
 #endif
             if (dma_data->src_sel == DmaDataSrc::Data && dma_data->dst_sel == DmaDataDst::Gds) {
                 rasterizer->FillBuffer(dma_data->dst_addr_lo, dma_data->NumBytes(), dma_data->data,
@@ -2877,7 +2891,8 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
         case PM4ItOpcode::WriteData: {
 #ifdef T8_DRAW_PIPE
             if (rasterizer) {
-                rasterizer->DrainDrawPipe(u32(opcode));
+                rasterizer->DrainDrawPipe(u32(opcode),
+                                          T8::CpProf::DrainSite::Liverpool_CmpWriteData);
             }
 #endif
             const auto* write_data = reinterpret_cast<const PM4CmdWriteData*>(header);
@@ -2921,7 +2936,8 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                 release_mem->data_sel.Value()==DataSelect::Data32Low ? 4 : 8);
             if (rasterizer) {
 #ifdef T8_DRAW_PIPE
-                rasterizer->DrainDrawPipe(u32(opcode));
+                rasterizer->DrainDrawPipe(u32(opcode),
+                                          T8::CpProf::DrainSite::Liverpool_CmpReleaseMem);
 #endif
                 rasterizer->ProcessDownloadImages();
             }

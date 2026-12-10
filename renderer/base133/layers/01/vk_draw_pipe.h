@@ -32,6 +32,7 @@
 #include "common/assert.h"
 #include "common/thread.h"
 #include "common/types.h"
+#include "t8_cp_scope_prof.h"
 
 namespace Vulkan {
 
@@ -69,7 +70,7 @@ public:
     }
 
     ~DrawPipe() {
-        Drain();
+        Drain(ReasonRasterizer, T8::CpProf::DrainSite::DrawPipe_Destructor);
         thread.request_stop();
         published.fetch_add(0, std::memory_order_seq_cst);
         b_signal.WakeOne();
@@ -130,7 +131,8 @@ public:
     std::array<u64, NumReasons> cycles_by_reason{};
 
     /// Stage A: waits until stage B has run every committed packet.
-    void Drain(u32 reason = ReasonRasterizer) {
+    void Drain(u32 reason = ReasonRasterizer,
+               T8::CpProf::DrainSite site = T8::CpProf::DrainSite::Unknown) {
         if (consumed.load(std::memory_order_acquire) == head) {
             return;
         }
@@ -142,6 +144,9 @@ public:
         const u64 waited = PipeTicks() - start;
         drain_cycles += waited;
         cycles_by_reason[slot] += waited;
+        if (T8::CpProf::IsEnabled()) {
+            T8::CpProf::RecordDrain(site, waited);
+        }
     }
 
     /// Stage A: the number the next committed packet gets (packets are numbered from 1), and
@@ -153,7 +158,8 @@ public:
         return consumed_packets.load(std::memory_order_acquire) >= number;
     }
     /// Stage A: waits until stage B has run the packet `number` (Drain: all of them).
-    void WaitForPacket(u64 number, u32 reason) {
+    void WaitForPacket(u64 number, u32 reason,
+                       T8::CpProf::DrainSite site = T8::CpProf::DrainSite::Unknown) {
         if (ReachedPacket(number)) {
             return;
         }
@@ -165,6 +171,9 @@ public:
         const u64 waited = PipeTicks() - start;
         drain_cycles += waited;
         cycles_by_reason[slot] += waited;
+        if (T8::CpProf::IsEnabled()) {
+            T8::CpProf::RecordDrain(site, waited);
+        }
     }
 
     /// Stage A: position after the last committed packet; Reached(position) once B ran it.
@@ -241,6 +250,7 @@ private:
     void Run(std::stop_token stop) {
         Common::SetCurrentThreadName("me1:DrawRec");
         on_stage_b = true;
+        T8::CpProf::BindStageBThread();
         stage_b_tid.store(
             static_cast<u32>(std::hash<std::thread::id>{}(std::this_thread::get_id())),
             std::memory_order_release);

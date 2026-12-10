@@ -665,7 +665,8 @@ extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{
 #ifdef T8_DRAW_PIPE
-   c.rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonSubmissionEnd);
+   c.rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonSubmissionEnd,
+                               T8::CpProf::DrainSite::Backend_OutputBuffer);
 #endif
    auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
    PublishHudPass();
@@ -890,24 +891,36 @@ extern "C" void t8_cp_prof_finalize_and_emit(void) {
   if (!snap.enabled) {
     return;
   }
+  const T8::CpProf::Snapshot stageb_snap = T8::CpProf::CaptureStageBSnapshot(false);
+  T8::CpProf::Snapshot stageb_emit = stageb_snap;
+  stageb_emit.enabled = snap.enabled;
+  const T8::CpProf::DrainSnapshot drain_snap = T8::CpProf::CaptureDrainSnapshot(snap.enabled);
   const char* build = lift_session_build ? lift_session_build() : "unknown";
   const char* run = lift_session_run ? lift_session_run() : "unknown";
-  char json[8192];
-  const size_t jlen = T8::CpProf::FormatJson(snap, build, run, json, sizeof(json));
-  char path[512];
-  if (jlen > 0 && lift_session_path && lift_session_path(path, sizeof(path), "r0-cp-top20.json")) {
-    const int fd = ::open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
-    if (fd >= 0) {
-      size_t off = 0;
-      while (off < jlen) {
-        const ssize_t w = ::write(fd, json + off, jlen - off);
-        if (w <= 0) { break; }
-        off += static_cast<size_t>(w);
-      }
-      ::fsync(fd);
-      ::close(fd);
+  char json[16384];
+  auto write_json = [&](const char* fname, const size_t jlen) {
+    char path[512];
+    if (jlen == 0 || !lift_session_path || !lift_session_path(path, sizeof(path), fname)) {
+      return;
     }
-  }
+    const int fd = ::open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    if (fd < 0) {
+      return;
+    }
+    size_t off = 0;
+    while (off < jlen) {
+      const ssize_t w = ::write(fd, json + off, jlen - off);
+      if (w <= 0) { break; }
+      off += static_cast<size_t>(w);
+    }
+    ::fsync(fd);
+    ::close(fd);
+  };
+  write_json("r0-cp-top20.json", T8::CpProf::FormatJson(snap, build, run, json, sizeof(json)));
+  write_json("r0-cp-stageb-top20.json",
+             T8::CpProf::FormatJson(stageb_emit, build, run, json, sizeof(json)));
+  write_json("r0-cp-drains.json",
+             T8::CpProf::FormatDrainsJson(drain_snap, build, run, json, sizeof(json)));
   if (lift_session_append_profile) {
     char line[512];
     const double self_us = static_cast<double>(snap.total_self_ns) / 1000.0;
