@@ -132,8 +132,9 @@ public:
                               const_cast<u32&>(reinterpret_cast<const u32&>(image.flags)))
                               .load(std::memory_order_acquire);
         constexpr u32 Dirty = static_cast<u32>(ImageFlagBits::Dirty);
+        constexpr u32 GpuDirty = static_cast<u32>(ImageFlagBits::GpuDirty);
         constexpr u32 Registered = static_cast<u32>(ImageFlagBits::Registered);
-        return (flags & (Dirty | Registered)) == Registered && !image.depth_id &&
+        return (flags & (Dirty | GpuDirty | Registered)) == Registered && !image.depth_id &&
                image.track_addr == image.info.guest_address &&
                image.track_addr_end == image.info.guest_address + image.info.guest_size &&
                image.lru_touched_tick == gc_tick && IsDirtyScanCurrent(image);

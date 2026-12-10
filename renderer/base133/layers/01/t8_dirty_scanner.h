@@ -451,7 +451,9 @@ private:
             if (ok) {
                 entry.hash = h;
                 entry.gen = g_gen;
-                entry.next_verify_frame = scan_frame + 1 + (w & (SafetyFrames - 1));
+                entry.next_verify_frame = (entry.state == PageState::KNOWN)
+                                              ? (scan_frame + SafetyFrames)
+                                              : (scan_frame + 1 + (w & (SafetyFrames - 1)));
                 entry.state = PageState::KNOWN;
                 if (w < BitmapWords) {
                     known_bitmap[w] |= (u64{1} << (page_idx & 63));
