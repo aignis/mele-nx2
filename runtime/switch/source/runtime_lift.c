@@ -380,6 +380,7 @@ void lift_capture_exit_finalize(void) {
     lift_capture_ppm_finalize();
     lift_sampler_stop();
     { extern void lift_profile_final(void); lift_profile_final(); }
+    { extern void lift_vc_emit_draw_pipe_summary(void) __attribute__((weak)); if(lift_vc_emit_draw_pipe_summary)lift_vc_emit_draw_pipe_summary(); }
     { extern void lift_session_end(void); lift_session_end(); }
     lift_log_flush();
     { extern void lift_overlay_shutdown(void) __attribute__((weak)); if(lift_overlay_shutdown)lift_overlay_shutdown(); }
@@ -826,6 +827,7 @@ idle:
         }
         int total_alive = left_workers + main_alive;
         if (total_alive > 0) {
+            { extern void lift_vc_emit_draw_pipe_summary(void) __attribute__((weak)); if (lift_vc_emit_draw_pipe_summary) lift_vc_emit_draw_pipe_summary(); }
             char msg[128];
             snprintf(msg, sizeof msg, "TANDA_EXIT alive_guest_threads=%d workers=%d main=%d -> svcExitProcess",
                      total_alive, left_workers, main_alive);

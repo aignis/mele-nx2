@@ -919,7 +919,30 @@ static void emit_draw_pipe_summary(const Vulkan::DrawPipe& pipe, uint64_t frames
   }
  }
 }
+
+static std::atomic<bool> g_draw_pipe_summary_emitted{false};
+static void emit_draw_pipe_summary_once_locked() {
+ if (context && context->rasterizer) {
+  if (const auto* dp = context->rasterizer->GetDrawPipe()) {
+   if (!g_draw_pipe_summary_emitted.exchange(true, std::memory_order_acq_rel)) {
+    LiftVcProfile prof{};
+    const uint64_t frames = T3059::total_frames ? T3059::total_frames : (T8::Profile::snapshots.Read(prof) ? prof.frames : 0);
+    emit_draw_pipe_summary(*dp, frames);
+   }
+  }
+ }
+}
 #endif
+
+extern "C" void lift_vc_emit_draw_pipe_summary(void) {
+#ifdef T8_DRAW_PIPE
+ if (g_draw_pipe_summary_emitted.load(std::memory_order_acquire)) {
+  return;
+ }
+ ApiLock lock(api_mutex);
+ emit_draw_pipe_summary_once_locked();
+#endif
+}
 
 extern "C" void lift_vc_shutdown(){
  std::lock_guard serial(presentation_mutex);
@@ -945,11 +968,7 @@ extern "C" void lift_vc_shutdown(){
 #endif
    if(context->rasterizer){
 #ifdef T8_DRAW_PIPE
-    if(const auto* dp=context->rasterizer->GetDrawPipe()){
-     LiftVcProfile prof{};
-     const uint64_t frames=T3059::total_frames?T3059::total_frames:(T8::Profile::snapshots.Read(prof)?prof.frames:0);
-     emit_draw_pipe_summary(*dp,frames);
-    }
+    emit_draw_pipe_summary_once_locked();
 #endif
     auto& pcache=context->rasterizer->GetPipelineCache();
     pcache.Sync();

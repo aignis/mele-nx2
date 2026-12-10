@@ -114,6 +114,12 @@ public:
         }
     }
 
+#ifdef T8_DRAW_PIPE
+    [[nodiscard]] const DrawPipe* GetDrawPipe() const noexcept {
+        return draw_pipe.get();
+    }
+#endif
+
 private:
     void PrepareRenderState(const GraphicsPipeline* pipeline);
     RenderState BeginRendering(const GraphicsPipeline* pipeline);
@@ -245,9 +251,6 @@ private:
     bool fault_process_pending{};
     bool attachment_feedback_loop{};
 #ifdef T8_DRAW_PIPE
-    [[nodiscard]] const DrawPipe* GetDrawPipe() const noexcept {
-        return draw_pipe.get();
-    }
     AmdGpu::Regs pipe_regs{};
     std::array<AmdGpu::CbDbExtent, AmdGpu::NUM_COLOR_BUFFERS> pipe_last_cb_extent{};
     AmdGpu::CbDbExtent pipe_last_db_extent{};
