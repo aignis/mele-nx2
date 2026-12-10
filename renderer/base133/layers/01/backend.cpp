@@ -81,6 +81,8 @@ extern "C" int t8_hud_measurements_snapshot(T8HudMeasurements* out) {
 #include "video_core/amdgpu/liverpool.h"
 #include "video_core/cache_storage.h"
 #include "video_core/renderer_vulkan/vk_instance.h"
+// Must precede vk_rasterizer.h -> vk_draw_pipe.h -> t8_cp_scope_prof.h under T8_DRAW_PIPE.
+#define T8_CP_PROF_DEFINE_STATE
 #include "video_core/renderer_vulkan/vk_rasterizer.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/renderer_vulkan/vk_swapchain.h"
@@ -95,7 +97,6 @@ extern "C" __attribute__((noinline)) bool t488_present_requires_finish(unsigned 
 }
 #include "t8_invalidation_queue.h"
 #include "t8_frame_profile.h"
-#define T8_CP_PROF_DEFINE_STATE
 #include "t8_cp_scope_prof.h"
 #include "t487_gpu_passes.h"
 #include "t400_metrics.h"
