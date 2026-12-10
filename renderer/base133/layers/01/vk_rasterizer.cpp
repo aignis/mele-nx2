@@ -33,6 +33,8 @@ extern "C" void t537_work(int);
 // SPDX-FileCopyrightText: Copyright 2024-2026 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <algorithm>
+#include <xxhash.h>
 #include "common/debug.h"
 #include "core/debug_state.h"
 #include "core/emulator_settings.h"
@@ -1080,6 +1082,100 @@ static_assert(sizeof(AmdGpu::Sampler) == 16);
 
 } // namespace
 
+// Ported from cpypwn/bloodborne-ounce@5e5806cd (GPLv2) and shadPS4 (#849).
+bool Rasterizer::RevalidateTextureSet(TextureSet& set, u64 tc_epoch) {
+    for (u32 i = 0; i < set.count; ++i) {
+        const auto& entry = set.entries[i];
+        if (!entry.raw_id) {
+            continue;
+        }
+        if (!texture_cache.StillExact(entry.raw_id, entry.info)) {
+            return false;
+        }
+        VideoCore::ImageId resolved_id = entry.raw_id;
+        auto& raw_image = texture_cache.GetImage(entry.raw_id);
+        if (auto depth_image_id = texture_cache.GetAssociatedDepth(raw_image)) {
+            resolved_id = depth_image_id;
+        }
+        if (resolved_id != entry.id) {
+            return false;
+        }
+    }
+    set.epoch = tc_epoch;
+    return true;
+}
+
+bool Rasterizer::BindTexturesFromSet(const Shader::Info& stage, u32 first_image_idx,
+                                     u64 tc_epoch, bool allow_tex_l1_mode, TextureSet*& slot) {
+    slot = nullptr;
+    const u32 count = static_cast<u32>(stage.images.size());
+    if (!allow_tex_l1_mode || count == 0 || count > TextureSet::MaxImages) {
+        return false;
+    }
+    std::array<std::array<u64, 4>, TextureSet::MaxImages> tsharps{};
+    for (u32 i = 0; i < count; ++i) {
+        const auto& image_desc = stage.images[i];
+        if (image_desc.is_written ||
+            image_desc.mip_fallback_mode != Shader::MipStorageFallbackMode::None) {
+            return false;
+        }
+        tsharps[i] = std::bit_cast<std::array<u64, 4>>(image_desc.GetSharp(stage));
+    }
+    u64 key = XXH3_64bits_withSeed(tsharps.data(), count * sizeof(tsharps[0]),
+                                   reinterpret_cast<u64>(&stage));
+    key |= 1;
+    auto& set = texture_sets[key & (texture_sets.size() - 1)];
+    slot = &set;
+    const bool same_set = set.key == key && set.stage == &stage && set.count == count &&
+                          std::equal(set.tsharps.begin(), set.tsharps.begin() + count,
+                                     tsharps.begin());
+    const bool match =
+        same_set && (set.epoch == tc_epoch ||
+                     (set.epoch != ~0ull && RevalidateTextureSet(set, tc_epoch)));
+    if (!match) {
+        set.key = key;
+        set.stage = &stage;
+        set.count = 0;
+        set.epoch = ~0ull;
+        std::copy_n(tsharps.begin(), count, set.tsharps.begin());
+        return false;
+    }
+    for (u32 i = 0; i < count; ++i) {
+        const auto& entry = set.entries[i];
+        if (!entry.id) {
+            continue;
+        }
+        const auto& image = texture_cache.GetImage(entry.id);
+        if (!image.backing || image.GetImage() != entry.vk_image || image.binding.needs_rebind ||
+            image.binding.is_target || image.binding.force_general ||
+            !texture_cache.IsUpToDate(entry.id)) {
+            set.epoch = ~0ull;
+            return false;
+        }
+    }
+    slot = nullptr;
+    (void)first_image_idx;
+    for (u32 i = 0; i < count; ++i) {
+        const auto& entry = set.entries[i];
+        if (!entry.id) {
+            image_infos.emplace_back(VK_NULL_HANDLE, VK_NULL_HANDLE, vk::ImageLayout::eGeneral);
+            continue;
+        }
+        auto& image = texture_cache.GetImage(entry.id);
+        image.tick_accessed_last = scheduler.CurrentTick();
+        image.binding.is_bound = 1u;
+        bound_images.emplace_back(entry.id);
+        T1285::Written(image.info.guest_address, image.info.guest_size);
+        const auto new_layout = image.info.props.is_depth
+                                    ? vk::ImageLayout::eDepthStencilReadOnlyOptimal
+                                    : vk::ImageLayout::eShaderReadOnlyOptimal;
+        image.Transit(new_layout, vk::AccessFlagBits2::eShaderRead, entry.range);
+        image.usage.texture = 1u;
+        image_infos.emplace_back(VK_NULL_HANDLE, entry.vk_view, image.backing->state.layout);
+    }
+    return true;
+}
+
 void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindings& binding) {
     T8_CP_PROF_SCOPE(Rasterizer_BindTextures);
     image_bindings.clear();
@@ -1087,6 +1183,20 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
     const u64 tc_epoch = texture_cache.GetEpoch();
     const auto hash_mode = T8::Diag::Get(T8_DIAG_HASH);
     const bool allow_tex_l1_mode = (hash_mode == T8_HASH_OFF || hash_mode == T8_HASH_TRACKED);
+    TextureSet* set_slot = nullptr;
+    if (BindTexturesFromSet(stage, first_image_idx, tc_epoch, allow_tex_l1_mode, set_slot)) {
+        for (u32 i = 0; i < stage.images.size(); ++i) {
+            auto& set_write = set_writes[set_write_index++];
+            set_write.dstSet = VK_NULL_HANDLE;
+            set_write.dstBinding = binding.unified++;
+            set_write.dstArrayElement = 0;
+            set_write.descriptorCount = 1;
+            set_write.descriptorType = vk::DescriptorType::eSampledImage;
+            set_write.pImageInfo = &image_infos[first_image_idx + i];
+        }
+        BindSamplers(stage, binding);
+        return;
+    }
     // For loading/storing to explicit mip levels, when no native instruction support, bind an array
     // of descriptors consecutively, 1 for each mip level. The shader can index this with LOD
     // operand.
@@ -1157,6 +1267,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                             }
                             image.binding.is_bound = 1u;
                             T1285::Written(image.info.guest_address, image.info.guest_size);
+                            entry_binding.raw_image_id = l1.raw_image_id;
                             entry_binding.image_id = l1.image_id;
                             entry_binding.vk_view = l1.vk_image_view;
                             l1_hit = true;
@@ -1173,7 +1284,9 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
             entry_binding.desc.view_info = view_info;
             entry_binding.has_desc = true;
 
-            auto image_id = texture_cache.FindImage(entry_binding.desc);
+            auto raw_image_id = texture_cache.FindImage(entry_binding.desc);
+            entry_binding.raw_image_id = raw_image_id;
+            auto image_id = raw_image_id;
             entry_binding.range = entry_binding.desc.view_info.range;
             entry_binding.view_info_mutated = !(entry_binding.desc.view_info == view_info);
             auto* image = &texture_cache.GetImage(image_id);
@@ -1210,6 +1323,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                     b.has_desc = true;
                 }
                 b.image_id = texture_cache.FindImage(b.desc);
+                b.raw_image_id = b.image_id;
                 b.range = b.desc.view_info.range;
                 b.view_info_mutated = true;
                 b.vk_view = VK_NULL_HANDLE;
@@ -1237,6 +1351,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                         .epoch = texture_cache.GetEpoch(),
                         .tsharp_words = b.tsharp_words,
                         .view_info = b.desc.view_info,
+                        .raw_image_id = b.raw_image_id,
                         .image_id = b.image_id,
                         .vk_image_view = vk_view,
                     };
@@ -1274,6 +1389,42 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         }
     }
 
+    if (set_slot) {
+        bool set_ok = image_bindings.size() == stage.images.size();
+        for (u32 i = 0; set_ok && i < image_bindings.size(); ++i) {
+            const auto& b = image_bindings[i];
+            if (b.view_info_mutated || b.is_storage) {
+                set_ok = false;
+                break;
+            }
+            if (!b.image_id) {
+                set_slot->entries[i] = {};
+                continue;
+            }
+            const auto& image = texture_cache.GetImage(b.image_id);
+            if (!image.backing || image.binding.needs_rebind || image.binding.is_target ||
+                image.binding.force_general) {
+                set_ok = false;
+                break;
+            }
+            set_slot->entries[i] = {
+                .raw_id = b.raw_image_id,
+                .id = b.image_id,
+                .vk_image = image.GetImage(),
+                .vk_view = image_infos[first_image_idx + i].imageView,
+                .range = b.range,
+                .info = b.has_desc ? b.desc.info
+                                   : VideoCore::ImageInfo{b.tsharp, b.image_desc},
+            };
+        }
+        if (set_ok) {
+            set_slot->epoch = texture_cache.GetEpoch();
+            set_slot->count = static_cast<u32>(stage.images.size());
+        } else {
+            set_slot->key = 0;
+        }
+    }
+
     u32 image_info_idx = first_image_idx;
     u32 image_binding_idx = 0;
     for (u32 array_size : image_descriptor_array_sizes) {
@@ -1292,6 +1443,10 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         binding.unified += array_size;
     }
 
+    BindSamplers(stage, binding);
+}
+
+void Rasterizer::BindSamplers(const Shader::Info& stage, Shader::Backend::Bindings& binding) {
     const VAddr ta_bc_addr = T8_REGS().ta_bc_base.Address();
     const u64 sampler_epoch = texture_cache.GetEpoch();
     for (const auto& sampler : stage.samplers) {
@@ -2083,6 +2238,8 @@ void Rasterizer::ScopedMarkerInsertColor(const std::string_view& str, const u32 
 // SPDX-FileCopyrightText: Copyright 2024-2026 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <algorithm>
+#include <xxhash.h>
 #include "common/debug.h"
 #include "core/debug_state.h"
 #include "core/emulator_settings.h"
@@ -3103,6 +3260,100 @@ static_assert(sizeof(AmdGpu::Sampler) == 16);
 
 } // namespace
 
+// Ported from cpypwn/bloodborne-ounce@5e5806cd (GPLv2) and shadPS4 (#849).
+bool Rasterizer::RevalidateTextureSet(TextureSet& set, u64 tc_epoch) {
+    for (u32 i = 0; i < set.count; ++i) {
+        const auto& entry = set.entries[i];
+        if (!entry.raw_id) {
+            continue;
+        }
+        if (!texture_cache.StillExact(entry.raw_id, entry.info)) {
+            return false;
+        }
+        VideoCore::ImageId resolved_id = entry.raw_id;
+        auto& raw_image = texture_cache.GetImage(entry.raw_id);
+        if (auto depth_image_id = texture_cache.GetAssociatedDepth(raw_image)) {
+            resolved_id = depth_image_id;
+        }
+        if (resolved_id != entry.id) {
+            return false;
+        }
+    }
+    set.epoch = tc_epoch;
+    return true;
+}
+
+bool Rasterizer::BindTexturesFromSet(const Shader::Info& stage, u32 first_image_idx,
+                                     u64 tc_epoch, bool allow_tex_l1_mode, TextureSet*& slot) {
+    slot = nullptr;
+    const u32 count = static_cast<u32>(stage.images.size());
+    if (!allow_tex_l1_mode || count == 0 || count > TextureSet::MaxImages) {
+        return false;
+    }
+    std::array<std::array<u64, 4>, TextureSet::MaxImages> tsharps{};
+    for (u32 i = 0; i < count; ++i) {
+        const auto& image_desc = stage.images[i];
+        if (image_desc.is_written ||
+            image_desc.mip_fallback_mode != Shader::MipStorageFallbackMode::None) {
+            return false;
+        }
+        tsharps[i] = std::bit_cast<std::array<u64, 4>>(image_desc.GetSharp(stage));
+    }
+    u64 key = XXH3_64bits_withSeed(tsharps.data(), count * sizeof(tsharps[0]),
+                                   reinterpret_cast<u64>(&stage));
+    key |= 1;
+    auto& set = texture_sets[key & (texture_sets.size() - 1)];
+    slot = &set;
+    const bool same_set = set.key == key && set.stage == &stage && set.count == count &&
+                          std::equal(set.tsharps.begin(), set.tsharps.begin() + count,
+                                     tsharps.begin());
+    const bool match =
+        same_set && (set.epoch == tc_epoch ||
+                     (set.epoch != ~0ull && RevalidateTextureSet(set, tc_epoch)));
+    if (!match) {
+        set.key = key;
+        set.stage = &stage;
+        set.count = 0;
+        set.epoch = ~0ull;
+        std::copy_n(tsharps.begin(), count, set.tsharps.begin());
+        return false;
+    }
+    for (u32 i = 0; i < count; ++i) {
+        const auto& entry = set.entries[i];
+        if (!entry.id) {
+            continue;
+        }
+        const auto& image = texture_cache.GetImage(entry.id);
+        if (!image.backing || image.GetImage() != entry.vk_image || image.binding.needs_rebind ||
+            image.binding.is_target || image.binding.force_general ||
+            !texture_cache.IsUpToDate(entry.id)) {
+            set.epoch = ~0ull;
+            return false;
+        }
+    }
+    slot = nullptr;
+    (void)first_image_idx;
+    for (u32 i = 0; i < count; ++i) {
+        const auto& entry = set.entries[i];
+        if (!entry.id) {
+            image_infos.emplace_back(VK_NULL_HANDLE, VK_NULL_HANDLE, vk::ImageLayout::eGeneral);
+            continue;
+        }
+        auto& image = texture_cache.GetImage(entry.id);
+        image.tick_accessed_last = scheduler.CurrentTick();
+        image.binding.is_bound = 1u;
+        bound_images.emplace_back(entry.id);
+        T1285::Written(image.info.guest_address, image.info.guest_size);
+        const auto new_layout = image.info.props.is_depth
+                                    ? vk::ImageLayout::eDepthStencilReadOnlyOptimal
+                                    : vk::ImageLayout::eShaderReadOnlyOptimal;
+        image.Transit(new_layout, vk::AccessFlagBits2::eShaderRead, entry.range);
+        image.usage.texture = 1u;
+        image_infos.emplace_back(VK_NULL_HANDLE, entry.vk_view, image.backing->state.layout);
+    }
+    return true;
+}
+
 void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindings& binding) {
     T8_CP_PROF_SCOPE(Rasterizer_BindTextures);
     image_bindings.clear();
@@ -3110,6 +3361,20 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
     const u64 tc_epoch = texture_cache.GetEpoch();
     const auto hash_mode = T8::Diag::Get(T8_DIAG_HASH);
     const bool allow_tex_l1_mode = (hash_mode == T8_HASH_OFF || hash_mode == T8_HASH_TRACKED);
+    TextureSet* set_slot = nullptr;
+    if (BindTexturesFromSet(stage, first_image_idx, tc_epoch, allow_tex_l1_mode, set_slot)) {
+        for (u32 i = 0; i < stage.images.size(); ++i) {
+            auto& set_write = set_writes[set_write_index++];
+            set_write.dstSet = VK_NULL_HANDLE;
+            set_write.dstBinding = binding.unified++;
+            set_write.dstArrayElement = 0;
+            set_write.descriptorCount = 1;
+            set_write.descriptorType = vk::DescriptorType::eSampledImage;
+            set_write.pImageInfo = &image_infos[first_image_idx + i];
+        }
+        BindSamplers(stage, binding);
+        return;
+    }
     // For loading/storing to explicit mip levels, when no native instruction support, bind an array
     // of descriptors consecutively, 1 for each mip level. The shader can index this with LOD
     // operand.
@@ -3180,6 +3445,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                             }
                             image.binding.is_bound = 1u;
                             T1285::Written(image.info.guest_address, image.info.guest_size);
+                            entry_binding.raw_image_id = l1.raw_image_id;
                             entry_binding.image_id = l1.image_id;
                             entry_binding.vk_view = l1.vk_image_view;
                             l1_hit = true;
@@ -3196,7 +3462,9 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
             entry_binding.desc.view_info = view_info;
             entry_binding.has_desc = true;
 
-            auto image_id = texture_cache.FindImage(entry_binding.desc);
+            auto raw_image_id = texture_cache.FindImage(entry_binding.desc);
+            entry_binding.raw_image_id = raw_image_id;
+            auto image_id = raw_image_id;
             entry_binding.range = entry_binding.desc.view_info.range;
             entry_binding.view_info_mutated = !(entry_binding.desc.view_info == view_info);
             auto* image = &texture_cache.GetImage(image_id);
@@ -3233,6 +3501,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                     b.has_desc = true;
                 }
                 b.image_id = texture_cache.FindImage(b.desc);
+                b.raw_image_id = b.image_id;
                 b.range = b.desc.view_info.range;
                 b.view_info_mutated = true;
                 b.vk_view = VK_NULL_HANDLE;
@@ -3260,6 +3529,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                         .epoch = texture_cache.GetEpoch(),
                         .tsharp_words = b.tsharp_words,
                         .view_info = b.desc.view_info,
+                        .raw_image_id = b.raw_image_id,
                         .image_id = b.image_id,
                         .vk_image_view = vk_view,
                     };
@@ -3297,6 +3567,42 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         }
     }
 
+    if (set_slot) {
+        bool set_ok = image_bindings.size() == stage.images.size();
+        for (u32 i = 0; set_ok && i < image_bindings.size(); ++i) {
+            const auto& b = image_bindings[i];
+            if (b.view_info_mutated || b.is_storage) {
+                set_ok = false;
+                break;
+            }
+            if (!b.image_id) {
+                set_slot->entries[i] = {};
+                continue;
+            }
+            const auto& image = texture_cache.GetImage(b.image_id);
+            if (!image.backing || image.binding.needs_rebind || image.binding.is_target ||
+                image.binding.force_general) {
+                set_ok = false;
+                break;
+            }
+            set_slot->entries[i] = {
+                .raw_id = b.raw_image_id,
+                .id = b.image_id,
+                .vk_image = image.GetImage(),
+                .vk_view = image_infos[first_image_idx + i].imageView,
+                .range = b.range,
+                .info = b.has_desc ? b.desc.info
+                                   : VideoCore::ImageInfo{b.tsharp, b.image_desc},
+            };
+        }
+        if (set_ok) {
+            set_slot->epoch = texture_cache.GetEpoch();
+            set_slot->count = static_cast<u32>(stage.images.size());
+        } else {
+            set_slot->key = 0;
+        }
+    }
+
     u32 image_info_idx = first_image_idx;
     u32 image_binding_idx = 0;
     for (u32 array_size : image_descriptor_array_sizes) {
@@ -3315,6 +3621,10 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         binding.unified += array_size;
     }
 
+    BindSamplers(stage, binding);
+}
+
+void Rasterizer::BindSamplers(const Shader::Info& stage, Shader::Backend::Bindings& binding) {
     const VAddr ta_bc_addr = T8_REGS().ta_bc_base.Address();
     const u64 sampler_epoch = texture_cache.GetEpoch();
     for (const auto& sampler : stage.samplers) {

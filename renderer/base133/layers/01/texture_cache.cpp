@@ -536,6 +536,25 @@ ImageId TextureCache::ExpandImage(const ImageInfo& info, ImageId image_id) {
     return new_image_id;
 }
 
+// Ported from cpypwn/bloodborne-ounce@5e5806cd (GPLv2) and shadPS4 (#849).
+bool TextureCache::StillExact(ImageId image_id, const ImageInfo& info) const {
+    if (!image_id) {
+        return false;
+    }
+    std::scoped_lock lock{mutex};
+    if (!slot_images.is_allocated(image_id)) {
+        return false;
+    }
+    const Image& image = slot_images[image_id];
+    return True(image.flags & ImageFlagBits::Registered) &&
+           image.info.guest_address == info.guest_address &&
+           image.info.guest_size == info.guest_size &&
+           image.info.size == info.size &&
+           IsVulkanFormatCompatible(image.info.pixel_format, info.pixel_format) &&
+           (image.info.type == info.type || info.size == Extent3D{1, 1, 1}) &&
+           !(image.info.resources < info.resources);
+}
+
 ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
     T8_CP_PROF_SCOPE(TextureCache_FindImage);
     const auto& info = desc.info;
@@ -1848,6 +1867,25 @@ ImageId TextureCache::ExpandImage(const ImageInfo& info, ImageId image_id) {
     TrackImage(new_image_id);
     new_image.flags &= ~ImageFlagBits::Dirty;
     return new_image_id;
+}
+
+// Ported from cpypwn/bloodborne-ounce@5e5806cd (GPLv2) and shadPS4 (#849).
+bool TextureCache::StillExact(ImageId image_id, const ImageInfo& info) const {
+    if (!image_id) {
+        return false;
+    }
+    std::scoped_lock lock{mutex};
+    if (!slot_images.is_allocated(image_id)) {
+        return false;
+    }
+    const Image& image = slot_images[image_id];
+    return True(image.flags & ImageFlagBits::Registered) &&
+           image.info.guest_address == info.guest_address &&
+           image.info.guest_size == info.guest_size &&
+           image.info.size == info.size &&
+           IsVulkanFormatCompatible(image.info.pixel_format, info.pixel_format) &&
+           (image.info.type == info.type || info.size == Extent3D{1, 1, 1}) &&
+           !(image.info.resources < info.resources);
 }
 
 ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {

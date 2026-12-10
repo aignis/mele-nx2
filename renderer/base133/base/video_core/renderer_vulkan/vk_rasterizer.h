@@ -146,6 +146,7 @@ private:
     void BindBuffers(const Shader::Info& stage, Shader::Backend::Bindings& binding,
                      Shader::PushData& push_data);
     void BindTextures(const Shader::Info& stage, Shader::Backend::Bindings& binding);
+    void BindSamplers(const Shader::Info& stage, Shader::Backend::Bindings& binding);
     bool BindResources(const Pipeline* pipeline);
 
     void ResetBindings() {
@@ -194,6 +195,7 @@ private:
     using BufferBindingInfo = std::tuple<VideoCore::BufferId, AmdGpu::Buffer, u64>;
     boost::container::static_vector<BufferBindingInfo, Shader::NUM_BUFFERS> buffer_bindings;
     struct ImageBindingInfo {
+        VideoCore::ImageId raw_image_id{};
         VideoCore::ImageId image_id{};
         VideoCore::TextureCache::ImageDesc desc{};
         vk::ImageView vk_view{VK_NULL_HANDLE};
@@ -211,6 +213,7 @@ private:
         u64 epoch{};
         std::array<u64, 4> tsharp_words{};
         VideoCore::ImageViewInfo view_info{};
+        VideoCore::ImageId raw_image_id{};
         VideoCore::ImageId image_id{};
         vk::ImageView vk_image_view{VK_NULL_HANDLE};
     };
@@ -218,6 +221,30 @@ private:
     static constexpr size_t TEX_L1_WAYS = 2;
     std::array<std::array<TexL1Entry, TEX_L1_WAYS>, TEX_L1_SETS> tex_l1_cache{};
     std::array<u8, TEX_L1_SETS> tex_l1_next_way{};
+
+    /// Attribution: TextureSet / BindTexturesFromSet / RevalidateTextureSet ported from
+    /// cpypwn/bloodborne-ounce@5e5806cd (GPLv2) and shadPS4 (#849).
+    struct TextureSetEntry {
+        VideoCore::ImageId raw_id{};
+        VideoCore::ImageId id{};
+        vk::Image vk_image{VK_NULL_HANDLE};
+        vk::ImageView vk_view{VK_NULL_HANDLE};
+        VideoCore::SubresourceRange range{};
+        VideoCore::ImageInfo info{};
+    };
+    struct TextureSet {
+        static constexpr u32 MaxImages = 16;
+        u64 key = 0;
+        const Shader::Info* stage = nullptr;
+        u64 epoch = ~0ull;
+        u32 count = 0;
+        std::array<std::array<u64, 4>, MaxImages> tsharps{};
+        std::array<TextureSetEntry, MaxImages> entries{};
+    };
+    std::array<TextureSet, 4096> texture_sets{};
+    bool BindTexturesFromSet(const Shader::Info& stage, u32 first_image_idx, u64 tc_epoch,
+                             bool allow_tex_l1_mode, TextureSet*& slot);
+    bool RevalidateTextureSet(TextureSet& set, u64 tc_epoch);
 
     struct SamplerL1Entry {
         u64 epoch{};

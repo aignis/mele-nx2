@@ -236,6 +236,10 @@ public:
         epoch.fetch_add(1, std::memory_order_release);
     }
 
+    /// Attribution: StillExact ported from cpypwn/bloodborne-ounce@5e5806cd (GPLv2) and shadPS4 (#849).
+    /// Returns whether FindImage(desc, false) would still resolve `image_id` as an exact match.
+    [[nodiscard]] bool StillExact(ImageId image_id, const ImageInfo& info) const;
+
     /// Clears all slices of the specified metadata surface.
     bool ClearMeta(VAddr address) {
         auto it = surface_metas.find(address);
@@ -401,7 +405,7 @@ private:
     Common::LeastRecentlyUsedCache<u64, u64> sampler_lru_cache;
     bool readback_linear_images;
     PageTable page_table;
-    std::recursive_mutex mutex;
+    mutable std::recursive_mutex mutex;
     std::mutex samplers_mutex;
     std::mutex download_images_mutex;
     struct MetaDataInfo {
