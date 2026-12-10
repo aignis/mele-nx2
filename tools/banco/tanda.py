@@ -274,25 +274,29 @@ def preparar(
 
 def parse_tanda_progress(resumen_text: str, estado_text: str, expected_count: int) -> dict:
     """Interpreta resumen.txt y estado.txt para determinar avance y finalizacion."""
+    del expected_count
     entries = [
         ln.strip()
         for ln in resumen_text.splitlines()
         if ln.strip() and not ln.strip().startswith("#")
     ]
     done_marker = any(
-        ln.upper() in ("DONE", "FIN", "COMPLETE", "FINISHED")
-        or ln.upper().startswith("DONE ")
-        or "STATUS=DONE" in ln.upper()
+        ln.upper() == "TANDA_COMPLETADA"
+        or ln.upper().startswith("TANDA_COMPLETADA ")
         for ln in entries
     )
     run_lines = [
         ln for ln in entries
-        if ln.upper() not in ("DONE", "FIN", "COMPLETE", "FINISHED")
+        if ln.upper().startswith("DONE [")
     ]
-    estado_upper = estado_text.strip().upper()
-    estado_done = estado_upper in ("DONE", "FIN", "COMPLETE", "FINISHED")
+    estado_lines = [
+        ln.strip().upper()
+        for ln in estado_text.splitlines()
+        if ln.strip()
+    ]
+    estado_done = any(ln == "STATUS=COMPLETED" for ln in estado_lines)
     completed = len(run_lines)
-    finished = done_marker or estado_done or (expected_count > 0 and completed >= expected_count)
+    finished = done_marker or estado_done
     return {
         "completed": completed,
         "finished": finished,

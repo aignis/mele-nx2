@@ -212,7 +212,11 @@ class TestBancoTanda(unittest.TestCase):
                     )
                 return mock.MagicMock(returncode=0, stdout="", stderr="")
 
-            resumen_seq = iter(["", "/switch/ctrl-ME1.nro OK\n", "/switch/ctrl-ME1.nro OK\n/switch/cand-ME1.nro OK\n/switch/ctrl-ME1.nro OK\n/switch/cand-ME1.nro OK\nDONE\n"])
+            resumen_seq = iter([
+                "",
+                "INICIO total=4 self=/switch/tanda_launcher.nro\nLAUNCH [1/4] /switch/ctrl-ME1.nro\nDONE [1/4] /switch/ctrl-ME1.nro last_rc=0x0\n",
+                "INICIO total=4 self=/switch/tanda_launcher.nro\nLAUNCH [1/4] /switch/ctrl-ME1.nro\nDONE [1/4] /switch/ctrl-ME1.nro last_rc=0x0\nLAUNCH [2/4] /switch/cand-ME1.nro\nDONE [2/4] /switch/cand-ME1.nro last_rc=0x0\nDONE [3/4] /switch/ctrl-ME1.nro last_rc=0x0\nDONE [4/4] /switch/cand-ME1.nro last_rc=0x0\nTANDA_COMPLETADA total=4\n",
+            ])
 
             with (
                 mock.patch.object(tanda.load_sw2_ftp(), "ftp_connect", return_value=FakeFTP()),
@@ -282,6 +286,31 @@ class TestBancoTanda(unittest.TestCase):
                 )
             self.assertFalse(res["finished"])
             self.assertEqual(res["hung_builds"], ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"])
+
+    def test_parse_tanda_progress_real_format(self) -> None:
+        r0 = "INICIO total=2 self=/switch/tanda_launcher.nro\nLAUNCH [1/2] /switch/ctrl-ME1.nro\n"
+        p0 = tanda.parse_tanda_progress(r0, "INDEX=0\nCURRENT=/switch/ctrl-ME1.nro\nSTATUS=RUNNING\n", 2)
+        self.assertEqual(p0["completed"], 0)
+        self.assertFalse(p0["finished"])
+
+        r1 = r0 + "DONE [1/2] /switch/ctrl-ME1.nro last_rc=0x0\nLAUNCH [2/2] /switch/cand-ME1.nro\n"
+        p1 = tanda.parse_tanda_progress(r1, "INDEX=1\nCURRENT=/switch/cand-ME1.nro\nSTATUS=RUNNING\n", 2)
+        self.assertEqual(p1["completed"], 1)
+        self.assertFalse(p1["finished"])
+
+        r2 = r1 + "DONE [2/2] /switch/cand-ME1.nro last_rc=0x0\n"
+        p2 = tanda.parse_tanda_progress(r2, "INDEX=2\nCURRENT=\nSTATUS=RUNNING\n", 2)
+        self.assertEqual(p2["completed"], 2)
+        self.assertFalse(p2["finished"])
+
+        r3 = r2 + "TANDA_COMPLETADA total=2\n"
+        p3 = tanda.parse_tanda_progress(r3, "INDEX=2\nCURRENT=\nSTATUS=RUNNING\n", 2)
+        self.assertEqual(p3["completed"], 2)
+        self.assertTrue(p3["finished"])
+
+        p4 = tanda.parse_tanda_progress(r2, "INDEX=2\nCURRENT=\nSTATUS=COMPLETED\n", 2)
+        self.assertEqual(p4["completed"], 2)
+        self.assertTrue(p4["finished"])
 
 
 if __name__ == "__main__":
