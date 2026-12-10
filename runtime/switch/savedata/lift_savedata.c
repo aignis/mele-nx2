@@ -500,7 +500,21 @@ static int is_savedata_or_kernel_io(const char *n) {
  return 0;
 }
 
+static uint64_t g_search_seq,g_mount_seq,g_read_seq;
+
+void lift_savedata_activity(uint64_t *search_seq,uint64_t *mount_seq,uint64_t *read_seq){
+ if(search_seq)*search_seq=__atomic_load_n(&g_search_seq,__ATOMIC_RELAXED);
+ if(mount_seq)*mount_seq=__atomic_load_n(&g_mount_seq,__ATOMIC_RELAXED);
+ if(read_seq)*read_seq=__atomic_load_n(&g_read_seq,__ATOMIC_RELAXED);
+}
+
 int lift_savedata_hle(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*r){
  if(!is_savedata_or_kernel_io(n)||!a||!g||!r)return 0;
- pthread_mutex_lock(&mutex);int handled=dispatch(n,a,g,s,r);pthread_mutex_unlock(&mutex);return handled;
+ pthread_mutex_lock(&mutex);int handled=dispatch(n,a,g,s,r);pthread_mutex_unlock(&mutex);
+ if(handled){
+  if(!strcmp(n,"sceSaveDataDirNameSearch")||!strcmp(n,"sceSaveDataGetParam"))__atomic_fetch_add(&g_search_seq,1,__ATOMIC_RELAXED);
+  else if((!strcmp(n,"sceSaveDataMount")||!strcmp(n,"sceSaveDataMount2"))&&*r==0)__atomic_fetch_add(&g_mount_seq,1,__ATOMIC_RELAXED);
+  else if(!strcmp(n,"sceKernelOpen")||!strcmp(n,"sceKernelRead"))__atomic_fetch_add(&g_read_seq,1,__ATOMIC_RELAXED);
+ }
+ return handled;
 }

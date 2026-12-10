@@ -253,8 +253,9 @@ static void me1_sleep_ns(uint64_t ns) {
 #endif
     MW_SCOPE(mw);
     MW_ENTER(mw, LIFT_MW_SLEEP);
+    extern int lift_leaving(void) __attribute__((weak));
     uint64_t t0 = cnt_value();
-    while (cnt_value() - t0 < ticks) me1_yield();
+    while (cnt_value() - t0 < ticks && !(lift_leaving && lift_leaving())) me1_yield();
     MW_LEAVE(mw);
 #ifdef __SWITCH__
     lift_wait_leave(LIFT_WAIT_SLEEP,wt);
@@ -535,6 +536,21 @@ static void sync_destroy_notify(int h) {
         sync_notify(d->condition);
 }
 static void evf_notify(void) { if(evf_cond_ready)lift_cond_broadcast(&evf_changed); }
+static unsigned sync_leave_waker_reg;
+static void sync_leave_wake_all(void) {
+    lift_mutex_lock(&sync_lock);
+    evf_notify();
+    for (int h = 1; h < SYNC_MAX; h++) {
+        if (sync_cond_ready[h]) lift_cond_broadcast(&sync_changed[h]);
+    }
+    lift_mutex_unlock(&sync_lock);
+}
+static inline void sync_leave_ensure_waker(void) {
+    if (__atomic_load_n(&sync_leave_waker_reg, __ATOMIC_RELAXED)) return;
+    if (__atomic_exchange_n(&sync_leave_waker_reg, 1u, __ATOMIC_RELAXED)) return;
+    extern void lift_leave_add_waker(void (*)(void)) __attribute__((weak));
+    if (lift_leave_add_waker) lift_leave_add_waker(sync_leave_wake_all);
+}
 static uint64_t native_until(uint64_t ns) {
  uint64_t now=lift_wait_clock_ns(0);return ns>UINT64_MAX-now?UINT64_MAX:now+ns;
 }
@@ -2722,6 +2738,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                 if (res && gok(res, 8)) *(uint64_t *)(void *)(guest + res) = cur;
                 return 0x8002003cull;                         /* ETIMEDOUT */
             }
+            {
+                extern int lift_leaving(void) __attribute__((weak));
+                if (lift_leaving && lift_leaving()) { MW_LEAVE_IF(evf_waited, mw); return 0x8002003cull; }
+            }
+            sync_leave_ensure_waker();
             MW_ENTER_IF(evf_waited, mw, LIFT_MW_EVF);
             if(lift_wait_concurrent()) {
                 int rc=hle_service_wait(activation,lift_cond_ensure(&evf_changed,&evf_cond_ready),native_left(native_deadline));
@@ -3441,6 +3462,15 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                         MW_LEAVE_IF(mtx_waited, mw);
                         return 0x8002003cull;    /* ETIMEDOUT */
                     }
+                    {
+                        extern int lift_leaving(void) __attribute__((weak));
+                        if (lift_leaving && lift_leaving()) {
+                            if (added_waiter) sync_state_sub_waiter(h);
+                            MW_LEAVE_IF(mtx_waited, mw);
+                            return posix ? 16u : 0x80020010ull;
+                        }
+                    }
+                    sync_leave_ensure_waker();
                     if (spin == 4000000u) {
                         me1_log("[sync] lock held too long, owner=", (uint64_t)(int64_t)owner);
                         me1_log("[sync]   waiter=", (uint64_t)(int64_t)me);
@@ -3523,7 +3553,12 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             cond_log(timed ? "timedwait" : "wait", rdi, me, rsi);
             MW_SCOPE(mw);
             MW_ENTER(mw, LIFT_MW_COND);
+            sync_leave_ensure_waker();
             for (unsigned spin = 0; sync_count[h] == seq; spin++) {
+                {
+                    extern int lift_leaving(void) __attribute__((weak));
+                    if (lift_leaving && lift_leaving()) { MW_LEAVE(mw); return posix ? 4u : 0x80020004ull; }
+                }
                 /* timed waits: the timeout in usec is RDX (sce) - yields stand in for time */
                 if (!lift_wait_concurrent() && timed && spin > 32) { res = posix ? 60u : 0x8002003cull; break; }
                 if(lift_wait_concurrent()) {

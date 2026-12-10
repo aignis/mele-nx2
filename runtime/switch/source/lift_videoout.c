@@ -548,7 +548,8 @@ static uint64_t vo_wait_vblank(const uint64_t *a) {
         LiftMainWaitsScope mw = {0};
         lift_main_waits_enter(&mw, LIFT_MW_VO);
         uint64_t wt=lift_wait_enter(LIFT_WAIT_VBLANK);
-        while (vo_now_ns() < target) me1_yield();
+        extern int lift_leaving(void) __attribute__((weak));
+        while (vo_now_ns() < target && !(lift_leaving && lift_leaving())) me1_yield();
         lift_wait_leave(LIFT_WAIT_VBLANK,wt);
         lift_main_waits_leave(&mw);
         lift_overlap_event(OV_VO_END, 0);
