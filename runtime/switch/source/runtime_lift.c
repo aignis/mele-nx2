@@ -377,6 +377,7 @@ static unsigned capture_finalized;
 void lift_capture_exit_finalize(void) {
     if(lift_capture_exit_active()&&!lift_capture_exit_closed())return;
     if(__atomic_exchange_n(&capture_finalized,1,__ATOMIC_ACQ_REL))return;
+    lift_capture_ppm_finalize();
     lift_sampler_stop();
     { extern void lift_profile_final(void); lift_profile_final(); }
     { extern void lift_session_end(void); lift_session_end(); }

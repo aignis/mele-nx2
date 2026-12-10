@@ -109,7 +109,15 @@ int lift_session_path(char* out, size_t capacity, const char* name) __attribute_
 const char* lift_session_build(void) __attribute__((weak));
 const char* lift_session_run(void) __attribute__((weak));
 int lift_session_append_profile(const char* data, unsigned long size, int final) __attribute__((weak));
+uint64_t lift_capture_reserved_id(void) __attribute__((weak));
+unsigned lift_capture_phase(void) __attribute__((weak));
 }
+#if defined(__GNUC__) || defined(__clang__)
+#pragma weak lift_capture_ppm_prepare
+#pragma weak lift_capture_ppm_peek
+#pragma weak lift_capture_ppm_commit_request
+#pragma weak lift_capture_ppm_store
+#endif
 extern "C" void t8_cp_prof_finalize_and_emit(void);
 #include "t8_shutdown_guard.h"
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
@@ -221,6 +229,45 @@ static vk::Format videoout_format(Libraries::VideoOut::PixelFormat f){
  default:throw std::invalid_argument("unsupported VideoOut format (HDR/PQ needs a color transform)");
  }
 }
+struct PpmStagingSlot {
+ VmaAllocator allocator{};
+ VkBuffer buffer{};
+ VmaAllocation allocation{};
+ void* mapped{};
+ size_t capacity{};
+ uint32_t width{};
+ uint32_t height{};
+ unsigned fmt_kind{};
+ LiftCapturePpmRequest req{};
+ bool pending{};
+ bool ensure(const Vulkan::Instance& inst,size_t bytes){
+  if(buffer && capacity>=bytes && mapped)return true;
+  reset();
+  if(!bytes)return false;
+  auto alloc=inst.GetAllocator();
+  VkBufferCreateInfo bi{.sType=VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,.size=bytes,.usage=VK_BUFFER_USAGE_TRANSFER_DST_BIT,.sharingMode=VK_SHARING_MODE_EXCLUSIVE};
+  VmaAllocationCreateInfo ai{.flags=VMA_ALLOCATION_CREATE_HOST_ACCESS_RANDOM_BIT|VMA_ALLOCATION_CREATE_MAPPED_BIT,.usage=VMA_MEMORY_USAGE_AUTO_PREFER_HOST};
+  VmaAllocationInfo info{};
+  if(vmaCreateBuffer(alloc,&bi,&ai,&buffer,&allocation,&info)!=VK_SUCCESS || !info.pMappedData){
+   if(buffer)vmaDestroyBuffer(alloc,buffer,allocation);
+   buffer={};allocation={};return false;
+  }
+  allocator=alloc;mapped=info.pMappedData;capacity=bytes;return true;
+ }
+ void harvest(){
+  if(!pending)return;
+  pending=false;
+  const size_t bytes=size_t(width)*height*4;
+  if(!lift_capture_ppm_store || !buffer || !mapped || !bytes)return;
+  if(vmaInvalidateAllocation(allocator,allocation,0,bytes)==VK_SUCCESS)
+   lift_capture_ppm_store(&req,mapped,width,height,fmt_kind);
+ }
+ void reset(){
+  pending=false;
+  if(buffer && allocator)vmaDestroyBuffer(allocator,buffer,allocation);
+  allocator={};buffer={};allocation={};mapped={};capacity=0;width=0;height=0;fmt_kind=0;req={};
+ }
+};
 std::atomic<uint64_t> wait_gpu_idle_ns{}, finish_ns{}, wait_idle_ns{};
 struct Context {
 #ifdef __SWITCH__
@@ -238,6 +285,7 @@ struct Context {
  std::array<std::optional<Registration>,Libraries::VideoOut::MaxDisplayBuffers> buffers;
  std::array<std::unique_ptr<PresentImage>,2> output_slots;
  std::array<std::unique_ptr<HudStaging>,2> hud_slots;
+ std::array<PpmStagingSlot,2> ppm_staging;
  T488::PresentSlots presents;
  std::unique_ptr<HudStaging> startup_hud;
  std::exception_ptr startup_error;
@@ -276,7 +324,7 @@ struct Context {
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
  }
- ~Context(){if(cache_writer.joinable()){cache_writer.request_stop();cache_writer.join();}gpu.reset();startup_hud.reset();for(auto& h:hud_slots)h.reset();for(auto& o:output_slots)o.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
+ ~Context(){if(cache_writer.joinable()){cache_writer.request_stop();cache_writer.join();}gpu.reset();startup_hud.reset();for(auto& h:hud_slots)h.reset();for(auto& p:ppm_staging)p.reset();for(auto& o:output_slots)o.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
 };
 // Constructor-thread only: no guest work has been released, no public ABI reentry.
 static void startup_progress(void* opaque,const T791::Progress& progress,const char* phase) noexcept {
@@ -436,6 +484,7 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
  const size_t slot=c.presents.Slot();
  // Wait on the submission that last used this slot before changing any resource.
  c.presents.Acquire([&](u64 tick){run_on_gpu(c,[&]{c.scheduler->Wait(tick);});});
+ c.ppm_staging[slot].harvest();
  PresentImage* out_ptr=nullptr;
  run_on_gpu(c,[&]{
   VideoCore::TextureCache::ImageDesc desc(r.group,r.address);auto& cache=c.rasterizer->GetTextureCache();auto id=cache.FindImage(desc);cache.UpdateImage(id);auto& image=cache.GetImage(id);
@@ -451,6 +500,24 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
  if(!display)return;
  auto& out=*out_ptr;
  auto& swapchain=*c.swapchain;require(swapchain.AcquireNextImage(),"swapchain acquisition failed");
+ LiftCapturePpmRequest ppm_req{};
+ bool record_ppm=false;
+ if(lift_capture_ppm_peek && out.width && out.height && out.width<=8192 && out.height<=8192){
+  const uint64_t now_ns=T8::FpsHud::State::NowNs();
+  const uint64_t mark_ns=lift_capture_reserved_id?lift_capture_reserved_id():0;
+  const unsigned phase=lift_capture_phase?lift_capture_phase():0;
+  unsigned fmt_kind=LIFT_PPM_FMT_RGBA8;
+  bool fmt_ok=true;
+  if(out.format==vk::Format::eB8G8R8A8Srgb)fmt_kind=LIFT_PPM_FMT_BGRA8;
+  else if(out.format==vk::Format::eR8G8B8A8Srgb)fmt_kind=LIFT_PPM_FMT_RGBA8;
+  else if(out.format==vk::Format::eA2R10G10B10UnormPack32)fmt_kind=LIFT_PPM_FMT_A2R10G10B10;
+  else fmt_ok=false;
+  const size_t bytes=size_t(out.width)*out.height*4;
+  if(fmt_ok && lift_capture_ppm_peek(now_ns,mark_ns,phase,&ppm_req)){
+   auto& ps=c.ppm_staging[slot];
+   if(ps.ensure(*c.instance,bytes)){ps.width=out.width;ps.height=out.height;ps.fmt_kind=fmt_kind;record_ppm=true;}
+  }
+ }
  run_on_gpu(c,[&]{
   auto& scheduler=*c.scheduler;scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
   const vk::ImageSubresourceRange range{vk::ImageAspectFlagBits::eColor,0,1,0,1};
@@ -459,12 +526,25 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   const auto dst=swapchain.GetExtent();
   vk::ImageBlit blit{};blit.srcSubresource={vk::ImageAspectFlagBits::eColor,0,0,1};blit.dstSubresource=blit.srcSubresource;blit.srcOffsets[1]=vk::Offset3D{int(out.width),int(out.height),1};blit.dstOffsets[1]=vk::Offset3D{int(dst.width),int(dst.height),1};
   Blackbox116::Command(cmd).blitImage(vk::Image(out.image),vk::ImageLayout::eTransferSrcOptimal,swapchain.Image(),vk::ImageLayout::eTransferDstOptimal,blit,vk::Filter::eLinear);
+  if(record_ppm){
+   auto& ps=c.ppm_staging[slot];
+   const size_t bytes=size_t(ps.width)*ps.height*4;
+   vk::BufferImageCopy copy{.imageSubresource={vk::ImageAspectFlagBits::eColor,0,0,1},.imageExtent={ps.width,ps.height,1}};
+   Blackbox116::Command(cmd).copyImageToBuffer(vk::Image(out.image),vk::ImageLayout::eTransferSrcOptimal,vk::Buffer(ps.buffer),copy);
+   vk::BufferMemoryBarrier2 host_barrier{.srcStageMask=vk::PipelineStageFlagBits2::eTransfer,.srcAccessMask=vk::AccessFlagBits2::eTransferWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer(ps.buffer),.offset=0,.size=bytes};
+   Blackbox116::Command(cmd).pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&host_barrier});
+  }
   auto& hud=c.hud_slots[slot];
   if(!hud)hud=std::make_unique<HudStaging>(*c.instance);
   hud->record(cmd,swapchain.Image(),dst,swapchain.GetSurfaceFormat().format);
   barrier.srcStageMask=vk::PipelineStageFlagBits2::eTransfer;barrier.srcAccessMask=vk::AccessFlagBits2::eTransferWrite;barrier.dstStageMask=vk::PipelineStageFlagBits2::eNone;barrier.dstAccessMask={};barrier.oldLayout=vk::ImageLayout::eTransferDstOptimal;barrier.newLayout=vk::ImageLayout::ePresentSrcKHR;
   Blackbox116::Command(cmd).pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
   Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);const u64 submit_tick=scheduler.CurrentTick();scheduler.Flush(submit);c.presents.Submitted(submit_tick);
+  if(record_ppm){
+   c.ppm_staging[slot].req=ppm_req;
+   c.ppm_staging[slot].pending=true;
+   if(lift_capture_ppm_commit_request)lift_capture_ppm_commit_request(&ppm_req);
+  }
   if(t488_present_requires_finish(swapchain.GetImageCount(),T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH)){ T8::Profile::FinishScope site{T8::Profile::FinishSite::Present}; scheduler.Finish(); c.presents.Drained(); }
  });
  {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");if(image_presented)*image_presented=true;if(host_sequence)++*host_sequence;}
@@ -561,6 +641,7 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
   invalidations.Open(0,UINT64_MAX);
 #endif
   T8::Profile::snapshots.Reset();
+  if(lift_capture_ppm_prepare)lift_capture_ppm_prepare();
   last_flip_ns=0;std::fprintf(stderr,"T8B_INIT arena_backing=%zu bounded_async=1 InitSequence350=complete\n",guest_size);return 0;
  }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
 }
@@ -818,7 +899,7 @@ extern "C" void lift_vc_shutdown(){
    }
   }
   catch(const std::exception& error){log_error("shutdown",error.what());}
-  if(shutdown.drain_completed) {context.reset();T8::Cache::Report();}
+  if(shutdown.drain_completed) {for(auto& ps:context->ppm_staging)ps.harvest();context.reset();T8::Cache::Report();}
  }
  if(!shutdown.resources_abandoned) clear_arena();
  } // release API before persistence/fatal exit
