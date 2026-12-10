@@ -964,6 +964,8 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
     image_bindings.clear();
     const u32 first_image_idx = image_infos.size();
     const u64 tc_epoch = texture_cache.GetEpoch();
+    const auto hash_mode = T8::Diag::Get(T8_DIAG_HASH);
+    const bool allow_tex_l1_mode = (hash_mode == T8_HASH_OFF || hash_mode == T8_HASH_TRACKED);
     // For loading/storing to explicit mip levels, when no native instruction support, bind an array
     // of descriptors consecutively, 1 for each mip level. The shader can index this with LOD
     // operand.
@@ -973,9 +975,6 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
 
     for (const auto& image_desc : stage.images) {
         const auto tsharp = image_desc.GetSharp(stage);
-        if (texture_cache.IsMeta(tsharp.Address())) {
-            LOG_WARNING(Render_Vulkan, "Unexpected metadata read by a shader (texture)");
-        }
 
         const auto data_fmt = tsharp.GetDataFmt();
         const auto num_fmt = tsharp.GetNumberFmt();
@@ -1020,8 +1019,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
             }
             entry_binding.range = view_info.range;
 
-            const bool allow_tex_l1 =
-                !image_desc.is_written && (T8::Diag::Get(T8_DIAG_HASH) == T8_HASH_OFF);
+            const bool allow_tex_l1 = !image_desc.is_written && allow_tex_l1_mode;
             if (allow_tex_l1) {
                 const size_t set_idx = HashTexL1Key(tsharp_words, view_info) & (TEX_L1_SETS - 1);
                 const auto& set = tex_l1_cache[set_idx];
@@ -1030,8 +1028,9 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                     const auto& l1 = set[w];
                     if (l1.epoch == tc_epoch && l1.tsharp_words == tsharp_words &&
                         l1.view_info == view_info) {
+                        texture_cache.UpdateImage(l1.image_id);
                         auto& image = texture_cache.GetImage(l1.image_id);
-                        if (!image.binding.needs_rebind) {
+                        if (!image.binding.needs_rebind && texture_cache.GetEpoch() == tc_epoch) {
                             if (image.binding.is_bound) {
                                 image.binding.force_general |= image_desc.is_written;
                             }
@@ -1108,8 +1107,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                 auto& image_view = texture_cache.FindTexture(b.image_id, b.desc);
                 vk_view = *image_view.image_view;
 
-                if (!b.is_storage && !b.view_info_mutated &&
-                    (T8::Diag::Get(T8_DIAG_HASH) == T8_HASH_OFF)) {
+                if (!b.is_storage && !b.view_info_mutated && allow_tex_l1_mode) {
                     const size_t set_idx =
                         HashTexL1Key(b.tsharp_words, b.desc.view_info) & (TEX_L1_SETS - 1);
                     const u8 way = tex_l1_next_way[set_idx];
@@ -2875,6 +2873,8 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
     image_bindings.clear();
     const u32 first_image_idx = image_infos.size();
     const u64 tc_epoch = texture_cache.GetEpoch();
+    const auto hash_mode = T8::Diag::Get(T8_DIAG_HASH);
+    const bool allow_tex_l1_mode = (hash_mode == T8_HASH_OFF || hash_mode == T8_HASH_TRACKED);
     // For loading/storing to explicit mip levels, when no native instruction support, bind an array
     // of descriptors consecutively, 1 for each mip level. The shader can index this with LOD
     // operand.
@@ -2884,9 +2884,6 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
 
     for (const auto& image_desc : stage.images) {
         const auto tsharp = image_desc.GetSharp(stage);
-        if (texture_cache.IsMeta(tsharp.Address())) {
-            LOG_WARNING(Render_Vulkan, "Unexpected metadata read by a shader (texture)");
-        }
 
         const auto data_fmt = tsharp.GetDataFmt();
         const auto num_fmt = tsharp.GetNumberFmt();
@@ -2931,8 +2928,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
             }
             entry_binding.range = view_info.range;
 
-            const bool allow_tex_l1 =
-                !image_desc.is_written && (T8::Diag::Get(T8_DIAG_HASH) == T8_HASH_OFF);
+            const bool allow_tex_l1 = !image_desc.is_written && allow_tex_l1_mode;
             if (allow_tex_l1) {
                 const size_t set_idx = HashTexL1Key(tsharp_words, view_info) & (TEX_L1_SETS - 1);
                 const auto& set = tex_l1_cache[set_idx];
@@ -2941,8 +2937,9 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                     const auto& l1 = set[w];
                     if (l1.epoch == tc_epoch && l1.tsharp_words == tsharp_words &&
                         l1.view_info == view_info) {
+                        texture_cache.UpdateImage(l1.image_id);
                         auto& image = texture_cache.GetImage(l1.image_id);
-                        if (!image.binding.needs_rebind) {
+                        if (!image.binding.needs_rebind && texture_cache.GetEpoch() == tc_epoch) {
                             if (image.binding.is_bound) {
                                 image.binding.force_general |= image_desc.is_written;
                             }
@@ -3019,8 +3016,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                 auto& image_view = texture_cache.FindTexture(b.image_id, b.desc);
                 vk_view = *image_view.image_view;
 
-                if (!b.is_storage && !b.view_info_mutated &&
-                    (T8::Diag::Get(T8_DIAG_HASH) == T8_HASH_OFF)) {
+                if (!b.is_storage && !b.view_info_mutated && allow_tex_l1_mode) {
                     const size_t set_idx =
                         HashTexL1Key(b.tsharp_words, b.desc.view_info) & (TEX_L1_SETS - 1);
                     const u8 way = tex_l1_next_way[set_idx];

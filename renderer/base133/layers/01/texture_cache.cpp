@@ -768,9 +768,23 @@ bool TextureCache::HasGpuModifiedImageInRegion(VAddr addr, size_t size) {
     return found;
 }
 
+bool TextureCache::IsDirtyScanCurrent(const Image& image) const {
+    if (!dirty_scanner || image.info.guest_size == 0) {
+        return true;
+    }
+    const u32 flags = std::atomic_ref<u32>(
+                          const_cast<u32&>(reinterpret_cast<const u32&>(image.flags)))
+                          .load(std::memory_order_acquire);
+    constexpr u32 GpuOwned = static_cast<u32>(ImageFlagBits::GpuModified) |
+                             static_cast<u32>(ImageFlagBits::GpuContentWritten);
+    if ((flags & GpuOwned) == GpuOwned) {
+        return true;
+    }
+    return dirty_scanner->IsImageScanCurrent(image.last_scan_frame, image.last_scan_write_epoch);
+}
+
 void TextureCache::RefreshImage(Image& image) {
     T8_CP_PROF_SCOPE(TextureCache_RefreshImage);
-    T3157::Scope scope(T3157::Textures);
     // Stencil is tracked by a proxy image because guest depth and stencil have
     // separate allocations. Buffer writes must refresh only its associated aspect.
     if (image.depth_id) {
@@ -781,6 +795,7 @@ void TextureCache::RefreshImage(Image& image) {
         if (depth.image_uid != image.depth_uid || depth.info.num_samples != 1) {
             return;
         }
+        T3157::Scope scope(T3157::Textures);
         T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
         scheduler.EndRendering();
         T487::BeginCategory(scheduler, T487::Category::StencilFlush);
@@ -856,12 +871,14 @@ void TextureCache::RefreshImage(Image& image) {
     }
     if (dirty_scanner && !gpu_owned &&
         False(image.flags & ImageFlagBits::GpuDirty) && image.info.guest_size > 0) {
-        dirty_scanner->ScanImage(image.image_uid, image.info.guest_address, image.info.guest_size);
+        dirty_scanner->ScanImage(image.info.guest_address, image.info.guest_size,
+                                 image.last_scan_frame, image.last_scan_write_epoch);
     }
     if (False(image.flags & ImageFlagBits::Dirty) || image.info.num_samples > 1) {
         return;
     }
 
+    T3157::Scope scope(T3157::Textures);
     RENDERER_TRACE;
     TRACE_HINT(fmt::format("{:x}:{:x}", image.info.guest_address, image.info.guest_size));
 
@@ -992,6 +1009,7 @@ void TextureCache::RegisterImage(ImageId image_id) {
     total_used_memory += Common::AlignUp(image.info.guest_size, 1024);
     T32::image_bytes += Common::AlignUp(image.info.guest_size,1024);
     image.lru_id = lru_cache.Insert(image_id, gc_tick);
+    image.lru_touched_tick = gc_tick;
     ForEachPage(image.info.guest_address, image.info.guest_size,
                 [this, image_id](u64 page) { page_table[page].push_back(image_id); });
 }
@@ -1264,8 +1282,9 @@ void TextureCache::RunGarbageCollector() {
     GarbageCollectSamplers();
 }
 
-void TextureCache::TouchImage(const Image& image) {
+void TextureCache::TouchImage(Image& image) {
     lru_cache.Touch(image.lru_id, gc_tick);
+    image.lru_touched_tick = gc_tick;
 }
 
 void TextureCache::DeleteImage(ImageId image_id) {
@@ -2047,9 +2066,23 @@ bool TextureCache::HasGpuModifiedImageInRegion(VAddr addr, size_t size) {
     return found;
 }
 
+bool TextureCache::IsDirtyScanCurrent(const Image& image) const {
+    if (!dirty_scanner || image.info.guest_size == 0) {
+        return true;
+    }
+    const u32 flags = std::atomic_ref<u32>(
+                          const_cast<u32&>(reinterpret_cast<const u32&>(image.flags)))
+                          .load(std::memory_order_acquire);
+    constexpr u32 GpuOwned = static_cast<u32>(ImageFlagBits::GpuModified) |
+                             static_cast<u32>(ImageFlagBits::GpuContentWritten);
+    if ((flags & GpuOwned) == GpuOwned) {
+        return true;
+    }
+    return dirty_scanner->IsImageScanCurrent(image.last_scan_frame, image.last_scan_write_epoch);
+}
+
 void TextureCache::RefreshImage(Image& image) {
     T8_CP_PROF_SCOPE(TextureCache_RefreshImage);
-    T3157::Scope scope(T3157::Textures);
     // Stencil is tracked by a proxy image because guest depth and stencil have
     // separate allocations. Buffer writes must refresh only its associated aspect.
     if (image.depth_id) {
@@ -2060,6 +2093,7 @@ void TextureCache::RefreshImage(Image& image) {
         if (depth.image_uid != image.depth_uid || depth.info.num_samples != 1) {
             return;
         }
+        T3157::Scope scope(T3157::Textures);
         T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
         scheduler.EndRendering();
         T487::BeginCategory(scheduler, T487::Category::StencilFlush);
@@ -2135,12 +2169,14 @@ void TextureCache::RefreshImage(Image& image) {
     }
     if (dirty_scanner && !gpu_owned &&
         False(image.flags & ImageFlagBits::GpuDirty) && image.info.guest_size > 0) {
-        dirty_scanner->ScanImage(image.image_uid, image.info.guest_address, image.info.guest_size);
+        dirty_scanner->ScanImage(image.info.guest_address, image.info.guest_size,
+                                 image.last_scan_frame, image.last_scan_write_epoch);
     }
     if (False(image.flags & ImageFlagBits::Dirty) || image.info.num_samples > 1) {
         return;
     }
 
+    T3157::Scope scope(T3157::Textures);
     RENDERER_TRACE;
     TRACE_HINT(fmt::format("{:x}:{:x}", image.info.guest_address, image.info.guest_size));
 
@@ -2271,6 +2307,7 @@ void TextureCache::RegisterImage(ImageId image_id) {
     total_used_memory += Common::AlignUp(image.info.guest_size, 1024);
     T32::image_bytes += Common::AlignUp(image.info.guest_size,1024);
     image.lru_id = lru_cache.Insert(image_id, gc_tick);
+    image.lru_touched_tick = gc_tick;
     ForEachPage(image.info.guest_address, image.info.guest_size,
                 [this, image_id](u64 page) { page_table[page].push_back(image_id); });
 }
@@ -2526,8 +2563,9 @@ void TextureCache::RunGarbageCollector() {
     GarbageCollectSamplers();
 }
 
-void TextureCache::TouchImage(const Image& image) {
+void TextureCache::TouchImage(Image& image) {
     lru_cache.Touch(image.lru_id, gc_tick);
+    image.lru_touched_tick = gc_tick;
 }
 
 void TextureCache::DeleteImage(ImageId image_id) {

@@ -123,8 +123,30 @@ public:
     /// Retrieves the depth target with specified properties
     [[nodiscard]] ImageView& FindDepthTarget(ImageId image_id, const ImageDesc& desc);
 
+    /// Attribution: UpdateImageFastPath / IsUpToDate ported from
+    /// cpypwn/bloodborne-ounce@5e5806cd (GPLv2) and shadPS4 (#849).
+    /// Returns whether UpdateImage has nothing to do for this image (its fast path).
+    [[nodiscard]] bool IsUpToDate(ImageId image_id) const {
+        const Image& image = slot_images[image_id];
+        const u32 flags = std::atomic_ref<u32>(
+                              const_cast<u32&>(reinterpret_cast<const u32&>(image.flags)))
+                              .load(std::memory_order_acquire);
+        constexpr u32 Dirty = static_cast<u32>(ImageFlagBits::Dirty);
+        constexpr u32 Registered = static_cast<u32>(ImageFlagBits::Registered);
+        return (flags & (Dirty | Registered)) == Registered && !image.depth_id &&
+               image.track_addr == image.info.guest_address &&
+               image.track_addr_end == image.info.guest_address + image.info.guest_size &&
+               image.lru_touched_tick == gc_tick && IsDirtyScanCurrent(image);
+    }
+
     /// Updates image contents if it was modified by CPU.
     void UpdateImage(ImageId image_id) {
+        // Ported from cpypwn/bloodborne-ounce@5e5806cd (GPLv2) and shadPS4 (#849):
+        // a clean image already tracked, touched in this GC period, and current in
+        // DirtyScanner needs nothing, avoiding the mutex shared with fault handlers.
+        if (IsUpToDate(image_id)) {
+            return;
+        }
         std::scoped_lock lock{mutex};
         Image& image = slot_images[image_id];
         TrackImage(image_id);
@@ -338,8 +360,11 @@ private:
     /// Removes the image and any views/surface metas that reference it.
     void DeleteImage(ImageId image_id);
 
+    /// Returns whether dirty tracking has already verified this image for the current frame.
+    [[nodiscard]] bool IsDirtyScanCurrent(const Image& image) const;
+
     /// Touch the image in the LRU cache.
-    void TouchImage(const Image& image);
+    void TouchImage(Image& image);
 
     void FreeImage(ImageId image_id) {
         UntrackImage(image_id);

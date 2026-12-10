@@ -178,6 +178,9 @@ public:
     boost::container::static_vector<u64, 16> mip_hashes{};
     u64 image_uid{};
     u64 lru_id{};
+    u64 lru_touched_tick{~u64{0}};
+    u64 last_scan_frame{};
+    u64 last_scan_write_epoch{};
     u64 tick_accessed_last{};
     u64 hash{};
 
