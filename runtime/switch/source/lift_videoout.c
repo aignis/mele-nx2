@@ -73,6 +73,7 @@ extern uint64_t lift_vc_presentation_generation(void) __attribute__((weak));
 
 /* T4052: present/async checkpoints. OFF by default: the macro expands to nothing,
  * so the flip path pays no terminal I/O; diagnostic variants rebuild with
+/* diagnostic variants rebuild with
  * -DLIFT_PRESENT_TRACE=1 to leave the last reached checkpoint in terminal.log. */
 #ifndef LIFT_PRESENT_TRACE
 #define LIFT_PRESENT_TRACE 0
@@ -208,10 +209,32 @@ int lift_videoout_label_pending(uint64_t addr) {
 
 static LiftCond g_vo_async_cv;
 static int g_vo_async_cv_init;
+static uint64_t vo_wait_prev_blocked;
+
+void lift_videoout_watchdog_snapshot(uint64_t out[8]) {
+    if (!out) return;
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+    out[0] = __atomic_load_n(&vo.async_cp_admitted, __ATOMIC_RELAXED);
+    out[1] = __atomic_load_n(&vo.async_cp_completed, __ATOMIC_RELAXED);
+    out[2] = __atomic_load_n(&vo.early_flip_target, __ATOMIC_RELAXED);
+    out[3] = (uint64_t)__atomic_load_n(&vo.submits_since_early_flip, __ATOMIC_RELAXED);
+    out[7] = __atomic_load_n(&vo_wait_prev_blocked, __ATOMIC_RELAXED);
+#else
+    out[0] = 0;
+    out[1] = 0;
+    out[2] = 0;
+    out[3] = 0;
+    out[7] = 0;
+#endif
+    out[4] = __atomic_load_n(&vo.flip_count, __ATOMIC_RELAXED);
+    out[5] = (uint64_t)(uint32_t)__atomic_load_n(&vo.flip_pending_num, __ATOMIC_RELAXED);
+    out[6] = (uint64_t)__atomic_load_n(&vo.async_inflight_mask, __ATOMIC_RELAXED);
+}
 
 static void reset_port(void) {
     uint64_t labels = vo.labels;
     memset(&vo, 0, sizeof vo);
+    __atomic_store_n(&vo_wait_prev_blocked, 0ull, __ATOMIC_RELAXED);
     vo.labels = labels;                  /* the guest block is reused on the next Open */
     for (int i = 0; i < VO_BUFFERS; i++) vo.slot_group[i] = -1;
     vo.prev_index = -1;
@@ -361,11 +384,11 @@ static void async_cp_done(const LiftAsyncPresent *p,int rc) {
  frame=vo.flip_count+1;
 #endif
  (void)frame;
- if(vo.flip_pending_num>0)vo.flip_pending_num--;
+ if(vo.flip_pending_num>0)__atomic_store_n(&vo.flip_pending_num,vo.flip_pending_num-1,__ATOMIC_RELAXED);
  if(vo.gc_queue_num>0)vo.gc_queue_num--;
  if(rc){async_failed=rc;}
  else {
-  vo.submit_tsc=p->submit_tsc;vo.flip_count++;present_frame_advance();
+  vo.submit_tsc=p->submit_tsc;__atomic_store_n(&vo.flip_count,vo.flip_count+1,__ATOMIC_RELAXED);present_frame_advance();
   vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
   vo.flip_arg=p->arg;vo.current_buffer=p->index;
   /* T4170: keep p->index occupied until the next flip completes (PS4 /
@@ -375,7 +398,7 @@ static void async_cp_done(const LiftAsyncPresent *p,int rc) {
   if(p->index!=-1 && (vo.buf_count<=1 || vo.prev_index==p->index))label_set(p->index,0);
   vo.prev_index=p->index;
  }
- vo.async_cp_completed++;
+ __atomic_store_n(&vo.async_cp_completed,vo.async_cp_completed+1,__ATOMIC_RELAXED);
  lift_cond_broadcast(lift_cond_ensure(&g_vo_async_cv,&g_vo_async_cv_init));
 #else
  const int early=vo.async_early_notify;
@@ -384,13 +407,13 @@ static void async_cp_done(const LiftAsyncPresent *p,int rc) {
 #endif
  (void)frame;
  if(!early){
-  if(vo.flip_pending_num>0)vo.flip_pending_num--;
+  if(vo.flip_pending_num>0)__atomic_store_n(&vo.flip_pending_num,vo.flip_pending_num-1,__ATOMIC_RELAXED);
   if(vo.gc_queue_num>0)vo.gc_queue_num--;
  }
  if(rc){async_failed=rc;}
  else {
   if(!early){
-   vo.submit_tsc=p->submit_tsc;vo.flip_count++;present_frame_advance();
+   vo.submit_tsc=p->submit_tsc;__atomic_store_n(&vo.flip_count,vo.flip_count+1,__ATOMIC_RELAXED);present_frame_advance();
    vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
    vo.flip_arg=p->arg;vo.current_buffer=p->index;
   }
@@ -410,7 +433,7 @@ static void async_cp_done(const LiftAsyncPresent *p,int rc) {
 static void async_finish(const LiftAsyncPresent *p,int rc) {
  lift_mutex_lock(&g_vo_lock);
  if(vo.async_inflight>0)vo.async_inflight--;
- if(p->index>=0 && p->index<VO_BUFFERS)vo.async_inflight_mask&=~(1u<<(unsigned)p->index);
+ if(p->index>=0 && p->index<VO_BUFFERS)__atomic_store_n(&vo.async_inflight_mask,vo.async_inflight_mask&~(1u<<(unsigned)p->index),__ATOMIC_RELAXED);
  if(rc)async_failed=rc;
  lift_cond_broadcast(lift_cond_ensure(&g_vo_async_cv,&g_vo_async_cv_init));
  lift_mutex_unlock(&g_vo_lock);
@@ -449,11 +472,11 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
         vo.async_inflight++;
         vo.async_early_notify=early;   /* telemetry only: last admit; never read for control flow */
 #if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
-        vo.async_cp_admitted++;
+        __atomic_store_n(&vo.async_cp_admitted,vo.async_cp_admitted+1,__ATOMIC_RELAXED);
         p.early_notify=early;          /* T4091: this request completes with its own decision */
 #endif
-        if(index>=0){vo.async_inflight_mask|=(1u<<(unsigned)index);label_set(index,1);}
-        vo.flip_pending_num++;vo.gc_queue_num++;
+        if(index>=0){__atomic_store_n(&vo.async_inflight_mask,vo.async_inflight_mask|(1u<<(unsigned)index),__ATOMIC_RELAXED);label_set(index,1);}
+        __atomic_store_n(&vo.flip_pending_num,vo.flip_pending_num+1,__ATOMIC_RELAXED);vo.gc_queue_num++;
         lift_mutex_unlock(&g_vo_lock);lift_sync_assert_unlocked();
 #ifdef __SWITCH__
         { extern void lift_overlay_present(uint64_t); lift_overlay_present(vo_now_ns()); }
@@ -474,10 +497,10 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
         if(rc){
             if(vo.async_inflight>0)vo.async_inflight--;
 #if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
-            if(vo.async_cp_admitted>vo.async_cp_completed)vo.async_cp_admitted--;
+            if(vo.async_cp_admitted>vo.async_cp_completed)__atomic_store_n(&vo.async_cp_admitted,vo.async_cp_admitted-1,__ATOMIC_RELAXED);
 #endif
-            if(index>=0){vo.async_inflight_mask&=~(1u<<(unsigned)index);label_set(index,0);}
-            if(vo.flip_pending_num>0)vo.flip_pending_num--;
+            if(index>=0){__atomic_store_n(&vo.async_inflight_mask,vo.async_inflight_mask&~(1u<<(unsigned)index),__ATOMIC_RELAXED);label_set(index,0);}
+            if(vo.flip_pending_num>0)__atomic_store_n(&vo.flip_pending_num,vo.flip_pending_num-1,__ATOMIC_RELAXED);
             if(vo.gc_queue_num>0)vo.gc_queue_num--;
             return VO_E_INVALID_VALUE;
         }
@@ -501,8 +524,8 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
                  * cpypwn/bloodborne-ounce@5e5806cd (gnmdriver.cpp:182-217, GPLv2)
                  * and shadPS4. Arm the gate for frame N+1 before waking it with
                  * VO_EV_FLIP so the first K=2 submits overlap frame N's CP. */
-                vo.submits_since_early_flip=0;
-                vo.early_flip_target=vo.async_cp_admitted;
+                __atomic_store_n(&vo.submits_since_early_flip,0u,__ATOMIC_RELAXED);
+                __atomic_store_n(&vo.early_flip_target,vo.async_cp_admitted,__ATOMIC_RELAXED);
 #if LIFT_PRESENT_TRACE
                 uint64_t opt_frame=vo.flip_count+1;
 #endif
@@ -514,7 +537,7 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
             }
 #else
             if(!async_failed){
-                vo.submit_tsc=p.submit_tsc;vo.flip_count++;present_frame_advance();
+                vo.submit_tsc=p.submit_tsc;__atomic_store_n(&vo.flip_count,vo.flip_count+1,__ATOMIC_RELAXED);present_frame_advance();
                 vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
                 vo.flip_arg=arg;vo.current_buffer=index;
 #if LIFT_PRESENT_TRACE
@@ -683,12 +706,15 @@ void lift_videoout_wait_previous_frame_at_submit(void) {
         lift_overlap_event(OV_VO_END, 0);
     }
     if (vo.open && !async_failed && vo.async_cp_completed < vo.early_flip_target) {
-        if (++vo.submits_since_early_flip > LIFT_EARLY_FLIP_SUBMIT_AHEAD) {
+        uint32_t ahead = vo.submits_since_early_flip + 1u;
+        __atomic_store_n(&vo.submits_since_early_flip, ahead, __ATOMIC_RELAXED);
+        if (ahead > LIFT_EARLY_FLIP_SUBMIT_AHEAD) {
             int waited = 0;
             LiftMainWaitsScope mw = {0};
             while (vo.open && !async_failed && vo.async_cp_completed < vo.early_flip_target) {
                 if (!waited) {
                     waited = 1;
+                    __atomic_store_n(&vo_wait_prev_blocked, 1ull, __ATOMIC_RELAXED);
                     lift_overlap_dependency(OV_DRAIN_BEGIN);
                     lift_main_waits_enter(&mw, LIFT_MW_VO);
                 }
@@ -696,6 +722,7 @@ void lift_videoout_wait_previous_frame_at_submit(void) {
                                   &g_vo_lock, UINT64_MAX);
             }
             if (waited) {
+                __atomic_store_n(&vo_wait_prev_blocked, 0ull, __ATOMIC_RELAXED);
                 lift_main_waits_leave(&mw);
                 lift_overlap_event(OV_DRAIN_END, 0);
             }

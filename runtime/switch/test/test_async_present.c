@@ -26,6 +26,7 @@ uint64_t lift_videoout_test_tsc(void) { return 0x1234ull; }
 extern int lift_videoout_test_early_override;   /* T4091 host seam in lift_videoout.c */
 #if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
 void lift_videoout_wait_previous_frame_at_submit(void);
+void lift_videoout_watchdog_snapshot(uint64_t out[8]);
 #endif
 
 uint8_t *guest;
@@ -191,6 +192,270 @@ static void *close_worker(void *arg) {
     CloseArgs *st = (CloseArgs *)arg;
     st->rc = vo_call("sceVideoOutClose", st->handle, 0, 0, 0, 0, 0, 0);
     return NULL;
+}
+
+typedef struct {
+    uint64_t wait_cmd_addr;
+    uint64_t gen;
+} P98CpJob;
+
+static pthread_mutex_t p98_mu = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t p98_cv = PTHREAD_COND_INITIALIZER;
+static int p98_cp_mode;
+static int p98_cp_stop;
+static int p98_hold_cp_done;
+static int p98_render_waiting_hold;
+static uint64_t p98_submit_gen;
+static uint64_t p98_cp_completed_gen;
+static P98CpJob p98_jobs[64];
+static unsigned p98_q_head, p98_q_tail, p98_q_count;
+static atomic_int p98_cp_wait_timed_out;
+
+uint64_t lift_vc_presentation_generation(void) {
+    return __atomic_load_n(&p98_submit_gen, __ATOMIC_ACQUIRE);
+}
+
+void lift_render_flip_at_gen(int32_t index, int64_t arg, uint64_t addr, uint64_t wait_gen) {
+    if (!__atomic_load_n(&p98_cp_mode, __ATOMIC_ACQUIRE)) {
+        lift_render_flip_at(index, arg, addr);
+        return;
+    }
+    (void)index;
+    (void)arg;
+    (void)addr;
+    lift_async_present_handoff();
+    pthread_mutex_lock(&p98_mu);
+    if (wait_gen != UINT64_MAX) {
+        while (p98_cp_completed_gen < wait_gen && !p98_cp_stop) {
+            pthread_cond_wait(&p98_cv, &p98_mu);
+        }
+    }
+    p98_render_waiting_hold = 1;
+    pthread_cond_broadcast(&p98_cv);
+    while (p98_hold_cp_done && !p98_cp_stop) {
+        pthread_cond_wait(&p98_cv, &p98_mu);
+    }
+    p98_render_waiting_hold = 0;
+    pthread_mutex_unlock(&p98_mu);
+    lift_async_present_complete_flip();
+}
+
+static void *p98_cp_worker(void *unused) {
+    (void)unused;
+    for (;;) {
+        pthread_mutex_lock(&p98_mu);
+        while (p98_q_count == 0 && !p98_cp_stop) {
+            pthread_cond_wait(&p98_cv, &p98_mu);
+        }
+        if (p98_q_count == 0 && p98_cp_stop) {
+            pthread_mutex_unlock(&p98_mu);
+            break;
+        }
+        P98CpJob job = p98_jobs[p98_q_head];
+        p98_q_head = (p98_q_head + 1u) % 64u;
+        p98_q_count--;
+        pthread_mutex_unlock(&p98_mu);
+
+        if (job.wait_cmd_addr) {
+            assert(g32(job.wait_cmd_addr + 0) == 0xC0053C00u);
+            assert(g32(job.wait_cmd_addr + 4) == 0x13u);
+            uint64_t laddr = ((uint64_t)g32(job.wait_cmd_addr + 12) << 32) |
+                             (uint64_t)g32(job.wait_cmd_addr + 8);
+            uint32_t ref = g32(job.wait_cmd_addr + 16);
+            uint32_t mask = g32(job.wait_cmd_addr + 20);
+            int satisfied = 0;
+            for (int ms = 0; ms < 250; ms++) {
+                uint32_t v = __atomic_load_n((uint32_t *)(void *)(guest + laddr), __ATOMIC_ACQUIRE);
+                if ((v & mask) == ref) {
+                    satisfied = 1;
+                    break;
+                }
+                pthread_mutex_lock(&p98_mu);
+                int stop = p98_cp_stop;
+                pthread_mutex_unlock(&p98_mu);
+                if (stop) break;
+                usleep(1000);
+            }
+            if (!satisfied) atomic_store(&p98_cp_wait_timed_out, 1);
+        }
+
+        pthread_mutex_lock(&p98_mu);
+        if (job.gen > p98_cp_completed_gen) p98_cp_completed_gen = job.gen;
+        pthread_cond_broadcast(&p98_cv);
+        pthread_mutex_unlock(&p98_mu);
+    }
+    return NULL;
+}
+
+static uint64_t p98_submit_cmd(uint64_t wait_cmd_addr) {
+    lift_videoout_wait_previous_frame_at_submit();
+    pthread_mutex_lock(&p98_mu);
+    uint64_t gen = p98_submit_gen + 1ull;
+    __atomic_store_n(&p98_submit_gen, gen, __ATOMIC_RELEASE);
+    assert(p98_q_count < 64u);
+    p98_jobs[p98_q_tail] = (P98CpJob){.wait_cmd_addr = wait_cmd_addr, .gen = gen};
+    p98_q_tail = (p98_q_tail + 1u) % 64u;
+    p98_q_count++;
+    pthread_cond_broadcast(&p98_cv);
+    pthread_mutex_unlock(&p98_mu);
+    return gen;
+}
+
+static void p98_wait_cp_gen(uint64_t target) {
+    pthread_mutex_lock(&p98_mu);
+    while (p98_cp_completed_gen < target && !p98_cp_stop) {
+        pthread_cond_wait(&p98_cv, &p98_mu);
+    }
+    pthread_mutex_unlock(&p98_mu);
+}
+
+static void test_p98_first_flip_for_buf_count(int buf_count) {
+    const uint64_t ATTR = 0x11000, ADDRS = 0x12000, STATUS = 0x13000, OUT = 0x14000;
+    s32(ATTR + 0, 0x80000000u);
+    s32(ATTR + 12, 1920);
+    s32(ATTR + 16, 1080);
+    s32(ATTR + 20, 1920);
+    for (int i = 0; i < buf_count; i++) {
+        s64(ADDRS + 8ull * (unsigned)i, 0xb520000ull + (uint64_t)i * 1920ull * 1080ull * 4ull);
+    }
+    uint64_t h = vo_call("sceVideoOutOpen", 0xff, 0, 0, 0, 0, 0, 0);
+    assert(h == 1);
+    assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, (uint64_t)buf_count, ATTR, 0, 0) == 0);
+    assert(vo_call("sceVideoOutGetBufferLabelAddress", h, OUT, 0, 0, 0, 0, 0) == 16);
+    uint64_t labels = g64(OUT);
+
+    /* (i) 14 submit()s before the first vo_flip: 0 blocks and early_flip_target == 0. */
+    uint64_t snap[8] = {0};
+    uint64_t last_gen = 0;
+    for (int s = 0; s < 14; s++) last_gen = p98_submit_cmd(0);
+    p98_wait_cp_gen(last_gen);
+    lift_videoout_watchdog_snapshot(snap);
+    assert(snap[2] == 0); /* early_flip_target == 0 */
+    assert(snap[7] == 0); /* wait_prev_blocked == 0 */
+
+    /* (ii) 1st vo_flip(buf=0): VO_EV_FLIP arrives early while GetFlipStatus stays
+     * truthful (flip_count==0, flip_pending_num==1) and labels[0]==1 before async_cp_done. */
+    pthread_mutex_lock(&p98_mu);
+    p98_hold_cp_done = 1;
+    p98_render_waiting_hold = 0;
+    pthread_mutex_unlock(&p98_mu);
+    atomic_store(&flip_events, 0);
+
+    assert(vo_call("sceVideoOutSubmitFlip", h, 0, 1, (uint64_t)(900 + buf_count), 0, 0, 0) == VO_OK);
+    assert(atomic_load(&flip_events) == 1);
+
+    pthread_mutex_lock(&p98_mu);
+    while (!p98_render_waiting_hold && !p98_cp_stop) pthread_cond_wait(&p98_cv, &p98_mu);
+    pthread_mutex_unlock(&p98_mu);
+
+    assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
+    assert(g64(STATUS + 0) == 0);
+    assert(g32(STATUS + 52) == 1);
+    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 1);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 1);
+
+    /* After VO_EV_FLIP, exactly 2 submits pass and the 3rd blocks until async_cp_done. */
+    (void)p98_submit_cmd(0);
+    (void)p98_submit_cmd(0);
+
+    SubmitGateArgs gate = {0};
+    pthread_t gate_tid;
+    assert(pthread_create(&gate_tid, NULL, submit_gate_worker, &gate) == 0);
+    while (!atomic_load(&gate.entered)) usleep(100);
+    usleep(15000);
+    assert(atomic_load(&gate.done) == 0);
+    lift_videoout_watchdog_snapshot(snap);
+    assert(snap[7] == 1); /* wait_prev_blocked == 1 */
+
+    pthread_mutex_lock(&p98_mu);
+    p98_hold_cp_done = 0;
+    pthread_cond_broadcast(&p98_cv);
+    pthread_mutex_unlock(&p98_mu);
+
+    assert(pthread_join(gate_tid, NULL) == 0);
+    assert(atomic_load(&gate.done) == 1);
+    assert(vo_call("sceVideoOutSubmitChangeBufferAttribute", h, 0, ATTR, 0, 0, 0, 0) == VO_OK);
+    assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
+    assert(g64(STATUS + 0) == 1);
+    assert(g32(STATUS + 52) == 0);
+    assert(vo_call("sceVideoOutClose", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+}
+
+static void test_p98_boot_sequence(void) {
+    pthread_mutex_lock(&p98_mu);
+    p98_cp_stop = 0;
+    p98_hold_cp_done = 0;
+    p98_render_waiting_hold = 0;
+    p98_submit_gen = 0;
+    p98_cp_completed_gen = 0;
+    p98_q_head = p98_q_tail = p98_q_count = 0;
+    pthread_mutex_unlock(&p98_mu);
+    atomic_store(&p98_cp_wait_timed_out, 0);
+    __atomic_store_n(&p98_cp_mode, 1, __ATOMIC_RELEASE);
+
+    pthread_t cp_tid;
+    assert(pthread_create(&cp_tid, NULL, p98_cp_worker, NULL) == 0);
+
+    test_p98_first_flip_for_buf_count(2);
+    test_p98_first_flip_for_buf_count(3);
+
+    /* (iii) Frame 1 + Frame 2 with sceGnmInsertWaitFlipDone(buf=0) + GetFlipStatus/IsFlipPending polling. */
+    const uint64_t ATTR = 0x11000, ADDRS = 0x12000, STATUS = 0x13000, OUT = 0x14000;
+    const uint64_t CMD1 = 0x15000, CMD2 = 0x15100;
+    s32(ATTR + 0, 0x80000000u);
+    s32(ATTR + 12, 1920);
+    s32(ATTR + 16, 1080);
+    s32(ATTR + 20, 1920);
+    s64(ADDRS + 0, 0xb520000ull);
+    s64(ADDRS + 8, 0xb520000ull + 1920ull * 1080ull * 4ull);
+
+    uint64_t h = vo_call("sceVideoOutOpen", 0xff, 0, 0, 0, 0, 0, 0);
+    assert(h == 1);
+    assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 2, ATTR, 0, 0) == 0);
+    assert(vo_call("sceVideoOutGetBufferLabelAddress", h, OUT, 0, 0, 0, 0, 0) == 16);
+    uint64_t labels = g64(OUT);
+
+    /* Frame 1: WaitFlipDone(buf=0) passes (labels[0]==0), then vo_flip(buf=0) -> VO_EV_FLIP. */
+    assert(vo_call("sceGnmInsertWaitFlipDone", CMD1, 7, h, 0, 0, 0, 0) == 0);
+    (void)p98_submit_cmd(CMD1);
+    assert(vo_call("sceVideoOutSubmitFlip", h, 0, 1, 1001, 0, 0, 0) == VO_OK);
+
+    int f1_done = 0;
+    for (int ms = 0; ms < 500; ms++) {
+        assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
+        uint64_t pend = vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0);
+        if (pend == 0 && g64(STATUS + 0) == 1) {
+            f1_done = 1;
+            break;
+        }
+        usleep(1000);
+    }
+    assert(f1_done);
+    uint64_t label0_after_f1 = __atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE);
+
+    /* Frame 2: WaitFlipDone(buf=0) submitted before Frame 2's vo_flip(buf=1) while polling status.
+     * Under T4170, labels[0] stays 1 until Frame 2's async_cp_done(1), creating a circular deadlock
+     * between CP (waiting on labels[0]==0) and present worker (waiting on Frame 2's CP ticket). */
+    assert(vo_call("sceGnmInsertWaitFlipDone", CMD2, 7, h, 0, 0, 0, 0) == 0);
+    (void)p98_submit_cmd(CMD2);
+    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 0);
+    assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
+    assert(g64(STATUS + 0) == 1);
+    assert(vo_call("sceVideoOutSubmitFlip", h, 1, 1, 1002, 0, 0, 0) == VO_OK);
+    assert(vo_call("sceVideoOutSubmitChangeBufferAttribute", h, 0, ATTR, 0, 0, 0, 0) == VO_OK);
+
+    int deadlocked = atomic_load(&p98_cp_wait_timed_out);
+    printf("OBSERVE p98_t4170_wait_flip_done label0_after_f1=%llu cp_wait_timed_out=%d\n",
+           (unsigned long long)label0_after_f1, deadlocked);
+    assert(vo_call("sceVideoOutClose", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+
+    pthread_mutex_lock(&p98_mu);
+    p98_cp_stop = 1;
+    pthread_cond_broadcast(&p98_cv);
+    pthread_mutex_unlock(&p98_mu);
+    assert(pthread_join(cp_tid, NULL) == 0);
+    __atomic_store_n(&p98_cp_mode, 0, __ATOMIC_RELEASE);
+    puts("PASS test_p98_boot_sequence");
 }
 #endif
 
@@ -803,6 +1068,7 @@ static void test_async_overlap(void) {
         assert(vo_call("sceVideoOutClose", g_h, 0, 0, 0, 0, 0, 0) == VO_OK);
         puts("PASS test_wait_previous_frame_at_submit");
     }
+    test_p98_boot_sequence();
 #endif
 
     /* 6. Shutdown close + overlap dump clean. */
