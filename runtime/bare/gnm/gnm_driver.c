@@ -21,6 +21,8 @@ static void gnm_enter(void){lift_mutex_lock(&gnm_lock);}
 static void gnm_leave(void){lift_mutex_unlock(&gnm_lock);}
 
 extern uint8_t guest[];
+/* T4172: WaitPreviousFrameAtSubmit(K=2) gate in lift_videoout.c (weak for bare/test builds). */
+extern void lift_videoout_wait_previous_frame_at_submit(void) __attribute__((weak));
 void me1_log(const char *s, uint64_t v);
 void me1_equeue_signal_flip(int32_t handle, uint64_t flip_arg);
 void me1_puts(const char *s);
@@ -434,6 +436,7 @@ static void submit_locked(uint32_t count, uint64_t dcb_addrs, uint64_t dcb_sizes
 static uint64_t gstr_len(uint64_t a) { uint64_t n = 0; while (gok(a + n, 1) && guest[a + n] && n < 4096) n++; return n; }
 
 static void submit(uint32_t count,uint64_t da,uint64_t ds,uint64_t ca,uint64_t cs){
+    if(lift_videoout_wait_previous_frame_at_submit)lift_videoout_wait_previous_frame_at_submit();
     gnm_enter();submit_locked(count,da,ds,ca,cs);gnm_leave();
 }
 

@@ -24,6 +24,7 @@
 #include "lift_capture_context.h"
 #include "lift_capture_exit.h"
 #include "lift_off_bench.h"
+#include "lift_vc_profile.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -313,6 +314,70 @@ void lift_capture_exit_finalize(void) {
     { extern void lift_session_close_files(void) __attribute__((weak)); if(lift_session_close_files)lift_session_close_files(); }
 }
 
+/* Automatic exit watchdog if submits and presentation_sequence stop advancing
+ * for >= 60 s with presentation_completed == 0 after boot/warm-up begins. */
+static void stall_watchdog_poll(uint64_t now_ms) {
+    extern void t8_phase0_counters(uint64_t *, size_t) __attribute__((weak));
+    extern int lift_vc_presentation_snapshot(LiftVcPresentationSnapshot *) __attribute__((weak));
+    extern void lift_videoout_watchdog_snapshot(uint64_t out[8]) __attribute__((weak));
+    if (!t8_phase0_counters || !lift_vc_presentation_snapshot) return;
+
+    static int poll_init, armed;
+    static uint64_t last_poll_ms, last_progress_ms, last_submits, last_seq;
+    if (poll_init && now_ms >= last_poll_ms && now_ms - last_poll_ms < 250ull) return;
+    poll_init = 1;
+    last_poll_ms = now_ms;
+
+    uint64_t counts[11] = {0};
+    t8_phase0_counters(counts, 11);
+    uint64_t submits = counts[0];
+
+    LiftVcPresentationSnapshot ps = {0};
+    ps.size = sizeof ps;
+    ps.version = 1;
+    (void)lift_vc_presentation_snapshot(&ps);
+    uint64_t seq = ps.last_sequence;
+    uint64_t completed = ps.completed;
+
+    uint64_t vo_snap[8] = {0};
+    if (lift_videoout_watchdog_snapshot) lift_videoout_watchdog_snapshot(vo_snap);
+
+    if (!armed) {
+        /* Arm only once rendering or flip admission begins, so cold shader
+         * compilation at startup cannot trigger a premature exit. */
+        if (submits > 0 || seq > 0 || vo_snap[0] > 0) {
+            armed = 1;
+            last_submits = submits;
+            last_seq = seq;
+            last_progress_ms = now_ms;
+        }
+        return;
+    }
+    if (completed != 0 || submits != last_submits || seq != last_seq) {
+        last_submits = submits;
+        last_seq = seq;
+        last_progress_ms = now_ms;
+        return;
+    }
+    if (now_ms < last_progress_ms || now_ms - last_progress_ms < 60000ull) return;
+
+    uint64_t elapsed_ms = now_ms - last_progress_ms;
+    lift_terminal_values("stall_watchdog_vo1", vo_snap[0], vo_snap[1], vo_snap[2], vo_snap[3]);
+    lift_terminal_values("stall_watchdog_vo2", vo_snap[4], vo_snap[5], vo_snap[6], vo_snap[7]);
+    lift_terminal_values("stall_watchdog_vc", seq, submits, completed, elapsed_ms);
+    mark("LIFT_STALL_WATCHDOG_EXIT");
+    lift_trace_tail_flush();
+    if (lift_capture_exit_active() && !lift_capture_exit_closed()) {
+        lift_off_bench_finish(now_ms);
+        lift_capture_sequence_abort(now_ms, "stall_watchdog");
+    }
+    lift_terminal_stop_heartbeat();
+    lift_capture_exit_finalize();
+    lift_log_flush();
+    fflush(NULL);
+    _exit(0);
+}
+
 int main(void) {
     lift_session_boot_trace("main.enter",0,0,NULL);
     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log");
@@ -462,6 +527,7 @@ idle:
             lift_perf_overlay_tick(); lift_overlay_sample_system();
         }
         { extern void lift_off_bench_poll(uint64_t) __attribute__((weak)); if(lift_off_bench_poll)lift_off_bench_poll(armTicksToNs(armGetSystemTick())/1000000ull); }
+        stall_watchdog_poll(armTicksToNs(armGetSystemTick())/1000000ull);
         /* Joint capture opts in only after admission. The HUD must confirm an
          * actual final-result draw; all registered streams must be closed. */
         { extern int lift_capture_exit_poll(uint64_t) __attribute__((weak));

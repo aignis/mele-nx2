@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_DIR="${1:-/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t3969-async-munmap-drain}"
+REPO_DIR="${1:-$(cd "$(dirname "$0")/../.." && pwd)}"
 STAGE="/home/icasula/t3969-test"
 
 rm -rf "$STAGE"
@@ -57,18 +57,23 @@ for async_mode in 0 1; do
         "$STAGE/src/runtime/switch/source/lift_sync.c" \
         "$STAGE/src/runtime/switch/savedata/lift_savedata.c" \
         -o "$STAGE/build/test_async_munmap_drain_${async_mode}"
-    "$STAGE/build/test_async_munmap_drain_${async_mode}"
+    timeout 15s "$STAGE/build/test_async_munmap_drain_${async_mode}"
 
-    echo "[2/3] Running test_async_present (LIFT_EXPERIMENT_ASYNC_PRESENT=$async_mode)"
-    gcc -std=gnu11 -O2 -Wall -Wextra -Wno-unused-parameter -pthread \
-        -DLIFT_SYNC_CHECKS -DLIFT_VIDEOOUT_TEST -DLIFT_EXPERIMENT_ASYNC_PRESENT="$async_mode" \
-        "${INC[@]}" \
-        "$STAGE/src/runtime/switch/test/test_async_present.c" \
-        "$STAGE/src/runtime/switch/source/lift_async_present.c" \
-        "$STAGE/src/runtime/switch/source/lift_videoout.c" \
-        "$STAGE/src/runtime/switch/source/lift_sync.c" \
-        -o "$STAGE/build/test_async_present_${async_mode}"
-    "$STAGE/build/test_async_present_${async_mode}"
+    if [ "$async_mode" -eq 1 ]; then early_modes=(0 1); else early_modes=(0); fi
+    for early_mode in "${early_modes[@]}"; do
+        echo "[2/3] Running test_async_present (LIFT_EXPERIMENT_ASYNC_PRESENT=$async_mode EARLY_FLIP=$early_mode)"
+        gcc -std=gnu11 -O2 -Wall -Wextra -Wno-unused-parameter -pthread \
+            -DLIFT_SYNC_CHECKS -DLIFT_VIDEOOUT_TEST \
+            -DLIFT_EXPERIMENT_ASYNC_PRESENT="$async_mode" \
+            -DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP="$early_mode" \
+            "${INC[@]}" \
+            "$STAGE/src/runtime/switch/test/test_async_present.c" \
+            "$STAGE/src/runtime/switch/source/lift_async_present.c" \
+            "$STAGE/src/runtime/switch/source/lift_videoout.c" \
+            "$STAGE/src/runtime/switch/source/lift_sync.c" \
+            -o "$STAGE/build/test_async_present_${async_mode}_early${early_mode}"
+        timeout 15s "$STAGE/build/test_async_present_${async_mode}_early${early_mode}"
+    done
 done
 
 echo "[3/3] AArch64 object compile check on modified Switch TUs (no NRO)"

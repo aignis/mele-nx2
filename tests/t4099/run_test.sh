@@ -43,7 +43,7 @@ echo "[cpp] publication prefix (4 batches, watermark in the middle)"
 g++ -std=gnu++20 -O2 -Wall -Wextra -I"$STAGE/src/renderer/base133/layers/01" -I"$STAGE/src/runtime/switch/source" \
     "$STAGE/src/tests/t4099/test_publication_prefix.cpp" \
     -o "$STAGE/build/test_publication_prefix"
-"$STAGE/build/test_publication_prefix"
+timeout 15s "$STAGE/build/test_publication_prefix"
 
 for early in 0 1; do
     echo "[host] flip watermark with LIFT_EXPERIMENT_ASYNC_EARLY_FLIP=$early"
@@ -54,7 +54,7 @@ for early in 0 1; do
         "$STAGE/src/runtime/switch/source/lift_videoout.c" \
         "$STAGE/src/runtime/switch/source/lift_sync.c" \
         -o "$STAGE/build/test_flip_watermark_${early}"
-    "$STAGE/build/test_flip_watermark_${early}"
+    timeout 15s "$STAGE/build/test_flip_watermark_${early}"
 done
 
 echo "[obj] base $BASE_REV sources"
