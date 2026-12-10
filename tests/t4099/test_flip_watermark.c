@@ -62,6 +62,8 @@ static int captured;
 static int32_t cap_index[4];
 static uint64_t cap_gen[4];
 static int hold_first;
+static int submit1_started;
+static int submit1_done;
 
 void lift_render_flip_at(int32_t index, int64_t arg, uint64_t addr) {
     (void)arg; (void)addr;
@@ -113,6 +115,14 @@ static void release_first(void) {
     pthread_mutex_unlock(&cap_mu);
 }
 
+static void *submit1_worker(void *arg) {
+    (void)arg;
+    __atomic_store_n(&submit1_started, 1, __ATOMIC_RELEASE);
+    assert(vo_call("sceVideoOutSubmitFlip", 1, 1, 0, 2, 0, 0, 0) == VO_OK);
+    __atomic_store_n(&submit1_done, 1, __ATOMIC_RELEASE);
+    return NULL;
+}
+
 int main(void) {
     guest = (uint8_t *)calloc(1, 64ull * 1024ull * 1024ull);
     assert(guest);
@@ -135,12 +145,26 @@ int main(void) {
     assert(vo_call("sceVideoOutSubmitFlip", 1, 0, 0, 1, 0, 0, 0) == VO_OK);
     assert(wait_captured(1, 2000));
 
-    /* The guest submits more work afterwards: the counter advances to 42. */
+    /* The guest submits more work afterwards: the counter advances to 42.
+     * Under EARLY=1 (T4154), the 2nd uncompleted early flip blocks in vo_flip
+     * until request 0 completes CP, after freezing wait_generation=42 at admission. */
     test_generation = 42;
-    assert(vo_call("sceVideoOutSubmitFlip", 1, 1, 0, 2, 0, 0, 0) == VO_OK);
-    assert(wait_captured(1, 500));   /* worker still held: nothing new captured */
+    pthread_t s1_tid;
+    assert(pthread_create(&s1_tid, NULL, submit1_worker, NULL) == 0);
+    while (!__atomic_load_n(&submit1_started, __ATOMIC_ACQUIRE)) usleep(100);
+    usleep(50000);
+    pthread_mutex_lock(&cap_mu);
+    int cap_while_held = captured;
+    pthread_mutex_unlock(&cap_mu);
+    assert(cap_while_held == 1);     /* worker still held: nothing new captured */
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+    assert(__atomic_load_n(&submit1_done, __ATOMIC_ACQUIRE) == 0); /* T4154 caps lookahead to 1 */
+    test_generation = 99;            /* must not retroactively alter request 1's watermark */
+#endif
 
     release_first();
+    assert(pthread_join(s1_tid, NULL) == 0);
+    assert(__atomic_load_n(&submit1_done, __ATOMIC_ACQUIRE) == 1);
     assert(wait_captured(2, 2000));
 
     pthread_mutex_lock(&cap_mu);

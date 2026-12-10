@@ -206,6 +206,9 @@ int lift_videoout_label_pending(uint64_t addr) {
     lift_mutex_unlock(&g_vo_lock);if(pending)lift_overlap_label_dependency(addr);return pending;
 }
 
+static LiftCond g_vo_async_cv;
+static int g_vo_async_cv_init;
+
 static void reset_port(void) {
     uint64_t labels = vo.labels;
     memset(&vo, 0, sizeof vo);
@@ -305,7 +308,13 @@ static uint64_t vo_unregister(const uint64_t *a) {
     int32_t g = (int32_t)RSI;
     if (g < 0 || g >= VO_GROUPS || !vo.group_used[g]) return VO_E_INVALID_VALUE;
     vo.group_used[g] = 0;
-    for (int i = 0; i < VO_BUFFERS; i++) if (vo.slot_group[i] == g) vo.slot_group[i] = -1;
+    for (int i = 0; i < VO_BUFFERS; i++) if (vo.slot_group[i] == g) {
+        vo.slot_group[i] = -1;
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+        label_set(i, 0);
+        if (vo.prev_index == i) vo.prev_index = -1;
+#endif
+    }
     vo_recount_buffers();
     return VO_OK;
 }
@@ -337,8 +346,6 @@ static uint64_t vo_change_attr(const uint64_t *a) {
     return VO_OK;
 }
 
-static LiftCond g_vo_async_cv;
-static int g_vo_async_cv_init;
 static int async_failed;
 static void async_cp_done(const LiftAsyncPresent *p,int rc) {
  uint64_t frame=0;
@@ -350,9 +357,6 @@ static void async_cp_done(const LiftAsyncPresent *p,int rc) {
   * Compiled only with the experiment on so the OFF object is unchanged. */
 #if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
  const int early=p->early_notify;
-#else
- const int early=vo.async_early_notify;
-#endif
 #if LIFT_PRESENT_TRACE
  frame=vo.flip_count+1;
 #endif
@@ -365,13 +369,35 @@ static void async_cp_done(const LiftAsyncPresent *p,int rc) {
   vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
   vo.flip_arg=p->arg;vo.current_buffer=p->index;
   /* T4170: keep p->index occupied until the next flip completes (PS4 /
-   * bloodborne-ounce@5e5806cd driver.cpp:938-943); clear only prev_index. */
-  if(vo.prev_index!=-1 && !(vo.async_inflight_mask & (1u<<(unsigned)vo.prev_index)))label_set(vo.prev_index,0);
+   * bloodborne-ounce@5e5806cd driver.cpp:938-943); clear only prev_index.
+   * Clear p->index immediately when buf_count<=1 or flipping the same buffer. */
+  if(vo.prev_index!=-1 && vo.prev_index!=p->index && !(vo.async_inflight_mask & (1u<<(unsigned)vo.prev_index)))label_set(vo.prev_index,0);
+  if(p->index!=-1 && (vo.buf_count<=1 || vo.prev_index==p->index))label_set(p->index,0);
   vo.prev_index=p->index;
  }
-#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
  vo.async_cp_completed++;
  lift_cond_broadcast(lift_cond_ensure(&g_vo_async_cv,&g_vo_async_cv_init));
+#else
+ const int early=vo.async_early_notify;
+#if LIFT_PRESENT_TRACE
+ frame=vo.flip_count+(early?0:1);
+#endif
+ (void)frame;
+ if(!early){
+  if(vo.flip_pending_num>0)vo.flip_pending_num--;
+  if(vo.gc_queue_num>0)vo.gc_queue_num--;
+ }
+ if(rc){async_failed=rc;}
+ else {
+  if(!early){
+   vo.submit_tsc=p->submit_tsc;vo.flip_count++;present_frame_advance();
+   vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
+   vo.flip_arg=p->arg;vo.current_buffer=p->index;
+  }
+  if(vo.prev_index!=-1 && !(vo.async_inflight_mask & (1u<<(unsigned)vo.prev_index)))label_set(vo.prev_index,0);
+  if(p->index!=-1)label_set(p->index,0);
+  vo.prev_index=p->index;
+ }
 #endif
  lift_mutex_unlock(&g_vo_lock);
  PRESENT_TRACE("present_async_cp_done",p->slot,frame,p->index,(uint32_t)(int32_t)rc);
@@ -467,19 +493,16 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
             }
             if(early_waited){lift_main_waits_leave(&early_mw);lift_overlap_event(OV_DRAIN_END,0);}
             if(!port_ok((uint64_t)(uint32_t)handle))return VO_E_INVALID_HANDLE;
-#endif
             /* T4170: do not advance FlipStatus or drop pending counts here;
              * async_cp_done publishes real completion so GetFlipStatus/IsFlipPending
              * stay truthful while VO_EV_FLIP wakes the next frame early. */
             if(!async_failed){
-#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
                 /* T4172: WaitPreviousFrameAtSubmit(K=2) gate, adapted from
                  * cpypwn/bloodborne-ounce@5e5806cd (gnmdriver.cpp:182-217, GPLv2)
                  * and shadPS4. Arm the gate for frame N+1 before waking it with
                  * VO_EV_FLIP so the first K=2 submits overlap frame N's CP. */
                 vo.submits_since_early_flip=0;
                 vo.early_flip_target=vo.async_cp_admitted;
-#endif
 #if LIFT_PRESENT_TRACE
                 uint64_t opt_frame=vo.flip_count+1;
 #endif
@@ -489,6 +512,21 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
                 PRESENT_TRACE("present_flip_trigger_leave",PRESENT_SLOT(),opt_frame,handle,index);
                 lift_mutex_lock(&g_vo_lock);
             }
+#else
+            if(!async_failed){
+                vo.submit_tsc=p.submit_tsc;vo.flip_count++;present_frame_advance();
+                vo.flip_process_time=vo_now_ns()/1000u;vo.flip_tsc=vo_tsc();
+                vo.flip_arg=arg;vo.current_buffer=index;
+#if LIFT_PRESENT_TRACE
+                uint64_t opt_frame=vo.flip_count;
+#endif
+                lift_mutex_unlock(&g_vo_lock);lift_sync_assert_unlocked();
+                PRESENT_TRACE("present_flip_trigger_enter",PRESENT_SLOT(),opt_frame,handle,index);
+                lift_equeue_trigger_flip(handle,(uint64_t)arg);
+                PRESENT_TRACE("present_flip_trigger_leave",PRESENT_SLOT(),opt_frame,handle,index);
+                lift_mutex_lock(&g_vo_lock);
+            }
+#endif
         }
         return async_failed?VO_E_INVALID_VALUE:VO_OK;
     }
@@ -633,8 +671,8 @@ static int vo_gnm_unlocked(const char *name,const uint64_t *a,uint64_t *ret) {
 #ifndef LIFT_EARLY_FLIP_SUBMIT_AHEAD
 #define LIFT_EARLY_FLIP_SUBMIT_AHEAD 2u
 #endif
-void lift_videoout_wait_previous_frame_at_submit(void) {
 #if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+void lift_videoout_wait_previous_frame_at_submit(void) {
     if (!lift_async_present_enabled() || lift_vc_is_cp_thread()) return;
     if (!lift_mutex_try_lock(&g_vo_lock)) {
         lift_overlap_dependency(OV_VO_BEGIN);
@@ -664,8 +702,8 @@ void lift_videoout_wait_previous_frame_at_submit(void) {
         }
     }
     lift_mutex_unlock(&g_vo_lock);
-#endif
 }
+#endif
 
 static int seq(const char *n, const char *s) { return strcmp(n, s) == 0; }
 

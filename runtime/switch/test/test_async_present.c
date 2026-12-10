@@ -24,6 +24,9 @@
 int lift_videoout_dispatch(const char *name, const uint64_t *a, uint64_t *ret);
 uint64_t lift_videoout_test_tsc(void) { return 0x1234ull; }
 extern int lift_videoout_test_early_override;   /* T4091 host seam in lift_videoout.c */
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+void lift_videoout_wait_previous_frame_at_submit(void);
+#endif
 
 uint8_t *guest;
 static uint64_t heap_ptr = 0x100000ull;
@@ -150,6 +153,49 @@ static void *direct_submit_worker(void *arg) {
 
 typedef struct {
     uint64_t handle;
+    int32_t index;
+    int64_t arg;
+    atomic_int entered;
+    atomic_int done;
+    uint64_t rc;
+} SingleFlipArgs;
+
+static void *single_flip_worker(void *arg) {
+    SingleFlipArgs *st = (SingleFlipArgs *)arg;
+    atomic_store(&st->entered, 1);
+    st->rc = vo_call("sceVideoOutSubmitFlip", st->handle, (uint64_t)st->index, 1, (uint64_t)st->arg, 0, 0, 0);
+    atomic_store(&st->done, 1);
+    return NULL;
+}
+
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+typedef struct {
+    atomic_int entered;
+    atomic_int done;
+} SubmitGateArgs;
+
+static void *submit_gate_worker(void *arg) {
+    SubmitGateArgs *st = (SubmitGateArgs *)arg;
+    atomic_store(&st->entered, 1);
+    lift_videoout_wait_previous_frame_at_submit();
+    atomic_store(&st->done, 1);
+    return NULL;
+}
+
+typedef struct {
+    uint64_t handle;
+    uint64_t rc;
+} CloseArgs;
+
+static void *close_worker(void *arg) {
+    CloseArgs *st = (CloseArgs *)arg;
+    st->rc = vo_call("sceVideoOutClose", st->handle, 0, 0, 0, 0, 0, 0);
+    return NULL;
+}
+#endif
+
+typedef struct {
+    uint64_t handle;
     int fixed_index;
     atomic_int stop;
     atomic_int ok_flips;
@@ -227,8 +273,25 @@ static void test_early_notify_per_request(void) {
     pthread_mutex_unlock(&render_mu);
     assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 1);
 
-    /* B: decision forced to 1 while A (decision 0) is still in flight. */
+    /* B: decision forced to 1 while A (decision 0) is still in flight.
+     * Under EARLY_FLIP=1 (T4154), B waits for A's CP completion before returning. */
     lift_videoout_test_early_override = 1;
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+    SingleFlipArgs b_args = {.handle = h, .index = 1, .arg = 301};
+    pthread_t b_tid;
+    assert(pthread_create(&b_tid, NULL, single_flip_worker, &b_args) == 0);
+    while (!atomic_load(&b_args.entered)) usleep(100);
+    usleep(5000);
+    assert(atomic_load(&b_args.done) == 0);
+
+    pthread_mutex_lock(&render_mu);
+    hold_render = 0;
+    pthread_cond_broadcast(&render_cv);
+    pthread_mutex_unlock(&render_mu);
+    assert(pthread_join(b_tid, NULL) == 0);
+    assert(b_args.rc == VO_OK);
+    lift_videoout_test_early_override = -1;
+#else
     assert(vo_call("sceVideoOutSubmitFlip", h, 1, 1, 301, 0, 0, 0) == VO_OK);
     lift_videoout_test_early_override = -1;
 
@@ -236,6 +299,7 @@ static void test_early_notify_per_request(void) {
     hold_render = 0;
     pthread_cond_broadcast(&render_cv);
     pthread_mutex_unlock(&render_mu);
+#endif
 
     /* Drain both presents and check each one advanced status/events exactly once. */
     assert(vo_call("sceVideoOutSubmitChangeBufferAttribute", h, 0, ATTR, 0, 0, 0, 0) == VO_OK);
@@ -244,16 +308,20 @@ static void test_early_notify_per_request(void) {
     assert(g32(STATUS + 48) == 0 && g32(STATUS + 52) == 0);
     assert(atomic_load(&flip_events) == 2);
 #if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
-    assert(g32(STATUS + 56) == 0);                    /* A's completion is the last status write */
-    assert(atomic_load(&last_event_arg) == 300);      /* A's deferred VO_EV_FLIP arrived */
+    /* T4170: FlipStatus advances in async_cp_done, so B completes last and label[1]
+     * stays retained until the next flip or sceVideoOutUnregisterBuffers. */
+    assert(g32(STATUS + 56) == 1);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 1);
 #else
     assert(g32(STATUS + 56) == 1);                    /* B completes last */
     assert(atomic_load(&last_event_arg) == 301);
-#endif
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 0);
+#endif
 
     assert(vo_call("sceVideoOutUnregisterBuffers", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 0);
     assert(vo_call("sceVideoOutClose", h, 0, 0, 0, 0, 0, 0) == VO_OK);
     puts("PASS test_early_notify_per_request");
 }
@@ -366,28 +434,93 @@ static void test_async_overlap(void) {
     pthread_mutex_unlock(&render_mu);
 
     assert(vo_call("sceVideoOutSubmitFlip", h, 0, 1, 100, 0, 0, 0) == VO_OK);
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+    pthread_mutex_lock(&render_mu);
+    while (render_entered == before_enter) pthread_cond_wait(&render_cv, &render_mu);
+    pthread_mutex_unlock(&render_mu);
+
+    /* Honest T4170: VO_EV_FLIP(100) fired at admission, while FlipStatus stays pending
+     * until async_cp_done. T4154 caps lookahead so SubmitFlip(1) blocks until 0 finishes CP. */
+    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 1);
+    assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
+    assert(g64(STATUS + 0) == ps4_base_flips);
+    assert(g32(STATUS + 48) == 1 && g32(STATUS + 52) == 1);
+    assert(atomic_load(&flip_events) == 1);
+    assert(atomic_load(&last_event_arg) == 100);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 1);
+
+    SingleFlipArgs flip1 = {.handle = h, .index = 1, .arg = 101};
+    pthread_t flip1_tid;
+    assert(pthread_create(&flip1_tid, NULL, single_flip_worker, &flip1) == 0);
+    while (!atomic_load(&flip1.entered)) usleep(100);
+    usleep(5000);
+    assert(atomic_load(&flip1.done) == 0);
+    assert(atomic_load(&flip_events) == 1);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 1);
+
+    /* Complete wait_pending(0) only, keeping output_buffer(0) held:
+     * async_cp_done(0) updates FlipStatus, unblocks SubmitFlip(1), and keeps label[0]==1
+     * because prev_index was -1 (T4170). */
+    pthread_mutex_lock(&render_mu);
+    hold_render = 0;
+    pthread_cond_broadcast(&render_cv);
+    while (wait_pending_done == wp_before) pthread_cond_wait(&render_cv, &render_mu);
+    hold_render = 1;
+    pthread_mutex_unlock(&render_mu);
+
+    assert(pthread_join(flip1_tid, NULL) == 0);
+    assert(flip1.rc == VO_OK);
+    assert(atomic_load(&flip_events) == 2);
+    assert(atomic_load(&last_event_arg) == 101);
+    assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
+    assert(g64(STATUS + 0) == ps4_base_flips + 1);
+    assert(g32(STATUS + 48) == 1 && g32(STATUS + 52) == 1);
+    assert(g32(STATUS + 56) == 0);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 1);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 1);
+
+    /* Submitting index 0 again blocks on inflight/T4154 until output_buffer(0) and wait_pending(1) finish. */
+    FlipHammerArgs single = {.handle = h, .fixed_index = 0};
+    atomic_store(&single.stop, 0);
+    pthread_t bp_flip_tid;
+    assert(pthread_create(&bp_flip_tid, NULL, flip_hammer_worker, &single) == 0);
+    usleep(5000);
+    assert(atomic_load(&single.ok_flips) == 0);
+
+    pthread_mutex_lock(&render_mu);
+    hold_output = 0;
+    pthread_cond_broadcast(&render_cv);
+    pthread_mutex_unlock(&render_mu);
+    usleep(3000);
+    assert(atomic_load(&single.ok_flips) == 0); /* frame 1 still in wait_pending -> T4154 holds frame 2 */
+
+    /* Release frame 1 wait_pending: async_cp_done(1) clears label[0]=0 and unblocks single. */
+    pthread_mutex_lock(&render_mu);
+    hold_render = 0;
+    use_split_complete = 0;
+    pthread_cond_broadcast(&render_cv);
+    pthread_mutex_unlock(&render_mu);
+    while (atomic_load(&single.ok_flips) < 1) usleep(200);
+    assert(atomic_load(&flip_events) >= 3);
+
+    atomic_store(&single.stop, 1);
+    assert(pthread_join(bp_flip_tid, NULL) == 0);
+    assert(atomic_load(&single.err_flips) == 0);
+
+    assert(vo_call("sceVideoOutSubmitChangeBufferAttribute", h, 0, ATTR, 0, 0, 0, 0) == VO_OK);
+    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 0);
+#else
     assert(vo_call("sceVideoOutSubmitFlip", h, 1, 1, 101, 0, 0, 0) == VO_OK);
     pthread_mutex_lock(&render_mu);
     while (render_entered == before_enter) pthread_cond_wait(&render_cv, &render_mu);
     pthread_mutex_unlock(&render_mu);
 
-#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
-    /* Both 0 and 1 queued cleanly; VO_EV_FLIP & status already updated at admission while labels stay 1. */
-    assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 0);
-    assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
-    assert(g64(STATUS + 0) == ps4_base_flips + 2);
-    assert(g32(STATUS + 48) == 0 && g32(STATUS + 52) == 0);
-    assert(g32(STATUS + 56) == 1);
-    assert(atomic_load(&flip_events) == 2);
-    assert(atomic_load(&last_event_arg) == 101);
-#else
     /* Both 0 and 1 queued cleanly; wait_pending(0) has NOT finished yet. */
     assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 2);
     assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
     assert(g64(STATUS + 0) == ps4_base_flips);
     assert(g32(STATUS + 48) == 2 && g32(STATUS + 52) == 2);
     assert(atomic_load(&flip_events) == 0);
-#endif
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 1);
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 1);
 
@@ -398,11 +531,10 @@ static void test_async_overlap(void) {
     assert(pthread_create(&bp_flip_tid, NULL, flip_hammer_worker, &single) == 0);
     usleep(5000);
     assert(atomic_load(&single.ok_flips) == 0);
-    assert(atomic_load(&flip_events) == (LIFT_EXPERIMENT_ASYNC_EARLY_FLIP ? 2 : 0));
+    assert(atomic_load(&flip_events) == 0);
 
     /* Complete wait_pending(0) only, keeping output_buffer(0) held:
      * Variant A (EARLY_FLIP=0): VO_EV_FLIP(0), flip_count++, flip_pending_num-- (2->1), label 0 -> 0 happen immediately.
-     * Variant B (EARLY_FLIP=1): label 0 -> 0 happens immediately without duplicate VO_EV_FLIP or flip_count change.
      * In both variants, flip_hammer_worker (index 0 / queue full) remains blocked until output_buffer(0) finishes. */
     pthread_mutex_lock(&render_mu);
     hold_render = 0;
@@ -412,19 +544,11 @@ static void test_async_overlap(void) {
     pthread_mutex_unlock(&render_mu);
 
     usleep(2000);
-#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
-    assert(atomic_load(&flip_events) == 2);
-    assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
-    assert(g64(STATUS + 0) == ps4_base_flips + 2);
-    assert(g32(STATUS + 48) == 0 && g32(STATUS + 52) == 0);
-    assert(g32(STATUS + 56) == 1);
-#else
     assert(atomic_load(&flip_events) == 1);
     assert(atomic_load(&last_event_arg) == 100);
     assert(vo_call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0, 0, 0) == VO_OK);
     assert(g64(STATUS + 0) == ps4_base_flips + 1);
     assert(g32(STATUS + 48) == 1 && g32(STATUS + 52) == 1);
-#endif
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 1);
     assert(atomic_load(&single.ok_flips) == 0);
@@ -435,11 +559,7 @@ static void test_async_overlap(void) {
     pthread_cond_broadcast(&render_cv);
     pthread_mutex_unlock(&render_mu);
     while (atomic_load(&single.ok_flips) < 1) usleep(200);
-#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
-    assert(atomic_load(&flip_events) >= 3);
-#else
     assert(atomic_load(&flip_events) == 1);
-#endif
 
     /* Release remaining work cleanly and drain. */
     atomic_store(&single.stop, 1);
@@ -458,10 +578,13 @@ static void test_async_overlap(void) {
     assert(vo_call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0, 0, 0) == 0);
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 0);
+#endif
 
     /* 2c. buf_count == 3: queue has room (2 < 3), yet repeated SubmitFlip(0) drains while 0 is active,
      * whereas SubmitFlip(2) enqueues without blocking. */
     assert(vo_call("sceVideoOutUnregisterBuffers", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 0);
     s64(ADDRS + 16, 0xb520000 + 2 * 1920ull * 1080 * 4);
     assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 3, ATTR, 0, 0) == 0);
     atomic_store(&flip_events, 0);
@@ -473,11 +596,36 @@ static void test_async_overlap(void) {
     pthread_mutex_unlock(&render_mu);
 
     assert(vo_call("sceVideoOutSubmitFlip", h, 0, 1, 200, 0, 0, 0) == VO_OK);
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+    pthread_mutex_lock(&render_mu);
+    while (render_entered == before_enter) pthread_cond_wait(&render_cv, &render_mu);
+    pthread_mutex_unlock(&render_mu);
+    assert(atomic_load(&flip_events) == 1);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 1);
+
+    SingleFlipArgs flip2 = {.handle = h, .index = 2, .arg = 201};
+    pthread_t flip2_tid;
+    assert(pthread_create(&flip2_tid, NULL, single_flip_worker, &flip2) == 0);
+    while (!atomic_load(&flip2.entered)) usleep(100);
+    usleep(5000);
+    assert(atomic_load(&flip2.done) == 0);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 16), __ATOMIC_ACQUIRE) == 1);
+
+    pthread_mutex_lock(&render_mu);
+    hold_render = 0;
+    pthread_cond_broadcast(&render_cv);
+    pthread_mutex_unlock(&render_mu);
+    assert(pthread_join(flip2_tid, NULL) == 0);
+    assert(flip2.rc == VO_OK);
+    assert(vo_call("sceVideoOutUnregisterBuffers", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 16), __ATOMIC_ACQUIRE) == 0);
+#else
     assert(vo_call("sceVideoOutSubmitFlip", h, 2, 1, 201, 0, 0, 0) == VO_OK);
     pthread_mutex_lock(&render_mu);
     while (render_entered == before_enter) pthread_cond_wait(&render_cv, &render_mu);
     pthread_mutex_unlock(&render_mu);
-    assert(atomic_load(&flip_events) == (LIFT_EXPERIMENT_ASYNC_EARLY_FLIP ? 2 : 0));
+    assert(atomic_load(&flip_events) == 0);
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 1);
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 16), __ATOMIC_ACQUIRE) == 1);
 
@@ -495,6 +643,7 @@ static void test_async_overlap(void) {
     assert(atomic_load(&same_idx.ok_flips) >= 1);
     assert(atomic_load(&same_idx.err_flips) == 0);
     assert(vo_call("sceVideoOutUnregisterBuffers", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+#endif
     assert(vo_call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 2, ATTR, 0, 0) == 0);
 
     /* 3. N=500 consecutive flips across SubmitFlip, SubmitEopFlip, and sceGnmSubmitAndFlipCommandBuffers. */
@@ -528,7 +677,12 @@ static void test_async_overlap(void) {
     assert(atomic_load(&flip_events) == 500);
     assert(atomic_load(&last_event_arg) == 2499);
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+    /* Last flip of N=500 was i=499 (buf=1), retained until UnregisterBuffers. */
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 1);
+#else
     assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 0);
+#endif
 
     /* 4. UnregisterBuffers under continuous flip load. */
     pthread_mutex_lock(&render_mu);
@@ -539,6 +693,8 @@ static void test_async_overlap(void) {
     assert(pthread_create(&hammer_tid, NULL, flip_hammer_worker, &unreg_args) == 0);
     while (atomic_load(&unreg_args.ok_flips) < 20) usleep(200);
     assert(vo_call("sceVideoOutUnregisterBuffers", h, 0, 0, 0, 0, 0, 0) == VO_OK);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels), __ATOMIC_ACQUIRE) == 0);
+    assert(__atomic_load_n((uint64_t *)(void *)(guest + labels + 8), __ATOMIC_ACQUIRE) == 0);
     /* Wait until hammer stops with VO_E_INVALID_INDEX (or stop if somehow missed). */
     assert(pthread_join(hammer_tid, NULL) == 0);
     assert(atomic_load(&unreg_args.ok_flips) >= 20);
@@ -564,6 +720,90 @@ static void test_async_overlap(void) {
 
     /* T4091: per-request early flag with two presents in flight (cap changes mid-flight). */
     test_early_notify_per_request();
+
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+    /* T4172: WaitPreviousFrameAtSubmit(K=2): submits 1 and 2 pass, submit 3 blocks
+     * until async_cp_done, and close/reset unblocks cleanly without stale state. */
+    {
+        uint64_t g_h = vo_call("sceVideoOutOpen", 0xff, 0, 0, 0, 0, 0, 0);
+        assert(g_h == 1);
+        assert(vo_call("sceVideoOutRegisterBuffers", g_h, 0, ADDRS, 2, ATTR, 0, 0) == 0);
+
+        pthread_mutex_lock(&render_mu);
+        hold_render = 1;
+        hold_output = 0;
+        use_split_complete = 0;
+        render_sleep_us = 0;
+        before_enter = render_entered;
+        pthread_mutex_unlock(&render_mu);
+
+        assert(vo_call("sceVideoOutSubmitFlip", g_h, 0, 1, 800, 0, 0, 0) == VO_OK);
+        pthread_mutex_lock(&render_mu);
+        while (render_entered == before_enter) pthread_cond_wait(&render_cv, &render_mu);
+        pthread_mutex_unlock(&render_mu);
+
+        /* Submits 1 and 2 pass immediately; submit 3 blocks until async_cp_done. */
+        lift_videoout_wait_previous_frame_at_submit();
+        lift_videoout_wait_previous_frame_at_submit();
+
+        SubmitGateArgs gate1 = {0};
+        pthread_t gate1_tid;
+        assert(pthread_create(&gate1_tid, NULL, submit_gate_worker, &gate1) == 0);
+        while (!atomic_load(&gate1.entered)) usleep(100);
+        usleep(10000);
+        assert(atomic_load(&gate1.done) == 0);
+
+        pthread_mutex_lock(&render_mu);
+        hold_render = 0;
+        pthread_cond_broadcast(&render_cv);
+        pthread_mutex_unlock(&render_mu);
+        assert(pthread_join(gate1_tid, NULL) == 0);
+        assert(atomic_load(&gate1.done) == 1);
+        assert(vo_call("sceVideoOutSubmitChangeBufferAttribute", g_h, 0, ATTR, 0, 0, 0, 0) == VO_OK);
+
+        /* Clean unblock and state reset on sceVideoOutClose. */
+        pthread_mutex_lock(&render_mu);
+        hold_render = 1;
+        before_enter = render_entered;
+        pthread_mutex_unlock(&render_mu);
+        assert(vo_call("sceVideoOutSubmitFlip", g_h, 1, 1, 801, 0, 0, 0) == VO_OK);
+        pthread_mutex_lock(&render_mu);
+        while (render_entered == before_enter) pthread_cond_wait(&render_cv, &render_mu);
+        pthread_mutex_unlock(&render_mu);
+
+        lift_videoout_wait_previous_frame_at_submit();
+        lift_videoout_wait_previous_frame_at_submit();
+
+        SubmitGateArgs gate2 = {0};
+        pthread_t gate2_tid;
+        assert(pthread_create(&gate2_tid, NULL, submit_gate_worker, &gate2) == 0);
+        while (!atomic_load(&gate2.entered)) usleep(100);
+        usleep(10000);
+        assert(atomic_load(&gate2.done) == 0);
+
+        CloseArgs cargs = {.handle = g_h, .rc = 0xdeadbeefull};
+        pthread_t close_tid;
+        assert(pthread_create(&close_tid, NULL, close_worker, &cargs) == 0);
+        usleep(5000);
+        pthread_mutex_lock(&render_mu);
+        hold_render = 0;
+        pthread_cond_broadcast(&render_cv);
+        pthread_mutex_unlock(&render_mu);
+        assert(pthread_join(close_tid, NULL) == 0);
+        assert(cargs.rc == VO_OK);
+        assert(pthread_join(gate2_tid, NULL) == 0);
+        assert(atomic_load(&gate2.done) == 1);
+
+        /* Closed port and freshly reopened port never block on stale target. */
+        lift_videoout_wait_previous_frame_at_submit();
+        g_h = vo_call("sceVideoOutOpen", 0xff, 0, 0, 0, 0, 0, 0);
+        assert(g_h == 1);
+        assert(vo_call("sceVideoOutRegisterBuffers", g_h, 0, ADDRS, 2, ATTR, 0, 0) == 0);
+        for (int s = 0; s < 5; s++) lift_videoout_wait_previous_frame_at_submit();
+        assert(vo_call("sceVideoOutClose", g_h, 0, 0, 0, 0, 0, 0) == VO_OK);
+        puts("PASS test_wait_previous_frame_at_submit");
+    }
+#endif
 
     /* 6. Shutdown close + overlap dump clean. */
     lift_async_present_close();
