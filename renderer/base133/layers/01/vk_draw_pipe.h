@@ -48,7 +48,7 @@ inline void PipeSpin() noexcept {
 inline u64 PipeTicks() noexcept {
 #if defined(__aarch64__)
     u64 ticks;
-    asm volatile("mrs %0, cntvct_el0" : "=r"(ticks));
+    asm volatile("mrs %0, cntpct_el0" : "=r"(ticks));
     return ticks;
 #elif defined(__x86_64__) || defined(_M_X64)
     return __rdtsc();
