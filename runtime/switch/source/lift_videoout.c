@@ -132,6 +132,9 @@ static struct {
     int32_t async_inflight;
     uint32_t async_inflight_mask;
     int32_t async_early_notify;
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+    uint64_t async_cp_admitted, async_cp_completed;
+#endif
     int32_t flip_rate;
     uint64_t t0_ns;
     /* FlipStatus */
@@ -364,6 +367,10 @@ static void async_cp_done(const LiftAsyncPresent *p,int rc) {
   if(p->index!=-1)label_set(p->index,0);
   vo.prev_index=p->index;
  }
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+ vo.async_cp_completed++;
+ lift_cond_broadcast(lift_cond_ensure(&g_vo_async_cv,&g_vo_async_cv_init));
+#endif
  lift_mutex_unlock(&g_vo_lock);
  PRESENT_TRACE("present_async_cp_done",p->slot,frame,p->index,(uint32_t)(int32_t)rc);
  if(!rc && !early){
@@ -414,6 +421,7 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
         vo.async_inflight++;
         vo.async_early_notify=early;   /* telemetry only: last admit; never read for control flow */
 #if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+        vo.async_cp_admitted++;
         p.early_notify=early;          /* T4091: this request completes with its own decision */
 #endif
         if(index>=0){vo.async_inflight_mask|=(1u<<(unsigned)index);label_set(index,1);}
@@ -437,12 +445,27 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
         lift_mutex_lock(&g_vo_lock);
         if(rc){
             if(vo.async_inflight>0)vo.async_inflight--;
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+            if(vo.async_cp_admitted>vo.async_cp_completed)vo.async_cp_admitted--;
+#endif
             if(index>=0){vo.async_inflight_mask&=~(1u<<(unsigned)index);label_set(index,0);}
             if(vo.flip_pending_num>0)vo.flip_pending_num--;
             if(vo.gc_queue_num>0)vo.gc_queue_num--;
             return VO_E_INVALID_VALUE;
         }
         if(early){
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+            /* T4154: cap early lookahead to at most 1 uncompleted flip in flight
+             * (completed >= admitted - 1), waiting for the previous CP completion
+             * before emitting the next early VO_EV_FLIP. */
+            int early_waited=0;LiftMainWaitsScope early_mw={0};
+            while(vo.async_cp_admitted>1 && vo.async_cp_completed<vo.async_cp_admitted-1 && !async_failed && port_ok((uint64_t)(uint32_t)handle)){
+                if(!early_waited){early_waited=1;lift_overlap_dependency(OV_DRAIN_BEGIN);lift_main_waits_enter(&early_mw,LIFT_MW_VO);}
+                lift_cond_wait_ns(lift_cond_ensure(&g_vo_async_cv,&g_vo_async_cv_init),&g_vo_lock,UINT64_MAX);
+            }
+            if(early_waited){lift_main_waits_leave(&early_mw);lift_overlap_event(OV_DRAIN_END,0);}
+            if(!port_ok((uint64_t)(uint32_t)handle))return VO_E_INVALID_HANDLE;
+#endif
             if(vo.flip_pending_num>0)vo.flip_pending_num--;
             if(vo.gc_queue_num>0)vo.gc_queue_num--;
             if(!async_failed){

@@ -1,6 +1,33 @@
 #include "lift_overlap.h"
 extern "C" void lift_async_present_handoff(void);
 extern "C" void lift_async_present_complete_flip(void) __attribute__((weak));
+#if !defined(LIFT_PRESENT_TRACE) && defined(T8_PRESENT_TRACE)
+#define LIFT_PRESENT_TRACE T8_PRESENT_TRACE
+#endif
+#ifndef LIFT_PRESENT_TRACE
+#define LIFT_PRESENT_TRACE 0
+#endif
+#if LIFT_PRESENT_TRACE
+extern "C" void lift_terminal_values(const char* event, uint64_t a, uint64_t b, uint64_t c,
+                                     uint64_t d) __attribute__((weak));
+extern "C" int me1_current_slot(void) __attribute__((weak));
+extern "C" int lift_async_present_slot(void) __attribute__((weak));
+extern "C" uint64_t lift_present_frame(void) __attribute__((weak));
+static uint32_t present_slot() {
+    int slot = me1_current_slot ? me1_current_slot() : -1;
+    if (slot < 0 && lift_async_present_slot) slot = lift_async_present_slot();
+    return slot < 0 ? UINT32_MAX : uint32_t(slot);
+}
+static uint64_t present_frame() { return lift_present_frame ? lift_present_frame() : 0; }
+#define PRESENT_TRACE(name, a, b, c, d)                                                    \
+    do {                                                                                   \
+        if (lift_terminal_values)                                                          \
+            lift_terminal_values((name), (uint64_t)(a), (uint64_t)(b), (uint64_t)(c),      \
+                                 (uint64_t)(d));                                           \
+    } while (0)
+#else
+#define PRESENT_TRACE(name, a, b, c, d) ((void)0)
+#endif
 #include "t2736_hooks.h"
 #include "t2004_owned_submit.h"
 #include "t3059_present.h"
@@ -578,7 +605,8 @@ extern "C" int lift_vc_register_buffers(uint32_t start,uint32_t count,const uint
 #endif // T8B_SUBMIT_TEST: the real entry point below is shared with the host fixture.
 extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,const LiftVcSpan* ccbs,uint32_t nc,
                                              LiftVcCapture capture,LiftVcRelease release,void* opaque){
- return invoke("submit_gfx",[&]{
+ PRESENT_TRACE("submit_enter",present_slot(),present_frame(),nd,nc);
+ const int rc=invoke("submit_gfx",[&]{
   auto& c=active();
 #ifndef T8B_SUBMIT_TEST
   apply_invalidations(c);
@@ -589,6 +617,8 @@ extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,con
   if(std::getenv("T413_REPLAY_DRAIN")){c.wait_pending();c.rasterizer->Finish();}
 #endif
  });
+ PRESENT_TRACE("submit_leave",present_slot(),present_frame(),nd,(uint32_t)rc);
+ return rc;
 }
 extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftVcSpan* ccbs,uint32_t nc){
  return lift_vc_submit_gfx_capture(dcbs,nd,ccbs,nc,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr);
@@ -639,9 +669,11 @@ extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait
     lock.reset();
     for(uint64_t ticket:tickets){
      lift_joint_wait(ticket);
+     PRESENT_TRACE("wait_ticket_enter",present_slot(),sequence,ticket,index);
      if(!measurement.WaitTicket(ticket,[&]{return gpu->WaitSubmitTicket(ticket);})){
       throw std::runtime_error("CP ticket did not complete; retain command owners");
      }
+     PRESENT_TRACE("wait_ticket_leave",present_slot(),sequence,ticket,index);
     }
     lock.emplace(api_mutex);
    }
@@ -659,6 +691,7 @@ extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait
    measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});
    c.pending.Retire(*c.gpu);
    measurement.stage=4;
+   PRESENT_TRACE("present_output_enter",present_slot(),sequence,index,present_frame());
    output_buffer(c,index,"present",true,&image_presented,&presentation_host_sequence);
   T3077::Frame();
   T2736::Emit(RV_FRAME);

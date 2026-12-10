@@ -23,6 +23,9 @@ extern "C" void lift_terminal_values(const char* event, uint64_t a, uint64_t b, 
 /* T4052: pipeline-creation checkpoints with slot and frame. OFF by default (macro
  * vanishes); rebuild with -DLIFT_PRESENT_TRACE=1 so a hang inside GetTilingPipeline
  * leaves present_pipeline_enter and no matching present_pipeline_leave in terminal.log. */
+#if !defined(LIFT_PRESENT_TRACE) && defined(T8_PRESENT_TRACE)
+#define LIFT_PRESENT_TRACE T8_PRESENT_TRACE
+#endif
 #ifndef LIFT_PRESENT_TRACE
 #define LIFT_PRESENT_TRACE 0
 #endif
@@ -314,6 +317,13 @@ TileManager::Result TileManager::DetileImage(vk::Buffer in_buffer, u32 in_offset
         __atomic_exchange_n(&t3754_thin1d8_detile_logged, 1, __ATOMIC_ACQ_REL) == 0;
 
     const auto cmdbuf = scheduler.CommandBuffer();
+#if LIFT_PRESENT_TRACE
+    const u32 pl_id = u32(info.tile_mode) * NUM_BPPS + std::bit_width(info.num_bits) - 4;
+    if (pl_id == 0x34) {
+        PRESENT_TRACE("detile_dispatch_enter", present_slot(), present_frame(), info.guest_size,
+                      pl_id);
+    }
+#endif
     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, GetTilingPipeline(info, false));
 
     const vk::DescriptorBufferInfo tiled_buffer_info{
@@ -367,6 +377,12 @@ TileManager::Result TileManager::DetileImage(vk::Buffer in_buffer, u32 in_offset
     const auto group_texels = 64 * texels_per_thread;
     const auto dim_x = (texels + group_texels - 1) / group_texels;
     cmdbuf.dispatch(dim_x, 1, 1);
+#if LIFT_PRESENT_TRACE
+    if (pl_id == 0x34) {
+        PRESENT_TRACE("detile_dispatch_leave", present_slot(), present_frame(), info.guest_size,
+                      dim_x);
+    }
+#endif
     if (trace_thin1d8_detile) {
         lift_terminal_values("t3754_thin1d8_dispatch_leave", info.guest_size, dim_x, 0, 0);
     }

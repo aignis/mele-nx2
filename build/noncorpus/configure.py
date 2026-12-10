@@ -29,7 +29,7 @@ def main():
     ap.add_argument('--overlap-diagnostic', action='store_true')
     ap.add_argument('--present-trace', action='store_true',
                     help='Add -DLIFT_PRESENT_TRACE=1 only to lift_videoout.c, '
-                         'lift_async_present.c and tile_manager.cpp')
+                         'lift_async_present.c, tile_manager.cpp and backend.cpp')
     ap.add_argument('--early-flip', action='store_true',
                     help='Add -DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1 only to lift_videoout.c')
     ap.add_argument('--cp-prof', choices=['on', 'off'], default='off',
@@ -112,7 +112,7 @@ def main():
         async_unit = a.variant in ('async', 'async-mw') and row.get('name') == 'lift_async_present_off.o'
         no_shader_import_unit = a.variant == 'no-shader-import' and row.get('name') == 'src__video_core__cache_storage.cpp.o'
         diag_main_cpu_unit = a.variant in ('diag-main-cpu', 'async-mw') and path.name in ['lift_dispatch.c', 'sw_trampoline.S', 'lift_nro_io.c', 'lift_session.c']
-        present_trace_unit = a.present_trace and path.name in ['lift_videoout.c', 'lift_async_present.c', 'tile_manager.cpp']
+        present_trace_unit = a.present_trace and path.name in ['lift_videoout.c', 'lift_async_present.c', 'tile_manager.cpp', 'backend.cpp']
         early_flip_unit = a.early_flip and path.name == 'lift_videoout.c'
         async_mw_unit = a.variant == 'async-mw' and (async_unit or diag_main_cpu_unit or path.name in overlap_files)
         cp_prof_variant = a.variant == 'cp-prof'

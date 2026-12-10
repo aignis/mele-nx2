@@ -35,7 +35,7 @@ def main():
  ap.add_argument('--build',type=Path,default=Path('/home/icasula/me1-build/t3622-r1'))
  ap.add_argument('--output',type=Path,required=True)
  ap.add_argument('--overlap-diagnostic',action='store_true')
- ap.add_argument('--present-trace',action='store_true',help='Add -DLIFT_PRESENT_TRACE=1 only to lift_videoout.c, lift_async_present.c and tile_manager.cpp')
+ ap.add_argument('--present-trace',action='store_true',help='Add -DLIFT_PRESENT_TRACE=1 only to lift_videoout.c, lift_async_present.c, tile_manager.cpp and backend.cpp')
  ap.add_argument('--early-flip',action='store_true',help='Add -DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1 only to lift_videoout.c')
  ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; allowed: control, async, async-mw, no-shader-import, diag-main-cpu, cp-prof)')
  ap.add_argument('--jobs',type=int,default=12,help='Parallel ninja compile jobs (default: 12)')
