@@ -241,8 +241,8 @@ static void tanda_start_bench_mark(uint64_t now_ns, const char *source) {
     tanda_log_line(msg);
 }
 
-/* Watchdog for orderly relaunch/exit (T4229, adapted from bloodborne-ounce
- * runner/bootrun/source/main.c, GPL-2.0-or-later, Ignasi Casula / shadPS4). */
+/* Watchdog for orderly relaunch/exit (T4229, adapted from
+ * cpypwn/bloodborne-ounce@5e5806cd (GPLv2) y shadPS4, runner/bootrun/source/main.c). */
 static void tanda_watchdog_thread(void *arg) {
     (void)arg;
     for (int i = 0; i < 600; i++) {
@@ -395,11 +395,15 @@ int main(int argc, char **argv) {
             break;
         }
     }
+    if (!g_tanda_auto && remove("/switch/tanda/auto.flag") == 0) {
+        g_tanda_auto = 1;
+    }
     lift_session_boot_trace("main.enter",0,0,NULL);
     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log");
     if (g_tanda_auto) {
         char msg[600];
-        snprintf(msg, sizeof msg, "TANDA_AUTO active return=%s", g_tanda_return_path);
+        snprintf(msg, sizeof msg, "TANDA_AUTO active return=%s",
+                 g_tanda_return_path[0] ? g_tanda_return_path : "(auto.flag)");
         tanda_log_line(msg);
     }
     { char terminal_path[512];
@@ -790,10 +794,12 @@ idle:
     }
     if (g_tanda_auto) {
         /* 60 s watchdog + cooperative drain/force/envSetNextLoad (T4229,
-         * adapted from bloodborne-ounce runner/bootrun/source/main.c, GPLv2). */
+         * adapted from cpypwn/bloodborne-ounce@5e5806cd (GPLv2) y shadPS4). */
         static Thread wd_thread;
-        if (R_SUCCEEDED(threadCreate(&wd_thread, tanda_watchdog_thread, NULL, NULL, 16u * 1024u, 0x2C, -2))) {
-            (void)threadStart(&wd_thread);
+        Result wd_tr = threadCreate(&wd_thread, tanda_watchdog_thread, NULL, NULL, 16u * 1024u, 0x2C, -2);
+        if (R_SUCCEEDED(wd_tr)) {
+            wd_tr = threadStart(&wd_thread);
+            if (R_FAILED(wd_tr)) (void)threadClose(&wd_thread);
         }
         int left_workers = lift_threads_leave_game(5000u, 3000u);
         for (int i = 0; i < 300 && R_SUCCEEDED(g_runtime_tr) && !__atomic_load_n(&g_entry_done, __ATOMIC_ACQUIRE); i++) {
@@ -819,18 +825,22 @@ idle:
         }
         if (lift_audio_cleanup) lift_audio_cleanup();
         lift_rumble_shutdown();
-#ifdef LIFT_VIDEOCORE
-        if (lift_vc_bridge_stop) lift_vc_bridge_stop();
-#endif
         lift_terminal_stop_heartbeat();
         if (lift_trace_capture_shutdown) lift_trace_capture_shutdown();
         lift_capture_exit_finalize();
-        if (envHasNextLoad()) {
+#ifdef LIFT_VIDEOCORE
+        if (lift_vc_bridge_stop) lift_vc_bridge_stop();
+#endif
+        if (g_tanda_return_path[0] && envHasNextLoad()) {
             char next_argv[640];
             snprintf(next_argv, sizeof next_argv, "\"%s\" --next", g_tanda_return_path);
             envSetNextLoad(g_tanda_return_path, next_argv);
         }
         __atomic_store_n(&g_watchdog_cancel, 1, __ATOMIC_RELEASE);
+        if (R_SUCCEEDED(wd_tr)) {
+            (void)threadWaitForExit(&wd_thread);
+            (void)threadClose(&wd_thread);
+        }
         _exit(0);
     }
     lift_capture_exit_finalize();
