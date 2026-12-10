@@ -544,7 +544,7 @@ idle:
     uint64_t fsm_boot_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
     uint64_t fsm_hold_until_ms = 0, fsm_verify_deadline_ms = 0;
     uint64_t fsm_resume_enter_ms = 0, fsm_load_enter_ms = 0, fsm_load_enter_flips = 0;
-    uint64_t prev_flips = 0, last_flip_ms = fsm_boot_ms, stable_flips_since_ms = fsm_boot_ms, max_gap_since_press = 0;
+    uint64_t prev_flips = 0, last_flip_ms = fsm_boot_ms, stable_flips_since_ms = fsm_boot_ms, normandy_stable_since_ms = fsm_boot_ms, max_gap_since_press = 0;
     unsigned prev_shaders = 0;
     uint64_t last_shader_change_ms = 0;
     uint64_t base_search = 0, base_mount = 0, base_read = 0;
@@ -613,15 +613,20 @@ idle:
                 if (lift_savedata_activity) lift_savedata_activity(&sd_search, &sd_mount, &sd_read);
 
                 if (flips > prev_flips) {
+                    uint64_t delta_flips = flips - prev_flips;
                     uint64_t gap = loop_now_ms - last_flip_ms;
                     if (gap > max_gap_since_press) max_gap_since_press = gap;
                     if (gap >= 2000ull || prev_flips == 0) stable_flips_since_ms = loop_now_ms;
+                    if (prev_flips == 0 || delta_flips > 1ull || gap < 45ull || gap > 300ull) {
+                        normandy_stable_since_ms = loop_now_ms;
+                    }
                     last_flip_ms = loop_now_ms;
                     prev_flips = flips;
                 } else {
                     uint64_t stalled = loop_now_ms - last_flip_ms;
                     if (stalled > max_gap_since_press) max_gap_since_press = stalled;
                     if (flips == 0 || stalled >= 2000ull) stable_flips_since_ms = loop_now_ms;
+                    if (flips == 0 || stalled > 400ull) normandy_stable_since_ms = loop_now_ms;
                 }
 
                 if (shaders != prev_shaders) {
@@ -694,6 +699,7 @@ idle:
                             fsm_load_enter_ms = loop_now_ms;
                             fsm_load_enter_flips = flips;
                             stable_flips_since_ms = loop_now_ms;
+                            normandy_stable_since_ms = loop_now_ms;
                             fsm_state = TANDA_FSM_WAIT_LOAD;
                         } else if (loop_now_ms >= fsm_verify_deadline_ms) {
                             if (fsm_attempts < 4) {
@@ -714,11 +720,14 @@ idle:
                         fsm_state = TANDA_FSM_PRESS_X;
                     }
                 } else if (fsm_state == TANDA_FSM_WAIT_LOAD) {
-                    /* No button injection during Normandy load. */
-                    if ((loop_now_ms - fsm_load_enter_ms) >= 5000ull &&
+                    /* No button injection during Normandy load.
+                     * No accredited scene_ready signal exists yet (scene-mark.json scene_ready=null),
+                     * so require >=20 s after normandy_loading plus >=5 s of consecutive 45..300 ms
+                     * frames with no >400 ms pauses or loading bursts. */
+                    if ((loop_now_ms - fsm_load_enter_ms) >= 20000ull &&
                         flips > fsm_load_enter_flips + 10ull &&
                         shaders_done &&
-                        (loop_now_ms - stable_flips_since_ms) >= 5000ull) {
+                        (loop_now_ms - normandy_stable_since_ms) >= 5000ull) {
                         tanda_note_state("normandy_mark", loop_now_ms, "start_100s");
                         tanda_start_bench_mark(loop_now_ns, "tanda_auto");
                         fsm_state = TANDA_FSM_MARKED;

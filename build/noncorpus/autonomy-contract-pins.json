@@ -77,7 +77,7 @@
           "path": "runtime/switch/source/selected/t3670/lift_capture_exit/lift_capture_exit.c",
           "upstream_path": "runtime/switch/source/lift_capture_exit.c",
           "commit": "2dcb7b4b54d526ffb22e112ff700e5763982fc05",
-          "sha256": "82eb531eccd46c21c101a45967f6ae43adee5e18a988b358fee3933ad86b7cca"
+          "sha256": "5800528b3bcdb12fc60ae6b42a607b1935360899f16bfceda766f22979b297da"
         },
         {
           "path": "runtime/switch/source/selected/t3670/lift_capture_exit/lift_capture_exit.h",
@@ -96,7 +96,7 @@
           "path": "runtime/switch/source/selected/t3670/runtime_lift/runtime_lift.c",
           "upstream_path": "runtime/switch/source/runtime_lift.c",
           "commit": "3e1a735c0907bc05d26fddff113fee4fc65f15db",
-          "sha256": "fa463cb40fb2ff8e27504d93c52d8f472076bf0b067dcedfdb4277faa421d5ef"
+          "sha256": "922a3e1f85b10a49577120244fcfd78acf11243ee1854d2c034db99f59c35e67"
         },
         {
           "path": "runtime/switch/source/selected/t3670/runtime_lift/partial-mode.h",

@@ -178,7 +178,7 @@ int lift_capture_ppm_peek(uint64_t now_ns,uint64_t mark_ns,unsigned phase,LiftCa
  static const uint64_t thresholds[PPM_TRAMO_SLOTS]={30000000000ull,60000000000ull,90000000000ull};
  static const char *const tramo_tags[PPM_TRAMO_SLOTS]={"30s","60s","90s"};
  int want_tramo=0;
- if(mark_ns&&phase==1u&&now_ns>=mark_ns){
+ if(mark_ns&&(phase==0u||phase==1u)&&now_ns>=mark_ns){
   unsigned done=atomic_load_explicit(&ppm_tramo_done_mask,memory_order_relaxed);
   uint64_t elapsed=now_ns-mark_ns;
   for(unsigned k=0;k<PPM_TRAMO_SLOTS;k++){
