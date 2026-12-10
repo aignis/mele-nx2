@@ -1,0 +1,931 @@
+#!/usr/bin/env python3
+"""Suite autonoma de tandas en consola Switch 2 (FTP + veredicto determinista).
+
+Reutiliza tools/sw2_ftp para subir NROs/lista, consultar progreso, recoger
+runs de /me1/runs/<build_id>/ y archivar opcionalmente. Juzga arranque,
+rendimiento vs control y capturas PPM P6 sin depender de IA.
+"""
+from __future__ import annotations
+
+import argparse
+import ftplib
+import importlib.machinery
+import importlib.util
+import io
+import json
+import math
+import posixpath
+import re
+import shutil
+import statistics
+import subprocess
+import sys
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from types import SimpleNamespace
+
+# ---------------------------------------------------------------------------
+# Umbrales fijos de veredicto (ajustar aqui; sin IA)
+# ---------------------------------------------------------------------------
+POLL_INTERVAL_S = 30.0
+DEFAULT_TIMEOUT_NRO_S = 300.0      # 5 min sin avance => CUELGUE
+STARTUP_MAX_S = 60.0               # frames > 0 antes de 60 s => ARRANCA
+DEFAULT_REPS_TANDA = 2             # repeticiones por NRO en --modo tanda
+MIN_MS_PUB_NOISE_FLOOR = 1.0       # suelo minimo de ruido en ms/pub
+NOISE_SIGMA_MULT = 2.0             # multiplicador sobre dispersion del control
+PPM_CHANNEL_TOL = 8                # tolerancia por canal RGB (0..255)
+PPM_MAX_MAE = 3.0                  # MAE maximo antes de REVISAR IMAGEN
+PPM_MAX_DIFF_PCT = 1.0             # % maximo de pixeles > tolerancia
+PPM_CAPTURE_SECONDS = (30, 60, 90) # instantes esperados de captura PPM P6
+
+REMOTE_TANDA_DIR = "/switch/tanda"
+REMOTE_LISTA = f"{REMOTE_TANDA_DIR}/lista.txt"
+REMOTE_ESTADO = f"{REMOTE_TANDA_DIR}/estado.txt"
+REMOTE_RESUMEN = f"{REMOTE_TANDA_DIR}/resumen.txt"
+REMOTE_RUNS_ROOT = "/me1/runs"
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+SW2_FTP_PATH = REPO_ROOT / "tools" / "sw2_ftp"
+ANALYZE_RUN_PATH = REPO_ROOT / "tools" / "analyze_run.py"
+
+_SYS_PATH_INSERTED = False
+if str(REPO_ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "tools"))
+    _SYS_PATH_INSERTED = True
+
+import analyze_run  # noqa: E402
+
+_SW2_FTP_MOD = None
+
+
+def load_sw2_ftp():
+    """Carga tools/sw2_ftp como modulo Python (sin requerir extension .py)."""
+    global _SW2_FTP_MOD
+    if _SW2_FTP_MOD is None:
+        loader = importlib.machinery.SourceFileLoader("sw2_ftp", str(SW2_FTP_PATH))
+        spec = importlib.util.spec_from_loader("sw2_ftp", loader)
+        if spec is None:
+            raise RuntimeError(f"No se pudo cargar {SW2_FTP_PATH}")
+        mod = importlib.util.module_from_spec(spec)
+        loader.exec_module(mod)
+        _SW2_FTP_MOD = mod
+    return _SW2_FTP_MOD
+
+
+def run_sw2_ftp(cli_args: list[str], host: str, port: int, timeout: float) -> subprocess.CompletedProcess:
+    """Ejecuta tools/sw2_ftp por subproceso preservando verificacion y recibos."""
+    cmd = [
+        sys.executable,
+        str(SW2_FTP_PATH),
+        "--host", host,
+        "--port", str(port),
+        "--timeout", str(timeout),
+        *cli_args,
+    ]
+    proc = subprocess.run(cmd, text=True, capture_output=True)
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout or "").strip()
+        raise RuntimeError(f"sw2_ftp {' '.join(cli_args[:2])} fallo (rc={proc.returncode}): {detail}")
+    return proc
+
+
+@dataclass
+class NroSpec:
+    local_path: Path
+    remote_name: str
+    remote_path: str
+    build_id: str
+    sha256: str
+    size: int
+    is_control: bool
+
+
+@dataclass
+class RunMetrics:
+    run_dir: Path
+    arranca: bool
+    reason: str
+    ms_pub: float | None = None
+    fps: float | None = None
+    low1_ms: float | None = None
+    frames: int | None = None
+    ppms: dict[int, Path] = field(default_factory=dict)
+
+
+@dataclass
+class NroVerdict:
+    name: str
+    build_id: str
+    is_control: bool
+    estado: str
+    arranca: str
+    ms_pub: float | None
+    fps: float | None
+    delta_ms: float | None
+    delta_pct: float | None
+    low1_ms: float | None
+    imagen: str
+    needs_review: bool
+
+
+def read_nro_build_id(nro_path: Path) -> str:
+    """Lee los 16 bytes de build_id en NRO+0x40 en hex minuscula."""
+    data_len = nro_path.stat().st_size
+    if data_len < 0x50:
+        raise ValueError(f"NRO invalido (<0x50 bytes): {nro_path}")
+    with nro_path.open("rb") as f:
+        f.seek(0x40)
+        raw = f.read(16)
+    if len(raw) != 16:
+        raise ValueError(f"No se pudo leer build_id en {nro_path}")
+    return raw.hex()
+
+
+def inspect_nros(paths: list[Path], modo: str) -> list[NroSpec]:
+    """Valida rutas locales y construye la lista efectiva (humo => control x1)."""
+    if not paths:
+        raise ValueError("Se requiere al menos un NRO (control primero)")
+    selected = paths[:1] if modo == "humo" else paths
+    sw2 = load_sw2_ftp()
+    specs: list[NroSpec] = []
+    for idx, p in enumerate(selected):
+        if not p.is_file():
+            raise FileNotFoundError(f"NRO no encontrado: {p}")
+        specs.append(
+            NroSpec(
+                local_path=p.resolve(),
+                remote_name=p.name,
+                remote_path=f"/switch/{p.name}",
+                build_id=read_nro_build_id(p),
+                sha256=sw2.sha256_file(p),
+                size=p.stat().st_size,
+                is_control=(idx == 0),
+            )
+        )
+    return specs
+
+
+def build_lista_lines(specs: list[NroSpec], modo: str, reps: int) -> list[str]:
+    """Genera las rutas /switch/<nro> por linea para lista.txt."""
+    if modo == "humo":
+        return [specs[0].remote_path]
+    if reps < 1:
+        raise ValueError("--reps debe ser >= 1")
+    lines: list[str] = []
+    for _ in range(reps):
+        for spec in specs:
+            lines.append(spec.remote_path)
+    return lines
+
+
+def remote_matches_nro(ftp: ftplib.FTP, spec: NroSpec) -> bool:
+    """Comprueba tamano y SHA256 en /switch/ reutilizando sw2_ftp."""
+    sw2 = load_sw2_ftp()
+    try:
+        sw2.verify_remote_sha256(ftp, spec.remote_path, spec.size, spec.sha256)
+        return True
+    except (OSError, EOFError, ftplib.Error, ValueError):
+        return False
+
+
+def list_remote_sessions(ftp: ftplib.FTP, build_id: str) -> list[str]:
+    """Lista subdirectorios de sesion existentes bajo /me1/runs/<build_id>/."""
+    sw2 = load_sw2_ftp()
+    remote_build = f"{REMOTE_RUNS_ROOT}/{build_id}"
+    try:
+        entries = sw2.directory_entries(ftp, remote_build)
+    except (ftplib.error_perm, OSError, EOFError):
+        return []
+    return sorted(e["name"] for e in entries if e.get("directory"))
+
+
+def preparar(
+    tanda_name: str,
+    specs: list[NroSpec],
+    modo: str,
+    reps: int,
+    out_dir: Path,
+    host: str,
+    port: int,
+    timeout: float,
+) -> dict:
+    """Verifica/sube NROs faltantes, lista.txt y reinicia estado/resumen."""
+    sw2 = load_sw2_ftp()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmp_dir = out_dir / ".tanda-tmp"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+
+    pre_sessions: dict[str, list[str]] = {}
+    need_upload: list[NroSpec] = []
+    with sw2.ftp_connect(host, port, timeout) as ftp:
+        for spec in specs:
+            if remote_matches_nro(ftp, spec):
+                print(f"OK remoto {spec.remote_path} (size+sha256 coinciden)")
+            else:
+                need_upload.append(spec)
+        for spec in specs:
+            if spec.build_id not in pre_sessions:
+                pre_sessions[spec.build_id] = list_remote_sessions(ftp, spec.build_id)
+
+    for spec in need_upload:
+        print(f"Subiendo {spec.local_path} -> {spec.remote_path} via sw2_ftp put...")
+        run_sw2_ftp(
+            ["put", str(spec.local_path), spec.remote_path],
+            host, port, timeout,
+        )
+
+    lista_lines = build_lista_lines(specs, modo, reps)
+    lista_local = tmp_dir / "lista.txt"
+    estado_local = tmp_dir / "estado.txt"
+    resumen_local = tmp_dir / "resumen.txt"
+    lista_local.write_text("\n".join(lista_lines) + "\n", encoding="utf-8")
+    estado_local.write_text("", encoding="utf-8")
+    resumen_local.write_text("", encoding="utf-8")
+
+    for local_f, remote_f in (
+        (lista_local, REMOTE_LISTA),
+        (estado_local, REMOTE_ESTADO),
+        (resumen_local, REMOTE_RESUMEN),
+    ):
+        run_sw2_ftp(["put", str(local_f), remote_f], host, port, timeout)
+
+    meta = {
+        "tanda": tanda_name,
+        "modo": modo,
+        "reps": 1 if modo == "humo" else reps,
+        "lista": lista_lines,
+        "pre_sessions": pre_sessions,
+        "nros": [
+            {
+                "name": s.remote_name,
+                "remote": s.remote_path,
+                "build_id": s.build_id,
+                "sha256": s.sha256,
+                "size": s.size,
+                "is_control": s.is_control,
+            }
+            for s in specs
+        ],
+    }
+    (out_dir / "tanda-meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    return meta
+
+
+def parse_tanda_progress(resumen_text: str, estado_text: str, expected_count: int) -> dict:
+    """Interpreta resumen.txt y estado.txt para determinar avance y finalizacion."""
+    entries = [
+        ln.strip()
+        for ln in resumen_text.splitlines()
+        if ln.strip() and not ln.strip().startswith("#")
+    ]
+    done_marker = any(
+        ln.upper() in ("DONE", "FIN", "COMPLETE", "FINISHED")
+        or ln.upper().startswith("DONE ")
+        or "STATUS=DONE" in ln.upper()
+        for ln in entries
+    )
+    run_lines = [
+        ln for ln in entries
+        if ln.upper() not in ("DONE", "FIN", "COMPLETE", "FINISHED")
+    ]
+    estado_upper = estado_text.strip().upper()
+    estado_done = estado_upper in ("DONE", "FIN", "COMPLETE", "FINISHED")
+    completed = len(run_lines)
+    finished = done_marker or estado_done or (expected_count > 0 and completed >= expected_count)
+    return {
+        "completed": completed,
+        "finished": finished,
+        "run_lines": run_lines,
+        "estado": estado_text.strip(),
+    }
+
+
+def _fetch_remote_text(ftp: ftplib.FTP, remote_path: str) -> str:
+    buf = io.BytesIO()
+    try:
+        ftp.retrbinary(f"RETR {remote_path}", buf.write)
+    except (ftplib.error_perm, OSError, EOFError):
+        return ""
+    return buf.getvalue().decode("utf-8", errors="replace")
+
+
+def _run_kill_hook(kill_cmd: str, spec: NroSpec | None, tanda_name: str) -> None:
+    cmd = kill_cmd.format(
+        nro=spec.remote_name if spec else "",
+        remote=spec.remote_path if spec else "",
+        build_id=spec.build_id if spec else "",
+        tanda=tanda_name,
+    )
+    print(f"Ejecutando --kill-cmd: {cmd}", file=sys.stderr)
+    subprocess.run(cmd, shell=True, check=False)
+
+
+def esperar(
+    meta: dict,
+    specs: list[NroSpec],
+    host: str,
+    port: int,
+    timeout: float,
+    poll_interval_s: float = POLL_INTERVAL_S,
+    timeout_nro_s: float = DEFAULT_TIMEOUT_NRO_S,
+    kill_cmd: str | None = None,
+) -> dict:
+    """Consulta /switch/tanda/resumen.txt cada poll_interval_s hasta fin o CUELGUE."""
+    sw2 = load_sw2_ftp()
+    lista: list[str] = meta["lista"]
+    expected = len(lista)
+    by_remote = {s.remote_path: s for s in specs}
+
+    last_sig: tuple[str, str] | None = None
+    last_change = time.monotonic()
+    hung_builds: set[str] = set()
+
+    while True:
+        with sw2.ftp_connect(host, port, timeout) as ftp:
+            resumen = _fetch_remote_text(ftp, REMOTE_RESUMEN)
+            estado = _fetch_remote_text(ftp, REMOTE_ESTADO)
+
+        prog = parse_tanda_progress(resumen, estado, expected)
+        now = time.monotonic()
+        sig = (resumen, estado)
+        if last_sig is None or sig != last_sig:
+            last_sig = sig
+            last_change = now
+            print(f"Progreso tanda: {prog['completed']}/{expected} (estado={prog['estado'] or 'N/A'})")
+
+        if prog["finished"]:
+            return {"finished": True, "hung_builds": sorted(hung_builds), "progress": prog}
+
+        if now - last_change >= timeout_nro_s:
+            idx = min(prog["completed"], max(0, expected - 1))
+            hanging_remote = lista[idx] if lista else ""
+            spec = by_remote.get(hanging_remote)
+            if spec:
+                hung_builds.add(spec.build_id)
+            print(
+                f"CUELGUE detectado tras {int(now - last_change)}s sin avance en {hanging_remote}",
+                file=sys.stderr,
+            )
+            if kill_cmd:
+                _run_kill_hook(kill_cmd, spec, meta["tanda"])
+                last_change = time.monotonic()
+            else:
+                print(
+                    "Sin --kill-cmd: se detiene la espera. Reinicia la consola o pasa --kill-cmd.",
+                    file=sys.stderr,
+                )
+                return {"finished": False, "hung_builds": sorted(hung_builds), "progress": prog}
+
+        time.sleep(poll_interval_s)
+
+
+def recoger(
+    meta: dict,
+    specs: list[NroSpec],
+    out_dir: Path,
+    host: str,
+    port: int,
+    timeout: float,
+    archivar: bool = False,
+) -> list[Path]:
+    """Descarga runs nuevos de /me1/runs/<build_id>/ y archiva opcionalmente."""
+    sw2 = load_sw2_ftp()
+    pre_sessions: dict[str, list[str]] = meta.get("pre_sessions", {})
+    collected_dirs: list[Path] = []
+    archive_items: list[str] = []
+    seen_builds: list[str] = []
+
+    with sw2.ftp_connect(host, port, timeout) as ftp:
+        remote_by_build: dict[str, list[str]] = {}
+        for spec in specs:
+            if spec.build_id in remote_by_build:
+                continue
+            seen_builds.append(spec.build_id)
+            known = set(pre_sessions.get(spec.build_id, []))
+            current = list_remote_sessions(ftp, spec.build_id)
+            remote_by_build[spec.build_id] = [s for s in current if s not in known]
+
+    for build_id, sessions in remote_by_build.items():
+        for session in sessions:
+            run_sw2_ftp(
+                ["get", REMOTE_RUNS_ROOT, str(out_dir), "--build", build_id, "--session", session],
+                host, port, timeout,
+            )
+            manifest_src = out_dir / "manifest.sha256.json"
+            manifest_dst = out_dir / f"manifest-{build_id}-{session}.sha256.json"
+            if manifest_src.is_file():
+                shutil.copy2(manifest_src, manifest_dst)
+                archive_items.append(f"{REMOTE_RUNS_ROOT}/{build_id}/{session}={manifest_dst}")
+            collected_dirs.append(out_dir / build_id / session)
+
+    if archivar and archive_items:
+        arch_args = ["archive-batch", "--finished", "--receipt", str(out_dir / "archive-receipt.json")]
+        for item in archive_items:
+            arch_args.extend(["--item", item])
+        run_sw2_ftp(arch_args, host, port, timeout)
+        archived_builds = [bid for bid in seen_builds if remote_by_build.get(bid)]
+        if archived_builds:
+            run_sw2_ftp(
+                ["rmd-empty", *archived_builds, "--receipt", str(out_dir / "rmd-receipt.json")],
+                host, port, timeout,
+            )
+    return collected_dirs
+
+
+# ---------------------------------------------------------------------------
+# Analisis de telemetria, PPM P6 y veredicto
+# ---------------------------------------------------------------------------
+
+def _check_startup_telemetry(run_dir: Path) -> tuple[bool, str]:
+    """Comprueba frames > 0 antes de STARTUP_MAX_S en t8-telemetry.log / present-waits.jsonl."""
+    max_ms = STARTUP_MAX_S * 1000.0
+    for name in ("t8-telemetry.log", "terminal.log"):
+        p = run_dir / name
+        if not p.is_file():
+            continue
+        t0: float | None = None
+        for line in p.read_text(errors="replace").splitlines():
+            tick = analyze_run._num(line, "tick")
+            frames = analyze_run._num(line, "frames")
+            if tick is not None and t0 is None:
+                t0 = tick
+            if frames is not None and frames > 0:
+                if tick is None:
+                    return True, f"{name}: frames={int(frames)}"
+                rel_ms = tick - (t0 if t0 is not None else 0.0)
+                if tick <= max_ms or rel_ms <= max_ms:
+                    return True, f"{name}: frames={int(frames)} en {rel_ms:.0f}ms"
+
+    pw = run_dir / "present-waits.jsonl"
+    if pw.is_file():
+        t0_ns: float | None = None
+        for line in pw.read_text(errors="replace").splitlines():
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            frame = rec.get("frame")
+            if not isinstance(frame, int) or frame <= 0:
+                continue
+            ts_ns = rec.get("timestamp_ns")
+            if isinstance(ts_ns, (int, float)):
+                if t0_ns is None:
+                    t0_ns = float(ts_ns)
+                if (ts_ns - t0_ns) / 1e6 <= max_ms or ts_ns / 1e6 <= max_ms:
+                    return True, f"present-waits: frame={frame}"
+            else:
+                return True, f"present-waits: frame={frame}"
+
+    return False, f"sin frames > 0 antes de {int(STARTUP_MAX_S)}s"
+
+
+def _compute_perf_metrics(run_dir: Path) -> tuple[float | None, float | None, float | None, int | None]:
+    """Extrae ms/pub, FPS y 1% low usando analyze_run (con fallback sin scene-mark.json)."""
+    args = SimpleNamespace(start_ms=None, duration_ms=None)
+    win = analyze_run.window_metrics(run_dir, args)
+    ms_pub = win.get("ms_pub")
+    fps = win.get("fps")
+    frames = win.get("frames")
+
+    if ms_pub is None:
+        _, series = analyze_run.read_profiles(run_dir)
+        if len(series) >= 2:
+            df = series[-1]["frames"] - series[0]["frames"]
+            dn = series[-1]["f_ns"] - series[0]["f_ns"]
+            if df > 0 and dn > 0:
+                ms_pub = round((dn / 1e6) / df, 3)
+                fps = round(1000.0 / ms_pub, 2)
+                frames = int(df)
+                win["frame_start_exact"] = float(series[0]["frames"])
+                win["frame_end_exact"] = float(series[-1]["frames"])
+        elif len(series) == 1 and series[0]["frames"] > 0 and series[0]["f_ns"] > 0:
+            ms_pub = round((series[0]["f_ns"] / 1e6) / series[0]["frames"], 3)
+            fps = round(1000.0 / ms_pub, 2)
+            frames = int(series[0]["frames"])
+            win["frame_start_exact"] = 1.0
+            win["frame_end_exact"] = float(series[0]["frames"])
+
+    low1_ms = _compute_low1_ms(run_dir, win)
+    return ms_pub, fps, low1_ms, frames
+
+
+def _compute_low1_ms(run_dir: Path, win: dict) -> float | None:
+    """Calcula 1% low en ms soportando total_ms y total_ns en slow-frames.jsonl."""
+    slow_path = run_dir / "slow-frames.jsonl"
+    if not slow_path.is_file() or "frame_start_exact" not in win:
+        return None
+    lo = int(math.ceil(win["frame_start_exact"]))
+    hi = int(math.floor(win["frame_end_exact"]))
+    total_frames = hi - lo + 1
+    if total_frames <= 0:
+        return None
+    slow_vals: list[float] = []
+    for line in slow_path.read_text(errors="replace").splitlines():
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        frame = rec.get("frame")
+        if not isinstance(frame, int) or not (lo <= frame <= hi):
+            continue
+        if isinstance(rec.get("total_ms"), (int, float)):
+            val = float(rec["total_ms"])
+        elif isinstance(rec.get("total_ns"), (int, float)):
+            val = float(rec["total_ns"]) / 1e6
+        else:
+            continue
+        if val > 50.0:
+            slow_vals.append(val)
+    k = max(1, math.ceil(total_frames * 0.01))
+    if len(slow_vals) < k:
+        return None
+    slow_vals.sort(reverse=True)
+    return round(sum(slow_vals[:k]) / k, 2)
+
+
+def find_ppm_captures(run_dir: Path) -> dict[int, Path]:
+    """Localiza capturas PPM P6 asociadas a 30, 60 y 90 s dentro de un run."""
+    found: dict[int, Path] = {}
+    if not run_dir.is_dir():
+        return found
+    candidates = sorted(run_dir.rglob("*.ppm"))
+    pat = re.compile(r"(?:^|[^0-9])0*(30|60|90)(?:s)?(?:[^0-9]|$)", re.IGNORECASE)
+    for ppm in candidates:
+        m = pat.search(ppm.stem)
+        if not m:
+            continue
+        sec = int(m.group(1))
+        if sec in PPM_CAPTURE_SECONDS and sec not in found:
+            found[sec] = ppm
+    return found
+
+
+def read_ppm_p6(path: Path) -> tuple[int, int, bytes]:
+    """Lee una imagen PPM binaria P6 (Python puro) y devuelve (w, h, rgb_bytes)."""
+    data = path.read_bytes()
+    idx = 0
+    n = len(data)
+    tokens: list[bytes] = []
+    while len(tokens) < 4 and idx < n:
+        ch = data[idx:idx + 1]
+        if ch in b" \t\r\n":
+            idx += 1
+        elif ch == b"#":
+            nl = data.find(b"\n", idx)
+            idx = n if nl == -1 else nl + 1
+        else:
+            start = idx
+            while idx < n and data[idx:idx + 1] not in b" \t\r\n#":
+                idx += 1
+            tokens.append(data[start:idx])
+    if len(tokens) != 4 or tokens[0] != b"P6":
+        raise ValueError(f"No es PPM P6 valido: {path}")
+    # Tras maxval hay exactamente 1 byte de separador whitespace antes del payload RGB.
+    if idx >= n or data[idx:idx + 1] not in b" \t\r\n":
+        raise ValueError(f"Cabecera PPM P6 sin separador final: {path}")
+    idx += 1
+    w, h, maxval = int(tokens[1]), int(tokens[2]), int(tokens[3])
+    if w <= 0 or h <= 0 or maxval <= 0 or maxval > 255:
+        raise ValueError(f"Dimensiones/maxval PPM P6 no soportadas ({w}x{h}, max={maxval}): {path}")
+    payload = data[idx:]
+    expected = w * h * 3
+    if len(payload) < expected:
+        raise ValueError(f"PPM P6 truncado ({len(payload)} < {expected}): {path}")
+    return w, h, payload[:expected]
+
+
+def compare_ppm_p6(ctrl_path: Path, cand_path: Path, tol: int = PPM_CHANNEL_TOL) -> tuple[float, float, bool]:
+    """Calcula (MAE, pct_pixeles_gt_tol, dim_mismatch) en Python puro."""
+    cw, ch, cbuf = read_ppm_p6(ctrl_path)
+    bw, bh, bbuf = read_ppm_p6(cand_path)
+    if (cw, ch) != (bw, bh):
+        return 255.0, 100.0, True
+    total_abs = 0
+    diff_pixels = 0
+    total_pixels = cw * ch
+    for i in range(0, total_pixels * 3, 3):
+        dr = abs(cbuf[i] - bbuf[i])
+        dg = abs(cbuf[i + 1] - bbuf[i + 1])
+        db = abs(cbuf[i + 2] - bbuf[i + 2])
+        total_abs += dr + dg + db
+        if dr > tol or dg > tol or db > tol:
+            diff_pixels += 1
+    mae = total_abs / (total_pixels * 3)
+    diff_pct = (100.0 * diff_pixels) / total_pixels
+    return mae, diff_pct, False
+
+
+def analyze_single_run(run_dir: Path, forced_hang: bool = False) -> RunMetrics:
+    """Evalua arranque, rendimiento y capturas de un directorio de run."""
+    if forced_hang or not run_dir.is_dir():
+        return RunMetrics(run_dir=run_dir, arranca=False, reason="CUELGUE en ejecucion")
+    arranca, reason = _check_startup_telemetry(run_dir)
+    if not arranca:
+        return RunMetrics(run_dir=run_dir, arranca=False, reason=reason, ppms=find_ppm_captures(run_dir))
+    ms_pub, fps, low1_ms, frames = _compute_perf_metrics(run_dir)
+    return RunMetrics(
+        run_dir=run_dir,
+        arranca=True,
+        reason=reason,
+        ms_pub=ms_pub,
+        fps=fps,
+        low1_ms=low1_ms,
+        frames=frames,
+        ppms=find_ppm_captures(run_dir),
+    )
+
+
+def _is_run_leaf(path: Path) -> bool:
+    return any(
+        (path / name).is_file()
+        for name in ("t8-telemetry.log", "present-waits.jsonl", "terminal.log", "scene-mark.json", "slow-frames.jsonl")
+    )
+
+
+def discover_run_groups(base_dir: Path, meta: dict | None = None, control_hint: str | None = None) -> list[dict]:
+    """Descubre grupos (uno por NRO) y sus repeticiones en base_dir."""
+    if meta and meta.get("nros"):
+        groups = []
+        for entry in meta["nros"]:
+            bid = entry["build_id"]
+            bdir = base_dir / bid
+            reps = sorted(p for p in bdir.iterdir() if p.is_dir()) if bdir.is_dir() else []
+            groups.append({
+                "name": entry["name"],
+                "build_id": bid,
+                "is_control": bool(entry.get("is_control")),
+                "run_dirs": reps,
+            })
+        return groups
+
+    if not base_dir.is_dir():
+        raise FileNotFoundError(f"Directorio de runs no encontrado: {base_dir}")
+
+    groups_map: dict[str, dict] = {}
+    for child in sorted(p for p in base_dir.iterdir() if p.is_dir() and not p.name.startswith(".")):
+        if _is_run_leaf(child):
+            key = child.name
+            bid = child.name
+            sm = child / "scene-mark.json"
+            if sm.is_file():
+                try:
+                    bid = str(json.loads(sm.read_text()).get("build") or child.name)
+                except ValueError:
+                    pass
+            groups_map.setdefault(key, {"name": child.name, "build_id": bid, "run_dirs": []})["run_dirs"].append(child)
+        else:
+            sub_runs = sorted(p for p in child.iterdir() if p.is_dir() and (_is_run_leaf(p) or any(p.rglob("*.ppm"))))
+            groups_map[child.name] = {
+                "name": child.name,
+                "build_id": child.name,
+                "run_dirs": sub_runs,
+            }
+
+    groups = list(groups_map.values())
+    if not groups:
+        raise ValueError(f"No se encontraron runs en {base_dir}")
+
+    ctrl_idx = 0
+    if control_hint:
+        for i, g in enumerate(groups):
+            if g["name"] == control_hint or g["build_id"] == control_hint:
+                ctrl_idx = i
+                break
+    else:
+        for i, g in enumerate(groups):
+            if "control" in g["name"].lower():
+                ctrl_idx = i
+                break
+    for i, g in enumerate(groups):
+        g["is_control"] = (i == ctrl_idx)
+    return groups
+
+
+def _median_or_none(vals: list[float | None]) -> float | None:
+    clean = [v for v in vals if v is not None]
+    return statistics.median(clean) if clean else None
+
+
+def _pick_representative_ppms(runs: list[RunMetrics]) -> dict[int, Path]:
+    merged: dict[int, Path] = {}
+    for r in runs:
+        for sec, path in r.ppms.items():
+            merged.setdefault(sec, path)
+    return merged
+
+
+def _judge_images(ctrl_ppms: dict[int, Path], cand_ppms: dict[int, Path], is_control: bool) -> tuple[str, bool]:
+    if is_control:
+        return ("IMAGEN_OK" if ctrl_ppms else "SIN_CAPTURAS"), False
+    shared_secs = [sec for sec in PPM_CAPTURE_SECONDS if sec in ctrl_ppms and sec in cand_ppms]
+    if not shared_secs:
+        return "SIN_CAPTURAS", False
+    bad_notes: list[str] = []
+    for sec in shared_secs:
+        c_path, b_path = ctrl_ppms[sec], cand_ppms[sec]
+        mae, diff_pct, dim_err = compare_ppm_p6(c_path, b_path)
+        if dim_err or mae > PPM_MAX_MAE or diff_pct > PPM_MAX_DIFF_PCT:
+            bad_notes.append(f"{sec}s(mae={mae:.2f},diff={diff_pct:.2f}%:{c_path} vs {b_path})")
+    if bad_notes:
+        return "REVISAR IMAGEN [" + "; ".join(bad_notes) + "]", True
+    missing = [f"{s}s" for s in PPM_CAPTURE_SECONDS if s not in shared_secs]
+    if missing:
+        return f"IMAGEN_OK (SIN_CAPTURAS {','.join(missing)})", False
+    return "IMAGEN_OK", False
+
+
+def judge_directory(
+    base_dir: Path,
+    meta: dict | None = None,
+    hung_builds: set[str] | None = None,
+    control_hint: str | None = None,
+    noise_floor_ms: float = MIN_MS_PUB_NOISE_FLOOR,
+) -> tuple[list[NroVerdict], Path, int]:
+    """Juzga todos los runs en base_dir, escribe veredicto.txt y devuelve codigo de salida."""
+    hung_set = set(hung_builds or ())
+    groups = discover_run_groups(base_dir, meta=meta, control_hint=control_hint)
+
+    analyzed: list[tuple[dict, list[RunMetrics]]] = []
+    for g in groups:
+        forced_hang = g["build_id"] in hung_set and not g["run_dirs"]
+        if not g["run_dirs"]:
+            runs = [analyze_single_run(base_dir / g["build_id"], forced_hang=True)]
+        else:
+            runs = [analyze_single_run(rd, forced_hang=(g["build_id"] in hung_set)) for rd in g["run_dirs"]]
+        analyzed.append((g, runs))
+
+    ctrl_group, ctrl_runs = next((x for x in analyzed if x[0]["is_control"]), analyzed[0])
+    ctrl_ok = [r for r in ctrl_runs if r.arranca and r.ms_pub is not None]
+    ctrl_ms_vals = [r.ms_pub for r in ctrl_ok if r.ms_pub is not None]
+    ctrl_ms = statistics.median(ctrl_ms_vals) if ctrl_ms_vals else None
+    noise_ms = noise_floor_ms
+    if len(ctrl_ms_vals) >= 2:
+        noise_ms = max(noise_floor_ms, NOISE_SIGMA_MULT * statistics.stdev(ctrl_ms_vals))
+    ctrl_ppms = _pick_representative_ppms(ctrl_runs)
+
+    verdicts: list[NroVerdict] = []
+    for g, runs in analyzed:
+        ok_runs = [r for r in runs if r.arranca]
+        arranca = bool(ok_runs) and len(ok_runs) == len(runs)
+        arranca_lbl = "ARRANCA" if arranca else "CUELGUE"
+
+        ms_pub = _median_or_none([r.ms_pub for r in ok_runs])
+        fps = round(1000.0 / ms_pub, 2) if ms_pub else _median_or_none([r.fps for r in ok_runs])
+        low1_ms = _median_or_none([r.low1_ms for r in ok_runs])
+
+        delta_ms = (ms_pub - ctrl_ms) if (ms_pub is not None and ctrl_ms is not None) else None
+        delta_pct = (100.0 * delta_ms / ctrl_ms) if (delta_ms is not None and ctrl_ms) else None
+
+        img_lbl, img_bad = _judge_images(ctrl_ppms, _pick_representative_ppms(runs), g["is_control"])
+
+        if not arranca:
+            estado = "CUELGUE"
+            needs_review = True
+        elif g["is_control"]:
+            estado = "CONTROL"
+            needs_review = img_bad
+        elif delta_ms is None:
+            estado = "SIN_METRICAS"
+            needs_review = True
+        elif delta_ms <= -noise_ms:
+            estado = "MEJORA"
+            needs_review = img_bad
+        elif delta_ms >= noise_ms:
+            estado = "EMPEORA"
+            needs_review = True
+        else:
+            estado = "IGUAL"
+            needs_review = img_bad
+
+        verdicts.append(
+            NroVerdict(
+                name=g["name"],
+                build_id=g["build_id"],
+                is_control=g["is_control"],
+                estado=estado,
+                arranca=arranca_lbl,
+                ms_pub=round(ms_pub, 3) if ms_pub is not None else None,
+                fps=round(fps, 2) if fps is not None else None,
+                delta_ms=round(delta_ms, 3) if delta_ms is not None else None,
+                delta_pct=round(delta_pct, 2) if delta_pct is not None else None,
+                low1_ms=round(low1_ms, 2) if low1_ms is not None else None,
+                imagen=img_lbl,
+                needs_review=needs_review,
+            )
+        )
+
+    verdict_path = base_dir / "veredicto.txt"
+    lines = [format_verdict_line(v) for v in verdicts]
+    verdict_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    exit_code = 1 if any(v.needs_review for v in verdicts) else 0
+    return verdicts, verdict_path, exit_code
+
+
+def format_verdict_line(v: NroVerdict) -> str:
+    ms_s = f"{v.ms_pub:.3f}" if v.ms_pub is not None else "n/a"
+    fps_s = f"{v.fps:.2f}" if v.fps is not None else "n/a"
+    if v.delta_ms is not None and v.delta_pct is not None:
+        delta_s = f"{v.delta_ms:+.3f}ms ({v.delta_pct:+.2f}%)"
+    else:
+        delta_s = "n/a"
+    low1_s = f"{v.low1_ms:.2f}ms" if v.low1_ms is not None else "n/a"
+    return (
+        f"{v.name} | estado={v.estado} | arranca={v.arranca} | "
+        f"ms_pub={ms_s} | fps={fps_s} | delta={delta_s} | "
+        f"low1={low1_s} | imagen={v.imagen}"
+    )
+
+
+def build_parser() -> argparse.ArgumentParser:
+    sw2 = load_sw2_ftp()
+    p = argparse.ArgumentParser(
+        prog="tanda.py",
+        description="Suite de tandas en consola Switch 2 (FTP + veredicto determinista)",
+    )
+    p.add_argument("nros", nargs="*", type=Path, help="NROs locales (control primero)")
+    p.add_argument("--tanda", help="Nombre de la tanda (salida en out/banco/<tanda>/)")
+    p.add_argument("--modo", choices=("humo", "tanda"), default="tanda", help="humo (control x1) o tanda (control + candidatos xN)")
+    p.add_argument("--reps", type=int, default=DEFAULT_REPS_TANDA, help=f"Repeticiones en --modo tanda (defecto: {DEFAULT_REPS_TANDA})")
+    p.add_argument("--solo-juzgar", type=Path, help="Juzga runs locales en <dir> sin usar FTP")
+    p.add_argument("--control", help="Nombre o build_id del control en --solo-juzgar")
+    p.add_argument("--ruido-min", type=float, default=MIN_MS_PUB_NOISE_FLOOR, help=f"Suelo minimo de ruido ms/pub (defecto: {MIN_MS_PUB_NOISE_FLOOR})")
+    p.add_argument("--host", default=sw2.DEFAULT_HOST, help=f"Host FTP (defecto: {sw2.DEFAULT_HOST})")
+    p.add_argument("--port", type=int, default=sw2.DEFAULT_PORT, help=f"Puerto FTP (defecto: {sw2.DEFAULT_PORT})")
+    p.add_argument("--timeout", type=float, default=sw2.DEFAULT_TIMEOUT, help=f"Timeout FTP en s (defecto: {sw2.DEFAULT_TIMEOUT})")
+    p.add_argument("--poll-interval", type=float, default=POLL_INTERVAL_S, help=f"Intervalo de consulta en s (defecto: {POLL_INTERVAL_S})")
+    p.add_argument("--timeout-nro", type=float, default=DEFAULT_TIMEOUT_NRO_S, help=f"Timeout sin avance por NRO en s (defecto: {DEFAULT_TIMEOUT_NRO_S})")
+    p.add_argument("--kill-cmd", default=None, help="Hook opcional si un NRO se cuelga (soporta {nro}, {remote}, {build_id}, {tanda})")
+    p.add_argument("--archivar", action="store_true", help="Archiva runs recogidos via sw2_ftp archive-batch + rmd-empty")
+    p.add_argument("--out-root", type=Path, default=REPO_ROOT / "out" / "banco", help="Raiz de salida (defecto: out/banco)")
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+
+    if args.solo_juzgar is not None:
+        base_dir = args.solo_juzgar
+        meta_path = base_dir / "tanda-meta.json"
+        meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else None
+        verdicts, verdict_path, rc = judge_directory(
+            base_dir,
+            meta=meta,
+            control_hint=args.control,
+            noise_floor_ms=args.ruido_min,
+        )
+        for v in verdicts:
+            print(format_verdict_line(v))
+        print(f"VEREDICTO: {verdict_path} (rc={rc})")
+        return rc
+
+    if not args.tanda:
+        raise ValueError("--tanda es obligatorio cuando no se usa --solo-juzgar")
+    specs = inspect_nros(args.nros, args.modo)
+    out_dir = args.out_root / args.tanda
+
+    meta = preparar(
+        tanda_name=args.tanda,
+        specs=specs,
+        modo=args.modo,
+        reps=args.reps,
+        out_dir=out_dir,
+        host=args.host,
+        port=args.port,
+        timeout=args.timeout,
+    )
+    wait_res = esperar(
+        meta=meta,
+        specs=specs,
+        host=args.host,
+        port=args.port,
+        timeout=args.timeout,
+        poll_interval_s=args.poll_interval,
+        timeout_nro_s=args.timeout_nro,
+        kill_cmd=args.kill_cmd,
+    )
+    recoger(
+        meta=meta,
+        specs=specs,
+        out_dir=out_dir,
+        host=args.host,
+        port=args.port,
+        timeout=args.timeout,
+        archivar=args.archivar,
+    )
+    verdicts, verdict_path, rc = judge_directory(
+        out_dir,
+        meta=meta,
+        hung_builds=set(wait_res.get("hung_builds", [])),
+        noise_floor_ms=args.ruido_min,
+    )
+    for v in verdicts:
+        print(format_verdict_line(v))
+    print(f"VEREDICTO: {verdict_path} (rc={rc})")
+    if not wait_res.get("finished"):
+        return 1
+    return rc
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
