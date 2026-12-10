@@ -134,6 +134,8 @@ static struct {
     int32_t async_early_notify;
 #if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
     uint64_t async_cp_admitted, async_cp_completed;
+    uint64_t early_flip_target;
+    uint32_t submits_since_early_flip;
 #endif
     int32_t flip_rate;
     uint64_t t0_ns;
@@ -213,6 +215,9 @@ static void reset_port(void) {
     vo.current_buffer = -1;
     vo.flip_arg = -1;
     if (labels) for(int i=0;i<VO_BUFFERS;i++) label_set(i,0);
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+    if(g_vo_async_cv_init)lift_cond_broadcast(&g_vo_async_cv);
+#endif
 }
 
 static void vo_recount_buffers(void) {
@@ -467,6 +472,14 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
              * async_cp_done publishes real completion so GetFlipStatus/IsFlipPending
              * stay truthful while VO_EV_FLIP wakes the next frame early. */
             if(!async_failed){
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+                /* T4172: WaitPreviousFrameAtSubmit(K=2) gate, adapted from
+                 * cpypwn/bloodborne-ounce@5e5806cd (gnmdriver.cpp:182-217, GPLv2)
+                 * and shadPS4. Arm the gate for frame N+1 before waking it with
+                 * VO_EV_FLIP so the first K=2 submits overlap frame N's CP. */
+                vo.submits_since_early_flip=0;
+                vo.early_flip_target=vo.async_cp_admitted;
+#endif
 #if LIFT_PRESENT_TRACE
                 uint64_t opt_frame=vo.flip_count+1;
 #endif
@@ -611,6 +624,47 @@ static int vo_gnm_unlocked(const char *name,const uint64_t *a,uint64_t *ret) {
  lift_mutex_unlock(&g_vo_lock); lift_sync_assert_unlocked();
  int handled=me1_gnm_dispatch(name,a,ret);
  lift_mutex_lock(&g_vo_lock); return handled;
+}
+
+/* T4172: WaitPreviousFrameAtSubmit(K=2), adapted from cpypwn/bloodborne-ounce@5e5806cd
+ * (renderer/shadps4/core/libraries/gnmdriver/gnmdriver.cpp:182-217, GPLv2) and shadPS4.
+ * Under EARLY_FLIP=1, after an early vo_flip for frame N, allow the first K=2 submits
+ * of frame N+1 to pass and block submit K+1 until async_cp_completed reaches frame N. */
+#ifndef LIFT_EARLY_FLIP_SUBMIT_AHEAD
+#define LIFT_EARLY_FLIP_SUBMIT_AHEAD 2u
+#endif
+void lift_videoout_wait_previous_frame_at_submit(void) {
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+    if (!lift_async_present_enabled() || lift_vc_is_cp_thread()) return;
+    if (!lift_mutex_try_lock(&g_vo_lock)) {
+        lift_overlap_dependency(OV_VO_BEGIN);
+        LiftMainWaitsScope vo_mw = {0};
+        lift_main_waits_enter(&vo_mw, LIFT_MW_VO);
+        lift_mutex_lock(&g_vo_lock);
+        lift_main_waits_leave(&vo_mw);
+        lift_overlap_event(OV_VO_END, 0);
+    }
+    if (vo.open && !async_failed && vo.async_cp_completed < vo.early_flip_target) {
+        if (++vo.submits_since_early_flip > LIFT_EARLY_FLIP_SUBMIT_AHEAD) {
+            int waited = 0;
+            LiftMainWaitsScope mw = {0};
+            while (vo.open && !async_failed && vo.async_cp_completed < vo.early_flip_target) {
+                if (!waited) {
+                    waited = 1;
+                    lift_overlap_dependency(OV_DRAIN_BEGIN);
+                    lift_main_waits_enter(&mw, LIFT_MW_VO);
+                }
+                lift_cond_wait_ns(lift_cond_ensure(&g_vo_async_cv, &g_vo_async_cv_init),
+                                  &g_vo_lock, UINT64_MAX);
+            }
+            if (waited) {
+                lift_main_waits_leave(&mw);
+                lift_overlap_event(OV_DRAIN_END, 0);
+            }
+        }
+    }
+    lift_mutex_unlock(&g_vo_lock);
+#endif
 }
 
 static int seq(const char *n, const char *s) { return strcmp(n, s) == 0; }
