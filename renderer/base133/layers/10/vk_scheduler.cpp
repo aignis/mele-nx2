@@ -36,13 +36,14 @@ constexpr unsigned MaxPasses=4096;
 struct Capture {
  VkQueryPool pool{}; VkDevice device{}; Vulkan::Scheduler* owner{}; uint32_t bits{}; double period{};
  std::vector<Pass> passes; int render=-1, compute=-1, transfer=-1; unsigned dropped{};
+ uint32_t submit_idx{};
 };
 Capture capture;
-int Begin(Vulkan::Scheduler& s,bool compute,uint64_t hash,int lds) {
+int Begin(Vulkan::Scheduler& s,bool compute,uint64_t hash,int lds,uint16_t width=0,uint16_t height=0,uint16_t num_color_attachments=0,bool has_depth=false) {
  auto& c=capture;
  if(c.passes.size()>=MaxPasses){++c.dropped;return -1;}
  auto index=static_cast<uint32_t>(c.passes.size());
- c.passes.push_back({index,compute,hash,0,lds,0,compute ? Category::Compute : Category::Draw});
+ c.passes.push_back({index,compute,hash,0,lds,0,compute ? Category::Compute : Category::Draw,width,height,num_color_attachments,has_depth,c.submit_idx});
  VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(static_cast<VkCommandBuffer>(s.CommandBuffer()),VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,c.pool,index*2);
  return static_cast<int>(index);
 }
@@ -51,7 +52,11 @@ void End(Vulkan::Scheduler& s,int index) {
  VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(static_cast<VkCommandBuffer>(s.CommandBuffer()),VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,capture.pool,index*2+1);
 }
 }
-void BeginRender(Vulkan::Scheduler& s){if(Active())capture.render=Begin(s,false,0,0);}
+void BeginRender(Vulkan::Scheduler& s){
+ if(!Active())return;
+ const auto& rs=s.GetRenderState();
+ capture.render=Begin(s,false,0,0,rs.width,rs.height,rs.num_color_attachments,rs.depth_stencil_attachment.has_depth);
+}
 void EndRender(Vulkan::Scheduler& s){if(Active()){End(s,capture.render);capture.render=-1;}}
 void Draw(uint64_t hash){
  if(!Active() || capture.render<0)return;
@@ -74,6 +79,9 @@ void Cancel(Vulkan::Scheduler& s) {
  VULKAN_HPP_DEFAULT_DISPATCHER.vkDestroyQueryPool(capture.device,capture.pool,nullptr);
  capture=Capture{};state.store(0,std::memory_order_release);
 }
+void NextSubmit(Vulkan::Scheduler& s){
+ if(Active() && capture.owner==&s) ++capture.submit_idx;
+}
 void FrameBoundary(Vulkan::Scheduler& s,const Vulkan::Instance& instance) {
  auto status=state.load(std::memory_order_acquire);
  if(status==3) {
@@ -87,7 +95,7 @@ void FrameBoundary(Vulkan::Scheduler& s,const Vulkan::Instance& instance) {
   }
   std::string target; {std::lock_guard lock(request_mutex);target=path;}
   if(FILE* f=std::fopen(target.c_str(),"wx")) {
-   if(rc==VK_SUCCESS) Write(f,capture.passes,capture.dropped);
+   if(rc==VK_SUCCESS) Write(f,capture.passes,capture.dropped,capture.submit_idx);
    else std::fprintf(f,"timestamp_error=%d\n",int(rc));
    if(std::fclose(f)) std::fprintf(stderr,"T487 report close failed\n");
   } else std::fprintf(stderr,"T487 report open failed: %s\n",target.c_str());
@@ -432,6 +440,7 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     EndTimestamp(this, signal_value);
     T514::Checkpoint(current_cmdbuf);
     Check(current_cmdbuf.end());
+    if (T487::Active()) T487::NextSubmit(*this);
 
     const vk::Semaphore timeline = master_semaphore.Handle();
     info.AddSignal(timeline, signal_value);
@@ -695,7 +704,7 @@ void DynamicState::Commit(const Instance& instance, const vk::CommandBuffer& cmd
 
 #else
 // GPU pass capture is currently Switch-only; host retains CPU subphase timing.
-namespace T487 { void BeginCategory(Vulkan::Scheduler&, Category) {} void EndCategory(Vulkan::Scheduler&) {} }
+namespace T487 { void BeginCategory(Vulkan::Scheduler&, Category) {} void EndCategory(Vulkan::Scheduler&) {} void NextSubmit(Vulkan::Scheduler&) {} }
 // SPDX-FileCopyrightText: Copyright 2025 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -977,6 +986,7 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     EndTimestamp(this, signal_value);
     T514::Checkpoint(current_cmdbuf);
     Check(current_cmdbuf.end());
+    if (T487::Active()) T487::NextSubmit(*this);
 
     const vk::Semaphore timeline = master_semaphore.Handle();
     info.AddSignal(timeline, signal_value);
