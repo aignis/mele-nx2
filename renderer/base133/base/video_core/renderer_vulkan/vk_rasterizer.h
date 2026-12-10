@@ -11,6 +11,13 @@
 #include "video_core/renderer_vulkan/vk_pipeline_cache.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/texture_cache/texture_cache.h"
+#ifdef T8_DRAW_PIPE
+#include <array>
+#include <memory>
+#include "video_core/amdgpu/cb_db_extent.h"
+#include "video_core/amdgpu/regs.h"
+#include "vk_draw_pipe.h"
+#endif
 
 namespace AmdGpu {
 struct Liverpool;
@@ -88,6 +95,11 @@ public:
         return pipeline_cache;
     }
 
+#ifdef T8_DRAW_PIPE
+    const AmdGpu::Regs& Regs() const noexcept;
+    void DrainDrawPipe(u32 reason = DrawPipe::ReasonRasterizer);
+#endif
+
     template <typename Func>
     void ForEachMappedRangeInRange(VAddr addr, u64 size, Func&& func) {
         // Preserve empty-query behavior: Boost ICL equal_range requires a nonempty interval.
@@ -118,6 +130,15 @@ private:
 
     bool FilterDraw();
     void FlushPeriodically();
+#ifdef T8_DRAW_PIPE
+    void RecordDraw(bool is_indexed, u32 index_offset, const GraphicsPipeline* pipeline);
+    bool PostDraw(bool is_indexed, u32 index_offset, const GraphicsPipeline* pipeline);
+    static void RunDrawPacket(void* user, const u8* payload, u32 bytes);
+    void ExecDrawPacket(const u8* payload, u32 bytes);
+    const AmdGpu::CbDbExtent& LastCbExtent(u32 cb) const noexcept;
+    const AmdGpu::CbDbExtent& LastDbExtent() const noexcept;
+    u64 RenderTargetGen() const noexcept;
+#endif
 
     void BindBuffers(const Shader::Info& stage, Shader::Backend::Bindings& binding,
                      Shader::PushData& push_data);
@@ -223,6 +244,13 @@ private:
 
     bool fault_process_pending{};
     bool attachment_feedback_loop{};
+#ifdef T8_DRAW_PIPE
+    AmdGpu::Regs pipe_regs{};
+    std::array<AmdGpu::CbDbExtent, AmdGpu::NUM_COLOR_BUFFERS> pipe_last_cb_extent{};
+    AmdGpu::CbDbExtent pipe_last_db_extent{};
+    u64 pipe_rt_gen{1};
+    std::unique_ptr<DrawPipe> draw_pipe{};
+#endif
 };
 
 } // namespace Vulkan

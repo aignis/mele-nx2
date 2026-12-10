@@ -15,6 +15,20 @@ extern "C" void t537_work(int);
 #include "t487_gpu_passes.h"
 #include "t8_frame_profile.h"
 #include "t8_cp_scope_prof.h"
+#ifdef T8_DRAW_PIPE
+#include <cstring>
+#define T8_REGS() (Regs())
+#define T8_LAST_CB_EXTENT(cb) (LastCbExtent(cb))
+#define T8_LAST_DB_EXTENT() (LastDbExtent())
+#define T8_RT_GEN() (RenderTargetGen())
+#define T8_DRAIN_DRAW_PIPE(...) DrainDrawPipe(__VA_ARGS__)
+#else
+#define T8_REGS() (liverpool->regs)
+#define T8_LAST_CB_EXTENT(cb) (liverpool->last_cb_extent[cb])
+#define T8_LAST_DB_EXTENT() (liverpool->last_db_extent)
+#define T8_RT_GEN() (liverpool->GetRenderTargetGen())
+#define T8_DRAIN_DRAW_PIPE(...) ((void)0)
+#endif
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2024-2026 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -77,11 +91,23 @@ Rasterizer::Rasterizer(const Instance& instance_, Scheduler& scheduler_,
     texture_cache.SetDirtyScanner(&dirty_scanner);
     if (!EmulatorSettings.IsNullGPU()) {
         liverpool->BindRasterizer(this);
+#ifdef T8_DRAW_PIPE
+        pipe_regs = liverpool->regs;
+        pipe_rt_gen = liverpool->GetRenderTargetGen();
+        pipe_last_cb_extent = liverpool->last_cb_extent;
+        pipe_last_db_extent = liverpool->last_db_extent;
+        liverpool->PipeDirty().Clear();
+        draw_pipe = std::make_unique<DrawPipe>(&Rasterizer::RunDrawPacket, this);
+#endif
     }
     memory->SetRasterizer(this);
 }
 
-Rasterizer::~Rasterizer() = default;
+Rasterizer::~Rasterizer() {
+#ifdef T8_DRAW_PIPE
+    draw_pipe.reset();
+#endif
+}
 
 void Rasterizer::CpSync() {
     scheduler.EndRendering();
@@ -98,25 +124,29 @@ void Rasterizer::CpSync() {
 
 bool Rasterizer::FilterDraw() {
     T8_CP_PROF_SCOPE(Rasterizer_FilterDraw);
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     if (regs.color_control.mode == AmdGpu::ColorControl::OperationMode::EliminateFastClear) {
         // Clears the render target if FCE is launched before any draws
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
         EliminateFastClear();
         return false;
     }
     if (regs.color_control.mode == AmdGpu::ColorControl::OperationMode::FmaskDecompress) {
         // TODO: check for a valid MRT1 to promote the draw to the resolve pass.
         LOG_TRACE(Render_Vulkan, "FMask decompression pass skipped");
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
         ScopedMarkerInsert("FmaskDecompress");
         return false;
     }
     if (regs.color_control.mode == AmdGpu::ColorControl::OperationMode::Resolve) {
         LOG_TRACE(Render_Vulkan, "Resolve pass");
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
         Resolve();
         return false;
     }
     if (regs.primitive_type == AmdGpu::PrimitiveType::None) {
         LOG_TRACE(Render_Vulkan, "Primitive type 'None' skipped");
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
         ScopedMarkerInsert("PrimitiveTypeNone");
         return false;
     }
@@ -137,6 +167,7 @@ bool Rasterizer::FilterDraw() {
         // do a copy from one depth-stencil surface to another, without a pixel shader.
         // We need to detect this case and perform the copy, otherwise it will have no effect.
         LOG_TRACE(Render_Vulkan, "Performing depth-stencil override copy");
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
         DepthStencilCopy(depth_copy, stencil_copy);
         return false;
     }
@@ -148,7 +179,7 @@ void Rasterizer::PrepareRenderState(const GraphicsPipeline* pipeline) {
     T8_CP_PROF_SCOPE(Rasterizer_PrepareRenderState);
     // Prefetch render targets to handle overlaps with bound textures (e.g. mipgen)
     const auto& key = pipeline->GetGraphicsKey();
-    const u64 rt_gen = liverpool->GetRenderTargetGen();
+    const u64 rt_gen = T8_RT_GEN();
     const u64 tc_epoch = texture_cache.GetEpoch();
     const u64 rp_gen = scheduler.GetRenderPassGen();
     const u32 num_cbs = std::bit_width(key.mrt_mask);
@@ -190,7 +221,7 @@ void Rasterizer::PrepareRenderState(const GraphicsPipeline* pipeline) {
         ResetBindings();
     }
 
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     if (regs.color_control.degamma_enable) {
         LOG_WARNING(Render_Vulkan, "Color buffers require gamma correction");
     }
@@ -205,7 +236,7 @@ void Rasterizer::PrepareRenderState(const GraphicsPipeline* pipeline) {
             image_id = {};
             continue;
         }
-        const auto& hint = liverpool->last_cb_extent[cb];
+        const auto& hint = T8_LAST_CB_EXTENT(cb);
         std::construct_at(&desc, col_buf, hint);
         image_id = bound_images.emplace_back(texture_cache.FindImage(desc));
         auto& image = texture_cache.GetImage(image_id);
@@ -216,7 +247,7 @@ void Rasterizer::PrepareRenderState(const GraphicsPipeline* pipeline) {
     if ((regs.depth_control.depth_enable && regs.depth_buffer.DepthValid()) ||
         (regs.depth_control.stencil_enable && regs.depth_buffer.StencilValid())) {
         const auto htile_address = regs.depth_htile_data_base.GetAddress();
-        const auto& hint = liverpool->last_db_extent;
+        const auto& hint = T8_LAST_DB_EXTENT();
         auto& [image_id, desc] = db_desc;
         std::construct_at(&desc, regs.depth_buffer, regs.depth_view, regs.depth_control,
                           htile_address, hint);
@@ -236,10 +267,10 @@ static std::pair<u32, u32> GetDrawOffsets(
     u32 instance_offset = 0;
     if (fetch_shader) {
         if (vertex_offset == 0 && fetch_shader->vertex_offset_sgpr != -1) {
-            vertex_offset = info.user_data[fetch_shader->vertex_offset_sgpr];
+            vertex_offset = info.UserData()[fetch_shader->vertex_offset_sgpr];
         }
         if (fetch_shader->instance_offset_sgpr != -1) {
-            instance_offset = info.user_data[fetch_shader->instance_offset_sgpr];
+            instance_offset = info.UserData()[fetch_shader->instance_offset_sgpr];
         }
     }
     return {vertex_offset, instance_offset};
@@ -249,11 +280,11 @@ void Rasterizer::EliminateFastClear() {
     T8_CP_PROF_SCOPE(Rasterizer_EliminateFastClear);
     Candidate115::Preparation preparation115{scheduler};
     InvalidateRenderStateCache();
-    auto& col_buf = liverpool->regs.color_buffers[0];
+    const auto& col_buf = T8_REGS().color_buffers[0];
     if (!col_buf || !col_buf.info.fast_clear) {
         return;
     }
-    VideoCore::TextureCache::ImageDesc desc(col_buf, liverpool->last_cb_extent[0]);
+    VideoCore::TextureCache::ImageDesc desc(col_buf, T8_LAST_CB_EXTENT(0));
     const auto image_id = texture_cache.FindImage(desc);
     const auto& image_view = texture_cache.FindRenderTarget(image_id, desc);
     if (!texture_cache.IsMetaCleared(col_buf.CmaskAddress(), col_buf.view.slice_start)) {
@@ -271,8 +302,85 @@ void Rasterizer::EliminateFastClear() {
     ScopeMarkerEnd();
 }
 
+#ifdef T8_DRAW_PIPE
+void Rasterizer::RecordDraw(bool is_indexed, u32 index_offset, const GraphicsPipeline* pipeline) {
+    FlushPeriodically();
+    Candidate115::Preparation preparation115{scheduler};
+    T1285::Preparation snapshot_preparation;
+    RENDERER_TRACE;
+
+    scheduler.PopPendingOperationsCached();
+
+    const auto& regs = T8_REGS();
+    PrepareRenderState(pipeline);
+    if (!BindResources(pipeline)) {
+        return;
+    }
+    const auto state = BeginRendering(pipeline);
+
+    buffer_cache.BindVertexBuffers(*pipeline, buffer_barriers);
+    if (is_indexed) {
+        buffer_cache.BindIndexBuffer(index_offset, buffer_barriers);
+    }
+
+    pipeline->BindResources(set_writes, buffer_barriers, push_data);
+    UpdateDynamicState(pipeline, is_indexed);
+    scheduler.BeginRendering(state);
+    if (rs_cache.valid) {
+        rs_cache.rp_gen = scheduler.GetRenderPassGen();
+    }
+    if (T487::Active()) {
+        const auto* ps = pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)];
+        T487::Draw(ps ? ps->pgm_hash : 0);
+    }
+
+    const auto& vs_info = pipeline->GetStage(Shader::LogicalStage::Vertex);
+    const auto& fetch_shader = pipeline->GetFetchShader();
+    const auto [vertex_offset, instance_offset] = GetDrawOffsets(regs, vs_info, fetch_shader);
+
+    const auto cmdbuf = scheduler.CommandBuffer();
+    scheduler.BindGraphicsPipeline(pipeline->Handle());
+
+    if (is_indexed) {
+        cmdbuf.drawIndexed(regs.num_indices, regs.num_instances.NumInstances(), 0,
+                           s32(vertex_offset), instance_offset);
+        preparation115.Consumed(scheduler.CurrentTick());
+        snapshot_preparation.Consumed(scheduler.CurrentTick());
+    } else {
+        cmdbuf.draw(regs.num_indices, regs.num_instances.NumInstances(), vertex_offset,
+                    instance_offset);
+        preparation115.Consumed(scheduler.CurrentTick());
+        snapshot_preparation.Consumed(scheduler.CurrentTick());
+    }
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
+    r0p_count(1,1); DebugState.IncDrawCall();
+    T8::CpProf::RecordDraw();
+
+    ResetBindings();
+}
+#endif
+
 void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     T8_CP_PROF_SCOPE(Rasterizer_Draw);
+#ifdef T8_DRAW_PIPE
+    if (draw_pipe) {
+        T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
+        if (!FilterDraw()) {
+            return;
+        }
+        const GraphicsPipeline* pipeline = pipeline_cache.GetGraphicsPipeline();
+        if (!pipeline) {
+            return;
+        }
+        if (PostDraw(is_indexed, index_offset, pipeline)) {
+            return;
+        }
+        DrainDrawPipe(DrawPipe::ReasonDraw);
+        RecordDraw(is_indexed, index_offset, pipeline);
+        return;
+    }
+#endif
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -285,7 +393,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
         return;
     }
 
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     const GraphicsPipeline* pipeline = pipeline_cache.GetGraphicsPipeline();
     if (!pipeline) {
         return;
@@ -342,6 +450,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
 void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u32 stride,
                               u32 max_count, VAddr count_address) {
     T8_CP_PROF_SCOPE(Rasterizer_DrawIndirect);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -447,6 +556,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
 
 void Rasterizer::DispatchDirect() {
     T8_CP_PROF_SCOPE(Rasterizer_DispatchDirect);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonCompute);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -462,7 +572,7 @@ void Rasterizer::DispatchDirect() {
     }
 
     const auto& cs = pipeline->GetStage(Shader::LogicalStage::Compute);
-    if (ExecuteShaderHLE(cs, liverpool->regs, cs_program, *this)) {
+    if (ExecuteShaderHLE(cs, T8_REGS(), cs_program, *this)) {
         return;
     }
 
@@ -492,6 +602,7 @@ void Rasterizer::DispatchDirect() {
 
 void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     T8_CP_PROF_SCOPE(Rasterizer_DispatchIndirect);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonCompute);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -552,6 +663,7 @@ void Rasterizer::FlushPeriodically() {
 
 u64 Rasterizer::Flush() {
     T8_CP_PROF_SCOPE(Rasterizer_Flush);
+    T8_DRAIN_DRAW_PIPE();
     const u64 current_tick = scheduler.CurrentTick();
     SubmitInfo info{};
     scheduler.Flush(info);
@@ -559,11 +671,13 @@ u64 Rasterizer::Flush() {
 }
 
 void Rasterizer::Finish() {
+    T8_DRAIN_DRAW_PIPE();
     scheduler.Finish();
 }
 
 void Rasterizer::OnSubmit() {
     T8_CP_PROF_SCOPE(Rasterizer_OnSubmit);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonSubmissionEnd);
     const auto& journal_counts115=T1285::counts;
     Journal115::Publish({uint64_t(Candidate115::a),uint64_t(Candidate115::b),uint64_t(T1285::enabled),
         Candidate115::preparations.load(),Candidate115::kept_retirements.load(),Candidate115::rotations.load(),
@@ -630,7 +744,7 @@ bool Rasterizer::BindResources(const Pipeline* pipeline) {
     Shader::Backend::Bindings binding{};
     boost::container::static_vector<std::pair<const Shader::Info*, Shader::Backend::Bindings>, 6>
         buffer_stages;
-    push_data = MakeUserData(liverpool->regs);
+    push_data = MakeUserData(T8_REGS());
     for (const auto* stage : pipeline->GetStages()) {
         if (!stage) {
             continue;
@@ -851,20 +965,20 @@ void Rasterizer::BindBuffers(const Shader::Info& stage, Shader::Backend::Binding
                 buffer_infos.emplace_back(gds_buf->Handle(), 0, gds_buf->SizeBytes());
             } else if (desc.buffer_type == Shader::BufferType::Flatbuf) {
                 auto& vk_buffer = buffer_cache.GetUtilityBuffer(VideoCore::MemoryUsage::Stream);
-                const u32 ubo_size = stage.flattened_ud_buf.size() * sizeof(u32);
+                const u32 ubo_size = stage.FlatUserData().size() * sizeof(u32);
                 const u64 offset =
-                    vk_buffer.Copy(stage.flattened_ud_buf.data(), ubo_size, alignment);
+                    vk_buffer.Copy(stage.FlatUserData().data(), ubo_size, alignment);
                 buffer_infos.emplace_back(vk_buffer.Handle(), offset, ubo_size);
             } else if (desc.buffer_type == Shader::BufferType::ClipPlanes) {
                 // Permutations compiled without enabled planes never read the buffer, so the
                 // declared binding is satisfied with a null descriptor instead of a copy.
-                if (liverpool->regs.clipper_control.user_clip_plane_enable == 0) {
+                if (T8_REGS().clipper_control.user_clip_plane_enable == 0) {
                     buffer_infos.emplace_back(VK_NULL_HANDLE, 0, VK_WHOLE_SIZE);
                 } else {
                     auto& vk_buffer = buffer_cache.GetUtilityBuffer(VideoCore::MemoryUsage::Stream);
                     std::array<float, AmdGpu::NUM_CLIP_PLANES * 4> planes{};
                     for (u32 i = 0; i < AmdGpu::NUM_CLIP_PLANES; ++i) {
-                        const auto& plane = liverpool->regs.clip_user_data[i];
+                        const auto& plane = T8_REGS().clip_user_data[i];
                         planes[i * 4 + 0] = std::bit_cast<float>(plane.data_x);
                         planes[i * 4 + 1] = std::bit_cast<float>(plane.data_y);
                         planes[i * 4 + 2] = std::bit_cast<float>(plane.data_z);
@@ -1173,7 +1287,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         binding.unified += array_size;
     }
 
-    const VAddr ta_bc_addr = liverpool->regs.ta_bc_base.Address();
+    const VAddr ta_bc_addr = T8_REGS().ta_bc_base.Address();
     const u64 sampler_epoch = texture_cache.GetEpoch();
     for (const auto& sampler : stage.samplers) {
         auto ssharp = sampler.GetSharp(stage);
@@ -1207,7 +1321,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
             }
         }
         if (!vk_sampler) {
-            vk_sampler = texture_cache.GetSampler(ssharp, liverpool->regs.ta_bc_base);
+            vk_sampler = texture_cache.GetSampler(ssharp, T8_REGS().ta_bc_base);
             const u8 way = sampler_l1_next_way[set_idx];
             sampler_l1_next_way[set_idx] = (way + 1) & (SAMPLER_L1_WAYS - 1);
             sampler_l1_cache[set_idx][way] = {
@@ -1231,10 +1345,10 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
 RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
     T8_CP_PROF_SCOPE(Rasterizer_BeginRendering);
     attachment_feedback_loop = false;
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     const auto& key = pipeline->GetGraphicsKey();
     const bool resolution_sample = T633::Begin();
-    const u64 rt_gen = liverpool->GetRenderTargetGen();
+    const u64 rt_gen = T8_RT_GEN();
     const u64 tc_epoch = texture_cache.GetEpoch();
     const u64 rp_gen = scheduler.GetRenderPassGen();
     const u32 num_cbs = std::bit_width(key.mrt_mask);
@@ -1287,7 +1401,7 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
         if (resolution_sample) {
             auto& sample = T633::collector.pending;
             const auto& guest = regs.color_buffers[cb];
-            const auto hint = liverpool->last_cb_extent[cb];
+            const auto hint = T8_LAST_CB_EXTENT(cb);
             sample.attachments[cb] = {cb, guest.Pitch(), guest.Height(), hint.width, hint.height,
                 desc.info.size.width, desc.info.size.height,
                 image->info.size.width, image->info.size.height, mip,
@@ -1338,7 +1452,7 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
 
         if (resolution_sample) {
             const auto& guest = regs.depth_buffer;
-            const auto hint = liverpool->last_db_extent;
+            const auto hint = T8_LAST_DB_EXTENT();
             T633::collector.pending.attachments[8] = {0, guest.Pitch(), guest.Height(), hint.width, hint.height,
                 desc.info.size.width, desc.info.size.height,
                 image.info.size.width, image.info.size.height, image_view.info.range.base.level,
@@ -1430,16 +1544,16 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
 void Rasterizer::Resolve() {
     T8_CP_PROF_SCOPE(Rasterizer_Resolve);
     Candidate115::Preparation preparation115{scheduler};
-    const auto& mrt0_hint = liverpool->last_cb_extent[0];
-    const auto& mrt1_hint = liverpool->last_cb_extent[1];
-    VideoCore::TextureCache::ImageDesc mrt0_desc{liverpool->regs.color_buffers[0], mrt0_hint};
-    VideoCore::TextureCache::ImageDesc mrt1_desc{liverpool->regs.color_buffers[1], mrt1_hint};
+    const auto& mrt0_hint = T8_LAST_CB_EXTENT(0);
+    const auto& mrt1_hint = T8_LAST_CB_EXTENT(1);
+    VideoCore::TextureCache::ImageDesc mrt0_desc{T8_REGS().color_buffers[0], mrt0_hint};
+    VideoCore::TextureCache::ImageDesc mrt1_desc{T8_REGS().color_buffers[1], mrt1_hint};
     auto& mrt0_image = texture_cache.GetImage(texture_cache.FindImage(mrt0_desc, true));
     auto& mrt1_image = texture_cache.GetImage(texture_cache.FindImage(mrt1_desc, true));
 
     ScopeMarkerBegin(fmt::format("Resolve:MRT0={:#x}:MRT1={:#x}",
-                                 liverpool->regs.color_buffers[0].Address(),
-                                 liverpool->regs.color_buffers[1].Address()));
+                                 T8_REGS().color_buffers[0].Address(),
+                                 T8_REGS().color_buffers[1].Address()));
     mrt1_image.Resolve(mrt0_image, mrt0_desc.view_info.range, mrt1_desc.view_info.range);
     ScopeMarkerEnd();
 }
@@ -1447,21 +1561,21 @@ void Rasterizer::Resolve() {
 void Rasterizer::DepthStencilCopy(bool is_depth, bool is_stencil) {
     T8_CP_PROF_SCOPE(Rasterizer_DepthStencilCopy);
     Candidate115::Preparation preparation115{scheduler};
-    auto& regs = liverpool->regs;
+    auto& regs = T8_REGS();
 
     auto read_desc = VideoCore::TextureCache::ImageDesc(
         regs.depth_buffer, regs.depth_view, regs.depth_control,
-        regs.depth_htile_data_base.GetAddress(), liverpool->last_db_extent, false);
+        regs.depth_htile_data_base.GetAddress(), T8_LAST_DB_EXTENT(), false);
     auto write_desc = VideoCore::TextureCache::ImageDesc(
         regs.depth_buffer, regs.depth_view, regs.depth_control,
-        regs.depth_htile_data_base.GetAddress(), liverpool->last_db_extent, true);
+        regs.depth_htile_data_base.GetAddress(), T8_LAST_DB_EXTENT(), true);
 
     auto& read_image = texture_cache.GetImage(texture_cache.FindImage(read_desc));
     auto& write_image = texture_cache.GetImage(texture_cache.FindImage(write_desc));
 
     VideoCore::SubresourceRange sub_range;
-    sub_range.base.layer = liverpool->regs.depth_view.slice_start;
-    sub_range.extent.layers = liverpool->regs.depth_view.NumSlices() - sub_range.base.layer;
+    sub_range.base.layer = T8_REGS().depth_view.slice_start;
+    sub_range.extent.layers = T8_REGS().depth_view.NumSlices() - sub_range.base.layer;
 
     ScopeMarkerBegin(fmt::format(
         "DepthStencilCopy:DR={:#x}:SR={:#x}:DW={:#x}:SW={:#x}", regs.depth_buffer.DepthAddress(),
@@ -1510,16 +1624,19 @@ void Rasterizer::DepthStencilCopy(bool is_depth, bool is_stencil) {
 }
 
 void Rasterizer::FillBuffer(VAddr address, u32 num_bytes, u32 value, bool is_gds) {
+    T8_DRAIN_DRAW_PIPE();
     Candidate115::Preparation preparation115{scheduler};
     buffer_cache.FillBuffer(address, num_bytes, value, is_gds);
 }
 
 void Rasterizer::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, bool src_gds) {
+    T8_DRAIN_DRAW_PIPE();
     Candidate115::Preparation preparation115{scheduler};
     buffer_cache.CopyBuffer(dst, src, num_bytes, dst_gds, src_gds);
 }
 
 u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
+    T8_DRAIN_DRAW_PIPE();
     const auto* gds = buffer_cache.GetGdsBuffer();
     ASSERT_MSG(gds_offset <= gds->SizeBytes() - sizeof(u32), "GDS read out of bounds");
     const u32 aligned_offset = gds_offset & ~3u;
@@ -1557,6 +1674,7 @@ u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
 }
 
 bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {
+    T8_DRAIN_DRAW_PIPE();
     Candidate115::Preparation preparation115{scheduler};
     dirty_scanner.NotifyWrite(addr, size);
     if (!IsMapped(addr, size)) {
@@ -1569,6 +1687,7 @@ bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {
 }
 
 bool Rasterizer::ReadMemory(VAddr addr, u64 size) {
+    T8_DRAIN_DRAW_PIPE();
     Candidate115::Preparation preparation115{scheduler};
     if (!IsMapped(addr, size)) {
         // Not GPU mapped memory, can skip invalidation logic entirely.
@@ -1579,6 +1698,7 @@ bool Rasterizer::ReadMemory(VAddr addr, u64 size) {
 }
 
 void Rasterizer::ProcessDownloadImages() {
+    T8_DRAIN_DRAW_PIPE();
     Candidate115::Preparation preparation115{scheduler};
     texture_cache.ProcessDownloadImages();
 }
@@ -1607,6 +1727,7 @@ void Rasterizer::MapMemory(VAddr addr, u64 size) {
 }
 
 void Rasterizer::UnmapMemory(VAddr addr, u64 size) {
+    T8_DRAIN_DRAW_PIPE();
     dirty_scanner.OnUnmap(addr, size);
     buffer_cache.InvalidateMemory(addr, size);
     texture_cache.UnmapMemory(addr, size);
@@ -1630,7 +1751,7 @@ void Rasterizer::UpdateDynamicState(const GraphicsPipeline* pipeline, const bool
 }
 
 void Rasterizer::UpdateViewportScissorState() const {
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
 
     const auto combined_scissor_value_tl = [](s16 scr, s16 win, s16 gen, s16 win_offset) {
         return std::max({scr, s16(win + win_offset), s16(gen + win_offset)});
@@ -1766,7 +1887,7 @@ void Rasterizer::UpdateViewportScissorState() const {
 }
 
 void Rasterizer::UpdateDepthStencilState() const {
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     auto& dynamic_state = scheduler.GetDynamicState();
 
     const auto depth_test_enabled =
@@ -1850,7 +1971,7 @@ void Rasterizer::UpdateDepthStencilState() const {
 }
 
 void Rasterizer::UpdatePrimitiveState(const bool is_indexed) const {
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     auto& dynamic_state = scheduler.GetDynamicState();
 
     const auto is_list_topology = [](const AmdGpu::PrimitiveType type) {
@@ -1887,13 +2008,13 @@ void Rasterizer::UpdatePrimitiveState(const bool is_indexed) const {
 }
 
 void Rasterizer::UpdateRasterizationState() const {
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     auto& dynamic_state = scheduler.GetDynamicState();
     dynamic_state.SetLineWidth(regs.line_control.Width());
 }
 
 void Rasterizer::UpdateColorBlendingState(const GraphicsPipeline* pipeline) const {
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     auto& dynamic_state = scheduler.GetDynamicState();
     dynamic_state.SetBlendConstants(regs.blend_constants);
     dynamic_state.SetColorWriteMasks(pipeline->GetGraphicsKey().write_masks);
@@ -1905,6 +2026,7 @@ void Rasterizer::ScopeMarkerBegin(const std::string_view& str, bool from_guest) 
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
+    T8_DRAIN_DRAW_PIPE();
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.beginDebugUtilsLabelEXT(vk::DebugUtilsLabelEXT{
         .pLabelName = str.data(),
@@ -1916,6 +2038,7 @@ void Rasterizer::ScopeMarkerEnd(bool from_guest) {
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
+    T8_DRAIN_DRAW_PIPE();
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.endDebugUtilsLabelEXT();
 }
@@ -1925,6 +2048,7 @@ void Rasterizer::ScopedMarkerInsert(const std::string_view& str, bool from_guest
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
+    T8_DRAIN_DRAW_PIPE();
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.insertDebugUtilsLabelEXT(vk::DebugUtilsLabelEXT{
         .pLabelName = str.data(),
@@ -1937,6 +2061,7 @@ void Rasterizer::ScopedMarkerInsertColor(const std::string_view& str, const u32 
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
+    T8_DRAIN_DRAW_PIPE();
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.insertDebugUtilsLabelEXT(vk::DebugUtilsLabelEXT{
         .pLabelName = str.data(),
@@ -2009,11 +2134,23 @@ Rasterizer::Rasterizer(const Instance& instance_, Scheduler& scheduler_,
     texture_cache.SetDirtyScanner(&dirty_scanner);
     if (!EmulatorSettings.IsNullGPU()) {
         liverpool->BindRasterizer(this);
+#ifdef T8_DRAW_PIPE
+        pipe_regs = liverpool->regs;
+        pipe_rt_gen = liverpool->GetRenderTargetGen();
+        pipe_last_cb_extent = liverpool->last_cb_extent;
+        pipe_last_db_extent = liverpool->last_db_extent;
+        liverpool->PipeDirty().Clear();
+        draw_pipe = std::make_unique<DrawPipe>(&Rasterizer::RunDrawPacket, this);
+#endif
     }
     memory->SetRasterizer(this);
 }
 
-Rasterizer::~Rasterizer() = default;
+Rasterizer::~Rasterizer() {
+#ifdef T8_DRAW_PIPE
+    draw_pipe.reset();
+#endif
+}
 
 void Rasterizer::CpSync() {
     scheduler.EndRendering();
@@ -2030,25 +2167,29 @@ void Rasterizer::CpSync() {
 
 bool Rasterizer::FilterDraw() {
     T8_CP_PROF_SCOPE(Rasterizer_FilterDraw);
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     if (regs.color_control.mode == AmdGpu::ColorControl::OperationMode::EliminateFastClear) {
         // Clears the render target if FCE is launched before any draws
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
         EliminateFastClear();
         return false;
     }
     if (regs.color_control.mode == AmdGpu::ColorControl::OperationMode::FmaskDecompress) {
         // TODO: check for a valid MRT1 to promote the draw to the resolve pass.
         LOG_TRACE(Render_Vulkan, "FMask decompression pass skipped");
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
         ScopedMarkerInsert("FmaskDecompress");
         return false;
     }
     if (regs.color_control.mode == AmdGpu::ColorControl::OperationMode::Resolve) {
         LOG_TRACE(Render_Vulkan, "Resolve pass");
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
         Resolve();
         return false;
     }
     if (regs.primitive_type == AmdGpu::PrimitiveType::None) {
         LOG_TRACE(Render_Vulkan, "Primitive type 'None' skipped");
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
         ScopedMarkerInsert("PrimitiveTypeNone");
         return false;
     }
@@ -2069,6 +2210,7 @@ bool Rasterizer::FilterDraw() {
         // do a copy from one depth-stencil surface to another, without a pixel shader.
         // We need to detect this case and perform the copy, otherwise it will have no effect.
         LOG_TRACE(Render_Vulkan, "Performing depth-stencil override copy");
+        T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
         DepthStencilCopy(depth_copy, stencil_copy);
         return false;
     }
@@ -2080,7 +2222,7 @@ void Rasterizer::PrepareRenderState(const GraphicsPipeline* pipeline) {
     T8_CP_PROF_SCOPE(Rasterizer_PrepareRenderState);
     // Prefetch render targets to handle overlaps with bound textures (e.g. mipgen)
     const auto& key = pipeline->GetGraphicsKey();
-    const u64 rt_gen = liverpool->GetRenderTargetGen();
+    const u64 rt_gen = T8_RT_GEN();
     const u64 tc_epoch = texture_cache.GetEpoch();
     const u64 rp_gen = scheduler.GetRenderPassGen();
     const u32 num_cbs = std::bit_width(key.mrt_mask);
@@ -2122,7 +2264,7 @@ void Rasterizer::PrepareRenderState(const GraphicsPipeline* pipeline) {
         ResetBindings();
     }
 
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     if (regs.color_control.degamma_enable) {
         LOG_WARNING(Render_Vulkan, "Color buffers require gamma correction");
     }
@@ -2137,7 +2279,7 @@ void Rasterizer::PrepareRenderState(const GraphicsPipeline* pipeline) {
             image_id = {};
             continue;
         }
-        const auto& hint = liverpool->last_cb_extent[cb];
+        const auto& hint = T8_LAST_CB_EXTENT(cb);
         std::construct_at(&desc, col_buf, hint);
         image_id = bound_images.emplace_back(texture_cache.FindImage(desc));
         auto& image = texture_cache.GetImage(image_id);
@@ -2148,7 +2290,7 @@ void Rasterizer::PrepareRenderState(const GraphicsPipeline* pipeline) {
     if ((regs.depth_control.depth_enable && regs.depth_buffer.DepthValid()) ||
         (regs.depth_control.stencil_enable && regs.depth_buffer.StencilValid())) {
         const auto htile_address = regs.depth_htile_data_base.GetAddress();
-        const auto& hint = liverpool->last_db_extent;
+        const auto& hint = T8_LAST_DB_EXTENT();
         auto& [image_id, desc] = db_desc;
         std::construct_at(&desc, regs.depth_buffer, regs.depth_view, regs.depth_control,
                           htile_address, hint);
@@ -2168,10 +2310,10 @@ static std::pair<u32, u32> GetDrawOffsets(
     u32 instance_offset = 0;
     if (fetch_shader) {
         if (vertex_offset == 0 && fetch_shader->vertex_offset_sgpr != -1) {
-            vertex_offset = info.user_data[fetch_shader->vertex_offset_sgpr];
+            vertex_offset = info.UserData()[fetch_shader->vertex_offset_sgpr];
         }
         if (fetch_shader->instance_offset_sgpr != -1) {
-            instance_offset = info.user_data[fetch_shader->instance_offset_sgpr];
+            instance_offset = info.UserData()[fetch_shader->instance_offset_sgpr];
         }
     }
     return {vertex_offset, instance_offset};
@@ -2181,11 +2323,11 @@ void Rasterizer::EliminateFastClear() {
     T8_CP_PROF_SCOPE(Rasterizer_EliminateFastClear);
     Candidate115::Preparation preparation115{scheduler};
     InvalidateRenderStateCache();
-    auto& col_buf = liverpool->regs.color_buffers[0];
+    const auto& col_buf = T8_REGS().color_buffers[0];
     if (!col_buf || !col_buf.info.fast_clear) {
         return;
     }
-    VideoCore::TextureCache::ImageDesc desc(col_buf, liverpool->last_cb_extent[0]);
+    VideoCore::TextureCache::ImageDesc desc(col_buf, T8_LAST_CB_EXTENT(0));
     const auto image_id = texture_cache.FindImage(desc);
     const auto& image_view = texture_cache.FindRenderTarget(image_id, desc);
     if (!texture_cache.IsMetaCleared(col_buf.CmaskAddress(), col_buf.view.slice_start)) {
@@ -2203,8 +2345,79 @@ void Rasterizer::EliminateFastClear() {
     ScopeMarkerEnd();
 }
 
+#ifdef T8_DRAW_PIPE
+void Rasterizer::RecordDraw(bool is_indexed, u32 index_offset, const GraphicsPipeline* pipeline) {
+    FlushPeriodically();
+    Candidate115::Preparation preparation115{scheduler};
+    T1285::Preparation snapshot_preparation;
+    RENDERER_TRACE;
+
+    scheduler.PopPendingOperationsCached();
+
+    const auto& regs = T8_REGS();
+    PrepareRenderState(pipeline);
+    if (!BindResources(pipeline)) {
+        return;
+    }
+    const auto state = BeginRendering(pipeline);
+
+    buffer_cache.BindVertexBuffers(*pipeline, buffer_barriers);
+    if (is_indexed) {
+        buffer_cache.BindIndexBuffer(index_offset, buffer_barriers);
+    }
+
+    pipeline->BindResources(set_writes, buffer_barriers, push_data);
+    UpdateDynamicState(pipeline, is_indexed);
+    scheduler.BeginRendering(state);
+    if (rs_cache.valid) {
+        rs_cache.rp_gen = scheduler.GetRenderPassGen();
+    }
+
+    const auto& vs_info = pipeline->GetStage(Shader::LogicalStage::Vertex);
+    const auto& fetch_shader = pipeline->GetFetchShader();
+    const auto [vertex_offset, instance_offset] = GetDrawOffsets(regs, vs_info, fetch_shader);
+
+    const auto cmdbuf = scheduler.CommandBuffer();
+    scheduler.BindGraphicsPipeline(pipeline->Handle());
+
+    if (is_indexed) {
+        cmdbuf.drawIndexed(regs.num_indices, regs.num_instances.NumInstances(), 0,
+                           s32(vertex_offset), instance_offset);
+        preparation115.Consumed(scheduler.CurrentTick());
+        snapshot_preparation.Consumed(scheduler.CurrentTick());
+    } else {
+        cmdbuf.draw(regs.num_indices, regs.num_instances.NumInstances(), vertex_offset,
+                    instance_offset);
+        preparation115.Consumed(scheduler.CurrentTick());
+        snapshot_preparation.Consumed(scheduler.CurrentTick());
+    }
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
+    r0p_count(1,1); DebugState.IncDrawCall();
+    T8::CpProf::RecordDraw();
+
+    ResetBindings();
+}
+#endif
+
 void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     T8_CP_PROF_SCOPE(Rasterizer_Draw);
+#ifdef T8_DRAW_PIPE
+    if (draw_pipe) {
+        if (!FilterDraw()) {
+            return;
+        }
+        const GraphicsPipeline* pipeline = pipeline_cache.GetGraphicsPipeline();
+        if (!pipeline) {
+            return;
+        }
+        if (PostDraw(is_indexed, index_offset, pipeline)) {
+            return;
+        }
+        DrainDrawPipe(DrawPipe::ReasonDraw);
+        RecordDraw(is_indexed, index_offset, pipeline);
+        return;
+    }
+#endif
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -2216,7 +2429,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
         return;
     }
 
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     const GraphicsPipeline* pipeline = pipeline_cache.GetGraphicsPipeline();
     if (!pipeline) {
         return;
@@ -2268,6 +2481,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
 void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u32 stride,
                               u32 max_count, VAddr count_address) {
     T8_CP_PROF_SCOPE(Rasterizer_DrawIndirect);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonDraw);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -2366,6 +2580,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
 
 void Rasterizer::DispatchDirect() {
     T8_CP_PROF_SCOPE(Rasterizer_DispatchDirect);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonCompute);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -2380,7 +2595,7 @@ void Rasterizer::DispatchDirect() {
     }
 
     const auto& cs = pipeline->GetStage(Shader::LogicalStage::Compute);
-    if (ExecuteShaderHLE(cs, liverpool->regs, cs_program, *this)) {
+    if (ExecuteShaderHLE(cs, T8_REGS(), cs_program, *this)) {
         return;
     }
 
@@ -2407,6 +2622,7 @@ void Rasterizer::DispatchDirect() {
 
 void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     T8_CP_PROF_SCOPE(Rasterizer_DispatchIndirect);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonCompute);
     FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
@@ -2463,6 +2679,7 @@ void Rasterizer::FlushPeriodically() {
 
 u64 Rasterizer::Flush() {
     T8_CP_PROF_SCOPE(Rasterizer_Flush);
+    T8_DRAIN_DRAW_PIPE();
     const u64 current_tick = scheduler.CurrentTick();
     SubmitInfo info{};
     scheduler.Flush(info);
@@ -2470,11 +2687,13 @@ u64 Rasterizer::Flush() {
 }
 
 void Rasterizer::Finish() {
+    T8_DRAIN_DRAW_PIPE();
     scheduler.Finish();
 }
 
 void Rasterizer::OnSubmit() {
     T8_CP_PROF_SCOPE(Rasterizer_OnSubmit);
+    T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonSubmissionEnd);
     const auto& journal_counts115=T1285::counts;
     Journal115::Publish({uint64_t(Candidate115::a),uint64_t(Candidate115::b),uint64_t(T1285::enabled),
         Candidate115::preparations.load(),Candidate115::kept_retirements.load(),Candidate115::rotations.load(),
@@ -2541,7 +2760,7 @@ bool Rasterizer::BindResources(const Pipeline* pipeline) {
     Shader::Backend::Bindings binding{};
     boost::container::static_vector<std::pair<const Shader::Info*, Shader::Backend::Bindings>, 6>
         buffer_stages;
-    push_data = MakeUserData(liverpool->regs);
+    push_data = MakeUserData(T8_REGS());
     for (const auto* stage : pipeline->GetStages()) {
         if (!stage) {
             continue;
@@ -2762,20 +2981,20 @@ void Rasterizer::BindBuffers(const Shader::Info& stage, Shader::Backend::Binding
                 buffer_infos.emplace_back(gds_buf->Handle(), 0, gds_buf->SizeBytes());
             } else if (desc.buffer_type == Shader::BufferType::Flatbuf) {
                 auto& vk_buffer = buffer_cache.GetUtilityBuffer(VideoCore::MemoryUsage::Stream);
-                const u32 ubo_size = stage.flattened_ud_buf.size() * sizeof(u32);
+                const u32 ubo_size = stage.FlatUserData().size() * sizeof(u32);
                 const u64 offset =
-                    vk_buffer.Copy(stage.flattened_ud_buf.data(), ubo_size, alignment);
+                    vk_buffer.Copy(stage.FlatUserData().data(), ubo_size, alignment);
                 buffer_infos.emplace_back(vk_buffer.Handle(), offset, ubo_size);
             } else if (desc.buffer_type == Shader::BufferType::ClipPlanes) {
                 // Permutations compiled without enabled planes never read the buffer, so the
                 // declared binding is satisfied with a null descriptor instead of a copy.
-                if (liverpool->regs.clipper_control.user_clip_plane_enable == 0) {
+                if (T8_REGS().clipper_control.user_clip_plane_enable == 0) {
                     buffer_infos.emplace_back(VK_NULL_HANDLE, 0, VK_WHOLE_SIZE);
                 } else {
                     auto& vk_buffer = buffer_cache.GetUtilityBuffer(VideoCore::MemoryUsage::Stream);
                     std::array<float, AmdGpu::NUM_CLIP_PLANES * 4> planes{};
                     for (u32 i = 0; i < AmdGpu::NUM_CLIP_PLANES; ++i) {
-                        const auto& plane = liverpool->regs.clip_user_data[i];
+                        const auto& plane = T8_REGS().clip_user_data[i];
                         planes[i * 4 + 0] = std::bit_cast<float>(plane.data_x);
                         planes[i * 4 + 1] = std::bit_cast<float>(plane.data_y);
                         planes[i * 4 + 2] = std::bit_cast<float>(plane.data_z);
@@ -3084,7 +3303,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         binding.unified += array_size;
     }
 
-    const VAddr ta_bc_addr = liverpool->regs.ta_bc_base.Address();
+    const VAddr ta_bc_addr = T8_REGS().ta_bc_base.Address();
     const u64 sampler_epoch = texture_cache.GetEpoch();
     for (const auto& sampler : stage.samplers) {
         auto ssharp = sampler.GetSharp(stage);
@@ -3118,7 +3337,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
             }
         }
         if (!vk_sampler) {
-            vk_sampler = texture_cache.GetSampler(ssharp, liverpool->regs.ta_bc_base);
+            vk_sampler = texture_cache.GetSampler(ssharp, T8_REGS().ta_bc_base);
             const u8 way = sampler_l1_next_way[set_idx];
             sampler_l1_next_way[set_idx] = (way + 1) & (SAMPLER_L1_WAYS - 1);
             sampler_l1_cache[set_idx][way] = {
@@ -3142,10 +3361,10 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
 RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
     T8_CP_PROF_SCOPE(Rasterizer_BeginRendering);
     attachment_feedback_loop = false;
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     const auto& key = pipeline->GetGraphicsKey();
     const bool resolution_sample = T633::Begin();
-    const u64 rt_gen = liverpool->GetRenderTargetGen();
+    const u64 rt_gen = T8_RT_GEN();
     const u64 tc_epoch = texture_cache.GetEpoch();
     const u64 rp_gen = scheduler.GetRenderPassGen();
     const u32 num_cbs = std::bit_width(key.mrt_mask);
@@ -3198,7 +3417,7 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
         if (resolution_sample) {
             auto& sample = T633::collector.pending;
             const auto& guest = regs.color_buffers[cb];
-            const auto hint = liverpool->last_cb_extent[cb];
+            const auto hint = T8_LAST_CB_EXTENT(cb);
             sample.attachments[cb] = {cb, guest.Pitch(), guest.Height(), hint.width, hint.height,
                 desc.info.size.width, desc.info.size.height,
                 image->info.size.width, image->info.size.height, mip,
@@ -3249,7 +3468,7 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
 
         if (resolution_sample) {
             const auto& guest = regs.depth_buffer;
-            const auto hint = liverpool->last_db_extent;
+            const auto hint = T8_LAST_DB_EXTENT();
             T633::collector.pending.attachments[8] = {0, guest.Pitch(), guest.Height(), hint.width, hint.height,
                 desc.info.size.width, desc.info.size.height,
                 image.info.size.width, image.info.size.height, image_view.info.range.base.level,
@@ -3341,16 +3560,16 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
 void Rasterizer::Resolve() {
     T8_CP_PROF_SCOPE(Rasterizer_Resolve);
     Candidate115::Preparation preparation115{scheduler};
-    const auto& mrt0_hint = liverpool->last_cb_extent[0];
-    const auto& mrt1_hint = liverpool->last_cb_extent[1];
-    VideoCore::TextureCache::ImageDesc mrt0_desc{liverpool->regs.color_buffers[0], mrt0_hint};
-    VideoCore::TextureCache::ImageDesc mrt1_desc{liverpool->regs.color_buffers[1], mrt1_hint};
+    const auto& mrt0_hint = T8_LAST_CB_EXTENT(0);
+    const auto& mrt1_hint = T8_LAST_CB_EXTENT(1);
+    VideoCore::TextureCache::ImageDesc mrt0_desc{T8_REGS().color_buffers[0], mrt0_hint};
+    VideoCore::TextureCache::ImageDesc mrt1_desc{T8_REGS().color_buffers[1], mrt1_hint};
     auto& mrt0_image = texture_cache.GetImage(texture_cache.FindImage(mrt0_desc, true));
     auto& mrt1_image = texture_cache.GetImage(texture_cache.FindImage(mrt1_desc, true));
 
     ScopeMarkerBegin(fmt::format("Resolve:MRT0={:#x}:MRT1={:#x}",
-                                 liverpool->regs.color_buffers[0].Address(),
-                                 liverpool->regs.color_buffers[1].Address()));
+                                 T8_REGS().color_buffers[0].Address(),
+                                 T8_REGS().color_buffers[1].Address()));
     mrt1_image.Resolve(mrt0_image, mrt0_desc.view_info.range, mrt1_desc.view_info.range);
     ScopeMarkerEnd();
 }
@@ -3358,21 +3577,21 @@ void Rasterizer::Resolve() {
 void Rasterizer::DepthStencilCopy(bool is_depth, bool is_stencil) {
     T8_CP_PROF_SCOPE(Rasterizer_DepthStencilCopy);
     Candidate115::Preparation preparation115{scheduler};
-    auto& regs = liverpool->regs;
+    auto& regs = T8_REGS();
 
     auto read_desc = VideoCore::TextureCache::ImageDesc(
         regs.depth_buffer, regs.depth_view, regs.depth_control,
-        regs.depth_htile_data_base.GetAddress(), liverpool->last_db_extent, false);
+        regs.depth_htile_data_base.GetAddress(), T8_LAST_DB_EXTENT(), false);
     auto write_desc = VideoCore::TextureCache::ImageDesc(
         regs.depth_buffer, regs.depth_view, regs.depth_control,
-        regs.depth_htile_data_base.GetAddress(), liverpool->last_db_extent, true);
+        regs.depth_htile_data_base.GetAddress(), T8_LAST_DB_EXTENT(), true);
 
     auto& read_image = texture_cache.GetImage(texture_cache.FindImage(read_desc));
     auto& write_image = texture_cache.GetImage(texture_cache.FindImage(write_desc));
 
     VideoCore::SubresourceRange sub_range;
-    sub_range.base.layer = liverpool->regs.depth_view.slice_start;
-    sub_range.extent.layers = liverpool->regs.depth_view.NumSlices() - sub_range.base.layer;
+    sub_range.base.layer = T8_REGS().depth_view.slice_start;
+    sub_range.extent.layers = T8_REGS().depth_view.NumSlices() - sub_range.base.layer;
 
     ScopeMarkerBegin(fmt::format(
         "DepthStencilCopy:DR={:#x}:SR={:#x}:DW={:#x}:SW={:#x}", regs.depth_buffer.DepthAddress(),
@@ -3421,16 +3640,19 @@ void Rasterizer::DepthStencilCopy(bool is_depth, bool is_stencil) {
 }
 
 void Rasterizer::FillBuffer(VAddr address, u32 num_bytes, u32 value, bool is_gds) {
+    T8_DRAIN_DRAW_PIPE();
     Candidate115::Preparation preparation115{scheduler};
     buffer_cache.FillBuffer(address, num_bytes, value, is_gds);
 }
 
 void Rasterizer::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, bool src_gds) {
+    T8_DRAIN_DRAW_PIPE();
     Candidate115::Preparation preparation115{scheduler};
     buffer_cache.CopyBuffer(dst, src, num_bytes, dst_gds, src_gds);
 }
 
 u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
+    T8_DRAIN_DRAW_PIPE();
     const auto* gds = buffer_cache.GetGdsBuffer();
     ASSERT_MSG(gds_offset <= gds->SizeBytes() - sizeof(u32), "GDS read out of bounds");
     const u32 aligned_offset = gds_offset & ~3u;
@@ -3468,6 +3690,7 @@ u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
 }
 
 bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {
+    T8_DRAIN_DRAW_PIPE();
     Candidate115::Preparation preparation115{scheduler};
     dirty_scanner.NotifyWrite(addr, size);
     if (!IsMapped(addr, size)) {
@@ -3480,6 +3703,7 @@ bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {
 }
 
 bool Rasterizer::ReadMemory(VAddr addr, u64 size) {
+    T8_DRAIN_DRAW_PIPE();
     Candidate115::Preparation preparation115{scheduler};
     if (!IsMapped(addr, size)) {
         // Not GPU mapped memory, can skip invalidation logic entirely.
@@ -3490,6 +3714,7 @@ bool Rasterizer::ReadMemory(VAddr addr, u64 size) {
 }
 
 void Rasterizer::ProcessDownloadImages() {
+    T8_DRAIN_DRAW_PIPE();
     Candidate115::Preparation preparation115{scheduler};
     texture_cache.ProcessDownloadImages();
 }
@@ -3518,6 +3743,7 @@ void Rasterizer::MapMemory(VAddr addr, u64 size) {
 }
 
 void Rasterizer::UnmapMemory(VAddr addr, u64 size) {
+    T8_DRAIN_DRAW_PIPE();
     dirty_scanner.OnUnmap(addr, size);
     buffer_cache.InvalidateMemory(addr, size);
     texture_cache.UnmapMemory(addr, size);
@@ -3541,7 +3767,7 @@ void Rasterizer::UpdateDynamicState(const GraphicsPipeline* pipeline, const bool
 }
 
 void Rasterizer::UpdateViewportScissorState() const {
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
 
     const auto combined_scissor_value_tl = [](s16 scr, s16 win, s16 gen, s16 win_offset) {
         return std::max({scr, s16(win + win_offset), s16(gen + win_offset)});
@@ -3677,7 +3903,7 @@ void Rasterizer::UpdateViewportScissorState() const {
 }
 
 void Rasterizer::UpdateDepthStencilState() const {
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     auto& dynamic_state = scheduler.GetDynamicState();
 
     const auto depth_test_enabled =
@@ -3761,7 +3987,7 @@ void Rasterizer::UpdateDepthStencilState() const {
 }
 
 void Rasterizer::UpdatePrimitiveState(const bool is_indexed) const {
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     auto& dynamic_state = scheduler.GetDynamicState();
 
     const auto is_list_topology = [](const AmdGpu::PrimitiveType type) {
@@ -3798,13 +4024,13 @@ void Rasterizer::UpdatePrimitiveState(const bool is_indexed) const {
 }
 
 void Rasterizer::UpdateRasterizationState() const {
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     auto& dynamic_state = scheduler.GetDynamicState();
     dynamic_state.SetLineWidth(regs.line_control.Width());
 }
 
 void Rasterizer::UpdateColorBlendingState(const GraphicsPipeline* pipeline) const {
-    const auto& regs = liverpool->regs;
+    const auto& regs = T8_REGS();
     auto& dynamic_state = scheduler.GetDynamicState();
     dynamic_state.SetBlendConstants(regs.blend_constants);
     dynamic_state.SetColorWriteMasks(pipeline->GetGraphicsKey().write_masks);
@@ -3816,6 +4042,7 @@ void Rasterizer::ScopeMarkerBegin(const std::string_view& str, bool from_guest) 
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
+    T8_DRAIN_DRAW_PIPE();
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.beginDebugUtilsLabelEXT(vk::DebugUtilsLabelEXT{
         .pLabelName = str.data(),
@@ -3827,6 +4054,7 @@ void Rasterizer::ScopeMarkerEnd(bool from_guest) {
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
+    T8_DRAIN_DRAW_PIPE();
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.endDebugUtilsLabelEXT();
 }
@@ -3836,6 +4064,7 @@ void Rasterizer::ScopedMarkerInsert(const std::string_view& str, bool from_guest
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
+    T8_DRAIN_DRAW_PIPE();
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.insertDebugUtilsLabelEXT(vk::DebugUtilsLabelEXT{
         .pLabelName = str.data(),
@@ -3848,6 +4077,7 @@ void Rasterizer::ScopedMarkerInsertColor(const std::string_view& str, const u32 
         (!from_guest && !EmulatorSettings.IsVkHostMarkersEnabled())) {
         return;
     }
+    T8_DRAIN_DRAW_PIPE();
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.insertDebugUtilsLabelEXT(vk::DebugUtilsLabelEXT{
         .pLabelName = str.data(),
@@ -3858,4 +4088,220 @@ void Rasterizer::ScopedMarkerInsertColor(const std::string_view& str, const u32 
 
 } // namespace Vulkan
 
+#endif
+
+#ifdef T8_DRAW_PIPE
+namespace Vulkan {
+
+namespace {
+
+struct alignas(8) DrawStageHeader {
+    const Shader::Info* info;
+    u16 user_data_words;
+    u16 flat_words;
+    u32 _pad;
+    VAddr pgm_base;
+};
+
+struct alignas(8) DrawPacketHeader {
+    const GraphicsPipeline* pipeline;
+    u32 index_offset;
+    u32 total_ud_words;
+    u16 num_blocks;
+    u8 is_indexed;
+    u8 num_stages;
+    u8 reg_reset;
+    u8 _pad[3];
+    u64 rt_gen;
+    std::array<AmdGpu::CbDbExtent, AmdGpu::NUM_COLOR_BUFFERS> last_cb_extent;
+    AmdGpu::CbDbExtent last_db_extent;
+};
+
+} // namespace
+
+const AmdGpu::Regs& Rasterizer::Regs() const noexcept {
+    return DrawPipe::OnStageB() ? pipe_regs : liverpool->regs;
+}
+
+const AmdGpu::CbDbExtent& Rasterizer::LastCbExtent(u32 cb) const noexcept {
+    return DrawPipe::OnStageB() ? pipe_last_cb_extent[cb] : liverpool->last_cb_extent[cb];
+}
+
+const AmdGpu::CbDbExtent& Rasterizer::LastDbExtent() const noexcept {
+    return DrawPipe::OnStageB() ? pipe_last_db_extent : liverpool->last_db_extent;
+}
+
+u64 Rasterizer::RenderTargetGen() const noexcept {
+    return DrawPipe::OnStageB() ? pipe_rt_gen : liverpool->GetRenderTargetGen();
+}
+
+void Rasterizer::DrainDrawPipe(u32 reason) {
+    if (!draw_pipe || DrawPipe::OnStageB()) {
+        return;
+    }
+    draw_pipe->Drain(reason);
+}
+
+bool Rasterizer::PostDraw(bool is_indexed, u32 index_offset, const GraphicsPipeline* pipeline) {
+    if (!draw_pipe || DrawPipe::OnStageB()) {
+        return false;
+    }
+    auto& dirty = liverpool->PipeDirty();
+    const u32 num_blocks = static_cast<u32>(dirty.blocks.count());
+
+    const auto stages = pipeline->GetStages();
+    std::array<DrawStageHeader, Shader::Info::MaxUdSnapshots> stage_hdrs{};
+    u32 num_stages = 0;
+    u32 total_ud_words = 0;
+    for (const Shader::Info* stage : stages) {
+        if (!stage) {
+            continue;
+        }
+        if (num_stages == Shader::Info::MaxUdSnapshots) {
+            return false;
+        }
+        const u32 ud_words = static_cast<u32>(stage->user_data.size());
+        const u32 flat_words = static_cast<u32>(stage->flattened_ud_buf.size());
+        stage_hdrs[num_stages++] = {
+            .info = stage,
+            .user_data_words = static_cast<u16>(ud_words),
+            .flat_words = static_cast<u16>(flat_words),
+            ._pad = 0,
+            .pgm_base = stage->pgm_base,
+        };
+        total_ud_words += ud_words + flat_words;
+    }
+
+    const u32 payload_bytes = static_cast<u32>(
+        sizeof(DrawPacketHeader) + size_t{num_stages} * sizeof(DrawStageHeader) +
+        (size_t{num_blocks} * AmdGpu::RegDirty::BlockWords + total_ud_words) * sizeof(u32) +
+        size_t{num_blocks} * sizeof(u16));
+    if (payload_bytes > (4u << 20) - 64u) {
+        return false;
+    }
+
+    u8* base = draw_pipe->Begin(payload_bytes);
+    auto* hdr = reinterpret_cast<DrawPacketHeader*>(base);
+    *hdr = {
+        .pipeline = pipeline,
+        .index_offset = index_offset,
+        .total_ud_words = total_ud_words,
+        .num_blocks = static_cast<u16>(num_blocks),
+        .is_indexed = static_cast<u8>(is_indexed ? 1 : 0),
+        .num_stages = static_cast<u8>(num_stages),
+        .reg_reset = static_cast<u8>(dirty.reset ? 1 : 0),
+        ._pad = {},
+        .rt_gen = liverpool->GetRenderTargetGen(),
+        .last_cb_extent = liverpool->last_cb_extent,
+        .last_db_extent = liverpool->last_db_extent,
+    };
+
+    size_t off = sizeof(DrawPacketHeader);
+    if (num_stages > 0) {
+        std::memcpy(base + off, stage_hdrs.data(), size_t{num_stages} * sizeof(DrawStageHeader));
+        off += size_t{num_stages} * sizeof(DrawStageHeader);
+    }
+
+    auto* reg_words = reinterpret_cast<u32*>(base + off);
+    off += size_t{num_blocks} * AmdGpu::RegDirty::BlockWords * sizeof(u32);
+
+    auto* ud_words = reinterpret_cast<u32*>(base + off);
+    off += size_t{total_ud_words} * sizeof(u32);
+
+    auto* block_ids = reinterpret_cast<u16*>(base + off);
+
+    u32 bi = 0;
+    for (size_t block = dirty.blocks._Find_first(); block < AmdGpu::RegDirty::NumBlocks;
+         block = dirty.blocks._Find_next(block)) {
+        block_ids[bi] = static_cast<u16>(block);
+        std::memcpy(reg_words + size_t{bi} * AmdGpu::RegDirty::BlockWords,
+                    liverpool->regs.reg_array.data() + block * AmdGpu::RegDirty::BlockWords,
+                    AmdGpu::RegDirty::BlockWords * sizeof(u32));
+        ++bi;
+    }
+    ASSERT(bi == num_blocks);
+
+    u32* ud_cur = ud_words;
+    for (const Shader::Info* stage : stages) {
+        if (!stage) {
+            continue;
+        }
+        if (!stage->user_data.empty()) {
+            std::memcpy(ud_cur, stage->user_data.data(), stage->user_data.size() * sizeof(u32));
+            ud_cur += stage->user_data.size();
+        }
+        if (!stage->flattened_ud_buf.empty()) {
+            std::memcpy(ud_cur, stage->flattened_ud_buf.data(),
+                        stage->flattened_ud_buf.size() * sizeof(u32));
+            ud_cur += stage->flattened_ud_buf.size();
+        }
+    }
+
+    dirty.Clear();
+    draw_pipe->Commit(payload_bytes);
+    return true;
+}
+
+void Rasterizer::RunDrawPacket(void* user, const u8* payload, u32 bytes) {
+    static_cast<Rasterizer*>(user)->ExecDrawPacket(payload, bytes);
+}
+
+void Rasterizer::ExecDrawPacket(const u8* payload, u32 bytes) {
+    ASSERT(bytes >= sizeof(DrawPacketHeader));
+    const auto* hdr = reinterpret_cast<const DrawPacketHeader*>(payload);
+    size_t off = sizeof(DrawPacketHeader);
+
+    const auto* stage_hdrs = reinterpret_cast<const DrawStageHeader*>(payload + off);
+    off += size_t{hdr->num_stages} * sizeof(DrawStageHeader);
+
+    const auto* reg_words = reinterpret_cast<const u32*>(payload + off);
+    off += size_t{hdr->num_blocks} * AmdGpu::RegDirty::BlockWords * sizeof(u32);
+
+    const auto* ud_words = reinterpret_cast<const u32*>(payload + off);
+    off += size_t{hdr->total_ud_words} * sizeof(u32);
+
+    const auto* block_ids = reinterpret_cast<const u16*>(payload + off);
+
+    if (hdr->reg_reset) {
+        pipe_regs.SetDefaults();
+    }
+    for (u32 i = 0; i < hdr->num_blocks; ++i) {
+        const u32 block = block_ids[i];
+        std::memcpy(pipe_regs.reg_array.data() + block * AmdGpu::RegDirty::BlockWords,
+                    reg_words + size_t{i} * AmdGpu::RegDirty::BlockWords,
+                    AmdGpu::RegDirty::BlockWords * sizeof(u32));
+    }
+
+    pipe_rt_gen = hdr->rt_gen;
+    pipe_last_cb_extent = hdr->last_cb_extent;
+    pipe_last_db_extent = hdr->last_db_extent;
+
+    ASSERT(hdr->num_stages <= Shader::Info::MaxUdSnapshots);
+    const u32* ud_cur = ud_words;
+    for (u32 i = 0; i < hdr->num_stages; ++i) {
+        const auto& sh = stage_hdrs[i];
+        const u32* ud_ptr = ud_cur;
+        ud_cur += sh.user_data_words;
+        const u32* flat_ptr = ud_cur;
+        ud_cur += sh.flat_words;
+        Shader::Info::ud_snapshots[i] = {
+            .info = sh.info,
+            .user_data = ud_ptr,
+            .user_data_size = sh.user_data_words,
+            .flat = flat_ptr,
+            .flat_size = sh.flat_words,
+            .pgm_base = sh.pgm_base,
+        };
+    }
+    Shader::Info::num_ud_snapshots = hdr->num_stages;
+    struct UdGuard {
+        ~UdGuard() {
+            Shader::Info::num_ud_snapshots = 0;
+        }
+    } ud_guard;
+
+    RecordDraw(hdr->is_indexed != 0, hdr->index_offset, hdr->pipeline);
+}
+
+} // namespace Vulkan
 #endif

@@ -123,6 +123,14 @@ public:
         rasterizer = rasterizer_;
     }
 
+    Vulkan::Rasterizer* GetRasterizer() const noexcept {
+        return rasterizer;
+    }
+
+    RegDirty& PipeDirty() noexcept {
+        return pipe_dirty;
+    }
+
     bool IsCpThread() const { return std::this_thread::get_id() == gpu_id; }
     template <bool wait_done = false>
     void SendCommand(auto&& func) {
