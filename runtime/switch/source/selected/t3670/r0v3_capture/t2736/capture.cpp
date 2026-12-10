@@ -260,7 +260,7 @@ extern "C" void lift_r0v3_stop(){
  }
  if(ticket_capture.manual&&!settled){ticket_capture.waiting=false;unsigned zero=0;failure.compare_exchange_strong(zero,10);}
  if(enabled.exchange(0)){unsigned zero=0;if(failure.compare_exchange_strong(zero,10))visible.store(266,std::memory_order_release);}
- closing=true;if(worker.joinable())worker.join();joint_end_capture(true);r0p_end();r0seg_end();if(!ticket_capture.manual&&r0p_mode()!=0){visible.store(failure.load()?256+failure.load():7);settled=true;}
+ closing=true;if(worker.joinable())worker.join();joint_end_capture(true);r0p_end();r0seg_end();g_r0_diag_active.store(false,std::memory_order_release);if(!ticket_capture.manual&&r0p_mode()!=0){visible.store(failure.load()?256+failure.load():7);settled=true;}
 }
 extern "C" void lift_r0v3_arm(){
  if(enabled.load()||!settled.load())return;
@@ -270,7 +270,7 @@ extern "C" void lift_r0v3_arm(){
  const auto tick=lift_capture_reserved_id()?lift_capture_reserved_id():uint64_t(std::chrono::steady_clock::now().time_since_epoch().count());
  char path[512],name[96];snprintf(name,sizeof name,"r0v3-%llu.bin",(unsigned long long)tick);
  if(!lift_session_path||!lift_session_path(path,sizeof path,name))snprintf(path,sizeof path,"sdmc:/switch/%s",name);
- const int rc=r0v3_begin(path,tick,256ull*1024*1024);if(!rc && r0p_mode()==0)T3077::SceneFile("sdmc:/switch/me1-r0v3.scene");std::fprintf(stderr,"R0V3 %s path=%s%s epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,(r0p_mode()==5||r0p_mode()==6)?".profile.json":".partial",(unsigned long long)tick);
+ const int rc=r0v3_begin(path,tick,256ull*1024*1024);if(!rc)g_r0_diag_active.store(true,std::memory_order_release);if(!rc && r0p_mode()==0)T3077::SceneFile("sdmc:/switch/me1-r0v3.scene");std::fprintf(stderr,"R0V3 %s path=%s%s epoch=%llu CP_DIAGNOSTIC_ONLY\n",rc?"ARM_FAILED":"ON",path,(r0p_mode()==5||r0p_mode()==6)?".profile.json":".partial",(unsigned long long)tick);
 }
 
 #ifdef R0V3_TEST

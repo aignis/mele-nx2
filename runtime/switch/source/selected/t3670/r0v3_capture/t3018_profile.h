@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #pragma once
+#include <atomic>
 #include <stdint.h>
 #include "t3039_sample.h"
 #include "t3116_segments.h"
@@ -19,6 +20,7 @@ uint64_t r0p_ticket(uint64_t) noexcept;
 void r0p_frame() noexcept;
 void r0p_loss(uint64_t) noexcept;
 }
+inline std::atomic<bool> g_r0_diag_active{false};
 namespace T3018 {
 struct Packet;
 inline thread_local Packet* current{};

@@ -59,7 +59,7 @@ extern "C" void r0p_begin(const char* p) noexcept {
  std::lock_guard<std::mutex> g(lock);path=std::string(p)+".profile.json";rows={};bindings={};
  for(auto& f:counts)for(auto& c:f)c=0;
  for(auto& t:ticket_counts){t.ticket=0;for(auto& f:t.values)for(auto& c:f)c=0;}++generation;
- profile_closed_ok=false;frame=0;omitted_events=omitted_bytes=clock_reads=0;lost=overflow_ns=overhead=calls=0;contexts.clear();ctx={};started=true;enabled=true;r0s_begin_capture(p,mode==6);
+ profile_closed_ok=false;frame=0;omitted_events=omitted_bytes=clock_reads=0;lost=overflow_ns=overhead=calls=0;contexts.clear();ctx={};started=true;enabled=true;g_r0_diag_active.store(true,std::memory_order_release);r0s_begin_capture(p,mode==6);
 }
 extern "C" void r0p_active(unsigned active) noexcept {if(!enabled||mode==4)return;if(mode==1){now();now();return;}Guard g;ctx.active=enabled.load()&&active&&lift_r0v3_ticket_allowed(ctx.ticket);ctx.frame=frame.load();active_ticket=ctx.ticket;local_generation=generation.load();local_counts=active?ticket_slot(ctx.ticket):nullptr;}
 extern "C" void r0p_select(uint64_t ticket,unsigned route,unsigned opcode) noexcept {if(!enabled||mode==4||(mode==5||mode==6))return;if(mode==1){now();now();return;}Guard g;ctx.ticket=ticket;ctx.route=route;ctx.opcode=opcode;ctx.frame=frame.load();}
@@ -69,7 +69,7 @@ extern "C" void r0p_loss(uint64_t n) noexcept {lost+=n;}
 extern "C" int r0p_closed_ok() noexcept {return profile_closed_ok;}
 extern "C" void r0p_end() noexcept {
  if(!started.exchange(false))return;r0s_end_capture();
- {Guard g;for(auto& [id,c]:contexts){flush_context(c,g.t);c.active=false;}enabled=false;}
+ {Guard g;for(auto& [id,c]:contexts){flush_context(c,g.t);c.active=false;}enabled=false;g_r0_diag_active.store(false,std::memory_order_release);}
  std::lock_guard<std::mutex> g(lock);FILE* f=lift_capture_io_open(path.c_str(),"wx");if(!f){fprintf(stderr,"T3018 PROFILE_WRITE_FAILED %s\n",path.c_str());return;}
  fprintf(f,"{\"schema\":2,\"clock\":\"system_tick_nanoseconds\",\"scope\":\"CP resumed wall time; includes blocking; not executed CPU or GPU time\",\"lost_detail_chunks\":%" PRIu64 ",\"unattributed_table_ns\":%" PRIu64 ",\"instrumentation_ns\":%" PRIu64 ",\"instrumentation_calls\":%" PRIu64 ",\"rows\":[",lost.load(),overflow_ns.load(),overhead.load(),calls.load());
  bool comma=false;for(auto& r:rows)if(r.used){fprintf(f,"%s{\"ticket\":%" PRIu64 ",\"frame\":%u,\"route\":%u,\"opcode\":%u,\"ns\":%" PRIu64 ",\"segments\":%" PRIu64 "}",comma?",":"",r.ticket,r.frame,r.route,r.opcode,r.ns,r.segments);comma=true;}
