@@ -58,6 +58,9 @@ extern "C" void t537_work(int);
 #include "capture116.h"
 namespace Vulkan {
 
+bool DetectUniformStencilFill(const Shader::Info& info, const AmdGpu::ComputeProgram& cs_program,
+                              VAddr& out_addr, u64& out_size, u8& out_byte);
+
 static Shader::PushData MakeUserData(const AmdGpu::Regs& regs) {
     // TODO(roamic): Add support for multiple viewports and geometry shaders when ViewportIndex
     // is encountered and implemented in the recompiler.
@@ -597,6 +600,17 @@ void Rasterizer::DispatchDirect() {
     if (T487::Active()) T487::BeginCompute(scheduler,cs.pgm_hash,-1);
     Blackbox116::Capture(scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick(),pipeline->Handle(),pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,set_writes,push_data,false,cs_program.dim_x,cs_program.dim_y,cs_program.dim_z,vk::Buffer{},0,0,std::ranges::any_of(pipeline->GetStage(Shader::LogicalStage::Compute).buffers,[](const auto& d){return d.buffer_type==Shader::BufferType::BdaPagetable;}));
     cmdbuf.dispatch(cs_program.dim_x, cs_program.dim_y, cs_program.dim_z);
+    {
+        VAddr fill_addr = 0;
+        u64 fill_size = 0;
+        u8 fill_byte = 0;
+        if (DetectUniformStencilFill(cs, cs_program, fill_addr, fill_size, fill_byte)) {
+            const u64 clamped_size = memory->ClampRangeSize(fill_addr, fill_size);
+            if (clamped_size > 0) {
+                texture_cache.MarkUniformStencilFill(fill_addr, clamped_size, fill_byte);
+            }
+        }
+    }
     Candidate115::AfterDispatch(cmdbuf);
     preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
@@ -2263,6 +2277,9 @@ void Rasterizer::ScopedMarkerInsertColor(const std::string_view& str, const u32 
 #include "capture116.h"
 namespace Vulkan {
 
+bool DetectUniformStencilFill(const Shader::Info& info, const AmdGpu::ComputeProgram& cs_program,
+                              VAddr& out_addr, u64& out_size, u8& out_byte);
+
 static Shader::PushData MakeUserData(const AmdGpu::Regs& regs) {
     // TODO(roamic): Add support for multiple viewports and geometry shaders when ViewportIndex
     // is encountered and implemented in the recompiler.
@@ -2781,6 +2798,17 @@ void Rasterizer::DispatchDirect() {
     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, pipeline->Handle());
     Blackbox116::Capture(scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick(),pipeline->Handle(),pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,set_writes,push_data,false,cs_program.dim_x,cs_program.dim_y,cs_program.dim_z,vk::Buffer{},0,0,std::ranges::any_of(pipeline->GetStage(Shader::LogicalStage::Compute).buffers,[](const auto& d){return d.buffer_type==Shader::BufferType::BdaPagetable;}));
     cmdbuf.dispatch(cs_program.dim_x, cs_program.dim_y, cs_program.dim_z);
+    {
+        VAddr fill_addr = 0;
+        u64 fill_size = 0;
+        u8 fill_byte = 0;
+        if (DetectUniformStencilFill(cs, cs_program, fill_addr, fill_size, fill_byte)) {
+            const u64 clamped_size = memory->ClampRangeSize(fill_addr, fill_size);
+            if (clamped_size > 0) {
+                texture_cache.MarkUniformStencilFill(fill_addr, clamped_size, fill_byte);
+            }
+        }
+    }
     Candidate115::AfterDispatch(cmdbuf);
     preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
