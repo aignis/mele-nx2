@@ -186,6 +186,9 @@ private:
         Program* program{};
         u64 hash{};
         u32 length{};
+        u32 bininfo_words{};
+        Shader::Stage stage{};
+        Shader::LogicalStage l_stage{};
     };
     static constexpr size_t PgmDirectCacheSize = 256;
     std::array<PgmCacheEntry, PgmDirectCacheSize> pgm_direct_cache{};
@@ -398,6 +401,9 @@ private:
         Program* program{};
         u64 hash{};
         u32 length{};
+        u32 bininfo_words{};
+        Shader::Stage stage{};
+        Shader::LogicalStage l_stage{};
     };
     static constexpr size_t PgmDirectCacheSize = 256;
     std::array<PgmCacheEntry, PgmDirectCacheSize> pgm_direct_cache{};

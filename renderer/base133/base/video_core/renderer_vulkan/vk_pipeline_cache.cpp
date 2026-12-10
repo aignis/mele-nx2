@@ -769,7 +769,7 @@ u64 PipelineCache::ComputeStageSpecHash(
     if (info.has_fetch_shader) {
         mix(info.user_data[info.fetch_shader_sgpr_base]);
         mix(info.user_data[info.fetch_shader_sgpr_base + 1]);
-        if (info.stage == Shader::Stage::Vertex && vs_fetch_shader) {
+        if (info.l_stage == Shader::LogicalStage::Vertex && vs_fetch_shader) {
             for (const auto& attrib : vs_fetch_shader->attributes) {
                 const auto sharp = attrib.GetSharp(info);
                 mix(static_cast<u64>(static_cast<bool>(sharp)));
@@ -813,6 +813,7 @@ u64 PipelineCache::ComputeStageSpecHash(
         if (!sharp) {
             continue;
         }
+        mix(static_cast<u64>(desc.NumBindings(info)));
         mix(static_cast<u64>(sharp.GetViewType(desc.is_array)));
         mix(static_cast<u64>(AmdGpu::IsInteger(sharp.GetNumberFmt())));
         mix(static_cast<u64>(desc.is_written));
@@ -908,17 +909,31 @@ PipelineCache::Result PipelineCache::GetProgramForShReg(Shader::Stage stage,
         return GetProgram(stage, l_stage, params, binding, nullptr, entry.program);
     };
 
-    if (slot.pgm_addr == pgm_addr && slot.program != nullptr) {
+    auto is_entry_valid = [&](const PgmCacheEntry& entry) -> bool {
+        if (entry.program == nullptr || entry.stage != stage || entry.l_stage != l_stage) {
+            return false;
+        }
+        const auto* bi = reinterpret_cast<const AmdGpu::BinaryInfo*>(code + entry.bininfo_words);
+        return bi->Valid() && bi->shader_hash == entry.hash;
+    };
+
+    if (slot.pgm_addr == pgm_addr && is_entry_valid(slot)) {
         return use_cached(slot);
     }
 
     if (const auto it = pgm_addr_cache.find(pgm_addr);
-        it != pgm_addr_cache.end() && it->second.program != nullptr) {
+        it != pgm_addr_cache.end() && is_entry_valid(it->second)) {
         slot = it->second;
         return use_cached(slot);
     }
 
-    const auto params = AmdGpu::GetParams(sh);
+    const auto& bininfo = AmdGpu::SearchBinaryInfo(code);
+    const Shader::ShaderParams params{
+        .user_data = sh.user_data,
+        .code = std::span{code, bininfo.length / sizeof(u32)},
+        .hash = bininfo.shader_hash,
+    };
+    const u32 bininfo_words = static_cast<u32>(reinterpret_cast<const u32*>(&bininfo) - code);
     Program* pgm_ptr = nullptr;
     auto res = GetProgram(stage, l_stage, params, binding, &pgm_ptr, nullptr);
     if (pgm_ptr != nullptr) {
@@ -927,6 +942,9 @@ PipelineCache::Result PipelineCache::GetProgramForShReg(Shader::Stage stage,
             .program = pgm_ptr,
             .hash = params.hash,
             .length = static_cast<u32>(params.code.size_bytes()),
+            .bininfo_words = bininfo_words,
+            .stage = stage,
+            .l_stage = l_stage,
         };
         slot = entry;
         pgm_addr_cache.insert_or_assign(pgm_addr, entry);
@@ -1782,7 +1800,7 @@ u64 PipelineCache::ComputeStageSpecHash(
     if (info.has_fetch_shader) {
         mix(info.user_data[info.fetch_shader_sgpr_base]);
         mix(info.user_data[info.fetch_shader_sgpr_base + 1]);
-        if (info.stage == Shader::Stage::Vertex && vs_fetch_shader) {
+        if (info.l_stage == Shader::LogicalStage::Vertex && vs_fetch_shader) {
             for (const auto& attrib : vs_fetch_shader->attributes) {
                 const auto sharp = attrib.GetSharp(info);
                 mix(static_cast<u64>(static_cast<bool>(sharp)));
@@ -1826,6 +1844,7 @@ u64 PipelineCache::ComputeStageSpecHash(
         if (!sharp) {
             continue;
         }
+        mix(static_cast<u64>(desc.NumBindings(info)));
         mix(static_cast<u64>(sharp.GetViewType(desc.is_array)));
         mix(static_cast<u64>(AmdGpu::IsInteger(sharp.GetNumberFmt())));
         mix(static_cast<u64>(desc.is_written));
@@ -1921,17 +1940,31 @@ PipelineCache::Result PipelineCache::GetProgramForShReg(Shader::Stage stage,
         return GetProgram(stage, l_stage, params, binding, nullptr, entry.program);
     };
 
-    if (slot.pgm_addr == pgm_addr && slot.program != nullptr) {
+    auto is_entry_valid = [&](const PgmCacheEntry& entry) -> bool {
+        if (entry.program == nullptr || entry.stage != stage || entry.l_stage != l_stage) {
+            return false;
+        }
+        const auto* bi = reinterpret_cast<const AmdGpu::BinaryInfo*>(code + entry.bininfo_words);
+        return bi->Valid() && bi->shader_hash == entry.hash;
+    };
+
+    if (slot.pgm_addr == pgm_addr && is_entry_valid(slot)) {
         return use_cached(slot);
     }
 
     if (const auto it = pgm_addr_cache.find(pgm_addr);
-        it != pgm_addr_cache.end() && it->second.program != nullptr) {
+        it != pgm_addr_cache.end() && is_entry_valid(it->second)) {
         slot = it->second;
         return use_cached(slot);
     }
 
-    const auto params = AmdGpu::GetParams(sh);
+    const auto& bininfo = AmdGpu::SearchBinaryInfo(code);
+    const Shader::ShaderParams params{
+        .user_data = sh.user_data,
+        .code = std::span{code, bininfo.length / sizeof(u32)},
+        .hash = bininfo.shader_hash,
+    };
+    const u32 bininfo_words = static_cast<u32>(reinterpret_cast<const u32*>(&bininfo) - code);
     Program* pgm_ptr = nullptr;
     auto res = GetProgram(stage, l_stage, params, binding, &pgm_ptr, nullptr);
     if (pgm_ptr != nullptr) {
@@ -1940,6 +1973,9 @@ PipelineCache::Result PipelineCache::GetProgramForShReg(Shader::Stage stage,
             .program = pgm_ptr,
             .hash = params.hash,
             .length = static_cast<u32>(params.code.size_bytes()),
+            .bininfo_words = bininfo_words,
+            .stage = stage,
+            .l_stage = l_stage,
         };
         slot = entry;
         pgm_addr_cache.insert_or_assign(pgm_addr, entry);
