@@ -777,7 +777,7 @@ u64 PipelineCache::ComputeStageSpecHash(
                     continue;
                 }
                 mix(static_cast<u64>(AmdGpu::GetNumberClass(sharp.GetNumberFmt())));
-                mix(static_cast<u64>(sharp.DstSelect()));
+                mix(static_cast<u64>(std::bit_cast<u32>(sharp.DstSelect())));
                 if (check_vertex_formats) {
                     mix(static_cast<u64>(sharp.GetDataFmt()));
                     mix(static_cast<u64>(sharp.GetNumberFmt()));
@@ -798,7 +798,7 @@ u64 PipelineCache::ComputeStageSpecHash(
         if (desc.is_formatted) {
             mix(static_cast<u64>(sharp.GetDataFmt()));
             mix(static_cast<u64>(sharp.GetNumberFmt()));
-            mix(static_cast<u64>(sharp.DstSelect()));
+            mix(static_cast<u64>(std::bit_cast<u32>(sharp.DstSelect())));
             mix(static_cast<u64>(sharp.GetNumberConversion()));
         }
         if (sharp.swizzle_enable) {
@@ -820,7 +820,7 @@ u64 PipelineCache::ComputeStageSpecHash(
         mix(static_cast<u64>(sharp.IsCube()));
         mix(static_cast<u64>(sharp.GetNumberConversion()));
         if (desc.is_written) {
-            mix(static_cast<u64>(sharp.DstSelect()));
+            mix(static_cast<u64>(std::bit_cast<u32>(sharp.DstSelect())));
         } else {
             mix(static_cast<u64>(sharp.GetNumberFmt() == AmdGpu::NumberFormat::Srgb));
         }
@@ -1808,7 +1808,7 @@ u64 PipelineCache::ComputeStageSpecHash(
                     continue;
                 }
                 mix(static_cast<u64>(AmdGpu::GetNumberClass(sharp.GetNumberFmt())));
-                mix(static_cast<u64>(sharp.DstSelect()));
+                mix(static_cast<u64>(std::bit_cast<u32>(sharp.DstSelect())));
                 if (check_vertex_formats) {
                     mix(static_cast<u64>(sharp.GetDataFmt()));
                     mix(static_cast<u64>(sharp.GetNumberFmt()));
@@ -1829,7 +1829,7 @@ u64 PipelineCache::ComputeStageSpecHash(
         if (desc.is_formatted) {
             mix(static_cast<u64>(sharp.GetDataFmt()));
             mix(static_cast<u64>(sharp.GetNumberFmt()));
-            mix(static_cast<u64>(sharp.DstSelect()));
+            mix(static_cast<u64>(std::bit_cast<u32>(sharp.DstSelect())));
             mix(static_cast<u64>(sharp.GetNumberConversion()));
         }
         if (sharp.swizzle_enable) {
@@ -1851,7 +1851,7 @@ u64 PipelineCache::ComputeStageSpecHash(
         mix(static_cast<u64>(sharp.IsCube()));
         mix(static_cast<u64>(sharp.GetNumberConversion()));
         if (desc.is_written) {
-            mix(static_cast<u64>(sharp.DstSelect()));
+            mix(static_cast<u64>(std::bit_cast<u32>(sharp.DstSelect())));
         } else {
             mix(static_cast<u64>(sharp.GetNumberFmt() == AmdGpu::NumberFormat::Srgb));
         }
