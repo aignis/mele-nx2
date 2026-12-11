@@ -28,6 +28,7 @@ inline std::atomic<uint64_t> gpu_ns{}, gpu_ts_submits{}, unmap_bumps{}, pages_ne
 inline std::atomic<uint64_t> cp_wall_ns{}, last_cp_elapsed_ns{}, last_cp_elapsed_ts_ns{};
 inline uint64_t prev_cp_wall_ns{}, prev_gpu_ns{}, prev_gpu_submits{};
 inline T3985::CauseSnapshot prev_causes{};
+inline uint64_t fps_cur_s{}, fps_frames{}, fps_sum_ns{}, fps_max_ns{};
 // Cumulative counters. Finish scopes are thread-local, never cross asynchronous callbacks.
 enum class FinishSite { Other, Eop, Relmem, Buffer, Image, Present };
 inline thread_local FinishSite finish_site = FinishSite::Other;
@@ -94,9 +95,22 @@ public:
   prev_gpu_ns=g_ns_total;
   prev_gpu_submits=g_sub_total;
   const T3985::CauseSnapshot causes_delta=T3985::Causes::Instance().TakeDelta(prev_causes);
+  const uint64_t mono_ms=T3985::MonotonicMs();
+  const uint64_t mono_s=mono_ms/1000ull;
+  if(fps_frames>0 && mono_s!=fps_cur_s){
+   const double ms_pub=static_cast<double>(fps_sum_ns)/(static_cast<double>(fps_frames)*1e6);
+   const double max_ms=static_cast<double>(fps_max_ns)/1e6;
+   T3985::SlowFrames::Instance().RecordFpsSecond(fps_cur_s,fps_frames,ms_pub,max_ms);
+   fps_frames=0;fps_sum_ns=0;fps_max_ns=0;
+  }
+  if(fps_frames==0)fps_cur_s=mono_s;
+  ++fps_frames;
+  fps_sum_ns+=f.F_ns;
+  if(f.F_ns>fps_max_ns)fps_max_ns=f.F_ns;
   if(f.F_ns>T3985::SlowFrames::kThresholdNs){
    T3985::SlowFrameSample sample{};
    sample.frame=total.frames;
+   sample.t_ms=mono_ms;
    sample.total_ns=f.F_ns;
    sample.main_wall_ns=lift_overlay_guest_elapsed_ns?lift_overlay_guest_elapsed_ns(nullptr):0;
    if(t8_hud_measurements_snapshot){
@@ -138,7 +152,7 @@ public:
  void PersistFatal(const LiftVcShutdownStatus& s){LiftVcShutdownFatalSink fn;void* ctx;
   {std::lock_guard lock(mutex);fn=fatal_sink;ctx=fatal_context;}if(fn)fn(&s,ctx);
  }
- void Reset(){std::lock_guard lock(mutex);total={};publication={};presentation={sizeof(LiftVcPresentationSnapshot),1};error={};shutdown={};prev_cp_wall_ns=cp_wall_ns.load(std::memory_order_relaxed);prev_gpu_ns=gpu_ns.load(std::memory_order_relaxed);prev_gpu_submits=gpu_ts_submits.load(std::memory_order_relaxed);prev_causes=T3985::Causes::Instance().Snapshot();}
+ void Reset(){std::lock_guard lock(mutex);total={};publication={};presentation={sizeof(LiftVcPresentationSnapshot),1};error={};shutdown={};prev_cp_wall_ns=cp_wall_ns.load(std::memory_order_relaxed);prev_gpu_ns=gpu_ns.load(std::memory_order_relaxed);prev_gpu_submits=gpu_ts_submits.load(std::memory_order_relaxed);prev_causes=T3985::Causes::Instance().Snapshot();fps_cur_s=0;fps_frames=0;fps_sum_ns=0;fps_max_ns=0;}
 };
 inline Snapshots snapshots;
 struct Scope {std::atomic<uint64_t>& sum;uint64_t start=Now();~Scope(){sum.fetch_add(Now()-start,std::memory_order_relaxed);}};

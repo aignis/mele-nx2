@@ -492,6 +492,494 @@ class TestBancoPluginCtl(unittest.TestCase):
             self.assertEqual(res["recoveries"][0]["reason"], "CUELGUE no_present_60s")
             self.assertTrue(res["recoveries"][0]["recovered"])
 
+    @staticmethod
+    def _make_fake_nro(path: Path, build_id_hex: str) -> Path:
+        buf = bytearray(0x80)
+        buf[0x40:0x50] = bytes.fromhex(build_id_hex)
+        path.write_bytes(bytes(buf))
+        return path
+
+    def test_early_hang_watchdog_dump_dispara_kill_y_recover_y_sigue_siguiente_nro(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            ctrl = self._make_fake_nro(tmp_path / "ctrl-ME1.nro", "11" * 16)
+            cand = self._make_fake_nro(tmp_path / "cand-ME1.nro", "22" * 16)
+            specs = tanda.inspect_nros([ctrl, cand], "tanda")[:2]
+            meta = {
+                "tanda": "early_wd",
+                "lista": [specs[0].remote_path, specs[1].remote_path],
+                "restore_save": False,
+                "pre_sessions": {specs[0].build_id: ["old_s0"]},
+            }
+
+            class DummyFTP:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_a):
+                    return False
+
+            sw2 = tanda.load_sw2_ftp()
+            run_dir = f"/me1/runs/{specs[0].build_id}/new_hang_01"
+            estado_polls = iter([
+                ("INICIO total=2\nLAUNCH [1/2] /switch/ctrl-ME1.nro\n", "INDEX=0\nCURRENT=/switch/ctrl-ME1.nro\nSTATUS=RUNNING\n"),
+                ("INICIO total=2\nLAUNCH [1/2] /switch/ctrl-ME1.nro\n", "INDEX=0\nCURRENT=/switch/ctrl-ME1.nro\nSTATUS=RUNNING\n"),
+                ("INICIO total=2\nLAUNCH [1/2] /switch/ctrl-ME1.nro\n", "INDEX=0\nCURRENT=/switch/ctrl-ME1.nro\nSTATUS=RUNNING\n"),
+                (
+                    "INICIO total=2\nDONE [1/2] /switch/ctrl-ME1.nro\nLAUNCH [2/2] /switch/cand-ME1.nro\n"
+                    "DONE [2/2] /switch/cand-ME1.nro\nTANDA_COMPLETADA total=2\n",
+                    "INDEX=2\nSTATUS=COMPLETED\n",
+                ),
+            ])
+            cur = {"res": "", "est": ""}
+
+            def fake_dir_entries(_ftp, remote):
+                if remote == f"/me1/runs/{specs[0].build_id}":
+                    return [
+                        {"name": "old_s0", "directory": True},
+                        {"name": "new_hang_01", "directory": True},
+                    ]
+                return []
+
+            def fake_list_entries(_ftp, remote):
+                if remote == run_dir:
+                    return ["terminal.log", "watchdog-threads.log"]
+                return []
+
+            def fake_fetch(_ftp, path):
+                if path == tanda.REMOTE_RESUMEN:
+                    cur["res"], cur["est"] = next(estado_polls)
+                    return cur["res"]
+                if path == tanda.REMOTE_ESTADO:
+                    return cur["est"]
+                if path == f"{run_dir}/watchdog-threads.log":
+                    return "t=1000ms WATCHDOG_DUMP reason=main_stall tid=0x1\n"
+                if path == f"{run_dir}/terminal.log":
+                    return "event=session_start\n"
+                return ""
+
+            # t=0 (init), t=0 (poll1 -> ve WATCHDOG_DUMP), t=21 (poll2 -> 21s >= 20s dispara recover), t=25 (post recover), t=30 (poll3 -> TANDA_COMPLETADA)
+            ticks = iter([0.0, 0.0, 21.0, 25.0, 30.0])
+            status_seq = iter([
+                "OK status app=1 pid=401 tid=0x0100000000001000 ro=1 rc=0x0",
+                "OK status app=0 pid=0 tid=0x0 ro=0 rc=0x0",
+                "OK status app=1 pid=402 tid=0x0100000000001000 ro=1 rc=0x0",
+            ])
+
+            with (
+                mock.patch.object(sw2, "ftp_connect", return_value=DummyFTP()),
+                mock.patch.object(sw2, "directory_entries", side_effect=fake_dir_entries),
+                mock.patch.object(sw2, "list_entries", side_effect=fake_list_entries),
+                mock.patch.object(tanda, "_fetch_remote_text", side_effect=fake_fetch),
+                mock.patch.object(plugin_ctl, "status", side_effect=lambda **_kw: next(status_seq)) as st_mock,
+                mock.patch.object(plugin_ctl, "kill_app", return_value="OK kill_app") as kill_mock,
+                mock.patch.object(plugin_ctl, "recover_launcher", return_value="OK seq R+A:1200") as rec_mock,
+                mock.patch("time.monotonic", side_effect=lambda: next(ticks, 35.0)),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                res = tanda.esperar(
+                    meta=meta,
+                    specs=specs,
+                    host="127.0.0.1",
+                    port=5000,
+                    timeout=5.0,
+                    poll_interval_s=0.01,
+                    timeout_nro_s=300.0,
+                    use_plugin_recover=True,
+                    early_hang_grace_s=20.0,
+                )
+
+            self.assertEqual(st_mock.call_count, 3)
+            kill_mock.assert_called_once()
+            rec_mock.assert_called_once()
+            self.assertTrue(res["finished"])
+            self.assertEqual(res["hung_builds"], [])
+            self.assertEqual(res["recovered_builds"], [specs[0].build_id])
+            self.assertEqual(res["recoveries"][0]["reason"], "WATCHDOG_DUMP reason=main_stall")
+            self.assertTrue(res["recoveries"][0]["recovered"])
+
+    def test_early_hang_heartbeat_stop_respeta_gracia_y_detecta_crash_report(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            nro = self._make_fake_nro(tmp_path / "hb-ME1.nro", "33" * 16)
+            specs = tanda.inspect_nros([nro], "tanda")
+            meta = {"tanda": "hb", "lista": [specs[0].remote_path], "restore_save": True}
+
+            class DummyFTP:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_a):
+                    return False
+
+            sw2 = tanda.load_sw2_ftp()
+            run_dir = f"/me1/runs/{specs[0].build_id}/hb_s1"
+
+            # 1) heartbeat_stop seguido de cierre normal antes de 20s: NO recupera
+            polls_ok = iter([
+                ("INICIO total=1\nLAUNCH [1/1] /switch/hb-ME1.nro\n", "STATUS=RUNNING\n"),
+                ("INICIO total=1\nDONE [1/1] /switch/hb-ME1.nro\nTANDA_COMPLETADA total=1\n", "STATUS=COMPLETED\n"),
+            ])
+            cur = {"pair": ("", "")}
+
+            def fetch_hb_close(_ftp, path):
+                if path == tanda.REMOTE_RESUMEN:
+                    cur["pair"] = next(polls_ok)
+                    return cur["pair"][0]
+                if path == tanda.REMOTE_ESTADO:
+                    return cur["pair"][1]
+                if path == f"{run_dir}/terminal.log":
+                    return "t=5000ms event=heartbeat_stop\n"
+                return ""
+
+            ticks_ok = iter([0.0, 0.0, 15.0])
+            with (
+                mock.patch.object(sw2, "ftp_connect", return_value=DummyFTP()),
+                mock.patch.object(sw2, "directory_entries", return_value=[{"name": "hb_s1", "directory": True}]),
+                mock.patch.object(sw2, "list_entries", return_value=["terminal.log"]),
+                mock.patch.object(tanda, "_fetch_remote_text", side_effect=fetch_hb_close),
+                mock.patch.object(tanda, "_run_plugin_recover", return_value=True) as rec_mock,
+                mock.patch("time.monotonic", side_effect=lambda: next(ticks_ok, 15.0)),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                res_ok = tanda.esperar(
+                    meta=meta,
+                    specs=specs,
+                    host="127.0.0.1",
+                    port=5000,
+                    timeout=5.0,
+                    poll_interval_s=0.01,
+                    timeout_nro_s=300.0,
+                    use_plugin_recover=True,
+                    early_hang_grace_s=20.0,
+                )
+            rec_mock.assert_not_called()
+            self.assertTrue(res_ok["finished"])
+            self.assertEqual(res_ok["recoveries"], [])
+
+            # 2) crash_report (LIFT_CRASH en emergency.log) sin cierre en 20s: dispara recover
+            polls_crash = iter([
+                ("INICIO total=1\nLAUNCH [1/1] /switch/hb-ME1.nro\n", "STATUS=RUNNING\n"),
+                ("INICIO total=1\nLAUNCH [1/1] /switch/hb-ME1.nro\n", "STATUS=RUNNING\n"),
+            ])
+
+            def fetch_crash(_ftp, path):
+                if path == tanda.REMOTE_RESUMEN:
+                    cur["pair"] = next(polls_crash)
+                    return cur["pair"][0]
+                if path == tanda.REMOTE_ESTADO:
+                    return cur["pair"][1]
+                if path == f"{run_dir}/emergency.log":
+                    return "LIFT_CRASH fault_addr=0xdeadbeef\n"
+                return ""
+
+            ticks_crash = iter([0.0, 0.0, 21.0])
+            with (
+                mock.patch.object(sw2, "ftp_connect", return_value=DummyFTP()),
+                mock.patch.object(sw2, "directory_entries", return_value=[{"name": "hb_s1", "directory": True}]),
+                mock.patch.object(sw2, "list_entries", return_value=["emergency.log"]),
+                mock.patch.object(tanda, "_fetch_remote_text", side_effect=fetch_crash),
+                mock.patch.object(tanda, "_run_plugin_recover", return_value=True) as rec_crash,
+                mock.patch("time.monotonic", side_effect=lambda: next(ticks_crash, 25.0)),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                res_crash = tanda.esperar(
+                    meta=meta,
+                    specs=specs,
+                    host="127.0.0.1",
+                    port=5000,
+                    timeout=5.0,
+                    poll_interval_s=0.01,
+                    timeout_nro_s=300.0,
+                    use_plugin_recover=True,
+                    early_hang_grace_s=20.0,
+                )
+            rec_crash.assert_called_once()
+            self.assertTrue(res_crash["finished"])
+            self.assertEqual(res_crash["recoveries"][0]["reason"], "crash_report:LIFT_CRASH")
+
+    def test_heartbeat_stop_gracia_35s_e_ignora_si_done(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            nro = self._make_fake_nro(tmp_path / "hb35-ME1.nro", "34" * 16)
+            specs = tanda.inspect_nros([nro], "tanda")
+            meta = {"tanda": "hb35", "lista": [specs[0].remote_path], "restore_save": True}
+
+            class DummyFTP:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_a):
+                    return False
+
+            sw2 = tanda.load_sw2_ftp()
+            run_dir = f"/me1/runs/{specs[0].build_id}/hb35_s1"
+
+            # 25s tras heartbeat_stop (< 35s) NO dispara recover; luego DONE/TANDA_COMPLETADA termina limpio
+            polls = iter([
+                ("INICIO total=1\nLAUNCH [1/1] /switch/hb35-ME1.nro\n", "STATUS=RUNNING\n"),
+                ("INICIO total=1\nLAUNCH [1/1] /switch/hb35-ME1.nro\n", "STATUS=RUNNING\n"),
+                ("INICIO total=1\nDONE [1/1] /switch/hb35-ME1.nro\nTANDA_COMPLETADA total=1\n", "STATUS=COMPLETED\n"),
+            ])
+            cur = {"pair": ("", "")}
+
+            def fetch_hb35(_ftp, path):
+                if path == tanda.REMOTE_RESUMEN:
+                    cur["pair"] = next(polls)
+                    return cur["pair"][0]
+                if path == tanda.REMOTE_ESTADO:
+                    return cur["pair"][1]
+                if path == f"{run_dir}/terminal.log":
+                    return "t=5000ms event=heartbeat_stop\n"
+                return ""
+
+            ticks = iter([0.0, 0.0, 25.0, 30.0])
+            with (
+                mock.patch.object(sw2, "ftp_connect", return_value=DummyFTP()),
+                mock.patch.object(sw2, "directory_entries", return_value=[{"name": "hb35_s1", "directory": True}]),
+                mock.patch.object(sw2, "list_entries", return_value=["terminal.log"]),
+                mock.patch.object(tanda, "_fetch_remote_text", side_effect=fetch_hb35),
+                mock.patch.object(tanda, "_run_plugin_recover", return_value=True) as rec_mock,
+                mock.patch("time.monotonic", side_effect=lambda: next(ticks, 30.0)),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                res = tanda.esperar(
+                    meta=meta,
+                    specs=specs,
+                    host="127.0.0.1",
+                    port=5000,
+                    timeout=5.0,
+                    poll_interval_s=0.01,
+                    timeout_nro_s=300.0,
+                    use_plugin_recover=True,
+                    early_hang_grace_s=20.0,
+                )
+            rec_mock.assert_not_called()
+            self.assertTrue(res["finished"])
+            self.assertEqual(res["recoveries"], [])
+
+    def test_limites_reintentos_y_tiempo_en_esperar(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            nro_a = self._make_fake_nro(tmp_path / "a-ME1.nro", "44" * 16)
+            nro_b = self._make_fake_nro(tmp_path / "b-ME1.nro", "55" * 16)
+            specs = tanda.inspect_nros([nro_a, nro_b], "tanda")[:2]
+
+            class DummyFTP:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_a):
+                    return False
+
+            sw2 = tanda.load_sw2_ftp()
+
+            # 1) Tope por NRO (max_recover_per_nro=2): tercera caida detiene espera con finished=False
+            meta_per_nro = {"tanda": "lim_nro", "lista": [specs[0].remote_path, specs[1].remote_path], "restore_save": False}
+            ticks_per_nro = iter([0.0, 0.0, 25.0, 26.0, 50.0, 51.0, 75.0])
+            with (
+                mock.patch.object(sw2, "ftp_connect", return_value=DummyFTP()),
+                mock.patch.object(sw2, "directory_entries", return_value=[]),
+                mock.patch.object(tanda, "_fetch_remote_text", side_effect=lambda _f, p: "INICIO total=2\nLAUNCH [1/2]\n" if p == tanda.REMOTE_RESUMEN else "STATUS=RUNNING\n"),
+                mock.patch.object(tanda, "_run_plugin_recover", return_value=True) as rec_per_nro,
+                mock.patch("time.monotonic", side_effect=lambda: next(ticks_per_nro, 80.0)),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                res_per_nro = tanda.esperar(
+                    meta=meta_per_nro,
+                    specs=specs,
+                    host="127.0.0.1",
+                    port=5000,
+                    timeout=5.0,
+                    poll_interval_s=0.01,
+                    timeout_nro_s=20.0,
+                    use_plugin_recover=True,
+                    max_recover_per_nro=2,
+                    max_recover_total=6,
+                    max_recover_time_s=180.0,
+                )
+            self.assertEqual(rec_per_nro.call_count, 2)
+            self.assertFalse(res_per_nro["finished"])
+            self.assertEqual(res_per_nro["hung_builds"], [specs[0].build_id])
+
+            # 2) Tope de tiempo acumulado de recuperacion (max_recover_time_s=10.0)
+            ticks_time = iter([0.0, 0.0, 25.0, 38.0, 60.0])  # primera rec tarda 13s (>10s)
+            with (
+                mock.patch.object(sw2, "ftp_connect", return_value=DummyFTP()),
+                mock.patch.object(sw2, "directory_entries", return_value=[]),
+                mock.patch.object(tanda, "_fetch_remote_text", side_effect=lambda _f, p: "INICIO total=2\nLAUNCH [1/2]\n" if p == tanda.REMOTE_RESUMEN else "STATUS=RUNNING\n"),
+                mock.patch.object(tanda, "_run_plugin_recover", return_value=True) as rec_time,
+                mock.patch("time.monotonic", side_effect=lambda: next(ticks_time, 90.0)),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                res_time = tanda.esperar(
+                    meta=meta_per_nro,
+                    specs=specs,
+                    host="127.0.0.1",
+                    port=5000,
+                    timeout=5.0,
+                    poll_interval_s=0.01,
+                    timeout_nro_s=20.0,
+                    use_plugin_recover=True,
+                    max_recover_per_nro=5,
+                    max_recover_total=5,
+                    max_recover_time_s=10.0,
+                )
+            self.assertEqual(rec_time.call_count, 1)
+            self.assertFalse(res_time["finished"])
+
+            # 3) Tope total de reintentos (max_recover_total=1) entre NRO 1 y NRO 2
+            polls_total = iter([
+                ("INICIO total=2\nLAUNCH [1/2] /switch/a-ME1.nro\n", "STATUS=RUNNING\n"),
+                ("INICIO total=2\nLAUNCH [1/2] /switch/a-ME1.nro\n", "STATUS=RUNNING\n"),
+                ("INICIO total=2\nDONE [1/2] /switch/a-ME1.nro\nLAUNCH [2/2] /switch/b-ME1.nro\n", "STATUS=RUNNING\n"),
+                ("INICIO total=2\nDONE [1/2] /switch/a-ME1.nro\nLAUNCH [2/2] /switch/b-ME1.nro\n", "STATUS=RUNNING\n"),
+            ])
+            cur = {"pair": ("", "")}
+
+            def fetch_total(_ftp, path):
+                if path == tanda.REMOTE_RESUMEN:
+                    cur["pair"] = next(polls_total)
+                    return cur["pair"][0]
+                return cur["pair"][1]
+
+            ticks_total = iter([0.0, 0.0, 25.0, 26.0, 30.0, 55.0])
+            with (
+                mock.patch.object(sw2, "ftp_connect", return_value=DummyFTP()),
+                mock.patch.object(sw2, "directory_entries", return_value=[]),
+                mock.patch.object(tanda, "_fetch_remote_text", side_effect=fetch_total),
+                mock.patch.object(tanda, "_run_plugin_recover", return_value=True) as rec_total,
+                mock.patch("time.monotonic", side_effect=lambda: next(ticks_total, 75.0)),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                res_total = tanda.esperar(
+                    meta=meta_per_nro,
+                    specs=specs,
+                    host="127.0.0.1",
+                    port=5000,
+                    timeout=5.0,
+                    poll_interval_s=0.01,
+                    timeout_nro_s=20.0,
+                    use_plugin_recover=True,
+                    max_recover_per_nro=2,
+                    max_recover_total=1,
+                    max_recover_time_s=180.0,
+                )
+            self.assertEqual(rec_total.call_count, 1)
+            self.assertFalse(res_total["finished"])
+            self.assertEqual(res_total["hung_builds"], [specs[1].build_id])
+
+    def test_refresco_estado_txt_sin_pisar_cache_vacia_y_limpieza_auto_flag(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            nro = self._make_fake_nro(tmp_path / "estado-ME1.nro", "66" * 16)
+            specs = tanda.inspect_nros([nro], "tanda")
+            meta = {"tanda": "est", "lista": [specs[0].remote_path], "restore_save": False}
+
+            class DummyFTP:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_a):
+                    return False
+
+            sw2 = tanda.load_sw2_ftp()
+            # Poll 1: RUNNING, Poll 2: estado vacio transitorio (no pisa cache ni dispara falso cambio),
+            # Poll 3: estado refresca a CUELGUE no_present_60s, Poll 4: TANDA_COMPLETADA
+            polls = iter([
+                ("INICIO total=1\nLAUNCH [1/1] /switch/estado-ME1.nro\n", "INDEX=0\nSTATUS=RUNNING\n"),
+                ("INICIO total=1\nLAUNCH [1/1] /switch/estado-ME1.nro\n", ""),
+                ("INICIO total=1\nLAUNCH [1/1] /switch/estado-ME1.nro\n", "INDEX=0\nSTATUS=CUELGUE no_present_60s\n"),
+                ("INICIO total=1\nDONE [1/1] /switch/estado-ME1.nro\nTANDA_COMPLETADA total=1\n", "INDEX=1\nSTATUS=COMPLETED\n"),
+            ])
+            estado_reads = 0
+            cur = {"res": "", "est": ""}
+
+            def fetch_estado(_ftp, path):
+                nonlocal estado_reads
+                if path == tanda.REMOTE_RESUMEN:
+                    cur["res"], cur["est"] = next(polls)
+                    return cur["res"]
+                if path == tanda.REMOTE_ESTADO:
+                    estado_reads += 1
+                    return cur["est"]
+                return ""
+
+            observed_states: list[str] = []
+            orig_parse = tanda.parse_tanda_progress
+
+            def spy_parse(res_txt, est_txt, expected):
+                observed_states.append(est_txt)
+                return orig_parse(res_txt, est_txt, expected)
+
+            ticks = iter([0.0, 1.0, 2.0, 3.0, 4.0])
+            with (
+                mock.patch.object(sw2, "ftp_connect", return_value=DummyFTP()),
+                mock.patch.object(sw2, "directory_entries", return_value=[]),
+                mock.patch.object(tanda, "_fetch_remote_text", side_effect=fetch_estado),
+                mock.patch.object(tanda, "parse_tanda_progress", side_effect=spy_parse),
+                mock.patch("time.monotonic", side_effect=lambda: next(ticks, 5.0)),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                res = tanda.esperar(
+                    meta=meta,
+                    specs=specs,
+                    host="127.0.0.1",
+                    port=5000,
+                    timeout=5.0,
+                    poll_interval_s=0.01,
+                    timeout_nro_s=300.0,
+                )
+
+            self.assertTrue(res["finished"])
+            self.assertEqual(estado_reads, 4)
+            self.assertEqual(
+                observed_states,
+                [
+                    "INDEX=0\nSTATUS=RUNNING\n",
+                    "INDEX=0\nSTATUS=RUNNING\n",
+                    "INDEX=0\nSTATUS=CUELGUE no_present_60s\n",
+                    "INDEX=1\nSTATUS=COMPLETED\n",
+                ],
+            )
+            self.assertEqual(res["progress"]["estado"], "INDEX=1\nSTATUS=COMPLETED")
+
+            # Salida anticipada por espera incompleta (rc=1) tambien limpia auto.flag en finally
+            out_root = tmp_path / "out_banco"
+            (out_root / "abort_clean").mkdir(parents=True, exist_ok=True)
+            ftp_abort = FakePluginFTP()
+            meta_abort = {
+                "tanda": "abort_clean",
+                "modo": "humo",
+                "reps": 1,
+                "savedata_backup": {"status": "skipped"},
+                "lista": [specs[0].remote_path],
+                "pre_sessions": {},
+                "nros": [],
+            }
+            with (
+                mock.patch.object(sw2, "ftp_connect", return_value=ftp_abort),
+                mock.patch.object(tanda, "preparar", return_value=meta_abort),
+                mock.patch.object(
+                    tanda,
+                    "esperar",
+                    return_value={"finished": False, "hung_builds": [specs[0].build_id], "recovered_builds": [], "recoveries": [], "progress": {}},
+                ),
+                mock.patch.object(tanda, "recoger", return_value=[]),
+                mock.patch.object(tanda, "judge_directory", return_value=([], out_root / "abort_clean" / "veredicto.txt", 1)),
+                mock.patch.object(tanda, "_load_informe", return_value=mock.Mock(generate_report=lambda *a, **kw: ({}, out_root / "a.txt", out_root / "a.json"))),
+            ):
+                rc_abort = tanda.main([
+                    "--tanda", "abort_clean",
+                    "--modo", "humo",
+                    "--out-root", str(out_root),
+                    "--use-plugin-recover",
+                    str(nro),
+                ])
+            self.assertEqual(rc_abort, 1)
+            self.assertNotIn(tanda.REMOTE_AUTO_FLAG, ftp_abort.files)
+            self.assertIn(tanda.REMOTE_AUTO_FLAG, ftp_abort.deleted)
+
 
 if __name__ == "__main__":
     unittest.main()
