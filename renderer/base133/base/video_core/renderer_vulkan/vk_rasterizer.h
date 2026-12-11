@@ -98,7 +98,7 @@ public:
 #ifdef T8_DRAW_PIPE
     const AmdGpu::Regs& Regs() const noexcept;
     void DrainDrawPipe(u32 reason = DrawPipe::ReasonRasterizer);
-#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE))
     u64 RunInOrder(void (*fn)(void*), const void* arg, u32 arg_bytes);
     void WaitForPipePacket(u64 pkt, u32 reason);
     [[nodiscard]] bool ReachedPipePacket(u64 pkt) const;

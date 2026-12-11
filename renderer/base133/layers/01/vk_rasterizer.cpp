@@ -120,6 +120,21 @@ Rasterizer::~Rasterizer() {
 }
 
 void Rasterizer::CpSync() {
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_COHERENCE)
+    if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
+        struct CpSyncArgs {
+            Rasterizer* self;
+        };
+        const CpSyncArgs args{this};
+        if (RunInOrder(
+                [](void* raw) {
+                    static_cast<const CpSyncArgs*>(raw)->self->CpSync();
+                },
+                &args, sizeof(args)) != 0) {
+            return;
+        }
+    }
+#endif
     scheduler.EndRendering();
     auto cmdbuf = scheduler.CommandBuffer();
 
@@ -1693,6 +1708,28 @@ u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
 }
 
 bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_COHERENCE)
+    if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
+        if (!IsMapped(addr, size)) {
+            dirty_scanner.NotifyWrite(addr, size);
+            return false;
+        }
+        struct InvalPipeArgs {
+            Rasterizer* self;
+            VAddr addr;
+            u64 size;
+        };
+        const InvalPipeArgs args{this, addr, size};
+        if (RunInOrder(
+                [](void* raw) {
+                    const auto* a = static_cast<const InvalPipeArgs*>(raw);
+                    a->self->InvalidateMemory(a->addr, a->size);
+                },
+                &args, sizeof(args)) != 0) {
+            return true;
+        }
+    }
+#endif
     T8_DRAIN_DRAW_PIPE();
     Candidate115::Preparation preparation115{scheduler};
     dirty_scanner.NotifyWrite(addr, size);
@@ -2182,6 +2219,21 @@ Rasterizer::~Rasterizer() {
 }
 
 void Rasterizer::CpSync() {
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_COHERENCE)
+    if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
+        struct CpSyncArgs {
+            Rasterizer* self;
+        };
+        const CpSyncArgs args{this};
+        if (RunInOrder(
+                [](void* raw) {
+                    static_cast<const CpSyncArgs*>(raw)->self->CpSync();
+                },
+                &args, sizeof(args)) != 0) {
+            return;
+        }
+    }
+#endif
     scheduler.EndRendering();
     auto cmdbuf = scheduler.CommandBuffer();
 
@@ -3728,6 +3780,28 @@ u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
 }
 
 bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_COHERENCE)
+    if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
+        if (!IsMapped(addr, size)) {
+            dirty_scanner.NotifyWrite(addr, size);
+            return false;
+        }
+        struct InvalPipeArgs {
+            Rasterizer* self;
+            VAddr addr;
+            u64 size;
+        };
+        const InvalPipeArgs args{this, addr, size};
+        if (RunInOrder(
+                [](void* raw) {
+                    const auto* a = static_cast<const InvalPipeArgs*>(raw);
+                    a->self->InvalidateMemory(a->addr, a->size);
+                },
+                &args, sizeof(args)) != 0) {
+            return true;
+        }
+    }
+#endif
     T8_DRAIN_DRAW_PIPE();
     Candidate115::Preparation preparation115{scheduler};
     dirty_scanner.NotifyWrite(addr, size);
@@ -4149,7 +4223,7 @@ struct alignas(8) DrawPacketHeader {
     u8 is_indexed;
     u8 num_stages;
     u8 reg_reset;
-#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE))
     u8 kind;
     u8 _pad[2];
 #else
@@ -4160,7 +4234,7 @@ struct alignas(8) DrawPacketHeader {
     AmdGpu::CbDbExtent last_db_extent;
 };
 
-#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE))
 struct alignas(8) DrawCallbackHeader {
     void (*fn)(void*);
     u32 arg_bytes;
@@ -4193,7 +4267,7 @@ void Rasterizer::DrainDrawPipe(u32 reason) {
     draw_pipe->Drain(reason);
 }
 
-#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE))
 u64 Rasterizer::RunInOrder(void (*fn)(void*), const void* arg, u32 arg_bytes) {
     if (!draw_pipe || DrawPipe::OnStageB()) {
         if (fn) {
@@ -4294,7 +4368,7 @@ bool Rasterizer::PostDraw(bool is_indexed, u32 index_offset, const GraphicsPipel
         .is_indexed = static_cast<u8>(is_indexed ? 1 : 0),
         .num_stages = static_cast<u8>(num_stages),
         .reg_reset = static_cast<u8>(dirty.reset ? 1 : 0),
-#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE))
         .kind = 0,
 #endif
         ._pad = {},
@@ -4356,7 +4430,7 @@ void Rasterizer::RunDrawPacket(void* user, const u8* payload, u32 bytes) {
 void Rasterizer::ExecDrawPacket(const u8* payload, u32 bytes) {
     ASSERT(bytes >= sizeof(DrawPacketHeader));
     const auto* hdr = reinterpret_cast<const DrawPacketHeader*>(payload);
-#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE))
     if (hdr->kind == 1) {
         ASSERT(bytes >= sizeof(DrawPacketHeader) + sizeof(DrawCallbackHeader));
         const auto* cb =
