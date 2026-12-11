@@ -761,6 +761,7 @@ idle:
     uint64_t base_search = 0, base_mount = 0, base_read = 0;
     uint64_t sr_prev_flips = 0, sr_last_flip_ms = fsm_boot_ms;
     uint64_t sr_stable_flips = 0, sr_img_stable_flips = 0, sr_last_img_creates = 0;
+    uint64_t sr_pkg_ready_since_ms = 0;
     uint64_t sr_last_pkg_poll_ms = 0;
     char sr_last_pkg[96] = {0};
     unsigned sr_prev_shaders = 0;
@@ -844,6 +845,11 @@ idle:
                 if (sr_armed) {
                     tanda_poll_world_pkg(&sr_last_pkg_poll_ms, sr_last_pkg, sizeof sr_last_pkg, loop_now_ms);
                     int sr_pkg_ready = (sr_last_pkg[0] != '\0' && !tanda_pkg_is_entrymenu(sr_last_pkg));
+                    if (sr_pkg_ready) {
+                        if (!sr_pkg_ready_since_ms) sr_pkg_ready_since_ms = loop_now_ms ? loop_now_ms : 1ull;
+                    } else {
+                        sr_pkg_ready_since_ms = 0;
+                    }
                     int sr_not_entrymenu = !tanda_pkg_is_entrymenu(sr_last_pkg);
                     uint64_t img_creates = lift_vc_img_creates ? lift_vc_img_creates() : 0;
                     if (flips > sr_prev_flips) {
@@ -878,12 +884,17 @@ idle:
                         tanda_scene_ready("pkg_ready");
                     } else if (sr_not_entrymenu && img_creates >= 100ull && sr_img_stable_flips >= 120ull) {
                         tanda_scene_ready("img_stable");
+                    } else if (sr_pkg_ready && sr_pkg_ready_since_ms != 0 &&
+                               (loop_now_ms - sr_pkg_ready_since_ms) >= 60000ull &&
+                               sr_stable_flips >= 60ull) {
+                        tanda_scene_ready("pkg_ready_timeout");
                     }
                 } else {
                     sr_prev_flips = flips;
                     sr_last_flip_ms = loop_now_ms;
                     sr_stable_flips = 0;
                     sr_img_stable_flips = 0;
+                    sr_pkg_ready_since_ms = 0;
                     sr_last_img_creates = lift_vc_img_creates ? lift_vc_img_creates() : 0;
                 }
             }
