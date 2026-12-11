@@ -729,7 +729,7 @@ def _entry_ftp_mtime(ftp: ftplib.FTP, remote_dir: str, entry: dict) -> str:
         return ""
     try:
         resp = ftp.voidcmd(f"MDTM {remote_dir}/{name}")
-    except (ftplib.error_perm, OSError, EOFError, AttributeError, TypeError):
+    except (ftplib.Error, OSError, EOFError, AttributeError, TypeError):
         return ""
     parts = str(resp).strip().split(None, 1)
     if len(parts) == 2 and parts[0] == "213":
@@ -750,6 +750,8 @@ def _list_active_sessions(sw2, ftp: ftplib.FTP, build_id: str) -> list[str]:
     keyed = [(_entry_ftp_mtime(ftp, remote_build, e), idx, e["name"]) for idx, e in enumerate(dirs)]
     if any(mtime for mtime, _, _ in keyed):
         keyed.sort(key=lambda item: (item[0], item[1]))
+    else:
+        keyed.sort(key=lambda i: i[2])
     return [name for _, _, name in keyed]
 
 

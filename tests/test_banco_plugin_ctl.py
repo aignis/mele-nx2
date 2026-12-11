@@ -1007,7 +1007,7 @@ class TestBancoPluginCtl(unittest.TestCase):
         run_dir_fb, _ = tanda._inspect_active_run_hang(
             fake_sw2, fake_ftp, "b1", known_sessions=set(), handled_run_dirs=set(), seen_sessions=set()
         )
-        self.assertEqual(run_dir_fb, f"{tanda.REMOTE_RUNS_ROOT}/b1/aaa_second")
+        self.assertEqual(run_dir_fb, f"{tanda.REMOTE_RUNS_ROOT}/b1/zzz_first")
 
 
 if __name__ == "__main__":
