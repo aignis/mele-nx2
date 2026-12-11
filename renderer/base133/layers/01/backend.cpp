@@ -466,7 +466,13 @@ static void run_on_gpu(Context& c,auto&& fn){
  if(ep)std::rethrow_exception(ep);
 }
 static void apply_invalidations(Context& c,bool close=false){
+#if T8_INVAL_QUEUE_LARGE
+ // apply_invalidations always runs under api_mutex; avoid 64 KiB stack allocation on guest threads.
+ static T8::InvalidationQueue::Batch batch;
+ invalidations.TakeInto(batch,close);
+#else
  auto batch=invalidations.Take(close);
+#endif
  if(batch.failed){c.faulted=true;throw std::runtime_error("invalidation outside arena backing");}
  if(!batch.count)return;
  try { run_on_gpu(c,[&]{
@@ -820,6 +826,9 @@ extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
  // Full queue is backpressure. NEVER acquire api_mutex while holding queue.mutex.
  const auto result=invalidations.Push(address,size);
  if(result.state!=T8::InvalidationQueue::State::Full)return;
+#if T8_INVAL_DIAG
+ const auto ov_t0=T8::Profile::Now();
+#endif
  (void)invoke("invalidate_overflow",[&]{
   if(!invalidations.Current(result.session))return; // old session already torn down
   auto& c=active();
@@ -832,6 +841,9 @@ extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
  
   });}catch(...){c.faulted=true;throw;}
  });
+#if T8_INVAL_DIAG
+ invalidations.RecordOverflowNs(T8::Profile::Now()-ov_t0);
+#endif
 }
 extern "C" void lift_vkpc_format(char* out,size_t cap){
  std::snprintf(out,cap,"vkpc_saves=%llu vkpc_save_ms=%.3f vkpc_bytes=%llu vkpc_first_skip=%s vkpc_skip=%s vkpc_profile=%s vkpc_errno=%d vkpc_skip_empty=%llu vkpc_skip_clean=%llu vkpc_skip_interval=%llu vkpc_write_errors=%llu",
@@ -980,7 +992,42 @@ static void emit_draw_pipe_summary_once_locked() {
 }
 #endif
 
+#if T8_INVAL_DIAG
+static std::atomic<bool> g_inval_summary_emitted{false};
+static void emit_inval_queue_summary_once() {
+ if (g_inval_summary_emitted.exchange(true, std::memory_order_acq_rel)) {
+  return;
+ }
+ const auto s = invalidations.DiagSnapshot();
+ const char* build = lift_session_build ? lift_session_build() : "unknown";
+ const char* run = lift_session_run ? lift_session_run() : "unknown";
+ char line[512];
+ const double overflow_ms = static_cast<double>(s.overflow_ns) / 1e6;
+ int n = std::snprintf(
+     line, sizeof(line),
+     "build=%s run=%s INVAL_QUEUE cap=%zu large=%d calls=%llu merged=%llu full=%llu overflow_ns=%llu overflow_ms=%.3f takes=%llu take_ranges=%llu\n",
+     build ? build : "unknown", run ? run : "unknown",
+     T8::InvalidationQueue::kCapacity, T8_INVAL_QUEUE_LARGE ? 1 : 0,
+     static_cast<unsigned long long>(s.calls),
+     static_cast<unsigned long long>(s.merged),
+     static_cast<unsigned long long>(s.full),
+     static_cast<unsigned long long>(s.overflow_ns),
+     overflow_ms,
+     static_cast<unsigned long long>(s.takes),
+     static_cast<unsigned long long>(s.take_ranges));
+ if (n > 0 && static_cast<size_t>(n) < sizeof(line)) {
+  std::fprintf(stderr, "%s", line);
+  if (lift_session_append_profile) {
+   (void)lift_session_append_profile(line, static_cast<unsigned long>(n), 1);
+  }
+ }
+}
+#endif
+
 extern "C" void lift_vc_emit_draw_pipe_summary(void) {
+#if T8_INVAL_DIAG
+ emit_inval_queue_summary_once();
+#endif
 #ifdef T8_DRAW_PIPE
  if (g_draw_pipe_summary_emitted.load(std::memory_order_acquire)) {
   return;
@@ -1037,6 +1084,9 @@ extern "C" void lift_vc_shutdown(){
   catch(const std::exception& error){log_error("shutdown",error.what());}
   if(shutdown.drain_completed) {for(auto& ps:context->ppm_staging)ps.harvest();context.reset();T8::Cache::Report();}
  }
+#if T8_INVAL_DIAG
+ emit_inval_queue_summary_once();
+#endif
  if(!shutdown.resources_abandoned) clear_arena();
  } // release API before persistence/fatal exit
  T2736::Stop();

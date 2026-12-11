@@ -845,6 +845,7 @@ idle:
                     tanda_poll_world_pkg(&sr_last_pkg_poll_ms, sr_last_pkg, sizeof sr_last_pkg, loop_now_ms);
                     int sr_pkg_ready = (sr_last_pkg[0] != '\0' && !tanda_pkg_is_entrymenu(sr_last_pkg));
                     int sr_not_entrymenu = !tanda_pkg_is_entrymenu(sr_last_pkg);
+                    uint64_t img_creates = lift_vc_img_creates ? lift_vc_img_creates() : 0;
                     if (flips > sr_prev_flips) {
                         uint64_t sr_delta = flips - sr_prev_flips;
                         uint64_t sr_gap = loop_now_ms - sr_last_flip_ms;
@@ -853,8 +854,8 @@ idle:
                         } else {
                             sr_stable_flips += sr_delta;
                         }
-                        uint64_t img_creates = lift_vc_img_creates ? lift_vc_img_creates() : 0;
-                        if (img_creates < 100ull || img_creates != sr_last_img_creates || !sr_not_entrymenu) {
+                        if (sr_prev_flips == 0 || sr_gap >= 2000ull ||
+                            img_creates < 100ull || img_creates != sr_last_img_creates || !sr_not_entrymenu) {
                             sr_last_img_creates = img_creates;
                             sr_img_stable_flips = 0;
                         } else {
@@ -862,12 +863,20 @@ idle:
                         }
                         sr_last_flip_ms = loop_now_ms;
                         sr_prev_flips = flips;
-                    } else if ((loop_now_ms - sr_last_flip_ms) >= 2000ull || !sr_pkg_ready) {
-                        sr_stable_flips = 0;
+                    } else {
+                        if ((loop_now_ms - sr_last_flip_ms) >= 2000ull || !sr_pkg_ready) {
+                            sr_stable_flips = 0;
+                        }
+                        if ((loop_now_ms - sr_last_flip_ms) >= 2000ull ||
+                            img_creates < 100ull || img_creates != sr_last_img_creates || !sr_not_entrymenu) {
+                            sr_last_img_creates = img_creates;
+                            sr_img_stable_flips = 0;
+                        }
                     }
-                    if (sr_pkg_ready && sr_shaders_done && sr_stable_flips >= 60ull) {
+                    if (sr_pkg_ready && sr_shaders_done && sr_stable_flips >= 60ull &&
+                        img_creates >= 100ull && sr_img_stable_flips >= 30ull) {
                         tanda_scene_ready("pkg_ready");
-                    } else if (sr_not_entrymenu && sr_img_stable_flips >= 120ull) {
+                    } else if (sr_not_entrymenu && img_creates >= 100ull && sr_img_stable_flips >= 120ull) {
                         tanda_scene_ready("img_stable");
                     }
                 } else {
@@ -875,6 +884,7 @@ idle:
                     sr_last_flip_ms = loop_now_ms;
                     sr_stable_flips = 0;
                     sr_img_stable_flips = 0;
+                    sr_last_img_creates = lift_vc_img_creates ? lift_vc_img_creates() : 0;
                 }
             }
             if (g_tanda_auto && fsm_state < TANDA_FSM_MARKED) {
