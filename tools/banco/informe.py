@@ -1,0 +1,562 @@
+#!/usr/bin/env python3
+"""Generador de informe detallado (informe.txt + informe.json) para tandas de banco."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import statistics
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "tools"))
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import analyze_run  # noqa: E402
+import tanda  # noqa: E402
+
+_RE_GRAPHICS_PIPE = re.compile(r"\bCompiling graphics pipeline\b")
+_RE_COMPUTE_PIPE = re.compile(r"\bCompiling compute pipeline\b")
+_RE_GUEST_SHADER = re.compile(r"\bCompiling (?!shader\b)\S+ shader\b")
+_RE_TILER_SHADER = re.compile(r"\bGetTilingPipeline:\s*Compiling shader\b")
+_RE_WARMUP_PRELOAD = re.compile(r"\bWarmUp:\s*Preloaded\s+(\d+)\s+pipelines\b")
+_RE_VEREDICTO_LINE = re.compile(r"^([^|]+?)\s*\|\s*estado=(\S+)")
+
+
+def _resolve_frame_window(run_dir: Path) -> tuple[dict, float | None, float | None, int | None]:
+    """Obtiene ventana y metricas basicas reutilizando analyze_run con fallback sin scene-mark."""
+    args = SimpleNamespace(start_ms=None, duration_ms=None)
+    win = analyze_run.window_metrics(run_dir, args)
+    ms_pub = win.get("ms_pub")
+    fps = win.get("fps")
+    frames = win.get("frames")
+
+    if ms_pub is None:
+        _, series = analyze_run.read_profiles(run_dir)
+        if len(series) >= 2:
+            df = series[-1]["frames"] - series[0]["frames"]
+            dn = series[-1]["f_ns"] - series[0]["f_ns"]
+            if df > 0 and dn > 0:
+                ms_pub = round((dn / 1e6) / df, 3)
+                fps = round(1000.0 / ms_pub, 2)
+                frames = int(df)
+                win["frame_start_exact"] = float(series[0]["frames"])
+                win["frame_end_exact"] = float(series[-1]["frames"])
+        elif len(series) == 1 and series[0]["frames"] > 0 and series[0]["f_ns"] > 0:
+            ms_pub = round((series[0]["f_ns"] / 1e6) / series[0]["frames"], 3)
+            fps = round(1000.0 / ms_pub, 2)
+            frames = int(series[0]["frames"])
+            win["frame_start_exact"] = 1.0
+            win["frame_end_exact"] = float(series[0]["frames"])
+
+    return win, ms_pub, fps, frames
+
+
+def _extract_slow_stats(run_dir: Path, win: dict) -> dict:
+    """Extrae 1% low, peor frame y conteos >50 ms / >100 ms desde slow-frames.jsonl."""
+    slow_path = run_dir / "slow-frames.jsonl"
+    if not slow_path.is_file():
+        return {
+            "low1_ms": None,
+            "worst_frame_ms": None,
+            "frames_over_50": None,
+            "frames_over_100": None,
+        }
+
+    lo: int | None = None
+    hi: int | None = None
+    total_frames: int | None = None
+    if "frame_start_exact" in win and "frame_end_exact" in win:
+        lo = int(math.ceil(win["frame_start_exact"]))
+        hi = int(math.floor(win["frame_end_exact"]))
+        total_frames = hi - lo + 1
+
+    vals: list[float] = []
+    for line in slow_path.read_text(errors="replace").splitlines():
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        frame = rec.get("frame")
+        if lo is not None and hi is not None:
+            if not isinstance(frame, int) or not (lo <= frame <= hi):
+                continue
+        if isinstance(rec.get("total_ms"), (int, float)):
+            val = float(rec["total_ms"])
+        elif isinstance(rec.get("total_ns"), (int, float)):
+            val = float(rec["total_ns"]) / 1e6
+        else:
+            continue
+        vals.append(val)
+
+    over_50 = [v for v in vals if v > 50.0]
+    over_100 = [v for v in vals if v > 100.0]
+    worst_ms = round(max(vals), 2) if vals else None
+
+    low1_ms: float | None = None
+    if total_frames is not None and total_frames > 0:
+        k = max(1, math.ceil(total_frames * 0.01))
+        if len(over_50) >= k:
+            top = sorted(over_50, reverse=True)[:k]
+            low1_ms = round(sum(top) / k, 2)
+
+    return {
+        "low1_ms": low1_ms,
+        "worst_frame_ms": worst_ms,
+        "frames_over_50": len(over_50),
+        "frames_over_100": len(over_100),
+    }
+
+
+def extract_shader_pipeline_compilations(run_dir: Path) -> dict | None:
+    """Cuenta compilaciones de shaders y pipelines si constan en logs del run."""
+    log_files = sorted(
+        p for p in run_dir.glob("*.log") if p.is_file() and p.name != "t8-telemetry.log"
+    )
+    if not log_files:
+        return None
+
+    gp = 0
+    cp = 0
+    gs = 0
+    ts = 0
+    preloaded: int | None = None
+    scanned: list[str] = []
+
+    for log_path in log_files:
+        scanned.append(log_path.name)
+        for line in log_path.read_text(errors="replace").splitlines():
+            if "Compiling" in line:
+                if _RE_GRAPHICS_PIPE.search(line):
+                    gp += 1
+                elif _RE_COMPUTE_PIPE.search(line):
+                    cp += 1
+                elif _RE_TILER_SHADER.search(line):
+                    ts += 1
+                elif _RE_GUEST_SHADER.search(line):
+                    gs += 1
+            if "WarmUp:" in line:
+                m = _RE_WARMUP_PRELOAD.search(line)
+                if m:
+                    preloaded = int(m.group(1))
+
+    total_pipelines = gp + cp
+    total_shaders = gs + ts
+    return {
+        "graphics_pipelines": gp,
+        "compute_pipelines": cp,
+        "guest_shaders": gs,
+        "tiler_shaders": ts,
+        "total_pipelines": total_pipelines,
+        "total_shaders": total_shaders,
+        "total": total_pipelines + total_shaders,
+        "preloaded_pipelines": preloaded,
+        "log_files": scanned,
+    }
+
+
+def _run_sort_key(run_dir: Path) -> tuple[int, int, str]:
+    """Ordena runs cronologicamente usando scene-mark/telemetria y nombre como desempate."""
+    ts = 0
+    sm = run_dir / "scene-mark.json"
+    if sm.is_file():
+        try:
+            data = json.loads(sm.read_text(encoding="utf-8", errors="replace"))
+            marker_ts = (data.get("marker") or {}).get("timestamp_ns")
+            if isinstance(marker_ts, (int, float)):
+                ts = int(marker_ts)
+        except ValueError:
+            pass
+    if ts == 0:
+        telem = run_dir / "t8-telemetry.log"
+        if telem.is_file():
+            for line in telem.read_text(errors="replace").splitlines():
+                tick = analyze_run._num(line, "tick")
+                if tick is not None:
+                    ts = int(tick)
+                    break
+    return (0 if ts > 0 else 1, ts, run_dir.name)
+
+
+def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
+    """Extrae todas las metricas de rendimiento y compilaciones de un run."""
+    compilations = extract_shader_pipeline_compilations(run_dir) if run_dir.is_dir() else None
+    if forced_hang or not run_dir.is_dir():
+        return {
+            "run_id": run_dir.name,
+            "run_dir": str(run_dir),
+            "arranca": False,
+            "reason": "CUELGUE en ejecucion",
+            "ms_pub": None,
+            "fps": None,
+            "frames": None,
+            "low1_ms": None,
+            "worst_frame_ms": None,
+            "frames_over_50": None,
+            "frames_over_100": None,
+            "compilations": compilations,
+        }
+
+    arranca, reason = tanda._check_startup_telemetry(run_dir)
+    if not arranca:
+        return {
+            "run_id": run_dir.name,
+            "run_dir": str(run_dir),
+            "arranca": False,
+            "reason": reason,
+            "ms_pub": None,
+            "fps": None,
+            "frames": None,
+            "low1_ms": None,
+            "worst_frame_ms": None,
+            "frames_over_50": None,
+            "frames_over_100": None,
+            "compilations": compilations,
+        }
+
+    win, ms_pub, fps, frames = _resolve_frame_window(run_dir)
+    slow = _extract_slow_stats(run_dir, win)
+    return {
+        "run_id": run_dir.name,
+        "run_dir": str(run_dir),
+        "arranca": True,
+        "reason": reason,
+        "ms_pub": ms_pub,
+        "fps": fps,
+        "frames": frames,
+        **slow,
+        "compilations": compilations,
+    }
+
+
+def _median_num(vals: list[float | int | None], digits: int | None = None) -> float | int | None:
+    clean = [float(v) for v in vals if v is not None]
+    if not clean:
+        return None
+    med = statistics.median(clean)
+    if digits is None:
+        return int(round(med))
+    return round(med, digits)
+
+
+def _max_num(vals: list[float | int | None], digits: int = 2) -> float | None:
+    clean = [float(v) for v in vals if v is not None]
+    return round(max(clean), digits) if clean else None
+
+
+def _aggregate_compilations(runs: list[dict]) -> dict | None:
+    comps = [r["compilations"] for r in runs if r.get("compilations") is not None]
+    if not comps:
+        return None
+    preloaded_vals = [c["preloaded_pipelines"] for c in comps if c.get("preloaded_pipelines") is not None]
+    return {
+        "runs_with_logs": len(comps),
+        "total": sum(c["total"] for c in comps),
+        "total_pipelines": sum(c["total_pipelines"] for c in comps),
+        "total_shaders": sum(c["total_shaders"] for c in comps),
+        "graphics_pipelines": sum(c["graphics_pipelines"] for c in comps),
+        "compute_pipelines": sum(c["compute_pipelines"] for c in comps),
+        "guest_shaders": sum(c["guest_shaders"] for c in comps),
+        "tiler_shaders": sum(c["tiler_shaders"] for c in comps),
+        "max_run_total": max(c["total"] for c in comps),
+        "preloaded_pipelines": max(preloaded_vals) if preloaded_vals else None,
+    }
+
+
+def _read_hung_names_from_veredicto(base_dir: Path) -> set[str]:
+    verdict_path = base_dir / "veredicto.txt"
+    if not verdict_path.is_file():
+        return set()
+    hung: set[str] = set()
+    for line in verdict_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = _RE_VEREDICTO_LINE.match(line.strip())
+        if m and m.group(2).upper() == "CUELGUE":
+            hung.add(m.group(1).strip())
+    return hung
+
+
+def _delta_val(cand: float | int | None, ctrl: float | int | None, digits: int | None = 3) -> float | int | None:
+    if cand is None or ctrl is None:
+        return None
+    diff = float(cand) - float(ctrl)
+    if digits is None:
+        return int(round(diff))
+    return round(diff, digits)
+
+
+def _fmt_num(val: float | int | None, digits: int = 2, suffix: str = "") -> str:
+    if val is None:
+        return "n/a"
+    if digits == 0:
+        return f"{int(round(val))}{suffix}"
+    return f"{float(val):.{digits}f}{suffix}"
+
+
+def _fmt_delta(val: float | int | None, digits: int = 2, suffix: str = "") -> str:
+    if val is None:
+        return "n/a"
+    if digits == 0:
+        return f"{int(round(val)):+d}{suffix}"
+    return f"{float(val):+.{digits}f}{suffix}"
+
+
+def _fmt_comp(comp: dict | None) -> str:
+    if comp is None:
+        return "n/a (sin logs)"
+    parts = [
+        f"total={comp['total']}",
+        f"pipes={comp['total_pipelines']}(gfx={comp['graphics_pipelines']},cmp={comp['compute_pipelines']})",
+        f"shaders={comp['total_shaders']}(guest={comp['guest_shaders']},tiler={comp['tiler_shaders']})",
+    ]
+    if comp.get("preloaded_pipelines") is not None:
+        parts.append(f"preload={comp['preloaded_pipelines']}")
+    return " ".join(parts)
+
+
+def _format_report_text(report: dict) -> str:
+    ctrl = report["control"]
+    lines: list[str] = [
+        f"INFORME TANDA: {report['tanda']}",
+        f"Directorio: {report['dir']}",
+        f"Control: {ctrl['name']} ({ctrl['build_id']})",
+        "",
+        "== Control (inicio + fin -> banda de ruido) ==",
+    ]
+    if ctrl["inicio"]:
+        ini = ctrl["inicio"]
+        lines.append(
+            f"  inicio ({ini['run_id']}): ms/pub={_fmt_num(ini['ms_pub'], 3)} | fps={_fmt_num(ini['fps'], 2)} | "
+            f"1%low={_fmt_num(ini['low1_ms'], 2, 'ms')} | peor={_fmt_num(ini['worst_frame_ms'], 2, 'ms')} | "
+            f">50ms={_fmt_num(ini['frames_over_50'], 0)} | >100ms={_fmt_num(ini['frames_over_100'], 0)} | "
+            f"compilaciones=[{_fmt_comp(ini['compilations'])}]"
+        )
+    else:
+        lines.append("  inicio: n/a")
+
+    if ctrl["fin"]:
+        fin = ctrl["fin"]
+        lines.append(
+            f"  fin    ({fin['run_id']}): ms/pub={_fmt_num(fin['ms_pub'], 3)} | fps={_fmt_num(fin['fps'], 2)} | "
+            f"1%low={_fmt_num(fin['low1_ms'], 2, 'ms')} | peor={_fmt_num(fin['worst_frame_ms'], 2, 'ms')} | "
+            f">50ms={_fmt_num(fin['frames_over_50'], 0)} | >100ms={_fmt_num(fin['frames_over_100'], 0)} | "
+            f"compilaciones=[{_fmt_comp(fin['compilations'])}]"
+        )
+    else:
+        lines.append("  fin    : n/a (solo 1 run de control; se usa suelo minimo de ruido)")
+
+    lines.append(
+        f"  banda de ruido: +-{_fmt_num(ctrl['noise_band_ms'], 3, 'ms')} "
+        f"({_fmt_num(ctrl['noise_band_pct'], 2, '%')}) | "
+        f"mediana_ctrl={_fmt_num(ctrl['ms_pub'], 3, 'ms')} | "
+        f"deriva(fin-inicio)={_fmt_delta(ctrl['drift_ms'], 3, 'ms')} | "
+        f"stdev={_fmt_num(ctrl['stdev_ms'], 3, 'ms')}"
+    )
+    lines.append("")
+    lines.append("== Candidatas vs Control ==")
+
+    for entry in report["nros"]:
+        delta_s = (
+            f"{_fmt_delta(entry['delta_ms'], 3, 'ms')} ({_fmt_delta(entry['delta_pct'], 2, '%')})"
+            if entry["delta_ms"] is not None
+            else "n/a"
+        )
+        lines.append(
+            f"{entry['name']} [{entry['estado']}] arranca={entry['arranca']} | "
+            f"ms/pub={_fmt_num(entry['ms_pub'], 3)} (delta={delta_s}) | "
+            f"fps={_fmt_num(entry['fps'], 2)} (delta={_fmt_delta(entry['delta_fps'], 2)}) | "
+            f"1%low={_fmt_num(entry['low1_ms'], 2, 'ms')} (delta={_fmt_delta(entry['delta_low1_ms'], 2, 'ms')}) | "
+            f"peor={_fmt_num(entry['worst_frame_ms'], 2, 'ms')} (delta={_fmt_delta(entry['delta_worst_frame_ms'], 2, 'ms')}) | "
+            f">50ms={_fmt_num(entry['frames_over_50'], 0)} (delta={_fmt_delta(entry['delta_over50'], 0)}) | "
+            f">100ms={_fmt_num(entry['frames_over_100'], 0)} (delta={_fmt_delta(entry['delta_over100'], 0)}) | "
+            f"compilaciones=[{_fmt_comp(entry['compilations'])}]"
+        )
+        for run in entry["runs"]:
+            lines.append(
+                f"    run {run['run_id']}: arranca={'SI' if run['arranca'] else 'NO'} ({run['reason']}) | "
+                f"ms/pub={_fmt_num(run['ms_pub'], 3)} | fps={_fmt_num(run['fps'], 2)} | "
+                f"1%low={_fmt_num(run['low1_ms'], 2, 'ms')} | peor={_fmt_num(run['worst_frame_ms'], 2, 'ms')} | "
+                f">50ms={_fmt_num(run['frames_over_50'], 0)} | >100ms={_fmt_num(run['frames_over_100'], 0)} | "
+                f"compilaciones=[{_fmt_comp(run['compilations'])}]"
+            )
+
+    return "\n".join(lines) + "\n"
+
+
+def generate_report(
+    base_dir: Path,
+    *,
+    meta: dict | None = None,
+    hung_builds: set[str] | None = None,
+    control_hint: str | None = None,
+    noise_floor_ms: float = tanda.MIN_MS_PUB_NOISE_FLOOR,
+) -> tuple[dict, Path, Path]:
+    """Genera informe.json e informe.txt para una tanda en base_dir."""
+    if meta is None:
+        meta_path = base_dir / "tanda-meta.json"
+        if meta_path.is_file():
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+
+    groups = tanda.discover_run_groups(base_dir, meta=meta, control_hint=control_hint)
+    hung_set = set(hung_builds or ())
+    hung_names = _read_hung_names_from_veredicto(base_dir)
+
+    analyzed_groups: list[tuple[dict, list[dict], bool]] = []
+    for g in groups:
+        is_hung_group = (g["build_id"] in hung_set) or (g["name"] in hung_names)
+        run_dirs = sorted(g["run_dirs"], key=_run_sort_key)
+        if not run_dirs:
+            runs = [summarize_run(base_dir / g["build_id"], forced_hang=True)]
+        else:
+            runs = [summarize_run(rd, forced_hang=False) for rd in run_dirs]
+        analyzed_groups.append((g, runs, is_hung_group))
+
+    ctrl_group, ctrl_runs, ctrl_hung = next(
+        (item for item in analyzed_groups if item[0]["is_control"]),
+        analyzed_groups[0],
+    )
+    ctrl_ok = [r for r in ctrl_runs if r["arranca"] and r["ms_pub"] is not None]
+    ctrl_ms_vals = [float(r["ms_pub"]) for r in ctrl_ok]
+    ctrl_ms = _median_num(ctrl_ms_vals, 3)
+
+    if len(ctrl_ms_vals) >= 2:
+        stdev_ms = round(statistics.stdev(ctrl_ms_vals), 3)
+        noise_band_ms = round(max(noise_floor_ms, tanda.NOISE_SIGMA_MULT * stdev_ms), 3)
+    else:
+        stdev_ms = None
+        noise_band_ms = round(noise_floor_ms, 3)
+
+    noise_band_pct = round(100.0 * noise_band_ms / ctrl_ms, 2) if ctrl_ms else None
+    ctrl_inicio = ctrl_ok[0] if ctrl_ok else (ctrl_runs[0] if ctrl_runs else None)
+    ctrl_fin = ctrl_ok[-1] if len(ctrl_ok) >= 2 else (ctrl_runs[-1] if len(ctrl_runs) >= 2 else None)
+    drift_ms = (
+        round(float(ctrl_fin["ms_pub"]) - float(ctrl_inicio["ms_pub"]), 3)
+        if (ctrl_inicio and ctrl_fin and ctrl_inicio.get("ms_pub") is not None and ctrl_fin.get("ms_pub") is not None)
+        else None
+    )
+
+    ctrl_fps = round(1000.0 / ctrl_ms, 2) if ctrl_ms else _median_num([r["fps"] for r in ctrl_ok], 2)
+    ctrl_low1 = _median_num([r["low1_ms"] for r in ctrl_ok], 2)
+    ctrl_worst = _max_num([r["worst_frame_ms"] for r in ctrl_ok], 2)
+    ctrl_over50 = _median_num([r["frames_over_50"] for r in ctrl_ok], None)
+    ctrl_over100 = _median_num([r["frames_over_100"] for r in ctrl_ok], None)
+
+    nro_entries: list[dict] = []
+    for g, runs, is_hung_group in analyzed_groups:
+        ok_runs = [r for r in runs if r["arranca"]]
+        arranca_all = bool(ok_runs) and len(ok_runs) == len(runs) and not is_hung_group
+        ms_pub = _median_num([r["ms_pub"] for r in ok_runs], 3)
+        fps = round(1000.0 / ms_pub, 2) if ms_pub else _median_num([r["fps"] for r in ok_runs], 2)
+        low1_ms = _median_num([r["low1_ms"] for r in ok_runs], 2)
+        worst_frame_ms = _max_num([r["worst_frame_ms"] for r in ok_runs], 2)
+        frames_over_50 = _median_num([r["frames_over_50"] for r in ok_runs], None)
+        frames_over_100 = _median_num([r["frames_over_100"] for r in ok_runs], None)
+        comp_agg = _aggregate_compilations(runs)
+
+        delta_ms = _delta_val(ms_pub, ctrl_ms, 3)
+        delta_pct = round(100.0 * float(delta_ms) / float(ctrl_ms), 2) if (delta_ms is not None and ctrl_ms) else None
+
+        if not arranca_all:
+            estado = "CUELGUE"
+        elif g["is_control"]:
+            estado = "CONTROL"
+        elif delta_ms is None:
+            estado = "SIN_METRICAS"
+        elif float(delta_ms) <= -noise_band_ms:
+            estado = "MEJORA"
+        elif float(delta_ms) >= noise_band_ms:
+            estado = "EMPEORA"
+        else:
+            estado = "IGUAL"
+
+        nro_entries.append(
+            {
+                "name": g["name"],
+                "build_id": g["build_id"],
+                "is_control": bool(g["is_control"]),
+                "estado": estado,
+                "arranca": "ARRANCA" if arranca_all else "CUELGUE",
+                "ms_pub": ms_pub,
+                "fps": fps,
+                "low1_ms": low1_ms,
+                "worst_frame_ms": worst_frame_ms,
+                "frames_over_50": frames_over_50,
+                "frames_over_100": frames_over_100,
+                "delta_ms": delta_ms,
+                "delta_pct": delta_pct,
+                "delta_fps": _delta_val(fps, ctrl_fps, 2),
+                "delta_low1_ms": _delta_val(low1_ms, ctrl_low1, 2),
+                "delta_worst_frame_ms": _delta_val(worst_frame_ms, ctrl_worst, 2),
+                "delta_over50": _delta_val(frames_over_50, ctrl_over50, None),
+                "delta_over100": _delta_val(frames_over_100, ctrl_over100, None),
+                "compilations": comp_agg,
+                "runs": runs,
+            }
+        )
+
+    report = {
+        "schema": 1,
+        "tanda": (meta or {}).get("tanda") or base_dir.name,
+        "dir": str(base_dir),
+        "control": {
+            "name": ctrl_group["name"],
+            "build_id": ctrl_group["build_id"],
+            "hung": ctrl_hung,
+            "ms_pub": ctrl_ms,
+            "fps": ctrl_fps,
+            "low1_ms": ctrl_low1,
+            "worst_frame_ms": ctrl_worst,
+            "frames_over_50": ctrl_over50,
+            "frames_over_100": ctrl_over100,
+            "noise_band_ms": noise_band_ms,
+            "noise_band_pct": noise_band_pct,
+            "stdev_ms": stdev_ms,
+            "drift_ms": drift_ms,
+            "inicio": ctrl_inicio,
+            "fin": ctrl_fin,
+        },
+        "nros": nro_entries,
+    }
+
+    json_path = base_dir / "informe.json"
+    txt_path = base_dir / "informe.txt"
+    json_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    txt_path.write_text(_format_report_text(report), encoding="utf-8")
+    return report, txt_path, json_path
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Construye el parser CLI de tools/banco/informe.py."""
+    p = argparse.ArgumentParser(
+        prog="informe.py",
+        description="Genera informe.txt e informe.json (candidata vs control + banda de ruido)",
+    )
+    p.add_argument("dir_tanda", type=Path, help="Directorio de la tanda (ej. out/banco/<tanda>)")
+    p.add_argument("--control", default=None, help="Nombre o build_id del NRO de control")
+    p.add_argument(
+        "--ruido-min",
+        type=float,
+        default=tanda.MIN_MS_PUB_NOISE_FLOOR,
+        help=f"Suelo minimo de banda de ruido ms/pub (defecto: {tanda.MIN_MS_PUB_NOISE_FLOOR})",
+    )
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    _, txt_path, json_path = generate_report(
+        args.dir_tanda,
+        control_hint=args.control,
+        noise_floor_ms=args.ruido_min,
+    )
+    print(txt_path.read_text(encoding="utf-8"), end="")
+    print(f"INFORME JSON: {json_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
