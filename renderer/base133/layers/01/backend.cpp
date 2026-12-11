@@ -408,8 +408,10 @@ void start_cache_writer(Context& owner){
     auto cancelled=[](void* token){return static_cast<std::stop_token*>(token)->stop_requested();};
     if(T8::Cache::Write(dst,blob.data(),blob.size(),cancelled,&stop)){
      cadence.Saved(generation);T521::bytes.store(blob.size(),std::memory_order_relaxed);
-     T521::save_ns.fetch_add(T8::Profile::Now()-begin,std::memory_order_relaxed);
+     const auto elapsed=T8::Profile::Now()-begin;
+     T521::save_ns.fetch_add(elapsed,std::memory_order_relaxed);
      T521::saves.fetch_add(1,std::memory_order_relaxed);
+     T3985::Causes::Instance().vkpc_save.Add(elapsed);
     }else T521::Skip(T521::Reason::WriteError);
    }catch(const std::exception& error){T521::Skip(T521::Reason::WriteError);log_error("vkpc_periodic",error.what());}
   }

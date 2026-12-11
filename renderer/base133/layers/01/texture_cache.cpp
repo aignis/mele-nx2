@@ -6,6 +6,7 @@
 #include "t487_gpu_passes.h"
 #include "t8_diag_switches.h"
 #include "t8_cp_scope_prof.h"
+#include "t3985_slow_frames.h"
 #ifndef __SWITCH__
 #include <atomic>
 extern "C" { std::atomic<uint64_t> t450_gpu_dirty_marks{0}; }
@@ -88,6 +89,7 @@ void TextureCache::DownloadImageMemory(ImageId image_id, bool sync) {
     if (False(image.flags & ImageFlagBits::GpuModified)) {
         return;
     }
+    T3985::CauseScope cause_download{T3985::Causes::Instance().img_download};
     auto& download_buffer = buffer_cache.GetUtilityBuffer(MemoryUsage::Download);
     const u32 download_size = image.info.pitch * image.info.size.height * image.info.size.depth *
                               image.info.resources.layers * (image.info.num_bits / 8);
@@ -293,11 +295,15 @@ ImageId TextureCache::ResolveDepthOverlap(const ImageInfo& requested_info, Bindi
     }
 
     if (recreate) {
+        ImageId new_image_id{};
         auto new_info = requested_info;
         new_info.resources = std::max(requested_info.resources, cache_image.info.resources);
-        const auto new_image_id =
-            slot_images.insert(instance, scheduler, blit_helper, slot_image_views, new_info);
-        RegisterImage(new_image_id);
+        {
+            T3985::CauseScope cause_create{T3985::Causes::Instance().img_create};
+            new_image_id =
+                slot_images.insert(instance, scheduler, blit_helper, slot_image_views, new_info);
+            RegisterImage(new_image_id);
+        }
 
         // Inherit image usage
         auto& new_image = slot_images[new_image_id];
@@ -553,9 +559,13 @@ std::tuple<ImageId, int, int> TextureCache::ResolveOverlap(const ImageInfo& imag
 }
 
 ImageId TextureCache::ExpandImage(const ImageInfo& info, ImageId image_id) {
-    const auto new_image_id =
-        slot_images.insert(instance, scheduler, blit_helper, slot_image_views, info);
-    RegisterImage(new_image_id);
+    ImageId new_image_id{};
+    {
+        T3985::CauseScope cause_create{T3985::Causes::Instance().img_create};
+        new_image_id =
+            slot_images.insert(instance, scheduler, blit_helper, slot_image_views, info);
+        RegisterImage(new_image_id);
+    }
 
     auto& src_image = slot_images[image_id];
     auto& new_image = slot_images[new_image_id];
@@ -641,6 +651,7 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
     }
     // Create and register a new image
     if (!image_id) {
+        T3985::CauseScope cause_create{T3985::Causes::Instance().img_create};
         // Only old, clean images are discardable. Keep every overlap candidate and
         // anything used by this command buffer; current draw descriptors remain valid.
         T249::EvictionScope recovery{[&] {
@@ -775,6 +786,7 @@ ImageView& TextureCache::FindDepthTarget(ImageId image_id, const ImageDesc& desc
                                  }
                              });
         if (!stencil_id) {
+            T3985::CauseScope cause_create{T3985::Causes::Instance().img_create};
             ImageInfo info{};
             info.guest_address = desc.info.stencil_addr;
             info.guest_size = desc.info.stencil_size;
@@ -833,6 +845,7 @@ void TextureCache::RefreshImage(Image& image) {
         if (depth.image_uid != image.depth_uid || depth.info.num_samples != 1) {
             return;
         }
+        T3985::CauseScope cause_refresh{T3985::Causes::Instance().img_refresh};
         if (image.pending_uniform_stencil.has_value()) {
             T3157::Scope scope(T3157::Textures);
             T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
@@ -947,6 +960,7 @@ void TextureCache::RefreshImage(Image& image) {
         return;
     }
 
+    T3985::CauseScope cause_refresh{T3985::Causes::Instance().img_refresh};
     T3157::Scope scope(T3157::Textures);
     RENDERER_TRACE;
     TRACE_HINT(fmt::format("{:x}:{:x}", image.info.guest_address, image.info.guest_size));
@@ -1478,6 +1492,7 @@ void TextureCache::DownloadImageMemory(ImageId image_id, bool sync) {
     if (False(image.flags & ImageFlagBits::GpuModified)) {
         return;
     }
+    T3985::CauseScope cause_download{T3985::Causes::Instance().img_download};
     auto& download_buffer = buffer_cache.GetUtilityBuffer(MemoryUsage::Download);
     const u32 download_size = image.info.pitch * image.info.size.height * image.info.size.depth *
                               image.info.resources.layers * (image.info.num_bits / 8);
@@ -1676,11 +1691,15 @@ ImageId TextureCache::ResolveDepthOverlap(const ImageInfo& requested_info, Bindi
     }
 
     if (recreate) {
+        ImageId new_image_id{};
         auto new_info = requested_info;
         new_info.resources = std::max(requested_info.resources, cache_image.info.resources);
-        const auto new_image_id =
-            slot_images.insert(instance, scheduler, blit_helper, slot_image_views, new_info);
-        RegisterImage(new_image_id);
+        {
+            T3985::CauseScope cause_create{T3985::Causes::Instance().img_create};
+            new_image_id =
+                slot_images.insert(instance, scheduler, blit_helper, slot_image_views, new_info);
+            RegisterImage(new_image_id);
+        }
 
         // Inherit image usage
         auto& new_image = slot_images[new_image_id];
@@ -1936,9 +1955,13 @@ std::tuple<ImageId, int, int> TextureCache::ResolveOverlap(const ImageInfo& imag
 }
 
 ImageId TextureCache::ExpandImage(const ImageInfo& info, ImageId image_id) {
-    const auto new_image_id =
-        slot_images.insert(instance, scheduler, blit_helper, slot_image_views, info);
-    RegisterImage(new_image_id);
+    ImageId new_image_id{};
+    {
+        T3985::CauseScope cause_create{T3985::Causes::Instance().img_create};
+        new_image_id =
+            slot_images.insert(instance, scheduler, blit_helper, slot_image_views, info);
+        RegisterImage(new_image_id);
+    }
 
     auto& src_image = slot_images[image_id];
     auto& new_image = slot_images[new_image_id];
@@ -2024,6 +2047,7 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
     }
     // Create and register a new image
     if (!image_id) {
+        T3985::CauseScope cause_create{T3985::Causes::Instance().img_create};
         image_id = slot_images.insert(instance, scheduler, blit_helper, slot_image_views, info);
         RegisterImage(image_id);
     }
@@ -2142,6 +2166,7 @@ ImageView& TextureCache::FindDepthTarget(ImageId image_id, const ImageDesc& desc
                                  }
                              });
         if (!stencil_id) {
+            T3985::CauseScope cause_create{T3985::Causes::Instance().img_create};
             ImageInfo info{};
             info.guest_address = desc.info.stencil_addr;
             info.guest_size = desc.info.stencil_size;
@@ -2200,6 +2225,7 @@ void TextureCache::RefreshImage(Image& image) {
         if (depth.image_uid != image.depth_uid || depth.info.num_samples != 1) {
             return;
         }
+        T3985::CauseScope cause_refresh{T3985::Causes::Instance().img_refresh};
         if (image.pending_uniform_stencil.has_value()) {
             T3157::Scope scope(T3157::Textures);
             T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
@@ -2314,6 +2340,7 @@ void TextureCache::RefreshImage(Image& image) {
         return;
     }
 
+    T3985::CauseScope cause_refresh{T3985::Causes::Instance().img_refresh};
     T3157::Scope scope(T3157::Textures);
     RENDERER_TRACE;
     TRACE_HINT(fmt::format("{:x}:{:x}", image.info.guest_address, image.info.guest_size));

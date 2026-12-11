@@ -86,14 +86,17 @@ static void TestSlowFramesDump() {
     T8::Profile::cp_wall_ns.store(0, std::memory_order_relaxed);
     T8::Profile::gpu_ns.store(0, std::memory_order_relaxed);
     T8::Profile::gpu_ts_submits.store(0, std::memory_order_relaxed);
+    T3985::Causes::Instance().Reset();
     T8::Profile::snapshots.Reset();
 
     assert(T3985::SlowFrames::Instance().StartFromPresentPath(present_path.string().c_str()));
 
-    // Frame 1: 49 ms (<= 50 ms -> must NOT be recorded)
+    // Frame 1: 49 ms (<= 50 ms -> must NOT be recorded; its cause deltas must not leak into frame 3)
     T8::Profile::cp_wall_ns.fetch_add(10000000ull, std::memory_order_relaxed);
     T8::Profile::gpu_ns.fetch_add(5000000ull, std::memory_order_relaxed);
     T8::Profile::gpu_ts_submits.fetch_add(2, std::memory_order_relaxed);
+    T3985::Causes::Instance().pipe_compile.Add(9000000ull);
+    T3985::Causes::Instance().img_refresh.Add(2000000ull);
     T3985::SlowFrames::Instance().SetLastPresent(4000000ull, 1000000ull);
     LiftVcProfile f1{};
     f1.frames = 1;
@@ -108,10 +111,35 @@ static void TestSlowFramesDump() {
     f2.F_ns = 50000000ull;
     assert(T8::Profile::snapshots.PublishOutcome(f2, 1, 2, 1, 1, 2, false, true, 2));
 
-    // Frame 3: 62.5 ms (> 50 ms -> MUST be recorded)
+    // Frame 3: 62.5 ms (> 50 ms -> MUST be recorded with per-frame cause deltas only)
     T8::Profile::cp_wall_ns.fetch_add(21000000ull, std::memory_order_relaxed);
     T8::Profile::gpu_ns.fetch_add(14500000ull, std::memory_order_relaxed);
     T8::Profile::gpu_ts_submits.fetch_add(7, std::memory_order_relaxed);
+    {
+        T3985::CauseScope s_pipe{T3985::Causes::Instance().pipe_compile};
+        g_mock_now_ns += 12000000ull;
+    }
+    {
+        T3985::CauseScope s_shader{T3985::Causes::Instance().shader_compile};
+        g_mock_now_ns += 4500000ull;
+    }
+    {
+        T3985::CauseScope s_create{T3985::Causes::Instance().img_create};
+        g_mock_now_ns += 3000000ull;
+    }
+    {
+        T3985::CauseScope s_refresh{T3985::Causes::Instance().img_refresh};
+        g_mock_now_ns += 1500000ull;
+    }
+    {
+        T3985::CauseScope s_finish{T3985::Causes::Instance().finish};
+        g_mock_now_ns += 7000000ull;
+    }
+    {
+        T3985::CauseScope s_dl{T3985::Causes::Instance().img_download};
+        g_mock_now_ns += 500000ull;
+    }
+    T3985::Causes::Instance().vkpc_save.Add(8000000ull);
     T3985::SlowFrames::Instance().SetLastPresent(18000000ull, 9500000ull);
     LiftVcProfile f3{};
     f3.frames = 1;
@@ -120,7 +148,7 @@ static void TestSlowFramesDump() {
     f3.S_scan_ns = 3500000ull;
     assert(T8::Profile::snapshots.PublishOutcome(f3, 1, 3, 1, 1, 3, false, true, 3));
 
-    // Frame 4: 80 ms (> 50 ms -> MUST be recorded)
+    // Frame 4: 80 ms (> 50 ms -> MUST be recorded with zero causes when none occurred)
     T8::Profile::cp_wall_ns.fetch_add(30000000ull, std::memory_order_relaxed);
     T8::Profile::gpu_ns.fetch_add(22000000ull, std::memory_order_relaxed);
     T8::Profile::gpu_ts_submits.fetch_add(9, std::memory_order_relaxed);
@@ -150,8 +178,17 @@ static void TestSlowFramesDump() {
     assert(lines[0].find("\"gpu_submits\":7") != std::string::npos);
     assert(lines[0].find("\"present_ns\":18000000") != std::string::npos);
     assert(lines[0].find("\"ticket_wait_ns\":9500000") != std::string::npos);
+    assert(lines[0].find("\"pipe_compiles\":1,\"pipe_compile_ns\":12000000") != std::string::npos);
+    assert(lines[0].find("\"shader_compiles\":1,\"shader_compile_ns\":4500000") != std::string::npos);
+    assert(lines[0].find("\"img_creates\":1,\"img_create_ns\":3000000") != std::string::npos);
+    assert(lines[0].find("\"img_refreshes\":1,\"img_refresh_ns\":1500000") != std::string::npos);
+    assert(lines[0].find("\"finishes\":1,\"finish_ns\":7000000") != std::string::npos);
+    assert(lines[0].find("\"img_downloads\":1,\"img_download_ns\":500000") != std::string::npos);
+    assert(lines[0].find("\"vkpc_saves\":1,\"vkpc_save_ns\":8000000") != std::string::npos);
     assert(lines[1].find("\"frame\":4") != std::string::npos);
     assert(lines[1].find("\"total_ns\":80000000") != std::string::npos);
+    assert(lines[1].find("\"pipe_compiles\":0,\"pipe_compile_ns\":0") != std::string::npos);
+    assert(lines[1].find("\"vkpc_saves\":0,\"vkpc_save_ns\":0") != std::string::npos);
 
     fs::remove_all(dir);
 }

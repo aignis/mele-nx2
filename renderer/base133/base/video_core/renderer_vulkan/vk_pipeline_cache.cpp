@@ -13,6 +13,7 @@ extern "C" void t33_compute(uint64_t);
 #include "t8_cache_io.h"
 #include "t8_build_cache.h"
 #include "t521_vkpc_save.h"
+#include "t3985_slow_frames.h"
 #if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
 #include <cstdio>
 #include <cstdlib>
@@ -418,9 +419,13 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
         LOG_INFO(Render_Vulkan, "Compiling graphics pipeline {:#x}", pipeline_hash);
 
         GraphicsPipeline::SerializationSupport sdata{};
-        auto pipeline = std::make_unique<GraphicsPipeline>(
-            instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
-            runtime_infos, fetch_shader, modules, sdata, false);
+        std::unique_ptr<GraphicsPipeline> pipeline;
+        {
+            T3985::CauseScope cause_pipe{T3985::Causes::Instance().pipe_compile};
+            pipeline = std::make_unique<GraphicsPipeline>(
+                instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
+                runtime_infos, fetch_shader, modules, sdata, false);
+        }
         it = graphics_pipelines.emplace(graphics_key, std::move(pipeline)).first;
 
         RegisterPipelineData(graphics_key, pipeline_hash, sdata);
@@ -461,9 +466,12 @@ const ComputePipeline* PipelineCache::GetComputePipeline() {
         LOG_INFO(Render_Vulkan, "Compiling compute pipeline {:#x}", pipeline_hash);
 
         ComputePipeline::SerializationSupport sdata{};
-        it.value() = std::make_unique<ComputePipeline>(instance, scheduler, desc_heap, profile,
-                                                       *pipeline_cache, compute_key, *infos[0],
-                                                       modules[0], sdata, false);
+        {
+            T3985::CauseScope cause_pipe{T3985::Causes::Instance().pipe_compile};
+            it.value() = std::make_unique<ComputePipeline>(instance, scheduler, desc_heap, profile,
+                                                           *pipeline_cache, compute_key, *infos[0],
+                                                           modules[0], sdata, false);
+        }
         RegisterPipelineData(compute_key, sdata);
         ++num_new_pipelines;
         T521::pipelines.fetch_add(1,std::memory_order_relaxed);
@@ -711,6 +719,7 @@ vk::ShaderModule PipelineCache::CompileModule(Shader::Info& info, Shader::Runtim
                                               const std::span<const u32>& code, size_t perm_idx,
                                               Shader::Backend::Bindings& binding) {
     T8::Diag::Compiling compiling_scope;
+    T3985::CauseScope cause_shader{T3985::Causes::Instance().shader_compile};
     LOG_INFO(Render_Vulkan, "Compiling {} shader {:#x} {}", info.stage, info.pgm_hash,
              perm_idx != 0 ? "(permutation)" : "");
     DumpShader(code, info.pgm_hash, info.stage, perm_idx, "bin");
@@ -1218,9 +1227,13 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
         LOG_INFO(Render_Vulkan, "Compiling graphics pipeline {:#x}", pipeline_hash);
 
         GraphicsPipeline::SerializationSupport sdata{};
-        auto pipeline = std::make_unique<GraphicsPipeline>(
-            instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
-            runtime_infos, fetch_shader, modules, sdata, false);
+        std::unique_ptr<GraphicsPipeline> pipeline;
+        {
+            T3985::CauseScope cause_pipe{T3985::Causes::Instance().pipe_compile};
+            pipeline = std::make_unique<GraphicsPipeline>(
+                instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
+                runtime_infos, fetch_shader, modules, sdata, false);
+        }
         it = graphics_pipelines.emplace(graphics_key, std::move(pipeline)).first;
 
         RegisterPipelineData(graphics_key, pipeline_hash, sdata);
@@ -1261,9 +1274,12 @@ const ComputePipeline* PipelineCache::GetComputePipeline() {
         LOG_INFO(Render_Vulkan, "Compiling compute pipeline {:#x}", pipeline_hash);
 
         ComputePipeline::SerializationSupport sdata{};
-        it.value() = std::make_unique<ComputePipeline>(instance, scheduler, desc_heap, profile,
-                                                       *pipeline_cache, compute_key, *infos[0],
-                                                       modules[0], sdata, false);
+        {
+            T3985::CauseScope cause_pipe{T3985::Causes::Instance().pipe_compile};
+            it.value() = std::make_unique<ComputePipeline>(instance, scheduler, desc_heap, profile,
+                                                           *pipeline_cache, compute_key, *infos[0],
+                                                           modules[0], sdata, false);
+        }
         RegisterPipelineData(compute_key, sdata);
         ++num_new_pipelines;
         T521::pipelines.fetch_add(1,std::memory_order_relaxed);
@@ -1511,6 +1527,7 @@ vk::ShaderModule PipelineCache::CompileModule(Shader::Info& info, Shader::Runtim
                                               const std::span<const u32>& code, size_t perm_idx,
                                               Shader::Backend::Bindings& binding) {
     T8::Diag::Compiling compiling_scope;
+    T3985::CauseScope cause_shader{T3985::Causes::Instance().shader_compile};
     LOG_INFO(Render_Vulkan, "Compiling {} shader {:#x} {}", info.stage, info.pgm_hash,
              perm_idx != 0 ? "(permutation)" : "");
     DumpShader(code, info.pgm_hash, info.stage, perm_idx, "bin");

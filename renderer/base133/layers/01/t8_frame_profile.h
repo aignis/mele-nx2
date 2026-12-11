@@ -58,6 +58,7 @@ class Snapshots {
  LiftVcProfileError error{};
  LiftVcShutdownStatus shutdown{};
  LiftVcShutdownFatalSink fatal_sink=nullptr;void* fatal_context=nullptr;
+ T3985::CauseSnapshot prev_causes{};
 public:
  void Add(const LiftVcProfile& f) {
   total.frames+=f.frames;total.F_ns+=f.F_ns;total.R_cp_ns+=f.R_cp_ns;
@@ -92,6 +93,7 @@ public:
   const uint64_t g_sub_delta=g_sub_total>=prev_gpu_submits?g_sub_total-prev_gpu_submits:0;
   prev_gpu_ns=g_ns_total;
   prev_gpu_submits=g_sub_total;
+  const T3985::CauseSnapshot causes_delta=T3985::Causes::Instance().TakeDelta(prev_causes);
   if(f.F_ns>T3985::SlowFrames::kThresholdNs){
    T3985::SlowFrameSample sample{};
    sample.frame=total.frames;
@@ -107,6 +109,7 @@ public:
    sample.scan_ns=f.S_scan_ns;
    sample.gpu_ns=g_ns_delta;
    sample.gpu_submits=g_sub_delta;
+   sample.causes=causes_delta;
    T3985::SlowFrames::Instance().ReadLastPresent(sample.present_ns,sample.ticket_wait_ns);
    T3985::SlowFrames::Instance().Record(sample);
   }
@@ -135,7 +138,7 @@ public:
  void PersistFatal(const LiftVcShutdownStatus& s){LiftVcShutdownFatalSink fn;void* ctx;
   {std::lock_guard lock(mutex);fn=fatal_sink;ctx=fatal_context;}if(fn)fn(&s,ctx);
  }
- void Reset(){std::lock_guard lock(mutex);total={};publication={};presentation={sizeof(LiftVcPresentationSnapshot),1};error={};shutdown={};prev_cp_wall_ns=cp_wall_ns.load(std::memory_order_relaxed);prev_gpu_ns=gpu_ns.load(std::memory_order_relaxed);prev_gpu_submits=gpu_ts_submits.load(std::memory_order_relaxed);}
+ void Reset(){std::lock_guard lock(mutex);total={};publication={};presentation={sizeof(LiftVcPresentationSnapshot),1};error={};shutdown={};prev_cp_wall_ns=cp_wall_ns.load(std::memory_order_relaxed);prev_gpu_ns=gpu_ns.load(std::memory_order_relaxed);prev_gpu_submits=gpu_ts_submits.load(std::memory_order_relaxed);prev_causes=T3985::Causes::Instance().Snapshot();}
 };
 inline Snapshots snapshots;
 struct Scope {std::atomic<uint64_t>& sum;uint64_t start=Now();~Scope(){sum.fetch_add(Now()-start,std::memory_order_relaxed);}};

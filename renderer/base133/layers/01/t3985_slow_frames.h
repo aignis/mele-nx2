@@ -1,14 +1,135 @@
 // SPDX-License-Identifier: MIT
+// Pattern attribution: per-cause atomic counters and frame-delta snapshot modeled on
+// cpypwn/bloodborne-ounce (BB_FRAME_STATS, GPL-2.0-or-later, #849).
 #pragma once
 #include <atomic>
+#include <chrono>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
 #include <mutex>
 
 extern "C" int lift_capture_io_close_untracked(FILE* f) __attribute__((weak));
+extern "C" uint64_t t8_profile_now_ns(void) __attribute__((weak));
 
 namespace T3985 {
+
+inline uint64_t NowNs() {
+    if (t8_profile_now_ns) return t8_profile_now_ns();
+    return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count());
+}
+
+struct CauseCounter {
+    std::atomic<uint64_t> count{};
+    std::atomic<uint64_t> ns{};
+
+    void Add(uint64_t elapsed_ns) {
+        count.fetch_add(1, std::memory_order_relaxed);
+        ns.fetch_add(elapsed_ns, std::memory_order_relaxed);
+    }
+
+    void Reset() {
+        count.store(0, std::memory_order_relaxed);
+        ns.store(0, std::memory_order_relaxed);
+    }
+};
+
+struct CauseSnapshot {
+    uint64_t pipe_compiles{};
+    uint64_t pipe_compile_ns{};
+    uint64_t shader_compiles{};
+    uint64_t shader_compile_ns{};
+    uint64_t img_creates{};
+    uint64_t img_create_ns{};
+    uint64_t img_refreshes{};
+    uint64_t img_refresh_ns{};
+    uint64_t finishes{};
+    uint64_t finish_ns{};
+    uint64_t img_downloads{};
+    uint64_t img_download_ns{};
+    uint64_t vkpc_saves{};
+    uint64_t vkpc_save_ns{};
+};
+
+struct Causes {
+    CauseCounter pipe_compile;
+    CauseCounter shader_compile;
+    CauseCounter img_create;
+    CauseCounter img_refresh;
+    CauseCounter finish;
+    CauseCounter img_download;
+    CauseCounter vkpc_save;
+
+    static Causes& Instance() {
+        static Causes inst;
+        return inst;
+    }
+
+    CauseSnapshot Snapshot() const {
+        CauseSnapshot s{};
+        s.pipe_compiles = pipe_compile.count.load(std::memory_order_relaxed);
+        s.pipe_compile_ns = pipe_compile.ns.load(std::memory_order_relaxed);
+        s.shader_compiles = shader_compile.count.load(std::memory_order_relaxed);
+        s.shader_compile_ns = shader_compile.ns.load(std::memory_order_relaxed);
+        s.img_creates = img_create.count.load(std::memory_order_relaxed);
+        s.img_create_ns = img_create.ns.load(std::memory_order_relaxed);
+        s.img_refreshes = img_refresh.count.load(std::memory_order_relaxed);
+        s.img_refresh_ns = img_refresh.ns.load(std::memory_order_relaxed);
+        s.finishes = finish.count.load(std::memory_order_relaxed);
+        s.finish_ns = finish.ns.load(std::memory_order_relaxed);
+        s.img_downloads = img_download.count.load(std::memory_order_relaxed);
+        s.img_download_ns = img_download.ns.load(std::memory_order_relaxed);
+        s.vkpc_saves = vkpc_save.count.load(std::memory_order_relaxed);
+        s.vkpc_save_ns = vkpc_save.ns.load(std::memory_order_relaxed);
+        return s;
+    }
+
+    CauseSnapshot TakeDelta(CauseSnapshot& prev) const {
+        const CauseSnapshot cur = Snapshot();
+        auto delta = [](uint64_t c, uint64_t p) -> uint64_t { return c >= p ? c - p : 0; };
+        CauseSnapshot d{};
+        d.pipe_compiles = delta(cur.pipe_compiles, prev.pipe_compiles);
+        d.pipe_compile_ns = delta(cur.pipe_compile_ns, prev.pipe_compile_ns);
+        d.shader_compiles = delta(cur.shader_compiles, prev.shader_compiles);
+        d.shader_compile_ns = delta(cur.shader_compile_ns, prev.shader_compile_ns);
+        d.img_creates = delta(cur.img_creates, prev.img_creates);
+        d.img_create_ns = delta(cur.img_create_ns, prev.img_create_ns);
+        d.img_refreshes = delta(cur.img_refreshes, prev.img_refreshes);
+        d.img_refresh_ns = delta(cur.img_refresh_ns, prev.img_refresh_ns);
+        d.finishes = delta(cur.finishes, prev.finishes);
+        d.finish_ns = delta(cur.finish_ns, prev.finish_ns);
+        d.img_downloads = delta(cur.img_downloads, prev.img_downloads);
+        d.img_download_ns = delta(cur.img_download_ns, prev.img_download_ns);
+        d.vkpc_saves = delta(cur.vkpc_saves, prev.vkpc_saves);
+        d.vkpc_save_ns = delta(cur.vkpc_save_ns, prev.vkpc_save_ns);
+        prev = cur;
+        return d;
+    }
+
+    void Reset() {
+        pipe_compile.Reset();
+        shader_compile.Reset();
+        img_create.Reset();
+        img_refresh.Reset();
+        finish.Reset();
+        img_download.Reset();
+        vkpc_save.Reset();
+    }
+};
+
+struct CauseScope {
+    CauseCounter& counter;
+    uint64_t start;
+
+    explicit CauseScope(CauseCounter& c) : counter(c), start(NowNs()) {}
+    ~CauseScope() {
+        const uint64_t end = NowNs();
+        counter.Add(end >= start ? end - start : 0);
+    }
+    CauseScope(const CauseScope&) = delete;
+    CauseScope& operator=(const CauseScope&) = delete;
+};
 
 struct SlowFrameSample {
     uint64_t frame{};
@@ -22,6 +143,7 @@ struct SlowFrameSample {
     uint64_t gpu_submits{};
     uint64_t present_ns{};
     uint64_t ticket_wait_ns{};
+    CauseSnapshot causes{};
 };
 
 class SlowFrames {
@@ -75,14 +197,21 @@ public:
         if (s.total_ns <= kThresholdNs) return false;
         std::lock_guard<std::mutex> lock(mutex_);
         if (!file_) return false;
-        char line[512];
+        char line[1024];
         int n = std::snprintf(
             line, sizeof(line),
             "{\"frame\":%llu,\"total_ms\":%.2f,\"total_ns\":%llu,"
             "\"main_cpu_ns\":%llu,\"main_wall_ns\":%llu,"
             "\"cp_wall_ns\":%llu,\"cp_cpu_ns\":%llu,\"scan_ns\":%llu,"
             "\"gpu_ns\":%llu,\"gpu_submits\":%llu,"
-            "\"present_ns\":%llu,\"ticket_wait_ns\":%llu}\n",
+            "\"present_ns\":%llu,\"ticket_wait_ns\":%llu,"
+            "\"pipe_compiles\":%llu,\"pipe_compile_ns\":%llu,"
+            "\"shader_compiles\":%llu,\"shader_compile_ns\":%llu,"
+            "\"img_creates\":%llu,\"img_create_ns\":%llu,"
+            "\"img_refreshes\":%llu,\"img_refresh_ns\":%llu,"
+            "\"finishes\":%llu,\"finish_ns\":%llu,"
+            "\"img_downloads\":%llu,\"img_download_ns\":%llu,"
+            "\"vkpc_saves\":%llu,\"vkpc_save_ns\":%llu}\n",
             static_cast<unsigned long long>(s.frame),
             static_cast<double>(s.total_ns) / 1e6,
             static_cast<unsigned long long>(s.total_ns),
@@ -94,7 +223,21 @@ public:
             static_cast<unsigned long long>(s.gpu_ns),
             static_cast<unsigned long long>(s.gpu_submits),
             static_cast<unsigned long long>(s.present_ns),
-            static_cast<unsigned long long>(s.ticket_wait_ns));
+            static_cast<unsigned long long>(s.ticket_wait_ns),
+            static_cast<unsigned long long>(s.causes.pipe_compiles),
+            static_cast<unsigned long long>(s.causes.pipe_compile_ns),
+            static_cast<unsigned long long>(s.causes.shader_compiles),
+            static_cast<unsigned long long>(s.causes.shader_compile_ns),
+            static_cast<unsigned long long>(s.causes.img_creates),
+            static_cast<unsigned long long>(s.causes.img_create_ns),
+            static_cast<unsigned long long>(s.causes.img_refreshes),
+            static_cast<unsigned long long>(s.causes.img_refresh_ns),
+            static_cast<unsigned long long>(s.causes.finishes),
+            static_cast<unsigned long long>(s.causes.finish_ns),
+            static_cast<unsigned long long>(s.causes.img_downloads),
+            static_cast<unsigned long long>(s.causes.img_download_ns),
+            static_cast<unsigned long long>(s.causes.vkpc_saves),
+            static_cast<unsigned long long>(s.causes.vkpc_save_ns));
         if (n <= 0) return false;
         size_t len = static_cast<size_t>(n);
         if (len >= sizeof(line)) len = sizeof(line) - 1;
