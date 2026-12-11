@@ -34,3 +34,9 @@ int lift_scene_observe(unsigned phase,uint64_t mark_id,uint64_t mark_ns,uint64_t
  lift_session_log_line(ok?(scene.valid?"SCENE observed BEFORE_CP_ADMISSION readiness_unknown":"SCENE identification rejected BEFORE_CP_ADMISSION; manual CP continues"):"SCENE receipt failure BEFORE_CP_ADMISSION; manual CP continues");
  atomic_flag_clear_explicit(&busy,memory_order_release);return ok;
 }
+int lift_scene_loaded_world_package(char* out,size_t cap){
+ if(!out||!cap)return 0;
+ out[0]=0;
+ if(!lift_scene_anchors())return 0;
+ return lift_cal_world_package(lift_scene_read_guest,0,lift_scene_layout(),out,cap);
+}

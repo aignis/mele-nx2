@@ -42,9 +42,20 @@
 #include "lift_session.h"
 #include "lift_diag_main_cpu.h"
 #include "lift_pc_sampler.h"
-#ifdef LIFT_PC_SAMPLER
 #include "lift_pc_sampler.c"
-#endif
+
+extern int lift_scene_loaded_world_package(char *out, size_t cap) __attribute__((weak));
+
+static int tanda_pkg_is_entrymenu(const char *pkg) {
+    if (!pkg || !pkg[0]) return 0;
+    const char *ref = "entrymenu";
+    for (size_t i = 0; ref[i]; i++) {
+        unsigned char c = (unsigned char)pkg[i];
+        if (c >= 'A' && c <= 'Z') c = (unsigned char)(c + ('a' - 'A'));
+        if ((char)c != ref[i]) return 0;
+    }
+    return pkg[9] == '\0';
+}
 
 /* AppletDisplay launch order follows switchbrew/switch-examples,
  * applet/libapplets/software-keyboard. libounce supplies the same API. */
@@ -325,6 +336,7 @@ static void tanda_watchdog_thread(void *arg) {
         if (__atomic_load_n(&g_watchdog_cancel, __ATOMIC_ACQUIRE)) return;
         svcSleepThread(100000000ll);
     }
+    lift_pc_sampler_dump_all_threads("shutdown_timeout_60s");
     if (lift_tanda_is_return_active && lift_tanda_is_return_active() && lift_tanda_fatal_exit) {
         lift_tanda_fatal_exit("CUELGUE", "shutdown_timeout_60s");
     }
@@ -662,10 +674,11 @@ idle:
         TANDA_FSM_MARKED,
         TANDA_FSM_FAILED
     };
-    int fsm_state = TANDA_FSM_WAIT_MENU, fsm_step = 0, fsm_attempts = 0;
+    int fsm_state = TANDA_FSM_WAIT_MENU, fsm_step = 0, fsm_attempts = 0, fsm_load_retries = 0;
     uint64_t fsm_boot_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
     uint64_t fsm_hold_until_ms = 0, fsm_verify_deadline_ms = 0;
-    uint64_t fsm_resume_enter_ms = 0, fsm_load_enter_ms = 0, fsm_load_enter_flips = 0;
+    uint64_t fsm_resume_enter_ms = 0, fsm_load_enter_ms = 0, fsm_load_enter_flips = 0, fsm_last_pkg_poll_ms = 0;
+    char fsm_last_pkg[96] = {0};
     uint64_t prev_flips = 0, last_flip_ms = fsm_boot_ms, stable_flips_since_ms = fsm_boot_ms, normandy_stable_since_ms = fsm_boot_ms, max_gap_since_press = 0;
     unsigned prev_shaders = 0;
     uint64_t last_shader_change_ms = 0;
@@ -825,6 +838,8 @@ idle:
                             tanda_note_state("normandy_loading", loop_now_ms, load_io ? "signal=savedata_io" : "signal=load_pause");
                             fsm_load_enter_ms = loop_now_ms;
                             fsm_load_enter_flips = flips;
+                            fsm_last_pkg_poll_ms = 0;
+                            fsm_last_pkg[0] = '\0';
                             stable_flips_since_ms = loop_now_ms;
                             normandy_stable_since_ms = loop_now_ms;
                             fsm_state = TANDA_FSM_WAIT_LOAD;
@@ -848,14 +863,48 @@ idle:
                     }
                 } else if (fsm_state == TANDA_FSM_WAIT_LOAD) {
                     /* No button injection during Normandy load.
-                     * No accredited scene_ready signal exists yet (scene-mark.json scene_ready=null),
-                     * so require >=20 s after normandy_loading plus >=5 s of consecutive 15..300 ms
-                     * frames with no >400 ms pauses or loading bursts. */
-                    if ((loop_now_ms - fsm_load_enter_ms) >= 20000ull &&
+                     * Poll loaded_world_package and require leaving ""/"entrymenu",
+                     * plus >=20 s after normandy_loading and >=5 s of consecutive 15..300 ms frames. */
+                    if (!fsm_last_pkg_poll_ms || (loop_now_ms - fsm_last_pkg_poll_ms) >= 500ull) {
+                        fsm_last_pkg_poll_ms = loop_now_ms;
+                        if (lift_scene_loaded_world_package) {
+                            char pkg_buf[96];
+                            pkg_buf[0] = '\0';
+                            if (lift_scene_loaded_world_package(pkg_buf, sizeof pkg_buf)) {
+                                snprintf(fsm_last_pkg, sizeof fsm_last_pkg, "%s", pkg_buf);
+                            } else {
+                                fsm_last_pkg[0] = '\0';
+                            }
+                        }
+                    }
+                    int pkg_ready = !lift_scene_loaded_world_package ||
+                                    (fsm_last_pkg[0] != '\0' && !tanda_pkg_is_entrymenu(fsm_last_pkg));
+                    if (!pkg_ready &&
+                        lift_scene_loaded_world_package &&
+                        tanda_pkg_is_entrymenu(fsm_last_pkg) &&
+                        (loop_now_ms - fsm_load_enter_ms) >= 15000ull) {
+                        if (fsm_load_retries < 3) {
+                            char det[96];
+                            fsm_load_retries++;
+                            snprintf(det, sizeof det, "pkg=%s retry=%d", fsm_last_pkg, fsm_load_retries);
+                            tanda_note_state("retry_x_resume", loop_now_ms, det);
+                            fsm_step = 1;
+                            fsm_attempts = 0;
+                            fsm_state = TANDA_FSM_PRESS_X;
+                        } else {
+                            tanda_log_line("CARGA FALLIDA state=WAIT_LOAD stuck_entrymenu max_retries=3");
+                            if (lift_capture_state_snapshot) lift_capture_state_snapshot("carga_fallida");
+                            fsm_state = TANDA_FSM_FAILED;
+                        }
+                    } else if (pkg_ready &&
+                        (loop_now_ms - fsm_load_enter_ms) >= 20000ull &&
                         flips > fsm_load_enter_flips + 10ull &&
                         shaders_done &&
                         (loop_now_ms - normandy_stable_since_ms) >= 5000ull) {
-                        tanda_note_state("normandy_mark", loop_now_ms, "start_60s");
+                        char mark_det[128];
+                        snprintf(mark_det, sizeof mark_det, "start_60s pkg=%s",
+                                 fsm_last_pkg[0] ? fsm_last_pkg : "n/a");
+                        tanda_note_state("normandy_mark", loop_now_ms, mark_det);
                         tanda_start_bench_mark(loop_now_ns, "tanda_auto");
                         fsm_state = TANDA_FSM_MARKED;
                     }
@@ -988,6 +1037,7 @@ idle:
         }
         int total_alive = left_workers + main_alive;
         if (total_alive > 0) {
+            lift_pc_sampler_dump_all_threads("alive_guest_threads");
             { extern void lift_vc_emit_draw_pipe_summary(void) __attribute__((weak)); if (lift_vc_emit_draw_pipe_summary) lift_vc_emit_draw_pipe_summary(); }
             char msg[128];
             snprintf(msg, sizeof msg, "TANDA_EXIT alive_guest_threads=%d workers=%d main=%d -> _exit(0)",

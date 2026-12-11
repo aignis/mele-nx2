@@ -232,3 +232,16 @@ int lift_scene_json(char* out,size_t cap,const LiftSceneWitness* s){
  for(unsigned i=0;i<LIFT_SCENE_PROPERTIES;i++){const LiftSceneProperty* v=&s->properties[i];char metadata[1024],raw[33]={0};lift_cal_pawn_diagnostic_json(metadata,sizeof metadata,&v->metadata);if(v->valid)for(unsigned j=0;j<v->metadata.bytes&&j<16;j++)snprintf(raw+2*j,3,"%02x",v->raw[j]);n=snprintf(out+used,cap-used,"%s{\"requested_name\":\"%s\",\"object\":%llu,\"valid\":%u,\"reason\":\"%s\",\"raw_LE_hex\":\"%s\",\"metadata\":%s}",i?",":"",v->requested_name,(unsigned long long)v->object,v->valid,v->reason,raw,metadata);if(n<0||(size_t)n>=cap-used)return -1;used+=(size_t)n;}
  n=snprintf(out+used,cap-used,"],\"scene_ready\":null}");return n<0||(size_t)n>=cap-used?-1:(int)(used+(size_t)n);
 }
+int lift_cal_world_package(LiftCalRead fn,void* arg,const LiftCalLayout* l,char* out,size_t cap){
+ if(!out||!cap)return 0;
+ out[0]=0;
+ LiftCalWitness w=lift_cal_witness(fn,arg,l);
+ if(!w.valid||strcmp(w.world_type,"World")||strcmp(w.engine_type,"SFXEngine"))return 0;
+ Reader r={.read=fn,.arg=arg,.l=l,.w=&w};
+ char pkg[96]={0};
+ if(!point_package(&r,w.world,pkg))return 0;
+ uint64_t world=0,engine=0;
+ if(!q(&r,l->world_slot,&world)||!q(&r,l->engine_slot,&engine)||world!=w.world||engine!=w.engine||!types_stable(&r))return 0;
+ snprintf(out,cap,"%s",pkg);
+ return 1;
+}

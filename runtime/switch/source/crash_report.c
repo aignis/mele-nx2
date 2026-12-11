@@ -135,6 +135,7 @@ extern void lift_capture_exit_finalize(void) __attribute__((weak));
 extern int lift_vc_bridge_try_stop(void) __attribute__((weak));
 extern void lift_vc_bridge_request_stop(void) __attribute__((weak));
 extern void lift_async_present_request_stop(void) __attribute__((weak));
+extern void lift_pc_sampler_dump_all_threads(const char *reason) __attribute__((weak));
 
 /* Reentrant-safe terminal return to tanda_launcher on crash/hang (--tanda-return only). */
 void lift_tanda_fatal_exit_ex(const char *kind, const char *motivo, int in_exception) {
@@ -237,6 +238,7 @@ void lift_tanda_fatal_exit_ex(const char *kind, const char *motivo, int in_excep
         if (lift_terminal_request_stop_heartbeat) lift_terminal_request_stop_heartbeat();
         svcSleepThread(200000000ll);
     } else {
+        if (lift_pc_sampler_dump_all_threads) lift_pc_sampler_dump_all_threads(motivo ? motivo : "fatal");
         if (lift_threads_leave_game) (void)lift_threads_leave_game(500u, 1500u);
         if (lift_tanda_runtime_quiesce) lift_tanda_runtime_quiesce();
         if (lift_audio_cleanup) lift_audio_cleanup();

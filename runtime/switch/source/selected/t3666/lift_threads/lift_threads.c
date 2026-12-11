@@ -1336,3 +1336,20 @@ void lift_threads_get_os_handles(uint32_t *main_handle, uint32_t *slot21_handle)
  if (slot21_handle) *slot21_handle = 0u;
 #endif
 }
+
+/* Lock-free snapshot of main and all worker OS handles for watchdog thread dumps. */
+size_t lift_threads_snapshot_os_handles(uint32_t *main_handle, uint32_t *slot_handles, size_t cap) {
+#ifdef __SWITCH__
+ if (main_handle) *main_handle = __atomic_load_n(&g_main_os_handle, __ATOMIC_ACQUIRE);
+ size_t n = (slot_handles && cap > 0u) ? ((cap < (size_t)THREAD_MAX) ? cap : (size_t)THREAD_MAX) : 0u;
+ for (size_t i = 0; i < n; i++) {
+  slot_handles[i] = __atomic_load_n(&g_thread_os_handles[i], __ATOMIC_ACQUIRE);
+ }
+ return n;
+#else
+ if (main_handle) *main_handle = 0u;
+ (void)slot_handles;
+ (void)cap;
+ return 0u;
+#endif
+}

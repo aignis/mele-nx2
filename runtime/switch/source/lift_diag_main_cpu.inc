@@ -27,6 +27,7 @@ typedef struct {
     uint64_t ticks;
     uint8_t subsys;
     uint8_t used;
+    int8_t subcat;
 } LiftDiagHleEntry;
 
 typedef struct {
@@ -365,15 +366,6 @@ static inline void lift_diag_apply_pending_reset(LiftDiagMainCpuState *st, int i
     }
 }
 
-static uint32_t lift_diag_hash_str(const char *s) {
-    uint32_t h = 2166136261u;
-    for (; *s; s++) {
-        h ^= (uint8_t)*s;
-        h *= 16777619u;
-    }
-    return h;
-}
-
 static uint32_t lift_diag_hash_u64(uint64_t x) {
     x ^= x >> 33;
     x *= 0xff51afd7ed558ccdULL;
@@ -388,37 +380,47 @@ static void lift_diag_record_hle_internal(LiftDiagMainCpuState *st, uint64_t sit
                         : (unsigned)LIFT_DIAG_SUBSYS_REST;
     st->subsys[sidx].calls++;
     st->subsys[sidx].ticks += excl_ticks;
-    int subcat = lift_diag_classify_subcat(name, (LiftDiagSubsys)sidx);
-    if (subcat >= 0 && subcat < LIFT_DIAG_SUBCAT_COUNT) {
-        st->subcat[subcat].calls++;
-        st->subcat[subcat].ticks += excl_ticks;
-    }
     st->hle_total_calls++;
     st->hle_total_ticks += excl_ticks;
 
-    const char *label = (name && *name) ? name : "unknown_hle";
+    int has_name = (name && *name) ? 1 : 0;
+    const char *label = has_name ? name : "unknown_hle";
     uint32_t mask = LIFT_DIAG_HLE_TBL_CAP - 1u;
-    uint32_t idx = (name && *name) ? (lift_diag_hash_str(label) & mask)
-                                   : (lift_diag_hash_u64(site) & mask);
+    uint32_t idx = (has_name ? lift_diag_hash_u64((uint64_t)(uintptr_t)label)
+                             : lift_diag_hash_u64(site)) & mask;
 
     for (uint32_t probe = 0; probe < LIFT_DIAG_HLE_TBL_CAP; probe++) {
         LiftDiagHleEntry *e = &st->hle_tbl[(idx + probe) & mask];
         if (!e->used) {
+            int subcat = lift_diag_classify_subcat(name, (LiftDiagSubsys)sidx);
             e->used = 1;
             e->name = label;
             e->site = site;
             e->subsys = (uint8_t)sidx;
+            e->subcat = (int8_t)subcat;
             e->calls = 1;
             e->ticks = excl_ticks;
+            if (subcat >= 0 && subcat < LIFT_DIAG_SUBCAT_COUNT) {
+                st->subcat[subcat].calls++;
+                st->subcat[subcat].ticks += excl_ticks;
+            }
             return;
         }
-        if ((e->name == label) ||
-            (name && *name && e->name && strcmp(e->name, label) == 0) ||
-            ((!name || !*name) && e->site == site)) {
+        if ((e->name == label) && (has_name || e->site == site)) {
+            int subcat = (int)e->subcat;
+            if (subcat >= 0 && subcat < LIFT_DIAG_SUBCAT_COUNT) {
+                st->subcat[subcat].calls++;
+                st->subcat[subcat].ticks += excl_ticks;
+            }
             e->calls++;
             e->ticks += excl_ticks;
             return;
         }
+    }
+    int subcat = lift_diag_classify_subcat(name, (LiftDiagSubsys)sidx);
+    if (subcat >= 0 && subcat < LIFT_DIAG_SUBCAT_COUNT) {
+        st->subcat[subcat].calls++;
+        st->subcat[subcat].ticks += excl_ticks;
     }
     st->hle_overflow_calls++;
     st->hle_overflow_ticks += excl_ticks;

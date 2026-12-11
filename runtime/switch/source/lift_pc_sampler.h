@@ -41,6 +41,8 @@ static inline void lift_pc_sampler_stop(void) {}
 
 #endif /* LIFT_PC_SAMPLER */
 
+void lift_pc_sampler_dump_all_threads(const char *reason);
+
 #ifdef __cplusplus
 }
 #endif

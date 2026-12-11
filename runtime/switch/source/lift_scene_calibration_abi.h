@@ -53,5 +53,7 @@ int lift_scene_json(char*,size_t,const LiftSceneWitness*);
  * Call synchronously BEFORE requesting ticket admission. Failure never gates CP. */
 const char* lift_scene_status_text(void);
 int lift_scene_observe(unsigned phase,uint64_t mark_id,uint64_t mark_ns,uint64_t capture_id,uint64_t generation);
+int lift_cal_world_package(LiftCalRead,void*,const LiftCalLayout*,char*,size_t);
+int lift_scene_loaded_world_package(char*,size_t);
 
 #endif
