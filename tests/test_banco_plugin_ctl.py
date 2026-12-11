@@ -348,6 +348,150 @@ class TestBancoPluginCtl(unittest.TestCase):
             )
         self.assertFalse(ok_c)
 
+    def test_auto_flag_creado_y_retirado_en_finally_con_use_plugin_recover(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            nro = tmp_path / "ctrl-ME1.nro"
+            buf = bytearray(0x80)
+            buf[0x40:0x50] = bytes.fromhex("bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")
+            nro.write_bytes(bytes(buf))
+            out_root = tmp_path / "out_banco"
+
+            ftp = FakePluginFTP()
+            events: list[tuple[str, bool]] = []
+
+            def fake_preparar(*_args, **kwargs):
+                tanda_name = kwargs.get("tanda_name", "autotest")
+                out_dir = Path(kwargs.get("out_dir", out_root / tanda_name))
+                events.append(("preparar", tanda.REMOTE_AUTO_FLAG in ftp.files))
+                out_dir.mkdir(parents=True, exist_ok=True)
+                return {
+                    "tanda": tanda_name,
+                    "modo": "humo",
+                    "reps": 1,
+                    "savedata_backup": {"status": "skipped"},
+                    "lista": ["/switch/ctrl-ME1.nro"],
+                    "pre_sessions": {},
+                    "nros": [],
+                }
+
+            def fake_esperar(*_args, **_kwargs):
+                events.append(("esperar", tanda.REMOTE_AUTO_FLAG in ftp.files))
+                return {"finished": True, "hung_builds": [], "recovered_builds": [], "recoveries": [], "progress": {}}
+
+            # 1) Con --use-plugin-recover y flujo normal: crea antes de preparar y retira en finally
+            with (
+                mock.patch.object(tanda.load_sw2_ftp(), "ftp_connect", return_value=ftp),
+                mock.patch.object(tanda, "preparar", side_effect=fake_preparar),
+                mock.patch.object(tanda, "esperar", side_effect=fake_esperar),
+                mock.patch.object(tanda, "recoger", return_value=[]),
+                mock.patch.object(tanda, "judge_directory", return_value=([], out_root / "autotest" / "veredicto.txt", 0)),
+                mock.patch.object(tanda, "_load_informe", return_value=mock.Mock(generate_report=lambda *a, **kw: ({}, out_root / "a.txt", out_root / "a.json"))),
+            ):
+                rc = tanda.main([
+                    "--tanda", "autotest",
+                    "--modo", "humo",
+                    "--out-root", str(out_root),
+                    "--use-plugin-recover",
+                    str(nro),
+                ])
+
+            self.assertEqual(rc, 0)
+            self.assertEqual(events, [("preparar", True), ("esperar", True)])
+            self.assertNotIn(tanda.REMOTE_AUTO_FLAG, ftp.files)
+            self.assertIn(tanda.REMOTE_AUTO_FLAG, ftp.deleted)
+
+            # 2) Con excepcion en medio de la tanda: finally retira auto.flag igualmente
+            ftp_err = FakePluginFTP()
+            with (
+                mock.patch.object(tanda.load_sw2_ftp(), "ftp_connect", return_value=ftp_err),
+                mock.patch.object(tanda, "preparar", side_effect=RuntimeError("fallo simulado")),
+            ):
+                with self.assertRaises(RuntimeError):
+                    tanda.main([
+                        "--tanda", "autotest-err",
+                        "--modo", "humo",
+                        "--out-root", str(out_root),
+                        "--use-plugin-recover",
+                        str(nro),
+                    ])
+            self.assertNotIn(tanda.REMOTE_AUTO_FLAG, ftp_err.files)
+            self.assertIn(tanda.REMOTE_AUTO_FLAG, ftp_err.deleted)
+
+            # 3) Sin --use-plugin-recover: no crea ni toca auto.flag
+            ftp_off = FakePluginFTP()
+            with (
+                mock.patch.object(tanda.load_sw2_ftp(), "ftp_connect", return_value=ftp_off),
+                mock.patch.object(tanda, "preparar", side_effect=fake_preparar),
+                mock.patch.object(tanda, "esperar", side_effect=fake_esperar),
+                mock.patch.object(tanda, "recoger", return_value=[]),
+                mock.patch.object(tanda, "judge_directory", return_value=([], out_root / "autotest-off" / "veredicto.txt", 0)),
+                mock.patch.object(tanda, "_load_informe", return_value=mock.Mock(generate_report=lambda *a, **kw: ({}, out_root / "a.txt", out_root / "a.json"))),
+            ):
+                rc_off = tanda.main([
+                    "--tanda", "autotest-off",
+                    "--modo", "humo",
+                    "--out-root", str(out_root),
+                    str(nro),
+                ])
+            self.assertEqual(rc_off, 0)
+            self.assertEqual(ftp_off.deleted, [])
+
+    def test_esperar_detecta_no_present_60s_y_sale_tras_plugin_recover(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            nro = Path(tmp) / "hang-ME1.nro"
+            buf = bytearray(0x80)
+            buf[0x40:0x50] = bytes.fromhex("cccccccccccccccccccccccccccccccc")
+            nro.write_bytes(bytes(buf))
+            specs = tanda.inspect_nros([nro], "tanda")
+            meta = {"tanda": "rec60", "lista": [specs[0].remote_path], "restore_save": True}
+
+            class FakeTandaFTP:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_a):
+                    return False
+
+            pair_iter = iter([
+                ("INICIO total=1\nLAUNCH [1/1] /switch/hang-ME1.nro\n", "INDEX=0\nCURRENT=/switch/hang-ME1.nro\nSTATUS=RUNNING\n"),
+                ("INICIO total=1\nLAUNCH [1/1] /switch/hang-ME1.nro\nCUELGUE no_present_60s\n", "INDEX=0\nCURRENT=/switch/hang-ME1.nro\nSTATUS=CUELGUE no_present_60s\n"),
+                ("INICIO total=1\nLAUNCH [1/1] /switch/hang-ME1.nro\nCUELGUE no_present_60s\n", "INDEX=0\nCURRENT=/switch/hang-ME1.nro\nSTATUS=CUELGUE no_present_60s\n"),
+            ])
+            cur = {"pair": ("", "")}
+
+            def fetch_side(_ftp, path):
+                if path == tanda.REMOTE_RESUMEN:
+                    cur["pair"] = next(pair_iter)
+                    return cur["pair"][0]
+                return cur["pair"][1]
+
+            ticks = iter([0.0, 10.0, 60.0, 76.0])
+            with (
+                mock.patch.object(tanda.load_sw2_ftp(), "ftp_connect", return_value=FakeTandaFTP()),
+                mock.patch.object(tanda, "_fetch_remote_text", side_effect=fetch_side),
+                mock.patch.object(tanda, "_run_plugin_recover", return_value=True) as rec_mock,
+                mock.patch("time.monotonic", side_effect=lambda: next(ticks, 92.0)),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                res = tanda.esperar(
+                    meta=meta,
+                    specs=specs,
+                    host="127.0.0.1",
+                    port=5000,
+                    timeout=5.0,
+                    poll_interval_s=0.01,
+                    timeout_nro_s=300.0,
+                    use_plugin_recover=True,
+                )
+
+            rec_mock.assert_called_once()
+            self.assertTrue(res["finished"])
+            self.assertEqual(res["hung_builds"], [specs[0].build_id])
+            self.assertEqual(res["recovered_builds"], [specs[0].build_id])
+            self.assertEqual(res["recoveries"][0]["reason"], "CUELGUE no_present_60s")
+            self.assertTrue(res["recoveries"][0]["recovered"])
+
 
 if __name__ == "__main__":
     unittest.main()

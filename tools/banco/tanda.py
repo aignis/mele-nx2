@@ -59,6 +59,8 @@ REMOTE_LISTA = f"{REMOTE_TANDA_DIR}/lista.txt"
 REMOTE_ESTADO = f"{REMOTE_TANDA_DIR}/estado.txt"
 REMOTE_RESUMEN = f"{REMOTE_TANDA_DIR}/resumen.txt"
 REMOTE_GO_FLAG = f"{REMOTE_TANDA_DIR}/go.flag"
+REMOTE_AUTO_FLAG = f"{REMOTE_TANDA_DIR}/auto.flag"
+FATAL_HANG_GRACE_S = 15.0
 REMOTE_RUNS_ROOT = "/me1/runs"
 REMOTE_RUNS_OLD_ROOT = "/me1/runs-old"
 REMOTE_SAVEDATA_ROOT = "/me1/savedata"  # sdmc:/me1/savedata en runtime/switch/savedata/lift_savedata.c
@@ -519,6 +521,32 @@ def _upload_tanda_run_files(
         run_sw2_ftp(["put", str(go_local), REMOTE_GO_FLAG], host, port, timeout)
 
 
+def _set_auto_flag(
+    enabled: bool,
+    *,
+    tanda_name: str,
+    host: str,
+    port: int,
+    timeout: float,
+) -> None:
+    """Crea o retira /switch/tanda/auto.flag en la consola para recuperacion autonoma."""
+    sw2 = load_sw2_ftp()
+    if enabled:
+        payload = f"tanda={tanda_name}\n".encode("utf-8")
+        with sw2.ftp_connect(host, port, timeout) as ftp:
+            plugin_ctl._ensure_remote_dir(ftp, REMOTE_TANDA_DIR)
+            ftp.storbinary(f"STOR {REMOTE_AUTO_FLAG}", io.BytesIO(payload))
+        print(f"auto.flag creado en {REMOTE_AUTO_FLAG}")
+        return
+
+    try:
+        with sw2.ftp_connect(host, port, timeout) as ftp:
+            plugin_ctl._delete_if_exists(ftp, REMOTE_AUTO_FLAG)
+        print(f"auto.flag retirado de {REMOTE_AUTO_FLAG}")
+    except (ftplib.Error, OSError, EOFError) as exc:
+        print(f"Aviso: no se pudo retirar {REMOTE_AUTO_FLAG}: {exc}", file=sys.stderr)
+
+
 def preparar(
     tanda_name: str,
     specs: list[NroSpec],
@@ -614,12 +642,21 @@ def parse_tanda_progress(resumen_text: str, estado_text: str, expected_count: in
         ln for ln in entries
         if ln.upper().startswith("DONE [")
     ]
-    estado_lines = [
-        ln.strip().upper()
-        for ln in estado_text.splitlines()
-        if ln.strip()
-    ]
+    estado_raw_lines = [ln.strip() for ln in estado_text.splitlines() if ln.strip()]
+    estado_lines = [ln.upper() for ln in estado_raw_lines]
     estado_done = any(ln == "STATUS=COMPLETED" for ln in estado_lines)
+    fatal_reason: str | None = None
+    for raw_ln in estado_raw_lines:
+        if raw_ln.upper().startswith("STATUS="):
+            val = raw_ln.split("=", 1)[1].strip()
+            up = val.upper()
+            if up.startswith("CUELGUE") or up.startswith("CRASH"):
+                fatal_reason = val
+    if fatal_reason is None:
+        for ln in entries:
+            up = ln.upper()
+            if up.startswith("CUELGUE") or up.startswith("CRASH"):
+                fatal_reason = ln
     completed = len(run_lines)
     finished = done_marker or estado_done
     return {
@@ -627,6 +664,7 @@ def parse_tanda_progress(resumen_text: str, estado_text: str, expected_count: in
         "finished": finished,
         "run_lines": run_lines,
         "estado": estado_text.strip(),
+        "fatal_reason": fatal_reason,
     }
 
 
@@ -778,9 +816,12 @@ def esperar(
 
     last_sig: tuple[str, str] | None = None
     last_change = time.monotonic()
+    fatal_seen_at: float | None = None
+    fatal_logged: str | None = None
     pending_hangs: dict[int, dict] = {}
     recoveries: list[dict] = []
     recovered_builds: set[str] = set()
+    confirmed_hung_builds: set[str] = set()
 
     def _promote_recovered(prog_now: dict) -> None:
         done_count = int(prog_now.get("completed", 0))
@@ -794,7 +835,7 @@ def esperar(
                     recovered_builds.add(ev["build_id"])
 
     def _unresolved_hung() -> list[str]:
-        return sorted({ev["build_id"] for ev in pending_hangs.values() if ev.get("build_id")})
+        return sorted(confirmed_hung_builds | {ev["build_id"] for ev in pending_hangs.values() if ev.get("build_id")})
 
     while True:
         with sw2.ftp_connect(host, port, timeout) as ftp:
@@ -809,6 +850,17 @@ def esperar(
             last_change = now
             print(f"Progreso tanda: {prog['completed']}/{expected} (estado={prog['estado'] or 'N/A'})")
 
+        fatal_reason = prog.get("fatal_reason")
+        if fatal_reason:
+            if fatal_seen_at is None:
+                fatal_seen_at = now
+            if fatal_logged != fatal_reason:
+                fatal_logged = fatal_reason
+                print(f"Aviso fatal detectado en consola: {fatal_reason}")
+        else:
+            fatal_seen_at = None
+            fatal_logged = None
+
         _promote_recovered(prog)
 
         if prog["finished"]:
@@ -820,7 +872,11 @@ def esperar(
                 "progress": prog,
             }
 
-        if now - last_change >= timeout_nro_s:
+        fatal_timed_out = (
+            fatal_seen_at is not None
+            and (now - fatal_seen_at) >= min(timeout_nro_s, FATAL_HANG_GRACE_S)
+        )
+        if now - last_change >= timeout_nro_s or fatal_timed_out:
             idx = min(prog["completed"], max(0, expected - 1))
             hanging_remote = lista[idx] if lista else ""
             spec = by_remote.get(hanging_remote)
@@ -832,17 +888,37 @@ def esperar(
                     "build_id": spec.build_id if spec else None,
                     "method": method,
                     "recovered": False,
+                    **({"reason": fatal_reason} if fatal_reason else {}),
                 }
+            elif fatal_reason and "reason" not in pending_hangs[idx]:
+                pending_hangs[idx]["reason"] = fatal_reason
+            reason_tag = f" ({fatal_reason})" if fatal_reason else ""
             print(
-                f"CUELGUE detectado tras {int(now - last_change)}s sin avance en {hanging_remote}",
+                f"CUELGUE detectado{reason_tag} tras {int(now - last_change)}s sin avance en {hanging_remote}",
                 file=sys.stderr,
             )
             if kill_cmd:
                 _run_kill_hook(kill_cmd, spec, meta["tanda"])
                 last_change = time.monotonic()
+                fatal_seen_at = None
             elif use_plugin_recover:
                 if _run_plugin_recover(host=host, port=port, timeout=timeout, recover_seq=recover_seq):
+                    if meta.get("restore_save") or (expected <= 1 and fatal_reason):
+                        ev = pending_hangs.pop(idx)
+                        ev["recovered"] = True
+                        recoveries.append(ev)
+                        if ev.get("build_id"):
+                            recovered_builds.add(ev["build_id"])
+                            confirmed_hung_builds.add(ev["build_id"])
+                        return {
+                            "finished": True,
+                            "hung_builds": _unresolved_hung(),
+                            "recovered_builds": sorted(recovered_builds),
+                            "recoveries": recoveries,
+                            "progress": prog,
+                        }
                     last_change = time.monotonic()
+                    fatal_seen_at = None
                 else:
                     return {
                         "finished": False,
@@ -1772,80 +1848,101 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = args.out_root / args.tanda
     restore_save = not args.no_restore_save
 
-    meta = preparar(
-        tanda_name=args.tanda,
-        specs=specs,
-        modo=args.modo,
-        reps=args.reps,
-        out_dir=out_dir,
-        host=args.host,
-        port=args.port,
-        timeout=args.timeout,
-        max_nros=args.max_nros,
-        send_go_flag=not args.no_go_flag,
-        backup_save=not args.sin_backup_save,
-        restore_save=restore_save,
-    )
-    if restore_save and not args.no_go_flag and meta["savedata_backup"].get("status") == "ok":
-        wait_res = ejecutar_con_restore(
+    auto_flag_active = False
+    if args.use_plugin_recover:
+        _set_auto_flag(
+            True,
+            tanda_name=args.tanda,
+            host=args.host,
+            port=args.port,
+            timeout=args.timeout,
+        )
+        auto_flag_active = True
+
+    try:
+        meta = preparar(
+            tanda_name=args.tanda,
+            specs=specs,
+            modo=args.modo,
+            reps=args.reps,
+            out_dir=out_dir,
+            host=args.host,
+            port=args.port,
+            timeout=args.timeout,
+            max_nros=args.max_nros,
+            send_go_flag=not args.no_go_flag,
+            backup_save=not args.sin_backup_save,
+            restore_save=restore_save,
+        )
+        if restore_save and not args.no_go_flag and meta["savedata_backup"].get("status") == "ok":
+            wait_res = ejecutar_con_restore(
+                meta=meta,
+                specs=specs,
+                out_dir=out_dir,
+                host=args.host,
+                port=args.port,
+                timeout=args.timeout,
+                poll_interval_s=args.poll_interval,
+                timeout_run_s=args.timeout_run_s,
+                kill_cmd=args.kill_cmd,
+                use_plugin_recover=args.use_plugin_recover,
+                recover_seq=args.recover_seq,
+            )
+        else:
+            wait_res = esperar(
+                meta=meta,
+                specs=specs,
+                host=args.host,
+                port=args.port,
+                timeout=args.timeout,
+                poll_interval_s=args.poll_interval,
+                timeout_nro_s=args.timeout_run_s,
+                kill_cmd=args.kill_cmd,
+                use_plugin_recover=args.use_plugin_recover,
+                recover_seq=args.recover_seq,
+            )
+        recoger(
             meta=meta,
             specs=specs,
             out_dir=out_dir,
             host=args.host,
             port=args.port,
             timeout=args.timeout,
-            poll_interval_s=args.poll_interval,
-            timeout_run_s=args.timeout_run_s,
-            kill_cmd=args.kill_cmd,
-            use_plugin_recover=args.use_plugin_recover,
-            recover_seq=args.recover_seq,
+            archivar=args.archivar,
         )
-    else:
-        wait_res = esperar(
+        hung_set = set(wait_res.get("hung_builds", []))
+        meta["hung_builds"] = sorted(hung_set)
+        meta["recovered_builds"] = list(wait_res.get("recovered_builds", []))
+        meta["recoveries"] = list(wait_res.get("recoveries", []))
+        (out_dir / "tanda-meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        verdicts, verdict_path, rc = judge_directory(
+            out_dir,
             meta=meta,
-            specs=specs,
-            host=args.host,
-            port=args.port,
-            timeout=args.timeout,
-            poll_interval_s=args.poll_interval,
-            timeout_nro_s=args.timeout_run_s,
-            kill_cmd=args.kill_cmd,
-            use_plugin_recover=args.use_plugin_recover,
-            recover_seq=args.recover_seq,
+            hung_builds=hung_set,
+            noise_floor_ms=args.ruido_min,
         )
-    recoger(
-        meta=meta,
-        specs=specs,
-        out_dir=out_dir,
-        host=args.host,
-        port=args.port,
-        timeout=args.timeout,
-        archivar=args.archivar,
-    )
-    hung_set = set(wait_res.get("hung_builds", []))
-    meta["hung_builds"] = sorted(hung_set)
-    meta["recovered_builds"] = list(wait_res.get("recovered_builds", []))
-    meta["recoveries"] = list(wait_res.get("recoveries", []))
-    (out_dir / "tanda-meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-    verdicts, verdict_path, rc = judge_directory(
-        out_dir,
-        meta=meta,
-        hung_builds=hung_set,
-        noise_floor_ms=args.ruido_min,
-    )
-    for v in verdicts:
-        print(format_verdict_line(v))
-    print(f"VEREDICTO: {verdict_path} (rc={rc})")
-    _, txt_path, json_path = informe_mod.generate_report(
-        out_dir,
-        meta=meta,
-        hung_builds=hung_set,
-        noise_floor_ms=args.ruido_min,
-    )
-    print(f"INFORME: {txt_path} | {json_path}")
-    if not wait_res.get("finished"):
-        return 1
-    return rc
+        for v in verdicts:
+            print(format_verdict_line(v))
+        print(f"VEREDICTO: {verdict_path} (rc={rc})")
+        _, txt_path, json_path = informe_mod.generate_report(
+            out_dir,
+            meta=meta,
+            hung_builds=hung_set,
+            noise_floor_ms=args.ruido_min,
+        )
+        print(f"INFORME: {txt_path} | {json_path}")
+        if not wait_res.get("finished"):
+            return 1
+        return rc
+    finally:
+        if auto_flag_active:
+            _set_auto_flag(
+                False,
+                tanda_name=args.tanda,
+                host=args.host,
+                port=args.port,
+                timeout=args.timeout,
+            )
 
 
 if __name__ == "__main__":
