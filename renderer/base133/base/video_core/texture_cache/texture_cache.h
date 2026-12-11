@@ -7,6 +7,9 @@
 #include <atomic>
 #include <condition_variable>
 #include <mutex>
+#if T8_TEXCACHE_OPT
+#include <shared_mutex>
+#endif
 #include <thread>
 #include <unordered_set>
 #include <boost/container/small_vector.hpp>
@@ -39,7 +42,23 @@ class TextureCache {
     static constexpr s64 DEFAULT_CRITICAL_GC_MEMORY = 3_GB;
     static constexpr s64 TARGET_GC_THRESHOLD = 8_GB;
 
+#if T8_TEXCACHE_OPT
+    // Attribution: shadps4-emu/shadPS4 PR #5219 (author: raphaelthegreat, GPL-2.0-or-later)
+    struct PageTableEntry {
+        ImageId image_id;
+        VAddr cpu_addr;
+        size_t size;
+
+        bool operator==(const PageTableEntry& other) const noexcept {
+            return image_id == other.image_id;
+        }
+    };
+    using ImageIds = boost::container::small_vector<PageTableEntry, 16>;
+    using ImageIdList = boost::container::small_vector<ImageId, 16>;
+#else
     using ImageIds = boost::container::small_vector<ImageId, 16>;
+    using ImageIdList = ImageIds;
+#endif
 
     struct Traits {
         using Entry = ImageIds;
@@ -155,8 +174,14 @@ public:
         if (IsUpToDate(image_id)) {
             return;
         }
+#if T8_TEXCACHE_OPT
+        // Attribution: shadps4-emu/shadPS4 PR #5219 (author: raphaelthegreat, GPL-2.0-or-later)
+        Image& image = slot_images[image_id];
+        std::scoped_lock lock{image.mutex};
+#else
         std::scoped_lock lock{mutex};
         Image& image = slot_images[image_id];
+#endif
         TrackImage(image_id);
         TouchImage(image);
         RefreshImage(image);
@@ -293,6 +318,23 @@ public:
                     return;
                 }
             }
+#if T8_TEXCACHE_OPT
+            for (const auto& entry : *it) {
+                const ImageId image_id = entry.image_id;
+                const u64 base_page = entry.cpu_addr >> Traits::PageBits;
+                if (page != std::max(first_page, base_page)) {
+                    continue;
+                }
+                if constexpr (MatchAddress) {
+                    if (entry.cpu_addr != cpu_addr) {
+                        continue;
+                    }
+                }
+                if (!(entry.cpu_addr < cpu_addr + size && cpu_addr < entry.cpu_addr + entry.size)) {
+                    continue;
+                }
+                Image& image = slot_images[image_id];
+#else
             for (const ImageId image_id : *it) {
                 Image& image = slot_images[image_id];
                 const u64 base_page = image.info.guest_address >> Traits::PageBits;
@@ -307,6 +349,7 @@ public:
                 if (!image.Overlaps(cpu_addr, size)) {
                     continue;
                 }
+#endif
                 if constexpr (BOOL_BREAK) {
                     if (func(image_id, image)) {
                         return true;
@@ -408,8 +451,13 @@ private:
     Common::LeastRecentlyUsedCache<u64, u64> sampler_lru_cache;
     bool readback_linear_images;
     PageTable page_table;
+#if T8_TEXCACHE_OPT
+    // Attribution: shadps4-emu/shadPS4 PR #5219 (author: raphaelthegreat, GPL-2.0-or-later)
+    std::shared_mutex page_table_mutex;
+#else
     std::recursive_mutex mutex;
     std::mutex samplers_mutex;
+#endif
     std::mutex download_images_mutex;
     struct MetaDataInfo {
         MetaType type;

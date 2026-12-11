@@ -3,8 +3,10 @@
 
 #pragma once
 
+#include <array>
 #include <string_view>
 
+#include "common/assert.h"
 #include "common/types.h"
 
 namespace AmdGpu {
@@ -148,5 +150,52 @@ u32 CalculateTileSplit(TileMode tile_mode, ArrayMode array_mode, MicroTileMode m
                        u32 bpp);
 
 MacroTileMode CalculateMacrotileMode(TileMode tile_mode, u32 bpp, u32 num_samples);
+
+#if defined(T8_TEXCACHE_OPT) && T8_TEXCACHE_OPT
+// Adapted from shadps4-emu/shadPS4 PR #5219 (raphaelthegreat, GPL-2.0-or-later):
+// precomputed constexpr TileMode -> ArrayMode lookup table.
+inline constexpr std::array<u8, NUM_TILE_MODES> TILE_MODE_TO_ARRAY_MODE = {
+    static_cast<u8>(ArrayMode::Array2DTiledThin1),    //  0 Depth2DThin64
+    static_cast<u8>(ArrayMode::Array2DTiledThin1),    //  1 Depth2DThin128
+    static_cast<u8>(ArrayMode::Array2DTiledThin1),    //  2 Depth2DThin256
+    static_cast<u8>(ArrayMode::Array2DTiledThin1),    //  3 Depth2DThin512
+    static_cast<u8>(ArrayMode::Array2DTiledThin1),    //  4 Depth2DThin1K
+    static_cast<u8>(ArrayMode::Array1DTiledThin1),    //  5 Depth1DThin
+    static_cast<u8>(ArrayMode::ArrayPrt2DTiledThin1), //  6 Depth2DThinPrt256
+    static_cast<u8>(ArrayMode::ArrayPrt2DTiledThin1), //  7 Depth2DThinPrt1K
+    static_cast<u8>(ArrayMode::ArrayLinearAligned),   //  8 DisplayLinearAligned
+    static_cast<u8>(ArrayMode::Array1DTiledThin1),    //  9 Display1DThin
+    static_cast<u8>(ArrayMode::Array2DTiledThin1),    // 10 Display2DThin
+    static_cast<u8>(ArrayMode::ArrayPrtTiledThin1),   // 11 DisplayThinPrt
+    static_cast<u8>(ArrayMode::ArrayPrt2DTiledThin1), // 12 Display2DThinPrt
+    static_cast<u8>(ArrayMode::Array1DTiledThin1),    // 13 Thin1DThin
+    static_cast<u8>(ArrayMode::Array2DTiledThin1),    // 14 Thin2DThin
+    static_cast<u8>(ArrayMode::Array3DTiledThin1),    // 15 Thin3DThin
+    static_cast<u8>(ArrayMode::ArrayPrtTiledThin1),   // 16 ThinThinPrt
+    static_cast<u8>(ArrayMode::ArrayPrt2DTiledThin1), // 17 Thin2DThinPrt
+    static_cast<u8>(ArrayMode::Array3DTiledThin1),    // 18 Thin3DThinPrt
+    static_cast<u8>(ArrayMode::Array1DTiledThick),    // 19 Thick1DThick
+    static_cast<u8>(ArrayMode::Array2DTiledThick),    // 20 Thick2DThick
+    static_cast<u8>(ArrayMode::Array3DTiledThick),    // 21 Thick3DThick
+    static_cast<u8>(ArrayMode::ArrayPrtTiledThick),   // 22 ThickThickPrt
+    static_cast<u8>(ArrayMode::ArrayPrt2DTiledThick), // 23 Thick2DThickPrt
+    static_cast<u8>(ArrayMode::ArrayPrt3DTiledThick), // 24 Thick3DThickPrt
+    static_cast<u8>(ArrayMode::Array2DTiledXThick),   // 25 Thick2DXThick
+    static_cast<u8>(ArrayMode::Array3DTiledXThick),   // 26 Thick3DXThick
+    0xFF,                                             // 27
+    0xFF,                                             // 28
+    0xFF,                                             // 29
+    0xFF,                                             // 30
+    static_cast<u8>(ArrayMode::ArrayLinearGeneral),   // 31 DisplayLinearGeneral
+};
+
+inline constexpr ArrayMode GetArrayModeConstexpr(TileMode tile_mode) {
+    const u32 index = static_cast<u32>(tile_mode);
+    if (index < TILE_MODE_TO_ARRAY_MODE.size() && TILE_MODE_TO_ARRAY_MODE[index] != 0xFF) {
+        return static_cast<ArrayMode>(TILE_MODE_TO_ARRAY_MODE[index]);
+    }
+    UNREACHABLE_MSG("Unknown tile mode = {}", index);
+}
+#endif
 
 } // namespace AmdGpu

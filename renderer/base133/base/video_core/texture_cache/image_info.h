@@ -43,6 +43,16 @@ struct ImageInfo {
               AmdGpu::CbDbExtent hint, bool write_buffer = false) noexcept;
     ImageInfo(const AmdGpu::Image& image, const Shader::ImageResource& desc) noexcept;
 
+#if defined(T8_TEXCACHE_OPT) && T8_TEXCACHE_OPT
+    constexpr bool IsTiled() const {
+        return tile_mode != AmdGpu::TileMode::DisplayLinearAligned;
+    }
+
+    constexpr Extent2D BlockDim() const {
+        const auto dim = props.is_block ? 2 : 0;
+        return Extent2D{pitch >> dim, size.height >> dim};
+    }
+#else
     bool IsTiled() const {
         return tile_mode != AmdGpu::TileMode::DisplayLinearAligned;
     }
@@ -51,6 +61,7 @@ struct ImageInfo {
         const auto dim = props.is_block ? 2 : 0;
         return Extent2D{pitch >> dim, size.height >> dim};
     }
+#endif
 
     s32 MipOf(const ImageInfo& info) const;
     s32 SliceOf(const ImageInfo& info, s32 mip) const;

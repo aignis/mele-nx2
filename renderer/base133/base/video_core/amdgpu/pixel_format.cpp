@@ -157,9 +157,13 @@ static constexpr std::array NUM_COMPONENTS = {
 };
 
 u32 NumComponents(DataFormat format) {
+#if defined(T8_TEXCACHE_OPT) && T8_TEXCACHE_OPT
+    return NumComponentsConstexpr(format);
+#else
     const u32 index = static_cast<u32>(format);
     ASSERT_MSG(index < NUM_COMPONENTS.size(), "Invalid data format = {}", format);
     return NUM_COMPONENTS[index];
+#endif
 }
 
 static constexpr std::array BITS_PER_BLOCK = {
@@ -208,9 +212,13 @@ static constexpr std::array BITS_PER_BLOCK = {
 };
 
 u32 NumBitsPerBlock(DataFormat format) {
+#if defined(T8_TEXCACHE_OPT) && T8_TEXCACHE_OPT
+    return NumBitsPerBlockConstexpr(format);
+#else
     const u32 index = static_cast<u32>(format);
     ASSERT_MSG(index < BITS_PER_BLOCK.size(), "Invalid data format = {}", format);
     return BITS_PER_BLOCK[index];
+#endif
 }
 
 static constexpr std::array BITS_PER_ELEMENT = {
@@ -259,9 +267,13 @@ static constexpr std::array BITS_PER_ELEMENT = {
 };
 
 u32 NumBitsPerElement(DataFormat format) {
+#if defined(T8_TEXCACHE_OPT) && T8_TEXCACHE_OPT
+    return NumBitsPerElementConstexpr(format);
+#else
     const u32 index = static_cast<u32>(format);
     ASSERT_MSG(index < BITS_PER_ELEMENT.size(), "Invalid data format = {}", format);
     return BITS_PER_ELEMENT[index];
+#endif
 }
 
 } // namespace AmdGpu

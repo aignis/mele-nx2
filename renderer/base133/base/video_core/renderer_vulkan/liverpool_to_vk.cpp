@@ -546,9 +546,16 @@ static constexpr SurfaceFormatInfo CreateSurfaceFormatInfo(const AmdGpu::DataFor
     };
 }
 
+#if defined(T8_TEXCACHE_OPT) && T8_TEXCACHE_OPT
+// Adapted from shadps4-emu/shadPS4 PR #5219 (raphaelthegreat, GPL-2.0-or-later):
+// compile-time constexpr surface format table + O(1) DepthFormat.
+static constexpr auto MakeSurfaceFormatsArray() {
+    return std::array{
+#else
 std::span<const SurfaceFormatInfo> SurfaceFormats() {
     // Uscaled, Sscaled, and Ubnorm formats are automatically remapped and handled in shader.
     static constexpr std::array formats{
+#endif
         // Invalid
         CreateSurfaceFormatInfo(AmdGpu::DataFormat::FormatInvalid, AmdGpu::NumberFormat::Unorm,
                                 vk::Format::eUndefined),
@@ -742,22 +749,47 @@ std::span<const SurfaceFormatInfo> SurfaceFormats() {
         CreateSurfaceFormatInfo(AmdGpu::DataFormat::FormatBc7, AmdGpu::NumberFormat::Srgb,
                                 vk::Format::eBc7SrgbBlock),
     };
-    return formats;
+#if defined(T8_TEXCACHE_OPT) && T8_TEXCACHE_OPT
 }
 
-// Table 8.13 Data and Image Formats [Sea Islands Series Instruction Set Architecture]
-static const size_t amd_gpu_data_format_bit_size = 6;   // All values are under 64
-static const size_t amd_gpu_number_format_bit_size = 4; // All values are under 16
+std::span<const SurfaceFormatInfo> SurfaceFormats() {
+    static constexpr auto formats = MakeSurfaceFormatsArray();
+    return formats;
+}
+#else
+    return formats;
+}
+#endif
 
-static size_t GetSurfaceFormatTableIndex(AmdGpu::DataFormat data_format,
-                                         AmdGpu::NumberFormat num_format) {
-    DEBUG_ASSERT(u32(data_format) < 1 << amd_gpu_data_format_bit_size);
-    DEBUG_ASSERT(u32(num_format) < 1 << amd_gpu_number_format_bit_size);
+// Table 8.13 Data and Image Formats [Sea Islands Series Instruction Set Architecture]
+static constexpr size_t amd_gpu_data_format_bit_size = 6;   // All values are under 64
+static constexpr size_t amd_gpu_number_format_bit_size = 4; // All values are under 16
+
+static constexpr size_t GetSurfaceFormatTableIndex(AmdGpu::DataFormat data_format,
+                                                   AmdGpu::NumberFormat num_format) {
+    DEBUG_ASSERT(u32(data_format) < (1u << amd_gpu_data_format_bit_size));
+    DEBUG_ASSERT(u32(num_format) < (1u << amd_gpu_number_format_bit_size));
     size_t result = static_cast<size_t>(num_format) |
                     (static_cast<size_t>(data_format) << amd_gpu_number_format_bit_size);
     return result;
 }
 
+#if defined(T8_TEXCACHE_OPT) && T8_TEXCACHE_OPT
+static constexpr auto surface_format_table = []() constexpr {
+    std::array<vk::Format,
+               (1u << amd_gpu_data_format_bit_size) * (1u << amd_gpu_number_format_bit_size)>
+        result{};
+    for (auto& entry : result) {
+        entry = vk::Format::eUndefined;
+    }
+    for (const auto& supported_format : MakeSurfaceFormatsArray()) {
+        result[GetSurfaceFormatTableIndex(supported_format.data_format,
+                                          supported_format.number_format)] =
+            supported_format.vk_format;
+    }
+    return result;
+}();
+#else
 static auto surface_format_table = []() constexpr {
     std::array<vk::Format, 1 << amd_gpu_data_format_bit_size * 1 << amd_gpu_number_format_bit_size>
         result;
@@ -771,6 +803,7 @@ static auto surface_format_table = []() constexpr {
     }
     return result;
 }();
+#endif
 
 vk::Format SurfaceFormat(AmdGpu::DataFormat data_format, AmdGpu::NumberFormat num_format) {
     vk::Format result = surface_format_table[GetSurfaceFormatTableIndex(data_format, num_format)];
@@ -812,6 +845,9 @@ std::span<const DepthFormatInfo> DepthFormats() {
 }
 
 vk::Format DepthFormat(DepthBuffer::ZFormat z_format, DepthBuffer::StencilFormat stencil_format) {
+#if defined(T8_TEXCACHE_OPT) && T8_TEXCACHE_OPT
+    return DepthFormatConstexpr(z_format, stencil_format);
+#else
     const auto& formats = DepthFormats();
     const auto format =
         std::find_if(formats.begin(), formats.end(), [&](const DepthFormatInfo& format_info) {
@@ -820,6 +856,7 @@ vk::Format DepthFormat(DepthBuffer::ZFormat z_format, DepthBuffer::StencilFormat
     ASSERT_MSG(format != formats.end(), "Unknown z_format={} and stencil_format={}",
                static_cast<u32>(z_format), static_cast<u32>(stencil_format));
     return format->vk_format;
+#endif
 }
 
 vk::ClearValue ColorBufferClearValue(const AmdGpu::ColorBuffer& color_buffer) {
