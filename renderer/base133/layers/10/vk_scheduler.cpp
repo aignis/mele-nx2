@@ -349,6 +349,7 @@ void Scheduler::Finish() {
     T8_CP_PROF_SCOPE(Scheduler_Finish);
     T8::Profile::CountFinish();
     T8::Profile::Scope frame_finish{T8::Profile::finish};
+    T3985::CauseScope cause_finish{T3985::Causes::Instance().finish};
     // When finishing, we need to wait for the submission to have executed on the device.
     const u64 presubmit_tick = CurrentTick();
     SubmitInfo info{};
@@ -903,6 +904,7 @@ void Scheduler::Finish() {
     T8_CP_PROF_SCOPE(Scheduler_Finish);
     T8::Profile::CountFinish();
     T8::Profile::Scope frame_finish{T8::Profile::finish};
+    T3985::CauseScope cause_finish{T3985::Causes::Instance().finish};
     // When finishing, we need to wait for the submission to have executed on the device.
     const u64 presubmit_tick = CurrentTick();
     SubmitInfo info{};
