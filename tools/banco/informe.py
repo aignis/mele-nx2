@@ -29,32 +29,8 @@ _RE_VEREDICTO_LINE = re.compile(r"^([^|]+?)\s*\|\s*estado=(\S+)")
 
 
 def _resolve_frame_window(run_dir: Path) -> tuple[dict, float | None, float | None, int | None]:
-    """Obtiene ventana y metricas basicas reutilizando analyze_run con fallback sin scene-mark."""
-    args = SimpleNamespace(start_ms=None, duration_ms=None)
-    win = analyze_run.window_metrics(run_dir, args)
-    ms_pub = win.get("ms_pub")
-    fps = win.get("fps")
-    frames = win.get("frames")
-
-    if ms_pub is None:
-        _, series = analyze_run.read_profiles(run_dir)
-        if len(series) >= 2:
-            df = series[-1]["frames"] - series[0]["frames"]
-            dn = series[-1]["f_ns"] - series[0]["f_ns"]
-            if df > 0 and dn > 0:
-                ms_pub = round((dn / 1e6) / df, 3)
-                fps = round(1000.0 / ms_pub, 2)
-                frames = int(df)
-                win["frame_start_exact"] = float(series[0]["frames"])
-                win["frame_end_exact"] = float(series[-1]["frames"])
-        elif len(series) == 1 and series[0]["frames"] > 0 and series[0]["f_ns"] > 0:
-            ms_pub = round((series[0]["f_ns"] / 1e6) / series[0]["frames"], 3)
-            fps = round(1000.0 / ms_pub, 2)
-            frames = int(series[0]["frames"])
-            win["frame_start_exact"] = 1.0
-            win["frame_end_exact"] = float(series[0]["frames"])
-
-    return win, ms_pub, fps, frames
+    """Obtiene ventana y metricas basicas reutilizando tanda._resolve_perf_window."""
+    return tanda._resolve_perf_window(run_dir)
 
 
 def _extract_slow_stats(run_dir: Path, win: dict) -> dict:
@@ -115,6 +91,7 @@ def _extract_slow_stats(run_dir: Path, win: dict) -> dict:
 
 _BASE_OPTION_KEYS = (
     "draw_pipe",
+    "fixed_cores",
     "shader_cache_key",
     "base_commit",
     "overlap_diagnostic",
@@ -160,7 +137,7 @@ def _extract_nro_base_options(meta: dict | None, group: dict) -> dict[str, objec
                 break
         if val is None:
             continue
-        if key in ("draw_pipe", "overlap_diagnostic", "present_trace", "early_flip"):
+        if key in ("draw_pipe", "fixed_cores", "overlap_diagnostic", "present_trace", "early_flip"):
             coerced = tanda._coerce_opt_bool(val)
             out[key] = val if coerced is None else coerced
         else:

@@ -212,6 +212,80 @@ class TestBancoInforme(unittest.TestCase):
             self.assertIn("[NO_COMPARABLE]", txt)
             self.assertIn("motivo=", txt)
 
+    def test_informe_desplaza_ventana_tras_frame_de_carga_y_fixed_cores(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "tanda_load_shift"
+            ctrl_bid = "11111111111111111111111111111111"
+            cand_bid = "22222222222222222222222222222222"
+            diff_bid = "33333333333333333333333333333333"
+
+            r_ctrl = base / ctrl_bid / "run_01"
+            write_synthetic_run(r_ctrl, ctrl_bid, "run_01", 92.0, frames=400, slow_ms_values=[102.0, 104.0, 106.0, 108.0])
+
+            # Candidato con frame de carga (img_creates=200) en frame=110 (total_ms=1600):
+            # 0..100 a 100ms, 100..135 incluye pico + settle, 135..400 estable a 85ms/frame.
+            r_cand = base / cand_bid / "run_01"
+            r_cand.mkdir(parents=True, exist_ok=True)
+            (r_cand / "scene-mark.json").write_text(
+                json.dumps({"build": cand_bid, "run": "run_01", "duration_ms": 37000, "marker": {"timestamp_ns": 10_000_000_000}}),
+                encoding="utf-8",
+            )
+            (r_cand / "off-autobench.jsonl").write_text(
+                json.dumps({"event": "DONE", "elapsed_ms": 37000}) + "\n",
+                encoding="utf-8",
+            )
+            (r_cand / "present-waits.jsonl").write_text(
+                json.dumps({"frame": 1, "present_ns": 1_000_000, "timestamp_ns": 10_100_000_000}) + "\n",
+                encoding="utf-8",
+            )
+            # tick 10000 -> frames=0, tick 20000 -> frames=100 (f_ns=10s), tick 24475 -> frames=135 (f_ns=14.475s),
+            # tick 47000 -> frames=400 (f_ns=14.475s + 265*0.085s = 37.000s)
+            (r_cand / "t8-telemetry.log").write_text(
+                "PROFILE valid=1 tick=10000 frames=0 F_ns=0\n"
+                "PROFILE valid=1 tick=20000 frames=100 F_ns=10000000000\n"
+                "PROFILE valid=1 tick=24475 frames=135 F_ns=14475000000\n"
+                "PROFILE valid=1 tick=47000 frames=400 F_ns=37000000000\n",
+                encoding="utf-8",
+            )
+            slow_lines = [
+                json.dumps({"frame": 110, "total_ms": 1600.0, "img_creates": 200}),
+                json.dumps({"frame": 134, "total_ms": 190.0, "img_creates": 10}),
+                json.dumps({"frame": 200, "total_ms": 96.0, "img_creates": 0}),
+                json.dumps({"frame": 250, "total_ms": 98.0, "img_creates": 0}),
+                json.dumps({"frame": 300, "total_ms": 100.0, "img_creates": 0}),
+            ]
+            (r_cand / "slow-frames.jsonl").write_text("\n".join(slow_lines) + "\n", encoding="utf-8")
+
+            # Candidato con fixed_cores=False -> NO_COMPARABLE
+            r_diff = base / diff_bid / "run_01"
+            write_synthetic_run(r_diff, diff_bid, "run_01", 80.0, frames=400)
+
+            batch_ok = {"draw_pipe": True, "fixed_cores": True, "shader_cache_key": "sc-v1-a", "base_commit": "abc"}
+            batch_no_fc = {"draw_pipe": True, "fixed_cores": False, "shader_cache_key": "sc-v1-a", "base_commit": "abc"}
+            meta = {
+                "tanda": "tanda_load_shift",
+                "nros": [
+                    {"name": "ctrl.nro", "build_id": ctrl_bid, "is_control": True, "batch": batch_ok},
+                    {"name": "cand-load.nro", "build_id": cand_bid, "is_control": False, "batch": batch_ok},
+                    {"name": "cand-nofc.nro", "build_id": diff_bid, "is_control": False, "batch": batch_no_fc},
+                ],
+            }
+            (base / "tanda-meta.json").write_text(json.dumps(meta), encoding="utf-8")
+
+            report, _, _ = informe.generate_report(base)
+            by_name = {e["name"]: e for e in report["nros"]}
+            cand = by_name["cand-load.nro"]
+            self.assertEqual(cand["estado"], "MEJORA")
+            self.assertAlmostEqual(cand["ms_pub"], 85.0, places=2)
+            self.assertAlmostEqual(cand["worst_frame_ms"], 100.0, places=2)
+            self.assertAlmostEqual(cand["low1_ms"], 98.0, places=2)
+            self.assertEqual(cand["frames_over_50"], 3)
+            self.assertEqual(cand["frames_over_100"], 0)
+
+            diff_entry = by_name["cand-nofc.nro"]
+            self.assertEqual(diff_entry["estado"], "NO_COMPARABLE")
+            self.assertIn("fixed_cores", diff_entry["motivo"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

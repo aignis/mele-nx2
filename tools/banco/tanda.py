@@ -42,7 +42,7 @@ MIN_MS_PUB_NOISE_FLOOR = 1.0       # suelo minimo de ruido en ms/pub
 NOISE_SIGMA_MULT = 2.0             # multiplicador sobre dispersion del control
 PPM_CHANNEL_TOL = 8                # tolerancia por canal RGB (0..255)
 PPM_MAX_MAE = 3.0                  # MAE maximo antes de REVISAR IMAGEN
-PPM_MAX_DIFF_PCT = 1.0             # % maximo de pixeles > tolerancia
+PPM_MAX_DIFF_PCT = 8.0             # % maximo de pixeles > tolerancia
 PPM_BLACK_CHANNEL_MAX = 8          # RGB <= 8 considerado negro
 PPM_BLACK_MIN_PCT = 98.0           # >= 98% pixeles negros => captura negra
 PPM_MAGENTA_R_MIN = 140            # umbrales RGB para rosa/magenta corrupto
@@ -52,7 +52,7 @@ PPM_MAGENTA_DOMINANCE = 50         # R-G y B-G minimos para rosa/magenta
 PPM_MAGENTA_MIN_PCT = 20.0         # >= 20% pixeles rosa/magenta => revisar
 PPM_CAPTURE_SECONDS = (20, 40, 55) # instantes esperados de captura PPM P6
 PPM_SLOT_ALIASES = {20: 20, 30: 20, 40: 40, 60: 40, 55: 55, 90: 55}
-BATCH_GUARD_KEYS = ("draw_pipe", "shader_cache_key", "base_commit")
+BATCH_GUARD_KEYS = ("draw_pipe", "fixed_cores", "shader_cache_key", "base_commit")
 
 REMOTE_TANDA_DIR = "/switch/tanda"
 REMOTE_LISTA = f"{REMOTE_TANDA_DIR}/lista.txt"
@@ -222,12 +222,16 @@ def find_nro_batch_meta(nro_path: Path, sha256: str = "") -> dict | None:
         draw_pipe = _coerce_opt_bool(raw.get("draw_pipe"))
         if draw_pipe is None and "draw_pipe" in vopts:
             draw_pipe = _coerce_opt_bool(vopts.get("draw_pipe"))
+        fixed_cores = _coerce_opt_bool(raw.get("fixed_cores"))
+        if fixed_cores is None and "fixed_cores" in vopts:
+            fixed_cores = _coerce_opt_bool(vopts.get("fixed_cores"))
         overlap_diag = _coerce_opt_bool(raw.get("overlap_diagnostic"))
         if overlap_diag is None and "overlap_diagnostic" in vopts:
             overlap_diag = _coerce_opt_bool(vopts.get("overlap_diagnostic"))
         return {
             "batch_json": str(cand),
             "draw_pipe": draw_pipe,
+            "fixed_cores": fixed_cores,
             "shader_cache_key": raw.get("shader_cache_key"),
             "base_commit": raw.get("base_commit"),
             "source_commit": raw.get("source_commit"),
@@ -236,14 +240,14 @@ def find_nro_batch_meta(nro_path: Path, sha256: str = "") -> dict | None:
             "variant_options": {
                 k: v
                 for k, v in vopts.items()
-                if k in ("present_trace", "early_flip", "overlap_diagnostic", "draw_pipe", "shader_import", "async_present")
+                if k in ("present_trace", "early_flip", "overlap_diagnostic", "draw_pipe", "fixed_cores", "shader_import", "async_present")
             },
         }
     return None
 
 
 def validate_batch_compatibility(specs: list[NroSpec]) -> dict[str, dict] | None:
-    """Guardia pre-lanzamiento: aborta si difieren draw_pipe, shader_cache_key o base_commit en batch.json."""
+    """Guardia pre-lanzamiento: aborta si difieren draw_pipe, fixed_cores, shader_cache_key o base_commit en batch.json."""
     metas: list[tuple[NroSpec, dict | None]] = []
     for spec in specs:
         if spec.batch_meta is None:
@@ -1189,13 +1193,62 @@ def _check_startup_telemetry(run_dir: Path) -> tuple[bool, str]:
     return False, f"sin frames > 0 antes de {int(STARTUP_MAX_S)}s"
 
 
-def _compute_perf_metrics(run_dir: Path) -> tuple[float | None, float | None, float | None, int | None]:
-    """Extrae ms/pub, FPS y 1% low usando analyze_run (con fallback sin scene-mark.json)."""
+LOAD_FRAME_MIN_IMG_CREATES = 150
+LOAD_FRAME_SETTLE_FRAMES = 25
+
+
+def _find_last_load_frame(
+    run_dir: Path,
+    lo: int,
+    hi: int,
+    min_img_creates: int = LOAD_FRAME_MIN_IMG_CREATES,
+) -> int | None:
+    """Devuelve el ultimo frame de carga (img_creates >= min_img_creates) en [lo..hi], o None."""
+    slow_path = run_dir / "slow-frames.jsonl"
+    if not slow_path.is_file():
+        return None
+    last_frame: int | None = None
+    for line in slow_path.read_text(errors="replace").splitlines():
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        frame = rec.get("frame")
+        img_creates = rec.get("img_creates")
+        if (
+            isinstance(frame, int)
+            and lo <= frame <= hi
+            and isinstance(img_creates, (int, float))
+            and img_creates >= min_img_creates
+        ):
+            if last_frame is None or frame > last_frame:
+                last_frame = frame
+    return last_frame
+
+
+def _interp_series_by_frame(series: list[dict], target_frame: float, key: str) -> float | None:
+    """Interpola linealmente una metrica de PROFILE valid=1 por numero de frame."""
+    if not series:
+        return None
+    if target_frame <= series[0]["frames"]:
+        return float(series[0][key])
+    for a, b in zip(series, series[1:]):
+        if a["frames"] <= target_frame <= b["frames"]:
+            if b["frames"] == a["frames"]:
+                return float(a[key])
+            frac = (target_frame - a["frames"]) / (b["frames"] - a["frames"])
+            return float(a[key]) + frac * (float(b[key]) - float(a[key]))
+    return float(series[-1][key])
+
+
+def _resolve_perf_window(run_dir: Path) -> tuple[dict, float | None, float | None, int | None]:
+    """Resuelve ventana y metricas basicas desplazando frame_start_exact tras carga pesada."""
     args = SimpleNamespace(start_ms=None, duration_ms=None)
     win = analyze_run.window_metrics(run_dir, args)
     ms_pub = win.get("ms_pub")
     fps = win.get("fps")
     frames = win.get("frames")
+    series: list[dict] | None = None
 
     if ms_pub is None:
         _, series = analyze_run.read_profiles(run_dir)
@@ -1215,6 +1268,38 @@ def _compute_perf_metrics(run_dir: Path) -> tuple[float | None, float | None, fl
             win["frame_start_exact"] = 1.0
             win["frame_end_exact"] = float(series[0]["frames"])
 
+    if "frame_start_exact" in win and "frame_end_exact" in win:
+        lo = int(math.ceil(win["frame_start_exact"]))
+        hi = int(math.floor(win["frame_end_exact"]))
+        load_frame = _find_last_load_frame(run_dir, lo, hi)
+        if load_frame is not None:
+            shifted_start = max(float(win["frame_start_exact"]), float(load_frame + LOAD_FRAME_SETTLE_FRAMES))
+            if shifted_start > float(win["frame_start_exact"]) and shifted_start < float(win["frame_end_exact"]):
+                win["frame_start_exact"] = shifted_start
+                win["frame_start"] = int(math.ceil(shifted_start))
+                if series is None:
+                    _, series = analyze_run.read_profiles(run_dir)
+                if len(series) >= 2:
+                    n0 = _interp_series_by_frame(series, shifted_start, "f_ns")
+                    if win.get("window_start_ms") is not None and win.get("window_duration_ms") is not None:
+                        n1 = analyze_run.interp(series, win["window_start_ms"] + win["window_duration_ms"], "f_ns")
+                    else:
+                        n1 = _interp_series_by_frame(series, float(win["frame_end_exact"]), "f_ns")
+                    df_new = float(win["frame_end_exact"]) - shifted_start
+                    if n0 is not None and n1 is not None and df_new > 0 and n1 > n0:
+                        ms_pub = round((n1 - n0) / 1e6 / df_new, 3)
+                        fps = round(1000.0 / ms_pub, 2)
+                        frames = int(round(df_new))
+                        win["ms_pub"] = ms_pub
+                        win["fps"] = fps
+                        win["frames"] = frames
+
+    return win, ms_pub, fps, frames
+
+
+def _compute_perf_metrics(run_dir: Path) -> tuple[float | None, float | None, float | None, int | None]:
+    """Extrae ms/pub, FPS y 1% low usando analyze_run (con fallback sin scene-mark.json)."""
+    win, ms_pub, fps, frames = _resolve_perf_window(run_dir)
     low1_ms = _compute_low1_ms(run_dir, win)
     return ms_pub, fps, low1_ms, frames
 

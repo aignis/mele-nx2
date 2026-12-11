@@ -64,7 +64,12 @@ class TestBuildNroMeta(unittest.TestCase):
                 }
             ]
 
-            def run_and_check(extra_args: list[str], out_name: str, expected_draw_pipe: bool) -> None:
+            def run_and_check(
+                extra_args: list[str],
+                out_name: str,
+                expected_draw_pipe: bool,
+                expected_fixed_cores: bool,
+            ) -> None:
                 out_dir = root / out_name
                 seen_cfg_cmds: list[list[str]] = []
 
@@ -81,7 +86,11 @@ class TestBuildNroMeta(unittest.TestCase):
                             json.dumps({
                                 "source_commit": commit,
                                 "units": fake_units,
-                                "variant": {"name": variant, "draw_pipe": "ON" if "--draw-pipe" in cmd_s else "OFF"},
+                                "variant": {
+                                    "name": variant,
+                                    "draw_pipe": "ON" if "--draw-pipe" in cmd_s else "OFF",
+                                    "fixed_cores": "ON" if "--fixed-cores" in cmd_s else "OFF",
+                                },
                             }),
                             encoding="utf-8",
                         )
@@ -110,14 +119,18 @@ class TestBuildNroMeta(unittest.TestCase):
 
                 self.assertTrue(seen_cfg_cmds)
                 self.assertEqual("--draw-pipe" in seen_cfg_cmds[0], expected_draw_pipe)
+                self.assertEqual("--fixed-cores" in seen_cfg_cmds[0], expected_fixed_cores)
+                self.assertEqual("--no-fixed-cores" in seen_cfg_cmds[0], not expected_fixed_cores)
                 batch = json.loads((out_dir / "batch.json").read_text(encoding="utf-8"))
                 self.assertEqual(batch["draw_pipe"], expected_draw_pipe)
+                self.assertEqual(batch["fixed_cores"], expected_fixed_cores)
                 self.assertEqual(batch["base_commit"], base_commit)
                 self.assertEqual(batch["shader_cache_key"], build_nro.configure.compute_shader_cache_key(src))
                 self.assertIn("control", batch["variants"])
 
-            run_and_check([], "out_default", expected_draw_pipe=True)
-            run_and_check(["--no-draw-pipe"], "out_no_dp", expected_draw_pipe=False)
+            run_and_check([], "out_default", expected_draw_pipe=True, expected_fixed_cores=True)
+            run_and_check(["--no-draw-pipe"], "out_no_dp", expected_draw_pipe=False, expected_fixed_cores=True)
+            run_and_check(["--no-fixed-cores"], "out_no_fc", expected_draw_pipe=True, expected_fixed_cores=False)
 
 
 if __name__ == "__main__":

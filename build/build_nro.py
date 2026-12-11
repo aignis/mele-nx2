@@ -52,6 +52,8 @@ def main():
  ap.add_argument('--early-flip',action='store_true',help='Add -DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1 only to lift_videoout.c')
  ap.add_argument('--draw-pipe',dest='draw_pipe',action='store_true',default=True,help='Add -DT8_DRAW_PIPE=1 only to the 6 TUs that include vk_rasterizer.h (default: ON)')
  ap.add_argument('--no-draw-pipe',dest='draw_pipe',action='store_false',help='Disable -DT8_DRAW_PIPE=1')
+ ap.add_argument('--fixed-cores',dest='fixed_cores',action='store_true',default=True,help='Add -DLIFT_EXPERIMENT_FIXED_CORES=1 only to lift_threads.c, lift_2c0.c and runtime_lift.c (default: ON)')
+ ap.add_argument('--no-fixed-cores',dest='fixed_cores',action='store_false',help='Disable -DLIFT_EXPERIMENT_FIXED_CORES=1')
  ap.add_argument('--variants',default='control,async',help=f"Comma-separated variants (default: control,async; allowed: {', '.join(ALLOWED_VARIANTS)})")
  ap.add_argument('--jobs',type=int,default=12,help='Parallel ninja compile jobs (default: 12)')
  ap.add_argument('--allow-branch',action='store_true',help='Allow building a non-integration commit (e.g. candidate branch)')
@@ -89,6 +91,7 @@ def main():
   if a.present_trace:cfg_cmd.append('--present-trace')
   if a.early_flip:cfg_cmd.append('--early-flip')
   if a.draw_pipe:cfg_cmd.append('--draw-pipe')
+  cfg_cmd.append('--fixed-cores' if (a.fixed_cores or variant=='fixed-cores') else '--no-fixed-cores')
   if a.no_object_cache:cfg_cmd.append('--no-object-cache')
   elif a.object_cache_dir:cfg_cmd+=['--object-cache-dir',cache_dir]
   run(cfg_cmd,E/'configure.log')
@@ -103,10 +106,11 @@ def main():
   builds[variant]=dict(compiled=[u['name'] for u in stale],reused=len(m['units'])-len(stale),seconds=time.monotonic()-t,dry_run=a.dry_run)
   save(E/'build-result.json',builds[variant]);manifests[variant]=m
   print(variant,'compiled',len(stale),'reused',builds[variant]['reused'],flush=True)
+ fixed_cores_meta=a.fixed_cores or ('fixed-cores' in selected)
  shader_cache_key=configure.compute_shader_cache_key(B/'source')
  base_commit=compute_base_commit(git,C)
  if a.dry_run:
-  save(O/'batch.json',dict(status='PASS_DRY_RUN',selected_variants=selected,source_commit=C,base_commit=base_commit,draw_pipe=a.draw_pipe,shader_cache_key=shader_cache_key,variants={v:dict(variant=manifests[v]['variant']) for v in selected},builds=builds))
+  save(O/'batch.json',dict(status='PASS_DRY_RUN',selected_variants=selected,source_commit=C,base_commit=base_commit,draw_pipe=a.draw_pipe,fixed_cores=fixed_cores_meta,shader_cache_key=shader_cache_key,variants={v:dict(variant=manifests[v]['variant']) for v in selected},builds=builds))
   print('PASS dry-run',C,flush=True)
   return
  differences=[]
@@ -169,7 +173,7 @@ def main():
  assert subprocess.check_output(git+['rev-parse',expected_ref],text=True).strip()==C,'target ref changed during batch'
  deliveries={v:load(O/v/'delivery.json') for v in selected}
  batch_status='PASS_TWO_VARIANTS_LINK_CHECK_NRO_AND_SEALED_RECEIPTS' if has_async else f"PASS_{selected[0].upper().replace('-','_')}_ONLY_LINK_CHECK_NRO_AND_SEALED_RECEIPTS"
- batch_doc=dict(status=batch_status,selected_variants=selected,source_commit=C,base_commit=base_commit,draw_pipe=a.draw_pipe,shader_cache_key=shader_cache_key,overlap_diagnostic=a.overlap_diagnostic,seconds=time.monotonic()-start,variants=deliveries,builds=builds,review_inputs={v:dict(path=str(O/v/'review-isa-inputs.json'),sha256=sha(O/v/'review-isa-inputs.json')) for v in deliveries},FTP=False,review='PENDING',ISA='PENDING')
+ batch_doc=dict(status=batch_status,selected_variants=selected,source_commit=C,base_commit=base_commit,draw_pipe=a.draw_pipe,fixed_cores=fixed_cores_meta,shader_cache_key=shader_cache_key,overlap_diagnostic=a.overlap_diagnostic,seconds=time.monotonic()-start,variants=deliveries,builds=builds,review_inputs={v:dict(path=str(O/v/'review-isa-inputs.json'),sha256=sha(O/v/'review-isa-inputs.json')) for v in deliveries},FTP=False,review='PENDING',ISA='PENDING')
  if has_async:
   batch_doc.update(selection_diff_sha256=sha(O/'selection-diff.json'),qualification_sha256=sha(O/'async-source-qualification.json'))
  save(O/'batch.json',batch_doc)

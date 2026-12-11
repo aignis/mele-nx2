@@ -632,10 +632,11 @@ class TestBancoTanda(unittest.TestCase):
 
             common_batch = {
                 "draw_pipe": True,
+                "fixed_cores": True,
                 "shader_cache_key": "sc-v1-abc123def456",
                 "base_commit": "184d645c6",
                 "variants": {
-                    "control": {"nro": str(ctrl_nro), "variant": {"name": "control", "draw_pipe": "ON"}},
+                    "control": {"nro": str(ctrl_nro), "variant": {"name": "control", "draw_pipe": "ON", "fixed_cores": "ON"}},
                 },
             }
             (ctrl_dir.parent / "batch.json").write_text(json.dumps(common_batch), encoding="utf-8")
@@ -649,16 +650,18 @@ class TestBancoTanda(unittest.TestCase):
             # Cada campo critico distinto aborta ANTES de conectar FTP
             for bad_field, bad_val in [
                 ("draw_pipe", False),
+                ("fixed_cores", False),
                 ("shader_cache_key", "sc-v1-000000000000"),
                 ("base_commit", "deadbeef"),
             ]:
                 bad_batch = {
                     "draw_pipe": True,
+                    "fixed_cores": True,
                     "shader_cache_key": "sc-v1-abc123def456",
                     "base_commit": "184d645c6",
                     bad_field: bad_val,
                     "variants": {
-                        "async": {"nro": str(cand_nro), "variant": {"name": "async", "draw_pipe": "ON"}},
+                        "async": {"nro": str(cand_nro), "variant": {"name": "async", "draw_pipe": "ON", "fixed_cores": "ON"}},
                     },
                 }
                 (cand_dir.parent / "batch.json").write_text(json.dumps(bad_batch), encoding="utf-8")
@@ -940,6 +943,37 @@ class TestBancoTanda(unittest.TestCase):
 
             self.assertEqual(renames, [(session, f"/me1/runs-old/{bid}/{session}-p116-1")])
             self.assertTrue(any(c[0] == "rmd-empty" for c in ftp_calls))
+
+    def test_ppm_threshold_8pct_diff_normandy_animation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "tanda_ppm_thresh"
+            base.mkdir(parents=True, exist_ok=True)
+            ctrl_p = base / "ctrl.ppm"
+            ok_p = base / "ok_6pct.ppm"
+            bad_p = base / "bad_12pct.ppm"
+
+            # 8x8 = 64 pixeles: 4 pixeles (+30 R => 6.25% diff, mae=0.625) debe dar IMAGEN_OK
+            # 8 pixeles (+30 R => 12.5% diff > 8.0%, mae=1.25) debe dar REVISAR IMAGEN
+            base_pix = bytearray([100, 100, 100] * 64)
+            ok_pix = bytearray(base_pix)
+            for i in range(4):
+                ok_pix[i * 3] = 130
+            bad_pix = bytearray(base_pix)
+            for i in range(8):
+                bad_pix[i * 3] = 130
+
+            hdr = b"P6\n8 8\n255\n"
+            ctrl_p.write_bytes(hdr + bytes(base_pix))
+            ok_p.write_bytes(hdr + bytes(ok_pix))
+            bad_p.write_bytes(hdr + bytes(bad_pix))
+
+            lbl_ok, alert_ok, _ = tanda._judge_images({20: ctrl_p}, {20: ok_p}, is_control=False)
+            self.assertFalse(alert_ok)
+            self.assertTrue(lbl_ok.startswith("IMAGEN_OK"))
+
+            lbl_bad, alert_bad, _ = tanda._judge_images({20: ctrl_p}, {20: bad_p}, is_control=False)
+            self.assertTrue(alert_bad)
+            self.assertIn("REVISAR IMAGEN", lbl_bad)
 
 
 if __name__ == "__main__":
