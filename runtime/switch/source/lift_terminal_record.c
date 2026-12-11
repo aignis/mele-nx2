@@ -164,7 +164,8 @@ static unsigned heartbeat_run;
 #ifdef __SWITCH__
 static Thread heartbeat_thread;
 #define HEARTBEAT_STACK_SIZE 0x10000u /* SDK adds TLS/reent to this usable stack. */
-static void heartbeat_entry(void *arg){(void)arg;while(__atomic_load_n(&heartbeat_run,__ATOMIC_ACQUIRE)){lift_terminal_heartbeat_once();svcSleepThread(1000000000ll);}}
+static void heartbeat_entry(void *arg){(void)arg;while(__atomic_load_n(&heartbeat_run,__ATOMIC_ACQUIRE)){lift_terminal_heartbeat_once();for(int i=0;i<10 && __atomic_load_n(&heartbeat_run,__ATOMIC_ACQUIRE);i++)svcSleepThread(100000000ll);}}
+void lift_terminal_request_stop_heartbeat(void){__atomic_store_n(&heartbeat_run,0,__ATOMIC_RELEASE);}
 #else
 static pthread_t heartbeat_thread;
 static void *heartbeat_entry(void *arg){(void)arg;while(__atomic_load_n(&heartbeat_run,__ATOMIC_ACQUIRE)){lift_terminal_heartbeat_once();struct timespec t={1,0};nanosleep(&t,NULL);}return NULL;}

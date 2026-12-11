@@ -1172,6 +1172,11 @@ void lift_leave_request(int level) {
  lift_leave_wake_all();
 }
 
+void lift_leave_request_lockfree(int level) {
+ int cur=__atomic_load_n(&g_leave_state,__ATOMIC_RELAXED);
+ while(cur<level && !__atomic_compare_exchange_n(&g_leave_state,&cur,level,0,__ATOMIC_ACQ_REL,__ATOMIC_RELAXED)){}
+}
+
 void lift_leave_set_unwind_target(jmp_buf *env) {
  g_leave_env=env;
 }

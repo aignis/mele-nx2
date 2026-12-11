@@ -197,6 +197,8 @@ void lift_async_present_drain_all(void){
  if(LIFT_EXPERIMENT_ASYNC_PRESENT)lift_async_present_drain();
  if(lift_vc_drain_cp)lift_vc_drain_cp();
 }
+void lift_async_present_request_stop(void){__atomic_store_n(&stopping,1,__ATOMIC_RELEASE);}
+int lift_async_present_can_close(void){return !(servicing || (LIFT_EXPERIMENT_ASYNC_PRESENT && lift_vc_is_cp_thread()));}
 void lift_async_present_close(void){
  if(servicing || (LIFT_EXPERIMENT_ASYNC_PRESENT && lift_vc_is_cp_thread())){fprintf(stderr,"T3609 invalid coordinator close from CP/service\n");abort();}
  pthread_mutex_lock(&mutex);
