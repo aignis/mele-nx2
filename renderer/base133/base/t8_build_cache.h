@@ -4,14 +4,8 @@
 #include <cstdint>
 extern "C" const char* lift_session_build(void) __attribute__((weak));
 namespace T8::Cache {
-inline std::string BuildComponent(const char* build) {
- // Hex encoding preserves the complete build ID without path traversal or truncation collisions.
- std::string out="phase0-v1-";
- if(!build || !*build) return out+"no-build-disabled";
- constexpr char hex[]="0123456789abcdef";
- for(const unsigned char* c=(const unsigned char*)build;*c;++c){out+=hex[*c>>4];out+=hex[*c&15];}
- return out;
-}
-inline bool HasBuild() {return lift_session_build && lift_session_build() && *lift_session_build();}
-inline std::string BuildComponent(){return BuildComponent(HasBuild()?lift_session_build():nullptr);}
+// Bump to "shared-v2" if the shader/pipeline cache format or serializer changes.
+inline std::string BuildComponent(const char* /*build*/) { return "shared-v1"; }
+inline bool HasBuild() { return true; }
+inline std::string BuildComponent() { return "shared-v1"; }
 }
