@@ -451,7 +451,9 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
                     }
                     raw_ptr->ReleaseLateBuild();
                 });
-            late_compiler->SubmitRaw([raw_ptr] { raw_ptr->CompileLate(); });
+            if (!late_compiler->SubmitRaw([raw_ptr] { raw_ptr->CompileLate(); })) {
+                raw_ptr->CompileLate();
+            }
         } else {
             RegisterPipelineData(graphics_key, pipeline_hash, sdata);
         }
@@ -1298,7 +1300,9 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
                     }
                     raw_ptr->ReleaseLateBuild();
                 });
-            late_compiler->SubmitRaw([raw_ptr] { raw_ptr->CompileLate(); });
+            if (!late_compiler->SubmitRaw([raw_ptr] { raw_ptr->CompileLate(); })) {
+                raw_ptr->CompileLate();
+            }
         } else {
             RegisterPipelineData(graphics_key, pipeline_hash, sdata);
         }

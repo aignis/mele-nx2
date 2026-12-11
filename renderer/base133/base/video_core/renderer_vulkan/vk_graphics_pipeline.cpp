@@ -481,12 +481,16 @@ void GraphicsPipeline::CompileLate() {
     }
     const std::shared_ptr<T8::LatePipeline> done = late_pipeline;
     auto& build = *late_build;
-    const vk::Pipeline raw_pipe =
-        BuildPipeline(build.pipeline_cache, build.runtime_infos, build.modules, build.sdata, false,
-                      build.debug_str, false);
-    done->Finish(
-        reinterpret_cast<T8::LatePipeline::NativeHandle>(static_cast<VkPipeline>(raw_pipe)),
-        raw_pipe != vk::Pipeline{});
+    try {
+        const vk::Pipeline raw_pipe =
+            BuildPipeline(build.pipeline_cache, build.runtime_infos, build.modules, build.sdata,
+                          false, build.debug_str, false);
+        done->Finish(
+            reinterpret_cast<T8::LatePipeline::NativeHandle>(static_cast<VkPipeline>(raw_pipe)),
+            raw_pipe != vk::Pipeline{});
+    } catch (...) {
+        done->Fail();
+    }
 #endif
 }
 
