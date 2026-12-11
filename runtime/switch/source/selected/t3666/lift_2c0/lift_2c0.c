@@ -34,12 +34,14 @@ static Lift2c0FatalSink fatal_sink;
 static void *fatal_context;
 void lift_2c0_set_fatal_sink(Lift2c0FatalSink sink,void *context){LOCK();fatal_sink=sink;fatal_context=context;UNLOCK();}
 void lift_2c0_snapshot(Lift2c0Snapshot *out){if(!out)return;LOCK();*out=records;UNLOCK();}
-#if defined(LIFT_T61_SERVICE_CORE_ORDINAL) || defined(LIFT_T73_SIX_CORE)
+/* Fixed-cores 6-core scheduling pattern inspired by cpypwn/bloodborne-ounce
+ * (bb_switch_sched.c, GPL-2.0-or-later). */
+#if defined(LIFT_T61_SERVICE_CORE_ORDINAL) || defined(LIFT_T73_SIX_CORE) || (defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES)
 int lift_2c0_profile_available(void) {
  int ready=1;
  LOCK();
  for(unsigned i=
-#ifdef LIFT_T73_SIX_CORE
+#if defined(LIFT_T73_SIX_CORE) || (defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES)
  LIFT_2C0_GUEST
 #else
  LIFT_2C0_CP
@@ -62,23 +64,62 @@ void lift_2c0_bind_role(Lift2c0Role role){
  Lift2c0Record r={0};r.ideal=-1;r.priority=-1;
  r.info_rc=svcGetInfo(&r.process,InfoType_CoreMask,CUR_PROCESS_HANDLE,0);
  r.before_rc=svcGetThreadCoreMask(&r.ideal,&r.before,CUR_THREAD_HANDLE);
+#if defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES
+ int target_prio=-1;
+ switch(role){
+  case LIFT_2C0_GUEST:
+  case LIFT_2C0_CP:
+  case LIFT_2C0_DRAW_REC: target_prio=0x2b; break;
+  case LIFT_2C0_PENDING_OPS: target_prio=0x2d; break;
+  case LIFT_2C0_AUDIO:
+  case LIFT_2C0_INPUT: target_prio=0x2e; break;
+  case LIFT_2C0_AUX: target_prio=0x2f; break;
+  default: break;
+ }
+ if(target_prio>=0) r.priority_rc=svcSetThreadPriority(CUR_THREAD_HANDLE,target_prio);
+#else
  if(role==LIFT_2C0_CP) r.priority_rc=svcSetThreadPriority(CUR_THREAD_HANDLE,0x2b);
+#endif
  if(!r.priority_rc) r.priority_rc=svcGetThreadPriority(&r.priority,CUR_THREAD_HANDLE);
  uint64_t g=r.process & (0-r.process),rest=r.process & ~g;
-#ifdef LIFT_T73_SIX_CORE
+ uint64_t requested_mask=0;
+#if defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES
+ (void)g;(void)rest;
+ if(lift_affinity_six_available(r.process)){
+  uint64_t c0=lift_affinity_nth(r.process,0);
+  uint64_t c2=lift_affinity_nth(r.process,2);
+  uint64_t c3=lift_affinity_nth(r.process,3);
+  uint64_t c4=lift_affinity_nth(r.process,4);
+  uint64_t c5=lift_affinity_nth(r.process,5);
+  uint64_t aux_mask=c4|c5;
+  switch(role){
+   case LIFT_2C0_GUEST: r.chosen=c0; requested_mask=c0; break;
+   case LIFT_2C0_CP: r.chosen=c2; requested_mask=c2; break;
+   case LIFT_2C0_DRAW_REC: r.chosen=c3; requested_mask=c3; break;
+   case LIFT_2C0_PENDING_OPS: r.chosen=c4; requested_mask=aux_mask; break;
+   case LIFT_2C0_AUDIO:
+   case LIFT_2C0_INPUT:
+   case LIFT_2C0_AUX: r.chosen=c5; requested_mask=aux_mask; break;
+   default: break;
+  }
+ }
+#elif defined(LIFT_T73_SIX_CORE)
  (void)rest;
  unsigned ordinal=role==LIFT_2C0_GUEST?0:(role==LIFT_2C0_CP || role==LIFT_2C0_PENDING_OPS?4:5);
  r.chosen=lift_affinity_six_available(r.process)?lift_affinity_nth(r.process,ordinal):0;
+ requested_mask=lift_affinity_requested(r.process,r.chosen);
 #elif defined(LIFT_T61_SERVICE_CORE_ORDINAL)
  (void)rest;
  r.chosen=role==LIFT_2C0_GUEST?g:t61_service_mask(r.process);
+ requested_mask=lift_affinity_requested(r.process,r.chosen);
 #else
  r.chosen=role==LIFT_2C0_GUEST?g:(rest?(rest & (0-rest)):g);
+ requested_mask=lift_affinity_requested(r.process,r.chosen);
 #endif
  r.set_rc=(R_SUCCEEDED(r.info_rc)&&r.chosen)
-  ?svcSetThreadCoreMask(CUR_THREAD_HANDLE,__builtin_ctzll(r.chosen),lift_affinity_requested(r.process,r.chosen))
+  ?svcSetThreadCoreMask(CUR_THREAD_HANDLE,__builtin_ctzll(r.chosen),requested_mask)
   :(r.info_rc?r.info_rc:1);
-#ifdef LIFT_T73_SIX_CORE
+#if defined(LIFT_T73_SIX_CORE) || (defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES)
  if(R_SUCCEEDED(r.info_rc) && !r.chosen)r.set_rc=LIFT_2C0_PROFILE_UNAVAILABLE;
 #elif defined(LIFT_T61_SERVICE_CORE_ORDINAL)
  if(role!=LIFT_2C0_GUEST && R_SUCCEEDED(r.info_rc) && !r.chosen)
@@ -86,7 +127,7 @@ void lift_2c0_bind_role(Lift2c0Role role){
 #endif
  r.after_rc=svcGetThreadCoreMask(&r.ideal,&r.after,CUR_THREAD_HANDLE);
  r.core_now=svcGetCurrentProcessorNumber();r.valid=1;
-#if defined(LIFT_T61_SERVICE_CORE_ORDINAL) || defined(LIFT_T73_SIX_CORE)
+#if defined(LIFT_T61_SERVICE_CORE_ORDINAL) || defined(LIFT_T73_SIX_CORE) || (defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES)
  /* A failed or downgraded service binding invalidates a comparison, too. */
  int fatal=R_FAILED(r.info_rc)||R_FAILED(r.before_rc)||R_FAILED(r.priority_rc)||
            R_FAILED(r.set_rc)||R_FAILED(r.after_rc)||
@@ -109,8 +150,11 @@ void lift_2c0_bind(const char *name,int guest){
  if(!strcmp(name,"shadPS4:GpuCommandProcessor"))lift_2c0_bind_role(LIFT_2C0_CP);
  else if(!strcmp(name,"shadPS4:GpuSchedPriorityPendingOpsRunner"))lift_2c0_bind_role(LIFT_2C0_PENDING_OPS);
  else if(!strcmp(name,"audio"))lift_2c0_bind_role(LIFT_2C0_AUDIO);
-#ifdef LIFT_T73_SIX_CORE
+#if defined(LIFT_T73_SIX_CORE) || (defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES)
  else if(!strcmp(name,"input"))lift_2c0_bind_role(LIFT_2C0_INPUT);
+#if defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES
+ else if(!strcmp(name,"me1:DrawRec"))lift_2c0_bind_role(LIFT_2C0_DRAW_REC);
+#endif
  else lift_2c0_bind_role(LIFT_2C0_AUX);
 #endif
 }

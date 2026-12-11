@@ -38,7 +38,7 @@ def main():
                     help='Enable T8::CpProf; the -DT8_CP_PROF_DEFAULT=1 flag is local '
                          'to backend.cpp.o, the only unit that reads it (default: off; '
                          'the --variant cp-prof batch enables it explicitly)')
-    ap.add_argument('--variant', choices=['control', 'async', 'async-mw', 'no-shader-import', 'diag-main-cpu', 'diag-f2', 'cp-prof'], default='control')
+    ap.add_argument('--variant', choices=['control', 'async', 'async-mw', 'no-shader-import', 'diag-main-cpu', 'diag-f2', 'cp-prof', 'fixed-cores'], default='control')
     ap.add_argument('--object-cache-dir', type=Path)
     ap.add_argument('--no-object-cache', action='store_true')
     a = ap.parse_args()
@@ -122,7 +122,7 @@ def main():
         async_unit = a.variant in ('async', 'async-mw') and row.get('name') == 'lift_async_present_off.o'
         no_shader_import_unit = a.variant == 'no-shader-import' and row.get('name') == 'src__video_core__cache_storage.cpp.o'
         diag_f2_variant = a.variant == 'diag-f2'
-        diag_main_cpu_unit = a.variant in ('diag-main-cpu', 'async-mw', 'diag-f2') and path.name in ['lift_dispatch.c', 'sw_trampoline.S', 'lift_nro_io.c', 'lift_session.c']
+        diag_main_cpu_unit = a.variant in ('diag-main-cpu', 'async-mw', 'diag-f2') and path.name in ['lift_dispatch.c', 'sw_trampoline.S', 'lift_nro_io.c', 'lift_session.c', 'sw_libc_shims125.c']
         pc_sampler_unit = diag_f2_variant and path.name == 'runtime_lift.c'
         diag_f2_unit = diag_f2_variant and (diag_main_cpu_unit or pc_sampler_unit)
         present_trace_unit = a.present_trace and path.name in ['lift_videoout.c', 'lift_async_present.c', 'tile_manager.cpp']
@@ -131,8 +131,9 @@ def main():
         async_mw_unit = a.variant == 'async-mw' and (async_unit or diag_main_cpu_unit or path.name in overlap_files)
         cp_prof_variant = a.variant == 'cp-prof'
         cp_prof_unit = (a.cp_prof == 'on' or cp_prof_variant) and row.get('name') == 'backend.cpp.o'
+        fixed_cores_unit = a.variant == 'fixed-cores' and path.name in ['lift_threads.c', 'lift_2c0.c', 'runtime_lift.c']
         unit_name = 'lift_async_present_on.o' if async_unit else row.get('name', path.name)
-        suffix = '#async-mw' if async_mw_unit else ('#diag-f2' if diag_f2_unit else ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ('#diag-main-cpu' if diag_main_cpu_unit else ('#cp-prof' if cp_prof_variant and cp_prof_unit else '')))))
+        suffix = '#async-mw' if async_mw_unit else ('#diag-f2' if diag_f2_unit else ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ('#diag-main-cpu' if diag_main_cpu_unit else ('#cp-prof' if cp_prof_variant and cp_prof_unit else ('#fixed-cores' if fixed_cores_unit else ''))))))
         object_key = source + suffix
         obj = b/'objects'/(hashlib.sha256(object_key.encode()).hexdigest()[:16]+'.o')
         obj.parent.mkdir(exist_ok=True); dep = obj.with_suffix('.d'); receipt = obj.with_suffix('.receipt.json')
@@ -170,6 +171,8 @@ def main():
             flags.append('-DT8_DRAW_PIPE=1')
         if cp_prof_unit:
             flags.append('-DT8_CP_PROF_DEFAULT=1')
+        if fixed_cores_unit:
+            flags.append('-DLIFT_EXPERIMENT_FIXED_CORES=1')
         command = [compiler, *flags, '-MMD', '-MP', '-MF', str(dep), '-c', str(s/path), '-o', str(obj)]
         wrapper = s/'scripts/t1987/compile_with_receipt.py'
         invoke = [sys.executable, str(wrapper), '--object', str(obj), '--output-receipt', str(receipt), '--source-repo', str(root), '--source-commit', commit, '--source', source+'='+str(s/path), '--depfile', str(dep), '--depfile-repo-root', str(s), '--', *command]
@@ -220,7 +223,7 @@ def main():
             invoke[invoke.index('--source-commit')+1] = compiled_commit
             reused = True
         units.append(dict(variable_object=diag_main_cpu_unit or pc_sampler_unit or path.name in overlap_files, name=unit_name, source=source, source_sha256=src_sha, object=str(obj), depfile=str(dep), receipt=str(receipt), cache_bucket=bucket, transform_commands=t_cmds, command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
-    variant = dict(cfg['variant'], overlap_diagnostic=overlap_diag, diagnostic='ON' if a.variant in ('diag-main-cpu', 'diag-f2') or overlap_diag else cfg['variant']['diagnostic'], name=a.variant, async_present='ON' if a.variant in ('async', 'async-mw') else 'OFF', shader_import='OFF' if a.variant == 'no-shader-import' else 'ON', present_trace='ON' if a.present_trace else 'OFF', early_flip='ON' if a.early_flip else 'OFF', draw_pipe='ON' if a.draw_pipe else 'OFF')
+    variant = dict(cfg['variant'], overlap_diagnostic=overlap_diag, diagnostic='ON' if a.variant in ('diag-main-cpu', 'diag-f2') or overlap_diag else cfg['variant']['diagnostic'], name=a.variant, async_present='ON' if a.variant in ('async', 'async-mw') else 'OFF', shader_import='OFF' if a.variant == 'no-shader-import' else 'ON', present_trace='ON' if a.present_trace else 'OFF', early_flip='ON' if a.early_flip else 'OFF', draw_pipe='ON' if a.draw_pipe else 'OFF', fixed_cores='ON' if a.variant == 'fixed-cores' else 'OFF')
     manifest = dict(source_commit=commit, config_sha256=sha(cfgpath), reference_sha256=cfg['reference_nro_sha256'], variant=variant, link_role_map={'lift_async_present_off.o': 'lift_async_present_on.o'} if a.variant in ('async', 'async-mw') else {}, units=units, blockers=problems, complete=False, required_symbols=cfg['required_symbols'], corpus_regenerated=False, historical_objects_selected=False)
     save(e/'configured-inputs.json', manifest)
     graph = ['ninja_required_version = 1.10', 'rule compile', '  command = $cmd', '  depfile = $dep', '  deps = gcc', '  description = COMPILE $in', 'rule incomplete', '  command = python3 -c '+shlex.quote('raise SystemExit("source/link contract incomplete; see configured-inputs.json")')]

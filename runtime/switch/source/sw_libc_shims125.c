@@ -18,6 +18,9 @@ extern void me1_time_yield(uint64_t);
 #include "hle_call.h"
 #include "lift_savedata.h"
 #include "lift_sync_fast.h"
+#if defined(LIFT_DIAG_MAIN_CPU) && LIFT_DIAG_MAIN_CPU
+#include "lift_diag_main_cpu.h"
+#endif
 #if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
 #include "lift_main_waits.h"
 #define MW_SCOPE(v) LiftMainWaitsScope v = {0}
@@ -570,6 +573,34 @@ static uint64_t native_timeout_ns(int posix,uint64_t value,int *bad) {
  uint64_t now=(1767225600ull+counter/freq)*1000000000ull+(counter%freq)*1000000000ull/freq;
  return until>now?until-now:0;
 }
+#if defined(LIFT_DIAG_MAIN_CPU) && LIFT_DIAG_MAIN_CPU
+typedef struct {
+    uint64_t t0;
+    uint64_t caller_pc;
+    uint64_t timeout_us;
+    LiftDiagWaitKind kind;
+    int active;
+} DiagWaitScope;
+static inline DiagWaitScope diag_wait_begin(const uint64_t *a, uint64_t timeout_us, LiftDiagWaitKind kind) {
+    int slot = me1_current_slot();
+    DiagWaitScope s = {0, 0, timeout_us, kind, (slot == -1 || slot == 21)};
+    if (s.active) {
+        if (a && gok(a[7], 8)) __builtin_memcpy(&s.caller_pc, guest + a[7], 8);
+        s.t0 = lift_diag_main_cpu_now_tick();
+    }
+    return s;
+}
+static inline void diag_wait_end(const DiagWaitScope *s, int signaled, int timedout) {
+    if (!s->active) return;
+    uint64_t t1 = lift_diag_main_cpu_now_tick();
+    lift_diag_main_cpu_wait_record(s->caller_pc, s->timeout_us, s->kind, signaled, timedout,
+                                   (t1 >= s->t0) ? (t1 - s->t0) : 0);
+}
+#else
+typedef struct { int unused; } DiagWaitScope;
+#define diag_wait_begin(a, tmo, kind) ((void)(a), (void)(tmo), (DiagWaitScope){0})
+#define diag_wait_end(s, sig, tmo) ((void)(s), (void)(sig), (void)(tmo))
+#endif
 
 /* ---- wide printf for the guest (P-D35) -------------------------------------------
  * The engine builds file names and object paths with vsnwprintf_s; the stub that wrote
@@ -1088,6 +1119,9 @@ static int fios_resolution_file(const char *path) {
         lift_resolution_trace("source_read",path,got,0);
         size_t out=0,legal=0x77442u;
         if(!resolution_rewrite(resolution_input,(size_t)size,resolution_output,sizeof resolution_output,&out,&legal))goto fail;
+#if defined(LIFT_DIAG_MAIN_CPU) && LIFT_DIAG_MAIN_CPU
+        lift_diag_main_cpu_set_one_frame_thread_lag_ini(resolution_one_frame_thread_lag_ini());
+#endif
         /* Preserve the existing P-D47 splash tweak in the immutable stream.
          * Mapping comes from serialization, so reordered fields/UTF lengths do
          * not turn a disk offset into an unrelated virtual offset. */
@@ -1146,6 +1180,26 @@ static int fios_open_path(const char *p) {
         size = sh_flen(fd);
         fios_open_diag("sh_flen", (uint64_t)size);
         if (size < 0) { sh_close(fd); return -1; }
+#if defined(LIFT_DIAG_MAIN_CPU) && LIFT_DIAG_MAIN_CPU
+        static int diag_lag_ini_probed;
+        if (!diag_lag_ini_probed && size > 0 && size <= LIFT_RESOLUTION_MAX &&
+            fios_suffix(p, "Coalesced_INT.bin") && fios_resolution_expected_path(p)) {
+            diag_lag_ini_probed = 1;
+            uint64_t got = 0;
+            while (got < (uint64_t)size) {
+                uint64_t n = sh_read(fd, resolution_input + got, (uint64_t)size - got);
+                if (!n) break;
+                got += n;
+            }
+            sh_seek(fd, 0);
+            if (got == (uint64_t)size) {
+                size_t out = 0;
+                if (resolution_rewrite(resolution_input, (size_t)size, resolution_output, sizeof resolution_output, &out, NULL)) {
+                    lift_diag_main_cpu_set_one_frame_thread_lag_ini(resolution_one_frame_thread_lag_ini());
+                }
+            }
+        }
+#endif
     }
     for (int h = 1; h < FIOS_MAXH; h++)
         if (!fios_handles[h].used) {
@@ -2566,24 +2620,30 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (me1_sema_wait_full) {
             uint32_t us = 0, *tp = NULL;
             if (rdx) { if (!gok(rdx, 4)) return 0x8002000eull; __builtin_memcpy(&us, guest + rdx, 4); tp = &us; }
+            DiagWaitScope dw = diag_wait_begin(a, tp ? (uint64_t)us : UINT64_MAX, LIFT_DIAG_WAIT_SEMA);
             MW_SCOPE(mw);
             MW_ENTER(mw, LIFT_MW_SEMA);
             int rc = me1_sema_wait_full((int)rdi, (int)(int32_t)rsi, tp, 64);
             MW_LEAVE(mw);
+            diag_wait_end(&dw, rc == 0, (uint32_t)rc == 0x8002003cu);
             if (tp && lift_wait_concurrent() && (uint32_t)rc != 0x80020003u) __builtin_memcpy(guest + rdx, &us, 4);
             return (uint32_t)rc;
         }
         if(lift_wait_concurrent() && me1_sema_wait_ns) {
-            uint64_t ns=UINT64_MAX;
-            if(rdx){if(!gok(rdx,4))return 0x8002000eull;uint32_t us;__builtin_memcpy(&us,guest+rdx,4);ns=(uint64_t)us*1000;}
+            uint64_t ns=UINT64_MAX, tmo_us=UINT64_MAX;
+            if(rdx){if(!gok(rdx,4))return 0x8002000eull;uint32_t us;__builtin_memcpy(&us,guest+rdx,4);tmo_us=us;ns=(uint64_t)us*1000;}
+            DiagWaitScope dw = diag_wait_begin(a, tmo_us, LIFT_DIAG_WAIT_SEMA);
             MW_SCOPE(mw); MW_ENTER(mw, LIFT_MW_SEMA);
             int rc=me1_sema_wait_ns((int)rdi,ns);
             MW_LEAVE(mw);
+            diag_wait_end(&dw, rc == 0, (uint32_t)rc == 0x8002003cu);
             return (uint32_t)rc;
         }
+        DiagWaitScope dw = diag_wait_begin(a, UINT64_MAX, LIFT_DIAG_WAIT_SEMA);
         MW_SCOPE(mw); MW_ENTER(mw, LIFT_MW_SEMA);
         int rc=me1_sema_wait((int)a[5],64);
         MW_LEAVE(mw);
+        diag_wait_end(&dw, rc == 0, (uint32_t)rc == 0x8002003cu);
         return (uint32_t)rc;
     }
     if ((operation==LIFT_OP_sceKernelPollSema) && me1_sema_poll) return (uint32_t)me1_sema_poll((int)rdi, (int)(int32_t)rsi);
@@ -2631,6 +2691,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         int i = eq_slot(rdi);
         uint64_t tmo = a[10];
         uint64_t us = (tmo && gok(tmo, 4)) ? *(uint32_t *)(void *)(guest + tmo) : ~0ull;
+        DiagWaitScope dw = diag_wait_begin(a, us, LIFT_DIAG_WAIT_EQUEUE);
         uint64_t f = cnt_freq(), t0 = cnt_value();
         uint64_t limit = us == ~0ull ? ~0ull : (us * f) / 1000000u;   /* us < 2^32 */
         for (unsigned spin = 0;; spin++) {
@@ -2650,6 +2711,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                 eq_deliveries++;
                 me1_log("[equeue] event delivered n=", eq_deliveries);
 
+                diag_wait_end(&dw, 1, 0);
                 return 0;
             }
             /* Queues with no event source registered keep the old behaviour (one yield,
@@ -2659,6 +2721,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                 (tmo && us == 0)) {
                 if (i < 0 || !eq_tab[i].flip_reg) hle_service_yield(activation);
                 if (rcx && gok(rcx, 4)) *(uint32_t *)(void *)(guest + rcx) = 0;   /* 0 events */
+                diag_wait_end(&dw, 0, 1);
                 return 0x8002003cull;                     /* SCE_KERNEL_ERROR_ETIMEDOUT */
             }
             hle_service_yield(activation);
@@ -2719,10 +2782,12 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         uint64_t limit = us == ~0ull ? ~0ull : (us * f) / 1000000u;   /* us < 2^32 */
         uint64_t native_deadline=UINT64_MAX;
         if(lift_wait_concurrent() && us!=~0ull)native_deadline=native_until(us*1000ull);
+        DiagWaitScope dw = {0};
+        if (wait) dw = diag_wait_begin(a, us, LIFT_DIAG_WAIT_EVENT_FLAG);
         MW_FLAG(evf_waited);
         MW_SCOPE(mw);
         for (unsigned spin = 0;; spin++) {
-            if(!evf_used[i] || evf_generation[i]!=generation) { MW_LEAVE_IF(evf_waited, mw); return 0x80020003ull; }
+            if(!evf_used[i] || evf_generation[i]!=generation) { MW_LEAVE_IF(evf_waited, mw); if (wait) diag_wait_end(&dw, 0, 0); return 0x80020003ull; }
             uint64_t cur = evf_bits[i];
             int ok = (mode & 1) ? ((cur & pat) == pat) : ((cur & pat) != 0);
             if (ok) {
@@ -2730,23 +2795,25 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                 if (res && gok(res, 8)) *(uint64_t *)(void *)(guest + res) = cur;
                 if (mode & 0x10) evf_bits[i] = 0;
                 else if (mode & 0x20) evf_bits[i] &= ~pat;
+                if (wait) diag_wait_end(&dw, 1, 0);
                 return 0;
             }
             if (!wait) return 0x80020010ull;                  /* EBUSY */
             if (us == 0 || (lift_wait_concurrent()?native_left(native_deadline)==0:(spin >= EVF_MAX_YIELDS || cnt_value() - t0 >= limit))) {
                 MW_LEAVE_IF(evf_waited, mw);
                 if (res && gok(res, 8)) *(uint64_t *)(void *)(guest + res) = cur;
+                diag_wait_end(&dw, 0, 1);
                 return 0x8002003cull;                         /* ETIMEDOUT */
             }
             {
                 extern int lift_leaving(void) __attribute__((weak));
-                if (lift_leaving && lift_leaving()) { MW_LEAVE_IF(evf_waited, mw); return 0x8002003cull; }
+                if (lift_leaving && lift_leaving()) { MW_LEAVE_IF(evf_waited, mw); diag_wait_end(&dw, 0, 1); return 0x8002003cull; }
             }
             sync_leave_ensure_waker();
             MW_ENTER_IF(evf_waited, mw, LIFT_MW_EVF);
             if(lift_wait_concurrent()) {
                 int rc=hle_service_wait(activation,lift_cond_ensure(&evf_changed,&evf_cond_ready),native_left(native_deadline));
-                if(rc && rc!=ETIMEDOUT){ MW_LEAVE_IF(evf_waited, mw); return 0x80020016ull; }
+                if(rc && rc!=ETIMEDOUT){ MW_LEAVE_IF(evf_waited, mw); diag_wait_end(&dw, 0, 0); return 0x80020016ull; }
             } else hle_service_yield(activation);
         }
     }
@@ -3542,7 +3609,15 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             int saved = ((mst0 & SYNC_ST_ACTIVE) && lift_sync_unpack_owner(mst0) == me) ? (int)lift_sync_unpack_count(mst0) : 0;
             if(lift_wait_concurrent() && !saved)return posix?1u:0x80020001ull;
             uint64_t until=UINT64_MAX;
-            if(lift_wait_concurrent() && timed){int bad=0;until=native_until(native_timeout_ns(posix,rdx,&bad));if(bad)return posix?22u:0x80020016ull;}
+            uint64_t diag_tmo_us = UINT64_MAX;
+            if (timed) {
+                int bad = 0;
+                uint64_t tmo_ns = native_timeout_ns(posix, rdx, &bad);
+                if (lift_wait_concurrent() && bad) return posix ? 22u : 0x80020016ull;
+                if (!bad) diag_tmo_us = (tmo_ns == UINT64_MAX) ? UINT64_MAX : (tmo_ns / 1000ull);
+                if (lift_wait_concurrent()) until = native_until(tmo_ns);
+            }
+            DiagWaitScope dw = diag_wait_begin(a, diag_tmo_us, LIFT_DIAG_WAIT_COND);
             if (saved) { sync_state_release_all(m, me); sync_notify(m); }   /* release fully */
             int seq = sync_count[h];
 #ifdef LIFT_WG_ENABLED
@@ -3557,7 +3632,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             for (unsigned spin = 0; sync_count[h] == seq; spin++) {
                 {
                     extern int lift_leaving(void) __attribute__((weak));
-                    if (lift_leaving && lift_leaving()) { MW_LEAVE(mw); return posix ? 4u : 0x80020004ull; }
+                    if (lift_leaving && lift_leaving()) { MW_LEAVE(mw); diag_wait_end(&dw, 0, 0); return posix ? 4u : 0x80020004ull; }
                 }
                 /* timed waits: the timeout in usec is RDX (sce) - yields stand in for time */
                 if (!lift_wait_concurrent() && timed && spin > 32) { res = posix ? 60u : 0x8002003cull; break; }
@@ -3569,9 +3644,9 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                     sync_undepend(&dependency);
                     if(rc && rc!=ETIMEDOUT){res=posix?22u:0x80020016ull;break;}
                 } else hle_service_yield(activation);
-                if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) { MW_LEAVE(mw); return 0x80020016ull; }
+                if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) { MW_LEAVE(mw); diag_wait_end(&dw, 0, 0); return 0x80020016ull; }
             }
-            if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) { MW_LEAVE(mw); return 0x80020016ull; }
+            if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) { MW_LEAVE(mw); diag_wait_end(&dw, 0, 0); return 0x80020016ull; }
             if (res) cond_timeouts++; else cond_wakes++;
             cond_log(res ? "timeout" : "wake", rdi, me, rsi);
             int added_mw = 0;
@@ -3580,6 +3655,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                 if (!(mst & SYNC_ST_ACTIVE) || !sync_used[m] || sync_generation[m] != mutex_generation) {
                     if (added_mw) sync_state_sub_waiter(m);
                     MW_LEAVE(mw);
+                    diag_wait_end(&dw, 0, 0);
                     return 0x80020016ull;
                 }
                 int32_t mowner = lift_sync_unpack_owner(mst);
@@ -3602,10 +3678,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                 }
                 if(lift_wait_concurrent()) {
                     int rc=hle_service_wait(activation,lift_cond_ensure(&sync_changed[m],&sync_cond_ready[m]),UINT64_MAX);
-                    if(rc){ sync_state_sub_waiter(m); MW_LEAVE(mw); return posix?22u:0x80020016ull; }
+                    if(rc){ sync_state_sub_waiter(m); MW_LEAVE(mw); diag_wait_end(&dw, 0, 0); return posix?22u:0x80020016ull; }
                 } else hle_service_yield(activation);
             }
             MW_LEAVE(mw);
+            diag_wait_end(&dw, res == 0, res == (posix ? 60u : 0x8002003cull));
             return res;
         }
         return 0;

@@ -49,12 +49,18 @@ static inline int lift_affinity_ps4_to_ideal(uint32_t guest_mask,uint64_t ps4_ma
  if(fallback_core>=0 && fallback_core<32 && (guest_mask&(1u<<fallback_core)))return fallback_core;
  return cores[0];
 }
+/* Fixed-cores 6-core scheduling pattern inspired by cpypwn/bloodborne-ounce
+ * (bb_switch_sched.c, GPL-2.0-or-later). */
 static inline int lift_affinity_binding_valid(uint64_t process,uint64_t preferred,
  uint64_t applied,int ideal,int observed) {
  if(!preferred || observed<0 || observed>=64)return 0;
-#ifdef LIFT_T73_SIX_CORE
+#if defined(LIFT_T73_SIX_CORE) || (defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES)
+#if defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES
+ int mask_ok=(applied!=0) && ((applied & ~process)==0);
+#else
  uint64_t guest4=lift_affinity_guest_four(process);
  int mask_ok=(applied==process) || (guest4 && applied==guest4);
+#endif
  return mask_ok && (preferred&applied)==preferred &&
         ideal==__builtin_ctzll(preferred) && (applied&(UINT64_C(1)<<observed))!=0;
 #else

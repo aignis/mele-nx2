@@ -558,6 +558,19 @@ void lift_capture_exit_finalize(void) {
     { extern void lift_session_close_files(void) __attribute__((weak)); if(lift_session_close_files)lift_session_close_files(); }
 }
 
+#if defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES
+/* Fixed-core 6-core sched policy (cpypwn/bloodborne-ounce, bb_switch_sched.c, GPL-2.0-or-later). */
+static Result fixed_cores_create_watchdog(Thread *t, ThreadFunc fn) {
+    u64 pmask = 0;
+    Result irc = svcGetInfo(&pmask, InfoType_CoreMask, CUR_PROCESS_HANDLE, 0);
+    int has_c5 = R_SUCCEEDED(irc) && ((pmask & 0x20u) != 0);
+    Result rc = threadCreate(t, fn, NULL, NULL, 16u * 1024u, 0x30, has_c5 ? 5 : -2);
+    if (R_SUCCEEDED(rc) && has_c5 && (pmask & 0x30u))
+        (void)svcSetThreadCoreMask(t->handle, 5, pmask & 0x30u);
+    return rc;
+}
+#endif
+
 int main(int argc, char **argv) {
     __atomic_store_n(&g_main_tid, tanda_cur_tid(), __ATOMIC_RELEASE);
     for (int i = 1; i < argc; i++) {
@@ -693,7 +706,18 @@ int main(int argc, char **argv) {
         if(!lift_partial_start_linked())lift_partial_park();
 #endif
         mark("LIFT_THREAD_CREATE_BEGIN");
+#if defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES
+        {
+            u64 pmask = 0;
+            Result irc = svcGetInfo(&pmask, InfoType_CoreMask, CUR_PROCESS_HANDLE, 0);
+            int has_c0 = R_SUCCEEDED(irc) && ((pmask & 0x01u) != 0);
+            g_runtime_tr = threadCreate(&g_runtime_thread, runtime_thread, NULL, NULL, RUNTIME_STACK, 0x2B, has_c0 ? 0 : -2);
+            if (R_SUCCEEDED(g_runtime_tr) && has_c0)
+                (void)svcSetThreadCoreMask(g_runtime_thread.handle, 0, 0x01u);
+        }
+#else
         g_runtime_tr = threadCreate(&g_runtime_thread, runtime_thread, NULL, NULL, RUNTIME_STACK, 0x2E, -2);
+#endif
         markf("LIFT_THREAD_CREATE rc=0x%lx", (long)g_runtime_tr, 0);
         if (R_SUCCEEDED(g_runtime_tr)) {
             g_runtime_tr = threadStart(&g_runtime_thread);
@@ -711,7 +735,11 @@ int main(int argc, char **argv) {
 idle:
     mark("LIFT_READY (press + and - to exit)");
     if (g_tanda_return_path[0]) {
+#if defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES
+        Result swd_tr = fixed_cores_create_watchdog(&g_stall_wd_thread, tanda_stall_watchdog_thread);
+#else
         Result swd_tr = threadCreate(&g_stall_wd_thread, tanda_stall_watchdog_thread, NULL, NULL, 16u * 1024u, 0x2C, -2);
+#endif
         if (R_SUCCEEDED(swd_tr)) {
             swd_tr = threadStart(&g_stall_wd_thread);
             if (R_SUCCEEDED(swd_tr)) __atomic_store_n(&g_stall_wd_started, 1, __ATOMIC_RELEASE);
@@ -1091,7 +1119,11 @@ idle:
     if (g_tanda_auto) {
         /* 60 s watchdog + cooperative drain/force/envSetNextLoad (T4229,
          * adapted from cpypwn/bloodborne-ounce@5e5806cd (GPLv2) y shadPS4). */
+#if defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES
+        Result wd_tr = fixed_cores_create_watchdog(&g_wd_thread, tanda_watchdog_thread);
+#else
         Result wd_tr = threadCreate(&g_wd_thread, tanda_watchdog_thread, NULL, NULL, 16u * 1024u, 0x2C, -2);
+#endif
         if (R_SUCCEEDED(wd_tr)) {
             wd_tr = threadStart(&g_wd_thread);
             if (R_SUCCEEDED(wd_tr)) __atomic_store_n(&g_wd_tr, wd_tr, __ATOMIC_RELEASE);

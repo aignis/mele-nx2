@@ -34,6 +34,14 @@ typedef enum LiftDiagSyncSubcat {
     LIFT_DIAG_SUBCAT_COUNT = 4
 } LiftDiagSyncSubcat;
 
+typedef enum LiftDiagWaitKind {
+    LIFT_DIAG_WAIT_COND = 0,
+    LIFT_DIAG_WAIT_EVENT_FLAG = 1,
+    LIFT_DIAG_WAIT_SEMA = 2,
+    LIFT_DIAG_WAIT_EQUEUE = 3,
+    LIFT_DIAG_WAIT_KIND_COUNT = 4
+} LiftDiagWaitKind;
+
 #if LIFT_DIAG_MAIN_CPU
 
 typedef struct LiftDiagHleFrame {
@@ -57,6 +65,10 @@ void lift_diag_main_cpu_fast_hle(uint64_t site, const void *fn_ptr,
                                  uint64_t t0, uint64_t t1);
 int lift_diag_main_cpu_indirect_begin(uint64_t block, uint64_t *t0_out);
 void lift_diag_main_cpu_indirect_end(uint64_t block, uint64_t t0);
+void lift_diag_main_cpu_wait_record(uint64_t caller_pc, uint64_t timeout_us,
+                                    LiftDiagWaitKind kind, int signaled,
+                                    int timedout, uint64_t ticks);
+void lift_diag_main_cpu_set_one_frame_thread_lag_ini(int val);
 int lift_diag_main_cpu_dump(const char *json_path, void (*log_fn)(const char *));
 int lift_diag_t21_cpu_dump(const char *json_path, void (*log_fn)(const char *));
 
@@ -92,6 +104,13 @@ static inline int lift_diag_main_cpu_indirect_begin(uint64_t block, uint64_t *t0
 static inline void lift_diag_main_cpu_indirect_end(uint64_t block, uint64_t t0) {
     (void)block; (void)t0;
 }
+static inline void lift_diag_main_cpu_wait_record(uint64_t caller_pc, uint64_t timeout_us,
+                                                  LiftDiagWaitKind kind, int signaled,
+                                                  int timedout, uint64_t ticks) {
+    (void)caller_pc; (void)timeout_us; (void)kind;
+    (void)signaled; (void)timedout; (void)ticks;
+}
+static inline void lift_diag_main_cpu_set_one_frame_thread_lag_ini(int val) { (void)val; }
 static inline int lift_diag_main_cpu_dump(const char *json_path,
                                           void (*log_fn)(const char *)) {
     (void)json_path; (void)log_fn;

@@ -52,6 +52,22 @@ static int resolution_equal(ResolutionString s,const char *a) {
     for(size_t i=0;i<n;i++)if(s.p[i*step]!=(uint8_t)a[i] || (s.wide && s.p[i*step+1]))return 0;
     return 1;
 }
+static int g_one_frame_thread_lag_ini = -1;
+static int resolution_equal_ci(ResolutionString s,const char *a) {
+    size_t n=0;while(a[n])n++;
+    unsigned step=s.wide?2:1;
+    if(s.bytes!=(n+1)*step)return 0;
+    for(size_t i=0;i<n;i++) {
+        uint8_t sc=s.p[i*step], ac=(uint8_t)a[i];
+        if(sc>='A'&&sc<='Z')sc+=32;
+        if(ac>='A'&&ac<='Z')ac+=32;
+        if(sc!=ac || (s.wide && s.p[i*step+1]))return 0;
+    }
+    return 1;
+}
+static int resolution_one_frame_thread_lag_ini(void) {
+    return __atomic_load_n(&g_one_frame_thread_lag_ini,__ATOMIC_ACQUIRE);
+}
 static int resolution_emit_string(ResolutionCodec *c,ResolutionString s,const char *replacement) {
     if(!replacement)return resolution_copy(c,s.p-4,s.bytes+4);
     size_t n=0;while(replacement[n])n++;
@@ -71,6 +87,7 @@ static int resolution_rewrite(const uint8_t *src,size_t size,uint8_t *dst,size_t
     if(!src || !dst || size>LIFT_RESOLUTION_MAX)return 0;
     ResolutionCodec c={src,size,0,dst,cap,0,marker?*marker:(size_t)-1,(size_t)-1};
     uint32_t nf,ns,np;unsigned engine=0,system=0,dynamic=0,seen=0;
+    int lag_ini=-1;
     if(!resolution_count(&c,&nf,17) || nf!=17)return 0;
     for(uint32_t f=0;f<nf;f++) {
         ResolutionString file;
@@ -86,6 +103,11 @@ static int resolution_rewrite(const uint8_t *src,size_t size,uint8_t *dst,size_t
             for(uint32_t k=0;k<np;k++) {
                 ResolutionString key,value;const char *replace=0,*expected=0;unsigned bit=0;
                 if(!resolution_string(&c,&key) || !resolution_emit_string(&c,key,0) || !resolution_string(&c,&value))return 0;
+                if(sys && resolution_equal(key,"OneFrameThreadLag")) {
+                    if(resolution_equal_ci(value,"TRUE") || resolution_equal(value,"1")) lag_ini=1;
+                    else if(resolution_equal_ci(value,"FALSE") || resolution_equal(value,"0")) lag_ini=0;
+                    else lag_ini=-1;
+                }
                 if(sys && resolution_equal(key,"ResX")){bit=1;expected="1920";}
                 if(sys && resolution_equal(key,"ResY")){bit=2;expected="1080";}
                 if(sys && resolution_equal(key,"ScreenPercentage")){bit=4;expected="100.000000";}
@@ -98,6 +120,7 @@ static int resolution_rewrite(const uint8_t *src,size_t size,uint8_t *dst,size_t
         }
     }
     if(c.pos!=size || engine!=1 || system!=1 || dynamic!=1 || seen!=63)return 0;
+    __atomic_store_n(&g_one_frame_thread_lag_ini,lag_ini,__ATOMIC_RELEASE);
     *out_size=c.out;if(marker)*marker=c.marker_out;return 1;
 }
 #endif
