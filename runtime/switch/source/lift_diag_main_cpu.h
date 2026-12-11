@@ -13,6 +13,17 @@
 #define LIFT_DIAG_INDIRECT_SAMPLE_MASK 255u
 #endif
 
+#ifndef LIFT_DIAG_MEMCPY_HIST
+#define LIFT_DIAG_MEMCPY_HIST 0
+#endif
+
+#if LIFT_DIAG_MEMCPY_HIST
+#define LIFT_DIAG_MEMCPY_BUCKET_COUNT 6u
+#define LIFT_DIAG_MEMCPY_CALLER_CAP 256u
+#define LIFT_DIAG_MEMCPY_TOP_K 8u
+#define LIFT_DIAG_MEMCPY_SAMPLE_MASK 63u
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -123,6 +134,39 @@ static inline int lift_diag_t21_cpu_dump(const char *json_path,
 }
 
 #endif /* LIFT_DIAG_MAIN_CPU */
+
+#if LIFT_DIAG_MEMCPY_HIST
+typedef struct LiftDiagMemcpyBucket {
+    uint64_t calls;
+    uint64_t bytes;
+    uint64_t gpu_arena_calls;
+} LiftDiagMemcpyBucket;
+
+typedef struct LiftDiagMemcpyCaller {
+    uint64_t caller_pc;
+    uint64_t calls;
+    uint64_t bytes;
+    uint64_t gpu_arena_calls;
+} LiftDiagMemcpyCaller;
+
+typedef struct LiftDiagMemcpyHist {
+    uint32_t seen_reset_seq;
+    uint64_t total_calls;
+    uint64_t total_bytes;
+    uint64_t total_gpu_arena_calls;
+    uint64_t sampled_calls;
+    uint64_t copy_ticks;
+    uint64_t inval_ticks;
+    uint64_t caller_overflow_calls;
+    uint64_t caller_overflow_bytes;
+    LiftDiagMemcpyBucket buckets[LIFT_DIAG_MEMCPY_BUCKET_COUNT];
+    LiftDiagMemcpyCaller callers[LIFT_DIAG_MEMCPY_CALLER_CAP];
+} LiftDiagMemcpyHist;
+
+int lift_diag_memcpy_hist_snapshot(int tidx, uint32_t expected_seq,
+                                   LiftDiagMemcpyHist *out);
+void lift_diag_memcpy_hist_detach_tls(void);
+#endif
 
 #ifdef __cplusplus
 }

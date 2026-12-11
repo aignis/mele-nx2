@@ -21,6 +21,9 @@ extern void lift_render_flip_at(int32_t,int64_t,uint64_t);
 extern void lift_render_flip_at_gen(int32_t,int64_t,uint64_t,uint64_t) __attribute__((weak));
 #include "lift_overlap.inc"
 #include "lift_main_waits.h"
+#if defined(LIFT_VC_INVAL_TLS_COALESCE) && LIFT_VC_INVAL_TLS_COALESCE
+#include "lift_videocore_invalidate.h"
+#endif
 #if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
 #include "lift_main_waits.inc"
 #endif
@@ -194,6 +197,9 @@ void lift_async_present_drain(void){
 extern int lift_vc_drain_cp(void) __attribute__((weak));
 void lift_async_present_drain_all(void){
  /* Drain async present worker first, then wait on any queued CP submits/idle. */
+#if defined(LIFT_VC_INVAL_TLS_COALESCE) && LIFT_VC_INVAL_TLS_COALESCE
+ lift_vc_invalidate_tls_flush_safe();
+#endif
  if(LIFT_EXPERIMENT_ASYNC_PRESENT)lift_async_present_drain();
  if(lift_vc_drain_cp)lift_vc_drain_cp();
 }

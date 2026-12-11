@@ -4,6 +4,9 @@
 #include "lift_videocore_bridge.h"
 #include "lift_render_job.h"
 #include "lift_vc_profile.h"
+#if defined(LIFT_VC_INVAL_TLS_COALESCE) && LIFT_VC_INVAL_TLS_COALESCE
+#include "lift_videocore_invalidate.h"
+#endif
 static void stage_clear(void);
 #include <stdlib.h>
 #include <malloc.h>
@@ -141,6 +144,9 @@ int lift_vc_bridge_capture_submit(const char *name,const uint64_t *a,const uint8
     if (!name || !a) { fprintf(stderr,"LIFT_VC_CAPTURE_INVALID arguments\n"); return -1; }
     int work=!strcmp(name,"sceGnmSubmitCommandBuffersForWorkload") || !strcmp(name,"sceGnmSubmitAndFlipCommandBuffersForWorkload");
     if (!work && strcmp(name,"sceGnmSubmitCommandBuffers") && strcmp(name,"sceGnmSubmitAndFlipCommandBuffers")) return 0;
+#if defined(LIFT_VC_INVAL_TLS_COALESCE) && LIFT_VC_INVAL_TLS_COALESCE
+    lift_vc_invalidate_tls_flush_safe();
+#endif
     LOCK();
     if (!__atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE)) { UNLOCK(); return 0; }
     uint64_t count=work?a[4]:a[5], da=work?a[3]:a[4], ds=work?a[2]:a[3], ca=work?a[10]:a[2], cs=work?a[11]:a[10];

@@ -27,6 +27,9 @@ extern void me1_time_yield(uint64_t);
 #if defined(LIFT_DIAG_MAIN_CPU) && LIFT_DIAG_MAIN_CPU
 #include "lift_diag_main_cpu.h"
 #endif
+#if defined(LIFT_VC_INVAL_TLS_COALESCE) && LIFT_VC_INVAL_TLS_COALESCE
+#include "lift_videocore_invalidate.h"
+#endif
 #if defined(LIFT_DIAG_OVERLAP) && LIFT_DIAG_OVERLAP
 #include "lift_main_waits.h"
 #define MW_SCOPE(v) LiftMainWaitsScope v = {0}
@@ -1625,6 +1628,9 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
     {   /* P-D38: libSceGnmDriver - gnm/gnm_driver.c */
         extern int me1_gnm_dispatch(const char *, const uint64_t *, uint64_t *);
         uint64_t gret;
+#if defined(LIFT_VC_INVAL_TLS_COALESCE) && LIFT_VC_INVAL_TLS_COALESCE
+        if (name[0] == 's' && (name[3] == 'G' || name[3] == 'V')) lift_vc_invalidate_tls_flush_safe();
+#endif
         if (name[0] == 's' && (name[3] == 'G' || name[3] == 'V') && me1_gnm_dispatch(name, a, &gret)) return gret;
     }
 #endif
@@ -4718,6 +4724,9 @@ uint64_t hle_dispatch_route(const char *name,const uint64_t *args,LiftHleResult 
 #endif
  /* Drain async present and in-flight CP before acquiring HLE service locks. */
  if(is_cp_drain_op(op)) {
+#if defined(LIFT_VC_INVAL_TLS_COALESCE) && LIFT_VC_INVAL_TLS_COALESCE
+  lift_vc_invalidate_tls_flush_safe();
+#endif
   lift_sync_assert_unlocked();
   if(lift_async_present_drain_all) lift_async_present_drain_all();
   else if(lift_vc_drain_cp) lift_vc_drain_cp();
