@@ -179,8 +179,8 @@ class TestBancoTanda(unittest.TestCase):
                 [
                     "/switch/ctrl-ME1.nro",
                     "/switch/cand-ME1.nro",
-                    "/switch/ctrl-ME1.nro",
                     "/switch/cand-ME1.nro",
+                    "/switch/ctrl-ME1.nro",
                 ],
             )
 
@@ -196,7 +196,15 @@ class TestBancoTanda(unittest.TestCase):
 
             def fake_run_sw2(cli_args, host, port, timeout):
                 ftp_calls.append(cli_args)
-                if cli_args[0] == "get":
+                if cli_args[0] == "get" and cli_args[1] == tanda.REMOTE_SAVEDATA_ROOT:
+                    backup_dir = Path(cli_args[2])
+                    backup_dir.mkdir(parents=True, exist_ok=True)
+                    (backup_dir / "save0.dat").write_bytes(b"SAVEDATA")
+                    (backup_dir / "manifest.sha256.json").write_text(
+                        json.dumps({"complete": True, "file_count": 1, "total_bytes": 8}),
+                        encoding="utf-8",
+                    )
+                elif cli_args[0] == "get":
                     out_dir = Path(cli_args[2])
                     bid = cli_args[4]
                     sess = cli_args[6]
@@ -215,11 +223,12 @@ class TestBancoTanda(unittest.TestCase):
             resumen_seq = iter([
                 "",
                 "INICIO total=4 self=/switch/tanda_launcher.nro\nLAUNCH [1/4] /switch/ctrl-ME1.nro\nDONE [1/4] /switch/ctrl-ME1.nro last_rc=0x0\n",
-                "INICIO total=4 self=/switch/tanda_launcher.nro\nLAUNCH [1/4] /switch/ctrl-ME1.nro\nDONE [1/4] /switch/ctrl-ME1.nro last_rc=0x0\nLAUNCH [2/4] /switch/cand-ME1.nro\nDONE [2/4] /switch/cand-ME1.nro last_rc=0x0\nDONE [3/4] /switch/ctrl-ME1.nro last_rc=0x0\nDONE [4/4] /switch/cand-ME1.nro last_rc=0x0\nTANDA_COMPLETADA total=4\n",
+                "INICIO total=4 self=/switch/tanda_launcher.nro\nLAUNCH [1/4] /switch/ctrl-ME1.nro\nDONE [1/4] /switch/ctrl-ME1.nro last_rc=0x0\nLAUNCH [2/4] /switch/cand-ME1.nro\nDONE [2/4] /switch/cand-ME1.nro last_rc=0x0\nDONE [3/4] /switch/cand-ME1.nro last_rc=0x0\nDONE [4/4] /switch/ctrl-ME1.nro last_rc=0x0\nTANDA_COMPLETADA total=4\n",
             ])
 
             with (
                 mock.patch.object(tanda.load_sw2_ftp(), "ftp_connect", return_value=FakeFTP()),
+                mock.patch.object(tanda, "_remote_tree_has_files", return_value=True),
                 mock.patch.object(tanda, "remote_matches_nro", side_effect=[True, False]),
                 mock.patch.object(tanda, "list_remote_sessions", side_effect=[["old_s0"], [], ["new_c1"], ["new_b1"]]),
                 mock.patch.object(tanda, "run_sw2_ftp", side_effect=fake_run_sw2),
@@ -247,6 +256,12 @@ class TestBancoTanda(unittest.TestCase):
             self.assertIn(tanda.REMOTE_LISTA, put_targets)
             self.assertIn(tanda.REMOTE_ESTADO, put_targets)
             self.assertIn(tanda.REMOTE_RESUMEN, put_targets)
+            self.assertIn(tanda.REMOTE_GO_FLAG, put_targets)
+            self.assertEqual(put_targets[-1], tanda.REMOTE_GO_FLAG)
+            self.assertEqual(ftp_calls[0][:2], ["get", tanda.REMOTE_SAVEDATA_ROOT])
+            meta_loaded = json.loads((out_root / "demo" / "tanda-meta.json").read_text(encoding="utf-8"))
+            self.assertEqual(meta_loaded["savedata_backup"]["status"], "ok")
+            self.assertTrue(meta_loaded["go_flag"])
             self.assertTrue(any(c[0] == "archive-batch" for c in ftp_calls))
             self.assertTrue(any(c[0] == "rmd-empty" for c in ftp_calls))
             verdict_text = (out_root / "demo" / "veredicto.txt").read_text(encoding="utf-8")
@@ -311,6 +326,135 @@ class TestBancoTanda(unittest.TestCase):
         p4 = tanda.parse_tanda_progress(r2, "INDEX=2\nCURRENT=\nSTATUS=COMPLETED\n", 2)
         self.assertEqual(p4["completed"], 2)
         self.assertTrue(p4["finished"])
+
+    def test_ppm_revision_negro_rosa_distinto_y_ok(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            p_ok = root / "ok.ppm"
+            p_negro = root / "negro.ppm"
+            p_rosa = root / "rosa.ppm"
+            p_magenta = root / "magenta.ppm"
+            write_ppm_p6(p_ok, 8, 8, (60, 80, 100))
+            write_ppm_p6(p_negro, 8, 8, (2, 3, 1))
+            write_ppm_p6(p_rosa, 8, 8, (255, 105, 180))
+            write_ppm_p6(p_magenta, 8, 8, (255, 0, 255))
+
+            self.assertEqual(tanda.inspect_ppm_p6(p_ok)["status"], "OK")
+            info_negro = tanda.inspect_ppm_p6(p_negro)
+            self.assertTrue(info_negro["is_black"])
+            self.assertIn("REVISAR (", info_negro["status"])
+            self.assertIn("negra", info_negro["status"])
+
+            info_rosa = tanda.inspect_ppm_p6(p_rosa)
+            self.assertTrue(info_rosa["is_magenta"])
+            self.assertIn("rosa/magenta", info_rosa["status"])
+
+            info_mag = tanda.inspect_ppm_p6(p_magenta)
+            self.assertTrue(info_mag["is_magenta"])
+            self.assertIn("rosa/magenta", info_mag["status"])
+
+            base = root / "tanda_ppm"
+            ppms_ctrl = {20: (60, 80, 100), 40: (70, 90, 110), 55: (80, 100, 120)}
+            ppms_ok = {20: (61, 80, 100), 40: (70, 91, 110), 55: (80, 100, 121)}
+            ppms_black = {20: (0, 0, 0), 40: (70, 90, 110), 55: (80, 100, 120)}
+            ppms_pink = {20: (60, 80, 100), 40: (255, 0, 255), 55: (80, 100, 120)}
+            ppms_diff = {20: (60, 80, 100), 40: (200, 200, 200), 55: (80, 100, 120)}
+
+            write_synthetic_run(base / "00_control" / "r1", "ctrl", "r1", 100.0, ppms=ppms_ctrl)
+            write_synthetic_run(base / "01_ok" / "r1", "ok", "r1", 98.0, ppms=ppms_ok)
+            write_synthetic_run(base / "02_negro" / "r1", "negro", "r1", 98.0, ppms=ppms_black)
+            write_synthetic_run(base / "03_rosa" / "r1", "rosa", "r1", 98.0, ppms=ppms_pink)
+            write_synthetic_run(base / "04_distinto" / "r1", "dist", "r1", 98.0, ppms=ppms_diff)
+
+            rc = tanda.main(["--solo-juzgar", str(base)])
+            self.assertEqual(rc, 1)
+            lines = (base / "veredicto.txt").read_text(encoding="utf-8").splitlines()
+            self.assertEqual(len(lines), 5)
+            self.assertIn("capturas=OK", lines[0])
+            self.assertIn("capturas=OK", lines[1])
+            self.assertIn("capturas=REVISAR (", lines[2])
+            self.assertIn("negra", lines[2])
+            self.assertIn("capturas=REVISAR (", lines[3])
+            self.assertIn("rosa/magenta", lines[3])
+            self.assertIn("capturas=REVISAR (", lines[4])
+            self.assertIn("distinta del control", lines[4])
+
+    def test_validacion_max_6_nros_y_control_inicio_fin(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            nros = []
+            for idx in range(5):
+                p = root / f"nro{idx}-ME1.nro"
+                make_fake_nro(p, f"{idx:032x}")
+                nros.append(p)
+
+            specs_ok = tanda.inspect_nros(nros[:3], "tanda")
+            lines_ok = tanda.build_lista_lines(specs_ok, "tanda", reps=2)
+            self.assertEqual(len(lines_ok), 6)
+            self.assertEqual(lines_ok[0], "/switch/nro0-ME1.nro")
+            self.assertEqual(lines_ok[-1], "/switch/nro0-ME1.nro")
+
+            specs_too_many = tanda.inspect_nros(nros[:4], "tanda")
+            with self.assertRaises(ValueError):
+                tanda.build_lista_lines(specs_too_many, "tanda", reps=2)
+
+            lines_override = tanda.build_lista_lines(specs_too_many, "tanda", reps=2, max_nros=8)
+            self.assertEqual(len(lines_override), 8)
+            self.assertEqual(lines_override[0], "/switch/nro0-ME1.nro")
+            self.assertEqual(lines_override[-1], "/switch/nro0-ME1.nro")
+
+            with self.assertRaises(ValueError):
+                tanda.validate_tanda_lista(
+                    ["/switch/nro0-ME1.nro", "/switch/nro1-ME1.nro"],
+                    "/switch/nro0-ME1.nro",
+                    "tanda",
+                )
+
+    def test_preparar_go_flag_y_savedata_sin_borrar(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctrl = root / "ctrl-ME1.nro"
+            cand = root / "cand-ME1.nro"
+            make_fake_nro(ctrl, "00000000000000000000000000000001")
+            make_fake_nro(cand, "00000000000000000000000000000002")
+            specs = tanda.inspect_nros([ctrl, cand], "tanda")
+            out_dir = root / "out" / "t_go"
+            ftp_calls: list[list[str]] = []
+
+            class FakeFTP:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_a):
+                    return False
+
+            def fake_run_sw2(cli_args, host, port, timeout):
+                ftp_calls.append(cli_args)
+                return mock.MagicMock(returncode=0, stdout="", stderr="")
+
+            with (
+                mock.patch.object(tanda.load_sw2_ftp(), "ftp_connect", return_value=FakeFTP()),
+                mock.patch.object(tanda, "_remote_tree_has_files", return_value=False),
+                mock.patch.object(tanda, "remote_matches_nro", return_value=True),
+                mock.patch.object(tanda, "list_remote_sessions", return_value=[]),
+                mock.patch.object(tanda, "run_sw2_ftp", side_effect=fake_run_sw2),
+            ):
+                meta = tanda.preparar(
+                    tanda_name="t_go",
+                    specs=specs,
+                    modo="tanda",
+                    reps=1,
+                    out_dir=out_dir,
+                    host="127.0.0.1",
+                    port=5000,
+                    timeout=5.0,
+                    send_go_flag=False,
+                )
+
+            self.assertEqual(meta["savedata_backup"]["status"], "empty_or_missing")
+            self.assertEqual(meta["lista"], ["/switch/ctrl-ME1.nro", "/switch/cand-ME1.nro", "/switch/ctrl-ME1.nro"])
+            self.assertFalse(any(c[0] == "put" and c[2] == tanda.REMOTE_GO_FLAG for c in ftp_calls))
+            self.assertFalse(any(c[0] in ("archive", "archive-batch", "rmd-empty", "rename") for c in ftp_calls))
 
 
 if __name__ == "__main__":

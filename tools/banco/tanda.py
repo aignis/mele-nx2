@@ -32,18 +32,28 @@ POLL_INTERVAL_S = 30.0
 DEFAULT_TIMEOUT_NRO_S = 300.0      # 5 min sin avance => CUELGUE
 STARTUP_MAX_S = 60.0               # frames > 0 antes de 60 s => ARRANCA
 DEFAULT_REPS_TANDA = 2             # repeticiones por NRO en --modo tanda
+DEFAULT_MAX_TANDA_NROS = 6         # maximo por defecto de lanzamientos en lista.txt (#944)
 MIN_MS_PUB_NOISE_FLOOR = 1.0       # suelo minimo de ruido en ms/pub
 NOISE_SIGMA_MULT = 2.0             # multiplicador sobre dispersion del control
 PPM_CHANNEL_TOL = 8                # tolerancia por canal RGB (0..255)
 PPM_MAX_MAE = 3.0                  # MAE maximo antes de REVISAR IMAGEN
 PPM_MAX_DIFF_PCT = 1.0             # % maximo de pixeles > tolerancia
+PPM_BLACK_CHANNEL_MAX = 8          # RGB <= 8 considerado negro
+PPM_BLACK_MIN_PCT = 98.0           # >= 98% pixeles negros => captura negra
+PPM_MAGENTA_R_MIN = 140            # umbrales RGB para rosa/magenta corrupto
+PPM_MAGENTA_B_MIN = 110
+PPM_MAGENTA_G_MAX = 140
+PPM_MAGENTA_DOMINANCE = 50         # R-G y B-G minimos para rosa/magenta
+PPM_MAGENTA_MIN_PCT = 20.0         # >= 20% pixeles rosa/magenta => revisar
 PPM_CAPTURE_SECONDS = (20, 40, 55) # instantes esperados de captura PPM P6
 
 REMOTE_TANDA_DIR = "/switch/tanda"
 REMOTE_LISTA = f"{REMOTE_TANDA_DIR}/lista.txt"
 REMOTE_ESTADO = f"{REMOTE_TANDA_DIR}/estado.txt"
 REMOTE_RESUMEN = f"{REMOTE_TANDA_DIR}/resumen.txt"
+REMOTE_GO_FLAG = f"{REMOTE_TANDA_DIR}/go.flag"
 REMOTE_RUNS_ROOT = "/me1/runs"
+REMOTE_SAVEDATA_ROOT = "/me1/savedata"  # sdmc:/me1/savedata en runtime/switch/savedata/lift_savedata.c
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SW2_FTP_PATH = REPO_ROOT / "tools" / "sw2_ftp"
@@ -127,6 +137,7 @@ class NroVerdict:
     low1_ms: float | None
     imagen: str
     needs_review: bool
+    capturas: str = "SIN_CAPTURAS"
 
 
 def read_nro_build_id(nro_path: Path) -> str:
@@ -166,16 +177,43 @@ def inspect_nros(paths: list[Path], modo: str) -> list[NroSpec]:
     return specs
 
 
-def build_lista_lines(specs: list[NroSpec], modo: str, reps: int) -> list[str]:
-    """Genera las rutas /switch/<nro> por linea para lista.txt."""
+def validate_tanda_lista(
+    lines: list[str],
+    control_remote: str,
+    modo: str,
+    max_nros: int | None = DEFAULT_MAX_TANDA_NROS,
+) -> None:
+    """Valida limite de NROs por defecto (<=6) y control al inicio y final (#944)."""
+    if not lines:
+        raise ValueError("lista.txt no puede estar vacia")
+    if max_nros is not None and max_nros > 0 and len(lines) > max_nros:
+        raise ValueError(
+            f"La tanda tiene {len(lines)} NROs, supera el limite por defecto de {max_nros} (#944); "
+            "reduce candidatos/reps o usa --max-nros"
+        )
+    if modo == "tanda" and (lines[0] != control_remote or lines[-1] != control_remote):
+        raise ValueError("En --modo tanda el control debe ir al inicio y al final de lista.txt (#944)")
+
+
+def build_lista_lines(
+    specs: list[NroSpec],
+    modo: str,
+    reps: int,
+    max_nros: int | None = DEFAULT_MAX_TANDA_NROS,
+) -> list[str]:
+    """Genera las rutas /switch/<nro> para lista.txt con control al inicio y final."""
+    ctrl = specs[0].remote_path
     if modo == "humo":
-        return [specs[0].remote_path]
-    if reps < 1:
-        raise ValueError("--reps debe ser >= 1")
-    lines: list[str] = []
-    for _ in range(reps):
-        for spec in specs:
-            lines.append(spec.remote_path)
+        lines = [ctrl]
+    else:
+        if reps < 1:
+            raise ValueError("--reps debe ser >= 1")
+        cands = [s.remote_path for s in specs[1:]]
+        if cands:
+            lines = [ctrl] + (cands * reps) + [ctrl]
+        else:
+            lines = [ctrl] * reps
+    validate_tanda_lista(lines, ctrl, modo, max_nros=max_nros)
     return lines
 
 
@@ -200,6 +238,66 @@ def list_remote_sessions(ftp: ftplib.FTP, build_id: str) -> list[str]:
     return sorted(e["name"] for e in entries if e.get("directory"))
 
 
+def _remote_tree_has_files(ftp: ftplib.FTP, remote_dir: str) -> bool:
+    """Comprueba de forma no destructiva si existe algun fichero bajo remote_dir."""
+    sw2 = load_sw2_ftp()
+    try:
+        entries = sw2.directory_entries(ftp, remote_dir)
+    except (ftplib.error_perm, OSError, EOFError):
+        return False
+    for entry in entries:
+        if not entry.get("directory"):
+            return True
+        child = posixpath.join(remote_dir, entry["name"])
+        if _remote_tree_has_files(ftp, child):
+            return True
+    return False
+
+
+def backup_savedata(
+    out_dir: Path,
+    host: str,
+    port: int,
+    timeout: float,
+    remote_root: str = REMOTE_SAVEDATA_ROOT,
+) -> dict:
+    """Hace copia de seguridad de /me1/savedata antes de la tanda sin borrar nada."""
+    sw2 = load_sw2_ftp()
+    backup_dir = out_dir / "savedata-backup"
+    if backup_dir.exists() and any(backup_dir.iterdir()):
+        backup_dir = out_dir / f"savedata-backup-{int(time.time())}"
+
+    with sw2.ftp_connect(host, port, timeout) as ftp:
+        has_files = _remote_tree_has_files(ftp, remote_root)
+
+    if not has_files:
+        print(f"Savedata remoto {remote_root} vacio o inexistente; copia omitida sin cambios.")
+        return {
+            "status": "empty_or_missing",
+            "remote": remote_root,
+            "backup_dir": str(backup_dir),
+            "file_count": 0,
+            "total_bytes": 0,
+        }
+
+    print(f"Respaldando {remote_root} -> {backup_dir} via sw2_ftp get...")
+    run_sw2_ftp(["get", remote_root, str(backup_dir)], host, port, timeout)
+    manifest_path = backup_dir / "manifest.sha256.json"
+    if not manifest_path.is_file():
+        raise RuntimeError(f"Copia de savedata sin manifiesto: {manifest_path}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not manifest.get("complete"):
+        raise RuntimeError(f"Copia de savedata incompleta en {backup_dir}")
+    return {
+        "status": "ok",
+        "remote": remote_root,
+        "backup_dir": str(backup_dir),
+        "file_count": int(manifest.get("file_count", 0)),
+        "total_bytes": int(manifest.get("total_bytes", 0)),
+        "manifest": str(manifest_path),
+    }
+
+
 def preparar(
     tanda_name: str,
     specs: list[NroSpec],
@@ -209,12 +307,22 @@ def preparar(
     host: str,
     port: int,
     timeout: float,
+    max_nros: int | None = DEFAULT_MAX_TANDA_NROS,
+    send_go_flag: bool = True,
+    backup_save: bool = True,
 ) -> dict:
-    """Verifica/sube NROs faltantes, lista.txt y reinicia estado/resumen."""
+    """Respalda savedata, verifica/sube NROs, lista.txt, estado/resumen y go.flag."""
     sw2 = load_sw2_ftp()
+    lista_lines = build_lista_lines(specs, modo, reps, max_nros=max_nros)
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp_dir = out_dir / ".tanda-tmp"
     tmp_dir.mkdir(parents=True, exist_ok=True)
+
+    save_backup = (
+        backup_savedata(out_dir, host, port, timeout)
+        if backup_save
+        else {"status": "skipped", "remote": REMOTE_SAVEDATA_ROOT, "file_count": 0, "total_bytes": 0}
+    )
 
     pre_sessions: dict[str, list[str]] = {}
     need_upload: list[NroSpec] = []
@@ -235,7 +343,6 @@ def preparar(
             host, port, timeout,
         )
 
-    lista_lines = build_lista_lines(specs, modo, reps)
     lista_local = tmp_dir / "lista.txt"
     estado_local = tmp_dir / "estado.txt"
     resumen_local = tmp_dir / "resumen.txt"
@@ -250,10 +357,18 @@ def preparar(
     ):
         run_sw2_ftp(["put", str(local_f), remote_f], host, port, timeout)
 
+    if send_go_flag:
+        go_local = tmp_dir / "go.flag"
+        go_local.write_text(f"tanda={tanda_name}\n", encoding="utf-8")
+        run_sw2_ftp(["put", str(go_local), REMOTE_GO_FLAG], host, port, timeout)
+
     meta = {
         "tanda": tanda_name,
         "modo": modo,
         "reps": 1 if modo == "humo" else reps,
+        "max_nros": max_nros,
+        "go_flag": send_go_flag,
+        "savedata_backup": save_backup,
         "lista": lista_lines,
         "pre_sessions": pre_sessions,
         "nros": [
@@ -719,24 +834,90 @@ def _pick_representative_ppms(runs: list[RunMetrics]) -> dict[int, Path]:
     return merged
 
 
-def _judge_images(ctrl_ppms: dict[int, Path], cand_ppms: dict[int, Path], is_control: bool) -> tuple[str, bool]:
-    if is_control:
-        return ("IMAGEN_OK" if ctrl_ppms else "SIN_CAPTURAS"), False
-    shared_secs = [sec for sec in PPM_CAPTURE_SECONDS if sec in ctrl_ppms and sec in cand_ppms]
-    if not shared_secs:
-        return "SIN_CAPTURAS", False
+def inspect_ppm_p6(path: Path) -> dict:
+    """Evalua una captura PPM P6 en Python puro (negra o rosa/magenta)."""
+    w, h, buf = read_ppm_p6(path)
+    total_pixels = w * h
+    black_pixels = 0
+    magenta_pixels = 0
+    for r, g, b in zip(buf[0::3], buf[1::3], buf[2::3]):
+        if r <= PPM_BLACK_CHANNEL_MAX and g <= PPM_BLACK_CHANNEL_MAX and b <= PPM_BLACK_CHANNEL_MAX:
+            black_pixels += 1
+        elif (
+            r >= PPM_MAGENTA_R_MIN
+            and b >= PPM_MAGENTA_B_MIN
+            and g <= PPM_MAGENTA_G_MAX
+            and (r - g) >= PPM_MAGENTA_DOMINANCE
+            and (b - g) >= PPM_MAGENTA_DOMINANCE
+        ):
+            magenta_pixels += 1
+    black_pct = (100.0 * black_pixels) / total_pixels
+    magenta_pct = (100.0 * magenta_pixels) / total_pixels
+    is_black = black_pct >= PPM_BLACK_MIN_PCT
+    is_magenta = magenta_pct >= PPM_MAGENTA_MIN_PCT
+    reasons: list[str] = []
+    if is_black:
+        reasons.append(f"negra {black_pct:.1f}%")
+    if is_magenta:
+        reasons.append(f"rosa/magenta {magenta_pct:.1f}%")
+    return {
+        "width": w,
+        "height": h,
+        "black_pct": black_pct,
+        "magenta_pct": magenta_pct,
+        "is_black": is_black,
+        "is_magenta": is_magenta,
+        "reasons": reasons,
+        "status": f"REVISAR ({', '.join(reasons)})" if reasons else "OK",
+    }
+
+
+def _judge_images(
+    ctrl_ppms: dict[int, Path],
+    cand_ppms: dict[int, Path],
+    is_control: bool,
+) -> tuple[str, bool, str]:
+    """Revisa PPMs P6 (negra, rosa/magenta y diferencia vs control) devolviendo etiqueta, alerta y resumen."""
+    if not cand_ppms:
+        return "SIN_CAPTURAS", False, "SIN_CAPTURAS"
+
     bad_notes: list[str] = []
-    for sec in shared_secs:
-        c_path, b_path = ctrl_ppms[sec], cand_ppms[sec]
-        mae, diff_pct, dim_err = compare_ppm_p6(c_path, b_path)
-        if dim_err or mae > PPM_MAX_MAE or diff_pct > PPM_MAX_DIFF_PCT:
-            bad_notes.append(f"{sec}s(mae={mae:.2f},diff={diff_pct:.2f}%:{c_path} vs {b_path})")
+    review_reasons: list[str] = []
+
+    for sec in sorted(cand_ppms):
+        path = cand_ppms[sec]
+        info = inspect_ppm_p6(path)
+        if info["reasons"]:
+            motivo = ", ".join(info["reasons"])
+            review_reasons.append(f"{sec}s {motivo}:{path.name}")
+            bad_notes.append(f"{sec}s({motivo}:{path})")
+
+    shared_secs: list[int] = []
+    if not is_control:
+        shared_secs = [sec for sec in PPM_CAPTURE_SECONDS if sec in ctrl_ppms and sec in cand_ppms]
+        for sec in shared_secs:
+            c_path, b_path = ctrl_ppms[sec], cand_ppms[sec]
+            mae, diff_pct, dim_err = compare_ppm_p6(c_path, b_path)
+            if dim_err or mae > PPM_MAX_MAE or diff_pct > PPM_MAX_DIFF_PCT:
+                kind = "tamano distinto" if dim_err else "distinta del control"
+                review_reasons.append(f"{sec}s {kind} mae={mae:.2f} diff={diff_pct:.2f}%:{b_path.name}")
+                bad_notes.append(f"{sec}s({kind},mae={mae:.2f},diff={diff_pct:.2f}%:{c_path} vs {b_path})")
+
     if bad_notes:
-        return "REVISAR IMAGEN [" + "; ".join(bad_notes) + "]", True
+        return (
+            "REVISAR IMAGEN [" + "; ".join(bad_notes) + "]",
+            True,
+            "REVISAR (" + "; ".join(review_reasons) + ")",
+        )
+
+    if is_control:
+        return "IMAGEN_OK", False, "OK"
+    if not shared_secs:
+        return "SIN_CAPTURAS", False, "OK"
     missing = [f"{s}s" for s in PPM_CAPTURE_SECONDS if s not in shared_secs]
     if missing:
-        return f"IMAGEN_OK (SIN_CAPTURAS {','.join(missing)})", False
-    return "IMAGEN_OK", False
+        return f"IMAGEN_OK (SIN_CAPTURAS {','.join(missing)})", False, "OK"
+    return "IMAGEN_OK", False, "OK"
 
 
 def judge_directory(
@@ -781,7 +962,7 @@ def judge_directory(
         delta_ms = (ms_pub - ctrl_ms) if (ms_pub is not None and ctrl_ms is not None) else None
         delta_pct = (100.0 * delta_ms / ctrl_ms) if (delta_ms is not None and ctrl_ms) else None
 
-        img_lbl, img_bad = _judge_images(ctrl_ppms, _pick_representative_ppms(runs), g["is_control"])
+        img_lbl, img_bad, cap_lbl = _judge_images(ctrl_ppms, _pick_representative_ppms(runs), g["is_control"])
 
         if not arranca:
             estado = "CUELGUE"
@@ -816,6 +997,7 @@ def judge_directory(
                 low1_ms=round(low1_ms, 2) if low1_ms is not None else None,
                 imagen=img_lbl,
                 needs_review=needs_review,
+                capturas=cap_lbl,
             )
         )
 
@@ -837,7 +1019,7 @@ def format_verdict_line(v: NroVerdict) -> str:
     return (
         f"{v.name} | estado={v.estado} | arranca={v.arranca} | "
         f"ms_pub={ms_s} | fps={fps_s} | delta={delta_s} | "
-        f"low1={low1_s} | imagen={v.imagen}"
+        f"low1={low1_s} | imagen={v.imagen} | capturas={v.capturas}"
     )
 
 
@@ -851,6 +1033,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--tanda", help="Nombre de la tanda (salida en out/banco/<tanda>/)")
     p.add_argument("--modo", choices=("humo", "tanda"), default="tanda", help="humo (control x1) o tanda (control + candidatos xN)")
     p.add_argument("--reps", type=int, default=DEFAULT_REPS_TANDA, help=f"Repeticiones en --modo tanda (defecto: {DEFAULT_REPS_TANDA})")
+    p.add_argument("--max-nros", type=int, default=DEFAULT_MAX_TANDA_NROS, help=f"Limite de NROs en lista.txt (defecto: {DEFAULT_MAX_TANDA_NROS}, 0=sin limite)")
+    p.add_argument("--no-go-flag", action="store_true", help="No subir /switch/tanda/go.flag tras preparar la tanda")
+    p.add_argument("--sin-backup-save", action="store_true", help="Omitir copia de seguridad de /me1/savedata antes de la tanda")
     p.add_argument("--solo-juzgar", type=Path, help="Juzga runs locales en <dir> sin usar FTP")
     p.add_argument("--control", help="Nombre o build_id del control en --solo-juzgar")
     p.add_argument("--ruido-min", type=float, default=MIN_MS_PUB_NOISE_FLOOR, help=f"Suelo minimo de ruido ms/pub (defecto: {MIN_MS_PUB_NOISE_FLOOR})")
@@ -897,6 +1082,9 @@ def main(argv: list[str] | None = None) -> int:
         host=args.host,
         port=args.port,
         timeout=args.timeout,
+        max_nros=args.max_nros,
+        send_go_flag=not args.no_go_flag,
+        backup_save=not args.sin_backup_save,
     )
     wait_res = esperar(
         meta=meta,
