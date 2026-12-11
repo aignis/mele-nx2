@@ -122,7 +122,7 @@ def main():
         async_unit = a.variant in ('async', 'async-mw') and row.get('name') == 'lift_async_present_off.o'
         no_shader_import_unit = a.variant == 'no-shader-import' and row.get('name') == 'src__video_core__cache_storage.cpp.o'
         diag_f2_variant = a.variant == 'diag-f2'
-        diag_main_cpu_unit = a.variant in ('diag-main-cpu', 'async-mw', 'diag-f2') and path.name in ['lift_dispatch.c', 'sw_trampoline.S', 'lift_nro_io.c', 'lift_session.c']
+        diag_main_cpu_unit = a.variant in ('diag-main-cpu', 'async-mw', 'diag-f2') and path.name in ['lift_dispatch.c', 'sw_trampoline.S', 'lift_nro_io.c', 'lift_session.c', 'sw_libc_shims125.c']
         pc_sampler_unit = diag_f2_variant and path.name == 'runtime_lift.c'
         diag_f2_unit = diag_f2_variant and (diag_main_cpu_unit or pc_sampler_unit)
         present_trace_unit = a.present_trace and path.name in ['lift_videoout.c', 'lift_async_present.c', 'tile_manager.cpp']
