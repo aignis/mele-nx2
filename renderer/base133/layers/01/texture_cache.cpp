@@ -141,11 +141,19 @@ void TextureCache::MarkAsMaybeDirty(ImageId image_id, Image& image) {
 
 void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
     T8_CP_PROF_SCOPE(TextureCache_InvalidateMemory);
+#if T8_TEXCACHE_OPT
+    // Attribution: shadps4-emu/shadPS4 PR #5219 (author: raphaelthegreat, GPL-2.0-or-later)
+    std::shared_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
+#endif
     const auto pages_start = PageManager::GetPageAddr(addr);
     const auto pages_end = PageManager::GetNextPageAddr(addr + size - 1);
     bool touched = false;
     ForEachImageInRegion(pages_start, pages_end - pages_start, [&](ImageId image_id, Image& image) {
+#if T8_TEXCACHE_OPT
+        std::scoped_lock img_lock{image.mutex};
+#endif
         touched = true;
         const auto image_begin = image.info.guest_address;
         const auto image_end = image.info.guest_address + image.info.guest_size;
@@ -181,13 +189,20 @@ void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     // The existing backend publishes completed flips; preserve its object and ABI.
     LiftVcProfile profile{};
     T8::Profile::snapshots.Read(profile);
+#if T8_TEXCACHE_OPT
+    std::shared_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
+#endif
     if (t450_gpu_dirty_frame.load(std::memory_order_relaxed) != profile.frames) {
         t450_gpu_dirty_marks.store(0, std::memory_order_relaxed);
         t450_gpu_dirty_frame.store(profile.frames, std::memory_order_relaxed);
     }
     bool touched = false;
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
+#if T8_TEXCACHE_OPT
+        std::scoped_lock img_lock{image.mutex};
+#endif
         image.pending_uniform_stencil.reset();
         if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) return;
         t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
@@ -205,9 +220,16 @@ void TextureCache::MarkUniformStencilFill(VAddr addr, u64 size, u8 value) {
     if (size == 0) {
         return;
     }
+#if T8_TEXCACHE_OPT
+    std::shared_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
+#endif
     bool touched = false;
     ForEachImageInRegion(addr, size, [&](ImageId, Image& image) {
+#if T8_TEXCACHE_OPT
+        std::scoped_lock img_lock{image.mutex};
+#endif
         if (!GetAssociatedDepth(image)) {
             return;
         }
@@ -230,19 +252,33 @@ void TextureCache::ClearPendingUniformStencil(VAddr addr, u64 size) {
     if (size == 0) {
         return;
     }
+#if T8_TEXCACHE_OPT
+    std::shared_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
+#endif
     ForEachImageInRegion(addr, size, [&](ImageId, Image& image) {
+#if T8_TEXCACHE_OPT
+        std::scoped_lock img_lock{image.mutex};
+#endif
         image.pending_uniform_stencil.reset();
     });
 }
 
 void TextureCache::UnmapMemory(VAddr cpu_addr, size_t size) {
+#if T8_TEXCACHE_OPT
+    std::unique_lock lk{page_table_mutex};
+#else
     std::scoped_lock lk{mutex};
+#endif
 
-    ImageIds deleted_images;
+    ImageIdList deleted_images;
     ForEachImageInRegion(cpu_addr, size, [&](ImageId id, Image&) { deleted_images.push_back(id); });
     for (const ImageId id : deleted_images) {
         // TODO: Download image data back to host.
+#if T8_TEXCACHE_OPT
+        std::scoped_lock img_lock{slot_images[id].mutex};
+#endif
         FreeImage(id);
     }
 }
@@ -579,8 +615,12 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
     const auto& info = desc.info;
     ASSERT(info.guest_address != 0);
 
+#if T8_TEXCACHE_OPT
+    std::unique_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
-    ImageIds image_ids;
+#endif
+    ImageIdList image_ids;
     ForEachImageInRegion(info.guest_address, info.guest_size,
                          [&](ImageId image_id, Image& image) { image_ids.push_back(image_id); });
 
@@ -677,7 +717,7 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
 }
 
 ImageId TextureCache::FindImageFromRange(VAddr address, size_t size, bool ensure_valid) {
-    ImageIds image_ids;
+    ImageIdList image_ids;
     const auto collect = [&](ImageId image_id, Image& image) {
         if (ensure_valid && !image.SafeToDownload()) {
             return;
@@ -793,9 +833,16 @@ ImageView& TextureCache::FindDepthTarget(ImageId image_id, const ImageDesc& desc
 }
 
 bool TextureCache::HasGpuModifiedImageInRegion(VAddr addr, size_t size) {
+#if T8_TEXCACHE_OPT
+    std::shared_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
+#endif
     bool found = false;
     ForEachImageInRegion(addr, size, [&](ImageId, Image& img) {
+#if T8_TEXCACHE_OPT
+        std::scoped_lock img_lock{img.mutex};
+#endif
         if (True(img.flags & ImageFlagBits::GpuModified) &&
             True(img.flags & ImageFlagBits::GpuContentWritten) && img.Overlaps(addr, size)) {
             found = true;
@@ -1057,7 +1104,9 @@ vk::Sampler TextureCache::GetSampler(const AmdGpu::Sampler& sampler,
                                      AmdGpu::BorderColorBuffer border_color_base) {
     const u64 hash = XXH3_64bits(&sampler, sizeof(sampler));
 
+#if !T8_TEXCACHE_OPT
     std::scoped_lock lock{samplers_mutex};
+#endif
     const auto [it, new_sampler] = samplers.try_emplace(hash, instance, sampler, border_color_base);
     if (new_sampler) {
         samplers.at(hash).lru_id = sampler_lru_cache.Insert(hash, gc_tick);
@@ -1079,8 +1128,15 @@ void TextureCache::RegisterImage(ImageId image_id) {
     T32::image_bytes += Common::AlignUp(image.info.guest_size,1024);
     image.lru_id = lru_cache.Insert(image_id, gc_tick);
     image.lru_touched_tick = gc_tick;
+#if T8_TEXCACHE_OPT
+    ForEachPage(image.info.guest_address, image.info.guest_size,
+                [this, image_id, addr = image.info.guest_address, size = image.info.guest_size](u64 page) {
+                    page_table[page].push_back(PageTableEntry{image_id, addr, size});
+                });
+#else
     ForEachPage(image.info.guest_address, image.info.guest_size,
                 [this, image_id](u64 page) { page_table[page].push_back(image_id); });
+#endif
 }
 
 void TextureCache::UnregisterImage(ImageId image_id) {
@@ -1100,7 +1156,11 @@ void TextureCache::UnregisterImage(ImageId image_id) {
             return;
         }
         auto& image_ids = *page_it;
+#if T8_TEXCACHE_OPT
+        const auto vector_it = std::ranges::find(image_ids, image_id, &PageTableEntry::image_id);
+#else
         const auto vector_it = std::ranges::find(image_ids, image_id);
+#endif
         if (vector_it == image_ids.end()) {
             ASSERT_MSG(false, "Unregistering unregistered image in page=0x{:x}", page << PageShift);
             return;
@@ -1218,7 +1278,11 @@ void TextureCache::UntrackImageTail(ImageId image_id) {
 }
 
 void TextureCache::GarbageCollectImages() {
+#if T8_TEXCACHE_OPT
+    std::unique_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
+#endif
     const auto mode=T8::Diag::Get(T8_DIAG_GC);
     T514BudgetSnapshot budget{};
     const auto read_budget=[&] {
@@ -1305,7 +1369,9 @@ void TextureCache::GarbageCollectSamplers() {
     if (total_used_samplers < trigger_gc_samplers) {
         return;
     }
+#if !T8_TEXCACHE_OPT
     std::scoped_lock lock{samplers_mutex};
+#endif
     bool pressured = false;
     bool aggresive = false;
     u64 ticks_to_destroy = 0;
@@ -1531,11 +1597,19 @@ void TextureCache::MarkAsMaybeDirty(ImageId image_id, Image& image) {
 
 void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
     T8_CP_PROF_SCOPE(TextureCache_InvalidateMemory);
+#if T8_TEXCACHE_OPT
+    // Attribution: shadps4-emu/shadPS4 PR #5219 (author: raphaelthegreat, GPL-2.0-or-later)
+    std::shared_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
+#endif
     const auto pages_start = PageManager::GetPageAddr(addr);
     const auto pages_end = PageManager::GetNextPageAddr(addr + size - 1);
     bool touched = false;
     ForEachImageInRegion(pages_start, pages_end - pages_start, [&](ImageId image_id, Image& image) {
+#if T8_TEXCACHE_OPT
+        std::scoped_lock img_lock{image.mutex};
+#endif
         touched = true;
         const auto image_begin = image.info.guest_address;
         const auto image_end = image.info.guest_address + image.info.guest_size;
@@ -1588,9 +1662,16 @@ void TextureCache::MarkUniformStencilFill(VAddr addr, u64 size, u8 value) {
     if (size == 0) {
         return;
     }
+#if T8_TEXCACHE_OPT
+    std::shared_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
+#endif
     bool touched = false;
     ForEachImageInRegion(addr, size, [&](ImageId, Image& image) {
+#if T8_TEXCACHE_OPT
+        std::scoped_lock img_lock{image.mutex};
+#endif
         if (!GetAssociatedDepth(image)) {
             return;
         }
@@ -1613,19 +1694,33 @@ void TextureCache::ClearPendingUniformStencil(VAddr addr, u64 size) {
     if (size == 0) {
         return;
     }
+#if T8_TEXCACHE_OPT
+    std::shared_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
+#endif
     ForEachImageInRegion(addr, size, [&](ImageId, Image& image) {
+#if T8_TEXCACHE_OPT
+        std::scoped_lock img_lock{image.mutex};
+#endif
         image.pending_uniform_stencil.reset();
     });
 }
 
 void TextureCache::UnmapMemory(VAddr cpu_addr, size_t size) {
+#if T8_TEXCACHE_OPT
+    std::unique_lock lk{page_table_mutex};
+#else
     std::scoped_lock lk{mutex};
+#endif
 
-    ImageIds deleted_images;
+    ImageIdList deleted_images;
     ForEachImageInRegion(cpu_addr, size, [&](ImageId id, Image&) { deleted_images.push_back(id); });
     for (const ImageId id : deleted_images) {
         // TODO: Download image data back to host.
+#if T8_TEXCACHE_OPT
+        std::scoped_lock img_lock{slot_images[id].mutex};
+#endif
         FreeImage(id);
     }
 }
@@ -1962,8 +2057,12 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
     const auto& info = desc.info;
     ASSERT(info.guest_address != 0);
 
+#if T8_TEXCACHE_OPT
+    std::unique_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
-    ImageIds image_ids;
+#endif
+    ImageIdList image_ids;
     ForEachImageInRegion(info.guest_address, info.guest_size,
                          [&](ImageId image_id, Image& image) { image_ids.push_back(image_id); });
 
@@ -2044,7 +2143,7 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
 }
 
 ImageId TextureCache::FindImageFromRange(VAddr address, size_t size, bool ensure_valid) {
-    ImageIds image_ids;
+    ImageIdList image_ids;
     const auto collect = [&](ImageId image_id, Image& image) {
         if (ensure_valid && !image.SafeToDownload()) {
             return;
@@ -2160,9 +2259,16 @@ ImageView& TextureCache::FindDepthTarget(ImageId image_id, const ImageDesc& desc
 }
 
 bool TextureCache::HasGpuModifiedImageInRegion(VAddr addr, size_t size) {
+#if T8_TEXCACHE_OPT
+    std::shared_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
+#endif
     bool found = false;
     ForEachImageInRegion(addr, size, [&](ImageId, Image& img) {
+#if T8_TEXCACHE_OPT
+        std::scoped_lock img_lock{img.mutex};
+#endif
         if (True(img.flags & ImageFlagBits::GpuModified) &&
             True(img.flags & ImageFlagBits::GpuContentWritten) && img.Overlaps(addr, size)) {
             found = true;
@@ -2424,7 +2530,9 @@ vk::Sampler TextureCache::GetSampler(const AmdGpu::Sampler& sampler,
                                      AmdGpu::BorderColorBuffer border_color_base) {
     const u64 hash = XXH3_64bits(&sampler, sizeof(sampler));
 
+#if !T8_TEXCACHE_OPT
     std::scoped_lock lock{samplers_mutex};
+#endif
     const auto [it, new_sampler] = samplers.try_emplace(hash, instance, sampler, border_color_base);
     if (new_sampler) {
         samplers.at(hash).lru_id = sampler_lru_cache.Insert(hash, gc_tick);
@@ -2446,8 +2554,15 @@ void TextureCache::RegisterImage(ImageId image_id) {
     T32::image_bytes += Common::AlignUp(image.info.guest_size,1024);
     image.lru_id = lru_cache.Insert(image_id, gc_tick);
     image.lru_touched_tick = gc_tick;
+#if T8_TEXCACHE_OPT
+    ForEachPage(image.info.guest_address, image.info.guest_size,
+                [this, image_id, addr = image.info.guest_address, size = image.info.guest_size](u64 page) {
+                    page_table[page].push_back(PageTableEntry{image_id, addr, size});
+                });
+#else
     ForEachPage(image.info.guest_address, image.info.guest_size,
                 [this, image_id](u64 page) { page_table[page].push_back(image_id); });
+#endif
 }
 
 void TextureCache::UnregisterImage(ImageId image_id) {
@@ -2467,7 +2582,11 @@ void TextureCache::UnregisterImage(ImageId image_id) {
             return;
         }
         auto& image_ids = *page_it;
+#if T8_TEXCACHE_OPT
+        const auto vector_it = std::ranges::find(image_ids, image_id, &PageTableEntry::image_id);
+#else
         const auto vector_it = std::ranges::find(image_ids, image_id);
+#endif
         if (vector_it == image_ids.end()) {
             ASSERT_MSG(false, "Unregistering unregistered image in page=0x{:x}", page << PageShift);
             return;
@@ -2655,7 +2774,9 @@ void TextureCache::GarbageCollectSamplers() {
     if (total_used_samplers < trigger_gc_samplers) {
         return;
     }
+#if !T8_TEXCACHE_OPT
     std::scoped_lock lock{samplers_mutex};
+#endif
     bool pressured = false;
     bool aggresive = false;
     u64 ticks_to_destroy = 0;

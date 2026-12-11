@@ -11,6 +11,7 @@
 #include "video_core/texture_cache/image_view.h"
 
 #include <deque>
+#include <mutex>
 #include <optional>
 #include <boost/container/small_vector.hpp>
 #include <boost/container/static_vector.hpp>
@@ -89,8 +90,14 @@ struct Image {
     Image(const Image&) = delete;
     Image& operator=(const Image&) = delete;
 
+#if T8_TEXCACHE_OPT
+    // Attribution: shadps4-emu/shadPS4 PR #5219 (author: raphaelthegreat, GPL-2.0-or-later)
+    Image(Image&&) = delete;
+    Image& operator=(Image&&) = delete;
+#else
     Image(Image&&) = default;
     Image& operator=(Image&&) = default;
+#endif
 
     bool Overlaps(VAddr overlap_cpu_addr, size_t overlap_size) const noexcept {
         const VAddr overlap_end = overlap_cpu_addr + overlap_size;
@@ -185,6 +192,10 @@ public:
     u64 last_scan_write_epoch{};
     u64 tick_accessed_last{};
     u64 hash{};
+#if T8_TEXCACHE_OPT
+    // Attribution: shadps4-emu/shadPS4 PR #5219 (author: raphaelthegreat, GPL-2.0-or-later)
+    std::mutex mutex;
+#endif
 
     struct {
         u32 texture : 1;
