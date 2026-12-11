@@ -4149,11 +4149,24 @@ struct alignas(8) DrawPacketHeader {
     u8 is_indexed;
     u8 num_stages;
     u8 reg_reset;
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+    u8 kind;
+    u8 _pad[2];
+#else
     u8 _pad[3];
+#endif
     u64 rt_gen;
     std::array<AmdGpu::CbDbExtent, AmdGpu::NUM_COLOR_BUFFERS> last_cb_extent;
     AmdGpu::CbDbExtent last_db_extent;
 };
+
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+struct alignas(8) DrawCallbackHeader {
+    void (*fn)(void*);
+    u32 arg_bytes;
+    u32 arg_offset;
+};
+#endif
 
 } // namespace
 
@@ -4179,6 +4192,59 @@ void Rasterizer::DrainDrawPipe(u32 reason) {
     }
     draw_pipe->Drain(reason);
 }
+
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+u64 Rasterizer::RunInOrder(void (*fn)(void*), const void* arg, u32 arg_bytes) {
+    if (!draw_pipe || DrawPipe::OnStageB()) {
+        if (fn) {
+            fn(const_cast<void*>(arg));
+        }
+        return 0;
+    }
+    ASSERT(arg_bytes == 0 || arg != nullptr);
+    constexpr size_t base_off = sizeof(DrawPacketHeader) + sizeof(DrawCallbackHeader);
+    constexpr size_t align = 16;
+    const size_t max_payload = base_off + (align - 1) + size_t{arg_bytes};
+    ASSERT(max_payload <= (4u << 20) - 64u);
+
+    const u64 pkt = draw_pipe->NextPacket();
+    u8* base = draw_pipe->Begin(static_cast<u32>(max_payload));
+    auto* hdr = reinterpret_cast<DrawPacketHeader*>(base);
+    *hdr = {};
+    hdr->kind = 1;
+
+    const uintptr_t raw_addr = reinterpret_cast<uintptr_t>(base + base_off);
+    const size_t arg_pad = (align - (raw_addr & (align - 1))) & (align - 1);
+    const size_t arg_off = base_off + arg_pad;
+    const u32 payload_bytes = static_cast<u32>(arg_off + arg_bytes);
+
+    auto* cb = reinterpret_cast<DrawCallbackHeader*>(base + sizeof(DrawPacketHeader));
+    cb->fn = fn;
+    cb->arg_bytes = arg_bytes;
+    cb->arg_offset = static_cast<u32>(arg_off);
+
+    if (arg_bytes > 0) {
+        std::memcpy(base + arg_off, arg, arg_bytes);
+    }
+
+    draw_pipe->Commit(payload_bytes);
+    return pkt;
+}
+
+void Rasterizer::WaitForPipePacket(u64 pkt, u32 reason) {
+    if (!draw_pipe || DrawPipe::OnStageB() || pkt == 0) {
+        return;
+    }
+    draw_pipe->WaitForPacket(pkt, reason);
+}
+
+bool Rasterizer::ReachedPipePacket(u64 pkt) const {
+    if (!draw_pipe || DrawPipe::OnStageB() || pkt == 0) {
+        return true;
+    }
+    return draw_pipe->ReachedPacket(pkt);
+}
+#endif
 
 bool Rasterizer::PostDraw(bool is_indexed, u32 index_offset, const GraphicsPipeline* pipeline) {
     if (!draw_pipe || DrawPipe::OnStageB()) {
@@ -4228,6 +4294,9 @@ bool Rasterizer::PostDraw(bool is_indexed, u32 index_offset, const GraphicsPipel
         .is_indexed = static_cast<u8>(is_indexed ? 1 : 0),
         .num_stages = static_cast<u8>(num_stages),
         .reg_reset = static_cast<u8>(dirty.reset ? 1 : 0),
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+        .kind = 0,
+#endif
         ._pad = {},
         .rt_gen = liverpool->GetRenderTargetGen(),
         .last_cb_extent = liverpool->last_cb_extent,
@@ -4287,6 +4356,21 @@ void Rasterizer::RunDrawPacket(void* user, const u8* payload, u32 bytes) {
 void Rasterizer::ExecDrawPacket(const u8* payload, u32 bytes) {
     ASSERT(bytes >= sizeof(DrawPacketHeader));
     const auto* hdr = reinterpret_cast<const DrawPacketHeader*>(payload);
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+    if (hdr->kind == 1) {
+        ASSERT(bytes >= sizeof(DrawPacketHeader) + sizeof(DrawCallbackHeader));
+        const auto* cb =
+            reinterpret_cast<const DrawCallbackHeader*>(payload + sizeof(DrawPacketHeader));
+        ASSERT(cb->arg_offset >= sizeof(DrawPacketHeader) + sizeof(DrawCallbackHeader));
+        ASSERT(size_t{cb->arg_offset} + cb->arg_bytes <= bytes);
+        if (cb->fn) {
+            void* arg_ptr =
+                cb->arg_bytes > 0 ? const_cast<u8*>(payload + cb->arg_offset) : nullptr;
+            cb->fn(arg_ptr);
+        }
+        return;
+    }
+#endif
     size_t off = sizeof(DrawPacketHeader);
 
     const auto* stage_hdrs = reinterpret_cast<const DrawStageHeader*>(payload + off);
