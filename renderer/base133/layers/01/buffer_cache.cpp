@@ -133,7 +133,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
                 cpu_write_epoch.fetch_add(1, std::memory_order_release);
             }
         };
-#ifdef T8_DRAW_PIPE
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_COHERENCE)
         if (Vulkan::DrawPipe::OnStageB()) {
             run_read();
             return;
@@ -142,7 +142,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
         liverpool->SendCommand<true>(std::move(run_read)); return;
     }
 #endif
-    liverpool->SendCommand<true>([this, device_addr, size, is_write] {
+    auto run_read = [this, device_addr, size, is_write] {
         Buffer& buffer = slot_buffers[FindBuffer(device_addr, size)];
         // GPU-modified ranges come as many small scattered islands, so the download
         // is widened to a window around the request
@@ -158,7 +158,14 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
             memory_tracker->MarkRegionAsCpuModified(device_addr, size);
             cpu_write_epoch.fetch_add(1, std::memory_order_release);
         }
-    });
+    };
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_COHERENCE)
+    if (Vulkan::DrawPipe::OnStageB()) {
+        run_read();
+        return;
+    }
+#endif
+    liverpool->SendCommand<true>(std::move(run_read));
 }
 
 template <bool async>
@@ -1429,7 +1436,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
                 cpu_write_epoch.fetch_add(1, std::memory_order_release);
             }
         };
-#ifdef T8_DRAW_PIPE
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_COHERENCE)
         if (Vulkan::DrawPipe::OnStageB()) {
             run_read();
             return;
@@ -1438,7 +1445,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
         liverpool->SendCommand<true>(std::move(run_read)); return;
     }
 #endif
-    liverpool->SendCommand<true>([this, device_addr, size, is_write] {
+    auto run_read = [this, device_addr, size, is_write] {
         Buffer& buffer = slot_buffers[FindBuffer(device_addr, size)];
         // GPU-modified ranges come as many small scattered islands, so the download
         // is widened to a window around the request
@@ -1454,7 +1461,14 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
             memory_tracker->MarkRegionAsCpuModified(device_addr, size);
             cpu_write_epoch.fetch_add(1, std::memory_order_release);
         }
-    });
+    };
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_COHERENCE)
+    if (Vulkan::DrawPipe::OnStageB()) {
+        run_read();
+        return;
+    }
+#endif
+    liverpool->SendCommand<true>(std::move(run_read));
 }
 
 template <bool async>
