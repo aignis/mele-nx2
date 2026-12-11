@@ -61,6 +61,19 @@ REMOTE_RESUMEN = f"{REMOTE_TANDA_DIR}/resumen.txt"
 REMOTE_GO_FLAG = f"{REMOTE_TANDA_DIR}/go.flag"
 REMOTE_AUTO_FLAG = f"{REMOTE_TANDA_DIR}/auto.flag"
 FATAL_HANG_GRACE_S = 15.0
+EARLY_HANG_GRACE_S = 20.0          # margen corto tras WATCHDOG_DUMP/heartbeat_stop/crash_report
+DEFAULT_MAX_RECOVER_PER_NRO = 2    # limite fijo de reintentos de recuperacion por NRO
+DEFAULT_MAX_RECOVER_TOTAL = 6      # limite fijo de reintentos totales en una espera
+DEFAULT_MAX_RECOVER_TIME_S = 180.0 # limite fijo acumulado en recuperaciones (s)
+ACTIVE_RUN_PROBE_FILES = (
+    "watchdog-threads.log",
+    "terminal.log",
+    "emergency.log",
+    "t8-fatal.log",
+    "crash_report.log",
+    "crash-report.log",
+    "crash_report.txt",
+)
 REMOTE_RUNS_ROOT = "/me1/runs"
 REMOTE_RUNS_OLD_ROOT = "/me1/runs-old"
 REMOTE_SAVEDATA_ROOT = "/me1/savedata"  # sdmc:/me1/savedata en runtime/switch/savedata/lift_savedata.c
@@ -366,7 +379,7 @@ def list_remote_sessions(ftp: ftplib.FTP, build_id: str) -> list[str]:
     remote_build = f"{REMOTE_RUNS_ROOT}/{build_id}"
     try:
         entries = sw2.directory_entries(ftp, remote_build)
-    except (ftplib.error_perm, OSError, EOFError):
+    except (ftplib.error_perm, OSError, EOFError, AttributeError):
         return []
     return sorted(e["name"] for e in entries if e.get("directory"))
 
@@ -677,6 +690,89 @@ def _fetch_remote_text(ftp: ftplib.FTP, remote_path: str) -> str:
     return buf.getvalue().decode("utf-8", errors="replace")
 
 
+def _extract_active_run_hang_reason(filename: str, text: str) -> str | None:
+    """Detecta WATCHDOG_DUMP, heartbeat_stop o crash_report en un log del run activo."""
+    if not text:
+        return None
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if "WATCHDOG_DUMP" in line:
+            match = re.search(r"reason=([^\s]+)", line)
+            return f"WATCHDOG_DUMP reason={match.group(1)}" if match else "WATCHDOG_DUMP"
+        if "event=heartbeat_stop" in line or line == "heartbeat_stop" or " heartbeat_stop" in line:
+            return "heartbeat_stop"
+        if "LIFT_CRASH" in line:
+            return "crash_report:LIFT_CRASH"
+        if "LIFT_ABORT" in line:
+            return "crash_report:LIFT_ABORT"
+        for ev_name in ("cpu_exception", "abort_context", "cpu_fault"):
+            if f"event={ev_name}" in line:
+                return f"crash_report:{ev_name}"
+        if "crash_report" in line:
+            return "crash_report"
+    lower_name = filename.lower()
+    if (lower_name.startswith("crash_report") or lower_name.startswith("crash-report")) and text.strip():
+        return "crash_report"
+    return None
+
+
+def _list_active_sessions(sw2, ftp: ftplib.FTP, build_id: str) -> list[str]:
+    """Lista subdirectorios de sesion en /me1/runs/<build_id>/ sin alterar mocks de recoger."""
+    remote_build = f"{REMOTE_RUNS_ROOT}/{build_id}"
+    try:
+        entries = sw2.directory_entries(ftp, remote_build)
+    except (ftplib.error_perm, OSError, EOFError, AttributeError):
+        return []
+    return sorted(e["name"] for e in entries if e.get("directory"))
+
+
+def _inspect_active_run_hang(
+    sw2,
+    ftp: ftplib.FTP,
+    build_id: str,
+    known_sessions: set[str],
+    handled_run_dirs: set[str],
+    seen_sessions: set[str],
+) -> tuple[str | None, str | None]:
+    """Inspecciona el run activo de /me1/runs/<build_id>/ en busca de cuelgue temprano."""
+    sessions = _list_active_sessions(sw2, ftp, build_id)
+    if not sessions:
+        return None, None
+    seen_sessions.update(sessions)
+    candidates = [s for s in sessions if s not in known_sessions]
+    if not candidates:
+        return None, None
+    active_session = candidates[-1]
+    run_dir = f"{REMOTE_RUNS_ROOT}/{build_id}/{active_session}"
+    if run_dir in handled_run_dirs:
+        return run_dir, None
+
+    entries = _safe_list_entries(sw2, ftp, run_dir)
+    if entries is None:
+        probe_files = list(ACTIVE_RUN_PROBE_FILES)
+    else:
+        known_order = [name for name in ACTIVE_RUN_PROBE_FILES if name in entries]
+        extra = sorted(
+            name for name in entries
+            if name not in known_order
+            and (
+                name.lower().startswith("crash_report")
+                or name.lower().startswith("crash-report")
+                or name.lower().startswith("watchdog")
+            )
+        )
+        probe_files = known_order + extra
+
+    for fname in probe_files:
+        text = _fetch_remote_text(ftp, f"{run_dir}/{fname}")
+        reason = _extract_active_run_hang_reason(fname, text)
+        if reason:
+            return run_dir, reason
+    return run_dir, None
+
+
 def _run_kill_hook(kill_cmd: str, spec: NroSpec | None, tanda_name: str) -> None:
     cmd = kill_cmd.format(
         nro=spec.remote_name if spec else "",
@@ -807,17 +903,41 @@ def esperar(
     kill_cmd: str | None = None,
     use_plugin_recover: bool = False,
     recover_seq: str = plugin_ctl.DEFAULT_RECOVER_SEQ,
+    early_hang_grace_s: float = EARLY_HANG_GRACE_S,
+    max_recover_per_nro: int = DEFAULT_MAX_RECOVER_PER_NRO,
+    max_recover_total: int = DEFAULT_MAX_RECOVER_TOTAL,
+    max_recover_time_s: float = DEFAULT_MAX_RECOVER_TIME_S,
 ) -> dict:
-    """Consulta /switch/tanda/resumen.txt cada poll_interval_s hasta fin o CUELGUE."""
+    """Consulta /switch/tanda/resumen.txt y estado.txt cada poll_interval_s hasta fin o CUELGUE."""
     sw2 = load_sw2_ftp()
     lista: list[str] = meta["lista"]
     expected = len(lista)
     by_remote = {s.remote_path: s for s in specs}
 
     last_sig: tuple[str, str] | None = None
+    last_resumen = ""
+    last_estado = ""
     last_change = time.monotonic()
+    wait_started_at = last_change
     fatal_seen_at: float | None = None
     fatal_logged: str | None = None
+    early_hang_seen_at: float | None = None
+    early_hang_reason: str | None = None
+    early_hang_run_dir: str | None = None
+    early_hang_logged: tuple[str, str] | None = None
+    prev_active_idx: int | None = None
+    pre_sessions = meta.get("pre_sessions", {})
+    known_sessions: dict[str, set[str]] = {
+        bid: set(sids) for bid, sids in pre_sessions.items()
+    }
+    seen_sessions: dict[str, set[str]] = {
+        bid: set(sids) for bid, sids in pre_sessions.items()
+    }
+    handled_run_dirs: set[str] = set()
+    recover_attempts_by_idx: dict[int, int] = {}
+    total_recover_attempts = 0
+    recover_time_spent = 0.0
+    max_total_wait_s = max(timeout_nro_s * max(expected, 1), timeout_nro_s) + max_recover_time_s
     pending_hangs: dict[int, dict] = {}
     recoveries: list[dict] = []
     recovered_builds: set[str] = set()
@@ -837,12 +957,55 @@ def esperar(
     def _unresolved_hung() -> list[str]:
         return sorted(confirmed_hung_builds | {ev["build_id"] for ev in pending_hangs.values() if ev.get("build_id")})
 
-    while True:
-        with sw2.ftp_connect(host, port, timeout) as ftp:
-            resumen = _fetch_remote_text(ftp, REMOTE_RESUMEN)
-            estado = _fetch_remote_text(ftp, REMOTE_ESTADO)
+    def _seen_sessions_map() -> dict[str, list[str]]:
+        return {bid: sorted(sids) for bid, sids in seen_sessions.items() if sids}
 
-        prog = parse_tanda_progress(resumen, estado, expected)
+    while True:
+        found_run_dir: str | None = None
+        found_early_reason: str | None = None
+        try:
+            with sw2.ftp_connect(host, port, timeout) as ftp:
+                raw_resumen = _fetch_remote_text(ftp, REMOTE_RESUMEN)
+                raw_estado = _fetch_remote_text(ftp, REMOTE_ESTADO)
+                resumen = raw_resumen if raw_resumen.strip() else last_resumen
+                estado = raw_estado if raw_estado.strip() else last_estado
+                last_resumen = resumen
+                last_estado = estado
+
+                prog = parse_tanda_progress(resumen, estado, expected)
+                idx = min(prog["completed"], max(0, expected - 1))
+                if prev_active_idx is not None and idx != prev_active_idx:
+                    prev_remote = lista[prev_active_idx] if lista else ""
+                    prev_spec = by_remote.get(prev_remote)
+                    if prev_spec is not None:
+                        known_sessions.setdefault(prev_spec.build_id, set()).update(
+                            seen_sessions.get(prev_spec.build_id, set())
+                        )
+                    early_hang_seen_at = None
+                    early_hang_reason = None
+                    early_hang_run_dir = None
+                    early_hang_logged = None
+                prev_active_idx = idx
+
+                active_remote = lista[idx] if lista else ""
+                active_spec = by_remote.get(active_remote)
+                if not prog["finished"] and active_spec is not None:
+                    bid = active_spec.build_id
+                    found_run_dir, found_early_reason = _inspect_active_run_hang(
+                        sw2,
+                        ftp,
+                        bid,
+                        known_sessions.setdefault(bid, set()),
+                        handled_run_dirs,
+                        seen_sessions.setdefault(bid, set()),
+                    )
+        except (ftplib.Error, OSError, EOFError) as exc:
+            print(f"Aviso FTP en poll de espera: {exc}", file=sys.stderr)
+            resumen = last_resumen
+            estado = last_estado
+            prog = parse_tanda_progress(resumen, estado, expected)
+            idx = min(prog["completed"], max(0, expected - 1))
+
         now = time.monotonic()
         sig = (resumen, estado)
         if last_sig is None or sig != last_sig:
@@ -861,6 +1024,22 @@ def esperar(
             fatal_seen_at = None
             fatal_logged = None
 
+        if found_early_reason and found_run_dir:
+            if early_hang_run_dir != found_run_dir:
+                early_hang_seen_at = now
+                early_hang_run_dir = found_run_dir
+            elif early_hang_seen_at is None:
+                early_hang_seen_at = now
+            early_hang_reason = found_early_reason
+            if early_hang_logged != (found_run_dir, found_early_reason):
+                early_hang_logged = (found_run_dir, found_early_reason)
+                print(f"Aviso temprano detectado en {found_run_dir}: {found_early_reason}")
+        elif found_run_dir and early_hang_run_dir and found_run_dir != early_hang_run_dir:
+            early_hang_seen_at = None
+            early_hang_reason = None
+            early_hang_run_dir = None
+            early_hang_logged = None
+
         _promote_recovered(prog)
 
         if prog["finished"]:
@@ -870,16 +1049,29 @@ def esperar(
                 "recovered_builds": sorted(recovered_builds),
                 "recoveries": recoveries,
                 "progress": prog,
+                "seen_sessions": _seen_sessions_map(),
             }
 
         fatal_timed_out = (
             fatal_seen_at is not None
             and (now - fatal_seen_at) >= min(timeout_nro_s, FATAL_HANG_GRACE_S)
         )
-        if now - last_change >= timeout_nro_s or fatal_timed_out:
-            idx = min(prog["completed"], max(0, expected - 1))
+        early_hang_timed_out = (
+            early_hang_seen_at is not None
+            and (now - early_hang_seen_at) >= min(timeout_nro_s, early_hang_grace_s)
+        )
+        total_wait_timed_out = (now - wait_started_at) >= max_total_wait_s
+        if (
+            now - last_change >= timeout_nro_s
+            or fatal_timed_out
+            or early_hang_timed_out
+            or total_wait_timed_out
+        ):
             hanging_remote = lista[idx] if lista else ""
             spec = by_remote.get(hanging_remote)
+            hang_reason = fatal_reason or early_hang_reason
+            if total_wait_timed_out and not hang_reason:
+                hang_reason = f"max_wait_{int(max_total_wait_s)}s"
             method = "kill_cmd" if kill_cmd else ("plugin_recover" if use_plugin_recover else "none")
             if idx not in pending_hangs:
                 pending_hangs[idx] = {
@@ -888,22 +1080,80 @@ def esperar(
                     "build_id": spec.build_id if spec else None,
                     "method": method,
                     "recovered": False,
-                    **({"reason": fatal_reason} if fatal_reason else {}),
+                    **({"reason": hang_reason} if hang_reason else {}),
                 }
-            elif fatal_reason and "reason" not in pending_hangs[idx]:
-                pending_hangs[idx]["reason"] = fatal_reason
-            reason_tag = f" ({fatal_reason})" if fatal_reason else ""
+            elif hang_reason and "reason" not in pending_hangs[idx]:
+                pending_hangs[idx]["reason"] = hang_reason
+            reason_tag = f" ({hang_reason})" if hang_reason else ""
             print(
                 f"CUELGUE detectado{reason_tag} tras {int(now - last_change)}s sin avance en {hanging_remote}",
                 file=sys.stderr,
             )
+
+            if total_wait_timed_out:
+                if spec is not None:
+                    confirmed_hung_builds.add(spec.build_id)
+                print(
+                    f"Limite de tiempo total de espera agotado ({int(max_total_wait_s)}s).",
+                    file=sys.stderr,
+                )
+                return {
+                    "finished": False,
+                    "hung_builds": _unresolved_hung(),
+                    "recovered_builds": sorted(recovered_builds),
+                    "recoveries": recoveries,
+                    "progress": prog,
+                    "seen_sessions": _seen_sessions_map(),
+                }
+
+            if kill_cmd or use_plugin_recover:
+                attempts_for_idx = recover_attempts_by_idx.get(idx, 0)
+                if (
+                    attempts_for_idx >= max_recover_per_nro
+                    or total_recover_attempts >= max_recover_total
+                    or recover_time_spent >= max_recover_time_s
+                ):
+                    if spec is not None:
+                        confirmed_hung_builds.add(spec.build_id)
+                    print(
+                        "Limite de reintentos o tiempo de recuperacion agotado "
+                        f"(nro={attempts_for_idx}/{max_recover_per_nro}, "
+                        f"total={total_recover_attempts}/{max_recover_total}, "
+                        f"t={recover_time_spent:.1f}/{max_recover_time_s:.1f}s).",
+                        file=sys.stderr,
+                    )
+                    return {
+                        "finished": False,
+                        "hung_builds": _unresolved_hung(),
+                        "recovered_builds": sorted(recovered_builds),
+                        "recoveries": recoveries,
+                        "progress": prog,
+                        "seen_sessions": _seen_sessions_map(),
+                    }
+
             if kill_cmd:
+                recover_attempts_by_idx[idx] = recover_attempts_by_idx.get(idx, 0) + 1
+                total_recover_attempts += 1
                 _run_kill_hook(kill_cmd, spec, meta["tanda"])
-                last_change = time.monotonic()
+                after_recover = time.monotonic()
+                recover_time_spent += max(0.0, after_recover - now)
+                last_change = after_recover
                 fatal_seen_at = None
+                early_hang_seen_at = None
+                early_hang_reason = None
+                if early_hang_run_dir:
+                    handled_run_dirs.add(early_hang_run_dir)
+                    if spec is not None:
+                        known_sessions.setdefault(spec.build_id, set()).add(
+                            posixpath.basename(early_hang_run_dir)
+                        )
+                    early_hang_run_dir = None
+                    early_hang_logged = None
             elif use_plugin_recover:
+                recover_attempts_by_idx[idx] = recover_attempts_by_idx.get(idx, 0) + 1
+                total_recover_attempts += 1
                 if _run_plugin_recover(host=host, port=port, timeout=timeout, recover_seq=recover_seq):
-                    if meta.get("restore_save") or (expected <= 1 and fatal_reason):
+                    if meta.get("restore_save") or (expected <= 1 and hang_reason):
                         ev = pending_hangs.pop(idx)
                         ev["recovered"] = True
                         recoveries.append(ev)
@@ -916,9 +1166,22 @@ def esperar(
                             "recovered_builds": sorted(recovered_builds),
                             "recoveries": recoveries,
                             "progress": prog,
+                            "seen_sessions": _seen_sessions_map(),
                         }
-                    last_change = time.monotonic()
+                    after_recover = time.monotonic()
+                    recover_time_spent += max(0.0, after_recover - now)
+                    last_change = after_recover
                     fatal_seen_at = None
+                    early_hang_seen_at = None
+                    early_hang_reason = None
+                    if early_hang_run_dir:
+                        handled_run_dirs.add(early_hang_run_dir)
+                        if spec is not None:
+                            known_sessions.setdefault(spec.build_id, set()).add(
+                                posixpath.basename(early_hang_run_dir)
+                            )
+                        early_hang_run_dir = None
+                        early_hang_logged = None
                 else:
                     return {
                         "finished": False,
@@ -926,6 +1189,7 @@ def esperar(
                         "recovered_builds": sorted(recovered_builds),
                         "recoveries": recoveries,
                         "progress": prog,
+                        "seen_sessions": _seen_sessions_map(),
                     }
             else:
                 print(
@@ -938,9 +1202,19 @@ def esperar(
                     "recovered_builds": sorted(recovered_builds),
                     "recoveries": recoveries,
                     "progress": prog,
+                    "seen_sessions": _seen_sessions_map(),
                 }
 
-        time.sleep(poll_interval_s)
+        sleep_s = poll_interval_s
+        if early_hang_seen_at is not None:
+            rem_early = min(timeout_nro_s, early_hang_grace_s) - (now - early_hang_seen_at)
+            if rem_early > 0:
+                sleep_s = min(sleep_s, rem_early)
+        if fatal_seen_at is not None:
+            rem_fatal = min(timeout_nro_s, FATAL_HANG_GRACE_S) - (now - fatal_seen_at)
+            if rem_fatal > 0:
+                sleep_s = min(sleep_s, rem_fatal)
+        time.sleep(max(0.0, sleep_s))
 
 
 def ejecutar_con_restore(
@@ -955,6 +1229,10 @@ def ejecutar_con_restore(
     kill_cmd: str | None = None,
     use_plugin_recover: bool = False,
     recover_seq: str = plugin_ctl.DEFAULT_RECOVER_SEQ,
+    early_hang_grace_s: float = EARLY_HANG_GRACE_S,
+    max_recover_per_nro: int = DEFAULT_MAX_RECOVER_PER_NRO,
+    max_recover_total: int = DEFAULT_MAX_RECOVER_TOTAL,
+    max_recover_time_s: float = DEFAULT_MAX_RECOVER_TIME_S,
 ) -> dict:
     """Restaura savedata antes de cada run y lanza cada entrada de lista.txt por separado."""
     backup_dir = Path(meta["savedata_backup"]["backup_dir"])
@@ -964,6 +1242,10 @@ def ejecutar_con_restore(
     recovered_builds: set[str] = set()
     recoveries: list[dict] = []
     last_progress: dict = {"completed": 0, "finished": False, "run_lines": [], "estado": ""}
+    live_pre_sessions: dict[str, set[str]] = {
+        bid: set(sids) for bid, sids in meta.get("pre_sessions", {}).items()
+    }
+    remaining_recover_total = max_recover_total
 
     for idx, line in enumerate(lista, 1):
         print(f"=== Run {idx}/{len(lista)}: {line} ===")
@@ -978,7 +1260,11 @@ def ejecutar_con_restore(
             send_go_flag=True,
             go_extra=f"run={idx}/{len(lista)}",
         )
-        sub_meta = {**meta, "lista": [line]}
+        sub_meta = {
+            **meta,
+            "lista": [line],
+            "pre_sessions": {bid: sorted(sids) for bid, sids in live_pre_sessions.items()},
+        }
         wait_res = esperar(
             meta=sub_meta,
             specs=specs,
@@ -990,10 +1276,18 @@ def ejecutar_con_restore(
             kill_cmd=kill_cmd,
             use_plugin_recover=use_plugin_recover,
             recover_seq=recover_seq,
+            early_hang_grace_s=early_hang_grace_s,
+            max_recover_per_nro=max_recover_per_nro,
+            max_recover_total=max(0, remaining_recover_total),
+            max_recover_time_s=max_recover_time_s,
         )
+        for bid, sids in wait_res.get("seen_sessions", {}).items():
+            live_pre_sessions.setdefault(bid, set()).update(sids)
         hung_builds.update(wait_res.get("hung_builds", []))
         recovered_builds.update(wait_res.get("recovered_builds", []))
-        for rec in wait_res.get("recoveries", []):
+        run_recs = wait_res.get("recoveries", [])
+        remaining_recover_total = max(0, remaining_recover_total - len(run_recs))
+        for rec in run_recs:
             recoveries.append({**rec, "run_index": idx})
         last_progress = wait_res.get("progress", last_progress)
         if not wait_res.get("finished"):
@@ -1848,18 +2142,17 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = args.out_root / args.tanda
     restore_save = not args.no_restore_save
 
-    auto_flag_active = False
-    if args.use_plugin_recover:
-        _set_auto_flag(
-            True,
-            tanda_name=args.tanda,
-            host=args.host,
-            port=args.port,
-            timeout=args.timeout,
-        )
-        auto_flag_active = True
+    auto_flag_active = bool(args.use_plugin_recover)
 
     try:
+        if auto_flag_active:
+            _set_auto_flag(
+                True,
+                tanda_name=args.tanda,
+                host=args.host,
+                port=args.port,
+                timeout=args.timeout,
+            )
         meta = preparar(
             tanda_name=args.tanda,
             specs=specs,
