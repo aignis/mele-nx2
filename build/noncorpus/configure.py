@@ -4,6 +4,42 @@ from pathlib import Path
 
 import object_cache
 
+SHADER_CACHE_MANUAL_VER = "v1"
+SHADER_CACHE_INPUT_FILES = (
+    'renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_serialization.cpp',
+    'renderer/base133/layers/01/t8_cache_io.h',
+    'renderer/base133/layers/01/t8_cache_identity.h',
+)
+SHADER_CACHE_KEY_SOURCES = {
+    'renderer/base133/layers/01/backend.cpp',
+    'renderer/base133/base/platform.cpp',
+    'renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_serialization.cpp',
+    'renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.cpp',
+    'renderer/base133/base/video_core/cache_storage.cpp',
+}
+
+def compute_shader_cache_key(source_root, manual_ver=SHADER_CACHE_MANUAL_VER):
+    """Compute sc-<manual_ver>-<hash12> from shader_recompiler and cache serialization headers."""
+    root = Path(source_root)
+    recompiler_dir = root / 'renderer/base133/base/shader_recompiler'
+    assert recompiler_dir.is_dir(), f'missing shader_recompiler dir: {recompiler_dir}'
+    rel_paths = {
+        p.relative_to(root).as_posix()
+        for p in recompiler_dir.rglob('*')
+        if p.is_file() and p.suffix in ('.cpp', '.h')
+    }
+    for rel in SHADER_CACHE_INPUT_FILES:
+        assert (root / rel).is_file(), f'missing shader cache input: {root / rel}'
+        rel_paths.add(rel)
+    digest = hashlib.sha256()
+    digest.update(f'manual:{manual_ver}\0'.encode('utf-8'))
+    for rel in sorted(rel_paths):
+        digest.update(rel.encode('utf-8'))
+        digest.update(b'\0')
+        digest.update((root / rel).read_bytes())
+        digest.update(b'\0')
+    return f'sc-{manual_ver}-{digest.hexdigest()[:12]}'
+
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 RENDERER_TIERS = ('layers/01', 'layers/02', 'layers/03', 'layers/04', 'layers/05', 'layers/06', 'layers/08', 'layers/09', 'base', 'fallback-f952')
 def header_shadowed(source_root, git_path):
@@ -101,6 +137,7 @@ def main():
         return compiler_sha_cache[comp]
     overlap_diag = a.overlap_diagnostic or a.variant == 'async-mw'
     overlap_files = ['lift_async_present.c', 'lift_videoout.c', 'lift_videocore_bridge.c', 'backend.cpp', 'sw_libc_shims125.c', 'lift_profile_integration.c', 'lift_equeue.c']
+    shader_cache_key = compute_shader_cache_key(s)
     draw_pipe_sources = {
         'renderer/base133/base/video_core/page_manager.cpp',
         'renderer/base133/layers/01/backend.cpp',
@@ -173,6 +210,8 @@ def main():
             flags.append('-DT8_CP_PROF_DEFAULT=1')
         if fixed_cores_unit:
             flags.append('-DLIFT_EXPERIMENT_FIXED_CORES=1')
+        if source in SHADER_CACHE_KEY_SOURCES:
+            flags.append(f'-DT8_SHADER_CACHE_KEY="{shader_cache_key}"')
         command = [compiler, *flags, '-MMD', '-MP', '-MF', str(dep), '-c', str(s/path), '-o', str(obj)]
         wrapper = s/'scripts/t1987/compile_with_receipt.py'
         invoke = [sys.executable, str(wrapper), '--object', str(obj), '--output-receipt', str(receipt), '--source-repo', str(root), '--source-commit', commit, '--source', source+'='+str(s/path), '--depfile', str(dep), '--depfile-repo-root', str(s), '--', *command]
