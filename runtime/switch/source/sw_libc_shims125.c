@@ -18,6 +18,12 @@ extern void me1_time_yield(uint64_t);
 #include "hle_call.h"
 #include "lift_savedata.h"
 #include "lift_sync_fast.h"
+#ifndef LIFT_EXPERIMENT_BB_FUTEX
+#define LIFT_EXPERIMENT_BB_FUTEX 0
+#endif
+#if LIFT_EXPERIMENT_BB_FUTEX
+#include "lift_futex.h"
+#endif
 #if defined(LIFT_DIAG_MAIN_CPU) && LIFT_DIAG_MAIN_CPU
 #include "lift_diag_main_cpu.h"
 #endif
@@ -442,6 +448,33 @@ uint64_t me1_sync_state[SYNC_MAX];
 static int sync_used[SYNC_MAX], sync_owner[SYNC_MAX], sync_count[SYNC_MAX], sync_waiters[SYNC_MAX];
 static int sync_next;
 static uint64_t sync_generation[SYNC_MAX],sync_epoch;
+#if LIFT_EXPERIMENT_BB_FUTEX
+static LiftFutexWord sync_futex_seq[SYNC_MAX];
+static _Atomic uint32_t sync_futex_waiters[SYNC_MAX];
+static inline void sync_futex_wake_handle(int h, int32_t count) {
+    atomic_fetch_add_explicit(&sync_futex_seq[h], 1u, memory_order_seq_cst);
+    if (atomic_load_explicit(&sync_futex_waiters[h], memory_order_seq_cst) > 0u) {
+        lift_futex_wake(&sync_futex_seq[h], count);
+    }
+}
+static int sync_alloc(int is_cond) {
+    (void)is_cond;
+    for (int k = 0; k < SYNC_MAX; k++) {
+        int h = (sync_next + k) % SYNC_MAX;
+        if (h == 0 || __atomic_load_n(&sync_used[h], __ATOMIC_RELAXED)) continue;
+        sync_owner[h] = SYNC_FREE;
+        sync_count[h] = 0;
+        sync_waiters[h] = 0;
+        atomic_fetch_add_explicit(&sync_futex_seq[h], 1u, memory_order_seq_cst);
+        __atomic_store_n(&sync_generation[h], ++sync_epoch, __ATOMIC_RELEASE);
+        __atomic_store_n(&me1_sync_state[h], lift_sync_pack(1, 0, 0u, SYNC_FREE), __ATOMIC_RELEASE);
+        __atomic_store_n(&sync_used[h], 1, __ATOMIC_RELEASE);
+        sync_next = h + 1;
+        return h;
+    }
+    return -1;
+}
+#else
 static int sync_alloc(int is_cond) {
     (void)is_cond;
     for (int k = 0; k < SYNC_MAX; k++) {
@@ -458,6 +491,7 @@ static int sync_alloc(int is_cond) {
     }
     return -1;
 }
+#endif
 /* handle stored in the guest word; 0 (static initializer) or junk creates one on demand */
 static inline uint64_t sync_slot_load(const uint64_t *slot) {
     if (((uintptr_t)slot & 7u) == 0u) return __atomic_load_n(slot, __ATOMIC_ACQUIRE);
@@ -467,6 +501,64 @@ static inline void sync_slot_store(uint64_t *slot, uint64_t v) {
     if (((uintptr_t)slot & 7u) == 0u) __atomic_store_n(slot, v, __ATOMIC_RELEASE);
     else memcpy(slot, &v, 8);
 }
+#if LIFT_EXPERIMENT_BB_FUTEX
+static int sync_handle(uint64_t *slot, int is_cond, int create) {
+    uint64_t v = sync_slot_load(slot);
+    if ((v & 0xffff000000000000ull) == SYNC_TAG) {
+        int h = (int)(v & 0xffffu);
+        if (h > 0 && h < SYNC_MAX && __atomic_load_n(&sync_used[h], __ATOMIC_ACQUIRE)) return h;
+    }
+    if (!create) return -1;
+    lift_mutex_lock(&sync_lock);
+    v = sync_slot_load(slot);
+    if ((v & 0xffff000000000000ull) == SYNC_TAG) {
+        int h = (int)(v & 0xffffu);
+        if (h > 0 && h < SYNC_MAX && __atomic_load_n(&sync_used[h], __ATOMIC_RELAXED)) {
+            lift_mutex_unlock(&sync_lock);
+            return h;
+        }
+    }
+    int h = sync_alloc(is_cond);
+    if (h > 0) sync_slot_store(slot, SYNC_TAG | (uint64_t)h);
+    lift_mutex_unlock(&sync_lock);
+    return h;
+}
+static inline void sync_state_ensure_waiters_bit(int h) {
+    uint64_t st = __atomic_load_n(&me1_sync_state[h], __ATOMIC_RELAXED);
+    while ((st & SYNC_ST_ACTIVE) && !(st & SYNC_ST_WAITERS)) {
+        if (__atomic_compare_exchange_n(&me1_sync_state[h], &st, st | SYNC_ST_WAITERS,
+                                        1, __ATOMIC_SEQ_CST, __ATOMIC_RELAXED))
+            break;
+    }
+}
+static inline void sync_state_add_waiter(int h) {
+    atomic_fetch_add_explicit(&sync_futex_waiters[h], 1u, memory_order_seq_cst);
+    sync_state_ensure_waiters_bit(h);
+}
+static inline void sync_state_sub_waiter(int h) {
+    uint32_t prev = atomic_fetch_sub_explicit(&sync_futex_waiters[h], 1u, memory_order_seq_cst);
+    if (prev > 1u) return;
+    uint64_t st = __atomic_load_n(&me1_sync_state[h], __ATOMIC_RELAXED);
+    while ((st & SYNC_ST_ACTIVE) && (st & SYNC_ST_WAITERS) &&
+           atomic_load_explicit(&sync_futex_waiters[h], memory_order_seq_cst) == 0u) {
+        if (__atomic_compare_exchange_n(&me1_sync_state[h], &st, st & ~SYNC_ST_WAITERS,
+                                        1, __ATOMIC_SEQ_CST, __ATOMIC_RELAXED))
+            break;
+    }
+}
+static inline void sync_state_release_all(int m, int32_t me) {
+    uint64_t st = __atomic_load_n(&me1_sync_state[m], __ATOMIC_RELAXED);
+    while ((st & SYNC_ST_ACTIVE) && lift_sync_unpack_owner(st) == me) {
+        int has_w = atomic_load_explicit(&sync_futex_waiters[m], memory_order_seq_cst) > 0u;
+        uint64_t next = lift_sync_pack(1, has_w, 0u, SYNC_FREE);
+        if (__atomic_compare_exchange_n(&me1_sync_state[m], &st, next,
+                                        1, __ATOMIC_SEQ_CST, __ATOMIC_RELAXED)) {
+            sync_futex_wake_handle(m, 1);
+            break;
+        }
+    }
+}
+#else
 static int sync_handle(uint64_t *slot, int is_cond, int create) {
     uint64_t v = sync_slot_load(slot);
     if ((v & 0xffff000000000000ull) == SYNC_TAG) {
@@ -506,6 +598,7 @@ static inline void sync_state_release_all(int m, int32_t me) {
             break;
     }
 }
+#endif
 
 /* Stable wake domains survive guest handle deletion/reuse; generations validate wakeups. */
 static LiftCond sync_changed[SYNC_MAX],evf_changed;
@@ -541,12 +634,23 @@ static void sync_destroy_notify(int h) {
 static void evf_notify(void) { if(evf_cond_ready)lift_cond_broadcast(&evf_changed); }
 static unsigned sync_leave_waker_reg;
 static void sync_leave_wake_all(void) {
+#if LIFT_EXPERIMENT_BB_FUTEX
+    lift_mutex_lock(&sync_lock);
+    evf_notify();
+    lift_mutex_unlock(&sync_lock);
+    for (int h = 1; h < SYNC_MAX; h++) {
+        if (atomic_load_explicit(&sync_futex_waiters[h], memory_order_seq_cst) > 0u) {
+            lift_futex_wake(&sync_futex_seq[h], LIFT_FUTEX_ALL);
+        }
+    }
+#else
     lift_mutex_lock(&sync_lock);
     evf_notify();
     for (int h = 1; h < SYNC_MAX; h++) {
         if (sync_cond_ready[h]) lift_cond_broadcast(&sync_changed[h]);
     }
     lift_mutex_unlock(&sync_lock);
+#endif
 }
 static inline void sync_leave_ensure_waker(void) {
     if (__atomic_load_n(&sync_leave_waker_reg, __ATOMIC_RELAXED)) return;
@@ -3468,6 +3572,40 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         int is_cond = str_pref(op, "Cond") || str_pref(op, "cond_");
         if (!rdi || !gok(rdi, 8)) return 0x80020016ull;              /* EINVAL */
         uint64_t *slot = (uint64_t *)(void *)(guest + rdi);
+#if LIFT_EXPERIMENT_BB_FUTEX
+        if ((operation==LIFT_OP_scePthreadMutexInit || operation==LIFT_OP_pthread_MutexInit) || (operation==LIFT_OP_scePthreadmutex_init || operation==LIFT_OP_pthread_mutex_init) ||
+            (operation==LIFT_OP_scePthreadCondInit || operation==LIFT_OP_pthread_CondInit) || (operation==LIFT_OP_scePthreadcond_init || operation==LIFT_OP_pthread_cond_init)) {
+            lift_mutex_lock(&sync_lock);
+            int h = sync_alloc(is_cond);
+            if (h > 0) sync_slot_store(slot, SYNC_TAG | (uint64_t)h);
+            lift_mutex_unlock(&sync_lock);
+            if (h < 0) return 0x8002000cull;                        /* ENOMEM */
+            return 0;
+        }
+        if ((operation==LIFT_OP_scePthreadMutexDestroy || operation==LIFT_OP_pthread_MutexDestroy) || (operation==LIFT_OP_scePthreadmutex_destroy || operation==LIFT_OP_pthread_mutex_destroy) ||
+            (operation==LIFT_OP_scePthreadCondDestroy || operation==LIFT_OP_pthread_CondDestroy) || (operation==LIFT_OP_scePthreadcond_destroy || operation==LIFT_OP_pthread_cond_destroy)) {
+            lift_mutex_lock(&sync_lock);
+            int h = sync_handle(slot, is_cond, 0);
+            if (h >= 0) {
+                __atomic_store_n(&me1_sync_state[h], 0ull, __ATOMIC_RELEASE);
+                __atomic_store_n(&sync_used[h], 0, __ATOMIC_RELEASE);
+                sync_futex_wake_handle(h, LIFT_FUTEX_ALL);
+                if (!is_cond) {
+                    for (int k = 1; k < SYNC_MAX; k++) {
+                        if (k != h && atomic_load_explicit(&sync_futex_waiters[k], memory_order_seq_cst) > 0u) {
+                            sync_futex_wake_handle(k, LIFT_FUTEX_ALL);
+                        }
+                    }
+                }
+            }
+            sync_slot_store(slot, 0ull);
+            lift_mutex_unlock(&sync_lock);
+            return 0;
+        }
+        int h = sync_handle(slot, is_cond, 1);
+        if (h < 0) return 0x8002000cull;
+        uint64_t generation=__atomic_load_n(&sync_generation[h], __ATOMIC_ACQUIRE);
+#else
         if ((operation==LIFT_OP_scePthreadMutexInit || operation==LIFT_OP_pthread_MutexInit) || (operation==LIFT_OP_scePthreadmutex_init || operation==LIFT_OP_pthread_mutex_init) ||
             (operation==LIFT_OP_scePthreadCondInit || operation==LIFT_OP_pthread_CondInit) || (operation==LIFT_OP_scePthreadcond_init || operation==LIFT_OP_pthread_cond_init)) {
             int h = sync_alloc(is_cond);
@@ -3490,6 +3628,242 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         int h = sync_handle(slot, is_cond, 1);
         if (h < 0) return 0x8002000cull;
         uint64_t generation=sync_generation[h];
+#endif
+#if LIFT_EXPERIMENT_BB_FUTEX
+        if (!is_cond) {
+            if ((operation==LIFT_OP_scePthreadMutexLock || operation==LIFT_OP_pthread_MutexLock) || (operation==LIFT_OP_scePthreadmutex_lock || operation==LIFT_OP_pthread_mutex_lock) ||
+                (operation==LIFT_OP_scePthreadMutexTimedlock || operation==LIFT_OP_pthread_MutexTimedlock) || (operation==LIFT_OP_scePthreadmutex_timedlock || operation==LIFT_OP_pthread_mutex_timedlock)) {
+                int timed = (operation==LIFT_OP_scePthreadMutexTimedlock || operation==LIFT_OP_pthread_MutexTimedlock) || (operation==LIFT_OP_scePthreadmutex_timedlock || operation==LIFT_OP_pthread_mutex_timedlock);
+                uint64_t until=UINT64_MAX;
+                if(lift_wait_concurrent() && timed) { int bad=0;until=native_until(native_timeout_ns(posix,rsi,&bad));if(bad)return posix?22u:0x80020016ull; }
+                int added_waiter = 0;
+                MW_FLAG(mtx_waited);
+                MW_SCOPE(mw);
+                for (unsigned spin = 0; ; spin++) {
+                    uint64_t st = __atomic_load_n(&me1_sync_state[h], __ATOMIC_ACQUIRE);
+                    if (!(st & SYNC_ST_ACTIVE) || !__atomic_load_n(&sync_used[h], __ATOMIC_ACQUIRE) ||
+                        __atomic_load_n(&sync_generation[h], __ATOMIC_ACQUIRE) != generation) {
+                        if (added_waiter) sync_state_sub_waiter(h);
+                        MW_LEAVE_IF(mtx_waited, mw);
+                        return 0x80020016ull;
+                    }
+                    int32_t owner = lift_sync_unpack_owner(st);
+                    if (owner == SYNC_FREE || owner == me) {
+                        int keep_w = (atomic_load_explicit(&sync_futex_waiters[h], memory_order_seq_cst) > (uint32_t)added_waiter);
+                        uint32_t cnt = (owner == me) ? lift_sync_unpack_count(st) + 1u : 1u;
+                        uint64_t next = lift_sync_pack(1, keep_w, cnt, me);
+                        if (__atomic_compare_exchange_n(&me1_sync_state[h], &st, next, 0, __ATOMIC_SEQ_CST, __ATOMIC_RELAXED)) {
+                            if (added_waiter) sync_state_sub_waiter(h);
+                            MW_LEAVE_IF(mtx_waited, mw);
+                            return 0;
+                        }
+                        continue;
+                    }
+                    MW_ENTER_IF(mtx_waited, mw, LIFT_MW_MUTEX);
+                    if (!added_waiter) {
+                        sync_state_add_waiter(h);
+                        added_waiter = 1;
+                        continue;
+                    }
+                    if (!lift_wait_concurrent() && timed && spin > 256) {
+                        sync_state_sub_waiter(h);
+                        MW_LEAVE_IF(mtx_waited, mw);
+                        return 0x8002003cull;    /* ETIMEDOUT */
+                    }
+                    {
+                        extern int lift_leaving(void) __attribute__((weak));
+                        if (lift_leaving && lift_leaving()) {
+                            if (added_waiter) sync_state_sub_waiter(h);
+                            MW_LEAVE_IF(mtx_waited, mw);
+                            return posix ? 16u : 0x80020010ull;
+                        }
+                    }
+                    sync_leave_ensure_waker();
+                    if (spin == 4000000u) {
+                        me1_log("[sync] lock held too long, owner=", (uint64_t)(int64_t)owner);
+                        me1_log("[sync]   waiter=", (uint64_t)(int64_t)me);
+                    }
+                    if(lift_wait_concurrent()) {
+                        uint64_t left=native_left(until);
+                        if(!left){ sync_state_sub_waiter(h); MW_LEAVE_IF(mtx_waited, mw); return posix?60u:0x8002003cull; }
+                        uint32_t fseq = atomic_load_explicit(&sync_futex_seq[h], memory_order_seq_cst);
+                        uint64_t st_chk = __atomic_load_n(&me1_sync_state[h], __ATOMIC_SEQ_CST);
+                        if (!(st_chk & SYNC_ST_ACTIVE) || !__atomic_load_n(&sync_used[h], __ATOMIC_ACQUIRE) ||
+                            __atomic_load_n(&sync_generation[h], __ATOMIC_ACQUIRE) != generation)
+                            continue;
+                        int32_t owner_chk = lift_sync_unpack_owner(st_chk);
+                        if (owner_chk == SYNC_FREE || owner_chk == me) continue;
+                        if (!(st_chk & SYNC_ST_WAITERS)) {
+                            sync_state_ensure_waiters_bit(h);
+                            continue;
+                        }
+                        int64_t tmo_ns = (left == UINT64_MAX) ? -1 : (left > (uint64_t)INT64_MAX ? INT64_MAX : (int64_t)left);
+                        lift_futex_wait(&sync_futex_seq[h], fseq, tmo_ns);
+                    } else hle_service_yield(activation);
+                }
+            }
+            if ((operation==LIFT_OP_scePthreadMutexTrylock || operation==LIFT_OP_pthread_MutexTrylock) || (operation==LIFT_OP_scePthreadmutex_trylock || operation==LIFT_OP_pthread_mutex_trylock)) {
+                for (;;) {
+                    uint64_t st = __atomic_load_n(&me1_sync_state[h], __ATOMIC_ACQUIRE);
+                    if (!(st & SYNC_ST_ACTIVE) || !__atomic_load_n(&sync_used[h], __ATOMIC_ACQUIRE) ||
+                        __atomic_load_n(&sync_generation[h], __ATOMIC_ACQUIRE) != generation) return 0x80020016ull;
+                    int32_t owner = lift_sync_unpack_owner(st);
+                    if (owner != SYNC_FREE && owner != me) return posix ? 16u : 0x80020010ull; /* EBUSY */
+                    uint32_t cnt = (owner == me) ? lift_sync_unpack_count(st) + 1u : 1u;
+                    int keep_w = ((st & SYNC_ST_WAITERS) != 0) || (atomic_load_explicit(&sync_futex_waiters[h], memory_order_seq_cst) > 0u);
+                    uint64_t next = lift_sync_pack(1, keep_w, cnt, me);
+                    if (__atomic_compare_exchange_n(&me1_sync_state[h], &st, next, 0, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED))
+                        return 0;
+                }
+            }
+            if ((operation==LIFT_OP_scePthreadMutexUnlock || operation==LIFT_OP_pthread_MutexUnlock) || (operation==LIFT_OP_scePthreadmutex_unlock || operation==LIFT_OP_pthread_mutex_unlock)) {
+                for (;;) {
+                    uint64_t st = __atomic_load_n(&me1_sync_state[h], __ATOMIC_ACQUIRE);
+                    if (!(st & SYNC_ST_ACTIVE) || !__atomic_load_n(&sync_used[h], __ATOMIC_ACQUIRE) ||
+                        __atomic_load_n(&sync_generation[h], __ATOMIC_ACQUIRE) != generation) return 0x80020016ull;
+                    if (lift_sync_unpack_owner(st) != me) return posix ? 1u : 0x80020001ull;   /* EPERM */
+                    uint32_t cnt = lift_sync_unpack_count(st);
+                    int has_w = (atomic_load_explicit(&sync_futex_waiters[h], memory_order_seq_cst) > 0u);
+                    int keep_w = ((st & SYNC_ST_WAITERS) != 0) || has_w;
+                    if (cnt > 1u) {
+                        uint64_t next = lift_sync_pack(1, keep_w, cnt - 1u, me);
+                        if (__atomic_compare_exchange_n(&me1_sync_state[h], &st, next, 0, __ATOMIC_RELEASE, __ATOMIC_RELAXED))
+                            return 0;
+                        continue;
+                    }
+                    uint64_t next = lift_sync_pack(1, has_w, 0u, SYNC_FREE);
+                    if (__atomic_compare_exchange_n(&me1_sync_state[h], &st, next, 0, __ATOMIC_SEQ_CST, __ATOMIC_RELAXED)) {
+                        sync_futex_wake_handle(h, 1);
+                        return 0;
+                    }
+                }
+            }
+            return 0;
+        }
+        /* condition variables: lockless futex sequence + waiter counter */
+        if ((operation==LIFT_OP_scePthreadCondSignal || operation==LIFT_OP_pthread_CondSignal) || (operation==LIFT_OP_scePthreadcond_signal || operation==LIFT_OP_pthread_cond_signal) ||
+            (operation==LIFT_OP_scePthreadCondBroadcast || operation==LIFT_OP_pthread_CondBroadcast) || (operation==LIFT_OP_scePthreadcond_broadcast || operation==LIFT_OP_pthread_cond_broadcast) ||
+            (operation==LIFT_OP_scePthreadCondSignalto || operation==LIFT_OP_pthread_CondSignalto)) {
+            int is_bcast = str_pref(op, "CondB") || str_pref(op, "cond_b");
+            sync_futex_wake_handle(h, is_bcast ? LIFT_FUTEX_ALL : 1);
+            __atomic_fetch_add(&cond_signals, 1u, __ATOMIC_RELAXED);
+            cond_log(is_bcast ? "broadcast" : "signal", rdi, me, ~0ull);
+            return 0;
+        }
+        if ((operation==LIFT_OP_scePthreadCondWait || operation==LIFT_OP_pthread_CondWait) || (operation==LIFT_OP_scePthreadcond_wait || operation==LIFT_OP_pthread_cond_wait) ||
+            (operation==LIFT_OP_scePthreadCondTimedwait || operation==LIFT_OP_pthread_CondTimedwait) || (operation==LIFT_OP_scePthreadcond_timedwait || operation==LIFT_OP_pthread_cond_timedwait)) {
+            int timed = (operation==LIFT_OP_scePthreadCondTimedwait || operation==LIFT_OP_pthread_CondTimedwait) || (operation==LIFT_OP_scePthreadcond_timedwait || operation==LIFT_OP_pthread_cond_timedwait);
+            if (!rsi || !gok(rsi, 8)) return 0x80020016ull;
+            uint64_t *mslot = (uint64_t *)(void *)(guest + rsi);
+            int m = sync_handle(mslot, 0, 1);
+            if (m < 0) return 0x80020016ull;
+            uint64_t mutex_generation=__atomic_load_n(&sync_generation[m], __ATOMIC_ACQUIRE);
+            uint64_t mst0 = __atomic_load_n(&me1_sync_state[m], __ATOMIC_ACQUIRE);
+            int saved = ((mst0 & SYNC_ST_ACTIVE) && lift_sync_unpack_owner(mst0) == me) ? (int)lift_sync_unpack_count(mst0) : 0;
+            if(lift_wait_concurrent() && !saved)return posix?1u:0x80020001ull;
+            uint64_t until=UINT64_MAX;
+            uint64_t diag_tmo_us = UINT64_MAX;
+            if (timed) {
+                int bad = 0;
+                uint64_t tmo_ns = native_timeout_ns(posix, rdx, &bad);
+                if (lift_wait_concurrent() && bad) return posix ? 22u : 0x80020016ull;
+                if (!bad) diag_tmo_us = (tmo_ns == UINT64_MAX) ? UINT64_MAX : (tmo_ns / 1000ull);
+                if (lift_wait_concurrent()) until = native_until(tmo_ns);
+            }
+            DiagWaitScope dw = diag_wait_begin(a, diag_tmo_us, LIFT_DIAG_WAIT_COND);
+            atomic_fetch_add_explicit(&sync_futex_waiters[h], 1u, memory_order_seq_cst);
+            uint32_t seq = atomic_load_explicit(&sync_futex_seq[h], memory_order_seq_cst);
+            if (saved) sync_state_release_all(m, me);   /* release fully and wake mutex waiters */
+#ifdef LIFT_WG_ENABLED
+            lift_wg_predicate((uint64_t)seq);
+#endif
+            uint64_t res = 0;
+            __atomic_fetch_add(&cond_waits, 1u, __ATOMIC_RELAXED);
+            cond_log(timed ? "timedwait" : "wait", rdi, me, rsi);
+            MW_SCOPE(mw);
+            MW_ENTER(mw, LIFT_MW_COND);
+            sync_leave_ensure_waker();
+            for (unsigned spin = 0; atomic_load_explicit(&sync_futex_seq[h], memory_order_seq_cst) == seq; spin++) {
+                {
+                    extern int lift_leaving(void) __attribute__((weak));
+                    if (lift_leaving && lift_leaving()) {
+                        atomic_fetch_sub_explicit(&sync_futex_waiters[h], 1u, memory_order_seq_cst);
+                        MW_LEAVE(mw); diag_wait_end(&dw, 0, 0); return posix ? 4u : 0x80020004ull;
+                    }
+                }
+                /* timed waits: the timeout in usec is RDX (sce) - yields stand in for time */
+                if (!lift_wait_concurrent() && timed && spin > 32) { res = posix ? 60u : 0x8002003cull; break; }
+                if(lift_wait_concurrent()) {
+                    uint64_t left=native_left(until);if(!left){res=posix?60u:0x8002003cull;break;}
+                    int64_t tmo_ns = (left == UINT64_MAX) ? -1 : (left > (uint64_t)INT64_MAX ? INT64_MAX : (int64_t)left);
+                    lift_futex_wait(&sync_futex_seq[h], seq, tmo_ns);
+                } else hle_service_yield(activation);
+                if(!__atomic_load_n(&sync_used[h], __ATOMIC_ACQUIRE) ||
+                   __atomic_load_n(&sync_generation[h], __ATOMIC_ACQUIRE)!=generation ||
+                   !__atomic_load_n(&sync_used[m], __ATOMIC_ACQUIRE) ||
+                   __atomic_load_n(&sync_generation[m], __ATOMIC_ACQUIRE)!=mutex_generation) {
+                    atomic_fetch_sub_explicit(&sync_futex_waiters[h], 1u, memory_order_seq_cst);
+                    MW_LEAVE(mw); diag_wait_end(&dw, 0, 0); return 0x80020016ull;
+                }
+            }
+            atomic_fetch_sub_explicit(&sync_futex_waiters[h], 1u, memory_order_seq_cst);
+            if(!__atomic_load_n(&sync_used[h], __ATOMIC_ACQUIRE) ||
+               __atomic_load_n(&sync_generation[h], __ATOMIC_ACQUIRE)!=generation ||
+               !__atomic_load_n(&sync_used[m], __ATOMIC_ACQUIRE) ||
+               __atomic_load_n(&sync_generation[m], __ATOMIC_ACQUIRE)!=mutex_generation) {
+                MW_LEAVE(mw); diag_wait_end(&dw, 0, 0); return 0x80020016ull;
+            }
+            if (res) __atomic_fetch_add(&cond_timeouts, 1u, __ATOMIC_RELAXED);
+            else __atomic_fetch_add(&cond_wakes, 1u, __ATOMIC_RELAXED);
+            cond_log(res ? "timeout" : "wake", rdi, me, rsi);
+            int added_mw = 0;
+            for (;;) {
+                uint64_t mst = __atomic_load_n(&me1_sync_state[m], __ATOMIC_ACQUIRE);
+                if (!(mst & SYNC_ST_ACTIVE) || !__atomic_load_n(&sync_used[m], __ATOMIC_ACQUIRE) ||
+                    __atomic_load_n(&sync_generation[m], __ATOMIC_ACQUIRE) != mutex_generation) {
+                    if (added_mw) sync_state_sub_waiter(m);
+                    MW_LEAVE(mw);
+                    diag_wait_end(&dw, 0, 0);
+                    return 0x80020016ull;
+                }
+                int32_t mowner = lift_sync_unpack_owner(mst);
+                if (mowner == SYNC_FREE || mowner == me) {
+                    int keep_w = (atomic_load_explicit(&sync_futex_waiters[m], memory_order_seq_cst) > (uint32_t)added_mw);
+                    uint32_t cur_cnt = (mowner == me) ? lift_sync_unpack_count(mst) : 0u;
+                    uint32_t new_cnt = saved ? (cur_cnt + (uint32_t)saved) : cur_cnt;
+                    int32_t new_owner = saved ? me : mowner;
+                    uint64_t next = lift_sync_pack(1, keep_w, new_cnt, new_owner);
+                    if (__atomic_compare_exchange_n(&me1_sync_state[m], &mst, next, 0, __ATOMIC_SEQ_CST, __ATOMIC_RELAXED)) {
+                        if (added_mw) sync_state_sub_waiter(m);
+                        break;
+                    }
+                    continue;
+                }
+                if (!added_mw) {
+                    sync_state_add_waiter(m);
+                    added_mw = 1;
+                    continue;
+                }
+                if(lift_wait_concurrent()) {
+                    uint32_t mfseq = atomic_load_explicit(&sync_futex_seq[m], memory_order_seq_cst);
+                    uint64_t mst_chk = __atomic_load_n(&me1_sync_state[m], __ATOMIC_SEQ_CST);
+                    if (!(mst_chk & SYNC_ST_ACTIVE) || !__atomic_load_n(&sync_used[m], __ATOMIC_ACQUIRE) ||
+                        __atomic_load_n(&sync_generation[m], __ATOMIC_ACQUIRE) != mutex_generation)
+                        continue;
+                    int32_t mowner_chk = lift_sync_unpack_owner(mst_chk);
+                    if (mowner_chk == SYNC_FREE || mowner_chk == me) continue;
+                    if (!(mst_chk & SYNC_ST_WAITERS)) {
+                        sync_state_ensure_waiters_bit(m);
+                        continue;
+                    }
+                    lift_futex_wait(&sync_futex_seq[m], mfseq, -1);
+                } else hle_service_yield(activation);
+            }
+            MW_LEAVE(mw);
+            diag_wait_end(&dw, res == 0, res == (posix ? 60u : 0x8002003cull));
+            return res;
+        }
+#else
         if (!is_cond) {
             if ((operation==LIFT_OP_scePthreadMutexLock || operation==LIFT_OP_pthread_MutexLock) || (operation==LIFT_OP_scePthreadmutex_lock || operation==LIFT_OP_pthread_mutex_lock) ||
                 (operation==LIFT_OP_scePthreadMutexTimedlock || operation==LIFT_OP_pthread_MutexTimedlock) || (operation==LIFT_OP_scePthreadmutex_timedlock || operation==LIFT_OP_pthread_mutex_timedlock)) {
@@ -3685,6 +4059,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             diag_wait_end(&dw, res == 0, res == (posix ? 60u : 0x8002003cull));
             return res;
         }
+#endif
         return 0;
     }
     /* --- P-AUDIT (tools/audit_imports.py): libc/pthread/kernel imports that used to fall through --------
@@ -3776,8 +4151,12 @@ static LiftMutex *service_lock(const char *name) {
  if(str_eq(name,"localeconv") || str_pref(name,"scePad") || str_pref(name,"sceUserService") || str_pref(name,"sceAudioOut") || str_pref(name,"sceAudio3d") || str_pref(name,"sceIme"))return 0;
 #endif
  if(str_pref(name,"sceFios")) return &fios_lock;
+#if LIFT_EXPERIMENT_BB_FUTEX
+ if(str_pref(name,"__cxa_guard_")) return &sync_lock;
+#else
  if(str_pref(name,"scePthreadMutex") || str_pref(name,"pthread_mutex_") ||
     str_pref(name,"scePthreadCond") || str_pref(name,"pthread_cond_") || str_pref(name,"__cxa_guard_")) return &sync_lock;
+#endif
  if(str_pref(name,"sceKernel") && (str_eq(name,"sceKernelCreateEventFlag") || str_eq(name,"sceKernelDeleteEventFlag") || str_eq(name,"sceKernelSetEventFlag") || str_eq(name,"sceKernelClearEventFlag") || str_eq(name,"sceKernelPollEventFlag") || str_eq(name,"sceKernelWaitEventFlag") || str_eq(name,"sceKernelCancelEventFlag"))) return &evf_lock;
  if(str_eq(name,"rand") || str_eq(name,"srand") || str_eq(name,"sceRandomGetRandomNumber")) return &rng_lock;
  if(str_eq(name,"malloc") || str_eq(name,"calloc") || str_eq(name,"realloc") || str_eq(name,"free") || str_eq(name,"memalign") || str_eq(name,"aligned_alloc") || str_pref(name,"sceLibcMspace") || str_pref(name,"sceKernelAllocateDirect") || str_pref(name,"sceKernelMapDirect") || str_pref(name,"sceKernelMapNamedDirect") || str_eq(name,"sceKernelMapFlexibleMemory")) return &alloc_lock;
@@ -4281,6 +4660,18 @@ static int is_cp_drain_op(uint32_t op) {
         op==LIFT_OP_munmap ||
         op==LIFT_OP_sceGnmUnmapComputeQueue;
 }
+#if LIFT_EXPERIMENT_BB_FUTEX
+static inline uint64_t lift_futex_cond_signal_fast(uint64_t rdi, int is_bcast) {
+ if (!rdi || !gok(rdi, 8)) return 0x80020016ull;
+ uint64_t *slot = (uint64_t *)(void *)(guest + rdi);
+ int h = sync_handle(slot, 1, 0);
+ if (h < 0) return UINT64_MAX;
+ sync_futex_wake_handle(h, is_bcast ? LIFT_FUTEX_ALL : 1);
+ __atomic_fetch_add(&cond_signals, 1u, __ATOMIC_RELAXED);
+ if (cond_log_on()) cond_log(is_bcast ? "broadcast" : "signal", rdi, me1_current_slot(), ~0ull);
+ return 0;
+}
+#endif
 uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult *result) {
  LiftHleRoute route;hle_resolve_route(name,&route);return hle_dispatch_route(name,args,result,&route);
 }
@@ -4310,6 +4701,17 @@ uint64_t hle_dispatch_route(const char *name,const uint64_t *args,LiftHleResult 
   uint64_t ebusy = (name && name[0] == 'p') ? 16u : 0x80020010ull;
   fast_val = lift_fast_mutex_trylock_state(me1_sync_state, me1_current_slot(), guest, GUEST_SIZE, args[5], ebusy);
   if (fast_val != UINT64_MAX) return fast_val;
+#if LIFT_EXPERIMENT_BB_FUTEX
+ } else if (op == LIFT_OP_scePthreadCondSignal || op == LIFT_OP_pthread_CondSignal ||
+            op == LIFT_OP_scePthreadcond_signal || op == LIFT_OP_pthread_cond_signal ||
+            op == LIFT_OP_scePthreadCondSignalto || op == LIFT_OP_pthread_CondSignalto) {
+  fast_val = lift_futex_cond_signal_fast(args[5], 0);
+  if (fast_val != UINT64_MAX) return fast_val;
+ } else if (op == LIFT_OP_scePthreadCondBroadcast || op == LIFT_OP_pthread_CondBroadcast ||
+            op == LIFT_OP_scePthreadcond_broadcast || op == LIFT_OP_pthread_cond_broadcast) {
+  fast_val = lift_futex_cond_signal_fast(args[5], 1);
+  if (fast_val != UINT64_MAX) return fast_val;
+#endif
  }
 #ifdef LIFT_WG_ENABLED
  LiftWgFrame wg_frame;uint64_t wg_ret=0;if(gok(args[7],8))memcpy(&wg_ret,guest+args[7],8);lift_wg_enter(name,args,wg_ret,&wg_frame);
@@ -4364,7 +4766,11 @@ static void wg_sync_handle(int slot,uint64_t addr,int cond,uint64_t expected){
  uint64_t word=0;if(!gok(addr,8)){dprintf(1,"WG_SYNC slot=%d address=0x%llx invalid=1\n",slot,(unsigned long long)addr);return;}
  memcpy(&word,guest+addr,8);int h=(int)(word&0xffff);
  if((word&0xffff000000000000ull)!=SYNC_TAG || h<=0 || h>=SYNC_MAX){dprintf(1,"WG_SYNC slot=%d address=0x%llx unallocated=1 word=0x%llx\n",slot,(unsigned long long)addr,(unsigned long long)word);return;}
+#if LIFT_EXPERIMENT_BB_FUTEX
+ if(cond){int cur_seq=(int)atomic_load_explicit(&sync_futex_seq[h],memory_order_relaxed);dprintf(1,"WG_COND slot=%d address=0x%llx handle=%d used=%d generation=%llu expected_seq=%llu current_seq=%d predicate_seq_changed=%d owner=none\n",slot,(unsigned long long)addr,h,__atomic_load_n(&sync_used[h],__ATOMIC_RELAXED),(unsigned long long)sync_generation[h],(unsigned long long)expected,cur_seq,cur_seq!=(int)expected);}
+#else
  if(cond)dprintf(1,"WG_COND slot=%d address=0x%llx handle=%d used=%d generation=%llu expected_seq=%llu current_seq=%d predicate_seq_changed=%d owner=none\n",slot,(unsigned long long)addr,h,sync_used[h],(unsigned long long)sync_generation[h],(unsigned long long)expected,sync_count[h],sync_count[h]!=(int)expected);
+#endif
  else {
   uint64_t st=__atomic_load_n(&me1_sync_state[h],__ATOMIC_RELAXED);
   int32_t owner=lift_sync_unpack_owner(st);
