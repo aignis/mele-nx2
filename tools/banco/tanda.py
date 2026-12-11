@@ -23,6 +23,11 @@ import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+
+try:
+    import plugin_ctl
+except ImportError:
+    from tools.banco import plugin_ctl
 from types import SimpleNamespace
 
 # ---------------------------------------------------------------------------
@@ -440,6 +445,26 @@ def _run_kill_hook(kill_cmd: str, spec: NroSpec | None, tanda_name: str) -> None
     subprocess.run(cmd, shell=True, check=False)
 
 
+def _run_plugin_recover(
+    host: str,
+    port: int,
+    timeout: float,
+    recover_seq: str = plugin_ctl.DEFAULT_RECOVER_SEQ,
+) -> bool:
+    """Comprueba ping del plugin kaiHEN y ejecuta kill-app + recuperacion."""
+    try:
+        pong = plugin_ctl.ping(host=host, port=port, timeout=timeout)
+        print(f"Plugin kaiHEN activo ({pong}); ejecutando kill-app y recuperacion...", file=sys.stderr)
+        kill_res = plugin_ctl.kill_app(host=host, port=port, timeout=timeout)
+        print(f"Plugin kill-app: {kill_res}", file=sys.stderr)
+        rec_res = plugin_ctl.recover_launcher(recover_seq, host=host, port=port, timeout=timeout)
+        print(f"Plugin recover-launcher: {rec_res}", file=sys.stderr)
+        return True
+    except (plugin_ctl.PluginCommandError, TimeoutError, OSError, ftplib.Error) as exc:
+        print(f"Plugin kaiHEN no responde o fallo en recuperacion: {exc}", file=sys.stderr)
+        return False
+
+
 def esperar(
     meta: dict,
     specs: list[NroSpec],
@@ -449,6 +474,8 @@ def esperar(
     poll_interval_s: float = POLL_INTERVAL_S,
     timeout_nro_s: float = DEFAULT_TIMEOUT_NRO_S,
     kill_cmd: str | None = None,
+    use_plugin_recover: bool = False,
+    recover_seq: str = plugin_ctl.DEFAULT_RECOVER_SEQ,
 ) -> dict:
     """Consulta /switch/tanda/resumen.txt cada poll_interval_s hasta fin o CUELGUE."""
     sw2 = load_sw2_ftp()
@@ -489,6 +516,11 @@ def esperar(
             if kill_cmd:
                 _run_kill_hook(kill_cmd, spec, meta["tanda"])
                 last_change = time.monotonic()
+            elif use_plugin_recover:
+                if _run_plugin_recover(host=host, port=port, timeout=timeout, recover_seq=recover_seq):
+                    last_change = time.monotonic()
+                else:
+                    return {"finished": False, "hung_builds": sorted(hung_builds), "progress": prog}
             else:
                 print(
                     "Sin --kill-cmd: se detiene la espera. Reinicia la consola o pasa --kill-cmd.",
@@ -1045,6 +1077,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--poll-interval", type=float, default=POLL_INTERVAL_S, help=f"Intervalo de consulta en s (defecto: {POLL_INTERVAL_S})")
     p.add_argument("--timeout-nro", type=float, default=DEFAULT_TIMEOUT_NRO_S, help=f"Timeout sin avance por NRO en s (defecto: {DEFAULT_TIMEOUT_NRO_S})")
     p.add_argument("--kill-cmd", default=None, help="Hook opcional si un NRO se cuelga (soporta {nro}, {remote}, {build_id}, {tanda})")
+    p.add_argument("--use-plugin-recover", action="store_true", help="Ante CUELGUE, verifica ping del plugin kaiHEN y ejecuta kill-app + recover-launcher")
+    p.add_argument("--recover-seq", default=plugin_ctl.DEFAULT_RECOVER_SEQ, help=f"Secuencia para --use-plugin-recover (defecto: {plugin_ctl.DEFAULT_RECOVER_SEQ})")
     p.add_argument("--archivar", action="store_true", help="Archiva runs recogidos via sw2_ftp archive-batch + rmd-empty")
     p.add_argument("--out-root", type=Path, default=REPO_ROOT / "out" / "banco", help="Raiz de salida (defecto: out/banco)")
     return p
@@ -1095,6 +1129,8 @@ def main(argv: list[str] | None = None) -> int:
         poll_interval_s=args.poll_interval,
         timeout_nro_s=args.timeout_nro,
         kill_cmd=args.kill_cmd,
+        use_plugin_recover=args.use_plugin_recover,
+        recover_seq=args.recover_seq,
     )
     recoger(
         meta=meta,
