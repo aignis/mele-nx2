@@ -698,6 +698,66 @@ class TestBancoPluginCtl(unittest.TestCase):
             self.assertTrue(res_crash["finished"])
             self.assertEqual(res_crash["recoveries"][0]["reason"], "crash_report:LIFT_CRASH")
 
+    def test_heartbeat_stop_gracia_35s_e_ignora_si_done(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            nro = self._make_fake_nro(tmp_path / "hb35-ME1.nro", "34" * 16)
+            specs = tanda.inspect_nros([nro], "tanda")
+            meta = {"tanda": "hb35", "lista": [specs[0].remote_path], "restore_save": True}
+
+            class DummyFTP:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_a):
+                    return False
+
+            sw2 = tanda.load_sw2_ftp()
+            run_dir = f"/me1/runs/{specs[0].build_id}/hb35_s1"
+
+            # 25s tras heartbeat_stop (< 35s) NO dispara recover; luego DONE/TANDA_COMPLETADA termina limpio
+            polls = iter([
+                ("INICIO total=1\nLAUNCH [1/1] /switch/hb35-ME1.nro\n", "STATUS=RUNNING\n"),
+                ("INICIO total=1\nLAUNCH [1/1] /switch/hb35-ME1.nro\n", "STATUS=RUNNING\n"),
+                ("INICIO total=1\nDONE [1/1] /switch/hb35-ME1.nro\nTANDA_COMPLETADA total=1\n", "STATUS=COMPLETED\n"),
+            ])
+            cur = {"pair": ("", "")}
+
+            def fetch_hb35(_ftp, path):
+                if path == tanda.REMOTE_RESUMEN:
+                    cur["pair"] = next(polls)
+                    return cur["pair"][0]
+                if path == tanda.REMOTE_ESTADO:
+                    return cur["pair"][1]
+                if path == f"{run_dir}/terminal.log":
+                    return "t=5000ms event=heartbeat_stop\n"
+                return ""
+
+            ticks = iter([0.0, 0.0, 25.0, 30.0])
+            with (
+                mock.patch.object(sw2, "ftp_connect", return_value=DummyFTP()),
+                mock.patch.object(sw2, "directory_entries", return_value=[{"name": "hb35_s1", "directory": True}]),
+                mock.patch.object(sw2, "list_entries", return_value=["terminal.log"]),
+                mock.patch.object(tanda, "_fetch_remote_text", side_effect=fetch_hb35),
+                mock.patch.object(tanda, "_run_plugin_recover", return_value=True) as rec_mock,
+                mock.patch("time.monotonic", side_effect=lambda: next(ticks, 30.0)),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                res = tanda.esperar(
+                    meta=meta,
+                    specs=specs,
+                    host="127.0.0.1",
+                    port=5000,
+                    timeout=5.0,
+                    poll_interval_s=0.01,
+                    timeout_nro_s=300.0,
+                    use_plugin_recover=True,
+                    early_hang_grace_s=20.0,
+                )
+            rec_mock.assert_not_called()
+            self.assertTrue(res["finished"])
+            self.assertEqual(res["recoveries"], [])
+
     def test_limites_reintentos_y_tiempo_en_esperar(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)

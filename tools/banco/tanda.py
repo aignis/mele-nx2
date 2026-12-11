@@ -61,7 +61,8 @@ REMOTE_RESUMEN = f"{REMOTE_TANDA_DIR}/resumen.txt"
 REMOTE_GO_FLAG = f"{REMOTE_TANDA_DIR}/go.flag"
 REMOTE_AUTO_FLAG = f"{REMOTE_TANDA_DIR}/auto.flag"
 FATAL_HANG_GRACE_S = 15.0
-EARLY_HANG_GRACE_S = 20.0          # margen corto tras WATCHDOG_DUMP/heartbeat_stop/crash_report
+EARLY_HANG_GRACE_S = 20.0          # margen corto tras WATCHDOG_DUMP/crash_report
+HEARTBEAT_STOP_GRACE_S = 35.0      # margen ampliado tras event=heartbeat_stop
 DEFAULT_MAX_RECOVER_PER_NRO = 2    # limite fijo de reintentos de recuperacion por NRO
 DEFAULT_MAX_RECOVER_TOTAL = 6      # limite fijo de reintentos totales en una espera
 DEFAULT_MAX_RECOVER_TIME_S = 180.0 # limite fijo acumulado en recuperaciones (s)
@@ -1024,6 +1025,18 @@ def esperar(
             fatal_seen_at = None
             fatal_logged = None
 
+        if found_early_reason == "heartbeat_stop" and (
+            prog["finished"]
+            or (
+                active_remote
+                and any(
+                    ln.strip().startswith("DONE ") and active_remote in ln
+                    for ln in resumen.splitlines()
+                )
+            )
+        ):
+            found_early_reason = None
+
         if found_early_reason and found_run_dir:
             if early_hang_run_dir != found_run_dir:
                 early_hang_seen_at = now
@@ -1056,9 +1069,14 @@ def esperar(
             fatal_seen_at is not None
             and (now - fatal_seen_at) >= min(timeout_nro_s, FATAL_HANG_GRACE_S)
         )
+        active_early_grace_s = (
+            max(early_hang_grace_s, HEARTBEAT_STOP_GRACE_S)
+            if early_hang_reason == "heartbeat_stop"
+            else early_hang_grace_s
+        )
         early_hang_timed_out = (
             early_hang_seen_at is not None
-            and (now - early_hang_seen_at) >= min(timeout_nro_s, early_hang_grace_s)
+            and (now - early_hang_seen_at) >= min(timeout_nro_s, active_early_grace_s)
         )
         total_wait_timed_out = (now - wait_started_at) >= max_total_wait_s
         if (
@@ -1207,7 +1225,7 @@ def esperar(
 
         sleep_s = poll_interval_s
         if early_hang_seen_at is not None:
-            rem_early = min(timeout_nro_s, early_hang_grace_s) - (now - early_hang_seen_at)
+            rem_early = min(timeout_nro_s, active_early_grace_s) - (now - early_hang_seen_at)
             if rem_early > 0:
                 sleep_s = min(sleep_s, rem_early)
         if fatal_seen_at is not None:
