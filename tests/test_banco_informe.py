@@ -51,13 +51,13 @@ class TestBancoInforme(unittest.TestCase):
             r_fin = base / ctrl_bid / "run_02_fin"
             write_synthetic_run(r_ini, ctrl_bid, "run_01_ini", 100.0, frames=200, slow_ms_values=[60.0, 110.0, 125.0])
             write_synthetic_run(r_fin, ctrl_bid, "run_02_fin", 102.0, frames=200, slow_ms_values=[55.0, 105.0, 130.0])
-            write_upstream_log(r_ini, gfx=2, cmp=1, guest_shaders=3, tiler_shaders=4, preloaded=200)
-            write_upstream_log(r_fin, gfx=0, cmp=0, guest_shaders=0, tiler_shaders=2, preloaded=202)
+            write_upstream_log(r_ini, gfx=0, cmp=0, guest_shaders=0, tiler_shaders=15, preloaded=200)
+            write_upstream_log(r_fin, gfx=0, cmp=0, guest_shaders=0, tiler_shaders=15, preloaded=202)
 
-            # Candidato mejor (88 ms/pub), sin >100ms, con mas compilaciones en log
+            # Candidato mejor (88 ms/pub), sin >100ms, con tiler_shaders=15 (NO debe filtrar)
             r_cand = base / cand_bid / "run_01_cand"
             write_synthetic_run(r_cand, cand_bid, "run_01_cand", 88.0, frames=200, slow_ms_values=[52.0, 63.0, 74.0])
-            write_upstream_log(r_cand, gfx=10, cmp=3, guest_shaders=20, tiler_shaders=4, preloaded=0)
+            write_upstream_log(r_cand, gfx=0, cmp=0, guest_shaders=0, tiler_shaders=15, preloaded=200)
 
             meta = {
                 "tanda": "tanda_inf",
@@ -92,11 +92,11 @@ class TestBancoInforme(unittest.TestCase):
             self.assertAlmostEqual(cand["worst_frame_ms"], 74.0, places=2)
             self.assertEqual(cand["frames_over_50"], 3)
             self.assertEqual(cand["frames_over_100"], 0)
-            self.assertEqual(cand["compilations"]["graphics_pipelines"], 10)
-            self.assertEqual(cand["compilations"]["compute_pipelines"], 3)
-            self.assertEqual(cand["compilations"]["guest_shaders"], 20)
-            self.assertEqual(cand["compilations"]["tiler_shaders"], 4)
-            self.assertEqual(cand["compilations"]["total"], 37)
+            self.assertEqual(cand["compilations"]["graphics_pipelines"], 0)
+            self.assertEqual(cand["compilations"]["compute_pipelines"], 0)
+            self.assertEqual(cand["compilations"]["guest_shaders"], 0)
+            self.assertEqual(cand["compilations"]["tiler_shaders"], 15)
+            self.assertEqual(cand["compilations"]["total"], 15)
 
             txt = txt_path.read_text(encoding="utf-8")
             self.assertIn("Control (inicio + fin -> banda de ruido)", txt)
@@ -105,7 +105,7 @@ class TestBancoInforme(unittest.TestCase):
             self.assertIn("peor=74.00ms", txt)
             self.assertIn(">50ms=3", txt)
             self.assertIn(">100ms=0", txt)
-            self.assertIn("compilaciones=[total=37", txt)
+            self.assertIn("compilaciones=[total=15", txt)
 
     def test_informe_respeta_cuelgue_veredicto_y_total_ns(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -135,6 +135,82 @@ class TestBancoInforme(unittest.TestCase):
             self.assertIsNone(ctrl_entry["compilations"])
             self.assertEqual(report["nros"][1]["estado"], "CUELGUE")
             self.assertEqual(report["nros"][1]["arranca"], "CUELGUE")
+
+    def test_informe_no_comparable_por_pipes_guest_opciones_y_tiler15(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "tanda_nc"
+            ctrl_bid = "11111111111111111111111111111111"
+            cand_pipes_bid = "22222222222222222222222222222222"
+            cand_guest_bid = "33333333333333333333333333333333"
+            cand_opts_bid = "44444444444444444444444444444444"
+            cand_tiler_bid = "55555555555555555555555555555555"
+
+            r_ctrl = base / ctrl_bid / "run_01"
+            write_synthetic_run(r_ctrl, ctrl_bid, "run_01", 100.0, frames=200)
+            with (r_ctrl / "t8-telemetry.log").open("a", encoding="utf-8") as f:
+                f.write(f"build={ctrl_bid} run=run_01 DRAW_PIPE frames=200 packets=1000 drains=100\n")
+            write_upstream_log(r_ctrl, gfx=0, cmp=0, guest_shaders=0, tiler_shaders=15, preloaded=239)
+
+            r_pipes = base / cand_pipes_bid / "run_01"
+            write_synthetic_run(r_pipes, cand_pipes_bid, "run_01", 80.0, frames=200)
+            with (r_pipes / "t8-telemetry.log").open("a", encoding="utf-8") as f:
+                f.write(f"build={cand_pipes_bid} run=run_01 DRAW_PIPE frames=200 packets=1000 drains=100\n")
+            write_upstream_log(r_pipes, gfx=1, cmp=0, guest_shaders=0, tiler_shaders=15, preloaded=238)
+
+            r_guest = base / cand_guest_bid / "run_01"
+            write_synthetic_run(r_guest, cand_guest_bid, "run_01", 80.0, frames=200)
+            with (r_guest / "t8-telemetry.log").open("a", encoding="utf-8") as f:
+                f.write(f"build={cand_guest_bid} run=run_01 DRAW_PIPE frames=200 packets=1000 drains=100\n")
+            write_upstream_log(r_guest, gfx=0, cmp=0, guest_shaders=2, tiler_shaders=15, preloaded=239)
+
+            # Sin DRAW_PIPE en telemetria ni opcion draw_pipe igual
+            r_opts = base / cand_opts_bid / "run_01"
+            write_synthetic_run(r_opts, cand_opts_bid, "run_01", 80.0, frames=200)
+            write_upstream_log(r_opts, gfx=0, cmp=0, guest_shaders=0, tiler_shaders=15, preloaded=239)
+
+            # Con tiler=15, pipes=0, guest=0 y mismas opciones => MEJORA comparable
+            r_tiler = base / cand_tiler_bid / "run_01"
+            write_synthetic_run(r_tiler, cand_tiler_bid, "run_01", 85.0, frames=200)
+            with (r_tiler / "t8-telemetry.log").open("a", encoding="utf-8") as f:
+                f.write(f"build={cand_tiler_bid} run=run_01 DRAW_PIPE frames=200 packets=1000 drains=100\n")
+            write_upstream_log(r_tiler, gfx=0, cmp=0, guest_shaders=0, tiler_shaders=15, preloaded=239)
+
+            batch_ok = {"draw_pipe": True, "shader_cache_key": "sc-v1-aaaa1111bbbb", "base_commit": "184d645c"}
+            batch_diff = {"draw_pipe": False, "shader_cache_key": "sc-v1-cccc2222dddd", "base_commit": "00000000"}
+            meta = {
+                "tanda": "tanda_nc",
+                "recoveries": [{"idx": 0, "remote": "/switch/ctrl-ME1.nro", "build_id": ctrl_bid, "method": "plugin_recover", "recovered": True}],
+                "recovered_builds": [ctrl_bid],
+                "nros": [
+                    {"name": "ctrl-ME1.nro", "build_id": ctrl_bid, "is_control": True, "batch": batch_ok},
+                    {"name": "cand-pipes.nro", "build_id": cand_pipes_bid, "is_control": False, "batch": batch_ok},
+                    {"name": "cand-guest.nro", "build_id": cand_guest_bid, "is_control": False, "batch": batch_ok},
+                    {"name": "cand-opts.nro", "build_id": cand_opts_bid, "is_control": False, "batch": batch_diff},
+                    {"name": "cand-tiler15.nro", "build_id": cand_tiler_bid, "is_control": False, "batch": batch_ok},
+                ],
+            }
+            (base / "tanda-meta.json").write_text(json.dumps(meta), encoding="utf-8")
+
+            report, txt_path, _ = informe.generate_report(base)
+            by_name = {e["name"]: e for e in report["nros"]}
+
+            self.assertEqual(by_name["ctrl-ME1.nro"]["estado"], "CONTROL")
+            self.assertEqual(by_name["cand-pipes.nro"]["estado"], "NO_COMPARABLE")
+            self.assertIn("pipes=1", by_name["cand-pipes.nro"]["motivo"])
+            self.assertEqual(by_name["cand-guest.nro"]["estado"], "NO_COMPARABLE")
+            self.assertIn("guest=2", by_name["cand-guest.nro"]["motivo"])
+            self.assertEqual(by_name["cand-opts.nro"]["estado"], "NO_COMPARABLE")
+            self.assertIn("draw_pipe", by_name["cand-opts.nro"]["motivo"])
+            self.assertIn("shader_cache_key", by_name["cand-opts.nro"]["motivo"])
+            self.assertIn("base_commit", by_name["cand-opts.nro"]["motivo"])
+            self.assertIn("DRAW_PIPE", by_name["cand-opts.nro"]["motivo"])
+            self.assertEqual(by_name["cand-tiler15.nro"]["estado"], "MEJORA")
+            self.assertIsNone(by_name["cand-tiler15.nro"]["motivo"])
+
+            txt = txt_path.read_text(encoding="utf-8")
+            self.assertIn("recuperaciones completadas:", txt)
+            self.assertIn("[NO_COMPARABLE]", txt)
+            self.assertIn("motivo=", txt)
 
 
 if __name__ == "__main__":

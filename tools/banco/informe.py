@@ -113,6 +113,121 @@ def _extract_slow_stats(run_dir: Path, win: dict) -> dict:
     }
 
 
+_BASE_OPTION_KEYS = (
+    "draw_pipe",
+    "shader_cache_key",
+    "base_commit",
+    "overlap_diagnostic",
+    "present_trace",
+    "early_flip",
+)
+
+
+def _detect_draw_pipe_telemetry(run_dir: Path) -> bool | None:
+    """Detecta si t8-telemetry.log del run contiene telemetria DRAW_PIPE."""
+    telem = run_dir / "t8-telemetry.log"
+    if not telem.is_file():
+        return None
+    for line in telem.read_text(errors="replace").splitlines():
+        if " DRAW_PIPE " in line or line.startswith("DRAW_PIPE "):
+            return True
+    return False
+
+
+def _extract_nro_base_options(meta: dict | None, group: dict) -> dict[str, object]:
+    """Extrae opciones base de build desde tanda-meta.json (si existen) para comparar vs control."""
+    if not isinstance(meta, dict):
+        return {}
+    matched: dict | None = None
+    for row in meta.get("nros") or []:
+        if not isinstance(row, dict):
+            continue
+        if row.get("build_id") == group.get("build_id") or row.get("name") == group.get("name"):
+            matched = row
+            break
+    if matched is None:
+        return {}
+    batch = matched.get("batch") if isinstance(matched.get("batch"), dict) else {}
+    vopts = batch.get("variant_options") if isinstance(batch.get("variant_options"), dict) else {}
+    opts_raw = matched.get("options") if isinstance(matched.get("options"), dict) else {}
+
+    out: dict[str, object] = {}
+    for key in _BASE_OPTION_KEYS:
+        val = None
+        for src in (opts_raw, batch, vopts, matched):
+            if key in src and src[key] is not None and src[key] != "":
+                val = src[key]
+                break
+        if val is None:
+            continue
+        if key in ("draw_pipe", "overlap_diagnostic", "present_trace", "early_flip"):
+            coerced = tanda._coerce_opt_bool(val)
+            out[key] = val if coerced is None else coerced
+        else:
+            out[key] = str(val)
+    return out
+
+
+def _aggregate_draw_pipe_telemetry(runs: list[dict]) -> bool | None:
+    """Devuelve True/False si las runs con arranque coinciden en DRAW_PIPE, o None sin telemetria."""
+    vals = [r.get("draw_pipe_telemetry") for r in runs if r.get("arranca") and r.get("draw_pipe_telemetry") is not None]
+    if not vals:
+        return None
+    return any(bool(v) for v in vals)
+
+
+def _evaluate_comparability(
+    *,
+    is_control: bool,
+    cand_opts: dict[str, object],
+    ctrl_opts: dict[str, object],
+    cand_draw_pipe_rt: bool | None,
+    ctrl_draw_pipe_rt: bool | None,
+    cand_comp: dict | None,
+    ctrl_comp: dict | None,
+) -> list[str]:
+    """Devuelve lista de motivos por los que una candidata no es comparable vs control."""
+    reasons: list[str] = []
+    if not is_control:
+        for key in _BASE_OPTION_KEYS:
+            in_ctrl = key in ctrl_opts
+            in_cand = key in cand_opts
+            if in_ctrl and in_cand and ctrl_opts[key] != cand_opts[key]:
+                reasons.append(f"opcion base {key} difiere (ctrl={ctrl_opts[key]!r}, cand={cand_opts[key]!r})")
+            elif (in_ctrl != in_cand) and ctrl_opts and cand_opts:
+                reasons.append(
+                    f"opcion base {key} difiere (ctrl={ctrl_opts.get(key)!r}, cand={cand_opts.get(key)!r})"
+                )
+        if ctrl_draw_pipe_rt is not None and cand_draw_pipe_rt is not None and ctrl_draw_pipe_rt != cand_draw_pipe_rt:
+            c_s = "ON" if ctrl_draw_pipe_rt else "OFF"
+            b_s = "ON" if cand_draw_pipe_rt else "OFF"
+            reasons.append(f"telemetria DRAW_PIPE difiere (ctrl={c_s}, cand={b_s})")
+
+    if cand_comp is not None:
+        pipes = int(cand_comp.get("total_pipelines") or 0)
+        guest = int(cand_comp.get("guest_shaders") or 0)
+        if pipes > 0 or guest > 0:
+            parts: list[str] = []
+            if pipes > 0:
+                parts.append(f"pipes={pipes}")
+            if guest > 0:
+                parts.append(f"guest={guest}")
+            reasons.append("compilaciones en ventana (" + ", ".join(parts) + ")")
+
+    if not is_control and ctrl_comp is not None:
+        c_pipes = int(ctrl_comp.get("total_pipelines") or 0)
+        c_guest = int(ctrl_comp.get("guest_shaders") or 0)
+        if c_pipes > 0 or c_guest > 0:
+            c_parts: list[str] = []
+            if c_pipes > 0:
+                c_parts.append(f"pipes={c_pipes}")
+            if c_guest > 0:
+                c_parts.append(f"guest={c_guest}")
+            reasons.append("control con compilaciones en ventana (" + ", ".join(c_parts) + ")")
+
+    return reasons
+
+
 def extract_shader_pipeline_compilations(run_dir: Path) -> dict | None:
     """Cuenta compilaciones de shaders y pipelines si constan en logs del run."""
     log_files = sorted(
@@ -186,6 +301,7 @@ def _run_sort_key(run_dir: Path) -> tuple[int, int, str]:
 def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
     """Extrae todas las metricas de rendimiento y compilaciones de un run."""
     compilations = extract_shader_pipeline_compilations(run_dir) if run_dir.is_dir() else None
+    draw_pipe_rt = _detect_draw_pipe_telemetry(run_dir) if run_dir.is_dir() else None
     if forced_hang or not run_dir.is_dir():
         return {
             "run_id": run_dir.name,
@@ -200,6 +316,7 @@ def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
             "frames_over_50": None,
             "frames_over_100": None,
             "compilations": compilations,
+            "draw_pipe_telemetry": draw_pipe_rt,
         }
 
     arranca, reason = tanda._check_startup_telemetry(run_dir)
@@ -217,6 +334,7 @@ def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
             "frames_over_50": None,
             "frames_over_100": None,
             "compilations": compilations,
+            "draw_pipe_telemetry": draw_pipe_rt,
         }
 
     win, ms_pub, fps, frames = _resolve_frame_window(run_dir)
@@ -231,6 +349,7 @@ def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
         "frames": frames,
         **slow,
         "compilations": compilations,
+        "draw_pipe_telemetry": draw_pipe_rt,
     }
 
 
@@ -356,6 +475,13 @@ def _format_report_text(report: dict) -> str:
         f"deriva(fin-inicio)={_fmt_delta(ctrl['drift_ms'], 3, 'ms')} | "
         f"stdev={_fmt_num(ctrl['stdev_ms'], 3, 'ms')}"
     )
+    recoveries = report.get("recoveries") or []
+    if recoveries:
+        rec_desc = ", ".join(
+            f"{r.get('remote') or r.get('build_id')} ({r.get('method', 'recover')})"
+            for r in recoveries
+        )
+        lines.append(f"  recuperaciones completadas: {rec_desc}")
     lines.append("")
     lines.append("== Candidatas vs Control ==")
 
@@ -365,6 +491,7 @@ def _format_report_text(report: dict) -> str:
             if entry["delta_ms"] is not None
             else "n/a"
         )
+        motivo_s = f" | motivo={entry['motivo']}" if entry.get("motivo") else ""
         lines.append(
             f"{entry['name']} [{entry['estado']}] arranca={entry['arranca']} | "
             f"ms/pub={_fmt_num(entry['ms_pub'], 3)} (delta={delta_s}) | "
@@ -373,7 +500,7 @@ def _format_report_text(report: dict) -> str:
             f"peor={_fmt_num(entry['worst_frame_ms'], 2, 'ms')} (delta={_fmt_delta(entry['delta_worst_frame_ms'], 2, 'ms')}) | "
             f">50ms={_fmt_num(entry['frames_over_50'], 0)} (delta={_fmt_delta(entry['delta_over50'], 0)}) | "
             f">100ms={_fmt_num(entry['frames_over_100'], 0)} (delta={_fmt_delta(entry['delta_over100'], 0)}) | "
-            f"compilaciones=[{_fmt_comp(entry['compilations'])}]"
+            f"compilaciones=[{_fmt_comp(entry['compilations'])}]{motivo_s}"
         )
         for run in entry["runs"]:
             lines.append(
@@ -402,7 +529,7 @@ def generate_report(
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
 
     groups = tanda.discover_run_groups(base_dir, meta=meta, control_hint=control_hint)
-    hung_set = set(hung_builds or ())
+    hung_set = set(hung_builds if hung_builds is not None else (meta or {}).get("hung_builds", ()))
     hung_names = _read_hung_names_from_veredicto(base_dir)
 
     analyzed_groups: list[tuple[dict, list[dict], bool]] = []
@@ -445,6 +572,10 @@ def generate_report(
     ctrl_over50 = _median_num([r["frames_over_50"] for r in ctrl_ok], None)
     ctrl_over100 = _median_num([r["frames_over_100"] for r in ctrl_ok], None)
 
+    ctrl_opts = _extract_nro_base_options(meta, ctrl_group)
+    ctrl_rt_draw_pipe = _aggregate_draw_pipe_telemetry(ctrl_runs)
+    ctrl_comp = _aggregate_compilations(ctrl_runs)
+
     nro_entries: list[dict] = []
     for g, runs, is_hung_group in analyzed_groups:
         ok_runs = [r for r in runs if r["arranca"]]
@@ -456,6 +587,18 @@ def generate_report(
         frames_over_50 = _median_num([r["frames_over_50"] for r in ok_runs], None)
         frames_over_100 = _median_num([r["frames_over_100"] for r in ok_runs], None)
         comp_agg = _aggregate_compilations(runs)
+        cand_opts = _extract_nro_base_options(meta, g)
+        cand_rt_draw_pipe = _aggregate_draw_pipe_telemetry(runs)
+        no_comparable_reasons = _evaluate_comparability(
+            is_control=bool(g["is_control"]),
+            cand_opts=cand_opts,
+            ctrl_opts=ctrl_opts,
+            cand_draw_pipe_rt=cand_rt_draw_pipe,
+            ctrl_draw_pipe_rt=ctrl_rt_draw_pipe,
+            cand_comp=comp_agg,
+            ctrl_comp=ctrl_comp,
+        )
+        motivo = "; ".join(no_comparable_reasons) if no_comparable_reasons else None
 
         delta_ms = _delta_val(ms_pub, ctrl_ms, 3)
         delta_pct = round(100.0 * float(delta_ms) / float(ctrl_ms), 2) if (delta_ms is not None and ctrl_ms) else None
@@ -464,6 +607,8 @@ def generate_report(
             estado = "CUELGUE"
         elif g["is_control"]:
             estado = "CONTROL"
+        elif no_comparable_reasons:
+            estado = "NO_COMPARABLE"
         elif delta_ms is None:
             estado = "SIN_METRICAS"
         elif float(delta_ms) <= -noise_band_ms:
@@ -479,6 +624,8 @@ def generate_report(
                 "build_id": g["build_id"],
                 "is_control": bool(g["is_control"]),
                 "estado": estado,
+                "motivo": motivo,
+                "no_comparable_reasons": no_comparable_reasons,
                 "arranca": "ARRANCA" if arranca_all else "CUELGUE",
                 "ms_pub": ms_pub,
                 "fps": fps,
@@ -502,6 +649,8 @@ def generate_report(
         "schema": 1,
         "tanda": (meta or {}).get("tanda") or base_dir.name,
         "dir": str(base_dir),
+        "recoveries": list((meta or {}).get("recoveries") or []),
+        "recovered_builds": list((meta or {}).get("recovered_builds") or []),
         "control": {
             "name": ctrl_group["name"],
             "build_id": ctrl_group["build_id"],

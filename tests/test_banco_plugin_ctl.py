@@ -241,7 +241,10 @@ class TestBancoPluginCtl(unittest.TestCase):
                 )
 
             self.assertTrue(res["finished"])
-            self.assertEqual(res["hung_builds"], [specs[0].build_id])
+            self.assertEqual(res["hung_builds"], [])
+            self.assertEqual(res["recovered_builds"], [specs[0].build_id])
+            self.assertEqual(len(res["recoveries"]), 1)
+            self.assertTrue(res["recoveries"][0]["recovered"])
             self.assertEqual(
                 ftp_plugin.commands_sent,
                 ["status", "kill_app", "status", "seq A:200;wait:1500;R+A:1200", "status"],

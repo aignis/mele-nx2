@@ -616,6 +616,164 @@ class TestBancoTanda(unittest.TestCase):
             self.assertTrue((out_root / "save_restore" / "informe.txt").is_file())
             self.assertTrue((out_root / "save_restore" / "informe.json").is_file())
 
+    def test_guardia_prelanzamiento_batch_json(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctrl_dir = root / "ctrl_batch" / "control"
+            cand_dir = root / "cand_batch" / "async"
+            ctrl_dir.mkdir(parents=True)
+            cand_dir.mkdir(parents=True)
+
+            ctrl_nro = ctrl_dir / "T1-CONTROL-ME1.nro"
+            cand_nro = cand_dir / "T2-ASYNC-ME1.nro"
+            make_fake_nro(ctrl_nro, "11111111111111111111111111111111", b"CTRL")
+            make_fake_nro(cand_nro, "22222222222222222222222222222222", b"CAND")
+
+            common_batch = {
+                "draw_pipe": True,
+                "shader_cache_key": "sc-v1-abc123def456",
+                "base_commit": "184d645c6",
+                "variants": {
+                    "control": {"nro": str(ctrl_nro), "variant": {"name": "control", "draw_pipe": "ON"}},
+                },
+            }
+            (ctrl_dir.parent / "batch.json").write_text(json.dumps(common_batch), encoding="utf-8")
+
+            # Falta batch.json en candidato -> aborta
+            specs_missing = tanda.inspect_nros([ctrl_nro, cand_nro], "tanda")
+            with self.assertRaises(ValueError) as cm_miss:
+                tanda.validate_batch_compatibility(specs_missing)
+            self.assertIn("falta batch.json", str(cm_miss.exception))
+
+            # Cada campo critico distinto aborta ANTES de conectar FTP
+            for bad_field, bad_val in [
+                ("draw_pipe", False),
+                ("shader_cache_key", "sc-v1-000000000000"),
+                ("base_commit", "deadbeef"),
+            ]:
+                bad_batch = {
+                    "draw_pipe": True,
+                    "shader_cache_key": "sc-v1-abc123def456",
+                    "base_commit": "184d645c6",
+                    bad_field: bad_val,
+                    "variants": {
+                        "async": {"nro": str(cand_nro), "variant": {"name": "async", "draw_pipe": "ON"}},
+                    },
+                }
+                (cand_dir.parent / "batch.json").write_text(json.dumps(bad_batch), encoding="utf-8")
+                specs_bad = tanda.inspect_nros([ctrl_nro, cand_nro], "tanda")
+                with mock.patch.object(tanda, "load_sw2_ftp", side_effect=AssertionError("no debe conectar FTP si aborta")) if False else mock.patch.object(tanda, "backup_savedata", side_effect=AssertionError("no debe conectar FTP")):
+                    with self.assertRaises(ValueError) as cm_diff:
+                        tanda.preparar(
+                            tanda_name="guard_abort",
+                            specs=specs_bad,
+                            modo="tanda",
+                            reps=1,
+                            out_dir=root / "out_abort",
+                            host="127.0.0.1",
+                            port=5000,
+                            timeout=1.0,
+                        )
+                self.assertIn(bad_field, str(cm_diff.exception))
+
+            # Batch coincidente pasa
+            ok_batch = {
+                **common_batch,
+                "variants": {
+                    "async": {"nro": str(cand_nro), "variant": {"name": "async", "draw_pipe": "ON"}},
+                },
+            }
+            (cand_dir.parent / "batch.json").write_text(json.dumps(ok_batch), encoding="utf-8")
+            specs_ok = tanda.inspect_nros([ctrl_nro, cand_nro], "tanda")
+            meta_map = tanda.validate_batch_compatibility(specs_ok)
+            self.assertIsNotNone(meta_map)
+            self.assertTrue(specs_ok[0].batch_meta["draw_pipe"])
+            self.assertEqual(specs_ok[1].batch_meta["shader_cache_key"], "sc-v1-abc123def456")
+
+    def test_find_ppm_captures_aliases_30_60_90_y_juzgar(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "tanda_ppm_real"
+            ctrl_bid = "11111111111111111111111111111111"
+            cand_bid = "22222222222222222222222222222222"
+
+            for bid, name in [(ctrl_bid, "00_ctrl"), (cand_bid, "01_cand")]:
+                rd = base / bid / "run_01"
+                write_synthetic_run(rd, bid, "run_01", 90.0 if bid == ctrl_bid else 80.0, frames=200)
+                for sec in (30, 60, 90):
+                    write_ppm_p6(rd / f"cap-{sec}s.ppm", 8, 8, (40, 120, 180))
+                write_ppm_p6(rd / "cap-estado-1.ppm", 8, 8, (0, 0, 0))
+
+            found = tanda.find_ppm_captures(base / ctrl_bid / "run_01")
+            self.assertEqual(sorted(found.keys()), [20, 40, 55])
+            self.assertEqual(found[20].name, "cap-30s.ppm")
+            self.assertEqual(found[40].name, "cap-60s.ppm")
+            self.assertEqual(found[55].name, "cap-90s.ppm")
+
+            meta = {
+                "tanda": "tanda_ppm_real",
+                "nros": [
+                    {"name": "ctrl-ME1.nro", "build_id": ctrl_bid, "is_control": True},
+                    {"name": "cand-ME1.nro", "build_id": cand_bid, "is_control": False},
+                ],
+            }
+            verdicts, _, rc = tanda.judge_directory(base, meta=meta)
+            self.assertEqual(rc, 0)
+            for v in verdicts:
+                self.assertEqual(v.imagen, "IMAGEN_OK")
+                self.assertEqual(v.capturas, "OK")
+
+    def test_esperar_recuperacion_completada_no_mancha_hung_builds(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            nro = Path(tmp) / "ctrl-ME1.nro"
+            make_fake_nro(nro, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+            specs = tanda.inspect_nros([nro], "humo")
+            meta = {"tanda": "recov", "lista": [specs[0].remote_path]}
+
+            class FakeFTP:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_a):
+                    return False
+
+            pairs = iter([
+                ("", ""),
+                ("", ""),
+                ("TANDA_COMPLETADA total=1\nDONE [1/1] /switch/ctrl-ME1.nro last_rc=0x0\n", "INDEX=1\nSTATUS=COMPLETED\n"),
+            ])
+            cur = {"pair": ("", "")}
+
+            def fetch_side(_ftp, path):
+                if path == tanda.REMOTE_RESUMEN:
+                    cur["pair"] = next(pairs)
+                    return cur["pair"][0]
+                return cur["pair"][1]
+
+            ticks = iter([0.0, 0.0, 305.0, 305.1, 306.0])
+            with (
+                mock.patch.object(tanda.load_sw2_ftp(), "ftp_connect", return_value=FakeFTP()),
+                mock.patch.object(tanda, "_fetch_remote_text", side_effect=fetch_side),
+                mock.patch.object(tanda, "_run_kill_hook") as kill_mock,
+                mock.patch("time.monotonic", side_effect=lambda: next(ticks, 307.0)),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                res = tanda.esperar(
+                    meta=meta,
+                    specs=specs,
+                    host="127.0.0.1",
+                    port=5000,
+                    timeout=5.0,
+                    poll_interval_s=0.01,
+                    timeout_nro_s=300.0,
+                    kill_cmd="echo recover",
+                )
+
+            kill_mock.assert_called_once()
+            self.assertTrue(res["finished"])
+            self.assertEqual(res["hung_builds"], [])
+            self.assertEqual(res["recovered_builds"], [specs[0].build_id])
+            self.assertEqual(res["recoveries"][0]["method"], "kill_cmd")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

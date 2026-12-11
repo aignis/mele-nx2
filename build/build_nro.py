@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parent/'noncorpus'))
 import object_cache
+import configure
 
 
 def load(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
@@ -22,6 +23,15 @@ def header_shadowed(source_root,git_path):
  return False
 
 
+def compute_base_commit(git,source_commit):
+ """Return merge-base against integration/me1, falling back to source_commit if absent."""
+ try:
+  out=subprocess.check_output(git+['merge-base','integration/me1',source_commit],text=True,stderr=subprocess.DEVNULL).strip()
+  return out or source_commit
+ except subprocess.CalledProcessError:
+  return source_commit
+
+
 def parse_variants(raw):
  items=[x.strip() for x in raw.split(',') if x.strip()]
  assert items and all(x in ('control','async','async-mw','no-shader-import','diag-main-cpu','diag-f2','cp-prof','fixed-cores','bb-futex','region-mgr-lockfree','slot-vector-chunked','texcache-opt','fast-guest-ctx') for x in items) and len(set(items))==len(items),'invalid --variants (allowed: control, async, async-mw, no-shader-import, diag-main-cpu, diag-f2, cp-prof, fixed-cores, bb-futex, region-mgr-lockfree, slot-vector-chunked, texcache-opt, fast-guest-ctx)'
@@ -37,7 +47,8 @@ def main():
  ap.add_argument('--overlap-diagnostic',action='store_true')
  ap.add_argument('--present-trace',action='store_true',help='Add -DLIFT_PRESENT_TRACE=1 only to lift_videoout.c, lift_async_present.c and tile_manager.cpp')
  ap.add_argument('--early-flip',action='store_true',help='Add -DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1 only to lift_videoout.c')
- ap.add_argument('--draw-pipe',action='store_true',help='Add -DT8_DRAW_PIPE=1 only to the 6 TUs that include vk_rasterizer.h')
+ ap.add_argument('--draw-pipe',dest='draw_pipe',action='store_true',default=True,help='Add -DT8_DRAW_PIPE=1 only to the 6 TUs that include vk_rasterizer.h (default: ON)')
+ ap.add_argument('--no-draw-pipe',dest='draw_pipe',action='store_false',help='Disable -DT8_DRAW_PIPE=1')
  ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; allowed: control, async, async-mw, no-shader-import, diag-main-cpu, diag-f2, cp-prof, fixed-cores, bb-futex, region-mgr-lockfree, slot-vector-chunked, texcache-opt, fast-guest-ctx)')
  ap.add_argument('--jobs',type=int,default=12,help='Parallel ninja compile jobs (default: 12)')
  ap.add_argument('--allow-branch',action='store_true',help='Allow building a non-integration commit (e.g. candidate branch)')
@@ -89,8 +100,10 @@ def main():
   builds[variant]=dict(compiled=[u['name'] for u in stale],reused=len(m['units'])-len(stale),seconds=time.monotonic()-t,dry_run=a.dry_run)
   save(E/'build-result.json',builds[variant]);manifests[variant]=m
   print(variant,'compiled',len(stale),'reused',builds[variant]['reused'],flush=True)
+ shader_cache_key=configure.compute_shader_cache_key(B/'source')
+ base_commit=compute_base_commit(git,C)
  if a.dry_run:
-  save(O/'batch.json',dict(status='PASS_DRY_RUN',selected_variants=selected,source_commit=C,builds=builds))
+  save(O/'batch.json',dict(status='PASS_DRY_RUN',selected_variants=selected,source_commit=C,base_commit=base_commit,draw_pipe=a.draw_pipe,shader_cache_key=shader_cache_key,variants={v:dict(variant=manifests[v]['variant']) for v in selected},builds=builds))
   print('PASS dry-run',C,flush=True)
   return
  differences=[]
@@ -153,10 +166,12 @@ def main():
  assert subprocess.check_output(git+['rev-parse',expected_ref],text=True).strip()==C,'target ref changed during batch'
  deliveries={v:load(O/v/'delivery.json') for v in selected}
  batch_status='PASS_TWO_VARIANTS_LINK_CHECK_NRO_AND_SEALED_RECEIPTS' if has_async else f"PASS_{selected[0].upper().replace('-','_')}_ONLY_LINK_CHECK_NRO_AND_SEALED_RECEIPTS"
- batch_doc=dict(status=batch_status,selected_variants=selected,source_commit=C,overlap_diagnostic=a.overlap_diagnostic,seconds=time.monotonic()-start,variants=deliveries,builds=builds,review_inputs={v:dict(path=str(O/v/'review-isa-inputs.json'),sha256=sha(O/v/'review-isa-inputs.json')) for v in deliveries},FTP=False,review='PENDING',ISA='PENDING')
+ batch_doc=dict(status=batch_status,selected_variants=selected,source_commit=C,base_commit=base_commit,draw_pipe=a.draw_pipe,shader_cache_key=shader_cache_key,overlap_diagnostic=a.overlap_diagnostic,seconds=time.monotonic()-start,variants=deliveries,builds=builds,review_inputs={v:dict(path=str(O/v/'review-isa-inputs.json'),sha256=sha(O/v/'review-isa-inputs.json')) for v in deliveries},FTP=False,review='PENDING',ISA='PENDING')
  if has_async:
   batch_doc.update(selection_diff_sha256=sha(O/'selection-diff.json'),qualification_sha256=sha(O/'async-source-qualification.json'))
  save(O/'batch.json',batch_doc)
+ build_outputs_root=Path('/mnt/v/masseffect/build')/a.task.lower()/O.name
+ if build_outputs_root.is_dir():save(build_outputs_root/'batch.json',batch_doc)
  print('PASS one execution,',('two variants, one commit, async-only delta' if has_async else 'control-only variant, one commit'),C,flush=True)
 
 

@@ -51,6 +51,8 @@ PPM_MAGENTA_G_MAX = 140
 PPM_MAGENTA_DOMINANCE = 50         # R-G y B-G minimos para rosa/magenta
 PPM_MAGENTA_MIN_PCT = 20.0         # >= 20% pixeles rosa/magenta => revisar
 PPM_CAPTURE_SECONDS = (20, 40, 55) # instantes esperados de captura PPM P6
+PPM_SLOT_ALIASES = {20: 20, 30: 20, 40: 40, 60: 40, 55: 55, 90: 55}
+BATCH_GUARD_KEYS = ("draw_pipe", "shader_cache_key", "base_commit")
 
 REMOTE_TANDA_DIR = "/switch/tanda"
 REMOTE_LISTA = f"{REMOTE_TANDA_DIR}/lista.txt"
@@ -114,6 +116,7 @@ class NroSpec:
     sha256: str
     size: int
     is_control: bool
+    batch_meta: dict | None = None
 
 
 @dataclass
@@ -158,6 +161,122 @@ def read_nro_build_id(nro_path: Path) -> str:
     return raw.hex()
 
 
+def _coerce_opt_bool(val: object) -> bool | None:
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, str):
+        up = val.strip().upper()
+        if up in ("ON", "TRUE", "1"):
+            return True
+        if up in ("OFF", "FALSE", "0"):
+            return False
+    return None
+
+
+def _match_variant_entry(variants: object, nro_path: Path, sha256: str) -> tuple[str | None, dict | None]:
+    if not isinstance(variants, dict):
+        return None, None
+    sha_lo = sha256.lower()
+    stem_lo = nro_path.stem.lower()
+    parent_lo = nro_path.parent.name.lower()
+    for vname, entry in variants.items():
+        if not isinstance(entry, dict):
+            continue
+        if sha_lo and str(entry.get("sha256", "")).lower() == sha_lo:
+            return str(vname), entry
+        nro_field = entry.get("nro")
+        if nro_field and Path(str(nro_field)).name == nro_path.name:
+            return str(vname), entry
+    for vname, entry in variants.items():
+        if not isinstance(entry, dict):
+            continue
+        vn = str(vname).lower()
+        if parent_lo == vn or f"-{vn}-" in stem_lo or stem_lo.endswith(f"-{vn}"):
+            return str(vname), entry
+    return None, None
+
+
+def find_nro_batch_meta(nro_path: Path, sha256: str = "") -> dict | None:
+    """Busca batch.json junto al NRO o su carpeta padre y extrae metadatos normalizados."""
+    resolved = nro_path.resolve()
+    candidates = [
+        resolved.parent / "batch.json",
+        resolved.parent.parent / "batch.json",
+        resolved.parent.parent.parent / "batch.json",
+    ]
+    for cand in candidates:
+        if not cand.is_file():
+            continue
+        try:
+            raw = json.loads(cand.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(raw, dict):
+            continue
+        vname, ventry = _match_variant_entry(raw.get("variants"), resolved, sha256)
+        vopts: dict = {}
+        if isinstance(ventry, dict):
+            nested = ventry.get("variant")
+            vopts = dict(nested) if isinstance(nested, dict) else dict(ventry)
+        draw_pipe = _coerce_opt_bool(raw.get("draw_pipe"))
+        if draw_pipe is None and "draw_pipe" in vopts:
+            draw_pipe = _coerce_opt_bool(vopts.get("draw_pipe"))
+        overlap_diag = _coerce_opt_bool(raw.get("overlap_diagnostic"))
+        if overlap_diag is None and "overlap_diagnostic" in vopts:
+            overlap_diag = _coerce_opt_bool(vopts.get("overlap_diagnostic"))
+        return {
+            "batch_json": str(cand),
+            "draw_pipe": draw_pipe,
+            "shader_cache_key": raw.get("shader_cache_key"),
+            "base_commit": raw.get("base_commit"),
+            "source_commit": raw.get("source_commit"),
+            "overlap_diagnostic": overlap_diag,
+            "variant_name": vname or vopts.get("name"),
+            "variant_options": {
+                k: v
+                for k, v in vopts.items()
+                if k in ("present_trace", "early_flip", "overlap_diagnostic", "draw_pipe", "shader_import", "async_present")
+            },
+        }
+    return None
+
+
+def validate_batch_compatibility(specs: list[NroSpec]) -> dict[str, dict] | None:
+    """Guardia pre-lanzamiento: aborta si difieren draw_pipe, shader_cache_key o base_commit en batch.json."""
+    metas: list[tuple[NroSpec, dict | None]] = []
+    for spec in specs:
+        if spec.batch_meta is None:
+            spec.batch_meta = find_nro_batch_meta(spec.local_path, spec.sha256)
+        metas.append((spec, spec.batch_meta))
+
+    with_meta = [(s, m) for s, m in metas if m is not None]
+    if not with_meta:
+        return None
+
+    missing_meta = [s.remote_name for s, m in metas if m is None]
+    if missing_meta:
+        raise ValueError(
+            "Guardia pre-lanzamiento abortada: falta batch.json en "
+            + ", ".join(missing_meta)
+        )
+
+    errors: list[str] = []
+    for key in BATCH_GUARD_KEYS:
+        missing_vals = [s.remote_name for s, m in with_meta if m.get(key) is None or m.get(key) == ""]
+        if missing_vals:
+            errors.append(f"falta {key} en {', '.join(missing_vals)}")
+            continue
+        vals = {repr(m[key]) for _, m in with_meta}
+        if len(vals) > 1:
+            detail = ", ".join(f"{s.remote_name}={m[key]!r}" for s, m in with_meta)
+            errors.append(f"{key} difiere ({detail})")
+
+    if errors:
+        raise ValueError("Guardia pre-lanzamiento abortada: " + "; ".join(errors))
+
+    return {s.build_id: m for s, m in with_meta}
+
+
 def inspect_nros(paths: list[Path], modo: str) -> list[NroSpec]:
     """Valida rutas locales y construye la lista efectiva (humo => control x1)."""
     if not paths:
@@ -168,15 +287,17 @@ def inspect_nros(paths: list[Path], modo: str) -> list[NroSpec]:
     for idx, p in enumerate(selected):
         if not p.is_file():
             raise FileNotFoundError(f"NRO no encontrado: {p}")
+        sha = sw2.sha256_file(p)
         specs.append(
             NroSpec(
                 local_path=p.resolve(),
                 remote_name=p.name,
                 remote_path=f"/switch/{p.name}",
                 build_id=read_nro_build_id(p),
-                sha256=sw2.sha256_file(p),
+                sha256=sha,
                 size=p.stat().st_size,
                 is_control=(idx == 0),
+                batch_meta=find_nro_batch_meta(p, sha),
             )
         )
     return specs
@@ -407,7 +528,8 @@ def preparar(
     backup_save: bool = True,
     restore_save: bool = False,
 ) -> dict:
-    """Respalda savedata, verifica/sube NROs, lista.txt, estado/resumen y go.flag."""
+    """Respalda savedata, valida guardia batch.json, verifica/sube NROs, lista.txt, estado/resumen y go.flag."""
+    validate_batch_compatibility(specs)
     sw2 = load_sw2_ftp()
     lista_lines = build_lista_lines(specs, modo, reps, max_nros=max_nros)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -461,6 +583,7 @@ def preparar(
                 "sha256": s.sha256,
                 "size": s.size,
                 "is_control": s.is_control,
+                **({"batch": s.batch_meta} if s.batch_meta is not None else {}),
             }
             for s in specs
         ],
@@ -650,7 +773,23 @@ def esperar(
 
     last_sig: tuple[str, str] | None = None
     last_change = time.monotonic()
-    hung_builds: set[str] = set()
+    pending_hangs: dict[int, dict] = {}
+    recoveries: list[dict] = []
+    recovered_builds: set[str] = set()
+
+    def _promote_recovered(prog_now: dict) -> None:
+        done_count = int(prog_now.get("completed", 0))
+        is_done = bool(prog_now.get("finished"))
+        for p_idx in list(pending_hangs):
+            if is_done or done_count > p_idx:
+                ev = pending_hangs.pop(p_idx)
+                ev["recovered"] = True
+                recoveries.append(ev)
+                if ev.get("build_id"):
+                    recovered_builds.add(ev["build_id"])
+
+    def _unresolved_hung() -> list[str]:
+        return sorted({ev["build_id"] for ev in pending_hangs.values() if ev.get("build_id")})
 
     while True:
         with sw2.ftp_connect(host, port, timeout) as ftp:
@@ -665,15 +804,30 @@ def esperar(
             last_change = now
             print(f"Progreso tanda: {prog['completed']}/{expected} (estado={prog['estado'] or 'N/A'})")
 
+        _promote_recovered(prog)
+
         if prog["finished"]:
-            return {"finished": True, "hung_builds": sorted(hung_builds), "progress": prog}
+            return {
+                "finished": True,
+                "hung_builds": _unresolved_hung(),
+                "recovered_builds": sorted(recovered_builds),
+                "recoveries": recoveries,
+                "progress": prog,
+            }
 
         if now - last_change >= timeout_nro_s:
             idx = min(prog["completed"], max(0, expected - 1))
             hanging_remote = lista[idx] if lista else ""
             spec = by_remote.get(hanging_remote)
-            if spec:
-                hung_builds.add(spec.build_id)
+            method = "kill_cmd" if kill_cmd else ("plugin_recover" if use_plugin_recover else "none")
+            if idx not in pending_hangs:
+                pending_hangs[idx] = {
+                    "idx": idx,
+                    "remote": hanging_remote,
+                    "build_id": spec.build_id if spec else None,
+                    "method": method,
+                    "recovered": False,
+                }
             print(
                 f"CUELGUE detectado tras {int(now - last_change)}s sin avance en {hanging_remote}",
                 file=sys.stderr,
@@ -685,13 +839,25 @@ def esperar(
                 if _run_plugin_recover(host=host, port=port, timeout=timeout, recover_seq=recover_seq):
                     last_change = time.monotonic()
                 else:
-                    return {"finished": False, "hung_builds": sorted(hung_builds), "progress": prog}
+                    return {
+                        "finished": False,
+                        "hung_builds": _unresolved_hung(),
+                        "recovered_builds": sorted(recovered_builds),
+                        "recoveries": recoveries,
+                        "progress": prog,
+                    }
             else:
                 print(
                     "Sin --kill-cmd: se detiene la espera. Reinicia la consola o pasa --kill-cmd.",
                     file=sys.stderr,
                 )
-                return {"finished": False, "hung_builds": sorted(hung_builds), "progress": prog}
+                return {
+                    "finished": False,
+                    "hung_builds": _unresolved_hung(),
+                    "recovered_builds": sorted(recovered_builds),
+                    "recoveries": recoveries,
+                    "progress": prog,
+                }
 
         time.sleep(poll_interval_s)
 
@@ -714,6 +880,8 @@ def ejecutar_con_restore(
     tmp_dir = out_dir / ".tanda-tmp"
     lista: list[str] = meta["lista"]
     hung_builds: set[str] = set()
+    recovered_builds: set[str] = set()
+    recoveries: list[dict] = []
     last_progress: dict = {"completed": 0, "finished": False, "run_lines": [], "estado": ""}
 
     for idx, line in enumerate(lista, 1):
@@ -743,11 +911,26 @@ def ejecutar_con_restore(
             recover_seq=recover_seq,
         )
         hung_builds.update(wait_res.get("hung_builds", []))
+        recovered_builds.update(wait_res.get("recovered_builds", []))
+        for rec in wait_res.get("recoveries", []):
+            recoveries.append({**rec, "run_index": idx})
         last_progress = wait_res.get("progress", last_progress)
         if not wait_res.get("finished"):
-            return {"finished": False, "hung_builds": sorted(hung_builds), "progress": last_progress}
+            return {
+                "finished": False,
+                "hung_builds": sorted(hung_builds),
+                "recovered_builds": sorted(recovered_builds),
+                "recoveries": recoveries,
+                "progress": last_progress,
+            }
 
-    return {"finished": True, "hung_builds": sorted(hung_builds), "progress": last_progress}
+    return {
+        "finished": True,
+        "hung_builds": sorted(hung_builds),
+        "recovered_builds": sorted(recovered_builds),
+        "recoveries": recoveries,
+        "progress": last_progress,
+    }
 
 
 def recoger(
@@ -915,19 +1098,22 @@ def _compute_low1_ms(run_dir: Path, win: dict) -> float | None:
 
 
 def find_ppm_captures(run_dir: Path) -> dict[int, Path]:
-    """Localiza capturas PPM P6 asociadas a 20, 40 y 55 s dentro de un run."""
+    """Localiza capturas PPM P6 de tramo (20/40/55 s o cap-30s/60s/90s.ppm) dentro de un run."""
     found: dict[int, Path] = {}
     if not run_dir.is_dir():
         return found
     candidates = sorted(run_dir.rglob("*.ppm"))
-    pat = re.compile(r"(?:^|[^0-9])0*(20|40|55)(?:s)?(?:[^0-9]|$)", re.IGNORECASE)
+    pat = re.compile(r"(?:^|[^0-9])0*(20|30|40|55|60|90)(?:s)?(?:[^0-9]|$)", re.IGNORECASE)
     for ppm in candidates:
         m = pat.search(ppm.stem)
         if not m:
             continue
-        sec = int(m.group(1))
-        if sec in PPM_CAPTURE_SECONDS and sec not in found:
-            found[sec] = ppm
+        raw_sec = int(m.group(1))
+        slot = PPM_SLOT_ALIASES.get(raw_sec)
+        if slot is None:
+            continue
+        if slot not in found or raw_sec == slot:
+            found[slot] = ppm
     return found
 
 
@@ -1179,7 +1365,7 @@ def judge_directory(
     noise_floor_ms: float = MIN_MS_PUB_NOISE_FLOOR,
 ) -> tuple[list[NroVerdict], Path, int]:
     """Juzga todos los runs en base_dir, escribe veredicto.txt y devuelve codigo de salida."""
-    hung_set = set(hung_builds or ())
+    hung_set = set(hung_builds if hung_builds is not None else (meta or {}).get("hung_builds", ()))
     groups = discover_run_groups(base_dir, meta=meta, control_hint=control_hint)
 
     analyzed: list[tuple[dict, list[RunMetrics]]] = []
@@ -1396,6 +1582,10 @@ def main(argv: list[str] | None = None) -> int:
         archivar=args.archivar,
     )
     hung_set = set(wait_res.get("hung_builds", []))
+    meta["hung_builds"] = sorted(hung_set)
+    meta["recovered_builds"] = list(wait_res.get("recovered_builds", []))
+    meta["recoveries"] = list(wait_res.get("recoveries", []))
+    (out_dir / "tanda-meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     verdicts, verdict_path, rc = judge_directory(
         out_dir,
         meta=meta,
