@@ -847,7 +847,38 @@ extern "C" int lift_vc_profile_error_snapshot(LiftVcProfileError* out){
  return out && T8::Profile::snapshots.ReadError(*out);
 }
 extern "C" int lift_capture_present_trace_adopt(){std::lock_guard g(T3059::mutex);T3059::capture_tracked=true;return lift_capture_io_adopt(T3059::file);}
-extern "C" void lift_vc_present_mark(){T3059::Mark();T8::CpProf::Reset();}
+#ifdef T8_DRAW_PIPE
+struct DrawPipeBaseline {
+ bool valid = false;
+ uint64_t frames = 0;
+ u64 packets = 0;
+ u64 drains = 0;
+ u64 drain_cycles = 0;
+ u64 busy_cycles = 0;
+ std::array<u64, Vulkan::DrawPipe::NumReasons> cycles_by_reason{};
+};
+static DrawPipeBaseline g_draw_pipe_baseline{};
+#endif
+
+extern "C" void lift_vc_present_mark(){
+ T3059::Mark();
+ T8::CpProf::Reset();
+#ifdef T8_DRAW_PIPE
+ ApiLock lock(api_mutex);
+ if(context && context->rasterizer){
+  if(const auto* dp = context->rasterizer->GetDrawPipe()){
+   LiftVcProfile prof{};
+   g_draw_pipe_baseline.frames = T8::Profile::snapshots.Read(prof) ? prof.frames : 0;
+   g_draw_pipe_baseline.packets = dp->packets;
+   g_draw_pipe_baseline.drains = dp->drains;
+   g_draw_pipe_baseline.drain_cycles = dp->drain_cycles;
+   g_draw_pipe_baseline.busy_cycles = dp->busy_cycles.load(std::memory_order_relaxed);
+   g_draw_pipe_baseline.cycles_by_reason = dp->cycles_by_reason;
+   g_draw_pipe_baseline.valid = true;
+  }
+ }
+#endif
+}
 extern "C" void lift_vc_present_close(){T3059::Close();}
 extern "C" int lift_vc_present_boundary(uint64_t* id){return id && T3059::Boundary(id);}
 extern "C" int lift_vc_present_snapshot(LiftVcPresentSnapshot* out){return out && T8::Profile::snapshots.ReadPresent(*out);}
@@ -857,6 +888,106 @@ extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
 
 extern "C" void lift_vc_shutdown_set_fatal_sink(LiftVcShutdownFatalSink sink,void* ctx){T8::Profile::snapshots.SetFatalSink(sink,ctx);}
 extern "C" int lift_vc_shutdown_snapshot(LiftVcShutdownStatus* out){return out&&T8::Profile::snapshots.ReadShutdown(*out);}
+#ifdef T8_DRAW_PIPE
+static double draw_pipe_ticks_to_ms(u64 ticks) noexcept {
+#ifdef __SWITCH__
+ return static_cast<double>(armTicksToNs(ticks)) / 1e6;
+#else
+ return static_cast<double>(ticks) / 1e6;
+#endif
+}
+
+static const char* draw_pipe_reason_name(u32 r, char* buf, size_t cap) {
+ switch (r) {
+  case Vulkan::DrawPipe::ReasonConstRam: return "ConstRam";
+  case Vulkan::DrawPipe::ReasonCommands: return "Commands";
+  case Vulkan::DrawPipe::ReasonCompute: return "Compute";
+  case Vulkan::DrawPipe::ReasonSubmissionEnd: return "SubEnd";
+  case Vulkan::DrawPipe::ReasonDraw: return "Draw";
+  case Vulkan::DrawPipe::ReasonRasterizer: return "Rasterizer";
+  default: std::snprintf(buf, cap, "PM4_%02x", r); return buf;
+ }
+}
+
+static u64 draw_pipe_delta(u64 cur, u64 base) noexcept {
+ return cur > base ? cur - base : 0;
+}
+
+static void emit_draw_pipe_summary(const Vulkan::DrawPipe& pipe, uint64_t frames) {
+ const uint64_t denom = frames ? frames : 1;
+ const bool has_base = g_draw_pipe_baseline.valid;
+ const u64 packets = has_base ? draw_pipe_delta(pipe.packets, g_draw_pipe_baseline.packets) : pipe.packets;
+ const u64 drains = has_base ? draw_pipe_delta(pipe.drains, g_draw_pipe_baseline.drains) : pipe.drains;
+ const u64 drain_cycles = has_base ? draw_pipe_delta(pipe.drain_cycles, g_draw_pipe_baseline.drain_cycles) : pipe.drain_cycles;
+ const u64 busy_raw = pipe.busy_cycles.load(std::memory_order_relaxed);
+ const u64 busy_cycles = has_base ? draw_pipe_delta(busy_raw, g_draw_pipe_baseline.busy_cycles) : busy_raw;
+ const double drain_ms_f = draw_pipe_ticks_to_ms(drain_cycles) / static_cast<double>(denom);
+ const double busy_ms_f = draw_pipe_ticks_to_ms(busy_cycles) / static_cast<double>(denom);
+ std::array<std::pair<u64, u32>, 3> top{};
+ for (u32 i = 0; i < Vulkan::DrawPipe::NumReasons; ++i) {
+  const u64 c = has_base ? draw_pipe_delta(pipe.cycles_by_reason[i], g_draw_pipe_baseline.cycles_by_reason[i]) : pipe.cycles_by_reason[i];
+  if (!c) continue;
+  for (size_t k = 0; k < top.size(); ++k) {
+   if (c > top[k].first) {
+    for (size_t j = top.size() - 1; j > k; --j) top[j] = top[j - 1];
+    top[k] = {c, i};
+    break;
+   }
+  }
+ }
+ char b0[16], b1[16], b2[16];
+ const char* n0 = top[0].first ? draw_pipe_reason_name(top[0].second, b0, sizeof(b0)) : "none";
+ const char* n1 = top[1].first ? draw_pipe_reason_name(top[1].second, b1, sizeof(b1)) : "none";
+ const char* n2 = top[2].first ? draw_pipe_reason_name(top[2].second, b2, sizeof(b2)) : "none";
+ char line[512];
+ const char* build = lift_session_build ? lift_session_build() : "unknown";
+ const char* run = lift_session_run ? lift_session_run() : "unknown";
+ int n = std::snprintf(
+     line, sizeof(line),
+     "build=%s run=%s DRAW_PIPE frames=%llu packets=%llu drains=%llu drain_ms_f=%.3f busy_ms_f=%.3f top=%s:%.3f,%s:%.3f,%s:%.3f\n",
+     build ? build : "unknown", run ? run : "unknown",
+     static_cast<unsigned long long>(frames),
+     static_cast<unsigned long long>(packets),
+     static_cast<unsigned long long>(drains),
+     drain_ms_f, busy_ms_f,
+     n0, draw_pipe_ticks_to_ms(top[0].first) / static_cast<double>(denom),
+     n1, draw_pipe_ticks_to_ms(top[1].first) / static_cast<double>(denom),
+     n2, draw_pipe_ticks_to_ms(top[2].first) / static_cast<double>(denom));
+ if (n > 0 && static_cast<size_t>(n) < sizeof(line)) {
+  std::fprintf(stderr, "%s", line);
+  if (lift_session_append_profile) {
+   (void)lift_session_append_profile(line, static_cast<unsigned long>(n), 1);
+  }
+ }
+}
+
+static std::atomic<bool> g_draw_pipe_summary_emitted{false};
+static void emit_draw_pipe_summary_once_locked() {
+ if (context && context->rasterizer) {
+  if (const auto* dp = context->rasterizer->GetDrawPipe()) {
+   if (!g_draw_pipe_summary_emitted.exchange(true, std::memory_order_acq_rel)) {
+    LiftVcProfile prof{};
+    uint64_t frames = T3059::total_frames;
+    if (!frames && T8::Profile::snapshots.Read(prof)) {
+     frames = g_draw_pipe_baseline.valid ? draw_pipe_delta(prof.frames, g_draw_pipe_baseline.frames) : prof.frames;
+    }
+    emit_draw_pipe_summary(*dp, frames);
+   }
+  }
+ }
+}
+#endif
+
+extern "C" void lift_vc_emit_draw_pipe_summary(void) {
+#ifdef T8_DRAW_PIPE
+ if (g_draw_pipe_summary_emitted.load(std::memory_order_acquire)) {
+  return;
+ }
+ ApiLock lock(api_mutex);
+ emit_draw_pipe_summary_once_locked();
+#endif
+}
+
 extern "C" void lift_vc_shutdown(){
  std::lock_guard serial(presentation_mutex);
  t8_cp_prof_finalize_and_emit();
@@ -880,6 +1011,9 @@ extern "C" void lift_vc_shutdown(){
    if(std::getenv("T8_SHUTDOWN_WAIT_TEST")){context->gpu->CancelAndWaitForTest();std::fprintf(stderr,"T8_DRAIN_STOP_WAIT_OK\n");}
 #endif
    if(context->rasterizer){
+#ifdef T8_DRAW_PIPE
+    emit_draw_pipe_summary_once_locked();
+#endif
     auto& pcache=context->rasterizer->GetPipelineCache();
     pcache.Sync();
 #if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)

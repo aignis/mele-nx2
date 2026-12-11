@@ -93,8 +93,8 @@ class TestBancoTanda(unittest.TestCase):
     def test_solo_juzgar_mejora_ruido_y_sin_capturas(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp) / "tanda_verde"
-            ppms_ctrl = {30: (10, 20, 30), 60: (40, 50, 60), 90: (70, 80, 90)}
-            ppms_near = {30: (11, 20, 30), 60: (40, 51, 60), 90: (70, 80, 91)}
+            ppms_ctrl = {20: (10, 20, 30), 40: (40, 50, 60), 55: (70, 80, 90)}
+            ppms_near = {20: (11, 20, 30), 40: (40, 51, 60), 55: (70, 80, 91)}
 
             # Control x2 con ligera variacion (120 ms y 121 ms)
             write_synthetic_run(base / "00_control" / "rep1", "ctrl", "r1", 120.0, slow_ms_values=[130.0, 140.0, 150.0], ppms=ppms_ctrl)
@@ -124,8 +124,8 @@ class TestBancoTanda(unittest.TestCase):
     def test_solo_juzgar_empeora_revisar_imagen_y_cuelgue(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp) / "tanda_roja"
-            ppms_ctrl = {30: (10, 20, 30), 60: (40, 50, 60), 90: (70, 80, 90)}
-            ppms_bad = {30: (10, 20, 30), 60: (250, 10, 10), 90: (70, 80, 90)}
+            ppms_ctrl = {20: (10, 20, 30), 40: (40, 50, 60), 55: (70, 80, 90)}
+            ppms_bad = {20: (10, 20, 30), 40: (250, 10, 10), 55: (70, 80, 90)}
 
             write_synthetic_run(base / "00_control" / "rep1", "ctrl", "r1", 100.0, ppms=ppms_ctrl)
             write_synthetic_run(base / "01_cand_malo" / "rep1", "malo", "r1", 115.0, ppms=ppms_bad)
@@ -137,7 +137,7 @@ class TestBancoTanda(unittest.TestCase):
             self.assertIn("estado=CONTROL", verdict[0])
             self.assertIn("estado=EMPEORA", verdict[1])
             self.assertIn("REVISAR IMAGEN", verdict[1])
-            self.assertIn("cap_60s.ppm", verdict[1])
+            self.assertIn("cap_40s.ppm", verdict[1])
             self.assertIn("estado=CUELGUE", verdict[2])
             self.assertIn("arranca=CUELGUE", verdict[2])
 

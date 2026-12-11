@@ -37,7 +37,7 @@ NOISE_SIGMA_MULT = 2.0             # multiplicador sobre dispersion del control
 PPM_CHANNEL_TOL = 8                # tolerancia por canal RGB (0..255)
 PPM_MAX_MAE = 3.0                  # MAE maximo antes de REVISAR IMAGEN
 PPM_MAX_DIFF_PCT = 1.0             # % maximo de pixeles > tolerancia
-PPM_CAPTURE_SECONDS = (30, 60, 90) # instantes esperados de captura PPM P6
+PPM_CAPTURE_SECONDS = (20, 40, 55) # instantes esperados de captura PPM P6
 
 REMOTE_TANDA_DIR = "/switch/tanda"
 REMOTE_LISTA = f"{REMOTE_TANDA_DIR}/lista.txt"
@@ -549,12 +549,12 @@ def _compute_low1_ms(run_dir: Path, win: dict) -> float | None:
 
 
 def find_ppm_captures(run_dir: Path) -> dict[int, Path]:
-    """Localiza capturas PPM P6 asociadas a 30, 60 y 90 s dentro de un run."""
+    """Localiza capturas PPM P6 asociadas a 20, 40 y 55 s dentro de un run."""
     found: dict[int, Path] = {}
     if not run_dir.is_dir():
         return found
     candidates = sorted(run_dir.rglob("*.ppm"))
-    pat = re.compile(r"(?:^|[^0-9])0*(30|60|90)(?:s)?(?:[^0-9]|$)", re.IGNORECASE)
+    pat = re.compile(r"(?:^|[^0-9])0*(20|40|55)(?:s)?(?:[^0-9]|$)", re.IGNORECASE)
     for ppm in candidates:
         m = pat.search(ppm.stem)
         if not m:

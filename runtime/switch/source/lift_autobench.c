@@ -35,7 +35,7 @@ int lift_bench_step(LiftBench *s,uint64_t now,int ready,int abort,uint64_t *butt
  if(s->state>=LIFT_BENCH_DONE)return 0;
  if(now<s->last_ms || abort){s->state=LIFT_BENCH_ABORT;return 0;}uint64_t previous=s->last_ms;s->last_ms=now;
  if(s->state==LIFT_BENCH_MEASURING) {
-  if(now-s->mark_ms>=100000)s->state=LIFT_BENCH_DONE;
+  if(now-s->mark_ms>=60000)s->state=LIFT_BENCH_DONE;
   return 0;
  }
  uint64_t elapsed=now-s->start_ms;

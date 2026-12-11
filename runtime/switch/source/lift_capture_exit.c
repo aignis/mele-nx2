@@ -244,8 +244,8 @@ void lift_capture_state_snapshot(const char *tag){
 
 int lift_capture_ppm_peek(uint64_t now_ns,uint64_t mark_ns,unsigned phase,LiftCapturePpmRequest *out){
  if(!out||atomic_load_explicit(&ppm_finalized,memory_order_acquire))return 0;
- static const uint64_t thresholds[PPM_TRAMO_SLOTS]={30000000000ull,60000000000ull,90000000000ull};
- static const char *const tramo_tags[PPM_TRAMO_SLOTS]={"30s","60s","90s"};
+ static const uint64_t thresholds[PPM_TRAMO_SLOTS]={20000000000ull,40000000000ull,55000000000ull};
+ static const char *const tramo_tags[PPM_TRAMO_SLOTS]={"20s","40s","55s"};
  int want_tramo=0;
  if(mark_ns&&(phase==0u||phase==1u)&&now_ns>=mark_ns){
   unsigned done=atomic_load_explicit(&ppm_tramo_done_mask,memory_order_relaxed);

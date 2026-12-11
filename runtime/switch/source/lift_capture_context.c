@@ -73,7 +73,7 @@ static void control_log(const char *event,uint64_t now,const char *reason){
 static void set_phase(unsigned value,uint64_t now,const char *reason){phase_ms=now;phase_reason=reason;atomic_fetch_add(&revision,1);atomic_store_explicit(&phase,value,memory_order_release);control_log("phase",now,reason);}
 void lift_capture_sequence_start(uint64_t now){
  if(lift_capture_phase()!=LIFT_CAPTURE_IDLE)return;
- last_ms=now;set_phase(LIFT_CAPTURE_OFF,now,"OFF_100s");
+ last_ms=now;set_phase(LIFT_CAPTURE_OFF,now,"OFF_60s");
 }
 static void abort_capture_error(uint64_t now,const char *reason,int cause){
  if(atomic_exchange(&cancelled,1))return;
@@ -91,7 +91,7 @@ void lift_capture_sequence_poll(uint64_t now){
  unsigned state=lift_capture_phase();if(state==LIFT_CAPTURE_IDLE||state==LIFT_CAPTURE_CLOSED)return;
  if(now<last_ms){abort_capture_error(last_ms,"sequence_clock_reversed",EDOM);return;}last_ms=now;
  if(state==LIFT_CAPTURE_OFF){
-  if(now-phase_ms<100000)return;
+  if(now-phase_ms<60000)return;
   lift_off_bench_finish(now);
   set_phase(LIFT_CAPTURE_TRANSITION,now,"discard_cross_phase_intervals");return;
  }

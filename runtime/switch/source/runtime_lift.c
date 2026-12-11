@@ -380,6 +380,7 @@ void lift_capture_exit_finalize(void) {
     lift_capture_ppm_finalize();
     lift_sampler_stop();
     { extern void lift_profile_final(void); lift_profile_final(); }
+    { extern void lift_vc_emit_draw_pipe_summary(void) __attribute__((weak)); if(lift_vc_emit_draw_pipe_summary)lift_vc_emit_draw_pipe_summary(); }
     { extern void lift_session_end(void); lift_session_end(); }
     lift_log_flush();
     { extern void lift_overlay_shutdown(void) __attribute__((weak)); if(lift_overlay_shutdown)lift_overlay_shutdown(); }
@@ -591,7 +592,7 @@ idle:
             lift_overlay_runtime_filter_pad(&hid,&l.x,&l.y,&r.x,&r.y);
             g_hid_lx = l.x; g_hid_ly = l.y; g_hid_rx = r.x; g_hid_ry = r.y;
 
-            /* Manual shortcut L3+R3 (held >= 300 ms): start 100 s bench without overlay or diag. */
+            /* Manual shortcut L3+R3 (held >= 300 ms): start 60 s bench without overlay or diag. */
             const uint64_t bench_chord = HidNpadButton_StickL | HidNpadButton_StickR;
             if (!me1_ime_active() && (hid & bench_chord) == bench_chord) {
                 if (!l3r3_down) { l3r3_down = 1; l3r3_since_ms = loop_now_ms; }
@@ -617,7 +618,7 @@ idle:
                     uint64_t gap = loop_now_ms - last_flip_ms;
                     if (gap > max_gap_since_press) max_gap_since_press = gap;
                     if (gap >= 2000ull || prev_flips == 0) stable_flips_since_ms = loop_now_ms;
-                    if (prev_flips == 0 || delta_flips > 1ull || gap < 45ull || gap > 300ull) {
+                    if (prev_flips == 0 || delta_flips > 1ull || gap < 15ull || gap > 300ull) {
                         normandy_stable_since_ms = loop_now_ms;
                     }
                     last_flip_ms = loop_now_ms;
@@ -722,13 +723,13 @@ idle:
                 } else if (fsm_state == TANDA_FSM_WAIT_LOAD) {
                     /* No button injection during Normandy load.
                      * No accredited scene_ready signal exists yet (scene-mark.json scene_ready=null),
-                     * so require >=20 s after normandy_loading plus >=5 s of consecutive 45..300 ms
+                     * so require >=20 s after normandy_loading plus >=5 s of consecutive 15..300 ms
                      * frames with no >400 ms pauses or loading bursts. */
                     if ((loop_now_ms - fsm_load_enter_ms) >= 20000ull &&
                         flips > fsm_load_enter_flips + 10ull &&
                         shaders_done &&
                         (loop_now_ms - normandy_stable_since_ms) >= 5000ull) {
-                        tanda_note_state("normandy_mark", loop_now_ms, "start_100s");
+                        tanda_note_state("normandy_mark", loop_now_ms, "start_60s");
                         tanda_start_bench_mark(loop_now_ns, "tanda_auto");
                         fsm_state = TANDA_FSM_MARKED;
                     }
@@ -826,6 +827,7 @@ idle:
         }
         int total_alive = left_workers + main_alive;
         if (total_alive > 0) {
+            { extern void lift_vc_emit_draw_pipe_summary(void) __attribute__((weak)); if (lift_vc_emit_draw_pipe_summary) lift_vc_emit_draw_pipe_summary(); }
             char msg[128];
             snprintf(msg, sizeof msg, "TANDA_EXIT alive_guest_threads=%d workers=%d main=%d -> svcExitProcess",
                      total_alive, left_workers, main_alive);
