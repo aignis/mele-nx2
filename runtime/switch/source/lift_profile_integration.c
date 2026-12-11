@@ -27,8 +27,8 @@ static int append(char *out,size_t cap,size_t *used,const char *fmt,...) {
 }
 static int roles(char *out,size_t cap,size_t *used,const Lift2c0Snapshot *a) {
     static const char *names[]={"guest","cp","pending_ops","audio"
-#ifdef LIFT_T73_SIX_CORE
-    ,"input","aux"
+#if defined(LIFT_T73_SIX_CORE) || (defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES)
+    ,"input","aux","draw_rec"
 #endif
     };
     if(!append(out,cap,used," affinity_generation=%llu",(unsigned long long)a->generation))return 0;

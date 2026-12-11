@@ -122,7 +122,14 @@ static int native_verify_affinity(int slot,int core,uint64_t generation) {
  s32 ideal=-1;u64 applied=0,tid=0;Result rc=svcGetThreadCoreMask(&ideal,&applied,CUR_THREAD_HANDLE);
  Result trc=svcGetThreadId(&tid,CUR_THREAD_HANDLE);int cpu=svcGetCurrentProcessorNumber();
  uint64_t preferred=core>=0 && core<64?1ull<<core:0;
+#if defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES
+ uint64_t requested=lift_affinity_six_available(native_authorized_mask)
+  ? (slot==-1 ? lift_affinity_nth(native_authorized_mask,0)
+     : (slot==21 ? lift_affinity_nth(native_authorized_mask,1) : (uint64_t)native_core_mask))
+  : preferred;
+#else
  uint64_t requested=lift_affinity_guest_mask(native_authorized_mask,preferred);
+#endif
  fprintf(stderr,"LIFT_NATIVE_AFFINITY slot=%d generation=%llu tid=%llu requested=0x%llx applied=0x%llx ideal=%d cpu=%d query=0x%x tid_rc=0x%x\n",slot,(unsigned long long)generation,(unsigned long long)tid,(unsigned long long)requested,(unsigned long long)applied,ideal,cpu,rc,trc);
  return rc || trc || !tid || !lift_affinity_binding_valid(native_authorized_mask,preferred,applied,ideal,cpu) ? -1:0;
 }
@@ -419,7 +426,13 @@ void me1_threads_init(uint64_t tls_base) {
 #ifdef LIFT_NATIVE_2CORE
         cores=2;
 #endif
-        #ifdef LIFT_T73_SIX_CORE
+#if defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES
+        /* Fixed 6-core layout (cpypwn/bloodborne-ounce, bb_switch_sched.c, GPL-2.0-or-later):
+         * Core 0=main, Core 1=t21, Core 2=Stage A, Core 3=Stage B, Cores 4-5=guest/aux. */
+        cores=2;
+        native_core_mask=(rc || !lift_affinity_six_available(mask)) ? 0
+         : (uint32_t)(lift_affinity_nth(mask,4)|lift_affinity_nth(mask,5));
+#elif defined(LIFT_T73_SIX_CORE)
         cores=4;
         native_core_mask=rc?0:lift_affinity_guest_four(mask);
 #else
@@ -907,15 +920,31 @@ int me1_thread_launch(int idx)
  if(t->state!=TH_RUNNABLE || t->native_created || t->native_launching){lift_mutex_unlock(&thread_lock);return -1;}
  t->native_launching=1;
 #ifdef __SWITCH__
+#if defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES
+ int pref=-1;uint64_t guest_mask=0;s32 prio=0x2e;
+ if(idx==21 && lift_affinity_six_available(native_authorized_mask)) {
+  guest_mask=lift_affinity_nth(native_authorized_mask,1);
+  pref=(int)__builtin_ctzll(guest_mask);
+  prio=0x2b;
+ } else {
+  uint32_t mask=native_core_mask;
+  for(unsigned k=0;k<32;k++){unsigned core=(native_core_next+k)%32;if(mask&(1u<<core)){pref=(int)core;native_core_next=(core+1)%32;break;}}
+  guest_mask=(uint64_t)mask;
+ }
+#else
  uint32_t mask=native_core_mask;int pref=-1;
  for(unsigned k=0;k<32;k++){unsigned core=(native_core_next+k)%32;if(mask&(1u<<core)){pref=(int)core;native_core_next=(core+1)%32;break;}}
  pref=lift_affinity_ps4_to_ideal(mask,t->ps4_affinity,pref);
 #endif
+#endif
  lift_mutex_unlock(&thread_lock);
 #ifdef __SWITCH__
  t->native_core=pref;
+#if !(defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES)
  uint64_t guest_mask=pref<0?0:lift_affinity_guest_mask(native_authorized_mask,1ull<<pref);
- Result rc=pref<0?1:threadCreate(&t->os_thread,native_entry_body,t,NULL,NATIVE_STACK_SIZE,0x2c,pref);
+ s32 prio=0x2c;
+#endif
+ Result rc=pref<0?1:threadCreate(&t->os_thread,native_entry_body,t,NULL,NATIVE_STACK_SIZE,prio,pref);
  int created=!rc;
  if(!rc)rc=svcSetThreadCoreMask(t->os_thread.handle,pref,guest_mask);
  if(!rc)__atomic_store_n(&g_thread_os_handles[idx],(uint32_t)t->os_thread.handle,__ATOMIC_RELEASE);
@@ -979,7 +1008,7 @@ int me1_thread_metadata(const char *name,const uint64_t *a,uint64_t *out) {
  if(!(init||destroy||setdetach||getdetach||setparam||getparam||setaff||getaff||setprio||getprio||setsched||getsched))return 0;
  uint64_t rdi=a[5],rsi=a[4],rdx=a[3],error=name[0]=='p'?22u:0x80020016u;
  lift_mutex_lock(&thread_lock);int *priority=NULL;uint64_t *affinity=NULL;
-#if defined(__SWITCH__) && defined(LIFT_T73_SIX_CORE)
+#if defined(__SWITCH__) && (defined(LIFT_T73_SIX_CORE) || (defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES))
  Handle aff_handle=0;int aff_ideal=-1;uint64_t aff_mask=0;
 #endif
  if(attr) {
@@ -1000,8 +1029,19 @@ int me1_thread_metadata(const char *name,const uint64_t *a,uint64_t *out) {
  if(setprio)*priority=(int)rsi;
  if(setaff){
   *affinity=rsi;
-#if defined(__SWITCH__) && defined(LIFT_T73_SIX_CORE)
+#if defined(__SWITCH__) && (defined(LIFT_T73_SIX_CORE) || (defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES))
   if(!attr && native_enabled && native_core_mask) {
+#if defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES
+   if(rdi!=0x100) {
+    int idx=(int)rdi-1;
+    if(idx>=0 && idx<THREAD_MAX && idx!=21 && g_threads[idx].native_created) {
+     aff_ideal=lift_affinity_ps4_to_ideal(native_core_mask,rsi,g_threads[idx].native_core);
+     g_threads[idx].native_core=aff_ideal;
+     aff_handle=(Handle)__atomic_load_n(&g_thread_os_handles[idx],__ATOMIC_ACQUIRE);
+     aff_mask=(uint64_t)native_core_mask;
+    }
+   }
+#else
    uint64_t g4=lift_affinity_guest_mask(native_authorized_mask,1ull<<__builtin_ctz(native_core_mask));
    if(rdi==0x100) {
     int cur_pref=__builtin_ctz(native_core_mask);
@@ -1017,6 +1057,7 @@ int me1_thread_metadata(const char *name,const uint64_t *a,uint64_t *out) {
      aff_mask=g4;
     }
    }
+#endif
   }
 #endif
  }
@@ -1027,7 +1068,7 @@ int me1_thread_metadata(const char *name,const uint64_t *a,uint64_t *out) {
  *out=0;
 done:
  lift_mutex_unlock(&thread_lock);
-#if defined(__SWITCH__) && defined(LIFT_T73_SIX_CORE)
+#if defined(__SWITCH__) && (defined(LIFT_T73_SIX_CORE) || (defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES))
  if(aff_handle && aff_ideal>=0 && aff_mask)(void)svcSetThreadCoreMask(aff_handle,aff_ideal,aff_mask);
 #endif
  return 1;
@@ -1037,6 +1078,18 @@ int me1_native_main_start(void) {
  me1_threads_activate_main();
  if(!native_enabled)return 0;
 #ifdef __SWITCH__
+#if defined(LIFT_EXPERIMENT_FIXED_CORES) && LIFT_EXPERIMENT_FIXED_CORES
+ uint64_t main_mask=lift_affinity_six_available(native_authorized_mask)?lift_affinity_nth(native_authorized_mask,0):0;
+ int pref=main_mask?(int)__builtin_ctzll(main_mask):-1;
+ if(pref<0)return -1;
+ { Thread *self=threadGetSelf(); if(self && self->handle) __atomic_store_n(&g_main_os_handle,(uint32_t)self->handle,__ATOMIC_RELEASE); }
+ Result rc=svcSetThreadPriority(CUR_THREAD_HANDLE,0x2b);
+ if(rc)return -1;
+ lift_2c0_bind("guest-native",1);
+ rc=svcSetThreadCoreMask(CUR_THREAD_HANDLE,pref,main_mask);
+ if(rc)return -1;
+ if(native_verify_affinity(-1,pref,0))return -1;
+#else
  /* Main keeps the validated 09 guest role. Other owners rotate over the
   * selected effective bits, starting at the second bit after main. */
  int pref=native_core_mask?__builtin_ctz(native_core_mask):-1;
@@ -1051,6 +1104,7 @@ int me1_native_main_start(void) {
  if(rc)return -1;
 #endif
  if(native_verify_affinity(-1,pref,0))return -1;
+#endif
 #endif
  return 0;
 }
