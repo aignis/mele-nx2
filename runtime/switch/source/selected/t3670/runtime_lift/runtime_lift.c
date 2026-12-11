@@ -29,6 +29,7 @@ extern void lift_capture_sequence_abort(uint64_t now_ms, const char *reason) __a
 extern void lift_capture_sequence_poll(uint64_t now_ms) __attribute__((weak));
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #ifdef LIFT_SHEPARD_TRACE
 #include <time.h>
@@ -198,7 +199,11 @@ static uint64_t g_entry_rax;
 static int g_tanda_auto;
 static char g_tanda_return_path[512];
 static volatile int g_watchdog_cancel;
+static volatile int g_stall_watchdog_cancel;
 static unsigned g_bench_started;
+static uint64_t g_tanda_tramo_ms;
+enum { TANDA_TEST_NONE = 0, TANDA_TEST_ABORT = 1, TANDA_TEST_SEGV = 2, TANDA_TEST_HANG = 3 };
+static int g_tanda_test_mode;
 
 extern uint64_t lift_render_flips(void) __attribute__((weak));
 extern unsigned lift_overlay_shader_count(void) __attribute__((weak));
@@ -210,6 +215,11 @@ extern void lift_profile_mark(uint64_t tick) __attribute__((weak));
 extern void lift_audio_cleanup(void) __attribute__((weak));
 extern void lift_trace_capture_shutdown(void) __attribute__((weak));
 extern void lift_vc_bridge_stop(void) __attribute__((weak));
+extern void lift_tanda_set_return_path(const char *launcher_path) __attribute__((weak));
+extern int lift_tanda_is_return_active(void) __attribute__((weak));
+extern void lift_tanda_fatal_exit(const char *kind, const char *motivo) __attribute__((weak));
+extern void lift_tanda_set_hang_test(int active) __attribute__((weak));
+extern void lift_tanda_hang_park(void) __attribute__((weak));
 
 static void tanda_log_line(const char *line) {
     if (!line) return;
@@ -239,6 +249,7 @@ static void tanda_start_bench_mark(uint64_t now_ns, const char *source) {
     if (lift_vc_present_mark) lift_vc_present_mark();
     if (lift_profile_mark) lift_profile_mark(now_ms);
     lift_capture_mark_commit();
+    __atomic_store_n(&g_tanda_tramo_ms, now_ms ? now_ms : 1ull, __ATOMIC_RELEASE);
     char msg[160];
     snprintf(msg, sizeof msg, "TANDA_BENCH_MARK source=%s t_ms=%llu", source ? source : "-", (unsigned long long)now_ms);
     tanda_log_line(msg);
@@ -252,7 +263,30 @@ static void tanda_watchdog_thread(void *arg) {
         if (__atomic_load_n(&g_watchdog_cancel, __ATOMIC_ACQUIRE)) return;
         svcSleepThread(100000000ll);
     }
+    if (lift_tanda_is_return_active && lift_tanda_is_return_active() && lift_tanda_fatal_exit) {
+        lift_tanda_fatal_exit("CUELGUE", "shutdown_timeout_60s");
+    }
     svcExitProcess();
+}
+
+static void tanda_stall_watchdog_thread(void *arg) {
+    (void)arg;
+    uint64_t last_flips = lift_render_flips ? lift_render_flips() : 0;
+    uint64_t last_progress_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
+    while (!__atomic_load_n(&g_stall_watchdog_cancel, __ATOMIC_ACQUIRE)) {
+        svcSleepThread(100000000ll);
+        if (__atomic_load_n(&g_stall_watchdog_cancel, __ATOMIC_ACQUIRE)) return;
+        uint64_t flips = lift_render_flips ? lift_render_flips() : 0;
+        uint64_t now_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
+        if (flips != last_flips) {
+            last_flips = flips;
+            last_progress_ms = now_ms;
+        } else if (lift_render_flips && now_ms >= last_progress_ms && (now_ms - last_progress_ms) >= 60000ull) {
+            if (lift_tanda_fatal_exit) lift_tanda_fatal_exit("CUELGUE", "no_present_60s");
+            svcExitProcess();
+            return;
+        }
+    }
 }
 
 /* Every mark: SD .partial (open+append+close), debug string, stdout (ring -> .log / nxlink). */
@@ -396,8 +430,17 @@ int main(int argc, char **argv) {
         if (strcmp(argv[i], "--tanda-return") == 0 && i + 1 < argc && argv[i + 1][0]) {
             snprintf(g_tanda_return_path, sizeof g_tanda_return_path, "%s", argv[i + 1]);
             g_tanda_auto = 1;
-            break;
+            i++;
+        } else if (strcmp(argv[i], "--tanda-test=abort") == 0) {
+            g_tanda_test_mode = TANDA_TEST_ABORT;
+        } else if (strcmp(argv[i], "--tanda-test=segv") == 0) {
+            g_tanda_test_mode = TANDA_TEST_SEGV;
+        } else if (strcmp(argv[i], "--tanda-test=hang") == 0) {
+            g_tanda_test_mode = TANDA_TEST_HANG;
         }
+    }
+    if (g_tanda_return_path[0] && lift_tanda_set_return_path) {
+        lift_tanda_set_return_path(g_tanda_return_path);
     }
     if (!g_tanda_auto && remove("/switch/tanda/auto.flag") == 0) {
         g_tanda_auto = 1;
@@ -527,6 +570,16 @@ int main(int argc, char **argv) {
 
 idle:
     mark("LIFT_READY (press + and - to exit)");
+    Thread stall_wd_thread;
+    int stall_wd_started = 0;
+    if (g_tanda_return_path[0]) {
+        Result swd_tr = threadCreate(&stall_wd_thread, tanda_stall_watchdog_thread, NULL, NULL, 16u * 1024u, 0x2C, -2);
+        if (R_SUCCEEDED(swd_tr)) {
+            swd_tr = threadStart(&stall_wd_thread);
+            if (R_SUCCEEDED(swd_tr)) stall_wd_started = 1;
+            else (void)threadClose(&stall_wd_thread);
+        }
+    }
     mark("LIFT_IDLE_LOOP_BEGIN");
     int reported = 0;
 #ifdef LIFT_SHEPARD_TRACE
@@ -760,6 +813,28 @@ idle:
             mark(m);
             mark("LIFT_ENTRY_DONE_MARK_END");
         }
+        if (g_tanda_test_mode != TANDA_TEST_NONE) {
+            uint64_t tramo_ms = __atomic_load_n(&g_tanda_tramo_ms, __ATOMIC_ACQUIRE);
+            if (tramo_ms != 0) {
+                uint64_t test_now_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
+                if (test_now_ms >= tramo_ms && (test_now_ms - tramo_ms) >= 10000ull) {
+                    int mode = g_tanda_test_mode;
+                    g_tanda_test_mode = TANDA_TEST_NONE;
+                    tanda_log_line(mode == TANDA_TEST_ABORT ? "TANDA_TEST_TRIGGER abort"
+                                   : mode == TANDA_TEST_SEGV ? "TANDA_TEST_TRIGGER segv"
+                                                             : "TANDA_TEST_TRIGGER hang");
+                    if (mode == TANDA_TEST_ABORT) {
+                        abort();
+                    } else if (mode == TANDA_TEST_SEGV) {
+                        *(volatile int *)0 = 1;
+                    } else if (mode == TANDA_TEST_HANG) {
+                        if (lift_tanda_set_hang_test) lift_tanda_set_hang_test(1);
+                        if (lift_tanda_hang_park) lift_tanda_hang_park();
+                        for (;;) svcSleepThread(1000000000ll);
+                    }
+                }
+            }
+        }
         (void)lift_partial_service();
 #if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
         if(lift_partial_stopped()){for(;;){(void)lift_partial_service();svcSleepThread(8000000ll);}}
@@ -799,6 +874,11 @@ idle:
             if(now<begin||now-begin>=10000)break;
             svcSleepThread(8000000ll);
         }
+    }
+    if (stall_wd_started) {
+        __atomic_store_n(&g_stall_watchdog_cancel, 1, __ATOMIC_RELEASE);
+        (void)threadWaitForExit(&stall_wd_thread);
+        (void)threadClose(&stall_wd_thread);
     }
     if (g_tanda_auto) {
         /* 60 s watchdog + cooperative drain/force/envSetNextLoad (T4229,

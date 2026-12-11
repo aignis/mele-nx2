@@ -228,9 +228,14 @@ void lift_render_note_pm4(uint64_t addr, uint32_t dwords) {
 
 static uint64_t g_flip_addr;
 extern uint32_t me1_ime_note_flip(uint64_t flip) __attribute__((weak));
+extern int lift_tanda_hang_test_active(void) __attribute__((weak));
+extern void lift_tanda_hang_park(void) __attribute__((weak));
 void lift_render_set_flip_addr(uint64_t addr) { lift_mutex_lock(&g_render_lock); g_flip_addr=addr; lift_mutex_unlock(&g_render_lock); }
 
 static void render_flip(int32_t buffer_index,int64_t flip_arg,uint64_t addr,int explicit_addr,uint64_t wait_generation) {
+    if (lift_tanda_hang_test_active && lift_tanda_hang_park && lift_tanda_hang_test_active()) {
+        lift_tanda_hang_park();
+    }
     LiftRenderSpan spans[LIFT_RENDER_MAX_SPANS];
     lift_mutex_lock(&g_render_lock);
 #if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
