@@ -4,6 +4,9 @@
 
 #if LIFT_DIAG_MAIN_CPU
 
+#ifdef __SWITCH__
+#include <switch.h>
+#endif
 #include <errno.h>
 #include <fcntl.h>
 #include <stdarg.h>
@@ -39,13 +42,16 @@ typedef struct {
 
 typedef struct {
     uint64_t window_start_ticks;
+    uint64_t cpu_start_ticks;
     uint32_t seen_reset_seq;
     uint8_t initialized;
     uint8_t tramo_marked;
+    uint8_t cpu_start_valid;
     uint8_t hle_depth;
     uint64_t hle_stack_children[LIFT_DIAG_HLE_STACK_MAX];
 
     LiftDiagSubsysTotals subsys[LIFT_DIAG_SUBSYS_COUNT];
+    LiftDiagSubsysTotals subcat[LIFT_DIAG_SUBCAT_COUNT];
     uint64_t hle_total_calls;
     uint64_t hle_total_ticks;
     uint64_t hle_overflow_calls;
@@ -60,9 +66,15 @@ typedef struct {
     LiftDiagIndirectEntry indirect_tbl[LIFT_DIAG_INDIRECT_TBL_CAP];
 } LiftDiagMainCpuState;
 
-static LiftDiagMainCpuState g_diag_main_cpu;
+enum { LIFT_DIAG_THREAD_COUNT = 2 };
+static LiftDiagMainCpuState g_diag_cpu[LIFT_DIAG_THREAD_COUNT];
+#define g_diag_main_cpu (g_diag_cpu[0])
 static uint32_t g_diag_reset_seq;
 static uint64_t g_diag_mark_tick;
+static uint64_t g_diag_mark_cpu_ticks[LIFT_DIAG_THREAD_COUNT];
+static uint8_t g_diag_mark_cpu_valid[LIFT_DIAG_THREAD_COUNT];
+static uint64_t g_diag_snap_cpu_ticks[LIFT_DIAG_THREAD_COUNT];
+static uint8_t g_diag_snap_cpu_valid[LIFT_DIAG_THREAD_COUNT];
 
 static const char *const g_diag_subsys_names[LIFT_DIAG_SUBSYS_COUNT] = {
     "gnm_submit",
@@ -72,15 +84,61 @@ static const char *const g_diag_subsys_names[LIFT_DIAG_SUBSYS_COUNT] = {
     "rest"
 };
 
+static const char *const g_diag_subcat_names[LIFT_DIAG_SUBCAT_COUNT] = {
+    "sync_ue3",
+    "sync_gpu_flip",
+    "gnm_submit",
+    "sleep_yield"
+};
+
 #ifdef LIFT_DIAG_MAIN_CPU_TEST_CLOCK
 extern uint64_t lift_diag_test_tick(void);
 extern uint64_t lift_diag_test_freq(void);
+extern uint64_t lift_diag_test_cpu_tick(int idx) __attribute__((weak));
 #endif
 
 extern int me1_current_slot(void) __attribute__((weak));
+extern void lift_threads_get_os_handles(uint32_t *main_handle, uint32_t *slot21_handle) __attribute__((weak));
 
-static inline int lift_diag_is_main_guest_thread(void) {
-    return !me1_current_slot || me1_current_slot() == -1;
+/* Map current guest thread slot to diag index (0=main slot -1, 1=t21 slot 21, -1=other). */
+static inline int lift_diag_thread_idx(void) {
+    if (!me1_current_slot) return 0;
+    int slot = me1_current_slot();
+    if (slot == -1) return 0;
+    if (slot == 21) return 1;
+    return -1;
+}
+
+/* Query cumulative Horizon thread CPU ticks for diag index 0 (main) or 1 (t21). */
+static int lift_diag_query_cpu_ticks(int idx, uint64_t *out) {
+#ifdef LIFT_DIAG_MAIN_CPU_TEST_CLOCK
+    if (lift_diag_test_cpu_tick) {
+        *out = lift_diag_test_cpu_tick(idx);
+        return 1;
+    }
+    (void)idx;
+    *out = 0;
+    return 0;
+#elif defined(__SWITCH__)
+    uint32_t handles[LIFT_DIAG_THREAD_COUNT] = {0u, 0u};
+    if (lift_threads_get_os_handles) lift_threads_get_os_handles(&handles[0], &handles[1]);
+    uint32_t h = (idx == 0 || idx == 1) ? handles[idx] : 0u;
+    if (!h) {
+        *out = 0;
+        return 0;
+    }
+    u64 ticks = 0;
+    if (R_SUCCEEDED(svcGetInfo(&ticks, InfoType_ThreadTickCount, (Handle)h, TickCountInfo_Total))) {
+        *out = ticks;
+        return 1;
+    }
+    *out = 0;
+    return 0;
+#else
+    (void)idx;
+    *out = 0;
+    return 0;
+#endif
 }
 
 uint64_t lift_diag_main_cpu_now_tick(void) {
@@ -217,35 +275,93 @@ LiftDiagSubsys lift_diag_main_cpu_classify(const char *name) {
     return LIFT_DIAG_SUBSYS_REST;
 }
 
-static void lift_diag_clear_state_locked(uint64_t start_tick, uint32_t seq, uint8_t tramo) {
-    memset(&g_diag_main_cpu, 0, sizeof(g_diag_main_cpu));
-    g_diag_main_cpu.window_start_ticks = start_tick;
-    g_diag_main_cpu.seen_reset_seq = seq;
-    g_diag_main_cpu.initialized = 1;
-    g_diag_main_cpu.tramo_marked = tramo;
+/* Break down sync/submit/sleep HLEs into Fase 2 diagnostic subcategories. */
+static int lift_diag_classify_subcat(const char *name, LiftDiagSubsys subsys) {
+    static const char *const sleep_exact[] = {
+        "sched_yield", "pthread_yield", "scePthreadYield",
+        "usleep", "nanosleep", "sleep",
+        "sceKernelUsleep", "sceKernelSleep", "sceKernelNanosleep"
+    };
+    static const char *const gpu_flip_exact[] = {
+        "sceGnmSubmitDone", "sceGnmAreSubmitsAllowed", "sceGnmFlushGarlic"
+    };
+    if (name && *name) {
+        if (lift_diag_in_list(name, sleep_exact, sizeof(sleep_exact) / sizeof(sleep_exact[0])))
+            return LIFT_DIAG_SUBCAT_SLEEP_YIELD;
+        if (lift_diag_starts_with(name, "sceVideoOut") ||
+            lift_diag_in_list(name, gpu_flip_exact, sizeof(gpu_flip_exact) / sizeof(gpu_flip_exact[0])) ||
+            strstr(name, "WaitVblank") || strstr(name, "WaitFlip") ||
+            strstr(name, "FlipStatus") || strstr(name, "SubmitDone"))
+            return LIFT_DIAG_SUBCAT_SYNC_GPU_FLIP;
+    }
+    if (subsys == LIFT_DIAG_SUBSYS_GNM_SUBMIT) return LIFT_DIAG_SUBCAT_GNM_SUBMIT;
+    if (subsys == LIFT_DIAG_SUBSYS_SYNC_THREADS) return LIFT_DIAG_SUBCAT_SYNC_UE3;
+    return -1;
+}
+
+static void lift_diag_clear_state_locked(LiftDiagMainCpuState *st, uint64_t start_tick,
+                                         uint64_t cpu_start, uint8_t cpu_valid,
+                                         uint32_t seq, uint8_t tramo) {
+    memset(st, 0, sizeof(*st));
+    st->window_start_ticks = start_tick;
+    st->cpu_start_ticks = cpu_start;
+    st->cpu_start_valid = cpu_valid;
+    st->seen_reset_seq = seq;
+    st->initialized = 1;
+    st->tramo_marked = tramo;
 }
 
 void lift_diag_main_cpu_session_reset(void) {
     uint64_t now = lift_diag_main_cpu_now_tick();
     uint32_t seq = __atomic_load_n(&g_diag_reset_seq, __ATOMIC_ACQUIRE);
-    lift_diag_clear_state_locked(now, seq, 0);
+    for (int i = 0; i < LIFT_DIAG_THREAD_COUNT; i++) {
+        uint64_t c0 = 0;
+        uint8_t valid = (uint8_t)lift_diag_query_cpu_ticks(i, &c0);
+        __atomic_store_n(&g_diag_snap_cpu_valid[i], 0u, __ATOMIC_RELAXED);
+        __atomic_store_n(&g_diag_snap_cpu_ticks[i], 0u, __ATOMIC_RELAXED);
+        lift_diag_clear_state_locked(&g_diag_cpu[i], now, c0, valid, seq, 0);
+    }
 }
 
 void lift_diag_main_cpu_mark_tramo(unsigned tramo) {
     if (tramo != 1u) return;
     __atomic_store_n(&g_diag_mark_tick, lift_diag_main_cpu_now_tick(), __ATOMIC_RELAXED);
+    for (int i = 0; i < LIFT_DIAG_THREAD_COUNT; i++) {
+        uint64_t c0 = 0;
+        uint8_t valid = (uint8_t)lift_diag_query_cpu_ticks(i, &c0);
+        __atomic_store_n(&g_diag_mark_cpu_ticks[i], c0, __ATOMIC_RELAXED);
+        __atomic_store_n(&g_diag_mark_cpu_valid[i], valid, __ATOMIC_RELAXED);
+        __atomic_store_n(&g_diag_snap_cpu_valid[i], 0u, __ATOMIC_RELAXED);
+    }
     __atomic_add_fetch(&g_diag_reset_seq, 1u, __ATOMIC_RELEASE);
 }
 
-static inline void lift_diag_apply_pending_reset(void) {
+/* Snapshot OS CPU ticks before guest thread handles are torn down at exit. */
+void lift_diag_main_cpu_snapshot_cpu(void) {
+    for (int i = 0; i < LIFT_DIAG_THREAD_COUNT; i++) {
+        uint64_t c1 = 0;
+        if (lift_diag_query_cpu_ticks(i, &c1)) {
+            __atomic_store_n(&g_diag_snap_cpu_ticks[i], c1, __ATOMIC_RELAXED);
+            __atomic_store_n(&g_diag_snap_cpu_valid[i], 1u, __ATOMIC_RELEASE);
+        }
+    }
+}
+
+static inline void lift_diag_apply_pending_reset(LiftDiagMainCpuState *st, int idx) {
     uint32_t target = __atomic_load_n(&g_diag_reset_seq, __ATOMIC_ACQUIRE);
-    if (__builtin_expect(!g_diag_main_cpu.initialized ||
-                             g_diag_main_cpu.seen_reset_seq != target, 0)) {
+    if (__builtin_expect(!st->initialized || st->seen_reset_seq != target, 0)) {
         uint8_t marked = (target != 0u) ? 1u : 0u;
         uint64_t t0 = marked ? __atomic_load_n(&g_diag_mark_tick, __ATOMIC_RELAXED)
                              : lift_diag_main_cpu_now_tick();
         if (!t0) t0 = lift_diag_main_cpu_now_tick();
-        lift_diag_clear_state_locked(t0, target, marked);
+        uint64_t c0 = 0;
+        uint8_t cvalid = 0;
+        if (marked) {
+            cvalid = __atomic_load_n(&g_diag_mark_cpu_valid[idx], __ATOMIC_RELAXED);
+            c0 = cvalid ? __atomic_load_n(&g_diag_mark_cpu_ticks[idx], __ATOMIC_RELAXED) : 0u;
+        }
+        if (!cvalid) cvalid = (uint8_t)lift_diag_query_cpu_ticks(idx, &c0);
+        lift_diag_clear_state_locked(st, t0, c0, cvalid, target, marked);
     }
 }
 
@@ -265,15 +381,20 @@ static uint32_t lift_diag_hash_u64(uint64_t x) {
     return (uint32_t)x;
 }
 
-static void lift_diag_record_hle_internal(uint64_t site, const char *name,
+static void lift_diag_record_hle_internal(LiftDiagMainCpuState *st, uint64_t site, const char *name,
                                           LiftDiagSubsys subsys, uint64_t excl_ticks) {
     unsigned sidx = ((unsigned)subsys < LIFT_DIAG_SUBSYS_COUNT)
                         ? (unsigned)subsys
                         : (unsigned)LIFT_DIAG_SUBSYS_REST;
-    g_diag_main_cpu.subsys[sidx].calls++;
-    g_diag_main_cpu.subsys[sidx].ticks += excl_ticks;
-    g_diag_main_cpu.hle_total_calls++;
-    g_diag_main_cpu.hle_total_ticks += excl_ticks;
+    st->subsys[sidx].calls++;
+    st->subsys[sidx].ticks += excl_ticks;
+    int subcat = lift_diag_classify_subcat(name, (LiftDiagSubsys)sidx);
+    if (subcat >= 0 && subcat < LIFT_DIAG_SUBCAT_COUNT) {
+        st->subcat[subcat].calls++;
+        st->subcat[subcat].ticks += excl_ticks;
+    }
+    st->hle_total_calls++;
+    st->hle_total_ticks += excl_ticks;
 
     const char *label = (name && *name) ? name : "unknown_hle";
     uint32_t mask = LIFT_DIAG_HLE_TBL_CAP - 1u;
@@ -281,7 +402,7 @@ static void lift_diag_record_hle_internal(uint64_t site, const char *name,
                                    : (lift_diag_hash_u64(site) & mask);
 
     for (uint32_t probe = 0; probe < LIFT_DIAG_HLE_TBL_CAP; probe++) {
-        LiftDiagHleEntry *e = &g_diag_main_cpu.hle_tbl[(idx + probe) & mask];
+        LiftDiagHleEntry *e = &st->hle_tbl[(idx + probe) & mask];
         if (!e->used) {
             e->used = 1;
             e->name = label;
@@ -299,25 +420,27 @@ static void lift_diag_record_hle_internal(uint64_t site, const char *name,
             return;
         }
     }
-    g_diag_main_cpu.hle_overflow_calls++;
-    g_diag_main_cpu.hle_overflow_ticks += excl_ticks;
+    st->hle_overflow_calls++;
+    st->hle_overflow_ticks += excl_ticks;
 }
 
 void lift_diag_main_cpu_hle_enter(LiftDiagHleFrame *frame) {
     if (!frame) return;
     frame->active = 0;
-    if (!lift_diag_is_main_guest_thread()) return;
-    lift_diag_apply_pending_reset();
+    int tidx = lift_diag_thread_idx();
+    if (tidx < 0) return;
+    LiftDiagMainCpuState *st = &g_diag_cpu[tidx];
+    lift_diag_apply_pending_reset(st, tidx);
 
-    uint8_t depth = g_diag_main_cpu.hle_depth;
+    uint8_t depth = st->hle_depth;
     if (depth < LIFT_DIAG_HLE_STACK_MAX) {
-        g_diag_main_cpu.hle_stack_children[depth] = 0;
+        st->hle_stack_children[depth] = 0;
         frame->depth_idx = depth;
-        g_diag_main_cpu.hle_depth = (uint8_t)(depth + 1u);
+        st->hle_depth = (uint8_t)(depth + 1u);
     } else {
         frame->depth_idx = LIFT_DIAG_HLE_STACK_MAX;
     }
-    frame->reset_seq = g_diag_main_cpu.seen_reset_seq;
+    frame->reset_seq = st->seen_reset_seq;
     frame->child_ticks = 0;
     frame->active = 1;
     frame->t0 = lift_diag_main_cpu_now_tick();
@@ -326,47 +449,51 @@ void lift_diag_main_cpu_hle_enter(LiftDiagHleFrame *frame) {
 void lift_diag_main_cpu_hle_leave(const LiftDiagHleFrame *frame, uint64_t site,
                                   const char *name, LiftDiagSubsys subsys) {
     if (!frame || !frame->active) return;
-    if (!lift_diag_is_main_guest_thread()) return;
-    lift_diag_apply_pending_reset();
+    int tidx = lift_diag_thread_idx();
+    if (tidx < 0) return;
+    LiftDiagMainCpuState *st = &g_diag_cpu[tidx];
+    lift_diag_apply_pending_reset(st, tidx);
 
-    if (frame->reset_seq != g_diag_main_cpu.seen_reset_seq) return;
+    if (frame->reset_seq != st->seen_reset_seq) return;
 
     uint64_t t1 = lift_diag_main_cpu_now_tick();
     uint64_t gross = (t1 >= frame->t0) ? (t1 - frame->t0) : 0;
     uint64_t children = 0;
 
-    if (frame->depth_idx < LIFT_DIAG_HLE_STACK_MAX && g_diag_main_cpu.hle_depth > 0) {
-        g_diag_main_cpu.hle_depth--;
-        children = g_diag_main_cpu.hle_stack_children[frame->depth_idx];
-        if (g_diag_main_cpu.hle_depth > 0 &&
-            g_diag_main_cpu.hle_depth <= LIFT_DIAG_HLE_STACK_MAX) {
-            g_diag_main_cpu.hle_stack_children[g_diag_main_cpu.hle_depth - 1u] += gross;
+    if (frame->depth_idx < LIFT_DIAG_HLE_STACK_MAX && st->hle_depth > 0) {
+        st->hle_depth--;
+        children = st->hle_stack_children[frame->depth_idx];
+        if (st->hle_depth > 0 && st->hle_depth <= LIFT_DIAG_HLE_STACK_MAX) {
+            st->hle_stack_children[st->hle_depth - 1u] += gross;
         }
     }
 
     uint64_t excl = (gross > children) ? (gross - children) : 0;
-    lift_diag_record_hle_internal(site, name, subsys, excl);
+    lift_diag_record_hle_internal(st, site, name, subsys, excl);
 }
 
 static void lift_diag_record_fast_resolved(uint64_t site, const char *name,
                                            LiftDiagSubsys subsys,
                                            uint64_t t0, uint64_t t1) {
-    if (!lift_diag_is_main_guest_thread()) return;
-    lift_diag_apply_pending_reset();
-    if (t0 < g_diag_main_cpu.window_start_ticks) return;
+    int tidx = lift_diag_thread_idx();
+    if (tidx < 0) return;
+    LiftDiagMainCpuState *st = &g_diag_cpu[tidx];
+    lift_diag_apply_pending_reset(st, tidx);
+    if (t0 < st->window_start_ticks) return;
     uint64_t dt = (t1 >= t0) ? (t1 - t0) : 0;
-    if (g_diag_main_cpu.hle_depth > 0 &&
-        g_diag_main_cpu.hle_depth <= LIFT_DIAG_HLE_STACK_MAX) {
-        g_diag_main_cpu.hle_stack_children[g_diag_main_cpu.hle_depth - 1u] += dt;
+    if (st->hle_depth > 0 && st->hle_depth <= LIFT_DIAG_HLE_STACK_MAX) {
+        st->hle_stack_children[st->hle_depth - 1u] += dt;
     }
-    lift_diag_record_hle_internal(site, name, subsys, dt);
+    lift_diag_record_hle_internal(st, site, name, subsys, dt);
 }
 
 int lift_diag_main_cpu_indirect_begin(uint64_t block, uint64_t *t0_out) {
     (void)block;
-    if (!lift_diag_is_main_guest_thread()) return 0;
-    lift_diag_apply_pending_reset();
-    uint64_t call_idx = g_diag_main_cpu.indirect_calls++;
+    int tidx = lift_diag_thread_idx();
+    if (tidx < 0) return 0;
+    LiftDiagMainCpuState *st = &g_diag_cpu[tidx];
+    lift_diag_apply_pending_reset(st, tidx);
+    uint64_t call_idx = st->indirect_calls++;
     if ((call_idx & LIFT_DIAG_INDIRECT_SAMPLE_MASK) == 0u) {
         if (t0_out) *t0_out = lift_diag_main_cpu_now_tick();
         return 1;
@@ -375,18 +502,20 @@ int lift_diag_main_cpu_indirect_begin(uint64_t block, uint64_t *t0_out) {
 }
 
 void lift_diag_main_cpu_indirect_end(uint64_t block, uint64_t t0) {
-    if (!lift_diag_is_main_guest_thread()) return;
-    lift_diag_apply_pending_reset();
-    if (t0 < g_diag_main_cpu.window_start_ticks) return;
+    int tidx = lift_diag_thread_idx();
+    if (tidx < 0) return;
+    LiftDiagMainCpuState *st = &g_diag_cpu[tidx];
+    lift_diag_apply_pending_reset(st, tidx);
+    if (t0 < st->window_start_ticks) return;
     uint64_t t1 = lift_diag_main_cpu_now_tick();
     uint64_t dt = (t1 >= t0) ? (t1 - t0) : 0;
-    g_diag_main_cpu.indirect_sampled_calls++;
-    g_diag_main_cpu.indirect_sampled_ticks += dt;
+    st->indirect_sampled_calls++;
+    st->indirect_sampled_ticks += dt;
 
     uint32_t mask = LIFT_DIAG_INDIRECT_TBL_CAP - 1u;
     uint32_t idx = lift_diag_hash_u64(block) & mask;
     for (uint32_t probe = 0; probe < LIFT_DIAG_INDIRECT_TBL_CAP; probe++) {
-        LiftDiagIndirectEntry *e = &g_diag_main_cpu.indirect_tbl[(idx + probe) & mask];
+        LiftDiagIndirectEntry *e = &st->indirect_tbl[(idx + probe) & mask];
         if (!e->used) {
             e->used = 1;
             e->block = block;
@@ -398,7 +527,7 @@ void lift_diag_main_cpu_indirect_end(uint64_t block, uint64_t t0) {
             return;
         }
     }
-    g_diag_main_cpu.indirect_overflow_hits++;
+    st->indirect_overflow_hits++;
 }
 
 typedef struct {
@@ -474,15 +603,16 @@ static void lift_diag_writer_json_str(LiftDiagWriter *w, const char *s) {
     lift_diag_writer_put(w, "\"", 1);
 }
 
-static void lift_diag_select_top_hle(uint32_t *out_idx, uint32_t *out_count, int by_ticks) {
+static void lift_diag_select_top_hle(const LiftDiagMainCpuState *st, uint32_t *out_idx,
+                                     uint32_t *out_count, int by_ticks) {
     uint32_t n = 0;
     for (uint32_t i = 0; i < LIFT_DIAG_HLE_TBL_CAP; i++) {
-        if (!g_diag_main_cpu.hle_tbl[i].used) continue;
-        uint64_t c = g_diag_main_cpu.hle_tbl[i].calls;
-        uint64_t t = g_diag_main_cpu.hle_tbl[i].ticks;
+        if (!st->hle_tbl[i].used) continue;
+        uint64_t c = st->hle_tbl[i].calls;
+        uint64_t t = st->hle_tbl[i].ticks;
         uint32_t pos = n;
         for (uint32_t j = 0; j < n; j++) {
-            const LiftDiagHleEntry *cur = &g_diag_main_cpu.hle_tbl[out_idx[j]];
+            const LiftDiagHleEntry *cur = &st->hle_tbl[out_idx[j]];
             int better = by_ticks
                 ? (t > cur->ticks || (t == cur->ticks && c > cur->calls))
                 : (c > cur->calls || (c == cur->calls && t > cur->ticks));
@@ -501,9 +631,10 @@ static void lift_diag_select_top_hle(uint32_t *out_idx, uint32_t *out_count, int
     *out_count = n;
 }
 
-static void lift_diag_write_top_hle(LiftDiagWriter *w, const uint32_t *idx, uint32_t n, uint64_t freq) {
+static void lift_diag_write_top_hle(const LiftDiagMainCpuState *st, LiftDiagWriter *w,
+                                    const uint32_t *idx, uint32_t n, uint64_t freq) {
     for (uint32_t i = 0; i < n; i++) {
-        const LiftDiagHleEntry *e = &g_diag_main_cpu.hle_tbl[idx[i]];
+        const LiftDiagHleEntry *e = &st->hle_tbl[idx[i]];
         uint64_t ens = lift_diag_ticks_to_ns(e->ticks, freq);
         lift_diag_writer_lit(w, "    {\"name\": ");
         lift_diag_writer_json_str(w, e->name);
@@ -517,14 +648,15 @@ static void lift_diag_write_top_hle(LiftDiagWriter *w, const uint32_t *idx, uint
     }
 }
 
-static void lift_diag_select_top_indirect(uint32_t *out_idx, uint32_t *out_count) {
+static void lift_diag_select_top_indirect(const LiftDiagMainCpuState *st, uint32_t *out_idx,
+                                          uint32_t *out_count) {
     uint32_t n = 0;
     for (uint32_t i = 0; i < LIFT_DIAG_INDIRECT_TBL_CAP; i++) {
-        if (!g_diag_main_cpu.indirect_tbl[i].used) continue;
-        uint64_t h = g_diag_main_cpu.indirect_tbl[i].sampled_hits;
+        if (!st->indirect_tbl[i].used) continue;
+        uint64_t h = st->indirect_tbl[i].sampled_hits;
         uint32_t pos = n;
         for (uint32_t j = 0; j < n; j++) {
-            if (h > g_diag_main_cpu.indirect_tbl[out_idx[j]].sampled_hits) {
+            if (h > st->indirect_tbl[out_idx[j]].sampled_hits) {
                 pos = j;
                 break;
             }
@@ -539,28 +671,43 @@ static void lift_diag_select_top_indirect(uint32_t *out_idx, uint32_t *out_count
     *out_count = n;
 }
 
-int lift_diag_main_cpu_dump(const char *json_path, void (*log_fn)(const char *)) {
-    if (!json_path || !*json_path) return 0;
-    lift_diag_apply_pending_reset();
+static int lift_diag_cpu_dump_idx(int tidx, const char *json_path, void (*log_fn)(const char *)) {
+    if (!json_path || !*json_path || tidx < 0 || tidx >= LIFT_DIAG_THREAD_COUNT) return 0;
+    LiftDiagMainCpuState *st = &g_diag_cpu[tidx];
+    lift_diag_apply_pending_reset(st, tidx);
 
     uint64_t end_tick = lift_diag_main_cpu_now_tick();
     uint64_t freq = lift_diag_main_cpu_freq_hz();
-    uint64_t start_tick = g_diag_main_cpu.initialized ? g_diag_main_cpu.window_start_ticks : end_tick;
+    uint64_t start_tick = st->initialized ? st->window_start_ticks : end_tick;
     uint64_t window_ticks = (end_tick >= start_tick) ? (end_tick - start_tick) : 0;
     uint64_t window_ns = lift_diag_ticks_to_ns(window_ticks, freq);
 
-    uint64_t hle_ticks = g_diag_main_cpu.hle_total_ticks;
+    uint64_t cpu_end = 0;
+    uint8_t cpu_end_valid = __atomic_load_n(&g_diag_snap_cpu_valid[tidx], __ATOMIC_ACQUIRE);
+    if (cpu_end_valid) {
+        cpu_end = __atomic_load_n(&g_diag_snap_cpu_ticks[tidx], __ATOMIC_RELAXED);
+    } else {
+        cpu_end_valid = (uint8_t)lift_diag_query_cpu_ticks(tidx, &cpu_end);
+    }
+    uint64_t cpu_ticks = (st->cpu_start_valid && cpu_end_valid && cpu_end >= st->cpu_start_ticks)
+                             ? (cpu_end - st->cpu_start_ticks) : 0;
+    uint64_t cpu_ns = lift_diag_ticks_to_ns(cpu_ticks, freq);
+
+    uint64_t hle_ticks = st->hle_total_ticks;
     uint64_t hle_ns = lift_diag_ticks_to_ns(hle_ticks, freq);
 
-    uint64_t ind_calls = g_diag_main_cpu.indirect_calls;
-    uint64_t ind_scalls = g_diag_main_cpu.indirect_sampled_calls;
-    uint64_t ind_sticks = g_diag_main_cpu.indirect_sampled_ticks;
+    uint64_t ind_calls = st->indirect_calls;
+    uint64_t ind_scalls = st->indirect_sampled_calls;
+    uint64_t ind_sticks = st->indirect_sampled_ticks;
     uint64_t ind_est_ticks = lift_diag_scale_u64(ind_sticks, ind_calls, ind_scalls);
     uint64_t ind_est_ns = lift_diag_ticks_to_ns(ind_est_ticks, freq);
 
     uint64_t non_guest = hle_ticks + ind_est_ticks;
     uint64_t guest_ticks = (window_ticks > non_guest) ? (window_ticks - non_guest) : 0;
     uint64_t guest_ns = lift_diag_ticks_to_ns(guest_ticks, freq);
+
+    int slot = (tidx == 0) ? -1 : 21;
+    const char *tag = (tidx == 0) ? "MAIN" : "T21";
 
     int fd = open(json_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
     if (fd < 0) return -1;
@@ -572,38 +719,60 @@ int lift_diag_main_cpu_dump(const char *json_path, void (*log_fn)(const char *))
 
     lift_diag_writer_fmt(&w,
         "{\n"
-        "  \"schema\": 1,\n"
+        "  \"schema\": 2,\n"
+        "  \"slot\": %d,\n"
         "  \"tramo\": %u,\n"
         "  \"cntfrq_hz\": %llu,\n"
         "  \"window_ticks\": %llu,\n"
         "  \"window_ns\": %llu,\n"
         "  \"window_ms\": %.3f,\n"
+        "  \"cpu_ticks\": %llu,\n"
+        "  \"cpu_ns\": %llu,\n"
+        "  \"cpu_ms\": %.3f,\n"
         "  \"hle_total_calls\": %llu,\n"
         "  \"hle_total_ticks\": %llu,\n"
         "  \"hle_total_ns\": %llu,\n"
         "  \"hle_total_ms\": %.3f,\n"
         "  \"subsystems\": {\n",
-        (unsigned)g_diag_main_cpu.tramo_marked,
+        slot,
+        (unsigned)st->tramo_marked,
         (unsigned long long)freq,
         (unsigned long long)window_ticks,
         (unsigned long long)window_ns,
         (double)window_ns / 1000000.0,
-        (unsigned long long)g_diag_main_cpu.hle_total_calls,
+        (unsigned long long)cpu_ticks,
+        (unsigned long long)cpu_ns,
+        (double)cpu_ns / 1000000.0,
+        (unsigned long long)st->hle_total_calls,
         (unsigned long long)hle_ticks,
         (unsigned long long)hle_ns,
         (double)hle_ns / 1000000.0);
 
     for (unsigned i = 0; i < LIFT_DIAG_SUBSYS_COUNT; i++) {
-        uint64_t st = g_diag_main_cpu.subsys[i].ticks;
-        uint64_t sns = lift_diag_ticks_to_ns(st, freq);
+        uint64_t st_ticks = st->subsys[i].ticks;
+        uint64_t sns = lift_diag_ticks_to_ns(st_ticks, freq);
         lift_diag_writer_fmt(&w,
             "    \"%s\": {\"calls\": %llu, \"ticks\": %llu, \"ns\": %llu, \"ms\": %.3f}%s\n",
             g_diag_subsys_names[i],
-            (unsigned long long)g_diag_main_cpu.subsys[i].calls,
-            (unsigned long long)st,
+            (unsigned long long)st->subsys[i].calls,
+            (unsigned long long)st_ticks,
             (unsigned long long)sns,
             (double)sns / 1000000.0,
             (i + 1u < LIFT_DIAG_SUBSYS_COUNT) ? "," : "");
+    }
+
+    lift_diag_writer_lit(&w, "  },\n  \"subcategories\": {\n");
+    for (unsigned i = 0; i < LIFT_DIAG_SUBCAT_COUNT; i++) {
+        uint64_t sc_ticks = st->subcat[i].ticks;
+        uint64_t sc_ns = lift_diag_ticks_to_ns(sc_ticks, freq);
+        lift_diag_writer_fmt(&w,
+            "    \"%s\": {\"calls\": %llu, \"ticks\": %llu, \"ns\": %llu, \"ms\": %.3f}%s\n",
+            g_diag_subcat_names[i],
+            (unsigned long long)st->subcat[i].calls,
+            (unsigned long long)sc_ticks,
+            (unsigned long long)sc_ns,
+            (double)sc_ns / 1000000.0,
+            (i + 1u < LIFT_DIAG_SUBCAT_COUNT) ? "," : "");
     }
 
     lift_diag_writer_fmt(&w,
@@ -636,22 +805,22 @@ int lift_diag_main_cpu_dump(const char *json_path, void (*log_fn)(const char *))
 
     uint32_t top_hle[LIFT_DIAG_TOP_K];
     uint32_t top_hle_n = 0;
-    lift_diag_select_top_hle(top_hle, &top_hle_n, 0);
-    lift_diag_write_top_hle(&w, top_hle, top_hle_n, freq);
+    lift_diag_select_top_hle(st, top_hle, &top_hle_n, 0);
+    lift_diag_write_top_hle(st, &w, top_hle, top_hle_n, freq);
 
     lift_diag_writer_lit(&w, "  ],\n  \"top_hle_by_ticks\": [\n");
     uint32_t top_hle_ticks[LIFT_DIAG_TOP_K];
     uint32_t top_hle_ticks_n = 0;
-    lift_diag_select_top_hle(top_hle_ticks, &top_hle_ticks_n, 1);
-    lift_diag_write_top_hle(&w, top_hle_ticks, top_hle_ticks_n, freq);
+    lift_diag_select_top_hle(st, top_hle_ticks, &top_hle_ticks_n, 1);
+    lift_diag_write_top_hle(st, &w, top_hle_ticks, top_hle_ticks_n, freq);
 
     lift_diag_writer_lit(&w, "  ],\n  \"top_indirect\": [\n");
 
     uint32_t top_ind[LIFT_DIAG_TOP_K];
     uint32_t top_ind_n = 0;
-    lift_diag_select_top_indirect(top_ind, &top_ind_n);
+    lift_diag_select_top_indirect(st, top_ind, &top_ind_n);
     for (uint32_t i = 0; i < top_ind_n; i++) {
-        const LiftDiagIndirectEntry *e = &g_diag_main_cpu.indirect_tbl[top_ind[i]];
+        const LiftDiagIndirectEntry *e = &st->indirect_tbl[top_ind[i]];
         uint64_t est_hits = lift_diag_scale_u64(e->sampled_hits, ind_calls, ind_scalls);
         lift_diag_writer_fmt(&w,
             "    {\"block\": \"0x%llx\", \"sampled_hits\": %llu, \"est_calls\": %llu}%s\n",
@@ -667,25 +836,40 @@ int lift_diag_main_cpu_dump(const char *json_path, void (*log_fn)(const char *))
     close(fd);
 
     if (!w.err && log_fn) {
-        char line[320];
+        char line[384];
         snprintf(line, sizeof(line),
-            "DIAG_MAIN_CPU tramo=%u win_ms=%.2f hle_ms=%.2f ind_ms=%.2f guest_ms=%.2f "
-            "gnm_ms=%.2f sync_ms=%.2f mem_ms=%.2f io_ms=%.2f rest_ms=%.2f ind_calls=%llu",
-            (unsigned)g_diag_main_cpu.tramo_marked,
+            "DIAG_%s_CPU tramo=%u win_ms=%.2f cpu_ms=%.2f hle_ms=%.2f ind_ms=%.2f guest_ms=%.2f "
+            "gnm_ms=%.2f sync_ms=%.2f mem_ms=%.2f io_ms=%.2f rest_ms=%.2f "
+            "sync_ue3_ms=%.2f sync_gpu_flip_ms=%.2f gnm_submit_ms=%.2f sleep_yield_ms=%.2f ind_calls=%llu",
+            tag,
+            (unsigned)st->tramo_marked,
             (double)window_ns / 1000000.0,
+            (double)cpu_ns / 1000000.0,
             (double)hle_ns / 1000000.0,
             (double)ind_est_ns / 1000000.0,
             (double)guest_ns / 1000000.0,
-            (double)lift_diag_ticks_to_ns(g_diag_main_cpu.subsys[LIFT_DIAG_SUBSYS_GNM_SUBMIT].ticks, freq) / 1000000.0,
-            (double)lift_diag_ticks_to_ns(g_diag_main_cpu.subsys[LIFT_DIAG_SUBSYS_SYNC_THREADS].ticks, freq) / 1000000.0,
-            (double)lift_diag_ticks_to_ns(g_diag_main_cpu.subsys[LIFT_DIAG_SUBSYS_MEMORY].ticks, freq) / 1000000.0,
-            (double)lift_diag_ticks_to_ns(g_diag_main_cpu.subsys[LIFT_DIAG_SUBSYS_AUDIO_PAD_FS].ticks, freq) / 1000000.0,
-            (double)lift_diag_ticks_to_ns(g_diag_main_cpu.subsys[LIFT_DIAG_SUBSYS_REST].ticks, freq) / 1000000.0,
+            (double)lift_diag_ticks_to_ns(st->subsys[LIFT_DIAG_SUBSYS_GNM_SUBMIT].ticks, freq) / 1000000.0,
+            (double)lift_diag_ticks_to_ns(st->subsys[LIFT_DIAG_SUBSYS_SYNC_THREADS].ticks, freq) / 1000000.0,
+            (double)lift_diag_ticks_to_ns(st->subsys[LIFT_DIAG_SUBSYS_MEMORY].ticks, freq) / 1000000.0,
+            (double)lift_diag_ticks_to_ns(st->subsys[LIFT_DIAG_SUBSYS_AUDIO_PAD_FS].ticks, freq) / 1000000.0,
+            (double)lift_diag_ticks_to_ns(st->subsys[LIFT_DIAG_SUBSYS_REST].ticks, freq) / 1000000.0,
+            (double)lift_diag_ticks_to_ns(st->subcat[LIFT_DIAG_SUBCAT_SYNC_UE3].ticks, freq) / 1000000.0,
+            (double)lift_diag_ticks_to_ns(st->subcat[LIFT_DIAG_SUBCAT_SYNC_GPU_FLIP].ticks, freq) / 1000000.0,
+            (double)lift_diag_ticks_to_ns(st->subcat[LIFT_DIAG_SUBCAT_GNM_SUBMIT].ticks, freq) / 1000000.0,
+            (double)lift_diag_ticks_to_ns(st->subcat[LIFT_DIAG_SUBCAT_SLEEP_YIELD].ticks, freq) / 1000000.0,
             (unsigned long long)ind_calls);
         log_fn(line);
     }
 
     return w.err ? -1 : 0;
+}
+
+int lift_diag_main_cpu_dump(const char *json_path, void (*log_fn)(const char *)) {
+    return lift_diag_cpu_dump_idx(0, json_path, log_fn);
+}
+
+int lift_diag_t21_cpu_dump(const char *json_path, void (*log_fn)(const char *)) {
+    return lift_diag_cpu_dump_idx(1, json_path, log_fn);
 }
 
 #endif /* LIFT_DIAG_MAIN_CPU */

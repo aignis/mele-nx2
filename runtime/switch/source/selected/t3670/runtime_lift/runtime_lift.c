@@ -43,6 +43,11 @@ extern void lift_capture_sequence_poll(uint64_t now_ms) __attribute__((weak));
 #include "lift_exit_chord.h"
 #include "lift_diag.h"
 #include "lift_session.h"
+#include "lift_diag_main_cpu.h"
+#include "lift_pc_sampler.h"
+#ifdef LIFT_PC_SAMPLER
+#include "lift_pc_sampler.c"
+#endif
 
 /* AppletDisplay launch order follows switchbrew/switch-examples,
  * applet/libapplets/software-keyboard. libounce supplies the same API. */
@@ -306,6 +311,7 @@ static void tanda_start_bench_mark(uint64_t now_ns, const char *source) {
     }
     if (lift_vc_present_mark) lift_vc_present_mark();
     if (lift_profile_mark) lift_profile_mark(now_ms);
+    lift_pc_sampler_start();
     lift_capture_mark_commit();
     __atomic_store_n(&g_tanda_tramo_ms, now_ms ? now_ms : 1ull, __ATOMIC_RELEASE);
     char msg[160];
@@ -454,6 +460,8 @@ static int stop_here(int n) {
     (void)lift_partial_service();lift_partial_park();
 #endif
     lift_rumble_shutdown();
+    lift_diag_main_cpu_snapshot_cpu();
+    lift_pc_sampler_stop();
     lift_sampler_stop();
 #ifdef LIFT_VIDEOCORE
     { extern void lift_vc_bridge_stop(void); lift_vc_bridge_stop(); }
@@ -476,6 +484,8 @@ void lift_capture_exit_finalize(void) {
     if(lift_capture_exit_active()&&!lift_capture_exit_closed())return;
     if(__atomic_exchange_n(&capture_finalized,1,__ATOMIC_ACQ_REL))return;
     lift_capture_ppm_finalize();
+    lift_diag_main_cpu_snapshot_cpu();
+    lift_pc_sampler_stop();
     lift_sampler_stop();
     { extern void lift_profile_final(void); lift_profile_final(); }
     { extern void lift_vc_emit_draw_pipe_summary(void) __attribute__((weak)); if(lift_vc_emit_draw_pipe_summary)lift_vc_emit_draw_pipe_summary(); }
@@ -958,6 +968,8 @@ idle:
             if (R_SUCCEEDED(wd_tr)) __atomic_store_n(&g_wd_tr, wd_tr, __ATOMIC_RELEASE);
             else (void)threadClose(&g_wd_thread);
         }
+        lift_diag_main_cpu_snapshot_cpu();
+        lift_pc_sampler_stop();
         int left_workers = lift_threads_leave_game(5000u, 3000u);
         for (int i = 0; i < 300 && R_SUCCEEDED(g_runtime_tr) && !__atomic_load_n(&g_entry_done, __ATOMIC_ACQUIRE); i++) {
             svcSleepThread(10000000ll);

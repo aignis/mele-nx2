@@ -26,6 +26,14 @@ typedef enum LiftDiagSubsys {
     LIFT_DIAG_SUBSYS_COUNT = 5
 } LiftDiagSubsys;
 
+typedef enum LiftDiagSyncSubcat {
+    LIFT_DIAG_SUBCAT_SYNC_UE3 = 0,
+    LIFT_DIAG_SUBCAT_SYNC_GPU_FLIP = 1,
+    LIFT_DIAG_SUBCAT_GNM_SUBMIT = 2,
+    LIFT_DIAG_SUBCAT_SLEEP_YIELD = 3,
+    LIFT_DIAG_SUBCAT_COUNT = 4
+} LiftDiagSyncSubcat;
+
 #if LIFT_DIAG_MAIN_CPU
 
 typedef struct LiftDiagHleFrame {
@@ -41,6 +49,7 @@ uint64_t lift_diag_main_cpu_now_tick(void);
 uint64_t lift_diag_main_cpu_freq_hz(void);
 void lift_diag_main_cpu_session_reset(void);
 void lift_diag_main_cpu_mark_tramo(unsigned tramo);
+void lift_diag_main_cpu_snapshot_cpu(void);
 void lift_diag_main_cpu_hle_enter(LiftDiagHleFrame *frame);
 void lift_diag_main_cpu_hle_leave(const LiftDiagHleFrame *frame, uint64_t site,
                                   const char *name, LiftDiagSubsys subsys);
@@ -49,6 +58,7 @@ void lift_diag_main_cpu_fast_hle(uint64_t site, const void *fn_ptr,
 int lift_diag_main_cpu_indirect_begin(uint64_t block, uint64_t *t0_out);
 void lift_diag_main_cpu_indirect_end(uint64_t block, uint64_t t0);
 int lift_diag_main_cpu_dump(const char *json_path, void (*log_fn)(const char *));
+int lift_diag_t21_cpu_dump(const char *json_path, void (*log_fn)(const char *));
 
 #else
 
@@ -62,6 +72,7 @@ static inline LiftDiagSubsys lift_diag_main_cpu_classify(const char *name) {
 }
 static inline void lift_diag_main_cpu_session_reset(void) {}
 static inline void lift_diag_main_cpu_mark_tramo(unsigned tramo) { (void)tramo; }
+static inline void lift_diag_main_cpu_snapshot_cpu(void) {}
 static inline void lift_diag_main_cpu_hle_enter(LiftDiagHleFrame *frame) {
     if (frame) frame->unused = 0;
 }
@@ -83,6 +94,11 @@ static inline void lift_diag_main_cpu_indirect_end(uint64_t block, uint64_t t0) 
 }
 static inline int lift_diag_main_cpu_dump(const char *json_path,
                                           void (*log_fn)(const char *)) {
+    (void)json_path; (void)log_fn;
+    return 0;
+}
+static inline int lift_diag_t21_cpu_dump(const char *json_path,
+                                         void (*log_fn)(const char *)) {
     (void)json_path; (void)log_fn;
     return 0;
 }
