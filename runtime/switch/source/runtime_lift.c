@@ -210,6 +210,7 @@ static volatile int g_entry_done, g_thread_ran;
 static uint64_t g_entry_rax;
 
 static int g_tanda_auto;
+static int g_tanda_walk;
 static char g_tanda_return_path[512];
 static volatile int g_watchdog_cancel;
 static volatile int g_stall_watchdog_cancel;
@@ -307,6 +308,55 @@ static void tanda_note_state(const char *tag, uint64_t now_ms, const char *detai
              tag, (unsigned long long)now_ms, detail ? detail : "");
     tanda_log_line(msg);
     if (lift_capture_state_snapshot) lift_capture_state_snapshot(tag);
+}
+
+typedef struct {
+    uint32_t end_ms;
+    int32_t lx;
+    int32_t ly;
+    int32_t rx;
+    int32_t ry;
+    const char *name;
+} TandaWalkSeg;
+
+static int tanda_walk_sample(int walk_enabled, uint64_t elapsed_ms,
+                             int32_t *lx, int32_t *ly, int32_t *rx, int32_t *ry,
+                             const char **seg_name) {
+    static const TandaWalkSeg segs[] = {
+        {  3000u,     0,      0,      0, 0, "settle" },
+        { 12000u,     0,  26000,      0, 0, "bridge_fwd" },
+        { 17000u,     0,      0,  16000, 0, "pan_right" },
+        { 25000u,     0,  26000, -14000, 0, "walk_sweep_left" },
+        { 31000u,     0,      0, -18000, 0, "pan_left" },
+        { 41000u,     0, -26000,      0, 0, "bridge_return" },
+        { 47000u,     0,      0,  20000, 0, "pan_right_2" },
+        { 55000u,     0,  26000,  14000, 0, "cic_loop" },
+        { 60000u,     0,      0,      0, 0, "end_hold" }
+    };
+    if (!walk_enabled) {
+        if (lx) *lx = 0;
+        if (ly) *ly = 0;
+        if (rx) *rx = 0;
+        if (ry) *ry = 0;
+        if (seg_name) *seg_name = "off";
+        return -1;
+    }
+    for (int i = 0; i < (int)(sizeof(segs) / sizeof(segs[0])); i++) {
+        if (elapsed_ms < (uint64_t)segs[i].end_ms) {
+            if (lx) *lx = segs[i].lx;
+            if (ly) *ly = segs[i].ly;
+            if (rx) *rx = segs[i].rx;
+            if (ry) *ry = segs[i].ry;
+            if (seg_name) *seg_name = segs[i].name;
+            return i;
+        }
+    }
+    if (lx) *lx = 0;
+    if (ly) *ly = 0;
+    if (rx) *rx = 0;
+    if (ry) *ry = 0;
+    if (seg_name) *seg_name = "done";
+    return (int)(sizeof(segs) / sizeof(segs[0]));
 }
 
 static void tanda_start_bench_mark(uint64_t now_ns, const char *source) {
@@ -518,6 +568,8 @@ int main(int argc, char **argv) {
             g_tanda_test_mode = TANDA_TEST_SEGV;
         } else if (strcmp(argv[i], "--tanda-test=hang") == 0) {
             g_tanda_test_mode = TANDA_TEST_HANG;
+        } else if (strcmp(argv[i], "--walk-bench") == 0) {
+            g_tanda_walk = 1;
         }
     }
     if (g_tanda_return_path[0] && lift_tanda_set_return_path) {
@@ -526,6 +578,9 @@ int main(int argc, char **argv) {
     if (!g_tanda_auto && remove("/switch/tanda/auto.flag") == 0) {
         g_tanda_auto = 1;
     }
+    if (!g_tanda_walk && access("sdmc:/switch/me1-walk.enable", F_OK) == 0) {
+        g_tanda_walk = 1;
+    }
     lift_session_boot_trace("main.enter",0,0,NULL);
     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log");
     if (g_tanda_auto) {
@@ -533,6 +588,9 @@ int main(int argc, char **argv) {
         snprintf(msg, sizeof msg, "TANDA_AUTO active return=%s",
                  g_tanda_return_path[0] ? g_tanda_return_path : "(auto.flag)");
         tanda_log_line(msg);
+    }
+    if (g_tanda_walk) {
+        tanda_log_line("TANDA_WALK active");
     }
     { char terminal_path[512];
       if(lift_session_path(terminal_path,sizeof terminal_path,"terminal.log") && lift_terminal_init(terminal_path,lift_session_build(),lift_session_run())) (void)lift_terminal_start_heartbeat();
@@ -678,6 +736,8 @@ idle:
     uint64_t fsm_boot_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
     uint64_t fsm_hold_until_ms = 0, fsm_verify_deadline_ms = 0;
     uint64_t fsm_resume_enter_ms = 0, fsm_load_enter_ms = 0, fsm_load_enter_flips = 0, fsm_last_pkg_poll_ms = 0;
+    uint64_t fsm_mark_ms = 0;
+    int walk_last_seg = -1;
     char fsm_last_pkg[96] = {0};
     uint64_t prev_flips = 0, last_flip_ms = fsm_boot_ms, stable_flips_since_ms = fsm_boot_ms, normandy_stable_since_ms = fsm_boot_ms, max_gap_since_press = 0;
     unsigned prev_shaders = 0;
@@ -906,8 +966,28 @@ idle:
                                  fsm_last_pkg[0] ? fsm_last_pkg : "n/a");
                         tanda_note_state("normandy_mark", loop_now_ms, mark_det);
                         tanda_start_bench_mark(loop_now_ns, "tanda_auto");
+                        fsm_mark_ms = loop_now_ms;
                         fsm_state = TANDA_FSM_MARKED;
                     }
+                }
+            }
+            if (g_tanda_walk && fsm_state == TANDA_FSM_MARKED) {
+                uint64_t walk_elapsed_ms = loop_now_ms >= fsm_mark_ms ? (loop_now_ms - fsm_mark_ms) : 0ull;
+                int32_t wlx = 0, wly = 0, wrx = 0, wry = 0;
+                const char *seg_name = NULL;
+                int seg = tanda_walk_sample(g_tanda_walk, walk_elapsed_ms, &wlx, &wly, &wrx, &wry, &seg_name);
+                g_hid_lx = wlx;
+                g_hid_ly = wly;
+                g_hid_rx = wrx;
+                g_hid_ry = wry;
+                if (seg != walk_last_seg) {
+                    walk_last_seg = seg;
+                    char walk_msg[160];
+                    snprintf(walk_msg, sizeof walk_msg,
+                             "WALK_SEG idx=%d name=%s elapsed_ms=%llu lx=%d ly=%d rx=%d ry=%d",
+                             seg, seg_name ? seg_name : "-", (unsigned long long)walk_elapsed_ms,
+                             (int)wlx, (int)wly, (int)wrx, (int)wry);
+                    tanda_log_line(walk_msg);
                 }
             }
             if (fsm_state == TANDA_FSM_FAILED) { g_hid_buttons = hid; break; }
