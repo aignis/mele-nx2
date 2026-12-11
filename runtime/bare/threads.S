@@ -113,12 +113,26 @@ call_guest_thread:
     mov  x23, xzr
     mov  x25, xzr
     mov  x29, xzr
+#ifdef LIFT_EXPERIMENT_FAST_GUEST_CTX
     LIFT_GET_GUEST_CONTEXT_V2 x4
+#else
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+#endif
     ldr x17, [x4, #0x330]
     msr nzcv, x17
     blr  x9
     mrs x17, nzcv
+#ifdef LIFT_EXPERIMENT_FAST_GUEST_CTX
     LIFT_GET_GUEST_CONTEXT_V2 x4
+#else
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+#endif
     str x17, [x4, #0x330]
     mov  x9, x19
     ldr x17,[sp,#160]

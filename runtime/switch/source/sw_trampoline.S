@@ -54,7 +54,11 @@
     stp q26,q27,[sp,#624]
     stp q28,q29,[sp,#656]
     stp q30,q31,[sp,#688]
+#ifdef LIFT_EXPERIMENT_FAST_GUEST_CTX
     LIFT_GET_GUEST_CONTEXT_V2 x16
+#else
+    bl _recomp_guest_context_v2
+#endif
     ldr x3,[sp,#832]
     LIFT_MATERIALIZE_GUEST_FLAGS x16,x3
     ldr x3,[x16,#0x98]
@@ -63,7 +67,11 @@
 .macro HLE_RETURN
     // Callbacks/scheduler initialization may rebind the active CPU context.
     // Restore this activation's flag prefix into the context active on return.
+#ifdef LIFT_EXPERIMENT_FAST_GUEST_CTX
     LIFT_GET_GUEST_CONTEXT_V2 x16
+#else
+    bl _recomp_guest_context_v2
+#endif
     ldr x3,[sp,#840]
     str x3,[x16,#0x98]
     ldr x3,[sp,#832]
@@ -339,12 +347,26 @@ call_guest_prologue:
     mov  x21, xzr
     mov  x22, xzr
     mov  x25, xzr
+#ifdef LIFT_EXPERIMENT_FAST_GUEST_CTX
     LIFT_GET_GUEST_CONTEXT_V2 x4
+#else
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+#endif
     ldr x17, [x4, #0x330]
     msr nzcv, x17
     blr  x9
     mrs x17, nzcv
+#ifdef LIFT_EXPERIMENT_FAST_GUEST_CTX
     LIFT_GET_GUEST_CONTEXT_V2 x4
+#else
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+#endif
     str x17, [x4, #0x330]
     mov  x9, x19
     ldr x17,[sp,#160]
