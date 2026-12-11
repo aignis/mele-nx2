@@ -608,7 +608,7 @@ ImageId TextureCache::ExpandImage(const ImageInfo& info, ImageId image_id) {
     auto& src_image = slot_images[image_id];
     auto& new_image = slot_images[new_image_id];
 
-    RefreshImage(new_image);
+    RefreshImage(new_image, false);
     new_image.CopyImage(src_image);
 
     if (src_image.binding.is_bound || src_image.binding.is_target) {
@@ -888,7 +888,24 @@ bool TextureCache::IsDirtyScanCurrent(const Image& image) const {
     return dirty_scanner->IsImageScanCurrent(image.last_scan_frame, image.last_scan_write_epoch);
 }
 
-void TextureCache::RefreshImage(Image& image) {
+void TextureCache::ScanImageIfNeeded(Image& image) {
+    if (!dirty_scanner || image.depth_id || image.info.guest_size == 0) {
+        return;
+    }
+    const u32 flags = std::atomic_ref<u32>(
+                          const_cast<u32&>(reinterpret_cast<const u32&>(image.flags)))
+                          .load(std::memory_order_acquire);
+    constexpr u32 GpuOwned = static_cast<u32>(ImageFlagBits::GpuModified) |
+                             static_cast<u32>(ImageFlagBits::GpuContentWritten);
+    constexpr u32 GpuDirty = static_cast<u32>(ImageFlagBits::GpuDirty);
+    if ((flags & GpuOwned) == GpuOwned || (flags & GpuDirty) != 0) {
+        return;
+    }
+    dirty_scanner->ScanImage(image.info.guest_address, image.info.guest_size,
+                             image.last_scan_frame, image.last_scan_write_epoch);
+}
+
+void TextureCache::RefreshImage(Image& image, bool allow_scan) {
     T8_CP_PROF_SCOPE(TextureCache_RefreshImage);
     // Stencil is tracked by a proxy image because guest depth and stencil have
     // separate allocations. Buffer writes must refresh only its associated aspect.
@@ -1006,7 +1023,7 @@ void TextureCache::RefreshImage(Image& image) {
         False(image.flags & ImageFlagBits::MaybeCpuDirty)) {
         return;
     }
-    if (dirty_scanner && !gpu_owned &&
+    if (allow_scan && dirty_scanner && !gpu_owned &&
         False(image.flags & ImageFlagBits::GpuDirty) && image.info.guest_size > 0) {
         dirty_scanner->ScanImage(image.info.guest_address, image.info.guest_size,
                                  image.last_scan_frame, image.last_scan_write_epoch);
@@ -2078,7 +2095,7 @@ ImageId TextureCache::ExpandImage(const ImageInfo& info, ImageId image_id) {
     auto& src_image = slot_images[image_id];
     auto& new_image = slot_images[new_image_id];
 
-    RefreshImage(new_image);
+    RefreshImage(new_image, false);
     new_image.CopyImage(src_image);
 
     if (src_image.binding.is_bound || src_image.binding.is_target) {
@@ -2342,7 +2359,24 @@ bool TextureCache::IsDirtyScanCurrent(const Image& image) const {
     return dirty_scanner->IsImageScanCurrent(image.last_scan_frame, image.last_scan_write_epoch);
 }
 
-void TextureCache::RefreshImage(Image& image) {
+void TextureCache::ScanImageIfNeeded(Image& image) {
+    if (!dirty_scanner || image.depth_id || image.info.guest_size == 0) {
+        return;
+    }
+    const u32 flags = std::atomic_ref<u32>(
+                          const_cast<u32&>(reinterpret_cast<const u32&>(image.flags)))
+                          .load(std::memory_order_acquire);
+    constexpr u32 GpuOwned = static_cast<u32>(ImageFlagBits::GpuModified) |
+                             static_cast<u32>(ImageFlagBits::GpuContentWritten);
+    constexpr u32 GpuDirty = static_cast<u32>(ImageFlagBits::GpuDirty);
+    if ((flags & GpuOwned) == GpuOwned || (flags & GpuDirty) != 0) {
+        return;
+    }
+    dirty_scanner->ScanImage(image.info.guest_address, image.info.guest_size,
+                             image.last_scan_frame, image.last_scan_write_epoch);
+}
+
+void TextureCache::RefreshImage(Image& image, bool allow_scan) {
     T8_CP_PROF_SCOPE(TextureCache_RefreshImage);
     // Stencil is tracked by a proxy image because guest depth and stencil have
     // separate allocations. Buffer writes must refresh only its associated aspect.
@@ -2460,7 +2494,7 @@ void TextureCache::RefreshImage(Image& image) {
         False(image.flags & ImageFlagBits::MaybeCpuDirty)) {
         return;
     }
-    if (dirty_scanner && !gpu_owned &&
+    if (allow_scan && dirty_scanner && !gpu_owned &&
         False(image.flags & ImageFlagBits::GpuDirty) && image.info.guest_size > 0) {
         dirty_scanner->ScanImage(image.info.guest_address, image.info.guest_size,
                                  image.last_scan_frame, image.last_scan_write_epoch);
