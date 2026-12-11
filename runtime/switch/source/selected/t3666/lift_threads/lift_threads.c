@@ -1316,3 +1316,18 @@ int lift_threads_leave_game(uint32_t drain_ms, uint32_t force_ms) {
  leave_reap_done_native();
  return lift_threads_unfinished();
 }
+
+/* Expose OS thread handles for main (-1) and worker slot 21 without locking. */
+void lift_threads_get_os_handles(uint32_t *main_handle, uint32_t *slot21_handle) {
+#ifdef __SWITCH__
+ if (main_handle) *main_handle = __atomic_load_n(&g_main_os_handle, __ATOMIC_ACQUIRE);
+ if (slot21_handle) {
+  *slot21_handle = (21 < THREAD_MAX)
+                   ? __atomic_load_n(&g_thread_os_handles[21], __ATOMIC_ACQUIRE)
+                   : 0u;
+ }
+#else
+ if (main_handle) *main_handle = 0u;
+ if (slot21_handle) *slot21_handle = 0u;
+#endif
+}

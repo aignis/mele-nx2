@@ -45,8 +45,9 @@ void lift_profile_mark(uint64_t tick){
  if(!marked_until){marked_until=tick+100000;marked_bytes=0;marked_done=0;first=1;}
  unlock(&sample_lock);
  extern void lift_off_bench_mark(uint64_t) __attribute__((weak));
+ extern void lift_pc_sampler_start(void) __attribute__((weak));
  if(first&&lift_off_bench_mark)lift_off_bench_mark(tick);
- if(first)lift_diag_main_cpu_mark_tramo(1);
+ if(first){lift_diag_main_cpu_mark_tramo(1);if(lift_pc_sampler_start)lift_pc_sampler_start();}
 }
 static int session_write_all(int fd, const char *p, size_t n);
 static int session_line(const char *kind, int fd);
@@ -307,6 +308,8 @@ void lift_session_end(void) {
     if (__atomic_exchange_n(&session_ending, 1, __ATOMIC_ACQ_REL) || !session_active) return;
     extern void lift_sampler_stop(void) __attribute__((weak));
     if (lift_sampler_stop) lift_sampler_stop();
+    extern void lift_pc_sampler_stop(void) __attribute__((weak));
+    if (lift_pc_sampler_stop) lift_pc_sampler_stop();
     extern void lift_profile_final(void) __attribute__((weak));
     if (lift_profile_final) lift_profile_final();
 #if LIFT_DIAG_MAIN_CPU
@@ -314,6 +317,9 @@ void lift_session_end(void) {
         char diag_path[512];
         if (lift_session_path(diag_path, sizeof diag_path, "diag-main-cpu.json")) {
             (void)lift_diag_main_cpu_dump(diag_path, lift_session_log_line);
+        }
+        if (lift_session_path(diag_path, sizeof diag_path, "diag-t21-cpu.json")) {
+            (void)lift_diag_t21_cpu_dump(diag_path, lift_session_log_line);
         }
     }
 #endif

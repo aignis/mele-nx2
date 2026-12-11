@@ -24,7 +24,7 @@ def header_shadowed(source_root,git_path):
 
 def parse_variants(raw):
  items=[x.strip() for x in raw.split(',') if x.strip()]
- assert items and all(x in ('control','async','async-mw','no-shader-import','diag-main-cpu','cp-prof') for x in items) and len(set(items))==len(items),'invalid --variants (allowed: control, async, async-mw, no-shader-import, diag-main-cpu, cp-prof)'
+ assert items and all(x in ('control','async','async-mw','no-shader-import','diag-main-cpu','diag-f2','cp-prof') for x in items) and len(set(items))==len(items),'invalid --variants (allowed: control, async, async-mw, no-shader-import, diag-main-cpu, diag-f2, cp-prof)'
  return items
 
 
@@ -38,7 +38,7 @@ def main():
  ap.add_argument('--present-trace',action='store_true',help='Add -DLIFT_PRESENT_TRACE=1 only to lift_videoout.c, lift_async_present.c and tile_manager.cpp')
  ap.add_argument('--early-flip',action='store_true',help='Add -DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1 only to lift_videoout.c')
  ap.add_argument('--draw-pipe',action='store_true',help='Add -DT8_DRAW_PIPE=1 only to the 6 TUs that include vk_rasterizer.h')
- ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; allowed: control, async, async-mw, no-shader-import, diag-main-cpu, cp-prof)')
+ ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; allowed: control, async, async-mw, no-shader-import, diag-main-cpu, diag-f2, cp-prof)')
  ap.add_argument('--jobs',type=int,default=12,help='Parallel ninja compile jobs (default: 12)')
  ap.add_argument('--allow-branch',action='store_true',help='Allow building a non-integration commit (e.g. candidate branch)')
  ap.add_argument('--task',default='T3682')
