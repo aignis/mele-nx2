@@ -62,7 +62,9 @@ static int mix_pop(int16_t *dst,uint32_t last[AUDIO_DIAG_PORTS],unsigned char va
         dst[i]=sum[i]>32767?32767:sum[i]<-32768?-32768:(int16_t)sum[i];
     return filled;
 }
+static u64 audio_worker_tid;
 static void audio_worker(void *arg) {
+    svcGetThreadId(&audio_worker_tid,CUR_THREAD_HANDLE);
     lift_2c0_bind("audio",0);
     (void)arg;
     for(unsigned i=0;i<2;i++) {
@@ -125,6 +127,8 @@ static void audio_cleanup(void) {
     lift_audio_diag_state(-1);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);
     if (!__atomic_exchange_n(&worker_live,0,__ATOMIC_ACQ_REL)) return;
     __atomic_store_n(&stop_requested,1,__ATOMIC_RELEASE);
+    u64 cur_tid=0;svcGetThreadId(&cur_tid,CUR_THREAD_HANDLE);
+    if(cur_tid && cur_tid==__atomic_load_n(&audio_worker_tid,__ATOMIC_RELAXED))return;
     threadWaitForExit(&worker);threadClose(&worker);
     Result rc=audoutStopAudioOut();report_rc("stop",rc);audoutExit();
     for(unsigned i=0;i<DEVICE_BUFFERS;i++){free(device[i].buffer);device[i].buffer=NULL;}
@@ -222,6 +226,7 @@ void lift_audio_drain(void) {
     __atomic_sub_fetch(&drain_requests,1,__ATOMIC_ACQ_REL);
 }
 
+void lift_audio_request_stop(void) { __atomic_store_n(&stop_requested,1,__ATOMIC_RELEASE); }
 void lift_audio_cleanup(void) { audio_cleanup(); }
 #ifdef LIFT_AUDIO_TEST
 void lift_audio_test_shutdown(void) { audio_cleanup(); }

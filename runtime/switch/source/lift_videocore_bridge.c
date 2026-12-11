@@ -61,6 +61,19 @@ int lift_vc_bridge_submit(const LiftVcSpan *dcb, uint32_t nd, const LiftVcSpan *
     (void)index; (void)arg;
     LOCK(); int result=submit_locked(dcb,nd,ccb,nc); UNLOCK(); return result;
 }
+void lift_vc_bridge_request_stop(void) {
+    __atomic_store_n(&lift_vc_active,0,__ATOMIC_RELEASE);
+}
+int lift_vc_bridge_try_stop(void) {
+    extern int lift_async_present_can_close(void) __attribute__((weak));
+    __atomic_store_n(&lift_vc_active,0,__ATOMIC_RELEASE);
+    if (lift_async_present_can_close && !lift_async_present_can_close()) return 0;
+    lift_async_present_close();
+    if (!TRY_LOCK()) return 0;
+    if (!started) { UNLOCK(); return 1; }
+    lift_render_set_sink(NULL,NULL); stage_clear(); lift_vc_shutdown(); started=0; UNLOCK();
+    return 1;
+}
 void lift_vc_bridge_stop(void) {
     lift_async_present_close();
     LOCK();

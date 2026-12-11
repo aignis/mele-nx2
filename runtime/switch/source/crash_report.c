@@ -43,6 +43,7 @@ static _Thread_local int tls_tanda_exit_owner;
 static int g_tanda_reason_claimed;
 static char g_tanda_crash_reason[128];
 static int g_tanda_test_hang_active;
+static int g_tanda_stop_requested;
 
 void lift_tanda_set_return_path(const char *launcher_path) {
     if (!launcher_path || !launcher_path[0]) return;
@@ -75,8 +76,18 @@ int lift_tanda_hang_test_active(void) {
     return __atomic_load_n(&g_tanda_test_hang_active, __ATOMIC_ACQUIRE);
 }
 
+int lift_tanda_stop_requested(void) {
+    return __atomic_load_n(&g_tanda_stop_requested, __ATOMIC_ACQUIRE);
+}
+
+int lift_tanda_is_exit_owner(void) {
+    return tls_tanda_exit_owner != 0;
+}
+
 void lift_tanda_hang_park(void) {
-    for (;;) svcSleepThread(1000000000ll);
+    while (!__atomic_load_n(&g_tanda_stop_requested, __ATOMIC_ACQUIRE)) {
+        svcSleepThread(50000000ll);
+    }
 }
 
 static size_t tanda_append(char *dst, size_t pos, size_t cap, const char *s) {
@@ -110,8 +121,23 @@ static void tanda_copy_line(char *dst, size_t cap, const char *src, size_t len) 
     dst[len] = '\0';
 }
 
+extern int lift_threads_leave_game(uint32_t drain_ms, uint32_t force_ms) __attribute__((weak));
+extern void lift_leave_request_lockfree(int level) __attribute__((weak));
+extern void lift_tanda_runtime_signal_stop(void) __attribute__((weak));
+extern void lift_tanda_runtime_quiesce(void) __attribute__((weak));
+extern void lift_audio_cleanup(void) __attribute__((weak));
+extern void lift_audio_request_stop(void) __attribute__((weak));
+extern void lift_rumble_shutdown(void) __attribute__((weak));
+extern void lift_terminal_stop_heartbeat(void) __attribute__((weak));
+extern void lift_terminal_request_stop_heartbeat(void) __attribute__((weak));
+extern void lift_trace_capture_shutdown(void) __attribute__((weak));
+extern void lift_capture_exit_finalize(void) __attribute__((weak));
+extern int lift_vc_bridge_try_stop(void) __attribute__((weak));
+extern void lift_vc_bridge_request_stop(void) __attribute__((weak));
+extern void lift_async_present_request_stop(void) __attribute__((weak));
+
 /* Reentrant-safe terminal return to tanda_launcher on crash/hang (--tanda-return only). */
-void lift_tanda_fatal_exit(const char *kind, const char *motivo) {
+void lift_tanda_fatal_exit_ex(const char *kind, const char *motivo, int in_exception) {
     if (!lift_tanda_is_return_active()) return;
     if (__atomic_exchange_n(&g_tanda_exit_entered, 1, __ATOMIC_ACQ_REL)) {
         if (!tls_tanda_exit_owner) {
@@ -119,9 +145,9 @@ void lift_tanda_fatal_exit(const char *kind, const char *motivo) {
                 if (__atomic_load_n(&g_tanda_exit_done, __ATOMIC_ACQUIRE)) break;
                 svcSleepThread(10000000ll);
             }
+            svcExitThread();
         }
-        svcExitProcess();
-        for (;;) {}
+        _exit(0);
     }
     tls_tanda_exit_owner = 1;
 
@@ -199,9 +225,34 @@ void lift_tanda_fatal_exit(const char *kind, const char *motivo) {
     next_argv[npos] = '\0';
     (void)envSetNextLoad(g_tanda_launcher, next_argv);
 
+    __atomic_store_n(&g_tanda_stop_requested, 1, __ATOMIC_RELEASE);
+    __atomic_store_n(&g_tanda_test_hang_active, 0, __ATOMIC_RELEASE);
+    if (lift_tanda_runtime_signal_stop) lift_tanda_runtime_signal_stop();
+    if (lift_audio_request_stop) lift_audio_request_stop();
+    if (lift_vc_bridge_request_stop) lift_vc_bridge_request_stop();
+    if (lift_async_present_request_stop) lift_async_present_request_stop();
+
+    if (in_exception) {
+        if (lift_leave_request_lockfree) lift_leave_request_lockfree(2);
+        if (lift_terminal_request_stop_heartbeat) lift_terminal_request_stop_heartbeat();
+        svcSleepThread(200000000ll);
+    } else {
+        if (lift_threads_leave_game) (void)lift_threads_leave_game(500u, 1500u);
+        if (lift_tanda_runtime_quiesce) lift_tanda_runtime_quiesce();
+        if (lift_audio_cleanup) lift_audio_cleanup();
+        if (lift_rumble_shutdown) lift_rumble_shutdown();
+        if (lift_terminal_stop_heartbeat) lift_terminal_stop_heartbeat();
+        if (lift_trace_capture_shutdown) lift_trace_capture_shutdown();
+        if (lift_capture_exit_finalize) lift_capture_exit_finalize();
+        if (lift_vc_bridge_try_stop) (void)lift_vc_bridge_try_stop();
+    }
+
     __atomic_store_n(&g_tanda_exit_done, 1, __ATOMIC_RELEASE);
-    svcExitProcess();
-    for (;;) {}
+    _exit(0);
+}
+
+void lift_tanda_fatal_exit(const char *kind, const char *motivo) {
+    lift_tanda_fatal_exit_ex(kind, motivo, 0);
 }
 
 static void out_raw(const char *s, size_t n) {
@@ -244,7 +295,7 @@ __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDum
     if (__atomic_exchange_n(&g_in_handler, 1, __ATOMIC_ACQ_REL)) {   /* re-entry: a fault inside the handler */
         lift_terminal_fault(ctx->pc.x,ctx->lr.x,ctx->far.x,ctx->esr);
         svcSleepThread(3000000000ll);
-        lift_tanda_fatal_exit("CRASH", "cpu_exception_reentry");
+        lift_tanda_fatal_exit_ex("CRASH", "cpu_exception_reentry", 1);
         svcExitProcess();
         for (;;) {}
     }
@@ -285,7 +336,7 @@ __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDum
     put_s(" pc="); put_elf(g_dump.pc.x);
     put_s(" esr="); put_hex(g_dump.esr);
     g_line[g_len] = '\0';
-    lift_tanda_fatal_exit("CRASH", g_line);
+    lift_tanda_fatal_exit_ex("CRASH", g_line, 1);
     svcExitProcess();
     for (;;) {}
 }

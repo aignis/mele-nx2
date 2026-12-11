@@ -204,6 +204,17 @@ static unsigned g_bench_started;
 static uint64_t g_tanda_tramo_ms;
 enum { TANDA_TEST_NONE = 0, TANDA_TEST_ABORT = 1, TANDA_TEST_SEGV = 2, TANDA_TEST_HANG = 3 };
 static int g_tanda_test_mode;
+static Thread g_runtime_thread;
+static Result g_runtime_tr = 1;
+static Thread g_stall_wd_thread;
+static int g_stall_wd_started;
+static Thread g_wd_thread;
+static Result g_wd_tr = 1;
+static u64 g_main_tid;
+static u64 g_runtime_tid;
+static u64 g_stall_wd_tid;
+static u64 g_wd_tid;
+static int g_tanda_main_exited;
 
 extern uint64_t lift_render_flips(void) __attribute__((weak));
 extern unsigned lift_overlay_shader_count(void) __attribute__((weak));
@@ -220,6 +231,53 @@ extern int lift_tanda_is_return_active(void) __attribute__((weak));
 extern void lift_tanda_fatal_exit(const char *kind, const char *motivo) __attribute__((weak));
 extern void lift_tanda_set_hang_test(int active) __attribute__((weak));
 extern void lift_tanda_hang_park(void) __attribute__((weak));
+extern int lift_tanda_stop_requested(void) __attribute__((weak));
+extern int lift_tanda_is_exit_owner(void) __attribute__((weak));
+
+static u64 tanda_cur_tid(void) {
+    u64 tid = 0;
+    (void)svcGetThreadId(&tid, CUR_THREAD_HANDLE);
+    return tid;
+}
+
+void lift_tanda_runtime_signal_stop(void) {
+    __atomic_store_n(&g_stall_watchdog_cancel, 1, __ATOMIC_RELEASE);
+    __atomic_store_n(&g_watchdog_cancel, 1, __ATOMIC_RELEASE);
+}
+
+void lift_tanda_runtime_quiesce(void) {
+    lift_tanda_runtime_signal_stop();
+    u64 self_tid = tanda_cur_tid();
+    u64 main_tid = __atomic_load_n(&g_main_tid, __ATOMIC_ACQUIRE);
+    if (main_tid && self_tid != main_tid) {
+        for (int i = 0; i < 40 && !__atomic_load_n(&g_tanda_main_exited, __ATOMIC_ACQUIRE); i++) {
+            svcSleepThread(10000000ll);
+        }
+    }
+    if (__atomic_load_n(&g_stall_wd_started, __ATOMIC_ACQUIRE) &&
+        self_tid != __atomic_load_n(&g_stall_wd_tid, __ATOMIC_ACQUIRE)) {
+        (void)threadWaitForExit(&g_stall_wd_thread);
+        (void)threadClose(&g_stall_wd_thread);
+        __atomic_store_n(&g_stall_wd_started, 0, __ATOMIC_RELEASE);
+    }
+    Result wd_tr = __atomic_load_n(&g_wd_tr, __ATOMIC_ACQUIRE);
+    if (R_SUCCEEDED(wd_tr) && self_tid != __atomic_load_n(&g_wd_tid, __ATOMIC_ACQUIRE)) {
+        (void)threadWaitForExit(&g_wd_thread);
+        (void)threadClose(&g_wd_thread);
+        __atomic_store_n(&g_wd_tr, 1, __ATOMIC_RELEASE);
+    }
+    Result rt_tr = __atomic_load_n(&g_runtime_tr, __ATOMIC_ACQUIRE);
+    if (R_SUCCEEDED(rt_tr) && self_tid != __atomic_load_n(&g_runtime_tid, __ATOMIC_ACQUIRE)) {
+        for (int i = 0; i < 50 && !__atomic_load_n(&g_entry_done, __ATOMIC_ACQUIRE); i++) {
+            svcSleepThread(10000000ll);
+        }
+        if (__atomic_load_n(&g_entry_done, __ATOMIC_ACQUIRE)) {
+            (void)threadWaitForExit(&g_runtime_thread);
+            (void)threadClose(&g_runtime_thread);
+            __atomic_store_n(&g_runtime_tr, 1, __ATOMIC_RELEASE);
+        }
+    }
+}
 
 static void tanda_log_line(const char *line) {
     if (!line) return;
@@ -259,6 +317,7 @@ static void tanda_start_bench_mark(uint64_t now_ns, const char *source) {
  * cpypwn/bloodborne-ounce@5e5806cd (GPLv2) y shadPS4, runner/bootrun/source/main.c). */
 static void tanda_watchdog_thread(void *arg) {
     (void)arg;
+    __atomic_store_n(&g_wd_tid, tanda_cur_tid(), __ATOMIC_RELEASE);
     for (int i = 0; i < 600; i++) {
         if (__atomic_load_n(&g_watchdog_cancel, __ATOMIC_ACQUIRE)) return;
         svcSleepThread(100000000ll);
@@ -271,6 +330,7 @@ static void tanda_watchdog_thread(void *arg) {
 
 static void tanda_stall_watchdog_thread(void *arg) {
     (void)arg;
+    __atomic_store_n(&g_stall_wd_tid, tanda_cur_tid(), __ATOMIC_RELEASE);
     uint64_t last_flips = lift_render_flips ? lift_render_flips() : 0;
     uint64_t last_progress_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
     while (!__atomic_load_n(&g_stall_watchdog_cancel, __ATOMIC_ACQUIRE)) {
@@ -314,6 +374,7 @@ void userAppInit(void) { lift_log_early("LIFT_APPINIT_OK"); }
  * guest threads are fibers on this OS thread, switched by lift_threads.c). */
 extern void me1_threads_activate_main(void);
 static void runtime_thread(void *arg) {
+    __atomic_store_n(&g_runtime_tid, tanda_cur_tid(), __ATOMIC_RELEASE);
     me1_threads_activate_main();
     (void)arg;
     g_thread_ran = 1;
@@ -426,6 +487,7 @@ void lift_capture_exit_finalize(void) {
 }
 
 int main(int argc, char **argv) {
+    __atomic_store_n(&g_main_tid, tanda_cur_tid(), __ATOMIC_RELEASE);
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--tanda-return") == 0 && i + 1 < argc && argv[i + 1][0]) {
             snprintf(g_tanda_return_path, sizeof g_tanda_return_path, "%s", argv[i + 1]);
@@ -546,8 +608,6 @@ int main(int argc, char **argv) {
     lift_overlay_runtime_init();
     { extern void lift_perf_boost_start(void); lift_perf_boost_start(); }
     /* ---- step 4: runtime thread (32 MiB host stack), and in the full build the jump to the guest */
-    static Thread g_runtime_thread;
-    static Result g_runtime_tr = 1;
     {
 #if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
         if(!lift_partial_start_linked())lift_partial_park();
@@ -570,14 +630,12 @@ int main(int argc, char **argv) {
 
 idle:
     mark("LIFT_READY (press + and - to exit)");
-    Thread stall_wd_thread;
-    int stall_wd_started = 0;
     if (g_tanda_return_path[0]) {
-        Result swd_tr = threadCreate(&stall_wd_thread, tanda_stall_watchdog_thread, NULL, NULL, 16u * 1024u, 0x2C, -2);
+        Result swd_tr = threadCreate(&g_stall_wd_thread, tanda_stall_watchdog_thread, NULL, NULL, 16u * 1024u, 0x2C, -2);
         if (R_SUCCEEDED(swd_tr)) {
-            swd_tr = threadStart(&stall_wd_thread);
-            if (R_SUCCEEDED(swd_tr)) stall_wd_started = 1;
-            else (void)threadClose(&stall_wd_thread);
+            swd_tr = threadStart(&g_stall_wd_thread);
+            if (R_SUCCEEDED(swd_tr)) __atomic_store_n(&g_stall_wd_started, 1, __ATOMIC_RELEASE);
+            else (void)threadClose(&g_stall_wd_thread);
         }
     }
     mark("LIFT_IDLE_LOOP_BEGIN");
@@ -607,6 +665,11 @@ idle:
     uint64_t base_search = 0, base_mount = 0, base_read = 0;
     if (g_tanda_auto) tanda_note_state("boot_wait_menu", fsm_boot_ms, "min_wait_ms=30000");
     while (appletMainLoop()) {
+        if (lift_tanda_stop_requested && lift_tanda_stop_requested() &&
+            !(lift_tanda_is_exit_owner && lift_tanda_is_exit_owner())) {
+            __atomic_store_n(&g_tanda_main_exited, 1, __ATOMIC_RELEASE);
+            svcExitThread();
+        }
         padUpdate(&pad);
         /* Select only an active source; never use PadState's aggregate style
          * when initializing actuators for a particular controller. */
@@ -830,7 +893,12 @@ idle:
                     } else if (mode == TANDA_TEST_HANG) {
                         if (lift_tanda_set_hang_test) lift_tanda_set_hang_test(1);
                         if (lift_tanda_hang_park) lift_tanda_hang_park();
-                        for (;;) svcSleepThread(1000000000ll);
+                        if (lift_tanda_stop_requested && lift_tanda_stop_requested() &&
+                            !(lift_tanda_is_exit_owner && lift_tanda_is_exit_owner())) {
+                            __atomic_store_n(&g_tanda_main_exited, 1, __ATOMIC_RELEASE);
+                            svcExitThread();
+                        }
+                        break;
                     }
                 }
             }
@@ -875,19 +943,20 @@ idle:
             svcSleepThread(8000000ll);
         }
     }
-    if (stall_wd_started) {
+    if (__atomic_load_n(&g_stall_wd_started, __ATOMIC_ACQUIRE)) {
         __atomic_store_n(&g_stall_watchdog_cancel, 1, __ATOMIC_RELEASE);
-        (void)threadWaitForExit(&stall_wd_thread);
-        (void)threadClose(&stall_wd_thread);
+        (void)threadWaitForExit(&g_stall_wd_thread);
+        (void)threadClose(&g_stall_wd_thread);
+        __atomic_store_n(&g_stall_wd_started, 0, __ATOMIC_RELEASE);
     }
     if (g_tanda_auto) {
         /* 60 s watchdog + cooperative drain/force/envSetNextLoad (T4229,
          * adapted from cpypwn/bloodborne-ounce@5e5806cd (GPLv2) y shadPS4). */
-        static Thread wd_thread;
-        Result wd_tr = threadCreate(&wd_thread, tanda_watchdog_thread, NULL, NULL, 16u * 1024u, 0x2C, -2);
+        Result wd_tr = threadCreate(&g_wd_thread, tanda_watchdog_thread, NULL, NULL, 16u * 1024u, 0x2C, -2);
         if (R_SUCCEEDED(wd_tr)) {
-            wd_tr = threadStart(&wd_thread);
-            if (R_FAILED(wd_tr)) (void)threadClose(&wd_thread);
+            wd_tr = threadStart(&g_wd_thread);
+            if (R_SUCCEEDED(wd_tr)) __atomic_store_n(&g_wd_tr, wd_tr, __ATOMIC_RELEASE);
+            else (void)threadClose(&g_wd_thread);
         }
         int left_workers = lift_threads_leave_game(5000u, 3000u);
         for (int i = 0; i < 300 && R_SUCCEEDED(g_runtime_tr) && !__atomic_load_n(&g_entry_done, __ATOMIC_ACQUIRE); i++) {
@@ -926,9 +995,10 @@ idle:
             envSetNextLoad(g_tanda_return_path, next_argv);
         }
         __atomic_store_n(&g_watchdog_cancel, 1, __ATOMIC_RELEASE);
-        if (R_SUCCEEDED(wd_tr)) {
-            (void)threadWaitForExit(&wd_thread);
-            (void)threadClose(&wd_thread);
+        if (R_SUCCEEDED(__atomic_load_n(&g_wd_tr, __ATOMIC_ACQUIRE))) {
+            (void)threadWaitForExit(&g_wd_thread);
+            (void)threadClose(&g_wd_thread);
+            __atomic_store_n(&g_wd_tr, 1, __ATOMIC_RELEASE);
         }
         _exit(0);
     }
