@@ -16,6 +16,14 @@
 #include "gnm_init_seq.h"
 #include "label_access.h"
 #include "../hle_service_locks.h"
+#if defined(LIFT_VC_INVAL_TLS_COALESCE) && LIFT_VC_INVAL_TLS_COALESCE
+extern void lift_vc_invalidate_tls_flush(void) __attribute__((weak));
+static inline void gnm_flush_vc_inval_tls(void) {
+    if (lift_vc_invalidate_tls_flush) lift_vc_invalidate_tls_flush();
+}
+#else
+#define gnm_flush_vc_inval_tls() ((void)0)
+#endif
 static LiftMutex gnm_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_GNM,"gnm_driver");
 static void gnm_enter(void){lift_mutex_lock(&gnm_lock);}
 static void gnm_leave(void){lift_mutex_unlock(&gnm_lock);}
@@ -547,6 +555,7 @@ static int me1_videoout_observe_locked(const char *n, const uint64_t *a) {
             if (captured < CAPTURE_MAX) cap_write("out/gnm/videoout_attr.bin", t, 32);
         }
     } else if (seq(n, "SubmitFlip")) {
+        gnm_flush_vc_inval_tls();
         vo_flips++;
         uint32_t idx = (uint32_t)a[4];
         uint64_t addr = idx < vo_addr_count ? vo_addr[idx] : 0;
@@ -761,10 +770,12 @@ int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
         else r = -1;
     } else if (IS("SubmitCommandBuffers") || IS("SubmitCommandBuffersForWorkload")) {
         int wl = IS("SubmitCommandBuffersForWorkload");   /* (workload, count, dcb, dcbsz, ccb, ccbsz) */
+        gnm_flush_vc_inval_tls();
         if (wl) submit((uint32_t)rsi, rdx, rcx, r8, r9);
         else submit((uint32_t)rdi, rsi, rdx, rcx, r8);
     } else if (IS("SubmitAndFlipCommandBuffers") || IS("SubmitAndFlipCommandBuffersForWorkload")) {
         int wl = IS("SubmitAndFlipCommandBuffersForWorkload");
+        gnm_flush_vc_inval_tls();
         if (wl) submit((uint32_t)rsi, rdx, rcx, r8, r9);
         else submit((uint32_t)rdi, rsi, rdx, rcx, r8);
         gnm_enter();

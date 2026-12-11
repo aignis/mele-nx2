@@ -9,6 +9,9 @@
 #include "lift_diag.h"
 #include "lift_sync.h"
 #include "lift_wait_profile.h"
+#if defined(LIFT_VC_INVAL_TLS_COALESCE) && LIFT_VC_INVAL_TLS_COALESCE
+#include "lift_videocore_invalidate.h"
+#endif
 static LiftMutex g_vo_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_VO);
 /* libSceVideoOut for the lifted runtime (NRO and AArch64 host bench), outside runtime/bare.
  *
@@ -622,8 +625,18 @@ static uint64_t gnm_submit_and_flip(const char *name, const uint64_t *a, int wor
 static int videoout_dispatch_locked(const char *name, const uint64_t *a, uint64_t *ret,unsigned operation) {
     if (name[0] != 's' || name[1] != 'c' || name[2] != 'e') return 0;
     if ((operation==LIFT_OP_sceGnmInsertWaitFlipDone)) return gnm_wait_flip_done(a, ret);
-    if ((operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffers)) { LiftMainWaitsScope mw={0}; lift_main_waits_enter(&mw,LIFT_MW_VO); uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 0); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); lift_main_waits_leave(&mw); return 1; }
-    if ((operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload)) { LiftMainWaitsScope mw={0}; lift_main_waits_enter(&mw,LIFT_MW_VO); uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 1); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); lift_main_waits_leave(&mw); return 1; }
+    if ((operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffers)) {
+#if defined(LIFT_VC_INVAL_TLS_COALESCE) && LIFT_VC_INVAL_TLS_COALESCE
+        lift_vc_invalidate_tls_flush_safe();
+#endif
+        LiftMainWaitsScope mw={0}; lift_main_waits_enter(&mw,LIFT_MW_VO); uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 0); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); lift_main_waits_leave(&mw); return 1;
+    }
+    if ((operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload)) {
+#if defined(LIFT_VC_INVAL_TLS_COALESCE) && LIFT_VC_INVAL_TLS_COALESCE
+        lift_vc_invalidate_tls_flush_safe();
+#endif
+        LiftMainWaitsScope mw={0}; lift_main_waits_enter(&mw,LIFT_MW_VO); uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 1); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); lift_main_waits_leave(&mw); return 1;
+    }
     if (strncmp(name, "sceVideoOut", 11) != 0) return 0;
     const char *n = name + 11;
     uint64_t r, ignored;
@@ -642,6 +655,9 @@ static int videoout_dispatch_locked(const char *name, const uint64_t *a, uint64_
     }
     else if ((operation==LIFT_OP_sceVideoOutSubmitFlip)) {
         /* (handle, bufferIndex, flipMode, flipArg) */
+#if defined(LIFT_VC_INVAL_TLS_COALESCE) && LIFT_VC_INVAL_TLS_COALESCE
+        lift_vc_invalidate_tls_flush_safe();
+#endif
         LiftMainWaitsScope mw={0}; lift_main_waits_enter(&mw,LIFT_MW_VO);
         uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP);
         r = vo_flip((int32_t)RDI, (int32_t)RSI, (int64_t)RCX, 0);
@@ -651,6 +667,9 @@ static int videoout_dispatch_locked(const char *name, const uint64_t *a, uint64_
     }
     else if ((operation==LIFT_OP_sceVideoOutSubmitEopFlip)) {
         /* (handle, buf_id, mode, flip_arg, void **unk) */
+#if defined(LIFT_VC_INVAL_TLS_COALESCE) && LIFT_VC_INVAL_TLS_COALESCE
+        lift_vc_invalidate_tls_flush_safe();
+#endif
         LiftMainWaitsScope mw={0}; lift_main_waits_enter(&mw,LIFT_MW_VO);
         r = vo_flip((int32_t)RDI, (int32_t)RSI, (int64_t)RCX, 1);
         lift_main_waits_leave(&mw);

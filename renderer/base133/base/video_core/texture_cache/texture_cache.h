@@ -177,14 +177,20 @@ public:
 #if T8_TEXCACHE_OPT
         // Attribution: shadps4-emu/shadPS4 PR #5219 (author: raphaelthegreat, GPL-2.0-or-later)
         Image& image = slot_images[image_id];
+        // Scan before acquiring image.mutex: DirtyScanner::ScanImage may re-enter
+        // HasGpuModifiedImageInRegion / InvalidateMemory and lock image.mutex.
+        ScanImageIfNeeded(image);
         std::scoped_lock lock{image.mutex};
+        TrackImage(image_id);
+        TouchImage(image);
+        RefreshImage(image, false);
 #else
         std::scoped_lock lock{mutex};
         Image& image = slot_images[image_id];
-#endif
         TrackImage(image_id);
         TouchImage(image);
         RefreshImage(image);
+#endif
     }
 
     /// Resolves overlap between existing cache image and pending merged image
@@ -201,7 +207,7 @@ public:
     [[nodiscard]] ImageId ExpandImage(const ImageInfo& info, ImageId image_id);
 
     /// Reuploads image contents.
-    void RefreshImage(Image& image);
+    void RefreshImage(Image& image, bool allow_scan = true);
 
     /// Retrieves the sampler that matches the provided S# descriptor.
     [[nodiscard]] vk::Sampler GetSampler(const AmdGpu::Sampler& sampler,
@@ -413,6 +419,9 @@ private:
 
     /// Returns whether dirty tracking has already verified this image for the current frame.
     [[nodiscard]] bool IsDirtyScanCurrent(const Image& image) const;
+
+    /// Scans guest pages with DirtyScanner before locking image.mutex if eligible.
+    void ScanImageIfNeeded(Image& image);
 
     /// Touch the image in the LRU cache.
     void TouchImage(Image& image);

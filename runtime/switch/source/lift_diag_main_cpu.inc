@@ -369,6 +369,11 @@ void lift_diag_main_cpu_mark_tramo(unsigned tramo) {
     }
     __atomic_add_fetch(&g_diag_reset_seq, 1u, __ATOMIC_RELEASE);
 }
+#if LIFT_DIAG_MEMCPY_HIST
+uint32_t lift_diag_main_cpu_reset_seq(void) {
+    return __atomic_load_n(&g_diag_reset_seq, __ATOMIC_RELAXED);
+}
+#endif
 
 /* Snapshot OS CPU ticks before guest thread handles are torn down at exit. */
 void lift_diag_main_cpu_snapshot_cpu(void) {
@@ -781,6 +786,120 @@ static void lift_diag_select_top_waits(const LiftDiagMainCpuState *st, uint32_t 
     *out_count = n;
 }
 
+#if LIFT_DIAG_MEMCPY_HIST
+static const char *const g_diag_memcpy_bucket_names[LIFT_DIAG_MEMCPY_BUCKET_COUNT] = {
+    "<=16", "<=64", "<=256", "<=1024", "<=4096", ">4096"
+};
+
+static void lift_diag_select_top_memcpy_callers(const LiftDiagMemcpyHist *mh,
+                                                uint32_t *out_idx,
+                                                uint32_t *out_count) {
+    uint32_t n = 0;
+    for (uint32_t i = 0; i < LIFT_DIAG_MEMCPY_CALLER_CAP; i++) {
+        const LiftDiagMemcpyCaller *e = &mh->callers[i];
+        if (e->calls == 0) continue;
+        uint32_t pos = n;
+        for (uint32_t j = 0; j < n; j++) {
+            const LiftDiagMemcpyCaller *cur = &mh->callers[out_idx[j]];
+            int better = (e->calls > cur->calls) ||
+                         (e->calls == cur->calls && e->bytes > cur->bytes) ||
+                         (e->calls == cur->calls && e->bytes == cur->bytes &&
+                          e->caller_pc < cur->caller_pc);
+            if (better) {
+                pos = j;
+                break;
+            }
+        }
+        if (pos < LIFT_DIAG_MEMCPY_TOP_K) {
+            uint32_t limit = (n < LIFT_DIAG_MEMCPY_TOP_K) ? n : (LIFT_DIAG_MEMCPY_TOP_K - 1u);
+            for (uint32_t j = limit; j > pos; j--) out_idx[j] = out_idx[j - 1u];
+            out_idx[pos] = i;
+            if (n < LIFT_DIAG_MEMCPY_TOP_K) n++;
+        }
+    }
+    *out_count = n;
+}
+
+static void lift_diag_write_memcpy_hist(LiftDiagWriter *w, int tidx, uint64_t freq) {
+    uint32_t expected_seq = lift_diag_main_cpu_reset_seq();
+    LiftDiagMemcpyHist mh;
+    memset(&mh, 0, sizeof(mh));
+    int present = lift_diag_memcpy_hist_snapshot(tidx, expected_seq, &mh);
+    uint64_t copy_ns = lift_diag_ticks_to_ns(mh.copy_ticks, freq);
+    uint64_t inval_ns = lift_diag_ticks_to_ns(mh.inval_ticks, freq);
+    uint64_t est_copy_ticks = (mh.sampled_calls > 0)
+        ? lift_diag_scale_u64(mh.copy_ticks, mh.total_calls, mh.sampled_calls) : 0;
+    uint64_t est_copy_ns = lift_diag_ticks_to_ns(est_copy_ticks, freq);
+    uint64_t est_inval_ticks = (mh.sampled_calls > 0)
+        ? lift_diag_scale_u64(mh.inval_ticks, mh.total_calls, mh.sampled_calls) : 0;
+    uint64_t est_inval_ns = lift_diag_ticks_to_ns(est_inval_ticks, freq);
+
+    lift_diag_writer_fmt(w,
+        "  \"memcpy_hist\": {\n"
+        "    \"present\": %s,\n"
+        "    \"sample_stride\": %u,\n"
+        "    \"total_calls\": %llu,\n"
+        "    \"total_bytes\": %llu,\n"
+        "    \"total_gpu_arena_calls\": %llu,\n"
+        "    \"sampled_calls\": %llu,\n",
+        present ? "true" : "false",
+        (unsigned)(LIFT_DIAG_MEMCPY_SAMPLE_MASK + 1u),
+        (unsigned long long)mh.total_calls,
+        (unsigned long long)mh.total_bytes,
+        (unsigned long long)mh.total_gpu_arena_calls,
+        (unsigned long long)mh.sampled_calls);
+    lift_diag_writer_fmt(w,
+        "    \"copy_ticks\": %llu, \"copy_ns\": %llu, \"copy_ms\": %.3f,\n"
+        "    \"est_copy_ticks\": %llu, \"est_copy_ns\": %llu, \"est_copy_ms\": %.3f,\n",
+        (unsigned long long)mh.copy_ticks,
+        (unsigned long long)copy_ns,
+        (double)copy_ns / 1000000.0,
+        (unsigned long long)est_copy_ticks,
+        (unsigned long long)est_copy_ns,
+        (double)est_copy_ns / 1000000.0);
+    lift_diag_writer_fmt(w,
+        "    \"inval_ticks\": %llu, \"inval_ns\": %llu, \"inval_ms\": %.3f,\n"
+        "    \"est_inval_ticks\": %llu, \"est_inval_ns\": %llu, \"est_inval_ms\": %.3f,\n"
+        "    \"caller_overflow_calls\": %llu,\n"
+        "    \"caller_overflow_bytes\": %llu,\n"
+        "    \"buckets\": [\n",
+        (unsigned long long)mh.inval_ticks,
+        (unsigned long long)inval_ns,
+        (double)inval_ns / 1000000.0,
+        (unsigned long long)est_inval_ticks,
+        (unsigned long long)est_inval_ns,
+        (double)est_inval_ns / 1000000.0,
+        (unsigned long long)mh.caller_overflow_calls,
+        (unsigned long long)mh.caller_overflow_bytes);
+
+    for (uint32_t i = 0; i < LIFT_DIAG_MEMCPY_BUCKET_COUNT; i++) {
+        lift_diag_writer_fmt(w,
+            "      {\"range\": \"%s\", \"calls\": %llu, \"bytes\": %llu, \"gpu_arena_calls\": %llu}%s\n",
+            g_diag_memcpy_bucket_names[i],
+            (unsigned long long)mh.buckets[i].calls,
+            (unsigned long long)mh.buckets[i].bytes,
+            (unsigned long long)mh.buckets[i].gpu_arena_calls,
+            (i + 1u < LIFT_DIAG_MEMCPY_BUCKET_COUNT) ? "," : "");
+    }
+    lift_diag_writer_lit(w, "    ],\n    \"top_callers\": [\n");
+
+    uint32_t top_callers[LIFT_DIAG_MEMCPY_TOP_K];
+    uint32_t top_callers_n = 0;
+    lift_diag_select_top_memcpy_callers(&mh, top_callers, &top_callers_n);
+    for (uint32_t i = 0; i < top_callers_n; i++) {
+        const LiftDiagMemcpyCaller *c = &mh.callers[top_callers[i]];
+        lift_diag_writer_fmt(w,
+            "      {\"caller_pc\": \"0x%llx\", \"calls\": %llu, \"bytes\": %llu, \"gpu_arena_calls\": %llu}%s\n",
+            (unsigned long long)c->caller_pc,
+            (unsigned long long)c->calls,
+            (unsigned long long)c->bytes,
+            (unsigned long long)c->gpu_arena_calls,
+            (i + 1u < top_callers_n) ? "," : "");
+    }
+    lift_diag_writer_lit(w, "    ]\n  }\n");
+}
+#endif
+
 static int lift_diag_cpu_dump_idx(int tidx, const char *json_path, void (*log_fn)(const char *)) {
     if (!json_path || !*json_path || tidx < 0 || tidx >= LIFT_DIAG_THREAD_COUNT) return 0;
     LiftDiagMainCpuState *st = &g_diag_cpu[tidx];
@@ -1008,7 +1127,13 @@ static int lift_diag_cpu_dump_idx(int tidx, const char *json_path, void (*log_fn
             (i + 1u < top_waits_n) ? "," : "");
     }
 
+#if LIFT_DIAG_MEMCPY_HIST
+    lift_diag_writer_lit(&w, "  ],\n");
+    lift_diag_write_memcpy_hist(&w, tidx, freq);
+    lift_diag_writer_lit(&w, "}\n");
+#else
     lift_diag_writer_lit(&w, "  ]\n}\n");
+#endif
     lift_diag_writer_flush(&w);
     if (!w.err) (void)fsync(fd);
     close(fd);
