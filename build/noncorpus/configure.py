@@ -74,7 +74,7 @@ def main():
                     help='Enable T8::CpProf; the -DT8_CP_PROF_DEFAULT=1 flag is local '
                          'to backend.cpp.o, the only unit that reads it (default: off; '
                          'the --variant cp-prof batch enables it explicitly)')
-    ap.add_argument('--variant', choices=['control', 'async', 'async-mw', 'no-shader-import', 'diag-main-cpu', 'diag-f2', 'cp-prof', 'fixed-cores', 'bb-futex', 'region-mgr-lockfree', 'slot-vector-chunked', 'texcache-opt', 'fast-guest-ctx'], default='control')
+    ap.add_argument('--variant', choices=['control', 'async', 'async-mw', 'no-shader-import', 'diag-main-cpu', 'diag-f2', 'cp-prof', 'fixed-cores', 'bb-futex', 'region-mgr-lockfree', 'slot-vector-chunked', 'texcache-opt', 'fast-guest-ctx', 'draw-pipe-eos', 'draw-pipe-eos-coherence', 'memcpy-coalesce', 'diag-memcpy-hist'], default='control')
     ap.add_argument('--object-cache-dir', type=Path)
     ap.add_argument('--no-object-cache', action='store_true')
     a = ap.parse_args()
@@ -146,6 +146,29 @@ def main():
         'renderer/base133/layers/01/vk_shader_hle.cpp',
         'renderer/base133/layers/09/liverpool.cpp',
     }
+    draw_pipe_eos_sources = {
+        'renderer/base133/layers/01/vk_rasterizer.cpp',
+        'renderer/base133/layers/09/liverpool.cpp',
+    }
+    draw_pipe_coherence_sources = {
+        'renderer/base133/layers/01/buffer_cache.cpp',
+        'renderer/base133/layers/01/vk_rasterizer.cpp',
+        'renderer/base133/layers/09/liverpool.cpp',
+    }
+    memcpy_coalesce_sources = {
+        'runtime/bare/gnm/gnm_driver.c',
+        'runtime/switch/source/lift_async_present.c',
+        'runtime/switch/source/lift_dispatch.c',
+        'runtime/switch/source/lift_fast_libc.c',
+        'runtime/switch/source/lift_heap.c',
+        'runtime/switch/source/lift_videocore_bridge.c',
+        'runtime/switch/source/lift_videoout.c',
+        'runtime/switch/source/sw_libc_shims125.c',
+    }
+    diag_memcpy_hist_sources = {
+        'runtime/switch/source/lift_dispatch.c',
+        'runtime/switch/source/lift_fast_libc.c',
+    }
     slot_vector_chunked_sources = {
         'renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp',
         'renderer/base133/base/shader_recompiler/ir/passes/shader_info_collection_pass.cpp',
@@ -194,12 +217,16 @@ def main():
         async_unit = a.variant in ('async', 'async-mw') and row.get('name') == 'lift_async_present_off.o'
         no_shader_import_unit = a.variant == 'no-shader-import' and row.get('name') == 'src__video_core__cache_storage.cpp.o'
         diag_f2_variant = a.variant == 'diag-f2'
-        diag_main_cpu_unit = a.variant in ('diag-main-cpu', 'async-mw', 'diag-f2') and path.name in ['lift_dispatch.c', 'sw_trampoline.S', 'lift_nro_io.c', 'lift_session.c', 'sw_libc_shims125.c']
+        diag_main_cpu_unit = a.variant in ('diag-main-cpu', 'async-mw', 'diag-f2', 'diag-memcpy-hist') and path.name in ['lift_dispatch.c', 'sw_trampoline.S', 'lift_nro_io.c', 'lift_session.c', 'sw_libc_shims125.c']
         pc_sampler_unit = diag_f2_variant and path.name == 'runtime_lift.c'
         diag_f2_unit = diag_f2_variant and (diag_main_cpu_unit or pc_sampler_unit)
         present_trace_unit = a.present_trace and path.name in ['lift_videoout.c', 'lift_async_present.c', 'tile_manager.cpp']
         early_flip_unit = a.early_flip and path.name == 'lift_videoout.c'
         draw_pipe_unit = a.draw_pipe and source in draw_pipe_sources
+        draw_pipe_coherence_unit = a.variant == 'draw-pipe-eos-coherence' and source in draw_pipe_coherence_sources
+        draw_pipe_eos_unit = (a.variant == 'draw-pipe-eos' and source in draw_pipe_eos_sources) or draw_pipe_coherence_unit
+        memcpy_coalesce_unit = a.variant == 'memcpy-coalesce' and source in memcpy_coalesce_sources
+        diag_memcpy_hist_unit = a.variant == 'diag-memcpy-hist' and source in diag_memcpy_hist_sources
         async_mw_unit = a.variant == 'async-mw' and (async_unit or diag_main_cpu_unit or path.name in overlap_files)
         cp_prof_variant = a.variant == 'cp-prof'
         cp_prof_unit = (a.cp_prof == 'on' or cp_prof_variant) and row.get('name') == 'backend.cpp.o'
@@ -210,7 +237,7 @@ def main():
         texcache_opt_unit = a.variant == 'texcache-opt' and source in texcache_opt_sources
         fast_guest_ctx_unit = a.variant == 'fast-guest-ctx' and path.name in ['dispatch_guest.S', 'guest_call.S', 'threads.S', 'sw_trampoline.S']
         unit_name = 'lift_async_present_on.o' if async_unit else row.get('name', path.name)
-        suffix = '#async-mw' if async_mw_unit else ('#diag-f2' if diag_f2_unit else ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ('#diag-main-cpu' if diag_main_cpu_unit else ('#cp-prof' if cp_prof_variant and cp_prof_unit else ('#fixed-cores' if fixed_cores_unit else ('#bb-futex' if bb_futex_unit else ('#region-mgr-lockfree' if region_mgr_lockfree_unit else ('#texcache-opt' if texcache_opt_unit else ('#slot-vector-chunked' if slot_vector_chunked_unit else ('#fast-guest-ctx' if fast_guest_ctx_unit else '')))))))))))
+        suffix = '#async-mw' if async_mw_unit else ('#diag-f2' if diag_f2_unit else ('#diag-memcpy-hist' if diag_memcpy_hist_unit else ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ('#diag-main-cpu' if diag_main_cpu_unit else ('#cp-prof' if cp_prof_variant and cp_prof_unit else ('#fixed-cores' if fixed_cores_unit else ('#bb-futex' if bb_futex_unit else ('#region-mgr-lockfree' if region_mgr_lockfree_unit else ('#texcache-opt' if texcache_opt_unit else ('#slot-vector-chunked' if slot_vector_chunked_unit else ('#fast-guest-ctx' if fast_guest_ctx_unit else ('#draw-pipe-eos-coherence' if draw_pipe_coherence_unit else ('#draw-pipe-eos' if draw_pipe_eos_unit else ('#memcpy-coalesce' if memcpy_coalesce_unit else '')))))))))))))))
         object_key = source + suffix
         obj = b/'objects'/(hashlib.sha256(object_key.encode()).hexdigest()[:16]+'.o')
         obj.parent.mkdir(exist_ok=True); dep = obj.with_suffix('.d'); receipt = obj.with_suffix('.receipt.json')
@@ -246,6 +273,14 @@ def main():
             flags.append('-DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1')
         if draw_pipe_unit:
             flags.append('-DT8_DRAW_PIPE=1')
+        if draw_pipe_eos_unit:
+            flags.append('-DT8_DRAW_PIPE_EOS=1')
+        if draw_pipe_coherence_unit:
+            flags.append('-DT8_DRAW_PIPE_COHERENCE=1')
+        if memcpy_coalesce_unit:
+            flags.append('-DLIFT_VC_INVAL_TLS_COALESCE=1')
+        if diag_memcpy_hist_unit:
+            flags.append('-DLIFT_DIAG_MEMCPY_HIST=1')
         if cp_prof_unit:
             flags.append('-DT8_CP_PROF_DEFAULT=1')
         if fixed_cores_unit:
@@ -311,8 +346,8 @@ def main():
             compiled_commit = previous_receipt['sources'][0]['commit']
             invoke[invoke.index('--source-commit')+1] = compiled_commit
             reused = True
-        units.append(dict(variable_object=diag_main_cpu_unit or pc_sampler_unit or path.name in overlap_files, name=unit_name, source=source, source_sha256=src_sha, object=str(obj), depfile=str(dep), receipt=str(receipt), cache_bucket=bucket, transform_commands=t_cmds, command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
-    variant = dict(cfg['variant'], overlap_diagnostic=overlap_diag, diagnostic='ON' if a.variant in ('diag-main-cpu', 'diag-f2') or overlap_diag else cfg['variant']['diagnostic'], name=a.variant, async_present='ON' if a.variant in ('async', 'async-mw') else 'OFF', shader_import='OFF' if a.variant == 'no-shader-import' else 'ON', present_trace='ON' if a.present_trace else 'OFF', early_flip='ON' if a.early_flip else 'OFF', draw_pipe='ON' if a.draw_pipe else 'OFF', fixed_cores='ON' if a.variant == 'fixed-cores' else 'OFF', bb_futex='ON' if a.variant == 'bb-futex' else 'OFF', region_mgr_lockfree='ON' if a.variant == 'region-mgr-lockfree' else 'OFF', slot_vector_chunked='ON' if a.variant in ('slot-vector-chunked', 'texcache-opt') else 'OFF', texcache_opt='ON' if a.variant == 'texcache-opt' else 'OFF', fast_guest_ctx='ON' if a.variant == 'fast-guest-ctx' else 'OFF')
+        units.append(dict(variable_object=diag_main_cpu_unit or pc_sampler_unit or diag_memcpy_hist_unit or path.name in overlap_files, name=unit_name, source=source, source_sha256=src_sha, object=str(obj), depfile=str(dep), receipt=str(receipt), cache_bucket=bucket, transform_commands=t_cmds, command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
+    variant = dict(cfg['variant'], overlap_diagnostic=overlap_diag, diagnostic='ON' if a.variant in ('diag-main-cpu', 'diag-f2', 'diag-memcpy-hist') or overlap_diag else cfg['variant']['diagnostic'], name=a.variant, async_present='ON' if a.variant in ('async', 'async-mw') else 'OFF', shader_import='OFF' if a.variant == 'no-shader-import' else 'ON', present_trace='ON' if a.present_trace else 'OFF', early_flip='ON' if a.early_flip else 'OFF', draw_pipe='ON' if a.draw_pipe else 'OFF', draw_pipe_eos='ON' if a.variant in ('draw-pipe-eos', 'draw-pipe-eos-coherence') else 'OFF', draw_pipe_coherence='ON' if a.variant == 'draw-pipe-eos-coherence' else 'OFF', memcpy_coalesce='ON' if a.variant == 'memcpy-coalesce' else 'OFF', diag_memcpy_hist='ON' if a.variant == 'diag-memcpy-hist' else 'OFF', fixed_cores='ON' if a.variant == 'fixed-cores' else 'OFF', bb_futex='ON' if a.variant == 'bb-futex' else 'OFF', region_mgr_lockfree='ON' if a.variant == 'region-mgr-lockfree' else 'OFF', slot_vector_chunked='ON' if a.variant in ('slot-vector-chunked', 'texcache-opt') else 'OFF', texcache_opt='ON' if a.variant == 'texcache-opt' else 'OFF', fast_guest_ctx='ON' if a.variant == 'fast-guest-ctx' else 'OFF')
     manifest = dict(source_commit=commit, config_sha256=sha(cfgpath), reference_sha256=cfg['reference_nro_sha256'], variant=variant, link_role_map={'lift_async_present_off.o': 'lift_async_present_on.o'} if a.variant in ('async', 'async-mw') else {}, units=units, blockers=problems, complete=False, required_symbols=cfg['required_symbols'], corpus_regenerated=False, historical_objects_selected=False)
     save(e/'configured-inputs.json', manifest)
     graph = ['ninja_required_version = 1.10', 'rule compile', '  command = $cmd', '  depfile = $dep', '  deps = gcc', '  description = COMPILE $in', 'rule incomplete', '  command = python3 -c '+shlex.quote('raise SystemExit("source/link contract incomplete; see configured-inputs.json")')]

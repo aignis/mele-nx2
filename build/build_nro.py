@@ -32,9 +32,12 @@ def compute_base_commit(git,source_commit):
   return source_commit
 
 
+ALLOWED_VARIANTS=('control','async','async-mw','no-shader-import','diag-main-cpu','diag-f2','cp-prof','fixed-cores','bb-futex','region-mgr-lockfree','slot-vector-chunked','texcache-opt','fast-guest-ctx','draw-pipe-eos','draw-pipe-eos-coherence','memcpy-coalesce','diag-memcpy-hist')
+
+
 def parse_variants(raw):
  items=[x.strip() for x in raw.split(',') if x.strip()]
- assert items and all(x in ('control','async','async-mw','no-shader-import','diag-main-cpu','diag-f2','cp-prof','fixed-cores','bb-futex','region-mgr-lockfree','slot-vector-chunked','texcache-opt','fast-guest-ctx') for x in items) and len(set(items))==len(items),'invalid --variants (allowed: control, async, async-mw, no-shader-import, diag-main-cpu, diag-f2, cp-prof, fixed-cores, bb-futex, region-mgr-lockfree, slot-vector-chunked, texcache-opt, fast-guest-ctx)'
+ assert items and all(x in ALLOWED_VARIANTS for x in items) and len(set(items))==len(items),f"invalid --variants (allowed: {', '.join(ALLOWED_VARIANTS)})"
  return items
 
 
@@ -49,7 +52,7 @@ def main():
  ap.add_argument('--early-flip',action='store_true',help='Add -DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1 only to lift_videoout.c')
  ap.add_argument('--draw-pipe',dest='draw_pipe',action='store_true',default=True,help='Add -DT8_DRAW_PIPE=1 only to the 6 TUs that include vk_rasterizer.h (default: ON)')
  ap.add_argument('--no-draw-pipe',dest='draw_pipe',action='store_false',help='Disable -DT8_DRAW_PIPE=1')
- ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; allowed: control, async, async-mw, no-shader-import, diag-main-cpu, diag-f2, cp-prof, fixed-cores, bb-futex, region-mgr-lockfree, slot-vector-chunked, texcache-opt, fast-guest-ctx)')
+ ap.add_argument('--variants',default='control,async',help=f"Comma-separated variants (default: control,async; allowed: {', '.join(ALLOWED_VARIANTS)})")
  ap.add_argument('--jobs',type=int,default=12,help='Parallel ninja compile jobs (default: 12)')
  ap.add_argument('--allow-branch',action='store_true',help='Allow building a non-integration commit (e.g. candidate branch)')
  ap.add_argument('--task',default='T3682')
