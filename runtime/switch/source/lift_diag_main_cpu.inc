@@ -371,7 +371,7 @@ void lift_diag_main_cpu_mark_tramo(unsigned tramo) {
 }
 #if LIFT_DIAG_MEMCPY_HIST
 uint32_t lift_diag_main_cpu_reset_seq(void) {
-    return __atomic_load_n(&g_diag_reset_seq, __ATOMIC_ACQUIRE);
+    return __atomic_load_n(&g_diag_reset_seq, __ATOMIC_RELAXED);
 }
 #endif
 

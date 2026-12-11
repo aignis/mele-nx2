@@ -10,6 +10,8 @@
 #define LIFT_DIAG_MEMCPY_HIST 0
 #endif
 
+#define FAST_GUEST_SIZE UINT64_C(0xe0000000)
+
 extern int me1_current_slot(void) __attribute__((weak));
 
 #if LIFT_VC_INVAL_TLS_COALESCE
@@ -32,6 +34,14 @@ void lift_vc_invalidate_tls_flush(void) {
 
 void lift_vc_invalidate_tls_record(uint64_t start, uint64_t end) {
     if (start >= end) return;
+    /* Only t21 coalesces fast invalidations in TLS; other slots invalidate immediately for multi-thread coherence. */
+    if (!me1_current_slot || me1_current_slot() != 21) {
+        if (__atomic_load_n(&lift_vc_active, __ATOMIC_ACQUIRE)) {
+            if (lift_vc_note_fast_invalidation) lift_vc_note_fast_invalidation();
+            lift_vc_invalidate_memory(start, (size_t)(end - start));
+        }
+        return;
+    }
     uint64_t b = tl_inval_begin;
     uint64_t e = tl_inval_end;
     if (b < e) {
@@ -92,6 +102,7 @@ static inline uint64_t fast_memcpy_caller_pc(const uint8_t *guest) {
     if (lift_diag_test_memcpy_caller) return lift_diag_test_memcpy_caller();
     uint64_t caller_pc = 0;
 #if defined(__aarch64__)
+    /* lift_fast_libc.o is compiled with -ffixed-x26 (build/noncorpus/config.json) so x26 keeps guest RSP intact. */
     uint64_t gsp = 0;
     __asm__ volatile("mov %0, x26" : "=r"(gsp));
     if (gsp && gsp <= FAST_GUEST_SIZE - 8) memcpy(&caller_pc, guest + gsp, 8);
@@ -193,7 +204,6 @@ int lift_diag_memcpy_hist_snapshot(int tidx, uint32_t expected_seq,
 }
 #endif
 
-#define FAST_GUEST_SIZE UINT64_C(0xe0000000)
 extern unsigned hle_guard_hits;
 static int fast_gok(uint64_t off, uint64_t len) {
     if (off >= FAST_GUEST_SIZE || len > FAST_GUEST_SIZE - off) {

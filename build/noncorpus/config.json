@@ -425,7 +425,10 @@
       "profile": "runtime",
       "status": "tracked",
       "reason": null,
-      "name": "lift_fast_libc.o"
+      "name": "lift_fast_libc.o",
+      "flags": [
+        "-ffixed-x26"
+      ]
     },
     {
       "source": "runtime/switch/source/lift_terminal_record.c",

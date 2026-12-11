@@ -19,7 +19,7 @@ unsigned hle_guard_hits = 0;
 int lift_vc_active = 1;
 int g_sync_fast_enabled = 0;
 
-static int g_mock_slot = -1;
+static _Thread_local int g_mock_slot = -1;
 static uint64_t g_mock_caller_pc = 0;
 
 int me1_current_slot(void) {
@@ -81,12 +81,14 @@ static size_t inval_count_snapshot(void) {
 #if LIFT_VC_INVAL_TLS_COALESCE
 typedef struct WorkerArgs {
     uint8_t *guest;
+    int slot;
     size_t count_before_flush;
     size_t count_after_flush;
 } WorkerArgs;
 
 static void *worker_coalesce_fn(void *arg) {
     WorkerArgs *wa = (WorkerArgs *)arg;
+    g_mock_slot = wa->slot;
     lift_fast_memset(wa->guest, 0x50000000ULL, 0xaa, 0x100);
     lift_fast_memset(wa->guest, 0x50000100ULL, 0xbb, 0x100);
     wa->count_before_flush = inval_count_snapshot();
@@ -123,7 +125,9 @@ static void test_coalesce_and_flush(uint8_t *guest) {
     reset_inval_log();
 
 #if LIFT_VC_INVAL_TLS_COALESCE
-    /* 4 adjacent writes forward */
+    g_mock_slot = 21;
+
+    /* 4 adjacent writes forward on t21 */
     lift_fast_memcpy(guest, 0x40001000ULL, 0x100000ULL, 0x100);
     lift_fast_memcpy(guest, 0x40001100ULL, 0x100100ULL, 0x100);
     lift_fast_memcpy(guest, 0x40001200ULL, 0x100200ULL, 0x100);
@@ -144,8 +148,8 @@ static void test_coalesce_and_flush(uint8_t *guest) {
     assert(g_inval_calls[0].addr == 0x40000f00ULL);
     assert(g_inval_calls[0].size == 0x500u);
 
-    /* Thread isolation: worker buffers & flushes only its own range */
-    WorkerArgs wa = { guest, 999, 999 };
+    /* Thread isolation: slot 21 worker buffers & flushes only its own range */
+    WorkerArgs wa = { guest, 21, 999, 999 };
     pthread_t th;
     assert(pthread_create(&th, NULL, worker_coalesce_fn, &wa) == 0);
     assert(pthread_join(th, NULL) == 0);
@@ -165,6 +169,38 @@ static void test_coalesce_and_flush(uint8_t *guest) {
     lift_vc_invalidate_tls_flush_safe();
     assert(inval_count_snapshot() == 3);
     assert(g_note_count == 3);
+
+    /* Non-t21 threads (e.g., slot 0, slot -1, worker slot 5) must invalidate immediately without TLS buffering */
+    reset_inval_log();
+    g_mock_slot = 0;
+    lift_fast_memcpy(guest, 0x40003000ULL, 0x100000ULL, 0x100);
+    assert(inval_count_snapshot() == 1);
+    assert(g_inval_calls[0].addr == 0x40003000ULL);
+    assert(g_inval_calls[0].size == 0x100u);
+    lift_fast_memcpy(guest, 0x40003100ULL, 0x100100ULL, 0x100);
+    assert(inval_count_snapshot() == 2);
+    assert(g_inval_calls[1].addr == 0x40003100ULL);
+    assert(g_inval_calls[1].size == 0x100u);
+    lift_vc_invalidate_tls_flush_safe();
+    assert(inval_count_snapshot() == 2);
+
+    g_mock_slot = -1;
+    lift_fast_memset(guest, 0x40003200ULL, 0xcc, 0x100);
+    assert(inval_count_snapshot() == 3);
+    assert(g_inval_calls[2].addr == 0x40003200ULL);
+    assert(g_inval_calls[2].size == 0x100u);
+
+    WorkerArgs wa_other = { guest, 5, 999, 999 };
+    pthread_t th_other;
+    assert(pthread_create(&th_other, NULL, worker_coalesce_fn, &wa_other) == 0);
+    assert(pthread_join(th_other, NULL) == 0);
+    assert(wa_other.count_before_flush == 5);
+    assert(wa_other.count_after_flush == 5);
+    assert(g_inval_calls[3].addr == 0x50000000ULL);
+    assert(g_inval_calls[3].size == 0x100u);
+    assert(g_inval_calls[4].addr == 0x50000100ULL);
+    assert(g_inval_calls[4].size == 0x100u);
+    assert(g_note_count == 5);
 #else
     lift_fast_memcpy(guest, 0x40001000ULL, 0x100000ULL, 0x100);
     lift_fast_memcpy(guest, 0x40001100ULL, 0x100100ULL, 0x100);
