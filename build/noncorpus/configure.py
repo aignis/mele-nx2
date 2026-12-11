@@ -128,8 +128,12 @@ def main():
         'renderer/base133/layers/10/image.cpp',
     }
     texcache_opt_sources = {
+        'renderer/base133/base/video_core/amdgpu/pixel_format.cpp',
+        'renderer/base133/base/video_core/amdgpu/tiling.cpp',
         'renderer/base133/base/video_core/page_manager.cpp',
+        'renderer/base133/base/video_core/renderer_vulkan/liverpool_to_vk.cpp',
         'renderer/base133/base/video_core/texture_cache/blit_helper.cpp',
+        'renderer/base133/base/video_core/texture_cache/image_info.cpp',
         'renderer/base133/layers/01/backend.cpp',
         'renderer/base133/layers/01/buffer_cache.cpp',
         'renderer/base133/layers/01/image_view.cpp',

@@ -16,6 +16,9 @@ std::string_view NameOf(TileMode tile_mode) {
 }
 
 ArrayMode GetArrayMode(TileMode tile_mode) {
+#if defined(T8_TEXCACHE_OPT) && T8_TEXCACHE_OPT
+    return GetArrayModeConstexpr(tile_mode);
+#else
     switch (tile_mode) {
     case TileMode::Depth1DThin:
     case TileMode::Display1DThin:
@@ -63,6 +66,7 @@ ArrayMode GetArrayMode(TileMode tile_mode) {
     default:
         UNREACHABLE_MSG("Unknown tile mode = {}", u32(tile_mode));
     }
+#endif
 }
 
 MicroTileMode GetMicroTileMode(TileMode tile_mode) {

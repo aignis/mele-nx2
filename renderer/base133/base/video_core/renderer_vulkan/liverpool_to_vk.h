@@ -74,6 +74,41 @@ std::span<const DepthFormatInfo> DepthFormats();
 vk::Format DepthFormat(AmdGpu::DepthBuffer::ZFormat z_format,
                        AmdGpu::DepthBuffer::StencilFormat stencil_format);
 
+#if defined(T8_TEXCACHE_OPT) && T8_TEXCACHE_OPT
+// Adapted from shadps4-emu/shadPS4 PR #5219 (raphaelthegreat, GPL-2.0-or-later):
+// constexpr O(1) depth format lookup.
+inline constexpr vk::Format DepthFormatConstexpr(
+    AmdGpu::DepthBuffer::ZFormat z_format, AmdGpu::DepthBuffer::StencilFormat stencil_format) {
+    using ZFormat = AmdGpu::DepthBuffer::ZFormat;
+    using StencilFormat = AmdGpu::DepthBuffer::StencilFormat;
+    if (stencil_format == StencilFormat::Invalid) {
+        switch (z_format) {
+        case ZFormat::Invalid:
+            return vk::Format::eUndefined;
+        case ZFormat::Z16:
+            return vk::Format::eD16Unorm;
+        case ZFormat::Z32Float:
+            return vk::Format::eD32Sfloat;
+        default:
+            break;
+        }
+    } else if (stencil_format == StencilFormat::Stencil8) {
+        switch (z_format) {
+        case ZFormat::Invalid:
+            return vk::Format::eD32SfloatS8Uint;
+        case ZFormat::Z16:
+            return vk::Format::eD16UnormS8Uint;
+        case ZFormat::Z32Float:
+            return vk::Format::eD32SfloatS8Uint;
+        default:
+            break;
+        }
+    }
+    UNREACHABLE_MSG("Unknown z_format={} and stencil_format={}", static_cast<u32>(z_format),
+                    static_cast<u32>(stencil_format));
+}
+#endif
+
 vk::ClearValue ColorBufferClearValue(const AmdGpu::ColorBuffer& color_buffer);
 
 vk::SampleCountFlagBits NumSamples(u32 num_samples, vk::SampleCountFlags supported_flags);

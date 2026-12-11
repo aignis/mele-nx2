@@ -399,6 +399,43 @@ u32 NumComponents(DataFormat format);
 u32 NumBitsPerBlock(DataFormat format);
 u32 NumBitsPerElement(DataFormat format);
 
+#if defined(T8_TEXCACHE_OPT) && T8_TEXCACHE_OPT
+// Adapted from shadps4-emu/shadPS4 PR #5219 (raphaelthegreat, GPL-2.0-or-later):
+// constexpr pixel-format component/block/element bit-width tables.
+inline constexpr std::array<u32, 42> NUM_COMPONENTS_TABLE = {
+    0, 1, 1, 2, 1, 2, 3, 3, 4, 4, 4, 2, 4, 3, 4, 0, 3, 4, 4, 4, 2,
+    2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 4, 4, 4, 4, 1, 2, 3, 4,
+};
+
+inline constexpr std::array<s32, 42> BITS_PER_BLOCK_TABLE = {
+    0,  8,  16, 16, 32, 32, 32, 32, 32, 32, 32, 64, 64, 96, 128, -1, 16, 16,  16,  16, 32,
+    32, 64, -1, -1, -1, -1, -1, -1, -1, -1, -1, 16, 16, 32, 64,  128, 128, 64, 128, 128, 128,
+};
+
+inline constexpr std::array<s32, 42> BITS_PER_ELEMENT_TABLE = {
+    0,  8,  16, 16, 32, 32, 32, 32, 32, 32, 32, 64, 64, 96, 128, -1, 16, 16, 16, 16, 32,
+    32, 64, -1, -1, -1, -1, -1, -1, -1, -1, -1, 16, 16, 32, 4,   8,  8,  4,  8,  8,  8,
+};
+
+inline constexpr u32 NumComponentsConstexpr(DataFormat format) {
+    const u32 index = static_cast<u32>(format);
+    ASSERT_MSG(index < NUM_COMPONENTS_TABLE.size(), "Invalid data format = {}", u32(format));
+    return NUM_COMPONENTS_TABLE[index];
+}
+
+inline constexpr u32 NumBitsPerBlockConstexpr(DataFormat format) {
+    const u32 index = static_cast<u32>(format);
+    ASSERT_MSG(index < BITS_PER_BLOCK_TABLE.size(), "Invalid data format = {}", u32(format));
+    return static_cast<u32>(BITS_PER_BLOCK_TABLE[index]);
+}
+
+inline constexpr u32 NumBitsPerElementConstexpr(DataFormat format) {
+    const u32 index = static_cast<u32>(format);
+    ASSERT_MSG(index < BITS_PER_ELEMENT_TABLE.size(), "Invalid data format = {}", u32(format));
+    return static_cast<u32>(BITS_PER_ELEMENT_TABLE[index]);
+}
+#endif
+
 } // namespace AmdGpu
 
 template <>
