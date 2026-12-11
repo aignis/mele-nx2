@@ -12,6 +12,7 @@
 // v0-v31 are live guest state across a switch, so they travel with the context too.
 
     .text
+#include "guest_context_asm.h"
 
     .globl ctx_switch
     .p2align 2
@@ -112,18 +113,12 @@ call_guest_thread:
     mov  x23, xzr
     mov  x25, xzr
     mov  x29, xzr
-    stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v2
-    mov x4, x16
-    ldp x16, x30, [sp], #16
+    LIFT_GET_GUEST_CONTEXT_V2 x4
     ldr x17, [x4, #0x330]
     msr nzcv, x17
     blr  x9
     mrs x17, nzcv
-    stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v2
-    mov x4, x16
-    ldp x16, x30, [sp], #16
+    LIFT_GET_GUEST_CONTEXT_V2 x4
     str x17, [x4, #0x330]
     mov  x9, x19
     ldr x17,[sp,#160]

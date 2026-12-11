@@ -1,4 +1,5 @@
 // Host -> guest callback from inside a shim (P-D36): qsort comparators and similar.
+#include "guest_context_asm.h"
 //
 // uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp,
 //                        uint64_t rdi, uint64_t rsi, uint64_t rdx)
@@ -35,18 +36,12 @@ call_guest_cb:
     mov  x22, x6                  // RDX
     sub  x26, x26, #8             // guest CALL: push a return address
     str  xzr, [x28, x26]
-    stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v2
-    mov x4, x16
-    ldp x16, x30, [sp], #16
+    LIFT_GET_GUEST_CONTEXT_V2 x4
     ldr x17, [x4, #0x330]
     msr nzcv, x17
     blr  x16
     mrs x17, nzcv
-    stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v2
-    mov x4, x16
-    ldp x16, x30, [sp], #16
+    LIFT_GET_GUEST_CONTEXT_V2 x4
     str x17, [x4, #0x330]
     mov  x0, x19                  // RAX
     ldr x17,[sp,#160]
