@@ -8,6 +8,7 @@
 #include <cstdio>
 #include <cstring>
 #include <mutex>
+#include <time.h>
 
 extern "C" int lift_capture_io_close_untracked(FILE* f) __attribute__((weak));
 extern "C" uint64_t t8_profile_now_ns(void) __attribute__((weak));
@@ -18,6 +19,13 @@ inline uint64_t NowNs() {
     if (t8_profile_now_ns) return t8_profile_now_ns();
     return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
         std::chrono::steady_clock::now().time_since_epoch()).count());
+}
+
+inline uint64_t MonotonicMs() {
+    struct timespec ts{};
+    if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0) return 0;
+    return static_cast<uint64_t>(ts.tv_sec) * 1000ull +
+           static_cast<uint64_t>(ts.tv_nsec) / 1000000ull;
 }
 
 struct CauseCounter {
@@ -133,6 +141,7 @@ struct CauseScope {
 
 struct SlowFrameSample {
     uint64_t frame{};
+    uint64_t t_ms{};
     uint64_t total_ns{};
     uint64_t main_cpu_ns{};
     uint64_t main_wall_ns{};
@@ -173,34 +182,48 @@ public:
         std::snprintf(path_, sizeof(path_), "%s", path);
         file_ = std::fopen(path_, "wb");
         used_ = 0;
+        if (DeriveSiblingPath(path_, "fps.jsonl", fps_path_, sizeof(fps_path_))) {
+            fps_file_ = std::fopen(fps_path_, "wb");
+        }
         return file_ != nullptr;
     }
 
     bool StartFromPresentPath(const char* present_path) {
-        if (!present_path || !present_path[0]) return false;
         char derived[512]{};
-        const char* slash = std::strrchr(present_path, '/');
-        const char* bslash = std::strrchr(present_path, '\\');
-        const char* sep = (bslash && (!slash || bslash > slash)) ? bslash : slash;
-        if (sep) {
-            size_t dir_len = static_cast<size_t>(sep - present_path + 1);
-            if (dir_len + sizeof("slow-frames.jsonl") > sizeof(derived)) return false;
-            std::memcpy(derived, present_path, dir_len);
-            std::snprintf(derived + dir_len, sizeof(derived) - dir_len, "slow-frames.jsonl");
-        } else {
-            std::snprintf(derived, sizeof(derived), "slow-frames.jsonl");
+        if (!DeriveSiblingPath(present_path, "slow-frames.jsonl", derived, sizeof(derived))) {
+            return false;
         }
         return Start(derived);
     }
 
+    bool RecordFpsSecond(uint64_t t_s, uint64_t frames, double ms_pub, double max_ms) {
+        if (!frames) return false;
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!fps_file_) return false;
+        char line[256];
+        int n = std::snprintf(
+            line, sizeof(line),
+            "{\"t_s\":%llu,\"frames\":%llu,\"ms_pub\":%.2f,\"max_ms\":%.2f}\n",
+            static_cast<unsigned long long>(t_s),
+            static_cast<unsigned long long>(frames),
+            ms_pub, max_ms);
+        if (n <= 0) return false;
+        size_t len = static_cast<size_t>(n);
+        if (len >= sizeof(line)) len = sizeof(line) - 1;
+        std::fwrite(line, 1, len, fps_file_);
+        std::fflush(fps_file_);
+        return true;
+    }
+
     bool Record(const SlowFrameSample& s) {
         if (s.total_ns <= kThresholdNs) return false;
+        const uint64_t t_ms = s.t_ms ? s.t_ms : MonotonicMs();
         std::lock_guard<std::mutex> lock(mutex_);
         if (!file_) return false;
         char line[1024];
         int n = std::snprintf(
             line, sizeof(line),
-            "{\"frame\":%llu,\"total_ms\":%.2f,\"total_ns\":%llu,"
+            "{\"frame\":%llu,\"t_ms\":%llu,\"total_ms\":%.2f,\"total_ns\":%llu,"
             "\"main_cpu_ns\":%llu,\"main_wall_ns\":%llu,"
             "\"cp_wall_ns\":%llu,\"cp_cpu_ns\":%llu,\"scan_ns\":%llu,"
             "\"gpu_ns\":%llu,\"gpu_submits\":%llu,"
@@ -213,6 +236,7 @@ public:
             "\"img_downloads\":%llu,\"img_download_ns\":%llu,"
             "\"vkpc_saves\":%llu,\"vkpc_save_ns\":%llu}\n",
             static_cast<unsigned long long>(s.frame),
+            static_cast<unsigned long long>(t_ms),
             static_cast<double>(s.total_ns) / 1e6,
             static_cast<unsigned long long>(s.total_ns),
             static_cast<unsigned long long>(s.main_cpu_ns),
@@ -276,21 +300,48 @@ private:
         }
     }
 
-    void CloseLocked() {
-        if (!file_) return;
-        FlushLocked();
-        if (lift_capture_io_close_untracked) {
-            lift_capture_io_close_untracked(file_);
+    static bool DeriveSiblingPath(const char* src, const char* filename, char* dst, size_t cap) {
+        if (!src || !src[0] || !filename || !filename[0] || !dst || cap == 0) return false;
+        const char* slash = std::strrchr(src, '/');
+        const char* bslash = std::strrchr(src, '\\');
+        const char* sep = (bslash && (!slash || bslash > slash)) ? bslash : slash;
+        size_t name_len = std::strlen(filename);
+        if (sep) {
+            size_t dir_len = static_cast<size_t>(sep - src + 1);
+            if (dir_len + name_len + 1 > cap) return false;
+            std::memcpy(dst, src, dir_len);
+            std::snprintf(dst + dir_len, cap - dir_len, "%s", filename);
         } else {
-            std::fflush(file_);
-            std::fclose(file_);
+            if (name_len + 1 > cap) return false;
+            std::snprintf(dst, cap, "%s", filename);
         }
-        file_ = nullptr;
+        return true;
+    }
+
+    static void CloseFile(FILE*& fp) {
+        if (!fp) return;
+        if (lift_capture_io_close_untracked) {
+            lift_capture_io_close_untracked(fp);
+        } else {
+            std::fflush(fp);
+            std::fclose(fp);
+        }
+        fp = nullptr;
+    }
+
+    void CloseLocked() {
+        if (file_) {
+            FlushLocked();
+            CloseFile(file_);
+        }
+        CloseFile(fps_file_);
     }
 
     std::mutex mutex_;
     FILE* file_{};
+    FILE* fps_file_{};
     char path_[512]{};
+    char fps_path_[512]{};
     char buf_[kBufferCap]{};
     size_t used_{};
     std::atomic<uint64_t> last_present_ns_{};
@@ -298,3 +349,7 @@ private:
 };
 
 } // namespace T3985
+
+extern "C" inline __attribute__((used)) uint64_t lift_vc_img_creates(void) {
+    return T3985::Causes::Instance().img_create.count.load(std::memory_order_relaxed);
+}
