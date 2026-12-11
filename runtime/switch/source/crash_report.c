@@ -16,6 +16,7 @@
 #include <stdalign.h>
 #include <fcntl.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -197,11 +198,25 @@ void lift_tanda_fatal_exit_ex(const char *kind, const char *motivo, int in_excep
     pos = tanda_append_sanitized(out, pos, sizeof out, m);
     if (pos < sizeof out) out[pos++] = '\n';
 
-    int efd = open(TANDA_ESTADO_PATH, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    int renamed = 0;
+    int efd = open(TANDA_ESTADO_PATH ".tmp", O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (efd >= 0) {
         tanda_write_all(efd, out, pos);
         fsync(efd);
         close(efd);
+        if (rename(TANDA_ESTADO_PATH ".tmp", TANDA_ESTADO_PATH) == 0) {
+            renamed = 1;
+        } else {
+            unlink(TANDA_ESTADO_PATH ".tmp");
+        }
+    }
+    if (!renamed) {
+        efd = open(TANDA_ESTADO_PATH, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+        if (efd >= 0) {
+            tanda_write_all(efd, out, pos);
+            fsync(efd);
+            close(efd);
+        }
     }
 
     char rline[256];

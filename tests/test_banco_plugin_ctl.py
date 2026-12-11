@@ -980,6 +980,35 @@ class TestBancoPluginCtl(unittest.TestCase):
             self.assertNotIn(tanda.REMOTE_AUTO_FLAG, ftp_abort.files)
             self.assertIn(tanda.REMOTE_AUTO_FLAG, ftp_abort.deleted)
 
+    def test_inspect_active_run_hang_orders_sessions_by_ftp_mtime_with_fallback(self) -> None:
+        fake_sw2 = mock.Mock()
+        fake_sw2.list_entries.return_value = []
+        fake_ftp = mock.Mock(spec=[])
+        fake_sw2.directory_entries.side_effect = [
+            [
+                {"name": "zzz_old", "directory": True, "modify": "20261211220000"},
+                {"name": "aaa_new", "directory": True, "modify": "20261211230000"},
+            ],
+            [],
+        ]
+        run_dir, reason = tanda._inspect_active_run_hang(
+            fake_sw2, fake_ftp, "b1", known_sessions=set(), handled_run_dirs=set(), seen_sessions=set()
+        )
+        self.assertEqual(run_dir, f"{tanda.REMOTE_RUNS_ROOT}/b1/aaa_new")
+        self.assertIsNone(reason)
+
+        fake_sw2.directory_entries.side_effect = [
+            [
+                {"name": "zzz_first", "directory": True},
+                {"name": "aaa_second", "directory": True},
+            ],
+            [],
+        ]
+        run_dir_fb, _ = tanda._inspect_active_run_hang(
+            fake_sw2, fake_ftp, "b1", known_sessions=set(), handled_run_dirs=set(), seen_sessions=set()
+        )
+        self.assertEqual(run_dir_fb, f"{tanda.REMOTE_RUNS_ROOT}/b1/zzz_first")
+
 
 if __name__ == "__main__":
     unittest.main()
