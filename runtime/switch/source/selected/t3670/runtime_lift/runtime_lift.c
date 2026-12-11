@@ -976,10 +976,16 @@ idle:
         if (total_alive > 0) {
             { extern void lift_vc_emit_draw_pipe_summary(void) __attribute__((weak)); if (lift_vc_emit_draw_pipe_summary) lift_vc_emit_draw_pipe_summary(); }
             char msg[128];
-            snprintf(msg, sizeof msg, "TANDA_EXIT alive_guest_threads=%d workers=%d main=%d -> svcExitProcess",
+            snprintf(msg, sizeof msg, "TANDA_EXIT alive_guest_threads=%d workers=%d main=%d -> _exit(0)",
                      total_alive, left_workers, main_alive);
             tanda_log_line(msg);
-            svcExitProcess();
+            if (g_tanda_return_path[0] && envHasNextLoad()) {
+                char next_argv[640];
+                snprintf(next_argv, sizeof next_argv, "\"%s\" --next", g_tanda_return_path);
+                envSetNextLoad(g_tanda_return_path, next_argv);
+            }
+            __atomic_store_n(&g_watchdog_cancel, 1, __ATOMIC_RELEASE);
+            _exit(0);
         }
         if (lift_audio_cleanup) lift_audio_cleanup();
         lift_rumble_shutdown();
