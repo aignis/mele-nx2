@@ -719,14 +719,38 @@ def _extract_active_run_hang_reason(filename: str, text: str) -> str | None:
     return None
 
 
+def _entry_ftp_mtime(ftp: ftplib.FTP, remote_dir: str, entry: dict) -> str:
+    """Devuelve marca temporal FTP (MLSD modify o MDTM) o '' si no esta disponible."""
+    modify = str(entry.get("modify") or "").strip()
+    if modify:
+        return modify
+    name = entry.get("name")
+    if not name or not hasattr(ftp, "voidcmd"):
+        return ""
+    try:
+        resp = ftp.voidcmd(f"MDTM {remote_dir}/{name}")
+    except (ftplib.error_perm, OSError, EOFError, AttributeError, TypeError):
+        return ""
+    parts = str(resp).strip().split(None, 1)
+    if len(parts) == 2 and parts[0] == "213":
+        return parts[1].strip()
+    return ""
+
+
 def _list_active_sessions(sw2, ftp: ftplib.FTP, build_id: str) -> list[str]:
-    """Lista subdirectorios de sesion en /me1/runs/<build_id>/ sin alterar mocks de recoger."""
+    """Lista subdirectorios de sesion en /me1/runs/<build_id>/ ordenados por fecha FTP."""
     remote_build = f"{REMOTE_RUNS_ROOT}/{build_id}"
     try:
         entries = sw2.directory_entries(ftp, remote_build)
     except (ftplib.error_perm, OSError, EOFError, AttributeError):
         return []
-    return sorted(e["name"] for e in entries if e.get("directory"))
+    dirs = [e for e in entries if e.get("directory") and e.get("name")]
+    if not dirs:
+        return []
+    keyed = [(_entry_ftp_mtime(ftp, remote_build, e), idx, e["name"]) for idx, e in enumerate(dirs)]
+    if any(mtime for mtime, _, _ in keyed):
+        keyed.sort(key=lambda item: (item[0], item[1]))
+    return [name for _, _, name in keyed]
 
 
 def _inspect_active_run_hang(
