@@ -10,6 +10,7 @@
 #include <strings.h>
 #include <sys/stat.h>
 
+#include <kaihen.h>
 #include <kaihen/plugin.h>
 #include <switch.h>
 
@@ -171,6 +172,47 @@ static void cmd_ping(void) {
     write_reply("OK pong pid=%llu\n", (unsigned long long)pid);
 }
 
+static void cmd_status(void) {
+    Result rc = pmdmntInitialize();
+    if (R_FAILED(rc)) {
+        write_reply("ERR pmdmntInitialize 0x%08x\n", rc);
+        return;
+    }
+
+    u64 pid = 0;
+    u64 tid = 0;
+    int app = 0;
+    int ro_ok = 0;
+    Result out_rc = pmdmntGetApplicationProcessId(&pid);
+
+    if (R_SUCCEEDED(out_rc) && pid != 0) {
+        app = 1;
+        (void)pmdmntGetProgramId(&tid, pid);
+        Service ro_srv;
+        out_rc = kaihenOpenProcessMemoryService(&ro_srv);
+        if (R_SUCCEEDED(out_rc)) {
+            Handle h = INVALID_HANDLE;
+            out_rc = kaihenGetApplicationProcess(&ro_srv, pid, &h);
+            if (R_SUCCEEDED(out_rc)) {
+                ro_ok = 1;
+                if (h != INVALID_HANDLE) {
+                    svcCloseHandle(h);
+                }
+            }
+            serviceClose(&ro_srv);
+        }
+    }
+
+    pmdmntExit();
+    write_reply(
+        "OK status app=%d pid=%llu tid=0x%016llx ro=%d rc=0x%08x\n",
+        app,
+        (unsigned long long)pid,
+        (unsigned long long)tid,
+        ro_ok,
+        out_rc);
+}
+
 static void cmd_kill_app(void) {
     Result rc = pmdmntInitialize();
     if (R_FAILED(rc)) {
@@ -300,6 +342,8 @@ static void handle_command(char* line) {
 
     if (strcasecmp(cmd, "ping") == 0) {
         cmd_ping();
+    } else if (strcasecmp(cmd, "status") == 0) {
+        cmd_status();
     } else if (strcasecmp(cmd, "kill_app") == 0) {
         cmd_kill_app();
     } else if (strncasecmp(cmd, "press ", 6) == 0) {

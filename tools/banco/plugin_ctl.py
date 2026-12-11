@@ -132,6 +132,47 @@ def ping(
     )
 
 
+def status(
+    *,
+    host: str,
+    port: int,
+    timeout: float,
+    cmd_timeout_s: float = DEFAULT_CMD_TIMEOUT_S,
+    poll_interval_s: float = DEFAULT_POLL_INTERVAL_S,
+) -> str:
+    """Consulta estado de aplicacion activa y sesion RO en el plugin kaiHEN."""
+    return send_command(
+        "status",
+        host=host,
+        port=port,
+        timeout=timeout,
+        cmd_timeout_s=cmd_timeout_s,
+        poll_interval_s=poll_interval_s,
+    )
+
+
+def parse_status(reply: str) -> dict[str, int]:
+    """Parsea 'OK status app=<0|1> pid=<u64> tid=0x<hex> ro=<0|1> rc=0x<hex>'."""
+    tokens = reply.strip().split()
+    if len(tokens) < 2 or tokens[0] != "OK" or tokens[1] != "status":
+        raise PluginCommandError(f"Respuesta status invalida: {reply!r}")
+
+    parsed: dict[str, int] = {}
+    for tok in tokens[2:]:
+        if "=" not in tok:
+            continue
+        key, val = tok.split("=", 1)
+        try:
+            parsed[key] = int(val, 0)
+        except ValueError as exc:
+            raise PluginCommandError(f"Campo status invalido {tok!r} en {reply!r}") from exc
+
+    required = ("app", "pid", "tid", "ro", "rc")
+    if any(k not in parsed for k in required):
+        raise PluginCommandError(f"Respuesta status incompleta: {reply!r}")
+    return parsed
+
+
 def kill_app(
     *,
     host: str,
@@ -227,6 +268,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("ping", help="Comprueba que el plugin responde")
+    sub.add_parser("status", help="Consulta estado de aplicacion activa y sesion RO")
     sub.add_parser("kill-app", help="Mata la aplicacion activa en consola")
 
     pp = sub.add_parser("press", help="Pulsa un combo de botones (ej. R+A)")
@@ -257,6 +299,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.cmd == "ping":
             reply = ping(**kwargs)
+        elif args.cmd == "status":
+            reply = status(**kwargs)
         elif args.cmd == "kill-app":
             reply = kill_app(**kwargs)
         elif args.cmd == "press":

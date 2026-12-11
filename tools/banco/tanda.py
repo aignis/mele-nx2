@@ -522,21 +522,109 @@ def _run_kill_hook(kill_cmd: str, spec: NroSpec | None, tanda_name: str) -> None
     subprocess.run(cmd, shell=True, check=False)
 
 
+def _wait_plugin_app_state(
+    host: str,
+    port: int,
+    timeout: float,
+    *,
+    want_app: int,
+    wait_s: float,
+    poll_s: float,
+) -> dict[str, int] | None:
+    """Sondea status del plugin hasta que app == want_app o expire wait_s."""
+    deadline = time.monotonic() + wait_s
+    while True:
+        st = plugin_ctl.parse_status(plugin_ctl.status(host=host, port=port, timeout=timeout))
+        if st["app"] == want_app:
+            return st
+        if time.monotonic() >= deadline:
+            return None
+        time.sleep(poll_s)
+
+
+def _wait_plugin_ro_ready(
+    host: str,
+    port: int,
+    timeout: float,
+    initial_status: dict[str, int],
+    *,
+    grace_s: float,
+    poll_s: float,
+) -> dict[str, int]:
+    """Espera brevemente a que ro==1 tras arrancar la aplicacion."""
+    if initial_status["app"] == 1 and initial_status["ro"] == 1:
+        return initial_status
+    deadline = time.monotonic() + grace_s
+    cur = initial_status
+    while time.monotonic() < deadline:
+        time.sleep(poll_s)
+        cur = plugin_ctl.parse_status(plugin_ctl.status(host=host, port=port, timeout=timeout))
+        if cur["app"] != 1 or cur["ro"] == 1:
+            return cur
+    return cur
+
+
 def _run_plugin_recover(
     host: str,
     port: int,
     timeout: float,
     recover_seq: str = plugin_ctl.DEFAULT_RECOVER_SEQ,
+    max_attempts: int = 3,
+    kill_wait_s: float = 10.0,
+    launch_wait_s: float = 15.0,
+    ro_grace_s: float = 2.0,
+    poll_interval_s: float = 0.5,
 ) -> bool:
-    """Comprueba ping del plugin kaiHEN y ejecuta kill-app + recuperacion."""
+    """Consulta status, termina app si esta activa y recupera el launcher con ro=1."""
     try:
-        pong = plugin_ctl.ping(host=host, port=port, timeout=timeout)
-        print(f"Plugin kaiHEN activo ({pong}); ejecutando kill-app y recuperacion...", file=sys.stderr)
-        kill_res = plugin_ctl.kill_app(host=host, port=port, timeout=timeout)
-        print(f"Plugin kill-app: {kill_res}", file=sys.stderr)
-        rec_res = plugin_ctl.recover_launcher(recover_seq, host=host, port=port, timeout=timeout)
-        print(f"Plugin recover-launcher: {rec_res}", file=sys.stderr)
-        return True
+        raw_status = plugin_ctl.status(host=host, port=port, timeout=timeout)
+        st = plugin_ctl.parse_status(raw_status)
+        print(f"Plugin kaiHEN status inicial: {raw_status}", file=sys.stderr)
+
+        if st["app"] == 1:
+            kill_res = plugin_ctl.kill_app(host=host, port=port, timeout=timeout)
+            print(f"Plugin kill-app: {kill_res}", file=sys.stderr)
+            if _wait_plugin_app_state(
+                host, port, timeout, want_app=0, wait_s=kill_wait_s, poll_s=poll_interval_s
+            ) is None:
+                print("Plugin recover: la aplicacion no cerro tras kill-app.", file=sys.stderr)
+                return False
+
+        for attempt in range(1, max_attempts + 1):
+            rec_res = plugin_ctl.recover_launcher(recover_seq, host=host, port=port, timeout=timeout)
+            print(f"Plugin recover-launcher ({attempt}/{max_attempts}): {rec_res}", file=sys.stderr)
+            st_up = _wait_plugin_app_state(
+                host, port, timeout, want_app=1, wait_s=launch_wait_s, poll_s=poll_interval_s
+            )
+            if st_up is None:
+                print(f"Plugin recover ({attempt}/{max_attempts}): no arranco app.", file=sys.stderr)
+                continue
+
+            st_ro = _wait_plugin_ro_ready(
+                host, port, timeout, st_up, grace_s=ro_grace_s, poll_s=poll_interval_s
+            )
+            if st_ro["app"] == 1 and st_ro["ro"] == 1:
+                print(
+                    f"Plugin recover OK (pid={st_ro['pid']} tid=0x{st_ro['tid']:016x} ro=1).",
+                    file=sys.stderr,
+                )
+                return True
+
+            print(
+                f"Plugin recover ({attempt}/{max_attempts}): entro sin RO (app={st_ro['app']} ro={st_ro['ro']}); cerrando...",
+                file=sys.stderr,
+            )
+            if st_ro["app"] == 1:
+                kill_res = plugin_ctl.kill_app(host=host, port=port, timeout=timeout)
+                print(f"Plugin kill-app reintento: {kill_res}", file=sys.stderr)
+                if _wait_plugin_app_state(
+                    host, port, timeout, want_app=0, wait_s=kill_wait_s, poll_s=poll_interval_s
+                ) is None:
+                    print("Plugin recover: la aplicacion no cerro en reintento.", file=sys.stderr)
+                    return False
+
+        print(f"Plugin recover agotado tras {max_attempts} intentos.", file=sys.stderr)
+        return False
     except (plugin_ctl.PluginCommandError, TimeoutError, OSError, ftplib.Error) as exc:
         print(f"Plugin kaiHEN no responde o fallo en recuperacion: {exc}", file=sys.stderr)
         return False

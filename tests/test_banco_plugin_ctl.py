@@ -85,6 +85,31 @@ class TestBancoPluginCtl(unittest.TestCase):
         self.assertIn(plugin_ctl.REMOTE_PLUGIN_OUT, ftp.deleted)
         self.assertNotIn(plugin_ctl.REMOTE_PLUGIN_OUT, ftp.files)
 
+    def test_status_y_parse_status(self) -> None:
+        reply_ok = "OK status app=1 pid=4321 tid=0x0100abcd00001000 ro=1 rc=0x00000000\n"
+        ftp = FakePluginFTP(handler=lambda cmd: reply_ok if cmd == "status" else "ERR unexpected\n")
+        with (
+            mock.patch.object(plugin_ctl.load_sw2_ftp(), "ftp_connect", return_value=ftp),
+            mock.patch("time.sleep", return_value=None),
+        ):
+            rc = plugin_ctl.main(["--host", "127.0.0.1", "status"])
+
+        self.assertEqual(rc, 0)
+        self.assertEqual(ftp.commands_sent, ["status"])
+        parsed = plugin_ctl.parse_status(reply_ok)
+        self.assertEqual(
+            parsed,
+            {"app": 1, "pid": 4321, "tid": 0x0100ABCD00001000, "ro": 1, "rc": 0},
+        )
+        parsed_none = plugin_ctl.parse_status("OK status app=0 pid=0 tid=0x0000000000000000 ro=0 rc=0x0000020f")
+        self.assertEqual(parsed_none["app"], 0)
+        self.assertEqual(parsed_none["rc"], 0x20F)
+
+        with self.assertRaises(plugin_ctl.PluginCommandError):
+            plugin_ctl.parse_status("OK pong pid=1")
+        with self.assertRaises(plugin_ctl.PluginCommandError):
+            plugin_ctl.parse_status("OK status app=1 pid=1")
+
     def test_kill_app_ok_y_none(self) -> None:
         for reply in ("OK kill_app pid=777\n", "OK kill_app none\n"):
             ftp = FakePluginFTP(handler=lambda cmd, r=reply: r if cmd == "kill_app" else "ERR unexpected\n")
@@ -168,7 +193,7 @@ class TestBancoPluginCtl(unittest.TestCase):
                 def __exit__(self, *_a):
                     return False
 
-            # 1) Cuelgue -> ping OK -> kill_app + recover_launcher -> siguiente poll DONE
+            # 1) Cuelgue -> status (app=1) -> kill_app -> status (app=0) -> seq -> status (app=1, ro=1)
             pair_iter = iter([
                 ("", ""),
                 ("", ""),
@@ -182,14 +207,25 @@ class TestBancoPluginCtl(unittest.TestCase):
                     return cur["pair"][0]
                 return cur["pair"][1]
 
-            ticks = iter([0.0, 0.0, 305.0, 305.1, 305.2, 305.3, 305.4, 305.5, 305.6, 305.7])
-            ftp_plugin = FakePluginFTP(handler=lambda cmd: f"OK {cmd}\n")
+            status_replies = iter([
+                "OK status app=1 pid=500 tid=0x0100000000001000 ro=1 rc=0x00000000\n",
+                "OK status app=0 pid=0 tid=0x0000000000000000 ro=0 rc=0x0000020f\n",
+                "OK status app=1 pid=501 tid=0x0100000000001000 ro=1 rc=0x00000000\n",
+            ])
+
+            def plugin_handler(cmd: str) -> str:
+                if cmd == "status":
+                    return next(status_replies)
+                return f"OK {cmd}\n"
+
+            ticks = iter([0.0, 0.0, 305.0, 305.1, 305.2, 305.3, 305.4, 305.5, 305.6, 305.7, 305.8, 305.9, 306.0, 306.1, 306.2])
+            ftp_plugin = FakePluginFTP(handler=plugin_handler)
 
             with (
                 mock.patch.object(tanda.load_sw2_ftp(), "ftp_connect", return_value=FakeTandaFTP()),
                 mock.patch.object(plugin_ctl.load_sw2_ftp(), "ftp_connect", return_value=ftp_plugin),
                 mock.patch.object(tanda, "_fetch_remote_text", side_effect=fetch_side),
-                mock.patch("time.monotonic", side_effect=lambda: next(ticks)),
+                mock.patch("time.monotonic", side_effect=lambda: next(ticks, 306.3)),
                 mock.patch("time.sleep", return_value=None),
             ):
                 res = tanda.esperar(
@@ -208,15 +244,15 @@ class TestBancoPluginCtl(unittest.TestCase):
             self.assertEqual(res["hung_builds"], [specs[0].build_id])
             self.assertEqual(
                 ftp_plugin.commands_sent,
-                ["ping", "kill_app", "seq A:200;wait:1500;R+A:1200"],
+                ["status", "kill_app", "status", "seq A:200;wait:1500;R+A:1200", "status"],
             )
 
-            # 2) Cuelgue cuando plugin no responde al ping -> detiene espera (finished=False)
+            # 2) Cuelgue cuando plugin no responde al status -> detiene espera (finished=False)
             ticks_fail = iter([0.0, 0.0, 305.0])
             with (
                 mock.patch.object(tanda.load_sw2_ftp(), "ftp_connect", return_value=FakeTandaFTP()),
                 mock.patch.object(tanda, "_fetch_remote_text", return_value=""),
-                mock.patch.object(plugin_ctl, "ping", side_effect=TimeoutError("sin respuesta")),
+                mock.patch.object(plugin_ctl, "status", side_effect=TimeoutError("sin respuesta")),
                 mock.patch("time.monotonic", side_effect=lambda: next(ticks_fail)),
                 mock.patch("time.sleep", return_value=None),
             ):
@@ -233,6 +269,81 @@ class TestBancoPluginCtl(unittest.TestCase):
 
             self.assertFalse(res_fail["finished"])
             self.assertEqual(res_fail["hung_builds"], [specs[0].build_id])
+
+    def test_plugin_recover_con_app_cero_y_reintento_por_ro_cero(self) -> None:
+        # Caso A: app=0 inicial -> no llama kill_app, lanza y comprueba app=1 ro=1
+        st_a = iter([
+            "OK status app=0 pid=0 tid=0x0000000000000000 ro=0 rc=0x0000020f\n",
+            "OK status app=1 pid=600 tid=0x0100000000001000 ro=1 rc=0x00000000\n",
+        ])
+        ftp_a = FakePluginFTP(handler=lambda cmd: next(st_a) if cmd == "status" else f"OK {cmd}\n")
+        with (
+            mock.patch.object(plugin_ctl.load_sw2_ftp(), "ftp_connect", return_value=ftp_a),
+            mock.patch("time.sleep", return_value=None),
+        ):
+            ok_a = tanda._run_plugin_recover(
+                host="127.0.0.1",
+                port=5000,
+                timeout=5.0,
+                recover_seq="R+A:1200",
+                ro_grace_s=0.0,
+                poll_interval_s=0.01,
+            )
+        self.assertTrue(ok_a)
+        self.assertEqual(ftp_a.commands_sent, ["status", "seq R+A:1200", "status"])
+
+        # Caso B: primer intento entra juego normal (app=1, ro=0) -> kill_app -> app=0 -> reintenta -> app=1, ro=1
+        st_b = iter([
+            "OK status app=0 pid=0 tid=0x0000000000000000 ro=0 rc=0x0000020f\n",
+            "OK status app=1 pid=700 tid=0x0100000000001000 ro=0 rc=0x00000602\n",
+            "OK status app=0 pid=0 tid=0x0000000000000000 ro=0 rc=0x0000020f\n",
+            "OK status app=1 pid=701 tid=0x0100000000001000 ro=1 rc=0x00000000\n",
+        ])
+        ftp_b = FakePluginFTP(handler=lambda cmd: next(st_b) if cmd == "status" else f"OK {cmd}\n")
+        with (
+            mock.patch.object(plugin_ctl.load_sw2_ftp(), "ftp_connect", return_value=ftp_b),
+            mock.patch("time.sleep", return_value=None),
+        ):
+            ok_b = tanda._run_plugin_recover(
+                host="127.0.0.1",
+                port=5000,
+                timeout=5.0,
+                recover_seq="R+A:1200",
+                max_attempts=3,
+                ro_grace_s=0.0,
+                poll_interval_s=0.01,
+            )
+        self.assertTrue(ok_b)
+        self.assertEqual(
+            ftp_b.commands_sent,
+            ["status", "seq R+A:1200", "status", "kill_app", "status", "seq R+A:1200", "status"],
+        )
+
+        # Caso C: agota max_attempts entrando siempre con ro=0 -> False
+        def handler_c(cmd: str) -> str:
+            if cmd == "status":
+                return (
+                    "OK status app=0 pid=0 tid=0x0000000000000000 ro=0 rc=0x0000020f\n"
+                    if ftp_c.commands_sent[-2:] in (["status"], ["kill_app", "status"])
+                    else "OK status app=1 pid=800 tid=0x0100000000001000 ro=0 rc=0x00000602\n"
+                )
+            return f"OK {cmd}\n"
+
+        ftp_c = FakePluginFTP(handler=handler_c)
+        with (
+            mock.patch.object(plugin_ctl.load_sw2_ftp(), "ftp_connect", return_value=ftp_c),
+            mock.patch("time.sleep", return_value=None),
+        ):
+            ok_c = tanda._run_plugin_recover(
+                host="127.0.0.1",
+                port=5000,
+                timeout=5.0,
+                recover_seq="R+A:1200",
+                max_attempts=2,
+                ro_grace_s=0.0,
+                poll_interval_s=0.01,
+            )
+        self.assertFalse(ok_c)
 
 
 if __name__ == "__main__":
