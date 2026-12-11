@@ -277,7 +277,9 @@ void TextureCache::UnmapMemory(VAddr cpu_addr, size_t size) {
     for (const ImageId id : deleted_images) {
         // TODO: Download image data back to host.
 #if T8_TEXCACHE_OPT
-        std::scoped_lock img_lock{slot_images[id].mutex};
+        {
+            std::scoped_lock img_lock{slot_images[id].mutex};
+        }
 #endif
         FreeImage(id);
     }
@@ -808,6 +810,9 @@ ImageView& TextureCache::FindDepthTarget(ImageId image_id, const ImageDesc& desc
     // If there is a stencil attachment, link depth and stencil.
     if (desc.info.stencil_addr != 0) {
         ImageId stencil_id{};
+#if T8_TEXCACHE_OPT
+        std::unique_lock pt_lock{page_table_mutex};
+#endif
         ForEachImageInRegion(desc.info.stencil_addr, desc.info.stencil_size,
                              [&](ImageId image_id, Image& image) {
                                  if (image.info.guest_address == desc.info.stencil_addr) {
@@ -823,6 +828,9 @@ ImageView& TextureCache::FindDepthTarget(ImageId image_id, const ImageDesc& desc
                 slot_images.insert(instance, scheduler, blit_helper, slot_image_views, info);
             RegisterImage(stencil_id);
         }
+#if T8_TEXCACHE_OPT
+        pt_lock.unlock();
+#endif
         Image& stencil_image = slot_images[stencil_id];
         TouchImage(stencil_image);
         stencil_image.AssociateDepth(image_id, image.image_uid);
@@ -1642,9 +1650,16 @@ void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
 }
 
 void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
+#if T8_TEXCACHE_OPT
+    std::shared_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
+#endif
     bool touched = false;
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
+#if T8_TEXCACHE_OPT
+        std::scoped_lock img_lock{image.mutex};
+#endif
         image.pending_uniform_stencil.reset();
         if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) return;
         t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
@@ -1719,7 +1734,9 @@ void TextureCache::UnmapMemory(VAddr cpu_addr, size_t size) {
     for (const ImageId id : deleted_images) {
         // TODO: Download image data back to host.
 #if T8_TEXCACHE_OPT
-        std::scoped_lock img_lock{slot_images[id].mutex};
+        {
+            std::scoped_lock img_lock{slot_images[id].mutex};
+        }
 #endif
         FreeImage(id);
     }
@@ -2234,6 +2251,9 @@ ImageView& TextureCache::FindDepthTarget(ImageId image_id, const ImageDesc& desc
     // If there is a stencil attachment, link depth and stencil.
     if (desc.info.stencil_addr != 0) {
         ImageId stencil_id{};
+#if T8_TEXCACHE_OPT
+        std::unique_lock pt_lock{page_table_mutex};
+#endif
         ForEachImageInRegion(desc.info.stencil_addr, desc.info.stencil_size,
                              [&](ImageId image_id, Image& image) {
                                  if (image.info.guest_address == desc.info.stencil_addr) {
@@ -2249,6 +2269,9 @@ ImageView& TextureCache::FindDepthTarget(ImageId image_id, const ImageDesc& desc
                 slot_images.insert(instance, scheduler, blit_helper, slot_image_views, info);
             RegisterImage(stencil_id);
         }
+#if T8_TEXCACHE_OPT
+        pt_lock.unlock();
+#endif
         Image& stencil_image = slot_images[stencil_id];
         TouchImage(stencil_image);
         stencil_image.AssociateDepth(image_id, image.image_uid);
@@ -2708,7 +2731,11 @@ void TextureCache::GarbageCollectImages() {
     if (total_used_memory < trigger_gc_memory) {
         return;
     }
+#if T8_TEXCACHE_OPT
+    std::unique_lock lock{page_table_mutex};
+#else
     std::scoped_lock lock{mutex};
+#endif
     bool pressured = false;
     bool aggresive = false;
     u64 ticks_to_destroy = 0;
