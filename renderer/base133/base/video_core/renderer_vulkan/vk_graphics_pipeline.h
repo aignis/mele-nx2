@@ -3,10 +3,15 @@
 
 #pragma once
 
+#include <memory>
 #include <boost/container/static_vector.hpp>
 #include <xxhash.h>
 
 #include "shader_recompiler/frontend/fetch_shader.h"
+
+namespace T8 {
+class LatePipeline;
+}
 #include "video_core/amdgpu/regs_color.h"
 #include "video_core/amdgpu/regs_depth.h"
 #include "video_core/amdgpu/regs_primitive.h"
@@ -90,8 +95,23 @@ public:
                      std::span<const Shader::RuntimeInfo, MaxShaderStages> runtime_infos,
                      std::optional<const Shader::Gcn::FetchShaderData> fetch_shader,
                      std::span<const vk::ShaderModule> modules, SerializationSupport& sdata,
-                     bool preloading);
+                     bool preloading, bool late_compile = false);
     ~GraphicsPipeline();
+
+    vk::Pipeline Handle() const noexcept;
+
+    [[nodiscard]] bool IsLate() const noexcept {
+        return late_pipeline != nullptr;
+    }
+
+    [[nodiscard]] const std::shared_ptr<T8::LatePipeline>& Late() const noexcept {
+        return late_pipeline;
+    }
+
+    [[nodiscard]] SerializationSupport* LateSerialization() noexcept;
+    void ReleaseLateBuild() noexcept;
+    void CompileLate();
+    void WaitLate() const noexcept;
 
     const std::optional<const Shader::Gcn::FetchShaderData>& GetFetchShader() const noexcept {
         return fetch_shader;
@@ -109,11 +129,20 @@ public:
                          u32 step_rate_1) const;
 
 private:
+    struct LateBuild;
+
     void BuildDescSetLayout(bool preloading);
+    vk::Pipeline BuildPipeline(vk::PipelineCache pipeline_cache,
+                               std::span<const Shader::RuntimeInfo, MaxShaderStages> runtime_infos,
+                               std::span<const vk::ShaderModule> modules,
+                               SerializationSupport& sdata, bool preloading,
+                               const std::string& debug_str, bool store_unique);
 
 private:
     GraphicsPipelineKey key;
     std::optional<const Shader::Gcn::FetchShaderData> fetch_shader{};
+    std::shared_ptr<T8::LatePipeline> late_pipeline{};
+    std::unique_ptr<LateBuild> late_build{};
 };
 
 struct ClipDistanceShaderKey {

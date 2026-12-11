@@ -21,7 +21,13 @@
 
 #ifdef __SWITCH__
 #include <pthread.h>
+using t8_libnx_u128 = __uint128_t;
+using t8_libnx_s128 = __int128_t;
+#define u128 t8_libnx_u128
+#define s128 t8_libnx_s128
 #include <switch.h>
+#undef u128
+#undef s128
 #endif
 
 namespace T8 {
@@ -111,6 +117,8 @@ public:
         std::size_t stack_size = kMinSwitchStackSize;
         bool enable_affinity = true;
         std::uint64_t core_mask = kDefaultCoreMask;
+        bool low_priority = true;
+        std::int32_t thread_priority = 0x3b;
     };
 
     LatePipelineCompiler() : LatePipelineCompiler(Config{}) {}
@@ -186,6 +194,7 @@ public:
         }
         std::scoped_lock lk{pending_mutex_};
         pending_.push_back(PendingEntry{std::move(pipeline), std::move(on_complete)});
+        has_pending_.store(true, std::memory_order_release);
     }
 
     /// Drains all completed pending pipelines and invokes their completion callbacks.
@@ -201,6 +210,7 @@ public:
                 return true;
             });
             pending_.erase(it, pending_.end());
+            has_pending_.store(!pending_.empty(), std::memory_order_release);
         }
         for (const auto& entry : completed) {
             if (entry.on_complete) {
@@ -208,6 +218,10 @@ public:
             }
         }
         return completed.size();
+    }
+
+    [[nodiscard]] bool HasPending() const noexcept {
+        return has_pending_.load(std::memory_order_acquire);
     }
 
     [[nodiscard]] std::size_t PendingCount() const {
@@ -246,6 +260,9 @@ private:
                     ? -3
                     : static_cast<std::int32_t>(__builtin_ctzll(config_.core_mask));
             (void)svcSetThreadCoreMask(CUR_THREAD_HANDLE, ideal_core, config_.core_mask);
+        }
+        if (config_.low_priority) {
+            (void)svcSetThreadPriority(CUR_THREAD_HANDLE, config_.thread_priority);
         }
 #endif
     }
@@ -322,6 +339,7 @@ private:
 
     mutable std::mutex pending_mutex_;
     std::vector<PendingEntry> pending_;
+    std::atomic<bool> has_pending_{false};
 };
 
 } // namespace T8

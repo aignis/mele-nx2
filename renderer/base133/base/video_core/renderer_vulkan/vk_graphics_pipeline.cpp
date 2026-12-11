@@ -1,3 +1,4 @@
+#include "t8_late_pipelines.h"
 #include "t3018_profile.h"
 // SPDX-FileCopyrightText: Copyright 2024 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -28,13 +29,23 @@ static constexpr std::array LogicalStageToStageBit = {
     vk::ShaderStageFlagBits::eCompute,
 };
 
+// Late pipeline compilation adapted from cpypwn/bloodborne-ounce (GPL-2.0-or-later).
+struct GraphicsPipeline::LateBuild {
+    vk::PipelineCache pipeline_cache{};
+    std::array<Shader::RuntimeInfo, MaxShaderStages> runtime_infos{};
+    std::array<vk::ShaderModule, MaxShaderStages> modules{};
+    SerializationSupport sdata{};
+    std::string debug_str{};
+};
+
 GraphicsPipeline::GraphicsPipeline(
     const Instance& instance, Scheduler& scheduler, DescriptorHeap& desc_heap,
     const Shader::Profile& profile, const GraphicsPipelineKey& key_,
     vk::PipelineCache pipeline_cache, std::span<const Shader::Info*, MaxShaderStages> infos,
     std::span<const Shader::RuntimeInfo, MaxShaderStages> runtime_infos,
     std::optional<const Shader::Gcn::FetchShaderData> fetch_shader_,
-    std::span<const vk::ShaderModule> modules, SerializationSupport& sdata, bool preloading)
+    std::span<const vk::ShaderModule> modules, SerializationSupport& sdata, bool preloading,
+    bool late_compile)
     : Pipeline{instance, scheduler, desc_heap, profile, pipeline_cache}, key{key_},
       fetch_shader{std::move(fetch_shader_)} {
     const vk::Device device = instance.GetDevice();
@@ -60,6 +71,33 @@ GraphicsPipeline::GraphicsPipeline(
                "Failed to create graphics pipeline layout: {}", vk::to_string(layout_result));
     pipeline_layout = std::move(layout);
     SetObjectName(device, *pipeline_layout, "Graphics PipelineLayout {}", debug_str);
+
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+    if (late_compile && !preloading && instance.IsVertexInputDynamicState()) {
+        late_pipeline = std::make_shared<T8::LatePipeline>();
+        late_build = std::make_unique<LateBuild>();
+        late_build->pipeline_cache = pipeline_cache;
+        std::ranges::copy(runtime_infos, late_build->runtime_infos.begin());
+        std::copy_n(modules.begin(), std::min<size_t>(modules.size(), MaxShaderStages),
+                    late_build->modules.begin());
+        late_build->sdata = sdata;
+        late_build->debug_str = debug_str;
+        return;
+    }
+#else
+    (void)late_compile;
+#endif
+
+    (void)BuildPipeline(pipeline_cache, runtime_infos, modules, sdata, preloading, debug_str, true);
+}
+
+vk::Pipeline GraphicsPipeline::BuildPipeline(
+    vk::PipelineCache pipeline_cache,
+    std::span<const Shader::RuntimeInfo, MaxShaderStages> runtime_infos,
+    std::span<const vk::ShaderModule> modules, SerializationSupport& sdata, bool preloading,
+    const std::string& debug_str, bool store_unique) {
+    const vk::Device device = instance.GetDevice();
+    const auto& infos = stages;
 
     if (!preloading) {
         VertexInputs<AmdGpu::Buffer> guest_buffers;
@@ -268,7 +306,7 @@ GraphicsPipeline::GraphicsPipeline(
     }
 
     std::array<vk::SampleCountFlagBits, AmdGpu::NUM_COLOR_BUFFERS> color_samples;
-    std::ranges::transform(key.color_samples, color_samples.begin(), [&instance](u8 num_samples) {
+    std::ranges::transform(key.color_samples, color_samples.begin(), [this](u8 num_samples) {
         return num_samples ? LiverpoolToVK::NumSamples(num_samples, instance.GetColorSampleCounts())
                            : vk::SampleCountFlagBits::e1;
     });
@@ -393,12 +431,64 @@ GraphicsPipeline::GraphicsPipeline(
         device.createGraphicsPipelineUnique(pipeline_cache, pipeline_info);
     ASSERT_MSG(pipeline_result == vk::Result::eSuccess, "Failed to create graphics pipeline: {}",
                vk::to_string(pipeline_result));
-    pipeline = std::move(pipe);
     r0p_count(3,1);
-    SetObjectName(device, *pipeline, "Graphics Pipeline {}", debug_str);
+    SetObjectName(device, *pipe, "Graphics Pipeline {}", debug_str);
+    if (store_unique) {
+        pipeline = std::move(pipe);
+        return *pipeline;
+    }
+    return vk::Pipeline{pipe.release()};
 }
 
-GraphicsPipeline::~GraphicsPipeline() = default;
+GraphicsPipeline::~GraphicsPipeline() {
+    if (late_pipeline) {
+        const auto raw = reinterpret_cast<VkPipeline>(late_pipeline->WaitLate());
+        if (raw != VK_NULL_HANDLE) {
+            instance.GetDevice().destroyPipeline(vk::Pipeline{raw});
+        }
+    }
+}
+
+vk::Pipeline GraphicsPipeline::Handle() const noexcept {
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+    if (late_pipeline) {
+        return vk::Pipeline{reinterpret_cast<VkPipeline>(late_pipeline->WaitLate())};
+    }
+#endif
+    return *pipeline;
+}
+
+void GraphicsPipeline::WaitLate() const noexcept {
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+    if (late_pipeline) {
+        (void)late_pipeline->WaitLate();
+    }
+#endif
+}
+
+GraphicsPipeline::SerializationSupport* GraphicsPipeline::LateSerialization() noexcept {
+    return late_build ? &late_build->sdata : nullptr;
+}
+
+void GraphicsPipeline::ReleaseLateBuild() noexcept {
+    late_build.reset();
+}
+
+void GraphicsPipeline::CompileLate() {
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+    if (!late_pipeline || !late_build) {
+        return;
+    }
+    const std::shared_ptr<T8::LatePipeline> done = late_pipeline;
+    auto& build = *late_build;
+    const vk::Pipeline raw_pipe =
+        BuildPipeline(build.pipeline_cache, build.runtime_infos, build.modules, build.sdata, false,
+                      build.debug_str, false);
+    done->Finish(
+        reinterpret_cast<T8::LatePipeline::NativeHandle>(static_cast<VkPipeline>(raw_pipe)),
+        raw_pipe != vk::Pipeline{});
+#endif
+}
 
 template <typename Attribute, typename Binding>
 void GraphicsPipeline::GetVertexInputs(

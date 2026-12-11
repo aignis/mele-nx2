@@ -13,6 +13,7 @@ extern "C" void t33_compute(uint64_t);
 #include "t8_cache_io.h"
 #include "t8_build_cache.h"
 #include "t521_vkpc_save.h"
+#include "t8_late_pipelines.h"
 #if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
 #include <cstdio>
 #include <cstdlib>
@@ -391,10 +392,20 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
     WarmUp();
 }
 
-PipelineCache::~PipelineCache() = default;
+PipelineCache::~PipelineCache() {
+    if (late_compiler) {
+        late_compiler->Shutdown();
+        late_compiler->RegisterCompleted();
+    }
+}
 
 const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     T8_CP_PROF_SCOPE(PipelineCache_GetGraphicsPipeline);
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+    if (late_compiler && late_compiler->HasPending()) {
+        late_compiler->RegisterCompleted();
+    }
+#endif
     const u64 regs_gen = liverpool->GetGraphicsPipelineGen();
     const u64 rp_gen = scheduler.GetRenderPassGeneration();
     const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
@@ -418,12 +429,40 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
         LOG_INFO(Render_Vulkan, "Compiling graphics pipeline {:#x}", pipeline_hash);
 
         GraphicsPipeline::SerializationSupport sdata{};
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+        const bool late_compile = instance.IsVertexInputDynamicState();
+        auto pipeline = std::make_unique<GraphicsPipeline>(
+            instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
+            runtime_infos, fetch_shader, modules, sdata, false, late_compile);
+        it = graphics_pipelines.emplace(graphics_key, std::move(pipeline)).first;
+
+        if (it->second->IsLate()) {
+            if (!late_compiler) {
+                late_compiler = std::make_unique<T8::LatePipelineCompiler>();
+            }
+            GraphicsPipeline* raw_ptr = it->second.get();
+            late_compiler->TrackPending(
+                raw_ptr->Late(),
+                [this, key = graphics_key, hash = pipeline_hash,
+                 raw_ptr](const T8::LatePipeline& lp) {
+                    if (auto* sdata_ptr = raw_ptr->LateSerialization();
+                        sdata_ptr && lp.Usable()) {
+                        RegisterPipelineData(key, hash, *sdata_ptr);
+                    }
+                    raw_ptr->ReleaseLateBuild();
+                });
+            late_compiler->SubmitRaw([raw_ptr] { raw_ptr->CompileLate(); });
+        } else {
+            RegisterPipelineData(graphics_key, pipeline_hash, sdata);
+        }
+#else
         auto pipeline = std::make_unique<GraphicsPipeline>(
             instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
             runtime_infos, fetch_shader, modules, sdata, false);
         it = graphics_pipelines.emplace(graphics_key, std::move(pipeline)).first;
 
         RegisterPipelineData(graphics_key, pipeline_hash, sdata);
+#endif
         ++num_new_pipelines;
         T521::pipelines.fetch_add(1,std::memory_order_relaxed);
 
@@ -809,6 +848,15 @@ std::optional<vk::ShaderModule> PipelineCache::ReplaceShader(vk::ShaderModule mo
         for (auto& key : pipeline_keys) {
             if (std::holds_alternative<GraphicsPipelineKey>(key)) {
                 auto& graphics_key = std::get<GraphicsPipelineKey>(key);
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+                if (auto g_it = graphics_pipelines.find(graphics_key);
+                    g_it != graphics_pipelines.end()) {
+                    g_it->second->WaitLate();
+                }
+                if (late_compiler && late_compiler->HasPending()) {
+                    late_compiler->RegisterCompleted();
+                }
+#endif
                 graphics_pipelines.erase(graphics_key);
             } else if (std::holds_alternative<ComputePipelineKey>(key)) {
                 auto& compute_key = std::get<ComputePipelineKey>(key);
@@ -1191,10 +1239,20 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
     pipeline_cache = std::move(cache);
 }
 
-PipelineCache::~PipelineCache() = default;
+PipelineCache::~PipelineCache() {
+    if (late_compiler) {
+        late_compiler->Shutdown();
+        late_compiler->RegisterCompleted();
+    }
+}
 
 const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     T8_CP_PROF_SCOPE(PipelineCache_GetGraphicsPipeline);
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+    if (late_compiler && late_compiler->HasPending()) {
+        late_compiler->RegisterCompleted();
+    }
+#endif
     const u64 regs_gen = liverpool->GetGraphicsPipelineGen();
     const u64 rp_gen = scheduler.GetRenderPassGeneration();
     const u64 epoch = graphics_cache_epoch.load(std::memory_order_acquire);
@@ -1218,12 +1276,40 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
         LOG_INFO(Render_Vulkan, "Compiling graphics pipeline {:#x}", pipeline_hash);
 
         GraphicsPipeline::SerializationSupport sdata{};
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+        const bool late_compile = instance.IsVertexInputDynamicState();
+        auto pipeline = std::make_unique<GraphicsPipeline>(
+            instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
+            runtime_infos, fetch_shader, modules, sdata, false, late_compile);
+        it = graphics_pipelines.emplace(graphics_key, std::move(pipeline)).first;
+
+        if (it->second->IsLate()) {
+            if (!late_compiler) {
+                late_compiler = std::make_unique<T8::LatePipelineCompiler>();
+            }
+            GraphicsPipeline* raw_ptr = it->second.get();
+            late_compiler->TrackPending(
+                raw_ptr->Late(),
+                [this, key = graphics_key, hash = pipeline_hash,
+                 raw_ptr](const T8::LatePipeline& lp) {
+                    if (auto* sdata_ptr = raw_ptr->LateSerialization();
+                        sdata_ptr && lp.Usable()) {
+                        RegisterPipelineData(key, hash, *sdata_ptr);
+                    }
+                    raw_ptr->ReleaseLateBuild();
+                });
+            late_compiler->SubmitRaw([raw_ptr] { raw_ptr->CompileLate(); });
+        } else {
+            RegisterPipelineData(graphics_key, pipeline_hash, sdata);
+        }
+#else
         auto pipeline = std::make_unique<GraphicsPipeline>(
             instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
             runtime_infos, fetch_shader, modules, sdata, false);
         it = graphics_pipelines.emplace(graphics_key, std::move(pipeline)).first;
 
         RegisterPipelineData(graphics_key, pipeline_hash, sdata);
+#endif
         ++num_new_pipelines;
         T521::pipelines.fetch_add(1,std::memory_order_relaxed);
 
@@ -1609,6 +1695,15 @@ std::optional<vk::ShaderModule> PipelineCache::ReplaceShader(vk::ShaderModule mo
         for (auto& key : pipeline_keys) {
             if (std::holds_alternative<GraphicsPipelineKey>(key)) {
                 auto& graphics_key = std::get<GraphicsPipelineKey>(key);
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+                if (auto g_it = graphics_pipelines.find(graphics_key);
+                    g_it != graphics_pipelines.end()) {
+                    g_it->second->WaitLate();
+                }
+                if (late_compiler && late_compiler->HasPending()) {
+                    late_compiler->RegisterCompleted();
+                }
+#endif
                 graphics_pipelines.erase(graphics_key);
             } else if (std::holds_alternative<ComputePipelineKey>(key)) {
                 auto& compute_key = std::get<ComputePipelineKey>(key);

@@ -33,6 +33,10 @@ namespace Shader {
 struct Info;
 }
 
+namespace T8 {
+class LatePipelineCompiler;
+}
+
 namespace Vulkan {
 
 class Instance;
@@ -179,6 +183,7 @@ private:
     tsl::robin_map<vk::ShaderModule,
                    std::vector<std::variant<GraphicsPipelineKey, ComputePipelineKey>>>
         module_related_pipelines;
+    std::unique_ptr<T8::LatePipelineCompiler> late_compiler;
 };
 
 } // namespace Vulkan
@@ -216,6 +221,10 @@ struct Archive;
 
 namespace Shader {
 struct Info;
+}
+
+namespace T8 {
+class LatePipelineCompiler;
 }
 
 namespace Vulkan {
@@ -360,6 +369,7 @@ private:
     tsl::robin_map<vk::ShaderModule,
                    std::vector<std::variant<GraphicsPipelineKey, ComputePipelineKey>>>
         module_related_pipelines;
+    std::unique_ptr<T8::LatePipelineCompiler> late_compiler;
 };
 
 } // namespace Vulkan
