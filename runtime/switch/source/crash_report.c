@@ -14,6 +14,7 @@
 #include "lift_abort_context.h"
 #include "lift_cpu_fault.h"
 #include <stdalign.h>
+#include <fcntl.h>
 #include <stdint.h>
 #include <string.h>
 #include <unistd.h>
@@ -31,6 +32,177 @@ static char g_line[512];
 static u64 g_text_base, g_text_end;
 
 static int g_fd = -1;
+
+#define TANDA_ESTADO_PATH "/switch/tanda/estado.txt"
+#define TANDA_RESUMEN_PATH "/switch/tanda/resumen.txt"
+static char g_tanda_launcher[512];
+static int g_tanda_return_active;
+static int g_tanda_exit_entered;
+static int g_tanda_exit_done;
+static _Thread_local int tls_tanda_exit_owner;
+static int g_tanda_reason_claimed;
+static char g_tanda_crash_reason[128];
+static int g_tanda_test_hang_active;
+
+void lift_tanda_set_return_path(const char *launcher_path) {
+    if (!launcher_path || !launcher_path[0]) return;
+    size_t len = strlen(launcher_path);
+    if (len >= sizeof g_tanda_launcher) return;
+    memcpy(g_tanda_launcher, launcher_path, len + 1);
+    __atomic_store_n(&g_tanda_return_active, 1, __ATOMIC_RELEASE);
+}
+
+int lift_tanda_is_return_active(void) {
+    return __atomic_load_n(&g_tanda_return_active, __ATOMIC_ACQUIRE) && g_tanda_launcher[0] != '\0';
+}
+
+void lift_tanda_note_crash_reason(const char *reason) {
+    if (!reason || !reason[0]) return;
+    if (__atomic_exchange_n(&g_tanda_reason_claimed, 1, __ATOMIC_ACQ_REL)) return;
+    size_t i = 0;
+    for (; i + 1 < sizeof g_tanda_crash_reason && reason[i]; i++) {
+        char c = reason[i];
+        g_tanda_crash_reason[i] = (c == '\n' || c == '\r') ? ' ' : c;
+    }
+    g_tanda_crash_reason[i] = '\0';
+}
+
+void lift_tanda_set_hang_test(int active) {
+    __atomic_store_n(&g_tanda_test_hang_active, active ? 1 : 0, __ATOMIC_RELEASE);
+}
+
+int lift_tanda_hang_test_active(void) {
+    return __atomic_load_n(&g_tanda_test_hang_active, __ATOMIC_ACQUIRE);
+}
+
+void lift_tanda_hang_park(void) {
+    for (;;) svcSleepThread(1000000000ll);
+}
+
+static size_t tanda_append(char *dst, size_t pos, size_t cap, const char *s) {
+    if (!s) return pos;
+    while (*s && pos + 1 < cap) dst[pos++] = *s++;
+    return pos;
+}
+
+static size_t tanda_append_sanitized(char *dst, size_t pos, size_t cap, const char *s) {
+    if (!s) return pos;
+    while (*s && pos + 1 < cap) {
+        char c = *s++;
+        if (c == '\n' || c == '\r') c = ' ';
+        dst[pos++] = c;
+    }
+    return pos;
+}
+
+static void tanda_write_all(int fd, const char *buf, size_t n) {
+    size_t off = 0;
+    while (off < n) {
+        ssize_t w = write(fd, buf + off, n - off);
+        if (w <= 0) break;
+        off += (size_t)w;
+    }
+}
+
+static void tanda_copy_line(char *dst, size_t cap, const char *src, size_t len) {
+    if (len >= cap) len = cap - 1;
+    memcpy(dst, src, len);
+    dst[len] = '\0';
+}
+
+/* Reentrant-safe terminal return to tanda_launcher on crash/hang (--tanda-return only). */
+void lift_tanda_fatal_exit(const char *kind, const char *motivo) {
+    if (!lift_tanda_is_return_active()) return;
+    if (__atomic_exchange_n(&g_tanda_exit_entered, 1, __ATOMIC_ACQ_REL)) {
+        if (!tls_tanda_exit_owner) {
+            for (int i = 0; i < 200; i++) {
+                if (__atomic_load_n(&g_tanda_exit_done, __ATOMIC_ACQUIRE)) break;
+                svcSleepThread(10000000ll);
+            }
+        }
+        svcExitProcess();
+        for (;;) {}
+    }
+    tls_tanda_exit_owner = 1;
+
+    const char *k = (kind && kind[0]) ? kind : "CRASH";
+    const char *m = (motivo && motivo[0]) ? motivo
+                  : (g_tanda_crash_reason[0] ? g_tanda_crash_reason : "abort");
+
+    char idx_line[64] = {0};
+    char cur_line[576] = {0};
+    int rfd = open(TANDA_ESTADO_PATH, O_RDONLY);
+    if (rfd >= 0) {
+        char rbuf[1024];
+        ssize_t rn = read(rfd, rbuf, sizeof(rbuf) - 1);
+        close(rfd);
+        if (rn > 0) {
+            rbuf[rn] = '\0';
+            size_t start = 0;
+            for (size_t i = 0; i <= (size_t)rn; i++) {
+                if (i == (size_t)rn || rbuf[i] == '\n') {
+                    size_t len = i - start;
+                    while (len > 0 && rbuf[start + len - 1] == '\r') len--;
+                    if (len >= 6 && memcmp(rbuf + start, "INDEX=", 6) == 0) {
+                        tanda_copy_line(idx_line, sizeof idx_line, rbuf + start, len);
+                    } else if (len >= 8 && memcmp(rbuf + start, "CURRENT=", 8) == 0) {
+                        tanda_copy_line(cur_line, sizeof cur_line, rbuf + start, len);
+                    }
+                    start = i + 1;
+                }
+            }
+        }
+    }
+
+    char out[1024];
+    size_t pos = 0;
+    if (idx_line[0]) {
+        pos = tanda_append(out, pos, sizeof out, idx_line);
+        pos = tanda_append(out, pos, sizeof out, "\n");
+    }
+    if (cur_line[0]) {
+        pos = tanda_append(out, pos, sizeof out, cur_line);
+        pos = tanda_append(out, pos, sizeof out, "\n");
+    }
+    pos = tanda_append(out, pos, sizeof out, "STATUS=");
+    pos = tanda_append_sanitized(out, pos, sizeof out, k);
+    pos = tanda_append(out, pos, sizeof out, " ");
+    pos = tanda_append_sanitized(out, pos, sizeof out, m);
+    if (pos < sizeof out) out[pos++] = '\n';
+
+    int efd = open(TANDA_ESTADO_PATH, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    if (efd >= 0) {
+        tanda_write_all(efd, out, pos);
+        fsync(efd);
+        close(efd);
+    }
+
+    char rline[256];
+    size_t rpos = 0;
+    rpos = tanda_append_sanitized(rline, rpos, sizeof rline, k);
+    rpos = tanda_append(rline, rpos, sizeof rline, " ");
+    rpos = tanda_append_sanitized(rline, rpos, sizeof rline, m);
+    if (rpos < sizeof rline) rline[rpos++] = '\n';
+
+    int afd = open(TANDA_RESUMEN_PATH, O_WRONLY | O_CREAT | O_APPEND, 0666);
+    if (afd >= 0) {
+        tanda_write_all(afd, rline, rpos);
+        fsync(afd);
+        close(afd);
+    }
+
+    char next_argv[640];
+    size_t npos = 0;
+    npos = tanda_append(next_argv, npos, sizeof next_argv, "\"");
+    npos = tanda_append(next_argv, npos, sizeof next_argv, g_tanda_launcher);
+    npos = tanda_append(next_argv, npos, sizeof next_argv, "\" --next");
+    next_argv[npos] = '\0';
+    (void)envSetNextLoad(g_tanda_launcher, next_argv);
+
+    __atomic_store_n(&g_tanda_exit_done, 1, __ATOMIC_RELEASE);
+    svcExitProcess();
+    for (;;) {}
+}
 
 static void out_raw(const char *s, size_t n) {
     if (g_fd >= 0) { ssize_t w = write(g_fd, s, n); (void)w; }
@@ -72,6 +244,7 @@ __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDum
     if (__atomic_exchange_n(&g_in_handler, 1, __ATOMIC_ACQ_REL)) {   /* re-entry: a fault inside the handler */
         lift_terminal_fault(ctx->pc.x,ctx->lr.x,ctx->far.x,ctx->esr);
         svcSleepThread(3000000000ll);
+        lift_tanda_fatal_exit("CRASH", "cpu_exception_reentry");
         svcExitProcess();
         for (;;) {}
     }
@@ -107,6 +280,12 @@ __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDum
      * before the report is closed.  The register dump above is sufficient to identify the PC. */
     put_s("LIFT_CRASH stack_scan=skipped"); flush_line();
     if (g_fd >= 0) fsync(g_fd);
+    g_len = 0;
+    put_s("cpu_exception desc="); put_hex(g_dump.error_desc);
+    put_s(" pc="); put_elf(g_dump.pc.x);
+    put_s(" esr="); put_hex(g_dump.esr);
+    g_line[g_len] = '\0';
+    lift_tanda_fatal_exit("CRASH", g_line);
     svcExitProcess();
     for (;;) {}
 }

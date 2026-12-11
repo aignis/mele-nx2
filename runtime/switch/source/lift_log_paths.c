@@ -45,6 +45,7 @@ int __wrap__open_r(struct _reent*r,const char*path,int flags,int mode){char buf[
 #include "lift_abnormal_exit.h"
 #include <unistd.h>
 extern void __real_abort(void) __attribute__((noreturn));
+extern void lift_tanda_fatal_exit(const char *kind, const char *motivo) __attribute__((weak));
 /* Keep the original abort and earlier assert/terminate records. Reentry never
  * formats, queries services or waits on the reporter's state. */
 __attribute__((used,noreturn,noinline)) void lift_abort_finish(const LiftAbortContext *ctx){
@@ -68,6 +69,7 @@ __attribute__((used,noreturn,noinline)) void lift_abort_finish(const LiftAbortCo
   if(__atomic_load_n(&entered,__ATOMIC_ACQUIRE)!=2)
    (void)lift_session_failure("abort","chain_timeout",INT64_MIN,0,-1,0);
  }
+ if(lift_tanda_fatal_exit)lift_tanda_fatal_exit("CRASH",NULL);
  __real_abort();
 }
 #if defined(__SWITCH__) && defined(__aarch64__)
