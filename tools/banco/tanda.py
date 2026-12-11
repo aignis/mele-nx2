@@ -60,6 +60,7 @@ REMOTE_ESTADO = f"{REMOTE_TANDA_DIR}/estado.txt"
 REMOTE_RESUMEN = f"{REMOTE_TANDA_DIR}/resumen.txt"
 REMOTE_GO_FLAG = f"{REMOTE_TANDA_DIR}/go.flag"
 REMOTE_RUNS_ROOT = "/me1/runs"
+REMOTE_RUNS_OLD_ROOT = "/me1/runs-old"
 REMOTE_SAVEDATA_ROOT = "/me1/savedata"  # sdmc:/me1/savedata en runtime/switch/savedata/lift_savedata.c
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -933,6 +934,144 @@ def ejecutar_con_restore(
     }
 
 
+def _sanitize_archive_tag(raw: str) -> str:
+    tag = re.sub(r"[^A-Za-z0-9._-]+", "-", str(raw or "")).strip("-")
+    return tag or "tanda"
+
+
+def _safe_list_entries(sw2, ftp, remote_dir: str) -> set[str] | None:
+    try:
+        return set(sw2.list_entries(ftp, remote_dir))
+    except ftplib.error_perm:
+        return set()
+    except (OSError, EOFError, AttributeError):
+        return None
+
+
+def _validate_manifest_for_archive(sw2, remote: str, manifest_path: Path) -> list[dict]:
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+    files = [f for f in manifest["files"] if f["remote"].startswith(remote + "/")]
+    if manifest.get("complete") is False:
+        raise ValueError(f"Collection incomplete: {manifest_path}")
+    if len({f["remote"] for f in files}) != len(files):
+        raise ValueError(f"Duplicate collection entries: {manifest_path}")
+    if not files or not all(
+        f.get("complete")
+        and f.get("verified")
+        and sw2.collection_local_path(manifest_path, manifest, f).is_file()
+        and sw2.sha256_file(sw2.collection_local_path(manifest_path, manifest, f)) == f["sha256"]
+        and sw2.collection_local_path(manifest_path, manifest, f).stat().st_size == f["bytes"]
+        for f in files
+    ):
+        raise ValueError(f"Collection missing, incomplete or locally modified: {manifest_path}")
+    return files
+
+
+def _next_unique_archive_dest(existing: set[str], build_id: str, session: str, tanda_tag: str) -> str:
+    idx = 1
+    while True:
+        candidate = f"{session}-{tanda_tag}-{idx}"
+        if candidate not in existing:
+            existing.add(candidate)
+            return f"{REMOTE_RUNS_OLD_ROOT}/{build_id}/{candidate}"
+        idx += 1
+
+
+def _archive_colliding_runs(
+    sw2,
+    items: list[tuple[str, str, str, Path]],
+    tanda_name: str,
+    receipt_path: Path,
+    host: str,
+    port: int,
+    timeout: float,
+) -> list[dict]:
+    """Archiva runs cuya carpeta destino ya existe en /me1/runs-old/<build>/ usando sufijo -<tanda>-<idx>."""
+    if not items:
+        return []
+    tanda_tag = _sanitize_archive_tag(tanda_name)
+    prepared: list[tuple[str, str, str, Path, list[dict]]] = []
+    for build_id, session, remote, manifest_path in items:
+        files = _validate_manifest_for_archive(sw2, remote, manifest_path)
+        prepared.append((build_id, session, remote, manifest_path, files))
+
+    archived: list[dict] = []
+    existing_by_build: dict[str, set[str]] = {}
+    with sw2.ftp_connect(host, port, timeout) as ftp:
+        for idx, (build_id, session, remote, manifest_path, files) in enumerate(prepared):
+            if idx > 0:
+                time.sleep(1.5)
+            sw2.verify_inventory(ftp, remote, files)
+            time.sleep(1.5)
+            old_parent = f"{REMOTE_RUNS_OLD_ROOT}/{build_id}"
+            if build_id not in existing_by_build:
+                entries = _safe_list_entries(sw2, ftp, old_parent)
+                existing_by_build[build_id] = entries if entries is not None else set()
+            dest = _next_unique_archive_dest(existing_by_build[build_id], build_id, session, tanda_tag)
+            sw2.mkdir_components(ftp, old_parent)
+            sw2.cwd_components(ftp, posixpath.dirname(remote))
+            ftp.rename(posixpath.basename(remote), dest)
+            archived.append({
+                "source": remote,
+                "destination": dest,
+                "manifest": str(manifest_path.resolve()),
+                "manifest_sha256": sw2.sha256_file(manifest_path),
+                "file_count": len(files),
+                "total_bytes": sum(int(f["bytes"]) for f in files),
+                "archived": True,
+            })
+
+    sw2.write_json(receipt_path, {"host": host, "port": port, "finished": True, "complete": True, "runs": archived})
+    return archived
+
+
+def _partition_archive_items(
+    sw2,
+    items: list[tuple[str, str, str, Path]],
+    host: str,
+    port: int,
+    timeout: float,
+) -> tuple[list[tuple[str, str, str, Path]], list[tuple[str, str, str, Path]]]:
+    old_by_build: dict[str, set[str] | None] = {}
+    with sw2.ftp_connect(host, port, timeout) as ftp:
+        for build_id, _, _, _ in items:
+            if build_id not in old_by_build:
+                old_by_build[build_id] = _safe_list_entries(sw2, ftp, f"{REMOTE_RUNS_OLD_ROOT}/{build_id}")
+
+    normal, colliding = [], []
+    for item in items:
+        build_id, session, _, _ = item
+        existing = old_by_build.get(build_id)
+        if existing is not None and session in existing:
+            colliding.append(item)
+        else:
+            normal.append(item)
+    return normal, colliding
+
+
+def _remaining_unarchived_items(
+    sw2,
+    items: list[tuple[str, str, str, Path]],
+    error_text: str,
+    host: str,
+    port: int,
+    timeout: float,
+) -> list[tuple[str, str, str, Path]]:
+    try:
+        with sw2.ftp_connect(host, port, timeout) as ftp:
+            live_by_build = {
+                bid: set(list_remote_sessions(ftp, bid))
+                for bid in {b for b, _, _, _ in items}
+            }
+        return [item for item in items if item[1] in live_by_build.get(item[0], set())]
+    except (ftplib.error_perm, OSError, EOFError, AttributeError):
+        matched = [
+            item for item in items
+            if f"{REMOTE_RUNS_OLD_ROOT}/{item[0]}/{item[1]}" in error_text
+        ]
+        return matched if matched else list(items)
+
+
 def recoger(
     meta: dict,
     specs: list[NroSpec],
@@ -946,7 +1085,7 @@ def recoger(
     sw2 = load_sw2_ftp()
     pre_sessions: dict[str, list[str]] = meta.get("pre_sessions", {})
     collected_dirs: list[Path] = []
-    archive_items: list[str] = []
+    archive_records: list[tuple[str, str, str, Path]] = []
     seen_builds: list[str] = []
 
     with sw2.ftp_connect(host, port, timeout) as ftp:
@@ -969,14 +1108,31 @@ def recoger(
             manifest_dst = out_dir / f"manifest-{build_id}-{session}.sha256.json"
             if manifest_src.is_file():
                 shutil.copy2(manifest_src, manifest_dst)
-                archive_items.append(f"{REMOTE_RUNS_ROOT}/{build_id}/{session}={manifest_dst}")
+                archive_records.append((build_id, session, f"{REMOTE_RUNS_ROOT}/{build_id}/{session}", manifest_dst))
             collected_dirs.append(out_dir / build_id / session)
 
-    if archivar and archive_items:
-        arch_args = ["archive-batch", "--finished", "--receipt", str(out_dir / "archive-receipt.json")]
-        for item in archive_items:
-            arch_args.extend(["--item", item])
-        run_sw2_ftp(arch_args, host, port, timeout)
+    if archivar and archive_records:
+        batch_items, colliding_items = _partition_archive_items(sw2, archive_records, host, port, timeout)
+        if batch_items:
+            arch_args = ["archive-batch", "--finished", "--receipt", str(out_dir / "archive-receipt.json")]
+            for _, _, remote, manifest_dst in batch_items:
+                arch_args.extend(["--item", f"{remote}={manifest_dst}"])
+            try:
+                run_sw2_ftp(arch_args, host, port, timeout)
+            except RuntimeError as exc:
+                if "Archive destination already exists" not in str(exc):
+                    raise
+                colliding_items.extend(_remaining_unarchived_items(sw2, batch_items, str(exc), host, port, timeout))
+        if colliding_items:
+            _archive_colliding_runs(
+                sw2,
+                colliding_items,
+                meta.get("tanda") or out_dir.name,
+                out_dir / "archive-collision-receipt.json",
+                host,
+                port,
+                timeout,
+            )
         archived_builds = [bid for bid in seen_builds if remote_by_build.get(bid)]
         if archived_builds:
             run_sw2_ftp(

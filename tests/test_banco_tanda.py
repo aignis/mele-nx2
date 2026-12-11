@@ -2,6 +2,7 @@
 """Tests unitarios en host para tools/banco/tanda.py (datos sinteticos + PPM P6)."""
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import tempfile
@@ -773,6 +774,172 @@ class TestBancoTanda(unittest.TestCase):
             self.assertEqual(res["hung_builds"], [])
             self.assertEqual(res["recovered_builds"], [specs[0].build_id])
             self.assertEqual(res["recoveries"][0]["method"], "kill_cmd")
+
+    def test_recoger_archivar_resuelve_colision_con_sufijo_unico(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            nro_ctrl = tmp_path / "ctrl-ME1.nro"
+            nro_cand = tmp_path / "cand-ME1.nro"
+            bid_ctrl = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            bid_cand = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            make_fake_nro(nro_ctrl, bid_ctrl)
+            make_fake_nro(nro_cand, bid_cand)
+            specs = tanda.inspect_nros([nro_ctrl, nro_cand], "tanda")
+            out_dir = tmp_path / "out"
+            session = "15a149b971a5853c9673add1031d9a51"
+            meta = {"tanda": "p115 tanda2", "pre_sessions": {}}
+
+            sw2 = tanda.load_sw2_ftp()
+            renames: list[tuple[str, str]] = []
+            ftp_calls: list[list[str]] = []
+
+            class FakeFTP:
+                port = 5000
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_a):
+                    return False
+
+                def cwd(self, _path):
+                    return None
+
+                def mkd(self, _path):
+                    return None
+
+                def rename(self, src, dst):
+                    renames.append((src, dst))
+
+            def fake_list_entries(_ftp, remote_dir):
+                if remote_dir == f"/me1/runs-old/{bid_ctrl}":
+                    return [session, f"{session}-p115-tanda2-1"]
+                if remote_dir == f"/me1/runs-old/{bid_cand}":
+                    return []
+                return []
+
+            def fake_list_sessions(_ftp, bid):
+                if bid in (bid_ctrl, bid_cand):
+                    return [session]
+                return []
+
+            def fake_run_sw2(cli_args, _host, _port, _timeout):
+                ftp_calls.append(cli_args)
+                if cli_args[0] == "get":
+                    bid = cli_args[cli_args.index("--build") + 1]
+                    sess = cli_args[cli_args.index("--session") + 1]
+                    payload = f"{{\"build\":\"{bid}\"}}".encode("utf-8")
+                    local_file = out_dir / bid / sess / "session.json"
+                    local_file.parent.mkdir(parents=True, exist_ok=True)
+                    local_file.write_bytes(payload)
+                    (out_dir / "manifest.sha256.json").write_text(
+                        json.dumps({
+                            "complete": True,
+                            "local_dir": str(out_dir),
+                            "files": [{
+                                "remote": f"/me1/runs/{bid}/{sess}/session.json",
+                                "local": str(local_file),
+                                "bytes": len(payload),
+                                "sha256": hashlib.sha256(payload).hexdigest(),
+                                "complete": True,
+                                "verified": True,
+                            }],
+                        }),
+                        encoding="utf-8",
+                    )
+                return None
+
+            with (
+                mock.patch.object(sw2, "ftp_connect", return_value=FakeFTP()),
+                mock.patch.object(sw2, "list_entries", side_effect=fake_list_entries),
+                mock.patch.object(sw2, "verify_inventory") as verify_mock,
+                mock.patch.object(sw2, "mkdir_components"),
+                mock.patch.object(sw2, "cwd_components"),
+                mock.patch.object(tanda, "list_remote_sessions", side_effect=fake_list_sessions),
+                mock.patch.object(tanda, "run_sw2_ftp", side_effect=fake_run_sw2),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                tanda.recoger(meta, specs, out_dir, "127.0.0.1", 5000, 5.0, archivar=True)
+
+            batch_calls = [c for c in ftp_calls if c[0] == "archive-batch"]
+            self.assertEqual(len(batch_calls), 1)
+            self.assertIn(f"/me1/runs/{bid_cand}/{session}=", " ".join(batch_calls[0]))
+            self.assertNotIn(f"/me1/runs/{bid_ctrl}/{session}=", " ".join(batch_calls[0]))
+
+            verify_mock.assert_called_once()
+            self.assertEqual(renames, [(session, f"/me1/runs-old/{bid_ctrl}/{session}-p115-tanda2-2")])
+            receipt = json.loads((out_dir / "archive-collision-receipt.json").read_text(encoding="utf-8"))
+            self.assertTrue(receipt["complete"])
+            self.assertEqual(receipt["runs"][0]["destination"], f"/me1/runs-old/{bid_ctrl}/{session}-p115-tanda2-2")
+            self.assertTrue(any(c[0] == "rmd-empty" for c in ftp_calls))
+
+    def test_recoger_archivar_fallback_si_archive_batch_colisiona(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            nro = tmp_path / "ctrl-ME1.nro"
+            bid = "cccccccccccccccccccccccccccccccc"
+            make_fake_nro(nro, bid)
+            specs = tanda.inspect_nros([nro], "humo")
+            out_dir = tmp_path / "out"
+            session = "deadbeef00000001deadbeef00000001"
+            meta = {"tanda": "p116", "pre_sessions": {}}
+
+            sw2 = tanda.load_sw2_ftp()
+            renames: list[tuple[str, str]] = []
+            ftp_calls: list[list[str]] = []
+
+            class FakeFTP:
+                port = 5000
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_a):
+                    return False
+
+                def rename(self, src, dst):
+                    renames.append((src, dst))
+
+            def fake_run_sw2(cli_args, _host, _port, _timeout):
+                ftp_calls.append(cli_args)
+                if cli_args[0] == "get":
+                    payload = b'{"ok":true}'
+                    local_file = out_dir / bid / session / "session.json"
+                    local_file.parent.mkdir(parents=True, exist_ok=True)
+                    local_file.write_bytes(payload)
+                    (out_dir / "manifest.sha256.json").write_text(
+                        json.dumps({
+                            "complete": True,
+                            "local_dir": str(out_dir),
+                            "files": [{
+                                "remote": f"/me1/runs/{bid}/{session}/session.json",
+                                "local": str(local_file),
+                                "bytes": len(payload),
+                                "sha256": hashlib.sha256(payload).hexdigest(),
+                                "complete": True,
+                                "verified": True,
+                            }],
+                        }),
+                        encoding="utf-8",
+                    )
+                elif cli_args[0] == "archive-batch":
+                    raise RuntimeError(f"sw2_ftp archive-batch fallo: Archive destination already exists: /me1/runs-old/{bid}/{session}")
+                return None
+
+            with (
+                mock.patch.object(sw2, "ftp_connect", return_value=FakeFTP()),
+                mock.patch.object(sw2, "list_entries", side_effect=AttributeError("no list_entries")),
+                mock.patch.object(sw2, "verify_inventory"),
+                mock.patch.object(sw2, "mkdir_components"),
+                mock.patch.object(sw2, "cwd_components"),
+                mock.patch.object(tanda, "list_remote_sessions", return_value=[session]),
+                mock.patch.object(tanda, "run_sw2_ftp", side_effect=fake_run_sw2),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                tanda.recoger(meta, specs, out_dir, "127.0.0.1", 5000, 5.0, archivar=True)
+
+            self.assertEqual(renames, [(session, f"/me1/runs-old/{bid}/{session}-p116-1")])
+            self.assertTrue(any(c[0] == "rmd-empty" for c in ftp_calls))
 
 
 if __name__ == "__main__":
