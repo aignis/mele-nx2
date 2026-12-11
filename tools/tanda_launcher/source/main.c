@@ -17,14 +17,48 @@
 #define LISTA_PATH TANDA_DIR "/lista.txt"
 #define ESTADO_PATH TANDA_DIR "/estado.txt"
 #define RESUMEN_PATH TANDA_DIR "/resumen.txt"
+#define GO_FLAG_PATH TANDA_DIR "/go.flag"
 #define DEFAULT_SELF_PATH "/switch/tanda_launcher.nro"
 
 #define MAX_NROS 64
 #define MAX_PATH_LEN 512
+#define MAX_ARGS_LEN 512
 #define CANCEL_WINDOW_NS (2000ULL * 1000ULL * 1000ULL)
+#define GO_POLL_INTERVAL_NS (30ULL * 1000ULL * 1000ULL * 1000ULL)
 #define POLL_SLEEP_NS 16000000LL
 
-static char g_nros[MAX_NROS][MAX_PATH_LEN];
+typedef struct {
+    char nro_path[MAX_PATH_LEN];
+    char extra_args[MAX_ARGS_LEN];
+} TandaEntry;
+
+static TandaEntry g_entries[MAX_NROS];
+static bool g_has_console = false;
+
+static void ui_printf(const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    if (g_has_console) {
+        vprintf(fmt, ap);
+    } else {
+        vfprintf(stderr, fmt, ap);
+    }
+    va_end(ap);
+}
+
+static void ui_clear(void) {
+    if (g_has_console) {
+        printf("\x1b[2J\x1b[H");
+    }
+}
+
+static void ui_flush(void) {
+    if (g_has_console) {
+        consoleUpdate(NULL);
+    } else {
+        fflush(stderr);
+    }
+}
 
 static u64 now_ns(void) {
     return armTicksToNs(armGetSystemTick());
@@ -52,22 +86,34 @@ static void log_resumen(const char *mode, const char *fmt, ...) {
     fclose(f);
 }
 
-/* Load NRO paths from lista.txt, ignoring empty lines and '#' comments. */
-static int load_lista(const char *path, char items[][MAX_PATH_LEN], int max_items) {
+/* Load NRO paths and optional extra arguments from lista.txt. */
+static int load_lista(const char *path, TandaEntry *items, int max_items) {
     FILE *f = fopen(path, "r");
     if (!f) return -1;
 
-    char line[MAX_PATH_LEN + 64];
+    char line[MAX_PATH_LEN + MAX_ARGS_LEN + 64];
     int count = 0;
     while (fgets(line, sizeof(line), f)) {
         char *p = trim_line(line);
         if (*p == '\0' || *p == '#') continue;
         if (count >= max_items) break;
-        if (strlen(p) >= MAX_PATH_LEN) {
+
+        char *ws = p;
+        while (*ws && !isspace((unsigned char)*ws)) ws++;
+        const size_t path_len = (size_t)(ws - p);
+        if (path_len == 0 || path_len >= MAX_PATH_LEN) {
             fclose(f);
             return -2;
         }
-        snprintf(items[count], MAX_PATH_LEN, "%s", p);
+        memcpy(items[count].nro_path, p, path_len);
+        items[count].nro_path[path_len] = '\0';
+
+        while (*ws && isspace((unsigned char)*ws)) ws++;
+        if (strlen(ws) >= MAX_ARGS_LEN) {
+            fclose(f);
+            return -2;
+        }
+        snprintf(items[count].extra_args, MAX_ARGS_LEN, "%s", ws);
         count++;
     }
     fclose(f);
@@ -115,7 +161,7 @@ static bool wait_cancel_window(PadState *pad, u64 window_ns) {
         if (down & (HidNpadButton_B | HidNpadButton_Plus)) {
             return true;
         }
-        consoleUpdate(NULL);
+        ui_flush();
         if ((now_ns() - start) >= window_ns) {
             return false;
         }
@@ -126,15 +172,50 @@ static bool wait_cancel_window(PadState *pad, u64 window_ns) {
 
 /* Wait until the user presses + or B to exit cleanly. */
 static void wait_exit_button(PadState *pad) {
-    consoleUpdate(NULL);
+    ui_flush();
     while (appletMainLoop()) {
         padUpdate(pad);
         if (padGetButtonsDown(pad) & (HidNpadButton_Plus | HidNpadButton_B)) {
             break;
         }
-        consoleUpdate(NULL);
+        ui_flush();
         svcSleepThread(POLL_SLEEP_NS);
     }
+}
+
+/* Poll pad every ~16 ms (B/+ exits) and go.flag on entry and every 30 s. */
+static bool wait_for_go_flag(PadState *pad, const char *status_line) {
+    struct stat st;
+    if (stat(GO_FLAG_PATH, &st) == 0) {
+        remove(GO_FLAG_PATH);
+        return true;
+    }
+
+    ui_clear();
+    if (status_line && status_line[0]) {
+        ui_printf("%s\n\n", status_line);
+    }
+    ui_printf("ESPERANDO TANDA REMOTA... check cada 30 s. Pulsa B o + para salir\n");
+    ui_flush();
+
+    u64 last_check = now_ns();
+    while (appletMainLoop()) {
+        padUpdate(pad);
+        if (padGetButtonsDown(pad) & (HidNpadButton_B | HidNpadButton_Plus)) {
+            return false;
+        }
+        const u64 now = now_ns();
+        if ((now - last_check) >= GO_POLL_INTERVAL_NS) {
+            last_check = now;
+            if (stat(GO_FLAG_PATH, &st) == 0) {
+                remove(GO_FLAG_PATH);
+                return true;
+            }
+        }
+        ui_flush();
+        svcSleepThread(POLL_SLEEP_NS);
+    }
+    return false;
 }
 
 static bool has_next_arg(int argc, char **argv) {
@@ -147,7 +228,8 @@ static bool has_next_arg(int argc, char **argv) {
 }
 
 int main(int argc, char **argv) {
-    consoleInit(NULL);
+    PrintConsole *con = consoleInit(NULL);
+    g_has_console = (con != NULL && con->consoleInitialised);
     padConfigureInput(1, HidNpadStyleSet_NpadStandard);
     PadState pad;
     padInitializeDefault(&pad);
@@ -162,97 +244,109 @@ int main(int argc, char **argv) {
     mkdir("/switch", 0777);
     mkdir(TANDA_DIR, 0777);
 
-    const bool resume_next = has_next_arg(argc, argv);
-    const int count = load_lista(LISTA_PATH, g_nros, MAX_NROS);
-    if (count < 0) {
-        const char *why = (count == -2) ? "ruta demasiado larga en lista.txt" : "no se pudo abrir " LISTA_PATH;
-        log_resumen(resume_next ? "a" : "w", "ERROR %s\n", why);
-        printf("tanda_launcher: %s\nPulsa + o B para salir.\n", why);
-        wait_exit_button(&pad);
-        consoleExit(NULL);
-        return 1;
-    }
-    if (count == 0) {
-        log_resumen(resume_next ? "a" : "w", "ERROR lista vacia (%s)\n", LISTA_PATH);
-        printf("tanda_launcher: lista vacia en %s\nPulsa + o B para salir.\n", LISTA_PATH);
-        wait_exit_button(&pad);
-        consoleExit(NULL);
-        return 1;
-    }
+    bool need_wait = !has_next_arg(argc, argv);
+    bool from_go_flag = false;
+    char wait_msg[MAX_PATH_LEN + 128] = "";
 
-    int idx = 0;
-    if (!resume_next) {
-        log_resumen("w", "INICIO total=%d self=%s\n", count, self_path);
-    } else {
-        const int prev = read_estado_index(ESTADO_PATH);
-        if (prev >= 0 && prev < count) {
-            const Result last_rc = envGetLastLoadResult();
-            log_resumen("a", "DONE [%d/%d] %s last_rc=0x%x\n",
-                        prev + 1, count, g_nros[prev], last_rc);
-            idx = prev + 1;
-        } else {
-            log_resumen("a", "WARN --next sin estado previo valido (prev=%d); inicio en 0\n", prev);
-            idx = 0;
+    for (;;) {
+        if (need_wait) {
+            if (!wait_for_go_flag(&pad, wait_msg)) {
+                break;
+            }
+            from_go_flag = true;
         }
-    }
+        need_wait = true;
 
-    if (idx >= count) {
-        write_estado(ESTADO_PATH, count, "", "COMPLETED");
-        log_resumen("a", "TANDA_COMPLETADA total=%d\n", count);
-        printf("TANDA_COMPLETADA (%d/%d).\nPulsa + o B para salir.\n", count, count);
-        wait_exit_button(&pad);
-        consoleExit(NULL);
+        const int count = load_lista(LISTA_PATH, g_entries, MAX_NROS);
+        if (count <= 0) {
+            const char *why = (count == -2) ? "ruta/args demasiado largos en lista.txt"
+                            : (count == 0) ? "lista vacia (" LISTA_PATH ")"
+                                           : "no se pudo abrir " LISTA_PATH;
+            log_resumen(from_go_flag ? "w" : "a", "ERROR %s\n", why);
+            snprintf(wait_msg, sizeof(wait_msg), "tanda_launcher: %s", why);
+            continue;
+        }
+
+        int idx = 0;
+        if (from_go_flag) {
+            log_resumen("w", "INICIO total=%d self=%s\n", count, self_path);
+        } else {
+            const int prev = read_estado_index(ESTADO_PATH);
+            if (prev >= 0 && prev < count) {
+                const Result last_rc = envGetLastLoadResult();
+                log_resumen("a", "DONE [%d/%d] %s last_rc=0x%x\n",
+                            prev + 1, count, g_entries[prev].nro_path, last_rc);
+                idx = prev + 1;
+            } else {
+                log_resumen("a", "WARN --next sin estado previo valido (prev=%d); inicio en 0\n", prev);
+                idx = 0;
+            }
+            if (idx >= count) {
+                write_estado(ESTADO_PATH, count, "", "COMPLETED");
+                log_resumen("a", "TANDA_COMPLETADA total=%d\n", count);
+                snprintf(wait_msg, sizeof(wait_msg), "TANDA_COMPLETADA (%d/%d).", count, count);
+                continue;
+            }
+        }
+
+        const TandaEntry *entry = &g_entries[idx];
+        const char *nro_path = entry->nro_path;
+        ui_clear();
+        if (entry->extra_args[0]) {
+            ui_printf("[%d/%d] %s %s\n", idx + 1, count, nro_path, entry->extra_args);
+        } else {
+            ui_printf("[%d/%d] %s\n", idx + 1, count, nro_path);
+        }
+        ui_printf("Lanzando en 2 s... Pulsa B o + para cancelar.\n");
+        ui_flush();
+
+        if (wait_cancel_window(&pad, CANCEL_WINDOW_NS)) {
+            write_estado(ESTADO_PATH, idx, nro_path, "CANCELED");
+            log_resumen("a", "CANCELED [%d/%d] %s\n", idx + 1, count, nro_path);
+            ui_printf("\nCancelado por el usuario.\nPulsa + o B para salir.\n");
+            wait_exit_button(&pad);
+            break;
+        }
+
+        if (!envHasNextLoad()) {
+            write_estado(ESTADO_PATH, idx, nro_path, "ERROR_NO_NEXTLOAD");
+            log_resumen("a", "ERROR [%d/%d] %s envHasNextLoad=false\n", idx + 1, count, nro_path);
+            snprintf(wait_msg, sizeof(wait_msg), "ERROR: envHasNextLoad() devolvio false.");
+            continue;
+        }
+
+        char next_args[MAX_PATH_LEN * 2 + MAX_ARGS_LEN + 64];
+        const char *sep = entry->extra_args[0] ? " " : "";
+        const int n = snprintf(next_args, sizeof(next_args),
+                               "\"%s\" --tanda-return \"%s\"%s%s",
+                               nro_path, self_path, sep, entry->extra_args);
+        if (n < 0 || (size_t)n >= sizeof(next_args)) {
+            write_estado(ESTADO_PATH, idx, nro_path, "ERROR_ARGS_TOO_LONG");
+            log_resumen("a", "ERROR [%d/%d] %s argumentos demasiado largos\n", idx + 1, count, nro_path);
+            snprintf(wait_msg, sizeof(wait_msg), "ERROR: argumentos demasiado largos para envSetNextLoad.");
+            continue;
+        }
+
+        write_estado(ESTADO_PATH, idx, nro_path, "RUNNING");
+        log_resumen("a", "LAUNCH [%d/%d] %s%s%s\n",
+                    idx + 1, count, nro_path, sep, entry->extra_args);
+
+        const Result rc = envSetNextLoad(nro_path, next_args);
+        if (R_FAILED(rc)) {
+            write_estado(ESTADO_PATH, idx, nro_path, "ERROR_SET_NEXTLOAD");
+            log_resumen("a", "ERROR [%d/%d] %s envSetNextLoad rc=0x%x\n", idx + 1, count, nro_path, rc);
+            snprintf(wait_msg, sizeof(wait_msg), "ERROR: envSetNextLoad fallo (rc=0x%x).", rc);
+            continue;
+        }
+
+        if (g_has_console) {
+            consoleExit(NULL);
+        }
         return 0;
     }
 
-    const char *nro_path = g_nros[idx];
-    printf("[%d/%d] %s\n", idx + 1, count, nro_path);
-    printf("Lanzando en 2 s... Pulsa B o + para cancelar.\n");
-    consoleUpdate(NULL);
-
-    if (wait_cancel_window(&pad, CANCEL_WINDOW_NS)) {
-        write_estado(ESTADO_PATH, idx, nro_path, "CANCELED");
-        log_resumen("a", "CANCELED [%d/%d] %s\n", idx + 1, count, nro_path);
-        printf("\nCancelado por el usuario.\nPulsa + o B para salir.\n");
-        wait_exit_button(&pad);
+    if (g_has_console) {
         consoleExit(NULL);
-        return 0;
     }
-
-    if (!envHasNextLoad()) {
-        write_estado(ESTADO_PATH, idx, nro_path, "ERROR_NO_NEXTLOAD");
-        log_resumen("a", "ERROR [%d/%d] %s envHasNextLoad=false\n", idx + 1, count, nro_path);
-        printf("ERROR: envHasNextLoad() devolvio false.\nPulsa + o B para salir.\n");
-        wait_exit_button(&pad);
-        consoleExit(NULL);
-        return 1;
-    }
-
-    char next_args[MAX_PATH_LEN * 2 + 32];
-    const int n = snprintf(next_args, sizeof(next_args),
-                           "\"%s\" --tanda-return \"%s\"", nro_path, self_path);
-    if (n < 0 || (size_t)n >= sizeof(next_args)) {
-        write_estado(ESTADO_PATH, idx, nro_path, "ERROR_ARGS_TOO_LONG");
-        log_resumen("a", "ERROR [%d/%d] %s argumentos demasiado largos\n", idx + 1, count, nro_path);
-        printf("ERROR: argumentos demasiado largos para envSetNextLoad.\nPulsa + o B para salir.\n");
-        wait_exit_button(&pad);
-        consoleExit(NULL);
-        return 1;
-    }
-
-    write_estado(ESTADO_PATH, idx, nro_path, "RUNNING");
-    log_resumen("a", "LAUNCH [%d/%d] %s\n", idx + 1, count, nro_path);
-
-    const Result rc = envSetNextLoad(nro_path, next_args);
-    if (R_FAILED(rc)) {
-        write_estado(ESTADO_PATH, idx, nro_path, "ERROR_SET_NEXTLOAD");
-        log_resumen("a", "ERROR [%d/%d] %s envSetNextLoad rc=0x%x\n", idx + 1, count, nro_path, rc);
-        printf("ERROR: envSetNextLoad fallo (rc=0x%x).\nPulsa + o B para salir.\n", rc);
-        wait_exit_button(&pad);
-        consoleExit(NULL);
-        return 1;
-    }
-
-    consoleExit(NULL);
     return 0;
 }
