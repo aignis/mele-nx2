@@ -6,19 +6,18 @@
 #include <mutex>
 #include <algorithm>
 #ifndef T8_INVAL_QUEUE_LARGE
-#define T8_INVAL_QUEUE_LARGE 0
+#define T8_INVAL_QUEUE_LARGE 1
+#endif
+#ifndef T8_INVAL_QUEUE_CAP
+#define T8_INVAL_QUEUE_CAP (T8_INVAL_QUEUE_LARGE ? 4096 : 64)
 #endif
 #ifndef T8_INVAL_DIAG
 #define T8_INVAL_DIAG 0
 #endif
-#if T8_INVAL_QUEUE_LARGE && !T8_INVAL_DIAG
-#undef T8_INVAL_DIAG
-#define T8_INVAL_DIAG 1
-#endif
 namespace T8 {
 class InvalidationQueue {
 public:
- static constexpr size_t kCapacity = T8_INVAL_QUEUE_LARGE ? 4096 : 64;
+ static constexpr size_t kCapacity = T8_INVAL_QUEUE_CAP;
  struct Range { uint64_t begin,end; };
  struct Batch { std::array<Range,kCapacity> ranges{}; size_t count=0; bool failed=false; };
  enum class State { Accepted, Full, Invalid, Closed };
@@ -31,6 +30,7 @@ public:
   uint64_t overflow_ns=0;
   uint64_t takes=0;
   uint64_t take_ranges=0;
+  uint64_t max_depth=0;
  };
  void RecordOverflowNs(uint64_t ns) noexcept { diag_overflow_ns.fetch_add(ns, std::memory_order_relaxed); }
  Diag DiagSnapshot() const noexcept {
@@ -41,6 +41,7 @@ public:
    diag_overflow_ns.load(std::memory_order_relaxed),
    diag_takes.load(std::memory_order_relaxed),
    diag_take_ranges.load(std::memory_order_relaxed),
+   diag_max_depth.load(std::memory_order_relaxed),
   };
  }
 #endif
@@ -71,7 +72,14 @@ public:
 #endif
    return {State::Full,session};
   }
-  pending.ranges[pending.count++]=r;return {State::Accepted,session};
+  pending.ranges[pending.count++]=r;
+#if T8_INVAL_DIAG
+  const uint64_t cur_depth=static_cast<uint64_t>(pending.count);
+  if(cur_depth>diag_max_depth.load(std::memory_order_relaxed)) {
+   diag_max_depth.store(cur_depth, std::memory_order_relaxed);
+  }
+#endif
+  return {State::Accepted,session};
  }
  void TakeInto(Batch& out, bool close=false) {
   std::lock_guard lock(mutex);
@@ -121,7 +129,7 @@ public:
 private:
  std::mutex mutex; Batch pending{}; uint64_t lower=0,upper=0,session=0;bool accepting=false,failed=false;
 #if T8_INVAL_DIAG
- std::atomic<uint64_t> diag_calls{0},diag_merged{0},diag_full{0},diag_overflow_ns{0},diag_takes{0},diag_take_ranges{0};
+ std::atomic<uint64_t> diag_calls{0},diag_merged{0},diag_full{0},diag_overflow_ns{0},diag_takes{0},diag_take_ranges{0},diag_max_depth{0};
 #endif
 };
 }

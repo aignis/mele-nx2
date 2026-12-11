@@ -48,6 +48,13 @@ static inline uint64_t present_frame() { return 0; }
 #define PRESENT_TRACE(name, a, b, c, d) ((void)0)
 #endif
 
+#ifndef T8_TILER_PCACHE
+#define T8_TILER_PCACHE 0
+#endif
+#if T8_TILER_PCACHE
+#include "t8_shared_pcache.h"
+#endif
+
 namespace VideoCore {
 
 struct TilingInfo {
@@ -256,8 +263,13 @@ vk::Pipeline TileManager::GetTilingPipeline(const ImageInfo& info, bool is_tiler
         lift_terminal_values("t3728_thin1d8_pipeline_enter", pl_id, module_handle, layout_handle,
                              0);
     }
+#if T8_TILER_PCACHE
+    const vk::PipelineCache pcache = Vulkan::GetSharedPipelineCache(device);
+#else
+    const vk::PipelineCache pcache = VK_NULL_HANDLE;
+#endif
     auto [result, pipeline] =
-        device.createComputePipelineUnique(VK_NULL_HANDLE, compute_pipeline_ci);
+        device.createComputePipelineUnique(pcache, compute_pipeline_ci);
     if (trace_thin1d8) {
         const uint64_t pipeline_handle = static_cast<uint64_t>(
             reinterpret_cast<uintptr_t>(static_cast<VkPipeline>(*pipeline)));

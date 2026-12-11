@@ -11,6 +11,13 @@
 #include "video_core/host_shaders/fs_tri_vert.h"
 #include "video_core/host_shaders/ms_image_blit_frag.h"
 
+#ifndef T8_TILER_PCACHE
+#define T8_TILER_PCACHE 0
+#endif
+#if T8_TILER_PCACHE
+#include "t8_shared_pcache.h"
+#endif
+
 namespace VideoCore {
 
 static vk::SampleCountFlagBits ToSampleCount(u32 num_samples) {
@@ -347,8 +354,13 @@ void BlitHelper::CreateColorToMSDepthPipeline(const MsPipelineKey& key) {
         .layout = *single_texture_pl_layout,
     };
 
+#if T8_TILER_PCACHE
+    const vk::PipelineCache ms_depth_pcache = Vulkan::GetSharedPipelineCache(instance.GetDevice());
+#else
+    const vk::PipelineCache ms_depth_pcache = VK_NULL_HANDLE;
+#endif
     auto [pipeline_result, pipeline] =
-        instance.GetDevice().createGraphicsPipelineUnique(VK_NULL_HANDLE, pipeline_info);
+        instance.GetDevice().createGraphicsPipelineUnique(ms_depth_pcache, pipeline_info);
     ASSERT_MSG(pipeline_result == vk::Result::eSuccess, "Failed to create graphics pipeline: {}",
                vk::to_string(pipeline_result));
     Vulkan::SetObjectName(instance.GetDevice(), *pipeline, "Color to MS Depth {}", key.num_samples);
@@ -425,8 +437,13 @@ void BlitHelper::CreateMsCopyPipeline(const MsPipelineKey& key) {
         .layout = *single_texture_pl_layout,
     };
 
+#if T8_TILER_PCACHE
+    const vk::PipelineCache ms_copy_pcache = Vulkan::GetSharedPipelineCache(instance.GetDevice());
+#else
+    const vk::PipelineCache ms_copy_pcache = VK_NULL_HANDLE;
+#endif
     auto [pipeline_result, pipeline] =
-        instance.GetDevice().createGraphicsPipelineUnique(VK_NULL_HANDLE, pipeline_info);
+        instance.GetDevice().createGraphicsPipelineUnique(ms_copy_pcache, pipeline_info);
     ASSERT_MSG(pipeline_result == vk::Result::eSuccess, "Failed to create graphics pipeline: {}",
                vk::to_string(pipeline_result));
     Vulkan::SetObjectName(instance.GetDevice(), *pipeline, "Non MS Image to MS Image {}",

@@ -14,6 +14,40 @@ extern "C" void t33_compute(uint64_t);
 #include "t8_build_cache.h"
 #include "t521_vkpc_save.h"
 #include "t3985_slow_frames.h"
+#include "t8_shared_pcache.h"
+#include <mutex>
+
+namespace Vulkan {
+namespace {
+std::mutex g_shared_pcache_mutex;
+VkDevice g_shared_pcache_device = VK_NULL_HANDLE;
+VkPipelineCache g_shared_pcache_handle = VK_NULL_HANDLE;
+
+void RegisterSharedPipelineCache(vk::Device device, vk::PipelineCache cache) noexcept {
+    std::scoped_lock lock{g_shared_pcache_mutex};
+    g_shared_pcache_device = static_cast<VkDevice>(device);
+    g_shared_pcache_handle = static_cast<VkPipelineCache>(cache);
+}
+
+void UnregisterSharedPipelineCache(vk::Device device, vk::PipelineCache cache) noexcept {
+    std::scoped_lock lock{g_shared_pcache_mutex};
+    if (g_shared_pcache_device == static_cast<VkDevice>(device) &&
+        g_shared_pcache_handle == static_cast<VkPipelineCache>(cache)) {
+        g_shared_pcache_device = VK_NULL_HANDLE;
+        g_shared_pcache_handle = VK_NULL_HANDLE;
+    }
+}
+} // namespace
+
+vk::PipelineCache GetSharedPipelineCache(vk::Device device) noexcept {
+    std::scoped_lock lock{g_shared_pcache_mutex};
+    if (g_shared_pcache_device == static_cast<VkDevice>(device)) {
+        return vk::PipelineCache{g_shared_pcache_handle};
+    }
+    return VK_NULL_HANDLE;
+}
+} // namespace Vulkan
+
 #if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
 #include <cstdio>
 #include <cstdlib>
@@ -388,11 +422,14 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
     ASSERT_MSG(cache_result == vk::Result::eSuccess, "Failed to create pipeline cache: {}",
                vk::to_string(cache_result));
     pipeline_cache = std::move(cache);
+    RegisterSharedPipelineCache(instance.GetDevice(), *pipeline_cache);
 
     WarmUp();
 }
 
-PipelineCache::~PipelineCache() = default;
+PipelineCache::~PipelineCache() {
+    UnregisterSharedPipelineCache(instance.GetDevice(), *pipeline_cache);
+}
 
 const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     T8_CP_PROF_SCOPE(PipelineCache_GetGraphicsPipeline);
@@ -1198,9 +1235,12 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
     ASSERT_MSG(cache_result == vk::Result::eSuccess, "Failed to create pipeline cache: {}",
                vk::to_string(cache_result));
     pipeline_cache = std::move(cache);
+    RegisterSharedPipelineCache(instance.GetDevice(), *pipeline_cache);
 }
 
-PipelineCache::~PipelineCache() = default;
+PipelineCache::~PipelineCache() {
+    UnregisterSharedPipelineCache(instance.GetDevice(), *pipeline_cache);
+}
 
 const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
     T8_CP_PROF_SCOPE(PipelineCache_GetGraphicsPipeline);

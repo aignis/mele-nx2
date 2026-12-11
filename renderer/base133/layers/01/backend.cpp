@@ -1005,7 +1005,7 @@ static void emit_inval_queue_summary_once() {
  const double overflow_ms = static_cast<double>(s.overflow_ns) / 1e6;
  int n = std::snprintf(
      line, sizeof(line),
-     "build=%s run=%s INVAL_QUEUE cap=%zu large=%d calls=%llu merged=%llu full=%llu overflow_ns=%llu overflow_ms=%.3f takes=%llu take_ranges=%llu\n",
+     "build=%s run=%s INVAL_QUEUE cap=%zu large=%d calls=%llu merged=%llu full=%llu overflow_ns=%llu overflow_ms=%.3f takes=%llu take_ranges=%llu max_depth=%llu\n",
      build ? build : "unknown", run ? run : "unknown",
      T8::InvalidationQueue::kCapacity, T8_INVAL_QUEUE_LARGE ? 1 : 0,
      static_cast<unsigned long long>(s.calls),
@@ -1014,7 +1014,8 @@ static void emit_inval_queue_summary_once() {
      static_cast<unsigned long long>(s.overflow_ns),
      overflow_ms,
      static_cast<unsigned long long>(s.takes),
-     static_cast<unsigned long long>(s.take_ranges));
+     static_cast<unsigned long long>(s.take_ranges),
+     static_cast<unsigned long long>(s.max_depth));
  if (n > 0 && static_cast<size_t>(n) < sizeof(line)) {
   std::fprintf(stderr, "%s", line);
   if (lift_session_append_profile) {
