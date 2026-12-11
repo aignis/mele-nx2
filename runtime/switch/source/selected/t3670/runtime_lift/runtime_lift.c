@@ -521,6 +521,35 @@ static Result fixed_cores_create_watchdog(Thread *t, ThreadFunc fn) {
 }
 #endif
 
+#if defined(LIFT_EXPERIMENT_DISPLAY_120HZ_VRR) && LIFT_EXPERIMENT_DISPLAY_120HZ_VRR
+/* 120 Hz / VRR handheld display rate policy (cpypwn/bloodborne-ounce, renderer/bridge/bb_switch_display_rate.c, GPL-2.0-or-later). */
+static void lift_display_rate_init(void) {
+    NWindow *nw = nwindowGetDefault();
+    if (!nw) {
+        mark("LIFT_DISPLAY_RATE nw=null");
+        return;
+    }
+    const Result set_rc = nwindowSetFrameRates(nw, 0, 0, true);
+    Vi2Display *display = NULL;
+    const Result get_rc = nwindowGetVi2Display(nw, &display);
+    char msg[160];
+    if (R_SUCCEEDED(get_rc) && display) {
+        u32 hz = 0;
+        bool vrr = false;
+        const Result query_rc = vi2QueryDisplayRefreshRate(display, &hz, &vrr);
+        snprintf(msg, sizeof msg,
+                 "LIFT_DISPLAY_RATE set_rc=0x%x query_rc=0x%x hz=%u vrr=%s",
+                 (unsigned)set_rc, (unsigned)query_rc,
+                 (unsigned)hz, vrr ? "on" : "off");
+    } else {
+        snprintf(msg, sizeof msg,
+                 "LIFT_DISPLAY_RATE set_rc=0x%x get_vi2_rc=0x%x display=%p",
+                 (unsigned)set_rc, (unsigned)get_rc, (void *)display);
+    }
+    mark(msg);
+}
+#endif
+
 int main(int argc, char **argv) {
     __atomic_store_n(&g_main_tid, tanda_cur_tid(), __ATOMIC_RELEASE);
     for (int i = 1; i < argc; i++) {
@@ -563,6 +592,9 @@ int main(int argc, char **argv) {
     int nx = lift_log_attach_nxlink();
     mark(nx ? "LIFT_NXLINK_OK (stdio -> PC, TCP 28771)" : "LIFT_NXLINK_FAIL (SD log only)");
     mark("LIFT_NO_CONSOLEINIT");
+#if defined(LIFT_EXPERIMENT_DISPLAY_120HZ_VRR) && LIFT_EXPERIMENT_DISPLAY_120HZ_VRR
+    lift_display_rate_init();
+#endif
     lift_fios_selfcheck();                                 /* directory rejection, see lift_fs_guard.c */
     PadState pad;
     mark("LIFT_PAD_BEGIN");
