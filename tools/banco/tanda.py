@@ -23,6 +23,11 @@ import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+
+try:
+    import plugin_ctl
+except ImportError:
+    from tools.banco import plugin_ctl
 from types import SimpleNamespace
 
 # ---------------------------------------------------------------------------
@@ -298,6 +303,96 @@ def backup_savedata(
     }
 
 
+def _collect_savedata_restore_items(backup_dir: Path, remote_root: str) -> list[tuple[Path, str]]:
+    """Lista pares (local_path, remote_path) a restaurar desde backup_dir."""
+    items: list[tuple[Path, str]] = []
+    manifest_path = backup_dir / "manifest.sha256.json"
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for entry in manifest.get("files") or []:
+            remote_f = entry.get("remote")
+            if not remote_f:
+                continue
+            rel = posixpath.relpath(remote_f, remote_root.rstrip("/") or "/")
+            candidate = backup_dir / Path(*rel.split("/")) if not rel.startswith("..") else None
+            local_f = candidate if (candidate is not None and candidate.is_file()) else Path(entry.get("local", ""))
+            if local_f.is_file():
+                items.append((local_f, remote_f))
+    if not items:
+        root_clean = remote_root.rstrip("/")
+        for local_f in sorted(p for p in backup_dir.rglob("*") if p.is_file() and p.name != "manifest.sha256.json"):
+            rel_posix = local_f.relative_to(backup_dir).as_posix()
+            items.append((local_f, f"{root_clean}/{rel_posix}"))
+    return items
+
+
+def restore_savedata(
+    backup_dir: Path,
+    host: str,
+    port: int,
+    timeout: float,
+    remote_root: str = REMOTE_SAVEDATA_ROOT,
+) -> dict:
+    """Restaura /me1/savedata desde el respaldo local antes de un run sin borrar nada."""
+    if not backup_dir.is_dir():
+        raise FileNotFoundError(f"Respaldo de savedata no encontrado: {backup_dir}")
+    items = _collect_savedata_restore_items(backup_dir, remote_root)
+    if not items:
+        print(f"Respaldo {backup_dir} sin ficheros; restauracion omitida.")
+        return {
+            "status": "empty",
+            "remote": remote_root,
+            "backup_dir": str(backup_dir),
+            "file_count": 0,
+            "total_bytes": 0,
+        }
+    total_bytes = 0
+    print(f"Restaurando {remote_root} desde {backup_dir} ({len(items)} ficheros)...")
+    for local_f, remote_f in items:
+        total_bytes += local_f.stat().st_size
+        run_sw2_ftp(["put", str(local_f), remote_f], host, port, timeout)
+    return {
+        "status": "ok",
+        "remote": remote_root,
+        "backup_dir": str(backup_dir),
+        "file_count": len(items),
+        "total_bytes": total_bytes,
+    }
+
+
+def _upload_tanda_run_files(
+    tmp_dir: Path,
+    lista_lines: list[str],
+    tanda_name: str,
+    host: str,
+    port: int,
+    timeout: float,
+    send_go_flag: bool,
+    go_extra: str = "",
+) -> None:
+    """Sube lista.txt, estado.txt, resumen.txt y opcionalmente go.flag para iniciar ejecucion."""
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    lista_local = tmp_dir / "lista.txt"
+    estado_local = tmp_dir / "estado.txt"
+    resumen_local = tmp_dir / "resumen.txt"
+    lista_local.write_text("\n".join(lista_lines) + "\n", encoding="utf-8")
+    estado_local.write_text("", encoding="utf-8")
+    resumen_local.write_text("", encoding="utf-8")
+
+    for local_f, remote_f in (
+        (lista_local, REMOTE_LISTA),
+        (estado_local, REMOTE_ESTADO),
+        (resumen_local, REMOTE_RESUMEN),
+    ):
+        run_sw2_ftp(["put", str(local_f), remote_f], host, port, timeout)
+
+    if send_go_flag:
+        go_local = tmp_dir / "go.flag"
+        suffix = f" {go_extra}" if go_extra else ""
+        go_local.write_text(f"tanda={tanda_name}{suffix}\n", encoding="utf-8")
+        run_sw2_ftp(["put", str(go_local), REMOTE_GO_FLAG], host, port, timeout)
+
+
 def preparar(
     tanda_name: str,
     specs: list[NroSpec],
@@ -310,6 +405,7 @@ def preparar(
     max_nros: int | None = DEFAULT_MAX_TANDA_NROS,
     send_go_flag: bool = True,
     backup_save: bool = True,
+    restore_save: bool = False,
 ) -> dict:
     """Respalda savedata, verifica/sube NROs, lista.txt, estado/resumen y go.flag."""
     sw2 = load_sw2_ftp()
@@ -343,24 +439,9 @@ def preparar(
             host, port, timeout,
         )
 
-    lista_local = tmp_dir / "lista.txt"
-    estado_local = tmp_dir / "estado.txt"
-    resumen_local = tmp_dir / "resumen.txt"
-    lista_local.write_text("\n".join(lista_lines) + "\n", encoding="utf-8")
-    estado_local.write_text("", encoding="utf-8")
-    resumen_local.write_text("", encoding="utf-8")
-
-    for local_f, remote_f in (
-        (lista_local, REMOTE_LISTA),
-        (estado_local, REMOTE_ESTADO),
-        (resumen_local, REMOTE_RESUMEN),
-    ):
-        run_sw2_ftp(["put", str(local_f), remote_f], host, port, timeout)
-
-    if send_go_flag:
-        go_local = tmp_dir / "go.flag"
-        go_local.write_text(f"tanda={tanda_name}\n", encoding="utf-8")
-        run_sw2_ftp(["put", str(go_local), REMOTE_GO_FLAG], host, port, timeout)
+    defer_per_run = restore_save and send_go_flag and save_backup.get("status") == "ok"
+    if not defer_per_run:
+        _upload_tanda_run_files(tmp_dir, lista_lines, tanda_name, host, port, timeout, send_go_flag)
 
     meta = {
         "tanda": tanda_name,
@@ -368,6 +449,7 @@ def preparar(
         "reps": 1 if modo == "humo" else reps,
         "max_nros": max_nros,
         "go_flag": send_go_flag,
+        "restore_save": bool(restore_save),
         "savedata_backup": save_backup,
         "lista": lista_lines,
         "pre_sessions": pre_sessions,
@@ -440,6 +522,26 @@ def _run_kill_hook(kill_cmd: str, spec: NroSpec | None, tanda_name: str) -> None
     subprocess.run(cmd, shell=True, check=False)
 
 
+def _run_plugin_recover(
+    host: str,
+    port: int,
+    timeout: float,
+    recover_seq: str = plugin_ctl.DEFAULT_RECOVER_SEQ,
+) -> bool:
+    """Comprueba ping del plugin kaiHEN y ejecuta kill-app + recuperacion."""
+    try:
+        pong = plugin_ctl.ping(host=host, port=port, timeout=timeout)
+        print(f"Plugin kaiHEN activo ({pong}); ejecutando kill-app y recuperacion...", file=sys.stderr)
+        kill_res = plugin_ctl.kill_app(host=host, port=port, timeout=timeout)
+        print(f"Plugin kill-app: {kill_res}", file=sys.stderr)
+        rec_res = plugin_ctl.recover_launcher(recover_seq, host=host, port=port, timeout=timeout)
+        print(f"Plugin recover-launcher: {rec_res}", file=sys.stderr)
+        return True
+    except (plugin_ctl.PluginCommandError, TimeoutError, OSError, ftplib.Error) as exc:
+        print(f"Plugin kaiHEN no responde o fallo en recuperacion: {exc}", file=sys.stderr)
+        return False
+
+
 def esperar(
     meta: dict,
     specs: list[NroSpec],
@@ -449,6 +551,8 @@ def esperar(
     poll_interval_s: float = POLL_INTERVAL_S,
     timeout_nro_s: float = DEFAULT_TIMEOUT_NRO_S,
     kill_cmd: str | None = None,
+    use_plugin_recover: bool = False,
+    recover_seq: str = plugin_ctl.DEFAULT_RECOVER_SEQ,
 ) -> dict:
     """Consulta /switch/tanda/resumen.txt cada poll_interval_s hasta fin o CUELGUE."""
     sw2 = load_sw2_ftp()
@@ -489,6 +593,11 @@ def esperar(
             if kill_cmd:
                 _run_kill_hook(kill_cmd, spec, meta["tanda"])
                 last_change = time.monotonic()
+            elif use_plugin_recover:
+                if _run_plugin_recover(host=host, port=port, timeout=timeout, recover_seq=recover_seq):
+                    last_change = time.monotonic()
+                else:
+                    return {"finished": False, "hung_builds": sorted(hung_builds), "progress": prog}
             else:
                 print(
                     "Sin --kill-cmd: se detiene la espera. Reinicia la consola o pasa --kill-cmd.",
@@ -497,6 +606,60 @@ def esperar(
                 return {"finished": False, "hung_builds": sorted(hung_builds), "progress": prog}
 
         time.sleep(poll_interval_s)
+
+
+def ejecutar_con_restore(
+    meta: dict,
+    specs: list[NroSpec],
+    out_dir: Path,
+    host: str,
+    port: int,
+    timeout: float,
+    poll_interval_s: float = POLL_INTERVAL_S,
+    timeout_run_s: float = DEFAULT_TIMEOUT_NRO_S,
+    kill_cmd: str | None = None,
+    use_plugin_recover: bool = False,
+    recover_seq: str = plugin_ctl.DEFAULT_RECOVER_SEQ,
+) -> dict:
+    """Restaura savedata antes de cada run y lanza cada entrada de lista.txt por separado."""
+    backup_dir = Path(meta["savedata_backup"]["backup_dir"])
+    tmp_dir = out_dir / ".tanda-tmp"
+    lista: list[str] = meta["lista"]
+    hung_builds: set[str] = set()
+    last_progress: dict = {"completed": 0, "finished": False, "run_lines": [], "estado": ""}
+
+    for idx, line in enumerate(lista, 1):
+        print(f"=== Run {idx}/{len(lista)}: {line} ===")
+        restore_savedata(backup_dir, host, port, timeout)
+        _upload_tanda_run_files(
+            tmp_dir,
+            [line],
+            meta["tanda"],
+            host,
+            port,
+            timeout,
+            send_go_flag=True,
+            go_extra=f"run={idx}/{len(lista)}",
+        )
+        sub_meta = {**meta, "lista": [line]}
+        wait_res = esperar(
+            meta=sub_meta,
+            specs=specs,
+            host=host,
+            port=port,
+            timeout=timeout,
+            poll_interval_s=poll_interval_s,
+            timeout_nro_s=timeout_run_s,
+            kill_cmd=kill_cmd,
+            use_plugin_recover=use_plugin_recover,
+            recover_seq=recover_seq,
+        )
+        hung_builds.update(wait_res.get("hung_builds", []))
+        last_progress = wait_res.get("progress", last_progress)
+        if not wait_res.get("finished"):
+            return {"finished": False, "hung_builds": sorted(hung_builds), "progress": last_progress}
+
+    return {"finished": True, "hung_builds": sorted(hung_builds), "progress": last_progress}
 
 
 def recoger(
@@ -1036,6 +1199,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-nros", type=int, default=DEFAULT_MAX_TANDA_NROS, help=f"Limite de NROs en lista.txt (defecto: {DEFAULT_MAX_TANDA_NROS}, 0=sin limite)")
     p.add_argument("--no-go-flag", action="store_true", help="No subir /switch/tanda/go.flag tras preparar la tanda")
     p.add_argument("--sin-backup-save", action="store_true", help="Omitir copia de seguridad de /me1/savedata antes de la tanda")
+    p.add_argument("--no-restore-save", action="store_true", help="No restaurar /me1/savedata desde el respaldo antes de cada run (#837)")
     p.add_argument("--solo-juzgar", type=Path, help="Juzga runs locales en <dir> sin usar FTP")
     p.add_argument("--control", help="Nombre o build_id del control en --solo-juzgar")
     p.add_argument("--ruido-min", type=float, default=MIN_MS_PUB_NOISE_FLOOR, help=f"Suelo minimo de ruido ms/pub (defecto: {MIN_MS_PUB_NOISE_FLOOR})")
@@ -1043,15 +1207,27 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--port", type=int, default=sw2.DEFAULT_PORT, help=f"Puerto FTP (defecto: {sw2.DEFAULT_PORT})")
     p.add_argument("--timeout", type=float, default=sw2.DEFAULT_TIMEOUT, help=f"Timeout FTP en s (defecto: {sw2.DEFAULT_TIMEOUT})")
     p.add_argument("--poll-interval", type=float, default=POLL_INTERVAL_S, help=f"Intervalo de consulta en s (defecto: {POLL_INTERVAL_S})")
-    p.add_argument("--timeout-nro", type=float, default=DEFAULT_TIMEOUT_NRO_S, help=f"Timeout sin avance por NRO en s (defecto: {DEFAULT_TIMEOUT_NRO_S})")
+    p.add_argument("--timeout-run-s", "--timeout-nro", dest="timeout_run_s", type=float, default=DEFAULT_TIMEOUT_NRO_S, help=f"Timeout sin avance por run en s (defecto: {DEFAULT_TIMEOUT_NRO_S})")
     p.add_argument("--kill-cmd", default=None, help="Hook opcional si un NRO se cuelga (soporta {nro}, {remote}, {build_id}, {tanda})")
+    p.add_argument("--use-plugin-recover", action="store_true", help="Ante CUELGUE, verifica ping del plugin kaiHEN y ejecuta kill-app + recover-launcher")
+    p.add_argument("--recover-seq", default=plugin_ctl.DEFAULT_RECOVER_SEQ, help=f"Secuencia para --use-plugin-recover (defecto: {plugin_ctl.DEFAULT_RECOVER_SEQ})")
     p.add_argument("--archivar", action="store_true", help="Archiva runs recogidos via sw2_ftp archive-batch + rmd-empty")
     p.add_argument("--out-root", type=Path, default=REPO_ROOT / "out" / "banco", help="Raiz de salida (defecto: out/banco)")
     return p
 
 
+def _load_informe():
+    try:
+        import informe
+        return informe
+    except ImportError:
+        from tools.banco import informe
+        return informe
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    informe_mod = _load_informe()
 
     if args.solo_juzgar is not None:
         base_dir = args.solo_juzgar
@@ -1066,12 +1242,20 @@ def main(argv: list[str] | None = None) -> int:
         for v in verdicts:
             print(format_verdict_line(v))
         print(f"VEREDICTO: {verdict_path} (rc={rc})")
+        _, txt_path, json_path = informe_mod.generate_report(
+            base_dir,
+            meta=meta,
+            control_hint=args.control,
+            noise_floor_ms=args.ruido_min,
+        )
+        print(f"INFORME: {txt_path} | {json_path}")
         return rc
 
     if not args.tanda:
         raise ValueError("--tanda es obligatorio cuando no se usa --solo-juzgar")
     specs = inspect_nros(args.nros, args.modo)
     out_dir = args.out_root / args.tanda
+    restore_save = not args.no_restore_save
 
     meta = preparar(
         tanda_name=args.tanda,
@@ -1085,17 +1269,35 @@ def main(argv: list[str] | None = None) -> int:
         max_nros=args.max_nros,
         send_go_flag=not args.no_go_flag,
         backup_save=not args.sin_backup_save,
+        restore_save=restore_save,
     )
-    wait_res = esperar(
-        meta=meta,
-        specs=specs,
-        host=args.host,
-        port=args.port,
-        timeout=args.timeout,
-        poll_interval_s=args.poll_interval,
-        timeout_nro_s=args.timeout_nro,
-        kill_cmd=args.kill_cmd,
-    )
+    if restore_save and not args.no_go_flag and meta["savedata_backup"].get("status") == "ok":
+        wait_res = ejecutar_con_restore(
+            meta=meta,
+            specs=specs,
+            out_dir=out_dir,
+            host=args.host,
+            port=args.port,
+            timeout=args.timeout,
+            poll_interval_s=args.poll_interval,
+            timeout_run_s=args.timeout_run_s,
+            kill_cmd=args.kill_cmd,
+            use_plugin_recover=args.use_plugin_recover,
+            recover_seq=args.recover_seq,
+        )
+    else:
+        wait_res = esperar(
+            meta=meta,
+            specs=specs,
+            host=args.host,
+            port=args.port,
+            timeout=args.timeout,
+            poll_interval_s=args.poll_interval,
+            timeout_nro_s=args.timeout_run_s,
+            kill_cmd=args.kill_cmd,
+            use_plugin_recover=args.use_plugin_recover,
+            recover_seq=args.recover_seq,
+        )
     recoger(
         meta=meta,
         specs=specs,
@@ -1105,15 +1307,23 @@ def main(argv: list[str] | None = None) -> int:
         timeout=args.timeout,
         archivar=args.archivar,
     )
+    hung_set = set(wait_res.get("hung_builds", []))
     verdicts, verdict_path, rc = judge_directory(
         out_dir,
         meta=meta,
-        hung_builds=set(wait_res.get("hung_builds", [])),
+        hung_builds=hung_set,
         noise_floor_ms=args.ruido_min,
     )
     for v in verdicts:
         print(format_verdict_line(v))
     print(f"VEREDICTO: {verdict_path} (rc={rc})")
+    _, txt_path, json_path = informe_mod.generate_report(
+        out_dir,
+        meta=meta,
+        hung_builds=hung_set,
+        noise_floor_ms=args.ruido_min,
+    )
+    print(f"INFORME: {txt_path} | {json_path}")
     if not wait_res.get("finished"):
         return 1
     return rc

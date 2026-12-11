@@ -240,6 +240,7 @@ class TestBancoTanda(unittest.TestCase):
                         "--tanda", "demo",
                         "--modo", "tanda",
                         "--reps", "2",
+                        "--no-restore-save",
                         "--poll-interval", "0.01",
                         "--timeout-nro", "10",
                         "--archivar",
@@ -267,6 +268,8 @@ class TestBancoTanda(unittest.TestCase):
             verdict_text = (out_root / "demo" / "veredicto.txt").read_text(encoding="utf-8")
             self.assertIn("estado=CONTROL", verdict_text)
             self.assertIn("estado=MEJORA", verdict_text)
+            self.assertTrue((out_root / "demo" / "informe.txt").is_file())
+            self.assertTrue((out_root / "demo" / "informe.json").is_file())
 
     def test_esperar_cuelgue_sin_kill_cmd(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -455,6 +458,163 @@ class TestBancoTanda(unittest.TestCase):
             self.assertEqual(meta["lista"], ["/switch/ctrl-ME1.nro", "/switch/cand-ME1.nro", "/switch/ctrl-ME1.nro"])
             self.assertFalse(any(c[0] == "put" and c[2] == tanda.REMOTE_GO_FLAG for c in ftp_calls))
             self.assertFalse(any(c[0] in ("archive", "archive-batch", "rmd-empty", "rename") for c in ftp_calls))
+
+    def test_restore_savedata_manifest_y_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bdir = root / "savedata-backup"
+            f1 = bdir / "268435457" / "M1.GamerProfile" / "GamerProfile.ps4sav"
+            f1.parent.mkdir(parents=True, exist_ok=True)
+            f1.write_bytes(b"PROFILE1")
+            (bdir / "manifest.sha256.json").write_text(
+                json.dumps(
+                    {
+                        "complete": True,
+                        "files": [
+                            {
+                                "remote": "/me1/savedata/268435457/M1.GamerProfile/GamerProfile.ps4sav",
+                                "local": "/moved/path/GamerProfile.ps4sav",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            calls: list[list[str]] = []
+
+            def fake_run(cli_args, host, port, timeout):
+                calls.append(cli_args)
+                return mock.MagicMock(returncode=0, stdout="", stderr="")
+
+            with mock.patch.object(tanda, "run_sw2_ftp", side_effect=fake_run):
+                res = tanda.restore_savedata(bdir, "127.0.0.1", 5000, 5.0)
+            self.assertEqual(res["status"], "ok")
+            self.assertEqual(res["file_count"], 1)
+            self.assertEqual(
+                calls,
+                [["put", str(f1), "/me1/savedata/268435457/M1.GamerProfile/GamerProfile.ps4sav"]],
+            )
+
+            # Fallback sin entrada files en manifest
+            (bdir / "manifest.sha256.json").write_text(json.dumps({"complete": True}), encoding="utf-8")
+            calls.clear()
+            with mock.patch.object(tanda, "run_sw2_ftp", side_effect=fake_run):
+                res2 = tanda.restore_savedata(bdir, "127.0.0.1", 5000, 5.0)
+            self.assertEqual(res2["file_count"], 1)
+            self.assertEqual(
+                calls,
+                [["put", str(f1), "/me1/savedata/268435457/M1.GamerProfile/GamerProfile.ps4sav"]],
+            )
+
+    def test_restore_save_antes_de_cada_run_y_timeout_run_s(self) -> None:
+        parser = tanda.build_parser()
+        default_args = parser.parse_args([])
+        self.assertEqual(default_args.timeout_run_s, 300.0)
+        self.assertFalse(default_args.no_restore_save)
+
+        long_args = parser.parse_args(["--timeout-run-s", "600", "--no-restore-save"])
+        self.assertEqual(long_args.timeout_run_s, 600.0)
+        self.assertTrue(long_args.no_restore_save)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctrl_nro = root / "ctrl-ME1.nro"
+            cand_nro = root / "cand-ME1.nro"
+            bid_ctrl = "0123456789abcdef0123456789abcdef"
+            bid_cand = "fedcba9876543210fedcba9876543210"
+            make_fake_nro(ctrl_nro, bid_ctrl, b"CTRL")
+            make_fake_nro(cand_nro, bid_cand, b"CAND")
+            out_root = root / "out_banco"
+            events: list[tuple[str, object]] = []
+
+            class FakeFTP:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_a):
+                    return False
+
+            def fake_run_sw2(cli_args, host, port, timeout):
+                if cli_args[0] == "get" and cli_args[1] == tanda.REMOTE_SAVEDATA_ROOT:
+                    bdir = Path(cli_args[2])
+                    save_f = bdir / "268435457" / "Save_0.ps4sav"
+                    save_f.parent.mkdir(parents=True, exist_ok=True)
+                    save_f.write_bytes(b"SAV0")
+                    (bdir / "manifest.sha256.json").write_text(
+                        json.dumps(
+                            {
+                                "complete": True,
+                                "file_count": 1,
+                                "total_bytes": 4,
+                                "files": [{"remote": "/me1/savedata/268435457/Save_0.ps4sav", "local": str(save_f)}],
+                            }
+                        ),
+                        encoding="utf-8",
+                    )
+                elif cli_args[0] == "put":
+                    if cli_args[2] == "/me1/savedata/268435457/Save_0.ps4sav":
+                        events.append(("restore_put", cli_args[2]))
+                    elif cli_args[2] == tanda.REMOTE_LISTA:
+                        events.append(("lista", Path(cli_args[1]).read_text(encoding="utf-8").strip().splitlines()))
+                    elif cli_args[2] == tanda.REMOTE_GO_FLAG:
+                        events.append(("go_flag", True))
+                elif cli_args[0] == "get":
+                    out_dir = Path(cli_args[2])
+                    bid = cli_args[4]
+                    sess = cli_args[6]
+                    write_synthetic_run(out_dir / bid / sess, bid, sess, 92.0 if bid == bid_cand else 115.0)
+                    (out_dir / "manifest.sha256.json").write_text(json.dumps({"complete": True, "files": []}), encoding="utf-8")
+                return mock.MagicMock(returncode=0, stdout="", stderr="")
+
+            esperar_calls: list[dict] = []
+
+            def fake_esperar(**kwargs):
+                esperar_calls.append({"lista": list(kwargs["meta"]["lista"]), "timeout_nro_s": kwargs["timeout_nro_s"]})
+                events.append(("esperar", kwargs["meta"]["lista"][0]))
+                return {"finished": True, "hung_builds": [], "progress": {"completed": 1, "finished": True}}
+
+            with (
+                mock.patch.object(tanda.load_sw2_ftp(), "ftp_connect", return_value=FakeFTP()),
+                mock.patch.object(tanda, "_remote_tree_has_files", return_value=True),
+                mock.patch.object(tanda, "remote_matches_nro", return_value=True),
+                mock.patch.object(tanda, "list_remote_sessions", side_effect=[[], [], ["c_ini", "c_fin"], ["cand_1"]]),
+                mock.patch.object(tanda, "run_sw2_ftp", side_effect=fake_run_sw2),
+                mock.patch.object(tanda, "esperar", side_effect=fake_esperar),
+            ):
+                rc = tanda.main(
+                    [
+                        "--tanda", "save_restore",
+                        "--modo", "tanda",
+                        "--reps", "1",
+                        "--timeout-run-s", "650",
+                        "--out-root", str(out_root),
+                        str(ctrl_nro),
+                        str(cand_nro),
+                    ]
+                )
+
+            self.assertEqual(rc, 0)
+            self.assertEqual(len(esperar_calls), 3)
+            self.assertTrue(all(c["timeout_nro_s"] == 650.0 for c in esperar_calls))
+            self.assertEqual(
+                events,
+                [
+                    ("restore_put", "/me1/savedata/268435457/Save_0.ps4sav"),
+                    ("lista", ["/switch/ctrl-ME1.nro"]),
+                    ("go_flag", True),
+                    ("esperar", "/switch/ctrl-ME1.nro"),
+                    ("restore_put", "/me1/savedata/268435457/Save_0.ps4sav"),
+                    ("lista", ["/switch/cand-ME1.nro"]),
+                    ("go_flag", True),
+                    ("esperar", "/switch/cand-ME1.nro"),
+                    ("restore_put", "/me1/savedata/268435457/Save_0.ps4sav"),
+                    ("lista", ["/switch/ctrl-ME1.nro"]),
+                    ("go_flag", True),
+                    ("esperar", "/switch/ctrl-ME1.nro"),
+                ],
+            )
+            self.assertTrue((out_root / "save_restore" / "informe.txt").is_file())
+            self.assertTrue((out_root / "save_restore" / "informe.json").is_file())
 
 
 if __name__ == "__main__":
