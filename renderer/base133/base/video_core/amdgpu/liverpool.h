@@ -13,6 +13,10 @@
 #include <vector>
 #include <utility>
 #include <queue>
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+#include <array>
+#include <type_traits>
+#endif
 
 #include "common/assert.h"
 #include "common/slot_vector.h"
@@ -329,6 +333,24 @@ private:
     u64 graphics_pipeline_gen{1};
     u64 render_target_gen{1};
     RegDirty pipe_dirty{};
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+    struct PendingEosFence {
+        VAddr addr{};
+        u64 pkt{};
+    };
+    std::array<PendingEosFence, 64> pending_eos_fences{};
+    u32 pending_eos_count{};
+    bool pending_eos_overflow{};
+    u64 last_eos_pkt{};
+
+    void NotePendingFence(VAddr addr, u64 pkt);
+    void WaitPendingFenceFor(VAddr addr, u32 opcode);
+    void ClearPendingEosFences() noexcept {
+        pending_eos_count = 0;
+        pending_eos_overflow = false;
+        last_eos_pkt = 0;
+    }
+#endif
 };
 
 } // namespace AmdGpu

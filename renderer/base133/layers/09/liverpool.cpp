@@ -217,6 +217,9 @@ void Liverpool::Process(std::stop_token stoken) {
                     if (rasterizer) {
 #ifdef T8_DRAW_PIPE
                         rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonSubmissionEnd);
+#ifdef T8_DRAW_PIPE_EOS
+                        ClearPendingEosFences();
+#endif
 #endif
                         {T3157::Scope scope(T3157::OnSubmit,0,257,0,completed_ticket);rasterizer->OnSubmit();} {T3157::Scope scope(T3157::Flush,0,257,0,completed_ticket);rasterizer->Flush();}
                     }
@@ -246,6 +249,63 @@ void Liverpool::Process(std::stop_token stoken) {
         submit_cv.notify_all();
     }
 }
+
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+void Liverpool::NotePendingFence(VAddr addr, u64 pkt) {
+    if (pkt == 0) {
+        return;
+    }
+    if (pkt > last_eos_pkt) {
+        last_eos_pkt = pkt;
+    }
+    if (!rasterizer || pending_eos_overflow) {
+        return;
+    }
+    u32 write_idx = 0;
+    bool found = false;
+    for (u32 i = 0; i < pending_eos_count; ++i) {
+        const auto& e = pending_eos_fences[i];
+        if (rasterizer->ReachedPipePacket(e.pkt)) {
+            continue;
+        }
+        if (e.addr == addr) {
+            pending_eos_fences[write_idx++] = {addr, pkt};
+            found = true;
+        } else {
+            pending_eos_fences[write_idx++] = e;
+        }
+    }
+    pending_eos_count = write_idx;
+    if (!found) {
+        if (pending_eos_count < pending_eos_fences.size()) {
+            pending_eos_fences[pending_eos_count++] = {addr, pkt};
+        } else {
+            pending_eos_overflow = true;
+        }
+    }
+}
+
+void Liverpool::WaitPendingFenceFor(VAddr addr, u32 opcode) {
+    if (!rasterizer || (!pending_eos_overflow && pending_eos_count == 0)) {
+        return;
+    }
+    if (pending_eos_overflow) {
+        rasterizer->WaitForPipePacket(last_eos_pkt, opcode);
+        ClearPendingEosFences();
+        return;
+    }
+    for (u32 i = 0; i < pending_eos_count; ++i) {
+        const auto& e = pending_eos_fences[i];
+        if (e.addr == addr) {
+            if (!rasterizer->ReachedPipePacket(e.pkt)) {
+                rasterizer->WaitForPipePacket(e.pkt, opcode);
+            }
+            pending_eos_fences[i] = pending_eos_fences[--pending_eos_count];
+            return;
+        }
+    }
+}
+#endif
 
 Liverpool::Task Liverpool::ProcessCeUpdate(std::span<const u32> ccb) {
     FIBER_ENTER(ccb_task_name);
@@ -855,6 +915,35 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             }
             case PM4ItOpcode::EventWriteEos: {
                 const auto* event_eos = reinterpret_cast<const PM4CmdEventWriteEos*>(header);
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+                if (rasterizer && event_eos->command == PM4CmdEventWriteEos::Command::SignalFence) {
+                    struct EosPipeArgs {
+                        Liverpool* liverpool;
+                        Vulkan::Rasterizer* rasterizer;
+                        PM4CmdEventWriteEos eos;
+                    };
+                    static_assert(std::is_trivially_copyable_v<EosPipeArgs>);
+                    const EosPipeArgs args{this, rasterizer, *event_eos};
+                    const u64 pkt = rasterizer->RunInOrder(
+                        [](void* raw) {
+                            const auto* a = static_cast<const EosPipeArgs*>(raw);
+                            a->rasterizer->ProcessDownloadImages();
+                            a->eos.SignalFence([a](void* address, u64 data, u32 num_bytes) {
+                                auto* memory = Core::Memory::Instance();
+                                if (!memory->TryWriteBacking(address, &data, num_bytes)) {
+                                    memcpy(address, &data, num_bytes);
+                                }
+                                if (a->rasterizer) {
+                                    a->rasterizer->InvalidateMemory(T8::GuestOffset(address),
+                                                                    num_bytes);
+                                }
+                            });
+                        },
+                        &args, sizeof(args));
+                    NotePendingFence(T8::GuestOffset(event_eos->Address()), pkt);
+                    break;
+                }
+#endif
                 if (rasterizer) {
 #ifdef T8_DRAW_PIPE
                     rasterizer->DrainDrawPipe(u32(opcode));
@@ -988,6 +1077,16 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             }
             case PM4ItOpcode::CopyData: {
                 const auto* copy_data = reinterpret_cast<const PM4CmdCopyData*>(header);
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+                if (copy_data->src_sel.Value() == CopyDataSrc::Memory ||
+                    copy_data->src_sel.Value() == CopyDataSrc::TCL2) {
+                    const VAddr src_addr = copy_data->SrcAddress<VAddr>();
+                    WaitPendingFenceFor(src_addr, u32(opcode));
+                    if (copy_data->count_sel.Value() != 0) {
+                        WaitPendingFenceFor(src_addr + 4, u32(opcode));
+                    }
+                }
+#endif
                 LOG_WARNING(Render,
                             "unhandled IT_COPY_DATA src_sel = {}, dst_sel = {}, "
                             "count_sel = {}, wr_confirm = {}, engine_sel = {}",
@@ -1026,6 +1125,12 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 T3157::Scope wait_scope(T3157::WaitRegMem);
                 const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
                 // ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+                if (wait_reg_mem->mem_space.Value() == PM4CmdWaitRegMem::MemSpace::Memory &&
+                    !wait_reg_mem->Test(regs.reg_array)) {
+                    WaitPendingFenceFor(T8::GuestOffset(wait_reg_mem->Address()), u32(opcode));
+                }
+#endif
                 // Optimization: VO label waits are special because the emulator
                 // will write to the label when presentation is finished. So if
                 // there are no other submits to yield to we can sleep the thread
@@ -1089,6 +1194,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 if (cond_exec->command.Value() != 0) {
                     LOG_WARNING(Render, "IT_COND_EXEC used a reserved command");
                 }
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+                WaitPendingFenceFor(T8::GuestOffset(cond_exec->Address()), u32(opcode));
+#endif
                 const auto skip = *cond_exec->Address() == false;
                 if (skip) {
                     dcb = NextPacket(dcb,
@@ -1377,6 +1485,12 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             T3157::Scope wait_scope(T3157::WaitRegMem);
                 const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
             ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+            if (wait_reg_mem->mem_space.Value() == PM4CmdWaitRegMem::MemSpace::Memory &&
+                !wait_reg_mem->Test(regs.reg_array)) {
+                WaitPendingFenceFor(T8::GuestOffset(wait_reg_mem->Address()), u32(opcode));
+            }
+#endif
             while (!wait_reg_mem->Test(regs.reg_array)) {
                 YIELD_ASC(vqid);
             }
@@ -1793,6 +1907,9 @@ void Liverpool::Process(std::stop_token stoken) {
                     if (rasterizer) {
 #ifdef T8_DRAW_PIPE
                         rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonSubmissionEnd);
+#ifdef T8_DRAW_PIPE_EOS
+                        ClearPendingEosFences();
+#endif
 #endif
                         {T3157::Scope scope(T3157::OnSubmit,0,257,0,completed_ticket);rasterizer->OnSubmit();} {T3157::Scope scope(T3157::Flush,0,257,0,completed_ticket);rasterizer->Flush();}
                     }
@@ -1822,6 +1939,63 @@ void Liverpool::Process(std::stop_token stoken) {
         submit_cv.notify_all();
     }
 }
+
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+void Liverpool::NotePendingFence(VAddr addr, u64 pkt) {
+    if (pkt == 0) {
+        return;
+    }
+    if (pkt > last_eos_pkt) {
+        last_eos_pkt = pkt;
+    }
+    if (!rasterizer || pending_eos_overflow) {
+        return;
+    }
+    u32 write_idx = 0;
+    bool found = false;
+    for (u32 i = 0; i < pending_eos_count; ++i) {
+        const auto& e = pending_eos_fences[i];
+        if (rasterizer->ReachedPipePacket(e.pkt)) {
+            continue;
+        }
+        if (e.addr == addr) {
+            pending_eos_fences[write_idx++] = {addr, pkt};
+            found = true;
+        } else {
+            pending_eos_fences[write_idx++] = e;
+        }
+    }
+    pending_eos_count = write_idx;
+    if (!found) {
+        if (pending_eos_count < pending_eos_fences.size()) {
+            pending_eos_fences[pending_eos_count++] = {addr, pkt};
+        } else {
+            pending_eos_overflow = true;
+        }
+    }
+}
+
+void Liverpool::WaitPendingFenceFor(VAddr addr, u32 opcode) {
+    if (!rasterizer || (!pending_eos_overflow && pending_eos_count == 0)) {
+        return;
+    }
+    if (pending_eos_overflow) {
+        rasterizer->WaitForPipePacket(last_eos_pkt, opcode);
+        ClearPendingEosFences();
+        return;
+    }
+    for (u32 i = 0; i < pending_eos_count; ++i) {
+        const auto& e = pending_eos_fences[i];
+        if (e.addr == addr) {
+            if (!rasterizer->ReachedPipePacket(e.pkt)) {
+                rasterizer->WaitForPipePacket(e.pkt, opcode);
+            }
+            pending_eos_fences[i] = pending_eos_fences[--pending_eos_count];
+            return;
+        }
+    }
+}
+#endif
 
 Liverpool::Task Liverpool::ProcessCeUpdate(std::span<const u32> ccb) {
     FIBER_ENTER(ccb_task_name);
@@ -2421,6 +2595,32 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             }
             case PM4ItOpcode::EventWriteEos: {
                 const auto* event_eos = reinterpret_cast<const PM4CmdEventWriteEos*>(header);
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+                if (rasterizer && event_eos->command == PM4CmdEventWriteEos::Command::SignalFence) {
+                    struct EosPipeArgs {
+                        Liverpool* liverpool;
+                        Vulkan::Rasterizer* rasterizer;
+                        PM4CmdEventWriteEos eos;
+                    };
+                    static_assert(std::is_trivially_copyable_v<EosPipeArgs>);
+                    const EosPipeArgs args{this, rasterizer, *event_eos};
+                    const u64 pkt = rasterizer->RunInOrder(
+                        [](void* raw) {
+                            const auto* a = static_cast<const EosPipeArgs*>(raw);
+                            a->rasterizer->ProcessDownloadImages();
+                            a->eos.SignalFence([](void* address, u64 data, u32 num_bytes) {
+                                auto* memory = Core::Memory::Instance();
+                                if (!memory->TryWriteBacking(address, &data, num_bytes)) {
+                                    memcpy(address, &data, num_bytes);
+                                }
+                            });
+                        },
+                        &args, sizeof(args));
+                    NotePendingFence(event_eos->address_lo | (u64(event_eos->address_hi) << 32),
+                                     pkt);
+                    break;
+                }
+#endif
                 if (rasterizer) {
 #ifdef T8_DRAW_PIPE
                     rasterizer->DrainDrawPipe(u32(opcode));
@@ -2526,6 +2726,16 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             }
             case PM4ItOpcode::CopyData: {
                 const auto* copy_data = reinterpret_cast<const PM4CmdCopyData*>(header);
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+                if (copy_data->src_sel.Value() == CopyDataSrc::Memory ||
+                    copy_data->src_sel.Value() == CopyDataSrc::TCL2) {
+                    const VAddr src_addr = copy_data->SrcAddress<VAddr>();
+                    WaitPendingFenceFor(src_addr, u32(opcode));
+                    if (copy_data->count_sel.Value() != 0) {
+                        WaitPendingFenceFor(src_addr + 4, u32(opcode));
+                    }
+                }
+#endif
                 LOG_WARNING(Render,
                             "unhandled IT_COPY_DATA src_sel = {}, dst_sel = {}, "
                             "count_sel = {}, wr_confirm = {}, engine_sel = {}",
@@ -2564,6 +2774,12 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 T3157::Scope wait_scope(T3157::WaitRegMem);
                 const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
                 // ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+                if (wait_reg_mem->mem_space.Value() == PM4CmdWaitRegMem::MemSpace::Memory &&
+                    !wait_reg_mem->Test(regs.reg_array)) {
+                    WaitPendingFenceFor(wait_reg_mem->Address<VAddr>(), u32(opcode));
+                }
+#endif
                 // Optimization: VO label waits are special because the emulator
                 // will write to the label when presentation is finished. So if
                 // there are no other submits to yield to we can sleep the thread
@@ -2626,6 +2842,9 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 if (cond_exec->command.Value() != 0) {
                     LOG_WARNING(Render, "IT_COND_EXEC used a reserved command");
                 }
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+                WaitPendingFenceFor(reinterpret_cast<VAddr>(cond_exec->Address()), u32(opcode));
+#endif
                 const auto skip = *cond_exec->Address() == false;
                 if (skip) {
                     dcb = NextPacket(dcb,
@@ -2908,6 +3127,12 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             T3157::Scope wait_scope(T3157::WaitRegMem);
                 const auto* wait_reg_mem = reinterpret_cast<const PM4CmdWaitRegMem*>(header);
             ASSERT(wait_reg_mem->engine.Value() == PM4CmdWaitRegMem::Engine::Me);
+#if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
+            if (wait_reg_mem->mem_space.Value() == PM4CmdWaitRegMem::MemSpace::Memory &&
+                !wait_reg_mem->Test(regs.reg_array)) {
+                WaitPendingFenceFor(wait_reg_mem->Address<VAddr>(), u32(opcode));
+            }
+#endif
             while (!wait_reg_mem->Test(regs.reg_array)) {
                 YIELD_ASC(vqid);
             }
