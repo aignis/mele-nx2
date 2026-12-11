@@ -1,0 +1,124 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-04T00:33:36.958799Z",
+  "finished_utc": "2026-12-04T00:33:37.071393Z",
+  "duration_s": 0.112621,
+  "cwd": "/mnt/v/masseffect/wt-e1-plan-runtime",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O2",
+    "-falign-functions=16",
+    "-pthread",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-DME1_SERVICE_TEST",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-DT2819_DIAG",
+    "-I/mnt/v/masseffect/wt-e1-plan-runtime/runtime/bare",
+    "-I/mnt/v/masseffect/wt-e1-plan-runtime/runtime/switch/source",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/t2819/bridge.S",
+    "-o",
+    "/tmp/me1-build/t2819-receipt/bridge.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t2819-receipt/bridge.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "generated",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2819/bridge.S",
+      "sha256_before": "f57dc50d0f46ac5abcc1d8d6c859f4c3f4d0f662ef5a365967b0a34cf0ffbdb0",
+      "sha256_after": "f57dc50d0f46ac5abcc1d8d6c859f4c3f4d0f662ef5a365967b0a34cf0ffbdb0"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "d2f2f573831a624bf89e4c14800ac149ea10e5a2",
+      "git_path": "runtime/bare/guest_context_asm.h",
+      "git_blob_oid": "e469c5ccca07bdfb360504d1d7e5c2e821ea1d5e",
+      "git_blob_sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "local_path": "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/bare/guest_context_asm.h",
+      "sha256_before": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "sha256_after": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "d2f2f573831a624bf89e4c14800ac149ea10e5a2",
+      "git_path": "runtime/bare/hle_call.h",
+      "git_blob_oid": "256266d3fe4f59adff5566af9de4bf319b618bd8",
+      "git_blob_sha256": "7c73fc37226087aac0cb1bdda19e7b374f62aae2f49bf2c87510387dc94ef6ae",
+      "local_path": "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/bare/hle_call.h",
+      "sha256_before": "0d7dbedd2c2695fdf56f46cfe8ca0d06d61c6eab053bcd6fb8fb07c0b8de47b2",
+      "sha256_after": "0d7dbedd2c2695fdf56f46cfe8ca0d06d61c6eab053bcd6fb8fb07c0b8de47b2"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t2819-receipt/bridge.d",
+    "sha256": "bc37b2fea97e9e8745ad88ad5447f2d8037f2364969723f28faf8b6f66a88dd6",
+    "headers_discovered": [
+      "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/bare/guest_context_asm.h",
+      "/mnt/v/masseffect/wt-e1-plan-runtime/runtime/bare/hle_call.h"
+    ]
+  },
+  "transformations": [
+    {
+      "name": "T2819 OFF-by-default activation-owned bridge probes",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2819/transform.py",
+        "/mnt/v/masseffect/me1-sw2/out/t2806/baseline-sw_trampoline.S",
+        "/mnt/v/masseffect/me1-sw2/out/t2819/bridge.S"
+      ],
+      "started_utc": "2026-12-04T00:33:36.858392Z",
+      "finished_utc": "2026-12-04T00:33:36.929426Z",
+      "returncode": 0,
+      "script": {
+        "origin": "git",
+        "repo": "/mnt/v/masseffect/me1-sw2",
+        "commit": "d2f2f573831a624bf89e4c14800ac149ea10e5a2",
+        "git_path": "scripts/t2819/transform.py",
+        "git_blob_oid": "1081ebd83c5bde600be6049386d4bfe6eb8303cb",
+        "git_blob_sha256": "5e37a42407ed6718bfd7925ef1481063d2e79d9ec67d1816de0be4c59b48b2a4",
+        "local_path": "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2819/transform.py",
+        "sha256_before": "5e37a42407ed6718bfd7925ef1481063d2e79d9ec67d1816de0be4c59b48b2a4",
+        "sha256_after": "5e37a42407ed6718bfd7925ef1481063d2e79d9ec67d1816de0be4c59b48b2a4"
+      },
+      "inputs": [
+        {
+          "origin": "local",
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/t2806/baseline-sw_trampoline.S",
+          "sha256_before": "2ed4847b524d63ddb0bc8bfa0d70b365b691f0c359d363d21c660b1ed4f26e70",
+          "sha256_after": "2ed4847b524d63ddb0bc8bfa0d70b365b691f0c359d363d21c660b1ed4f26e70"
+        }
+      ],
+      "outputs": [
+        {
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/t2819/bridge.S",
+          "sha256_after": "f57dc50d0f46ac5abcc1d8d6c859f4c3f4d0f662ef5a365967b0a34cf0ffbdb0",
+          "size_bytes": 12003
+        }
+      ]
+    }
+  ],
+  "object": {
+    "name": "bridge.o",
+    "path": "/tmp/me1-build/t2819-receipt/bridge.o",
+    "sha256": "c0fb3a0b29cedac1b45be4644ab1b61c38f291b4e47f88b11069d202f362db82",
+    "size_bytes": 7944
+  },
+  "receipt_digest_sha256": "e9bd6d8dc670e512d4da8c903d26a2c427e06bc1fa8de31489c2f2d4bbb27e52"
+}

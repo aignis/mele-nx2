@@ -1,0 +1,14 @@
+{
+  "task": "T2416",
+  "member": "code_139.o",
+  "current": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2412-io-acquire/code_139.o",
+    "sha256": "34425dda46f86704d9a6401cf19fd2a32c60b7c1e52f942d2a7ab5531e616a6d"
+  },
+  "expected": "Replace only code_139 using new compilation and recipe receipts; adds 13 pending acquires",
+  "blocks": [
+    "definitive_link",
+    "candidate_review"
+  ],
+  "status": "PENDING_OBJECT"
+}

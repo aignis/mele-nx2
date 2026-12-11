@@ -1,0 +1,45 @@
+{
+  "task": "T299",
+  "status": "READY_FOR_SINGLE_REVIEW",
+  "target": "probe-external-host-t299",
+  "branch": "integration/me1",
+  "source_commit": "0d252a4abbcb30da390550609c2905774e375be0",
+  "source_branch": "e3/t299-external-host",
+  "composition_commit": "01e427b4b4187483760764dddb4fa7912bbf2d23",
+  "build_id": "01e427b4b418",
+  "cherry_pick_scope": [
+    "tools/external-host-probe/Makefile",
+    "tools/external-host-probe/build.sh",
+    "tools/external-host-probe/source/main.c"
+  ],
+  "nro": {
+    "path": "/home/icasula/e2-t299-external-host/dist/probe-external-host-t299.nro",
+    "bytes": 9550021,
+    "sha256": "6ccedf3db9b13a8ae8b5618685b436ec5849577141b5870c5de528209c12109b"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t299-external-host/out/t299/probe-external-host-t299.elf",
+    "bytes": 15949880,
+    "sha256": "ced05649e09ac5607da1628c21884bafa0152f276df65e4d7ff6c9a1ea459354"
+  },
+  "gates": {
+    "check_nro": "PASS",
+    "isa_prohibited": 0,
+    "isa_observed_sme_sve": 5,
+    "isa_status": "PASS"
+  },
+  "code_verification": {
+    "sd_unique_run_dir_645": "sdmc:/external-host-probe/run-%05u/probe.log (atomic mkdir + O_CREAT|O_EXCL, fflush+fsync, build ID logged)",
+    "minImportedHostPointerAlignment": true,
+    "vkGetMemoryHostPointerPropertiesEXT": true,
+    "aligned_64mib_import": true,
+    "max_size_reporting": "records max_imported_allocation_tested and max_cpu_verified_size up to buffer_test_limit=67108864 (explicitly marked not_driver_limit)",
+    "gpu_write_cpu_byte_compare": "4x vkCmdFillBuffer + TRANSFER_WRITE->HOST_READ barrier + fence + byte-by-byte compare on original host pointer",
+    "flush_invalidate": "conditional vkFlushMappedMemoryRanges/vkInvalidateMappedMemoryRanges when !HOST_COHERENT, logged as flush_used/invalidate_used"
+  },
+  "evidence_paths": {
+    "check_nro_log": "/home/icasula/e2-t299-external-host/out/t299/check-nro.log",
+    "isa_json": "/home/icasula/e2-t299-external-host/out/t299/isa.json",
+    "isa_log": "/home/icasula/e2-t299-external-host/out/t299/isa.log"
+  }
+}

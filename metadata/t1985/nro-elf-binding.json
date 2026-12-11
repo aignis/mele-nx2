@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "segments": [
+    {
+      "offset": 0,
+      "bytes": 181284864,
+      "elf_bytes": 181284200,
+      "generated_header_bytes": 128,
+      "padding_zero": true
+    },
+    {
+      "offset": 181284864,
+      "bytes": 5627904,
+      "elf_bytes": 5624392,
+      "generated_header_bytes": 0,
+      "padding_zero": true
+    },
+    {
+      "offset": 186912768,
+      "bytes": 2686976,
+      "elf_bytes": 2683480,
+      "generated_header_bytes": 0,
+      "padding_zero": true
+    }
+  ],
+  "entry_preamble_equal": true,
+  "entry_branch_target": "0x80",
+  "generated_metadata_range": [
+    "0x10",
+    "0x80"
+  ],
+  "limitation": "First 16 bytes including entry branch equal; +0x10..+0x80 is generated NRO metadata skipped by entry; all remaining mapped bytes verified, assets not executable"
+}

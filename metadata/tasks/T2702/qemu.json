@@ -1,0 +1,25 @@
+{
+  "task": "T2702",
+  "status": "PASS_QEMU_DIRECTED_VIEWPORT",
+  "compile": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DT2624_TRACE=0",
+    "/mnt/v/masseffect/me1-sw2/out/t2702/qemu/menu.c",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2702/qemu/menu"
+  ],
+  "command": [
+    "qemu-aarch64-static",
+    "-cpu",
+    "max",
+    "/mnt/v/masseffect/me1-sw2/out/t2702/qemu/menu"
+  ],
+  "stdout": "PASS menu viewport\n",
+  "source_sha256": "60eedf94fa5869463c0808cfb28e22bdb0adf0cfa3a72a1f3a0f36db22101537",
+  "limits": "Production menu count/viewport helper extracted unchanged; not full Switch overlay/Horizon or renderer execution. T2698 differential512 cases reused, not repeated."
+}

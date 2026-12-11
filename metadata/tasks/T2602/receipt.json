@@ -1,0 +1,55 @@
+{
+  "task": "T2602",
+  "status": "LIBRARY_READY_PHYSICAL_ACCEPTANCE_PENDING",
+  "source_repository": "https://github.com/aignis/ouncevk.git",
+  "branch": "entrega/2579-v1-cvac",
+  "driver_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+  "remote_verified": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+  "base": "a904c24b81fa569a1bae34ac0b7b49ebbf47b295",
+  "reference_sha256": "0860cb732797d06236708c195934a1a0a601d0e3468bffd5e245eb79727cfa1f",
+  "library": "out/t2602/driver/lib/libouncevk.a",
+  "library_sha256": "64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568",
+  "library_bytes": 23120350,
+  "functions": {
+    "native_mem_sync_to_gpu": {
+      "cache_instruction": "cvac",
+      "opcode_without_Rt": "0xd50b7a20",
+      "barrier": "dsb sy",
+      "barrier_opcode": "0xd5033f9f",
+      "verified": true
+    },
+    "native_mem_sync_from_gpu": {
+      "cache_instruction": "civac",
+      "opcode_without_Rt": "0xd50b7e20",
+      "barrier": "dsb sy",
+      "barrier_opcode": "0xd5033f9f",
+      "verified": true
+    },
+    "native_host_mem_sync_to_gpu": {
+      "cache_instruction": "cvac",
+      "opcode_without_Rt": "0xd50b7a20",
+      "barrier": "dsb sy",
+      "barrier_opcode": "0xd5033f9f",
+      "verified": true
+    },
+    "native_host_mem_sync_from_gpu": {
+      "cache_instruction": "civac",
+      "opcode_without_Rt": "0xd50b7e20",
+      "barrier": "dsb sy",
+      "barrier_opcode": "0xd5033f9f",
+      "verified": true
+    }
+  },
+  "exports": "identical to reference",
+  "va_t1370": "all allocator/owner/VA sources unchanged; three V1 paths only",
+  "completed_four_compilations": "preserved in out/t2579; candidate objects reused, no rerun",
+  "build_seconds": 108.09180808067322,
+  "finished_utc": "2026-12-03T15:39:06.047356+00:00",
+  "recipe": "scripts/t2579/regenerate.py; source environment historical T1359 env.sh; out/t2602/package.sh",
+  "compiled_records": 993,
+  "objects": 991,
+  "temporary_loss": "/tmp/me1-build disappeared after packaging; object hashes preserved in build.json, library retained on V. No cleanup run by this task.",
+  "dependencies": 0,
+  "provenance": "PARTIAL: primary tracked compilation sources match published blobs; generated headers, Rust dependency rlibs/proc macros and external inputs retained by hash. No full provenance PASS.",
+  "limits": "No QEMU, NRO, GPU or physical run in this task. E2 composes isolated F4; no F4-22-flip mix. Physical frame_ms/CP/submit/flush/bytes per frame and second load image/DeviceLost acceptance pending."
+}

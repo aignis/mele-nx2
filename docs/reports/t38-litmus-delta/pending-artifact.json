@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "build_id": "t38-13e85d2e595a866a",
+  "hardware_run": "PENDING",
+  "nro": "/home/icasula/e1-t38-evidence/delivery-published/project/multicore-litmus.nro",
+  "nro_bytes": 379077,
+  "nro_sha256": "4d0e32daacd59d131dd95a129097bd36cc50dcc50e8ac917d94140daed3269e2",
+  "elf_sha256": "aada62e51a1ef1a56eb117ea514e77fb52dec33d0830d01707d1ddf7587188a2",
+  "scope": "Six pending smoke phases; no 1e9 or game/renderer claim",
+  "tested_text_identical": true,
+  "tested_text_sha256": "d695ab3770e3495e346330851c8092dfdcc05e1f30846b5f94d9120bb865a1fa",
+  "tested_components": "/home/icasula/e1-t38-evidence/delivery-final"
+}

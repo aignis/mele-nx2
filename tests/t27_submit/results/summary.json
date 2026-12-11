@@ -1,0 +1,122 @@
+{
+  "comparisons": {
+    "sync-stable/async-stable/present-0.rgba": {
+      "changed_pixels": 11,
+      "max_channel_delta": 1,
+      "bit_exact": false
+    },
+    "sync-stable/async-stable/present-1.rgba": {
+      "changed_pixels": 0,
+      "max_channel_delta": 0,
+      "bit_exact": true
+    },
+    "sync-stable/async-stable/present-2.rgba": {
+      "changed_pixels": 0,
+      "max_channel_delta": 0,
+      "bit_exact": true
+    },
+    "sync-rewrite/async-rewrite/present-0.rgba": {
+      "changed_pixels": 0,
+      "max_channel_delta": 0,
+      "bit_exact": true
+    },
+    "sync-rewrite/async-rewrite/present-1.rgba": {
+      "changed_pixels": 0,
+      "max_channel_delta": 0,
+      "bit_exact": true
+    },
+    "sync-rewrite/async-rewrite/present-2.rgba": {
+      "changed_pixels": 0,
+      "max_channel_delta": 0,
+      "bit_exact": true
+    },
+    "sync-stable/sync-repeat-stable/present-0.rgba": {
+      "changed_pixels": 11,
+      "max_channel_delta": 1,
+      "bit_exact": false
+    },
+    "sync-stable/sync-repeat-stable/present-1.rgba": {
+      "changed_pixels": 0,
+      "max_channel_delta": 0,
+      "bit_exact": true
+    },
+    "sync-stable/sync-repeat-stable/present-2.rgba": {
+      "changed_pixels": 0,
+      "max_channel_delta": 0,
+      "bit_exact": true
+    },
+    "async-stable/async-rewrite/present-0.rgba": {
+      "changed_pixels": 0,
+      "max_channel_delta": 0,
+      "bit_exact": true
+    },
+    "async-stable/async-rewrite/present-1.rgba": {
+      "changed_pixels": 0,
+      "max_channel_delta": 0,
+      "bit_exact": true
+    },
+    "async-stable/async-rewrite/present-2.rgba": {
+      "changed_pixels": 0,
+      "max_channel_delta": 0,
+      "bit_exact": true
+    }
+  },
+  "base": "4d323e05",
+  "toolchain": "/usr/bin/clang++-19",
+  "results": {
+    "sync-stable": {
+      "snapshot_sha256": "9ea342b67d7c94442a5904207143dbb92e3267d53c7a9e5c0369b2730864641e",
+      "images": {
+        "present-0.rgba": "de48be3074274d78313cb9761accaadf846875b729ca7a8ae54a1e22499593a4",
+        "present-1.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09",
+        "present-2.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09"
+      },
+      "async_submits": 0,
+      "guest_dependency_fallbacks": 2
+    },
+    "sync-rewrite": {
+      "snapshot_sha256": "9ea342b67d7c94442a5904207143dbb92e3267d53c7a9e5c0369b2730864641e",
+      "images": {
+        "present-0.rgba": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+        "present-1.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09",
+        "present-2.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09"
+      },
+      "async_submits": 0,
+      "guest_dependency_fallbacks": 2
+    },
+    "async-stable": {
+      "snapshot_sha256": "9ea342b67d7c94442a5904207143dbb92e3267d53c7a9e5c0369b2730864641e",
+      "images": {
+        "present-0.rgba": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+        "present-1.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09",
+        "present-2.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09"
+      },
+      "async_submits": 4,
+      "guest_dependency_fallbacks": 2
+    },
+    "async-rewrite": {
+      "snapshot_sha256": "9ea342b67d7c94442a5904207143dbb92e3267d53c7a9e5c0369b2730864641e",
+      "images": {
+        "present-0.rgba": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+        "present-1.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09",
+        "present-2.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09"
+      },
+      "async_submits": 4,
+      "guest_dependency_fallbacks": 2
+    },
+    "sync-repeat-stable": {
+      "snapshot_sha256": "9ea342b67d7c94442a5904207143dbb92e3267d53c7a9e5c0369b2730864641e",
+      "images": {
+        "present-0.rgba": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+        "present-1.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09",
+        "present-2.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09"
+      },
+      "async_submits": 0,
+      "guest_dependency_fallbacks": 2
+    }
+  },
+  "queue_capacity": 2,
+  "cp_guest_overlap": false,
+  "gpu_producer_overlap": true,
+  "scope": "Real video_core ABI producer with guest backing; no lifted game execution in this PC bank."
+}

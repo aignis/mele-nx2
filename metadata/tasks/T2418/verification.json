@@ -1,0 +1,60 @@
+{
+  "task": "T2418",
+  "status": "PASS_PREPARATION_ONLY",
+  "corpus": 466,
+  "reference_inputs_preserved": 70,
+  "total_inputs": 537,
+  "dispatch": "T2354_SWITCH_SOFT_TLS",
+  "pending": {
+    "task": "T2416",
+    "member": "code_139.o",
+    "current": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2412-io-acquire/code_139.o",
+      "sha256": "34425dda46f86704d9a6401cf19fd2a32c60b7c1e52f942d2a7ab5531e616a6d"
+    },
+    "expected": "Replace only code_139 using new compilation and recipe receipts; adds 13 pending acquires",
+    "blocks": [
+      "definitive_link",
+      "candidate_review"
+    ],
+    "status": "PENDING_OBJECT"
+  },
+  "link": "NOT_RUN",
+  "review": "NOT_REQUESTED_INCOMPLETE",
+  "Thor": "NOT_RUN",
+  "FTP": "NOT_USED",
+  "response_sha256": "848a4a59209fc3cf349bd589a85b78e505632d07548be4d10f0bd876683fad91",
+  "space_free": {
+    "/mnt/c": 278410055680,
+    "/mnt/v": 213702148096,
+    "/": 807216603136
+  },
+  "utc": "2026-12-03T10:18:14.241723+00:00",
+  "recipe_commit": "3aab95384663728b1be859becf5164b88ebca887",
+  "artifacts": {
+    "switch.rsp": {
+      "bytes": 26917,
+      "sha256": "848a4a59209fc3cf349bd589a85b78e505632d07548be4d10f0bd876683fad91"
+    },
+    "pending-code139.json": {
+      "bytes": 424,
+      "sha256": "29945c575a1333b4e72929da03f4d0e971297cc5a6914218a5c6101a18debe9e"
+    },
+    "link-command.json": {
+      "bytes": 9140,
+      "sha256": "fe4fb9d28e4b8d6993c772044933663b5f307277e19d2dd48a44acaab7b369d4"
+    },
+    "identity.json": {
+      "bytes": 168772,
+      "sha256": "ff45dece78ff35445b77c505ba7c1ec444debe12f293ad594af6bf2083de01a2"
+    }
+  },
+  "source_commits": {
+    "reference_runtime": "78bccea1a44dcc4dace7dab085b6bc7b8483690f",
+    "T2414": "cc0bc0964f200a9d5183d2eb21c00b6e55f00a2a"
+  },
+  "space_free_bytes": {
+    "C": 278410043392,
+    "V": 213699264512
+  }
+}

@@ -1,0 +1,20 @@
+0x0000000009c09d80                lift_audio_open
+0x0000000009c09fa0                lift_audio_submit
+0x0000000009c0a140                lift_audio_drain
+0x0000000009c0a520                __wrap_pthread_create
+0x0000000009d76140                lift_vc_register_buffers
+0x0000000009d76260                lift_vc_invalidate_memory
+0x0000000009d79680                T8::Cache::Write(std::filesystem::__cxx11::path const&, void const*, unsigned long)
+0x0000000009d7ac80                lift_vc_present
+0x0000000009d7ae00                lift_vc_submit_gfx
+0x0000000009d7b300                lift_vc_shutdown
+0x0000000009d8ae40                lift_vc_init
+0x0000000009edd660                Vulkan::PipelineCache::WarmUp()
+0x0000000009ee2ac0                T8::Cache::Read(std::filesystem::__cxx11::path const&, std::vector<unsigned char, std::allocator<unsigned char> >&)
+0x0000000009f1f440                T8::Cache::SelectProfile(std::filesystem::__cxx11::path const&, void const*, unsigned long)
+.text.fsdev_mkdir
+0x000000000a376c80                nwindowSetDimensions
+0x000000000a376d20                nwindowSetCrop
+0x000000000a37dd40                audoutInitialize
+0x000000000ab75fc0                recomp_indirect_cache
+0x000000000ab85fc0                recomp_lookup_calls

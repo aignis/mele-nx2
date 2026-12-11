@@ -1,0 +1,41 @@
+{
+  "task": "T2316",
+  "review_task": "T2306",
+  "review_repeated": false,
+  "candidate_commit": "c457b51c1fc9e31775b979119f5591be3c84fa6b",
+  "source_commit": "5baf264216864d19035f831825bbaec9f91a2866",
+  "artifact": "out/t2301-registry-diagnostic/F2-hilos-registro-ME1.nro",
+  "sha256": "3971ae040e904fdc816ae127cafe7be8f52fa94460a9e5c7054f4bd39de710c7",
+  "bytes": 182775864,
+  "verdict": "PASS_PARTIAL_DIAGNOSTIC_CONDITIONAL_ON_PARALLEL_ISA_AND_CFG0",
+  "scope": "Single review of menu and native registry delta relative to1f653dab; previous review of retained inputs preserved. No ISA repeated.",
+  "evidence": [
+    "metadata/tasks/T2301/verification.json",
+    "out/t2290-native-registry/bank.json",
+    "out/t2290-native-registry/capture-v3/trace-abi2.json",
+    "out/t2290-native-registry/analysis-v3.json"
+  ],
+  "observed": {
+    "duration_ns": 60008269704,
+    "records": 147230,
+    "lost": 0,
+    "successful_closes": 8,
+    "failed_closes": 1,
+    "cpu_samples": 90,
+    "after_close_samples": 0,
+    "link_inputs_hashed": 539
+  },
+  "limits": [
+    "Bank substitutes lift_threads_trace_snapshot and lift_threads_trace_snapshot_final with adapters forwarding only to lift_rt_native_snapshot; actual guest-slot producer is not instantiated.",
+    "Production Switch dedicated consumer lift_trace_capture_switch.c is not executed by the bank; bank directly calls lift_trace_capture_step on its main thread.",
+    "Switch runtime overlay/HUD path is not executed by the bank: overlay is compiled without __SWITCH__; portable input activation and separate menu row tests are covered, not actual Switch rendering/input transport.",
+    "Registry branch is compiled with __SWITCH__ against an explicit Linux libnx adapter using real pthreads and per-TID kernel CPU clocks; actual libnx/Horizon calls and permissions are not validated.",
+    "Coverage includes only wrapped libnx threadCreate/threadClose and explicit self registration, limited to256 lifetime registrations, not256 simultaneous threads or a complete process census.",
+    "Unknown threads, query errors, overflow, unobserved lifetime/wait events and native coverage gaps remain explicit; transport COMPLETE does not establish full CPU or guest coverage.",
+    "SD persistence, physical activation, physical performance and full graphics correctness are not accredited by this bank.",
+    "Cause of prior physical crash remains undetermined; this review does not attribute it to SVC or menu.",
+    "Inherited corpus/support are conserved by hash, not globally accredited source-to-object provenance."
+  ],
+  "repository": "V:\\masseffect\\me1-sw2",
+  "delivery_branch": "entrega/2316-review-receipt"
+}

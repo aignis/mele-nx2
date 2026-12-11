@@ -1,0 +1,91 @@
+{
+  "task": "T2369",
+  "utc": "2026-12-03T09:06:10.397850+00:00",
+  "project_base_remote": "b1a4dd9cb4ea4456221743225d30023e857160f2",
+  "project_commits": [
+    "79c4dc75ff279f7f65c334cbfcb48697523bfe03",
+    "67658a9e3e23b21a5092cac400647586146e3912",
+    "99856151ab27651f6ec7942246925dca393fb16f",
+    "875c886d905ba8efbba5da8434d9b7761414ff1f",
+    "cbfcb386015ba5e3f4200577459ceff85cbaf5fa",
+    "bda94a2dd8d0205c44aaa26accfa194a8d5e9afc",
+    "239101936934a777e1c4a2a189b4cbc563afb8b3",
+    "ed5d06d07fe752dc38a124b1591b9e15b444378c",
+    "7baeab35d97b4070b35a08504d5df8d961faed3f",
+    "46a52c588c525b90a18cbea4bb5abf1c6841408c",
+    "f3873e5028b26cf1858c814a2864c35a837e45b8",
+    "8ab597b38200fe0981f69eaf5ca3d8112a61ca08",
+    "153621a4d5319269d6cefb3e43692915859f03b9",
+    "78bccea1a44dcc4dace7dab085b6bc7b8483690f"
+  ],
+  "published_delta_paths": [
+    "metadata/tasks/T2330/verification.json",
+    "metadata/tasks/T2339/provenance-correction.json",
+    "metadata/tasks/T2346/verification.json",
+    "metadata/tasks/T2348/configuration.json",
+    "metadata/tasks/T2348/validation.json",
+    "metadata/tasks/T2352/verification.json",
+    "metadata/tasks/T2354/configuration.json",
+    "metadata/tasks/T2354/space.json",
+    "metadata/tasks/T2354/verification.json",
+    "scripts/t2348/bank.py",
+    "scripts/t2348/run.py",
+    "scripts/t2348/selector.py",
+    "scripts/t2352/compose.py",
+    "scripts/t2352/finalize_thor.py",
+    "scripts/t2352/verify_inputs.py",
+    "scripts/t2354/build.py",
+    "scripts/t2354/count_accesses.py",
+    "scripts/t2354/finalize_thor.py",
+    "scripts/t2354/generate.py",
+    "scripts/t2354/offline.py",
+    "scripts/t2354/package.py",
+    "scripts/t2354/preflight.py",
+    "scripts/t2354/prepare_link.py",
+    "scripts/t2354/qemu64.py",
+    "scripts/t2354/thor_objects.py"
+  ],
+  "ancestry": "T2346 T2352 T2348 are ancestors of T2354; only task scripts/metadata added",
+  "project_remote": {
+    "integration/me1": "79c4dc75ff279f7f65c334cbfcb48697523bfe03",
+    "entrega/2346-erratum-ref": "78bccea1a44dcc4dace7dab085b6bc7b8483690f",
+    "entrega/2348-memory-order": "f3873e5028b26cf1858c814a2864c35a837e45b8",
+    "entrega/2352-f4-recipe": "153621a4d5319269d6cefb3e43692915859f03b9",
+    "entrega/2354-f4-preflight": "79c4dc75ff279f7f65c334cbfcb48697523bfe03",
+    "e2/t2346-erratum-ref": "78bccea1a44dcc4dace7dab085b6bc7b8483690f",
+    "e2/t2352-f4-recipe": "153621a4d5319269d6cefb3e43692915859f03b9",
+    "e2/t2354-f4-preflight": "79c4dc75ff279f7f65c334cbfcb48697523bfe03"
+  },
+  "generator_repository": "https://github.com/aignis/PS4Recomp.git",
+  "generator_commit": "f16cea2429738dcdc204a7b12e4a70030491676d",
+  "generator_remote": [
+    "f16cea2429738dcdc204a7b12e4a70030491676d\trefs/heads/entrega/2348-memory-order",
+    "f16cea2429738dcdc204a7b12e4a70030491676d\trefs/heads/entrega/2354-f41-generator"
+  ],
+  "generator_origin_preserved": "https://github.com/wie-project/PS4Recomp",
+  "generator_dirty_preserved": "M pkg/lifter/arm64_lifter_test.go\n?? probe_emitted.s",
+  "corpus_evidence_verified": {
+    "delivery-manifest.json": "ed49c77d558681f321ed2224c5c956b0ff7740c23422d69a9ec019b3ff402d92",
+    "generation.json": "c74c35f5e0cd6cc4dedb42fe552c72cff8614bd680c5d4defbd1f8057461b6a8",
+    "generator-sources.json": "e8abce2a888a9d4d35844a433d86d5d62afd19696df7a56a11c8df485bc27071",
+    "corpus-receipt.json": "5d749a06565c598ec69ab450fc3fbc2619f25237dbf682ec0b3b798239d37325",
+    "thor-corpus-receipt.json": "31039548515bd3942b218ad72e1a4fe3f352938c8a6cbac2f58b40c94e0069ce",
+    "qemu64.json": "6180a5a740138277a5715d7499d3bb1215c78b55d73395c6d06284d615b8cdf5",
+    "atomic-fence-identity.json": "e30d68f4812bb97042467394c03b3d334e8f3adf6a6acbef3c64e02121e26e93",
+    "relaxed-access-counts.json": "57b50f815ef82c7e72aef5ae6daa34c94c2b0c96e3f54c8c38eaa0e8a7d99590",
+    "AF-control-access-counts.json": "5cf14ad201da43733ecc11b622abc1b8eca54aab12c65f98a3f9d4c4aecd225d"
+  },
+  "control_nro_sha256": "13f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d",
+  "no_build_or_device": true,
+  "original_receipts_verified": {
+    "out\\t2328-af-variant\\generator-sources.json": "0e123cd8a5e626208ec8fe8ee3e75162d10109be4788119ff6179be6f555b133",
+    "out\\t2328-af-variant\\generation.json": "0d517172f802233f668e47e984edc1d3a2384bd70d69bff8dc0cdee2024757eb",
+    "out\\t2328-af-variant\\delivery-manifest.json": "30c994bcde5c218bd81b15323aacd01bb3de9d555db0041752a4f4d0d2f11b1c",
+    "out\\t2328-af-variant\\publication.json": "800c72d5c43705ec2dc44cad9b8993b166cb70097a3bad36591af9af4e6dab03"
+  },
+  "generator_ancestry": "16 local commits not reachable from fork HEAD cf1c15da; all changes are generator CLI/disasm/lifter source and synthetic tests; no guest corpus or game artifacts. Fork HEAD and candidate diverge; delivered on dedicated branches, no default branch rewrite.",
+  "closing_free_bytes": {
+    "C": 254340694016,
+    "V": 228691804160
+  }
+}

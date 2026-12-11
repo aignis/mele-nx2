@@ -1,0 +1,14 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "source": "V:\\masseffect\\me1-sw2\\out\\t2330-af\\F3-AF-ME1.nro",
+  "remote": "/switch/F3-AF-ME1.nro",
+  "t_start": "2026-12-03T00:35:04.981717+00:00",
+  "t_end": "2026-12-03T00:35:47.023740+00:00",
+  "elapsed_s": 42.041786399902776,
+  "bytes": 164868152,
+  "remote_size": 164868152,
+  "mbps": 3.739863017717185,
+  "sha256": "13f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d",
+  "verification": true
+}

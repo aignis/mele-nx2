@@ -1,0 +1,35 @@
+{
+  "task": "T2695",
+  "decision": [
+    835,
+    836
+  ],
+  "status": "ACTIVE_SINGLE_OFF_RUN",
+  "nro": "F4-V1-T2592-ME1.nro",
+  "sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+  "steps": [
+    "Arrancar desde cero el NRO aceptado F4-V1-T2592. No pulsar L3+R3 en ningun momento: GFX_DIAG nace OFF.",
+    "Desde menu inicial cargar exactamente el mismo guardado de esta sesion; no cambiar ajustes ni mover camara/personaje. Slot no acreditado en logs: conservar el elegido anteriormente.",
+    "Al terminar carga visual, abrir overlay ZL+ZR+Minus1s; Opciones ? Marcar tramo; A una vez y arrancar cronometro. Cerrar overlay con B antes de5s.",
+    "No tocar controles. Margen0-5s, espera5-35s, ventanas35-55/55-75/75-95s. Esperar100s y cerrar normalmente. Foto solo comprobacion. Un unico run adicional."
+  ],
+  "expected": "SAMPLER y marca persisten aun con diagnostico OFF. Ausencia de GFX_DIAG enabled requerida; estado inicial OFF acreditado por static g_diag_on. No activarlo para comprobarlo.",
+  "available_times": [
+    "cpu_main_ms y cpu_cp_ms por intervalo SAMPLER",
+    "F_ns acumulado: pared entre presents",
+    "gpu_ns y gpu_ts_submits acumulados: trabajo timestamp asincrono, no GPU critica",
+    "relojes,frames y errores del snapshot"
+  ],
+  "source_evidence": [
+    "runtime/switch/source/lift_nro_io.c:80 g_diag_on inicial0",
+    "lift_nro_io.c:868 lift_profile_sample antes de sleep y del continue si !lift_diag_enabled en876",
+    "lift_overlay.c lift_overlay_log -> lift_session_log_line sin filtro GFX_DIAG",
+    "lift_session.c lift_profile_sample toma CPU/relojes y escribe SAMPLER sin comprobar GFX_DIAG"
+  ],
+  "extract": "analyze({run_dir: ruta, diagnostic: off}) en scripts/t2677/extract.py; regla834 sin cambios; comparar OFF con T2688 ON de esta misma base",
+  "limits": [
+    "No atribuir regimen232ms ni priorizar costes hasta comparar OFF/ON. ON solo contadores si explica lentitud.",
+    "Fuente viewport T2674 preparada para proximo binario modificado; no alterar el control aceptado ahora.",
+    "Sin R3 ni nuevas mejoras C. No nueva peticion de sesion ni FTP en esta tarea."
+  ]
+}

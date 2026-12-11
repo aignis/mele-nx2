@@ -1,0 +1,18 @@
+{
+  "task": "T2326",
+  "utc": "2026-12-02T23:58:26.669516+00:00",
+  "remote_refs": {
+    "https://github.com/aignis/PS4Recomp.git": {
+      "59d35b1ab73177231cc789ef0fd2f7902054fdcc": "refs/heads/entrega/2326-af-liveness"
+    },
+    "https://github.com/aignis/mele-nx2.git": {
+      "4d020f2b81ac7becd9d7a42bf943d72ae5ed6594": "refs/heads/entrega/2326-af-liveness"
+    }
+  },
+  "provenance_sha256": "701f956f62a7f08a44a6eaef7b382605099e5bcbedf1daa24dddd527fb97e65a",
+  "f3_unchanged_sha256": "7d26caaae3b0a36f91a644b5f702deae7396467ca70a1c5e69a31c1a9079743c",
+  "project_integration": "All four commits 34eea345,73e38ca4,c27b4396,4d020f2b; or merge task branch",
+  "generator_integration": "Single59d35b1 based on42b08eee; no external source imported",
+  "source_files_checked": 514,
+  "scope": "Isolated patch and bank only; integration by orchestrator, no corpus regeneration or NRO"
+}

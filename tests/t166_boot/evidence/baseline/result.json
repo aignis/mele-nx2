@@ -1,0 +1,17 @@
+{
+  "scope": "SDK production main, Linux filesystem fixture; not Horizon",
+  "results": [
+    {
+      "case": "baseline-double-writer",
+      "repeat": 0,
+      "rc": -6,
+      "status": "EXPECTED_FAILURE"
+    },
+    {
+      "case": "baseline-double-writer",
+      "repeat": 1,
+      "rc": -6,
+      "status": "EXPECTED_FAILURE"
+    }
+  ]
+}

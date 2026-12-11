@@ -1,0 +1,107 @@
+{
+  "elf": "/home/icasula/e2-t344-nro33/runtime/switch/build-33-ME1-32-devicelost-isolator/33-ME1-32-devicelost-isolator-nx2.elf",
+  "prohibited": [],
+  "observed_sme_sve": [
+    [
+      "execute_stack_op",
+      "a5da104: 04e0e3e0     \tcntd\tx0"
+    ],
+    [
+      "execute_stack_op",
+      "a5da110: 04e0e3e0     \tcntd\tx0"
+    ],
+    [
+      "uw_update_context_1",
+      "a5da5b8: 04e0e3e0     \tcntd\tx0"
+    ],
+    [
+      "uw_update_context_1",
+      "a5da61c: 04e0e3e0     \tcntd\tx0"
+    ],
+    [
+      "uw_update_context",
+      "a5da740: 04e0e3e0     \tcntd\tx0"
+    ],
+    [
+      "__libgcc_arm_za_disable",
+      "a5de314: d503447f     \tsmstop\tza"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3c4: e1206200     \tstr\tza[w15, 0], [x16]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3c8: e1206201     \tstr\tza[w15, 1], [x16, #0x1, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3cc: e1206202     \tstr\tza[w15, 2], [x16, #0x2, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3d0: e1206203     \tstr\tza[w15, 3], [x16, #0x3, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3d4: e1206204     \tstr\tza[w15, 4], [x16, #0x4, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3d8: e1206205     \tstr\tza[w15, 5], [x16, #0x5, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3dc: e1206206     \tstr\tza[w15, 6], [x16, #0x6, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3e0: e1206207     \tstr\tza[w15, 7], [x16, #0x7, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3e4: e1206208     \tstr\tza[w15, 8], [x16, #0x8, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3e8: e1206209     \tstr\tza[w15, 9], [x16, #0x9, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3ec: e120620a     \tstr\tza[w15, 10], [x16, #0xa, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3f0: e120620b     \tstr\tza[w15, 11], [x16, #0xb, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3f4: e120620c     \tstr\tza[w15, 12], [x16, #0xc, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3f8: e120620d     \tstr\tza[w15, 13], [x16, #0xd, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de3fc: e120620e     \tstr\tza[w15, 14], [x16, #0xe, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de400: e120620f     \tstr\tza[w15, 15], [x16, #0xf, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de408: 04305a10     \taddsvl\tx16, x16, #0x10"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de420: 04e0e3f0     \tcntd\tx16"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a5de428: d503467f     \tsmstop"
+    ]
+  ],
+  "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}

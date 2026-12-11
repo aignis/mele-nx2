@@ -1,0 +1,40 @@
+{
+  "task": "T2033",
+  "link": "PASS",
+  "check_nro": "PASS",
+  "global_gate": {
+    "elf": "/mnt/v/masseffect/build/t2033-f1/F1-runtime-ME1-nx2.elf",
+    "sha256": "76e6b4fecbf9dd6572fec4387730c30a8018bd819cfd8ae4bec9457eace43771",
+    "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+    "code_words_scanned": 43599298,
+    "pf_bridge_calls": 0,
+    "corpus_calls": 0,
+    "pass_zero_calls": true,
+    "hits": []
+  },
+  "qemu": "PASS",
+  "artifacts": {
+    "F1-runtime-ME1.elf": {
+      "bytes": 408057184,
+      "sha256": "03b4e6204f7c5c8c60108df53e674f75ce0a25ce0014328078c6d9936c06cb11"
+    },
+    "F1-runtime-ME1-nx2.elf": {
+      "bytes": 408057184,
+      "sha256": "76e6b4fecbf9dd6572fec4387730c30a8018bd819cfd8ae4bec9457eace43771"
+    },
+    "F1-runtime-ME1.nro": {
+      "bytes": 182743096,
+      "sha256": "f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264"
+    },
+    "F1-runtime-ME1.map": {
+      "bytes": 26881800,
+      "sha256": "dacb6effc0a8de277df01e04201248901b3bc034bc5b29b7e1d424c23b1196da"
+    }
+  },
+  "FTP": false,
+  "review": "PENDING",
+  "ISA": "PENDING",
+  "Auditor": "PENDING valida la fase contra el plan",
+  "scope": "F1 complete1.1-1.5; Thor2 pending before FTP",
+  "known_provenance_gap": "Inherited objects retained by hash; no global source-to-object PASS"
+}

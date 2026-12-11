@@ -21,27 +21,37 @@ __attribute__((weak)) void lift_trace_hle(const char *name, uint64_t site, const
 
 extern void _fn_0xb3ded0(void);
 extern int lift_patch_imports(void);
-extern unsigned lift_hle_calls, lift_thread_switches;
-extern const char *lift_last_shim;
+extern _Thread_local unsigned lift_hle_calls;
+extern unsigned lift_thread_switches;
+extern _Thread_local const char *lift_last_shim;
 extern void me1_host_dump_threads(uint64_t flag, unsigned reads, unsigned changes);
 extern uint64_t me1_host_loop_probe_blocks(int slot) __attribute__((weak));
 extern void me1_host_loop_probe_dump(void) __attribute__((weak));
+#ifdef ME1_HLE_HISTORY
+extern void lift_host_hle_history_dump(void) __attribute__((weak));
+#endif
 extern int me1_current_slot(void);
 extern uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp,
                               uint64_t rdi, uint64_t rsi, uint64_t rdx);
 
-/* oodle_hle.S needs this; real ooz is only linked in the NRO. Host bench: visible failure. */
+/* oodle_hle.S needs this; real ooz is linked with OODLE=1 (Makefile: lift_hle_oodle.c + ooz_glue.cpp, as in the NRO).
+ * Without it the bench makes the failure visible and Oodle-compressed packages come out empty. */
+#ifndef ME1_HOST_REAL_OODLE
 uint64_t me1_oodle_decompress_guest(uint64_t a, uint64_t b, uint64_t c, uint64_t d) {
     (void)a; (void)b; (void)c; (void)d;
     dprintf(STDOUT_FILENO, "HOST_HLE_UNIMPL me1_oodle_decompress_guest\n");
     return 0;
 }
+#endif
 
 static void host_fault(int signal_number, siginfo_t *info, void *context) {
     ucontext_t *uc = (ucontext_t *)context;
     uint64_t pc = uc ? uc->uc_mcontext.pc : 0;
     uint64_t base = (uint64_t)(uintptr_t)guest;
     uint64_t addr = (uint64_t)(uintptr_t)(info ? info->si_addr : NULL);
+#ifdef ME1_HLE_HISTORY
+    if (lift_host_hle_history_dump) lift_host_hle_history_dump();
+#endif
     /* Host PC is lifted code; x26 = guest RSP, x28 = base. Report guest-relative fault address. */
     dprintf(STDOUT_FILENO, "HOST_BLOCK_FAULT signal=%d addr=0x%llx host_pc=0x%llx x28=0x%llx x26=0x%llx guest_rel=0x%llx\n",
             signal_number, (unsigned long long)addr, (unsigned long long)pc,
@@ -55,6 +65,20 @@ static void host_fault(int signal_number, siginfo_t *info, void *context) {
                 (unsigned long long)uc->uc_mcontext.regs[19], (unsigned long long)uc->uc_mcontext.regs[20],
                 (unsigned long long)uc->uc_mcontext.regs[24],
                 (unsigned long long)*(uint64_t *)(uintptr_t)(base + x26), (unsigned long long)*(uint64_t *)(uintptr_t)(base + x26 + 8));
+        if (x26 + 24u * 8u <= LIFT_GUEST_SIZE) {
+            dprintf(STDOUT_FILENO, "HOST_FAULT_STACK");
+            for (unsigned i = 0; i < 24; i++)
+                dprintf(STDOUT_FILENO, " [%u]=0x%llx", i, (unsigned long long)*(uint64_t *)(uintptr_t)(base + x26 + i * 8u));
+            dprintf(STDOUT_FILENO, "\n");
+        }
+        if (x26 + 512u * 8u <= LIFT_GUEST_SIZE) {
+            dprintf(STDOUT_FILENO, "HOST_FAULT_CODEPTRS");
+            for (unsigned i = 0; i < 512; i++) {
+                uint64_t v = *(uint64_t *)(uintptr_t)(base + x26 + i * 8u);
+                if (v >= 0x1000u && v < 0x1d00000u) dprintf(STDOUT_FILENO, " [%u]=0x%llx", i, (unsigned long long)v);
+            }
+            dprintf(STDOUT_FILENO, "\n");
+        }
     }
     _exit(128 + signal_number);
 }
@@ -159,7 +183,36 @@ int main(void) {
     printf("HOST_IMAGE_LOAD bytes=%ld\n", n);
     if (n < 0) return 3;
     lift_arena_init_state();
+#ifdef ME1_HOST_VC_MOCK
+    { extern int lift_vc_bridge_start(void *,uint32_t,uint32_t,void *,size_t);
+      extern void lift_vc_bridge_attach(const uint8_t *,uint64_t);
+      if (lift_vc_bridge_start(NULL,1920,1080,guest,LIFT_GUEST_SIZE)) return 4;
+      lift_vc_bridge_attach(guest,LIFT_GUEST_SIZE); }
+#endif
+    {
+        extern int lift_heap_stats_on __attribute__((weak));
+        const char *hs = getenv("ME1_HEAP_STATS");
+        if (&lift_heap_stats_on && hs && *hs && *hs != '0') lift_heap_stats_on = 1;
+        extern int lift_heap_enabled __attribute__((weak));
+        const char *ha = getenv("ME1_HEAP_ALLOC");               /* 0 = bare's allocator (baseline) */
+        if (&lift_heap_enabled && ha && *ha == '0') lift_heap_enabled = 0;
+    }
+    {
+        extern void lift_render_set_guest(const uint8_t *, uint64_t) __attribute__((weak));
+        extern void lift_render_enable_stats(int) __attribute__((weak));
+        const char *rs = getenv("ME1_RENDER_STATS");
+        if (lift_render_set_guest && lift_render_enable_stats && rs && *rs && *rs != '0') {
+            lift_render_set_guest(guest, LIFT_GUEST_SIZE);
+            lift_render_enable_stats(1);
+        }
+    }
     printf("HOST_PATCH_IMPORTS rc=%d\n", lift_patch_imports());
+#ifdef ME1_HOST_VC_MOCK
+    if (getenv("ME1_VC_DISPATCH_TEST")) {
+        extern int vc_dispatch_test(void); extern void lift_vc_bridge_stop(void);
+        int test=vc_dispatch_test(); lift_vc_bridge_stop(); return test;
+    }
+#endif
     extern int lift_stop_on_placeholder; extern unsigned lift_hle_limit;
     const char *e;
     if ((e = getenv("ME1_STOP_AT_PLACEHOLDER"))) lift_stop_on_placeholder = atoi(e);
@@ -170,6 +223,8 @@ int main(void) {
         extern uint64_t call_guest_prologue(void *fn, uint64_t base, uint64_t sp, uint64_t fs, uint64_t rdi, uint64_t rsi);
         printf("HOST_ENTRY _fn_0x80 stop_at_placeholder=%d hle_limit=%u\n", lift_stop_on_placeholder, lift_hle_limit);
         fflush(stdout);
+        extern int me1_native_main_start(void);
+        if(me1_native_main_start())return 42;
         uint64_t r = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                          LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
         printf("HOST_ENTRY_DONE rax=0x%llx\n", (unsigned long long)r);

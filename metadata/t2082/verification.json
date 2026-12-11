@@ -1,0 +1,1001 @@
+{
+  "task": "T2082",
+  "status": "NOT_DIRECTLY_APPLICABLE_MISSING_PREREQUISITES",
+  "ready": false,
+  "base_commit": "36266fabd4854aa5f97705ae522ee62897ff0fd2",
+  "upstream_commit": "c6b24ec1c74647c89b562b78b1aa06f576204dbb",
+  "upstream_url": "https://github.com/shadps4-emu/shadPS4/commit/c6b24ec1c74647c89b562b78b1aa06f576204dbb",
+  "upstream_patch_sha256": "244e4cb25263763ac0362f16d7b0f683b09de6438b19752b5a5a96f5bbbc6f00",
+  "upstream_sections": 29,
+  "sections": [
+    {
+      "upstream_old": "CMakeLists.txt",
+      "upstream_new": "CMakeLists.txt",
+      "local_direct_path": "renderer/base133/base/CMakeLists.txt",
+      "local_path_exists": false,
+      "candidate_paths": [],
+      "hunks": [
+        {
+          "header": "@@ -840,6 +840,7 @@ set(COMMON src/common/logging/classes.cpp",
+          "preimage_sha256": "ad9f05b4cc5b88762f7a23fda90099c5e3ffe7c1c30a0ee87c1bfea3efedef30",
+          "matches": []
+        },
+        {
+          "header": "@@ -1118,8 +1119,6 @@ set(VIDEO_CORE src/video_core/amdgpu/cb_db_extent.h",
+          "preimage_sha256": "9c6a9ec0a65c3e3f3ca7b65b923f823f37806b22a2d13a435ddfecc98ab68554",
+          "matches": []
+        },
+        {
+          "header": "@@ -1181,7 +1180,6 @@ set(VIDEO_CORE src/video_core/amdgpu/cb_db_extent.h",
+          "preimage_sha256": "adc0f0262e4f19dc7583da02349da9b774b372589cb087b52a921bedb8072aa1",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "LICENSES/Zlib.txt",
+      "upstream_new": "LICENSES/Zlib.txt",
+      "local_direct_path": "renderer/base133/base/LICENSES/Zlib.txt",
+      "local_path_exists": false,
+      "candidate_paths": [],
+      "hunks": [
+        {
+          "header": "@@ -1,11 +0,0 @@",
+          "preimage_sha256": "93bbf912f82f210f3f67f515f79f383103e90ffad00c5b518fcc49698b73f0d1",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/multi_level_page_table.h",
+      "upstream_new": "src/common/multi_level_page_table.h",
+      "local_direct_path": "renderer/base133/base/common/multi_level_page_table.h",
+      "local_path_exists": false,
+      "candidate_paths": [
+        "renderer/base133/base/video_core/multi_level_page_table.h"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -7,7 +7,7 @@",
+          "preimage_sha256": "a92b2ff0f8745c4b184114b458679c6ce9d6e58ed74c94f0416eb9db3cb9be95",
+          "matches": []
+        },
+        {
+          "header": "@@ -87,4 +87,4 @@ class MultiLevelPageTable final {",
+          "preimage_sha256": "69d965fbd2fb6bf239f59b9b9574f00b877cc2ba9b2a95fc7e534d4d1bc72090",
+          "matches": [
+            "renderer/base133/base/video_core/multi_level_page_table.h"
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/common/small_vector.h",
+      "upstream_new": "src/common/small_vector.h",
+      "local_direct_path": "renderer/base133/base/common/small_vector.h",
+      "local_path_exists": false,
+      "candidate_paths": [],
+      "hunks": [
+        {
+          "header": "@@ -85,6 +85,18 @@ class SmallVector {",
+          "preimage_sha256": "4091e2027e1e99f9c8e2d88f95b95bca04936837b54cfe487a087cf3d24cd88e",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/core/address_space.cpp",
+      "upstream_new": "src/core/address_space.cpp",
+      "local_direct_path": "renderer/base133/base/core/address_space.cpp",
+      "local_path_exists": false,
+      "candidate_paths": [],
+      "hunks": [
+        {
+          "header": "@@ -828,6 +828,14 @@ AddressSpace::AddressSpace() : impl{std::make_unique<Impl>()} {",
+          "preimage_sha256": "b6c42ab94a79a01d8258b6e9c1c615894b3c077e5eae26981d455b1b4435989a",
+          "matches": []
+        },
+        {
+          "header": "@@ -849,6 +857,13 @@ void* AddressSpace::MapFile(VAddr virtual_addr, u64 size, u64 offset, u32 prot,",
+          "preimage_sha256": "ffa59f815d0a6386e317db20ac7d4782a212bfad579fc9a3efcbd321c0fe9c42",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/core/address_space.h",
+      "upstream_new": "src/core/address_space.h",
+      "local_direct_path": "renderer/base133/base/core/address_space.h",
+      "local_path_exists": false,
+      "candidate_paths": [],
+      "hunks": [
+        {
+          "header": "@@ -7,6 +7,7 @@",
+          "preimage_sha256": "3189dd62303b9dc2c9093fa77b9b3fd8a8f9eb596bc43ce610b06ac6c181aab2",
+          "matches": []
+        },
+        {
+          "header": "@@ -29,9 +30,21 @@ class AddressSpace {",
+          "preimage_sha256": "55aaa716925f3f253049717b90c4490b174f378f48a14bccadafea346be6cce9",
+          "matches": []
+        },
+        {
+          "header": "@@ -100,6 +113,7 @@ class AddressSpace {",
+          "preimage_sha256": "44ab96328aeb716727bc02fcea6e7c37465479337fc6d66fa3796fa2cb19733c",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/core/emulator_settings.h",
+      "upstream_new": "src/core/emulator_settings.h",
+      "local_direct_path": "renderer/base133/base/core/emulator_settings.h",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/core/emulator_settings.h"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -438,6 +438,7 @@ struct GPUSettings {",
+          "preimage_sha256": "55b618d30f82110c61b50b17f76d405fdfc865efa142dc03589fb8e011bfc83a",
+          "matches": []
+        },
+        {
+          "header": "@@ -460,6 +461,7 @@ struct GPUSettings {",
+          "preimage_sha256": "51d7513a9daaa022c27a97c721e44c1690e36e0bcaf886b4192fa3ab1230dd6c",
+          "matches": []
+        },
+        {
+          "header": "@@ -743,6 +745,7 @@ class EmulatorSettingsImpl {",
+          "preimage_sha256": "c0745b500a99073b603904a7e27b45b0adc70959b060cef70b9e2ad97deabb56",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/core/memory.cpp",
+      "upstream_new": "src/core/memory.cpp",
+      "local_direct_path": "renderer/base133/base/core/memory.cpp",
+      "local_path_exists": false,
+      "candidate_paths": [],
+      "hunks": [
+        {
+          "header": "@@ -145,27 +145,19 @@ void MemoryManager::SetPrtArea(u32 id, VAddr address, u64 size) {",
+          "preimage_sha256": "6f57094605ed8795cd240a619f7c5ad990303c6ff48be74f148f91a969429a78",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "upstream_new": "src/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "local_direct_path": "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -332,21 +332,22 @@ void EmitContext::DefineInputs() {",
+          "preimage_sha256": "845199d05fed2ed9faef34d3c99fb3334b8bf184d6e1cc4aeb6d27f919e2c133",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/shader_recompiler/frontend/fetch_shader.cpp",
+      "upstream_new": "src/shader_recompiler/frontend/fetch_shader.cpp",
+      "local_direct_path": "renderer/base133/base/shader_recompiler/frontend/fetch_shader.cpp",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/shader_recompiler/frontend/fetch_shader.cpp"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -1,9 +1,11 @@",
+          "preimage_sha256": "9f22d3de1a833f9c0700ac62ad35102fafc9cdc447fe854ed928e0f924776fb1",
+          "matches": [
+            "renderer/base133/base/shader_recompiler/frontend/fetch_shader.cpp"
+          ]
+        },
+        {
+          "header": "@@ -32,28 +34,18 @@ namespace Shader::Gcn {",
+          "preimage_sha256": "273d63769cb7376c1287c37fd9cb630473752af236a59ed5043decf201388eed",
+          "matches": [
+            "renderer/base133/base/shader_recompiler/frontend/fetch_shader.cpp"
+          ]
+        },
+        {
+          "header": "@@ -61,54 +53,86 @@ std::optional<FetchShaderData> ParseFetchShader(const Shader::Info& info) {",
+          "preimage_sha256": "b6b2b0f247a90d4ac25a93f08c56258f24ea694a95d1024ed3a17c911c769716",
+          "matches": [
+            "renderer/base133/base/shader_recompiler/frontend/fetch_shader.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/shader_recompiler/frontend/fetch_shader.h",
+      "upstream_new": "src/shader_recompiler/frontend/fetch_shader.h",
+      "local_direct_path": "renderer/base133/base/shader_recompiler/frontend/fetch_shader.h",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/shader_recompiler/frontend/fetch_shader.h"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -3,8 +3,7 @@",
+          "preimage_sha256": "5068766dcff2bc706295e26a78c6178c99f79a1af84eaadca3c20b3c6fdcdbeb",
+          "matches": [
+            "renderer/base133/base/shader_recompiler/frontend/fetch_shader.h"
+          ]
+        },
+        {
+          "header": "@@ -22,15 +21,14 @@ struct VertexAttribute {",
+          "preimage_sha256": "e3c81ec9c158b62795502425346bf06268ac8ffb513e809f2320fd8c77e048ac",
+          "matches": [
+            "renderer/base133/base/shader_recompiler/frontend/fetch_shader.h"
+          ]
+        },
+        {
+          "header": "@@ -46,16 +44,12 @@ struct VertexAttribute {",
+          "preimage_sha256": "e1b4aead30effb6b5152783951652d23b67d7dd0fed6c81b953433c491af7e36",
+          "matches": [
+            "renderer/base133/base/shader_recompiler/frontend/fetch_shader.h"
+          ]
+        },
+        {
+          "header": "@@ -64,12 +58,16 @@ struct FetchShaderData {",
+          "preimage_sha256": "b04c92b77b5fd802d71abffc617fdbba2c290c28ecd1bbe7cbc1367325ba04dc",
+          "matches": [
+            "renderer/base133/base/shader_recompiler/frontend/fetch_shader.h"
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/shader_recompiler/frontend/translate/translate.cpp",
+      "upstream_new": "src/shader_recompiler/frontend/translate/translate.cpp",
+      "local_direct_path": "renderer/base133/base/shader_recompiler/frontend/translate/translate.cpp",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/shader_recompiler/frontend/translate/translate.cpp"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -4,6 +4,7 @@",
+          "preimage_sha256": "54d52f3c9cadd324369e8b905d53938d37788f6141cdfe026f40588d8b4eca47",
+          "matches": []
+        },
+        {
+          "header": "@@ -112,10 +113,10 @@ void Translator::EmitPrologue(IR::Block* first_block) {",
+          "preimage_sha256": "3a3b76f5a1310bb263b3713f58b5b0933188fa6715c8bc2e7bba754457deb85c",
+          "matches": []
+        },
+        {
+          "header": "@@ -157,11 +158,11 @@ void Translator::EmitPrologue(IR::Block* first_block) {",
+          "preimage_sha256": "1ccdac8caf6b8fcaee3df59b29e805e58daa3d13dcc12a97504a0d02f246f99a",
+          "matches": []
+        },
+        {
+          "header": "@@ -1134,29 +1135,27 @@ template void Translator::SetDstPk<IR::F32, false>(const InstOperand& operand,",
+          "preimage_sha256": "aa7fbb8c93d030e79b8a2cdc196af861790c7b5c85ac6b73e85a80c7a00e12a7",
+          "matches": []
+        },
+        {
+          "header": "@@ -1167,11 +1166,12 @@ void Translator::EmitFetch(const GcnInst& inst) {",
+          "preimage_sha256": "957856ab4a1a7dfc6da2d6b1cf40e3cc44cf5754127c540da1840b4500537e3c",
+          "matches": [
+            "renderer/base133/base/shader_recompiler/frontend/translate/translate.cpp"
+          ]
+        },
+        {
+          "header": "@@ -1182,7 +1182,7 @@ void Translator::EmitFetch(const GcnInst& inst) {",
+          "preimage_sha256": "4bf5dc0d9845d11a17a7e65e22d2b3678f764b1243ec7433eaaa2ddc64288ba6",
+          "matches": [
+            "renderer/base133/base/shader_recompiler/frontend/translate/translate.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/shader_recompiler/frontend/translate/translate.h",
+      "upstream_new": "src/shader_recompiler/frontend/translate/translate.h",
+      "local_direct_path": "renderer/base133/base/shader_recompiler/frontend/translate/translate.h",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/shader_recompiler/frontend/translate/translate.h"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -393,7 +393,7 @@ class Translator {",
+          "preimage_sha256": "582ada56117e9228dbd95f83c510e7e31f0ae735c6c6eb34bc1ddb20ddf0321d",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/shader_recompiler/ir/passes/resource_patching_pass.cpp",
+      "upstream_new": "src/shader_recompiler/ir/passes/resource_patching_pass.cpp",
+      "local_direct_path": "renderer/base133/base/shader_recompiler/ir/passes/resource_patching_pass.cpp",
+      "local_path_exists": false,
+      "candidate_paths": [],
+      "hunks": [
+        {
+          "header": "@@ -4,15 +4,14 @@",
+          "preimage_sha256": "f895b0f250d4d4026f6f380fadd732a8894918e7e39066d93746682edeaa6128",
+          "matches": []
+        },
+        {
+          "header": "@@ -181,6 +180,7 @@ SharpLocation SharpLocationFromSource(const IR::Inst* inst) {",
+          "preimage_sha256": "3327620f00bfa8956ad441728c2cf027049450f019b66b6a54a1ffa931894b82",
+          "matches": []
+        },
+        {
+          "header": "@@ -189,8 +189,20 @@ SharpFetch<T> ConstructSharpFetch(const SharpReference& sharp) {",
+          "preimage_sha256": "947b5bfe92f958f62f37e6da8fbf9fb78a6a6b23b15a409f15e37c87fc851f47",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/shader_recompiler/resource.h",
+      "upstream_new": "src/shader_recompiler/resource.h",
+      "local_direct_path": "renderer/base133/base/shader_recompiler/resource.h",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/shader_recompiler/resource.h",
+        "renderer/base133/base/video_core/amdgpu/resource.h"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -26,6 +26,13 @@ struct SharpFetch {",
+          "preimage_sha256": "b17effb19971828db7fe4faf7b387e8142a43613b92fe4c73d8d879a885144da",
+          "matches": []
+        },
+        {
+          "header": "@@ -35,12 +42,13 @@ struct SharpFetch {",
+          "preimage_sha256": "ab5a80cc04796311e0afc85c2bc8d9074f3e9eac0df121cfe2b6db79b5cb3c7f",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/shader_recompiler/specialization.h",
+      "upstream_new": "src/shader_recompiler/specialization.h",
+      "local_direct_path": "renderer/base133/base/shader_recompiler/specialization.h",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/shader_recompiler/specialization.h"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -83,22 +83,21 @@ struct StageSpecialization {",
+          "preimage_sha256": "6c98791e35c426f4a734a530c69806975c71b4d5eec8aa3af4cdcb2a86d00e18",
+          "matches": []
+        },
+        {
+          "header": "@@ -183,7 +182,7 @@ struct StageSpecialization {",
+          "preimage_sha256": "6c681445c6b7f6d33ae757fe6649f5f4bf1a8c9fd97ec2dc85ffd05a6d97e8a0",
+          "matches": [
+            "renderer/base133/base/shader_recompiler/specialization.h"
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/page_manager.cpp",
+      "upstream_new": "src/video_core/page_manager.cpp",
+      "local_direct_path": "renderer/base133/base/video_core/page_manager.cpp",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/video_core/page_manager.cpp"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -7,6 +7,7 @@",
+          "preimage_sha256": "d290c1ecf44503ee686075cdf0ee95dafa6b477668503fa194872ada0cfe0f86",
+          "matches": []
+        },
+        {
+          "header": "@@ -260,7 +261,7 @@ struct PageManager::Impl {",
+          "preimage_sha256": "498298a418de263f23dac908390cfe3251942ec0e85265da8c754259f55574f0",
+          "matches": []
+        },
+        {
+          "header": "@@ -272,7 +273,7 @@ struct PageManager::Impl {",
+          "preimage_sha256": "aceeb27a6ce259f52c2b43e607b449726f687ff957f236aeddfa6dd21cbd4df5",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/renderer_vulkan/vk_barrier_tracker.cpp",
+      "upstream_new": "src/video_core/renderer_vulkan/vk_barrier_tracker.cpp",
+      "local_direct_path": "renderer/base133/base/video_core/renderer_vulkan/vk_barrier_tracker.cpp",
+      "local_path_exists": false,
+      "candidate_paths": [],
+      "hunks": [
+        {
+          "header": "@@ -1,368 +0,0 @@",
+          "preimage_sha256": "3201280828eb0ba664eeb6df411be38ecae9472fe3e205a6aef72b29b8ffb91e",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/renderer_vulkan/vk_barrier_tracker.h",
+      "upstream_new": "src/video_core/renderer_vulkan/vk_barrier_tracker.h",
+      "local_direct_path": "renderer/base133/base/video_core/renderer_vulkan/vk_barrier_tracker.h",
+      "local_path_exists": false,
+      "candidate_paths": [],
+      "hunks": [
+        {
+          "header": "@@ -1,137 +0,0 @@",
+          "preimage_sha256": "adb9d694e76886c28a0ef445b882fc33702db822979dc84ce691c188b09ec714",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/renderer_vulkan/vk_graphics_pipeline.cpp",
+      "upstream_new": "src/video_core/renderer_vulkan/vk_graphics_pipeline.cpp",
+      "local_direct_path": "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.cpp",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.cpp"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -32,10 +32,13 @@ GraphicsPipeline::GraphicsPipeline(",
+          "preimage_sha256": "10138ae23ce5bae15edc4fe0d82c31fc6c0fae91cac413ce78b9280af8a5d5fd",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.cpp"
+          ]
+        },
+        {
+          "header": "@@ -436,21 +439,22 @@ void GraphicsPipeline::GetVertexInputs(",
+          "preimage_sha256": "45808877360c27fd3f0ad27cf0e385d568f6558630ab16d12c7f90453bcf6ba6",
+          "matches": []
+        },
+        {
+          "header": "@@ -462,7 +466,7 @@ void GraphicsPipeline::GetVertexInputs(",
+          "preimage_sha256": "d8eb5008433082c536d2791d0a06780bde86c737d27e16e54b4cd0e3cb0262d4",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/renderer_vulkan/vk_graphics_pipeline.h",
+      "upstream_new": "src/video_core/renderer_vulkan/vk_graphics_pipeline.h",
+      "local_direct_path": "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.h",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.h"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -88,12 +88,12 @@ class GraphicsPipeline : public Pipeline {",
+          "preimage_sha256": "16414615ed87c4e59b6d880255ddc6fbcf2beaa1ba6ac0d787cad74b4823b77c",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.h"
+          ]
+        },
+        {
+          "header": "@@ -113,7 +113,7 @@ class GraphicsPipeline : public Pipeline {",
+          "preimage_sha256": "7976a418a0e311b9d9fa3c1790b6afa8f15351f33580e53d8fb910e921ac3e27",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.h"
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/renderer_vulkan/vk_pipeline_cache.cpp",
+      "upstream_new": "src/video_core/renderer_vulkan/vk_pipeline_cache.cpp",
+      "local_direct_path": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.cpp",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.cpp"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -356,7 +356,6 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline(const DrawIndirectPar",
+          "preimage_sha256": "621bea7b1babcad079f947a87549deaffb8bc3796f9c011b369e1886fef9a65e",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.cpp"
+          ]
+        },
+        {
+          "header": "@@ -489,7 +488,7 @@ bool PipelineCache::RefreshGraphicsKey() {",
+          "preimage_sha256": "c0be3cc117fe43b730c972304ec1032e7623903e34469c5611863466a65c80ca",
+          "matches": []
+        },
+        {
+          "header": "@@ -509,13 +508,8 @@ bool PipelineCache::RefreshGraphicsStages() {",
+          "preimage_sha256": "2883d2739373e31650d83cf0eca2e08084f46a9ba75b9e8cbc482d65d8b8b591",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.cpp"
+          ]
+        },
+        {
+          "header": "@@ -614,7 +608,7 @@ bool PipelineCache::RefreshComputeKey() {",
+          "preimage_sha256": "322410b1d52f909e30c58af260392aaeefc939638d517b2a6eb77b1393fd0728",
+          "matches": []
+        },
+        {
+          "header": "@@ -667,8 +661,10 @@ PipelineCache::Result PipelineCache::GetProgram(HwStage hw_stage, SwStage sw_sta",
+          "preimage_sha256": "bde80b14162e64e024fc7d66e3934f0de093dd2d2aa9d1a3d16a22a08a8eeb13",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.cpp"
+          ]
+        },
+        {
+          "header": "@@ -696,8 +692,10 @@ PipelineCache::Result PipelineCache::GetProgram(HwStage hw_stage, SwStage sw_sta",
+          "preimage_sha256": "3222ed634a062c4df49bbc4f73e0312cfa4d3988160d4f0614f1de781f64289c",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/renderer_vulkan/vk_pipeline_cache.h",
+      "upstream_new": "src/video_core/renderer_vulkan/vk_pipeline_cache.h",
+      "local_direct_path": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.h",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.h"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -11,6 +11,7 @@",
+          "preimage_sha256": "0c856bba96a14b1dc2b6709d74d6f562de36c1525cdd25f715026f30c7daeb3a",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.h"
+          ]
+        },
+        {
+          "header": "@@ -85,9 +86,8 @@ class PipelineCache {",
+          "preimage_sha256": "1540ae5ae4e888656d2ed5d9c5e739782f9406c407212e048f133a96e4dbb1c4",
+          "matches": []
+        },
+        {
+          "header": "@@ -134,7 +134,7 @@ class PipelineCache {",
+          "preimage_sha256": "0e534a1f3ff7c62b1a403b0b7d76300f36b6843a61318d2b373dabf9d2c4b04f",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.h"
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp",
+      "upstream_new": "src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp",
+      "local_direct_path": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_serialization.cpp",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_serialization.cpp"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -92,7 +92,6 @@ void RegisterShaderBinary(std::vector<u32>&& spv, u64 pgm_hash, size_t perm_idx)",
+          "preimage_sha256": "31e9d1198b9a8202cee4b5e2080518119f0cfa998ffa975a4a568710e8580211",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_serialization.cpp"
+          ]
+        },
+        {
+          "header": "@@ -114,8 +113,6 @@ bool LoadShaderMeta(Serialization::Archive& ar, Shader::Info& info,",
+          "preimage_sha256": "dcb6a466d73bde0b87fcd76f8f37fa868150bbd19e2b5808c0cb03faeb7be651",
+          "matches": []
+        },
+        {
+          "header": "@@ -243,7 +240,7 @@ bool PipelineCache::LoadGraphicsPipeline(Serialization::Archive& ar) {",
+          "preimage_sha256": "c63029e1a82deaa43e3bd374885bff1bd43d8724396868f760fb25e461c0d806",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_serialization.cpp"
+          ]
+        },
+        {
+          "header": "@@ -253,7 +250,7 @@ bool PipelineCache::LoadPipelineStage(Serialization::Archive& ar, size_t stage)",
+          "preimage_sha256": "cd05a22f74409897fa35a77fd851ff49989551bfaeb1baf865367e4b2b65f82c",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_serialization.cpp"
+          ]
+        },
+        {
+          "header": "@@ -297,6 +294,9 @@ bool PipelineCache::LoadPipelineStage(Serialization::Archive& ar, size_t stage)",
+          "preimage_sha256": "276a7c56be17af2af10ead34e54031d5409c822eb0088976a052df3176b25382",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_serialization.cpp"
+          ]
+        },
+        {
+          "header": "@@ -453,9 +453,9 @@ void StageSpecialization::Serialize(Serialization::Archive& ar) const {",
+          "preimage_sha256": "09ae251236ca2920a24c5f277e2e2440e7773ce0a44b7abc49c26ca8060a374a",
+          "matches": [
+            "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_serialization.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/renderer_vulkan/vk_rasterizer.cpp",
+      "upstream_new": "src/video_core/renderer_vulkan/vk_rasterizer.cpp",
+      "local_direct_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.cpp",
+      "local_path_exists": false,
+      "candidate_paths": [
+        "renderer/base133/layers/01/vk_rasterizer.cpp"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -143,17 +143,16 @@ void Rasterizer::PrepareRenderState(const GraphicsPipeline* pipeline) {",
+          "preimage_sha256": "9b32c2dd850313044c497f43e09d1bb594065d6c11b81112069afeca75b23867",
+          "matches": [
+            "renderer/base133/layers/01/vk_rasterizer.cpp"
+          ]
+        },
+        {
+          "header": "@@ -729,7 +728,7 @@ void Rasterizer::BindBuffers(const Shader::Info& stage, Shader::Backend::Binding",
+          "preimage_sha256": "fe463101044f77b29fefa64f8c316fb81abf9c4ac857aa1a6a0644bbc1bab6cb",
+          "matches": []
+        },
+        {
+          "header": "@@ -908,7 +907,8 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin",
+          "preimage_sha256": "b924b3caf3231e0694db895a3e3e3ed1aedee0d3e090f413066b9b354d085805",
+          "matches": []
+        },
+        {
+          "header": "@@ -1166,7 +1166,8 @@ void Rasterizer::FillBuffer(VAddr address, u32 num_bytes, u32 value, bool is_gds",
+          "preimage_sha256": "6a0f88de692f04a5599f4ef8445849ef0a8c000668f268c1ad71127022a79db6",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/renderer_vulkan/vk_runtime.cpp",
+      "upstream_new": "src/video_core/renderer_vulkan/vk_runtime.cpp",
+      "local_direct_path": "renderer/base133/base/video_core/renderer_vulkan/vk_runtime.cpp",
+      "local_path_exists": false,
+      "candidate_paths": [],
+      "hunks": [
+        {
+          "header": "@@ -679,24 +679,21 @@ void Runtime::SetBackingSamples(VideoCore::Image* image, u32 num_samples, bool c",
+          "preimage_sha256": "42b0347de27fbc55cb6527a8dc138379484d6c340eb7f55074351e0711117639",
+          "matches": []
+        },
+        {
+          "header": "@@ -712,10 +709,10 @@ void Runtime::AccessBuffer(const VideoCore::Buffer* handle, u64 offset, u64 size",
+          "preimage_sha256": "d82d7fe1527c005e7e4d54185936f9574d268243c8e1b044578f71f19a9f4ee5",
+          "matches": []
+        },
+        {
+          "header": "@@ -746,7 +743,24 @@ void Runtime::FlushBarriers() {",
+          "preimage_sha256": "3747879e9b56d4379b07b051682bd3015b421893271921965e9f433781f2b422",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/renderer_vulkan/vk_runtime.h",
+      "upstream_new": "src/video_core/renderer_vulkan/vk_runtime.h",
+      "local_direct_path": "renderer/base133/base/video_core/renderer_vulkan/vk_runtime.h",
+      "local_path_exists": false,
+      "candidate_paths": [],
+      "hunks": [
+        {
+          "header": "@@ -3,9 +3,9 @@",
+          "preimage_sha256": "e495323df8b92ec52acceef66e641b6099f222df84321963eaa305681dbfaae4",
+          "matches": []
+        },
+        {
+          "header": "@@ -76,12 +76,22 @@ class Runtime {",
+          "preimage_sha256": "d1147bcf7847a2674ec6f3eeab3dc45d65fa47db2c4f6b96c0ebbec9da0cddee",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/texture_cache/image.cpp",
+      "upstream_new": "src/video_core/texture_cache/image.cpp",
+      "local_direct_path": "renderer/base133/base/video_core/texture_cache/image.cpp",
+      "local_path_exists": false,
+      "candidate_paths": [
+        "renderer/base133/layers/10/image.cpp"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -259,11 +259,7 @@ void Image::GetBarriers(Barriers& barriers, vk::ImageLayout dst_layout, vk::Acce",
+          "preimage_sha256": "2d2f5cff98a0d7189b1d640896589847b3645a78c1c03a5f6ea2d0b8d24e278f",
+          "matches": [
+            "renderer/base133/layers/10/image.cpp"
+          ]
+        },
+        {
+          "header": "@@ -293,14 +289,9 @@ void Image::GetBarriers(Barriers& barriers, vk::ImageLayout dst_layout, vk::Acce",
+          "preimage_sha256": "6b7c903605f33a3d5f199cadc94ffe04f6ca32204178fe0bffa37c4623930763",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "upstream_old": "src/video_core/texture_cache/texture_cache.h",
+      "upstream_new": "src/video_core/texture_cache/texture_cache.h",
+      "local_direct_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+      "local_path_exists": true,
+      "candidate_paths": [
+        "renderer/base133/base/video_core/texture_cache/texture_cache.h"
+      ],
+      "hunks": [
+        {
+          "header": "@@ -12,9 +12,9 @@",
+          "preimage_sha256": "9d82b99303023dff6b7399576f714d4f9b301b1d44ab448368d6693c2baa40c5",
+          "matches": [
+            "renderer/base133/base/video_core/texture_cache/texture_cache.h"
+          ]
+        },
+        {
+          "header": "@@ -49,7 +49,7 @@ class TextureCache {",
+          "preimage_sha256": "037e90b5e6b6b2090d665a3ebd547ca261baffa1f1b9b75adf20a91da9726319",
+          "matches": []
+        },
+        {
+          "header": "@@ -119,7 +119,7 @@ class TextureCache {",
+          "preimage_sha256": "59bc97ec74b7b3f5bf756430b8760f83165fda453da4c4f0828754b76216a5ff",
+          "matches": [
+            "renderer/base133/base/video_core/texture_cache/texture_cache.h"
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_prerequisites": {
+    "sharp_fetch_representation": {
+      "needle": "struct SharpFetch",
+      "expected_present": false,
+      "hits": [],
+      "result": "PASS_EXPECTED_ABSENCE"
+    },
+    "sharp_fetch_constructor": {
+      "needle": "ConstructSharpFetch",
+      "expected_present": false,
+      "hits": [],
+      "result": "PASS_EXPECTED_ABSENCE"
+    },
+    "runtime_class": {
+      "needle": "class Runtime",
+      "expected_present": false,
+      "hits": [],
+      "result": "PASS_EXPECTED_ABSENCE"
+    },
+    "address_space_class": {
+      "needle": "class AddressSpace",
+      "expected_present": false,
+      "hits": [],
+      "result": "PASS_EXPECTED_ABSENCE"
+    },
+    "backing_page_table_accessor": {
+      "needle": "BackingPages()",
+      "expected_present": false,
+      "hits": [],
+      "result": "PASS_EXPECTED_ABSENCE"
+    },
+    "sync_batch_query": {
+      "needle": "IsRegionInSyncBatch",
+      "expected_present": false,
+      "hits": [],
+      "result": "PASS_EXPECTED_ABSENCE"
+    }
+  },
+  "local_contract_witnesses": {
+    "renderer/base133/base/shader_recompiler/info.h": {
+      "git_blob": "7a026ac6c414f4f70edf28fdf6de26b67b09fc12",
+      "sha256": "bf626f5a4f8412ffc9d1c574ab1fb159a1e2d9aacddc7e693cd60b22495fe71e",
+      "checks": [
+        {
+          "needle": "inline T ReadUdSharp(u32 sharp_idx)",
+          "lines": [
+            160
+          ]
+        },
+        {
+          "needle": "reinterpret_cast<const T*>(&flattened_ud_buf[sharp_idx])",
+          "lines": [
+            161
+          ]
+        }
+      ]
+    },
+    "renderer/base133/base/shader_recompiler/frontend/fetch_shader.cpp": {
+      "git_blob": "c024fd9e9775d73d6da95f6b7e5136336e5881f6",
+      "sha256": "534ac3e08b73002b8166a890b8507cd814a43ea09361bc2e881e88a22fb22bc1",
+      "checks": [
+        {
+          "needle": "std::optional<FetchShaderData> ParseFetchShader",
+          "lines": [
+            53,
+            174
+          ]
+        },
+        {
+          "needle": "T8::Mapped(address, sizeof(u32))",
+          "lines": [
+            48
+          ]
+        },
+        {
+          "needle": "end = std::min(end, T8::guest_size)",
+          "lines": [
+            64
+          ]
+        }
+      ]
+    },
+    "renderer/base133/base/shader_recompiler/resource.h": {
+      "git_blob": "72073984a240b604a1bfd7427ef310678050201a",
+      "sha256": "1fe6d00e5e6837faa58119964892ba12c474ac84b243e77bb8fe4cb9e02c0819",
+      "checks": [
+        {
+          "needle": "u32 sharp_idx;",
+          "lines": [
+            33,
+            67,
+            110,
+            124
+          ]
+        },
+        {
+          "needle": "ReadUdSharp<AmdGpu::Buffer>",
+          "lines": [
+            53
+          ]
+        }
+      ]
+    },
+    "renderer/base133/base/shader_recompiler/specialization.h": {
+      "git_blob": "40e440ac1d54cbb70348bb905110082db623252e",
+      "sha256": "8071ca5c8f754342596eae48848362e0a086e334700bc182519c92ffd7984ccf",
+      "checks": [
+        {
+          "needle": "std::optional<Gcn::FetchShaderData> fetch_shader_data",
+          "lines": [
+            86
+          ]
+        },
+        {
+          "needle": "info_.stage == Stage::Vertex",
+          "lines": [
+            99
+          ]
+        }
+      ]
+    },
+    "renderer/base133/base/core/memory.h": {
+      "git_blob": "c694ea5a51990592a587bf5356ed4bca77ccfd84",
+      "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0",
+      "checks": [
+        {
+          "needle": "contiguous guest Memory shim active",
+          "lines": [
+            11
+          ]
+        },
+        {
+          "needle": "for(auto r:T8::mapped)",
+          "lines": [
+            18,
+            24
+          ]
+        },
+        {
+          "needle": "range overflow",
+          "lines": [
+            22
+          ]
+        }
+      ]
+    },
+    "renderer/base133/layers/01/backend.cpp": {
+      "git_blob": "12224e4147f0a07cfffd2856697e297176f3e356",
+      "sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe",
+      "checks": [
+        {
+          "needle": "T8::mapped.clear()",
+          "lines": [
+            367
+          ]
+        },
+        {
+          "needle": "T8::mapped={{Core::MemoryManager::ManagedMinimum,guest_size}}",
+          "lines": [
+            463
+          ]
+        }
+      ]
+    },
+    "renderer/base133/layers/01/vk_rasterizer.cpp": {
+      "git_blob": "89ac0bc194bfefdd3986ee50ae438f4adb4e34c2",
+      "sha256": "6e23a6e518f19d516ccfaa25b604db266d56422018d09f506e6602917e90b1f5",
+      "checks": [
+        {
+          "needle": "pipeline->BindResources(set_writes, buffer_barriers, push_data)",
+          "lines": [
+            252,
+            334,
+            409,
+            453,
+            1915,
+            1991,
+            2059,
+            2099
+          ]
+        }
+      ]
+    }
+  },
+  "inherited_compiler_recipe": {
+    "path": "out/t1958-rebuild/replay-plan.json",
+    "sha256": "56b1fc2372a9edf74fda827033761faebbcb3b0ec266dfd60c9df74634d34ebb",
+    "renderer_members": 187,
+    "selected_sources": [
+      {
+        "unit": "src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o",
+        "source": "/tmp/me1-build/t1958/final-src/renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp"
+      },
+      {
+        "unit": "src__shader_recompiler__frontend__fetch_shader.cpp.o",
+        "source": "/tmp/me1-build/t1958/final-src/renderer/base133/base/shader_recompiler/frontend/fetch_shader.cpp"
+      },
+      {
+        "unit": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+        "source": "/tmp/me1-build/t1958/final-src/renderer/base133/layers/01/vk_rasterizer.cpp"
+      },
+      {
+        "unit": "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+        "source": "/tmp/me1-build/t1958/final-src/renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_serialization.cpp"
+      }
+    ],
+    "scope": "F0 compiler source selection, corroborates absent Runtime/resource-patching translation units; not new compilation or F2 object provenance"
+  },
+  "research": {
+    "reference": "T1968 persisted conclusion in docs/PLAN-RENDIMIENTO.md",
+    "sha256": "67ccec71aaca67d6bf13e94475a3bd051acc1671b1bb7c63e1e5b861e17ada95",
+    "conclusion": "- 5240 requiere adaptar la optimizaci\u00f3n a nuestras estructuras, preservando el selector propio de solapamiento. 5112 requiere un port conjunto de fetch, especializaci\u00f3n/serializaci\u00f3n, recursos y memoria. 5219 requiere adaptaci\u00f3n de buckets/LRU, im\u00e1genes, formatos y tiling, conservando GC y dirty scanner.",
+    "raw_research_recovered": false
+  },
+  "findings": [
+    "SharpFetch and ConstructSharpFetch are prerequisites absent from this tree. Current resources use sharp_idx/TrackSharp; ReadUdSharp already performs one contiguous typed load. Importing the hunk requires resource representation/pass migration outside this commit.",
+    "Vulkan Runtime and BarrierTracker files do not exist in this tree or its 187-member compiler plan. Barriers are collected by effective layers/01/vk_rasterizer.cpp and pipeline BindResources. Runtime interval tracking cannot be substituted by copying this patch.",
+    "Upstream CopySparseMemory requires AddressSpace::BackingPages with Map/Unmap-maintained 16KiB physical backing entries. This Switch tree has a contiguous arena MemoryManager shim and T8::mapped initialization/reset instead. No AddressSpace implementation exists to receive those hunks.",
+    "Fetch parser has local guest-address/range bounds and optional return consumers in specialization, pipeline and serialization. Upstream direct pointer loop cannot replace it without preserving these contracts. Fetch optimization alone would be a partial change, not complete #5112."
+  ],
+  "decision": "Preserve production unchanged; obtain prerequisite port plan before claiming a complete adaptation of #5112. Do not advance #5219.",
+  "production_files_modified": [],
+  "new_switch_objects": [],
+  "nro_composed": false,
+  "thor_used": false,
+  "previous_banks_repeated": false,
+  "limitations": [
+    "This is an incompatibility assessment, not an implemented optimization, equivalence PASS or performance evidence.",
+    "Missing prerequisites make a literal/direct transplant inapplicable; they do not prove a future adapted joint port impossible.",
+    "T1968 raw research was not located; its committed plan conclusion is reused and checked against pinned sources."
+  ],
+  "assessment_script_sha256": "e4e0946a8aebd2e4bf61661fa7fa1893d4ba4fae00a6d1188fef3cd2a50ef6fb",
+  "disk": {
+    "utc": "2026-12-02T15:36:48.459935+00:00",
+    "C_free_bytes": 248161677312,
+    "V_free_bytes": 290664218624,
+    "ubuntu_vhdx_bytes": 230056525824,
+    "ubuntu_df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  208G  749G  22% /\n"
+  },
+  "source_state": {
+    "repository": "V:/masseffect/me1-sw2",
+    "base_commit": "36266fabd4854aa5f97705ae522ee62897ff0fd2",
+    "production_diff": "",
+    "note": "Only assessment scripts/metadata added; four unrelated untracked shell scripts retained."
+  },
+  "assessment_script_hash_basis": "Git blob bytes (LF); Windows checkout may use CRLF"
+}

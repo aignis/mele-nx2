@@ -1,0 +1,16 @@
+{
+  "corpus_objects": 466,
+  "corpus_equal_08": true,
+  "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "qemu_executable_sha256": "09aa730cc577640edf626053f55e9acda030ccb7c96a3369c8acc083347c891f",
+  "qemu_log_sha256": "46e8c602edb9a02616871d55f1150e167910772e6a5611416cc3d45aeffb9a4e",
+  "qemu_ime_seconds": 503.713067,
+  "qemu_flips_at_ime": 3196,
+  "qemu_log_path": "/home/icasula/e2-oom-composition-20261124/formal-run/gate/0/qemu.log",
+  "returncode_124_reason": "gate deliberately terminates on IME",
+  "failure_counts": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0
+  }
+}

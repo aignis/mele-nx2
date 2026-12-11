@@ -1,0 +1,17 @@
+[
+  "make",
+  "-f",
+  "Makefile.runtime-lift",
+  "-j2",
+  "GFX=1",
+  "GFX_BACKEND=videocore",
+  "GFX_TARGET=17-ME1-16-scratch-diagnostic",
+  "ME1_AUDIO=1",
+  "HEAP=1",
+  "NORING=1",
+  "ME1_NATIVE_2CORE=1",
+  "T73_SIX_CORE=1",
+  "DEFINES=-DLIFT_NOLOG -DME1_FAST_HLE=1 -I/home/icasula/e2-t176-nro17/out/t176/scratch-overlay/include",
+  "VIDEOCORE_LIB=/home/icasula/e2-t176-nro17/out/t176/libshadps4_videocore_sw2.a",
+  "SWITCH_CORPUS_RSP=/home/icasula/e1-t22-two-core-evidence/switch-corpus.rsp"
+]

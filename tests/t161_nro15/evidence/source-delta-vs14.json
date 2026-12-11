@@ -1,0 +1,6 @@
+[
+  "runtime/switch/source/lift_nro_io.c",
+  "runtime/switch/source/lift_session.c",
+  "runtime/switch/source/lift_session.h",
+  "runtime/switch/source/runtime_lift.c"
+]

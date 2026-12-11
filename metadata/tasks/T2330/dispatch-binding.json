@@ -1,0 +1,21 @@
+{
+  "received": {
+    "member": "dispatch_gen.o",
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2328-af-variant/dispatch/switch-dispatch_gen.o",
+    "sha256": "dfc8d9a1f8ad514a17a65083aa6194eec02964438de5b5bbeccb462eb1323a83",
+    "receipt": "/mnt/v/masseffect/me1-sw2/out/t2328-af-variant/bindings/switch/dispatch_gen.o.json",
+    "receipt_sha256": "72b2609fbed04bbe31b000226f904cece22a6d077b3d840aef19b3ef978a3c0e",
+    "source_sha256": "e7fadab4eff1889060bdaa3a810fd0c86ebe950f0e12650de9d1e18e05acbf66",
+    "preserved": false
+  },
+  "selected": {
+    "member": "dispatch_gen.o",
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/dispatch_gen.o",
+    "sha256": "c5051a35717973c4ca2f77b05d22de825f7a877c9f45b7285bc64d154278e4a0",
+    "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/dispatch_gen.compile.json",
+    "receipt_sha256": "1204263f2c27135bb2b7915b659a3b7b37613eb385a8020f1f9909d50e818fe4",
+    "generated_source_sha256": "e7fadab4eff1889060bdaa3a810fd0c86ebe950f0e12650de9d1e18e05acbf66",
+    "reason": "Switch TLS soft; original received dispatch omitted -mtp=soft"
+  },
+  "reason": "Exact generated C hash matches F3; reuse accredited Switch soft TLS object"
+}

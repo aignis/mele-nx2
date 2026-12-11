@@ -1,0 +1,94 @@
+{
+  "base": "7caaa2fec77c11e1d0f71ad183cfb0ac5e9e17cf",
+  "accepted_library_commit": "6f0e7a95",
+  "build_cwd": "/home/icasula/e1-cache-integration/runtime/switch",
+  "environment": {
+    "DEVKITPRO": "/opt/devkitpro",
+    "DEVKITA64": "/opt/devkitpro/devkitA64",
+    "PATH_prefix": "/opt/devkitpro/devkitA64/bin:/opt/devkitpro/tools/bin"
+  },
+  "command": [
+    "make",
+    "-f",
+    "Makefile.runtime-lift",
+    "-j2",
+    "GFX=1",
+    "GFX_BACKEND=videocore",
+    "GFX_TARGET=04-ME1-videocore-cache",
+    "ME1_AUDIO=1",
+    "HEAP=1",
+    "NORING=1",
+    "DEFINES=-DLIFT_NOLOG -DME1_FAST_HLE=1",
+    "VIDEOCORE_LIB=/mnt/v/masseffect/me1-sw2/out/wt-e2-t8b-cache-rename-sw2/dist/libshadps4_videocore_sw2.a",
+    "SWITCH_CORPUS_RSP=/mnt/v/masseffect/me1-sw2/out/t1-generic-spin-switch-corpus-20261123/switch-corpus.rsp",
+    "DUMP_ME1=/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1"
+  ],
+  "artifacts": {
+    "library": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/wt-e2-t8b-cache-rename-sw2/dist/libshadps4_videocore_sw2.a",
+      "bytes": 154814172,
+      "sha256": "4b91fd7cc2f132f98b35c96255c4b5cb94296de12b528d2edcca0bc2a64e2976"
+    },
+    "elf": {
+      "path": "/home/icasula/e1-cache-integration/runtime/switch/build-04-ME1-videocore-cache/04-ME1-videocore-cache-nx2.elf",
+      "bytes": 362288640,
+      "sha256": "f24c0ffc7f08b7684bdfc05c846563d329bfce912681c89e9f4bc2215b258bbc"
+    },
+    "nro": {
+      "path": "/mnt/v/masseffect/me1-sw2/dist/04-ME1-videocore-cache.nro",
+      "bytes": 179572792,
+      "sha256": "5ad746657dfdec84b5192290c8c9f3c5b703e833f083aff1a2a7cf46e79ff367"
+    },
+    "link_map": {
+      "path": "/home/icasula/e1-cache-integration/runtime/switch/build-04-ME1-videocore-cache/04-ME1-videocore-cache.map",
+      "bytes": 27235197,
+      "sha256": "036ff92d4cdce5ca2a9789301898e76eeba5f8e92bb9415a8619274b5786416c"
+    }
+  },
+  "preserved_numbered_nros": {
+    "/mnt/v/masseffect/me1-sw2/dist/01-ME1-videocore-1080p.nro": {
+      "bytes": 182411320,
+      "sha256": "ec73be10f4ec7c44a8dc578f6471785753dceea26122464f781d781b766187fd"
+    },
+    "/mnt/v/masseffect/me1-sw2/dist/02-ME1-videocore-O2.nro": {
+      "bytes": 179494968,
+      "sha256": "c8a1004a63421b78e59eac3f590e68315fd64ba04dbc863195bdd4a8009f3339"
+    },
+    "/mnt/v/masseffect/me1-sw2/dist/03-ME1-videocore-audio.nro": {
+      "bytes": 179507256,
+      "sha256": "04a7529e70efe31be3ce8881bcd8bfc88c0c364e2cb35b33cfebd7df59ff5705"
+    }
+  },
+  "archive_members_in_map": 185,
+  "undefined": 0,
+  "guest_runtime_delta": "none; integration base unchanged",
+  "qemu": "not run per #497; Switch-only video_core library replacement",
+  "ftp": "not performed; awaiting two independent reviews",
+  "raw_evidence": "/home/icasula/e1-cache-integration-evidence",
+  "generated_inputs": {
+    "lift-gen": "/home/icasula/e2-1080p-official-0e4a093/src/out/lift-gen",
+    "pd3-gen": "/home/icasula/e2-1080p-official-0e4a093/src/out/pd3-gen",
+    "codex-imports": "/home/icasula/e2-1080p-official-0e4a093/src/out/codex-imports"
+  },
+  "generated_input_hashes": {
+    "/mnt/v/masseffect/me1-sw2/out/t1-generic-spin-switch-corpus-20261123/switch-corpus.rsp": {
+      "bytes": 39685,
+      "sha256": "03433ed9801a3c94cc27a0aa74c1dbfe23c53296767168f754bc2bc9393daa6d"
+    },
+    "/home/icasula/e1-cache-integration/out/lift-gen/dispatch_gen.c": {
+      "bytes": 5813065,
+      "sha256": "a5487af87b7b565df5729a7880f7bff267db773e7a9e91a05007fab314048d73"
+    },
+    "/home/icasula/e1-cache-integration/out/lift-gen/shims_gen.c": {
+      "bytes": 191856,
+      "sha256": "362bf047c934635a910494981a071f3c6533e1fce2bf4d17af054c9d5b1e62f0"
+    }
+  },
+  "check_nro": "PASS ELF+NRO",
+  "MRS_TPIDR_EL0": 0,
+  "disallowed_sysregs": 0,
+  "forbidden_established_set": 0,
+  "guarded_inherited_smstop_hints": 2,
+  "isa_audit": "isa-audit.json",
+  "host_contracts": "tests.json"
+}

@@ -1,0 +1,3805 @@
+{
+  "task": "T2157",
+  "bank_base": "62626b7c37ec423e075e86f2b459ab9d3f056104",
+  "canonical_tree": "/tmp/me1-build/t2144/unified/src",
+  "bank_status": "BLOCKED_LINK",
+  "auxiliaries": [
+    {
+      "name": "liverpool",
+      "object": {
+        "path": "/tmp/me1-build/t2106/liverpool.o",
+        "sha256": "e98e4c8cdc907b240370ba362b0fac470328d5c39c85ed56bf6d5dea755f2094",
+        "bytes": 319520
+      },
+      "recorded_command": [
+        "/usr/bin/clang++-19",
+        "-I/tmp/me1-build/t2106/include",
+        "-I/tmp/me1-build/t2099/source/renderer/base133/base",
+        "-I/tmp/me1-build/t2099/source/renderer/base133/layers/01",
+        "-I/tmp/me1-build/t2099/source/renderer/switch_videocore/abi",
+        "-I/tmp/me1-build/t2099/source",
+        "-O2",
+        "-DME1_PC_PIPELINE_CACHE_OVERLAY",
+        "-DT8_CACHE_HORIZON_TEST",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+        "-DT8_DIRTY_SCANNER_TEST",
+        "-DT8B_NATIVE_DIAGNOSTICS",
+        "-DAL_LIBTYPE_STATIC",
+        "-DBOOST_ASIO_STANDALONE",
+        "-DCPPHTTPLIB_OPENSSL_SUPPORT",
+        "-DCPPHTTPLIB_ZLIB_SUPPORT",
+        "-DENABLE_DISCORD_RPC",
+        "-DHWINFO_EXPORTS",
+        "-DIMGUI_USER_CONFIG=\"imgui/imgui_config.h\"",
+        "-DMINIUPNP_STATICLIB",
+        "-DMINIZ_STATIC_DEFINE",
+        "-DPUGIXML_NO_EXCEPTIONS",
+        "-DSPDLOG_FUNCTION=__func__",
+        "-DTRACY_NO_CALLSTACK",
+        "-DTRACY_NO_CODE_TRANSFER",
+        "-DTRACY_NO_CONTEXT_SWITCH",
+        "-DTRACY_NO_CRASH_HANDLER",
+        "-DTRACY_NO_FRAME_IMAGE",
+        "-DTRACY_NO_SAMPLING",
+        "-DTRACY_NO_SYSTEM_TRACING",
+        "-DTRACY_ONLY_LOCALHOST",
+        "-DTRACY_ON_DEMAND",
+        "-DZYCORE_STATIC_BUILD",
+        "-DZYDIS_STATIC_BUILD",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/src",
+        "-I/home/icasula/e3-t5-f952-20261123/build/shadnet_proto_gen",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/video_core/host_shaders/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/imgui/renderer/generated_fonts",
+        "-I/home/icasula/e3-t5-f952-20261123/build/_cmrc/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/_deps/fmt-src/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/magic_enum/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/toml11/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/robin-map/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/xbyak",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/tracy/public",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/./renderdoc",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ffmpeg-core/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/dear_imgui",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ImGuiFileDialog",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/gcn/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/half/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/_deps/zlib-build",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zlib-ng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/libpng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/libpng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/minimp3",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/LibAtrac9/C/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/../include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/externals/SPIRV-Headers/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/zydis",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/dependencies/zycore/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/zydis/zycore",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/..",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/glslang",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/sdl3/include-revision",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sdl3/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/pugixml/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/stb",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/hwinfo/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/json/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/miniz",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libAACdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libFDK/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSYS/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libArithCoding/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libMpegTPDec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSBRdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libPCMutils/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libDRCdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSACdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/CLI11/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include/AL",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/cpp-httplib",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniupnp/miniupnpc/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/freetype/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/freetype/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/abseil-cpp",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/third_party/utf8_range",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zarchive/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/libusb/libusb",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/discord-rpc/include",
+        "-stdlib=libc++",
+        "-fexperimental-library",
+        "-O2",
+        "-DNDEBUG",
+        "-std=gnu++23",
+        "-fPIE",
+        "-march=x86-64-v3",
+        "-Wno-invalid-offsetof",
+        "-c",
+        "/tmp/me1-build/t2106/liverpool.cpp",
+        "-o",
+        "/tmp/me1-build/t2106/liverpool.o"
+      ],
+      "source": {
+        "historical_fixture": {
+          "path": "/tmp/me1-build/t2106/liverpool.cpp",
+          "sha256": "59f5d448ddc667f9e2cdfa41731f09e8a60d63384d5c546fda046a85bbc7bdef",
+          "bytes": 129860
+        },
+        "canonical": {
+          "path": "/tmp/me1-build/t2144/unified/src/video_core/amdgpu/liverpool.cpp",
+          "sha256": "a9aaca4c8ce2313c98882b087759d13b1d7777d700479ef8f95b83ccb1654673",
+          "bytes": 57565
+        },
+        "same_current_fixture_bytes_as_canonical": false,
+        "same_after_crlf_normalization": false
+      },
+      "depfile": null,
+      "compared_project_dependencies": [],
+      "current_fixture_header_mismatches": [],
+      "classification": "REBUILD_CHANGED_CANONICAL_FIXTURE",
+      "gaps": [
+        "No generated source-to-object receipt or historical source/header hash snapshot for this auxiliary.",
+        "No retained compiler dependency list; full header closure cannot be accredited."
+      ],
+      "scope": "Current retained fixture bytes only; not a claim about their bytes at historical compilation."
+    },
+    {
+      "name": "backend",
+      "object": {
+        "path": "/tmp/me1-build/t2106/backend.o",
+        "sha256": "68ed67fd0b2823495838175bd5bd1fbd4f68002b8cfc51bfebd48b78c8d590f6",
+        "bytes": 1213584
+      },
+      "recorded_command": [
+        "/usr/bin/clang++-19",
+        "-I/tmp/me1-build/t2106/include",
+        "-I/tmp/me1-build/t2099/source/renderer/base133/base",
+        "-I/tmp/me1-build/t2099/source/renderer/base133/layers/01",
+        "-I/tmp/me1-build/t2099/source/renderer/switch_videocore/abi",
+        "-I/tmp/me1-build/t2099/source",
+        "-O2",
+        "-DME1_PC_PIPELINE_CACHE_OVERLAY",
+        "-DT8_CACHE_HORIZON_TEST",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+        "-DT8_DIRTY_SCANNER_TEST",
+        "-DT8B_NATIVE_DIAGNOSTICS",
+        "-DAL_LIBTYPE_STATIC",
+        "-DBOOST_ASIO_STANDALONE",
+        "-DCPPHTTPLIB_OPENSSL_SUPPORT",
+        "-DCPPHTTPLIB_ZLIB_SUPPORT",
+        "-DENABLE_DISCORD_RPC",
+        "-DHWINFO_EXPORTS",
+        "-DIMGUI_USER_CONFIG=\"imgui/imgui_config.h\"",
+        "-DMINIUPNP_STATICLIB",
+        "-DMINIZ_STATIC_DEFINE",
+        "-DPUGIXML_NO_EXCEPTIONS",
+        "-DSPDLOG_FUNCTION=__func__",
+        "-DTRACY_NO_CALLSTACK",
+        "-DTRACY_NO_CODE_TRANSFER",
+        "-DTRACY_NO_CONTEXT_SWITCH",
+        "-DTRACY_NO_CRASH_HANDLER",
+        "-DTRACY_NO_FRAME_IMAGE",
+        "-DTRACY_NO_SAMPLING",
+        "-DTRACY_NO_SYSTEM_TRACING",
+        "-DTRACY_ONLY_LOCALHOST",
+        "-DTRACY_ON_DEMAND",
+        "-DZYCORE_STATIC_BUILD",
+        "-DZYDIS_STATIC_BUILD",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/src",
+        "-I/home/icasula/e3-t5-f952-20261123/build/shadnet_proto_gen",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/video_core/host_shaders/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/imgui/renderer/generated_fonts",
+        "-I/home/icasula/e3-t5-f952-20261123/build/_cmrc/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/_deps/fmt-src/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/magic_enum/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/toml11/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/robin-map/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/xbyak",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/tracy/public",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/./renderdoc",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ffmpeg-core/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/dear_imgui",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ImGuiFileDialog",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/gcn/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/half/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/_deps/zlib-build",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zlib-ng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/libpng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/libpng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/minimp3",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/LibAtrac9/C/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/../include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/externals/SPIRV-Headers/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/zydis",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/dependencies/zycore/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/zydis/zycore",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/..",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/glslang",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/sdl3/include-revision",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sdl3/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/pugixml/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/stb",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/hwinfo/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/json/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/miniz",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libAACdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libFDK/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSYS/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libArithCoding/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libMpegTPDec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSBRdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libPCMutils/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libDRCdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSACdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/CLI11/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include/AL",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/cpp-httplib",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniupnp/miniupnpc/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/freetype/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/freetype/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/abseil-cpp",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/third_party/utf8_range",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zarchive/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/libusb/libusb",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/discord-rpc/include",
+        "-stdlib=libc++",
+        "-fexperimental-library",
+        "-O2",
+        "-DNDEBUG",
+        "-std=gnu++23",
+        "-fPIE",
+        "-march=x86-64-v3",
+        "-Wno-invalid-offsetof",
+        "-include",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/runtime/switch/source/lift_session.h",
+        "-MD",
+        "-MF",
+        "/mnt/v/masseffect/me1-sw2/out/t2106-linux/backend.d",
+        "-c",
+        "/tmp/me1-build/t2099/source/renderer/base133/layers/01/backend.cpp",
+        "-o",
+        "/tmp/me1-build/t2106/backend.o"
+      ],
+      "source": {
+        "historical_fixture": {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/backend.cpp",
+          "sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe",
+          "bytes": 42167
+        },
+        "canonical": {
+          "path": "/tmp/me1-build/t2144/source/renderer/base133/layers/01/backend.cpp",
+          "sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe",
+          "bytes": 42167
+        },
+        "same_current_fixture_bytes_as_canonical": true,
+        "same_after_crlf_normalization": true
+      },
+      "depfile": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2106-linux/backend.d",
+        "sha256": "f3b269d65ec7b56b674b6be6ef15cca8a8e836de03cfed54bba8ef46e60f26a5",
+        "bytes": 191121
+      },
+      "compared_project_dependencies": [
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t2004_owned_submit.h",
+            "sha256": "7ef1d9e0bcdfb3ae41f1d8b1f85cb03b63bfa83f22617cffa55b8d74789a2782",
+            "bytes": 5389
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t2004_owned_submit.h",
+            "sha256": "7ef1d9e0bcdfb3ae41f1d8b1f85cb03b63bfa83f22617cffa55b8d74789a2782",
+            "bytes": 5389
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/lift_videocore_abi.h",
+            "sha256": "9ee55aaa8d6cafc2cf35535cf3be53395ac77a243fc36a6a7d7d61ef462baf59",
+            "bytes": 2136
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/lift_videocore_abi.h",
+            "sha256": "9ee55aaa8d6cafc2cf35535cf3be53395ac77a243fc36a6a7d7d61ef462baf59",
+            "bytes": 2136
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/blackbox116.h",
+            "sha256": "4b173bd81690f4e520d30025b57a7f32e22aa8fc5f3a1bb9eedd871f86e79a74",
+            "bytes": 11484
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/blackbox116.h",
+            "sha256": "4b173bd81690f4e520d30025b57a7f32e22aa8fc5f3a1bb9eedd871f86e79a74",
+            "bytes": 11484
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/va1354.h",
+            "sha256": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967",
+            "bytes": 5223
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/va1354.h",
+            "sha256": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967",
+            "bytes": 5223
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/sparse1357.h",
+            "sha256": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48",
+            "bytes": 1011
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/sparse1357.h",
+            "sha256": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48",
+            "bytes": 1011
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/journal115.h",
+            "sha256": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d",
+            "bytes": 3030
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/journal115.h",
+            "sha256": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d",
+            "bytes": 3030
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/candidate115.h",
+            "sha256": "d1abc01a7b0df4cc6ff90200ebdef38aba86817061199ffee239ee506f973d0e",
+            "bytes": 4874
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/candidate115.h",
+            "sha256": "d1abc01a7b0df4cc6ff90200ebdef38aba86817061199ffee239ee506f973d0e",
+            "bytes": 4874
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t1285_snapshot.h",
+            "sha256": "0240ff5c82b6fee584f5091a548b4711bacba1978fe059f0cbb218a2aa891b52",
+            "bytes": 2712
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t1285_snapshot.h",
+            "sha256": "0240ff5c82b6fee584f5091a548b4711bacba1978fe059f0cbb218a2aa891b52",
+            "bytes": 2712
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_diag_switches.h",
+            "sha256": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914",
+            "bytes": 2686
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t8_diag_switches.h",
+            "sha256": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914",
+            "bytes": 2686
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t633_resolution_measure.h",
+            "sha256": "5de61450f1d81472f8f7a0c2b1d1908c3ed6f07b354352eff4faaea6972725d8",
+            "bytes": 5343
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t633_resolution_measure.h",
+            "sha256": "5de61450f1d81472f8f7a0c2b1d1908c3ed6f07b354352eff4faaea6972725d8",
+            "bytes": 5343
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_frame_profile.h",
+            "sha256": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77",
+            "bytes": 4374
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t8_frame_profile.h",
+            "sha256": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77",
+            "bytes": 4374
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/lift_vc_profile.h",
+            "sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7",
+            "bytes": 1468
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/lift_vc_profile.h",
+            "sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7",
+            "bytes": 1468
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_hud_measurements.h",
+            "sha256": "b2eea73a4a489ccdb75d3a28ce4c1ffeed9a332a1733a55798b7d3a7b7d6b379",
+            "bytes": 4029
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t8_hud_measurements.h",
+            "sha256": "b2eea73a4a489ccdb75d3a28ce4c1ffeed9a332a1733a55798b7d3a7b7d6b379",
+            "bytes": 4029
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t521_vkpc_save.h",
+            "sha256": "5564d406801d3a62dfba2dd03e67bf7ca1dad71bda7b91c734ac85facf7a6194",
+            "bytes": 1615
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t521_vkpc_save.h",
+            "sha256": "5564d406801d3a62dfba2dd03e67bf7ca1dad71bda7b91c734ac85facf7a6194",
+            "bytes": 1615
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/t8_guest_memory.h",
+            "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+            "bytes": 1578
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t8_guest_memory.h",
+            "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+            "bytes": 1578
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/elf_info.h",
+            "sha256": "954c4e495f9e9ec7c0c7c5840ac6481f9b9b4ca1b59c9ca8dae492775e9fa9e9",
+            "bytes": 5373
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/elf_info.h",
+            "sha256": "954c4e495f9e9ec7c0c7c5840ac6481f9b9b4ca1b59c9ca8dae492775e9fa9e9",
+            "bytes": 5373
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/assert.h",
+            "sha256": "5c2572bc096333d47dbee49cf8fe42a29d0bf791e4e48414d5500713fbdc3b81",
+            "bytes": 4992
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/assert.h",
+            "sha256": "5c2572bc096333d47dbee49cf8fe42a29d0bf791e4e48414d5500713fbdc3b81",
+            "bytes": 4992
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/logging/log.h",
+            "sha256": "50e42407d4a39a7b176f98155aba462ad01e48eb0a68bb9921c19782506b28c8",
+            "bytes": 3543
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/logging/log.h",
+            "sha256": "50e42407d4a39a7b176f98155aba462ad01e48eb0a68bb9921c19782506b28c8",
+            "bytes": 3543
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/logging/classes.h",
+            "sha256": "546aa094541d2285c6c3d6531013a7cff535a8e7f462caf080c1258443142dbc",
+            "bytes": 11583
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/logging/classes.h",
+            "sha256": "546aa094541d2285c6c3d6531013a7cff535a8e7f462caf080c1258443142dbc",
+            "bytes": 11583
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/path_util.h",
+            "sha256": "9495652b0f967b7d9ca5a7c96d91972ef858079c793fd7d74012d20a6a05e538",
+            "bytes": 4412
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/path_util.h",
+            "sha256": "9495652b0f967b7d9ca5a7c96d91972ef858079c793fd7d74012d20a6a05e538",
+            "bytes": 4412
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/thread.h",
+            "sha256": "7679d4d3d21ef2eaafc55677d3af1148d9320ab86ec7e68596f10f328e45c29b",
+            "bytes": 1222
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/thread.h",
+            "sha256": "7679d4d3d21ef2eaafc55677d3af1148d9320ab86ec7e68596f10f328e45c29b",
+            "bytes": 1222
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/types.h",
+            "sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc",
+            "bytes": 932
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/types.h",
+            "sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc",
+            "bytes": 932
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/bit_field.h",
+            "sha256": "71661c7f40a8439733a42b8a6a1621afb537c7f50e658a5dd1033e71ea35308b",
+            "bytes": 5964
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/bit_field.h",
+            "sha256": "71661c7f40a8439733a42b8a6a1621afb537c7f50e658a5dd1033e71ea35308b",
+            "bytes": 5964
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/singleton.h",
+            "sha256": "b59ba7c4ac6e4ab3442affd6d49c5c8ea5da8a8ff2f00f745732cc4b9e23dc7c",
+            "bytes": 496
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/singleton.h",
+            "sha256": "b59ba7c4ac6e4ab3442affd6d49c5c8ea5da8a8ff2f00f745732cc4b9e23dc7c",
+            "bytes": 496
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_cache_io.h",
+            "sha256": "b114e14239b11a89e3a83397bcd53d9e5c81bb40b7e80a73de362c2d9015b4cc",
+            "bytes": 9046
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t8_cache_io.h",
+            "sha256": "b114e14239b11a89e3a83397bcd53d9e5c81bb40b7e80a73de362c2d9015b4cc",
+            "bytes": 9046
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_cache_identity.h",
+            "sha256": "96bbf3a060a47677a69308b0d5fbe32b4cb5ce3c4cbe65759a940081e960f605",
+            "bytes": 218
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t8_cache_identity.h",
+            "sha256": "96bbf3a060a47677a69308b0d5fbe32b4cb5ce3c4cbe65759a940081e960f605",
+            "bytes": 218
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_build_cache.h",
+            "sha256": "b4693c614d8a428a76702ecf497d1f31c124645b43efc5f01a8d8601f8e7ca90",
+            "bytes": 786
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t8_build_cache.h",
+            "sha256": "b4693c614d8a428a76702ecf497d1f31c124645b43efc5f01a8d8601f8e7ca90",
+            "bytes": 786
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2106/include/core/memory.h",
+            "sha256": "511977a184056627f5e6ef5667250deb9d06d838598595c09a4e8602088c1a0a",
+            "bytes": 11149
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/memory.h",
+            "sha256": "511977a184056627f5e6ef5667250deb9d06d838598595c09a4e8602088c1a0a",
+            "bytes": 11149
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/enum.h",
+            "sha256": "2e2c6a568e49c02769b9ad55dde408000458cc8f3fddbc9910d5efb4404f61d2",
+            "bytes": 7308
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/enum.h",
+            "sha256": "2e2c6a568e49c02769b9ad55dde408000458cc8f3fddbc9910d5efb4404f61d2",
+            "bytes": 7308
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/shared_first_mutex.h",
+            "sha256": "475bb548174622949f59b1b9a3af334e44261799b49e718d8b51a00e48190be0",
+            "bytes": 2191
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/shared_first_mutex.h",
+            "sha256": "475bb548174622949f59b1b9a3af334e44261799b49e718d8b51a00e48190be0",
+            "bytes": 2191
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/address_space.h",
+            "sha256": "738cd7a324401662d66a7ab25f18dd07c7aac092dd4f0aabc8319f3f32138031",
+            "bytes": 3161
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/address_space.h",
+            "sha256": "738cd7a324401662d66a7ab25f18dd07c7aac092dd4f0aabc8319f3f32138031",
+            "bytes": 3161
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/arch.h",
+            "sha256": "423677ca594bc3b53f6f058ea206bc3f77f0f4e5836520b722a107d7f5e07cc0",
+            "bytes": 268
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/arch.h",
+            "sha256": "423677ca594bc3b53f6f058ea206bc3f77f0f4e5836520b722a107d7f5e07cc0",
+            "bytes": 268
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/libraries/kernel/memory.h",
+            "sha256": "ca20c2a17d281010a8726e6103fe725c898c69be0cec206edbc80b75345c0b66",
+            "bytes": 7224
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/kernel/memory.h",
+            "sha256": "ca20c2a17d281010a8726e6103fe725c898c69be0cec206edbc80b75345c0b66",
+            "bytes": 7224
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/core/libraries/gnmdriver/gnmdriver_init.h",
+            "sha256": "72f32223c07163ea7120843f4553a21e50d1ccd3175a3b7dccdbd38b7b8925b6",
+            "bytes": 17561
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/gnmdriver/gnmdriver_init.h",
+            "sha256": "72f32223c07163ea7120843f4553a21e50d1ccd3175a3b7dccdbd38b7b8925b6",
+            "bytes": 17561
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/core/libraries/videoout/driver.h",
+            "sha256": "66b2689558d40013104a81281d3ca7047855aeb1c1932aa80be9c1d91578609f",
+            "bytes": 3449
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/videoout/driver.h",
+            "sha256": "66b2689558d40013104a81281d3ca7047855aeb1c1932aa80be9c1d91578609f",
+            "bytes": 3449
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/debug.h",
+            "sha256": "74ce8daf286f5e5cc55bffccc6f51ca3a8f3ea2c8db958867560395c3db1623c",
+            "bytes": 2933
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/debug.h",
+            "sha256": "74ce8daf286f5e5cc55bffccc6f51ca3a8f3ea2c8db958867560395c3db1623c",
+            "bytes": 2933
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/polyfill_thread.h",
+            "sha256": "3d56b11dee8505dc30ab1f9024c68686f6ef76d1cc193f85bcfc875aa6fcae06",
+            "bytes": 10201
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/polyfill_thread.h",
+            "sha256": "3d56b11dee8505dc30ab1f9024c68686f6ef76d1cc193f85bcfc875aa6fcae06",
+            "bytes": 10201
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/core/libraries/videoout/video_out.h",
+            "sha256": "408f5e63b87dfbd170a8bc47ec192c15f6e719e85c3a7c1233991856ef21cdd5",
+            "bytes": 5215
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/videoout/video_out.h",
+            "sha256": "408f5e63b87dfbd170a8bc47ec192c15f6e719e85c3a7c1233991856ef21cdd5",
+            "bytes": 5215
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/core/libraries/system/userservice.h",
+            "sha256": "eec8f98d35c6fb4ac409f0543b97f7243fae957083c82a2cbaeed15e379c7005",
+            "bytes": 25101
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/system/userservice.h",
+            "sha256": "eec8f98d35c6fb4ac409f0543b97f7243fae957083c82a2cbaeed15e379c7005",
+            "bytes": 25101
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/core/libraries/kernel/equeue.h",
+            "sha256": "52daf84771f521878dd67a6587c46de6585562fd083355ac37eb005daa3b8523",
+            "bytes": 6347
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/kernel/equeue.h",
+            "sha256": "52daf84771f521878dd67a6587c46de6585562fd083355ac37eb005daa3b8523",
+            "bytes": 6347
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/rdtsc.h",
+            "sha256": "3ea033fa74cbcb7e77a778dd1df7e786482a78c5f73dc9f74ac68f84ee9f7cda",
+            "bytes": 2303
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/rdtsc.h",
+            "sha256": "3ea033fa74cbcb7e77a778dd1df7e786482a78c5f73dc9f74ac68f84ee9f7cda",
+            "bytes": 2303
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/core/libraries/videoout/buffer.h",
+            "sha256": "e3911443aeffe2a1d3addfb7328ef638ae2f0a713a3dc61d0ebef423ab48f6e2",
+            "bytes": 1735
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/videoout/buffer.h",
+            "sha256": "e3911443aeffe2a1d3addfb7328ef638ae2f0a713a3dc61d0ebef423ab48f6e2",
+            "bytes": 1735
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/sdl_window.h",
+            "sha256": "1e0709a8aa2d1e2b64cd8054b2bc60e6f7bc15c26d355fe4fadc4ca23cd61b01",
+            "bytes": 2880
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/sdl_window.h",
+            "sha256": "1e0709a8aa2d1e2b64cd8054b2bc60e6f7bc15c26d355fe4fadc4ca23cd61b01",
+            "bytes": 2880
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/libraries/pad/pad.h",
+            "sha256": "129cf90cf1343810a259aa5d630a34e3ecece112155f9abd8ddc1f08bebf8f1b",
+            "bytes": 10792
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/pad/pad.h",
+            "sha256": "129cf90cf1343810a259aa5d630a34e3ecece112155f9abd8ddc1f08bebf8f1b",
+            "bytes": 10792
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/input/controller.h",
+            "sha256": "d84fe7148f2867a999f2ecf83eb8f8ecdf15bf3ebd35e4ccfa0ce9e5d6ed10ee",
+            "bytes": 4921
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/input/controller.h",
+            "sha256": "d84fe7148f2867a999f2ecf83eb8f8ecdf15bf3ebd35e4ccfa0ce9e5d6ed10ee",
+            "bytes": 4921
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/ring_buffer_queue.h",
+            "sha256": "19145282c09ef0da20a8945281c4d6b209fa34f467651bcf6fbfb4f92c74e7c7",
+            "bytes": 1134
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/ring_buffer_queue.h",
+            "sha256": "19145282c09ef0da20a8945281c4d6b209fa34f467651bcf6fbfb4f92c74e7c7",
+            "bytes": 1134
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/amdgpu/liverpool.h",
+            "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+            "bytes": 9240
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/amdgpu/liverpool.h",
+            "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+            "bytes": 9240
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/slot_vector.h",
+            "sha256": "42f48c2061a1be895173b742876a2bdcf1a40a86c00a329e48079dc7f60a3553",
+            "bytes": 7193
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/slot_vector.h",
+            "sha256": "42f48c2061a1be895173b742876a2bdcf1a40a86c00a329e48079dc7f60a3553",
+            "bytes": 7193
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/unique_function.h",
+            "sha256": "09ced869d94edf9d87309570c9934c789e3c600072251cb443993eced6f8486c",
+            "bytes": 1683
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/unique_function.h",
+            "sha256": "09ced869d94edf9d87309570c9934c789e3c600072251cb443993eced6f8486c",
+            "bytes": 1683
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/amdgpu/cb_db_extent.h",
+            "sha256": "74f2c0a89918d2748b0fe6a883ef681ac8d609a62b184d64c8ccca599dc019d6",
+            "bytes": 348
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/amdgpu/cb_db_extent.h",
+            "sha256": "74f2c0a89918d2748b0fe6a883ef681ac8d609a62b184d64c8ccca599dc019d6",
+            "bytes": 348
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/amdgpu/regs.h",
+            "sha256": "6f134765303521fe9a1c8dbf5629d9bdd79e2ae976643e58a5da00347fd77e21",
+            "bytes": 6653
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/amdgpu/regs.h",
+            "sha256": "6f134765303521fe9a1c8dbf5629d9bdd79e2ae976643e58a5da00347fd77e21",
+            "bytes": 6653
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/amdgpu/regs_color.h",
+            "sha256": "70b2e26e8af48eabc01061b34272aa7ef20338c11d4143f1823c31c269162c0f",
+            "bytes": 9284
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/amdgpu/regs_color.h",
+            "sha256": "70b2e26e8af48eabc01061b34272aa7ef20338c11d4143f1823c31c269162c0f",
+            "bytes": 9284
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/amdgpu/pixel_format.h",
+            "sha256": "3a0947318c2a1cad23dc39a5499691ea2af869b00ecbe4d097e45d4c33ce1cba",
+            "bytes": 11991
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/amdgpu/pixel_format.h",
+            "sha256": "3a0947318c2a1cad23dc39a5499691ea2af869b00ecbe4d097e45d4c33ce1cba",
+            "bytes": 11991
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/amdgpu/tiling.h",
+            "sha256": "2785d81f9ea5dcb83dc70c3c895b3ae644ebf3cdd0fbab7536bb54b9ca277d07",
+            "bytes": 3356
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/amdgpu/tiling.h",
+            "sha256": "2785d81f9ea5dcb83dc70c3c895b3ae644ebf3cdd0fbab7536bb54b9ca277d07",
+            "bytes": 3356
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/amdgpu/regs_depth.h",
+            "sha256": "1fb24d6c4e6187c649913580e8c6e55bdeb6920a32ff154d669b4783f4fcf4cc",
+            "bytes": 6801
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/amdgpu/regs_depth.h",
+            "sha256": "1fb24d6c4e6187c649913580e8c6e55bdeb6920a32ff154d669b4783f4fcf4cc",
+            "bytes": 6801
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/amdgpu/regs_primitive.h",
+            "sha256": "41dbb300ada85890e69c9b4a2a4dafbc499e7a409ee72af644effa64774abef7",
+            "bytes": 4954
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/amdgpu/regs_primitive.h",
+            "sha256": "41dbb300ada85890e69c9b4a2a4dafbc499e7a409ee72af644effa64774abef7",
+            "bytes": 4954
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/amdgpu/regs_shader.h",
+            "sha256": "cb32f40e438895b7887d425f7623494e4159236dd463d6f32fe9242817127195",
+            "bytes": 11681
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/amdgpu/regs_shader.h",
+            "sha256": "cb32f40e438895b7887d425f7623494e4159236dd463d6f32fe9242817127195",
+            "bytes": 11681
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/params.h",
+            "sha256": "982872912f6539af751946cb239639702bf0628433fabf1c46e531f64ca12147",
+            "bytes": 1161
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/params.h",
+            "sha256": "982872912f6539af751946cb239639702bf0628433fabf1c46e531f64ca12147",
+            "bytes": 1161
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/amdgpu/regs_texture.h",
+            "sha256": "d39c297e9bd48cce113a4045cd48228dd455599af4734c66c7cfd8994cedcb90",
+            "bytes": 386
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/amdgpu/regs_texture.h",
+            "sha256": "d39c297e9bd48cce113a4045cd48228dd455599af4734c66c7cfd8994cedcb90",
+            "bytes": 386
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/amdgpu/regs_vertex.h",
+            "sha256": "85f13f9c4920f339093bf27feb2bcde88160fd25e0db24d3ba25f4d4d7687791",
+            "bytes": 5365
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/amdgpu/regs_vertex.h",
+            "sha256": "85f13f9c4920f339093bf27feb2bcde88160fd25e0db24d3ba25f4d4d7687791",
+            "bytes": 5365
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/cache_storage.h",
+            "sha256": "ccd2852331cee087c392a9c9dc469fdac9d249ab3562682beef4dcb2489a238a",
+            "bytes": 1314
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/cache_storage.h",
+            "sha256": "ccd2852331cee087c392a9c9dc469fdac9d249ab3562682beef4dcb2489a238a",
+            "bytes": 1314
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_instance.h",
+            "sha256": "cd2de3122387db5acec8db6bccc4abef7060b5800d2b273a4dc87d3b64a77b2b",
+            "bytes": 17783
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/renderer_vulkan/vk_instance.h",
+            "sha256": "cd2de3122387db5acec8db6bccc4abef7060b5800d2b273a4dc87d3b64a77b2b",
+            "bytes": 17783
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_platform.h",
+            "sha256": "806c0c6fe051560b2fae77de7a8f75f3dc81caf878c416856f09ed09ce325fd5",
+            "bytes": 5308
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/renderer_vulkan/vk_platform.h",
+            "sha256": "806c0c6fe051560b2fae77de7a8f75f3dc81caf878c416856f09ed09ce325fd5",
+            "bytes": 5308
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/string_literal.h",
+            "sha256": "cdfd5035a3f18f7fe4d2e9b9783d1a3fa6bac30e96ec3c27eb62d389df94d62a",
+            "bytes": 342
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/string_literal.h",
+            "sha256": "cdfd5035a3f18f7fe4d2e9b9783d1a3fa6bac30e96ec3c27eb62d389df94d62a",
+            "bytes": 342
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_common.h",
+            "sha256": "dde74266de65a08a04e7a96cab37c965afcfd5055420ec74b8a44ac1fb7b938d",
+            "bytes": 745
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/renderer_vulkan/vk_common.h",
+            "sha256": "dde74266de65a08a04e7a96cab37c965afcfd5055420ec74b8a44ac1fb7b938d",
+            "bytes": 745
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+            "sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08",
+            "bytes": 6203
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/renderer_vulkan/vk_rasterizer.h",
+            "sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08",
+            "bytes": 6203
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/recursive_lock.h",
+            "sha256": "775fa8527491228f02a03274375ad27d5207e496682701aea130d2ec9486576c",
+            "bytes": 1729
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/recursive_lock.h",
+            "sha256": "775fa8527491228f02a03274375ad27d5207e496682701aea130d2ec9486576c",
+            "bytes": 1729
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+            "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+            "bytes": 20814
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t8_dirty_scanner.h",
+            "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+            "bytes": 20814
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t400_metrics.h",
+            "sha256": "23e442f08524811a329d3203a7d348c7bcfe1a2a9f21132e701a8014366f9325",
+            "bytes": 1109
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t400_metrics.h",
+            "sha256": "23e442f08524811a329d3203a7d348c7bcfe1a2a9f21132e701a8014366f9325",
+            "bytes": 1109
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/buffer_cache/range_set.h",
+            "sha256": "d5b3f83a6cf4e33004559dce036253b17d1b65b9a1c06de79d2a8d915be46bcf",
+            "bytes": 10989
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/buffer_cache/range_set.h",
+            "sha256": "d5b3f83a6cf4e33004559dce036253b17d1b65b9a1c06de79d2a8d915be46bcf",
+            "bytes": 10989
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/buffer_cache/buffer_cache.h",
+            "sha256": "a7cb690f945dbc4dbcdb135314abab64cea5b6d4b4aa4f39baff6143929e753d",
+            "bytes": 8142
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/buffer_cache/buffer_cache.h",
+            "sha256": "a7cb690f945dbc4dbcdb135314abab64cea5b6d4b4aa4f39baff6143929e753d",
+            "bytes": 8142
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/lru_cache.h",
+            "sha256": "487e9f8f4c6708e346f2393023382ddb19d75219b87fdd56c9c9170b33e19a57",
+            "bytes": 3366
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/lru_cache.h",
+            "sha256": "487e9f8f4c6708e346f2393023382ddb19d75219b87fdd56c9c9170b33e19a57",
+            "bytes": 3366
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/buffer_cache/buffer.h",
+            "sha256": "54673f55ac642cf63d910e54b437571f10c571cd683964f6a9a5fc6347ae2c7b",
+            "bytes": 7173
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/buffer_cache/buffer.h",
+            "sha256": "54673f55ac642cf63d910e54b437571f10c571cd683964f6a9a5fc6347ae2c7b",
+            "bytes": 7173
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/amdgpu/resource.h",
+            "sha256": "d07b5daf3efe0ddc5b7694a9bc8bb5a2a296b947ad677492bf5a07592b2207a0",
+            "bytes": 14123
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/amdgpu/resource.h",
+            "sha256": "d07b5daf3efe0ddc5b7694a9bc8bb5a2a296b947ad677492bf5a07592b2207a0",
+            "bytes": 14123
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/alignment.h",
+            "sha256": "f5822c8e3df7f6a7ca987b31141083a6ae6a4c0c8e9d813bd80d0678ff38f318",
+            "bytes": 1325
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/alignment.h",
+            "sha256": "f5822c8e3df7f6a7ca987b31141083a6ae6a4c0c8e9d813bd80d0678ff38f318",
+            "bytes": 1325
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/buffer_cache/fault_manager.h",
+            "sha256": "d361ff4c7854d895e100253126df5bdc39fe21829276a2736890ec80dd5b43a1",
+            "bytes": 1163
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/buffer_cache/fault_manager.h",
+            "sha256": "d361ff4c7854d895e100253126df5bdc39fe21829276a2736890ec80dd5b43a1",
+            "bytes": 1163
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/multi_level_page_table.h",
+            "sha256": "54d15ad28a181df0f309c8cfb2e724d0ebcd82cee8b5cc2fac1d3f92fd28dc48",
+            "bytes": 2444
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/multi_level_page_table.h",
+            "sha256": "54d15ad28a181df0f309c8cfb2e724d0ebcd82cee8b5cc2fac1d3f92fd28dc48",
+            "bytes": 2444
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/object_pool.h",
+            "sha256": "6455ad53fc22b1fbaa9091df0af1374739c65388c40be69348331a6cc75b0734",
+            "bytes": 2863
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/object_pool.h",
+            "sha256": "6455ad53fc22b1fbaa9091df0af1374739c65388c40be69348331a6cc75b0734",
+            "bytes": 2863
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/page_manager.h",
+            "sha256": "74647985c0a4e7ae93ad0bafb179e42d0a2dddd2cb4f5ec592e39f85d76dd04d",
+            "bytes": 1856
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/page_manager.h",
+            "sha256": "74647985c0a4e7ae93ad0bafb179e42d0a2dddd2cb4f5ec592e39f85d76dd04d",
+            "bytes": 1856
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/buffer_cache/region_definitions.h",
+            "sha256": "6284afa858aa13702ee54c818cc52eaf79aed1f7246fb117c5e2e300c6233266",
+            "bytes": 754
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/buffer_cache/region_definitions.h",
+            "sha256": "6284afa858aa13702ee54c818cc52eaf79aed1f7246fb117c5e2e300c6233266",
+            "bytes": 754
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/bit_array.h",
+            "sha256": "cc5a488045758339d05a6e6496cca9ec7e2b3261cf2afa613c2b9e8da67245ca",
+            "bytes": 13202
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/bit_array.h",
+            "sha256": "cc5a488045758339d05a6e6496cca9ec7e2b3261cf2afa613c2b9e8da67245ca",
+            "bytes": 13202
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.h",
+            "sha256": "3a880451417f1b18ef6f006e0e41c62cd16972d493458d4e47fe63ae5f74e8cc",
+            "bytes": 10207
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/renderer_vulkan/vk_pipeline_cache.h",
+            "sha256": "3a880451417f1b18ef6f006e0e41c62cd16972d493458d4e47fe63ae5f74e8cc",
+            "bytes": 10207
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/profile.h",
+            "sha256": "0e9ea41285c2f9e289494acc65f737cb5ca6f9eeaef89bddd6bc611aaa10eafe",
+            "bytes": 1919
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/profile.h",
+            "sha256": "0e9ea41285c2f9e289494acc65f737cb5ca6f9eeaef89bddd6bc611aaa10eafe",
+            "bytes": 1919
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/recompiler.h",
+            "sha256": "c0c06ba83078ee6f59cffb248a5981c2f13a266406209e87f2d5fc6a525588b8",
+            "bytes": 959
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/recompiler.h",
+            "sha256": "c0c06ba83078ee6f59cffb248a5981c2f13a266406209e87f2d5fc6a525588b8",
+            "bytes": 959
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/ir/basic_block.h",
+            "sha256": "f6b00170f42a540fd97b34b6e0c97bfcf0c9683c24763fecd4cfa72dff242823",
+            "bytes": 5840
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/ir/basic_block.h",
+            "sha256": "f6b00170f42a540fd97b34b6e0c97bfcf0c9683c24763fecd4cfa72dff242823",
+            "bytes": 5840
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/ir/reg.h",
+            "sha256": "320e8b10dfa8239957823d4f1b7ba47dcf162cc1bb3c038d0c13c82433bf20e3",
+            "bytes": 7758
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/ir/reg.h",
+            "sha256": "320e8b10dfa8239957823d4f1b7ba47dcf162cc1bb3c038d0c13c82433bf20e3",
+            "bytes": 7758
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/ir/type.h",
+            "sha256": "f52374528e7ab9d5eff5f503b162583b65796a0b7d4812b1835dfc59120d5fa6",
+            "bytes": 1289
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/ir/type.h",
+            "sha256": "f52374528e7ab9d5eff5f503b162583b65796a0b7d4812b1835dfc59120d5fa6",
+            "bytes": 1289
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/ir/value.h",
+            "sha256": "56103cfec513eb2bb20e573c0407c78ab05e6e72545cce1b659e4cf66d201d3d",
+            "bytes": 11936
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/ir/value.h",
+            "sha256": "56103cfec513eb2bb20e573c0407c78ab05e6e72545cce1b659e4cf66d201d3d",
+            "bytes": 11936
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/ir/attribute.h",
+            "sha256": "1f16190f3b183c979b23febab558cbeaeea3cc0ebfb7288f1aea5713867a312e",
+            "bytes": 3936
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/ir/attribute.h",
+            "sha256": "1f16190f3b183c979b23febab558cbeaeea3cc0ebfb7288f1aea5713867a312e",
+            "bytes": 3936
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/ir/opcodes.h",
+            "sha256": "8719158933e4cb9a086de0c89ade863dc08f76936ebb0eed35b4200f6251751a",
+            "bytes": 3530
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/ir/opcodes.h",
+            "sha256": "8719158933e4cb9a086de0c89ade863dc08f76936ebb0eed35b4200f6251751a",
+            "bytes": 3530
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/ir/opcodes.inc",
+            "sha256": "e47a0b6b3d75872dd39f783ee893e022fa1bf199847a4b8b2ea7ffe60f00f182",
+            "bytes": 64901
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/ir/opcodes.inc",
+            "sha256": "e47a0b6b3d75872dd39f783ee893e022fa1bf199847a4b8b2ea7ffe60f00f182",
+            "bytes": 64901
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/ir/patch.h",
+            "sha256": "9d402c7603e5f95996608ac754e28e3e9d33a4e1859dedf0aad8ca1510dba0b9",
+            "bytes": 3470
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/ir/patch.h",
+            "sha256": "9d402c7603e5f95996608ac754e28e3e9d33a4e1859dedf0aad8ca1510dba0b9",
+            "bytes": 3470
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/ir/program.h",
+            "sha256": "b47298f2189d9ced3024d5d507f3bf37fd7ad9b7b01117501a548df838a031aa",
+            "bytes": 696
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/ir/program.h",
+            "sha256": "b47298f2189d9ced3024d5d507f3bf37fd7ad9b7b01117501a548df838a031aa",
+            "bytes": 696
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/frontend/instruction.h",
+            "sha256": "100b23f8de90de010a3ff33f1b5f10d1febe9e61f040dc1cbe91f9b28999645c",
+            "bytes": 7466
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/frontend/instruction.h",
+            "sha256": "100b23f8de90de010a3ff33f1b5f10d1febe9e61f040dc1cbe91f9b28999645c",
+            "bytes": 7466
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/frontend/opcodes.h",
+            "sha256": "060f4459c1f6882dc81e5b66c568befc1fe5ccea33fc1532747ca11f87f3bb8c",
+            "bytes": 96677
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/frontend/opcodes.h",
+            "sha256": "060f4459c1f6882dc81e5b66c568befc1fe5ccea33fc1532747ca11f87f3bb8c",
+            "bytes": 96677
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/info.h",
+            "sha256": "bf626f5a4f8412ffc9d1c574ab1fb159a1e2d9aacddc7e693cd60b22495fe71e",
+            "bytes": 6443
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/info.h",
+            "sha256": "bf626f5a4f8412ffc9d1c574ab1fb159a1e2d9aacddc7e693cd60b22495fe71e",
+            "bytes": 6443
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/ir/passes/srt_runtime.h",
+            "sha256": "e934c9b2dc6709c8afe7185f1954b59360626069643896340a818243f77c76dd",
+            "bytes": 2803
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/ir/passes/srt_runtime.h",
+            "sha256": "e934c9b2dc6709c8afe7185f1954b59360626069643896340a818243f77c76dd",
+            "bytes": 2803
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/ir/passes/srt.h",
+            "sha256": "9b48b3f3ebeb4f09e79e1e49f87209d07ea392fe91b744d985f340e46e002650",
+            "bytes": 1084
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/ir/passes/srt.h",
+            "sha256": "9b48b3f3ebeb4f09e79e1e49f87209d07ea392fe91b744d985f340e46e002650",
+            "bytes": 1084
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/backend/bindings.h",
+            "sha256": "2edf69ff61f5fd87928080306cab8b63309997716ac772ea5355f54b3e875fe0",
+            "bytes": 350
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/backend/bindings.h",
+            "sha256": "2edf69ff61f5fd87928080306cab8b63309997716ac772ea5355f54b3e875fe0",
+            "bytes": 350
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/frontend/copy_shader.h",
+            "sha256": "c596809d0097e0794299619f85fb8b26556c1e585b20c770e29168e3f3b4086c",
+            "bytes": 499
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/frontend/copy_shader.h",
+            "sha256": "c596809d0097e0794299619f85fb8b26556c1e585b20c770e29168e3f3b4086c",
+            "bytes": 499
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/frontend/tessellation.h",
+            "sha256": "d4fbfb3646db5dea3d29f4788c310aaac64df996bae78395d70380991133caa1",
+            "bytes": 1281
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/frontend/tessellation.h",
+            "sha256": "d4fbfb3646db5dea3d29f4788c310aaac64df996bae78395d70380991133caa1",
+            "bytes": 1281
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/resource.h",
+            "sha256": "1fe6d00e5e6837faa58119964892ba12c474ac84b243e77bb8fe4cb9e02c0819",
+            "bytes": 4827
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/resource.h",
+            "sha256": "1fe6d00e5e6837faa58119964892ba12c474ac84b243e77bb8fe4cb9e02c0819",
+            "bytes": 4827
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/runtime_info.h",
+            "sha256": "7bd26b9aa2a156ddad428887b6695d5867dd95202477047758b1d7139bd62078",
+            "bytes": 9956
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/runtime_info.h",
+            "sha256": "7bd26b9aa2a156ddad428887b6695d5867dd95202477047758b1d7139bd62078",
+            "bytes": 9956
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/ir/abstract_syntax_list.h",
+            "sha256": "6543ada90b699565dd42dc853bc52de6353b4039ab26a67cfe47606b68294de1",
+            "bytes": 1316
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/ir/abstract_syntax_list.h",
+            "sha256": "6543ada90b699565dd42dc853bc52de6353b4039ab26a67cfe47606b68294de1",
+            "bytes": 1316
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/specialization.h",
+            "sha256": "8071ca5c8f754342596eae48848362e0a086e334700bc182519c92ffd7984ccf",
+            "bytes": 9850
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/specialization.h",
+            "sha256": "8071ca5c8f754342596eae48848362e0a086e334700bc182519c92ffd7984ccf",
+            "bytes": 9850
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/frontend/fetch_shader.h",
+            "sha256": "895f93a81e97b8a4224f97ce41422f17e832f88fb1ded2d459a313b45a0fd796",
+            "bytes": 2676
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/frontend/fetch_shader.h",
+            "sha256": "0e180d02bb42abd222e65ffe165647664a8aee61b66e6450f4179546fd79ae0c",
+            "bytes": 2812
+          },
+          "same_current_bytes": false,
+          "same_after_crlf_normalization": false,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_compute_pipeline.h",
+            "sha256": "86550c3dfb701bde40be87c21945070d20fcf3bcc772e6ed2e74d2dc5deec058",
+            "bytes": 1736
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/renderer_vulkan/vk_compute_pipeline.h",
+            "sha256": "86550c3dfb701bde40be87c21945070d20fcf3bcc772e6ed2e74d2dc5deec058",
+            "bytes": 1736
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_common.h",
+            "sha256": "3ae6e6b62ae01c12a9c31e32c75b83e431b14a2d03df1172ea28907f6072675f",
+            "bytes": 2427
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/renderer_vulkan/vk_pipeline_common.h",
+            "sha256": "3ae6e6b62ae01c12a9c31e32c75b83e431b14a2d03df1172ea28907f6072675f",
+            "bytes": 2427
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.h",
+            "sha256": "743c8fa406d12aa37e96ee51e30cdb7d8d122da21e13ecf098ac7da6d6c2ad54",
+            "bytes": 4972
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/renderer_vulkan/vk_graphics_pipeline.h",
+            "sha256": "743c8fa406d12aa37e96ee51e30cdb7d8d122da21e13ecf098ac7da6d6c2ad54",
+            "bytes": 4972
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_resource_pool.h",
+            "sha256": "ec5a9ed2f4f7baa6fe65dd10cc979fb76e6af5f588bf31d25a46d85c20f53e30",
+            "bytes": 2791
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/renderer_vulkan/vk_resource_pool.h",
+            "sha256": "ec5a9ed2f4f7baa6fe65dd10cc979fb76e6af5f588bf31d25a46d85c20f53e30",
+            "bytes": 2791
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/texture_cache/texture_cache.h",
+            "sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406",
+            "bytes": 13486
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/texture_cache/texture_cache.h",
+            "sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406",
+            "bytes": 13486
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/texture_cache/blit_helper.h",
+            "sha256": "0d052f2f147763cdb4f944a17939bed5c42d27b4cb6eee6ea04d0d8002c2299c",
+            "bytes": 1934
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/texture_cache/blit_helper.h",
+            "sha256": "0d052f2f147763cdb4f944a17939bed5c42d27b4cb6eee6ea04d0d8002c2299c",
+            "bytes": 1934
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/texture_cache/image.h",
+            "sha256": "13cb484e7dd6e1c6e9c3ba2a0cc4370ae2f1e3d55607841441b1f6bb44c219b5",
+            "bytes": 6918
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/texture_cache/image.h",
+            "sha256": "13cb484e7dd6e1c6e9c3ba2a0cc4370ae2f1e3d55607841441b1f6bb44c219b5",
+            "bytes": 6918
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/common/incremental_id.h",
+            "sha256": "e01446a9ea4b6f5b2f2b2cd5b52e32c27e1b4301ed632e30ca170a3919ce8612",
+            "bytes": 491
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/incremental_id.h",
+            "sha256": "e01446a9ea4b6f5b2f2b2cd5b52e32c27e1b4301ed632e30ca170a3919ce8612",
+            "bytes": 491
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/texture_cache/image_info.h",
+            "sha256": "ae2a3a3f8d2b8f1eb891be7f480c13aae5edf420162de02a3d1a73352542e883",
+            "bytes": 2504
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/texture_cache/image_info.h",
+            "sha256": "ae2a3a3f8d2b8f1eb891be7f480c13aae5edf420162de02a3d1a73352542e883",
+            "bytes": 2504
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/texture_cache/types.h",
+            "sha256": "34fcf9fa1811e552e9154366483eed0ebcf7b748865f87652449eea98bc7f113",
+            "bytes": 1866
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/texture_cache/types.h",
+            "sha256": "34fcf9fa1811e552e9154366483eed0ebcf7b748865f87652449eea98bc7f113",
+            "bytes": 1866
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/texture_cache/image_view.h",
+            "sha256": "5c5ee17f417d603112db77cdef8ce5973147a6c1f6cce94ddf5ddf16bd34b54c",
+            "bytes": 1539
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/texture_cache/image_view.h",
+            "sha256": "5c5ee17f417d603112db77cdef8ce5973147a6c1f6cce94ddf5ddf16bd34b54c",
+            "bytes": 1539
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/texture_cache/sampler.h",
+            "sha256": "ad54d94e9f7f10c60ba69fdb6cc366fb10298de0afbc7f26d9d2b611e34dadb0",
+            "bytes": 855
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/texture_cache/sampler.h",
+            "sha256": "ad54d94e9f7f10c60ba69fdb6cc366fb10298de0afbc7f26d9d2b611e34dadb0",
+            "bytes": 855
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/video_core/texture_cache/tile_manager.h",
+            "sha256": "1ebcb499cfe60c3cde2157ff4cab7f98dd1911794361b4fb1123db2562bc360e",
+            "bytes": 1643
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/texture_cache/tile_manager.h",
+            "sha256": "1ebcb499cfe60c3cde2157ff4cab7f98dd1911794361b4fb1123db2562bc360e",
+            "bytes": 1643
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+            "sha256": "a90723b0dcc1866452adc4e0851b151f4c80810e9591b305ea34b4d39fb5de9b",
+            "bytes": 14482
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/renderer_vulkan/vk_scheduler.h",
+            "sha256": "a90723b0dcc1866452adc4e0851b151f4c80810e9591b305ea34b4d39fb5de9b",
+            "bytes": 14482
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_master_semaphore.h",
+            "sha256": "fd6bc9445b938050205768f27830a1903dc89fc78e31aa5cb6cfddd02464ae1d",
+            "bytes": 1448
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/renderer_vulkan/vk_master_semaphore.h",
+            "sha256": "fd6bc9445b938050205768f27830a1903dc89fc78e31aa5cb6cfddd02464ae1d",
+            "bytes": 1448
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_swapchain.h",
+            "sha256": "cabb0538a9c618daa3b9317976cd5b88f1a657514d0b3b5e3c21f775a35b7980",
+            "bytes": 3327
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/video_core/renderer_vulkan/vk_swapchain.h",
+            "sha256": "cabb0538a9c618daa3b9317976cd5b88f1a657514d0b3b5e3c21f775a35b7980",
+            "bytes": 3327
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/commands116.h",
+            "sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8",
+            "bytes": 4381
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/commands116.h",
+            "sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8",
+            "bytes": 4381
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_fps_hud.h",
+            "sha256": "d27e4e49b95560385e34285ed1df0352db727f7d7d53e6ed2547fd695af5a710",
+            "bytes": 20287
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t8_fps_hud.h",
+            "sha256": "d27e4e49b95560385e34285ed1df0352db727f7d7d53e6ed2547fd695af5a710",
+            "bytes": 20287
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t961_progress.h",
+            "sha256": "6b83e2790e3c4e9592ffda3189a08abb10a7ba73df544f4885845738b4e35f31",
+            "bytes": 1473
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t961_progress.h",
+            "sha256": "6b83e2790e3c4e9592ffda3189a08abb10a7ba73df544f4885845738b4e35f31",
+            "bytes": 1473
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t791_prepare.h",
+            "sha256": "311d94b56b848be40a14be6a8489aa3321cd09db59db1f14c17cf038e27dd96e",
+            "bytes": 1085
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t791_prepare.h",
+            "sha256": "311d94b56b848be40a14be6a8489aa3321cd09db59db1f14c17cf038e27dd96e",
+            "bytes": 1085
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t488_present_slots.h",
+            "sha256": "3693e0a6631eaab30905f837d3f2ba6ded532573f2f0d2c406c90048a963131f",
+            "bytes": 583
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t488_present_slots.h",
+            "sha256": "3693e0a6631eaab30905f837d3f2ba6ded532573f2f0d2c406c90048a963131f",
+            "bytes": 583
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_invalidation_queue.h",
+            "sha256": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8",
+            "bytes": 1627
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t8_invalidation_queue.h",
+            "sha256": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8",
+            "bytes": 1627
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t487_gpu_passes.h",
+            "sha256": "9ce2b92a66e0931fe07719928094cee27eb3652d77db19c91213cf5131c99b30",
+            "bytes": 3069
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t487_gpu_passes.h",
+            "sha256": "9ce2b92a66e0931fe07719928094cee27eb3652d77db19c91213cf5131c99b30",
+            "bytes": 3069
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_shutdown_guard.h",
+            "sha256": "a1ce8696cafb6b0789a98a47b32c76c50e62a48e711f7a49e6b6978153a6b4bd",
+            "bytes": 895
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t8_shutdown_guard.h",
+            "sha256": "a1ce8696cafb6b0789a98a47b32c76c50e62a48e711f7a49e6b6978153a6b4bd",
+            "bytes": 895
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/t8_overlay_bridge.inc",
+            "sha256": "fb605c9d20abe936df1212f8724bef7811c1227b733639db06b5958da08fc00f",
+            "bytes": 3344
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t8_overlay_bridge.inc",
+            "sha256": "fb605c9d20abe936df1212f8724bef7811c1227b733639db06b5958da08fc00f",
+            "bytes": 3344
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/t662_eos.h",
+            "sha256": "bf6488d7acb210f25f3eeeb974de9fbdb6dffd48f7ccc10b6d1e7348d6d516cd",
+            "bytes": 3317
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t662_eos.h",
+            "sha256": "bf6488d7acb210f25f3eeeb974de9fbdb6dffd48f7ccc10b6d1e7348d6d516cd",
+            "bytes": 3317
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/t577_progress.h",
+            "sha256": "74213cc68fe988399a220fd324e3df3c77671c33dba0b49b5c26475c42d3356f",
+            "bytes": 6878
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/t577_progress.h",
+            "sha256": "74213cc68fe988399a220fd324e3df3c77671c33dba0b49b5c26475c42d3356f",
+            "bytes": 6878
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        }
+      ],
+      "current_fixture_header_mismatches": [
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2099/source/renderer/base133/base/shader_recompiler/frontend/fetch_shader.h",
+            "sha256": "895f93a81e97b8a4224f97ce41422f17e832f88fb1ded2d459a313b45a0fd796",
+            "bytes": 2676
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/shader_recompiler/frontend/fetch_shader.h",
+            "sha256": "0e180d02bb42abd222e65ffe165647664a8aee61b66e6450f4179546fd79ae0c",
+            "bytes": 2812
+          },
+          "same_current_bytes": false,
+          "same_after_crlf_normalization": false,
+          "historical_compile_hash_recorded": false
+        }
+      ],
+      "classification": "REBUILD_CHANGED_CANONICAL_FIXTURE",
+      "gaps": [
+        "No generated source-to-object receipt or historical source/header hash snapshot for this auxiliary."
+      ],
+      "scope": "Current retained fixture bytes only; not a claim about their bytes at historical compilation."
+    },
+    {
+      "name": "readback",
+      "object": {
+        "path": "/tmp/me1-build/t2106/readback.o",
+        "sha256": "14bfdd24458fa7c8f8120b15069cd1f22663fed9a0c8845d41351bf78258bd62",
+        "bytes": 1777208
+      },
+      "recorded_command": [
+        "/usr/bin/clang++-19",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-I/tmp/me1-build/t2106/include",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/renderer/base133/layers/01",
+        "-DAL_LIBTYPE_STATIC",
+        "-DBOOST_ASIO_STANDALONE",
+        "-DCPPHTTPLIB_OPENSSL_SUPPORT",
+        "-DCPPHTTPLIB_ZLIB_SUPPORT",
+        "-DENABLE_DISCORD_RPC",
+        "-DHWINFO_EXPORTS",
+        "-DIMGUI_USER_CONFIG=\"imgui/imgui_config.h\"",
+        "-DMINIUPNP_STATICLIB",
+        "-DMINIZ_STATIC_DEFINE",
+        "-DPUGIXML_NO_EXCEPTIONS",
+        "-DSPDLOG_FUNCTION=__func__",
+        "-DTRACY_NO_CALLSTACK",
+        "-DTRACY_NO_CODE_TRANSFER",
+        "-DTRACY_NO_CONTEXT_SWITCH",
+        "-DTRACY_NO_CRASH_HANDLER",
+        "-DTRACY_NO_FRAME_IMAGE",
+        "-DTRACY_NO_SAMPLING",
+        "-DTRACY_NO_SYSTEM_TRACING",
+        "-DTRACY_ONLY_LOCALHOST",
+        "-DTRACY_ON_DEMAND",
+        "-DZYCORE_STATIC_BUILD",
+        "-DZYDIS_STATIC_BUILD",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/src",
+        "-I/home/icasula/e3-t5-f952-20261123/build/shadnet_proto_gen",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/video_core/host_shaders/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/imgui/renderer/generated_fonts",
+        "-I/home/icasula/e3-t5-f952-20261123/build/_cmrc/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/_deps/fmt-src/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/magic_enum/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/toml11/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/robin-map/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/xbyak",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/tracy/public",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/./renderdoc",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ffmpeg-core/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/dear_imgui",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ImGuiFileDialog",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/gcn/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/half/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/_deps/zlib-build",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zlib-ng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/libpng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/libpng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/minimp3",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/LibAtrac9/C/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/../include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/externals/SPIRV-Headers/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/zydis",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/dependencies/zycore/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/zydis/zycore",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/..",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/glslang",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/sdl3/include-revision",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sdl3/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/pugixml/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/stb",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/hwinfo/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/json/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/miniz",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libAACdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libFDK/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSYS/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libArithCoding/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libMpegTPDec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSBRdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libPCMutils/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libDRCdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSACdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/CLI11/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include/AL",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/cpp-httplib",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniupnp/miniupnpc/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/freetype/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/freetype/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/abseil-cpp",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/third_party/utf8_range",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zarchive/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/libusb/libusb",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/discord-rpc/include",
+        "-stdlib=libc++",
+        "-fexperimental-library",
+        "-O3",
+        "-std=gnu++23",
+        "-fPIE",
+        "-march=x86-64-v3",
+        "-Wno-invalid-offsetof",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/tests/t8b_native/readback.cpp",
+        "-o",
+        "/tmp/me1-build/t2106/readback.o"
+      ],
+      "source": {
+        "historical_fixture": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/tests/t8b_native/readback.cpp",
+          "sha256": "fdac7aeefd9edba9be17a4477162759155d9b83c2fdded8a42c542583c97417b",
+          "bytes": 2943
+        },
+        "canonical": {
+          "git_path": "tests/t8b_native/readback.cpp",
+          "bank_blob_sha256": "a0b8bbb6366c0b3cbab7f2af91cab3656eba3c56514aa2a11a11350199ad3aae"
+        },
+        "same_current_fixture_bytes_as_canonical": false,
+        "same_after_crlf_normalization": true
+      },
+      "depfile": null,
+      "compared_project_dependencies": [],
+      "current_fixture_header_mismatches": [],
+      "classification": "REBUILD_FOR_MISSING_PROVENANCE",
+      "gaps": [
+        "No generated source-to-object receipt or historical source/header hash snapshot for this auxiliary.",
+        "No retained compiler dependency list; full header closure cannot be accredited."
+      ],
+      "scope": "Current retained fixture bytes only; not a claim about their bytes at historical compilation."
+    },
+    {
+      "name": "t8_diag_switches",
+      "object": {
+        "path": "/tmp/me1-build/t2106/t8_diag_switches.o",
+        "sha256": "1392b3604ff26eda22c8c0ffd0c9ca312b926ac7ed4d1a0c5c2c055418054f7d",
+        "bytes": 35168
+      },
+      "recorded_command": [
+        "/usr/bin/clang++-19",
+        "-I/tmp/me1-build/t2106/include",
+        "-I/tmp/me1-build/t2099/source/renderer/base133/base",
+        "-I/tmp/me1-build/t2099/source/renderer/base133/layers/01",
+        "-I/tmp/me1-build/t2099/source/renderer/switch_videocore/abi",
+        "-I/tmp/me1-build/t2099/source",
+        "-O2",
+        "-DME1_PC_PIPELINE_CACHE_OVERLAY",
+        "-DT8_CACHE_HORIZON_TEST",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+        "-DT8_DIRTY_SCANNER_TEST",
+        "-DT8B_NATIVE_DIAGNOSTICS",
+        "-DAL_LIBTYPE_STATIC",
+        "-DBOOST_ASIO_STANDALONE",
+        "-DCPPHTTPLIB_OPENSSL_SUPPORT",
+        "-DCPPHTTPLIB_ZLIB_SUPPORT",
+        "-DENABLE_DISCORD_RPC",
+        "-DHWINFO_EXPORTS",
+        "-DIMGUI_USER_CONFIG=\"imgui/imgui_config.h\"",
+        "-DMINIUPNP_STATICLIB",
+        "-DMINIZ_STATIC_DEFINE",
+        "-DPUGIXML_NO_EXCEPTIONS",
+        "-DSPDLOG_FUNCTION=__func__",
+        "-DTRACY_NO_CALLSTACK",
+        "-DTRACY_NO_CODE_TRANSFER",
+        "-DTRACY_NO_CONTEXT_SWITCH",
+        "-DTRACY_NO_CRASH_HANDLER",
+        "-DTRACY_NO_FRAME_IMAGE",
+        "-DTRACY_NO_SAMPLING",
+        "-DTRACY_NO_SYSTEM_TRACING",
+        "-DTRACY_ONLY_LOCALHOST",
+        "-DTRACY_ON_DEMAND",
+        "-DZYCORE_STATIC_BUILD",
+        "-DZYDIS_STATIC_BUILD",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/src",
+        "-I/home/icasula/e3-t5-f952-20261123/build/shadnet_proto_gen",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/video_core/host_shaders/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/imgui/renderer/generated_fonts",
+        "-I/home/icasula/e3-t5-f952-20261123/build/_cmrc/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/_deps/fmt-src/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/magic_enum/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/toml11/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/robin-map/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/xbyak",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/tracy/public",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/./renderdoc",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ffmpeg-core/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/dear_imgui",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ImGuiFileDialog",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/gcn/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/half/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/_deps/zlib-build",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zlib-ng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/libpng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/libpng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/minimp3",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/LibAtrac9/C/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/../include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/externals/SPIRV-Headers/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/zydis",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/dependencies/zycore/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/zydis/zycore",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/..",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/glslang",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/sdl3/include-revision",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sdl3/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/pugixml/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/stb",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/hwinfo/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/json/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/miniz",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libAACdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libFDK/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSYS/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libArithCoding/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libMpegTPDec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSBRdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libPCMutils/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libDRCdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSACdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/CLI11/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include/AL",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/cpp-httplib",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniupnp/miniupnpc/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/freetype/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/freetype/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/abseil-cpp",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/third_party/utf8_range",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zarchive/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/libusb/libusb",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/discord-rpc/include",
+        "-stdlib=libc++",
+        "-fexperimental-library",
+        "-O2",
+        "-DNDEBUG",
+        "-std=gnu++23",
+        "-fPIE",
+        "-march=x86-64-v3",
+        "-Wno-invalid-offsetof",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-c",
+        "/tmp/me1-build/t2099/source/renderer/base133/base/t8_diag_switches.cpp",
+        "-o",
+        "/tmp/me1-build/t2106/t8_diag_switches.o"
+      ],
+      "source": {
+        "historical_fixture": {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/base/t8_diag_switches.cpp",
+          "sha256": "915594697a670a7a280ba2114a8c7cb148ff3de369c21003f510a3ce0fde31e6",
+          "bytes": 9115
+        },
+        "canonical": {
+          "path": "/tmp/me1-build/t2144/unified/src/t8_diag_switches.cpp",
+          "sha256": "915594697a670a7a280ba2114a8c7cb148ff3de369c21003f510a3ce0fde31e6",
+          "bytes": 9115
+        },
+        "same_current_fixture_bytes_as_canonical": true,
+        "same_after_crlf_normalization": true
+      },
+      "depfile": null,
+      "compared_project_dependencies": [],
+      "current_fixture_header_mismatches": [],
+      "classification": "REBUILD_FOR_MISSING_PROVENANCE",
+      "gaps": [
+        "No generated source-to-object receipt or historical source/header hash snapshot for this auxiliary.",
+        "No retained compiler dependency list; full header closure cannot be accredited."
+      ],
+      "scope": "Current retained fixture bytes only; not a claim about their bytes at historical compilation."
+    },
+    {
+      "name": "lift_session",
+      "object": {
+        "path": "/tmp/me1-build/t2106/lift_session.o",
+        "sha256": "f5d5c4de1e78eb85acd4d401d40f7ecb63ac276281699be3f4dc185e8e9b6ace",
+        "bytes": 60456
+      },
+      "recorded_command": [
+        "gcc",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DPF_BUILD_ENABLE=0",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/runtime/switch/source",
+        "-I/home/icasula/e2-t1214-profiler/runtime/switch/profiler",
+        "-I/home/icasula/e2-t1214-profiler/runtime/bare",
+        "-I/home/icasula/e2-t1214-profiler/tests/t1205/switch/fake",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/runtime/switch/source/lift_session.c",
+        "-o",
+        "/tmp/me1-build/t2106/lift_session.o"
+      ],
+      "source": {
+        "historical_fixture": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/runtime/switch/source/lift_session.c",
+          "sha256": "07d5ca7180b05ab5095c8491a756cfe4d123c0785355a8d0e5a1b8dce15e9c53",
+          "bytes": 26233
+        },
+        "canonical": {
+          "git_path": "runtime/switch/source/lift_session.c",
+          "bank_blob_sha256": "0ad9174d7871e66a172aabf5bea44a8db19c081a061c806bf5441884246b85b8"
+        },
+        "same_current_fixture_bytes_as_canonical": false,
+        "same_after_crlf_normalization": true
+      },
+      "depfile": null,
+      "compared_project_dependencies": [],
+      "current_fixture_header_mismatches": [],
+      "classification": "REBUILD_FOR_MISSING_PROVENANCE",
+      "gaps": [
+        "No generated source-to-object receipt or historical source/header hash snapshot for this auxiliary.",
+        "No retained compiler dependency list; full header closure cannot be accredited."
+      ],
+      "scope": "Current retained fixture bytes only; not a claim about their bytes at historical compilation."
+    },
+    {
+      "name": "switch_capture",
+      "object": {
+        "path": "/tmp/me1-build/t2106/switch_capture.o",
+        "sha256": "5295b3d341dee29eaaab4b47826bf135b0ed5e4bccc353fcc84c69a8a74eef38",
+        "bytes": 2728
+      },
+      "recorded_command": [
+        "gcc",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DPF_BUILD_ENABLE=0",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/runtime/switch/source",
+        "-I/home/icasula/e2-t1214-profiler/runtime/switch/profiler",
+        "-I/home/icasula/e2-t1214-profiler/runtime/bare",
+        "-I/home/icasula/e2-t1214-profiler/tests/t1205/switch/fake",
+        "-c",
+        "/home/icasula/e2-t1214-profiler/runtime/switch/profiler/switch_capture.c",
+        "-o",
+        "/tmp/me1-build/t2106/switch_capture.o"
+      ],
+      "source": {
+        "historical_fixture": {
+          "path": "/home/icasula/e2-t1214-profiler/runtime/switch/profiler/switch_capture.c",
+          "sha256": "a45c05ebfe3a3f38f56b533efc356081e16f7a8aeaba29549c1a13403c84553e",
+          "bytes": 3616
+        },
+        "canonical": {
+          "git_path": "runtime/switch/profiler/switch_capture.c",
+          "bank_blob_sha256": null
+        },
+        "same_current_fixture_bytes_as_canonical": null,
+        "same_after_crlf_normalization": null,
+        "recorded_T2106_source_hash": "a45c05ebfe3a3f38f56b533efc356081e16f7a8aeaba29549c1a13403c84553e",
+        "matches_recorded_source_hash": true
+      },
+      "depfile": null,
+      "compared_project_dependencies": [],
+      "current_fixture_header_mismatches": [],
+      "classification": "REBUILD_FOR_MISSING_PROVENANCE",
+      "gaps": [
+        "No generated source-to-object receipt or historical source/header hash snapshot for this auxiliary.",
+        "No retained compiler dependency list; full header closure cannot be accredited.",
+        "Canonical source blob/path unavailable for runtime/switch/profiler/switch_capture.c"
+      ],
+      "scope": "Current retained fixture bytes only; not a claim about their bytes at historical compilation."
+    },
+    {
+      "name": "capture",
+      "object": {
+        "path": "/tmp/me1-build/t2106/capture.o",
+        "sha256": "be24022a80baee52ce7181a700cf3547cbdeb6bb3c891c737a43d99c150653c4",
+        "bytes": 4872
+      },
+      "recorded_command": [
+        "gcc",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DPF_BUILD_ENABLE=0",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/runtime/switch/source",
+        "-I/home/icasula/e2-t1214-profiler/runtime/switch/profiler",
+        "-I/home/icasula/e2-t1214-profiler/runtime/bare",
+        "-I/home/icasula/e2-t1214-profiler/tests/t1205/switch/fake",
+        "-c",
+        "/home/icasula/e2-t1214-profiler/runtime/switch/profiler/capture.c",
+        "-o",
+        "/tmp/me1-build/t2106/capture.o"
+      ],
+      "source": {
+        "historical_fixture": {
+          "path": "/home/icasula/e2-t1214-profiler/runtime/switch/profiler/capture.c",
+          "sha256": "11a11035108391c4956d2dfe59ad67e8e71ba07f2bd6e4d24c2b09c8edb2cb6f",
+          "bytes": 2539
+        },
+        "canonical": {
+          "git_path": "runtime/switch/profiler/capture.c",
+          "bank_blob_sha256": null
+        },
+        "same_current_fixture_bytes_as_canonical": null,
+        "same_after_crlf_normalization": null
+      },
+      "depfile": null,
+      "compared_project_dependencies": [],
+      "current_fixture_header_mismatches": [],
+      "classification": "REBUILD_FOR_MISSING_PROVENANCE",
+      "gaps": [
+        "No generated source-to-object receipt or historical source/header hash snapshot for this auxiliary.",
+        "No retained compiler dependency list; full header closure cannot be accredited.",
+        "Canonical source blob/path unavailable for runtime/switch/profiler/capture.c"
+      ],
+      "scope": "Current retained fixture bytes only; not a claim about their bytes at historical compilation."
+    },
+    {
+      "name": "profiler",
+      "object": {
+        "path": "/tmp/me1-build/t2106/profiler.o",
+        "sha256": "e6a4b2220c75bb8da6dcf12e202fef631fa511d571ebab15e694499245bc7ac8",
+        "bytes": 8872
+      },
+      "recorded_command": [
+        "gcc",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DPF_BUILD_ENABLE=0",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/runtime/switch/source",
+        "-I/home/icasula/e2-t1214-profiler/runtime/switch/profiler",
+        "-I/home/icasula/e2-t1214-profiler/runtime/bare",
+        "-I/home/icasula/e2-t1214-profiler/tests/t1205/switch/fake",
+        "-c",
+        "/home/icasula/e2-t1214-profiler/runtime/switch/profiler/profiler.c",
+        "-o",
+        "/tmp/me1-build/t2106/profiler.o"
+      ],
+      "source": {
+        "historical_fixture": {
+          "path": "/home/icasula/e2-t1214-profiler/runtime/switch/profiler/profiler.c",
+          "sha256": "666ba55304cec4ff82795da08187842fa079220009a98b92ec023715babd0ab9",
+          "bytes": 5981
+        },
+        "canonical": {
+          "git_path": "runtime/switch/profiler/profiler.c",
+          "bank_blob_sha256": null
+        },
+        "same_current_fixture_bytes_as_canonical": null,
+        "same_after_crlf_normalization": null
+      },
+      "depfile": null,
+      "compared_project_dependencies": [],
+      "current_fixture_header_mismatches": [],
+      "classification": "REBUILD_FOR_MISSING_PROVENANCE",
+      "gaps": [
+        "No generated source-to-object receipt or historical source/header hash snapshot for this auxiliary.",
+        "No retained compiler dependency list; full header closure cannot be accredited.",
+        "Canonical source blob/path unavailable for runtime/switch/profiler/profiler.c"
+      ],
+      "scope": "Current retained fixture bytes only; not a claim about their bytes at historical compilation."
+    },
+    {
+      "name": "replay",
+      "object": {
+        "path": "/tmp/me1-build/t2115/replay.o",
+        "sha256": "128f9ac39291349a629edae34461b493854341eb2160f0c795fd05b05c10f7be",
+        "bytes": 1080824
+      },
+      "recorded_command": [
+        "/usr/bin/clang++-19",
+        "-I/home/icasula/e3-t5-f952-20261123/adapter",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-I/tmp/me1-build/t2106/include",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/renderer/base133/layers/01",
+        "-DAL_LIBTYPE_STATIC",
+        "-DBOOST_ASIO_STANDALONE",
+        "-DCPPHTTPLIB_OPENSSL_SUPPORT",
+        "-DCPPHTTPLIB_ZLIB_SUPPORT",
+        "-DENABLE_DISCORD_RPC",
+        "-DHWINFO_EXPORTS",
+        "-DIMGUI_USER_CONFIG=\"imgui/imgui_config.h\"",
+        "-DMINIUPNP_STATICLIB",
+        "-DMINIZ_STATIC_DEFINE",
+        "-DPUGIXML_NO_EXCEPTIONS",
+        "-DSPDLOG_FUNCTION=__func__",
+        "-DTRACY_NO_CALLSTACK",
+        "-DTRACY_NO_CODE_TRANSFER",
+        "-DTRACY_NO_CONTEXT_SWITCH",
+        "-DTRACY_NO_CRASH_HANDLER",
+        "-DTRACY_NO_FRAME_IMAGE",
+        "-DTRACY_NO_SAMPLING",
+        "-DTRACY_NO_SYSTEM_TRACING",
+        "-DTRACY_ONLY_LOCALHOST",
+        "-DTRACY_ON_DEMAND",
+        "-DZYCORE_STATIC_BUILD",
+        "-DZYDIS_STATIC_BUILD",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/src",
+        "-I/home/icasula/e3-t5-f952-20261123/build/shadnet_proto_gen",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/video_core/host_shaders/include",
+        "-I/home/icasula/e3-t5-f952-20261123/build/src/imgui/renderer/generated_fonts",
+        "-I/home/icasula/e3-t5-f952-20261123/build/_cmrc/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/_deps/fmt-src/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/magic_enum/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/toml11/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/robin-map/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/xbyak",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/tracy/public",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/./renderdoc",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ffmpeg-core/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/dear_imgui",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ImGuiFileDialog",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/gcn/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/half/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/_deps/zlib-build",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zlib-ng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/libpng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/libpng",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/minimp3",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/LibAtrac9/C/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/../include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/externals/SPIRV-Headers/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/zydis",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/dependencies/zycore/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/zydis/zycore",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/..",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/glslang",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/sdl3/include-revision",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/sdl3/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/pugixml/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/stb",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/hwinfo/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/json/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/miniz",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libAACdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libFDK/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSYS/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libArithCoding/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libMpegTPDec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSBRdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libPCMutils/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libDRCdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSACdec/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/CLI11/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include/AL",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/cpp-httplib",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/miniupnp/miniupnpc/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/build/externals/freetype/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/freetype/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/src",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/abseil-cpp",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/third_party/utf8_range",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/zarchive/include",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/libusb/libusb",
+        "-isystem",
+        "/home/icasula/e3-t5-f952-20261123/upstream/externals/discord-rpc/include",
+        "-stdlib=libc++",
+        "-fexperimental-library",
+        "-O3",
+        "-std=gnu++23",
+        "-fPIE",
+        "-march=x86-64-v3",
+        "-Wno-invalid-offsetof",
+        "-MD",
+        "-MF",
+        "/mnt/v/masseffect/me1-sw2/out/t2106-linux/mapping.d",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/renderer/switch_videocore/tests/bink_multiframe_replay.cpp",
+        "-o",
+        "/tmp/me1-build/t2115/replay.o"
+      ],
+      "source": {
+        "historical_fixture": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/renderer/switch_videocore/tests/bink_multiframe_replay.cpp",
+          "sha256": "b895c0ccc89699bd4620dbe63264bfac5f9c17640a22c6c01a50d45f49e85452",
+          "bytes": 7732
+        },
+        "canonical": {
+          "git_path": "renderer/switch_videocore/tests/bink_multiframe_replay.cpp",
+          "bank_blob_sha256": "c08e744f6ce349d864adba377f7c2ec5d9c8f133726c21ee5475948a28c78514"
+        },
+        "same_current_fixture_bytes_as_canonical": false,
+        "same_after_crlf_normalization": true
+      },
+      "depfile": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2106-linux/mapping.d",
+        "sha256": "428bbdf3affeda0d1020b4a3a861095ce0ed460553e3834cd013182ce61094c2",
+        "bytes": 140815
+      },
+      "compared_project_dependencies": [
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/elf_info.h",
+            "sha256": "954c4e495f9e9ec7c0c7c5840ac6481f9b9b4ca1b59c9ca8dae492775e9fa9e9",
+            "bytes": 5373
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/elf_info.h",
+            "sha256": "954c4e495f9e9ec7c0c7c5840ac6481f9b9b4ca1b59c9ca8dae492775e9fa9e9",
+            "bytes": 5373
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/assert.h",
+            "sha256": "5c2572bc096333d47dbee49cf8fe42a29d0bf791e4e48414d5500713fbdc3b81",
+            "bytes": 4992
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/assert.h",
+            "sha256": "5c2572bc096333d47dbee49cf8fe42a29d0bf791e4e48414d5500713fbdc3b81",
+            "bytes": 4992
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/logging/log.h",
+            "sha256": "50e42407d4a39a7b176f98155aba462ad01e48eb0a68bb9921c19782506b28c8",
+            "bytes": 3543
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/logging/log.h",
+            "sha256": "50e42407d4a39a7b176f98155aba462ad01e48eb0a68bb9921c19782506b28c8",
+            "bytes": 3543
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/logging/classes.h",
+            "sha256": "546aa094541d2285c6c3d6531013a7cff535a8e7f462caf080c1258443142dbc",
+            "bytes": 11583
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/logging/classes.h",
+            "sha256": "546aa094541d2285c6c3d6531013a7cff535a8e7f462caf080c1258443142dbc",
+            "bytes": 11583
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/path_util.h",
+            "sha256": "9495652b0f967b7d9ca5a7c96d91972ef858079c793fd7d74012d20a6a05e538",
+            "bytes": 4412
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/path_util.h",
+            "sha256": "9495652b0f967b7d9ca5a7c96d91972ef858079c793fd7d74012d20a6a05e538",
+            "bytes": 4412
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/thread.h",
+            "sha256": "7679d4d3d21ef2eaafc55677d3af1148d9320ab86ec7e68596f10f328e45c29b",
+            "bytes": 1222
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/thread.h",
+            "sha256": "7679d4d3d21ef2eaafc55677d3af1148d9320ab86ec7e68596f10f328e45c29b",
+            "bytes": 1222
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/types.h",
+            "sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc",
+            "bytes": 932
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/types.h",
+            "sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc",
+            "bytes": 932
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/bit_field.h",
+            "sha256": "71661c7f40a8439733a42b8a6a1621afb537c7f50e658a5dd1033e71ea35308b",
+            "bytes": 5964
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/bit_field.h",
+            "sha256": "71661c7f40a8439733a42b8a6a1621afb537c7f50e658a5dd1033e71ea35308b",
+            "bytes": 5964
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/singleton.h",
+            "sha256": "b59ba7c4ac6e4ab3442affd6d49c5c8ea5da8a8ff2f00f745732cc4b9e23dc7c",
+            "bytes": 496
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/singleton.h",
+            "sha256": "b59ba7c4ac6e4ab3442affd6d49c5c8ea5da8a8ff2f00f745732cc4b9e23dc7c",
+            "bytes": 496
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/libraries/kernel/time.h",
+            "sha256": "65726f2787dbb6d3f697e280ace08f4569e7ceab1b109ecbfe9775128e747479",
+            "bytes": 2988
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/kernel/time.h",
+            "sha256": "65726f2787dbb6d3f697e280ace08f4569e7ceab1b109ecbfe9775128e747479",
+            "bytes": 2988
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/libraries/videoout/video_out.h",
+            "sha256": "408f5e63b87dfbd170a8bc47ec192c15f6e719e85c3a7c1233991856ef21cdd5",
+            "bytes": 5215
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/videoout/video_out.h",
+            "sha256": "408f5e63b87dfbd170a8bc47ec192c15f6e719e85c3a7c1233991856ef21cdd5",
+            "bytes": 5215
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/libraries/system/userservice.h",
+            "sha256": "eec8f98d35c6fb4ac409f0543b97f7243fae957083c82a2cbaeed15e379c7005",
+            "bytes": 25101
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/system/userservice.h",
+            "sha256": "eec8f98d35c6fb4ac409f0543b97f7243fae957083c82a2cbaeed15e379c7005",
+            "bytes": 25101
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/libraries/kernel/equeue.h",
+            "sha256": "c007be9198aa70e7fb9435f9ec8cb60af0017ae4eba0741524b2975ff5ab4253",
+            "bytes": 4999
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/kernel/equeue.h",
+            "sha256": "52daf84771f521878dd67a6587c46de6585562fd083355ac37eb005daa3b8523",
+            "bytes": 6347
+          },
+          "same_current_bytes": false,
+          "same_after_crlf_normalization": false,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/rdtsc.h",
+            "sha256": "688515f14f9f226c6cd12b9fa47220c27d3e5e25a3ff3cdc4c79dee43ad053fa",
+            "bytes": 1135
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/rdtsc.h",
+            "sha256": "3ea033fa74cbcb7e77a778dd1df7e786482a78c5f73dc9f74ac68f84ee9f7cda",
+            "bytes": 2303
+          },
+          "same_current_bytes": false,
+          "same_after_crlf_normalization": false,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/arch.h",
+            "sha256": "423677ca594bc3b53f6f058ea206bc3f77f0f4e5836520b722a107d7f5e07cc0",
+            "bytes": 268
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/arch.h",
+            "sha256": "423677ca594bc3b53f6f058ea206bc3f77f0f4e5836520b722a107d7f5e07cc0",
+            "bytes": 268
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/libraries/videoout/buffer.h",
+            "sha256": "e3911443aeffe2a1d3addfb7328ef638ae2f0a713a3dc61d0ebef423ab48f6e2",
+            "bytes": 1735
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/videoout/buffer.h",
+            "sha256": "e3911443aeffe2a1d3addfb7328ef638ae2f0a713a3dc61d0ebef423ab48f6e2",
+            "bytes": 1735
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/loader/symbols_resolver.h",
+            "sha256": "d37f4cad3a07cf01a004ba579750e44c75115c6e4785baf5511561bf5fede075",
+            "bytes": 1713
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/loader/symbols_resolver.h",
+            "sha256": "d37f4cad3a07cf01a004ba579750e44c75115c6e4785baf5511561bf5fede075",
+            "bytes": 1713
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/tmp/me1-build/t2106/include/core/memory.h",
+            "sha256": "511977a184056627f5e6ef5667250deb9d06d838598595c09a4e8602088c1a0a",
+            "bytes": 11149
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/memory.h",
+            "sha256": "511977a184056627f5e6ef5667250deb9d06d838598595c09a4e8602088c1a0a",
+            "bytes": 11149
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/enum.h",
+            "sha256": "2e2c6a568e49c02769b9ad55dde408000458cc8f3fddbc9910d5efb4404f61d2",
+            "bytes": 7308
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/enum.h",
+            "sha256": "2e2c6a568e49c02769b9ad55dde408000458cc8f3fddbc9910d5efb4404f61d2",
+            "bytes": 7308
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/shared_first_mutex.h",
+            "sha256": "475bb548174622949f59b1b9a3af334e44261799b49e718d8b51a00e48190be0",
+            "bytes": 2191
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/shared_first_mutex.h",
+            "sha256": "475bb548174622949f59b1b9a3af334e44261799b49e718d8b51a00e48190be0",
+            "bytes": 2191
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/address_space.h",
+            "sha256": "738cd7a324401662d66a7ab25f18dd07c7aac092dd4f0aabc8319f3f32138031",
+            "bytes": 3161
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/address_space.h",
+            "sha256": "738cd7a324401662d66a7ab25f18dd07c7aac092dd4f0aabc8319f3f32138031",
+            "bytes": 3161
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/libraries/kernel/memory.h",
+            "sha256": "ca20c2a17d281010a8726e6103fe725c898c69be0cec206edbc80b75345c0b66",
+            "bytes": 7224
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/kernel/memory.h",
+            "sha256": "ca20c2a17d281010a8726e6103fe725c898c69be0cec206edbc80b75345c0b66",
+            "bytes": 7224
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/input/controller.h",
+            "sha256": "d84fe7148f2867a999f2ecf83eb8f8ecdf15bf3ebd35e4ccfa0ce9e5d6ed10ee",
+            "bytes": 4921
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/input/controller.h",
+            "sha256": "d84fe7148f2867a999f2ecf83eb8f8ecdf15bf3ebd35e4ccfa0ce9e5d6ed10ee",
+            "bytes": 4921
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/ring_buffer_queue.h",
+            "sha256": "19145282c09ef0da20a8945281c4d6b209fa34f467651bcf6fbfb4f92c74e7c7",
+            "bytes": 1134
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/ring_buffer_queue.h",
+            "sha256": "19145282c09ef0da20a8945281c4d6b209fa34f467651bcf6fbfb4f92c74e7c7",
+            "bytes": 1134
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/libraries/pad/pad.h",
+            "sha256": "129cf90cf1343810a259aa5d630a34e3ecece112155f9abd8ddc1f08bebf8f1b",
+            "bytes": 10792
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/pad/pad.h",
+            "sha256": "129cf90cf1343810a259aa5d630a34e3ecece112155f9abd8ddc1f08bebf8f1b",
+            "bytes": 10792
+          },
+          "same_current_bytes": true,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/renderer/base133/layers/01/lift_videocore_abi.h",
+            "sha256": "d1e903766711d5234499655e5c7bea8bb0fd2e4e07b33780cc8b479d8551cd52",
+            "bytes": 2171
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/lift_videocore_abi.h",
+            "sha256": "9ee55aaa8d6cafc2cf35535cf3be53395ac77a243fc36a6a7d7d61ef462baf59",
+            "bytes": 2136
+          },
+          "same_current_bytes": false,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/sdl_window.h",
+            "sha256": "b66bee810fb6a97948d758d686e13c8ef1f1d958b9514fbe11fcab7c06e1cacf",
+            "bytes": 2310
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/sdl_window.h",
+            "sha256": "1e0709a8aa2d1e2b64cd8054b2bc60e6f7bc15c26d355fe4fadc4ca23cd61b01",
+            "bytes": 2880
+          },
+          "same_current_bytes": false,
+          "same_after_crlf_normalization": false,
+          "historical_compile_hash_recorded": false
+        }
+      ],
+      "current_fixture_header_mismatches": [
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/libraries/kernel/equeue.h",
+            "sha256": "c007be9198aa70e7fb9435f9ec8cb60af0017ae4eba0741524b2975ff5ab4253",
+            "bytes": 4999
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/core/libraries/kernel/equeue.h",
+            "sha256": "52daf84771f521878dd67a6587c46de6585562fd083355ac37eb005daa3b8523",
+            "bytes": 6347
+          },
+          "same_current_bytes": false,
+          "same_after_crlf_normalization": false,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/rdtsc.h",
+            "sha256": "688515f14f9f226c6cd12b9fa47220c27d3e5e25a3ff3cdc4c79dee43ad053fa",
+            "bytes": 1135
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/common/rdtsc.h",
+            "sha256": "3ea033fa74cbcb7e77a778dd1df7e786482a78c5f73dc9f74ac68f84ee9f7cda",
+            "bytes": 2303
+          },
+          "same_current_bytes": false,
+          "same_after_crlf_normalization": false,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/renderer/base133/layers/01/lift_videocore_abi.h",
+            "sha256": "d1e903766711d5234499655e5c7bea8bb0fd2e4e07b33780cc8b479d8551cd52",
+            "bytes": 2171
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/lift_videocore_abi.h",
+            "sha256": "9ee55aaa8d6cafc2cf35535cf3be53395ac77a243fc36a6a7d7d61ef462baf59",
+            "bytes": 2136
+          },
+          "same_current_bytes": false,
+          "same_after_crlf_normalization": true,
+          "historical_compile_hash_recorded": false
+        },
+        {
+          "historical_current_fixture": {
+            "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/sdl_window.h",
+            "sha256": "b66bee810fb6a97948d758d686e13c8ef1f1d958b9514fbe11fcab7c06e1cacf",
+            "bytes": 2310
+          },
+          "canonical": {
+            "path": "/tmp/me1-build/t2144/unified/src/sdl_window.h",
+            "sha256": "1e0709a8aa2d1e2b64cd8054b2bc60e6f7bc15c26d355fe4fadc4ca23cd61b01",
+            "bytes": 2880
+          },
+          "same_current_bytes": false,
+          "same_after_crlf_normalization": false,
+          "historical_compile_hash_recorded": false
+        }
+      ],
+      "classification": "REBUILD_CHANGED_CANONICAL_FIXTURE",
+      "gaps": [
+        "No generated source-to-object receipt or historical source/header hash snapshot for this auxiliary."
+      ],
+      "scope": "Current retained fixture bytes only; not a claim about their bytes at historical compilation."
+    }
+  ],
+  "counts": {
+    "REBUILD_CHANGED_CANONICAL_FIXTURE": 3,
+    "REBUILD_FOR_MISSING_PROVENANCE": 6
+  },
+  "reconstruction_required": [
+    "liverpool",
+    "backend",
+    "readback",
+    "t8_diag_switches",
+    "lift_session",
+    "switch_capture",
+    "capture",
+    "profiler",
+    "replay"
+  ],
+  "limits": [
+    "No historical auxiliary has complete source/header/object provenance in T2106/T2115; current source equality alone cannot authorize reuse.",
+    "Differences against canonical fixtures are distinct from demonstrated ABI failure.",
+    "T2106 session/profiler OFF and T2115 tests reused without rerun; this audit adds no functional PASS.",
+    "Read-only on E1 objects, source tree and scripts/t2127; no compiler/link/test/FTP/NRO invoked."
+  ],
+  "inputs": {
+    "out/t2106-linux/result.json": "db2d63cf9af989c8352946797bd455779a19822df67f2e26c8044199f8705faf",
+    "out/t2115-linux/replay.json": "a8cf27152f292943bc572691de38bf84f43b324a511bb9059cff7325d026acac",
+    "out/wt-e2-fixed/metadata/t2115/result.json": "53bf836c02c0f4541a3dcd24d40d53eed4c12d9cceb0187169ee76772f5e45ec",
+    "out/t2144-linux-command/result.json": "0ebd54e80597497671ccb803ac30108038026f30373eb1c06581d058a2f83250"
+  },
+  "utc": "2026-12-02T18:35:09.100075+00:00"
+}

@@ -1,0 +1,13 @@
+﻿# T8b: puente runtime/video_core
+
+`GFX=1 GFX_BACKEND=videocore` selecciona el puente; por defecto `GFX_BACKEND=replay`. La ABI C está en `lift_videocore_abi.h`. Los seis símbolos tienen implementaciones débiles que registran el primer impacto; `init` devuelve error hasta enlazar un backend. `VIDEOCORE_LIB=/ruta/lib.a` fuerza la inclusión de una biblioteca externa para que sus definiciones fuertes sustituyan los stubs.
+
+Las direcciones son offsets de la arena guest. Cada span lleva también el puntero host a una copia inmutable, válida hasta que `lift_vc_submit_gfx` retorna. Los parámetros tipados DCB y CCB se capturan en la entrada GNM antes de devolver control al guest: el job de replay original solo conserva una lista plana. Se aceptan hasta 256 spans por tipo y 16 MiB en total por frame. El worker mantiene hasta dos frames entre el que ejecuta y el pendiente. Si no hay espacio, falla una copia, hay datos inválidos o el frame supera los límites, se descarta el frame entero con `LIFT_VC_DROPPED`; no se bloquea al productor esperando el render. El apagado vacía la cola tras detener al productor. `register_buffers` e `invalidate_memory` pueden ejecutarse desde el guest mientras el worker usa el backend: la implementación real debe sincronizar esos accesos.
+
+Los hooks solo se compilan con `LIFT_VIDEOCORE`; validan rangos antes de avisar. FIOS notifica solo bytes efectivamente leídos, y las operaciones de heap usan el tamaño utilizable antes de liberar. El test de FIOS usa `host_shim_hit` y el HLE real para abrir y leer un archivo temporal mediante las operaciones POSIX de semihosting; comprueba el rango exacto notificado para lectura y pread, y que no hay notificación con el backend inactivo. No prueba un backend de E3. El mock de cola comprueba orden FIFO, copia antes de modificar el guest, límite de dos trabajos y que el worker no es el productor. El test de VideoOut reutiliza el contrato existente y comprueba valores reales de formato, tiling, dimensiones, pitch y direcciones.
+
+En WSL: `bash tests/e2_videocore_bridge/run.sh "$HOME/e2-t8-bridge/videocore-tests"`. Requiere gcc AArch64 y `qemu-aarch64-static`; aborta si detecta otra instancia QEMU. La prueba completa con video_core de E3 y Vulkan real queda pendiente de esa biblioteca.
+
+Con un banco host construido en un directorio persistente: `bash tests/e2_videocore_bridge/run_real_fios.sh "$HOME/e2-t8-bridge"`. El test recompila la copia generada del HLE con ese directorio como raíz y conserva los artefactos en él.
+
+Paired DCB/CCB ordering, empty spans, rejection rules, and backend ownership requirements are specified in `docs/t8b-paired-submit-contract.md`; `test_pairs.c` exercises these cases.

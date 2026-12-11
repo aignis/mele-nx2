@@ -1,0 +1,33 @@
+{
+  "task": "T2339",
+  "status": "METADATA_ERRATUM_ONLY",
+  "global_provenance_exact": false,
+  "generator_commit": "59d35b1ab73177231cc789ef0fd2f7902054fdcc",
+  "affected_Go_module_files": 143,
+  "affected_all_files": 513,
+  "original_receipts_preserved": {
+    "out\\t2328-af-variant\\generator-sources.json": "0e123cd8a5e626208ec8fe8ee3e75162d10109be4788119ff6179be6f555b133",
+    "out\\t2328-af-variant\\generation.json": "0d517172f802233f668e47e984edc1d3a2384bd70d69bff8dc0cdee2024757eb",
+    "out\\t2328-af-variant\\delivery-manifest.json": "30c994bcde5c218bd81b15323aacd01bb3de9d555db0041752a4f4d0d2f11b1c",
+    "out\\t2328-af-variant\\publication.json": "800c72d5c43705ec2dc44cad9b8993b166cb70097a3bad36591af9af4e6dab03"
+  },
+  "erratum": {
+    "path": "out/t2339-provenance-eol/erratum.json",
+    "sha256": "ec3148815c3d7811899179730b2830f4ae90df543d8fb54e34d20e0da9aa14b3",
+    "sha256_scope": "Exact CRLF artifact bytes at path; not the integrated Git blob",
+    "bytes_eol": "CRLF",
+    "integrated_blob": {
+      "path": "metadata/tasks/T2341/erratum.json",
+      "commit": "b1a4dd9cb4ea4456221743225d30023e857160f2",
+      "sha256": "fe831f1f2c8a7c9a0562f7fab180546edbde63a111f770ac53ee850a3c50bf20",
+      "sha256_scope": "Raw LF Git blob bytes returned by git cat-file/show; independent of checkout EOL",
+      "bytes_eol": "LF"
+    },
+    "relationship": "Artifact bytes equal integrated LF blob after exact LF->CRLF conversion"
+  },
+  "review": {
+    "path": "metadata\\tasks\\T2333\\review.json",
+    "sha256": "f999e796fa092ab8373b84522379fc9a8d05e23cb4f9223d32317cc01074a6f5"
+  },
+  "instruction": "Apply erratum alongside original T2328 receipts; raw Git blob hash differs from used-byte hash for LF->CRLF entries. No original receipt is replaced."
+}

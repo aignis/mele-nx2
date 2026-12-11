@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "build": "85ea18353f3242d39096f85ce6592d95",
+  "nro_sha256": "bbba336d23e69d51be5e23576571fce32b1a1273d4b731be7e6f228f24c617b3",
+  "elf_sha256": "1f61bf39adc5ce3c9f953643ad4082f48b9aa418caf7f7c170fdb361f5b92117",
+  "library_sha256": "c4382c0c6e3414b14c6ef4308f6cbce7a27e6c18bf21114dff740b8b64a95c86",
+  "isa_prohibited": 0,
+  "isa_observed_sme_sve": 25,
+  "changed_members": [
+    "platform.o",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__buffer_cache__buffer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+    "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+    "src__video_core__texture_cache__texture_cache.cpp.o"
+  ],
+  "coverage": "check_nro; run paths; ISA 0/25; 64MiB drain + bind_epoch; BufferCache 1400/1800 + TextureCache 1536/1792/2048 MiB; 32-submit T33_SUBMIT ring dumped only on ErrorDeviceLost/upstream_assert into t8-fatal.log; vk_master_semaphore without ASSERT(!T249::recovering); 0 destroy/range/lifetime; full 1Hz sample"
+}

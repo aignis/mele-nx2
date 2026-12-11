@@ -1,0 +1,15 @@
+{
+  "status": "PASS_SWITCH_EFFECTIVE_ACTIVATION",
+  "object_sha256": "736d8013e2de8579d12550383a8eb64f17484103a330dd9f98cbf27ac7132144",
+  "compile_receipt_sha256": "36563510cdc2438e94d98c05c0c79e0545872067a3d4d4056d5b74661a0fd804",
+  "preprocessed_sha256": "a3bd908ba08e2782a66f0a05611108e1c6da969a353fa46ce318b261a4c32438",
+  "fixture_sha256": "456da22839f0d085071790eeaf714eff1e86e55094e98fa341ac12e83d86977d",
+  "cases": {
+    "unset": 1,
+    "0": 0,
+    "1": 1,
+    "bad": 0
+  },
+  "scope": "Exact effective Switch-preprocessed activation block executed as native fixture, tied to actual Switch compile command/object; not a Horizon execution claim",
+  "trace_veto_absent": true
+}

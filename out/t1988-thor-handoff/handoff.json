@@ -1,0 +1,104 @@
+{
+  "task": "T1988",
+  "status": "THOR_STOPPED_HANDOFF_READY",
+  "utc": "2026-12-02T13:34:43.268772+00:00",
+  "recipient": "E4",
+  "thor": {
+    "serial": "ff1a3e43",
+    "adb": "C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "remote": "/data/local/tmp/me1-t1943-df28704c399d40c6a6ffccf2cec92c49",
+    "processes_stopped": true,
+    "process_stop_receipt": "out/t1984-witness-v2/process-stop.json",
+    "stop_method": "Controlled SIGINT after restoration criterion passed; runtime return124; runner complete; no live lift-host/read-state/semantic-reader/pad processes"
+  },
+  "preserved_T1984": {
+    "branch": "e2/t1984-thor-normandy",
+    "delivery": "entrega/1984-thor-normandy",
+    "commit": "7059cb85d826db61c6208f3885be5bfc0495987b",
+    "receipt": "out/t1984-witness-v2/receipt.json",
+    "receipt_sha256": "509e8267184c7abd1eb080efc705540e6199adad0725f683ef59d6000ff47c2e",
+    "status": "PASS_CPU_NORMANDY_RESTORATION",
+    "stable_seconds": 32,
+    "logical_map": "MapNOR01",
+    "map_property": "SFXSaveGame.m_sMapName@0x440 (reflected StrProperty)",
+    "base_package": "BIOA_PRO00",
+    "pawn": "SFXPawn_Player_1",
+    "controller": "BioPlayerController_1",
+    "location_offset": "0x110",
+    "rotation_offset": "0x11c",
+    "controller_pawn_offset": "0x3e8",
+    "pawn_controller_offset": "0x420",
+    "position": [
+      -5195.0,
+      10688.1044921875,
+      -36077.84375
+    ],
+    "rotation": [
+      0,
+      16384,
+      0
+    ],
+    "manual_save_sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+  },
+  "bank": {
+    "binary": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1984-witness-v2/lift-host-thor133-t1984",
+      "sha256": "975d4e0253998df295844ce477fb4a50e0996820b185a44321d38bd9c70539ac",
+      "bytes": 323244192
+    },
+    "manifest": "out/t1984-witness-v2/manifest.json",
+    "semantic_reader": "out/t1984-witness-v2/semantic-reader",
+    "semantic_reader_sha256": "b12b3f923ab2e13c7d997a23d50fe2050a0476cd6764ca7a416105257fb21554",
+    "heap_bytes": 1073741824,
+    "inherited_heap_evidence": "out/t1966-thor-1g-continuation/handoff.json",
+    "heap_diagnostic_not_repeated": true,
+    "game_root": "/data/local/tmp/me1-bank/game/",
+    "guest_image": "/data/local/tmp/me1-bank/guest_image.bin",
+    "savedata_originals": "out/thor-console-saves-20261202/",
+    "working_seed": "out/t1984-witness-v2/seed/",
+    "inputs": "Only console saves and CROSS; no alternate route or profiling"
+  },
+  "evidence": {
+    "startup_log": "out/t1984-witness-v2/device/startup.log.gz",
+    "startup_log_sha256": "056c2cb39891091d6908d1ec37f6726e8ec51a9f28b461683d4326f3d6ea65c5",
+    "state_snapshots": "out/t1984-witness-v2/device/t1984-state.jsonl",
+    "state_sha256": "efe525f9570edfd602bb9225b6f4270f2f5473945ca60d91dcd2a1a670a57908",
+    "semantic_reads": [
+      "out/t1984-witness-v2/semantic-01.json",
+      "out/t1984-witness-v2/semantic-02.json"
+    ],
+    "qemu": "out/t1984-witness-v2/qemu.log",
+    "prior_attempts": [
+      "out/t1984-thor-normandy/ (schedule rejection before guest entry)",
+      "out/t1984-restoration-01/ (WorldInfo identified; controlled stop for observer extension)"
+    ]
+  },
+  "reproduce": {
+    "script_commit": "7059cb85d826db61c6208f3885be5bfc0495987b",
+    "scripts": "scripts/t1984/{run,collect,observe,analyze,finalize}.py; semantic.c; build_reader.py",
+    "policy": "Reuse existing binary and objects; fresh output/remote directory for every game attempt; do not overwrite preserved package. Reuse 1GiB heap evidence; do not rebuild inherited corpus.",
+    "steps": [
+      "Inspect receipt and semantic observations; independently verify MapName/property metadata and reciprocal pawn/controller links.",
+      "For a new authorized attempt create a fresh T1984_PACKAGE with verified manifest/test receipts and console-save working seed; run.py rejects an existing launched marker.",
+      "Run with explicit T1966_DEADLINE_EPOCH; CROSS-only schedule <=120 intervals and <=600 seconds; watchdog maximum900 seconds.",
+      "Use observe.py semantic-reader UNIQUE_LABEL during live attempt (O/remote package path must select new package); collect.py after controlled stop; verify all remote/local evidence hashes."
+    ]
+  },
+  "limits": [
+    "CPU loading bank only; 1GiB heap differs from console.",
+    "SFXSaveGame.m_sMapName is logical identity; BIOA_PRO00 root alone was never used as proof.",
+    "Exploratory engine+0x3cc8 hit is outside reflected class size0xa89 and is excluded.",
+    "Corpus inherited by hash retains known provenance gap.",
+    "First input schedule rejected before guest entry; first observer attempt stopped to replace WorldInfo label with typed actor enumeration.",
+    "Stable stationary state does not establish movement, rendering or performance."
+  ],
+  "F0": {
+    "branch": "e2/t1980-f0-nro",
+    "commit": "1ce0490a4b31935b1057f6cc0c4346b34f67acaa",
+    "nro": "out\\t1980-f0\\F0-base133-ME1.nro",
+    "sha256": "7e946fda187e485f1cecb88fb11d4ce2cba23835ab87be7dc07143c7ee375d14",
+    "ready_for_review": true,
+    "Switch_changed": false
+  },
+  "next": "E2 composes F1a only1.1+1.2; E4 receives stopped Thor bank; no F1a composition performed under T1988."
+}

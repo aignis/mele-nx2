@@ -1,0 +1,13 @@
+{
+  "bank.json": "013d808e0c6035347b517e1152ed7a6ecc6e2a1152d17e509922633a23c5723b",
+  "worker-bank.json": "bc184c01807df798e874947a53c009d7f9e72f05e75b5dbda1401b8eb43821b1",
+  "recipe.json": "7ba4d76f48332b75124083558ab37338333034f103c58e26b45d67d4a149a175",
+  "lift_videocore_bridge.o.receipt.json": "009a7e42dc2e7324efdf1bde9cce662cf80c14a468e47bcd6782b198ed7954cf",
+  "lift_videocore_bridge.o.dependencies.json": "c88a6d4c7ebc55ded6b9798c406f65513d28be1c1eb86e1655b8b4da80d3571f",
+  "backend.cpp.o.receipt.json": "7ed00c2a3781a4038f5f4eec17817a4747101a9a4fa8a428ebdf9433b7324656",
+  "backend.cpp.o.dependencies.json": "9909e9e37a944e23bae2ee63b7d36397d408e4bf2fe78510bebdcff74dec0a7f",
+  "src__video_core__amdgpu__liverpool.cpp.o.receipt.json": "85cc7fead5432815253685cad06f324810a80f027374d7ec12f7d392be7b4d12",
+  "src__video_core__amdgpu__liverpool.cpp.o.dependencies.json": "b28fb401f15ff167802d27a52f7da982e63ed0f8dc758590e863cf623ba78ea4",
+  "objects.json": "fdb186bde523e497525260e607d057a23b4b04a4199573ea1a69052d51178688",
+  "verification.json": "6a40b499f21a0f9417a2ff009971c0d38e7ead297e2f730f4f8c1b38fef90da4"
+}

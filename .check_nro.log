@@ -1,0 +1,12 @@
+==  ==
+Traceback (most recent call last):
+  File "/mnt/v/masseffect/me1-sw2/scripts/check_nro.py", line 569, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/v/masseffect/me1-sw2/scripts/check_nro.py", line 551, in main
+    kind = _sniff_kind(path)
+           ^^^^^^^^^^^^^^^^^
+  File "/mnt/v/masseffect/me1-sw2/scripts/check_nro.py", line 530, in _sniff_kind
+    with open(path, "rb") as f:
+         ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: ''

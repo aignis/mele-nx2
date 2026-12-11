@@ -1,0 +1,418 @@
+{
+  "task": "T2643",
+  "status": "LOCAL_GATES_PASS_REVIEW_PENDING",
+  "commit": "f68da6bcc1583052846486a51474c2425d3670df",
+  "artifacts": {
+    "F4-V1-T2592-ME1.nro": {
+      "sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+      "bytes": 122683448
+    },
+    "switch.elf": {
+      "sha256": "a7560d92cb6b665c592f2e8fb32ad5c32f91a46b4c6bff2f3d6ed299dd8ddd89",
+      "bytes": 231181576
+    },
+    "switch-nx2.elf": {
+      "sha256": "c82ccc6d626b7372eb6a7ac83fc919416eb5c9093e4b42c15e5317ba5721c359",
+      "bytes": 231181576
+    },
+    "switch.map": {
+      "sha256": "2a75e6e89315dc17616c170d58b95784fd2fe70e2e6c842390bf4b8d7fbff968",
+      "bytes": 27020957
+    }
+  },
+  "isa": {
+    "status": "PASS_INCREMENTAL_TWO_OBJECTS_INPUT_AND_LINKED",
+    "objects": [
+      {
+        "object": "/mnt/v/masseffect/me1-sw2/out/t2643/sw_libc_shims.o",
+        "sha256": "528a58cda608e97b9d1722418c140a43e795187508413b5cfc881e8d1324df4a",
+        "linked_sha256": "a73d2a529654af0fb3655535b15ed41df3e5ab2397ef20303f25bd92c37f28ab",
+        "spans": [
+          {
+            "section": ".text.fios_suffix",
+            "address": 105738336,
+            "bytes": 300
+          },
+          {
+            "section": ".text.fios_find",
+            "address": 105738656,
+            "bytes": 184
+          },
+          {
+            "section": ".text.resolution_copy",
+            "address": 105738848,
+            "bytes": 164
+          },
+          {
+            "section": ".text.resolution_string",
+            "address": 105739040,
+            "bytes": 272
+          },
+          {
+            "section": ".text.fl_norm",
+            "address": 105739328,
+            "bytes": 568
+          },
+          {
+            "section": ".text.fl_size",
+            "address": 105739904,
+            "bytes": 132
+          },
+          {
+            "section": ".text.lift_mutex_lock",
+            "address": 105740064,
+            "bytes": 144
+          },
+          {
+            "section": ".text.cond_put_hex",
+            "address": 105740224,
+            "bytes": 112
+          },
+          {
+            "section": ".text.unimpl_import_locked",
+            "address": 105740352,
+            "bytes": 788
+          },
+          {
+            "section": ".text.cond_log_on",
+            "address": 105741152,
+            "bytes": 304
+          },
+          {
+            "section": ".text.lift_resolution_line",
+            "address": 105741472,
+            "bytes": 208
+          },
+          {
+            "section": ".text.lift_resolution_trace",
+            "address": 105741696,
+            "bytes": 316
+          },
+          {
+            "section": ".text.me1_sleep_ns",
+            "address": 105742016,
+            "bytes": 248
+          },
+          {
+            "section": ".text.native_until",
+            "address": 105742272,
+            "bytes": 52
+          },
+          {
+            "section": ".text.native_left",
+            "address": 105742336,
+            "bytes": 72
+          },
+          {
+            "section": ".text.gok.part.0",
+            "address": 105742432,
+            "bytes": 28
+          },
+          {
+            "section": ".text.evf_notify.part.0",
+            "address": 105742464,
+            "bytes": 20
+          },
+          {
+            "section": ".text.sync_notify",
+            "address": 105742496,
+            "bytes": 44
+          },
+          {
+            "section": ".text.sh_open",
+            "address": 105742560,
+            "bytes": 320
+          },
+          {
+            "section": ".text.resolution_equal.isra.0",
+            "address": 105742880,
+            "bytes": 164
+          },
+          {
+            "section": ".text.sync_alloc.isra.0",
+            "address": 105743072,
+            "bytes": 148
+          },
+          {
+            "section": ".text.sync_handle.isra.0",
+            "address": 105743232,
+            "bytes": 120
+          },
+          {
+            "section": ".text.hle_service_wait.isra.0",
+            "address": 105743360,
+            "bytes": 232
+          },
+          {
+            "section": ".text.lift_mutex_unlock",
+            "address": 105743616,
+            "bytes": 104
+          },
+          {
+            "section": ".text.fl_file_size",
+            "address": 105743744,
+            "bytes": 252
+          },
+          {
+            "section": ".text.fl_is_dir",
+            "address": 105744000,
+            "bytes": 320
+          },
+          {
+            "section": ".text.wpf_has",
+            "address": 105744320,
+            "bytes": 176
+          },
+          {
+            "section": ".text.hle_service_yield",
+            "address": 105744512,
+            "bytes": 328
+          },
+          {
+            "section": ".text.wpf_put_w",
+            "address": 105744864,
+            "bytes": 236
+          },
+          {
+            "section": ".text.wpf_trace",
+            "address": 105745120,
+            "bytes": 396
+          },
+          {
+            "section": ".text.fios_path",
+            "address": 105745536,
+            "bytes": 192
+          },
+          {
+            "section": ".text.fios_log",
+            "address": 105745728,
+            "bytes": 544
+          },
+          {
+            "section": ".text.cond_log",
+            "address": 105746272,
+            "bytes": 720
+          },
+          {
+            "section": ".text.resolution_count",
+            "address": 105747008,
+            "bytes": 184
+          },
+          {
+            "section": ".text.fios_resolution_file.part.0",
+            "address": 105747200,
+            "bytes": 2572
+          },
+          {
+            "section": ".text.fios_open_path",
+            "address": 105749792,
+            "bytes": 532
+          },
+          {
+            "section": ".text.fios_size_of",
+            "address": 105750336,
+            "bytes": 256
+          },
+          {
+            "section": ".text.native_timeout_ns.constprop.0",
+            "address": 105750592,
+            "bytes": 284
+          },
+          {
+            "section": ".text.fios_hread",
+            "address": 105750880,
+            "bytes": 428
+          },
+          {
+            "section": ".text.fios_dir_read",
+            "address": 105751328,
+            "bytes": 992
+          },
+          {
+            "section": ".text.wpf_gp",
+            "address": 105752320,
+            "bytes": 336
+          },
+          {
+            "section": ".text.wpf_number",
+            "address": 105752672,
+            "bytes": 1192
+          },
+          {
+            "section": ".text.wpf_format_x",
+            "address": 105753888,
+            "bytes": 6388
+          },
+          {
+            "section": ".text.me1_heap_top",
+            "address": 105760288,
+            "bytes": 72
+          },
+          {
+            "section": ".text.me1_direct_top",
+            "address": 105760384,
+            "bytes": 20
+          },
+          {
+            "section": ".text.me1_pad_get_buttons",
+            "address": 105760416,
+            "bytes": 28
+          },
+          {
+            "section": ".text.lift_resolution_hud_status",
+            "address": 105760448,
+            "bytes": 20
+          },
+          {
+            "section": ".text.hle_resolve_route",
+            "address": 105760480,
+            "bytes": 4436
+          },
+          {
+            "section": ".text.hle_dispatch_route",
+            "address": 105764928,
+            "bytes": 356
+          },
+          {
+            "section": ".text.hle_dispatch_same",
+            "address": 105765312,
+            "bytes": 172
+          },
+          {
+            "section": ".text.hle_dispatch_body",
+            "address": 105765504,
+            "bytes": 37072
+          },
+          {
+            "section": ".text.me1_equeue_signal_flip",
+            "address": 105802592,
+            "bytes": 336
+          },
+          {
+            "section": ".text.hle_dispatch",
+            "address": 105802944,
+            "bytes": 68
+          }
+        ]
+      },
+      {
+        "object": "/mnt/v/masseffect/me1-sw2/out/t2643/sw_libm_shims.o",
+        "sha256": "de8b3dc524e08fd8cdd37152b778ddb4a207a327f81b1ca584746b3acc45f120",
+        "linked_sha256": "cf8bf36dc6515197df535970d090f0754250eb8a3f3ef176a8e720ea9551e1c5",
+        "spans": [
+          {
+            "section": ".text.m_strtod",
+            "address": 105803040,
+            "bytes": 1256
+          },
+          {
+            "section": ".text.mth_atan.part.0",
+            "address": 105804320,
+            "bytes": 184
+          },
+          {
+            "section": ".text.me1_math_resolve.part.0",
+            "address": 105804512,
+            "bytes": 3728
+          },
+          {
+            "section": ".text.m_round",
+            "address": 105808256,
+            "bytes": 168
+          },
+          {
+            "section": ".text.mth_cos.part.0",
+            "address": 105808448,
+            "bytes": 544
+          },
+          {
+            "section": ".text.mth_sin.part.0",
+            "address": 105808992,
+            "bytes": 508
+          },
+          {
+            "section": ".text.mth_atan2",
+            "address": 105809504,
+            "bytes": 332
+          },
+          {
+            "section": ".text.mth_exp",
+            "address": 105809856,
+            "bytes": 424
+          },
+          {
+            "section": ".text.mth_log",
+            "address": 105810304,
+            "bytes": 228
+          },
+          {
+            "section": ".text.mth_pow",
+            "address": 105810560,
+            "bytes": 492
+          },
+          {
+            "section": ".text.mth_fmod",
+            "address": 105811072,
+            "bytes": 184
+          },
+          {
+            "section": ".text.me1_math_resolve",
+            "address": 105811264,
+            "bytes": 80
+          },
+          {
+            "section": ".text.me1_math_dispatch_op",
+            "address": 105811360,
+            "bytes": 3108
+          }
+        ]
+      }
+    ],
+    "retained_inputs": 536
+  },
+  "gates": [
+    "Switch two-object compiler receipts",
+    "Switch platform normalization exact after reverting only two T2592 hunks",
+    "QEMU libm and cache OFF/ON banks",
+    "check_nro",
+    "incremental ISA inputs and relocated executable bytes; exact LOAD census"
+  ],
+  "identity_sha256": "40103e1de28d698c72dd1afc42f2948250d32c7a428cb0c195f369eb13f6e970",
+  "limitations": [
+    "Review pending; no FTP or physical measurement.",
+    "Inherited F4-V1 inputs conserved by hash, not newly accredited.",
+    "Physical comparison must use F4-V1 in the same light view and comparable clocks."
+  ],
+  "compile_provenance": {
+    "sw_libc_shims": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2643\\sw_libc_shims.receipt.json",
+      "sha256": "6e0810477161b4acbeed0f45f33af1186d5cec8f412614eb129985626b5f782c"
+    },
+    "sw_libm_shims": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2643\\sw_libm_shims.receipt.json",
+      "sha256": "1996401c9dfeec4ddaf55c3d38105d083f818641ba7808635fc8d0731bc79067"
+    }
+  },
+  "QEMU_reused_verified_executables": {
+    "libm-arm": {
+      "log": "V:\\masseffect\\me1-sw2\\out\\t2643\\qemu-libm-arm.log",
+      "log_sha256": "3fd75616ffd5924b3072887618caa8f60195d44501bbb6a224495a6bb5f9685b"
+    },
+    "cache-off": {
+      "log": "V:\\masseffect\\me1-sw2\\out\\t2643\\qemu-cache-off.log",
+      "log_sha256": "65b12cac7491ce38a5a3725be0041e652111158dd4fd9b1d0c4763eef2dbe0c2"
+    },
+    "cache-on": {
+      "log": "V:\\masseffect\\me1-sw2\\out\\t2643\\qemu-cache-on.log",
+      "log_sha256": "65b12cac7491ce38a5a3725be0041e652111158dd4fd9b1d0c4763eef2dbe0c2"
+    }
+  },
+  "base": "F4-V1 out/t2610-v1",
+  "driver_sha256": "64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568",
+  "free_bytes": {
+    "C:/": 272443957248,
+    "V:/": 182782001152
+  },
+  "utc": "2026-12-03T17:40:00.310095+00:00",
+  "script_identity_sha256": "b5832a2a708d53f828fafc286d3af394d5c28255f382fc6012f53cfc68a25271"
+}

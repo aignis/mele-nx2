@@ -1,0 +1,71 @@
+{
+  "task": "T3116",
+  "status": "PASS_LOCAL_DELTA_QEMU_SWITCH_OBJECTS",
+  "producer_reference": "T3084 6f78746a1b07d843b6eff14f9a496d1db68ee87a",
+  "reader_reference": "T3049 7df1cbf5 cpu_sample.cpp read_cpu",
+  "source_commit": "5edb68584a966be4ddebc0a66acf605886b4d23c",
+  "base_commit": "fc93b23634b7824916cefb06ecc3c2252f5bea8e",
+  "composition": {
+    "objects": "V:\\masseffect\\me1-sw2\\out\\t3116\\objects.json",
+    "objects_sha256": "170545bfb17671bdf351bf7f6d6b6e32c03643fd93d9455eae94aae8f37c6726",
+    "recipe": "V:\\masseffect\\me1-sw2\\out\\t3116\\recipe.json",
+    "recipe_sha256": "8af2aada75eb9c2636ddd48a60d3391e31f23755d461f4fe0ce4a6d188c63e6e",
+    "replace_archive_member": "src__video_core__amdgpu__liverpool.cpp.o",
+    "replace_standalone": [
+      "r0v3_capture.o",
+      "t3039_cpu_sample.o"
+    ],
+    "nro": false
+  },
+  "tests": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t3116\\test.json",
+    "sha256": "c8aada78dcb9430840ab85559e80ebf581fd336cb800a60514752078fdc8db38",
+    "modes": [
+      "off",
+      "suspend",
+      "nested",
+      "nested_yield",
+      "unknown",
+      "failure_start",
+      "failure_end",
+      "cut_cp",
+      "cut_foreign",
+      "crossframe"
+    ],
+    "scope": "Injected deterministic reader under AArch64 QEMU; not Horizon SVC permissions, GPU or physical timing"
+  },
+  "production_blob_sha256": {
+    "renderer/base133/layers/01/t3018_profile.h": "d104264da0229ab4696de9fd06bcbb61088bd4b72d78de8e7a2d8e71bc5f0f80",
+    "renderer/base133/layers/01/t3116_segments.h": "d06b37e422d67057423e4dc8de805629ec7fc86e59124be91a483667d5e329ad",
+    "renderer/base133/layers/09/liverpool.cpp": "e9b1e829c3cca29eb7a5d3875e9f6d6e65e12977461d55a77b7edce679391e54",
+    "runtime/switch/source/t2736/capture.cpp": "fbadfe3f05c848f705a3166f8d402e802c62a5dccd0334d64790476adfaff222",
+    "runtime/switch/source/t2736/cpu_sample.cpp": "ca729a549902cba72b304a1263bcda42ad2445fe291b422b98a4bf3aa3daece3",
+    "runtime/switch/source/t2736/segments.inc": "d41e700ede272c5e3ac168034ac7ae5db8b5230fdfcc0579568145fae82aa91a"
+  },
+  "isa": {
+    "t3039_cpu_sample.o": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3116\\t3039_cpu_sample.o.isa.json",
+      "sha256": "60fef240b33e30b1a65b8431a945b0bcd8912fc659bc0a3622e533bf06e8548c"
+    },
+    "src__video_core__amdgpu__liverpool.cpp.o": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3116\\src__video_core__amdgpu__liverpool.cpp.o.isa.json",
+      "sha256": "de5daf94930468ccd2114410b09edbc8c0f6fba04b7a6ca5369494ded127a58f"
+    },
+    "r0v3_capture.o": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t3116\\r0v3_capture.o.isa.json",
+      "sha256": "5b25a68a00b7aa86eb2f8a6fd572ba1e29775d67dce05f8312c8f6605168e702"
+    }
+  },
+  "limits": [
+    "Fixed 32768 interval capacity; loss invalidates all totals; CP try-lock never waits and writes no SD",
+    "Foreign-thread stop retains active interval as open partial without fabricated CP endpoint",
+    "Global is observed first-to-last CP readings; intervals cover resumed work, gaps and measured boundary overhead only",
+    "Per-interval integer ns rounding can leave residual below interval count; no global overhead subtraction",
+    "QEMU deterministic injected reader does not establish Horizon SVC permissions, physical performance, GPU or Owners replay"
+  ],
+  "disk": {
+    "utc": "2026-12-04T13:24:05.843094+00:00",
+    "C_free": 246821277696,
+    "V_free": 126186946560
+  }
+}

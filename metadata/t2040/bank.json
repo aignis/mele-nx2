@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "queries": 153660,
+  "seed": 5240,
+  "sanitizers": [
+    "ASan",
+    "UBSan"
+  ],
+  "literal_iterator_and_selector": true,
+  "one_query_exact": true,
+  "consumer_policy": "buffer_cache untouched",
+  "cases": [
+    "all modes / ensure_valid",
+    "order and size preference",
+    "empty page",
+    "page boundary",
+    "multipage",
+    "later page overlaps",
+    "unregister/reused IDs",
+    "bool early exit",
+    "final marks"
+  ],
+  "limits": [
+    "Fake images and page table; no GPU or physical validation"
+  ]
+}

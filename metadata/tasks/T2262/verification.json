@@ -1,0 +1,134 @@
+{
+  "task": "T2262",
+  "status": "PASS6_FRESH_OFF_RUNTIME_OBJECTS_ONLY",
+  "source_commit": "46ce8899e38cf0c787b27cdd31b218622b680ada",
+  "configuration": {
+    "profiler": false,
+    "LIFT_RUNTIME_TRACE": 0,
+    "T2217_TRACE": 0
+  },
+  "objects": [
+    {
+      "member": "lift_pm4_queue.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2262-runtime-off/lift_pm4_queue.o",
+      "sha256": "42919ec4ca4f9018a1dba92707a2202a0b9df29217b1c1db5023892a57b6e696",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2262-runtime-off/lift_pm4_queue.o.receipt.json",
+      "receipt_sha256": "7244edae7d7e3db76be1d4f3b989c00acb192ccfc297553e992c215b60d6462c",
+      "project_headers": [
+        "runtime/switch/source/lift_pm4_queue.c",
+        "runtime/switch/source/lift_pm4_queue.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/bare/label_access.h",
+        "runtime/switch/source/lift_guest_arena.h"
+      ],
+      "started": "2026-12-02T22:00:12.962990+00:00",
+      "ended": "2026-12-02T22:00:17.820579+00:00"
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2262-runtime-off/lift_overlay.o",
+      "sha256": "1a6db9ab0783ff77cb625fbf9117697154d40442f5220a69dd19d8244d5c4e1c",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2262-runtime-off/lift_overlay.o.receipt.json",
+      "receipt_sha256": "c8a511d4ab11a725ab4b3fb087ba1a577b476ac571364c853953151c6cd37d99",
+      "project_headers": [
+        "runtime/switch/source/lift_overlay.c",
+        "runtime/switch/source/lift_trace_capture.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/lift_overlay.h",
+        "runtime/switch/source/lift_session.h"
+      ],
+      "started": "2026-12-02T22:00:37.612102+00:00",
+      "ended": "2026-12-02T22:00:41.559662+00:00"
+    },
+    {
+      "member": "lift_render_job.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2262-runtime-off/lift_render_job.o",
+      "sha256": "ba93f986e54c9dc397d7c959708dbcb2f442fa1212c78c476e1a1eed6334014b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2262-runtime-off/lift_render_job.o.receipt.json",
+      "receipt_sha256": "01fbbc6a2a7286ce0ee4199a033e86d6128479824dec45b62799eba752d12133",
+      "project_headers": [
+        "runtime/switch/source/lift_render_job.c",
+        "runtime/switch/source/lift_render_job.h",
+        "runtime/switch/source/lift_diag.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h"
+      ],
+      "started": "2026-12-02T22:00:42.059378+00:00",
+      "ended": "2026-12-02T22:00:45.882767+00:00"
+    },
+    {
+      "member": "lift_sync.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2262-runtime-off/lift_sync.o",
+      "sha256": "c429e3cf6302f6b89d52c37c2a6a98dfb292d8b7a33a08eb1e32f719fc833a53",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2262-runtime-off/lift_sync.o.receipt.json",
+      "receipt_sha256": "82943fdbc1f0ee10e85d343aabc631b3397310cb8d217018a6e0ffe576df0929",
+      "project_headers": [
+        "runtime/switch/source/lift_sync.c",
+        "runtime/switch/source/partial-mode.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h"
+      ],
+      "started": "2026-12-02T22:00:46.468826+00:00",
+      "ended": "2026-12-02T22:00:49.875120+00:00"
+    },
+    {
+      "member": "lift_trace_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2262-runtime-off/lift_trace_capture.o",
+      "sha256": "eb93b2a19e905ca45e826e7b0a155ecb4666808bfd5c66a694fa4d24a280bbf5",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2262-runtime-off/lift_trace_capture.o.receipt.json",
+      "receipt_sha256": "6e55d099ee5670bc4bf4d49fdeba3e02ef015dcf7767eb79532062705885a78c",
+      "project_headers": [
+        "runtime/switch/source/lift_trace_capture.c",
+        "runtime/switch/source/lift_trace_capture.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/lift_session.h"
+      ],
+      "started": "2026-12-02T22:00:50.384880+00:00",
+      "ended": "2026-12-02T22:00:52.668926+00:00"
+    },
+    {
+      "member": "lift_trace_capture_switch.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2262-runtime-off/lift_trace_capture_switch.o",
+      "sha256": "eb514d3e9ef71e41447588cb44e8f1a319dbdf0df6c3fb10940f83a7faec890e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2262-runtime-off/lift_trace_capture_switch.o.receipt.json",
+      "receipt_sha256": "fee635a9212527dc9ae52f76f5a0845a637380f3df2ce773bdd0e3bf0bbd53d6",
+      "project_headers": [
+        "runtime/switch/source/lift_trace_capture_switch.c",
+        "runtime/switch/source/lift_trace_capture.h",
+        "runtime/switch/source/lift_runtime_trace.h"
+      ],
+      "started": "2026-12-02T22:00:52.830517+00:00",
+      "ended": "2026-12-02T22:00:54.206515+00:00"
+    }
+  ],
+  "reserved": [
+    "lift_2c0.o",
+    "lift_dispatch.o",
+    "lift_equeue.o",
+    "lift_heap.o",
+    "lift_hle_io.o",
+    "lift_nro_io.o",
+    "lift_threads.o",
+    "lift_videocore_bridge.o",
+    "lift_videoout.o",
+    "runtime_lift.o",
+    "sw_libc_shims.o"
+  ],
+  "symbol_gate": "No ABI2 trace ring/hooks or lifecycle wrapper symbols in selected OFF objects",
+  "project_header_gate": "No guest_context/guest_context_abi/hle_call header dependencies",
+  "pending": [
+    "Final E1 466/466 corpus/support receipts and generator/transform contract",
+    "Resolve remaining runtime/context/CPU ABI closure with OFF macros",
+    "Only then link; fresh emulator and Thor Normandy gates, check_nro, review/ISA and Auditor before upload"
+  ],
+  "NRO": false,
+  "Thor_used": false,
+  "tests_repeated": false
+}

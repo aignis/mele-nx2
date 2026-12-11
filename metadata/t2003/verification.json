@@ -1,0 +1,87 @@
+{
+  "task": "T2003",
+  "status": "PASS_TARGETED_BANK_AND_SWITCH_OBJECTS",
+  "source_commit": "4ef2fe1475272b79922f323afaa69186f269c944",
+  "base_commit": "0f17de30d6bca785c63c52b2b29383b883f85d25",
+  "objects": [
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "c0ad7d700d33ed40f867abf2a65d1099c7745598b25850a1e0497a1a3359db2c",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json",
+      "receipt_sha256": "2f892b998b0919fe2cf281a298598b6ad865868cc276613488b29f017cd49afd",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/source/renderer/base133/layers/10/vk_scheduler.cpp",
+      "source_sha256": "a520ff4e79eadab796ccf3d70a42c4c5a86bd4cec5cf7b096d41710c41e833ed"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "3b0ade5f4f23925be4236f70e6415b4d4ab1c89d73097effed6f16b64b072f9d",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "81f1ea88f00545044138e184e4788ce60d3988cfdb1f41ec6ad6b08a715a5379",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/source/renderer/base133/layers/01/vk_rasterizer.cpp",
+      "source_sha256": "6e23a6e518f19d516ccfaa25b604db266d56422018d09f506e6602917e90b1f5"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "sha256": "608eddc9c58f98127a5ad838c191af3b5517983be96aba776959bcf44dbba6c0",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o.receipt.json",
+      "receipt_sha256": "93b2b0f5baafd37de1b4d40f12fd61865159d5993f24783b0ca82edf4aecef3b",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/source/renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.cpp",
+      "source_sha256": "6513571bcb4e7dc973d76f40b7254d9f4b3bb8d4814500bb4eca7ff073890d91"
+    }
+  ],
+  "bank": {
+    "status": "PASS",
+    "actual_scheduler_bodies": true,
+    "callbacks": 1000,
+    "cached_pops": 20001,
+    "cases": [
+      "stale tick",
+      "completed FIFO exactly once",
+      "empty queue",
+      "timeout/no progress",
+      "DeviceLost preserves queue",
+      "scope/mutex unwinding",
+      "explicit recovery refresh",
+      "submit refresh before cached drain",
+      "8 draw/dispatch sites cached",
+      "all per-object diagnostics gated"
+    ],
+    "limits": [
+      "Fake driver; no Vulkan execution or physical validation."
+    ]
+  },
+  "machine_code_checks": {
+    "diagnostics_OFF_has_no_per_object_hooks": true,
+    "diagnostics_ON_compiles_and_preserves_hooks": true,
+    "cached_drain_has_no_driver_refresh": true,
+    "explicit_drain_keeps_driver_refresh": true,
+    "pipeline_hit_log_absent": true,
+    "pipeline_bindings_module_index_hash_preserved": true
+  },
+  "diagnostic_ON_object_sha256": "2393659b15b524ffdf9bbcc05abf7b2501bebb738c16c8b74e69e9a0d2e96908",
+  "diagnostics": "OFF by default; opt-in recompilation restores legacy per-object diagnostic events and their locking costs. Fatal/submission diagnostics retained.",
+  "integration": "Delta only; E2 must integrate and compose F2 in phase order.",
+  "limits": [
+    "Targeted objects only; no NRO, link, FTP or physical validation.",
+    "External compiler dependencies inherited from F0, hashed before/after; not a hermetic rebuild.",
+    "No global provenance PASS. Inherited objects not rebuilt or accredited.",
+    "Driver behavior simulated in bank; ON compilation is not Vulkan execution."
+  ],
+  "historical_rasterizer_metadata": {
+    "canonical_blob_sha256": "8ab239535a6c67b942573ce64a0a09b282ab3cd3a1fac73cec4a20823fc04412",
+    "historical_source_sha256_before": "8ab239535a6c67b942573ce64a0a09b282ab3cd3a1fac73cec4a20823fc04412",
+    "historical_source_sha256_inconsistent": "9e78eabdf76dcf4186ee25d139bd4518faca750dcde745ac3a109dc7f57f32dc",
+    "policy": "Use canonical commit blob; do not inherit inconsistent historical source_sha256."
+  },
+  "compile_remote": "4ef2fe1475272b79922f323afaa69186f269c944\trefs/heads/entrega/t2003-f2-diagnostics",
+  "disk": {
+    "utc": "2026-12-02T14:14:13.765766+00:00",
+    "C_free": 249937338368,
+    "V_free": 297431728128,
+    "vhdx_bytes": 229955862528,
+    "wsl_df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  208G  749G  22% /"
+  }
+}

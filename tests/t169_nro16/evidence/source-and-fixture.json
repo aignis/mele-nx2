@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "production_delta": [
+    "runtime/switch/source/lift_session.c"
+  ],
+  "session_source_sha256": "c940f0134e6bcab8043c1deffb5cddc92a585fc25f296bada47727179032ce12",
+  "source_commit": "248ba5e3d2a3557c9df633807acad4681c277743",
+  "fixture": {
+    "scope": "SDK production main, Linux filesystem fixture; not Horizon",
+    "results": [
+      {
+        "case": "normal",
+        "repeat": 0,
+        "rc": 0,
+        "runs": [
+          "/home/icasula/e1-t166-final-entry/normal/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022"
+        ],
+        "status": "PASS"
+      },
+      {
+        "case": "normal",
+        "repeat": 1,
+        "rc": 0,
+        "runs": [
+          "/home/icasula/e1-t166-final-entry/normal/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022",
+          "/home/icasula/e1-t166-final-entry/normal/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023"
+        ],
+        "status": "PASS"
+      },
+      {
+        "case": "atexit",
+        "repeat": 0,
+        "rc": -6,
+        "runs": [
+          "/home/icasula/e1-t166-final-entry/atexit/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022",
+          "/home/icasula/e1-t166-final-entry/atexit/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023"
+        ],
+        "status": "PASS"
+      },
+      {
+        "case": "format",
+        "repeat": 0,
+        "rc": -6,
+        "runs": [
+          "/home/icasula/e1-t166-final-entry/format/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022",
+          "/home/icasula/e1-t166-final-entry/format/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023"
+        ],
+        "status": "PASS"
+      },
+      {
+        "case": "write",
+        "repeat": 0,
+        "rc": -6,
+        "runs": [
+          "/home/icasula/e1-t166-final-entry/write/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022",
+          "/home/icasula/e1-t166-final-entry/write/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023"
+        ],
+        "status": "PASS"
+      },
+      {
+        "case": "fsync",
+        "repeat": 0,
+        "rc": -6,
+        "runs": [
+          "/home/icasula/e1-t166-final-entry/fsync/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022",
+          "/home/icasula/e1-t166-final-entry/fsync/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023"
+        ],
+        "status": "PASS"
+      },
+      {
+        "case": "write-all",
+        "repeat": 0,
+        "rc": -6,
+        "runs": [
+          "/home/icasula/e1-t166-final-entry/write-all/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022",
+          "/home/icasula/e1-t166-final-entry/write-all/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023"
+        ],
+        "status": "PASS"
+      }
+    ]
+  },
+  "scope": "Reuse T166 SDK entry fixture with identical production source; Horizon still pending"
+}

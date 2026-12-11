@@ -1,0 +1,17 @@
+{
+  "task": "T2396",
+  "integration_base": "3cbda6124e2509f380be97ccd27582055f3d6c25",
+  "selective_input": "e4e1e13d",
+  "artifacts": "out/t2396-linux42",
+  "command": "wsl -d Ubuntu -- python3 <checkout>/scripts/t2396/compose.py --output /mnt/v/masseffect/me1-sw2/out/t2396-linux42-reproduced --link",
+  "replacement_recipe_sha256": "539d22358f405133381999a96a8a61857da220cc411fdbcc23ec385f463109c2",
+  "status": "READY_FOR43_LOCAL_ORDER_CANDIDATE_NOT_RUN",
+  "environment": {
+    "ME1_NATIVE_THREADS": "1"
+  },
+  "limits": [
+    "Producer exclusion unresolved; candidate only",
+    "Inherited runtime provenance gaps T2389 retained",
+    "No game execution, THOR-2 or SD"
+  ]
+}

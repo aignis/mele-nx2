@@ -1,0 +1,24 @@
+{
+  "nro": "/home/icasula/e2-t8b-switch2-verify-r3/src/dist/ME1-t8b-verification-only.nro",
+  "bytes": 182411320,
+  "sha256": "606a2192e28ffb65470e2888c1b1ad587c754114f5886b8a3ebfa61cde12e816",
+  "elf_sha256": "b9ea9b67e4fe84cbcdfe9a1f7b211d49a02b4bebdfe32bb8a2675c11783eadbd",
+  "library_sha256": "20693095f1ebafa265c2b83dd8a79ad9a869e28f8a8d892e06dd4ee7c54e397e",
+  "check_nro": "PASS",
+  "strong_symbols": [
+    "0000000009d742bc T lift_vc_init",
+    "0000000009d752f0 T lift_vc_invalidate_memory",
+    "0000000009d752b4 T lift_vc_present",
+    "0000000009d74a58 T lift_vc_register_buffers",
+    "0000000009d75444 T lift_vc_shutdown",
+    "0000000009d75164 T lift_vc_submit_gfx"
+  ],
+  "dispatch_functions": 75320,
+  "forbidden_counts": {
+    "axflag": 0,
+    "xaflag": 0,
+    "cntvct_el0": 0,
+    "gcspr_el0": 0,
+    "tpidr2_el0": 0
+  }
+}

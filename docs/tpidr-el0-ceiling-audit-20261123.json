@@ -1,0 +1,12 @@
+{
+  "nro": "/mnt/v/masseffect/me1-sw2/dist/ME1-integration-ceiling.nro",
+  "nro_sha256": "b9118d54e632a60cc05e87201929f3f4636f4eadabd02c92ee1c2e0c088d3194",
+  "elf": "/var/tmp/e1-unified-nro-20261123/src/runtime/switch/build-ME1-integration-ceiling/ME1-integration-ceiling-nx2.elf",
+  "elf_sha256": "2e09d5ef3923703cf485f710c2a150ad0a073a1140125ebd89b9f17d412ea14a",
+  "map": "/var/tmp/e1-unified-nro-20261123/src/runtime/switch/build-ME1-integration-ceiling/ME1-integration-ceiling.map",
+  "text_offset": 0,
+  "text_size": 171732992,
+  "elf_executable_bytes_match": true,
+  "count": 0,
+  "hits": []
+}

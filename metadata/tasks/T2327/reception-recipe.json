@@ -1,0 +1,18 @@
+{
+  "task": "T2327",
+  "status": "PREPARED_NO_CORPUS_NO_LINK",
+  "generator": "59d35b1ab73177231cc789ef0fd2f7902054fdcc",
+  "variant": "AF liveness isolated over F3",
+  "exclude": [
+    "renderer changes",
+    "diagnostic registration/instrumentation"
+  ],
+  "required": [
+    "466 objects plus dispatch and generator/transform/source/object receipts",
+    "AF/PF defined-state equivalence and residual calls",
+    "OFF runtime/ABI matching; F3 retained by hash",
+    "Fresh link QEMU/check_nro/global_gate single review ISA",
+    "Comparable Thor CPU bank and physical validation"
+  ],
+  "operations_performed": "Reception only; no regeneration compilation link or FTP"
+}

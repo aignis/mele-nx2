@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "executable_segments": [
+    {
+      "address": "0x0",
+      "bytes": 174415592,
+      "section_bytes": 174415592,
+      "padding_bytes": 0,
+      "sections": [
+        ".text",
+        ".init",
+        ".fini"
+      ]
+    }
+  ],
+  "all_executable_segments_covered": true
+}

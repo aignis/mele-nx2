@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "actual_scheduler_bodies": true,
+  "callbacks": 1000,
+  "cached_pops": 20001,
+  "cases": [
+    "stale tick",
+    "completed FIFO exactly once",
+    "empty queue",
+    "timeout/no progress",
+    "DeviceLost preserves queue",
+    "scope/mutex unwinding",
+    "explicit recovery refresh",
+    "submit refresh before cached drain",
+    "8 draw/dispatch sites cached",
+    "all per-object diagnostics gated"
+  ],
+  "limits": [
+    "Fake driver; no Vulkan execution or physical validation."
+  ]
+}

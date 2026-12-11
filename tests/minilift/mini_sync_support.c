@@ -1,3 +1,4 @@
+#include "../../runtime/bare/hle_call.h"
 /* Unused HLE dependencies are explicit failures, never silent success. */
 #include <stdint.h>
 #include <stdio.h>
@@ -18,7 +19,7 @@ int64_t mini_sh_call(uint64_t op, uint64_t *block) {
     unsupported("semihosting"); return -1;
 }
 int me1_gnm_dispatch(const char *n, const uint64_t *a, uint64_t *r) { (void)n; (void)a; (void)r; unsupported("gnm"); return 0; }
-int me1_math_dispatch(const char *n, const uint64_t *a, uint64_t *r, uint64_t size) {
+int me1_math_dispatch_frame(const char *n, const uint64_t *a, uint64_t *r, uint64_t size,LiftHleResult *out) { (void)out;
     (void)a; (void)r; (void)size;
     if (strncmp(n, "scePthread", 10) == 0) return 0; /* not a math import */
     unsupported("math"); return 0;

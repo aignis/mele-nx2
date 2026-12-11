@@ -1,0 +1,75 @@
+{
+  "task": "T2301",
+  "status": "PASS_REGISTRY_MENU_BANK_BINDING_READY_TO_LINK",
+  "base_commit": "1f653dabe56586065005bc3a778d85a79a83cdb6",
+  "source_commit": "5baf264216864d19035f831825bbaec9f91a2866",
+  "objects": [
+    {
+      "member": "lift_sync.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2290-native-registry/lift_sync-1.o",
+      "sha256": "099a87ce9f94bd3e87d42322ca1fdb2a1c4cac1c68ba4753eeec2f5ab16e019e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2290-native-registry/lift_sync-1.compile.json",
+      "receipt_sha256": "5ab71bd513e285001395b16d0bcb8f4d53d9368d41010f536a94696548fd670e"
+    },
+    {
+      "member": "lift_trace_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2290-native-registry/lift_trace_capture-1.o",
+      "sha256": "3e520cfcda56748b71da539dcc024e85362fcd24b2856a0a1caab859c916122f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2290-native-registry/lift_trace_capture-1.compile.json",
+      "receipt_sha256": "8fd455ad0c77b1636179b00ec4fa9596b50cdc3c30c6ca4df0174573d2cf3aa6"
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2283-diag-menu/lift_overlay.o",
+      "sha256": "53189b6d2cc938be67faa972ee21915b7fb7bba6b058548fa3d592af4de3e317",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2283-diag-menu/lift_overlay.o.receipt.json",
+      "receipt_sha256": "63f2e8d2489320838f4809df674aa489d3b2f86d99e8a40db328e95fcb0f1059"
+    }
+  ],
+  "complete": true,
+  "ABI_header_change": "Only comment, byte equality after removing block comments; no layout/signature change for retained consumers.",
+  "activation_bank": {
+    "receipt": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2290-native-registry/bank.json",
+      "sha256": "bc3ebf5b565467a350e8305a811d65c038e37415bbffbb4be8e4bd0f6ca848c5"
+    },
+    "status": "PASS_REAL_LINUX_BACKEND_CANDIDATE_SWITCH_PATH",
+    "duration_ns": 60008269704,
+    "records": 147230,
+    "source_hashes": {
+      "scripts/t2290/registry.c": "5ea455645584bfc09ee0cc6c64da03cf2d028cc1f98c2b8ed2f1217136296505",
+      "scripts/t2290/platform.c": "73c44335534a62c4db791e294ceda5aceb9801ffb9fbc5e92d48fdf0823b09ce",
+      "scripts/t2290/bank.cpp": "b0800e431b849cd2c296d9f56336b0a30df6f9a74b751d7a6a3f06df5ebbf0f4",
+      "scripts/t2290/linux-libnx/switch.h": "841fb27f4a338b8158d654833c31bff1ea7a0d942d6ceb888bb14166e9bf2ec0",
+      "runtime/switch/source/lift_native_registry.inc": "0eecbc4caa2ca996850924a81337a3e8d576a9c60fe75c745942d37a23581447",
+      "runtime/switch/source/lift_runtime_trace_thread_wrap.c": "0ce39955feaaae55a68b2868b370f82b8dcc2bc8e9ccba7c0ff1cc962d3de899",
+      "runtime/switch/source/lift_trace_capture.c": "d6a6c7d281be34a073fbfcfbaf1ce2528795ce2d648474781fa10f9a6c411903",
+      "runtime/switch/source/lift_runtime_trace_sink.cpp": "6e99ad2d6e9def1768392f641e92e62035bc794c5ec3624afad455e36da99a17",
+      "runtime/switch/source/lift_overlay.c": "b549161792acee6b368039df664cdb8726f6fc01ca7a532c5fd217884fbe231e",
+      "runtime/switch/source/lift_runtime_trace.h": "996af93114f3b3dbe94dc4b580a80f511d736da3e5d2040b2e6e722d51984cbd",
+      "renderer/base133/layers/01/t2217_trace.h": "eb0ddd3b5a0333d068efa6764f7b11de2a384cc98b2286839529f6a71c0ca6b5",
+      "renderer/base133/layers/01/backend.cpp": "1685b6c3f0c3ea1ddcad1d6bc70434e77abc74fa7f921ae1914b9987ffd061d5"
+    },
+    "backend_api_excerpt_sha256": "e133acd1c99eed9586cc43e60cc39a33a64b5be5d3953ae96507c8b4127723da",
+    "export_sha256": "7e1774ca4ed17859c11733088f6bdd7545131828d956190d99426d30bd4e6324",
+    "metadata_sha256": "887982414f205b1a332d50bb3146f5d421c20b48d96105e7e4f5bad25ddc2739",
+    "limits": [
+      "Linux pthread/kernel CPU clock backend, not fabricated ticks or simulated enumeration.",
+      "Exact Switch registry branch, wrappers, sink, controller, UI input and exported ABI2 C API excerpt.",
+      "Guest-slot producer not instantiated; native snapshot adapter forwards to the actual candidate registry.",
+      "Horizon transport/permissions and physical Switch activation remain untested; no debug SVC enumeration.",
+      "Linux dead pthread CPU clocks may return ESRCH; candidate records this result instead of inventing final ticks."
+    ]
+  },
+  "configuration": {
+    "LIFT_RUNTIME_TRACE": 1,
+    "T2217_TRACE": 1,
+    "profiler": "Old profiler OFF",
+    "interval": 0
+  },
+  "limits": [
+    "Registry-observed native lifetimes only, not process-wide enumeration.",
+    "Bank is real Linux CPU/pthreads exercising production Switch registry branch; guest slot producer not instantiated, no Horizon permission or physical performance acceptance.",
+    "No bindings/F3 input admitted."
+  ]
+}

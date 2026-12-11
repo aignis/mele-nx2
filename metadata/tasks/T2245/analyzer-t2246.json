@@ -1,0 +1,35 @@
+{
+  "task": "T2245",
+  "incorporated_task": "T2246",
+  "source_commit": "3f9174af896049e2e99ebc12295d0b9eadf43e31",
+  "status": "PASS_EXACT_ANALYZER_IMPORT_ONLY",
+  "imports": [
+    {
+      "path": "metadata/t2246/verification.json",
+      "sha256": "b6d07b578d4feac9ae301e999f9ee1ffbfb3b68f040e91b20699f7066319af51"
+    },
+    {
+      "path": "scripts/t2235/analyze.py",
+      "sha256": "bff7de22542840fbfa78d4b00e375ebea8161fc2c0dac77ba0e61c9b014162db"
+    },
+    {
+      "path": "scripts/t2235/test_analyze.py",
+      "sha256": "0d29225472b87b3ad00afa1e7287e9c1aaead95be1d0cc20de3abbca4835e39b"
+    }
+  ],
+  "dependency": {
+    "path": "scripts/t2221/lifecycle-receipt.json",
+    "sha256_variants": {
+      "Git_LF": "0f995c848fe2a57024cd010040ab9045cdc08191634e0b1b384f834eb7cb6569",
+      "Windows_CRLF": "666758637a876f0f3f2453e12b94d5702141df282bbc5b1da13510806e51039f"
+    },
+    "receipt_sha256": "666758637a876f0f3f2453e12b94d5702141df282bbc5b1da13510806e51039f"
+  },
+  "readiness_script_blob_preserved": "22dbfdcbf36eae975f5868a287f1786eaf1c37db",
+  "reused_tests": "12 tests PASS; git diff --check PASS",
+  "tests_repeated": false,
+  "syntax": "PASS",
+  "production_changed": false,
+  "NRO": false,
+  "pending": "E1 ABI2 capture controller/exporter; reapply readiness to final delivery before linking."
+}

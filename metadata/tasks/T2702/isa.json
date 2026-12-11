@@ -1,0 +1,4209 @@
+{
+  "task": "T2702",
+  "status": "PASS_INCREMENTAL_INPUT_AND_LINKED",
+  "objects": [
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2702/lift_overlay.o",
+      "sha256": "f3d3fb85fa8f33fd801e53b243b4dbdc02152b6bdc292b64f300fb7224fc85c2",
+      "linked_sha256": "f058db8a8ed4495eb5de1891412508373a384a17421444824e7d3ced77b9322e",
+      "spans": [
+        {
+          "section": ".text.lift_overlay_input",
+          "address": 105716736,
+          "bytes": 896
+        },
+        {
+          "section": ".text.lift_overlay_low_ns",
+          "address": 105717632,
+          "bytes": 180
+        },
+        {
+          "section": ".text.lift_overlay_parse",
+          "address": 105717824,
+          "bytes": 456
+        },
+        {
+          "section": ".text.lift_overlay_log",
+          "address": 105718304,
+          "bytes": 240
+        },
+        {
+          "section": ".text.config_remove",
+          "address": 105718560,
+          "bytes": 128
+        },
+        {
+          "section": ".text.config_read",
+          "address": 105718688,
+          "bytes": 580
+        },
+        {
+          "section": ".text.lift_overlay_load",
+          "address": 105719296,
+          "bytes": 240
+        },
+        {
+          "section": ".text.lift_overlay_save",
+          "address": 105719552,
+          "bytes": 1728
+        },
+        {
+          "section": ".text.runtime_save",
+          "address": 105721280,
+          "bytes": 220
+        },
+        {
+          "section": ".text.lift_overlay_runtime_filter_pad",
+          "address": 105721504,
+          "bytes": 96
+        },
+        {
+          "section": ".text.lift_overlay_refresh_ms",
+          "address": 105721600,
+          "bytes": 16
+        },
+        {
+          "section": ".text.lift_overlay_resolution_result",
+          "address": 105721632,
+          "bytes": 28
+        },
+        {
+          "section": ".text.lift_overlay_resolution_mode",
+          "address": 105721664,
+          "bytes": 12
+        },
+        {
+          "section": ".text.lift_overlay_runtime_init",
+          "address": 105721696,
+          "bytes": 396
+        },
+        {
+          "section": ".text.lift_overlay_runtime_input",
+          "address": 105722112,
+          "bytes": 1168
+        },
+        {
+          "section": ".text.lift_overlay_note_disk_read",
+          "address": 105723296,
+          "bytes": 28
+        },
+        {
+          "section": ".text.lift_overlay_is_open",
+          "address": 105723328,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_overlay_revision",
+          "address": 105723360,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_overlay_apm_mode",
+          "address": 105723392,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_overlay_set_apm_result",
+          "address": 105723424,
+          "bytes": 36
+        },
+        {
+          "section": ".text.lift_overlay_present",
+          "address": 105723488,
+          "bytes": 424
+        },
+        {
+          "section": ".text.lift_overlay_get_hud_lines",
+          "address": 105723936,
+          "bytes": 2492
+        },
+        {
+          "section": ".text.lift_overlay_sample_system",
+          "address": 105726432,
+          "bytes": 284
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2698/libvideocore-full-t2698.a(backend.cpp.o)",
+      "sha256": "d6ac50747396f082091d43dbff7a8088ec630b8a3a4228312d8e537e491eaf0d",
+      "linked_sha256": "b95f3ada01365630c2761eec02a04142dab5c0aa62970026fc98053c27bbf81f",
+      "spans": [
+        {
+          "section": ".text._ZNSt6thread24_M_thread_deps_never_runEv",
+          "address": 107496160,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L5rangeEmm",
+          "address": 107496192,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_17Context5drainEvEUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107496256,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L19apply_invalidationsERNS6_7ContextEbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107496288,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZNS6_L13output_bufferERNS6_7ContextEjPKcbENKUlmE_clEmEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107496320,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107496352,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE0_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107496384,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ15lift_vc_presentENKUlvE_clEvEUlvE_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107496416,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ25lift_vc_invalidate_memoryENKUlvE_clEvEUlvE_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_ED2Ev",
+          "address": 107496448,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": 107496480,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": 107496512,
+          "bytes": 24
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": 107496544,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": 107496576,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": 107496608,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": 107496640,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_17Context5drainEvEUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107496672,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L19apply_invalidationsERNS6_7ContextEbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107496704,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZNS6_L13output_bufferERNS6_7ContextEjPKcbENKUlmE_clEmEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107496736,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107496768,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE0_EEvS9_OT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107496800,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ15lift_vc_presentENKUlvE_clEvEUlvE_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107496832,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ25lift_vc_invalidate_memoryENKUlvE_clEvEUlvE_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_ED0Ev",
+          "address": 107496864,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": 107496896,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": 107496928,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN3fmt3v1212format_errorD2Ev",
+          "address": 107496960,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZN3fmt3v1212format_errorD0Ev",
+          "address": 107496992,
+          "bytes": 52
+        },
+        {
+          "section": ".text.__tcf_ZZNSt8__detail18__waiter_pool_base6_S_forEPKvE3__w",
+          "address": 107497056,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L7requireEbPKc",
+          "address": 107497120,
+          "bytes": 88
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L11clear_arenaEv",
+          "address": 107497216,
+          "bytes": 208
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L9log_errorEPKcS1_",
+          "address": 107497440,
+          "bytes": 56
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L15videoout_formatEN9Libraries8VideoOut11PixelFormatE",
+          "address": 107497504,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15counting_bufferIcE4growERNS1_6bufferIcEEm",
+          "address": 107497696,
+          "bytes": 32
+        },
+        {
+          "section": ".text._ZN3fmt3v1219basic_memory_bufferIiLm500ENS0_6detail9allocatorIiEEE4growERNS2_6bufferIiEEm",
+          "address": 107497728,
+          "bytes": 204
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIZN12Candidate1156FreezeEPKcS4_EUlvE_JEEvRSt9once_flagOT_DpOT0_EUlvE_E10_M_managerERSt9_Any_dataRKSF_St18_Manager_operation",
+          "address": 107497952,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIZN6VA135411FreezeGuardEPKcEUlvE_JEEvRSt9once_flagOT_DpOT0_EUlvE_E10_M_managerERSt9_Any_dataRKSF_St18_Manager_operation",
+          "address": 107498016,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZN3fmt3v1219basic_memory_bufferIcLm500ENS0_6detail9allocatorIcEEE4growERNS2_6bufferIcEEm",
+          "address": 107498080,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZN3fmt3v1219basic_memory_bufferIjLm32ENS0_6detail9allocatorIjEEE4growERNS2_6bufferIjEEm",
+          "address": 107498272,
+          "bytes": 204
+        },
+        {
+          "section": ".text.unlikely._ZNSt15__exception_ptr13exception_ptraSEOS0_.isra.0",
+          "address": 700,
+          "bytes": 48
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt18counting_semaphoreILl1EESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": 107498496,
+          "bytes": 112
+        },
+        {
+          "section": ".text._ZNSt19_Sp_counted_deleterIPvPFvS0_ESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": 107498624,
+          "bytes": 96
+        },
+        {
+          "section": ".text._ZN3fmt3v1219basic_memory_bufferIcLm250ENS0_6detail9allocatorIcEEE4growERNS2_6bufferIcEEm",
+          "address": 107498720,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZZZN12_GLOBAL__N_1L18start_cache_writerERNS_7ContextEENKUlSt10stop_tokenE_clES2_ENUlPvE_4_FUNES4_",
+          "address": 107498912,
+          "bytes": 32
+        },
+        {
+          "section": ".text._ZNSt6vectorI10LiftVcSpanSaIS0_EE13_M_assign_auxIPKS0_EEvT_S6_St20forward_iterator_tag.isra.0",
+          "address": 107498944,
+          "bytes": 348
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6bigintlSEi.isra.0",
+          "address": 107499296,
+          "bytes": 200
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEED2Ev",
+          "address": 107499520,
+          "bytes": 84
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN10Journal1155StartEPKcS5_EUlSt10stop_tokenE_S6_EEEEED2Ev",
+          "address": 107499616,
+          "bytes": 84
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEED0Ev",
+          "address": 107499712,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN10Journal1155StartEPKcS5_EUlSt10stop_tokenE_S6_EEEEED0Ev",
+          "address": 107499840,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN3fmt3v1212format_facetISt6localeED2Ev",
+          "address": 107499968,
+          "bytes": 132
+        },
+        {
+          "section": ".text._ZN3fmt3v1212format_facetISt6localeED0Ev",
+          "address": 107500128,
+          "bytes": 144
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZZN12_GLOBAL__N_17Context5drainEvENKUlvE_clEvEUlvE_EclEv",
+          "address": 107500288,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZNS6_L13output_bufferERNS6_7ContextEjPKcbENKUlmE_clEmEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107500512,
+          "bytes": 296
+        },
+        {
+          "section": ".text._ZNSt10stop_token13_Stop_state_t15_M_request_stopEv.isra.0",
+          "address": 107500832,
+          "bytes": 540
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L19apply_invalidationsERNS6_7ContextEbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107501376,
+          "bytes": 468
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIiSt4pairIKiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt10_Select1stIS8_ESt4lessIiESaIS8_EE8_M_eraseEPSt13_Rb_tree_nodeIS8_E.isra.0",
+          "address": 107501856,
+          "bytes": 640
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ25lift_vc_invalidate_memoryENKUlvE_clEvEUlvE_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107502496,
+          "bytes": 428
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_",
+          "address": 107502944,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZNSt7__cxx119to_stringEj",
+          "address": 107503072,
+          "bytes": 524
+        },
+        {
+          "section": ".text._ZNSt10stop_token13_Stop_state_t20_M_release_ownershipEv",
+          "address": 107503616,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZNSt11stop_sourceD2Ev",
+          "address": 107503648,
+          "bytes": 56
+        },
+        {
+          "section": ".text._ZNSt7jthreadD2Ev",
+          "address": 107503712,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZNSt9once_flag18_Prepare_executionD2Ev",
+          "address": 107503904,
+          "bytes": 68
+        },
+        {
+          "section": ".text._ZN6VA13544EmitERKNS_3RowEPKc",
+          "address": 107504000,
+          "bytes": 464
+        },
+        {
+          "section": ".text._ZN6VA13548GuardLogEPKc",
+          "address": 107504480,
+          "bytes": 380
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIZN6VA135411FreezeGuardEPKcEUlvE_JEEvRSt9once_flagOT_DpOT0_EUlvE_E9_M_invokeERKSt9_Any_data",
+          "address": 107504864,
+          "bytes": 268
+        },
+        {
+          "section": ".text._ZN10Journal1156RecordEiPKc",
+          "address": 107505152,
+          "bytes": 444
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN10Journal1155StartEPKcS5_EUlSt10stop_tokenE_S6_EEEEE6_M_runEv",
+          "address": 107505600,
+          "bytes": 256
+        },
+        {
+          "section": ".text._ZN12Candidate1158EvidenceEPKcz",
+          "address": 107505856,
+          "bytes": 264
+        },
+        {
+          "section": ".text._ZN2T87Profile9Snapshots5ErrorEPKcS3_",
+          "address": 107506144,
+          "bytes": 120
+        },
+        {
+          "section": ".text._ZN4T6334LineEP7__sFILEPKcz",
+          "address": 107506272,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN4T6335FlushEP7__sFILE",
+          "address": 107506496,
+          "bytes": 796
+        },
+        {
+          "section": ".text._ZN2T815HudMeasurements6FormatEPcmRK17T8HudMeasurementsjj",
+          "address": 107507296,
+          "bytes": 1160
+        },
+        {
+          "section": ".text.t8_hud_measurements_snapshot",
+          "address": 107508480,
+          "bytes": 412
+        },
+        {
+          "section": ".text._ZN4T5214SkipENS_6ReasonE",
+          "address": 107508896,
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail12needs_escapeEj",
+          "address": 107508960,
+          "bytes": 628
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6bigint8multiplyEj",
+          "address": 107509600,
+          "bytes": 152
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail11add_compareERKNS1_6bigintES4_S4_",
+          "address": 107509760,
+          "bytes": 340
+        },
+        {
+          "section": ".text.unlikely._ZN3fmt3v1212report_errorEPKc",
+          "address": 748,
+          "bytes": 92
+        },
+        {
+          "section": ".text._ZN6spdlog6logger8sink_it_ERKNS_7details7log_msgE",
+          "address": 107510112,
+          "bytes": 244
+        },
+        {
+          "section": ".text._ZN2T86FpsHud15RasterizeBannerEPhRKNS0_7HudRectEPKcbb",
+          "address": 107510368,
+          "bytes": 2508
+        },
+        {
+          "section": ".text._ZN2T86FpsHud5State18UpdateAndRasterizeEm10VkExtent2D8VkFormatPh",
+          "address": 107512896,
+          "bytes": 2192
+        },
+        {
+          "section": ".text.t488_present_requires_finish",
+          "address": 107515104,
+          "bytes": 16
+        },
+        {
+          "section": ".text.lift_vc_note_fast_invalidation",
+          "address": 107515136,
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_vkpc_format",
+          "address": 107515168,
+          "bytes": 672
+        },
+        {
+          "section": ".text.lift_vc_profile_error_snapshot",
+          "address": 107515840,
+          "bytes": 172
+        },
+        {
+          "section": ".text.lift_vc_profile_snapshot",
+          "address": 107516032,
+          "bytes": 132
+        },
+        {
+          "section": ".text.lift_vc_shutdown_set_fatal_sink",
+          "address": 107516192,
+          "bytes": 80
+        },
+        {
+          "section": ".text.lift_vc_shutdown_snapshot",
+          "address": 107516288,
+          "bytes": 100
+        },
+        {
+          "section": ".text.lift_vc_gpu_hash_metrics",
+          "address": 107516416,
+          "bytes": 84
+        },
+        {
+          "section": ".text.lift_overlay_diagnostic_line",
+          "address": 107516512,
+          "bytes": 464
+        },
+        {
+          "section": ".text.lift_overlay_diagnostic_action",
+          "address": 107516992,
+          "bytes": 1088
+        },
+        {
+          "section": ".text.t8_phase0_counters",
+          "address": 107518080,
+          "bytes": 196
+        },
+        {
+          "section": ".text.t497_cp_counters",
+          "address": 107518304,
+          "bytes": 104
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EPKcmRKS3_",
+          "address": 107518432,
+          "bytes": 192
+        },
+        {
+          "section": ".text._ZNSt12_Vector_baseIN2T85RangeESaIS1_EED2Ev",
+          "address": 107518624,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv",
+          "address": 107518656,
+          "bytes": 88
+        },
+        {
+          "section": ".text._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv",
+          "address": 107518752,
+          "bytes": 100
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZZN12_GLOBAL__N_17Context5drainEvENKUlvE_clEvEUlvE_ED2Ev",
+          "address": 107518880,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZZN12_GLOBAL__N_17Context5drainEvENKUlvE_clEvEUlvE_ED0Ev",
+          "address": 107519008,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_17ContextD2Ev",
+          "address": 107519200,
+          "bytes": 1760
+        },
+        {
+          "section": ".text._ZNSt6vectorIS_IjSaIjEESaIS1_EED2Ev",
+          "address": 107520960,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN5T200411CaptureCopyEPvP10LiftVcSpanjS2_jPS0_",
+          "address": 107521088,
+          "bytes": 612
+        },
+        {
+          "section": ".text._ZSt26__atomic_wait_address_bareIZNSt18__atomic_semaphore10_M_acquireEvEUlvE_EvPKmT_",
+          "address": 107521728,
+          "bytes": 376
+        },
+        {
+          "section": ".text._ZNSt10unique_ptrINSt10filesystem7__cxx114path5_List5_ImplENS3_13_Impl_deleterEED2Ev",
+          "address": 107522112,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6bufferIcE9push_backERKc",
+          "address": 107522144,
+          "bytes": 96
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail13format_dragonENS1_8basic_fpIoEEjiRNS1_6bufferIcEERi.isra.0",
+          "address": 107522240,
+          "bytes": 8860
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18parse_dynamic_specIcEENS1_25parse_dynamic_spec_resultIT_EEPKS4_S7_RiRNS1_7arg_refIS4_EERNS0_13parse_contextIS4_EE",
+          "address": 107531104,
+          "bytes": 688
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeE",
+          "address": 107531808,
+          "bytes": 1316
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6bufferIcE6appendIcEEvPKT_S7_",
+          "address": 107533152,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZNSt6vectorIhSaIhEE6resizeEm",
+          "address": 107533344,
+          "bytes": 412
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm",
+          "address": 107533760,
+          "bytes": 428
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm",
+          "address": 107534208,
+          "bytes": 372
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc",
+          "address": 107534592,
+          "bytes": 248
+        },
+        {
+          "section": ".text._ZN2T85Cache14BuildComponentB5cxx11EPKc",
+          "address": 107534848,
+          "bytes": 816
+        },
+        {
+          "section": ".text._ZN2T85Cache9WriteImplERKNSt10filesystem7__cxx114pathEPKvmPFbPvES8_",
+          "address": 107535680,
+          "bytes": 3324
+        },
+        {
+          "section": ".text._ZN2T85Cache5WriteERKNSt10filesystem7__cxx114pathEPKvmPFbPvES8_",
+          "address": 107539008,
+          "bytes": 536
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIZNS_7Command9copyImageEN2vk5ImageENS2_11ImageLayoutES3_S4_NS2_10ArrayProxyIKNS2_9ImageCopyEEEE1PEEvmmmmmRKT_m",
+          "address": 107539552,
+          "bytes": 1244
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIZNS_7Command17copyBufferToImageEN2vk6BufferENS2_5ImageENS2_11ImageLayoutENS2_10ArrayProxyIKNS2_15BufferImageCopyEEEE1PEEvmmmmmRKT_m",
+          "address": 107540800,
+          "bytes": 1236
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIZNS_7Command9blitImageEN2vk5ImageENS2_11ImageLayoutES3_S4_NS2_10ArrayProxyIKNS2_9ImageBlitEEENS2_6FilterEE1PEEvmmmmmRKT_m",
+          "address": 107542048,
+          "bytes": 1252
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIN2vk19ImageMemoryBarrier2EEEvmmmmmRKT_m",
+          "address": 107543328,
+          "bytes": 1248
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIN2vk20BufferMemoryBarrier2EEEvmmmmmRKT_m",
+          "address": 107544576,
+          "bytes": 1244
+        },
+        {
+          "section": ".text._ZN11Blackbox1167Command16pipelineBarrier2ERKN2vk14DependencyInfoE",
+          "address": 107545824,
+          "bytes": 236
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L14prepare_outputERNS_7ContextERN9VideoCore5ImageEN2vk6FormatEm",
+          "address": 107546080,
+          "bytes": 1268
+        },
+        {
+          "section": ".text._ZZN12_GLOBAL__N_1L13output_bufferERNS_7ContextEjPKcbENKUlvE_clEv",
+          "address": 107547360,
+          "bytes": 320
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE_EEvS9_OT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107547680,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_110HudStaging6recordEN2vk13CommandBufferENS1_5ImageENS1_8Extent2DENS1_6FormatEPKc",
+          "address": 107547968,
+          "bytes": 1864
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L16startup_progressEPvRKN4T7918ProgressEPKc",
+          "address": 107549856,
+          "bytes": 2124
+        },
+        {
+          "section": ".text._ZZN12_GLOBAL__N_1L13output_bufferERNS_7ContextEjPKcbENKUlvE0_clEv",
+          "address": 107552000,
+          "bytes": 1848
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZNS6_L13output_bufferERNS6_7ContextEjPKcbEUlvE0_EEvS9_OT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107553856,
+          "bytes": 284
+        },
+        {
+          "section": ".text.unlikely._ZZZN5T20045QueueIN6AmdGpu9LiverpoolEE7EnqueueIPFbmmEEEvRS2_RbPK10LiftVcSpanjSB_jPFiPvPS9_jSD_jPSC_EPFvSC_ESC_T_ENKUlRSA_bjE_clESK_bjENKUlPKcE_clESN_",
+          "address": 840,
+          "bytes": 540
+        },
+        {
+          "section": ".text._ZNSt11unique_lockISt5mutexE6unlockEv",
+          "address": 107554144,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZN6VA13544DumpEPKc",
+          "address": 107554208,
+          "bytes": 444
+        },
+        {
+          "section": ".text._ZSt9call_onceIZN6VA135411FreezeGuardEPKcEUlvE_JEEvRSt9once_flagOT_DpOT0_",
+          "address": 107554656,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZSt9call_onceIZN12Candidate1156FreezeEPKcS2_EUlvE_JEEvRSt9once_flagOT_DpOT0_",
+          "address": 107554944,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEE6_M_runEv",
+          "address": 107555232,
+          "bytes": 2324
+        },
+        {
+          "section": ".text.lift_vc_register_buffers",
+          "address": 107557568,
+          "bytes": 1308
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail17do_format_decimalIcjEEPT_S4_T0_i",
+          "address": 107558880,
+          "bytes": 136
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail17do_format_decimalIcmEEPT_S4_T0_i",
+          "address": 107559040,
+          "bytes": 152
+        },
+        {
+          "section": ".text._ZNSt8__detail9_Map_baseISt17basic_string_viewIcSt11char_traitsIcEESt4pairIKS4_St10shared_ptrIN6spdlog6loggerEEESaISB_ENS_10_Select1stESt8equal_toIS4_ESt4hashIS4_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixEOS4_",
+          "address": 107559200,
+          "bytes": 700
+        },
+        {
+          "section": ".text._ZN5T20045QueueIN6AmdGpu9LiverpoolEE6RetireERS2_",
+          "address": 107559904,
+          "bytes": 536
+        },
+        {
+          "section": ".text._ZNSt12_Vector_baseIN2vk21QueueFamilyPropertiesESaIS1_EED2Ev",
+          "address": 107560448,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZNSt6vectorIN2vk21QueueFamilyPropertiesESaIS1_EE6resizeEm",
+          "address": 107560480,
+          "bytes": 404
+        },
+        {
+          "section": ".text._ZNSt5dequeIN5T20045QueueIN6AmdGpu9LiverpoolEE5BatchESaIS5_EE8pop_backEv",
+          "address": 107560896,
+          "bytes": 328
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail13copy_noinlineIcPKcNS0_14basic_appenderIcEEEET1_T0_S8_S7_",
+          "address": 107561248,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZNSt3_V222condition_variable_any7_UnlockISt11unique_lockISt5mutexEED2Ev",
+          "address": 107561440,
+          "bytes": 184
+        },
+        {
+          "section": ".text._ZNSt3_V222condition_variable_any4waitISt11unique_lockISt5mutexEEEvRT_",
+          "address": 107561632,
+          "bytes": 524
+        },
+        {
+          "section": ".text._ZN5T20045QueueIN6AmdGpu9LiverpoolEE4WaitERS2_",
+          "address": 107562176,
+          "bytes": 812
+        },
+        {
+          "section": ".text._ZNSt6vectorISt4pairISt4spanIKjLm18446744073709551615EES3_ESaIS4_EE17_M_default_appendEm",
+          "address": 107563008,
+          "bytes": 320
+        },
+        {
+          "section": ".text._ZNSt10unique_ptrINSt6thread6_StateESt14default_deleteIS1_EED2Ev",
+          "address": 107563328,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZN10Journal1155StartEPKcS1_",
+          "address": 107563360,
+          "bytes": 460
+        },
+        {
+          "section": ".text._ZZN12Candidate1156FreezeEPKcS1_ENKUlvE_clEv",
+          "address": 107563840,
+          "bytes": 412
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIZN12Candidate1156FreezeEPKcS4_EUlvE_JEEvRSt9once_flagOT_DpOT0_EUlvE_E9_M_invokeERKSt9_Any_data",
+          "address": 107564256,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm",
+          "address": 107564288,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail7reserveIcEENS0_14basic_appenderIT_EES5_m",
+          "address": 107564416,
+          "bytes": 56
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9dragonbox10to_decimalIfEENS2_10decimal_fpIT_EES5_",
+          "address": 107564480,
+          "bytes": 940
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14write_exponentIcNS0_14basic_appenderIcEEEET0_iS5_",
+          "address": 107565440,
+          "bytes": 512
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9dragonbox10to_decimalIdEENS2_10decimal_fpIT_EES5_",
+          "address": 107565952,
+          "bytes": 1564
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_",
+          "address": 107567520,
+          "bytes": 592
+        },
+        {
+          "section": ".text._ZNSt5dequeIN6Vulkan9Scheduler9PendingOpESaIS2_EE17_M_reallocate_mapEmb",
+          "address": 107568128,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZZN12_GLOBAL__N_17Context5drainEvENKUlvE_clEv",
+          "address": 107568544,
+          "bytes": 512
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_17Context5drainEvEUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107569056,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZNK3fmt3v126detail14digit_groupingIcE5applyINS0_14basic_appenderIcEEcEET_S7_NS0_17basic_string_viewIT0_EE",
+          "address": 107569280,
+          "bytes": 584
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail13copy_noinlineIcPcNS0_14basic_appenderIcEEEET1_T0_S7_S6_",
+          "address": 107569888,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14format_decimalIcjNS0_14basic_appenderIcEELi0EEET1_S5_T0_i",
+          "address": 107570080,
+          "bytes": 376
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15format_hexfloatIdLi0EEEvT_NS0_12format_specsERNS1_6bufferIcEE.isra.0",
+          "address": 107570464,
+          "bytes": 1000
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEjLi0EEET0_S5_T1_.isra.0",
+          "address": 107571488,
+          "bytes": 268
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiLi0EEET0_S5_T1_.isra.0",
+          "address": 107571776,
+          "bytes": 380
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14format_decimalIcmNS0_14basic_appenderIcEELi0EEET1_S5_T0_i",
+          "address": 107572160,
+          "bytes": 400
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEyLi0EEET0_S5_T1_.isra.0",
+          "address": 107572576,
+          "bytes": 300
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEExLi0EEET0_S5_T1_.isra.0",
+          "address": 107572896,
+          "bytes": 392
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14format_decimalIcoNS0_14basic_appenderIcEELi0EEET1_S5_T0_i",
+          "address": 107573312,
+          "bytes": 552
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEoLi0EEET0_S5_T1_.isra.0",
+          "address": 107573888,
+          "bytes": 1016
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEnLi0EEET0_S5_T1_.isra.0",
+          "address": 107574912,
+          "bytes": 1116
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail12format_floatIdEEiT_iRKNS0_12format_specsEbRNS1_6bufferIcEE",
+          "address": 107576032,
+          "bytes": 2088
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail6fill_nINS0_14basic_appenderIcEEicEET_S5_T0_RKT1_",
+          "address": 107578144,
+          "bytes": 132
+        },
+        {
+          "section": ".text._ZNSt5dequeIN6Common14UniqueFunctionIvJEEESaIS2_EE17_M_reallocate_mapEmb",
+          "address": 107578304,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_17Context5drainEv",
+          "address": 107578720,
+          "bytes": 1200
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L19apply_invalidationsERNS_7ContextEb",
+          "address": 107579936,
+          "bytes": 1156
+        },
+        {
+          "section": ".text.lift_vc_invalidate_memory",
+          "address": 107581120,
+          "bytes": 1660
+        },
+        {
+          "section": ".text.lift_vc_shutdown",
+          "address": 107582784,
+          "bytes": 2484
+        },
+        {
+          "section": ".text._ZNSt5dequeIN5T20045QueueIN6AmdGpu9LiverpoolEE5BatchESaIS5_EE17_M_reallocate_mapEmb",
+          "address": 107585280,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZNSt5dequeIN5T20045QueueIN6AmdGpu9LiverpoolEE5BatchESaIS5_EE16_M_push_back_auxIJEEEvDpOT_",
+          "address": 107585696,
+          "bytes": 260
+        },
+        {
+          "section": ".text._ZN5T20045QueueIN6AmdGpu9LiverpoolEE7EnqueueIPFbmmEEEvRS2_RbPK10LiftVcSpanjSB_jPFiPvPS9_jSD_jPSC_EPFvSC_ESC_T_",
+          "address": 107585984,
+          "bytes": 2392
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L6invokeIZ26lift_vc_submit_gfx_captureEUlvE_EEiPKcOT_.constprop.0",
+          "address": 107588384,
+          "bytes": 540
+        },
+        {
+          "section": ".text.lift_vc_submit_gfx_capture",
+          "address": 107588928,
+          "bytes": 96
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail4fillIcNS0_14basic_appenderIcEEEET0_S5_mRKNS0_11basic_specsE",
+          "address": 107589024,
+          "bytes": 376
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15write_nonfiniteIcNS0_14basic_appenderIcEEEET0_S5_bNS0_12format_specsENS0_4signE",
+          "address": 107589408,
+          "bytes": 572
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9write_ptrIcNS0_14basic_appenderIcEEmEET0_S5_T1_PKNS0_12format_specsE",
+          "address": 107589984,
+          "bytes": 844
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail21default_arg_formatterIcEclIbLi0EEEvT_",
+          "address": 107590848,
+          "bytes": 232
+        },
+        {
+          "section": ".text._ZZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIfEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refEENKUlS6_E_clES6_",
+          "address": 107591104,
+          "bytes": 740
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail12write_paddedIcLNS0_5alignE2ENS0_14basic_appenderIcEERZNS1_11write_fixedIcNS1_23fallback_digit_groupingIcEES5_NS1_9dragonbox10decimal_fpIfEEEET1_SC_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refEEUlS5_E_EESC_SC_SJ_mmOSD_",
+          "address": 107591872,
+          "bytes": 560
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEfLi0EEET0_S5_T1_.isra.0",
+          "address": 107592448,
+          "bytes": 1784
+        },
+        {
+          "section": ".text._ZZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIdEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refEENKUlS6_E_clES6_",
+          "address": 107594240,
+          "bytes": 800
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail12write_paddedIcLNS0_5alignE2ENS0_14basic_appenderIcEERZNS1_11write_fixedIcNS1_23fallback_digit_groupingIcEES5_NS1_9dragonbox10decimal_fpIdEEEET1_SC_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refEEUlS5_E_EESC_SC_SJ_mmOSD_",
+          "address": 107595040,
+          "bytes": 564
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEdLi0EEET0_S5_T1_.isra.0",
+          "address": 107595616,
+          "bytes": 1844
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15write_codepointILm2EcNS0_14basic_appenderIcEEEET1_S5_cj",
+          "address": 107597472,
+          "bytes": 340
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail16write_escaped_cpINS0_14basic_appenderIcEEcEET_S5_RKNS1_18find_escape_resultIT0_EE",
+          "address": 107597824,
+          "bytes": 688
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail10write_charIcNS0_14basic_appenderIcEEEET0_S5_T_RKNS0_12format_specsE",
+          "address": 107598528,
+          "bytes": 736
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18write_int_noinlineIcNS0_14basic_appenderIcEEjEET0_S5_NS1_13write_int_argIT1_EERKNS0_12format_specsE",
+          "address": 107599264,
+          "bytes": 1432
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18write_int_noinlineIcNS0_14basic_appenderIcEEoEET0_S5_NS1_13write_int_argIT1_EERKNS0_12format_specsE.isra.0",
+          "address": 107600704,
+          "bytes": 1524
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail18write_int_noinlineIcNS0_14basic_appenderIcEEmEET0_S5_NS1_13write_int_argIT1_EERKNS0_12format_specsE.isra.0",
+          "address": 107602240,
+          "bytes": 1424
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9write_intINS0_14basic_appenderIcEEocEET_S5_T0_jRKNS0_12format_specsERKNS1_14digit_groupingIT1_EE.isra.0",
+          "address": 107603680,
+          "bytes": 1356
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9write_intINS0_14basic_appenderIcEEmcEET_S5_T0_jRKNS0_12format_specsERKNS1_14digit_groupingIT1_EE.isra.0",
+          "address": 107605056,
+          "bytes": 1148
+        },
+        {
+          "section": ".text._ZNK3fmt3v1212format_facetISt6localeE6do_putENS0_14basic_appenderIcEENS0_9loc_valueERKNS0_12format_specsE",
+          "address": 107606208,
+          "bytes": 2340
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail9write_locENS0_14basic_appenderIcEENS0_9loc_valueERKNS0_12format_specsENS0_10locale_refE",
+          "address": 107608576,
+          "bytes": 980
+        },
+        {
+          "section": ".text._ZZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEELi0EEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsEENKUljNS6_IcEEE_clEjSC_",
+          "address": 107609568,
+          "bytes": 1052
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14digit_groupingIcEC2ENS0_10locale_refEb",
+          "address": 107610624,
+          "bytes": 904
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail11write_fixedIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_14big_decimal_fpEEET1_S8_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refE",
+          "address": 107611552,
+          "bytes": 2096
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_14big_decimal_fpEEET1_S8_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refE",
+          "address": 107613664,
+          "bytes": 1112
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEeLi0EEET0_S5_T1_NS0_12format_specsENS0_10locale_refE",
+          "address": 107614784,
+          "bytes": 2672
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail11write_fixedIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIfEEEET1_SA_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refE",
+          "address": 107617472,
+          "bytes": 2600
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIfEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refE",
+          "address": 107620096,
+          "bytes": 792
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail11write_fixedIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIdEEEET1_SA_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refE",
+          "address": 107620896,
+          "bytes": 2696
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIdEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refE",
+          "address": 107623616,
+          "bytes": 804
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail20write_escaped_stringIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EE",
+          "address": 107624448,
+          "bytes": 2732
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail15write_codepointILm2EcZNS1_5writeIcNS0_14basic_appenderIcEELi0EEET0_S6_NS0_17basic_string_viewIT_EERKNS0_12format_specsEE23bounded_output_iteratorEET1_SE_cj",
+          "address": 107627200,
+          "bytes": 340
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail16write_escaped_cpIZNS1_5writeIcNS0_14basic_appenderIcEELi0EEET0_S6_NS0_17basic_string_viewIT_EERKNS0_12format_specsEE23bounded_output_iteratorcEES8_S8_RKNS1_18find_escape_resultIS6_EE",
+          "address": 107627552,
+          "bytes": 1000
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail20write_escaped_stringIcZNS1_5writeIcNS0_14basic_appenderIcEELi0EEET0_S6_NS0_17basic_string_viewIT_EERKNS0_12format_specsEE23bounded_output_iteratorEES6_S6_S9_",
+          "address": 107628576,
+          "bytes": 2668
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEELi0EEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsE",
+          "address": 107631264,
+          "bytes": 1608
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail14format_handlerIcE15on_format_specsEiPKcS5_",
+          "address": 107632896,
+          "bytes": 3788
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail19parse_format_stringIcNS1_14format_handlerIcEEEEvNS0_17basic_string_viewIT_EEOT0_",
+          "address": 107636704,
+          "bytes": 2144
+        },
+        {
+          "section": ".text._ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE",
+          "address": 107638848,
+          "bytes": 576
+        },
+        {
+          "section": ".text._ZNK9VideoCore12DirtyScanner15AssertGpuThreadEPKc",
+          "address": 107639424,
+          "bytes": 756
+        },
+        {
+          "section": ".text._ZZN12_GLOBAL__N_1L10run_on_gpuIZZ15lift_vc_presentENKUlvE_clEvEUlvE_EEvRNS_7ContextEOT_ENKUlvE_clEv",
+          "address": 107640192,
+          "bytes": 488
+        },
+        {
+          "section": ".text._ZN12_GLOBAL__N_1L6invokeIZ15lift_vc_presentEUlvE_EEiPKcOT_.constprop.0",
+          "address": 107640704,
+          "bytes": 4892
+        },
+        {
+          "section": ".text.lift_vc_present",
+          "address": 107645600,
+          "bytes": 36
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN12_GLOBAL__N_1L10run_on_gpuIZZ15lift_vc_presentENKUlvE_clEvEUlvE_EEvRNS6_7ContextEOT_EUlvE_EEvOT0_EUlvE_EclEv",
+          "address": 107645664,
+          "bytes": 224
+        },
+        {
+          "section": ".text.lift_vc_init",
+          "address": 107645888,
+          "bytes": 5760
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I_t488_present_requires_finish",
+          "address": 670400,
+          "bytes": 212
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D_t488_present_requires_finish",
+          "address": 640864,
+          "bytes": 904
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2698/libvideocore-full-t2698.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "sha256": "9bf89a052c449e729bd107e0b44c4f24219436443c5d3f22f268b25e345633f5",
+      "linked_sha256": "f7c6063af3707e63dc41d5f773700c34eee5f79ba8d1874ee826fa61d9df61a7",
+      "spans": [
+        {
+          "section": ".text._ZNSt8__format5_SinkIcE10_M_reserveEm",
+          "address": 108448992,
+          "bytes": 128
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIKZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE_ED2Ev",
+          "address": 108449120,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt8__format5_SinkIcE7_M_bumpEm",
+          "address": 108449152,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE0_ED2Ev",
+          "address": 108449184,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12Candidate1155LeaseESaIvELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": 108449216,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12Candidate1155LeaseESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": 108449248,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache15WriteDataBufferERNS3_6BufferEmPKvjEUlvE_EclEv",
+          "address": 108449280,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt8__format14_Fixedbuf_sinkIcE11_M_overflowEv",
+          "address": 108449312,
+          "bytes": 12
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12Candidate1155LeaseESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": 108449344,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIKZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE_ED0Ev",
+          "address": 108449376,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE0_ED0Ev",
+          "address": 108449408,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12Candidate1155LeaseESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": 108449440,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt12format_errorD2Ev",
+          "address": 108449472,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZNSt12format_errorD0Ev",
+          "address": 108449504,
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache15WriteDataBufferERNS3_6BufferEmPKvjEUlvE_ED2Ev",
+          "address": 108449568,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache15WriteDataBufferERNS3_6BufferEmPKvjEUlvE_ED0Ev",
+          "address": 108449600,
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZZN9VideoCore11BufferCache12ObtainBufferEmjbbN6Common6SlotIdEENUlPvmE_4_FUNES3_m",
+          "address": 108449664,
+          "bytes": 4
+        },
+        {
+          "section": ".text.unlikely._ZN5boost15throw_exceptionISt9bad_allocEEvRKT_.isra.0",
+          "address": 1888,
+          "bytes": 80
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12Candidate1155LeaseESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": 108449696,
+          "bytes": 112
+        },
+        {
+          "section": ".text.unlikely._ZNK5boost10wrapexceptISt9bad_allocE7rethrowEv",
+          "address": 1968,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache12UploadCopiesERNS3_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEmEUlvE_EclEv",
+          "address": 108449824,
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache12UploadCopiesERNS3_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEmEUlvE_ED2Ev",
+          "address": 108449888,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZNSt8__detail9_Map_baseIPKvSt4pairIKS2_mESaIS5_ENS_10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb0ELb0ELb1EEELb1EEixERS4_.isra.0",
+          "address": 108449952,
+          "bytes": 608
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache12UploadCopiesERNS3_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEmEUlvE_ED0Ev",
+          "address": 108450560,
+          "bytes": 88
+        },
+        {
+          "section": ".text._ZN5boost10wrapexceptISt9bad_allocED2Ev",
+          "address": 108450656,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZN5boost10wrapexceptISt9bad_allocED0Ev",
+          "address": 108450944,
+          "bytes": 320
+        },
+        {
+          "section": ".text._ZN9VideoCoreL14imported_rangeEPKNS_11BufferCacheEmm",
+          "address": 108451264,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN9VideoCore13MemoryTracker12IteratePagesILb0EZNS0_23MarkRegionAsCpuModifiedEmmEUlPNS_13RegionManagerEmmE_EEbmmOT0_.isra.0",
+          "address": 108451488,
+          "bytes": 540
+        },
+        {
+          "section": ".text._ZN4Core13MemoryManager16CopySparseMemoryEmPhm.isra.0",
+          "address": 108452032,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0",
+          "address": 108452448,
+          "bytes": 212
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEES4_St9_IdentityIS4_ENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS4_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE8_M_eraseEPSt13_Rb_tree_nodeIS4_E.isra.0",
+          "address": 108452672,
+          "bytes": 180
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEESt4pairIKS4_N6Common6SlotIdEESt10_Select1stIS9_ENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS9_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE8_M_eraseEPSt13_Rb_tree_nodeIS9_E.isra.0",
+          "address": 108452864,
+          "bytes": 180
+        },
+        {
+          "section": ".text._ZN9VideoCore13MemoryTracker12IteratePagesILb0EZNS0_19IsRegionGpuModifiedEmmEUlPNS_13RegionManagerEmmE_EEbmmOT0_.isra.0",
+          "address": 108453056,
+          "bytes": 436
+        },
+        {
+          "section": ".text._ZSt16__introsort_loopIN5boost9container12vec_iteratorIPZN9VideoCore11BufferCache17BindVertexBuffersERKN6Vulkan16GraphicsPipelineERNS1_12small_vectorIN2vk20BufferMemoryBarrier2ELm16EvvEEE11BufferRangeLb0EEElN9__gnu_cxx5__ops15_Iter_comp_iterIZNSt6ranges8__detail16__make_comp_projIZNS4_17BindVertexBuffersES8_SD_EUlRKSE_SO_E_St8identityEEDaRT_RT0_EUlOSR_OST_E_EEEvSR_SR_ST_T1_",
+          "address": 108453504,
+          "bytes": 1328
+        },
+        {
+          "section": ".text._ZNSt8__format19_Formatting_scannerINS_10_Sink_iterIcEEcE11_M_on_charsEPKc",
+          "address": 108454848,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN2T811GuestToHostEmm",
+          "address": 108455072,
+          "bytes": 128
+        },
+        {
+          "section": ".text.unlikely._ZSt20__throw_format_errorPKc",
+          "address": 2156,
+          "bytes": 92
+        },
+        {
+          "section": ".text.unlikely._ZNSt8__format39__conflicting_indexing_in_format_stringEv",
+          "address": 2248,
+          "bytes": 20
+        },
+        {
+          "section": ".text.unlikely._ZNSt8__format33__invalid_arg_id_in_format_stringEv",
+          "address": 2268,
+          "bytes": 20
+        },
+        {
+          "section": ".text._ZNKSt8__format5_SpecIcE12_M_get_widthISt20basic_format_contextINS_10_Sink_iterIcEEcEEEmRT_.part.0.isra.0",
+          "address": 108455200,
+          "bytes": 260
+        },
+        {
+          "section": ".text.unlikely._ZNSt8__format29__failed_to_parse_format_specEv",
+          "address": 2288,
+          "bytes": 20
+        },
+        {
+          "section": ".text._ZN11Blackbox1164LifeEmmmmmmm",
+          "address": 108455488,
+          "bytes": 724
+        },
+        {
+          "section": ".text._ZZN9VideoCore11BufferCache12DeleteBufferEN6Common6SlotIdEENKUlvE_clEv",
+          "address": 108456224,
+          "bytes": 420
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIKZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE_EclEv",
+          "address": 108456672,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN5T128511Preparation5TrackEPvPFvS1_mE",
+          "address": 108456704,
+          "bytes": 476
+        },
+        {
+          "section": ".text._ZN5T12857WrittenEmm",
+          "address": 108457184,
+          "bytes": 580
+        },
+        {
+          "section": ".text._ZN2T87Profile5ScopeD2Ev",
+          "address": 108457792,
+          "bytes": 24
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorImNS0_22small_vector_allocatorImNS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS5_JRKmEEEEENS0_12vec_iteratorIPmLb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 108457824,
+          "bytes": 424
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN2vk15BufferImageCopyENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JS3_EEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 108458272,
+          "bytes": 512
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Common6SlotIdENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JRKS3_EEEEENS0_12vec_iteratorIPS3_Lb0EEESG_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 108458784,
+          "bytes": 420
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN2vk10BufferCopyENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JRmmSC_EEEEENS0_12vec_iteratorIPS3_Lb0EEESF_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 108459232,
+          "bytes": 444
+        },
+        {
+          "section": ".text._ZN9VideoCore13RegionManager20ForEachModifiedRangeILNS_4TypeE0ELb1ERZNS_11BufferCache17SynchronizeBufferERNS_6BufferEmjbbEUlmmE0_EEvmlOT1_",
+          "address": 108459680,
+          "bytes": 1484
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN2vk20BufferMemoryBarrier2ENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JRS3_EEEEENS0_12vec_iteratorIPS3_Lb0EEESF_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 108461184,
+          "bytes": 488
+        },
+        {
+          "section": ".text._ZNSt8__format8_ScannerIcE7_M_scanEv",
+          "address": 108461696,
+          "bytes": 1180
+        },
+        {
+          "section": ".text._ZNSt9__unicode13_Utf_iteratorIcDiPKcS2_NS_5_ReplEE12_M_read_utf8Ev",
+          "address": 108462880,
+          "bytes": 452
+        },
+        {
+          "section": ".text._ZNSt8__format5_SpecIcE27_S_parse_width_or_precisionEPKcS3_RtRbRSt26basic_format_parse_contextIcE",
+          "address": 108463360,
+          "bytes": 556
+        },
+        {
+          "section": ".text._ZNSt8__format15__formatter_intIcE11_M_do_parseERSt26basic_format_parse_contextIcENS_10_Pres_typeE",
+          "address": 108463936,
+          "bytes": 1528
+        },
+        {
+          "section": ".text._ZN4T29210BlockBytesEP14VmaAllocator_T",
+          "address": 108465472,
+          "bytes": 68
+        },
+        {
+          "section": ".text._ZN4T35110QueueFlushEmm",
+          "address": 108465568,
+          "bytes": 764
+        },
+        {
+          "section": ".text._ZN9VideoCore12FaultManagerD2Ev",
+          "address": 108466336,
+          "bytes": 120
+        },
+        {
+          "section": ".text._ZN9VideoCore12StreamBufferD2Ev",
+          "address": 108466464,
+          "bytes": 72
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache19IsRegionGpuModifiedEmm",
+          "address": 108466560,
+          "bytes": 436
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache18ProcessFaultBufferEv",
+          "address": 108467008,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE0_EEED2Ev",
+          "address": 108467040,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache15WriteDataBufferERNS7_6BufferEmPKvjEUlvE_EEED2Ev",
+          "address": 108467168,
+          "bytes": 156
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE0_EEED0Ev",
+          "address": 108467328,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache15WriteDataBufferERNS7_6BufferEmPKvjEUlvE_EEED0Ev",
+          "address": 108467520,
+          "bytes": 172
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache12UploadCopiesERNS7_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEmEUlvE_EEED2Ev",
+          "address": 108467712,
+          "bytes": 172
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache12UploadCopiesERNS7_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEmEUlvE_EEED0Ev",
+          "address": 108467904,
+          "bytes": 180
+        },
+        {
+          "section": ".text._ZNSt8__format9_Seq_sinkINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE11_M_overflowEv",
+          "address": 108468096,
+          "bytes": 268
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE14_M_replace_auxEmmmc.isra.0",
+          "address": 108468384,
+          "bytes": 328
+        },
+        {
+          "section": ".text._ZNSt8__format9_Seq_sinkINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE10_M_reserveEm",
+          "address": 108468736,
+          "bytes": 564
+        },
+        {
+          "section": ".text._ZNSt8__format9_Seq_sinkINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE7_M_bumpEm",
+          "address": 108469312,
+          "bytes": 280
+        },
+        {
+          "section": ".text._ZN5boost3icl10intersectsINS0_12interval_setImSt4lessNS0_17discrete_intervalImS3_EEN9VideoCore18RangeSetsAllocatorEEES5_EENS_9enable_ifINS_3mpl4and_INS0_21is_interval_containerIT_EENS_7is_sameIT0_NS0_16interval_type_ofISD_E4typeEEEN4mpl_5bool_ILb1EEESN_SN_EEbE4typeERKSD_RKSG_",
+          "address": 108469600,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIN2vk10BufferCopyEEEvmmmmmRKT_m",
+          "address": 108469824,
+          "bytes": 1228
+        },
+        {
+          "section": ".text._ZN11Blackbox1167Command10copyBufferEN2vk6BufferES2_NS1_10ArrayProxyIKNS1_10BufferCopyEEE.isra.0",
+          "address": 108471072,
+          "bytes": 732
+        },
+        {
+          "section": ".text._ZN6Common10SlotVectorIN9VideoCore6BufferEED2Ev",
+          "address": 108471808,
+          "bytes": 232
+        },
+        {
+          "section": ".text._ZNSt6vectorIN6Common10ObjectPoolISt5arrayIN9VideoCore11BufferCache8PageDataELm1024EEE5ChunkESaIS8_EED2Ev",
+          "address": 108472064,
+          "bytes": 124
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Common6SlotIdENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvED2Ev",
+          "address": 108472192,
+          "bytes": 36
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN2vk10BufferCopyENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvED2Ev",
+          "address": 108472256,
+          "bytes": 40
+        },
+        {
+          "section": ".text._ZNSt10unique_ptrIN6Common14UniqueFunctionIvJEE12CallableBaseESt14default_deleteIS3_EED2Ev",
+          "address": 108472320,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZNSt16basic_format_argISt20basic_format_contextINSt8__format10_Sink_iterIcEEcEE8_M_visitIZNS1_15__do_vformat_toIS3_cS4_EET_S8_St17basic_string_viewIT0_St11char_traitsISA_EERKSt17basic_format_argsIT1_EPKSt6localeEUlRS8_E_EEDcOS8_NS1_6_Arg_tE",
+          "address": 108472352,
+          "bytes": 3012
+        },
+        {
+          "section": ".text._ZSt7vformatB5cxx11St17basic_string_viewIcSt11char_traitsIcEESt17basic_format_argsISt20basic_format_contextINSt8__format10_Sink_iterIcEEcEE",
+          "address": 108475392,
+          "bytes": 740
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm",
+          "address": 108476160,
+          "bytes": 304
+        },
+        {
+          "section": ".text._ZN5boost16exception_detail12refcount_ptrINS0_20error_info_containerEE7releaseEv",
+          "address": 108476480,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZNK5boost10wrapexceptISt9bad_allocE5cloneEv",
+          "address": 108476544,
+          "bytes": 564
+        },
+        {
+          "section": ".text._ZN5boost3icl8is_emptyINS0_17discrete_intervalImSt4lessEEEENS_9enable_ifINS0_20is_discrete_intervalIT_EEbE4typeERKS7_",
+          "address": 108477120,
+          "bytes": 84
+        },
+        {
+          "section": ".text._ZN5boost3icl14right_subtractINS0_17discrete_intervalImSt4lessEEEENS_9enable_ifINS0_18has_dynamic_boundsIT_EES7_E4typeES7_RKS7_",
+          "address": 108477216,
+          "bytes": 280
+        },
+        {
+          "section": ".text._ZN5boost3icl13left_subtractINS0_17discrete_intervalImSt4lessEEEENS_9enable_ifINS0_18has_dynamic_boundsIT_EES7_E4typeES7_RKS7_",
+          "address": 108477504,
+          "bytes": 228
+        },
+        {
+          "section": ".text._ZN5boost3icl4hullINS0_17discrete_intervalImSt4lessEEEENS_9enable_ifINS0_18has_dynamic_boundsIT_EES7_E4typeES7_RKS7_",
+          "address": 108477760,
+          "bytes": 400
+        },
+        {
+          "section": ".text._ZN5boost3icl9segmental9join_leftINS0_12interval_setImSt4lessNS0_17discrete_intervalImS4_EEN9VideoCore18RangeSetsAllocatorEEEEENT_8iteratorERSA_RSB_.isra.0",
+          "address": 108478176,
+          "bytes": 348
+        },
+        {
+          "section": ".text._ZNSt10_HashtableImSt4pairIKmN9VideoCore12DirtyScanner10ImageRangeEESaIS5_ENSt8__detail10_Select1stESt8equal_toImESt4hashImENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv",
+          "address": 108478528,
+          "bytes": 96
+        },
+        {
+          "section": ".text._ZNSt11_Deque_baseIN6Common22LeastRecentlyUsedCacheINS0_6SlotIdEmE4ItemESaIS4_EED2Ev",
+          "address": 108478624,
+          "bytes": 104
+        },
+        {
+          "section": ".text._ZNSt11_Deque_baseImSaImEED2Ev",
+          "address": 108478752,
+          "bytes": 104
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCacheD2Ev",
+          "address": 108478880,
+          "bytes": 1832
+        },
+        {
+          "section": ".text._ZNSt12_Vector_baseIPSt5arrayIN9VideoCore11BufferCache8PageDataELm1024EESaIS5_EED2Ev",
+          "address": 108480736,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZN5boost3icl10intersectsINS0_18split_interval_mapImN6Common6SlotIdENS0_14total_absorberESt4lessNS0_16inplace_identityENS0_13inter_sectionENS0_17discrete_intervalImS6_EEN9VideoCore18RangeSetsAllocatorEEESA_EENS_9enable_ifINS_3mpl4and_INS0_21is_interval_containerIT_EENS_7is_sameIT0_NS0_16interval_type_ofISI_E4typeEEEN4mpl_5bool_ILb1EEESS_SS_EEbE4typeERKSI_RKSL_",
+          "address": 108480768,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache16InvalidateMemoryEmm",
+          "address": 108480992,
+          "bytes": 600
+        },
+        {
+          "section": ".text._ZNSt8__detail18__to_chars_10_implIoEEvPcjT_",
+          "address": 108481600,
+          "bytes": 304
+        },
+        {
+          "section": ".text._ZNSt6vectorIN6Common10ObjectPoolISt5arrayIN9VideoCore11BufferCache8PageDataELm1024EEE5ChunkESaIS8_EE12emplace_backIJRmEEERS8_DpOT_",
+          "address": 108481920,
+          "bytes": 448
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache15ResolveOverlapsEmj",
+          "address": 108482368,
+          "bytes": 1284
+        },
+        {
+          "section": ".text._ZNSt6vectorImSaImEE17_M_default_appendEm",
+          "address": 108483680,
+          "bytes": 380
+        },
+        {
+          "section": ".text._ZN6Common10SlotVectorIN9VideoCore6BufferEE7ReserveEm",
+          "address": 108484064,
+          "bytes": 556
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEES4_St9_IdentityIS4_ENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS4_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE12_M_erase_auxESt23_Rb_tree_const_iteratorIS4_ESF_",
+          "address": 108484640,
+          "bytes": 280
+        },
+        {
+          "section": ".text._ZNSt5dequeISt5arrayIN9VideoCore13RegionManagerELm32EESaIS3_EE17_M_reallocate_mapEmb",
+          "address": 108484928,
+          "bytes": 412
+        },
+        {
+          "section": ".text._ZNSt5dequeISt5arrayIN9VideoCore13RegionManagerELm32EESaIS3_EE16_M_push_back_auxIJEEEvDpOT_",
+          "address": 108485344,
+          "bytes": 388
+        },
+        {
+          "section": ".text._ZN9VideoCore13MemoryTracker12CreateRegionEm",
+          "address": 108485760,
+          "bytes": 828
+        },
+        {
+          "section": ".text._ZN6Vulkan9Scheduler14DeferOperationEON6Common14UniqueFunctionIvJEEE",
+          "address": 108486592,
+          "bytes": 380
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache12UploadCopiesERNS7_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEmEUlvE_EEEclEv",
+          "address": 108486976,
+          "bytes": 264
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache15WriteDataBufferERNS7_6BufferEmPKvjEUlvE_EEEclEv",
+          "address": 108487264,
+          "bytes": 316
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE0_EEEclEv",
+          "address": 108487584,
+          "bytes": 428
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache15WriteDataBufferERNS_6BufferEmPKvj",
+          "address": 108488032,
+          "bytes": 1824
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE0_EclEv",
+          "address": 108489856,
+          "bytes": 244
+        },
+        {
+          "section": ".text._ZNSt10_HashtableIPKN9VideoCore11BufferCacheESt4pairIKS3_N6Common6SlotIdEESaIS8_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb0ELb0ELb1EEEE21_M_insert_unique_nodeEmmPNSA_10_Hash_nodeIS8_Lb0EEEm",
+          "address": 108490112,
+          "bytes": 436
+        },
+        {
+          "section": ".text._ZN5boost3icl9segmental10join_rightINS0_12interval_setImSt4lessNS0_17discrete_intervalImS4_EEN9VideoCore18RangeSetsAllocatorEEEEENT_8iteratorERSA_RSB_",
+          "address": 108490560,
+          "bytes": 336
+        },
+        {
+          "section": ".text._ZN5boost3icl17interval_base_setINS0_12interval_setImSt4lessNS0_17discrete_intervalImS3_EEN9VideoCore18RangeSetsAllocatorEEEmS3_S5_S7_E4_addERKS5_.part.0",
+          "address": 108490912,
+          "bytes": 456
+        },
+        {
+          "section": ".text._ZNSt5dequeImSaImEE17_M_reallocate_mapEmb",
+          "address": 108491392,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZNSt5dequeIN6Common22LeastRecentlyUsedCacheINS0_6SlotIdEmE4ItemESaIS4_EE17_M_reallocate_mapEmb",
+          "address": 108491808,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZNSt5dequeIN6Common22LeastRecentlyUsedCacheINS0_6SlotIdEmE4ItemESaIS4_EE16_M_push_back_auxIJEEEvDpOT_",
+          "address": 108492224,
+          "bytes": 220
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEESt4pairIKS4_N6Common6SlotIdEESt10_Select1stIS9_ENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS9_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE24_M_get_insert_unique_posERS6_",
+          "address": 108492448,
+          "bytes": 212
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEESt4pairIKS4_N6Common6SlotIdEESt10_Select1stIS9_ENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS9_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS9_ERS6_",
+          "address": 108492672,
+          "bytes": 436
+        },
+        {
+          "section": ".text._ZN6Vulkan13SetObjectNameIN2vk6BufferEEEvNS1_6DeviceERKT_St17basic_string_viewIcSt11char_traitsIcEE.isra.0",
+          "address": 108493120,
+          "bytes": 2484
+        },
+        {
+          "section": ".text._ZN6Vulkan13SetObjectNameIN2vk6BufferEJEEEvNS1_6DeviceERKT_PKcDpRKT0_",
+          "address": 108495616,
+          "bytes": 144
+        },
+        {
+          "section": ".text._ZN9VideoCore12DirtyScanner18DrainPendingUnmapsEv",
+          "address": 108495776,
+          "bytes": 484
+        },
+        {
+          "section": ".text._ZN9VideoCore12DirtyScanner4ScanEmm",
+          "address": 108496288,
+          "bytes": 1596
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache12UploadCopiesERNS_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEm",
+          "address": 108497888,
+          "bytes": 1580
+        },
+        {
+          "section": ".text._ZN6spdlog6logger16log_with_format_IJRKPKcSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS8_SaIcEEES3_iS3_EEEvRKNS_10source_locENS_5levelERKN3fmt3v127fstringIJDpT_EE1tEDpOSL_.isra.0",
+          "address": 108499488,
+          "bytes": 484
+        },
+        {
+          "section": ".text._ZZN4T3516CreateEP18VkPhysicalDevice_TP10VkDevice_TPvmjbENKUlPKc8VkResultbE_clES6_S7_b.isra.0",
+          "address": 108500000,
+          "bytes": 1036
+        },
+        {
+          "section": ".text._ZN4T3516CreateEP18VkPhysicalDevice_TP10VkDevice_TPvmjb",
+          "address": 108501056,
+          "bytes": 1864
+        },
+        {
+          "section": ".text._ZNK9VideoCore6Buffer19BufferDeviceAddressEv",
+          "address": 108502944,
+          "bytes": 548
+        },
+        {
+          "section": ".text._ZN5boost4poolINS_33default_user_allocator_new_deleteEE18malloc_need_resizeEv",
+          "address": 108503520,
+          "bytes": 372
+        },
+        {
+          "section": ".text._ZN5boost3icl17interval_base_mapINS0_18split_interval_mapImN6Common6SlotIdENS0_14total_absorberESt4lessNS0_16inplace_identityENS0_13inter_sectionENS0_17discrete_intervalImS6_EEN9VideoCore18RangeSetsAllocatorEEEmS4_S5_S6_S7_S8_SA_SC_E9add_frontERKSA_RSt17_Rb_tree_iteratorISt4pairISF_S4_EE",
+          "address": 108503904,
+          "bytes": 728
+        },
+        {
+          "section": ".text._ZNSt3setIN5boost3icl17discrete_intervalImSt4lessEENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS4_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE6insertERKS4_",
+          "address": 108504640,
+          "bytes": 576
+        },
+        {
+          "section": ".text._ZN5boost3icl17interval_base_setINS0_12interval_setImSt4lessNS0_17discrete_intervalImS3_EEN9VideoCore18RangeSetsAllocatorEEEmS3_S5_S7_E8subtractERKS5_.isra.0",
+          "address": 108505216,
+          "bytes": 580
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache26SynchronizeBufferFromImageERNS_6BufferEmj",
+          "address": 108505824,
+          "bytes": 2140
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache17SynchronizeBufferERNS_6BufferEmjbb",
+          "address": 108507968,
+          "bytes": 3272
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache25SynchronizeBuffersInRangeEmm",
+          "address": 108511264,
+          "bytes": 312
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEESt4pairIKS4_N6Common6SlotIdEESt10_Select1stIS9_ENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS9_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE10_M_insert_IS9_NSI_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS9_EPSt18_Rb_tree_node_baseSO_OT_RT0_.isra.0",
+          "address": 108511584,
+          "bytes": 340
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache14ChangeRegisterILb0EEEvN6Common6SlotIdE",
+          "address": 108511936,
+          "bytes": 1764
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache12DeleteBufferEN6Common6SlotIdE",
+          "address": 108513728,
+          "bytes": 928
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache11JoinOverlapEN6Common6SlotIdES2_b",
+          "address": 108514656,
+          "bytes": 1420
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache19RunGarbageCollectorEv",
+          "address": 108516096,
+          "bytes": 1796
+        },
+        {
+          "section": ".text._ZN5boost3icl17interval_base_mapINS0_18split_interval_mapImN6Common6SlotIdENS0_14total_absorberESt4lessNS0_16inplace_identityENS0_13inter_sectionENS0_17discrete_intervalImS6_EEN9VideoCore18RangeSetsAllocatorEEEmS4_S5_S6_S7_S8_SA_SC_E8add_rearINS7_IS4_EEEEvRKSA_RKS4_RSt17_Rb_tree_iteratorISt4pairISH_S4_EE",
+          "address": 108517920,
+          "bytes": 1240
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache14ChangeRegisterILb1EEEvN6Common6SlotIdE",
+          "address": 108519168,
+          "bytes": 2532
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE",
+          "address": 108521728,
+          "bytes": 2932
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache12CreateBufferEmj",
+          "address": 108524672,
+          "bytes": 968
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache10FindBufferEmj",
+          "address": 108525664,
+          "bytes": 1228
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache10CopyBufferEmmjbb",
+          "address": 108526912,
+          "bytes": 1184
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache12ObtainBufferEmjbbN6Common6SlotIdE",
+          "address": 108528096,
+          "bytes": 2780
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache17BindVertexBuffersERKN6Vulkan16GraphicsPipelineERN5boost9container12small_vectorIN2vk20BufferMemoryBarrier2ELm16EvvEE",
+          "address": 108530880,
+          "bytes": 2812
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache15BindIndexBufferEjRN5boost9container12small_vectorIN2vk20BufferMemoryBarrier2ELm16EvvEE",
+          "address": 108533696,
+          "bytes": 768
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache10FillBufferEmjjb",
+          "address": 108534464,
+          "bytes": 1208
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache20ObtainBufferForImageEmjb",
+          "address": 108535680,
+          "bytes": 3672
+        },
+        {
+          "section": ".text.__tls_init",
+          "address": 108539360,
+          "bytes": 128
+        },
+        {
+          "section": ".text._ZNSt8__format7__writeINS_10_Sink_iterIcEEcEET_S3_St17basic_string_viewIT0_St11char_traitsIS5_EE",
+          "address": 108539488,
+          "bytes": 216
+        },
+        {
+          "section": ".text._ZNSt9formatterIPKvcE5parseERSt26basic_format_parse_contextIcE",
+          "address": 108539712,
+          "bytes": 948
+        },
+        {
+          "section": ".text._ZNSt8__format14__formatter_fpIcE5parseERSt26basic_format_parse_contextIcE",
+          "address": 108540672,
+          "bytes": 1804
+        },
+        {
+          "section": ".text._ZNSt8__format15__formatter_strIcE5parseERSt26basic_format_parse_contextIcE",
+          "address": 108542496,
+          "bytes": 1036
+        },
+        {
+          "section": ".text._ZNSt8__format14__write_paddedINS_10_Sink_iterIcEEcEET_S3_St17basic_string_viewIT0_St11char_traitsIS5_EENS_6_AlignEmDi",
+          "address": 108543552,
+          "bytes": 3132
+        },
+        {
+          "section": ".text._ZNSt8__format22__write_padded_as_specIcNS_10_Sink_iterIcEEEET0_St17basic_string_viewINSt13type_identityIT_E4typeESt11char_traitsIS8_EEmRSt20basic_format_contextIS3_S6_ERKNS_5_SpecIS6_EENS_6_AlignE",
+          "address": 108546688,
+          "bytes": 504
+        },
+        {
+          "section": ".text._ZNKSt9formatterIPKvcE6formatINSt8__format10_Sink_iterIcEEEENSt20basic_format_contextIT_cE8iteratorES1_RS9_",
+          "address": 108547200,
+          "bytes": 976
+        },
+        {
+          "section": ".text._ZNKSt8__format5_SpecIcE16_M_get_precisionISt20basic_format_contextINS_10_Sink_iterIcEEcEEEmRT_",
+          "address": 108548192,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZSt14__add_groupingIcEPT_S1_S0_PKcmPKS0_S5_",
+          "address": 108548480,
+          "bytes": 372
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE13_M_format_intINS_10_Sink_iterIcEEEENSt20basic_format_contextIT_cE8iteratorESt17basic_string_viewIcSt11char_traitsIcEEmRS7_",
+          "address": 108548864,
+          "bytes": 1068
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatIhNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": 108549952,
+          "bytes": 1024
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatINS_10_Sink_iterIcEEEENSt20basic_format_contextIT_cE8iteratorEbRS7_",
+          "address": 108550976,
+          "bytes": 788
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatIiNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": 108551776,
+          "bytes": 1444
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatIjNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": 108553248,
+          "bytes": 1200
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatIxNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": 108554464,
+          "bytes": 1608
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatIyNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": 108556096,
+          "bytes": 1400
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatInNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": 108557504,
+          "bytes": 1620
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatIoNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": 108559136,
+          "bytes": 1360
+        },
+        {
+          "section": ".text._ZNKSt8__format14__formatter_fpIcE11_M_localizeB5cxx11ESt17basic_string_viewIcSt11char_traitsIcEEcRKSt6locale.isra.0",
+          "address": 108560512,
+          "bytes": 652
+        },
+        {
+          "section": ".text._ZNKSt8__format14__formatter_fpIcE6formatIeNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": 108561184,
+          "bytes": 2892
+        },
+        {
+          "section": ".text._ZNKSt8__format14__formatter_fpIcE6formatIdNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": 108564096,
+          "bytes": 2776
+        },
+        {
+          "section": ".text._ZNKSt8__format14__formatter_fpIcE6formatIfNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": 108566880,
+          "bytes": 2776
+        },
+        {
+          "section": ".text._ZNSt8__format18__write_escape_seqINS_10_Sink_iterIcEEcEET_S3_jSt17basic_string_viewIT0_St11char_traitsIS5_EE",
+          "address": 108569664,
+          "bytes": 636
+        },
+        {
+          "section": ".text._ZNSt8__format20__write_escaped_charINS_10_Sink_iterIcEEcEET_S3_T0_",
+          "address": 108570304,
+          "bytes": 596
+        },
+        {
+          "section": ".text._ZNSt8__format23__write_escaped_unicodeIcNS_10_Sink_iterIcEEEET0_S3_St17basic_string_viewIT_St11char_traitsIS5_EENS_10_Term_charE",
+          "address": 108570912,
+          "bytes": 1248
+        },
+        {
+          "section": ".text._ZNSt8__format15__write_escapedIcNS_10_Sink_iterIcEEEET0_S3_St17basic_string_viewIT_St11char_traitsIS5_EENS_10_Term_charE",
+          "address": 108572160,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZZNSt8__format19_Formatting_scannerINS_10_Sink_iterIcEEcE13_M_format_argEmENKUlRT_E_clIcEEDaS5_",
+          "address": 108572384,
+          "bytes": 448
+        },
+        {
+          "section": ".text._ZNKSt9__unicode9__v16_0_022_Grapheme_cluster_viewISt17basic_string_viewIcSt11char_traitsIcEEE9_Iterator11_M_is_breakENS0_13_Gcb_propertyES8_NS_13_Utf_iteratorIcDiPKcSB_NS_5_ReplEEE",
+          "address": 108572832,
+          "bytes": 912
+        },
+        {
+          "section": ".text._ZNSt9__unicode9__v16_0_022_Grapheme_cluster_viewISt17basic_string_viewIcSt11char_traitsIcEEE9_IteratorppEv",
+          "address": 108573760,
+          "bytes": 784
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_strIcE6formatINS_10_Sink_iterIcEEEET_St17basic_string_viewIcSt11char_traitsIcEERSt20basic_format_contextIS5_cE",
+          "address": 108574560,
+          "bytes": 3480
+        },
+        {
+          "section": ".text._ZNSt16basic_format_argISt20basic_format_contextINSt8__format10_Sink_iterIcEEcEE8_M_visitIZNS1_19_Formatting_scannerIS3_cE13_M_format_argEmEUlRT_E_EEDcOS9_NS1_6_Arg_tE",
+          "address": 108578048,
+          "bytes": 1196
+        },
+        {
+          "section": ".text._ZNSt8__format19_Formatting_scannerINS_10_Sink_iterIcEEcE13_M_format_argEm",
+          "address": 108579264,
+          "bytes": 220
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE",
+          "address": 673888,
+          "bytes": 440
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE",
+          "address": 655488,
+          "bytes": 700
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2698/libvideocore-full-t2698.a(src__video_core__amdgpu__liverpool.cpp.o)",
+      "sha256": "86b0089f961bfcf0b5977a9dd4991895093b906a5be2d7b3eed88e6fc6a9649c",
+      "linked_sha256": "9b8bc6bd38e2af8168f0a87b6d1ec65a4be3da2d03cb1faa3e38ad8a2ce8998a",
+      "spans": [
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_EUlvE0_ED2Ev",
+          "address": 108649088,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZZZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_ENKUlvE0_clEvENKUlPvmjE_clES9_mjEUlvE_ED2Ev",
+          "address": 108649120,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt5mutexSaIvELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": 108649152,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt5mutexSaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": 108649184,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt5mutexSaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": 108649216,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZZZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_ENKUlvE0_clEvENKUlPvmjE_clES9_mjEUlvE_ED0Ev",
+          "address": 108649248,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_EUlvE0_ED0Ev",
+          "address": 108649280,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt5mutexSaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": 108649312,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool17ProcessSubmitDoneEPNS0_47_ZN6AmdGpu9Liverpool17ProcessSubmitDoneEv.FrameE.actor",
+          "address": 108649344,
+          "bytes": 152
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool17ProcessSubmitDoneEPNS0_47_ZN6AmdGpu9Liverpool17ProcessSubmitDoneEv.FrameE.destroy",
+          "address": 108649504,
+          "bytes": 16
+        },
+        {
+          "section": ".text.__tcf_ZZNSt8__detail18__waiter_pool_base6_S_forEPKvE3__w",
+          "address": 108649536,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZZZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_ENKUlvE0_clEvENKUlPvmjE_clES9_mjEUlvE_EclEv",
+          "address": 108649600,
+          "bytes": 12
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceISt5mutexSaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": 108649632,
+          "bytes": 112
+        },
+        {
+          "section": ".text._ZN2T89GuestCastIPbEET_m.part.0",
+          "address": 108649760,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZNSt5dequeISt8functionIFvN8Platform11InterruptIdEEESaIS4_EE19_M_destroy_data_auxESt15_Deque_iteratorIS4_RS4_PS4_ESA_.isra.0",
+          "address": 108649888,
+          "bytes": 316
+        },
+        {
+          "section": ".text._ZNSt13stop_callbackIZNSt3_V222condition_variable_any4waitISt11unique_lockISt5mutexEZN6AmdGpu9Liverpool7ProcessESt10stop_tokenEUlvE_EEbRT_S8_T0_EUlvE_E8_Cb_impl10_S_executeEPNS8_8_Stop_cbE",
+          "address": 108650208,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJSt11_Bind_frontIMN6AmdGpu9LiverpoolEFvSt10stop_tokenEJPS5_EES6_EEEEED2Ev",
+          "address": 108650272,
+          "bytes": 84
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJSt11_Bind_frontIMN6AmdGpu9LiverpoolEFvSt10stop_tokenEJPS5_EES6_EEEEED0Ev",
+          "address": 108650368,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_EUlvE_EclEv",
+          "address": 108650496,
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN4Core13MemoryManager15TryWriteBackingEPvPKvm.isra.0",
+          "address": 108650720,
+          "bytes": 348
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJSt11_Bind_frontIMN6AmdGpu9LiverpoolEFvSt10stop_tokenEJPS5_EES6_EEEEE6_M_runEv",
+          "address": 108651072,
+          "bytes": 136
+        },
+        {
+          "section": ".text._ZN12Candidate11511DestinationIZNS_L16CheckDestinationEPKcmmEUlmmE_ZNS_L16CheckDestinationES2_mmEUlmmE0_EEbmmOT_OT0_.isra.0",
+          "address": 108651232,
+          "bytes": 256
+        },
+        {
+          "section": ".text._ZNK6AmdGpu18PM4CmdMemSemaphore6SignalEv",
+          "address": 108651488,
+          "bytes": 164
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool17ProcessSubmitDoneEv",
+          "address": 108651680,
+          "bytes": 92
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_EUlvE_ED2Ev",
+          "address": 108651776,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZNSt3_V222condition_variable_anyD2Ev",
+          "address": 108651904,
+          "bytes": 144
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_EUlvE_ED0Ev",
+          "address": 108652064,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZN6Common10SlotVectorIN6AmdGpu9Liverpool12AscQueueInfoEED2Ev",
+          "address": 108652256,
+          "bytes": 104
+        },
+        {
+          "section": ".text._ZNSt5dequeIN6Common14UniqueFunctionIvJEEESaIS2_EED2Ev",
+          "address": 108652384,
+          "bytes": 360
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool15ProcessCommandsEv",
+          "address": 108652768,
+          "bytes": 264
+        },
+        {
+          "section": ".text._ZNSt11_Deque_baseISt8functionIFvN8Platform11InterruptIdEEESaIS4_EED2Ev",
+          "address": 108653056,
+          "bytes": 104
+        },
+        {
+          "section": ".text._ZNSt10_HashtableIN8Platform11InterruptIdESt4pairIKS1_NS0_13IrqController10IrqContextEESaIS6_ENSt8__detail10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS8_18_Mod_range_hashingENS8_20_Default_ranged_hashENS8_20_Prime_rehash_policyENS8_17_Hashtable_traitsILb0ELb0ELb1EEEED2Ev",
+          "address": 108653184,
+          "bytes": 248
+        },
+        {
+          "section": ".text._ZNSt11_Deque_baseINSt7__n486116coroutine_handleIN6AmdGpu9Liverpool4Task12promise_typeEEESaIS6_EED2Ev",
+          "address": 108653440,
+          "bytes": 104
+        },
+        {
+          "section": ".text._ZN6AmdGpu9LiverpoolD2Ev",
+          "address": 108653568,
+          "bytes": 1156
+        },
+        {
+          "section": ".text._ZNSt10shared_ptrISt18counting_semaphoreILl1EEEC2ISaIvEJiEEESt20_Sp_alloc_shared_tagIT_EDpOT0_",
+          "address": 108654752,
+          "bytes": 76
+        },
+        {
+          "section": ".text._ZNSt10_HashtableIN8Platform11InterruptIdESt4pairIKS1_NS0_13IrqController10IrqContextEESaIS6_ENSt8__detail10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS8_18_Mod_range_hashingENS8_20_Default_ranged_hashENS8_20_Prime_rehash_policyENS8_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev",
+          "address": 108654848,
+          "bytes": 184
+        },
+        {
+          "section": ".text._ZNSt10_HashtableIN8Platform11InterruptIdESt4pairIKS1_NS0_13IrqController10IrqContextEESaIS6_ENSt8__detail10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS8_18_Mod_range_hashingENS8_20_Default_ranged_hashENS8_20_Prime_rehash_policyENS8_17_Hashtable_traitsILb0ELb0ELb1EEEE21_M_insert_unique_nodeEmmPNS8_10_Hash_nodeIS6_Lb0EEEm",
+          "address": 108655040,
+          "bytes": 436
+        },
+        {
+          "section": ".text._ZN6Vulkan9Scheduler22DeferPriorityOperationEON6Common14UniqueFunctionIvJEEE",
+          "address": 108655488,
+          "bytes": 420
+        },
+        {
+          "section": ".text._ZN6Common10SlotVectorIN6AmdGpu9Liverpool12AscQueueInfoEE7ReserveEm",
+          "address": 108655936,
+          "bytes": 472
+        },
+        {
+          "section": ".text._ZN6AmdGpu9LiverpoolC2Ev",
+          "address": 108656416,
+          "bytes": 1208
+        },
+        {
+          "section": ".text._ZNSt5dequeINSt7__n486116coroutine_handleIN6AmdGpu9Liverpool4Task12promise_typeEEESaIS6_EE17_M_reallocate_mapEmb",
+          "address": 108657632,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZNSt5dequeINSt7__n486116coroutine_handleIN6AmdGpu9Liverpool4Task12promise_typeEEESaIS6_EE12emplace_backIJRS6_EEESA_DpOT_.isra.0",
+          "address": 108658048,
+          "bytes": 268
+        },
+        {
+          "section": ".text._ZZZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES3_ENKUlvE0_clEvENKUlPvmjE_clES5_mj",
+          "address": 108658336,
+          "bytes": 852
+        },
+        {
+          "section": ".text._ZN6spdlog6logger16log_with_format_IJRKPKcSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS8_SaIcEEES3_iS3_jjEEEvRKNS_10source_locENS_5levelERKN3fmt3v127fstringIJDpT_EE1tEDpOSL_.isra.0",
+          "address": 108659200,
+          "bytes": 500
+        },
+        {
+          "section": ".text._ZN6spdlog6logger3logIJRKPKcSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS8_SaIcEEES3_iS3_jjEEEvNS_5levelEN3fmt3v127fstringIJDpT_EE1tEDpOSI_",
+          "address": 108659712,
+          "bytes": 164
+        },
+        {
+          "section": ".text._ZN6spdlog6logger16log_with_format_IJRKPKcSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS8_SaIcEEES3_iS3_jRKjEEEvRKNS_10source_locENS_5levelERKN3fmt3v127fstringIJDpT_EE1tEDpOSN_.isra.0",
+          "address": 108659904,
+          "bytes": 500
+        },
+        {
+          "section": ".text._ZN6AmdGpuL10NextPacketESt4spanIKjLm18446744073709551615EEm",
+          "address": 108660416,
+          "bytes": 668
+        },
+        {
+          "section": ".text.unlikely._ZN6AmdGpu9Liverpool4Task12promise_type19unhandled_exceptionEv.isra.0",
+          "address": 2308,
+          "bytes": 564
+        },
+        {
+          "section": ".text._ZN8Platform13IrqController6SignalENS_11InterruptIdE",
+          "address": 108661088,
+          "bytes": 1420
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool7ProcessESt10stop_token",
+          "address": 108662528,
+          "bytes": 2508
+        },
+        {
+          "section": ".text._ZN6spdlog6logger16log_with_format_IJRKPKcSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS8_SaIcEEES3_iS3_EEEvRKNS_10source_locENS_5levelERKN3fmt3v127fstringIJDpT_EE1tEDpOSL_.isra.0",
+          "address": 108665056,
+          "bytes": 484
+        },
+        {
+          "section": ".text._ZNK6AmdGpu16PM4CmdEventWrite7AddressIPmEET_v",
+          "address": 108665568,
+          "bytes": 596
+        },
+        {
+          "section": ".text._ZNK6AmdGpu16PM4CmdWaitRegMem4TestESt4spanIKjLm18446744073709551615EE.isra.0",
+          "address": 108666176,
+          "bytes": 772
+        },
+        {
+          "section": ".text._ZNK6AmdGpu13PM4CmdSetBase7AddressImEET_v",
+          "address": 108666976,
+          "bytes": 396
+        },
+        {
+          "section": ".text._ZNK6AmdGpu19PM4CmdEventWriteEop11SignalFenceIZZNS_9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES5_ENKUlvE0_clEvEUlPvmjE_ZZNS2_15ProcessGraphicsES5_S5_ENKS6_clEvEUlvE_EEvOT_OT0_.isra.0",
+          "address": 108667392,
+          "bytes": 1408
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_EUlvE0_EclEv",
+          "address": 108668800,
+          "bytes": 48
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool14CopyCmdBuffersESt4spanIKjLm18446744073709551615EES3_",
+          "address": 108668864,
+          "bytes": 1136
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool15ProcessCeUpdateEPNS0_78_ZN6AmdGpu9Liverpool15ProcessCeUpdateESt4spanIKjLm18446744073709551615EE.FrameE.actor",
+          "address": 108670016,
+          "bytes": 1724
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool15ProcessCeUpdateESt4spanIKjLm18446744073709551615EE",
+          "address": 108671744,
+          "bytes": 240
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool15ProcessGraphicsEPNS0_81_ZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES3_.FrameE.actor",
+          "address": 108672000,
+          "bytes": 14896
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES3_",
+          "address": 108686912,
+          "bytes": 264
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool14SubmitOwnedGfxESt4spanIKSt4pairIS1_IKjLm18446744073709551615EES4_ELm18446744073709551615EERb",
+          "address": 108687200,
+          "bytes": 1036
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool10SubmitDoneEv",
+          "address": 108688256,
+          "bytes": 32
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool9SubmitGfxESt4spanIKjLm18446744073709551615EES3_",
+          "address": 108688288,
+          "bytes": 280
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool15ProcessGraphicsEPNS0_81_ZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES3_.FrameE.destroy",
+          "address": 108688576,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZN6AmdGpu9Liverpool15ProcessCeUpdateEPNS0_78_ZN6AmdGpu9Liverpool15ProcessCeUpdateESt4spanIKjLm18446744073709551615EE.FrameE.destroy",
+          "address": 108688608,
+          "bytes": 16
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I_t419_eop_finishes",
+          "address": 674656,
+          "bytes": 212
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D_t419_eop_finishes",
+          "address": 656832,
+          "bytes": 376
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2698/libvideocore-full-t2698.a(src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o)",
+      "sha256": "5ec34d10f4ec5dc45e066a8182d9641f21edc4b4b6302b276f1f679dad0a78ec",
+      "linked_sha256": "98ca1eccdfd1d69e1648c7465fd73d0e5f3c5064554648e38a515e14dc9353cc",
+      "spans": [
+        {
+          "section": ".text._ZN6Vulkan15ComputePipelineD2Ev",
+          "address": 108699680,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZN6Vulkan15ComputePipelineD0Ev",
+          "address": 108699712,
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0",
+          "address": 108699776,
+          "bytes": 212
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN2vk26DescriptorSetLayoutBindingENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JS3_EEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 108700000,
+          "bytes": 464
+        },
+        {
+          "section": ".text._ZSt6formatIJRjEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt19basic_format_stringIcJDpNSt13type_identityIT_E4typeEEEDpOS9_.isra.0",
+          "address": 108700480,
+          "bytes": 48
+        },
+        {
+          "section": ".text._ZN6Vulkan17BufferBindingPlanIN6Shader4InfoEEC2ESt4spanIKPKS2_Lm18446744073709551615EE",
+          "address": 108700544,
+          "bytes": 868
+        },
+        {
+          "section": ".text._ZN6spdlog6logger16log_with_format_IJRKPKcSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS8_SaIcEEES3_iS3_SD_EEEvRKNS_10source_locENS_5levelERKN3fmt3v127fstringIJDpT_EE1tEDpOSL_.isra.0",
+          "address": 108701440,
+          "bytes": 500
+        },
+        {
+          "section": ".text._ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb",
+          "address": 108701952,
+          "bytes": 13392
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I__ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb",
+          "address": 674944,
+          "bytes": 20
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D__ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb",
+          "address": 657472,
+          "bytes": 120
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2698/libvideocore-full-t2698.a(src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o)",
+      "sha256": "aef7f9330f8802863bda6e92cb190da35e1a9124e6e31e4c1e403d506867139e",
+      "linked_sha256": "52d76f12f823604f35f1ba7e1a11e0a0494a0970af42274102c1507273050233",
+      "spans": [
+        {
+          "section": ".text._ZN6Vulkan16GraphicsPipelineD2Ev",
+          "address": 108881440,
+          "bytes": 80
+        },
+        {
+          "section": ".text._ZN6Vulkan16GraphicsPipelineD0Ev",
+          "address": 108881536,
+          "bytes": 112
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0",
+          "address": 108881664,
+          "bytes": 212
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN2vk26DescriptorSetLayoutBindingENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JS3_EEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 108881888,
+          "bytes": 464
+        },
+        {
+          "section": ".text._ZNK6Vulkan16GraphicsPipeline15GetVertexInputsIN2vk31VertexInputAttributeDescriptionENS2_29VertexInputBindingDescriptionEEEvRN5boost9container13static_vectorIT_Lm32EvEERNS7_IT0_Lm32EvEERNS7_INS2_36VertexInputBindingDivisorDescriptionELm32EvEERNS7_IN6AmdGpu6BufferELm32EvEEjj",
+          "address": 108882368,
+          "bytes": 528
+        },
+        {
+          "section": ".text._ZNK6Vulkan16GraphicsPipeline15GetVertexInputsIN2vk35VertexInputAttributeDescription2EXTENS2_33VertexInputBindingDescription2EXTEEEvRN5boost9container13static_vectorIT_Lm32EvEERNS7_IT0_Lm32EvEERNS7_INS2_36VertexInputBindingDivisorDescriptionELm32EvEERNS7_IN6AmdGpu6BufferELm32EvEEjj",
+          "address": 108882912,
+          "bytes": 496
+        },
+        {
+          "section": ".text._ZNSt10shared_ptrIN6spdlog6loggerEED2Ev",
+          "address": 108883424,
+          "bytes": 104
+        },
+        {
+          "section": ".text._ZSt6formatIJRjEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt19basic_format_stringIcJDpNSt13type_identityIT_E4typeEEEDpOS9_.isra.0",
+          "address": 108883552,
+          "bytes": 48
+        },
+        {
+          "section": ".text._ZN6spdlog6logger16log_with_format_IJRKPKcSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS8_SaIcEEES3_iS3_SD_EEEvRKNS_10source_locENS_5levelERKN3fmt3v127fstringIJDpT_EE1tEDpOSL_.isra.0",
+          "address": 108883616,
+          "bytes": 500
+        },
+        {
+          "section": ".text._ZN6Vulkan13SetObjectNameIN2vk8PipelineEEEvNS1_6DeviceERKT_St17basic_string_viewIcSt11char_traitsIcEE.isra.0",
+          "address": 108884128,
+          "bytes": 2316
+        },
+        {
+          "section": ".text._ZN6Vulkan13SetObjectNameIN2vk14PipelineLayoutEEEvNS1_6DeviceERKT_St17basic_string_viewIcSt11char_traitsIcEE.isra.0",
+          "address": 108886464,
+          "bytes": 2316
+        },
+        {
+          "section": ".text._ZN6spdlog6logger16log_with_format_IJRKPKcSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS8_SaIcEEES3_iS3_EEEvRKNS_10source_locENS_5levelERKN3fmt3v127fstringIJDpT_EE1tEDpOSL_.isra.0",
+          "address": 108888800,
+          "bytes": 484
+        },
+        {
+          "section": ".text._ZN6Vulkan16GraphicsPipeline18BuildDescSetLayoutEb",
+          "address": 108889312,
+          "bytes": 3936
+        },
+        {
+          "section": ".text._ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb",
+          "address": 108893248,
+          "bytes": 16136
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I__ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb",
+          "address": 675328,
+          "bytes": 20
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D__ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb",
+          "address": 658560,
+          "bytes": 120
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2698/libvideocore-full-t2698.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)",
+      "sha256": "55d8c90f4b0161ffc0620ad930fcf8d7652d578c37b9063f8e662f47ed8ff5bc",
+      "linked_sha256": "04c1ccacaace9c9bcf065cac13067d838ec2087d6cf29abc578d94f5d195469d",
+      "spans": [
+        {
+          "section": ".text._ZZN6Vulkan10RasterizerC4ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolEENUlPS0_mmE1_4_FUNES9_mm",
+          "address": 108981152,
+          "bytes": 12
+        },
+        {
+          "section": ".text._ZZN6Vulkan10RasterizerC4ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolEENUlPKvE_4_FUNESA_",
+          "address": 108981184,
+          "bytes": 44
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFmvEZN12Candidate11511PreparationC4IN6Vulkan9SchedulerEEERT_EUlvE_E9_M_invokeERKSt9_Any_data",
+          "address": 108981248,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZZN6Vulkan10RasterizerC4ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolEENUlPS0_mmE0_4_FUNES9_mm",
+          "address": 108981280,
+          "bytes": 92
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFmvEZN12Candidate11511PreparationC4IN6Vulkan9SchedulerEEERT_EUlvE_E10_M_managerERSt9_Any_dataRKSA_St18_Manager_operation",
+          "address": 108981376,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZN4Core13MemoryManager16CopySparseMemoryEmPhm.isra.0",
+          "address": 108981440,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEES4_St9_IdentityIS4_ENS1_19exclusive_less_thanIS4_EESaIS4_EE8_M_eraseEPSt13_Rb_tree_nodeIS4_E.isra.0",
+          "address": 108981856,
+          "bytes": 384
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIiSt4pairIKiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt10_Select1stIS8_ESt4lessIiESaIS8_EE8_M_eraseEPSt13_Rb_tree_nodeIS8_E.isra.0",
+          "address": 108982240,
+          "bytes": 640
+        },
+        {
+          "section": ".text._ZN6Vulkan16SubmitDrawConfig4LoadESt17basic_string_viewIcSt11char_traitsIcEE",
+          "address": 108982880,
+          "bytes": 548
+        },
+        {
+          "section": ".text._ZN5T128511PreparationD2Ev",
+          "address": 108983456,
+          "bytes": 144
+        },
+        {
+          "section": ".text._ZN4T6338ViewportEjffffiijj",
+          "address": 108983616,
+          "bytes": 508
+        },
+        {
+          "section": ".text._ZN4T6336CommitEv",
+          "address": 108984128,
+          "bytes": 780
+        },
+        {
+          "section": ".text._ZN11Blackbox1163UseEmmmRm",
+          "address": 108984928,
+          "bytes": 456
+        },
+        {
+          "section": ".text._ZN6Common16SharedFirstMutex6unlockEv",
+          "address": 108985408,
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIjNS0_22small_vector_allocatorIjNS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS5_JjEEEEENS0_12vec_iteratorIPjLb0EEESC_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 108985472,
+          "bytes": 420
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN2vk20BufferMemoryBarrier2ENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JRS3_EEEEENS0_12vec_iteratorIPS3_Lb0EEESF_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 108985920,
+          "bytes": 488
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIjNS0_22small_vector_allocatorIjNS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS5_JRKjEEEEENS0_12vec_iteratorIPjLb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 108986432,
+          "bytes": 420
+        },
+        {
+          "section": ".text._ZN9VideoCore12DirtyScannerD2Ev",
+          "address": 108986880,
+          "bytes": 208
+        },
+        {
+          "section": ".text._ZN6Vulkan10RasterizerD2Ev",
+          "address": 108987104,
+          "bytes": 376
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer6CpSyncEv",
+          "address": 108987488,
+          "bytes": 128
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer5FlushEv",
+          "address": 108987616,
+          "bytes": 88
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer6FinishEv",
+          "address": 108987712,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNK6Vulkan10Rasterizer24UpdateColorBlendingStateEPKNS_16GraphicsPipelineE",
+          "address": 108987744,
+          "bytes": 216
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer16ScopeMarkerBeginERKSt17basic_string_viewIcSt11char_traitsIcEEb",
+          "address": 108987968,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer14ScopeMarkerEndEb",
+          "address": 108988000,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer23ScopedMarkerInsertColorERKSt17basic_string_viewIcSt11char_traitsIcEEjb",
+          "address": 108988032,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN12Candidate11511PreparationD2Ev",
+          "address": 108988064,
+          "bytes": 384
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer21ProcessDownloadImagesEv",
+          "address": 108988448,
+          "bytes": 568
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer10FillBufferEmjjb",
+          "address": 108989024,
+          "bytes": 568
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer10CopyBufferEmmjbb",
+          "address": 108989600,
+          "bytes": 568
+        },
+        {
+          "section": ".text._ZN6Common9SingletonINS_7ElfInfoEE8InstanceEv",
+          "address": 108990176,
+          "bytes": 436
+        },
+        {
+          "section": ".text._ZN11Blackbox1167CaptureISt6vectorIN2vk18WriteDescriptorSetESaIS3_EEN6Shader8PushDataEEEvmmNS2_8PipelineEmRKT_RKT0_bmmmNS2_6BufferEmmb",
+          "address": 108990624,
+          "bytes": 3016
+        },
+        {
+          "section": ".text._ZN12Candidate11513AfterDispatchIN2vk13CommandBufferEEEvT_",
+          "address": 108993664,
+          "bytes": 140
+        },
+        {
+          "section": ".text._ZN5boost3icl8containsINS0_12interval_setImSt4lessNS0_17discrete_intervalImS3_EESaEEEENS_9enable_ifINS0_15is_interval_setIT_EEbE4typeERKS9_RKNS9_12segment_typeE",
+          "address": 108993824,
+          "bytes": 736
+        },
+        {
+          "section": ".text._ZN5boost3icl9segmental9join_leftINS0_12interval_setImSt4lessNS0_17discrete_intervalImS4_EESaEEEENT_8iteratorERS8_RS9_.isra.0",
+          "address": 108994560,
+          "bytes": 252
+        },
+        {
+          "section": ".text._ZN6Common7ElfInfoD2Ev",
+          "address": 108994816,
+          "bytes": 340
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer8IsMappedEmm.part.0",
+          "address": 108995168,
+          "bytes": 368
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer16InvalidateMemoryEmm",
+          "address": 108995552,
+          "bytes": 928
+        },
+        {
+          "section": ".text._ZZN6Vulkan10RasterizerC4ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolEENUlPS0_mmE_4_FUNES9_mm",
+          "address": 108996480,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt3setIN5boost3icl17discrete_intervalImSt4lessEENS1_19exclusive_less_thanIS4_EESaIS4_EE6insertERKS4_",
+          "address": 108996512,
+          "bytes": 404
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEES4_St9_IdentityIS4_ENS1_19exclusive_less_thanIS4_EESaIS4_EE12_M_erase_auxESt23_Rb_tree_const_iteratorIS4_ESC_",
+          "address": 108996928,
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZN5boost3icl9segmental10join_underINS0_12interval_setImSt4lessNS0_17discrete_intervalImS4_EESaEEEENT_8iteratorERS8_RKNS8_10value_typeES9_",
+          "address": 108997120,
+          "bytes": 824
+        },
+        {
+          "section": ".text._ZN5boost3icl9segmental10join_rightINS0_12interval_setImSt4lessNS0_17discrete_intervalImS4_EESaEEEENT_8iteratorERS8_RS9_",
+          "address": 108997952,
+          "bytes": 240
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer9MapMemoryEmm",
+          "address": 108998208,
+          "bytes": 472
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer18EliminateFastClearEv",
+          "address": 108998688,
+          "bytes": 1108
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer8OnSubmitEv",
+          "address": 108999808,
+          "bytes": 1392
+        },
+        {
+          "section": ".text._ZNK6Shader4Info6PushUdERNS_7Backend8BindingsERNS_8PushDataE",
+          "address": 109001216,
+          "bytes": 948
+        },
+        {
+          "section": ".text._ZN6spdlog6logger16log_with_format_IJRKPKcSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS8_SaIcEEES3_iS3_EEEvRKNS_10source_locENS_5levelERKN3fmt3v127fstringIJDpT_EE1tEDpOSL_.isra.0",
+          "address": 109002176,
+          "bytes": 484
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer15ReadDataFromGdsEj",
+          "address": 109002688,
+          "bytes": 1852
+        },
+        {
+          "section": ".text._ZNK6Vulkan10Rasterizer23UpdateDepthStencilStateEv",
+          "address": 109004544,
+          "bytes": 1936
+        },
+        {
+          "section": ".text._ZNK6Vulkan10Rasterizer20UpdatePrimitiveStateEb",
+          "address": 109006496,
+          "bytes": 728
+        },
+        {
+          "section": ".text._ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE",
+          "address": 109007232,
+          "bytes": 1384
+        },
+        {
+          "section": ".text._ZNK6Shader14BufferResource8GetSharpINS_4InfoEEEN6AmdGpu6BufferERKT_",
+          "address": 109008640,
+          "bytes": 448
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer18IsComputeMetaClearEPKNS_8PipelineE",
+          "address": 109009088,
+          "bytes": 516
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer18IsComputeImageCopyEPKNS_8PipelineE",
+          "address": 109009632,
+          "bytes": 704
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer19IsComputeImageClearEPKNS_8PipelineE",
+          "address": 109010336,
+          "bytes": 688
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer18PrepareRenderStateEPKNS_16GraphicsPipelineE",
+          "address": 109011040,
+          "bytes": 1068
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer11BindBuffersERKN6Shader4InfoESt4spanIKNS_22BufferBindingOperationELm18446744073709551615EERNS1_7Backend8BindingsERNS1_8PushDataE",
+          "address": 109012128,
+          "bytes": 3688
+        },
+        {
+          "section": ".text._ZNK6Vulkan10Rasterizer26UpdateViewportScissorStateEv",
+          "address": 109015840,
+          "bytes": 1948
+        },
+        {
+          "section": ".text._ZNK6Vulkan10Rasterizer18UpdateDynamicStateEPKNS_16GraphicsPipelineEb",
+          "address": 109017792,
+          "bytes": 160
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer12BindTexturesERKN6Shader4InfoERNS1_7Backend8BindingsE",
+          "address": 109017952,
+          "bytes": 4528
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer13BindResourcesEPKNS_8PipelineE",
+          "address": 109022496,
+          "bytes": 2316
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer14DispatchDirectEv",
+          "address": 109024832,
+          "bytes": 1336
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer16DispatchIndirectEmjj",
+          "address": 109026176,
+          "bytes": 1536
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer14BeginRenderingEPKNS_16GraphicsPipelineE",
+          "address": 109027712,
+          "bytes": 3228
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer7ResolveEv",
+          "address": 109030944,
+          "bytes": 804
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer16DepthStencilCopyEbb",
+          "address": 109031776,
+          "bytes": 1296
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer10FilterDrawEv",
+          "address": 109033088,
+          "bytes": 324
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer12DrawIndirectEbmjjjm",
+          "address": 109033440,
+          "bytes": 2352
+        },
+        {
+          "section": ".text._ZN6Vulkan10Rasterizer4DrawEbj",
+          "address": 109035808,
+          "bytes": 1524
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE",
+          "address": 675424,
+          "bytes": 212
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE",
+          "address": 658944,
+          "bytes": 408
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2698/libvideocore-full-t2698.a(src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o)",
+      "sha256": "6a071cd481e2c688673e870f18856d2e3edb793d4f49b2e2a4876db6da8761d5",
+      "linked_sha256": "eb368ec57120faa3efc976b1051631e38e9eeddf530dc8e0d70532417763d5e3",
+      "spans": [
+        {
+          "section": ".text.__tcf_ZZNSt8__detail18__waiter_pool_base6_S_forEPKvE3__w",
+          "address": 109134432,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvOSt6vectorIhSaIhEEEZN6Vulkan13PipelineCache6WarmUpEvEUlS3_E_E10_M_managerERSt9_Any_dataRKS9_St18_Manager_operation",
+          "address": 109134496,
+          "bytes": 148
+        },
+        {
+          "section": ".text._ZNSt6vectorIN6Shader3Gcn15VertexAttributeESaIS2_EEaSERKS4_.isra.0",
+          "address": 109134656,
+          "bytes": 348
+        },
+        {
+          "section": ".text._ZNSt10stop_token13_Stop_state_t15_M_request_stopEv.isra.0",
+          "address": 109135008,
+          "bytes": 540
+        },
+        {
+          "section": ".text.__tcf_ZZN3tsl17detail_robin_hash10robin_hashISt4pairIN6Vulkan18ComputePipelineKeyESt10unique_ptrINS3_15ComputePipelineESt14default_deleteIS6_EEENS_9robin_mapIS4_S9_St4hashIS4_ESt8equal_toIS4_ESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSK_11ValueSelectESD_SF_SG_Lb0ESJ_E23static_empty_bucket_ptrEvE12empty_bucket",
+          "address": 109135552,
+          "bytes": 48
+        },
+        {
+          "section": ".text.__tcf_ZZN3tsl17detail_robin_hash10robin_hashISt4pairIN6Vulkan19GraphicsPipelineKeyESt10unique_ptrINS3_16GraphicsPipelineESt14default_deleteIS6_EEENS_9robin_mapIS4_S9_St4hashIS4_ESt8equal_toIS4_ESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSK_11ValueSelectESD_SF_SG_Lb0ESJ_E23static_empty_bucket_ptrEvE12empty_bucket",
+          "address": 109135616,
+          "bytes": 48
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIjSt4pairIKjS0_IN6Shader2IR9AttributeEjEESt10_Select1stIS6_ESt4lessIjESaIS6_EE8_M_eraseEPSt13_Rb_tree_nodeIS6_E.isra.0",
+          "address": 109135680,
+          "bytes": 384
+        },
+        {
+          "section": ".text._ZNKSt14default_deleteIN6Vulkan7ProgramEEclEPS1_.part.0",
+          "address": 109136064,
+          "bytes": 400
+        },
+        {
+          "section": ".text.__tcf_ZZN3tsl17detail_robin_hash10robin_hashISt4pairImSt10unique_ptrIN6Vulkan7ProgramESt14default_deleteIS5_EEENS_9robin_mapImS8_St4hashImESt8equal_toImESaIS9_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSJ_11ValueSelectESC_SE_SF_Lb0ESI_E23static_empty_bucket_ptrEvE12empty_bucket",
+          "address": 109136480,
+          "bytes": 448
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE14_M_replace_auxEmmmc.isra.0",
+          "address": 109136928,
+          "bytes": 596
+        },
+        {
+          "section": ".text._ZNK4T7918Progress4EmitEPKc",
+          "address": 109137536,
+          "bytes": 176
+        },
+        {
+          "section": ".text._ZN13Serialization7Archive7AdvanceEm",
+          "address": 109137728,
+          "bytes": 124
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Shader21SamplerSpecializationENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JEEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 109137856,
+          "bytes": 412
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Shader19FMaskSpecializationENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JEEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 109138272,
+          "bytes": 444
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Shader19ImageSpecializationENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JEEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 109138720,
+          "bytes": 460
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Shader20BufferSpecializationENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JEEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 109139200,
+          "bytes": 476
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Shader22VsAttribSpecializationENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JEEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 109139680,
+          "bytes": 476
+        },
+        {
+          "section": ".text._ZNK6Shader19FragmentRuntimeInfoeqERKS0_",
+          "address": 109140160,
+          "bytes": 452
+        },
+        {
+          "section": ".text._ZNK6Shader11RuntimeInfoeqERKS0_",
+          "address": 109140640,
+          "bytes": 980
+        },
+        {
+          "section": ".text._ZNK6Shader19StageSpecializationeqERKS0_",
+          "address": 109141632,
+          "bytes": 1168
+        },
+        {
+          "section": ".text._ZN6Shader19StageSpecializationC2EOS0_",
+          "address": 109142816,
+          "bytes": 824
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Vulkan7Program6ModuleENS0_22small_vector_allocatorIS4_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl32insert_value_initialized_n_proxyIS8_EEEENS0_12vec_iteratorIPS4_Lb0EEESF_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 109143648,
+          "bytes": 912
+        },
+        {
+          "section": ".text._ZN6Vulkan7Program12InsertPermutEN2vk12ShaderModuleEON6Shader19StageSpecializationEm",
+          "address": 109144576,
+          "bytes": 2692
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache4SyncEv",
+          "address": 109147296,
+          "bytes": 304
+        },
+        {
+          "section": ".text._ZNK6Shader3Gcn15FetchShaderData9SerializeERN13Serialization7ArchiveE",
+          "address": 109147616,
+          "bytes": 744
+        },
+        {
+          "section": ".text._ZNK6Shader4Info9SerializeERN13Serialization7ArchiveE",
+          "address": 109148384,
+          "bytes": 864
+        },
+        {
+          "section": ".text._ZN6Common9SingletonIN7Storage8DataBaseEE8InstanceEv",
+          "address": 109149248,
+          "bytes": 304
+        },
+        {
+          "section": ".text._ZNSt12_Vector_baseIN6Shader3Gcn15VertexAttributeESaIS2_EED2Ev",
+          "address": 109149568,
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZN13Serialization6Reader4ReadIN5boost9container12small_vectorIN6Shader22VsAttribSpecializationELm32EvvEEEEvRT_",
+          "address": 109149600,
+          "bytes": 460
+        },
+        {
+          "section": ".text._ZN13Serialization6Reader4ReadIN5boost9container12small_vectorIN6Shader20BufferSpecializationELm16EvvEEEEvRT_",
+          "address": 109150080,
+          "bytes": 460
+        },
+        {
+          "section": ".text._ZN13Serialization6Reader4ReadIN5boost9container12small_vectorIN6Shader19FMaskSpecializationELm8EvvEEEEvRT_",
+          "address": 109150560,
+          "bytes": 436
+        },
+        {
+          "section": ".text._ZN13Serialization6Reader4ReadIN5boost9container12small_vectorIN6Shader21SamplerSpecializationELm16EvvEEEEvRT_",
+          "address": 109151008,
+          "bytes": 424
+        },
+        {
+          "section": ".text._ZN13Serialization6Writer5WriteImEEvPKT_m",
+          "address": 109151456,
+          "bytes": 232
+        },
+        {
+          "section": ".text._ZNK6Shader19StageSpecialization9SerializeERN13Serialization7ArchiveE",
+          "address": 109151712,
+          "bytes": 1768
+        },
+        {
+          "section": ".text._ZNK6Vulkan16GraphicsPipeline20SerializationSupport9SerializeERN13Serialization7ArchiveE",
+          "address": 109153504,
+          "bytes": 996
+        },
+        {
+          "section": ".text._ZN13Serialization6Reader4ReadImEEvPT_m",
+          "address": 109154528,
+          "bytes": 216
+        },
+        {
+          "section": ".text._ZN13Serialization6Reader4ReadISt6vectorIjSaIjEEEEvRT_",
+          "address": 109154752,
+          "bytes": 552
+        },
+        {
+          "section": ".text._ZN6Vulkan16GraphicsPipeline20SerializationSupport11DeserializeERN13Serialization7ArchiveE",
+          "address": 109155328,
+          "bytes": 612
+        },
+        {
+          "section": ".text._ZN6Shader4Info11DeserializeERN13Serialization7ArchiveE",
+          "address": 109155968,
+          "bytes": 372
+        },
+        {
+          "section": ".text._ZN13Serialization6Reader4ReadIN5boost9container12small_vectorIN6Shader19ImageSpecializationELm16EvvEEEEvRT_",
+          "address": 109156352,
+          "bytes": 440
+        },
+        {
+          "section": ".text._ZN13Serialization6Reader4ReadISt6vectorIN6Shader3Gcn15VertexAttributeESaIS5_EEEEvRT_",
+          "address": 109156800,
+          "bytes": 632
+        },
+        {
+          "section": ".text._ZN6Shader3Gcn15FetchShaderData11DeserializeERN13Serialization7ArchiveE",
+          "address": 109157440,
+          "bytes": 644
+        },
+        {
+          "section": ".text._ZN6Shader19StageSpecialization11DeserializeERN13Serialization7ArchiveE",
+          "address": 109158112,
+          "bytes": 1400
+        },
+        {
+          "section": ".text._ZN13Serialization6Reader4ReadIjEEvPT_m",
+          "address": 109159520,
+          "bytes": 216
+        },
+        {
+          "section": ".text._ZN6Vulkan14LoadShaderMetaERN13Serialization7ArchiveERN6Shader4InfoERSt8optionalINS3_3Gcn15FetchShaderDataEERNS3_19StageSpecializationERm",
+          "address": 109159744,
+          "bytes": 512
+        },
+        {
+          "section": ".text._ZNSt22_Optional_payload_baseIKN6Shader3Gcn15FetchShaderDataEE8_M_resetEv",
+          "address": 109160256,
+          "bytes": 40
+        },
+        {
+          "section": ".text._ZN3tsl17detail_robin_hash10robin_hashISt4pairIN6Vulkan18ComputePipelineKeyESt10unique_ptrINS3_15ComputePipelineESt14default_deleteIS6_EEENS_9robin_mapIS4_S9_St4hashIS4_ESt8equal_toIS4_ESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSK_11ValueSelectESD_SF_SG_Lb0ESJ_E11rehash_implEm",
+          "address": 109160320,
+          "bytes": 1072
+        },
+        {
+          "section": ".text._ZN3tsl17detail_robin_hash10robin_hashISt4pairIN6Vulkan19GraphicsPipelineKeyESt10unique_ptrINS3_16GraphicsPipelineESt14default_deleteIS6_EEENS_9robin_mapIS4_S9_St4hashIS4_ESt8equal_toIS4_ESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSK_11ValueSelectESD_SF_SG_Lb0ESJ_E11rehash_implEm",
+          "address": 109161408,
+          "bytes": 1292
+        },
+        {
+          "section": ".text._ZNSt6vectorIN3tsl17detail_robin_hash12bucket_entryISt4pairImSt10unique_ptrIN6Vulkan7ProgramESt14default_deleteIS6_EEELb0EEESaISB_EED2Ev",
+          "address": 109162720,
+          "bytes": 488
+        },
+        {
+          "section": ".text._ZN3tsl17detail_robin_hash10robin_hashISt4pairImSt10unique_ptrIN6Vulkan7ProgramESt14default_deleteIS5_EEENS_9robin_mapImS8_St4hashImESt8equal_toImESaIS9_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSJ_11ValueSelectESC_SE_SF_Lb0ESI_E11rehash_implEm",
+          "address": 109163232,
+          "bytes": 1312
+        },
+        {
+          "section": ".text._ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE",
+          "address": 109164544,
+          "bytes": 512
+        },
+        {
+          "section": ".text._ZN6Vulkan20RegisterPipelineDataERKNS_19GraphicsPipelineKeyEmRNS_16GraphicsPipeline20SerializationSupportE",
+          "address": 109165056,
+          "bytes": 640
+        },
+        {
+          "section": ".text._ZN6Vulkan18RegisterShaderMetaERKN6Shader4InfoERKSt8optionalINS0_3Gcn15FetchShaderDataEERKNS0_19StageSpecializationEmm",
+          "address": 109165696,
+          "bytes": 568
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache17LoadPipelineStageERN13Serialization7ArchiveEm",
+          "address": 109166272,
+          "bytes": 3064
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache6WarmUpEv",
+          "address": 109169344,
+          "bytes": 5052
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache20LoadGraphicsPipelineERN13Serialization7ArchiveE",
+          "address": 109174400,
+          "bytes": 2616
+        },
+        {
+          "section": ".text._ZN6Vulkan20RegisterShaderBinaryEOSt6vectorIjSaIjEEmm",
+          "address": 109177024,
+          "bytes": 424
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache19LoadComputePipelineERN13Serialization7ArchiveE",
+          "address": 109177472,
+          "bytes": 1704
+        },
+        {
+          "section": ".text._ZZN6Vulkan13PipelineCache6WarmUpEvENKUlOSt6vectorIhSaIhEEE_clES4_",
+          "address": 109179200,
+          "bytes": 1176
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvOSt6vectorIhSaIhEEEZN6Vulkan13PipelineCache6WarmUpEvEUlS3_E_E9_M_invokeERKSt9_Any_dataS3_",
+          "address": 109180384,
+          "bytes": 8
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I__ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE",
+          "address": 675776,
+          "bytes": 20
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D__ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE",
+          "address": 659648,
+          "bytes": 312
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2698/libvideocore-full-t2698.a(src__video_core__renderer_vulkan__vk_shader_hle.cpp.o)",
+      "sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4",
+      "linked_sha256": "c0c3812efe9bd5056e5dab9f33923496f931c8f90e2281154ceaf56260748d39",
+      "spans": [
+        {
+          "section": ".text.__tcf_ZZN6VulkanL20ExecuteCopyShaderHLEERKN6Shader4InfoERKN6AmdGpu14ComputeProgramERNS_10RasterizerEE6copies",
+          "address": 109180416,
+          "bytes": 32
+        },
+        {
+          "section": ".text._ZN6spdlog6logger16log_with_format_IJRKPKcSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS8_SaIcEEES3_iS3_EEEvRKNS_10source_locENS_5levelERKN3fmt3v127fstringIJDpT_EE1tEDpOSL_.isra.0",
+          "address": 109180448,
+          "bytes": 484
+        },
+        {
+          "section": ".text._ZN6VulkanL20ExecuteCopyShaderHLEERKN6Shader4InfoERKN6AmdGpu14ComputeProgramERNS_10RasterizerE.isra.0",
+          "address": 109180960,
+          "bytes": 2948
+        },
+        {
+          "section": ".text._ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE",
+          "address": 109183936,
+          "bytes": 60
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE",
+          "address": 675808,
+          "bytes": 212
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE",
+          "address": 659968,
+          "bytes": 264
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2698/libvideocore-full-t2698.a(src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o)",
+      "sha256": "27dec733642243d5be6bbaaaef351f696cf21ba757330aec88a78bccbb50f341",
+      "linked_sha256": "06ed6f1b8eb7852f33d1d2e9eac7fb941ec85a61d6d156a7f0b9e4f0fa3e0b23",
+      "spans": [
+        {
+          "section": ".text._ZN6Vulkan8PipelineD2Ev",
+          "address": 109184000,
+          "bytes": 220
+        },
+        {
+          "section": ".text._ZN6Vulkan8PipelineD0Ev",
+          "address": 109184224,
+          "bytes": 32
+        },
+        {
+          "section": ".text._ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb",
+          "address": 109184256,
+          "bytes": 72
+        },
+        {
+          "section": ".text._ZNK6Vulkan8Pipeline13BindResourcesERSt6vectorIN2vk18WriteDescriptorSetESaIS3_EERKN5boost9container12small_vectorINS2_20BufferMemoryBarrier2ELm16EvvEERKN6Shader8PushDataE",
+          "address": 109184352,
+          "bytes": 584
+        },
+        {
+          "section": ".text._ZNK6Vulkan8Pipeline14GetDebugStringB5cxx11Ev",
+          "address": 109184960,
+          "bytes": 964
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb",
+          "address": 676032,
+          "bytes": 52
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb",
+          "address": 660256,
+          "bytes": 124
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2698/libvideocore-full-t2698.a(src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o)",
+      "sha256": "ab7d6442835521f9a2f4776013a226040f36d59fd2e9fa3972668cfd554f294c",
+      "linked_sha256": "9fedb216387fb180ca33bf844c55d154fed013cf9a232257457a6bb998011ca4",
+      "spans": [
+        {
+          "section": ".text._ZN6VulkanL10MapOutputsESt4spanISt5arrayIN6Shader6OutputELm4EELm3EERKN6AmdGpu15VsOutputControlE",
+          "address": 109185952,
+          "bytes": 492
+        },
+        {
+          "section": ".text.__tcf_ZZNSt8__detail18__waiter_pool_base6_S_forEPKvE3__w",
+          "address": 109186464,
+          "bytes": 64
+        },
+        {
+          "section": ".text.XXH3_hashLong_64b_default.constprop.0",
+          "address": 109186528,
+          "bytes": 564
+        },
+        {
+          "section": ".text._ZNSt10stop_token13_Stop_state_t15_M_request_stopEv.isra.0",
+          "address": 109187104,
+          "bytes": 540
+        },
+        {
+          "section": ".text.__tcf_ZZN3tsl17detail_robin_hash10robin_hashISt4pairIN2vk12ShaderModuleESt6vectorISt7variantIJN6Vulkan19GraphicsPipelineKeyENS7_18ComputePipelineKeyEEESaISA_EEENS_9robin_mapIS4_SC_St4hashIS4_ESt8equal_toIS4_ESaISD_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSN_11ValueSelectESG_SI_SJ_Lb0ESM_E23static_empty_bucket_ptrEvE12empty_bucket",
+          "address": 109187648,
+          "bytes": 48
+        },
+        {
+          "section": ".text.__tcf_ZZN3tsl17detail_robin_hash10robin_hashISt4pairIN6Vulkan19GraphicsPipelineKeyESt10unique_ptrINS3_16GraphicsPipelineESt14default_deleteIS6_EEENS_9robin_mapIS4_S9_St4hashIS4_ESt8equal_toIS4_ESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSK_11ValueSelectESD_SF_SG_Lb0ESJ_E23static_empty_bucket_ptrEvE12empty_bucket",
+          "address": 109187712,
+          "bytes": 48
+        },
+        {
+          "section": ".text.__tcf_ZZN3tsl17detail_robin_hash10robin_hashISt4pairIN6Vulkan18ComputePipelineKeyESt10unique_ptrINS3_15ComputePipelineESt14default_deleteIS6_EEENS_9robin_mapIS4_S9_St4hashIS4_ESt8equal_toIS4_ESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSK_11ValueSelectESD_SF_SG_Lb0ESJ_E23static_empty_bucket_ptrEvE12empty_bucket",
+          "address": 109187776,
+          "bytes": 48
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0",
+          "address": 109187840,
+          "bytes": 212
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIjSt4pairIKjS0_IN6Shader2IR9AttributeEjEESt10_Select1stIS6_ESt4lessIjESaIS6_EE8_M_eraseEPSt13_Rb_tree_nodeIS6_E.isra.0",
+          "address": 109188064,
+          "bytes": 384
+        },
+        {
+          "section": ".text.__tcf_ZZN3tsl17detail_robin_hash10robin_hashISt4pairImSt10unique_ptrIN6Vulkan7ProgramESt14default_deleteIS5_EEENS_9robin_mapImS8_St4hashImESt8equal_toImESaIS9_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSJ_11ValueSelectESC_SE_SF_Lb0ESI_E23static_empty_bucket_ptrEvE12empty_bucket",
+          "address": 109188448,
+          "bytes": 448
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Shader21SamplerSpecializationENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JEEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 109188896,
+          "bytes": 412
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Shader19FMaskSpecializationENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JEEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 109189312,
+          "bytes": 444
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Shader19ImageSpecializationENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JEEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 109189760,
+          "bytes": 460
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Shader20BufferSpecializationENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JEEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 109190240,
+          "bytes": 476
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Shader22VsAttribSpecializationENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JEEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 109190720,
+          "bytes": 476
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Vulkan7Program6ModuleENS0_22small_vector_allocatorIS4_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS8_JRN2vk12ShaderModuleEN6Shader19StageSpecializationEEEEEENS0_12vec_iteratorIPS4_Lb0EEESK_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": 109191200,
+          "bytes": 740
+        },
+        {
+          "section": ".text._ZN6Shader19StageSpecializationD2Ev",
+          "address": 109191968,
+          "bytes": 232
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCacheD2Ev",
+          "address": 109192224,
+          "bytes": 980
+        },
+        {
+          "section": ".text._ZNSt6vectorIN6Common10ObjectPoolIN6Shader2IR4InstEE5ChunkESaIS6_EED2Ev",
+          "address": 109193216,
+          "bytes": 128
+        },
+        {
+          "section": ".text._ZNSt6vectorIN6Common10ObjectPoolIN6Shader2IR5BlockEE5ChunkESaIS6_EED2Ev",
+          "address": 109193344,
+          "bytes": 128
+        },
+        {
+          "section": ".text._ZN6Shader13BuildMrtRemapIN6AmdGpu4RegsEEESt5arrayIhLm8EERKT_",
+          "address": 109193472,
+          "bytes": 184
+        },
+        {
+          "section": ".text._ZN2vk12UniqueHandleINS_13PipelineCacheENS_6detail21DispatchLoaderDynamicEED2Ev",
+          "address": 109193664,
+          "bytes": 44
+        },
+        {
+          "section": ".text._ZNSt6vectorIN3tsl17detail_robin_hash12bucket_entryISt4pairIN6Vulkan18ComputePipelineKeyESt10unique_ptrINS4_15ComputePipelineESt14default_deleteIS7_EEELb1EEESaISC_EED2Ev",
+          "address": 109193728,
+          "bytes": 128
+        },
+        {
+          "section": ".text._ZNSt6vectorIN3tsl17detail_robin_hash12bucket_entryISt4pairIN6Vulkan19GraphicsPipelineKeyESt10unique_ptrINS4_16GraphicsPipelineESt14default_deleteIS7_EEELb1EEESaISC_EED2Ev",
+          "address": 109193856,
+          "bytes": 128
+        },
+        {
+          "section": ".text._ZNSt6vectorIN3tsl17detail_robin_hash12bucket_entryISt4pairIN2vk12ShaderModuleES_ISt7variantIJN6Vulkan19GraphicsPipelineKeyENS7_18ComputePipelineKeyEEESaISA_EEELb1EEESaISE_EED2Ev",
+          "address": 109193984,
+          "bytes": 128
+        },
+        {
+          "section": ".text._ZN2T85Cache12ReadDetailedERKNSt10filesystem7__cxx114pathERSt6vectorIhSaIhEE",
+          "address": 109194112,
+          "bytes": 1324
+        },
+        {
+          "section": ".text._ZNSt22_Optional_payload_baseIN6Shader3Gcn15FetchShaderDataEE8_M_resetEv",
+          "address": 109195456,
+          "bytes": 40
+        },
+        {
+          "section": ".text._ZN3tsl17detail_robin_hash10robin_hashISt4pairImSt10unique_ptrIN6Vulkan7ProgramESt14default_deleteIS5_EEENS_9robin_mapImS8_St4hashImESt8equal_toImESaIS9_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSJ_11ValueSelectESC_SE_SF_Lb0ESI_EC2EmRKSC_RKSE_RKSF_ff",
+          "address": 109195520,
+          "bytes": 576
+        },
+        {
+          "section": ".text._ZN3tsl17detail_robin_hash10robin_hashISt4pairIN6Vulkan18ComputePipelineKeyESt10unique_ptrINS3_15ComputePipelineESt14default_deleteIS6_EEENS_9robin_mapIS4_S9_St4hashIS4_ESt8equal_toIS4_ESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSK_11ValueSelectESD_SF_SG_Lb0ESJ_EC2EmRKSD_RKSF_RKSG_ff",
+          "address": 109196096,
+          "bytes": 580
+        },
+        {
+          "section": ".text._ZN3tsl17detail_robin_hash10robin_hashISt4pairIN6Vulkan19GraphicsPipelineKeyESt10unique_ptrINS3_16GraphicsPipelineESt14default_deleteIS6_EEENS_9robin_mapIS4_S9_St4hashIS4_ESt8equal_toIS4_ESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSK_11ValueSelectESD_SF_SG_Lb0ESJ_EC2EmRKSD_RKSF_RKSG_ff",
+          "address": 109196704,
+          "bytes": 620
+        },
+        {
+          "section": ".text._ZN3tsl17detail_robin_hash10robin_hashISt4pairIN2vk12ShaderModuleESt6vectorISt7variantIJN6Vulkan19GraphicsPipelineKeyENS7_18ComputePipelineKeyEEESaISA_EEENS_9robin_mapIS4_SC_St4hashIS4_ESt8equal_toIS4_ESaISD_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSN_11ValueSelectESG_SI_SJ_Lb0ESM_EC2EmRKSG_RKSI_RKSJ_ff",
+          "address": 109197344,
+          "bytes": 580
+        },
+        {
+          "section": ".text._ZN6spdlog6logger16log_with_format_IJRKPKcSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS8_SaIcEEES3_iS3_EEEvRKNS_10source_locENS_5levelERKN3fmt3v127fstringIJDpT_EE1tEDpOSL_.isra.0",
+          "address": 109197952,
+          "bytes": 484
+        },
+        {
+          "section": ".text._ZN6AmdGpuL16SearchBinaryInfoEPKj",
+          "address": 109198464,
+          "bytes": 468
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE",
+          "address": 109198944,
+          "bytes": 2432
+        },
+        {
+          "section": ".text._ZN6Shader19StageSpecialization12ForEachSharpIN5boost9container12small_vectorINS_19ImageSpecializationELm16EvvEEKNS3_13static_vectorINS_13ImageResourceELm64EvEEZNS0_C4ERKNS_4InfoENS_11RuntimeInfoERKNS_7ProfileENS_7Backend8BindingsEEUlRT_RKT0_N6AmdGpu5ImageEE_EEvRjSL_RSM_OT1_",
+          "address": 109201376,
+          "bytes": 960
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCacheC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE",
+          "address": 109202336,
+          "bytes": 9232
+        },
+        {
+          "section": ".text._ZN6Shader19StageSpecializationC2ERKNS_4InfoENS_11RuntimeInfoERKNS_7ProfileENS_7Backend8BindingsE",
+          "address": 109211584,
+          "bytes": 3680
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache13GetShaderNameB5cxx11EN6Shader5StageEmSt8optionalImE",
+          "address": 109215264,
+          "bytes": 508
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache14GetShaderPatchEmN6Shader5StageEmSt17basic_string_viewIcSt11char_traitsIcEE",
+          "address": 109215776,
+          "bytes": 2848
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache13CompileModuleERN6Shader4InfoERNS1_11RuntimeInfoERKSt4spanIKjLm18446744073709551615EEmRNS1_7Backend8BindingsE",
+          "address": 109218624,
+          "bytes": 4000
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache10GetProgramEN6Shader5StageENS1_12LogicalStageERKNS1_12ShaderParamsERNS1_7Backend8BindingsE",
+          "address": 109222624,
+          "bytes": 4028
+        },
+        {
+          "section": ".text._ZZN6Vulkan13PipelineCache21RefreshGraphicsStagesEvENKUlN6Shader5StageENS1_12LogicalStageEE_clES2_S3_",
+          "address": 109226656,
+          "bytes": 1164
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache21RefreshGraphicsStagesEv",
+          "address": 109227840,
+          "bytes": 2772
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache18RefreshGraphicsKeyEv",
+          "address": 109230624,
+          "bytes": 1696
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache19GetGraphicsPipelineEv",
+          "address": 109232320,
+          "bytes": 2140
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache17RefreshComputeKeyEv",
+          "address": 109234464,
+          "bytes": 448
+        },
+        {
+          "section": ".text._ZN6Vulkan13PipelineCache18GetComputePipelineEv",
+          "address": 109234912,
+          "bytes": 1500
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I__ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE",
+          "address": 676096,
+          "bytes": 20
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D__ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE",
+          "address": 660384,
+          "bytes": 312
+        }
+      ]
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2698/libvideocore-full-t2698.a(src__video_core__cache_storage.cpp.o)",
+      "sha256": "500137b55b0dcf0e6326494e466b569281622d1112d918e5fc925413b1515107",
+      "linked_sha256": "0e91144242debb3c1f4ba5bc76e1a86209059d11e1bf20e3d137a167c4e5ab6b",
+      "spans": [
+        {
+          "section": ".text.XXH3_mergeAccs",
+          "address": 109461664,
+          "bytes": 96
+        },
+        {
+          "section": ".text._ZNSt13__future_base13_State_baseV217_M_complete_asyncEv",
+          "address": 109461760,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNKSt13__future_base13_State_baseV221_M_is_deferred_futureEv",
+          "address": 109461792,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt13__future_base7_ResultIvE10_M_destroyEv",
+          "address": 109461824,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZNSt15__exception_ptr12__dest_thunkISt12future_errorEEvPv",
+          "address": 109461856,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base11_Task_stateIZN7Storage11WriteVectorIjEEbNS2_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISA_EEEUlvE_SaIiEFvvEEESF_LN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": 109461888,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base11_Task_stateIZN7Storage11WriteVectorIhEEbNS2_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISA_EEEUlvE_SaIiEFvvEEESF_LN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": 109461920,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvRKSt10stop_tokenES3_EEEEE6_M_runEv",
+          "address": 109461952,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base11_Task_stateIZN7Storage11WriteVectorIhEEbNS2_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISA_EEEUlvE_SaIiEFvvEEESF_LN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": 109461984,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base11_Task_stateIZN7Storage11WriteVectorIjEEbNS2_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISA_EEEUlvE_SaIiEFvvEEESF_LN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": 109462016,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt13__future_base7_ResultIvED2Ev",
+          "address": 109462048,
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZNSt13__future_base7_ResultIvED0Ev",
+          "address": 109462080,
+          "bytes": 52
+        },
+        {
+          "section": ".text.__tcf_ZZNSt8__detail18__waiter_pool_base6_S_forEPKvE3__w",
+          "address": 109462144,
+          "bytes": 64
+        },
+        {
+          "section": ".text.XXH3_hashLong_128b_default.constprop.0",
+          "address": 109462208,
+          "bytes": 1036
+        },
+        {
+          "section": ".text.XXH3_len_129to240_128b.constprop.0",
+          "address": 109463264,
+          "bytes": 576
+        },
+        {
+          "section": ".text.XXH_INLINE_XXH3_128bits",
+          "address": 109463840,
+          "bytes": 1324
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFSt10unique_ptrINSt13__future_base12_Result_baseENS2_8_DeleterEEvENS1_12_Task_setterIS0_INS1_7_ResultIvEES3_EZNS1_11_Task_stateIZN7Storage11WriteVectorIhEEbNSB_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISJ_EEEUlvE_SaIiEFvvEE14_M_run_delayedESt8weak_ptrINS1_13_State_baseV2EEEUlvE_vEEE10_M_managerERSt9_Any_dataRKSX_St18_Manager_operation",
+          "address": 109465184,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFSt10unique_ptrINSt13__future_base12_Result_baseENS2_8_DeleterEEvENS1_12_Task_setterIS0_INS1_7_ResultIvEES3_EZNS1_11_Task_stateIZN7Storage11WriteVectorIhEEbNSB_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISJ_EEEUlvE_SaIiEFvvEE6_M_runEvEUlvE_vEEE10_M_managerERSt9_Any_dataRKSU_St18_Manager_operation",
+          "address": 109465248,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFSt10unique_ptrINSt13__future_base12_Result_baseENS2_8_DeleterEEvENS1_12_Task_setterIS0_INS1_7_ResultIvEES3_EZNS1_11_Task_stateIZN7Storage11WriteVectorIjEEbNSB_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISJ_EEEUlvE_SaIiEFvvEE14_M_run_delayedESt8weak_ptrINS1_13_State_baseV2EEEUlvE_vEEE10_M_managerERSt9_Any_dataRKSX_St18_Manager_operation",
+          "address": 109465312,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFSt10unique_ptrINSt13__future_base12_Result_baseENS2_8_DeleterEEvENS1_12_Task_setterIS0_INS1_7_ResultIvEES3_EZNS1_11_Task_stateIZN7Storage11WriteVectorIjEEbNSB_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISJ_EEEUlvE_SaIiEFvvEE6_M_runEvEUlvE_vEEE10_M_managerERSt9_Any_dataRKSU_St18_Manager_operation",
+          "address": 109465376,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIMNSt13__future_base13_State_baseV2EFvPSt8functionIFSt10unique_ptrINS2_12_Result_baseENS6_8_DeleterEEvEEPbEJPS3_SB_SC_EEvRSt9once_flagOT_DpOT0_EUlvE_E10_M_managerERSt9_Any_dataRKSP_St18_Manager_operation",
+          "address": 109465440,
+          "bytes": 148
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFvvEZSt9call_onceIMNSt13__future_base13_State_baseV2EFvPSt8functionIFSt10unique_ptrINS2_12_Result_baseENS6_8_DeleterEEvEEPbEJPS3_SB_SC_EEvRSt9once_flagOT_DpOT0_EUlvE_E9_M_invokeERKSt9_Any_data",
+          "address": 109465600,
+          "bytes": 56
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base11_Task_stateIZN7Storage11WriteVectorIjEEbNS2_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISA_EEEUlvE_SaIiEFvvEEESF_LN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": 109465664,
+          "bytes": 112
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base11_Task_stateIZN7Storage11WriteVectorIjEEbNS2_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISA_EEEUlvE_SaIiEFvvEEESF_LN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": 109465792,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base11_Task_stateIZN7Storage11WriteVectorIhEEbNS2_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISA_EEEUlvE_SaIiEFvvEEESF_LN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": 109465824,
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt13__future_base13_State_baseV2D2Ev",
+          "address": 109465856,
+          "bytes": 104
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base11_Task_stateIZN7Storage11WriteVectorIhEEbNS2_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISA_EEEUlvE_SaIiEFvvEEESF_LN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": 109465984,
+          "bytes": 112
+        },
+        {
+          "section": ".text._ZNSt13__future_base13_State_baseV2D0Ev",
+          "address": 109466112,
+          "bytes": 120
+        },
+        {
+          "section": ".text._ZNSt13__future_base13_State_baseV29_M_do_setEPSt8functionIFSt10unique_ptrINS_12_Result_baseENS3_8_DeleterEEvEEPb",
+          "address": 109466240,
+          "bytes": 136
+        },
+        {
+          "section": ".text._ZNSt13stop_callbackIZNSt3_V222condition_variable_any4waitISt11unique_lockISt5mutexEZN7Storage9ProcessIOERKSt10stop_tokenEUlvE_EEbRT_S7_T0_EUlvE_E8_Cb_impl10_S_executeEPNS7_8_Stop_cbE",
+          "address": 109466400,
+          "bytes": 64
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EPKcmRKS3_.constprop.0",
+          "address": 109466464,
+          "bytes": 192
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvRKSt10stop_tokenES3_EEEEED2Ev",
+          "address": 109466656,
+          "bytes": 84
+        },
+        {
+          "section": ".text._ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJPFvRKSt10stop_tokenES3_EEEEED0Ev",
+          "address": 109466752,
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base11_Task_stateIZN7Storage11WriteVectorIhEEbNS2_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISA_EEEUlvE_SaIiEFvvEEESF_LN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": 109466880,
+          "bytes": 240
+        },
+        {
+          "section": ".text._ZNSt13__future_base11_Task_stateIZN7Storage11WriteVectorIhEEbNS1_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS9_EEEUlvE_SaIiEFvvEED2Ev",
+          "address": 109467136,
+          "bytes": 248
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base11_Task_stateIZN7Storage11WriteVectorIjEEbNS2_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISA_EEEUlvE_SaIiEFvvEEESF_LN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": 109467392,
+          "bytes": 240
+        },
+        {
+          "section": ".text._ZNSt13__future_base11_Task_stateIZN7Storage11WriteVectorIhEEbNS1_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS9_EEEUlvE_SaIiEFvvEED0Ev",
+          "address": 109467648,
+          "bytes": 264
+        },
+        {
+          "section": ".text._ZNSt13__future_base11_Task_stateIZN7Storage11WriteVectorIjEEbNS1_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS9_EEEUlvE_SaIiEFvvEED2Ev",
+          "address": 109467936,
+          "bytes": 248
+        },
+        {
+          "section": ".text._ZNSt13__future_base11_Task_stateIZN7Storage11WriteVectorIjEEbNS1_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS9_EEEUlvE_SaIiEFvvEED0Ev",
+          "address": 109468192,
+          "bytes": 264
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St9_IdentityIS5_ESt4lessIS5_ESaIS5_EE8_M_eraseEPSt13_Rb_tree_nodeIS5_E.isra.0",
+          "address": 109468480,
+          "bytes": 640
+        },
+        {
+          "section": ".text._ZZN4T2354OpenEPKvmENKUlPKcE_clES3_.isra.0",
+          "address": 109469120,
+          "bytes": 152
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIiSt4pairIKiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt10_Select1stIS8_ESt4lessIiESaIS8_EE8_M_eraseEPSt13_Rb_tree_nodeIS8_E.isra.0",
+          "address": 109469280,
+          "bytes": 640
+        },
+        {
+          "section": ".text._ZN7Storage8DataBase13FinishPreloadEv",
+          "address": 109469920,
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt10filesystem7__cxx114pathC2ERKS1_",
+          "address": 109469952,
+          "bytes": 148
+        },
+        {
+          "section": ".text._ZNSt10filesystem7__cxx114pathC2EONSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS1_6formatE",
+          "address": 109470112,
+          "bytes": 160
+        },
+        {
+          "section": ".text._ZNSt10filesystem7__cxx11dvERKNS0_4pathES3_",
+          "address": 109470272,
+          "bytes": 196
+        },
+        {
+          "section": ".text._ZNSt10filesystem7__cxx114pathC2IA12_cS1_EERKT_NS1_6formatE",
+          "address": 109470496,
+          "bytes": 188
+        },
+        {
+          "section": ".text._ZNSt10filesystem7__cxx114pathC2INSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES1_EERKT_NS1_6formatE",
+          "address": 109470688,
+          "bytes": 204
+        },
+        {
+          "section": ".text._ZNSt13__future_base13_State_baseV216_M_break_promiseESt10unique_ptrINS_12_Result_baseENS2_8_DeleterEE",
+          "address": 109470912,
+          "bytes": 428
+        },
+        {
+          "section": ".text._ZNSt13packaged_taskIFvvEED2Ev",
+          "address": 109471360,
+          "bytes": 172
+        },
+        {
+          "section": ".text._ZN2T85Cache13SelectProfileERKNSt10filesystem7__cxx114pathEPKvm",
+          "address": 109471552,
+          "bytes": 2224
+        },
+        {
+          "section": ".text._ZNKSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St9_IdentityIS5_ESt4lessIS5_ESaIS5_EE4findERKS5_",
+          "address": 109473792,
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZN4T2356SelectERKNSt10filesystem7__cxx114pathE",
+          "address": 109474080,
+          "bytes": 716
+        },
+        {
+          "section": ".text._ZN4T2354OpenEPKvm",
+          "address": 109474816,
+          "bytes": 5772
+        },
+        {
+          "section": ".text._ZZN7Storage8DataBase11ForEachBlobENS_8BlobTypeERKSt8functionIFvOSt6vectorIhSaIhEEEEENKUlRKNSt10filesystem7__cxx114pathEbE_clESF_b",
+          "address": 109480608,
+          "bytes": 1504
+        },
+        {
+          "section": ".text._ZSt9call_onceIMNSt13__future_base13_State_baseV2EFvPSt8functionIFSt10unique_ptrINS0_12_Result_baseENS4_8_DeleterEEvEEPbEJPS1_S9_SA_EEvRSt9once_flagOT_DpOT0_",
+          "address": 109482112,
+          "bytes": 384
+        },
+        {
+          "section": ".text._ZNSt13__future_base11_Task_stateIZN7Storage11WriteVectorIhEEbNS1_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS9_EEEUlvE_SaIiEFvvEE6_M_runEv",
+          "address": 109482496,
+          "bytes": 240
+        },
+        {
+          "section": ".text._ZNSt13__future_base11_Task_stateIZN7Storage11WriteVectorIjEEbNS1_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS9_EEEUlvE_SaIiEFvvEE6_M_runEv",
+          "address": 109482752,
+          "bytes": 240
+        },
+        {
+          "section": ".text._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_releaseEv",
+          "address": 109483008,
+          "bytes": 40
+        },
+        {
+          "section": ".text._ZNSt13__future_base11_Task_stateIZN7Storage11WriteVectorIhEEbNS1_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS9_EEEUlvE_SaIiEFvvEE14_M_run_delayedESt8weak_ptrINS_13_State_baseV2EE",
+          "address": 109483072,
+          "bytes": 348
+        },
+        {
+          "section": ".text._ZNSt13__future_base11_Task_stateIZN7Storage11WriteVectorIjEEbNS1_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS9_EEEUlvE_SaIiEFvvEE14_M_run_delayedESt8weak_ptrINS_13_State_baseV2EE",
+          "address": 109483424,
+          "bytes": 348
+        },
+        {
+          "section": ".text._ZN7Storage9ProcessIOERKSt10stop_token",
+          "address": 109483776,
+          "bytes": 3008
+        },
+        {
+          "section": ".text._ZSt19__create_task_stateIFvvEZN7Storage11WriteVectorIhEEbNS1_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS9_EEEUlvE_SaIiEESt10shared_ptrINSt13__future_base16_Task_state_baseIS9_EEEOT0_RKT1_",
+          "address": 109486784,
+          "bytes": 388
+        },
+        {
+          "section": ".text._ZNSt13__future_base11_Task_stateIZN7Storage11WriteVectorIhEEbNS1_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS9_EEEUlvE_SaIiEFvvEE8_M_resetEv",
+          "address": 109487200,
+          "bytes": 44
+        },
+        {
+          "section": ".text._ZSt19__create_task_stateIFvvEZN7Storage11WriteVectorIjEEbNS1_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS9_EEEUlvE_SaIiEESt10shared_ptrINSt13__future_base16_Task_state_baseIS9_EEEOT0_RKT1_",
+          "address": 109487264,
+          "bytes": 388
+        },
+        {
+          "section": ".text._ZNSt13__future_base11_Task_stateIZN7Storage11WriteVectorIjEEbNS1_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS9_EEEUlvE_SaIiEFvvEE8_M_resetEv",
+          "address": 109487680,
+          "bytes": 44
+        },
+        {
+          "section": ".text._ZNSt5dequeISt13packaged_taskIFvvEESaIS2_EE17_M_reallocate_mapEmb",
+          "address": 109487744,
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZNSt5dequeISt13packaged_taskIFvvEESaIS2_EE12emplace_backIJS2_EEERS2_DpOT_.isra.0",
+          "address": 109488160,
+          "bytes": 292
+        },
+        {
+          "section": ".text._ZN7Storage11WriteVectorIhEEbNS_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS7_EE",
+          "address": 109488480,
+          "bytes": 580
+        },
+        {
+          "section": ".text._ZN7Storage8DataBase4SaveENS_8BlobTypeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEOSt6vectorIhSaIhEE",
+          "address": 109489088,
+          "bytes": 420
+        },
+        {
+          "section": ".text._ZN7Storage11WriteVectorIjEEbNS_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS7_EE",
+          "address": 109489536,
+          "bytes": 580
+        },
+        {
+          "section": ".text._ZN7Storage8DataBase4SaveENS_8BlobTypeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEOSt6vectorIjSaIjEE",
+          "address": 109490144,
+          "bytes": 420
+        },
+        {
+          "section": ".text._ZN7Storage8DataBase4OpenEPKvm",
+          "address": 109490592,
+          "bytes": 2992
+        },
+        {
+          "section": ".text._ZN7Storage8DataBase5CloseEv",
+          "address": 109493600,
+          "bytes": 1184
+        },
+        {
+          "section": ".text._ZN7Storage20GetBlobFileExtensionB5cxx11ENS_8BlobTypeE",
+          "address": 109494784,
+          "bytes": 640
+        },
+        {
+          "section": ".text._ZN7Storage10LoadVectorIhEEvNS_8BlobTypeERNSt10filesystem7__cxx114pathERSt6vectorIT_SaIS7_EE",
+          "address": 109495424,
+          "bytes": 424
+        },
+        {
+          "section": ".text._ZN7Storage8DataBase4LoadENS_8BlobTypeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERSt6vectorIhSaIhEE",
+          "address": 109495872,
+          "bytes": 888
+        },
+        {
+          "section": ".text._ZN7Storage10LoadVectorIjEEvNS_8BlobTypeERNSt10filesystem7__cxx114pathERSt6vectorIT_SaIS7_EE",
+          "address": 109496768,
+          "bytes": 544
+        },
+        {
+          "section": ".text._ZN7Storage8DataBase4LoadENS_8BlobTypeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERSt6vectorIjSaIjEE",
+          "address": 109497312,
+          "bytes": 888
+        },
+        {
+          "section": ".text._ZZN7Storage11WriteVectorIjEEbNS_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS7_EEENUlvE_clEv",
+          "address": 109498208,
+          "bytes": 860
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFSt10unique_ptrINSt13__future_base12_Result_baseENS2_8_DeleterEEvENS1_12_Task_setterIS0_INS1_7_ResultIvEES3_EZNS1_11_Task_stateIZN7Storage11WriteVectorIjEEbNSB_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISJ_EEEUlvE_SaIiEFvvEE6_M_runEvEUlvE_vEEE9_M_invokeERKSt9_Any_data",
+          "address": 109499072,
+          "bytes": 176
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFSt10unique_ptrINSt13__future_base12_Result_baseENS2_8_DeleterEEvENS1_12_Task_setterIS0_INS1_7_ResultIvEES3_EZNS1_11_Task_stateIZN7Storage11WriteVectorIjEEbNSB_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISJ_EEEUlvE_SaIiEFvvEE14_M_run_delayedESt8weak_ptrINS1_13_State_baseV2EEEUlvE_vEEE9_M_invokeERKSt9_Any_data",
+          "address": 109499264,
+          "bytes": 176
+        },
+        {
+          "section": ".text._ZZN7Storage11WriteVectorIhEEbNS_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaIS7_EEENUlvE_clEv",
+          "address": 109499456,
+          "bytes": 860
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFSt10unique_ptrINSt13__future_base12_Result_baseENS2_8_DeleterEEvENS1_12_Task_setterIS0_INS1_7_ResultIvEES3_EZNS1_11_Task_stateIZN7Storage11WriteVectorIhEEbNSB_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISJ_EEEUlvE_SaIiEFvvEE6_M_runEvEUlvE_vEEE9_M_invokeERKSt9_Any_data",
+          "address": 109500320,
+          "bytes": 176
+        },
+        {
+          "section": ".text._ZNSt17_Function_handlerIFSt10unique_ptrINSt13__future_base12_Result_baseENS2_8_DeleterEEvENS1_12_Task_setterIS0_INS1_7_ResultIvEES3_EZNS1_11_Task_stateIZN7Storage11WriteVectorIhEEbNSB_8BlobTypeEONSt10filesystem7__cxx114pathEOSt6vectorIT_SaISJ_EEEUlvE_SaIiEFvvEE14_M_run_delayedESt8weak_ptrINS1_13_State_baseV2EEEUlvE_vEEE9_M_invokeERKSt9_Any_data",
+          "address": 109500512,
+          "bytes": 176
+        },
+        {
+          "section": ".text._ZN7Storage8DataBase11ForEachBlobENS_8BlobTypeERKSt8functionIFvOSt6vectorIhSaIhEEEE",
+          "address": 109500704,
+          "bytes": 1796
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I__ZN7Storage9ProcessIOERKSt10stop_token",
+          "address": 677568,
+          "bytes": 388
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D__ZN7Storage9ProcessIOERKSt10stop_token",
+          "address": 662208,
+          "bytes": 1276
+        }
+      ]
+    }
+  ],
+  "changed_objects": 12,
+  "full_load_census_equal": true,
+  "forbidden": 0,
+  "sme_sve": 0,
+  "new_veneers": 0,
+  "artifacts": {
+    "switch.elf": {
+      "sha256": "a3b086a40718c00be2d849132b05c335832dbb0faefe892fb720e1c3a1dc4167",
+      "bytes": 231181976
+    },
+    "switch-nx2.elf": {
+      "sha256": "7a5f745293c3eb4f31723d93bd6c11da15ae3df02d0f8d1b2c317bacf904a7a8",
+      "bytes": 231181976
+    },
+    "switch.map": {
+      "sha256": "7cf007d29702ee841f31a95706bdf8037c7ce3f577fe4a41042613d6cd14d4a6",
+      "bytes": 27279851
+    },
+    "F4-V1-T2592-T2698-ME1.nro": {
+      "sha256": "3d5b13b3212af09a4d4888afeb845526c15dc03955a9333a2f7782ddd3d653e0",
+      "bytes": 122683448
+    }
+  },
+  "limits": "Changed objects and relocated executable sections; retained math/driver and input hashes inherited. Not physical renderer correctness."
+}

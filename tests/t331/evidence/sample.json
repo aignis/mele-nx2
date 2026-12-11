@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "samples": 4,
+  "begin_records": 1,
+  "lazy_open_before_t196_init": true,
+  "intervals_ms": [
+    1005,
+    1003,
+    1002
+  ],
+  "vma_gc_fields_verified": true,
+  "range_lifetime_writes": 0,
+  "commands": [
+    [
+      "gcc",
+      "-O2",
+      "-ffunction-sections",
+      "-c",
+      "/home/icasula/e1-t331-nro32/runtime/switch/source/lift_session.c",
+      "-o",
+      "/home/icasula/e1-t331-nro32/out/t331/sample/session.o"
+    ],
+    [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e1-t331-nro32/runtime/switch/source",
+      "-I/home/icasula/e1-t331-nro32/renderer/switch_videocore/diagnostics",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "/home/icasula/e1-t331-nro32/tests/t331/sample.cpp",
+      "/home/icasula/e1-t331-nro32/renderer/switch_videocore/diagnostics/t196_buffer_diag.cpp",
+      "/home/icasula/e1-t331-nro32/out/t331/sample/session.o",
+      "-Wl,--gc-sections",
+      "-pthread",
+      "-o",
+      "/home/icasula/e1-t331-nro32/out/t331/sample/sample"
+    ]
+  ],
+  "scope": "Native Linux cadence & VMA/GC field check using exact t290_memory_sample and flushed writer; Horizon svcGetInfo deferred."
+}

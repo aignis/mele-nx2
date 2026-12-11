@@ -1,0 +1,19 @@
+{
+  "task": "T2615",
+  "composition": "T2610/d94f6bc5",
+  "review": "T2614 PASS exact hash; orchestrator authorized",
+  "status": "UPLOADED_SIZE_PASS",
+  "remote": "/switch/F4-V1-ME1.nro",
+  "sha256": "ca6a338dd6681788d6b585af0e4794e531880e8b60aefb8f187dd87a296f6094",
+  "bytes": 122679352,
+  "preserved": [
+    "F4-ME1.nro",
+    "133-savedata-names-ME1.nro",
+    "F4-22-flip-ME1.nro",
+    "F4-V1-ME1.nro"
+  ],
+  "space_free": {
+    "C": 273210417152,
+    "V": 193133543424
+  }
+}

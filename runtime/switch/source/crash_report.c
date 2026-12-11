@@ -1,3 +1,4 @@
+#include "lift_terminal_runtime.h"
 /* Crash report for runtime-lift.nro: when any thread takes a CPU exception, libnx runs
  * __libnx_exception_handler on its own stack.  We write a plain-text report straight to the SD log fd
  * (write(2), no printf/malloc/stdio: the faulting thread may hold their locks) and terminate with
@@ -6,10 +7,11 @@
  * Pattern adapted from OpenBLOPS-NX src/nx/nx_main.cpp:406-533 (GPL-3.0; repo is GPL-3.0, decision #21).
  *
  * Output (sdmc:/<name>.log, via lift_log_fd): LIFT_CRASH header, error_desc name, pc/lr as elf+0x..., far,
- * esr, pstate, sp, 29 GPRs, then the first 32 words of the faulting thread's stack, from sp to the end of
- * its memory region, that point into the NRO .text block ("sp+0x.. elf+0x.."). elf+0x is relative to the start
+ * esr, pstate, sp and 29 GPRs. No stack scan. elf+0x is relative to the start
  * of the memory block that holds this handler (the NRO text), so it matches `nm`/the linker map of the ELF. */
 #include <switch.h>
+#include "lift_session.h"
+#include "lift_abort_context.h"
 #include <stdalign.h>
 #include <stdint.h>
 #include <string.h>
@@ -66,12 +68,15 @@ static const char *desc_name(u32 d) {
 
 __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDump *ctx) {
     if (__atomic_exchange_n(&g_in_handler, 1, __ATOMIC_ACQ_REL)) {   /* re-entry: a fault inside the handler */
+        lift_terminal_fault(ctx->pc.x,ctx->lr.x,ctx->far.x,ctx->esr);
         svcSleepThread(3000000000ll);
         svcExitProcess();
         for (;;) {}
     }
+    lift_terminal_fault(ctx->pc.x,ctx->lr.x,ctx->far.x,ctx->esr);
     memcpy(&g_dump, ctx, sizeof g_dump);
-    g_fd = lift_log_fd();
+    g_fd = lift_session_emergency_fd();
+    (void)lift_session_failure("cpu_exception","__libnx_exception_handler",g_dump.error_desc,0,-1,0);
 
     /* Emit the identifying line before querying memory or scanning the faulting stack.  Those
      * operations are useful diagnostics but must not prevent the basic report from surviving a
@@ -102,4 +107,34 @@ __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDum
     if (g_fd >= 0) fsync(g_fd);
     svcExitProcess();
     for (;;) {}
+}
+
+/* Abort is not a CPU exception: persist the entry snapshot explicitly before
+ * libc terminates. Uses the existing formatter and preopened emergency fd.
+ * Earlier cause records remain append-only, including upstream assert hooks. */
+void lift_crash_report_abort(const LiftAbortContext *ctx) {
+ lift_terminal_values("abort_context",ctx->pc,ctx->x[30],ctx->sp,0);
+ if (__atomic_exchange_n(&g_in_handler,1,__ATOMIC_ACQ_REL)) return;
+ g_fd=lift_session_emergency_fd();
+ put_s("LIFT_ABORT schema=1 build=");put_s(lift_session_build());
+ put_s(" run=");put_s(lift_session_run());
+ put_s(" scope=abort_entry stack_scan=skipped gpr_valid=");put_hex(ctx->gpr_valid);flush_line();
+ u64 tid=0;Result rc=svcGetThreadId(&tid,CUR_THREAD_HANDLE);
+ Thread *self=threadGetSelf();
+ put_s("LIFT_ABORT thread_id=");put_hex(tid);put_s(" tid_rc=");put_hex(rc);
+ put_s(" handle=");put_hex(self?self->handle:0);
+ put_s(" core=");put_hex((u64)svcGetCurrentProcessorNumber());flush_line();
+ MemoryInfo mi;u32 pi;g_text_base=g_text_end=0;
+ rc=svcQueryMemory(&mi,&pi,ctx->pc);
+ if(R_SUCCEEDED(rc)){g_text_base=mi.addr;g_text_end=mi.addr+mi.size;}
+ put_s("LIFT_ABORT anchor_pc=");put_hex(ctx->pc);put_s(" text_base=");put_hex(g_text_base);
+ put_s(" text_end=");put_hex(g_text_end);put_s(" query_rc=");put_hex(rc);flush_line();
+ put_s("LIFT_ABORT pc=");put_elf(ctx->pc);put_s(" caller_pc=");put_elf(ctx->x[30]);
+ put_s(" caller_raw=");put_hex(ctx->x[30]);put_s(" sp=");put_hex(ctx->sp);
+ put_s(" fp=");put_hex(ctx->x[29]);flush_line();
+ if(ctx->gpr_valid) for(unsigned i=0;i<31;i+=4){
+  put_s("LIFT_ABORT x");put_hex(i);put_s(":");
+  for(unsigned j=i;j<i+4 && j<31;j++){put_s(" ");put_hex(ctx->x[j]);}flush_line();
+ }
+ put_s("LIFT_ABORT context_end=1\n");out_raw(g_line,g_len);g_len=0;
 }

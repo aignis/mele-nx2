@@ -15,6 +15,7 @@
  */
 
 #include <stdint.h>
+#include "hle_call.h"
 
 typedef struct {
     uint64_t vaddr;
@@ -36,7 +37,6 @@ typedef struct {
 extern const shim_entry shim_table[];
 extern const unsigned shim_table_len;
 
-extern uint64_t shim_ret;
 extern const char *me1_name_for(uint64_t site);
 void me1_threads_init(uint8_t *guest, uint64_t tls_base);
 void me1_yield(void);
@@ -65,7 +65,6 @@ static unsigned atexit_count;
 extern void _fn_0x80(void);
 extern uint64_t call_guest_prologue(void *fn, uint64_t guest_base, uint64_t guest_sp,
                                     uint64_t fs_base, uint64_t rdi, uint64_t rsi);
-extern uint64_t shim_args[38];
 
 #define UART_DR (*(volatile uint32_t *)0x09000000)
 #define UART_FR (*(volatile uint32_t *)0x09000018)
@@ -323,15 +322,9 @@ static void hs_report(void) {
     }
 }
 
-void host_shim_hit(const void *shim, uint64_t site) {
-    /* P-D35: shim_args is one global buffer written by the trampoline. A cooperative
-     * switch (the preemption below, or a shim that yields: usleep, WaitEqueue, sema
-     * waits) lets another thread overwrite it, and on resume this call used the other
-     * thread's arguments (observed: the Coalesced reader's memcpy ran with usleep's
-     * RDI=0xc350, the archive broke and every config file after the first was empty).
-     * Take a private copy before anything can switch. */
-    uint64_t A[38];
-    for (int i = 0; i < 38; i++) A[i] = shim_args[i];
+void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
+    /* The assembly invocation owns this snapshot through callbacks/yields. */
+    const uint64_t *A = call->args;
     if (hits >= MAX_HITS) return;
     hits++;
     const unsigned hnow = hits;   /* other threads advance hits while this one yields */
@@ -427,7 +420,7 @@ void host_shim_hit(const void *shim, uint64_t site) {
                 pc[bi] = 0;   /* reset: each report covers the last window */
             }
             for (unsigned k = 0; k < 512; k++) pc[k] = 0;
-            { extern unsigned long recomp_lookup_calls;
+            { extern _Thread_local unsigned long recomp_lookup_calls;
               puts_uart(" [diagstats] memcpy="); putdec(diag_memcpy_total);
               puts_uart(" bins="); putdec(diag_memcpy_bins[0]); puts_uart(",");
               putdec(diag_memcpy_bins[1]); puts_uart(","); putdec(diag_memcpy_bins[2]); puts_uart(",");
@@ -505,8 +498,8 @@ void host_shim_hit(const void *shim, uint64_t site) {
         {
             int hs_slot = me1_current_slot();
             hs_enter(hs_slot, name, (A[7] + 8 <= GUEST_SIZE) ? *(uint64_t *)(void *)(guest + A[7]) : 0, hnow);
-            shim_ret = hle_dispatch(name, A);
-            hs_leave(hs_slot, name, shim_ret);
+            call->result.value = hle_dispatch_frame(name, A, &call->result);
+            hs_leave(hs_slot, name, call->result.value);
         }
         if (*w != watch_last) {
             puts_uart("[watch] 2777c00 ");
@@ -990,7 +983,7 @@ void me1_log(const char *s, uint64_t v) {
     puts_uart("\n");
 }
 
-void me1_dispatch_external_c(uint64_t rip, uint64_t gsp) {
+void me1_dispatch_external_c(uint64_t rip, uint64_t gsp, LiftHleCall *call) {
     size_t lo = 0, hi = me1_function_dispatch_count;
     while (lo < hi) {
         size_t mid = (lo + hi) / 2;
@@ -1026,5 +1019,5 @@ void me1_dispatch_external_c(uint64_t rip, uint64_t gsp) {
         }
     }
     puts_uart("\n");
-    shim_ret = 0;   /* the trampoline returns shim_ret in RAX: do not leak the previous shim's */
+    call->result.value = 0;   /* the trampoline returns call->result.value in RAX: do not leak the previous shim's */
 }

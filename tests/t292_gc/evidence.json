@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "base_archive_sha256": "d17cba6b9ccb312c9c94efa9d3229c3f99d88f759cc6a59a6308c27808edb2bb",
+  "bank_budget_mib": 1,
+  "production_default": "min(heapGetTotalSize()/4, 2 GiB)",
+  "vma_heap_limit_mib": 3200,
+  "bank_variants_mib": [
+    2816,
+    3072
+  ],
+  "run_path": "/home/icasula/e1-t292-nro30/out/t292/run-44ea86b9ccc9",
+  "cases": [
+    {
+      "gc": "on",
+      "protection": false,
+      "rc": 0,
+      "bank": [
+        "T292_BANK_PASS protection=0 gc=1 compared=6291456 blocks_before=1840709632 blocks_after=1838071808 recovered=2637824"
+      ],
+      "seconds": 16.04945101300018,
+      "exe_sha256": "15de79f3b933620364c7c389a85894c4ba60d4267988002f814d6e87cd11e640",
+      "oom": false
+    },
+    {
+      "gc": "on",
+      "protection": true,
+      "rc": 0,
+      "bank": [
+        "T292_BANK_PASS protection=1 gc=1 compared=6291456 blocks_before=1840709632 blocks_after=1838071808 recovered=2637824"
+      ],
+      "seconds": 13.92431782299991,
+      "exe_sha256": "15de79f3b933620364c7c389a85894c4ba60d4267988002f814d6e87cd11e640",
+      "oom": false
+    },
+    {
+      "gc": "off",
+      "protection": false,
+      "rc": 0,
+      "bank": [
+        "T292_BANK_PASS protection=0 gc=0 compared=6291456 blocks_before=1840709632 blocks_after=1840709632 recovered=0"
+      ],
+      "seconds": 13.54678244600018,
+      "exe_sha256": "93731b48d5c6b356de391bb79dcf3f298759a1bb14d01e35ebad426caa9e22c0",
+      "oom": false
+    },
+    {
+      "gc": "off",
+      "protection": true,
+      "rc": 0,
+      "bank": [
+        "T292_BANK_PASS protection=1 gc=0 compared=6291456 blocks_before=1840709632 blocks_after=1840709632 recovered=0"
+      ],
+      "seconds": 13.68156375000035,
+      "exe_sha256": "93731b48d5c6b356de391bb79dcf3f298759a1bb14d01e35ebad426caa9e22c0",
+      "oom": false
+    }
+  ],
+  "png_sha256": {
+    "off-alias/present-0.png": "c076d0ff1306022e53626c7a6229dfdd63b744f3b36ef889db2a6573b376c664",
+    "off-alias/present-1.png": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e",
+    "off-alias/present-2.png": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e",
+    "off-protected/present-0.png": "c076d0ff1306022e53626c7a6229dfdd63b744f3b36ef889db2a6573b376c664",
+    "off-protected/present-1.png": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e",
+    "off-protected/present-2.png": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e",
+    "on-alias/present-0.png": "c076d0ff1306022e53626c7a6229dfdd63b744f3b36ef889db2a6573b376c664",
+    "on-alias/present-1.png": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e",
+    "on-alias/present-2.png": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e",
+    "on-protected/present-0.png": "c076d0ff1306022e53626c7a6229dfdd63b744f3b36ef889db2a6573b376c664",
+    "on-protected/present-1.png": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e",
+    "on-protected/present-2.png": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e"
+  },
+  "scope": "native T8/lavapipe replay of generic-1686-v1, not a physical console validation",
+  "sources": {
+    "scripts/t292_overlay.py": "79affd1937647c3f34c166c6dda68993826ff3fc089f2e63ef40ad4032bfcdc0",
+    "renderer/switch_videocore/diagnostics/t292_budget.h": "b3fc3ba9548856ef7a2dd9ebc600f7e1a22c13f4e9563ff50a511d0d2d756771",
+    "renderer/switch_videocore/diagnostics/t292_pc_bank.inc": "5a73fd0f424c8549c25244bd55f3865e904eebd9b5216f43ec8076e342d5af54"
+  },
+  "switch_archive_sha256": "882155fd427cba912ef4d8cc6590076785a12bc7e2324683c4c7e9b17d243200",
+  "switch_changed_members": [
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+    "src__video_core__texture_cache__texture_cache.cpp.o"
+  ],
+  "switch_archive_path": "/home/icasula/e1-t292-nro30/out/t292/library-delivery/libshadps4_videocore_sw2.a",
+  "recipe": "bash tests/t292_gc/recipe.sh /home/icasula/t292-new-bank [0|2816|3072] [0|1]"
+}

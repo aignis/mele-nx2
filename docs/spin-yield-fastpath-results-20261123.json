@@ -1,0 +1,278 @@
+{
+  "status": "PASS_BRANCH_ONLY_NOT_INTEGRATED",
+  "branch": "e1/t1-spin-yield-fastpath",
+  "parent": "4aee65cfdaccd14a425e5a3d6409210d70e89039",
+  "runtime_benchmark_revision": "3fb2647d89085bd5cdbf2478c18c9370ad3bf486",
+  "paired": {
+    "status": "PASS",
+    "parent": "4aee65cfdaccd14a425e5a3d6409210d70e89039",
+    "variant": "3fb2647d89085bd5cdbf2478c18c9370ad3bf486",
+    "control": {
+      "contaminated_pids": [],
+      "mode": 1,
+      "returncode": 124,
+      "ime_seconds": 530.701801,
+      "ime_data": {
+        "blocks": 147927616,
+        "flips": 3225,
+        "fast_calls": 60048668
+      },
+      "samples": 530,
+      "blocks": 147875952,
+      "flips": 3223,
+      "fast_calls": 60036406,
+      "sample_span_s": 528.999455841,
+      "blocks_per_s": 279466.4746204109,
+      "flips_per_s": 6.0926338664679625,
+      "seconds": 530.984643111,
+      "failures": {
+        "UNMAPPED": 0,
+        "BAD_FREE": 0,
+        "STACK_CHK": 0
+      },
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "-E",
+        "ME1_ENTRY=0x80",
+        "-E",
+        "ME1_YIELD_QUOTA=4096",
+        "-E",
+        "ME1_HLE_LIMIT=0",
+        "-E",
+        "ME1_STOP_AT_PLACEHOLDER=0",
+        "-E",
+        "ME1_HEAP_ALLOC=1",
+        "-E",
+        "ME1_RENDER_STATS=0",
+        "-E",
+        "ME1_SAMPLE_MS=1000",
+        "-E",
+        "ME1_CROSS_PERIODIC=1",
+        "-E",
+        "ME1_FAST_HLE=1",
+        "-E",
+        "ME1_GUEST_IMAGE=/home/icasula/e1-spin-fastpath/ab/control/ab-spin-on/0/guest_image.bin",
+        "/home/icasula/e1-spin-fastpath/ab/control/ab-spin-on/0/lift-host"
+      ],
+      "log_sha256": "bc94d2e6c24973bc25f52b0596366f74ffeb5ced145120015bb4b3e97c138292",
+      "spin_fast_hits": 12396876,
+      "spin_slow_calls": 3136,
+      "max_flat_seconds": 0,
+      "label": "control",
+      "exe_sha256": "f4f5737e4e8dcd59e7ca3103d809fe0088698875f387483cb8021696b43613dc",
+      "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+    },
+    "fast": {
+      "contaminated_pids": [],
+      "mode": 1,
+      "returncode": 124,
+      "ime_seconds": 512.6007,
+      "ime_data": {
+        "blocks": 146615601,
+        "flips": 3198,
+        "fast_calls": 59805431
+      },
+      "samples": 512,
+      "blocks": 146534155,
+      "flips": 3194,
+      "fast_calls": 59793638,
+      "sample_span_s": 510.999733027,
+      "blocks_per_s": 286684.11063975946,
+      "flips_per_s": 6.250492502373258,
+      "seconds": 513.0196421320006,
+      "failures": {
+        "UNMAPPED": 0,
+        "BAD_FREE": 0,
+        "STACK_CHK": 0
+      },
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "-E",
+        "ME1_ENTRY=0x80",
+        "-E",
+        "ME1_YIELD_QUOTA=4096",
+        "-E",
+        "ME1_HLE_LIMIT=0",
+        "-E",
+        "ME1_STOP_AT_PLACEHOLDER=0",
+        "-E",
+        "ME1_HEAP_ALLOC=1",
+        "-E",
+        "ME1_RENDER_STATS=0",
+        "-E",
+        "ME1_SAMPLE_MS=1000",
+        "-E",
+        "ME1_CROSS_PERIODIC=1",
+        "-E",
+        "ME1_FAST_HLE=1",
+        "-E",
+        "ME1_GUEST_IMAGE=/home/icasula/e1-spin-fastpath/ab/fast/ab-spin-on/0/guest_image.bin",
+        "/home/icasula/e1-spin-fastpath/ab/fast/ab-spin-on/0/lift-host"
+      ],
+      "log_sha256": "777b8fd8675edca2893fd6cef1f9d377895dd59a7505dbc8a5ba35c0fbbb15ff",
+      "spin_fast_hits": 11778984,
+      "spin_slow_calls": 2936,
+      "max_flat_seconds": 0,
+      "label": "fast",
+      "exe_sha256": "079467d324bcceb647123b535bd75a00c4cd0b90b44de9d46dcdf5b0aca68e6f",
+      "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+    },
+    "speedup": 1.0353122830304369,
+    "reduction_pct": 3.410785673968364,
+    "historical_seconds": 540.950604,
+    "historical_ratio": 1.0553060188954093,
+    "diagnostics": "Both builds include LIFT_SPIN_BENCH_COUNTERS; fast adds four integer counter instructions. Slow calls mean exhausted quota, not necessarily actual yield. Production omits counters."
+  },
+  "linked_inputs": {
+    "status": "PASS",
+    "actual_linked_stubs": [
+      {
+        "label": "control",
+        "symbol_address": "0x409838",
+        "first_instruction": "0xd10b03ff",
+        "elf_sha256": "f4f5737e4e8dcd59e7ca3103d809fe0088698875f387483cb8021696b43613dc"
+      },
+      {
+        "label": "fast",
+        "symbol_address": "0x409838",
+        "first_instruction": "0xa9be47f0",
+        "elf_sha256": "079467d324bcceb647123b535bd75a00c4cd0b90b44de9d46dcdf5b0aca68e6f"
+      }
+    ],
+    "identical_corpus_objects": 466,
+    "corpus_digest": "b5429dd8c7ee07e352e7724fa5ba7af904370c286ab470d8637d07234d982da1"
+  },
+  "unit_contracts": [
+    {
+      "name": "positive",
+      "quota": 4096,
+      "rc": 0,
+      "stdout": "FAST bytewise x0-x30/q0-q31/NZCV/FPCR/FPSR/SP PASS; C calls=0\nPRODUCTION quota C/asm sharing + zero/start/HLE/runnable guards PASS\nSLOW bytewise x0-x30/q0-q31/NZCV/FPCR/FPSR/SP PASS; worker yield=1\nPASS cooperative worker quota=4096 iterations=4096 fast_hits=4095 slow_calls=1\n"
+    },
+    {
+      "name": "positive",
+      "quota": 1000,
+      "rc": 0,
+      "stdout": "FAST bytewise x0-x30/q0-q31/NZCV/FPCR/FPSR/SP PASS; C calls=0\nPRODUCTION quota C/asm sharing + zero/start/HLE/runnable guards PASS\nSLOW bytewise x0-x30/q0-q31/NZCV/FPCR/FPSR/SP PASS; worker yield=1\nPASS cooperative worker quota=1000 iterations=1000 fast_hits=999 slow_calls=1\n"
+    },
+    {
+      "name": "negative-fast-nzcv",
+      "quota": 4096,
+      "rc": 1,
+      "stdout": "fast register FAIL\n"
+    },
+    {
+      "name": "negative-fast-gpr",
+      "quota": 4096,
+      "rc": 1,
+      "stdout": "fast register FAIL\n"
+    },
+    {
+      "name": "negative-simd",
+      "quota": 4096,
+      "rc": 1,
+      "stdout": "FAST bytewise x0-x30/q0-q31/NZCV/FPCR/FPSR/SP PASS; C calls=0\nslow register FAIL\n"
+    },
+    {
+      "name": "negative-fpcr",
+      "quota": 4096,
+      "rc": 1,
+      "stdout": "FAST bytewise x0-x30/q0-q31/NZCV/FPCR/FPSR/SP PASS; C calls=0\nslow register FAIL\n"
+    },
+    {
+      "name": "negative-fpsr",
+      "quota": 4096,
+      "rc": 1,
+      "stdout": "FAST bytewise x0-x30/q0-q31/NZCV/FPCR/FPSR/SP PASS; C calls=0\nslow register FAIL\n"
+    }
+  ],
+  "switch_objects": {
+    "status": "PASS",
+    "objects": [
+      {
+        "object": "/home/icasula/e1-spin-fastpath/switch-object/lift_spin_yield.o",
+        "sha256": "aeb4e8070821655f060437d7b9890cfd11a56eb97fed29c7cbb3a1cbed60fa78",
+        "forbidden_counts": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0
+        },
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-D__SWITCH__",
+          "-D__SWITCH2__",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-I/opt/devkitpro/libounce/include",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-spin-fastpath/src/runtime/bare",
+          "-I/home/icasula/e1-spin-fastpath/src/runtime/switch/source",
+          "-c",
+          "/home/icasula/e1-spin-fastpath/src/runtime/switch/source/lift_spin_yield.S",
+          "-o",
+          "/home/icasula/e1-spin-fastpath/switch-object/lift_spin_yield.o"
+        ]
+      },
+      {
+        "object": "/home/icasula/e1-spin-fastpath/switch-object/lift_threads.o",
+        "sha256": "65f33dbe2c9c4f72e9535df021473d6927a1c6a95765a290045e45f8618f93ba",
+        "forbidden_counts": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0
+        },
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-D__SWITCH__",
+          "-D__SWITCH2__",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-I/opt/devkitpro/libounce/include",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-spin-fastpath/src/runtime/bare",
+          "-I/home/icasula/e1-spin-fastpath/src/runtime/switch/source",
+          "-c",
+          "/home/icasula/e1-spin-fastpath/src/runtime/switch/source/lift_threads.c",
+          "-o",
+          "/home/icasula/e1-spin-fastpath/switch-object/lift_threads.o"
+        ]
+      }
+    ]
+  },
+  "quota_symbol": "81: 0000000000000008     4 OBJECT  GLOBAL HIDDEN     3 lift_quota_left",
+  "versions": {
+    "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+    "host_cc": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "switch_cc": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "evidence_root": "/home/icasula/e1-spin-fastpath",
+  "evidence_sha256": {
+    "ab/verified-results.json": "16f81267385432cb3f29c5a3aa241373ddc296004a8b3409b73fde55b476d88a",
+    "ab/linked-input-proof.json": "d37403dfc3ef00d0293aaa55e0424af5dd5d223a4974801cfb010a489a9cc0af",
+    "ab/control-counters.patch": "29b66ab90876364a51b81e733ad48e8da47d59c4447274d166daae6842bb5ec8",
+    "contract-final/results.json": "aba2d3397f9a3522303a8d530502611fe0a243a4d4acd56c7fd8f1eb14c512b3",
+    "switch-object/results.json": "b2b7190fe177cbfeae75e7267d107a0b58657c4a9db2da54d2688b71585e7718"
+  },
+  "limits": [
+    "One paired instrumented A/B, control first; not a confidence interval or steady-state console FPS",
+    "Both timed builds have diagnostic counters; production fast path omits four counter instructions",
+    "Slow calls count exhausted quota, not actual yields; HLE/start/disabled/runnable guards remain in C",
+    "Quota remains global under the existing cooperative scheduler; no new native-thread/TLS scheduler support",
+    "No integration/me1 writes or NRO builds; Horizon, full guest/HLE coverage and initial FP policy remain pending",
+    "Does not explain the entire 218s to541s historical difference or establish full MXCSR equivalence"
+  ]
+}

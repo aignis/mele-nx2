@@ -1,0 +1,91 @@
+{
+  "task": "T2428",
+  "status": "PREPARED_NOT_EXECUTED",
+  "identities": {
+    "control": {
+      "elf": "V:\\masseffect\\me1-sw2\\out\\t2328-af-variant\\lift-host-thor-af-t2328",
+      "sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3",
+      "manifest_sha256": "0e114c876fcd6e896ee95561576a0f73381e4cd1c617c73b1c5cad500ac3a731",
+      "save_sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+      "symbols": {
+        "g_threads": 303494896,
+        "vo_flips": 316180944
+      }
+    },
+    "candidate": {
+      "elf": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-thor\\thor.elf",
+      "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2",
+      "manifest_sha256": "c339b8ce6c2d6cc5177990e3c7dbb262530dfb2b19a13ed009fabf261e94a554",
+      "save_sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+      "symbols": {
+        "g_threads": 261289712,
+        "vo_flips": 273975760
+      }
+    }
+  },
+  "audio_slot": {
+    "task": "T2423",
+    "member": "code_124.o",
+    "current": [
+      "/mnt/v/masseffect/me1-sw2/out/t2354-f41/thor/code_124.o",
+      "acd8f3ca8355c7d4743050538e1b91a5c3736e354549f55ffd08f7f6d967c2e9"
+    ],
+    "status": "BOUND_RELINKED_AUDIO_VARIANT",
+    "required_delta": "Only code_124.o; fresh link/map/probes before preparing alternate launch",
+    "recipe_sha256": "f4d01b7f09ee90cb29ea8e13a2713966233c07946e8ad1c5707c80d9fc7bc16d"
+  },
+  "preserved_measured_elf_sha256": "c485b7c97a7a70122e12cb8da15340d356316fb9b1f44013969ea03c680b9095",
+  "protocol": {
+    "reference": "T2398",
+    "native_threads": 1,
+    "stabilization_seconds": 30,
+    "windows": 3,
+    "window_seconds": 60,
+    "map": "MapNOR01",
+    "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+    "save": "same preserved manual/autosave seed; CROSS only",
+    "run_commands": [
+      "python V:\\masseffect\\me1-sw2\\out\\t2438-thor2\\control/run.py",
+      "python V:\\masseffect\\me1-sw2\\out\\t2438-thor2\\candidate/run.py"
+    ],
+    "analysis_command": "python scripts/t2428/finish.py --output t2438-thor2"
+  },
+  "limits": [
+    "No adb/Thor connection, no SD or FTP",
+    "Run only after E1 T2417 releases Thor and orchestration authorizes device use",
+    "No performance result or optimization acceptance; retired counters unavailable/null",
+    "Audio T2423 optional for this preparation; requires fresh Linux link/map/probes before alternate launch",
+    "Switch F4 T2425 preparation unchanged"
+  ],
+  "prior_measurement_evidence": {
+    "comparison.json": "1eb192aa3d46e887a7f682e7e8e9cc8904bc84c508bf644ff89aacfc4e6a8f7e",
+    "table.csv": "a64389380742dba3af79533f1da06148cedc10cbc0fa75bd00774004a467ff7d",
+    "control/results.json": "04808170ecb91d1081ecedf52f6391b0cbc561b7454a2731a055b431c2f1b24c",
+    "candidate/results.json": "627cbc214d95bdd9001f485638a51866e679b3448b424d1ce31d07e599b4c2e8"
+  },
+  "generated_files": {
+    "control\\thor-manifest.json": "0e114c876fcd6e896ee95561576a0f73381e4cd1c617c73b1c5cad500ac3a731",
+    "control\\save-inventory.json": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+    "control\\heap-test.json": "e7cfae77b096176179f4608307c68713cfe43d76b9fda308cce7b02898d7e16b",
+    "control\\task-test.json": "c329ad353a218d177a05bc56b9da5928d78aba8c8944cd7ff5af1ae0af841dc3",
+    "control\\symbols.json": "edfea49dffd579986610901b4282960e03bc56e2e1c64650b03297e556775f7c",
+    "control\\launch.py": "4a2056cba5e671fcf333dd42146ccf687927ccfcaf6bb2508157189ff6971c0a",
+    "control\\run.py": "6613acee7e3d8720259dee5de65ff7f986f945cb8f25172bd6e6354067c9e6ec",
+    "control\\collect.py": "c4cd6efca60137dd1f8b33900fe02d3706b91d4d26905e3bc7b7cbda111f7320",
+    "control\\measure.py": "9aeccf573b122466aac2dc6861d326111283c10b3958ebc6746144b45932da77",
+    "control\\analyze.py": "2b4cb3cabf92881aeb012fc1217f4e64c83b6f661d3a4a5e64128887570e51f4",
+    "control\\tops.py": "c08a101d7cda42dd5a8f40d155ae9b8d5a1bcf3a6f384c5231eacaf928952abb",
+    "candidate\\thor-manifest.json": "c339b8ce6c2d6cc5177990e3c7dbb262530dfb2b19a13ed009fabf261e94a554",
+    "candidate\\save-inventory.json": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+    "candidate\\heap-test.json": "e7cfae77b096176179f4608307c68713cfe43d76b9fda308cce7b02898d7e16b",
+    "candidate\\task-test.json": "c329ad353a218d177a05bc56b9da5928d78aba8c8944cd7ff5af1ae0af841dc3",
+    "candidate\\symbols.json": "e4a6547e5d5f2ec31642ba12c5077241bc22a2342117089c87e986858f167ca8",
+    "candidate\\launch.py": "745557f1faf5d9377645abf56f7c0f8919f74842e2ed07e822c8305e6a3318da",
+    "candidate\\run.py": "92256a639d158e5707392f51a4bfcbc9e303c261e58cbb4bb3b1f58fa4e6f13d",
+    "candidate\\collect.py": "fa2dca8668da964cb7267b46dc9aef18808e3119f0a0584ecc6d21d89034a158",
+    "candidate\\measure.py": "9aeccf573b122466aac2dc6861d326111283c10b3958ebc6746144b45932da77",
+    "candidate\\analyze.py": "2b4cb3cabf92881aeb012fc1217f4e64c83b6f661d3a4a5e64128887570e51f4",
+    "candidate\\tops.py": "c08a101d7cda42dd5a8f40d155ae9b8d5a1bcf3a6f384c5231eacaf928952abb"
+  },
+  "offline_validation": "PASS_BINARY_SAVE_SYMBOLS_SCRIPT_AST_NO_DEVICE"
+}

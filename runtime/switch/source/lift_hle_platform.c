@@ -2,6 +2,8 @@
  * Provides what bare gets from its linker script, boot code and trampoline.S. */
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
+#include "lift_diag.h"
 #ifdef ME1_HOST_BENCH
 #include <fcntl.h>
 #include <sys/stat.h>
@@ -15,12 +17,16 @@
  * `extern uint8_t *guest` (see Makefile.runtime-lift), so no source edit in runtime/bare. */
 uint8_t *guest;
 
-void me1_log(const char *s, uint64_t v) { printf("%s0x%llx\n", s, (unsigned long long)v); }
-void me1_puts(const char *s) { puts(s); }
+void me1_log(const char *s, uint64_t v) {
+    if (lift_diag_enabled()) printf("%s0x%llx\n", s, (unsigned long long)v);
+    else if (strstr(s, "FAIL") || strstr(s, "failed") || strstr(s, "UNIMPL_IMPORT"))
+        fprintf(stderr, "%s0x%llx\n", s, (unsigned long long)v);
+}
+void me1_puts(const char *s) { LIFT_DIAG_PUTS(s); }
 unsigned me1_trace_budget;
 void me1_memcpy_note(uint64_t n) { (void)n; }   /* pd3_entry.c diagnostic hook */
 
-/* shim_fret_bits/shim_fret_set, shim_args/shim_ret live in trampoline.S (linked). */
+/* HLE arguments and integer/FP results live in activation-local stack frames. */
 
 /* Data blobs bare embeds with .incbin (OrbisTOC.bin, filelist.txt): empty for
  * Switch until its asset index is wired.  The host bench links filelist_blob.S,

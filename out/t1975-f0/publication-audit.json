@@ -1,0 +1,69 @@
+{
+  "task": "T1975",
+  "audited_commit": "156f0382a547530bca65a34d45f500ddd546b836",
+  "new_blobs": [
+    {
+      "oid": "eecbd896fdbbc98d8f01c2609ef4cf991024c5bc",
+      "path": "docs/PLAN-RENDIMIENTO.md",
+      "bytes": 13516,
+      "sha256": "edab657b8f83df41e4197122ab906bc6ae4438ae3a75a1eed843961d36c5ab27"
+    },
+    {
+      "oid": "73a6e4df618f2fa6da8205ddeaa468370f6c44bf",
+      "path": "out/t1975-f0/final-unit-results.json",
+      "bytes": 8104927,
+      "sha256": "38cdf85402622262f4663cbffe7a6caa759c97650d2d30d3090020e14e640636"
+    },
+    {
+      "oid": "400c168e21b9e22a540ebffc6ce409ee088c70a3",
+      "path": "out/t1975-f0/glslang-resolution.json",
+      "bytes": 106173,
+      "sha256": "3d2129c1ddbda7d33dd797a91524792b4253198b81c0aed6ab13b73173a6368c"
+    },
+    {
+      "oid": "ddb359b57bfb88235da34e81c025ad5f24b2ef10",
+      "path": "out/t1975-f0/input-stability.json",
+      "bytes": 825213,
+      "sha256": "3517f3ef91d2a80ae456334b22ba26077737bfc2a54ee80c544c2ef4e0ed3e32"
+    },
+    {
+      "oid": "8e206fff75c5fcb2208669c2ddb8101db155e077",
+      "path": "out/t1975-f0/receipt.json",
+      "bytes": 3422,
+      "sha256": "b26cfd8e01d233253f2afb8a6903ec051ec8920f4327a2cb4640a87bc4606e26"
+    },
+    {
+      "oid": "52c8734c1ea4bd3143937bccb61121027842a3ca",
+      "path": "out/t1975-f0/sections.json",
+      "bytes": 2860608,
+      "sha256": "0a77de02a78b79c068aed4b5bfa9bed0d60dac83b84180567114ea7633e4feb7"
+    },
+    {
+      "oid": "aa839d59517c830779650c21d1f8bcad0d029196",
+      "path": "out/t1975-f0/toolchain.json",
+      "bytes": 1049,
+      "sha256": "2e139268b5015f79a03f9ac2e5952bea5e3dff616fd1a6a333ec5c36e0da2023"
+    },
+    {
+      "oid": "bcdfb6122331776544886b25f8f634741f030e7f",
+      "path": "scripts/t1975/finalize.py",
+      "bytes": 3867,
+      "sha256": "c95dd3f474ce786987d7396eea87ede1b0b7b0db8ab894cc095a1063aff33f41"
+    },
+    {
+      "oid": "22feb6970cdceacf4e7a89a089c4d26b4abe080b",
+      "path": "scripts/t1975/resolve_glslang.py",
+      "bytes": 2888,
+      "sha256": "74d2d4bc2d98a67677439f0a1e7b035d9ece4f0d1a2b69b88febbf0221b1f8d7"
+    },
+    {
+      "oid": "5a6c5ff5e505ae79e606244b341d50cc51b361a9",
+      "path": "scripts/t1975/verify.py",
+      "bytes": 1475,
+      "sha256": "f637783778fddb6d1ec1b4df150ba2ab590646ca1e2b776f7fad0f91f16ad5c5"
+    }
+  ],
+  "result": "PASS",
+  "exclusions": "No game, translated corpus, objects, ELF/NRO, savedata or secrets; only generic recipes and comparison receipts, plus performance plan.",
+  "utc": "2026-12-02T12:32:15.080295+00:00"
+}

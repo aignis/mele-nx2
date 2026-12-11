@@ -1,0 +1,4 @@
+{
+  "status": "PASS",
+  "scope": "native lavapipe Vulkan/VMA; emitted overlap/pop/delete and production helpers; no guest or NVK claim"
+}

@@ -1,0 +1,26 @@
+{
+  "task": "T2668",
+  "reference": "F4-V1",
+  "composition_commit": "d94f6bc5183e50666b7c1841f49423ebadc1a469",
+  "source_baseline": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "driver_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+  "driver_sha256": "64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568",
+  "identity": "out/t2610-v1/identity.json",
+  "link_command": "out/t2610-v1/run-link.sh",
+  "link_environment": "out/t2438-f4-switch/link-command.json:env",
+  "packaging": "scripts/t2610/compose.py (historical one-shot recipe; do not rerun over existing outputs)",
+  "canonical_nro": "out/t2610-v1/F4-V1-ME1.nro",
+  "nro_sha256": "ca6a338dd6681788d6b585af0e4794e531880e8b60aefb8f187dd87a296f6094",
+  "verify_only": "python3 scripts/t2668/verify.py (from this checkout in WSL)",
+  "excluded": [
+    "2.2 owners/ticket/flip",
+    "R1",
+    "R3",
+    "T2592"
+  ],
+  "preserved_flip": [
+    "entrega/2663-flip-trace",
+    "entrega/2665-trace-upload"
+  ],
+  "provenance": "PARTIAL; no inherited source-to-object PASS"
+}

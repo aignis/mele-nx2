@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/home/icasula/e1-t160-final-entry/main.o",
+    "sha256": "041cfd82912ac896ed335e8ab1510f57739bec69b92ce935ab1e1a6ffa7134f2"
+  },
+  {
+    "path": "/home/icasula/e1-t160-final-entry/lift_session-sdk.o",
+    "sha256": "7a461ce55178081b2f54ee07131842580f6c8fd739c242c01804c4de517142bd"
+  },
+  {
+    "path": "/home/icasula/e1-t160-final-entry/lift_nro_io-sdk.o",
+    "sha256": "fbfa8123faf522e81e0626b2d2a25f8a3ee36781ed3c123af1ee1f200ae51712"
+  }
+]

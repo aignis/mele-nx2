@@ -1,0 +1,12 @@
+{
+  "task": "T2190",
+  "status": "PASS_REFERENCE_FREEZE_ONLY",
+  "switch_inputs": 535,
+  "thor_inputs": 513,
+  "reference_files": 28,
+  "response_files": 1,
+  "common_input_hashes": 467,
+  "tests_executed": false,
+  "variant_composed": false,
+  "recipe_sha256": "219ae8e7bd69bb3a622c68d77b0c827eee253de0f567191251b4619a1fbd77d5"
+}

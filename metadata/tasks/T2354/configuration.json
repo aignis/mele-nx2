@@ -1,0 +1,67 @@
+{
+  "task": "T2354",
+  "phase": "4.1+4.2",
+  "candidate_tso": false,
+  "default_tso": true,
+  "AF_control_NRO": "13f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d",
+  "generator_candidate": "f16cea2429738dcdc204a7b12e4a70030491676d",
+  "selector_delivery_sha256": "7a7bcc2264f66bd7067aef6e19555ed20ca9440f87f94c533ec9788bb1471b42",
+  "submit_draw_interval": {
+    "feature": 5572,
+    "game": "CUSA19500",
+    "interval": 0,
+    "frozen_at_construction": true,
+    "asset": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/CUSA19500-submit-draw-interval.cfg",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "destination": "/switch/CUSA19500-submit-draw-interval.cfg",
+    "installation_required": true,
+    "console_state": "NOT_INSPECTED_NO_FTP",
+    "evidence": "metadata/t2169/verification.json; metadata/tasks/T2175/receipt.json"
+  },
+  "expected": {
+    "code_chunks": 465,
+    "guest_modules_synth": 1,
+    "dispatch": 1,
+    "switch_objects": 467,
+    "thor_objects": 467
+  },
+  "profiler": false,
+  "regeneration_owner": "E2 confirmed by orchestrator; E1 works only4.2",
+  "recommendation_T2349": "SetTSO(false) at cmd/t2213 lifter creation; retain LOCK, memory XCHG, CMPXCHG8B/16B and explicit fences",
+  "corpus_regenerated": true,
+  "corpus_counts": {
+    "AF-control": {
+      "ordinary": 5678069,
+      "ordered_nonatomic": 1599650,
+      "atomic": 4674,
+      "fence": 1489504
+    },
+    "relaxed": {
+      "ordinary": 5790002,
+      "ordered_nonatomic": 0,
+      "atomic": 4674,
+      "fence": 1787
+    }
+  },
+  "bank": {
+    "cases": 98,
+    "ordinary": 50,
+    "atomic": 45,
+    "fences": 3,
+    "states_per_mode": 12544,
+    "status": "DIRECTED_SINGLE_THREAD_ONLY"
+  },
+  "constraints": [
+    "No relaxed game in Thor before 4.2",
+    "No SD/FTP",
+    "No duplicated regeneration",
+    "New corpus requires new manifest and compiler receipts; T2352 runtime-only replacement gate intentionally rejects corpus substitution",
+    "No authentication retry; publication pending"
+  ],
+  "atomic_limit": "Atomics crossing16-byte boundaries not accredited",
+  "corpus_manifest": {
+    "path": "out/t2354-f41/delivery-manifest.json",
+    "sha256": "ed49c77d558681f321ed2224c5c956b0ff7740c23422d69a9ec019b3ff402d92"
+  },
+  "state": "CORPUS41_QEMU_READY_FOR42_NO_GAME_RUN"
+}

@@ -1,0 +1,2639 @@
+{
+  "task": "T2378",
+  "status": "PASS_NATIVE_SYNTHETIC_STRESS",
+  "passed_rounds": {
+    "control": 100,
+    "relaxed": 100
+  },
+  "verified_iterations": {
+    "control": 20000000,
+    "relaxed": 20000000
+  },
+  "rows": [
+    {
+      "mode": "control",
+      "round": 1,
+      "status": "PASS",
+      "main_tid": "15909",
+      "tids": [
+        "15909",
+        "15910"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "0225349d0ea0723696a2460ad46a4d3330cbe7073cf37d036505b2f498a64f88"
+    },
+    {
+      "mode": "control",
+      "round": 2,
+      "status": "PASS",
+      "main_tid": "15918",
+      "tids": [
+        "15918",
+        "15919"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "822a9a9611420e56bf1b4a6436239bca39a1093c0f9aff0f88b1f165f066ab58"
+    },
+    {
+      "mode": "control",
+      "round": 3,
+      "status": "PASS",
+      "main_tid": "15927",
+      "tids": [
+        "15927",
+        "15928"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "56add966eac6617af0de455beaf22eb25673e3d05dd56230c20d9ab71b63a4ff"
+    },
+    {
+      "mode": "control",
+      "round": 4,
+      "status": "PASS",
+      "main_tid": "15936",
+      "tids": [
+        "15936",
+        "15937"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "598e78fb341174a6df84751d87bf43dfb66c2a9cb28617c111d529f03aee3517"
+    },
+    {
+      "mode": "control",
+      "round": 5,
+      "status": "PASS",
+      "main_tid": "15945",
+      "tids": [
+        "15945",
+        "15946"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "39de9600f11025a77d6d0b1f0a44c99287c3a62c9af4076856ca7db95554d27e"
+    },
+    {
+      "mode": "control",
+      "round": 6,
+      "status": "PASS",
+      "main_tid": "15954",
+      "tids": [
+        "15954",
+        "15955"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "81474b8ac6441c0d0d929d306776597eb96b3fa5ee4473cb8323980675f29cb6"
+    },
+    {
+      "mode": "control",
+      "round": 7,
+      "status": "PASS",
+      "main_tid": "15963",
+      "tids": [
+        "15963",
+        "15964"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "6e2b1916ab837932b7be135bfdd3a8d5d9e39f124fdcda99b21b897b7eeeb1a8"
+    },
+    {
+      "mode": "control",
+      "round": 8,
+      "status": "PASS",
+      "main_tid": "15972",
+      "tids": [
+        "15972",
+        "15973"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "506b179035fa84e4da5e2b3f87b1bf21b90d9df77aca6ec6361ca960fb4a3158"
+    },
+    {
+      "mode": "control",
+      "round": 9,
+      "status": "PASS",
+      "main_tid": "15982",
+      "tids": [
+        "15982",
+        "15983"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "98c89361a90eca7946a030723dcbe82b8287f779afed4a4b9d42d8132c59c892"
+    },
+    {
+      "mode": "control",
+      "round": 10,
+      "status": "PASS",
+      "main_tid": "15992",
+      "tids": [
+        "15992",
+        "15993"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "596e5a0ea20cd2a59a8ba820a9773bd295383da826e9aed356ecf8289cf07e16"
+    },
+    {
+      "mode": "control",
+      "round": 11,
+      "status": "PASS",
+      "main_tid": "16001",
+      "tids": [
+        "16001",
+        "16002"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "62ff79fa6283f3ffa596e994e275c857df564efff4bd2ced4c26f429501f7628"
+    },
+    {
+      "mode": "control",
+      "round": 12,
+      "status": "PASS",
+      "main_tid": "16010",
+      "tids": [
+        "16010",
+        "16011"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "4bd463851763517c90498cbfd018d69c885778b42e01f2e0c2cc6d174a1a8128"
+    },
+    {
+      "mode": "control",
+      "round": 13,
+      "status": "PASS",
+      "main_tid": "16019",
+      "tids": [
+        "16019",
+        "16020"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "461a9b4060658f7bd40b99c4ab0f9963328309a07c60cd188f778858911abf15"
+    },
+    {
+      "mode": "control",
+      "round": 14,
+      "status": "PASS",
+      "main_tid": "16028",
+      "tids": [
+        "16028",
+        "16029"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "9cf6e3e33b1b2c5ef39481a49018e6bec3d8ad70d40c7c811e7d7fdff1eff118"
+    },
+    {
+      "mode": "control",
+      "round": 15,
+      "status": "PASS",
+      "main_tid": "16037",
+      "tids": [
+        "16037",
+        "16038"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "041e9cf99291e89719577cbfc1e8c6e2221ccd993f22f3fe05e4113c187f665b"
+    },
+    {
+      "mode": "control",
+      "round": 16,
+      "status": "PASS",
+      "main_tid": "16047",
+      "tids": [
+        "16047",
+        "16048"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "e7a11dbec543c2b1d52727d50c0c605e5e1524a007bef4df4d4dcea5b0082b42"
+    },
+    {
+      "mode": "control",
+      "round": 17,
+      "status": "PASS",
+      "main_tid": "16056",
+      "tids": [
+        "16056",
+        "16057"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "ae183d5a56f1178b31e39f25f161d62ec2f84532a6440d252afa713a9fd9e9ce"
+    },
+    {
+      "mode": "control",
+      "round": 18,
+      "status": "PASS",
+      "main_tid": "16065",
+      "tids": [
+        "16065",
+        "16066"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "8a9c61905cd29801d97661471e67114d155a550652dd5490a0f53c6679eea317"
+    },
+    {
+      "mode": "control",
+      "round": 19,
+      "status": "PASS",
+      "main_tid": "16074",
+      "tids": [
+        "16074",
+        "16075"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "d69eb6786082c9d12b9f385036ed1661e8de50adfef5be7e3c3d483a36854476"
+    },
+    {
+      "mode": "control",
+      "round": 20,
+      "status": "PASS",
+      "main_tid": "16083",
+      "tids": [
+        "16083",
+        "16084"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "8d4177ed22828694078edda1192c19af52c5dbb879aac2c72b24484b26d76cb5"
+    },
+    {
+      "mode": "control",
+      "round": 21,
+      "status": "PASS",
+      "main_tid": "16092",
+      "tids": [
+        "16092",
+        "16093"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "6177ead13a4511b8db330924b3a7efcc6ae9fb8e2ca9a19f59c63e76d1907ec7"
+    },
+    {
+      "mode": "control",
+      "round": 22,
+      "status": "PASS",
+      "main_tid": "16101",
+      "tids": [
+        "16101",
+        "16102"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "0a35c90e45a3d0964cba71c1aada44a518dabf4c547bc3279f1f549f8356764d"
+    },
+    {
+      "mode": "control",
+      "round": 23,
+      "status": "PASS",
+      "main_tid": "16110",
+      "tids": [
+        "16110",
+        "16111"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "6cfd6c8a840f3d55bfb1ba6fa47e7a43ce2498329f9e6deedd319da9a41c92e5"
+    },
+    {
+      "mode": "control",
+      "round": 24,
+      "status": "PASS",
+      "main_tid": "16119",
+      "tids": [
+        "16119",
+        "16120"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "c3110ca4431501f43d03ad02797402e68a59a7c46d2c3e5a1f5c4543c621ace6"
+    },
+    {
+      "mode": "control",
+      "round": 25,
+      "status": "PASS",
+      "main_tid": "16128",
+      "tids": [
+        "16128",
+        "16129"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "94a388b4644f5e7f11cd563b37b158176f563756a2ac4197cc8fa03cff85c92a"
+    },
+    {
+      "mode": "control",
+      "round": 26,
+      "status": "PASS",
+      "main_tid": "16137",
+      "tids": [
+        "16137",
+        "16138"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "f4b63d51bae791373e8c83fcc7498a82c2ea6a8901ab6e6ba98d98355fe84dd1"
+    },
+    {
+      "mode": "control",
+      "round": 27,
+      "status": "PASS",
+      "main_tid": "16146",
+      "tids": [
+        "16146",
+        "16147"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "501dc7c6cb0d41416d887bc3f1a2d7c657b3ece7bbda895b1ffc8922b4781de0"
+    },
+    {
+      "mode": "control",
+      "round": 28,
+      "status": "PASS",
+      "main_tid": "16155",
+      "tids": [
+        "16155",
+        "16156"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "edd6457cb36cebe29befb73fe6f579c3d324b6b84436f5890e31f0299240c641"
+    },
+    {
+      "mode": "control",
+      "round": 29,
+      "status": "PASS",
+      "main_tid": "16164",
+      "tids": [
+        "16164",
+        "16165"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "c50ca05a324c221eda2665fe108318fe7f17e694b827be2dff7c1f4953d1c4b5"
+    },
+    {
+      "mode": "control",
+      "round": 30,
+      "status": "PASS",
+      "main_tid": "16173",
+      "tids": [
+        "16173",
+        "16174"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "5f372a1dfbcb985b8777d4571e0bbf1365ec7cf5f143388eddb83435e42f6a23"
+    },
+    {
+      "mode": "control",
+      "round": 31,
+      "status": "PASS",
+      "main_tid": "16182",
+      "tids": [
+        "16182",
+        "16183"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "cac439de6cd171b71a68d43f94636e124bd400351ed71a21d631886ff1945be1"
+    },
+    {
+      "mode": "control",
+      "round": 32,
+      "status": "PASS",
+      "main_tid": "16191",
+      "tids": [
+        "16191",
+        "16192"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "38cc2f41cff3befe473e62c35cd87a340ba4bd3818b48b83c6aad41201c1af22"
+    },
+    {
+      "mode": "control",
+      "round": 33,
+      "status": "PASS",
+      "main_tid": "16200",
+      "tids": [
+        "16200",
+        "16201"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "bb1a9b331b4a647ca8a8d5cfac6f70a34c80e7b11111de9ad269ac9fc56e7ae5"
+    },
+    {
+      "mode": "control",
+      "round": 34,
+      "status": "PASS",
+      "main_tid": "16209",
+      "tids": [
+        "16209",
+        "16210"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "87ea28cd9633900c1daa74733fd66b6f6ea633d27bbae40b0ecb8df2632fa46d"
+    },
+    {
+      "mode": "control",
+      "round": 35,
+      "status": "PASS",
+      "main_tid": "16218",
+      "tids": [
+        "16218",
+        "16219"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "c61bb9c936a540ccdc9df1c4dea07fbec0321496e23c8f5ff130d7d95c157bba"
+    },
+    {
+      "mode": "control",
+      "round": 36,
+      "status": "PASS",
+      "main_tid": "16227",
+      "tids": [
+        "16227",
+        "16228"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "27672da4ac52b77f88b5d9978774880ba718c1404951e175a576c33fc0887130"
+    },
+    {
+      "mode": "control",
+      "round": 37,
+      "status": "PASS",
+      "main_tid": "16236",
+      "tids": [
+        "16236",
+        "16237"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "5cc403eac99c676840e1197fce68bb38d166cefad34be743958b7737ab942512"
+    },
+    {
+      "mode": "control",
+      "round": 38,
+      "status": "PASS",
+      "main_tid": "16245",
+      "tids": [
+        "16245",
+        "16246"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "32531e6f8adb2e1d6ae120ad3ae52c69fb99e5ba60cf8ddaf791c4629c75a0d2"
+    },
+    {
+      "mode": "control",
+      "round": 39,
+      "status": "PASS",
+      "main_tid": "16254",
+      "tids": [
+        "16254",
+        "16255"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "9ad03cb2f6e771fa06e3ff2b0b614111d03998b101ce23848de78c04fc9e80ed"
+    },
+    {
+      "mode": "control",
+      "round": 40,
+      "status": "PASS",
+      "main_tid": "16263",
+      "tids": [
+        "16263",
+        "16264"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "d1c64250393a8d3af21c34613d9cafe5e0df7d03f048349096707b949575cab7"
+    },
+    {
+      "mode": "control",
+      "round": 41,
+      "status": "PASS",
+      "main_tid": "16272",
+      "tids": [
+        "16272",
+        "16273"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "fd20669f76e4d077e50e774ae4460df11660fa3cd93b3bfbed258976097c8d7f"
+    },
+    {
+      "mode": "control",
+      "round": 42,
+      "status": "PASS",
+      "main_tid": "16281",
+      "tids": [
+        "16281",
+        "16282"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "38741f30022cda5ffaf83d3372c76d0e22a950604529402afa67eae9b77568ae"
+    },
+    {
+      "mode": "control",
+      "round": 43,
+      "status": "PASS",
+      "main_tid": "16290",
+      "tids": [
+        "16290",
+        "16291"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "1dea2e35e5d73cf9c8e39633ab1830200e39e4391773e2057978009b70c03e56"
+    },
+    {
+      "mode": "control",
+      "round": 44,
+      "status": "PASS",
+      "main_tid": "16300",
+      "tids": [
+        "16300",
+        "16301"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "47a84a96aaacdb422c5491be46e876658e35057a6c84387e272b3ca0be19930a"
+    },
+    {
+      "mode": "control",
+      "round": 45,
+      "status": "PASS",
+      "main_tid": "16309",
+      "tids": [
+        "16309",
+        "16310"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "65c815db3b87463362a82b008d02f3bc2a1c9c8a82fd26264d9b9da12f3c3b86"
+    },
+    {
+      "mode": "control",
+      "round": 46,
+      "status": "PASS",
+      "main_tid": "16318",
+      "tids": [
+        "16318",
+        "16319"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "080c46d2c67d743cf3829ccb022ce23ca73f2b079a98e400583c741439b56172"
+    },
+    {
+      "mode": "control",
+      "round": 47,
+      "status": "PASS",
+      "main_tid": "16327",
+      "tids": [
+        "16327",
+        "16328"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "f92bff552e100b10f6dafbcd781143828493ca1d73207b102a8c9483c3d95f7c"
+    },
+    {
+      "mode": "control",
+      "round": 48,
+      "status": "PASS",
+      "main_tid": "16336",
+      "tids": [
+        "16336",
+        "16337"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "b6a00a8cc6dc046fbacd67e840a27ab914a675f1f8cb09447c7afc48f41ee8da"
+    },
+    {
+      "mode": "control",
+      "round": 49,
+      "status": "PASS",
+      "main_tid": "16345",
+      "tids": [
+        "16345",
+        "16346"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "bd39b3a38ef08ed7c1a45dc14ea2d90d507d46818134ec62345cc9a1f0c35a97"
+    },
+    {
+      "mode": "control",
+      "round": 50,
+      "status": "PASS",
+      "main_tid": "16354",
+      "tids": [
+        "16354",
+        "16355"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "52cb0fa4003091c00439beddbcd7b4c04155da76307884fdcbd9ec3fb8c0f8d1"
+    },
+    {
+      "mode": "control",
+      "round": 51,
+      "status": "PASS",
+      "main_tid": "16363",
+      "tids": [
+        "16363",
+        "16364"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "81027147b3bf91f921d14021d5be35983caf6ac11180d3458307038d013506a9"
+    },
+    {
+      "mode": "control",
+      "round": 52,
+      "status": "PASS",
+      "main_tid": "16372",
+      "tids": [
+        "16372",
+        "16373"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "ae1995c360f719b3524d66e4b89d83f6313cbd21ad9a7c5d79807e722ce7df0a"
+    },
+    {
+      "mode": "control",
+      "round": 53,
+      "status": "PASS",
+      "main_tid": "16381",
+      "tids": [
+        "16381",
+        "16382"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "9994dfba2b9979ca32437ee7b86d33ab4f7c73c5bd76a2609969e05086678fe8"
+    },
+    {
+      "mode": "control",
+      "round": 54,
+      "status": "PASS",
+      "main_tid": "16390",
+      "tids": [
+        "16390",
+        "16391"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "7ccea94774544f953440ac31b241e2be2c8d6056fff82cc63dec2e5f769e99fd"
+    },
+    {
+      "mode": "control",
+      "round": 55,
+      "status": "PASS",
+      "main_tid": "16399",
+      "tids": [
+        "16399",
+        "16400"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "db1861c2f8d9ba1e98c2b2e5077b9cfda40fe0545d10b21148f510e3534eec0c"
+    },
+    {
+      "mode": "control",
+      "round": 56,
+      "status": "PASS",
+      "main_tid": "16408",
+      "tids": [
+        "16408",
+        "16409"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "40f49864726e7bc311fc5a3fee13c0e7633ffb31d32cdf5e3e751c193ac6a4ee"
+    },
+    {
+      "mode": "control",
+      "round": 57,
+      "status": "PASS",
+      "main_tid": "16417",
+      "tids": [
+        "16417",
+        "16418"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "e93b13ea593016da4fc6222a119eeabf84cd800a12109d438ea3ad859dbf06eb"
+    },
+    {
+      "mode": "control",
+      "round": 58,
+      "status": "PASS",
+      "main_tid": "16426",
+      "tids": [
+        "16426",
+        "16427"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "23392eb87316a44c404cb26486cbed6803f131a39e86f599e87c77cbcff47b36"
+    },
+    {
+      "mode": "control",
+      "round": 59,
+      "status": "PASS",
+      "main_tid": "16435",
+      "tids": [
+        "16435",
+        "16436"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "7b36ed6e6ef2755a1d7db5c65493e0aec4ae18c944855dcdda498a25e244b5d1"
+    },
+    {
+      "mode": "control",
+      "round": 60,
+      "status": "PASS",
+      "main_tid": "16444",
+      "tids": [
+        "16444",
+        "16445"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "bb954489942366ba3d3563ed22a7d4bcea51f1a1047e3ce1e42b31edfdd150e5"
+    },
+    {
+      "mode": "control",
+      "round": 61,
+      "status": "PASS",
+      "main_tid": "16453",
+      "tids": [
+        "16453",
+        "16454"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "7c76eacfa7f86182d8152876d4b49e7ea9a7658c2c8c1324746594c60d971b84"
+    },
+    {
+      "mode": "control",
+      "round": 62,
+      "status": "PASS",
+      "main_tid": "16462",
+      "tids": [
+        "16462",
+        "16463"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "07f30ad32190e102bf6339b4b79ebbe8fc07fb07810ff528626331e7173170d4"
+    },
+    {
+      "mode": "control",
+      "round": 63,
+      "status": "PASS",
+      "main_tid": "16471",
+      "tids": [
+        "16471",
+        "16472"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "b1793842e3be4787f4dffd03f3db4f88834c2cb4f5bae123fcd993bed5d64eaa"
+    },
+    {
+      "mode": "control",
+      "round": 64,
+      "status": "PASS",
+      "main_tid": "16480",
+      "tids": [
+        "16480",
+        "16481"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "16064dbf6744c2f8fde804bb961b3a7f89bfb5c6daffc695167a542d1ce418e4"
+    },
+    {
+      "mode": "control",
+      "round": 65,
+      "status": "PASS",
+      "main_tid": "16489",
+      "tids": [
+        "16489",
+        "16490"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "8e85aacc3aea0393bb64ed33bc659cb0cca56ae0788b1c02ff699ae0b37184a2"
+    },
+    {
+      "mode": "control",
+      "round": 66,
+      "status": "PASS",
+      "main_tid": "16498",
+      "tids": [
+        "16498",
+        "16499"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "2e8820eb93d9918512d4385bfb24ba438df73fbdd3ebe67a72250064eb655b6e"
+    },
+    {
+      "mode": "control",
+      "round": 67,
+      "status": "PASS",
+      "main_tid": "16507",
+      "tids": [
+        "16507",
+        "16508"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "1063429acd826c94c84733026438cf622deef6f253ee3e55f32a4d8aa086184d"
+    },
+    {
+      "mode": "control",
+      "round": 68,
+      "status": "PASS",
+      "main_tid": "16517",
+      "tids": [
+        "16517",
+        "16518"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "d93b54eca4c0a4f261cf10308b4baf9ecd938873e8d4a6d2466a413bb684cac6"
+    },
+    {
+      "mode": "control",
+      "round": 69,
+      "status": "PASS",
+      "main_tid": "16538",
+      "tids": [
+        "16538",
+        "16539"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "74cc2ce1a3d76ebe83191efb24c4114a4af4a2d2bc7da685b03fefe32f4d24d1"
+    },
+    {
+      "mode": "control",
+      "round": 70,
+      "status": "PASS",
+      "main_tid": "16547",
+      "tids": [
+        "16547",
+        "16548"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "c662f47c43fea4ead9688ff7cf6b3924b1882789091aee71070127ac4fde0475"
+    },
+    {
+      "mode": "control",
+      "round": 71,
+      "status": "PASS",
+      "main_tid": "16556",
+      "tids": [
+        "16556",
+        "16557"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "d49036f9f5772ef4d961870acde1df42bd37f512b3568d0c32dc48b1f2ae7f47"
+    },
+    {
+      "mode": "control",
+      "round": 72,
+      "status": "PASS",
+      "main_tid": "16576",
+      "tids": [
+        "16576",
+        "16578"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "3291cf1f4972bb2c2f7c2aec6c0ba53756b2ed735c1359cb426de3c763dcc04c"
+    },
+    {
+      "mode": "control",
+      "round": 73,
+      "status": "PASS",
+      "main_tid": "16591",
+      "tids": [
+        "16591",
+        "16592"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "f0b5dfbd84bdc0e90a2a68e0e0b6c00954882eba2a208a2e8bf648e837ecad19"
+    },
+    {
+      "mode": "control",
+      "round": 74,
+      "status": "PASS",
+      "main_tid": "16602",
+      "tids": [
+        "16602",
+        "16603"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "c3917f446df5c5839309c40bf6eaee9cfbf9ef77537dec32d42a3134efb4e929"
+    },
+    {
+      "mode": "control",
+      "round": 75,
+      "status": "PASS",
+      "main_tid": "16614",
+      "tids": [
+        "16614",
+        "16616"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "caf656eb472fef934fa867fc188c9c097796166666474f2200f926de1b18424c"
+    },
+    {
+      "mode": "control",
+      "round": 76,
+      "status": "PASS",
+      "main_tid": "16624",
+      "tids": [
+        "16624",
+        "16625"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "7b972e95cd6ef0916a693990b58ee5efaf5146295749bf20f5e41f8bb064892b"
+    },
+    {
+      "mode": "control",
+      "round": 77,
+      "status": "PASS",
+      "main_tid": "16633",
+      "tids": [
+        "16633",
+        "16634"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "942facde9907c0cb3359ac275fe40976c5fefba6e77be6027c9fdc1cbb85788d"
+    },
+    {
+      "mode": "control",
+      "round": 78,
+      "status": "PASS",
+      "main_tid": "16642",
+      "tids": [
+        "16642",
+        "16643"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "79d19248e30d1305869055ae8abfc6efbbd988d4b67ba3d90065697f4716d496"
+    },
+    {
+      "mode": "control",
+      "round": 79,
+      "status": "PASS",
+      "main_tid": "16651",
+      "tids": [
+        "16651",
+        "16652"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "9795e416826f30a162e79b7d81972b7bfd8fad9ab748a490eda8f7adca9d2307"
+    },
+    {
+      "mode": "control",
+      "round": 80,
+      "status": "PASS",
+      "main_tid": "16660",
+      "tids": [
+        "16660",
+        "16661"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "b73b09030382265ddb4b1022f782db27036e903345039c9080bf52ba621e44c3"
+    },
+    {
+      "mode": "control",
+      "round": 81,
+      "status": "PASS",
+      "main_tid": "16669",
+      "tids": [
+        "16669",
+        "16670"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "c5c0b19dc523388097432fb76085f6e62f925451efce89de2db54adb8c8f5c23"
+    },
+    {
+      "mode": "control",
+      "round": 82,
+      "status": "PASS",
+      "main_tid": "16678",
+      "tids": [
+        "16678",
+        "16679"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "6c19c2ff60e753afcb353ab64d5bdb7a9fea2c583ac544b8d4569fe94bdee70b"
+    },
+    {
+      "mode": "control",
+      "round": 83,
+      "status": "PASS",
+      "main_tid": "16687",
+      "tids": [
+        "16687",
+        "16688"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "99d9112fcc0a90db68654183d4e778dc1afd6235bde9b502000a684d33585f1b"
+    },
+    {
+      "mode": "control",
+      "round": 84,
+      "status": "PASS",
+      "main_tid": "16696",
+      "tids": [
+        "16696",
+        "16697"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "dc42fb2e5fa8bc27c1add8caa230a986885f62e0f387bc85f210503b026c6514"
+    },
+    {
+      "mode": "control",
+      "round": 85,
+      "status": "PASS",
+      "main_tid": "16705",
+      "tids": [
+        "16705",
+        "16706"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "6a5db049546a7fb6f40c03d89bf0c71854ca94e1979deba09158e5312cd08fa4"
+    },
+    {
+      "mode": "control",
+      "round": 86,
+      "status": "PASS",
+      "main_tid": "16714",
+      "tids": [
+        "16714",
+        "16715"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "86270db7ebc8b5971cf26f584ea9be444fc35fcd19f32ad670832243b87a87c9"
+    },
+    {
+      "mode": "control",
+      "round": 87,
+      "status": "PASS",
+      "main_tid": "16724",
+      "tids": [
+        "16724",
+        "16725"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "df0520f17fe3bec1f1a4a99e7c804182072d9139e3f7a580c4f5e071554d553d"
+    },
+    {
+      "mode": "control",
+      "round": 88,
+      "status": "PASS",
+      "main_tid": "16755",
+      "tids": [
+        "16755",
+        "16757"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "30427f15c55ea064797e3a13f9d26f11bf02dbdb94cf583ec6f1fca8de1a65b7"
+    },
+    {
+      "mode": "control",
+      "round": 89,
+      "status": "PASS",
+      "main_tid": "16777",
+      "tids": [
+        "16777",
+        "16778"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "da6360ff1d75de57925ddb8b5d579cb9a8a94a7855eb1c15d4a3291be223adf3"
+    },
+    {
+      "mode": "control",
+      "round": 90,
+      "status": "PASS",
+      "main_tid": "16788",
+      "tids": [
+        "16788",
+        "16790"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "62114c1b922eaa4e675a526f818c2431b38f075ca71777531b751f386d089891"
+    },
+    {
+      "mode": "control",
+      "round": 91,
+      "status": "PASS",
+      "main_tid": "16800",
+      "tids": [
+        "16800",
+        "16801"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "5a089cdbb02d2c6058cc639898e6305881d8ca53e4f87e3d3c03bd61dd8b567b"
+    },
+    {
+      "mode": "control",
+      "round": 92,
+      "status": "PASS",
+      "main_tid": "16809",
+      "tids": [
+        "16809",
+        "16810"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "e269f17d4d1d388fec9b41ec6d7168d0b49162e0806074e6fb3a37f66d5b93b4"
+    },
+    {
+      "mode": "control",
+      "round": 93,
+      "status": "PASS",
+      "main_tid": "16818",
+      "tids": [
+        "16818",
+        "16819"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "d39d3d6d5b7e07ffbe49fda170cda868750323995d4268692434ede5c2309a10"
+    },
+    {
+      "mode": "control",
+      "round": 94,
+      "status": "PASS",
+      "main_tid": "16827",
+      "tids": [
+        "16827",
+        "16828"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "bc6ef2bdff9d7fd2ad5771182541394dc734e35f8a95ae915b82c29fe2d6cb66"
+    },
+    {
+      "mode": "control",
+      "round": 95,
+      "status": "PASS",
+      "main_tid": "16837",
+      "tids": [
+        "16837",
+        "16848"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "3dbba38f8df8157273babe552c334d1c8923df2e57a7eca6fc246a0ba97c8a22"
+    },
+    {
+      "mode": "control",
+      "round": 96,
+      "status": "PASS",
+      "main_tid": "16857",
+      "tids": [
+        "16857",
+        "16859"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "ac8741be31ea7d9c4c7d8e380c4e56264e1da835ab0d3ab25c3ad9f6dbe0af25"
+    },
+    {
+      "mode": "control",
+      "round": 97,
+      "status": "PASS",
+      "main_tid": "16867",
+      "tids": [
+        "16867",
+        "16868"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "26e9c03395d78159a4f4426f452b6bcc3de4939c0c9971629991799e918b8f99"
+    },
+    {
+      "mode": "control",
+      "round": 98,
+      "status": "PASS",
+      "main_tid": "16876",
+      "tids": [
+        "16876",
+        "16877"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "84b7e6b48717fa8084434e7d0d87c71b4f38d32f10f34904af81ebd902f4c214"
+    },
+    {
+      "mode": "control",
+      "round": 99,
+      "status": "PASS",
+      "main_tid": "16885",
+      "tids": [
+        "16885",
+        "16886"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "22e7901601cb61d1e4084bf50b4d31256b4a09210584ddc0af2c9dcbc8b2f87f"
+    },
+    {
+      "mode": "control",
+      "round": 100,
+      "status": "PASS",
+      "main_tid": "16894",
+      "tids": [
+        "16894",
+        "16895"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "4f69ae37bfeda322be9aebef91a6846df5bc68277f4fc844745647591a7c7201"
+    },
+    {
+      "mode": "relaxed",
+      "round": 1,
+      "status": "PASS",
+      "main_tid": "16904",
+      "tids": [
+        "16904",
+        "16905"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "a6b8a24d8db3c08d79a93022ad5aec510ba9af8354236ac645cb0f92447d8d91"
+    },
+    {
+      "mode": "relaxed",
+      "round": 2,
+      "status": "PASS",
+      "main_tid": "16913",
+      "tids": [
+        "16913",
+        "16914"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "24b6110fe87ee47e2136cbc964d10155d6fea29268239edbe8ff41c9e12c36c9"
+    },
+    {
+      "mode": "relaxed",
+      "round": 3,
+      "status": "PASS",
+      "main_tid": "16922",
+      "tids": [
+        "16922",
+        "16923"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "2d89066d8ecb2b0276a2dc79c5bd6872819b1a868e012a0a2bafef205a7c031e"
+    },
+    {
+      "mode": "relaxed",
+      "round": 4,
+      "status": "PASS",
+      "main_tid": "16931",
+      "tids": [
+        "16931",
+        "16932"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "55f981020116f6123eaa0b62a07daef6307a6a487283da3ee93ae8d5be4ba6d4"
+    },
+    {
+      "mode": "relaxed",
+      "round": 5,
+      "status": "PASS",
+      "main_tid": "16940",
+      "tids": [
+        "16940",
+        "16941"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "7deb87ebf57ed909e20a7322d187a25035ef8ce2a8615734d62523d2694a1ec8"
+    },
+    {
+      "mode": "relaxed",
+      "round": 6,
+      "status": "PASS",
+      "main_tid": "16949",
+      "tids": [
+        "16949",
+        "16950"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "54ddc4661261e60655b3838c748c65727c047deb63716a9aace140e24c18681b"
+    },
+    {
+      "mode": "relaxed",
+      "round": 7,
+      "status": "PASS",
+      "main_tid": "16958",
+      "tids": [
+        "16958",
+        "16959"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "f713e6f37c9cde421642f455a5c9a22dd9d26520ef1073525a83c257e145f879"
+    },
+    {
+      "mode": "relaxed",
+      "round": 8,
+      "status": "PASS",
+      "main_tid": "16967",
+      "tids": [
+        "16967",
+        "16968"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "a83f22c06ec71b44dd1d62fec672705b761a9b0831791ecba5abab2df547f373"
+    },
+    {
+      "mode": "relaxed",
+      "round": 9,
+      "status": "PASS",
+      "main_tid": "16976",
+      "tids": [
+        "16976",
+        "16977"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "a37da567f96bfa33aa80914b4e0ac6ea0707a7a93e365f6d6df59a4a23af8ba8"
+    },
+    {
+      "mode": "relaxed",
+      "round": 10,
+      "status": "PASS",
+      "main_tid": "16986",
+      "tids": [
+        "16986",
+        "16987"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "b3472a3d50840a9a6fbe0aa471dedcbcb69bb71f53d831119106983cc524bc77"
+    },
+    {
+      "mode": "relaxed",
+      "round": 11,
+      "status": "PASS",
+      "main_tid": "16995",
+      "tids": [
+        "16995",
+        "16996"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "3f9707014b6ec8f783878af5168ab90c6801202d112e15f7915fb8fc6fee03a0"
+    },
+    {
+      "mode": "relaxed",
+      "round": 12,
+      "status": "PASS",
+      "main_tid": "17004",
+      "tids": [
+        "17004",
+        "17005"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "a13565156a9dd27fcb727169b51cbd5acc7b1380661335ef7096f3ae6ae643ae"
+    },
+    {
+      "mode": "relaxed",
+      "round": 13,
+      "status": "PASS",
+      "main_tid": "17013",
+      "tids": [
+        "17013",
+        "17014"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "17650ec29ff715fb09d0ef3343d12d95413750a5ebc94f4397b95efba0ebd640"
+    },
+    {
+      "mode": "relaxed",
+      "round": 14,
+      "status": "PASS",
+      "main_tid": "17022",
+      "tids": [
+        "17022",
+        "17023"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "35392d09d981e42d42deec3e79683393abe4f431dcb1cfcb3d0aed094d74b364"
+    },
+    {
+      "mode": "relaxed",
+      "round": 15,
+      "status": "PASS",
+      "main_tid": "17031",
+      "tids": [
+        "17031",
+        "17032"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "a2942f7e34683a88b908679410601054bd95dcaedc4a2f0afd0a532dd8e54c4f"
+    },
+    {
+      "mode": "relaxed",
+      "round": 16,
+      "status": "PASS",
+      "main_tid": "17040",
+      "tids": [
+        "17040",
+        "17041"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "94b0b3d8571c062b306b850f48d8a3f8b8475930564d70ae9e681a9a3812bf69"
+    },
+    {
+      "mode": "relaxed",
+      "round": 17,
+      "status": "PASS",
+      "main_tid": "17049",
+      "tids": [
+        "17049",
+        "17050"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "17b8cd6d5c74263e600759f3f2c8bffd5ca2672d992ae3c2535d34dc4830f094"
+    },
+    {
+      "mode": "relaxed",
+      "round": 18,
+      "status": "PASS",
+      "main_tid": "17058",
+      "tids": [
+        "17058",
+        "17059"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "35d6443472c5c7c21b4ea82d60d6f71408f199593ad547900dd993b8906d4968"
+    },
+    {
+      "mode": "relaxed",
+      "round": 19,
+      "status": "PASS",
+      "main_tid": "17067",
+      "tids": [
+        "17067",
+        "17068"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "fb8c5f2fb70b1cdf6aa4cd4aa5bea849182c554b11cdbba35e71a30129a7f3b9"
+    },
+    {
+      "mode": "relaxed",
+      "round": 20,
+      "status": "PASS",
+      "main_tid": "17076",
+      "tids": [
+        "17076",
+        "17077"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "49e757f2821b0c32d2fae0959709ae9ef495d54138534d24771f0ee946441d9d"
+    },
+    {
+      "mode": "relaxed",
+      "round": 21,
+      "status": "PASS",
+      "main_tid": "17085",
+      "tids": [
+        "17085",
+        "17086"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "d7365021169c3ef85d2fc89738d787da6b769e5a16f4553db52acf51bcecd59b"
+    },
+    {
+      "mode": "relaxed",
+      "round": 22,
+      "status": "PASS",
+      "main_tid": "17094",
+      "tids": [
+        "17094",
+        "17095"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "666fdee8ed93999a634544ddc9860ab5a523514cd3d5400935c051950f21a5b5"
+    },
+    {
+      "mode": "relaxed",
+      "round": 23,
+      "status": "PASS",
+      "main_tid": "17103",
+      "tids": [
+        "17103",
+        "17104"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "a7607d0dca4009e927f14b2e9678d35998e05b1f85f3e36627efc19803a9f278"
+    },
+    {
+      "mode": "relaxed",
+      "round": 24,
+      "status": "PASS",
+      "main_tid": "17112",
+      "tids": [
+        "17112",
+        "17113"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "e16c35bae6a9003bc7cd8b400b81cd616105eae64138a875e9cfbce05e41df3a"
+    },
+    {
+      "mode": "relaxed",
+      "round": 25,
+      "status": "PASS",
+      "main_tid": "17121",
+      "tids": [
+        "17121",
+        "17122"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "89f469bd4fa02838f0e2daacb2ffd3fdd27378843f82eda693a5ed131444e4c8"
+    },
+    {
+      "mode": "relaxed",
+      "round": 26,
+      "status": "PASS",
+      "main_tid": "17130",
+      "tids": [
+        "17130",
+        "17131"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "efca3dff9e120f84166566e388a3917769a4e1595337e841c2100f8a5ad11634"
+    },
+    {
+      "mode": "relaxed",
+      "round": 27,
+      "status": "PASS",
+      "main_tid": "17139",
+      "tids": [
+        "17139",
+        "17140"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "7aeba3bfabab9235a4bb147e3fe20358c33ca77405e3db8bdcf375097c9b1937"
+    },
+    {
+      "mode": "relaxed",
+      "round": 28,
+      "status": "PASS",
+      "main_tid": "17148",
+      "tids": [
+        "17148",
+        "17149"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "17486aa88bfe4e02503087509d59ca886ade79996e1590b9da6b8711d65699d4"
+    },
+    {
+      "mode": "relaxed",
+      "round": 29,
+      "status": "PASS",
+      "main_tid": "17157",
+      "tids": [
+        "17157",
+        "17158"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "0e0c9cf25bd380f0953e19019ef6d0bfe1d4a75e1bf9891f0a0fb5cf41b26fe7"
+    },
+    {
+      "mode": "relaxed",
+      "round": 30,
+      "status": "PASS",
+      "main_tid": "17167",
+      "tids": [
+        "17167",
+        "17168"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "d7494abd4b23fbd62c9816e874f10d2657f0df8086ffe1249ba438c7f086e0b7"
+    },
+    {
+      "mode": "relaxed",
+      "round": 31,
+      "status": "PASS",
+      "main_tid": "17176",
+      "tids": [
+        "17176",
+        "17177"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "6889e6114fe1b6df0943a20ed8f7c325b5739238b9beea31c86a1ecbc2eab533"
+    },
+    {
+      "mode": "relaxed",
+      "round": 32,
+      "status": "PASS",
+      "main_tid": "17185",
+      "tids": [
+        "17185",
+        "17186"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "20b75b3a8b10f2f0053a65238df5c41901bd7e82462415ddf4a447d5f0586edf"
+    },
+    {
+      "mode": "relaxed",
+      "round": 33,
+      "status": "PASS",
+      "main_tid": "17194",
+      "tids": [
+        "17194",
+        "17195"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "0a12538084e798844abdd13f6e0b0195d7708186db3f2cf08e7700b1e1848d78"
+    },
+    {
+      "mode": "relaxed",
+      "round": 34,
+      "status": "PASS",
+      "main_tid": "17203",
+      "tids": [
+        "17203",
+        "17204"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "965649601994227abf55850b75953bb3871e88180d19738e6de32f46e814a972"
+    },
+    {
+      "mode": "relaxed",
+      "round": 35,
+      "status": "PASS",
+      "main_tid": "17212",
+      "tids": [
+        "17212",
+        "17213"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "faf7a2bc78faa637e80435c95a72eedcf925fcc8c523e87f3f29d56f94d24410"
+    },
+    {
+      "mode": "relaxed",
+      "round": 36,
+      "status": "PASS",
+      "main_tid": "17221",
+      "tids": [
+        "17221",
+        "17222"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "737764df512f82be4d2a225a9141796c85f361e22a7a5bbd9f5a2c4fa2db52a5"
+    },
+    {
+      "mode": "relaxed",
+      "round": 37,
+      "status": "PASS",
+      "main_tid": "17230",
+      "tids": [
+        "17230",
+        "17231"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "353053d0284db2578b627fc0c9ada11796cd6245f3154bf5f67d2857da5d6874"
+    },
+    {
+      "mode": "relaxed",
+      "round": 38,
+      "status": "PASS",
+      "main_tid": "17239",
+      "tids": [
+        "17239",
+        "17240"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "583b117c32d71c266f5ff830dd2756660a12d13b851aefab9c7c7042f7b23c29"
+    },
+    {
+      "mode": "relaxed",
+      "round": 39,
+      "status": "PASS",
+      "main_tid": "17248",
+      "tids": [
+        "17248",
+        "17249"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "fec3b3a20bab86930c085ef38f3d94b39cd648fc3370e9ec36b61970e4ca9151"
+    },
+    {
+      "mode": "relaxed",
+      "round": 40,
+      "status": "PASS",
+      "main_tid": "17257",
+      "tids": [
+        "17257",
+        "17258"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "2a3b377aee2ecf8c20f0b3ed01bb8c97200d5c642a1791e4dd43e6a87c31ee16"
+    },
+    {
+      "mode": "relaxed",
+      "round": 41,
+      "status": "PASS",
+      "main_tid": "17266",
+      "tids": [
+        "17266",
+        "17267"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "d0c1aad31b5fbea06b6493ff5291ce593fb1ef0a11ff19d09c8ddb870ee08929"
+    },
+    {
+      "mode": "relaxed",
+      "round": 42,
+      "status": "PASS",
+      "main_tid": "17275",
+      "tids": [
+        "17275",
+        "17276"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "085d5eac30566eed2b639b8e5e960006961409dada80826a5576b66198d3e477"
+    },
+    {
+      "mode": "relaxed",
+      "round": 43,
+      "status": "PASS",
+      "main_tid": "17284",
+      "tids": [
+        "17284",
+        "17285"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "d19a9d8a45f88ccbb7bfdb0955fe476581ea5d16277afc989d4db2478c2de832"
+    },
+    {
+      "mode": "relaxed",
+      "round": 44,
+      "status": "PASS",
+      "main_tid": "17293",
+      "tids": [
+        "17293",
+        "17294"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "c0c915f401c9d3f834ed564a7b3cc4e30a5e1b9932851f0c5f27814d2e3907a1"
+    },
+    {
+      "mode": "relaxed",
+      "round": 45,
+      "status": "PASS",
+      "main_tid": "17302",
+      "tids": [
+        "17302",
+        "17303"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "8332f73f0e471cc82a3b516aa3d187927cac96d140c18add50174ab3d57be62e"
+    },
+    {
+      "mode": "relaxed",
+      "round": 46,
+      "status": "PASS",
+      "main_tid": "17311",
+      "tids": [
+        "17311",
+        "17312"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "d05dcc69334c1153fdd2c0c1d8e858be3b6c3f9579ff347198724811bd836ccc"
+    },
+    {
+      "mode": "relaxed",
+      "round": 47,
+      "status": "PASS",
+      "main_tid": "17320",
+      "tids": [
+        "17320",
+        "17321"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "0567ec7db7c43b4fd0f246fa2610cebf077b1a5d6c06231f2ca3b2071fcb0924"
+    },
+    {
+      "mode": "relaxed",
+      "round": 48,
+      "status": "PASS",
+      "main_tid": "17329",
+      "tids": [
+        "17329",
+        "17330"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "2dc3fdb5a7d12ebeb90f19b156201e1a8b3e47d32b907e86ced306e178b9bacd"
+    },
+    {
+      "mode": "relaxed",
+      "round": 49,
+      "status": "PASS",
+      "main_tid": "17338",
+      "tids": [
+        "17338",
+        "17339"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "66075ff90595c9617080e5c75cd37a23353c00252f6c389e4210043915aca15c"
+    },
+    {
+      "mode": "relaxed",
+      "round": 50,
+      "status": "PASS",
+      "main_tid": "17347",
+      "tids": [
+        "17347",
+        "17348"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "8286914ef625109e2fbf078efba44d7bc911c83232b6c5acef54141729a999b1"
+    },
+    {
+      "mode": "relaxed",
+      "round": 51,
+      "status": "PASS",
+      "main_tid": "17356",
+      "tids": [
+        "17356",
+        "17357"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "8025b1e5b1677b05930b1c1cfe30ac03a4d00252276e2342481a644085cec475"
+    },
+    {
+      "mode": "relaxed",
+      "round": 52,
+      "status": "PASS",
+      "main_tid": "17365",
+      "tids": [
+        "17365",
+        "17366"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "4d15b6f8e7395f170ae323a61862bdf81ff8bd2617ac6aec9876b90021629296"
+    },
+    {
+      "mode": "relaxed",
+      "round": 53,
+      "status": "PASS",
+      "main_tid": "17374",
+      "tids": [
+        "17374",
+        "17375"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "3d224866ab15503f38613072bbd74b236e7e0efa9b187cc908ec3d82c2491fea"
+    },
+    {
+      "mode": "relaxed",
+      "round": 54,
+      "status": "PASS",
+      "main_tid": "17383",
+      "tids": [
+        "17383",
+        "17384"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "1ab976e1beadc81b84d77229547b7f15b357df1f817541049cff05b1d83b655d"
+    },
+    {
+      "mode": "relaxed",
+      "round": 55,
+      "status": "PASS",
+      "main_tid": "17392",
+      "tids": [
+        "17392",
+        "17393"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "c801328adbfe352da187e08e71c015e3f053a6bdb5ec5b824bccdfcd0d1a1392"
+    },
+    {
+      "mode": "relaxed",
+      "round": 56,
+      "status": "PASS",
+      "main_tid": "17402",
+      "tids": [
+        "17402",
+        "17403"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "ee5f250cd24f295886a91af733dafbc0ae66dea18e55c0585189c45f5e469cdd"
+    },
+    {
+      "mode": "relaxed",
+      "round": 57,
+      "status": "PASS",
+      "main_tid": "17411",
+      "tids": [
+        "17411",
+        "17412"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "473297e2f429e258f21761788c8159dcbb63daed5bb602e9139e4842f0710393"
+    },
+    {
+      "mode": "relaxed",
+      "round": 58,
+      "status": "PASS",
+      "main_tid": "17420",
+      "tids": [
+        "17420",
+        "17421"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "4a632427523ffd70806de97519eb74f45e678786aa62a8bd7fe3019a3cf537cb"
+    },
+    {
+      "mode": "relaxed",
+      "round": 59,
+      "status": "PASS",
+      "main_tid": "17430",
+      "tids": [
+        "17430",
+        "17431"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "d1de8cfefc3d88c2111efe56f58c71ad64fcadc2599d269cb7a1f99bada1272c"
+    },
+    {
+      "mode": "relaxed",
+      "round": 60,
+      "status": "PASS",
+      "main_tid": "17439",
+      "tids": [
+        "17439",
+        "17440"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "eaa95084959df313a232b7552753eac6cd68dab978debd06c55dcfdce79f97fb"
+    },
+    {
+      "mode": "relaxed",
+      "round": 61,
+      "status": "PASS",
+      "main_tid": "17448",
+      "tids": [
+        "17448",
+        "17449"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "4cb5d67304187ce24e708450543718a834db8b62d2132396f6e03b2cf70b984d"
+    },
+    {
+      "mode": "relaxed",
+      "round": 62,
+      "status": "PASS",
+      "main_tid": "17457",
+      "tids": [
+        "17457",
+        "17458"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "4658de0d82d877c0283ab9483174c3c90d0cb8dc9e60d3356f02bcf78dfa1d9a"
+    },
+    {
+      "mode": "relaxed",
+      "round": 63,
+      "status": "PASS",
+      "main_tid": "17466",
+      "tids": [
+        "17466",
+        "17467"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "e55142b67bc0b6410e17c97cbfd952c72d7b814983f34f97a7e66b6618afda31"
+    },
+    {
+      "mode": "relaxed",
+      "round": 64,
+      "status": "PASS",
+      "main_tid": "17475",
+      "tids": [
+        "17475",
+        "17476"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "c29d287cc0c7ebe1a828dad45e9059caea11ba641bcff7d4fcfd1b0ad963a7d2"
+    },
+    {
+      "mode": "relaxed",
+      "round": 65,
+      "status": "PASS",
+      "main_tid": "17484",
+      "tids": [
+        "17484",
+        "17485"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "e0ed8a41b136e88104882194d227ba77a58e3da2da8dc32f5c0747bac80b533e"
+    },
+    {
+      "mode": "relaxed",
+      "round": 66,
+      "status": "PASS",
+      "main_tid": "17493",
+      "tids": [
+        "17493",
+        "17494"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "03988a5b7df6aeda25bf529552937cc99a8e6b610eef9e0bb9e7d7dca3f15e4a"
+    },
+    {
+      "mode": "relaxed",
+      "round": 67,
+      "status": "PASS",
+      "main_tid": "17502",
+      "tids": [
+        "17502",
+        "17503"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "670c47b5652c9afa238015c0023b787653c5bb9d77a1f451d0b82812176fee53"
+    },
+    {
+      "mode": "relaxed",
+      "round": 68,
+      "status": "PASS",
+      "main_tid": "17511",
+      "tids": [
+        "17511",
+        "17512"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "766c79ba930da4ffb1254310fc44c56a089b05552991ad8dc66d6e8703888bec"
+    },
+    {
+      "mode": "relaxed",
+      "round": 69,
+      "status": "PASS",
+      "main_tid": "17520",
+      "tids": [
+        "17520",
+        "17521"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "27cca2b676de9fa458468827bd3e428ab19563f086156256ced6553084e31d9b"
+    },
+    {
+      "mode": "relaxed",
+      "round": 70,
+      "status": "PASS",
+      "main_tid": "17529",
+      "tids": [
+        "17529",
+        "17530"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "eca2277ea20459f690567363d742f4b2894dbd62f5fb2e103bcf62368085cbe0"
+    },
+    {
+      "mode": "relaxed",
+      "round": 71,
+      "status": "PASS",
+      "main_tid": "17538",
+      "tids": [
+        "17538",
+        "17539"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "e1a4a12edd7b9b0de0ddd0c3930ae30dccd1acb0cff025d0bab8715f7ca8152a"
+    },
+    {
+      "mode": "relaxed",
+      "round": 72,
+      "status": "PASS",
+      "main_tid": "17547",
+      "tids": [
+        "17547",
+        "17548"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "3e621ab31c1a7c86d75985462f055f7ee28c28e83ad9838fdad303d4ce791611"
+    },
+    {
+      "mode": "relaxed",
+      "round": 73,
+      "status": "PASS",
+      "main_tid": "17556",
+      "tids": [
+        "17556",
+        "17557"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "7bf191e5e472fd19245ace0ffaa1b156b9844f93d4d9a1505faa9d71a2ee6a6e"
+    },
+    {
+      "mode": "relaxed",
+      "round": 74,
+      "status": "PASS",
+      "main_tid": "17565",
+      "tids": [
+        "17565",
+        "17566"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "2f0e490708a6a4e11954193655304c2904ee8bb0fccd961d1bbf2aff5a53c6c7"
+    },
+    {
+      "mode": "relaxed",
+      "round": 75,
+      "status": "PASS",
+      "main_tid": "17574",
+      "tids": [
+        "17574",
+        "17575"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "fc177312f8af0df23c3b34f25e70cd1a010ef8a8297802c04af426d4c2cb28b3"
+    },
+    {
+      "mode": "relaxed",
+      "round": 76,
+      "status": "PASS",
+      "main_tid": "17583",
+      "tids": [
+        "17583",
+        "17584"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "c8a6763b1506feb59f2d997054fdeaa83e10ce5bd006740ad97659cd884ef015"
+    },
+    {
+      "mode": "relaxed",
+      "round": 77,
+      "status": "PASS",
+      "main_tid": "17593",
+      "tids": [
+        "17593",
+        "17594"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "88607fab194adc027807f3a42f748aacc720cab513fd7e70ae76b9422e0bda14"
+    },
+    {
+      "mode": "relaxed",
+      "round": 78,
+      "status": "PASS",
+      "main_tid": "17603",
+      "tids": [
+        "17603",
+        "17604"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "a3d5b5a0b6ce2287f8d80cb69c0c54eb095b5845eeec42c27e4928e02a0105cf"
+    },
+    {
+      "mode": "relaxed",
+      "round": 79,
+      "status": "PASS",
+      "main_tid": "17612",
+      "tids": [
+        "17612",
+        "17613"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "7f0fe1e02efab28f6618a8afdce76fee81e99d33a426cf425ad20dd88f61f984"
+    },
+    {
+      "mode": "relaxed",
+      "round": 80,
+      "status": "PASS",
+      "main_tid": "17621",
+      "tids": [
+        "17621",
+        "17622"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "b727a2ed6c2491332f85e52f251df1bdf2dc07ca6728bc58e3b5a7ed8235d647"
+    },
+    {
+      "mode": "relaxed",
+      "round": 81,
+      "status": "PASS",
+      "main_tid": "17630",
+      "tids": [
+        "17630",
+        "17631"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "94ca700585d73982b674eb69adfd417bb53d8f3e3c906ac4e1e5bfbd6b889995"
+    },
+    {
+      "mode": "relaxed",
+      "round": 82,
+      "status": "PASS",
+      "main_tid": "17639",
+      "tids": [
+        "17639",
+        "17640"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "6f6dba365045064339a433f1b8f4fd5f449c1e3ecb4cb1458655590e52ca509a"
+    },
+    {
+      "mode": "relaxed",
+      "round": 83,
+      "status": "PASS",
+      "main_tid": "17648",
+      "tids": [
+        "17648",
+        "17649"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "c74fb0d94660386e81183adcd5785bfb6bec4216853cb34c7baaa8ca7e876963"
+    },
+    {
+      "mode": "relaxed",
+      "round": 84,
+      "status": "PASS",
+      "main_tid": "17657",
+      "tids": [
+        "17657",
+        "17658"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "457f6464cb6c87d0bfe8cfbf3ca03c37935a922de5dec7a017b986d3679ad813"
+    },
+    {
+      "mode": "relaxed",
+      "round": 85,
+      "status": "PASS",
+      "main_tid": "17666",
+      "tids": [
+        "17666",
+        "17667"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "a8b9c562aa8ca79cd2b4436c6a2f0f3b72dd43b6e5a28f20f0ff05f1d01af0ef"
+    },
+    {
+      "mode": "relaxed",
+      "round": 86,
+      "status": "PASS",
+      "main_tid": "17675",
+      "tids": [
+        "17675",
+        "17676"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "4c523f157912dc874b37346b4ba1b00b3216dd654140cb4772366ed0979664be"
+    },
+    {
+      "mode": "relaxed",
+      "round": 87,
+      "status": "PASS",
+      "main_tid": "17684",
+      "tids": [
+        "17684",
+        "17685"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "d4464853940d3e8a169931beee106fad54c9ddd01c32a3d04cd93ca93cfc7a08"
+    },
+    {
+      "mode": "relaxed",
+      "round": 88,
+      "status": "PASS",
+      "main_tid": "17693",
+      "tids": [
+        "17693",
+        "17694"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "4a8fa81f1339db07faadfc80fd0353f82bfc31f9367becf57c49a7734611a894"
+    },
+    {
+      "mode": "relaxed",
+      "round": 89,
+      "status": "PASS",
+      "main_tid": "17703",
+      "tids": [
+        "17703",
+        "17704"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "fefaf312cdb75e2b72dfa034fb912b2ade22cf90af79c5081221abf3ee04c39e"
+    },
+    {
+      "mode": "relaxed",
+      "round": 90,
+      "status": "PASS",
+      "main_tid": "17712",
+      "tids": [
+        "17712",
+        "17713"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "78b0fb1dc72cf576ea3b662e6c2280512e7e91ef92dfc0ec19218ee6f442d38c"
+    },
+    {
+      "mode": "relaxed",
+      "round": 91,
+      "status": "PASS",
+      "main_tid": "17721",
+      "tids": [
+        "17721",
+        "17722"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "f033825a16bc067928516a6df13984d0f21e5a3641dda9d0a842148554ea0826"
+    },
+    {
+      "mode": "relaxed",
+      "round": 92,
+      "status": "PASS",
+      "main_tid": "17730",
+      "tids": [
+        "17730",
+        "17731"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "0d5b21d3261585d1ef39fbba8e44a7d9c94b37a321c92ca44e0c38176d0f30a2"
+    },
+    {
+      "mode": "relaxed",
+      "round": 93,
+      "status": "PASS",
+      "main_tid": "17739",
+      "tids": [
+        "17739",
+        "17740"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "7554193fc3fd699b3032fd51ee32226ef99b39f64974e9872678a7ff34b1e515"
+    },
+    {
+      "mode": "relaxed",
+      "round": 94,
+      "status": "PASS",
+      "main_tid": "17748",
+      "tids": [
+        "17748",
+        "17749"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "d4517f9cefc764ff69bf11286debef3c18caec502197d69e64009e078249c240"
+    },
+    {
+      "mode": "relaxed",
+      "round": 95,
+      "status": "PASS",
+      "main_tid": "17757",
+      "tids": [
+        "17757",
+        "17758"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "70eef409c6813ebb8cf5a6ff4e554ff05e67e933d78b53821d6732284f5acf5f"
+    },
+    {
+      "mode": "relaxed",
+      "round": 96,
+      "status": "PASS",
+      "main_tid": "17766",
+      "tids": [
+        "17766",
+        "17767"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "13bbb59ba5ad8d2ed031429b007e2ce262d5ed3ba8f45ec973ed0ea9f6eae24e"
+    },
+    {
+      "mode": "relaxed",
+      "round": 97,
+      "status": "PASS",
+      "main_tid": "17775",
+      "tids": [
+        "17775",
+        "17776"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "aacc4680ad47d0824b63e34405efb0d202cdeb2dc4ae3cae2740d329988afcbb"
+    },
+    {
+      "mode": "relaxed",
+      "round": 98,
+      "status": "PASS",
+      "main_tid": "17784",
+      "tids": [
+        "17784",
+        "17785"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "3ed1bebd78e27c5387dab27df530342926702023df4834164a1819e58e3b7a65"
+    },
+    {
+      "mode": "relaxed",
+      "round": 99,
+      "status": "PASS",
+      "main_tid": "17793",
+      "tids": [
+        "17793",
+        "17794"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "c90851f080737a960bd86f61a7d10d3c2fcff9461723977034439edec33d45b7"
+    },
+    {
+      "mode": "relaxed",
+      "round": 100,
+      "status": "PASS",
+      "main_tid": "17802",
+      "tids": [
+        "17802",
+        "17803"
+      ],
+      "returncode": "0",
+      "completed_iterations": 200000,
+      "log_sha256": "fcb55bcdf51b58943843fc9ff9aaca5376b226c4e53fe8871dca02d325648362"
+    }
+  ],
+  "limits": [
+    "Synthetic publish bank only; not THOR-2, game, 4.3 acceptance or performance",
+    "Same relaxed guest in both modes; only generator TSO selector varies",
+    "Historical T2374 control used a different SC guest; not a comparable paired baseline",
+    "Direct inputs match Git with explicit checkout conversion; global header/toolchain source-to-object provenance incomplete",
+    "Generator source-to-binary origin remains unaccredited",
+    "No affinity imposed; scheduler/cross-core weak-memory exposure not guaranteed"
+  ],
+  "remote": "/data/local/tmp/me1-t2378-60e8b5fe91df4ac0979a1c90604671ef",
+  "package_sha256": "26ca3ec5892cb82f17025caa516343007d118c77269461b8ebbbefcc4ffca26d",
+  "scope": "ARM native synthetic publish stress only; neither THOR-2 nor game nor 4.3 acceptance",
+  "invariants": [
+    "payload==sequence after flag observed",
+    "ack==sequence before producer overwrites slot",
+    "200000 iterations and slot reuses per successful process",
+    "native runtime enabled; main+worker distinct TIDs; actual lift_threads/lift_sync/guest_context",
+    "control100 complete passing rounds before any relaxed execution"
+  ],
+  "platform": "Linux localhost 5.15.123-android13-8-gafd857749d1f #1 SMP PREEMPT Thu Feb 5 07:59:03 UTC 2026 aarch64 Toybox",
+  "collection": {
+    "verified_files": 407,
+    "manifest_sha256": "9710b18ad115d99a96f37a64f74d7fcb9acfd550a6c79f28437d5480b62bf984",
+    "native_binaries_match_package": true,
+    "utc": "2026-12-03T09:31:45.207135+00:00"
+  }
+}

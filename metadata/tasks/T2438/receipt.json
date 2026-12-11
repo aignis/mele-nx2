@@ -1,0 +1,345 @@
+{
+  "tools_sha256": {
+    "scripts/t2438/compose-linux.py": "dded87bbc962e69e14216c3ceb0d0ff8f66809d779645e47e72739a4f2ace410",
+    "scripts/t2438/finalize.py": "353cc2528bdde9b8225605fd1249b9dba5b187b9854162c2988ce6563673a529",
+    "scripts/t2438/link-switch.py": "1cd171a5cb1cfe0f3ee2d683d89952225d50b4924d07781ef837c2e9561fe94d",
+    "scripts/t2438/qemu.py": "e0d7a546c39bb81dfb828c874f98776f7be8c79aa3da90d4b1e80868bea7f1f7",
+    "scripts/t2438/seal.py": "73cb65ba199f008759fbb7a60b4833a4eb559ed50cb6e234e57475b4c991f1d2",
+    "scripts/t2431/check.py": "5ee65232f83fc9123fca795a43ebe84f66542a89d40c73af0b99e716f3cc409e"
+  },
+  "task": "T2438",
+  "status": "STABLE_CANDIDATE_REVIEW_AND_FINAL_ISA_PENDING",
+  "audio_commit": "e4718e092e99d96d4dc4cf4a8f36805e106c20e1",
+  "audio_row": 0,
+  "review_receipts_commit": "b6b23d9ffbb9c6f870f3dd22e98a8908b6d6b732",
+  "delta": {
+    "switch": {
+      "changed": [
+        "code_124.o"
+      ],
+      "preserved": 536,
+      "total": 537
+    },
+    "linux": {
+      "changed": [
+        "code_124.o"
+      ],
+      "preserved": 512,
+      "total": 513
+    }
+  },
+  "ISA_objects": "T2422 input hashes unchanged except code_124 covered by T2423; dispatch T2431 final resolution PASS; full final ISA binding pending",
+  "QEMU": {
+    "task": "T2438",
+    "status": "PASS_FRESH_AUDIO_QEMU_NATIVE",
+    "sources": {
+      "bank.c": "a9d796191cb2539bfe8623b4fbaf7d656c1496ca6c2483eaf8af40d70fbf8ede",
+      "arm.S": "3cb8ca4f9bf70b235b2be304765e5a3cda2eca904dbed6720f1e405c89fbf939",
+      "native.S": "4482dc1edc84797c092a63032ba19ba2be2e90b02c4b6ee6144667e738e1abf1"
+    },
+    "prior_bank_sha256": "4e76769cba44cad63cac7d963256d886269e7657b41e4a3b5184d2fdce597f1c",
+    "results": [
+      {
+        "mode": "native",
+        "compile": [
+          "gcc",
+          "-static",
+          "-O2",
+          "-pthread",
+          "/tmp/me1-build/t2438/qemu/bank.c",
+          "/tmp/me1-build/t2438/qemu/native.S",
+          "-o",
+          "/tmp/me1-build/t2438/qemu/native"
+        ],
+        "command": [
+          "/tmp/me1-build/t2438/qemu/native"
+        ],
+        "stdout": "PASS sites=11 states=1408 stop_control_sample_cycles=12000\n",
+        "binary_sha256": "e140e516024cea70425d362eb19259d66cc254646c31c15ae9a5660992c526c6"
+      },
+      {
+        "mode": "arm",
+        "compile": [
+          "aarch64-linux-gnu-gcc",
+          "-static",
+          "-O2",
+          "-pthread",
+          "/tmp/me1-build/t2438/qemu/bank.c",
+          "/tmp/me1-build/t2438/qemu/arm.S",
+          "-o",
+          "/tmp/me1-build/t2438/qemu/arm",
+          "-march=armv8.4-a+rcpc+lse",
+          "-mno-outline-atomics"
+        ],
+        "command": [
+          "qemu-aarch64-static",
+          "-cpu",
+          "max",
+          "/tmp/me1-build/t2438/qemu/arm"
+        ],
+        "stdout": "PASS sites=11 states=1408 stop_control_sample_cycles=12000\n",
+        "binary_sha256": "59933e9be385167e349d75a74989eb84a4b08ab8df25002e4781804451d25a27"
+      }
+    ],
+    "limits": [
+      "Directed 11-site audio bank only; unchanged corpus gates inherited by selected hash",
+      "Functional equivalence, not physical weak-memory proof or whole-game execution"
+    ]
+  },
+  "inherited_QEMU": {
+    "T2407": {
+      "receipt_sha256": "8fd83f372e69917a50173104ff5903f8953334ec14c4c25a6f4e697cbd0ee63c",
+      "selected_object_sha256": "49eeb493de3da51634ea74039262c82edfb7245ba58e8e12621bd5b2b09cc61a",
+      "bank": [
+        "PASS sites=15 states=1920 worker_handshakes=54000",
+        "PASS sites=15 states=1920 worker_handshakes=54000"
+      ]
+    },
+    "T2416": {
+      "receipt_sha256": "67b278bd8b4a08c38fbd225b5a99c5c5080d669f0c7b9b3d573a94c80e311548",
+      "selected_object_sha256": "d8da680c52ceed0984e21963529af03975a4c2ce6db2a8a2eed142e90484dd81",
+      "bank": [
+        "PASS sites=14 states=1792 publication_cycles=14000 zero_before_later_cleanup=14000",
+        "PASS sites=14 states=1792 publication_cycles=14000 zero_before_later_cleanup=14000"
+      ]
+    },
+    "T2390": {
+      "objects_retained": 60,
+      "superseded": [],
+      "QEMU": {
+        "status": "PASS_DIRECTED_LOCAL_ORDER",
+        "mutated_ADD_rejections": 3,
+        "orders": [
+          {
+            "mode": "relaxed",
+            "orders": 120,
+            "hazards": 75,
+            "witness": [
+              "Cread",
+              "Rstore",
+              "Rload",
+              "Pread",
+              "Cdone",
+              "Pstore"
+            ]
+          },
+          {
+            "mode": "return_only",
+            "orders": 12,
+            "hazards": 3,
+            "witness": [
+              "Cread",
+              "Pread",
+              "Cdone",
+              "Rstore",
+              "Rload",
+              "Pstore"
+            ]
+          },
+          {
+            "mode": "protected",
+            "orders": 4,
+            "hazards": 0,
+            "witness": null
+          }
+        ],
+        "admissions": 13752,
+        "wrap": 696,
+        "padding": 6120,
+        "multiproducer_counterexample": {
+          "two_producers_read_W": 0,
+          "both_admit_start": 0,
+          "both_admit_end": 1,
+          "barriers_do_not_exclude": true
+        },
+        "limits": "Small event-order witness model with explicit edge assumptions, not herd7 or a full ARM axiomatic proof. QEMU functional activation does not expose hardware weak ordering.",
+        "tested_commit": "7a498530741f0e4083790c4beee0f83d6f5a655c",
+        "git_sources": {
+          "runtime/bare/guest_context.S": {
+            "blob_sha256": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+            "working_sha256": "5f918b82b88366322130495be0a0101a3d766eeceea4eafe5651b41206baa3b2"
+          },
+          "runtime/bare/guest_context_abi.h": {
+            "blob_sha256": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+            "working_sha256": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+          },
+          "scripts/t2380/test.py": {
+            "blob_sha256": "97bfba2158e325553df0a7c60dbdd57724183882cbac8b856d8fa14b114df33f",
+            "working_sha256": "97bfba2158e325553df0a7c60dbdd57724183882cbac8b856d8fa14b114df33f"
+          },
+          "scripts/t2380/compose.py": {
+            "blob_sha256": "5b8761d99fe11ec8e9f7c019c8b73cc44036851d5a02f72ce3081318e9d407a8",
+            "working_sha256": "5b8761d99fe11ec8e9f7c019c8b73cc44036851d5a02f72ce3081318e9d407a8"
+          },
+          "scripts/t2380/prepare.py": {
+            "blob_sha256": "924c694e0a0a0a1b064395523a1d610eab18f7226a942e1559a60f30571df342",
+            "working_sha256": "924c694e0a0a0a1b064395523a1d610eab18f7226a942e1559a60f30571df342"
+          },
+          "scripts/t2357/barriers.py": {
+            "blob_sha256": "231d40ea7721843b3554dcf8480d8ef62442b9c728b452d8d79bdc2f52b33ddd",
+            "working_sha256": "231d40ea7721843b3554dcf8480d8ef62442b9c728b452d8d79bdc2f52b33ddd"
+          },
+          "scripts/t2357/test.py": {
+            "blob_sha256": "1a7087851ebd35883ba00a3b7c50163442424f0dcb9afad30a738778f8029318",
+            "working_sha256": "1a7087851ebd35883ba00a3b7c50163442424f0dcb9afad30a738778f8029318"
+          }
+        },
+        "QEMU": [
+          {
+            "mode": "relaxed",
+            "command": [
+              "aarch64-linux-gnu-gcc",
+              "-static",
+              "-O2",
+              "-pthread",
+              "/tmp/me1-build/t2380/bank.c",
+              "/tmp/me1-build/t2380/relaxed.S",
+              "/tmp/me1-build/t2380/guest_context.S",
+              "-o",
+              "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/qemu/relaxed"
+            ],
+            "sources_before_after": {
+              "/tmp/me1-build/t2380/bank.c": "5b9ec5044c074035074876e88299357b266c9d712a212d66d192c1cb202d8012",
+              "/tmp/me1-build/t2380/relaxed.S": "d89eb4bd1ffbf9a59f46b6f1b34fda28b6e64b15379d981c744294cf264961ec",
+              "/tmp/me1-build/t2380/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+              "/tmp/me1-build/t2380/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+            },
+            "binary_sha256": "8bbe0a71986d1373faf340c6bc4678fefd99395943528590963088caa73b30c1",
+            "stdout": "PASS 2 independent lanes x 50000 completion/R/reuse; 4 threads; exact ADD+TLS helper\n"
+          },
+          {
+            "mode": "protected",
+            "command": [
+              "aarch64-linux-gnu-gcc",
+              "-static",
+              "-O2",
+              "-pthread",
+              "/tmp/me1-build/t2380/bank.c",
+              "/tmp/me1-build/t2380/protected.S",
+              "/tmp/me1-build/t2380/guest_context.S",
+              "-o",
+              "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/qemu/protected"
+            ],
+            "sources_before_after": {
+              "/tmp/me1-build/t2380/bank.c": "5b9ec5044c074035074876e88299357b266c9d712a212d66d192c1cb202d8012",
+              "/tmp/me1-build/t2380/protected.S": "c940ec40fc60f27b4d171467599c56933702ce0bc87441d3ecb3a8eef2ba3206",
+              "/tmp/me1-build/t2380/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+              "/tmp/me1-build/t2380/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+            },
+            "binary_sha256": "249f926fd1d0adf54c4fe6d03dada85be0235c83cadcfdd890cfaf0e0cad2d7e",
+            "stdout": "PASS 2 independent lanes x 50000 completion/R/reuse; 4 threads; exact ADD+TLS helper\n"
+          }
+        ]
+      },
+      "receipt_sha256": "1e8f0ccda710b472899c63ffb6ccf37751f7908002f0fcfcb2c77987354e77f5"
+    }
+  },
+  "check_nro": "PASS_STRUCTURAL",
+  "dispatch": {
+    "task": "T2431",
+    "status": "PASS_DISPATCH_TLS_FINAL_RESOLUTION_ONLY",
+    "elf_sha256": "94e877a6571f10aa45bb667b49e891744d24797d6f03f4cb731a81d26e20cd91",
+    "map_sha256": "2c13243dd2586517357c5d07c09667abae47a095eb749f07b749884f2fc8b36f",
+    "dispatch_sha256": "63c8e9f53fc45aabd8a6ffaefb19fe98c5f209c140258319a86f3b501f517290",
+    "lookup": "0x64bf840",
+    "tls_symbol": {
+      "info": 22,
+      "index": 23,
+      "value": 257616,
+      "size": 8
+    },
+    "tls_alignment": 16,
+    "tcb_bias": 16,
+    "expected_tprel": 257632,
+    "resolved_tprel": 257632,
+    "instructions": [
+      "0x9140f800",
+      "0x91398000"
+    ],
+    "helper": "0x6cbb638",
+    "helper_provenance": {
+      "archive": "/opt/devkitpro/libounce/lib/libounce.a",
+      "archive_sha256": "d61f7706841512fef961010114b56d226a0ac2d2a6c12287d2d65ddee929bd71",
+      "member": "readtp.o",
+      "member_sha256": "dba20e143b50f9d4f1e46e038e2fcab81f2e82ecb7d2bef98d6a410e36e91cda",
+      "executable_bytes_identical_to_libnx": true
+    },
+    "helper_bytes": "60d03bd500fc40f9c0035fd6",
+    "global_approval": false,
+    "limits": [
+      "Only dispatch TLS pair and helper resolution",
+      "Map/member and exact bytes checked; no game execution or runtime TLS allocation proof",
+      "Remaining final ISA/NRO/provenance gates not replaced"
+    ]
+  },
+  "artifacts": {
+    "out/t2438-f4-thor/thor.elf": {
+      "bytes": 168340712,
+      "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2"
+    },
+    "out/t2438-f4-thor/thor.map": {
+      "bytes": 6901473,
+      "sha256": "336d15d79452534d78e625c551fb948c466d8de49719d3bf9dd756093377321b"
+    },
+    "out/t2438-f4-thor/identity.json": {
+      "bytes": 302808,
+      "sha256": "b4fddfcc8647e7acb9f40638cc23d34bdc36d5f0e4ed529692ef87b75747a375"
+    },
+    "out/t2438-f4-thor/probe-proof.json": {
+      "bytes": 2803,
+      "sha256": "145c013dc382467b3ccd7b13feae2b8f5cd4ae48bdad2e89ea8de4b41d383ba9"
+    },
+    "out/t2438-f4-thor/thor-manifest.json": {
+      "bytes": 425064,
+      "sha256": "c339b8ce6c2d6cc5177990e3c7dbb262530dfb2b19a13ed009fabf261e94a554"
+    },
+    "out/t2438-f4-switch/F4-ME1.nro": {
+      "bytes": 122675256,
+      "sha256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3"
+    },
+    "out/t2438-f4-switch/switch.elf": {
+      "bytes": 231162000,
+      "sha256": "789a9c1d99b95db930f1ebfee9a026cf6bf9e8bedf545907efcb091367d80d5f"
+    },
+    "out/t2438-f4-switch/switch-nx2.elf": {
+      "bytes": 231162000,
+      "sha256": "94e877a6571f10aa45bb667b49e891744d24797d6f03f4cb731a81d26e20cd91"
+    },
+    "out/t2438-f4-switch/switch.map": {
+      "bytes": 27563024,
+      "sha256": "2c13243dd2586517357c5d07c09667abae47a095eb749f07b749884f2fc8b36f"
+    },
+    "out/t2438-f4-switch/identity.json": {
+      "bytes": 223697,
+      "sha256": "83995fc25463e482290954355d5a316bf9a47b1371d41b2acf150f5029bee9ae"
+    },
+    "out/t2438-f4-switch/link-command.json": {
+      "bytes": 80487,
+      "sha256": "77a9ff8a253b0000ef5366a1397bd55c79b77cb4dfdf2b9be6756cb54fe5da02"
+    },
+    "out/t2438-f4-switch/dispatch-final.json": {
+      "bytes": 1270,
+      "sha256": "9165ff43f53f907fe9907f8c06b99d384bf40df0cc8e2bd33df06911729ee8f9"
+    },
+    "out/t2438-f4-switch/verification.json": {
+      "bytes": 2316,
+      "sha256": "74b90086fab34b3ccb9935ef308f6a235243439b0de8371801f5997390573361"
+    },
+    "out/t2438-qemu/verification.json": {
+      "bytes": 1818,
+      "sha256": "9c121564ec8b54c1a5c96076e05250c1070e11664d01079b8710af3517defeed"
+    },
+    "out/t2438-thor2/preparation.json": {
+      "bytes": 5275,
+      "sha256": "4117d435c54f4581339889781e6285d730e5c2e4f5093a5b4bcab7b295984118"
+    }
+  },
+  "thor2_preparation": "out/t2438-thor2",
+  "limits": [
+    "Single review and final ISA required before delivery",
+    "No Thor game run, physical weak-memory proof or performance acceptance",
+    "Inherited source-to-object provenance gaps unchanged; no global provenance PASS",
+    "No collector dependency, Thor or FTP access"
+  ],
+  "recipe_commit": "477a01a79dd0fc1afb9988a90613f3fb97d25ff5"
+}

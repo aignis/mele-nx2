@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T15:02:30.339752Z",
+  "finished_utc": "2026-12-02T15:02:30.698664Z",
+  "duration_s": 0.358958,
+  "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-g",
+    "-O2",
+    "-pthread",
+    "-I/tmp/me1-build/t2048/source/runtime/switch/source",
+    "-c",
+    "/tmp/me1-build/t2048/source/runtime/switch/source/lift_terminal_record.c",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/terminal_record.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t2048/terminal_record.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "1157470b3ac88fb78db4a1f2efdb45da910e18d2",
+      "git_path": "runtime/switch/source/lift_terminal_record.c",
+      "git_blob_oid": "e01b592b0baf5a6c3cbf8c09734b554e3bd3d661",
+      "git_blob_sha256": "2f8aaac946a115e8ade83fce63568fe00c7aa12da4e365117734349e8de89190",
+      "local_path": "/tmp/me1-build/t2048/source/runtime/switch/source/lift_terminal_record.c",
+      "sha256_before": "2f8aaac946a115e8ade83fce63568fe00c7aa12da4e365117734349e8de89190",
+      "sha256_after": "2f8aaac946a115e8ade83fce63568fe00c7aa12da4e365117734349e8de89190"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "1157470b3ac88fb78db4a1f2efdb45da910e18d2",
+      "git_path": "runtime/switch/source/partial-mode.h",
+      "git_blob_oid": "2036db6cea750e5802b2d8e1206173efc31d0d5b",
+      "git_blob_sha256": "16786ce949500b745f1c886d4b239c5b9ba69ff5407d94081680960a20b1de24",
+      "local_path": "/tmp/me1-build/t2048/source/runtime/switch/source/partial-mode.h",
+      "sha256_before": "16786ce949500b745f1c886d4b239c5b9ba69ff5407d94081680960a20b1de24",
+      "sha256_after": "16786ce949500b745f1c886d4b239c5b9ba69ff5407d94081680960a20b1de24"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "1157470b3ac88fb78db4a1f2efdb45da910e18d2",
+      "git_path": "runtime/switch/source/lift_terminal_runtime.h",
+      "git_blob_oid": "ecd714f494a47bfba6c93e3a3867e85f5bdcd78e",
+      "git_blob_sha256": "5e8afe1e8dde9a6a9a5506abbb090877068b309275eb1c5b95e346ad5fc8926b",
+      "local_path": "/tmp/me1-build/t2048/source/runtime/switch/source/lift_terminal_runtime.h",
+      "sha256_before": "5e8afe1e8dde9a6a9a5506abbb090877068b309275eb1c5b95e346ad5fc8926b",
+      "sha256_after": "5e8afe1e8dde9a6a9a5506abbb090877068b309275eb1c5b95e346ad5fc8926b"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "1157470b3ac88fb78db4a1f2efdb45da910e18d2",
+      "git_path": "runtime/switch/source/terminal_record.h",
+      "git_blob_oid": "4a258d1cf685398beb1bdeee52ff285700a087b0",
+      "git_blob_sha256": "8904dfadbf8d3220947203fcb29786b50d9e9a01e20eea407dec18a5b1ca5b46",
+      "local_path": "/tmp/me1-build/t2048/source/runtime/switch/source/terminal_record.h",
+      "sha256_before": "8904dfadbf8d3220947203fcb29786b50d9e9a01e20eea407dec18a5b1ca5b46",
+      "sha256_after": "8904dfadbf8d3220947203fcb29786b50d9e9a01e20eea407dec18a5b1ca5b46"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t2048/terminal_record.d",
+    "sha256": "01db54fc1d26167bf6af774869a4027371e4ccacdad1782a0d384c76093f4b64",
+    "headers_discovered": [
+      "/tmp/me1-build/t2048/source/runtime/switch/source/partial-mode.h",
+      "/tmp/me1-build/t2048/source/runtime/switch/source/lift_terminal_runtime.h",
+      "/tmp/me1-build/t2048/source/runtime/switch/source/terminal_record.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "terminal_record.o",
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/terminal_record.o",
+    "sha256": "92a30c00543ac7765bfa33ed7bfafd615b75a320c218198e57e282cb81a460df",
+    "size_bytes": 93872
+  },
+  "receipt_digest_sha256": "5f48e139d4a5bd7dc163f310d28b1c3ea10ededbad667c8f7fd6fd3aa06a9b94"
+}

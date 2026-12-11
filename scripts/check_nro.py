@@ -83,12 +83,15 @@ def _check_nro_sysregs(data, image_size, segment):
         if word & 0xFFF00000 not in (0xD5300000, 0xD5100000):
             continue
         reg = word & 0xFFDFFFE0
-        if reg not in ALLOWED_SYSREGS and not (word & 0x00200000 and reg in READ_ONLY_SYSREGS):
+        # Switch 2 libounce uses software TLS; hardware TPIDR_EL0 reads are
+        # incompatible even though the register's write encoding stays allowed.
+        bad_hardware_tls = reg == 0xD51BD040 and bool(word & 0x00200000)
+        if bad_hardware_tls or (reg not in ALLOWED_SYSREGS and not (word & 0x00200000 and reg in READ_ONLY_SYSREGS)):
             count += 1
             if len(bad) < 12:
                 bad.append("%s %s at 0x%x (0x%08x)" % (
                     "mrs" if word & 0x00200000 else "msr",
-                    SYSREG_NAMES.get(reg, "sysreg=0x%08x" % reg), off + i * 4, word))
+                    "tpidr_el0" if bad_hardware_tls else SYSREG_NAMES.get(reg, "sysreg=0x%08x" % reg), off + i * 4, word))
     if count:
         return _fail("sysregs", "%d disallowed MRS/MSR in text: %s; text may contain data" %
                      (count, "; ".join(bad)))

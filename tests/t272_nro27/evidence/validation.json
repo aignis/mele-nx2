@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "build": "9190467cffd745519c5326728de2c95c",
+  "changed_members": [
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__buffer_cache__buffer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+    "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+    "src__video_core__texture_cache__texture_cache.cpp.o"
+  ],
+  "library_sha256": "d17cba6b9ccb312c9c94efa9d3229c3f99d88f759cc6a59a6308c27808edb2bb",
+  "qemu": "AArch64 Linux short session + production M1 helper, durable stage writer and emitted Refresh body; success and injected DeviceLost during Flush/Pop aborts; omissions disabled/no_scheduler/callback/nested; PC and AArch64 fixtures; not Horizon or game boot"
+}

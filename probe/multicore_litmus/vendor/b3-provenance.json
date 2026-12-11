@@ -1,0 +1,7 @@
+{
+  "commit": "ad4b4a71",
+  "source": "runtime/bare/gnm/gnm_driver.c",
+  "source_sha256": "9780bd0664d7aefae465c082a575a6fab6ab10373d086fed137870d192ec9b9f",
+  "generated_sha256": "6bf93f5c5da80f0d2524ff9d5223c63a430c3e9c4eca8318e47630a534ea999b",
+  "normalization": "Only trailing separator newlines outside the copied functions"
+}

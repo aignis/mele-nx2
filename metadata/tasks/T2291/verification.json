@@ -1,0 +1,16 @@
+{
+  "task": "T2291",
+  "status": "PASS_REQUIREMENTS_UPDATE_ONLY_WAIT_E1",
+  "decision": 812,
+  "recipe_sha256": "90ab8a1f38a0aee435858ef8792d17182a925eb43717adee46147209859119de",
+  "preserved_menu_manifest_blob": "3d80f6e1edc5afd298ed3922fa7f68c0001c6ca2",
+  "compiled": false,
+  "linked": false,
+  "activation_test_executed": false,
+  "FTP": false,
+  "pending": [
+    "Final E1 own-registry enumeration fix not received",
+    "Same-production-path activation receipt not received",
+    "No corrected diagnostic NRO linked"
+  ]
+}

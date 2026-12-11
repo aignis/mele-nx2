@@ -1,0 +1,13 @@
+{
+  "build_id": "b51e38c4ca3d4787a4348a334ec35af6",
+  "nro": {
+    "path": "/home/icasula/e2-t118-graphics/dist/12-ME1-09-t106-graphics.nro",
+    "bytes": 179621944,
+    "sha256": "3ccae3b08a2850a8164bbcf47d81492d74b592d41b9da36c38f4dad98066e595"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t118-graphics/runtime/switch/build-12-ME1-09-t106-graphics/12-ME1-09-t106-graphics-nx2.elf",
+    "bytes": 362419784,
+    "sha256": "a21536f1701deed7a310b9e13f205495e54322888dcb54033cef552b9c51c46c"
+  }
+}

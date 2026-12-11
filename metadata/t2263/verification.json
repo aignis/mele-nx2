@@ -1,0 +1,94 @@
+{
+  "task": "T2263",
+  "base": "d1a180df20c47b114742cf376f53594dc7e6af2c",
+  "source_commit": "2426862b7c1f61c93a4b8645f45b273c11c6fa64",
+  "upstream": {
+    "url": "https://github.com/shadps4-emu/shadPS4/commit/8e23388af",
+    "diff_path": "out/t2263-bindings/upstream.diff",
+    "diff_sha256": "bad974b683f3a8ae1154aaa15fded8691ea5c48b693ab297f8a7b7e2df11a562"
+  },
+  "scope": "Only rasterizer image binding fixed storage and direct descriptor construction from #5219; both __SWITCH__ and other path. No removal of metadata logging; no cb_descs, sampler lock, image cache, Picked, BucketEntry, LRU or coupled packages.",
+  "adaptation": "Null/invalid binding resets desc.type to Texture every call, preserving default ImageDesc semantics after reuse of Storage. Only num_images used entries visited, per-slot capacity ASSERT retained. Shader descriptor arrays, mip fallback, depth redirection, rebind, barriers and dirty hooks unchanged.",
+  "expected": "Avoid static_vector clear/emplace bookkeeping and pair piecewise construction on each bound image. CPU benefit unmeasured; not an accepted optimization.",
+  "research": "T2159 was not found in tracked files/all-branch commit subjects or out directory names; location requested. Separability independently confirmed against exact upstream diff and authorized rasterizer-bindings scope; not claiming access to the absent report.",
+  "quick_test": "scripts/t2263/test.py: extracted production storage/update statements with labelled ImageDesc test double; ASan/UBSan PASS 1000 cycles, changing counts and full test capacity, Storage-to-null reset; checksum465244. Does not exercise Vulkan rendering.",
+  "switch": "scripts/t2263/build.py: complete inherited187 depfiles identify4 consumers; fresh affected preprocessor dependency scans and compile_with_receipt source/header/blob checks. Objects receipt index out/t2263-bindings/objects.json; delta-only archive out/t2263-bindings/libvideocore-t2263-delta.a.",
+  "limits": [
+    "#5219 remains partial, no physical Switch measure or graphical acceptance",
+    "No NRO, link, FTP or replacement of delivered F2/F2a/ABI2 artifacts",
+    "Other183 members not rebuilt; external dependencies and global source-to-object provenance not newly accredited",
+    "T2217_TRACE=0 on the four compiled objects; ordinary-renderer delta, not mixable into ON diagnostic",
+    "No pending coupled packages implemented"
+  ],
+  "sources": {
+    "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h": "af23da1a7561a0a47b1354a03c32938f708a122eefa598b0de060ac27577f914",
+    "renderer/base133/layers/01/vk_rasterizer.cpp": "6df875139e15b455cbc6d3687a0305dbc1acb44e4ee4a0fef6bb6e7ebf661f46"
+  },
+  "affected_members": [
+    "backend.cpp.o",
+    "src__video_core__amdgpu__liverpool.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o"
+  ],
+  "status": "PASS_QUICK_AND_FOUR_SWITCH_CONSUMERS_CANDIDATE_ONLY",
+  "artifacts": {
+    "objects.json": {
+      "path": "out/t2263-bindings/objects.json",
+      "sha256": "7d3d9bfbd03ee94178e4bc1da00895bb630e050d5a0f551f75b83432055654a6"
+    },
+    "archive.json": {
+      "path": "out/t2263-bindings/archive.json",
+      "sha256": "532e1a7cdf0a82d57aea27ab7a723faa6d3d24b7308dd8b9b5d23cfddccb887b"
+    },
+    "dependency-scan.json": {
+      "path": "out/t2263-bindings/dependency-scan.json",
+      "sha256": "e448ee332c9249374e87c411d832e1e96a581f981719c551b5beba718139241b"
+    },
+    "quick-test.log": {
+      "path": "out/t2263-bindings/quick-test.log",
+      "sha256": "e8a8994aaeaa0a48414c67e82c386988b31d23ea1d8e7c59c6a8411eb985f60c"
+    }
+  },
+  "archive": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2263-bindings/libvideocore-t2263-delta.a",
+    "sha256": "8d8ea2202d444c4a7072674a50fad0c15272b8d9a148dbeaef978eed38775197",
+    "members": [
+      "backend.cpp.o",
+      "src__video_core__amdgpu__liverpool.cpp.o",
+      "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o"
+    ],
+    "partial_delta_only": true,
+    "member_hashes_verified": true
+  },
+  "objects": [
+    {
+      "unit": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2263-bindings/backend.cpp.o",
+      "sha256": "2cc3cadc15a2dd13893f810fa8f643cc562cb81a1a685140fcd15275c2a14e7d",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2263-bindings/backend.cpp.o.receipt.json",
+      "receipt_sha256": "6982a272af63c3539bcec62504ba76127ec3f52c54164e6030d90aac741d61dd"
+    },
+    {
+      "unit": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2263-bindings/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "e454a705e5ea1bbbc53f873ee4c2528161286f1aca8a54f6b5c556e25bd70e5b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2263-bindings/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "30cf603946581d57390fc3d7c6c96c41dd5c00dabf46b264fc4d97eb82ea2e91"
+    },
+    {
+      "unit": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2263-bindings/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "935dd2676862345b79781a5fce7f747612078960fe0cf8a8ba2112d43412ce87",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2263-bindings/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "d491b44732cfed3c12d5e6f51fee272aa138c655de7c05623200bf0a40e8c41f"
+    },
+    {
+      "unit": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2263-bindings/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2263-bindings/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+      "receipt_sha256": "d8070ab9c99e0c7966d6f47385fdc50fa0f0a7fcc85464dea741cbe07ecebfb9"
+    }
+  ]
+}

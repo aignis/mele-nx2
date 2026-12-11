@@ -1,0 +1,51 @@
+{
+  "task": "T2352",
+  "status": "LOCAL_RECIPE_READY_NOT_LINKED",
+  "base_commit": "78bccea1a44dcc4dace7dab085b6bc7b8483690f",
+  "T2346": "78bccea1 preserved; publication blocked, no authentication retry",
+  "control_NRO_SHA256": "13f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d",
+  "control_Thor_SHA256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3",
+  "output": "out/t2352-f4-ready",
+  "evidence": {
+    "switch.rsp": "3228dd7db5780b2439d9cd022de629f8de86ff67336481c11339117caf7d8fe8",
+    "run-switch.sh": "a655d502e3d5490042f8fa8c11928b7ffbf958879ebb9422e3eedf41fb5f71df",
+    "run-thor.sh": "3848861ad600c77f55b84201d5850a3a01fe3894100df2a50bdcf760ffc7fc35",
+    "identity.json": "184da0b9c5509634e4a7e25edcfde3867fba9264a8b0834dff076946af5639ba"
+  },
+  "counts": {
+    "switch": 537,
+    "thor": 513
+  },
+  "corpus": 466,
+  "dispatch": 1,
+  "renderer": {
+    "path": "out/t2181-f2/libvideocore-f2.a",
+    "sha256": "c39c5846ddac01e902a4a15c75c0e75d1e44a327c702003aa2bdfd1dbb838579"
+  },
+  "runtime": "All baseline inputs verified unchanged; future replacements explicit with compiler receipt digest/object/source checks; source/blob and ABI review still mandatory",
+  "gates": {
+    "QEMU": "PENDING candidate stress/equivalence; reuse unchanged AF banks only for unchanged corpus; no whole-harness claim",
+    "ISA": "PENDING incremental changed runtime and final ELF; review once before SD",
+    "THOR2": "PENDING F4 vs exact F3-AF, 3x60s stabilized, dispersion, CPU/thread/frame, SubmitFlip/s, counters/frame",
+    "provenance": "PENDING source/blob and ABI review of received runtime; historical limits retained",
+    "physical": "PENDING; does not block F4 development"
+  },
+  "verification": [
+    "WSL complete baseline identity PASS",
+    "Python AST PASS",
+    "sh -n both link recipes PASS",
+    "git diff --check PASS"
+  ],
+  "reproduce": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/scripts/t2352/compose.py --output /mnt/v/masseffect/me1-sw2/out/<new-task> [--delta /path/delta.json]",
+  "limitations": [
+    "No candidate link, QEMU, ISA or THOR-2 performed",
+    "Directed AF banks do not cover F4 runtime changes",
+    "E4 exclusive device use preserved; no adb/FTP",
+    "No old history merged; no recompilation",
+    "Thor finalizer certifies probes only; save gates and measurement protocol remain required"
+  ],
+  "free_bytes": {
+    "C": 240836599808,
+    "V": 234731077632
+  }
+}

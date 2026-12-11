@@ -1,0 +1,46 @@
+{
+  "task": "T2484",
+  "status": "PASS",
+  "base": "caccffbe68a4249a0aebb2086961e86dd377da50",
+  "reuse": "c1a0a871a078c18e1fcfc58b33bd6fffba9040f4",
+  "commands": [
+    {
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I{ROOT}/renderer/base133/layers/01",
+        "/tmp/me1-build/t2484/bank.cpp",
+        "-o",
+        "/tmp/me1-build/t2484/bank"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/tmp/me1-build/t2484/bank"
+      ],
+      "returncode": 0
+    }
+  ],
+  "source_sha256": {
+    "scripts/t2004/worker_bank.py": "4745e2137f848a0d72ef0ee57ab14e1f10899e1573a99220c6bdda92f90ef044",
+    "renderer/base133/layers/01/t2004_owned_submit.h": "f8b94c5f505ed38301fc6171c4754c53ce058d7378f4171cedc064341ecf9fef",
+    "renderer/base133/layers/09/liverpool.cpp": "ac43c5ada6d8404ffecb915668b5af99324c8b47b79c32f868305c25fb4f9aa0",
+    "renderer/base133/base/video_core/amdgpu/liverpool.h": "0883dcc3d30b24b76299c4c93812bd46e14ff3a1d8a8035ebdb7e87179797026",
+    "renderer/base133/layers/01/backend.cpp": "77919d34adcd56f39a6e22a8ca94aaa58318836d74964b5cabc4b1900411f9e0",
+    "runtime/switch/source/lift_videocore_bridge.c": "ed52c0817013faebd6e1bb4fd57b7c886da0f9ee40ffff6235cfabaafb4dea91"
+  },
+  "generated_sha256": "ec89a2c2412bc514f1d980e2f6b307270cd9497b9674068d845a77bb6d3ad19c",
+  "limits": [
+    "Linux ASan/UBSan directed fixture; no performance measurement, Vulkan, Switch or Thor execution",
+    "Production Queue plus verbatim first (__SWITCH__) worker/publication/ticket/destructor/Task methods; fake yielding PM4 leaf and rasterizer",
+    "Own observation points are printf witnesses, not production instrumentation",
+    "Only top-level DCB/CCB owned; indirect guest command/resource memory remains borrowed",
+    "Does not remove or validate removal of present/invalidation ordering barriers"
+  ]
+}

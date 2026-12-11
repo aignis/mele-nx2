@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "source_header_sha256": "4f3812115ad7e1d33064d7421f2701f2ac2b78f8b1137885f7dbd74cb42e46fa",
+  "literal_registration_and_iterator": true,
+  "sanitizers": [
+    "ASan",
+    "UBSan"
+  ],
+  "returncode": 0,
+  "output": "registration/unregistration/ID reuse/order/full address PASS; rejected_reads=0\n"
+}

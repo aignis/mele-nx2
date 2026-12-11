@@ -1,0 +1,97 @@
+{
+  "task": "T3628",
+  "origin": "24d2105c:out/t1958-rebuild/final-inputs.json",
+  "inputs": [
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/pd3-gen/dispatch_gen.c",
+      "sha256_before": "9f604125804342e31fa840a44aa1e80d9966be38e6c5c38ad834741bc2a1dc88",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/pd3-gen/dispatch_gen.c",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "9f604125804342e31fa840a44aa1e80d9966be38e6c5c38ad834741bc2a1dc88",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/pd3-gen/dispatch_gen.h",
+      "sha256_before": "db640de15c5fd168e9df9978413a4c6595b937bbb11287f0762aac1fdc39f6ef",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/pd3-gen/dispatch_gen.h",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "db640de15c5fd168e9df9978413a4c6595b937bbb11287f0762aac1fdc39f6ef",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/pd3-gen/import_ids.c",
+      "sha256_before": "6f68be221782e8c9bef426c7335df43a845aaee30be61615b9ca718d577359a4",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/pd3-gen/import_ids.c",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "6f68be221782e8c9bef426c7335df43a845aaee30be61615b9ca718d577359a4",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/pd3-gen/import_names.c",
+      "sha256_before": "e4d66146fbb15256f8e7f27b913776b17cfff8c3ca6618fb0589f98c493d7b47",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/pd3-gen/import_names.c",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "e4d66146fbb15256f8e7f27b913776b17cfff8c3ca6618fb0589f98c493d7b47",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/pd3-gen/import_names.h",
+      "sha256_before": "b6e31d96110ccfb81c01482245d288e7bc1dfcf852c048e0b42eace864230127",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/pd3-gen/import_names.h",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "b6e31d96110ccfb81c01482245d288e7bc1dfcf852c048e0b42eace864230127",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/pd3-gen/imports_gen.c",
+      "sha256_before": "e1bf84ec7d64d2df8ada1ecc5afc0a1eb0f49cf2a13fde27da25bc58f8b52759",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/pd3-gen/imports_gen.c",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "e1bf84ec7d64d2df8ada1ecc5afc0a1eb0f49cf2a13fde27da25bc58f8b52759",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/pd3-gen/imports_gen.h",
+      "sha256_before": "6cef93191730fad5622868b3034dff4f0896ee709b5b2b791bc35729a2cdd887",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/pd3-gen/imports_gen.h",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "6cef93191730fad5622868b3034dff4f0896ee709b5b2b791bc35729a2cdd887",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/out/pd3-gen/objects_gen.c",
+      "sha256_before": "606d798161840c3483a870345656824c24a71eaefc63e6090e7312638e9c25d3",
+      "scope": "generated_or_external_dependency",
+      "git_path": "out/pd3-gen/objects_gen.c",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "606d798161840c3483a870345656824c24a71eaefc63e6090e7312638e9c25d3",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/me1-build/t1958/final-src/runtime/switch/build-133-savedata-names-ME1/dispatch_gen_patched.c",
+      "sha256_before": "5bc51de691368406243d3541627469e19cd7a5e1473c3826ddf9dbbec669ea59",
+      "scope": "generated_or_external_dependency",
+      "git_path": "runtime/switch/build-133-savedata-names-ME1/dispatch_gen_patched.c",
+      "git_blob": null,
+      "blob_sha256": null,
+      "sha256_after": "5bc51de691368406243d3541627469e19cd7a5e1473c3826ddf9dbbec669ea59",
+      "unchanged": true
+    }
+  ],
+  "missing": []
+}

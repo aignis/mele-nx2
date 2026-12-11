@@ -1,0 +1,24 @@
+
+/home/icasula/e2-t333-nro32/runtime/switch/build-32-ME1-31-drain-m1-tex/32-ME1-31-drain-m1-tex-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a0bbda0 <t196_range>:
+ a0bbda0:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+ a0bbda4:	b0012e80 	adrp	x0, c68c000 <_ZL5stats+0xbf0>
+ a0bbda8:	910003fd 	mov	x29, sp
+ a0bbdac:	9104c000 	add	x0, x0, #0x130
+ a0bbdb0:	d2800021 	mov	x1, #0x1                   	// #1
+ a0bbdb4:	f8e10001 	ldaddal	x1, x1, [x0]
+ a0bbdb8:	91000421 	add	x1, x1, #0x1
+ a0bbdbc:	94141067 	bl	a5bff58 <__aarch64_read_tp>
+ a0bbdc0:	91408800 	add	x0, x0, #0x22, lsl #12
+ a0bbdc4:	9119a000 	add	x0, x0, #0x668
+ a0bbdc8:	a8c17bfd 	ldp	x29, x30, [sp], #16
+ a0bbdcc:	f9000001 	str	x1, [x0]
+ a0bbdd0:	d65f03c0 	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

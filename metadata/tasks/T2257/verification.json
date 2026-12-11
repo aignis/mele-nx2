@@ -1,0 +1,131 @@
+{
+  "task": "T2257",
+  "status": "PASS_EXACT_ISA_EVIDENCE_INCORPORATION_ONLY",
+  "imports": [
+    {
+      "path": "scripts/t2253/audit_delta.py",
+      "sha256": "a07e83856dd854f6aaba9acbf9fc14943a34b9d408475c5d485f7d0798da03d5"
+    },
+    {
+      "path": "scripts/t2253/candidate.py",
+      "sha256": "cc881c5a9cdb4906c54482c83372656ff74aff89b028329045f3a8290e5a68bc"
+    },
+    {
+      "path": "scripts/t2253/publish.py",
+      "sha256": "56175bd7158ff1b6f6ec35ab449b6ca72c2498f012b5d2167b1981e3a0c4b01a"
+    },
+    {
+      "path": "scripts/t2253/receipt.json",
+      "sha256": "dbd5561cc682ec8697f27f10cb6bf394c032cd148e6725e7cfe82b5f7fcb3038"
+    },
+    {
+      "path": "scripts/t2253/run.py",
+      "sha256": "7daf5d85f7b1b9677a68936292a982c190fa1a0176e865a91edd0b3c1a266f1f"
+    },
+    {
+      "path": "scripts/t2253/scan.py",
+      "sha256": "2bb4b911a5ca7ffe5b49bb34dbcdb75f3924597aaddada71c77ac830b9a96149"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "scripts/t2041/elf.py",
+      "sha256": "0760569857a9fcca388ab20c26bb6d0ae7af5ca9d8a854195fecbaad795840b6"
+    },
+    {
+      "path": "scripts/t2041/archive.py",
+      "sha256": "506e37265df7332c9884f1fd5fc791824b53c7e22409edd6ef912a871ef0524a"
+    },
+    {
+      "path": "scripts/t2041/binding_tail.py",
+      "sha256": "5cf1019368d0b3d83646b7baff1a8d25e9357ebf723f666b74592f8ded41ccf4"
+    },
+    {
+      "path": "scripts/t2176/audit.py",
+      "sha256": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c"
+    },
+    {
+      "path": "scripts/t2176/materialize_auditor.py",
+      "sha256": "c8b18dfff676c6f6290b9872d5b94665a310b2bfad342c12a0a34173a2fce582"
+    }
+  ],
+  "ISA_status": "PASS_ISA_ONLY",
+  "candidate_artifact_hashes": {
+    "F2-hilos-ABI2-ME1.elf": "d10cf72a37ccaa4b31f9bb00a1704db6d57792f9d52edd71c426ef005c7d0702",
+    "F2-hilos-ABI2-ME1-nx2.elf": "4d7bbd3801b03cc757af44d04cbbff2903ab806571d38f9efc3e9a2595212d3c",
+    "F2-hilos-ABI2-ME1.nro": "95e1763093c174dc67b7f1719813e5c2b6aa013fdabc486cbaa754a837c415b0",
+    "F2-hilos-ABI2-ME1.map": "0a1c5bf248491f693b126f8b73bbc152df7afb86f78978c679da8579dc182c85"
+  },
+  "controller_commit": "7c25c5adee89c782e000737ea4dc9882d61f5a81",
+  "controller_blobs": [
+    {
+      "path": "runtime/switch/source/lift_overlay.c",
+      "sha256": "fa671001acb96d7cbcedee5131102ffc943980750989606d0c5b7c5602ccfca3"
+    },
+    {
+      "path": "runtime/switch/source/lift_runtime_trace.h",
+      "sha256": "71397f8be173822e2a53ab6ba2bb76eca0842e6320df995e704003c917c78be2"
+    },
+    {
+      "path": "runtime/switch/source/lift_threads.c",
+      "sha256": "552ad56a764149f2d693fe5b4f2770cbe845d3d8f1bcdcec5a0534f8843564b1"
+    },
+    {
+      "path": "runtime/switch/source/lift_trace_capture.c",
+      "sha256": "13b8cde0e9fcca1f156772094fe71cc64e70d363659fbfc09fe413a3ce3b9be6"
+    },
+    {
+      "path": "runtime/switch/source/lift_trace_capture.h",
+      "sha256": "c4f4e7d9c6247cc3555aa55b90477ef27b32326e9b9473705b66a66283dd39fe"
+    },
+    {
+      "path": "runtime/switch/source/lift_trace_capture_switch.c",
+      "sha256": "4904742a7eb0e3da70c15fb2b6351673311ffe5ceb78115ffc463f68905dc877"
+    },
+    {
+      "path": "runtime/switch/source/runtime_lift.c",
+      "sha256": "4ea6b3ec7b0db5025e2af87c3304cae2426f35f9be7627533186c2cc0442eb54"
+    },
+    {
+      "path": "scripts/t2247/collect.py",
+      "sha256": "e03cf729e2bc9ae399c4720bb94742241b27bc88d48c1586f91e2f909d416b53"
+    },
+    {
+      "path": "scripts/t2247/compile.py",
+      "sha256": "4b26b81665bcf5bb333b7375676c8020760770bc73a342d032605892c4eb37f0"
+    },
+    {
+      "path": "scripts/t2247/qemu.c",
+      "sha256": "77cad5d55311e986d1143b2c97211ac22c25ff0e8ad0bb5bfddf01bf003612c7"
+    },
+    {
+      "path": "scripts/t2247/qemu.py",
+      "sha256": "4848fa54d9b15c9548b91a683f8b5ff96d51b00f6da2b6bc8e018af376fe5bc6"
+    },
+    {
+      "path": "scripts/t2247/receipt.json",
+      "sha256": "c50e6d56c9b7ac592601e0e1d1fd3840053cea5af4a5736e193b7a7f797b0ebd"
+    },
+    {
+      "path": "scripts/t2247/test.cpp",
+      "sha256": "d0cdb246c8f158793f787ff2b4f803ac58712a0c7be5985295519fd189a9231e"
+    },
+    {
+      "path": "scripts/t2247/test.py",
+      "sha256": "5bcc6aa3eed7c9d8ab097564c28c123a6953b1313caabfd8fe284f52440a5d57"
+    }
+  ],
+  "runtime_source_tree": "bec3f0c31154f32baebb47eb054bac0db09d8062",
+  "renderer_tree": "0c2a49fcbe61cbb9a4ca1911861c6cc4229a97ba",
+  "closure": {
+    "controller": "All14 controller delivery blobs identical; T2247 incorporated.",
+    "runtime": "All E1 source increments530a1ecd/a38f6d54/1ac14c4d/dae385e3/2ad29dce incorporated; final source tree identical to7c25c5ad; changed lifecycle paths superseded explicitly by controller snapshot hooks.",
+    "renderer": "fcffee02 production tree unchanged;5d7eb406 contracts/tests/receipts incorporated viaT2239;19 runtime and6 renderer objects accredited byT2248/T2234."
+  },
+  "candidate_changed": false,
+  "compiled": false,
+  "ISA_repeated": false,
+  "review_repeated": false,
+  "FTP": false,
+  "external_auditor": "scripts/t2176/materialize_auditor.py restores exact existing legacy auditor path before reproduction; not executed here."
+}

@@ -1,0 +1,19 @@
+{
+  "task": "T2513",
+  "status": "LINK_QEMU_CHECK_NRO_PASS_REVIEW_ISA_PENDING",
+  "base": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "audit_commit": "ac40bee8d074ab5d59990e5d75f6b5ee4c135b5f",
+  "required_Rasterizer_allocation": 173968,
+  "rejected_object_sha256": "887137f04b2cb2ac6d76ce17dc843cbb1c70af781e98dcec209dc7675e23cdf0",
+  "diagnostic_slot": 1,
+  "diagnostic_limit": 2,
+  "remaining_gates": [
+    "single delta review",
+    "incremental ISA"
+  ],
+  "thor_renderer": false,
+  "forced_wait": false,
+  "overlay": false,
+  "production_traces": false,
+  "ftp": false
+}

@@ -1,0 +1,8 @@
+{
+  "owner": "E2 T305",
+  "exclusive": true,
+  "pid": 86674,
+  "lock": "/home/icasula/qemu-bank.lock",
+  "sequential": true,
+  "initial_qemu_pids": []
+}

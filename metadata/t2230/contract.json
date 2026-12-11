@@ -1,0 +1,111 @@
+{
+  "task": "T2230/T2232",
+  "candidate": "reusable T2217 video_core ring and Switch type-conflict fix; diagnostic only",
+  "source_base_commit": "83b78f217f0637281f43d2f78bc9f13a157df43d",
+  "default": "T2217_TRACE absent or 0: OFF; no ring storage, no clock/TID calls",
+  "enable": "Uniform -DT2217_TRACE=1 for all video_core translation units consuming changed headers; rebuild header consumers coherently to avoid promise layout/ODR mismatch. Do not mix ON/OFF in renderer archive.",
+  "abi": {
+    "version": 2,
+    "status": "uint64_t t2217_trace_status(uint64_t* out,uint64_t count); count >= 11; returns 11 or 0 (ABI1 reader fails closed)",
+    "status_fields": [
+      "version",
+      "compiled_enabled",
+      "record_bytes",
+      "capacity",
+      "attempts",
+      "lost_full_or_reservation_contention",
+      "armed",
+      "consumed_head",
+      "reserved_tail",
+      "inflight_producers",
+      "sealed"
+    ],
+    "arm": "Single controller: Arm once, then Stop; never concurrently call Arm and Stop. Stop before Arm prevents subsequent Arm. No reset/rearm.",
+    "read": "One consumer, cursor starts 0, t2217_trace_read(cursor,&private_copy). Success copies all 64 bytes then releases cell and advances head. Increment cursor only on success, never skip an unready reservation. Cursor is monotonic across capacity wraps; serial=cursor+1 is accepted FIFO reservation sequence; losses only in counter.",
+    "event": {
+      "bytes": 64,
+      "fields_u64": [
+        "serial",
+        "ns",
+        "tid",
+        "kind",
+        "batch",
+        "frame",
+        "object",
+        "value"
+      ]
+    },
+    "capacity": 16384,
+    "storage_bytes": 1179696,
+    "publication": "MPSC sequence-tagged cells; producer makes one tail CAS attempt and drops/counts on full or CAS contention. No loops, allocations, locks or SD IO in producer. Single consumer releases cell with release after copying; producers acquire sequence before reuse.",
+    "losses": "Every admitted attempt becomes one reserved event or one counted loss. Losses include contention even when space exists. Stop-rejected attempts are outside capture. Any lost>0 means INCOMPLETE.",
+    "order": "FIFO reservation order; publication can lag reservation. Consumer waits via later retry for head-ready, never reads partially published event. serial does not imply timestamp or kernel scheduling order.",
+    "kind_codes": {
+      "BridgeEnter": 1,
+      "BridgeExit": 2,
+      "Enqueue": 3,
+      "Notify": 4,
+      "QueueWaitBegin": 5,
+      "QueueWaitEnd": 6,
+      "CpEnter": 7,
+      "CpExit": 8,
+      "CpComplete": 9,
+      "TicketWaitBegin": 10,
+      "TicketWaitEnd": 11,
+      "IdleWaitBegin": 12,
+      "IdleWaitEnd": 13,
+      "SubmitEnter": 14,
+      "SubmitExit": 15,
+      "FenceWaitBegin": 16,
+      "FenceWaitEnd": 17,
+      "FrameEnter": 18,
+      "FrameExit": 19,
+      "CommandEnter": 20,
+      "CommandExit": 21,
+      "PublishFailed": 22,
+      "CommandWaitBegin": 23,
+      "CommandWaitEnd": 24
+    },
+    "stop": "void t2217_trace_stop(void); closes admission without waiting. Poll status until sealed=1 (closed and no accepted producer in flight). Consumer may drain concurrently.",
+    "storage_note": "sizeof(Ring) host ABI=1179696; fixed 16384 cells, no allocations; includes per-cell sequence and ring counters. No claim of guaranteed physical capture duration."
+  },
+  "correlation": {
+    "ingress": "BridgeEnter/Exit TID is caller entering video_core, not proven guest function/name until runtime witness",
+    "batch": "nonzero unique batch propagated in coroutine promise before publication; callbacks capture/restore TLS context; CP resume spans inherit producer batch",
+    "queue": "Enqueue identifies successful owned FIFO ticket; Notify records actual notify_all/release call with signaling TID and synchronization object, not causal kernel wakeup. CpComplete uses Liverpool object/ticket. Partial publication emits PublishFailed. Direct startup/ASC entries use ticket 0.",
+    "frame": "FrameEnter/Exit wraps present API; frame field on batches is latest frame-entry epoch hint, not proof which display frame contains them. Use ticket waits and propagated present callbacks to establish actual dependencies.",
+    "gpu": "SubmitEnter/Exit object scheduler and value timeline signal tick; FenceWaitBegin/End use scheduler/tick; GPU execution timing/completion query calibration remains existing timestamp evidence, never vkQueueSubmit duration",
+    "waits": "QueueWait, TicketWait, IdleWait, FenceWait and CommandWait begin/end are elapsed wrapper spans. Notify records signal attempt, QueueWaitEnd records predicate return; no kernel wakeup cause or blocked CPU duration claimed. FenceWaitEnd means wrapper returned; it does not by itself prove a successful/timed-out fence result. Pending-ops timeout result remains a required additional field before causal interpretation."
+  },
+  "E1_runtime_pending": [
+    "Emit lifecycle inventory TID/native handle/slot/generation/guest entry/native role for all threads at arm, create, reuse, exit; all-slot CPU tick snapshots with result and generation, no top4 truncation.",
+    "Emit GNM dispatch/SubmitFlip witness with caller TID+slot+generation and guest site; correlate with next BridgeEnter of same TID/time rather than assuming Thor slot15.",
+    "Add per-thread wait begin/end and signaler/owner/object generation at mutex, condvar, semaphore, queue and equeue/fence boundaries; elapsed, CPU ticks, call counts and result separated; nested spans explicitly marked.",
+    "Provide visible functional self-check/status and arm capture only after stable scene; pull immutable rows outside renderer hot locks; persist ABI header, build/run IDs, attempts/lost/holes and complete flag. No SD/global config or renderer hot-path IO.",
+    "Correlate runtime/renderer monotonic clock and existing GPU query ticks; report unknown edges, partial entry spans at arm and loss gaps; never infer waiting from elapsed minus other-thread CPU."
+  ],
+  "validation": {
+    "trace": "ASan/UBSan absent/0/1; four exact capacity cycles; 4 concurrent producers, slow reader across >=3 wraps; saturation, invalid read cursor, Stop with producers, inflight sealing, no rearm/reset.",
+    "worker": "reused T2004 production worker/publication/coroutine/ticket methods ASan/UBSan; arm and verify enqueue/partial publication precede correlated CP spans and exactly two completion markers",
+    "bridge": "reused real C bridge + backend submit bank ASan/UBSan, runtime source unedited",
+    "switch": "PASS six real E2 Switch consumers with generated source/header/blob receipts; PASS header+common/types.h both include orders using E2 backend compiler flags.",
+    "cost": "Host successful-capture cost-1.log, OFF cost-0.log; native syscall TID and clock included. Not Switch overhead or an optimization result."
+  },
+  "limits": [
+    "No complete thread inventory or runtime waits until E1 implements contract.",
+    "No NRO, link, FTP or critical-path acceptance.",
+    "No scheduler synchronization semantics, predicates, ownership or priorities changed.",
+    "Object addresses are local diagnostic identities; lifetime reuse across session reinitialization remains unknown unless lifecycle witness supplied.",
+    "Single controller must serialize Arm and Stop. Live status fields are independently sampled; conservation/completeness checks are made after sealed and final drain."
+  ],
+  "recipe_E1_E2": [
+    "Compile with T2217_TRACE=1 consistently for the six audited header consumers. Default absent/0 remains OFF. Use ABI2 with 11 status words, not old 7-word ABI1.",
+    "Use bounded consumer-private staging; drain on a dedicated observer thread outside renderer/game locks. Copy records before SD IO; only successful Read releases cells. Poll cursor continuously through wraps; SD stalls may cause counted losses.",
+    "Steady scene: OFF60 -> Arm -> ON60 while draining -> Stop -> poll sealed -> drain remaining until head==tail -> OFF60. Record exact monotonic boundaries and collector CPU/IO. In-process OFF denotes capture gate, not compile-time OFF performance.",
+    "Do not reset or rearm this ring. For another ON window use a new process. No guarantee of lossless60s before physical observer/cadence measurement.",
+    "Final complete requires successful Arm witness, Stop called, agreed monotonic window duration accredited, sealed && head==tail && attempts==tail+lost && lost==0 && persisted copies/IO verified. Otherwise explicitly INCOMPLETE. An unarmed initial sealed state is not a capture.",
+    "Keep control F2a/F3 and NRO composition separate. Object receipts identify fcffee02 sources; source delta includes T2217 prerequisite imported onto integration base."
+  ],
+  "switch_fix": "Trace header declares only extern C uint32_t svcGetThreadId(uint64_t*,uint32_t) with current-thread pseudohandle 0xFFFF8000; no switch.h, no global u128 alias or rename.",
+  "source_commit": "fcffee020cdeef9d2a29374c87bf18247bc1aa45"
+}

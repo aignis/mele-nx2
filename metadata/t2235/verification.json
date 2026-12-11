@@ -1,0 +1,13 @@
+﻿{
+  "task": "T2235",
+  "base": "83b78f217f0637281f43d2f78bc9f13a157df43d",
+  "contract_import": "Exact metadata/t2230/contract.json from 5d7eb406734ce0c3be6587ace25765d89eec5cd6; integration base did not yet contain it. No production prerequisite imported.",
+  "validation": "python scripts/t2235/test_analyze.py: 7 tests PASS, Windows Python and WSL Python3; git diff --check PASS",
+  "reuse": {
+    "T2211": "Preserves lifecycle/generation requirement, unknown identity and no-medido handling; no top4 absence treated as zero. Existing script is an executable sealed historical analysis, not an importable library.",
+    "T2228": "Reuses capacity/loss accounting conclusions; old append-only capacity probe intentionally not run against ABI2. Ring conservation now checked after sealed drain."
+  },
+  "handoff": "python scripts/t2235/analyze.py capture.json --records-bin events.bin --out analysis.json; omit --records-bin for inline records. Envelope schema documented in tool docstring; fixture() in test_analyze.py is a complete example. Exit 2 INCOMPLETE, exit 0 COMPLETE transport; lifecycle gaps remain separately explicit.",
+  "scope": "Offline only; no runtime, renderer, NRO or FTP. COMPLETE means persisted capture integrity, not complete causal coverage or physical performance acceptance.",
+  "limits": ["No physical run supplied yet", "Runtime envelope adapter required for actual E1 output", "Observed grouped identifiers do not prove causal wakeup", "Object lifecycle absent implies no paired spans for that address", "No CPU or GPU timings derived from trace wrapper subtraction"]
+}

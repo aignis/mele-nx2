@@ -1,0 +1,109 @@
+{
+  "task": "T2310",
+  "status": "PASS_F3_THOR2_MEASURED",
+  "failure": null,
+  "readings": [
+    {
+      "status": "PASS_TYPED_RESTORATION",
+      "pid": 5640,
+      "monotonic": 258538,
+      "world": "0x2a67a050",
+      "base_package": "BIOA_PRO00",
+      "source": "0x1818d2d0",
+      "map_field": 1088,
+      "logical_map": "MapNOR01",
+      "controller": "0x2b86b9b0",
+      "pawn": "0x17a8a3f0",
+      "controller_pawn_offset": 1000,
+      "pawn_controller_offset": 1056,
+      "location_offset": 272,
+      "rotation_offset": 284,
+      "source_transform_offset": 1280,
+      "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+      "property_metadata_checked": true
+    }
+  ],
+  "stable_seconds": 215,
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2273-jump-metadata/lift-host-thor-f3-t2273",
+    "sha256": "7d26caaae3b0a36f91a644b5f702deae7396467ca70a1c5e69a31c1a9079743c",
+    "bytes": 291500432
+  },
+  "reader_sha256": "b12b3f923ab2e13c7d997a23d50fe2050a0476cd6764ca7a416105257fb21554",
+  "remote": "/data/local/tmp/me1-t1943-a5413198cf92433aac5b27bed71918bf",
+  "pid": "5640",
+  "scope": "THOR-2 CPU bank:30s stabilization and3x60s stationary windows with typed restoration at every boundary. No graphics, physical Switch or isolated PF gain claim.",
+  "measurement_summary": {
+    "submitflip_s": {
+      "n": 3,
+      "mean": 21.94784100597811,
+      "sd": 0.09639320815092327,
+      "min": 21.836536362692826,
+      "max": 22.00382175566324,
+      "cv_percent": 0.43919221086332766
+    },
+    "cpu_ms_frame": {
+      "main": {
+        "n": 3,
+        "mean": 29.021304761144428,
+        "sd": 0.18227537207092145,
+        "min": 28.824597249438202,
+        "max": 29.184496217391306,
+        "cv_percent": 0.6280743528628779
+      },
+      "draw-submit": {
+        "n": 3,
+        "mean": 34.3279280960622,
+        "sd": 0.1701080632659541,
+        "min": 34.20870330716981,
+        "max": 34.52272865742129,
+        "cv_percent": 0.4955383930831159
+      },
+      "other": {
+        "n": 3,
+        "mean": 55.89459783473235,
+        "sd": 0.37041363619048456,
+        "min": 55.55865385093633,
+        "max": 56.29183493886792,
+        "cv_percent": 0.6627002439228807
+      }
+    },
+    "calls_frame": {
+      "lift_hle_calls": {
+        "n": 3,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "cv_percent": null
+      },
+      "lift_fast_hle_calls": {
+        "n": 3,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "cv_percent": null
+      },
+      "recomp_lookup_calls": {
+        "n": 3,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "cv_percent": null
+      }
+    }
+  },
+  "evidence_sha256": {
+    "snapshots.jsonl": "086a3884fd9d696f7c4b34bcd3a3d0ffbf489ce04e43c35fc72d63cccff4bb2d",
+    "results.json": "36dce549fea2f180101adb389054b406a1efb1e447f7f0815d0fb00a91d297cc",
+    "comparison.json": "1be7ee08dad6d400f342b120cf99e514e3e73ee149e8bc3ff22002db8da140bc",
+    "top20.json": "051b2d9476a1b1ae93da224f195a5a61acff5be681af60e0189cd9d1f37200d2",
+    "startup-proof.json": "ebcaf677015e0661685b7708eb777f971c243a832f6c2e87ce1ac43777793aab",
+    "device/startup.log.gz": "cec1ff7e9c4055990d6d78404b628e78d28c429b2a6a482e6ed2b61346dd05af",
+    "perf-raw.txt": "5a9c6a44e234c867d76b3b5b9648970cc791499d6970161c9bf827f1825d8e51",
+    "cpu.perf": "b0fc70b4dd2b84aebd6d35778e99389293fbfbd40d871450fbf7ed53787e2a54"
+  },
+  "processes_remaining": []
+}

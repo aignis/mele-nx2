@@ -1,0 +1,239 @@
+{
+  "task": "T2330",
+  "status": "DELIVERED_AF_PHYSICAL_PENDING",
+  "source_commit": "062e7c2a",
+  "runtime_source_commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
+  "link": "PASS",
+  "check_nro": "PASS_STRUCTURAL",
+  "qemu": "PASS_E1_REUSED_DIRECTED",
+  "global_gate": {
+    "elf": "/mnt/v/masseffect/build/t2330-af/F3-AF-ME1-nx2.elf",
+    "sha256": "4c91fd58be909d44bc205568e318e36d401f450d196cf203d1951c67d01965d0",
+    "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+    "code_words_scanned": 39130130,
+    "pf_bridge_calls": 0,
+    "corpus_calls": 0,
+    "pass_zero_calls": true,
+    "hits": []
+  },
+  "renderer": {
+    "path": "out/t2181-f2/libvideocore-f2.a",
+    "sha256": "c39c5846ddac01e902a4a15c75c0e75d1e44a327c702003aa2bdfd1dbb838579"
+  },
+  "artifacts": {
+    "F3-AF-ME1.elf": {
+      "bytes": 347815232,
+      "sha256": "8932cd609135a21b1e2532eddbcad61c355e1b8d3a58be49dd15e5358873c0bc"
+    },
+    "F3-AF-ME1-nx2.elf": {
+      "bytes": 347815232,
+      "sha256": "4c91fd58be909d44bc205568e318e36d401f450d196cf203d1951c67d01965d0"
+    },
+    "F3-AF-ME1.nro": {
+      "bytes": 164868152,
+      "sha256": "13f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d"
+    },
+    "F3-AF-ME1.map": {
+      "bytes": 27582016,
+      "sha256": "b1028b140c374939c004ec75fb254cb92931f682f543ce13500441416a54fb4b"
+    }
+  },
+  "configuration": {
+    "feature": 5572,
+    "game": "CUSA19500",
+    "interval": 0,
+    "frozen_at_construction": true,
+    "asset": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/CUSA19500-submit-draw-interval.cfg",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "destination": "/switch/CUSA19500-submit-draw-interval.cfg",
+    "installation_required": true,
+    "console_state": "NOT_INSPECTED_NO_FTP",
+    "evidence": "metadata/t2169/verification.json; metadata/tasks/T2175/receipt.json"
+  },
+  "ISA": {
+    "status": "PASS_ISA_ONLY_INCREMENTAL",
+    "receipt": "metadata/t2334/verification.json",
+    "commit": "1ca138334c2da71829957b8b22fa1c456d5d0878"
+  },
+  "review": {
+    "status": "PASS_CANDIDATE_CONDITIONAL_ON_PARALLEL_ISA_AND_CFG0",
+    "receipt": "metadata/tasks/T2333/review.json",
+    "commit": "85eeabedda7e27cf8a7b691d385d163c4257d868"
+  },
+  "runtime_OFF": true,
+  "diagnostic_symbols": false,
+  "corpus_objects": 466,
+  "dispatch": 1,
+  "Thor": {
+    "task": "T2328",
+    "status": "PASS_AF_THOR2_MEASURED",
+    "failure": null,
+    "readings": [
+      {
+        "status": "PASS_TYPED_RESTORATION",
+        "pid": 7475,
+        "monotonic": 262270,
+        "world": "0x2f29f8d0",
+        "base_package": "BIOA_PRO00",
+        "source": "0x2ea51c40",
+        "map_field": 1088,
+        "logical_map": "MapNOR01",
+        "controller": "0x14c58080",
+        "pawn": "0x34a1b370",
+        "controller_pawn_offset": 1000,
+        "pawn_controller_offset": 1056,
+        "location_offset": 272,
+        "rotation_offset": 284,
+        "source_transform_offset": 1280,
+        "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+        "property_metadata_checked": true
+      }
+    ],
+    "stable_seconds": 215,
+    "binary": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2328-af-variant/lift-host-thor-af-t2328",
+      "sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3",
+      "bytes": 284940808
+    },
+    "reader_sha256": "b12b3f923ab2e13c7d997a23d50fe2050a0476cd6764ca7a416105257fb21554",
+    "remote": "/data/local/tmp/me1-t1943-f9b8a95db37d41a79ff549c16c23b8af",
+    "pid": "7475",
+    "scope": "Same preserved F3 ELF/corpus/runtime; console save working copy; CROSS only. Read-only typed reader, no guest-state writes. Stability of logical map/reciprocal pawn-controller/24-byte restored transform; not graphics or performance.",
+    "measurement_summary": {
+      "submitflip_s": {
+        "n": 3,
+        "mean": 24.297912784248354,
+        "sd": 0.06591802435069737,
+        "min": 24.222810347794514,
+        "max": 24.346183329101596,
+        "cv_percent": 0.2712908920861307
+      },
+      "cpu_ms_frame": {
+        "main": {
+          "n": 3,
+          "mean": 27.736780883514154,
+          "sd": 0.23225838706614876,
+          "min": 27.53332989092141,
+          "max": 27.98983294248985,
+          "cv_percent": 0.8373660521080716
+        },
+        "draw-submit": {
+          "n": 3,
+          "mean": 32.25085274882845,
+          "sd": 0.1845154352106016,
+          "min": 32.09133958265583,
+          "max": 32.45293107239513,
+          "cv_percent": 0.5721257563253249
+        },
+        "other": {
+          "n": 3,
+          "mean": 41.821272309503975,
+          "sd": 0.23758597173315732,
+          "min": 41.600481742219216,
+          "max": 42.07268439360979,
+          "cv_percent": 0.5680983829828758
+        }
+      },
+      "calls_frame": {
+        "lift_hle_calls": {
+          "n": 3,
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "cv_percent": null
+        },
+        "lift_fast_hle_calls": {
+          "n": 3,
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "cv_percent": null
+        },
+        "recomp_lookup_calls": {
+          "n": 3,
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "cv_percent": null
+        }
+      }
+    },
+    "evidence_sha256": {
+      "snapshots.jsonl": "95aecb968963121df6fa2e427ad903a6c34eff782f333f909e9e39748518285c",
+      "results.json": "9899f66f20785d825824ebfbe0469ae4a0ebe7ec2f9e69df194bff996f711b62",
+      "comparison.json": "bff0a634a65ebb7087e2b2c054c092d84224a03f327374664e58406658d54286",
+      "top20.json": "4c27b4e4acfe37d821f84d7d5b5df8e3969f41c60567415f0551b14592efa2f5",
+      "startup-proof.json": "710ca540625033a170f5a79bc857d5f917eaf2509f6c4f1d9d6b6806b3e077ff",
+      "device/startup.log.gz": "1045133e05e12671d6e836d1e79bac05ca774d1aa62024a5c9da71f6195b19d4",
+      "perf-raw.txt": "ef19c142151f4c5475746994a45cb7a3a9749225c5774eb2d9f67e086a3f69bf",
+      "cpu.perf": "962a09c3b716b34e02dde826d5ab57172f94c3b7bca9db079d4da6df35d3bce0"
+    }
+  },
+  "optimization_accepted": false,
+  "control": "F3 cec8b768e253bff5da1c700c7c459846407f3fab3e630f5ad12def0022234296 unchanged",
+  "limits": [
+    "Static counts do not measure dynamic bridge weight.",
+    "AF candidate includes conservative PF restoration at mixed exits; not pureAF attribution.",
+    "Preserved objects retain their original compiler receipt and bind by exact new-source equality.",
+    "No NRO, upload or physical performance acceptance."
+  ],
+  "whole_harness_QEMU": "NOT_RUN; directed banks only",
+  "FTP": {
+    "status": "DELIVERED_REMOTE_SIZE_VERIFIED",
+    "receipt": "metadata/tasks/T2340/ftp.json",
+    "remote": "/switch/F3-AF-ME1.nro"
+  },
+  "global_provenance": "PARTIAL_EXPLICIT_EOL_TRANSFORMATION",
+  "provenance_finding": {
+    "manifest": "out/t2328-af-variant/generator-sources.json",
+    "affected_Go_module_files": 143,
+    "finding": "blob_sha256 records git-archive working-tree bytes with CRLF, not raw committed LF blob bytes. Independently compared raw git cat-file blobs and build snapshot: all143 differ by exact LF->CRLF conversion only; zero semantic/non-newline differences. Repository core.autocrlf=true; generator snapshot and emitted/compiler binding hashes otherwise match.",
+    "required_metadata_followup": "Distinguish raw Git blob hash from archive/compiled-source hash; declare LF->CRLF as explicit transformation. Do not claim exact raw source-to-blob equality or global provenance PASS.",
+    "functional_delta_review": "No additional semantic source difference found; explicit transformed-source provenance retained as a limit."
+  },
+  "review_limits": [
+    "Parallel ISA and installed cfg0 remain separate gates; neither repeated nor inspected on console here.",
+    "Directed AF bank and QEMU64 excerpts are not whole-harness, whole-corpus or exhaustive PF/AF equivalence. Precise asynchronous observation/intermediate fault callbacks are outside demonstrated local-elimination contract.",
+    "Five objects preserved per target retain original compiler receipts; equality and selection checked, not recompiled by reviewer.",
+    "Reused F3 soft-TLS dispatch selected instead of newly received dispatch without -mtp=soft; generated C hash matches. Runtime/support/renderer inherited by hash; no complete renewed global provenance claim.",
+    "Pre-run Thor manifest status/claims remain historical NOT_RUN/false; acceptance uses subsequent result/startup/snapshot evidence tied to exact AF ELF. Thor scope text says preserved F3 ELF generically; actual binary hash is the new AF ELF.",
+    "Thor is CPU Linux bank, not Switch NRO/platform/graphics validation. SubmitFlip requests are not rendered FPS. AF also restores PF at mixed exits; no isolated pure-AF causal gain or physical improvement claimed.",
+    "Per-frame HLE/fast-HLE/lookup counters unavailable/null, not zero."
+  ],
+  "provenance_correction": {
+    "status": "ERRATUM_INTEGRATED_ORIGINALS_PRESERVED",
+    "receipt": "metadata/tasks/T2339/provenance-correction.json",
+    "erratum": "metadata/tasks/T2341/erratum.json",
+    "original_receipts_verified": 4,
+    "checked_files": 514,
+    "transformed_entries": 513,
+    "Go_module_subset": 143,
+    "erratum_reference": {
+      "path": "out/t2339-provenance-eol/erratum.json",
+      "sha256": "ec3148815c3d7811899179730b2830f4ae90df543d8fb54e34d20e0da9aa14b3",
+      "sha256_scope": "Exact CRLF artifact bytes at path; not the integrated Git blob",
+      "bytes_eol": "CRLF",
+      "integrated_blob": {
+        "path": "metadata/tasks/T2341/erratum.json",
+        "commit": "b1a4dd9cb4ea4456221743225d30023e857160f2",
+        "sha256": "fe831f1f2c8a7c9a0562f7fab180546edbde63a111f770ac53ee850a3c50bf20",
+        "sha256_scope": "Raw LF Git blob bytes returned by git cat-file/show; independent of checkout EOL",
+        "bytes_eol": "LF"
+      },
+      "relationship": "Artifact bytes equal integrated LF blob after exact LF->CRLF conversion"
+    }
+  },
+  "physical_validation": "PENDING",
+  "cfg0": {
+    "status": "DOWNLOADED_CONTENT_VERIFIED_LOCALLY",
+    "receipt": "metadata/tasks/T2340/cfg-read.json",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "transport_scope": "transfer_only; downloaded bytes equal0 newline; no functional validation"
+  },
+  "SD_inventory": "metadata/tasks/T2340/sd-inventory.json",
+  "phase_3_2": "OPEN",
+  "phase_3_3": "OPEN_PHYSICAL_PENDING"
+}

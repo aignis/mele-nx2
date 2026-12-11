@@ -1,0 +1,32 @@
+{
+  "task": "T2188",
+  "files": [
+    {
+      "source": "V:\\masseffect\\me1-sw2\\out\\t2181-f2\\F2-sinBucket-ME1.nro",
+      "destination": "/switch/F2-sinBucket-ME1.nro",
+      "bytes": 182751288,
+      "sha256": "893c8909a89c535f132f70d523ab2690138ecd4b341553aa86bc4415c8b40594"
+    },
+    {
+      "source": "V:\\masseffect\\me1-sw2\\out\\t2181-f2\\CUSA19500-submit-draw-interval.cfg",
+      "destination": "/switch/CUSA19500-submit-draw-interval.cfg",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  ],
+  "transport": "E4 uses tools/sw2_ftp; E2 performed no connection",
+  "preservation": "If cfg exists, RNFR/RNTO to unused timestamped sibling before uploading cfg0; never overwrite backup or delete",
+  "verification": [
+    "Remote SIZE for both files; NRO 182751288 bytes, cfg 2 bytes",
+    "Download cfg only and compare bytes 0 LF and SHA256",
+    "Restart game; capture T5572 frozen game=CUSA19500 submit_draw_interval=0; loaded status and expected sdmc path"
+  ],
+  "effective_OFF": "Not yet observed on console; deployment and startup log required",
+  "results_source": "4e2ba3a16af6ac92abcd35332f001f8ca5573ba2",
+  "selected_paths": [
+    "metadata/t2182",
+    "scripts/t2182"
+  ],
+  "production_changed": false,
+  "scope": "PC requested-allocation comparison only; not physical Switch memory or accepted global optimization"
+}

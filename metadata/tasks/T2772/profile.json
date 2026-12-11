@@ -1,0 +1,488 @@
+{
+  "task": "T2772",
+  "status": "PASS_SELF_PC_PROFILE",
+  "event": "cpu-clock:u",
+  "frequency": 99,
+  "seconds": 185,
+  "tid": 7659,
+  "total_thread_samples": 9213,
+  "folded_native_label_rows": 2063,
+  "resolved_active_functions": 989,
+  "top50": [
+    {
+      "period": 5080808030,
+      "samples": 503,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_recomp_call_shim",
+      "percent_all_thread_samples": 5.4596765440138935
+    },
+    {
+      "period": 4040404000,
+      "samples": 400,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_recomp_indirect_call",
+      "percent_all_thread_samples": 4.34169108867904
+    },
+    {
+      "period": 3676767640,
+      "samples": 364,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_recomp_guest_context_v2",
+      "percent_all_thread_samples": 3.950938890697927
+    },
+    {
+      "period": 2979797950,
+      "samples": 295,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "me1_math_resolve.part.0",
+      "percent_all_thread_samples": 3.2019971779007923
+    },
+    {
+      "period": 2747474720,
+      "samples": 272,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "hle_dispatch_body",
+      "percent_all_thread_samples": 2.9523499403017475
+    },
+    {
+      "period": 2595959570,
+      "samples": 257,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x135cb60",
+      "percent_all_thread_samples": 2.7895365244762833
+    },
+    {
+      "period": 2151515130,
+      "samples": 213,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "__aarch64_cas4_acq",
+      "percent_all_thread_samples": 2.311950504721589
+    },
+    {
+      "period": 1717171700,
+      "samples": 170,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0xf41880",
+      "percent_all_thread_samples": 1.8452187126885922
+    },
+    {
+      "period": 1707070690,
+      "samples": 169,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0xf76190",
+      "percent_all_thread_samples": 1.8343644849668945
+    },
+    {
+      "period": 1626262610,
+      "samples": 161,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0xfa3970",
+      "percent_all_thread_samples": 1.7475306631933138
+    },
+    {
+      "period": 1606060590,
+      "samples": 159,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0xd37ab0",
+      "percent_all_thread_samples": 1.7258222077499186
+    },
+    {
+      "period": 1232323220,
+      "samples": 122,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "strcmp",
+      "percent_all_thread_samples": 1.3242157820471074
+    },
+    {
+      "period": 1222222210,
+      "samples": 121,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "strncmp",
+      "percent_all_thread_samples": 1.3133615543254098
+    },
+    {
+      "period": 1161616150,
+      "samples": 115,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "host_shim_hit",
+      "percent_all_thread_samples": 1.2482361879952242
+    },
+    {
+      "period": 999999990,
+      "samples": 99,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "__pthread_mutex_lock",
+      "percent_all_thread_samples": 1.0745685444480626
+    },
+    {
+      "period": 979797970,
+      "samples": 97,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "__pthread_mutex_unlock_usercnt",
+      "percent_all_thread_samples": 1.0528600890046673
+    },
+    {
+      "period": 929292920,
+      "samples": 92,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "dispatch",
+      "percent_all_thread_samples": 0.9985889503961793
+    },
+    {
+      "period": 777777770,
+      "samples": 77,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "owners_add",
+      "percent_all_thread_samples": 0.8357755345707153
+    },
+    {
+      "period": 767676760,
+      "samples": 76,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "__aarch64_swp4_rel",
+      "percent_all_thread_samples": 0.8249213068490177
+    },
+    {
+      "period": 747474740,
+      "samples": 74,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x771910",
+      "percent_all_thread_samples": 0.8032128514056225
+    },
+    {
+      "period": 727272720,
+      "samples": 72,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "__aarch64_ldadd4_relax",
+      "percent_all_thread_samples": 0.7815043959622273
+    },
+    {
+      "period": 717171710,
+      "samples": 71,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0xf5e4f0",
+      "percent_all_thread_samples": 0.7706501682405297
+    },
+    {
+      "period": 696969690,
+      "samples": 69,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "recomp_lookup_guest",
+      "percent_all_thread_samples": 0.7489417127971345
+    },
+    {
+      "period": 676767670,
+      "samples": 67,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0xd37500",
+      "percent_all_thread_samples": 0.7272332573537392
+    },
+    {
+      "period": 616161610,
+      "samples": 61,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0xd824b0",
+      "percent_all_thread_samples": 0.6621078910235537
+    },
+    {
+      "period": 595959590,
+      "samples": 59,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x1aecef0",
+      "percent_all_thread_samples": 0.6403994355801584
+    },
+    {
+      "period": 575757570,
+      "samples": 57,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x83b450",
+      "percent_all_thread_samples": 0.6186909801367633
+    },
+    {
+      "period": 575757570,
+      "samples": 57,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0xf59f40",
+      "percent_all_thread_samples": 0.6186909801367633
+    },
+    {
+      "period": 555555550,
+      "samples": 55,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x70b450",
+      "percent_all_thread_samples": 0.5969825246933681
+    },
+    {
+      "period": 545454540,
+      "samples": 54,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x8420c0",
+      "percent_all_thread_samples": 0.5861282969716705
+    },
+    {
+      "period": 535353530,
+      "samples": 53,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "lift_heap_malloc",
+      "percent_all_thread_samples": 0.5752740692499728
+    },
+    {
+      "period": 515151510,
+      "samples": 51,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "lift_trace_hle",
+      "percent_all_thread_samples": 0.5535656138065776
+    },
+    {
+      "period": 515151510,
+      "samples": 51,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0xf60e10",
+      "percent_all_thread_samples": 0.5535656138065776
+    },
+    {
+      "period": 505050500,
+      "samples": 50,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x839af0",
+      "percent_all_thread_samples": 0.54271138608488
+    },
+    {
+      "period": 484848480,
+      "samples": 48,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x9ecaa0",
+      "percent_all_thread_samples": 0.5210029306414848
+    },
+    {
+      "period": 484848480,
+      "samples": 48,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x1c49380",
+      "percent_all_thread_samples": 0.5210029306414848
+    },
+    {
+      "period": 464646460,
+      "samples": 46,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_recomp_indirect_jump",
+      "percent_all_thread_samples": 0.49929447519808967
+    },
+    {
+      "period": 464646460,
+      "samples": 46,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x1043b40",
+      "percent_all_thread_samples": 0.49929447519808967
+    },
+    {
+      "period": 454545450,
+      "samples": 45,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x104da20",
+      "percent_all_thread_samples": 0.48844024747639203
+    },
+    {
+      "period": 424242420,
+      "samples": 42,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "__memcpy_generic",
+      "percent_all_thread_samples": 0.4558775643112993
+    },
+    {
+      "period": 414141410,
+      "samples": 41,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "lift_hle_leave",
+      "percent_all_thread_samples": 0.44502333658960164
+    },
+    {
+      "period": 414141410,
+      "samples": 41,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "me1_thread_metadata",
+      "percent_all_thread_samples": 0.44502333658960164
+    },
+    {
+      "period": 404040400,
+      "samples": 40,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "index",
+      "percent_all_thread_samples": 0.43416910886790405
+    },
+    {
+      "period": 404040400,
+      "samples": 40,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0xf62270",
+      "percent_all_thread_samples": 0.43416910886790405
+    },
+    {
+      "period": 393939390,
+      "samples": 39,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "me1_io_hle",
+      "percent_all_thread_samples": 0.42331488114620647
+    },
+    {
+      "period": 393939390,
+      "samples": 39,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "strstr",
+      "percent_all_thread_samples": 0.42331488114620647
+    },
+    {
+      "period": 383838380,
+      "samples": 38,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x4400c0",
+      "percent_all_thread_samples": 0.4124606534245088
+    },
+    {
+      "period": 383838380,
+      "samples": 38,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x70dba0",
+      "percent_all_thread_samples": 0.4124606534245088
+    },
+    {
+      "period": 383838380,
+      "samples": 38,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "_fn_0x83ca90",
+      "percent_all_thread_samples": 0.4124606534245088
+    },
+    {
+      "period": 363636360,
+      "samples": 36,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "me1_math_dispatch_op",
+      "percent_all_thread_samples": 0.39075219798111366
+    }
+  ],
+  "unknown": [],
+  "excluded_waits": [
+    {
+      "period": 646464640,
+      "samples": 64,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "me1_time_yield",
+      "percent_all_thread_samples": 0.6946705741886465
+    },
+    {
+      "period": 10101010,
+      "samples": 1,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "__sched_yield",
+      "percent_all_thread_samples": 0.010854227721697602
+    },
+    {
+      "period": 10101010,
+      "samples": 1,
+      "tid": 7659,
+      "dso": "/data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/thor.elf",
+      "symbol": "clock_nanosleep",
+      "percent_all_thread_samples": 0.010854227721697602
+    }
+  ],
+  "unknown_samples": 0,
+  "excluded_wait_samples": 66,
+  "loss_report": "simpleperf I cmd_record.cpp:729] Recorded for 185.003 seconds. Start post processing.\nsimpleperf I cmd_record.cpp:809] Samples recorded: 9213. Samples lost: 0.\n",
+  "capture": {
+    "command": [
+      "shell",
+      "simpleperf record -e cpu-clock:u -f 99 -t 7659 --duration 185 -o /data/local/tmp/me1-t1943-38fc6189516e4432b5f155fce2d9ecb7/selfcpu.perf"
+    ],
+    "tid": 7659,
+    "pid": 7659,
+    "event": "cpu-clock:u",
+    "frequency": 99,
+    "requested_seconds": 185,
+    "elapsed_seconds": 185.37628860000405,
+    "returncode": 0,
+    "identity": "main native TID equals witnessed process PID; no guest PC reinterpretation"
+  },
+  "identity": {
+    "task": "T2772",
+    "base": "F4-V1+T2592",
+    "candidate_parity": false,
+    "candidate_semaphore": false,
+    "binary": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2737/off/thor.elf",
+      "sha256": "93612fdbcd48ee86b62c82464d87c84f8daa37ae6033d4a65ed0229440854921",
+      "bytes": 168353624
+    },
+    "map_sha256": "629ca5e27812db317f52fda1f132839d9b7136a606b76567bceeb5e1e7644497",
+    "native_symbols_sha256": "ec2de854a2dba368021c35a84ffd6fb4f532ed97931617140ed7697e45277c69",
+    "scope": "Main PID/TID self instruction PC, cpu-clock:u 99Hz 185s; renderer not linked; diagnostics OFF; typed Normandy stationary"
+  },
+  "evidence": {
+    "selfcpu.perf": "8ce1382afe45e813883b8382784fcb8fd9ce075ff2fad0617d3794d45e4124b5",
+    "self-report.csv": "6c0aaa9d000037257a4eb32013973b38677d4c91b0ee29fbfaf93f3157ddfb43",
+    "pc-samples.txt": "8d506e7234678cc1efdb60f3ca4413bd52996b2608fc3ad0cf26b6a18646d36e",
+    "maps-before.txt": "d17268c32d7b3e836b8073203cd55155a482983daf5715b564822954b77b3239",
+    "native-symbols.txt": "ec2de854a2dba368021c35a84ffd6fb4f532ed97931617140ed7697e45277c69",
+    "snapshots.jsonl": "5329ac5fab817ba5cfe8984b2518087d28b084244228c664623a583161cb5f47",
+    "perf.stderr": "7853dced00c31a7880470dd4e4ec605c1aa6e89582604b8d87a3a46f4712487a"
+  },
+  "limits": [
+    "Self instruction PC samples only; no callchain inclusive attribution",
+    "Native L_fn local labels folded into verified _fn native ELF entry; no guest address conversion",
+    "Native addresses use exact native F4 ELF; guest labels never used as native address ranges",
+    "Percentages over all recorded samples of this one thread, including waits/unknown; not wall time or Switch CPU",
+    "Known wait wrapper symbols excluded from ranking; spinning samples inside generic code cannot be identified as blocked time",
+    "Scope Linux CPU bank, not renderer or physical FPS"
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "member": "miniz_zip.c.o",
+    "dependencies": 54,
+    "unknown": [],
+    "changed": []
+  },
+  {
+    "member": "miniz.c.o",
+    "dependencies": 51,
+    "unknown": [],
+    "changed": []
+  },
+  {
+    "member": "miniz_tinfl.c.o",
+    "dependencies": 51,
+    "unknown": [],
+    "changed": []
+  },
+  {
+    "member": "miniz_tdef.c.o",
+    "dependencies": 51,
+    "unknown": [],
+    "changed": []
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "owner": "E2 T344",
+  "exclusive": true,
+  "pid": 102620,
+  "lock": "/home/icasula/qemu-bank.lock",
+  "sequential": true,
+  "initial_qemu_pids": []
+}

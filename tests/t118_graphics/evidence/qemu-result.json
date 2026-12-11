@@ -1,0 +1,53 @@
+{
+  "contaminated_pids": [],
+  "mode": 1,
+  "returncode": 124,
+  "ime_seconds": 502.224068,
+  "ime_data": {
+    "blocks": 495853,
+    "flips": 3162,
+    "fast_calls": 59968375
+  },
+  "samples": 502,
+  "blocks": 495633,
+  "flips": 3160,
+  "fast_calls": 59965174,
+  "sample_span_s": 500.999828186,
+  "blocks_per_s": 988.5632132714569,
+  "flips_per_s": 6.307387392609695,
+  "seconds": 502.67844178699943,
+  "failures": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0
+  },
+  "command": [
+    "qemu-aarch64-static",
+    "-cpu",
+    "max",
+    "-E",
+    "ME1_ENTRY=0x80",
+    "-E",
+    "ME1_YIELD_QUOTA=4096",
+    "-E",
+    "ME1_HLE_LIMIT=0",
+    "-E",
+    "ME1_STOP_AT_PLACEHOLDER=0",
+    "-E",
+    "ME1_HEAP_ALLOC=1",
+    "-E",
+    "ME1_RENDER_STATS=0",
+    "-E",
+    "ME1_SAMPLE_MS=1000",
+    "-E",
+    "ME1_CROSS_PERIODIC=1",
+    "-E",
+    "ME1_FAST_HLE=1",
+    "-E",
+    "ME1_FAST_TIER2=0",
+    "-E",
+    "ME1_GUEST_IMAGE=/home/icasula/e2-t118-graphics/out/t118/qemu/candidate-run/gate/0/guest_image.bin",
+    "/home/icasula/e2-t118-graphics/out/t118/qemu/candidate-run/gate/0/lift-host"
+  ],
+  "log_sha256": "740d789b18f216b6c0fb16bfa0c44f1d1b5acee87fc2576e74df841c16534b24"
+}

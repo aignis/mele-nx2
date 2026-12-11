@@ -1,0 +1,96 @@
+{
+  "task": "T2239",
+  "status": "PASS_EXACT_E3_INCORPORATION_ONLY",
+  "integration_start": "b3e0c1d178d8ad45404ec39784759feecb666608",
+  "imports": [
+    {
+      "path": "metadata/t2230/contract.json",
+      "source_commit": "5d7eb406734ce0c3be6587ace25765d89eec5cd6",
+      "sha256": "d787f64d9834a32a408ef6dabd4c8dcbea89962743a7d5a5867f17d55a0d2a98",
+      "git_blob": "3e7eb308da1ff8fd255f4b13725dd0d4cec8cf97"
+    },
+    {
+      "path": "metadata/t2230/verification.json",
+      "source_commit": "5d7eb406734ce0c3be6587ace25765d89eec5cd6",
+      "sha256": "e9718e63a6c959d230db119cee24853026a660276cba3e64ecfb5ec5d9f2af19",
+      "git_blob": "d97cd9f3f7dcd078381cf624c3d78d3218ed2764"
+    },
+    {
+      "path": "scripts/t2230/build.py",
+      "source_commit": "5d7eb406734ce0c3be6587ace25765d89eec5cd6",
+      "sha256": "fca02bcd7128b9677eb0ad91e66e7193fa3c87060187843c6e32c60a969465c6",
+      "git_blob": "80d897168ee0d15abd51a777a2c3b5cc92b73e60"
+    },
+    {
+      "path": "scripts/t2230/header_smoke.py",
+      "source_commit": "5d7eb406734ce0c3be6587ace25765d89eec5cd6",
+      "sha256": "0d82f9b2deda4b7cd677adf2b29cd595559259f6213084a093e0389d078ec0a3",
+      "git_blob": "446a524c7d010b5e51c102002385039c190fb7ab"
+    },
+    {
+      "path": "scripts/t2230/test.cpp",
+      "source_commit": "5d7eb406734ce0c3be6587ace25765d89eec5cd6",
+      "sha256": "332cde3b64f06d6fd131fabb95c6a8fbc1d1178dc304248f34b816db36d27bf7",
+      "git_blob": "ef06b8255c0bdc588d3e19e97a89c877da2cd124"
+    },
+    {
+      "path": "metadata/t2235/verification.json",
+      "source_commit": "a7150ce21556b2b61496583df9ee0c71d63e1a55",
+      "sha256": "9206d2e0bca6dffa2f985dc5c2d5bc0d9b972a199684d4f86ae1fe664c7b2295",
+      "git_blob": "6ab91f8873d7f6d5265c0431b7a8247d49dbd05f"
+    },
+    {
+      "path": "scripts/t2235/analyze.py",
+      "source_commit": "a7150ce21556b2b61496583df9ee0c71d63e1a55",
+      "sha256": "aafff2444989993f1029792be3fae1217c46fe13f3d051be9850a03257f4442a",
+      "git_blob": "792b7e553ab48e2f809cc6da39bbd1e0a018387f"
+    },
+    {
+      "path": "scripts/t2235/test_analyze.py",
+      "source_commit": "a7150ce21556b2b61496583df9ee0c71d63e1a55",
+      "sha256": "d8dec508e4b20bc6bf1b8608920e8a50b57234e300e7a79477d7dd84e964e36e",
+      "git_blob": "6fc61cf484acfdabf1893459bb5598efeabc2604"
+    }
+  ],
+  "production_renderer_tree": "0c2a49fcbe61cbb9a4ca1911861c6cc4229a97ba",
+  "production_delta_from_fcffee02": false,
+  "header_sha256": "eb0ddd3b5a0333d068efa6764f7b11de2a384cc98b2286839529f6a71c0ca6b5",
+  "ABI": {
+    "version": 2,
+    "event_bytes": 64,
+    "status_fields": 11,
+    "Stop": true
+  },
+  "reused_compile_receipt": "metadata/tasks/T2234/receipt.json",
+  "reused_archive": {
+    "path": "out/t2234-trace-switch/libvideocore-thread-trace.a",
+    "sha256": "7b1f2207481ab24e235835be6609b8590e422c962b72a95d292e78a90b600f76",
+    "members": 187
+  },
+  "rebuilt_members": 6,
+  "preserved_members": 181,
+  "checks": [
+    "Eight exact staged blobs; duplicate contract identical between deliveries and imported once.",
+    "Renderer Git tree identical for fcffee02,5d7eb406,integration base; no production files staged.",
+    "Imported Python syntax and JSON parse checked without executing tests.",
+    "Effective ABI2 header SHA256 agrees with compiled T2234 receipt and final E3 contract."
+  ],
+  "analyzer_limits": [
+    {
+      "issue": "final armed state",
+      "source": "scripts/t2235/analyze.py requires s[armed]==1 after Stop; renderer Armed returns false after Stop. Arm witness must be distinguished from final live gate state.",
+      "status": "REQUIRES_E3_FIX_BEFORE_COMPLETE_CAPTURE_ANALYSIS"
+    },
+    {
+      "issue": "runtime namespace",
+      "source": "Analyzer kind whitelist comes only from renderer contract kinds1..24; runtime receipt defines128..142, currently rejected as unknown.",
+      "status": "REQUIRES_E3_ADAPTATION_BEFORE_MIXED_RUNTIME_ANALYSIS"
+    }
+  ],
+  "next": "Only final E1 runtime delivery blocks NRO composition; analyzer corrections are an analysis-tool handoff, not a renderer rebuild requirement. After complete candidate run QEMU/check_nro, then one review and ISA in parallel.",
+  "tests_repeated": false,
+  "compiled": false,
+  "linked": false,
+  "physical_capture": false,
+  "optimization_accepted": false
+}

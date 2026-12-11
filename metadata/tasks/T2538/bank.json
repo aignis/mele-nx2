@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "variant": "plain",
+      "phase": "compile",
+      "returncode": 0
+    },
+    {
+      "variant": "plain",
+      "phase": "run",
+      "returncode": 0
+    },
+    {
+      "variant": "asan-ubsan",
+      "phase": "compile",
+      "returncode": 0
+    },
+    {
+      "variant": "asan-ubsan",
+      "phase": "run",
+      "returncode": 0
+    },
+    {
+      "variant": "tsan",
+      "phase": "compile",
+      "returncode": 0
+    },
+    {
+      "variant": "tsan",
+      "phase": "run",
+      "returncode": 0
+    }
+  ],
+  "old_returncode": -6,
+  "limits": [
+    "Production API/FIFO/capture/owner/CP worker/tickets; controlled PM4 decoder and Vulkan tail",
+    "GPU producer simulated with CPU write; no Vulkan/physical claim"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "elf": "/mnt/v/masseffect/build/t2301-registry-diagnostic/F2-hilos-registro-ME1-nx2.elf",
+  "sha256": "f8d26d9edae8ec794c3198b9e1018cf7a5d3c294fde3b360352aa7145b220260",
+  "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+  "code_words_scanned": 43606402,
+  "pf_bridge_calls": 0,
+  "corpus_calls": 0,
+  "pass_zero_calls": true,
+  "hits": []
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-03T11:44:44.814243Z",
+  "finished_utc": "2026-12-03T11:44:46.734344Z",
+  "duration_s": 1.920133,
+  "cwd": "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-g",
+    "-O2",
+    "-pthread",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/scripts/t2039",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/runtime/switch/savedata",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/runtime/bare",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-I/mnt/v/masseffect/me1-sw2/out/lift-gen",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/scripts/t2039/lift_threads.c",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/thor-lift_threads.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t2478/thor.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "generated",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/scripts/t2039/lift_threads.c",
+      "sha256_before": "332acfd3574077807421637dfc01cb58d7df456c86844e9fc6c99d637faa46ff",
+      "sha256_after": "332acfd3574077807421637dfc01cb58d7df456c86844e9fc6c99d637faa46ff"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "14389c66fce5e9b6892b283df04b7d328e40d6f8",
+      "git_path": "runtime/bare/guest_context.h",
+      "git_blob_oid": "c5591f62005bef073909eba05758eb87e3696ef7",
+      "git_blob_sha256": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/runtime/bare/guest_context.h",
+      "sha256_before": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+      "sha256_after": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "14389c66fce5e9b6892b283df04b7d328e40d6f8",
+      "git_path": "runtime/bare/guest_context_abi.h",
+      "git_blob_oid": "ad69c54e72c110cc4381122f0ee0e4b0bf75dc0b",
+      "git_blob_sha256": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/runtime/bare/guest_context_abi.h",
+      "sha256_before": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+      "sha256_after": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "14389c66fce5e9b6892b283df04b7d328e40d6f8",
+      "git_path": "scripts/t2039/lift_guest_arena.h",
+      "git_blob_oid": "21c82028d65f102e4f49487ffbdcf09cae96af33",
+      "git_blob_sha256": "130194f1d238213b30349cd6f1adb9bf50dfc572a257e8befdc5ca76c0661b7a",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/scripts/t2039/lift_guest_arena.h",
+      "sha256_before": "130194f1d238213b30349cd6f1adb9bf50dfc572a257e8befdc5ca76c0661b7a",
+      "sha256_after": "130194f1d238213b30349cd6f1adb9bf50dfc572a257e8befdc5ca76c0661b7a"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t2478/thor.d",
+    "sha256": "9cffa78f71da354bb99d0ae91263366242fe3a6877186ad9f2c5d1036b5265d1",
+    "headers_discovered": [
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_affinity_policy.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_thread_cpu_fmt.h",
+      "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/runtime/bare/guest_context.h",
+      "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/runtime/bare/guest_context_abi.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_thread_state.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_service_owner.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_graph.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_diag.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_profile.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_audio_timing.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_hle_observer.h",
+      "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/scripts/t2039/lift_guest_arena.h"
+    ]
+  },
+  "transformations": [
+    {
+      "name": "exact-seven-T2472-hunks-over-frozen-Thor-adapter",
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/scripts/t2478/adapt.py",
+        "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/scripts/t2039/lift_threads.c"
+      ],
+      "started_utc": "2026-12-03T11:44:42.748589Z",
+      "finished_utc": "2026-12-03T11:44:43.336520Z",
+      "returncode": 0,
+      "script": {
+        "origin": "git",
+        "repo": "/mnt/v/masseffect/me1-sw2",
+        "commit": "14389c66fce5e9b6892b283df04b7d328e40d6f8",
+        "git_path": "scripts/t2478/adapt.py",
+        "git_blob_oid": "9a4f7ece8f5a394fb9a56462d35c6b7503f13514",
+        "git_blob_sha256": "c7e39fc24b05501f45b1acbedc26efef90bf48e64d00593b4341cf348cafb5e1",
+        "local_path": "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/scripts/t2478/adapt.py",
+        "sha256_before": "43e7a4c130e8fa65c8076b3dc6e860420a82bb109b67bcf0cacfc2bc1bd3fecc",
+        "sha256_after": "43e7a4c130e8fa65c8076b3dc6e860420a82bb109b67bcf0cacfc2bc1bd3fecc"
+      },
+      "inputs": [
+        {
+          "origin": "local",
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/thor-original.c",
+          "sha256_before": "0094c9688fe152bd007005aed373d5ce60c2f9c62a4410880ad66be08b74c3a9",
+          "sha256_after": "0094c9688fe152bd007005aed373d5ce60c2f9c62a4410880ad66be08b74c3a9"
+        },
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "14389c66fce5e9b6892b283df04b7d328e40d6f8",
+          "git_path": "runtime/switch/source/lift_threads.c",
+          "git_blob_oid": "17a0c67263d814f109048dca112fe9f0197d1bbb",
+          "git_blob_sha256": "7568266d4bebb6d197fe0f0bc98cc1153dad0a62f0da643886bf1c1cc5dfd527",
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/t2472/candidate-source/runtime/switch/source/lift_threads.c",
+          "sha256_before": "7568266d4bebb6d197fe0f0bc98cc1153dad0a62f0da643886bf1c1cc5dfd527",
+          "sha256_after": "7568266d4bebb6d197fe0f0bc98cc1153dad0a62f0da643886bf1c1cc5dfd527"
+        }
+      ],
+      "outputs": [
+        {
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/native-source/scripts/t2039/lift_threads.c",
+          "sha256_after": "332acfd3574077807421637dfc01cb58d7df456c86844e9fc6c99d637faa46ff",
+          "size_bytes": 58315
+        }
+      ]
+    }
+  ],
+  "object": {
+    "name": "lift_threads.o",
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/thor-lift_threads.o",
+    "sha256": "1c7631659b7e8bc6c4bc675dcabdd392d9f78a0e79914382d88068a912ba039a",
+    "size_bytes": 211368
+  },
+  "receipt_digest_sha256": "4711bbd577492d3fba865c25a092b4f5ed1f084bab7899893b50edce48abae63"
+}

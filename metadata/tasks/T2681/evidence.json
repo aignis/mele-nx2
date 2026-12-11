@@ -1,0 +1,113 @@
+{
+  "task": "T2681",
+  "telemetry": "V:\\masseffect\\me1-sw2\\out\\t2680\\collection\\v1\\ad8f917d5999bc43bfd22eb2858227cc\\77e9db54a174a6b7d5323d5ce5d093e7\\t8-telemetry.log",
+  "sha256": "52276fef315b130a8796f0899e18d8806f66dd434b01414b19bdbdc21ee5c8bb",
+  "anchor": {
+    "tramo": 1,
+    "timestamp_ns": 184044601630784,
+    "tick_ms": 184044601,
+    "closing_margin_ms": 5000
+  },
+  "window": {
+    "boundary_discarded": [
+      {
+        "first_seq": 34,
+        "last_seq": 35,
+        "start_tick": 184099527,
+        "end_tick": 184104985,
+        "overlap_seconds": 5.384
+      },
+      {
+        "first_seq": 37,
+        "last_seq": 38,
+        "start_tick": 184115754,
+        "end_tick": 184121133,
+        "overlap_seconds": 3.847
+      }
+    ],
+    "sequence_or_time_gaps": [],
+    "coverage_definition": "Sum of valid full SAMPLER interval durations inside fixed window; boundary overlap is excluded, not missing telemetry",
+    "index": 2,
+    "start_tick": 184099601,
+    "end_tick": 184119601,
+    "intervals": [
+      {
+        "seq": 36,
+        "frames": 23,
+        "seconds": 5.387,
+        "main_ms": 2474,
+        "cp_ms": 1814
+      },
+      {
+        "seq": 37,
+        "frames": 23,
+        "seconds": 5.382,
+        "main_ms": 2563,
+        "cp_ms": 1700
+      }
+    ],
+    "frames": 46,
+    "seconds": 10.768999999999998,
+    "cadence_cv": 0.0006566132242421842,
+    "main_ms_frame": 109.5,
+    "cp_ms_frame": 76.3913043478261
+  },
+  "evidence_lines": [
+    {
+      "line": 1816,
+      "fields": {
+        "seq": "34",
+        "frames": "2675",
+        "cpu_main_ms": "2532",
+        "cpu_cp_ms": "1782"
+      },
+      "tick": 184099527
+    },
+    {
+      "line": 1886,
+      "fields": {
+        "seq": "35",
+        "frames": "2698",
+        "cpu_main_ms": "2529",
+        "cpu_cp_ms": "1810"
+      },
+      "tick": 184104985
+    },
+    {
+      "line": 1958,
+      "fields": {
+        "seq": "36",
+        "frames": "2721",
+        "cpu_main_ms": "2474",
+        "cpu_cp_ms": "1814"
+      },
+      "tick": 184110372
+    },
+    {
+      "line": 2026,
+      "fields": {
+        "seq": "37",
+        "frames": "2744",
+        "cpu_main_ms": "2563",
+        "cpu_cp_ms": "1700"
+      },
+      "tick": 184115754
+    },
+    {
+      "line": 2096,
+      "fields": {
+        "seq": "38",
+        "frames": "2768",
+        "cpu_main_ms": "2576",
+        "cpu_cp_ms": "1884"
+      },
+      "tick": 184121133
+    }
+  ],
+  "reasons": [
+    "window2: complete-interval coverage 10.769s <13s; boundary discards=2, sequence/time gaps=0"
+  ],
+  "cause": "No missing telemetry. Two boundary intervals excluded whole; 13s minimum is retained complete-interval duration, not telemetry availability. With up to7s intervals a20s window guarantees only6s interior in the worst phase, not13s. This predeclared criterion may reject continuous data.",
+  "decision": "Existing data suffice to diagnose and report interior costs, not to pass the unchanged13s acceptance gate. Partial boundary CPU/frame cannot be recovered exactly from aggregate interval counters; no prorating, interpolation, window shift or threshold relaxation.",
+  "extractor_fix": "Expose boundary discards and sequence/time gaps separately; separate coverage from cadence failures. No change in eligible result or weighted metrics."
+}

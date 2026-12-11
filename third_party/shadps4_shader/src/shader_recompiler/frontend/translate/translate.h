@@ -102,6 +102,8 @@ public:
     void S_OR_B32(const GcnInst& inst);
     void S_OR_B64(NegateMode negate, bool is_xor, const GcnInst& inst);
     void S_XOR_B32(const GcnInst& inst);
+    void S_OR_XOR_B32(NegateMode negate, bool is_xor, const GcnInst& inst);
+    void S_CMOV_B32(const GcnInst& inst);
     void S_LSHL_B32(const GcnInst& inst);
     void S_LSHL_B64(const GcnInst& inst);
     void S_LSHR_B32(const GcnInst& inst);
@@ -136,6 +138,7 @@ public:
     void S_BITSET_B64(const GcnInst& inst, u32 bit_value);
     void S_GETPC_B64(const GcnInst& inst);
     void S_SAVEEXEC_B64(NegateMode negate, bool is_or, const GcnInst& inst);
+    void S_SAVEEXEC_LOGIC_B64(int op, const GcnInst& inst);
     void S_ABS_I32(const GcnInst& inst);
 
     // SOPC

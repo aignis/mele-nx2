@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "build": "89beb6048c1e4fa5a151e1a5107e1e26",
+  "nro_sha256": "fc6eb9c9650923e718e5d66ad4c3d868148e6961d3b70d2446752c93f1f0c306",
+  "elf_sha256": "4c78949bf59cea4e0c6a33ca02ef583e3be518fc0700789030d4e059abea087a",
+  "library_sha256": "228da171663a38046a806ab90815ad428dbe1690f32b0b69caedb1907ad2ffd9",
+  "coverage": "check_nro; run paths; ISA0/25; sampler linked; T276 absent; range/lifetime no formatting or writes; exact27 plus three archive members"
+}

@@ -1,0 +1,22 @@
+{
+  "task": "T2471",
+  "status": "TRANSFER_VERIFIED_SIZE_ONLY",
+  "NRO_sha256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3",
+  "bytes": 122675256,
+  "remote_size": 122675256,
+  "ftp_receipt": "metadata/tasks/T2471/ftp.json",
+  "inventory": "metadata/tasks/T2471/sd-inventory.json",
+  "instructions": "metadata/tasks/T2471/instructions.json",
+  "archives": 6,
+  "deletions": 0,
+  "connections": 1,
+  "tests": [
+    "tools/sw2_ftp self-test PASS",
+    "scripts/t2471/test.py PASS"
+  ],
+  "physical_test": "PENDING; upload is not functional or performance acceptance",
+  "disk_free_bytes": {
+    "C:/": 273110462464,
+    "V:/": 206613250048
+  }
+}

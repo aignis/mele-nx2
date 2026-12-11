@@ -1,0 +1,31 @@
+{
+  "task": "T2243",
+  "status": "PASS_EXACT_INCORPORATION_ONLY",
+  "imports": [
+    {
+      "path": "metadata/t2240/verification.json",
+      "sha256": "82785fb7cc8c3ee89903d031bcd9e2ce1eedd4449fafb5e210a8385af5e67e9f"
+    },
+    {
+      "path": "scripts/t2235/analyze.py",
+      "sha256": "d524c332c432bf5a9be56f9208511a57d9ecd75f911bfcf56056a9aea62085e2"
+    },
+    {
+      "path": "scripts/t2235/test_analyze.py",
+      "sha256": "7ddf7d094582fb9288e03bfbbdd0601f636a6bb11c66d26e4609221940ba0ec5"
+    }
+  ],
+  "source_commit": "b22d96a6b438167e5cbde38aea202ef6808ccea4",
+  "runtime_contract": {
+    "path": "scripts/t2221/receipt.json",
+    "blob_sha256": "3dfdb97722d6353823658db886444120249171630be95c3c74ff59fc66773882",
+    "receipt_CRLF_sha256": "bd4373af194379e643f01fcbc07e7eb87d6907e1ca6bc1801d5a2a5b64195d7d",
+    "explanation": "E3 receipt hashes Windows CRLF bytes; canonical Git LF blob converts exactly to that hash."
+  },
+  "reused_tests": "10 unittest tests PASS; git diff --check PASS",
+  "tests_repeated": false,
+  "diff_check": "PASS",
+  "production_changed": false,
+  "NRO": false,
+  "pending": "Final E1 runtime before link/QEMU/check_nro; then T2229 review and ISA parallel."
+}

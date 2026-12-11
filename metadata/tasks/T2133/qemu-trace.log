@@ -1,0 +1,366 @@
+[s2pc cpu  ] D: libhos_cpu loaded; trap handlers installed
+[s2pc ipc  ] D: service nifm:u registered
+[s2pc ipc  ] D: service nifm:a registered
+[s2pc ipc  ] D: service nifm:s registered
+[s2pc ipc  ] D: service bsd:u registered
+[s2pc ipc  ] D: service bsd:s registered
+[s2pc ipc  ] D: service sfdnsres registered
+[s2pc ipc  ] D: service ssl registered
+[s2pc net  ] D: libhos_net loaded
+[s2pc ipc  ] D: service audout:u registered
+[s2pc ipc  ] D: service audout:a registered
+[s2pc ipc  ] D: service audren:u registered
+[s2pc audio] D: libhos_audio loaded
+[s2pc ipc  ] D: service nvdrv registered
+[s2pc ipc  ] D: service nvdrv:a registered
+[s2pc ipc  ] D: service nvdrv:s registered
+[s2pc ipc  ] D: service nvdrv:t registered
+[s2pc ipc  ] D: service vi:u registered
+[s2pc ipc  ] D: service vi:m registered
+[s2pc ipc  ] D: service vi:s registered
+[s2pc gpu  ] D: libhos_gpu loaded
+[s2pc ipc  ] D: service fsp-srv registered
+[s2pc fs   ] D: libhos_fs loaded
+[s2pc ipc  ] D: service hid registered
+[s2pc input] D: libhos_input loaded
+[s2pc ipc  ] D: service lm registered
+[s2pc ipc  ] D: service set registered
+[s2pc ipc  ] D: service set:sys registered
+[s2pc ipc  ] D: service time:u registered
+[s2pc ipc  ] D: service time:a registered
+[s2pc ipc  ] D: service time:s registered
+[s2pc ipc  ] D: service appletOE registered
+[s2pc ipc  ] D: service appletAE registered
+[s2pc ipc  ] D: service apm registered
+[s2pc ipc  ] D: service apm:am registered
+[s2pc ipc  ] D: service acc:u0 registered
+[s2pc ipc  ] D: service acc:u1 registered
+[s2pc ipc  ] D: service acc:su registered
+[s2pc ipc  ] D: service psm registered
+[s2pc ipc  ] D: service ns:am2 registered
+[s2pc ipc  ] D: service pdm:qry registered
+[s2pc ipc  ] D: service pl:u registered
+[s2pc ipc  ] D: service pl:s registered
+[s2pc ipc  ] D: service csrng registered
+[s2pc os   ] D: libhos_os loaded
+[s2pc hosrun] I: sparse-probe.nro: ME1 Sparse Query by ME1
+[s2pc nso  ] D: loaded image at 0x8000000: text 0x4c3000 rodata 0x3f1000 data 0x67000 bss 0x93000 total 0x9ae000
+[s2pc mod0 ] D: MOD0 at 0xf0: dynamic 0x913f68 bss [0x91a800, 0x9ad910)
+[s2pc hosrun] I: sparse-probe.nro at 0x8000000 (0x9ae000 bytes)
+[s2pc mod0 ] D: linked 1 modules: 0 relocations, 0 relr applied, 0 unresolved, 0 unsupported
+[s2pc hosrun] I: homebrew ABI: argv "sdmc:/switch/sparse-probe.nro", entries at 0x89af000
+[s2pc mem  ] D: heap region reserved at 0x1000000000 (0x100000000 bytes)
+[s2pc mem  ] D: alias region reserved at 0x2000000000 (0x100000000 bytes)
+[s2pc mem  ] D: stack region reserved at 0x3000000000 (0x100000000 bytes)
+[s2pc thread] D: TLS arena at 0x3800000000 (0x4000000 bytes)
+[s2pc ipc  ] D: service sm: registered
+[s2pc cpu  ] D: module sparse-probe.nro at 0x8000000 (0x9ae000 bytes) registered
+[s2pc cpu  ] D: module hbabi at 0x89ae000 (0x2000 bytes) registered
+[s2pc hosrun] I: 1 module, 324 patches (31 svc, 41 counter), 0 relocations (0 unresolved, 0 relr applied, 9613 relr left to the module)
+[s2pc thread] I: main thread 0x100: entry 0x8000000 stack [0x30ff800000, 0x3100000000) tls 0x3800000000
+[s2pc svc  ] T: svc 0x02 SetMemoryPermission(x0=0x88b4000, x1=0x61000, x2=0x1, x3=0x128)
+[s2pc svc  ] T:   -> x0=0 x1=0x61000
+[s2pc svc  ] T: svc 0x03 SetMemoryAttribute(x0=0x88b4000, x1=0x61000, x2=0x10, x3=0x10)
+[s2pc svc  ] T:   -> x0=0xe801 x1=0x61000
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30ffffffb0, x1=0x2, x2=0xffff8001, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0x2000000000
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30ffffffb8, x1=0x3, x2=0xffff8001, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0x100000000
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30ffffffe8, x1=0x1c, x2=0xffff8001, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30ffffffb0, x1=0x4, x2=0xffff8001, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0x1000000000
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30ffffffb8, x1=0x5, x2=0xffff8001, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0x100000000
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30ffffffb0, x1=0xc, x2=0xffff8001, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0x8000000
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30ffffffb8, x1=0xd, x2=0xffff8001, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0x7ff8000000
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30ffffffb0, x1=0xe, x2=0xffff8001, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0x3000000000
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30ffffffb8, x1=0xf, x2=0xffff8001, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0x100000000
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30ffffffe0, x1=0x6, x2=0xffff8001, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0xcd500000
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30ffffffe8, x1=0x7, x2=0xffff8001, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0x11b0000
+[s2pc svc  ] T: svc 0x01 SetHeapSize(x0=0x30ffffffd8, x1=0xcc000000, x2=0x11b0000, x3=0x13b0000)
+[s2pc svc  ] D: heap size now 0xcc000000 at 0x1000000000
+[s2pc svc  ] T:   -> x0=0 x1=0x1000000000
+[s2pc svc  ] T: svc 0x06 QueryMemory(x0=0x30ffffffc8, x1=0x30ffffffc4, x2=0x30ffffffc8, x3=0x13b0000)
+[s2pc svc  ] T:   -> x0=0 x1=0
+[s2pc svc  ] T: svc 0x1f ConnectToNamedPort(x0=0x30fffffedc, x1=0x8552c98, x2=0, x3=0x89a9a38)
+[s2pc ipc  ] D: ConnectToNamedPort(sm:) -> 0x101
+[s2pc svc  ] T:   -> x0=0 x1=0x101
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x101, x1=0x49434653, x2=0x3, x3=0x89a9a38)
+[s2pc svc  ] T:   -> x0=0 x1=0x49434653
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x101, x1=0x49434653, x2=0x4f434653, x3=0x89a9a38)
+[s2pc ipc  ] T: sm: cmd 0 (8 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x49434653
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x101, x1=0x6d7061, x2=0x1, x3=0x89aa010)
+[s2pc ipc  ] T: sm: cmd 1 (8 bytes in)
+[s2pc sm   ] D: GetService(apm) -> 0x102
+[s2pc svc  ] T:   -> x0=0 x1=0x6d7061
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x102, x1=0x1, x2=0x49434653, x3=0x3)
+[s2pc svc  ] T:   -> x0=0 x1=0x1
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x102, x1=0x3800000000, x2=0x89aa000, x3=0x89aa010)
+[s2pc ipc  ] T: apm cmd 0 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x3800000000
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x101, x1=0x454f74656c707061, x2=0x1, x3=0)
+[s2pc ipc  ] T: sm: cmd 1 (8 bytes in)
+[s2pc sm   ] D: GetService(appletOE) -> 0x104
+[s2pc svc  ] T:   -> x0=0 x1=0x454f74656c707061
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x1, x2=0x49434653, x3=0x3)
+[s2pc svc  ] T:   -> x0=0 x1=0x1
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x3800000000, x2=0x49434653, x3=0x4f434653)
+[s2pc ipc  ] D: appletOE: converted to domain
+[s2pc svc  ] T:   -> x0=0 x1=0x3800000000
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x89a9000, x2=0x1, x3=0)
+[s2pc ipc  ] T: appletOE cmd 10 (16 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x89a9000
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x2, x2=0x14, x3=0)
+[s2pc ipc  ] T: applet:IApplicationProxy cmd 20 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x2
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x2, x2=0xb, x3=0)
+[s2pc ipc  ] T: applet:IApplicationProxy cmd 11 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x2
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x2, x2=0, x3=0)
+[s2pc ipc  ] T: applet:IApplicationProxy cmd 0 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x2
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x2, x2=0x1, x3=0)
+[s2pc ipc  ] T: applet:IApplicationProxy cmd 1 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x2
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x2, x2=0x2, x3=0x89a9000)
+[s2pc ipc  ] T: applet:IApplicationProxy cmd 2 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x2
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x49434653, x2=0x100001, x3=0x1)
+[s2pc ipc  ] T: applet:IWindowController cmd 1 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x49434653
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x2, x2=0x3, x3=0x1)
+[s2pc ipc  ] T: applet:IApplicationProxy cmd 3 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x2
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x2, x2=0x4, x3=0x1)
+[s2pc ipc  ] T: applet:IApplicationProxy cmd 4 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x2
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x2, x2=0x3e8, x3=0x1)
+[s2pc ipc  ] T: applet:IApplicationProxy cmd 1000 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x2
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x49434653, x2=0x100001, x3=0x5b)
+[s2pc ipc  ] T: applet:ISelfController cmd 91 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x49434653
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x49434653, x2=0x100001, x3=0)
+[s2pc ipc  ] T: applet:ICommonStateGetter cmd 0 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x49434653
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x49434653, x2=0x100001, x3=0x9)
+[s2pc ipc  ] T: applet:ICommonStateGetter cmd 9 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x49434653
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x49434653, x2=0xa, x3=0x100001)
+[s2pc ipc  ] T: applet:IWindowController cmd 10 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x49434653
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x3800000000, x2=0, x3=0x89a9000)
+[s2pc ipc  ] T: applet:ISelfController cmd 13 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x3800000000
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0, x2=0x10, x3=0x49434653)
+[s2pc ipc  ] T: applet:ISelfController cmd 16 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x49434653, x2=0x100001, x3=0x28)
+[s2pc ipc  ] T: applet:IApplicationFunctions cmd 40 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x49434653
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x49434653, x2=0x100001, x3=0x5)
+[s2pc ipc  ] T: applet:ICommonStateGetter cmd 5 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x49434653
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x49434653, x2=0x100001, x3=0x6)
+[s2pc ipc  ] T: applet:ICommonStateGetter cmd 6 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x49434653
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x1, x2=0xb, x3=0x49434653)
+[s2pc ipc  ] T: applet:ISelfController cmd 11 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x1
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x104, x1=0x1, x2=0xc, x3=0x49434653)
+[s2pc ipc  ] T: applet:ISelfController cmd 12 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x1
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x101, x1=0x646968, x2=0x1, x3=0x89ac970)
+[s2pc ipc  ] T: sm: cmd 1 (8 bytes in)
+[s2pc sm   ] D: GetService(hid) -> 0x10a
+[s2pc svc  ] T:   -> x0=0 x1=0x646968
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x10a, x1=0x1, x2=0x49434653, x3=0x3)
+[s2pc svc  ] T:   -> x0=0 x1=0x1
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x10a, x1=0x3800000000, x2=0x49434653, x3=0x4f434653)
+[s2pc ipc  ] T: hid cmd 0 (8 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x3800000000
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x10b, x1=0x3800000000, x2=0x49434653, x3=0x380000000c)
+[s2pc ipc  ] T: hid:IAppletResource cmd 0 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x3800000000
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30fffffd60, x1=0xb, x2=0, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0xc0b7f5eff799b62c
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30fffffd68, x1=0xb, x2=0, x3=0x1)
+[s2pc svc  ] T:   -> x0=0 x1=0xd3e47ba7e2575a11
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30fffffd70, x1=0xb, x2=0, x3=0x2)
+[s2pc svc  ] T:   -> x0=0 x1=0x15a8716c8ba76e87
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30fffffd78, x1=0xb, x2=0, x3=0x3)
+[s2pc svc  ] T:   -> x0=0 x1=0x88deed88d436f6c
+[s2pc svc  ] T: svc 0x06 QueryMemory(x0=0x30fffffe40, x1=0x30fffffe3c, x2=0x2d1562000, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0
+[s2pc svc  ] T: svc 0x13 MapSharedMemory(x0=0x10d, x1=0x2d1563000, x2=0x40000, x3=0x1)
+[s2pc shmem] D: shared memory 0x10d mapped at 0x2d1563000 (0x40000)
+[s2pc svc  ] T:   -> x0=0 x1=0x2d1563000
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x101, x1=0x753a656d6974, x2=0x1, x3=0x89a9990)
+[s2pc ipc  ] T: sm: cmd 1 (8 bytes in)
+[s2pc sm   ] D: GetService(time:u) -> 0x10e
+[s2pc svc  ] T:   -> x0=0 x1=0x753a656d6974
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x10e, x1=0x1, x2=0x49434653, x3=0x3)
+[s2pc svc  ] T:   -> x0=0 x1=0x1
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x10e, x1=0, x2=0x49434653, x3=0x4f434653)
+[s2pc ipc  ] T: time cmd 0 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x10e, x1=0x1, x2=0x49434653, x3=0x4f434653)
+[s2pc ipc  ] T: time cmd 1 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x1
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x10e, x1=0x2, x2=0x49434653, x3=0x4f434653)
+[s2pc ipc  ] T: time cmd 2 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x2
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x10e, x1=0x3, x2=0x49434653, x3=0x4f434653)
+[s2pc ipc  ] T: time cmd 3 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x3
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x10e, x1=0x4, x2=0x49434653, x3=0x4f434653)
+[s2pc ipc  ] T: time cmd 4 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x4
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x10e, x1=0x3800000000, x2=0x14, x3=0x4f434653)
+[s2pc ipc  ] T: time cmd 20 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x3800000000
+[s2pc svc  ] T: svc 0x06 QueryMemory(x0=0x30fffffe40, x1=0x30fffffe3c, x2=0x5eb1304000, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0
+[s2pc svc  ] T: svc 0x13 MapSharedMemory(x0=0x115, x1=0x5eb1305000, x2=0x1000, x3=0x1)
+[s2pc shmem] D: shared memory 0x115 mapped at 0x5eb1305000 (0x1000)
+[s2pc svc  ] T:   -> x0=0 x1=0x5eb1305000
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x112, x1=0x49434653, x2=0x30fffffe88, x3=0x3800000000)
+[s2pc ipc  ] T: time:ITimeZoneService cmd 101 (8 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x49434653
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30fffffb30, x1=0xb, x2=0, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0x50c46321df9d7c3d
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30fffffb38, x1=0xb, x2=0, x3=0x1)
+[s2pc svc  ] T:   -> x0=0 x1=0x5f93bb708ffac73a
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30fffffb40, x1=0xb, x2=0, x3=0x2)
+[s2pc svc  ] T:   -> x0=0 x1=0x6f247a7de73bfbbe
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30fffffb48, x1=0xb, x2=0, x3=0x3)
+[s2pc svc  ] T:   -> x0=0 x1=0x9f42a456a1ec6ca5
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30fffffb20, x1=0xb, x2=0, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0x31155d6d48229192
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30fffffb28, x1=0xb, x2=0, x3=0x1)
+[s2pc svc  ] T:   -> x0=0 x1=0xaf218fed0c60425a
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30fffffb30, x1=0xb, x2=0, x3=0x2)
+[s2pc svc  ] T:   -> x0=0 x1=0x394bbab6589ca73e
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30fffffb38, x1=0xb, x2=0, x3=0x3)
+[s2pc svc  ] T:   -> x0=0 x1=0x63ed19133a8f839
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x101, x1=0x7672732d707366, x2=0x1, x3=0x89a9c38)
+[s2pc ipc  ] T: sm: cmd 1 (8 bytes in)
+[s2pc sm   ] D: GetService(fsp-srv) -> 0x116
+[s2pc svc  ] T:   -> x0=0 x1=0x7672732d707366
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0x1, x2=0x49434653, x3=0x3)
+[s2pc svc  ] T:   -> x0=0 x1=0x1
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0x3800000000, x2=0x49434653, x3=0x4f434653)
+[s2pc ipc  ] D: fsp-srv: converted to domain
+[s2pc svc  ] T:   -> x0=0 x1=0x3800000000
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0x3800000000, x2=0x1, x3=0x180001)
+[s2pc ipc  ] T: fsp-srv cmd 1 (8 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x3800000000
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0, x2=0x1, x3=0x89a9c68)
+[s2pc svc  ] T:   -> x0=0 x1=0
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0x380000000c, x2=0x10, x3=0x3800000010)
+[s2pc svc  ] T:   -> x0=0 x1=0x380000000c
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0x116, x2=0, x3=0x6)
+[s2pc ipc  ] T: fsp-srv cmd 18 (0 bytes in)
+[s2pc fs   ] D: mounted HOS_SDMC at /mnt/v/masseffect/me1-sw2/out/t2133-framebuffer/sdmc
+[s2pc svc  ] T:   -> x0=0 x1=0x116
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0, x2=0x3, x3=0x3800000020)
+[s2pc ipc  ] T: fs:IFileSystem cmd 9 (4 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0
+[s2pc svc  ] T: svc 0x1d SignalProcessWideKey(x0=0x89ad4b8, x1=0xffffffff, x2=0x898ef38, x3=0x89ad4bc)
+[s2pc svc  ] T:   -> x0=0 x1=0xffffffff
+[s2pc svc  ] T: svc 0x06 QueryMemory(x0=0x30fffffe40, x1=0x30fffffe3c, x2=0x3066634000, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0
+[s2pc svc  ] T: svc 0x04 MapMemory(x0=0x3066638000, x1=0x10007a0000, x2=0x5000, x3=0x3066641000)
+[s2pc svc  ] T:   -> x0=0 x1=0x10007a0000
+[s2pc svc  ] T: svc 0x08 CreateThread(x0=0x30fffffefc, x1=0x849b8c0, x2=0x306663bfd0, x3=0x306663bfd0)
+[s2pc thread] D: created thread 0x119 entry 0x849b8c0 prio 48 core -2
+[s2pc svc  ] T:   -> x0=0 x1=0x119
+[s2pc svc  ] T: svc 0x09 StartThread(x0=0x119, x1=0, x2=0xfffffffffffffff0, x3=0x306663c400)
+[s2pc svc  ] T:   -> x0=0 x1=0
+[s2pc thread] D: thread 0x119 (tid 199900) entering 0x849b8c0 sp 0x306663bfd0
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0x116, x2=0x3010000, x3=0x3800000000)
+[s2pc ipc  ] T: fs:IFileSystem cmd 2 (0 bytes in)
+[s2pc svc  ] T: svc 0x0b SleepThread(x0=0xa7a358200, x1=0x809bae0, x2=0x119, x3=0)
+[s2pc svc  ] T:   -> x0=0 x1=0x116
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0x116, x2=0x3010000, x3=0x3800000000)
+[s2pc ipc  ] T: fs:IFileSystem cmd 2 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x116
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0x116, x2=0x3010000, x3=0x3800000000)
+[s2pc ipc  ] T: fs:IFileSystem cmd 2 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x116
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0x116, x2=0, x3=0x3800000000)
+[s2pc ipc  ] T: fs:IFileSystem cmd 0 (16 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x116
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0, x2=0x6, x3=0x3800000020)
+[s2pc ipc  ] T: fs:IFileSystem cmd 8 (4 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0, x2=0x3800000020, x3=0)
+[s2pc ipc  ] T: fs:IFile cmd 3 (8 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0x116, x2=0x3800000000, x3=0x3010000)
+[s2pc ipc  ] T: fs:IFileSystem cmd 14 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x116
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0x116, x2=0x3800000020, x3=0)
+[s2pc ipc  ] T: fs:IFile cmd 4 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x116
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x112, x1=0x30, x2=0x8, x3=0x30fffff780)
+[s2pc ipc  ] T: time:ITimeZoneService cmd 202 (12 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x30
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x112, x1=0x30, x2=0x8, x3=0x30fffff780)
+[s2pc ipc  ] T: time:ITimeZoneService cmd 202 (12 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x30
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x112, x1=0x30, x2=0x8, x3=0x30fffff780)
+[s2pc ipc  ] T: time:ITimeZoneService cmd 202 (12 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x30
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0, x2=0x5, x3=0x5)
+[s2pc ipc  ] T: fs:IFile cmd 1 (24 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0
+[s2pc svc  ] T: svc 0x21 SendSyncRequest(x0=0x116, x1=0x116, x2=0x3800000020, x3=0x2)
+[s2pc ipc  ] T: fs:IFile cmd 2 (0 bytes in)
+[s2pc svc  ] T:   -> x0=0 x1=0x116
+[s2pc svc  ] T: svc 0x29 GetInfo(x0=0x30fffffd30, x1=0x1f, x2=0xffff8001, x3=0)
+[s2pc svc  ] W: svcGetInfo: unknown id 31 (sub 0)
+[s2pc svc  ] T:   -> x0=0xf001 x1=0x1f
+[s2pc trap ] E: fatal SIGSEGV (code 1) in game context
+[s2pc trap ] E:   pc  0x000000000849d338  = sparse-probe.nro+0x49d338
+[s2pc trap ] E:   lr  0x00f000f00fff0fff
+[s2pc trap ] E:   sp  0x00000030fffff240  fault addr (nil)
+[s2pc trap ] E:   x0  000000000000000000  x1  000000000000000000
+[s2pc trap ] E:   x2  0x00000000ffffffc0  x3  000000000000000000
+[s2pc trap ] E:   x4  000000000000000000  x5  0x0000000000008000
+[s2pc trap ] E:   x6  000000000000000000  x7  0x000000000000c618
+[s2pc trap ] E:   x8  000000000000000000  x9  000000000000000000
+[s2pc trap ] E:   x10 000000000000000000  x11 0x0000000000f000f0
+[s2pc trap ] E:   x12 0x00f000f000f000f0  x13 000000000000000000
+[s2pc trap ] E:   x14 000000000000000000  x15 0x000000000000003f
+[s2pc trap ] E:   x16 0x0000000001e001e0  x17 0x01e001e001e001e0
+[s2pc trap ] E:   x18 0x00f000f000f000f0  x19 000000000000000000
+[s2pc trap ] E:   x20 0x0000000000008000  x21 0x0000000000000010
+[s2pc trap ] E:   x22 0x0000000000000046  x23 0x00000000089a9000
+[s2pc trap ] E:   x24 0x0000000008917000  x25 0x000000000885f738
+[s2pc trap ] E:   x26 0x00000000089a96f0  x27 0x0000000008917d68
+[s2pc trap ] E:   x28 0x0000003100000000  x29 0x00000030fffff240
+[s2pc trap ] E:   thread handle 0x100 tid 199897
+[s2pc mem  ] I: memory map (14 regions):
+[s2pc mem  ] I:   0x000008000000 - 0x0000084c3000  Code       r-x attr 0
+[s2pc mem  ] I:   0x0000084c3000 - 0x0000088b4000  Code       r-- attr 0
+[s2pc mem  ] I:   0x0000088b4000 - 0x000008915000  CodeData   r-- attr 0
+[s2pc mem  ] I:   0x000008915000 - 0x0000089ae000  CodeData   rw- attr 0
+[s2pc mem  ] I:   0x0000089ae000 - 0x0000089af000  Code       r-x attr 0
+[s2pc mem  ] I:   0x0000089af000 - 0x0000089b0000  CodeData   rw- attr 0
+[s2pc mem  ] I:   0x0002d1563000 - 0x0002d15a3000  Shared     r-- attr 0
+[s2pc mem  ] I:   0x001000000000 - 0x0010007a0000  Normal     rw- attr 0
+[s2pc mem  ] I:   0x0010007a0000 - 0x0010007a5000  Normal     --- attr 0x1
+[s2pc mem  ] I:   0x0010007a5000 - 0x0010cc000000  Normal     rw- attr 0
+[s2pc mem  ] I:   0x003066638000 - 0x00306663d000  Stack      rw- attr 0
+[s2pc mem  ] I:   0x0030ff800000 - 0x003100000000  Stack      rw- attr 0
+[s2pc mem  ] I:   0x003800000000 - 0x003804000000  ThreadLoc  rw- attr 0
+[s2pc mem  ] I:   0x005eb1305000 - 0x005eb1306000  Shared     r-- attr 0

@@ -1,0 +1,161 @@
+{
+  "task": "T2004",
+  "status": "PASS_TARGETED_BANKS_AND_SWITCH_OBJECTS",
+  "base_commit": "0f17de30d6bca785c63c52b2b29383b883f85d25",
+  "source_commit": "bd33f1ec23fafcc596931ddd61a3f6c6c48fb516",
+  "objects": [
+    {
+      "member": "lift_videocore_bridge.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/lift_videocore_bridge.o",
+      "sha256": "8387c61201c2cbdfdf6734c240659930569d4a86984cc7830ced6c40c6ac95d3",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/lift_videocore_bridge.o.receipt.json",
+      "receipt_sha256": "009a7e42dc2e7324efdf1bde9cce662cf80c14a468e47bcd6782b198ed7954cf",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/runtime/switch/source/lift_videocore_bridge.c",
+      "source_sha256": "9d213a2e388418f3218858dd9d6dd941f80d462ed291049a016ca98b9171c873"
+    },
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/backend.cpp.o",
+      "sha256": "b9858e874f0056843cb213703c806afc5c1293ba77fcb7460a48a7a07a3f3fbf",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/backend.cpp.o.receipt.json",
+      "receipt_sha256": "7ed00c2a3781a4038f5f4eec17817a4747101a9a4fa8a428ebdf9433b7324656",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "4e2ae141a3698167eef52e794ae9f70495c7d1e9ab29e80ab51037bfe8de6fa7",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "85cc7fead5432815253685cad06f324810a80f027374d7ec12f7d392be7b4d12",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/renderer/base133/layers/09/liverpool.cpp",
+      "source_sha256": "a356fbb97fb16f5926adb4f29df77f124b0f02658d4019421e38a54b042c5dbb"
+    }
+  ],
+  "bank": {
+    "status": "PASS",
+    "commands": [
+      {
+        "command": [
+          "clang-19",
+          "-O1",
+          "-g",
+          "-pthread",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-I/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/scripts/t2004",
+          "-I/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/renderer/base133/layers/01",
+          "-I/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/runtime/switch/source",
+          "-Dmalloc=bridge_test_malloc",
+          "-Dfree=bridge_test_free",
+          "-Dmemcpy=bridge_test_memcpy",
+          "-c",
+          "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/runtime/switch/source/lift_videocore_bridge.c",
+          "-o",
+          "/tmp/me1-build/t2004/bank/bridge.o"
+        ],
+        "returncode": 0
+      },
+      {
+        "command": [
+          "clang++-19",
+          "-O1",
+          "-g",
+          "-pthread",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-I/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/scripts/t2004",
+          "-I/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/renderer/base133/layers/01",
+          "-I/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/runtime/switch/source",
+          "-std=c++23",
+          "-DT8B_SUBMIT_TEST",
+          "/tmp/me1-build/t2004/bank/backend.cpp",
+          "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/scripts/t2004/test_backend.cpp",
+          "/tmp/me1-build/t2004/bank/bridge.o",
+          "-o",
+          "/tmp/me1-build/t2004/bank/test_backend"
+        ],
+        "returncode": 0
+      },
+      {
+        "command": [
+          "/tmp/me1-build/t2004/bank/test_backend"
+        ],
+        "returncode": 0
+      }
+    ],
+    "real_bridge": true,
+    "real_backend_submit": true,
+    "real_bounded_queue": true,
+    "sanitizers": "ASan/UBSan",
+    "gpu": "fake CP, deterministic stopped-work stepping; no Vulkan/physical claim"
+  },
+  "worker_bank": {
+    "status": "PASS",
+    "actual_methods": [
+      "SubmitOwnedGfx",
+      "Process",
+      "IsSubmitComplete",
+      "WaitSubmitTicket",
+      "~Liverpool",
+      "Task"
+    ],
+    "commands": [
+      {
+        "command": [
+          "clang++-19",
+          "-std=c++23",
+          "-O1",
+          "-g",
+          "-pthread",
+          "-fsanitize=address,undefined",
+          "/tmp/me1-build/t2004/worker/worker.cpp",
+          "-o",
+          "/tmp/me1-build/t2004/worker/worker"
+        ],
+        "returncode": 0
+      },
+      {
+        "command": [
+          "/tmp/me1-build/t2004/worker/worker"
+        ],
+        "returncode": 0
+      }
+    ],
+    "limits": "Fake PM4 body and queue allocation injection; production worker, publication, coroutine ownership and ticket code verbatim."
+  },
+  "checks": {
+    "one_command_capture_per_stream": true,
+    "no_backend_command_copy_on_bridge_path": true,
+    "owned_liverpool_path_bypasses_CopyCmdBuffers": true,
+    "no_previous_batch_wait_with_available_capacity": true,
+    "fifo_marker_flush_before_ticket": true,
+    "independent_CP_retirement": true,
+    "partial_publication_owner_retained": true,
+    "join_and_nested_coroutine_destruction_before_owner_release": true,
+    "liverpool_data_members_and_queue_layout_unchanged": true
+  },
+  "admission": {
+    "per_batch_bytes": 16777216,
+    "aggregate_bytes": 67108864,
+    "max_batches": 4,
+    "max_spans": 256
+  },
+  "limits": [
+    "Targeted objects and host mechanisms only; no NRO, link, FTP or physical validation.",
+    "Inherited external dependencies hashed before/after; not a hermetic rebuild.",
+    "No global provenance PASS; unchanged inputs inherited, not recompiled or accredited.",
+    "CP completion is not GPU completion: GPU resources retain existing scheduler timeline retirement.",
+    "PM4 indirect buffers, shaders and textures still reference guest memory under their original lifetime/synchronization contract.",
+    "Explicit invalidations, present and close retain their existing synchronization; the removed wait is the unconditional previous-batch wait in ordinary submission.",
+    "Prepublication OOM rolls back admission; partial publication faults and retains the complete owner. Unsuccessful shutdown uses the existing persist/abandon/abort policy."
+  ],
+  "compile_remote": "bd33f1ec23fafcc596931ddd61a3f6c6c48fb516\trefs/heads/entrega/t2004-f2-owned-submit",
+  "disk": {
+    "utc": "2026-12-02T14:33:43.059619+00:00",
+    "C_free": 249976803328,
+    "V_free": 295954284544,
+    "vhdx_bytes": 230022971392,
+    "wsl_df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  208G  749G  22% /"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "case": "mmu-off",
+      "result": "PASS",
+      "timed_out": false,
+      "exit_code": 1
+    },
+    {
+      "case": "normal",
+      "result": "PASS",
+      "timed_out": false,
+      "exit_code": 0
+    },
+    {
+      "case": "device-alias",
+      "result": "PASS",
+      "timed_out": false,
+      "exit_code": 1
+    }
+  ],
+  "source_sha256": "e6ad2ef23d47821b156e9f83b721d664e2660e94c8683c4e04acd16f418e3fcf",
+  "game_data_used": false,
+  "production_modified": false,
+  "artifact_directory": "V:\\masseffect\\me1-sw2\\out\\e2-indirect-formal-regress\\memory\\runs\\run-cjatghrr"
+}

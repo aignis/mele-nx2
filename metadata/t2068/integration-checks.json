@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-02T15:21:06.204416+00:00",
+  "t2021": {
+    "19af371d": "9 operational Thor scripts; absent from integration/me1; left unmerged",
+    "56bd9a51": "plan/results and publish/recipe/test/tops; already integrated delta; no blind merge"
+  },
+  "t2055": {
+    "commit": "4461849d32924d9f4b1b12e2765a33769b062348",
+    "fixed_worktree_plan": "clean and integrated",
+    "main_checkout_plan": "untracked historical plan without 1.6; preserved"
+  },
+  "consumer_closure": {
+    "liverpool_header": "all 5 depfile consumers rebuilt in union",
+    "texture_cache_header": "all 6 depfile consumers rebuilt in union",
+    "scheduler_header": "new nonvirtual method declaration only; no layout or existing inline body change"
+  },
+  "disk": {
+    "C_free": 248838270976,
+    "V_free": 291178545152,
+    "vhdx_bytes": 230056525824,
+    "wsl_df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  208G  749G  22% /\n"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "inventario-e1.md": {
+    "existing": 8,
+    "missing": [],
+    "caveat": "literal backtick paths only; historical paths or patterns can legitimately be absent; no deletion inference"
+  },
+  "inventario-e3.md": {
+    "existing": 91,
+    "missing": [],
+    "caveat": "literal backtick paths only; historical paths or patterns can legitimately be absent; no deletion inference"
+  }
+}

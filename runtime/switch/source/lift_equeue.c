@@ -1,3 +1,10 @@
+#include "lift_hle_route.h"
+#include "lift_diag.h"
+#include "lift_sync.h"
+#include "lift_wait_profile.h"
+static LiftMutex g_equeue_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_EQ);
+static LiftCond equeue_changed;
+static int equeue_cond_ready;
 /* Kernel event queues (kqueue) for the lifted runtime (NRO and AArch64 host bench), outside
  * runtime/bare.
  *
@@ -12,8 +19,8 @@
  * every wait until deleted; an edge User event (AddUserEventEdge) is cleared on delivery.
  * EV_ONESHOT events are removed on delivery.  A wait returns up to `num` triggered events.
  *
- * Guest threads are cooperative fibers on one host thread (lift_threads.c), so there is no
- * lock: a wait yields until an event is triggered or the timeout expires.  Vblank events are
+ * Guest threads remain cooperative fibers (lift_threads.c). There is no
+ * host wait primitive: a wait drops its state lock and yields until an event or timeout. Vblank events are
  * produced lazily from the 59.94 Hz clock of lift_videoout.c at every wait/poll.  Flip events
  * are triggered by lift_videoout.c on every completed flip (SubmitFlip/SubmitEopFlip).
  * Deviations from shadPS4:
@@ -90,10 +97,12 @@ typedef struct {
 
 static struct {
     uint8_t used;
+    uint64_t generation;
     int n;
     char name[33];
     Ev ev[EV_MAX];
 } q[EQ_MAX];
+static uint64_t q_generation;
 
 unsigned lift_equeue_deliveries, lift_equeue_deadlocks;
 
@@ -151,7 +160,7 @@ static void trigger_display(Ev *e, uint64_t hint) {
 }
 
 /* Completed flip on VideoOut `handle` (driver.cpp Flip): Flip | flip_arg << 16. */
-void lift_equeue_trigger_flip(int32_t handle, uint64_t flip_arg) {
+static void trigger_flip_locked(int32_t handle, uint64_t flip_arg) {
     for (int i = 0; i < EQ_MAX; i++) {
         if (!q[i].used) continue;
         for (int k = 0; k < q[i].n; k++) {
@@ -209,6 +218,7 @@ static int collect(int qi, uint64_t out, int num) {
 static uint64_t wait_equeue(const uint64_t *a) {
     int qi = qidx(RDI);
     uint64_t ev = RSI, outp = RCX, timo = R8;
+    uint64_t generation = qi >= 0 ? q[qi].generation : 0;
     int num = (int32_t)RDX;
     if (qi < 0) return K_EBADF;
     if (!ev) return K_EFAULT;
@@ -223,13 +233,29 @@ static uint64_t wait_equeue(const uint64_t *a) {
         count = collect(qi, ev, num);
         if (count || (has_timo && us == 0)) break;                 /* event, or poll */
         if (deadline && now_ns() >= deadline) break;               /* timeout */
-        if (!deadline && !me1_has_runnable_other() && !has_vblank_source(qi)) {
+        if (!lift_wait_concurrent() && !deadline && !me1_has_runnable_other() && !has_vblank_source(qi)) {
             if (lift_equeue_deadlocks++ < 16)
-                printf("LIFT_EQUEUE_DEADLOCK eq=0x%llx name=%s events=%d: infinite wait, nothing can trigger\n",
+                fprintf(stderr, "LIFT_EQUEUE_DEADLOCK eq=0x%llx name=%s events=%d: infinite wait, nothing can trigger\n",
                        (unsigned long long)RDI, q[qi].name, q[qi].n);
             break;
         }
-        me1_yield();
+        if (lift_wait_concurrent()) {
+            uint64_t now=now_ns(),ns=deadline?(deadline>now?deadline-now:0):UINT64_MAX;
+            /* Vblank remains clock-produced; wake to sample it even without a producer thread. */
+            if(has_vblank_source(qi) && ns>16683334ull)ns=16683334ull;
+            LiftCond *cond=lift_cond_ensure(&equeue_changed,&equeue_cond_ready);
+            int rc=lift_cond_wait_ns(cond,&g_equeue_lock,ns);
+            if(rc && rc!=ETIMEDOUT)return K_EINVAL;
+        } else {
+            lift_mutex_unlock(&g_equeue_lock);
+            lift_sync_assert_unlocked();
+            me1_yield();
+            lift_mutex_lock(&g_equeue_lock);
+        }
+        if (qidx(RDI)!=qi || q[qi].generation!=generation) {
+            if (gok(outp,4)) put32(outp,0);
+            return K_EBADF;
+        }
     }
     if (gok(outp, 4)) put32(outp, (uint32_t)count);
     return count ? K_OK : K_ETIMEDOUT;
@@ -244,9 +270,10 @@ static uint64_t create_equeue(const uint64_t *a) {
         if (q[i].used) continue;
         memset(&q[i], 0, sizeof q[i]);
         q[i].used = 1;
+        q[i].generation=++q_generation;
         memcpy(q[i].name, guest + name, len);
         put64(eqp, EQ_BASE + (uint64_t)i);
-        printf("[eq2] create h=0x%llx name=%s\n", (unsigned long long)(EQ_BASE + (uint64_t)i), q[i].name);
+        LIFT_DIAG_PRINTF("[eq2] create h=0x%llx name=%s\n", (unsigned long long)(EQ_BASE + (uint64_t)i), q[i].name);
         return K_OK;
     }
     return K_ENOMEM;
@@ -255,28 +282,32 @@ static uint64_t create_equeue(const uint64_t *a) {
 static int seq(const char *n, const char *s) { return strcmp(n, s) == 0; }
 
 /* Returns 1 if `name` was handled (*ret = RAX). a[] as in hle_dispatch. */
-int lift_equeue_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
+static int equeue_dispatch_locked(const char *name, const uint64_t *a, uint64_t *ret,unsigned operation) {
     if (name[0] != 's' || name[1] != 'c' || name[2] != 'e') return 0;
     uint64_t r;
     int qi;
     if (!strncmp(name, "sceKernel", 9)) {
         const char *n = name + 9;
-        if (seq(n, "CreateEqueue")) r = create_equeue(a);
-        else if (seq(n, "DeleteEqueue")) { qi = qidx(RDI); if (qi < 0) r = K_EBADF; else { q[qi].used = 0; r = K_OK; } }
-        else if (seq(n, "WaitEqueue")) r = wait_equeue(a);
-        else if (seq(n, "AddUserEvent") || seq(n, "AddUserEventEdge")) {
+        if ((operation==LIFT_OP_sceKernelCreateEqueue)) r = create_equeue(a);
+        else if ((operation==LIFT_OP_sceKernelDeleteEqueue)) { qi = qidx(RDI); if (qi < 0) r = K_EBADF; else { q[qi].used = 0; r = K_OK; } }
+        else if ((operation==LIFT_OP_sceKernelWaitEqueue)) {
+            qi=qidx(RDI); int video=0;
+            if(qi>=0) for(int j=0;j<q[qi].n;j++) if(q[qi].ev[j].filter==F_VIDEOOUT) {video=1;break;}
+            uint64_t wt=video?lift_wait_enter(LIFT_WAIT_EQUEUE_FLIP):0; r=wait_equeue(a); lift_wait_leave(LIFT_WAIT_EQUEUE_FLIP,wt);
+        }
+        else if ((operation==LIFT_OP_sceKernelAddUserEvent) || (operation==LIFT_OP_sceKernelAddUserEventEdge)) {
             qi = qidx(RDI);
             r = qi < 0 ? K_EBADF : add_event(qi, (uint64_t)(int64_t)(int32_t)RSI, F_USER,
-                                             seq(n, "AddUserEventEdge") ? FL_CLEAR : 0, 0, 0);
+                                             (operation==LIFT_OP_sceKernelAddUserEventEdge) ? FL_CLEAR : 0, 0, 0);
         }
-        else if (seq(n, "TriggerUserEvent")) {
+        else if ((operation==LIFT_OP_sceKernelTriggerUserEvent)) {
             qi = qidx(RDI);
             Ev *e = qi < 0 ? NULL : find(qi, (uint64_t)(int64_t)(int32_t)RSI, F_USER);
             if (qi < 0) r = K_EBADF;
             else if (!e) r = K_ENOENT;
             else { e->triggered = 1; e->udata = RDX; r = K_OK; }
         }
-        else if (seq(n, "DeleteUserEvent")) {
+        else if ((operation==LIFT_OP_sceKernelDeleteUserEvent)) {
             qi = qidx(RDI);
             Ev *e = qi < 0 ? NULL : find(qi, (uint64_t)(int64_t)(int32_t)RSI, F_USER);
             if (qi < 0) r = K_EBADF;
@@ -284,27 +315,27 @@ int lift_equeue_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
             else { remove_at(qi, (int)(e - q[qi].ev)); r = K_OK; }
         }
         /* accessors on a SceKernelEvent in guest memory */
-        else if (seq(n, "GetEventId")) r = gok(RDI, 32) ? get64(RDI) : 0;
-        else if (seq(n, "GetEventFilter")) r = gok(RDI, 32) ? (uint64_t)(int64_t)(int16_t)get32(RDI + 8) : 0;
-        else if (seq(n, "GetEventData")) r = gok(RDI, 32) ? get64(RDI + 16) : 0;
-        else if (seq(n, "GetEventUserData")) r = gok(RDI, 32) ? get64(RDI + 24) : 0;
-        else if (seq(n, "GetEventFflags")) r = gok(RDI, 32) ? get32(RDI + 12) : 0;
+        else if ((operation==LIFT_OP_sceKernelGetEventId)) r = gok(RDI, 32) ? get64(RDI) : 0;
+        else if ((operation==LIFT_OP_sceKernelGetEventFilter)) r = gok(RDI, 32) ? (uint64_t)(int64_t)(int16_t)get32(RDI + 8) : 0;
+        else if ((operation==LIFT_OP_sceKernelGetEventData)) r = gok(RDI, 32) ? get64(RDI + 16) : 0;
+        else if ((operation==LIFT_OP_sceKernelGetEventUserData)) r = gok(RDI, 32) ? get64(RDI + 24) : 0;
+        else if ((operation==LIFT_OP_sceKernelGetEventFflags)) r = gok(RDI, 32) ? get32(RDI + 12) : 0;
         else return 0;
     } else if (!strncmp(name, "sceVideoOut", 11)) {
         const char *n = name + 11;
-        int flip = seq(n, "AddFlipEvent") || seq(n, "DeleteFlipEvent");
-        if (seq(n, "AddFlipEvent") || seq(n, "AddVblankEvent")) {
+        int flip = (operation==LIFT_OP_sceVideoOutAddFlipEvent) || (operation==LIFT_OP_sceVideoOutDeleteFlipEvent);
+        if ((operation==LIFT_OP_sceVideoOutAddFlipEvent) || (operation==LIFT_OP_sceVideoOutAddVblankEvent)) {
             /* (eq, handle, udata) */
             qi = qidx(RDI);
             if (!lift_videoout_port_ok((int32_t)RSI)) r = VO_E_INVALID_HANDLE;
             else if (qi < 0) r = VO_E_INVALID_EVENT_QUEUE;
             else {
                 r = add_event(qi, flip ? VO_EV_FLIP : VO_EV_VBLANK, F_VIDEOOUT, 0, RDX, (int32_t)RSI);
-                printf("[eq2] %s eq=0x%llx handle=%d udata=0x%llx\n", n, (unsigned long long)RDI,
+                LIFT_DIAG_PRINTF("[eq2] %s eq=0x%llx handle=%d udata=0x%llx\n", n, (unsigned long long)RDI,
                        (int32_t)RSI, (unsigned long long)RDX);
             }
         }
-        else if (seq(n, "DeleteFlipEvent") || seq(n, "DeleteVblankEvent")) {
+        else if ((operation==LIFT_OP_sceVideoOutDeleteFlipEvent) || (operation==LIFT_OP_sceVideoOutDeleteVblankEvent)) {
             qi = qidx(RDI);
             if (!lift_videoout_port_ok((int32_t)RSI)) r = VO_E_INVALID_HANDLE;
             else if (qi < 0) r = VO_E_INVALID_EVENT_QUEUE;
@@ -314,14 +345,14 @@ int lift_equeue_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
                 r = K_OK;
             }
         }
-        else if (seq(n, "GetEventId") || seq(n, "GetEventCount") || seq(n, "GetEventData")) {
+        else if ((operation==LIFT_OP_sceVideoOutGetEventId) || (operation==LIFT_OP_sceVideoOutGetEventCount) || (operation==LIFT_OP_sceVideoOutGetEventData)) {
             uint64_t p = RDI;
-            if (!gok(p, 32) || (seq(n, "GetEventData") && !gok(RSI, 8))) r = VO_E_INVALID_ADDRESS;
+            if (!gok(p, 32) || ((operation==LIFT_OP_sceVideoOutGetEventData) && !gok(RSI, 8))) r = VO_E_INVALID_ADDRESS;
             else if ((int16_t)get32(p + 8) != F_VIDEOOUT) r = (uint64_t)(int64_t)-22;
             else {
                 uint64_t ident = get64(p), data = get64(p + 16);
-                if (seq(n, "GetEventCount")) r = (data >> 12) & 0xfu;
-                else if (seq(n, "GetEventData")) {
+                if ((operation==LIFT_OP_sceVideoOutGetEventCount)) r = (data >> 12) & 0xfu;
+                else if ((operation==LIFT_OP_sceVideoOutGetEventData)) {
                     uint64_t d = data >> 16;
                     if (ident == VO_EV_FLIP && (int64_t)data < 0) d |= 0xffff000000000000ull;
                     put64(RSI, d);
@@ -342,4 +373,39 @@ int lift_equeue_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     } else return 0;
     *ret = r;
     return 1;
+}
+
+void lift_equeue_trigger_flip(int32_t handle,uint64_t arg) {
+ lift_mutex_lock(&g_equeue_lock); trigger_flip_locked(handle,arg); if(equeue_cond_ready)lift_cond_broadcast(&equeue_changed); lift_mutex_unlock(&g_equeue_lock);
+}
+unsigned lift_equeue_resolve(const char *name) {
+ if(!name)return 0;
+ if(!strcmp(name,"sceKernelAddUserEvent"))return LIFT_OP_sceKernelAddUserEvent;
+ if(!strcmp(name,"sceKernelAddUserEventEdge"))return LIFT_OP_sceKernelAddUserEventEdge;
+ if(!strcmp(name,"sceKernelCreateEqueue"))return LIFT_OP_sceKernelCreateEqueue;
+ if(!strcmp(name,"sceKernelDeleteEqueue"))return LIFT_OP_sceKernelDeleteEqueue;
+ if(!strcmp(name,"sceKernelDeleteUserEvent"))return LIFT_OP_sceKernelDeleteUserEvent;
+ if(!strcmp(name,"sceKernelGetEventData"))return LIFT_OP_sceKernelGetEventData;
+ if(!strcmp(name,"sceKernelGetEventFflags"))return LIFT_OP_sceKernelGetEventFflags;
+ if(!strcmp(name,"sceKernelGetEventFilter"))return LIFT_OP_sceKernelGetEventFilter;
+ if(!strcmp(name,"sceKernelGetEventId"))return LIFT_OP_sceKernelGetEventId;
+ if(!strcmp(name,"sceKernelGetEventUserData"))return LIFT_OP_sceKernelGetEventUserData;
+ if(!strcmp(name,"sceKernelTriggerUserEvent"))return LIFT_OP_sceKernelTriggerUserEvent;
+ if(!strcmp(name,"sceKernelWaitEqueue"))return LIFT_OP_sceKernelWaitEqueue;
+ if(!strcmp(name,"sceVideoOutAddFlipEvent"))return LIFT_OP_sceVideoOutAddFlipEvent;
+ if(!strcmp(name,"sceVideoOutAddVblankEvent"))return LIFT_OP_sceVideoOutAddVblankEvent;
+ if(!strcmp(name,"sceVideoOutDeleteFlipEvent"))return LIFT_OP_sceVideoOutDeleteFlipEvent;
+ if(!strcmp(name,"sceVideoOutDeleteVblankEvent"))return LIFT_OP_sceVideoOutDeleteVblankEvent;
+ if(!strcmp(name,"sceVideoOutGetEventCount"))return LIFT_OP_sceVideoOutGetEventCount;
+ if(!strcmp(name,"sceVideoOutGetEventData"))return LIFT_OP_sceVideoOutGetEventData;
+ if(!strcmp(name,"sceVideoOutGetEventId"))return LIFT_OP_sceVideoOutGetEventId;
+ return 0;
+}
+int lift_equeue_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {return lift_equeue_dispatch_op(lift_equeue_resolve(name),name,a,ret);}
+int lift_equeue_dispatch_op(unsigned operation,const char *name,const uint64_t *a,uint64_t *ret) {
+ if(!operation)return 0;
+ lift_mutex_lock(&g_equeue_lock);
+ int result=equeue_dispatch_locked(name,a,ret,operation);
+ if(result && equeue_cond_ready && (operation==LIFT_OP_sceKernelAddUserEvent || operation==LIFT_OP_sceKernelAddUserEventEdge || operation==LIFT_OP_sceKernelDeleteEqueue || operation==LIFT_OP_sceKernelDeleteUserEvent || operation==LIFT_OP_sceKernelTriggerUserEvent || operation==LIFT_OP_sceVideoOutAddFlipEvent || operation==LIFT_OP_sceVideoOutAddVblankEvent || operation==LIFT_OP_sceVideoOutDeleteFlipEvent || operation==LIFT_OP_sceVideoOutDeleteVblankEvent))lift_cond_broadcast(&equeue_changed);
+ lift_mutex_unlock(&g_equeue_lock); return result;
 }

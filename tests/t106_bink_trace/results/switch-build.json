@@ -1,0 +1,23 @@
+{
+  "toolchain": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+  "optimization": "O2",
+  "sources": [
+    {
+      "source": "video_core/renderer_vulkan/vk_rasterizer.cpp",
+      "exit": 0
+    },
+    {
+      "source": "video_core/renderer_vulkan/vk_pipeline_cache.cpp",
+      "exit": 0
+    },
+    {
+      "source": "shader_recompiler/backend/spirv/emit_spirv_integer.cpp",
+      "exit": 0
+    },
+    {
+      "source": "shader_recompiler/ir/passes/shared_memory_barrier_pass.cpp",
+      "exit": 0
+    }
+  ],
+  "generated_overlay": "/home/icasula/e3-t106-switch"
+}

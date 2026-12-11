@@ -1,0 +1,118 @@
+{
+  "commit": "dee06e78c1f1456bbf099e025a3da482cc36c7a0",
+  "published_exclusion_roots": [
+    "31710e967d5bd15e9bf03e89605c57af3f8ee952",
+    "b65762ce3f82e9b56f296a7c8c32939c31a1ac78",
+    "55ff0872115dc57c812f97069ccd2b7bdc73def3",
+    "a4f638aef288f45dcb69bd0ced57f504ee3212fc"
+  ],
+  "new_blobs": [
+    {
+      "oid": "a503e9855ff0b358371c367aff2f940f9d20b98e",
+      "path": "out/t1956-source-delta/manifest.json",
+      "bytes": 271980,
+      "sha256": "8e833d1ff3b1e7e0a6efff4ae2c287c9133d91b664aff99af652e08cc82e34b6",
+      "signals": []
+    },
+    {
+      "oid": "4886299270c2746268c665a1edab6c40299af849",
+      "path": "out/t1958-rebuild/runtime-recovered-sources.json",
+      "bytes": 2643,
+      "sha256": "07a220814938f16bb77c34db743e87ef450812a42ee912b82e083a0dcc04a776",
+      "signals": []
+    },
+    {
+      "oid": "2baf6ba1eb4824d4baade7844e8e8a853a8f1047",
+      "path": "runtime/bare/guest_call.S",
+      "bytes": 2262,
+      "sha256": "fd87ac2ba340f07aedf8913771b5873fd104c67c669554f8433a7ef2150ee445",
+      "signals": []
+    },
+    {
+      "oid": "a400f492b0383c908cf2d77f126bc39659e7ac38",
+      "path": "runtime/bare/guest_context.c",
+      "bytes": 1160,
+      "sha256": "c4e3ef320962f435fc2cfbeada3fdf5f78c0d874c32a2baabf49342867713c8c",
+      "signals": []
+    },
+    {
+      "oid": "bd357b0d96663f29071133d6654c564584cdd515",
+      "path": "runtime/switch/Makefile.runtime-lift",
+      "bytes": 23701,
+      "sha256": "dbdb5bdd58207a97a16c2d6d742eb78b91f19500a0fed67a8dbdd47a58df1fd5",
+      "signals": []
+    },
+    {
+      "oid": "8dcec2715ef9ae95c5390b94ab8cc9a4f885653b",
+      "path": "runtime/switch/base133.json",
+      "bytes": 15843,
+      "sha256": "248c64eb35e0fd580e9217134b2b9815f9e04b36b4d27c7268da866d436f3f44",
+      "signals": []
+    },
+    {
+      "oid": "b1f4164bcaa7345e295e9bfc4fca76ce6f7a11be",
+      "path": "runtime/switch/profiler/capture.h",
+      "bytes": 1233,
+      "sha256": "b6218d6a9dff9606ae98934b56213ff195a63dadb0e2ddc91136676672519e3e",
+      "signals": []
+    },
+    {
+      "oid": "ad75dc6922bd4970d1dbc38e4ec11aaf279f577c",
+      "path": "runtime/switch/profiler/profiler.h",
+      "bytes": 1315,
+      "sha256": "433f49f75941f0c57fe2db619c87eedca1dfdf0a81d2f6fda353eafa0bd7b882",
+      "signals": []
+    },
+    {
+      "oid": "bd78b2ab35e77efe67c81d6548ff5a48980b8c53",
+      "path": "runtime/switch/source/lift_nro_io.c",
+      "bytes": 43159,
+      "sha256": "f2b89427327878d81a1edb0d92a3274f0cc9190ea0678200ae4e19732f95d351",
+      "signals": []
+    },
+    {
+      "oid": "1fd213ae8e11880576162fc1d869f07f1279fdf7",
+      "path": "runtime/switch/source/lift_overlay.c",
+      "bytes": 23280,
+      "sha256": "5750f3b5ed8adb0d0bad38cfdbf27f04da0ac9086b651ebc7045a63f58721580",
+      "signals": []
+    },
+    {
+      "oid": "8b0b907dc930966a50c33c1bc7c464973b230737",
+      "path": "runtime/switch/source/lift_perf.c",
+      "bytes": 3283,
+      "sha256": "dcd5086ea80fc6256b8ddcd69926938586d60afbc8cc8ad49b7869e5c9ee198a",
+      "signals": []
+    },
+    {
+      "oid": "18d9cada7f2665966411879d7081e638dae8c5de",
+      "path": "runtime/switch/source/lift_session.c",
+      "bytes": 25745,
+      "sha256": "0ad9174d7871e66a172aabf5bea44a8db19c081a061c806bf5441884246b85b8",
+      "signals": []
+    },
+    {
+      "oid": "cb0fd8d0141043c2be8e7f3ed569ef4a4a1b49a7",
+      "path": "scripts/t1582/elfutil.py",
+      "bytes": 1941,
+      "sha256": "ff99ea6ce7d0c6be726e8ae8c8c4319c76fb2b1a57a90aef8d4162a6f381caff",
+      "signals": []
+    },
+    {
+      "oid": "9dc85fa6c3e1b09e9c114c2494b6c9c973ec0b20",
+      "path": "runtime/switch/source/lift_session.c",
+      "bytes": 25237,
+      "sha256": "5ab9445d8d62282e9bd33b9584c0da21537363309c4f410e1354f56e4bdabd88",
+      "signals": []
+    },
+    {
+      "oid": "361cc6485a661939c7faad481907a81e11ed6bc9",
+      "path": "runtime/switch/base133.json",
+      "bytes": 14966,
+      "sha256": "1fca522b2d474298c86bbbeb60dd2770ac82747fcf4457cb823cf3120b50b21f",
+      "signals": []
+    }
+  ],
+  "pass": true,
+  "already_published_blobs_deduplicated": 1054
+}

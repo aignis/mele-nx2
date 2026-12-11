@@ -1,0 +1,46 @@
+[
+  {
+    "name": "ceiling",
+    "command": [
+      "make",
+      "-f",
+      "Makefile.runtime-lift",
+      "-j2",
+      "GFX=1",
+      "GFX_BACKEND=replay",
+      "HEAP=1",
+      "NORING=1",
+      "DEFINES=-DLIFT_NOLOG -DME1_FAST_HLE=1",
+      "SWITCH_CORPUS_RSP=/mnt/v/masseffect/me1-sw2/out/t1-generic-spin-switch-corpus-20261123/switch-corpus.rsp",
+      "DUMP_ME1=/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1",
+      "GFX_TARGET=ME1-integration-ceiling",
+      "CEILING_SINK=1",
+      "MEMTRACE=0"
+    ],
+    "bytes": 179777592,
+    "sha256": "f098973da9993b088605aab4800767f1830abdf4fc06bebbdd0e16612e47c008",
+    "check_nro": "PASS"
+  },
+  {
+    "name": "replay",
+    "command": [
+      "make",
+      "-f",
+      "Makefile.runtime-lift",
+      "-j2",
+      "GFX=1",
+      "GFX_BACKEND=replay",
+      "HEAP=1",
+      "NORING=1",
+      "DEFINES=-DLIFT_NOLOG -DME1_FAST_HLE=1",
+      "SWITCH_CORPUS_RSP=/mnt/v/masseffect/me1-sw2/out/t1-generic-spin-switch-corpus-20261123/switch-corpus.rsp",
+      "DUMP_ME1=/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1",
+      "GFX_TARGET=ME1-integration-gfx",
+      "CEILING_SINK=0",
+      "MEMTRACE=1"
+    ],
+    "bytes": 179781688,
+    "sha256": "bc1a0e74a755660a6f924412426e5ef17b7b962c177fa55ea341786f39d5c8ac",
+    "check_nro": "PASS"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "new_identity": "1c7896dad0b65d697d19e4425eb9b9d0d0e517f1dbcdc98a417da93fc88223d5",
+  "new_identity_occurrences": 1,
+  "prior_b5_identity": "1cc56abda72074cc3cb3f49b0a77ec569235ba259d9ab75d2ed75f4f5735cfd0",
+  "prior_b5_identity_occurrences": 0,
+  "scope": "Exact final ELF contains new identity from pinned graphics sources; oldB5 identity tracked separately."
+}

@@ -1,0 +1,8 @@
+from pathlib import Path
+import subprocess,hashlib,json
+W=Path(__file__).resolve().parents[2];O=Path('/mnt/v/masseffect/me1-sw2/out/t2702/qemu');O.mkdir(exist_ok=True)
+s=(Path('/mnt/v/masseffect/me1-sw2/out/t2702/source/runtime/switch/source/lift_overlay.c')).read_text();a=s.index('static unsigned overlay_menu_count');b=s.index('void lift_overlay_init',a)
+code='#include <stdio.h>\n#include <string.h>\n#include <assert.h>\n'+s[a:b]+'''
+int main(void){char rows[12][128];for(unsigned i=0;i<12;i++)snprintf(rows[i],128,"option%u\\nsecond\\rthird",i);for(unsigned sub=0;sub<2;sub++)for(unsigned sel=0;sel<overlay_menu_count(sub);sel++){char dst[2048]="";overlay_menu_rows(dst,sizeof dst,rows,sub,sel);char expected[40];snprintf(expected,sizeof expected,"> option%u second third",sel);assert(strstr(dst,expected));unsigned lines=0;for(char*p=dst;*p;p++){assert(*p!='\\r');lines+=*p=='\\n';}assert(lines==7);}puts("PASS menu viewport");return 0;}
+'''
+(O/'menu.c').write_text(code);cmd=['aarch64-linux-gnu-gcc','-static','-O2','-Wall','-Wextra','-Werror','-DT2624_TRACE=0',str(O/'menu.c'),'-o',str(O/'menu')];subprocess.run(cmd,check=True,capture_output=True);p=subprocess.run(['qemu-aarch64-static','-cpu','max',str(O/'menu')],check=True,capture_output=True,text=True);assert p.stdout=='PASS menu viewport\n';r=dict(task='T2702',status='PASS_QEMU_DIRECTED_VIEWPORT',compile=cmd,command=['qemu-aarch64-static','-cpu','max',str(O/'menu')],stdout=p.stdout,source_sha256=hashlib.sha256(code.encode()).hexdigest(),limits='Production menu count/viewport helper extracted unchanged; not full Switch overlay/Horizon or renderer execution. T2698 differential512 cases reused, not repeated.');(O/'receipt.json').write_text(json.dumps(r,indent=2)+'\n');print(r['status'])

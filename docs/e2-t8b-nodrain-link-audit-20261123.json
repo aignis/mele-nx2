@@ -1,0 +1,1023 @@
+{
+  "no_gc_failures": [
+    {
+      "symbol": "_mesa_float_to_float16_rtne_compiler_rs_extern",
+      "section": ".text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F1613from_f32_rtne",
+      "line": "inffast.c:(.text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F1613from_f32_rtne+0x0): undefined reference to `_mesa_float_to_float16_rtne_compiler_rs_extern'"
+    },
+    {
+      "symbol": "_mesa_double_to_float16_rtne_compiler_rs_extern",
+      "section": ".text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F1613from_f64_rtne",
+      "line": "inffast.c:(.text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F1613from_f64_rtne+0x0): undefined reference to `_mesa_double_to_float16_rtne_compiler_rs_extern'"
+    },
+    {
+      "symbol": "_mesa_half_to_float_compiler_rs_extern",
+      "section": ".text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F163max",
+      "line": "inffast.c:(.text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F163max+0x24): undefined reference to `_mesa_half_to_float_compiler_rs_extern'"
+    },
+    {
+      "symbol": "_mesa_half_to_float_compiler_rs_extern",
+      "section": ".text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F163max",
+      "line": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/ld: inffast.c:(.text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F163max+0x30): undefined reference to `_mesa_half_to_float_compiler_rs_extern'"
+    },
+    {
+      "symbol": "_mesa_half_to_float_compiler_rs_extern",
+      "section": ".text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F163min",
+      "line": "inffast.c:(.text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F163min+0x24): undefined reference to `_mesa_half_to_float_compiler_rs_extern'"
+    },
+    {
+      "symbol": "_mesa_half_to_float_compiler_rs_extern",
+      "section": ".text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F163min",
+      "line": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/ld: inffast.c:(.text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F163min+0x30): undefined reference to `_mesa_half_to_float_compiler_rs_extern'"
+    },
+    {
+      "symbol": "nir_start_block_compiler_rs_extern",
+      "section": ".text._RNvMsn_NtCs4HSTP2skypx_8compiler3nirNtNtB7_8bindings17nir_function_impl11iter_blocks",
+      "line": "inffast.c:(.text._RNvMsn_NtCs4HSTP2skypx_8compiler3nirNtNtB7_8bindings17nir_function_impl11iter_blocks+0x0): undefined reference to `nir_start_block_compiler_rs_extern'"
+    },
+    {
+      "symbol": "nir_impl_last_block_compiler_rs_extern",
+      "section": ".text._RNvMsn_NtCs4HSTP2skypx_8compiler3nirNtNtB7_8bindings17nir_function_impl15iter_blocks_rev",
+      "line": "inffast.c:(.text._RNvMsn_NtCs4HSTP2skypx_8compiler3nirNtNtB7_8bindings17nir_function_impl15iter_blocks_rev+0x0): undefined reference to `nir_impl_last_block_compiler_rs_extern'"
+    },
+    {
+      "symbol": "nir_shader_get_entrypoint_compiler_rs_extern",
+      "section": ".text._RNvMsp_NtCs4HSTP2skypx_8compiler3nirNtNtB7_8bindings10nir_shader14get_entrypoint",
+      "line": "inffast.c:(.text._RNvMsp_NtCs4HSTP2skypx_8compiler3nirNtNtB7_8bindings10nir_shader14get_entrypoint+0x0): undefined reference to `nir_shader_get_entrypoint_compiler_rs_extern'"
+    },
+    {
+      "symbol": "_mesa_half_to_float_compiler_rs_extern",
+      "section": ".text._RNvXs0_NtCs4HSTP2skypx_8compiler7float16dINtNtCshYV1OW4ueTN_4core7convert4FromNtB5_3F16E4from",
+      "line": "inffast.c:(.text._RNvXs0_NtCs4HSTP2skypx_8compiler7float16dINtNtCshYV1OW4ueTN_4core7convert4FromNtB5_3F16E4from+0x4): undefined reference to `_mesa_half_to_float_compiler_rs_extern'"
+    },
+    {
+      "symbol": "_mesa_half_to_float_compiler_rs_extern",
+      "section": ".text._RNvXs1_NtCs4HSTP2skypx_8compiler7float16NtB5_3F16NtNtCshYV1OW4ueTN_4core3cmp9PartialEq2eq",
+      "line": "inffast.c:(.text._RNvXs1_NtCs4HSTP2skypx_8compiler7float16NtB5_3F16NtNtCshYV1OW4ueTN_4core3cmp9PartialEq2eq+0x10): undefined reference to `_mesa_half_to_float_compiler_rs_extern'"
+    },
+    {
+      "symbol": "_mesa_half_to_float_compiler_rs_extern",
+      "section": ".text._RNvXs1_NtCs4HSTP2skypx_8compiler7float16NtB5_3F16NtNtCshYV1OW4ueTN_4core3cmp9PartialEq2eq",
+      "line": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/ld: inffast.c:(.text._RNvXs1_NtCs4HSTP2skypx_8compiler7float16NtB5_3F16NtNtCshYV1OW4ueTN_4core3cmp9PartialEq2eq+0x1c): undefined reference to `_mesa_half_to_float_compiler_rs_extern'"
+    },
+    {
+      "symbol": "_mesa_half_to_float_compiler_rs_extern",
+      "section": ".text._RNvXs2_NtCs4HSTP2skypx_8compiler7float16NtB5_3F16NtNtCshYV1OW4ueTN_4core3cmp10PartialOrd11partial_cmp",
+      "line": "inffast.c:(.text._RNvXs2_NtCs4HSTP2skypx_8compiler7float16NtB5_3F16NtNtCshYV1OW4ueTN_4core3cmp10PartialOrd11partial_cmp+0x10): undefined reference to `_mesa_half_to_float_compiler_rs_extern'"
+    },
+    {
+      "symbol": "_mesa_half_to_float_compiler_rs_extern",
+      "section": ".text._RNvXs2_NtCs4HSTP2skypx_8compiler7float16NtB5_3F16NtNtCshYV1OW4ueTN_4core3cmp10PartialOrd11partial_cmp",
+      "line": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/ld: inffast.c:(.text._RNvXs2_NtCs4HSTP2skypx_8compiler7float16NtB5_3F16NtNtCshYV1OW4ueTN_4core3cmp10PartialOrd11partial_cmp+0x1c): undefined reference to `_mesa_half_to_float_compiler_rs_extern'"
+    },
+    {
+      "symbol": "getppid",
+      "section": ".text._RNvNtNtNtNtCsgo1xMutrm5i_3std3sys7process4unix6common7getppid",
+      "line": "inffast.c:(.text._RNvNtNtNtNtCsgo1xMutrm5i_3std3sys7process4unix6common7getppid+0x0): undefined reference to `getppid'"
+    },
+    {
+      "symbol": "pipe",
+      "section": ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys4pipe4unix4pipe",
+      "line": "inffast.c:(.text._RNvNtNtNtCsgo1xMutrm5i_3std3sys4pipe4unix4pipe+0x14): undefined reference to `pipe'"
+    },
+    {
+      "symbol": "getrandom",
+      "section": ".text._RNvXNtCsgo1xMutrm5i_3std6randomNtB2_9SystemRngNtNtCshYV1OW4ueTN_4core6random3Rng10fill_bytes",
+      "line": "inffast.c:(.text._RNvXNtCsgo1xMutrm5i_3std6randomNtB2_9SystemRngNtNtCshYV1OW4ueTN_4core6random3Rng10fill_bytes+0x2c): undefined reference to `getrandom'"
+    },
+    {
+      "symbol": "getppid",
+      "section": ".text._RNvNtNtNtCsgo1xMutrm5i_3std2os4unix7process9parent_id",
+      "line": "inffast.c:(.text._RNvNtNtNtCsgo1xMutrm5i_3std2os4unix7process9parent_id+0x0): undefined reference to `getppid'"
+    },
+    {
+      "symbol": "getrandom",
+      "section": ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys6random9getrandom10fill_bytes",
+      "line": "inffast.c:(.text._RNvNtNtNtCsgo1xMutrm5i_3std3sys6random9getrandom10fill_bytes+0x2c): undefined reference to `getrandom'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt11read_buf_at",
+      "line": "inffast.c:(.text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt11read_buf_at+0x30): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt16read_vectored_at",
+      "line": "inffast.c:(.text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt16read_vectored_at+0x3c): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt16read_vectored_at",
+      "line": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/ld: inffast.c:(.text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt16read_vectored_at+0x88): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pwrite",
+      "section": ".text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt17write_vectored_at",
+      "line": "inffast.c:(.text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt17write_vectored_at+0x3c): undefined reference to `pwrite'"
+    },
+    {
+      "symbol": "pwrite",
+      "section": ".text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt17write_vectored_at",
+      "line": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/ld: inffast.c:(.text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt17write_vectored_at+0x88): undefined reference to `pwrite'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt7read_at",
+      "line": "inffast.c:(.text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt7read_at+0x8): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pwrite",
+      "section": ".text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt8write_at",
+      "line": "inffast.c:(.text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt8write_at+0x8): undefined reference to `pwrite'"
+    },
+    {
+      "symbol": "getrandom",
+      "section": ".text._RNvNtNtCsgo1xMutrm5i_3std3sys6random19hashmap_random_keys",
+      "line": "inffast.c:(.text._RNvNtNtCsgo1xMutrm5i_3std3sys6random19hashmap_random_keys+0x2c): undefined reference to `getrandom'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RINvNtCsgo1xMutrm5i_3std2io21default_read_vectoredNCNvMNtNtNtB4_3sys2fd4unixNtBR_8FileDesc16read_vectored_at0EB4_",
+      "line": "inffast.c:(.text._RINvNtCsgo1xMutrm5i_3std2io21default_read_vectoredNCNvMNtNtNtB4_3sys2fd4unixNtBR_8FileDesc16read_vectored_at0EB4_+0x44): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RINvNtCsgo1xMutrm5i_3std2io21default_read_vectoredNCNvMNtNtNtB4_3sys2fd4unixNtBR_8FileDesc16read_vectored_at0EB4_",
+      "line": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/ld: inffast.c:(.text._RINvNtCsgo1xMutrm5i_3std2io21default_read_vectoredNCNvMNtNtNtB4_3sys2fd4unixNtBR_8FileDesc16read_vectored_at0EB4_+0x98): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pwrite",
+      "section": ".text._RINvNtCsgo1xMutrm5i_3std2io22default_write_vectoredNCNvMNtNtNtB4_3sys2fd4unixNtBS_8FileDesc17write_vectored_at0EB4_",
+      "line": "inffast.c:(.text._RINvNtCsgo1xMutrm5i_3std2io22default_write_vectoredNCNvMNtNtNtB4_3sys2fd4unixNtBS_8FileDesc17write_vectored_at0EB4_+0x44): undefined reference to `pwrite'"
+    },
+    {
+      "symbol": "pwrite",
+      "section": ".text._RINvNtCsgo1xMutrm5i_3std2io22default_write_vectoredNCNvMNtNtNtB4_3sys2fd4unixNtBS_8FileDesc17write_vectored_at0EB4_",
+      "line": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/ld: inffast.c:(.text._RINvNtCsgo1xMutrm5i_3std2io22default_write_vectoredNCNvMNtNtNtB4_3sys2fd4unixNtBS_8FileDesc17write_vectored_at0EB4_+0x98): undefined reference to `pwrite'"
+    },
+    {
+      "symbol": "chown",
+      "section": ".text._RNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix5chown0B9_",
+      "line": "std.bee015ce849ae65a-cgu.03:(.text._RNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix5chown0B9_+0x18): undefined reference to `chown'"
+    },
+    {
+      "symbol": "chroot",
+      "section": ".text._RNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6chroot0B9_",
+      "line": "std.bee015ce849ae65a-cgu.03:(.text._RNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6chroot0B9_+0x8): undefined reference to `chroot'"
+    },
+    {
+      "symbol": "lchown",
+      "section": ".text._RNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6lchown0B9_",
+      "line": "std.bee015ce849ae65a-cgu.03:(.text._RNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6lchown0B9_+0x18): undefined reference to `lchown'"
+    },
+    {
+      "symbol": "mkfifo",
+      "section": ".text._RNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6mkfifo0B9_",
+      "line": "std.bee015ce849ae65a-cgu.03:(.text._RNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6mkfifo0B9_+0x14): undefined reference to `mkfifo'"
+    },
+    {
+      "symbol": "chown",
+      "section": ".text._RNSNvYNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix5chown0INtNtNtCshYV1OW4ueTN_4core3ops8function6FnOnceTRNtNtNtBW_3ffi5c_str4CStrEE9call_once6vtableBe_",
+      "line": "std.bee015ce849ae65a-cgu.03:(.text._RNSNvYNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix5chown0INtNtNtCshYV1OW4ueTN_4core3ops8function6FnOnceTRNtNtNtBW_3ffi5c_str4CStrEE9call_once6vtableBe_+0x18): undefined reference to `chown'"
+    },
+    {
+      "symbol": "chroot",
+      "section": ".text._RNSNvYNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6chroot0INtNtNtCshYV1OW4ueTN_4core3ops8function6FnOnceTRNtNtNtBX_3ffi5c_str4CStrEE9call_once6vtableBe_",
+      "line": "std.bee015ce849ae65a-cgu.03:(.text._RNSNvYNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6chroot0INtNtNtCshYV1OW4ueTN_4core3ops8function6FnOnceTRNtNtNtBX_3ffi5c_str4CStrEE9call_once6vtableBe_+0x8): undefined reference to `chroot'"
+    },
+    {
+      "symbol": "lchown",
+      "section": ".text._RNSNvYNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6lchown0INtNtNtCshYV1OW4ueTN_4core3ops8function6FnOnceTRNtNtNtBX_3ffi5c_str4CStrEE9call_once6vtableBe_",
+      "line": "std.bee015ce849ae65a-cgu.03:(.text._RNSNvYNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6lchown0INtNtNtCshYV1OW4ueTN_4core3ops8function6FnOnceTRNtNtNtBX_3ffi5c_str4CStrEE9call_once6vtableBe_+0x18): undefined reference to `lchown'"
+    },
+    {
+      "symbol": "mkfifo",
+      "section": ".text._RNSNvYNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6mkfifo0INtNtNtCshYV1OW4ueTN_4core3ops8function6FnOnceTRNtNtNtBX_3ffi5c_str4CStrEE9call_once6vtableBe_",
+      "line": "std.bee015ce849ae65a-cgu.03:(.text._RNSNvYNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6mkfifo0INtNtNtCshYV1OW4ueTN_4core3ops8function6FnOnceTRNtNtNtBX_3ffi5c_str4CStrEE9call_once6vtableBe_+0x14): undefined reference to `mkfifo'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File11read_buf_at",
+      "line": "inffast.c:(.text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File11read_buf_at+0x30): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File16read_vectored_at",
+      "line": "inffast.c:(.text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File16read_vectored_at+0x3c): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File16read_vectored_at",
+      "line": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/ld: inffast.c:(.text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File16read_vectored_at+0x88): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pwrite",
+      "section": ".text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File17write_vectored_at",
+      "line": "inffast.c:(.text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File17write_vectored_at+0x3c): undefined reference to `pwrite'"
+    },
+    {
+      "symbol": "pwrite",
+      "section": ".text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File17write_vectored_at",
+      "line": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/ld: inffast.c:(.text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File17write_vectored_at+0x88): undefined reference to `pwrite'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File7read_at",
+      "line": "inffast.c:(.text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File7read_at+0x8): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pwrite",
+      "section": ".text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File8write_at",
+      "line": "inffast.c:(.text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File8write_at+0x8): undefined reference to `pwrite'"
+    },
+    {
+      "symbol": "chown",
+      "section": ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix5chown",
+      "line": "inffast.c:(.text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix5chown+0x78): undefined reference to `chown'"
+    },
+    {
+      "symbol": "chroot",
+      "section": ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6chroot",
+      "line": "inffast.c:(.text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6chroot+0x64): undefined reference to `chroot'"
+    },
+    {
+      "symbol": "fchown",
+      "section": ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6fchown",
+      "line": "inffast.c:(.text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6fchown+0x4): undefined reference to `fchown'"
+    },
+    {
+      "symbol": "lchown",
+      "section": ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6lchown",
+      "line": "inffast.c:(.text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6lchown+0x78): undefined reference to `lchown'"
+    },
+    {
+      "symbol": "mkfifo",
+      "section": ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6mkfifo",
+      "line": "inffast.c:(.text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6mkfifo+0x74): undefined reference to `mkfifo'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc11read_buf_at",
+      "line": "inffast.c:(.text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc11read_buf_at+0x30): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc16read_vectored_at",
+      "line": "inffast.c:(.text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc16read_vectored_at+0x3c): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc16read_vectored_at",
+      "line": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/ld: inffast.c:(.text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc16read_vectored_at+0x88): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pwrite",
+      "section": ".text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc17write_vectored_at",
+      "line": "inffast.c:(.text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc17write_vectored_at+0x3c): undefined reference to `pwrite'"
+    },
+    {
+      "symbol": "pwrite",
+      "section": ".text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc17write_vectored_at",
+      "line": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/ld: inffast.c:(.text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc17write_vectored_at+0x88): undefined reference to `pwrite'"
+    },
+    {
+      "symbol": "pread",
+      "section": ".text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc7read_at",
+      "line": "inffast.c:(.text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc7read_at+0x8): undefined reference to `pread'"
+    },
+    {
+      "symbol": "pwrite",
+      "section": ".text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc8write_at",
+      "line": "inffast.c:(.text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc8write_at+0x8): undefined reference to `pwrite'"
+    }
+  ],
+  "unique_undefined": [
+    "_mesa_double_to_float16_rtne_compiler_rs_extern",
+    "_mesa_float_to_float16_rtne_compiler_rs_extern",
+    "_mesa_half_to_float_compiler_rs_extern",
+    "chown",
+    "chroot",
+    "fchown",
+    "getppid",
+    "getrandom",
+    "lchown",
+    "mkfifo",
+    "nir_impl_last_block_compiler_rs_extern",
+    "nir_shader_get_entrypoint_compiler_rs_extern",
+    "nir_start_block_compiler_rs_extern",
+    "pipe",
+    "pread",
+    "pwrite"
+  ],
+  "failed_sections": [
+    ".text._RINvNtCsgo1xMutrm5i_3std2io21default_read_vectoredNCNvMNtNtNtB4_3sys2fd4unixNtBR_8FileDesc16read_vectored_at0EB4_",
+    ".text._RINvNtCsgo1xMutrm5i_3std2io22default_write_vectoredNCNvMNtNtNtB4_3sys2fd4unixNtBS_8FileDesc17write_vectored_at0EB4_",
+    ".text._RNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix5chown0B9_",
+    ".text._RNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6chroot0B9_",
+    ".text._RNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6lchown0B9_",
+    ".text._RNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6mkfifo0B9_",
+    ".text._RNSNvYNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix5chown0INtNtNtCshYV1OW4ueTN_4core3ops8function6FnOnceTRNtNtNtBW_3ffi5c_str4CStrEE9call_once6vtableBe_",
+    ".text._RNSNvYNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6chroot0INtNtNtCshYV1OW4ueTN_4core3ops8function6FnOnceTRNtNtNtBX_3ffi5c_str4CStrEE9call_once6vtableBe_",
+    ".text._RNSNvYNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6lchown0INtNtNtCshYV1OW4ueTN_4core3ops8function6FnOnceTRNtNtNtBX_3ffi5c_str4CStrEE9call_once6vtableBe_",
+    ".text._RNSNvYNCNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6mkfifo0INtNtNtCshYV1OW4ueTN_4core3ops8function6FnOnceTRNtNtNtBX_3ffi5c_str4CStrEE9call_once6vtableBe_",
+    ".text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F1613from_f32_rtne",
+    ".text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F1613from_f64_rtne",
+    ".text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F163max",
+    ".text._RNvMNtCs4HSTP2skypx_8compiler7float16NtB2_3F163min",
+    ".text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc11read_buf_at",
+    ".text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc16read_vectored_at",
+    ".text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc17write_vectored_at",
+    ".text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc7read_at",
+    ".text._RNvMNtNtNtCsgo1xMutrm5i_3std3sys2fd4unixNtB2_8FileDesc8write_at",
+    ".text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File11read_buf_at",
+    ".text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File16read_vectored_at",
+    ".text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File17write_vectored_at",
+    ".text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File7read_at",
+    ".text._RNvMsi_NtNtNtCsgo1xMutrm5i_3std3sys2fs4unixNtB5_4File8write_at",
+    ".text._RNvMsn_NtCs4HSTP2skypx_8compiler3nirNtNtB7_8bindings17nir_function_impl11iter_blocks",
+    ".text._RNvMsn_NtCs4HSTP2skypx_8compiler3nirNtNtB7_8bindings17nir_function_impl15iter_blocks_rev",
+    ".text._RNvMsp_NtCs4HSTP2skypx_8compiler3nirNtNtB7_8bindings10nir_shader14get_entrypoint",
+    ".text._RNvNtNtCsgo1xMutrm5i_3std3sys6random19hashmap_random_keys",
+    ".text._RNvNtNtNtCsgo1xMutrm5i_3std2os4unix7process9parent_id",
+    ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix5chown",
+    ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6chroot",
+    ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6fchown",
+    ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6lchown",
+    ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys2fs4unix6mkfifo",
+    ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys4pipe4unix4pipe",
+    ".text._RNvNtNtNtCsgo1xMutrm5i_3std3sys6random9getrandom10fill_bytes",
+    ".text._RNvNtNtNtNtCsgo1xMutrm5i_3std3sys7process4unix6common7getppid",
+    ".text._RNvXNtCsgo1xMutrm5i_3std6randomNtB2_9SystemRngNtNtCshYV1OW4ueTN_4core6random3Rng10fill_bytes",
+    ".text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt11read_buf_at",
+    ".text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt16read_vectored_at",
+    ".text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt17write_vectored_at",
+    ".text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt7read_at",
+    ".text._RNvXNtNtNtCsgo1xMutrm5i_3std2os4unix2fsNtNtB8_2fs4FileNtB2_7FileExt8write_at",
+    ".text._RNvXs0_NtCs4HSTP2skypx_8compiler7float16dINtNtCshYV1OW4ueTN_4core7convert4FromNtB5_3F16E4from",
+    ".text._RNvXs1_NtCs4HSTP2skypx_8compiler7float16NtB5_3F16NtNtCshYV1OW4ueTN_4core3cmp9PartialEq2eq",
+    ".text._RNvXs2_NtCs4HSTP2skypx_8compiler7float16NtB5_3F16NtNtCshYV1OW4ueTN_4core3cmp10PartialOrd11partial_cmp"
+  ],
+  "failed_sections_in_gc_discard_list": true,
+  "memtrace_objects_and_wrappers_absent": true,
+  "init_array_bytes": 1040,
+  "init_array_entries": 130,
+  "init_inputs": [
+    [
+      0,
+      8,
+      "libounce.a(malloc.o)"
+    ],
+    [
+      8,
+      8,
+      "crtbegin.o"
+    ],
+    [
+      16,
+      8,
+      "libshadps4_videocore_sw2.a(doc.o)"
+    ],
+    [
+      24,
+      8,
+      "libshadps4_videocore_sw2.a(GlslangToSpv.o)"
+    ],
+    [
+      32,
+      8,
+      "libshadps4_videocore_sw2.a(Scan.o)"
+    ],
+    [
+      40,
+      8,
+      "libshadps4_videocore_sw2.a(Initialize.o)"
+    ],
+    [
+      48,
+      8,
+      "libshadps4_videocore_sw2.a(backend.cpp.o)"
+    ],
+    [
+      56,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__spdlog.cpp.o)"
+    ],
+    [
+      64,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__stdout_sinks.cpp.o)"
+    ],
+    [
+      72,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__rotating_file_sink.cpp.o)"
+    ],
+    [
+      80,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__basic_file_sink.cpp.o)"
+    ],
+    [
+      88,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__base_sink.cpp.o)"
+    ],
+    [
+      96,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__async_sink.cpp.o)"
+    ],
+    [
+      104,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__ansicolor_sink.cpp.o)"
+    ],
+    [
+      112,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__pattern_formatter.cpp.o)"
+    ],
+    [
+      120,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__logger.cpp.o)"
+    ],
+    [
+      128,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__details__os_unix.cpp.o)"
+    ],
+    [
+      136,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__details__os_filesystem.cpp.o)"
+    ],
+    [
+      144,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__details__log_msg.cpp.o)"
+    ],
+    [
+      152,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__details__file_helper.cpp.o)"
+    ],
+    [
+      160,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__details__err_helper.cpp.o)"
+    ],
+    [
+      168,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__details__async_log_msg.cpp.o)"
+    ],
+    [
+      176,
+      8,
+      "libshadps4_videocore_sw2.a(externals__spdlog__src__common.cpp.o)"
+    ],
+    [
+      184,
+      8,
+      "libshadps4_videocore_sw2.a(recursive_lock.o)"
+    ],
+    [
+      192,
+      8,
+      "libshadps4_videocore_sw2.a(platform.o)"
+    ],
+    [
+      200,
+      8,
+      "libshadps4_videocore_sw2.a(io_file.o)"
+    ],
+    [
+      208,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o)"
+    ],
+    [
+      216,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o)"
+    ],
+    [
+      224,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o)"
+    ],
+    [
+      232,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o)"
+    ],
+    [
+      240,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o)"
+    ],
+    [
+      248,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o)"
+    ],
+    [
+      256,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o)"
+    ],
+    [
+      264,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o)"
+    ],
+    [
+      272,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o)"
+    ],
+    [
+      280,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o)"
+    ],
+    [
+      288,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o)"
+    ],
+    [
+      296,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv.cpp.o)"
+    ],
+    [
+      304,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o)"
+    ],
+    [
+      312,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o)"
+    ],
+    [
+      320,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o)"
+    ],
+    [
+      328,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o)"
+    ],
+    [
+      336,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o)"
+    ],
+    [
+      344,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o)"
+    ],
+    [
+      352,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o)"
+    ],
+    [
+      360,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o)"
+    ],
+    [
+      368,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o)"
+    ],
+    [
+      376,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o)"
+    ],
+    [
+      384,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__inject_clip_distance_attributes.cpp.o)"
+    ],
+    [
+      392,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o)"
+    ],
+    [
+      400,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o)"
+    ],
+    [
+      408,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__identity_removal_pass.cpp.o)"
+    ],
+    [
+      416,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o)"
+    ],
+    [
+      424,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o)"
+    ],
+    [
+      432,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__ring_access_elimination.cpp.o)"
+    ],
+    [
+      440,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o)"
+    ],
+    [
+      448,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__shader_info_collection_pass.cpp.o)"
+    ],
+    [
+      456,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__hull_shader_transform.cpp.o)"
+    ],
+    [
+      464,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__constant_propagation_pass.cpp.o)"
+    ],
+    [
+      472,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o)"
+    ],
+    [
+      480,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__dead_code_elimination_pass.cpp.o)"
+    ],
+    [
+      488,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o)"
+    ],
+    [
+      496,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o)"
+    ],
+    [
+      504,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__export.cpp.o)"
+    ],
+    [
+      512,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__scalar_alu.cpp.o)"
+    ],
+    [
+      520,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__scalar_flow.cpp.o)"
+    ],
+    [
+      528,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__translate.cpp.o)"
+    ],
+    [
+      536,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__vector_memory.cpp.o)"
+    ],
+    [
+      544,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__scalar_memory.cpp.o)"
+    ],
+    [
+      552,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__vector_alu.cpp.o)"
+    ],
+    [
+      560,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__data_share.cpp.o)"
+    ],
+    [
+      568,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__microinstruction.cpp.o)"
+    ],
+    [
+      576,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__post_order.cpp.o)"
+    ],
+    [
+      584,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__type.cpp.o)"
+    ],
+    [
+      592,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__program.cpp.o)"
+    ],
+    [
+      600,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__ir_emitter.cpp.o)"
+    ],
+    [
+      608,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__patch.cpp.o)"
+    ],
+    [
+      616,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__abstract_syntax_list.cpp.o)"
+    ],
+    [
+      624,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__basic_block.cpp.o)"
+    ],
+    [
+      632,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__value.cpp.o)"
+    ],
+    [
+      640,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__opcodes.cpp.o)"
+    ],
+    [
+      648,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__ir__attribute.cpp.o)"
+    ],
+    [
+      656,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__format.cpp.o)"
+    ],
+    [
+      664,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__copy_shader.cpp.o)"
+    ],
+    [
+      672,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__instruction.cpp.o)"
+    ],
+    [
+      680,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__structured_control_flow.cpp.o)"
+    ],
+    [
+      688,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__fetch_shader.cpp.o)"
+    ],
+    [
+      696,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__control_flow_graph.cpp.o)"
+    ],
+    [
+      704,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__decode.cpp.o)"
+    ],
+    [
+      712,
+      8,
+      "libshadps4_videocore_sw2.a(src__shader_recompiler__recompiler.cpp.o)"
+    ],
+    [
+      720,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)"
+    ],
+    [
+      728,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__buffer_cache__fault_manager.cpp.o)"
+    ],
+    [
+      736,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)"
+    ],
+    [
+      744,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__amdgpu__regs.cpp.o)"
+    ],
+    [
+      752,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__amdgpu__liverpool.cpp.o)"
+    ],
+    [
+      760,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__amdgpu__tiling.cpp.o)"
+    ],
+    [
+      768,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__amdgpu__pixel_format.cpp.o)"
+    ],
+    [
+      776,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o)"
+    ],
+    [
+      784,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_platform.cpp.o)"
+    ],
+    [
+      792,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_swapchain.cpp.o)"
+    ],
+    [
+      800,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_shader_util.cpp.o)"
+    ],
+    [
+      808,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)"
+    ],
+    [
+      816,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)"
+    ],
+    [
+      824,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__liverpool_to_vk.cpp.o)"
+    ],
+    [
+      832,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o)"
+    ],
+    [
+      840,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_common.cpp.o)"
+    ],
+    [
+      848,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_resource_pool.cpp.o)"
+    ],
+    [
+      856,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)"
+    ],
+    [
+      864,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_instance.cpp.o)"
+    ],
+    [
+      872,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o)"
+    ],
+    [
+      880,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_shader_hle.cpp.o)"
+    ],
+    [
+      888,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o)"
+    ],
+    [
+      896,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o)"
+    ],
+    [
+      904,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__texture_cache__tile_manager.cpp.o)"
+    ],
+    [
+      912,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)"
+    ],
+    [
+      920,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__texture_cache__blit_helper.cpp.o)"
+    ],
+    [
+      928,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__texture_cache__image_view.cpp.o)"
+    ],
+    [
+      936,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__texture_cache__image_info.cpp.o)"
+    ],
+    [
+      944,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__texture_cache__host_compatibility.cpp.o)"
+    ],
+    [
+      952,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__texture_cache__sampler.cpp.o)"
+    ],
+    [
+      960,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)"
+    ],
+    [
+      968,
+      8,
+      "libshadps4_videocore_sw2.a(src__video_core__cache_storage.cpp.o)"
+    ],
+    [
+      976,
+      8,
+      "libouncevk.a(vulkan.o)"
+    ],
+    [
+      984,
+      8,
+      "libstdc++.a(eh_alloc.o)"
+    ],
+    [
+      992,
+      8,
+      "libstdc++.a(eh_globals.o)"
+    ],
+    [
+      1000,
+      8,
+      "libstdc++.a(cxx11-locale-inst.o)"
+    ],
+    [
+      1008,
+      8,
+      "libstdc++.a(cxx11-wlocale-inst.o)"
+    ],
+    [
+      1016,
+      8,
+      "libstdc++.a(locale-inst.o)"
+    ],
+    [
+      1024,
+      8,
+      "libstdc++.a(mutex.o)"
+    ],
+    [
+      1032,
+      8,
+      "libstdc++.a(wlocale-inst.o)"
+    ]
+  ],
+  "init_inputs_match_no_gc": true,
+  "init_pointer_targets_executable": true,
+  "ounce_platform": 2,
+  "oun0_platform2": true,
+  "dispatch_rows": 75320,
+  "dispatch_entries_match_generated_addresses": true,
+  "dispatch_table_sha256": "586c93398d763aab233659c71d09e401b607e6cf947a2edada22c26c4d75b536"
+}

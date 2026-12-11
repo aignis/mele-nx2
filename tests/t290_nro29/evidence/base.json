@@ -1,0 +1,11 @@
+{
+  "base27": "cfa4bb1143237961b32d37e4f0fdc8530041e722",
+  "base27_tree": "3522d4caea14c8559ac0dcea70e945e0911f1d6b",
+  "integration_snapshot": "55a5ae2e9fef3bbc2f47410fc900a6fadc2c1be4",
+  "snapshot_tree": "3522d4caea14c8559ac0dcea70e945e0911f1d6b",
+  "parents": [
+    "f5e12abc7eff12d49e448d872f2f0caa66a77944",
+    "cfa4bb1143237961b32d37e4f0fdc8530041e722"
+  ],
+  "exact_tree": true
+}

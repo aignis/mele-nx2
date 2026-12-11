@@ -1,0 +1,15 @@
+{
+  "objects": {
+    "lift_audio_core.o": "44f2cf3176a2dccb72b1642ce7eaeedc5bdc5249eb015ffd1587280265a62918",
+    "lift_audio_diag.o": "d10d70e6f127e7a7161aff0bec62ab3dba829e14a61638566cad81cfedfc41b0",
+    "lift_audio_session.o": "171f0b36baf1f10bfcd934ea4b322bfc9146ff426c8726c5d66344461c26b034",
+    "lift_audio_sw2.o": "cdcc5619bcea28e783e97c6992fedc328a95d965536b3dcb29f630ba38033de4",
+    "lift_hle_io.o": "8372c67a99241e004c23c4b5308199f1e117fe8e7b6248d95132b2f118b54df0",
+    "lift_nro_io.o": "ee541ade20b7fabf7084f50d5c12ee27c4b746b9f5884f4fc9b9d0cdddb35817",
+    "lift_session.o": "fcc43861e107dc4b50f5bd54a3958f2bedd5676a792e38b81c9202dc6ae6e16c"
+  },
+  "audio_on": true,
+  "isa": "pass",
+  "identity": "fixture only",
+  "build_log": "/home/icasula/e2-oom-runtime-objects/build.log"
+}

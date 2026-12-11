@@ -1,0 +1,511 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Initial synchronous backend: callers retain FIFO ownership; no hidden frame queue.
+#ifdef T8B_SUBMIT_TEST
+#include "backend_fixture.h"
+#else
+#ifdef __SWITCH__
+#define u128 nx_u128
+#include <switch.h>
+#undef u128
+#endif
+#include <bit>
+#ifdef T8_DRAIN_TEST
+#include <thread>
+#include <chrono>
+#endif
+#include <cerrno>
+#include <cstdlib>
+#include <cstdio>
+#include <filesystem>
+#include <memory>
+#include <mutex>
+#include <optional>
+#include <vector>
+#include <unistd.h>
+#include "lift_videocore_abi.h"
+#include "t8_guest_memory.h"
+#include "common/elf_info.h"
+#include "common/logging/log.h"
+#include "common/path_util.h"
+#include "t8_cache_io.h"
+#include "t383_periodic_cache.h"
+#include "core/memory.h"
+#include "core/libraries/gnmdriver/gnmdriver_init.h"
+#include "core/libraries/videoout/driver.h"
+#include "sdl_window.h"
+#include "video_core/amdgpu/liverpool.h"
+#include "video_core/cache_storage.h"
+#include "video_core/renderer_vulkan/vk_instance.h"
+#include "video_core/renderer_vulkan/vk_rasterizer.h"
+#include "video_core/renderer_vulkan/vk_scheduler.h"
+#include "video_core/renderer_vulkan/vk_swapchain.h"
+#include <vk_mem_alloc.h>
+#include "t8_fps_hud.h"
+#include "t8_invalidation_queue.h"
+#include "t8_frame_profile.h"
+#include "t8_shutdown_guard.h"
+#if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
+void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
+#endif
+namespace {
+void require(bool ok,const char* text){if(!ok)throw std::runtime_error(text);}
+struct Registration {u64 address;Libraries::VideoOut::BufferAttributeGroup group;};
+// Reinterpret VideoOut bytes on GPU by raw-copying into an image of the declared format.
+// vkCmdCopyImage preserves bits for size-compatible color formats; blit then uses that format.
+struct PresentImage {
+ const Vulkan::Instance& instance; VkImage image{};VmaAllocation allocation{};
+ vk::Format format;u32 width,height;
+ PresentImage(const Vulkan::Instance& i,vk::Format f,u32 w,u32 h):instance(i),format(f),width(w),height(h){
+  VkImageCreateInfo ci{.sType=VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,.imageType=VK_IMAGE_TYPE_2D,.format=VkFormat(f),.extent={w,h,1},.mipLevels=1,.arrayLayers=1,.samples=VK_SAMPLE_COUNT_1_BIT,.tiling=VK_IMAGE_TILING_OPTIMAL,.usage=VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT,.sharingMode=VK_SHARING_MODE_EXCLUSIVE,.initialLayout=VK_IMAGE_LAYOUT_UNDEFINED};
+  VmaAllocationCreateInfo ai{.usage=VMA_MEMORY_USAGE_AUTO_PREFER_DEVICE};
+  require(vmaCreateImage(instance.GetAllocator(),&ci,&ai,&image,&allocation,nullptr)==VK_SUCCESS,"VideoOut image allocation failed");
+ }
+ ~PresentImage(){if(image)vmaDestroyImage(instance.GetAllocator(),image,allocation);}
+};
+// Existing diagnostic symbol; no renderer changes required in T376.
+extern "C" uint64_t t33_cached_vma(void) __attribute__((weak));
+struct HudStaging {
+ const Vulkan::Instance& instance;
+ VkBuffer buffer{};
+ VmaAllocation allocation{};
+ uint8_t* mapped=nullptr;
+ T8::FpsHud::State state{};
+ bool enabled=false;
+ uint64_t sample_ns=0, idle_ticks=0, wait_ns=0, frame_ns=0;
+ int sampled_core=-1;
+ bool idle_valid=false;
+ void sample(uint64_t now){
+  if(sample_ns && now-sample_ns<T8::FpsHud::kUpdatePeriodNs)return;
+  LiftVcProfile profile{};
+  T8::Profile::snapshots.Read(profile);
+  // GPUw is host time inside scheduler finish/wait, not GPU utilization.
+  const uint64_t waits=profile.W_finish_ns;
+  if(sample_ns){
+   auto elapsed=now-sample_ns;
+   state.gpu_percent=T8::FpsHud::Percent(waits>=wait_ns?waits-wait_ns:0,elapsed);
+   auto frames=profile.F_ns>=frame_ns?profile.F_ns-frame_ns:0;
+   auto blocked=waits>=wait_ns?waits-wait_ns:0;
+   state.cpu_percent=T8::FpsHud::Percent(frames>blocked?frames-blocked:0,elapsed);
+  }
+#ifdef __SWITCH__
+  // Idle ticks cover the caller's current core; discard migrated intervals.
+  uint64_t idle=0;
+  int core=svcGetCurrentProcessorNumber();
+  bool valid=R_SUCCEEDED(svcGetInfo(&idle,InfoType_IdleTickCount,INVALID_HANDLE,TickCountInfo_Total));
+  if(valid && idle_valid && core==sampled_core && sample_ns && idle>=idle_ticks){
+   auto elapsed=now-sample_ns;
+   auto idle_ns=armTicksToNs(idle-idle_ticks);
+   state.cpu_percent=T8::FpsHud::Percent(elapsed>idle_ns?elapsed-idle_ns:0,elapsed);
+  }
+  sampled_core=core;idle_ticks=idle;idle_valid=valid;
+#endif
+  if(t33_cached_vma){state.vma_mib=t33_cached_vma()/(1024*1024);state.vma_valid=true;}
+  sample_ns=now;wait_ns=waits;frame_ns=profile.F_ns;
+ }
+
+ explicit HudStaging(const Vulkan::Instance& i):instance(i),enabled(T8::FpsHud::IsEnabledByEnv()){
+  if(!enabled)return;
+  VkBufferCreateInfo bi{.sType=VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,.size=T8::FpsHud::kStagingBytes,.usage=VK_BUFFER_USAGE_TRANSFER_SRC_BIT,.sharingMode=VK_SHARING_MODE_EXCLUSIVE};
+  VmaAllocationCreateInfo ai{.flags=VMA_ALLOCATION_CREATE_HOST_ACCESS_SEQUENTIAL_WRITE_BIT|VMA_ALLOCATION_CREATE_MAPPED_BIT,.usage=VMA_MEMORY_USAGE_AUTO};
+  VmaAllocationInfo info{};
+  if(vmaCreateBuffer(instance.GetAllocator(),&bi,&ai,&buffer,&allocation,&info)==VK_SUCCESS && info.pMappedData){
+   mapped=static_cast<uint8_t*>(info.pMappedData);
+  }else{
+   enabled=false;
+  }
+ }
+ ~HudStaging(){if(buffer)vmaDestroyBuffer(instance.GetAllocator(),buffer,allocation);}
+ void record(vk::CommandBuffer cmd,vk::Image swap_img,vk::Extent2D extent,vk::Format fmt){
+  if(!enabled || !mapped || !buffer)return;
+  const auto now=T8::FpsHud::State::NowNs();
+  sample(now);
+  if(!state.UpdateAndRasterize(now,VkExtent2D{extent.width,extent.height},VkFormat(fmt),mapped))return;
+  if(state.rasterized)vmaFlushAllocation(instance.GetAllocator(),allocation,0,static_cast<VkDeviceSize>(state.cached_rect.w)*state.cached_rect.h*4u);
+  const vk::ImageSubresourceRange range{vk::ImageAspectFlagBits::eColor,0,1,0,1};
+  vk::ImageMemoryBarrier2 waw{.srcStageMask=vk::PipelineStageFlagBits2::eTransfer,.srcAccessMask=vk::AccessFlagBits2::eTransferWrite,.dstStageMask=vk::PipelineStageFlagBits2::eTransfer,.dstAccessMask=vk::AccessFlagBits2::eTransferWrite,.oldLayout=vk::ImageLayout::eTransferDstOptimal,.newLayout=vk::ImageLayout::eTransferDstOptimal,.image=swap_img,.subresourceRange=range};
+  cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&waw});
+  vk::BufferImageCopy region{};
+  region.bufferOffset=0;
+  region.bufferRowLength=state.cached_rect.w;
+  region.bufferImageHeight=state.cached_rect.h;
+  region.imageSubresource=vk::ImageSubresourceLayers{vk::ImageAspectFlagBits::eColor,0,0,1};
+  region.imageOffset=vk::Offset3D{int32_t(state.cached_rect.x),int32_t(state.cached_rect.y),0};
+  region.imageExtent=vk::Extent3D{state.cached_rect.w,state.cached_rect.h,1};
+  cmd.copyBufferToImage(vk::Buffer(buffer),swap_img,vk::ImageLayout::eTransferDstOptimal,region);
+ }
+};
+static vk::Format videoout_format(Libraries::VideoOut::PixelFormat f){
+ switch(f){
+ case Libraries::VideoOut::PixelFormat::A8R8G8B8Srgb:return vk::Format::eB8G8R8A8Srgb;
+ case Libraries::VideoOut::PixelFormat::A8B8G8R8Srgb:return vk::Format::eR8G8B8A8Srgb;
+ case Libraries::VideoOut::PixelFormat::A2R10G10B10:
+ case Libraries::VideoOut::PixelFormat::A2R10G10B10Srgb:return vk::Format::eA2R10G10B10UnormPack32;
+ default:throw std::invalid_argument("unsupported VideoOut format (HDR/PQ needs a color transform)");
+ }
+}
+std::atomic<uint64_t> drain_ns{};
+struct Context {
+#ifdef __SWITCH__
+ Frontend::WindowSDL window;
+#else
+ Frontend::WindowSDL& window;
+ explicit Context(Frontend::WindowSDL& w):window(w){}
+#endif
+ Libraries::VideoOut::VideoOutPort port{};
+ std::unique_ptr<Vulkan::Instance> instance;
+ std::unique_ptr<Vulkan::Scheduler> scheduler;
+ std::unique_ptr<AmdGpu::Liverpool> gpu;
+ std::unique_ptr<Vulkan::Rasterizer> rasterizer;
+ std::unique_ptr<Vulkan::Swapchain> swapchain;
+ std::array<std::optional<Registration>,Libraries::VideoOut::MaxDisplayBuffers> buffers;
+ std::unique_ptr<PresentImage> output;
+ std::unique_ptr<HudStaging> hud;
+ bool faulted=false;
+ std::unique_ptr<T8::Cache::PeriodicWriter> cache_writer;
+ size_t saved_vkpc_bytes=0; // worker-only until joined; update only on successful replacement
+ void SaveVkPc(const char* reason) noexcept {
+  const auto start=T8::Profile::Now();bool ok=false;size_t bytes=0;
+  try {
+#if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
+   const auto handle=rasterizer->GetPipelineCache().Handle();
+   const auto device=instance->GetDevice();
+   // nro32 vk_pipeline_cache.cpp creates flags=0: Vulkan internally synchronizes
+   // concurrent cache access. No API/CP mutex, Sync(), or GPU wait here.
+   // https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineCacheData.html
+   auto rc=device.getPipelineCacheData(handle,&bytes,nullptr);
+   if(rc==vk::Result::eSuccess && bytes>=32 && bytes<=T8::Cache::MaxBlob){
+    if(std::strcmp(reason,"periodic")==0 && bytes<=saved_vkpc_bytes){
+#ifndef ME1_DISABLE_SD_LOGS
+     std::fprintf(stderr,"cache_write reason=%s ok=1 bytes=%zu ms=%.3f skipped=unchanged\n",
+      reason,bytes,double(T8::Profile::Now()-start)/1e6);
+#endif
+     return;
+    }
+    // Bound allocation before extraction; do not use Hpp's vector/retry overload.
+    std::vector<unsigned char> blob(bytes);
+    rc=device.getPipelineCacheData(handle,&bytes,blob.data());
+    // INCOMPLETE: retain previous file, retry next interval.
+    if(rc==vk::Result::eSuccess && bytes>=32 && bytes<=blob.size()){
+     auto dir=Storage::DataBase::Instance().Directory();
+     if(!dir.empty()){
+      std::error_code ec;std::filesystem::create_directories(dir,ec);
+      ok=!ec && T8::Cache::Write(dir/"vkpc.bin",blob.data(),bytes);
+      if(ok)saved_vkpc_bytes=bytes;
+     }
+    }
+   }
+#endif
+  }catch(...){/* failed extraction/replacement keeps the previous cache */}
+#ifndef ME1_DISABLE_SD_LOGS
+  std::fprintf(stderr,"cache_write reason=%s ok=%u bytes=%zu ms=%.3f\n",reason,unsigned(ok),bytes,
+   double(T8::Profile::Now()-start)/1e6);
+#endif
+ }
+ void StartCacheWriter(){
+#if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
+  cache_writer=std::make_unique<T8::Cache::PeriodicWriter>(std::chrono::seconds(60),[]{
+#ifdef __SWITCH__
+   auto rc=svcSetThreadPriority(CUR_THREAD_HANDLE,0x3b);
+   std::fprintf(stderr,"cache_worker priority=59 result=%u\n",unsigned(rc));
+#endif
+  },[this]{SaveVkPc("periodic");});
+#endif
+ }
+ void StopCacheWriter(){if(cache_writer){cache_writer->Stop();cache_writer.reset();}}
+
+ void drain(){
+  T8::Profile::Scope drain_timer{drain_ns};
+  if(gpu){gpu->SubmitDone();
+#ifdef T8_DRAIN_TEST
+   std::optional<std::jthread> concurrent_done;
+   if(std::getenv("T8_CONCURRENT_SUBMIT_DONE")) concurrent_done.emplace([p=gpu.get()]{std::this_thread::sleep_for(std::chrono::milliseconds(5));p->SubmitDone();});
+#endif
+   gpu->WaitGpuIdle();
+#ifdef T8_DRAIN_TEST
+   if(concurrent_done) concurrent_done->join();
+   if(gpu->DrainEarlyForTest()){std::fprintf(stderr,"T8_DRAIN_EARLY_RETURN\n");throw std::runtime_error("CP tail still active after WaitGpuIdle");}
+#endif
+  }if(rasterizer)rasterizer->Finish();
+  if(instance){std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};try { const auto result=instance->GetDevice().waitIdle(); if(result!=vk::Result::eSuccess){faulted=true;throw std::runtime_error("GPU device drain failed");} } catch(...){faulted=true;throw;}}
+#if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
+  std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
+#endif
+ }
+ ~Context(){StopCacheWriter();gpu.reset();hud.reset();output.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
+};
+T8::InvalidationQueue invalidations;
+std::atomic<uint64_t> api_fail{},api_wait{};
+uint64_t last_flip_ns=0;
+struct ApiLock {
+ std::unique_lock<std::mutex> lock;
+ explicit ApiLock(std::mutex& mutex):lock(mutex,std::defer_lock){
+  if(lock.try_lock())return;
+  const auto t=T8::Profile::Now();api_fail.fetch_add(1,std::memory_order_relaxed);
+  lock.lock();api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
+ }
+};
+std::mutex api_mutex;
+std::unique_ptr<Context> context;
+void log_error(const char* op,const char* error){std::fprintf(stderr,"T8B_ERROR %s: %s\n",op,error);Common::Log::Flush();std::fflush(stderr);}
+bool range(u64 addr,u64 size){
+#ifdef __SWITCH__
+ return addr>=Core::MemoryManager::ManagedMinimum && addr<=T8::guest_size && size<=T8::guest_size-addr;
+#else
+ return Core::Memory::Instance()->IsValidMapping(addr,size);
+#endif
+}
+Context& active(){require(context && !context->faulted,"backend absent or faulted");return *context;}
+template<class F> int invoke(const char* operation,F&& function){
+ char message[256]{};
+ {ApiLock lock(api_mutex);
+  try {function();return 0;}catch(const std::exception& error){std::snprintf(message,sizeof(message),"%s",error.what());}
+ }
+ T8::Profile::snapshots.Error(operation,message);return -EIO;
+}
+void clear_arena(){
+#ifdef __SWITCH__
+ T8::mapped.clear();T8::captured.clear();T8::guest_base=nullptr;T8::guest_size=0;
+#endif
+ Core::Memory::Instance()->SetRasterizer(nullptr);
+}
+// GPU conversion is format-driven, never a CPU R/B swap or per-capture fixup.
+static PresentImage& prepare_output(Context& c,VideoCore::Image& image,vk::Format format){
+ require(image.info.num_bits==32 && image.info.num_samples==1,"VideoOut transfer requires a 32-bit single-sample image");
+ auto w=image.info.size.width,h=image.info.size.height;
+ if(!c.output || c.output->width!=w || c.output->height!=h || c.output->format!=format)c.output=std::make_unique<PresentImage>(*c.instance,format,w,h);
+ auto& output=*c.output;auto& scheduler=*c.scheduler;scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
+ image.Transit(vk::ImageLayout::eTransferSrcOptimal,vk::AccessFlagBits2::eTransferRead,{},cmd);
+ const vk::ImageSubresourceRange range{vk::ImageAspectFlagBits::eColor,0,1,0,1};
+ vk::ImageMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eNone,.dstStageMask=vk::PipelineStageFlagBits2::eTransfer,.dstAccessMask=vk::AccessFlagBits2::eTransferWrite,.oldLayout=vk::ImageLayout::eUndefined,.newLayout=vk::ImageLayout::eTransferDstOptimal,.image=vk::Image(output.image),.subresourceRange=range};
+ cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
+ vk::ImageCopy copy{.srcSubresource={vk::ImageAspectFlagBits::eColor,0,0,1},.dstSubresource={vk::ImageAspectFlagBits::eColor,0,0,1},.extent={w,h,1}};
+ cmd.copyImage(image.GetImage(),vk::ImageLayout::eTransferSrcOptimal,vk::Image(output.image),vk::ImageLayout::eTransferDstOptimal,copy);
+ barrier.srcStageMask=vk::PipelineStageFlagBits2::eTransfer;barrier.srcAccessMask=vk::AccessFlagBits2::eTransferWrite;barrier.dstAccessMask=vk::AccessFlagBits2::eTransferRead;barrier.oldLayout=vk::ImageLayout::eTransferDstOptimal;barrier.newLayout=vk::ImageLayout::eTransferSrcOptimal;
+ cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});return output;
+}
+// Inherited SendCommand<true> may allocate a command queue node. Do not claim
+// this channel is allocation-free: exceptions fault the context and teardown drains.
+static void run_on_gpu(Context& c,auto&& fn){
+ std::exception_ptr ep;
+ c.gpu->SendCommand<true>([&]{try{fn();}catch(...){ep=std::current_exception();}});
+ if(ep)std::rethrow_exception(ep);
+}
+static void apply_invalidations(Context& c,bool close=false){
+ auto batch=invalidations.Take(close);
+ if(batch.failed){c.faulted=true;throw std::runtime_error("invalidation outside arena backing");}
+ if(!batch.count)return;
+ try { run_on_gpu(c,[&]{
+  for(size_t i=0;i<batch.count;i++){
+   const auto& r=batch.ranges[i];
+   if(!range(r.begin,r.end-r.begin)){c.faulted=true;throw std::runtime_error("queued invalidation outside arena backing");}
+   c.rasterizer->InvalidateMemory(r.begin,r.end-r.begin);
+  }
+  c.rasterizer->GetDirtyScanner().NotifyExternalChange();
+ }); } catch(...) { c.faulted=true; throw; }
+}
+static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display){
+ require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
+ const auto& r=*c.buffers[index];
+ PresentImage* out_ptr=nullptr;
+ run_on_gpu(c,[&]{
+  VideoCore::TextureCache::ImageDesc desc(r.group,r.address);auto& cache=c.rasterizer->GetTextureCache();auto id=cache.FindImage(desc);cache.UpdateImage(id);auto& image=cache.GetImage(id);
+  auto& out=prepare_output(c,image,videoout_format(r.group.attrib.pixel_format));auto& scheduler=*c.scheduler;
+  out_ptr=&out;
+#ifdef T8B_NATIVE_DIAGNOSTICS
+  std::fprintf(stderr,"T8_DRAIN_IMAGE op=%s image_id=%u uid=%llu guest=%llx src_fmt=%u out_fmt=%u image=%llx cmdbuf=%llx\n",diagnostic,id.index,(unsigned long long)image.image_uid,(unsigned long long)r.address,unsigned(image.info.pixel_format),unsigned(out.format),(unsigned long long)std::bit_cast<uint64_t>(VkImage(image.GetImage())),(unsigned long long)std::bit_cast<uint64_t>(VkCommandBuffer(scheduler.CommandBuffer())));
+#endif
+#if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
+  native_readback(*c.instance,scheduler,vk::Image(out.image),out.format,out.width,out.height,r.address,image.info.guest_size,diagnostic);
+#endif
+ });
+ if(!display)return;
+ auto& out=*out_ptr;
+ auto& swapchain=*c.swapchain;require(swapchain.AcquireNextImage(),"swapchain acquisition failed");
+ run_on_gpu(c,[&]{
+  auto& scheduler=*c.scheduler;scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
+  const vk::ImageSubresourceRange range{vk::ImageAspectFlagBits::eColor,0,1,0,1};
+  vk::ImageMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eNone,.dstStageMask=vk::PipelineStageFlagBits2::eTransfer,.dstAccessMask=vk::AccessFlagBits2::eTransferWrite,.oldLayout=vk::ImageLayout::eUndefined,.newLayout=vk::ImageLayout::eTransferDstOptimal,.image=swapchain.Image(),.subresourceRange=range};
+  cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
+  const auto dst=swapchain.GetExtent();
+  vk::ImageBlit blit{};blit.srcSubresource={vk::ImageAspectFlagBits::eColor,0,0,1};blit.dstSubresource=blit.srcSubresource;blit.srcOffsets[1]=vk::Offset3D{int(out.width),int(out.height),1};blit.dstOffsets[1]=vk::Offset3D{int(dst.width),int(dst.height),1};
+  cmd.blitImage(vk::Image(out.image),vk::ImageLayout::eTransferSrcOptimal,swapchain.Image(),vk::ImageLayout::eTransferDstOptimal,blit,vk::Filter::eLinear);
+  if(!c.hud)c.hud=std::make_unique<HudStaging>(*c.instance);
+  c.hud->record(cmd,swapchain.Image(),dst,swapchain.GetSurfaceFormat().format);
+  barrier.srcStageMask=vk::PipelineStageFlagBits2::eTransfer;barrier.srcAccessMask=vk::AccessFlagBits2::eTransferWrite;barrier.dstStageMask=vk::PipelineStageFlagBits2::eNone;barrier.dstAccessMask={};barrier.oldLayout=vk::ImageLayout::eTransferDstOptimal;barrier.newLayout=vk::ImageLayout::ePresentSrcKHR;
+  cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
+  Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);scheduler.Flush(submit);scheduler.Finish();
+ });
+ {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
+}
+} // namespace
+extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,void* guest_base,size_t guest_size){
+ ApiLock lock(api_mutex);
+ if(context)return -EBUSY;
+ if(!native_window || !width || !height || guest_size<=0x400000 || guest_size>0x100000000ULL || (reinterpret_cast<uintptr_t>(guest_base)&0xffff) || (guest_size&0xffff))return -EINVAL;
+#ifdef __SWITCH__
+ if(!guest_base)return -EINVAL;
+#endif
+ try {
+#ifdef __SWITCH__
+  std::filesystem::create_directories("sdmc:/me1/t8-cache");Common::Log::Setup("t8b");
+  T8::guest_base=static_cast<u8*>(guest_base);T8::guest_size=guest_size;
+  // Initial ABI exposes contiguous arena BACKING, not a live guest mapping table.
+  T8::mapped={{Core::MemoryManager::ManagedMinimum,guest_size}};T8::captured.clear();
+#else
+  // PC replay uses T5's real identity-mapped MemoryManager, already created by caller.
+  require(!guest_base,"native replay requires identity guest addresses");
+#endif
+#ifdef __SWITCH__
+  Common::PSFAttributes attributes{};attributes.raw=545259552;
+  Common::ElfInfo::Instance().InitializeForReplay(0x08008011,0x08008000,attributes,"CUSA19500","Mass Effect","01.00");
+  auto next=std::make_unique<Context>();next->window.width=width;next->window.height=height;next->window.nwindow=static_cast<NWindow*>(native_window);
+#else
+  auto next=std::make_unique<Context>(*static_cast<Frontend::WindowSDL*>(native_window));
+#endif
+  next->gpu=std::make_unique<AmdGpu::Liverpool>();next->gpu->ReserveCopyBufferSpace();next->gpu->SetVoPort(&next->port);
+  next->instance=std::make_unique<Vulkan::Instance>(next->window,0,false,false);
+  {
+   const auto physical=next->instance->GetPhysicalDevice();
+   const auto props=physical.getProperties();
+   const auto families=physical.getQueueFamilyProperties();
+   const auto family=next->instance->GetGraphicsQueueFamilyIndex();
+   const auto bits=families.at(family).timestampValidBits;
+   std::fprintf(stderr,"T171_GPU_TIMING vendor=%u device=%u driver=%u queue=%u valid_bits=%u period_ns=%.9g supported=%u\n",
+    props.vendorID,props.deviceID,props.driverVersion,family,bits,props.limits.timestampPeriod,
+    bits && props.limits.timestampPeriod>0);
+  }
+  next->scheduler=std::make_unique<Vulkan::Scheduler>(*next->instance);
+  next->rasterizer=std::make_unique<Vulkan::Rasterizer>(*next->instance,*next->scheduler,next->gpu.get());
+  next->swapchain=std::make_unique<Vulkan::Swapchain>(*next->instance,next->window);
+#ifdef __SWITCH__
+  next->rasterizer->MapMemory(Core::MemoryManager::ManagedMinimum,guest_size-Core::MemoryManager::ManagedMinimum);
+#endif
+  next->gpu->SubmitGfx(Libraries::GnmDriver::InitSequence350,{});next->drain();
+  next->StartCacheWriter();
+  context=std::move(next);
+#ifdef __SWITCH__
+  invalidations.Open(Core::MemoryManager::ManagedMinimum,guest_size);
+#else
+  invalidations.Open(0,UINT64_MAX);
+#endif
+  T8::Profile::snapshots.Reset();
+  last_flip_ns=0;std::fprintf(stderr,"T8B_INIT arena_backing=%zu synchronous=1 InitSequence350=complete\n",guest_size);return 0;
+ }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
+}
+extern "C" int lift_vc_register_buffers(uint32_t start,uint32_t count,const uint64_t* addresses,const LiftVcBufferAttr* attr){
+ if(!count || !addresses || !attr || start>=Libraries::VideoOut::MaxDisplayBuffers || count>Libraries::VideoOut::MaxDisplayBuffers-start || !attr->width || !attr->height || attr->pitch<attr->width)return -EINVAL;
+ return invoke("register_buffers",[&]{auto& c=active();std::vector<Registration> pending;pending.reserve(count);
+  for(u32 i=0;i<count;++i){Registration r{};r.address=addresses[i];r.group.is_occupied=true;
+   r.group.attrib.pixel_format=Libraries::VideoOut::PixelFormat(attr->pixel_format);r.group.attrib.tiling_mode=Libraries::VideoOut::TilingMode(attr->tiling_mode);
+   r.group.attrib.width=attr->width;r.group.attrib.height=attr->height;r.group.attrib.pitch_in_pixel=attr->pitch;
+   (void)videoout_format(r.group.attrib.pixel_format);
+   VideoCore::TextureCache::ImageDesc desc(r.group,r.address);require(range(r.address,desc.info.guest_size),"registered image outside arena backing");pending.push_back(r);}
+  for(u32 i=0;i<count;++i)c.buffers[start+i]=pending[i];
+ });
+}
+#endif // T8B_SUBMIT_TEST: the real entry point below is shared with the host fixture.
+extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftVcSpan* ccbs,uint32_t nc){
+ // Arrays retain original indices, including empty CCB descriptors. Never zip compacted lists.
+ return invoke("submit_gfx",[&]{
+  if((nd && !dcbs) || (nc && !ccbs) || (nc && nc!=nd))throw std::invalid_argument("DCB array required; optional CCB array must retain every DCB index");
+  auto& c=active();
+#ifndef T8B_SUBMIT_TEST
+  apply_invalidations(c);
+#endif
+  std::vector<std::vector<u32>> dcb(nd),ccb(nc);
+  auto copy=[&](const LiftVcSpan& span,std::vector<u32>& dst,u32 index,bool constant){
+   auto fail=[&](const char* message){throw std::invalid_argument(std::string(constant?"CCB[":"DCB[")+std::to_string(index)+"] "+message);};
+   // f952 gnmdriver.cpp rejects every zero-length DCB, but permits zero-length CCBs.
+   if(!span.dwords){if(constant)return;fail("Submitting a null DCB");}
+   if(span.dwords>0xfffff)fail("size exceeds upstream 0x3ffffc-byte limit");
+   if(!span.words || (reinterpret_cast<uintptr_t>(span.words)&3) || !range(span.guest_addr,u64(span.dwords)*4))fail("invalid PM4 span");
+   dst.assign(span.words,span.words+span.dwords);
+  };
+  // Validate and own EVERY index before the first SubmitGfx: errors cannot partially submit.
+  for(u32 i=0;i<nd;++i){copy(dcbs[i],dcb[i],i,false);if(nc)copy(ccbs[i],ccb[i],i,true);}
+  for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});c.drain();}
+#if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
+  if(const char* probe=std::getenv("T8B_SUBMIT_PROBE"))output_buffer(c,u32(std::stoul(probe)),"submit",false);
+#endif
+ });
+}
+#ifndef T8B_SUBMIT_TEST
+extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
+ return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.drain();
+  output_buffer(c,index,"present",true);
+  VideoCore::DirtyScanner::Counters dc{};
+  run_on_gpu(c,[&]{dc=c.rasterizer->GetDirtyScanner().TakeFlipCounters();});
+  const auto now=T8::Profile::Now();
+  const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
+  T8::Profile::snapshots.Publish(LiftVcProfile{1,f,T8::Profile::cp.exchange(0),
+   T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),drain_ns.exchange(0),
+   T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),
+   dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned});
+ });
+}
+extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
+ // External guest/HLE producer only: renderer CP callbacks do not call this ABI.
+ // Full queue is backpressure. NEVER acquire api_mutex while holding queue.mutex.
+ const auto result=invalidations.Push(address,size);
+ if(result.state!=T8::InvalidationQueue::State::Full)return;
+ (void)invoke("invalidate_overflow",[&]{
+  if(!invalidations.Current(result.session))return; // old session already torn down
+  auto& c=active();
+  apply_invalidations(c);
+  // Incoming range was validated under the same session's queue lock, but not queued.
+  // Apply it directly so other producers cannot refill our freed slot first.
+  try {run_on_gpu(c,[&]{
+   require(range(address,size),"overflow invalidation outside arena backing");
+   c.rasterizer->InvalidateMemory(address,size);
+   c.rasterizer->GetDirtyScanner().NotifyExternalChange();
+  });}catch(...){c.faulted=true;throw;}
+ });
+}
+extern "C" int lift_vc_profile_error_snapshot(LiftVcProfileError* out){
+ return out && T8::Profile::snapshots.ReadError(*out);
+}
+extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
+ return out && T8::Profile::snapshots.Read(*out);
+}
+
+extern "C" void lift_vc_shutdown_set_fatal_sink(LiftVcShutdownFatalSink sink,void* ctx){T8::Profile::snapshots.SetFatalSink(sink,ctx);}
+extern "C" int lift_vc_shutdown_snapshot(LiftVcShutdownStatus* out){return out&&T8::Profile::snapshots.ReadShutdown(*out);}
+extern "C" void lift_vc_shutdown(){
+ LiftVcShutdownStatus shutdown{};
+ {ApiLock lock(api_mutex);
+ if(context){
+  context->StopCacheWriter(); // join before drain/abandonment/cache/device teardown
+  shutdown=T8::PrepareShutdown([&]{apply_invalidations(*context,true);},[&]{
+   context->drain();
+   require(context->instance->GetDevice().waitIdle()==vk::Result::eSuccess,"shutdown device idle failed");
+  });
+  if(!shutdown.drain_completed){
+   // No idle guarantee: never run destructors over possibly live CP/GPU resources.
+   shutdown.resources_abandoned=1;(void)context.release();
+  }
+  T8::Profile::snapshots.SetShutdown(shutdown);
+  if(shutdown.drain_completed) try{
+#ifdef T8_DRAIN_TEST
+   if(std::getenv("T8_SHUTDOWN_WAIT_TEST")){context->gpu->CancelAndWaitForTest();std::fprintf(stderr,"T8_DRAIN_STOP_WAIT_OK\n");}
+#endif
+   if(context->rasterizer){
+    context->rasterizer->GetPipelineCache().Sync();
+    context->SaveVkPc("shutdown");
+   }
+  }
+  catch(const std::exception& error){log_error("shutdown",error.what());}
+  if(shutdown.drain_completed) {context.reset();T8::Cache::Report();}
+ }
+ if(!shutdown.resources_abandoned) clear_arena();
+ } // release API before persistence/fatal exit
+ if(shutdown.resources_abandoned){
+  try{T8::Profile::snapshots.PersistFatal(shutdown);}catch(...){/* persistence failure cannot cancel fatal exit */}
+  std::abort(); // process exit, no C++ teardown; OS reclaims abandoned resources
+ }
+ Common::Log::Flush();std::fflush(nullptr);
+#if defined(__SWITCH__) && !defined(ME1_DISABLE_SD_LOGS)
+ if(FILE* log=std::fopen("sdmc:/me1/t8-upstream.log","a")){if(::fsync(fileno(log))!=0)std::fprintf(stderr,"T8B_ERROR shutdown log fsync failed\n");std::fclose(log);}
+#endif
+}
+
+#endif // !T8B_SUBMIT_TEST

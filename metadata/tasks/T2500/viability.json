@@ -1,0 +1,227 @@
+{
+  "task": "T2500",
+  "status": "INCOMPATIBLE_EXISTING_THOR_CPU_ROUTE",
+  "artifacts": [
+    {
+      "path": "out/t2438-f4-thor/thor.elf",
+      "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2",
+      "backend_symbols": {
+        "ApiFifo": false,
+        "CapturedSubmit": false,
+        "lift_render_set_sink": false,
+        "bridge_sink": false,
+        "lift_vc_init": false,
+        "lift_vc_submit": false
+      },
+      "shim_symbols": [
+        "me1_gnm_dispatch",
+        "_shim_sceVideoOutSubmitFlip",
+        "vo_flips"
+      ]
+    },
+    {
+      "path": "out/t2495-compose22/thor/thor.elf",
+      "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2",
+      "backend_symbols": {
+        "ApiFifo": false,
+        "CapturedSubmit": false,
+        "lift_render_set_sink": false,
+        "bridge_sink": false,
+        "lift_vc_init": false,
+        "lift_vc_submit": false
+      },
+      "shim_symbols": [
+        "me1_gnm_dispatch",
+        "_shim_sceVideoOutSubmitFlip",
+        "vo_flips"
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "path": "out\\t2256-f3-complete\\thor-manifest.json",
+      "sha256": "325e93b6f44412c7b7b8ac15f43e5e16a188e5521ed48301d780c1bb9cb9a87b",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2273-jump-metadata\\thor-manifest.json",
+      "sha256": "0e3d42c29726fee4bc82461e209ce2f4fc0b06f96d118db453555ea40191b562",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2305-f3-semantic\\thor-manifest.json",
+      "sha256": "0e3d42c29726fee4bc82461e209ce2f4fc0b06f96d118db453555ea40191b562",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2310-f3-thor2\\thor-manifest.json",
+      "sha256": "0e3d42c29726fee4bc82461e209ce2f4fc0b06f96d118db453555ea40191b562",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2328-af-variant\\thor-manifest.json",
+      "sha256": "0e114c876fcd6e896ee95561576a0f73381e4cd1c617c73b1c5cad500ac3a731",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2352-f4-ready\\identity.json",
+      "sha256": "184da0b9c5509634e4a7e25edcfde3867fba9264a8b0834dff076946af5639ba",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2352-f4-recipe-wsl\\identity.json",
+      "sha256": "7b991b535ddc664c9da1f5e6b5393e585962a3865c99b9f4c813162a44ebc244",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2354-link-ready\\identity.json",
+      "sha256": "7ed20591ab498c70461de27bb2523f007e628f6f0c18d1d992af8c1b81f268cb",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2385-f4-thor\\identity.json",
+      "sha256": "a9a679864b14203c16269a793ed27af6e00596c05e7f15962110e2f2e89c91d7",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2385-f4-thor\\thor-manifest.json",
+      "sha256": "363636fb2d4bc74410a23694aabe773a04fb6bec94d8f6b075a659c0f566b8d4",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2385-recipe-test\\identity.json",
+      "sha256": "6995acd3c2c34a148dd90cbe8ea12e382d7d62ce5797c66c9342d07e5865d49f",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2396-linux42\\identity.json",
+      "sha256": "8a79853b45f043b734a156d815811cd45aea300ae9d4808e636a61182666e201",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2396-linux42\\thor-manifest.json",
+      "sha256": "aa84a11afa504b896f933c8c8890ba7721203a90d5a0dc917ca4bcd3fe50e987",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2406\\thor-manifest.json",
+      "sha256": "a39ae073430fee63bd7901e41de61eed4dfb81f1f0d6a7ea0a7dd8db30bc7bf6",
+      "inputs": 514,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2409-fp\\thor-manifest.json",
+      "sha256": "b06c59575bde401927cfbd922cc0138fdccafb9d49306fe1c08ca1cf5f7c150d",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2414-f4-thor\\identity.json",
+      "sha256": "14b4a02c0719af8eb05fd682fa12641181796ad70a40d15aba6af7ddadf01ed8",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2414-f4-thor\\thor-manifest.json",
+      "sha256": "9dffe94dd6b547b55785e432a316597c1448791e00f5336bbcfdcb06b197cbca",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2425-f4-thor\\identity.json",
+      "sha256": "8ecdcb2a474481ad0daebe3f88521655bb2794647a050d5e06e9d21274bc53d6",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2425-f4-thor\\thor-manifest.json",
+      "sha256": "89676d4d97ddb410149673d4fa9a669c9915e968e0cc5f9675e9ed57dc64c4d0",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2434\\thor-manifest.json",
+      "sha256": "962509d3ff4de11c56ed5d928b735cb16c88f89cedb4a1087b0c7ee45854385c",
+      "inputs": 514,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2438-f4-thor\\identity.json",
+      "sha256": "b4fddfcc8647e7acb9f40638cc23d34bdc36d5f0e4ed529692ef87b75747a375",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2438-f4-thor\\thor-manifest.json",
+      "sha256": "c339b8ce6c2d6cc5177990e3c7dbb262530dfb2b19a13ed009fabf261e94a554",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2453\\thor-manifest.json",
+      "sha256": "8c216e18e2f79149b4f7a1ccf139087f75337816e31613c3887275dc9773d2d8",
+      "inputs": 514,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2457-combined-stress\\thor-manifest.json",
+      "sha256": "e47bcfc4a3ec1a0ba92f6d2919639360d5d149e8719bca087ce384db26b1fd59",
+      "inputs": 515,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2473-f5-preparation\\thor\\identity.json",
+      "sha256": "e79e1face0ec8cef08d3cdc2f50b11e93c1d50b432f46eeaf45272c424ac2b12",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2478-semaphore-substep\\thor\\identity.json",
+      "sha256": "29feb5fb3fd176f89f71b76d053c7bc6d3fdf3cb58317bfd3e4a03513c2c4e5b",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2494-compose22\\thor\\identity.json",
+      "sha256": "adc936ffdec0fcbbdbc85043fa5371e91d521f3d3b2c6135c79a761ae3adc460",
+      "inputs": 513,
+      "renderer_inputs": []
+    },
+    {
+      "path": "out\\t2495-compose22\\thor\\identity.json",
+      "sha256": "015dcb6b70dfb53a7d0e5cc2005b7dba46fdb8c8f3bf7d55b4b70e00c37f4b8c",
+      "inputs": 513,
+      "renderer_inputs": []
+    }
+  ],
+  "renderer_routes": [],
+  "device_executed": false,
+  "production_changed": false,
+  "protocol": {
+    "map": "MapNOR01",
+    "stabilization_seconds": 30,
+    "windows": 3,
+    "window_seconds": 60,
+    "executed": false
+  },
+  "reason": "F4 and T2495 Thor binaries are identical and contain no backend/FIFO/sink symbols. GNM and SubmitFlip shims are CPU-path witnesses only.",
+  "limits": [
+    "Inventory covers canonical out top-level and thor subdirectory manifests/identities, not unrecorded external builds.",
+    "No renderer port, compilation, bank rerun or device measurement performed.",
+    "No SubmitFlip throughput, CPU/frame delta or TID/ticket overlap can be attributed to 2.2 through this route.",
+    "b845b79d remains the final T2486 evidence delivery."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "task": "T2772",
+  "base": "F4-V1+T2592",
+  "candidate_parity": false,
+  "candidate_semaphore": false,
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2737/off/thor.elf",
+    "sha256": "93612fdbcd48ee86b62c82464d87c84f8daa37ae6033d4a65ed0229440854921",
+    "bytes": 168353624
+  },
+  "map_sha256": "629ca5e27812db317f52fda1f132839d9b7136a606b76567bceeb5e1e7644497",
+  "native_symbols_sha256": "ec2de854a2dba368021c35a84ffd6fb4f532ed97931617140ed7697e45277c69",
+  "scope": "Main PID/TID self instruction PC, cpu-clock:u 99Hz 185s; renderer not linked; diagnostics OFF; typed Normandy stationary"
+}

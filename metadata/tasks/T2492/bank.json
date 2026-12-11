@@ -1,0 +1,110 @@
+{
+  "task": "T2492",
+  "status": "PASS",
+  "rows": [
+    {
+      "mode": "good",
+      "events": 99,
+      "errors": [],
+      "expected_result": "ACCEPT",
+      "runtime_rc": 0
+    },
+    {
+      "mode": "early_d",
+      "events": 100,
+      "errors": [
+        "14:early guest overwrite batch=1 resource=1",
+        "16:borrowed bytes changed batch=1 resource=1",
+        "16:read before required invalidation batch=1 resource=1"
+      ],
+      "expected_result": "REJECT",
+      "runtime_rc": 0
+    },
+    {
+      "mode": "early_c",
+      "events": 100,
+      "errors": [
+        "14:early guest overwrite batch=1 resource=3",
+        "15:borrowed bytes changed batch=1 resource=3",
+        "15:read before required invalidation batch=1 resource=3",
+        "31:read before required invalidation batch=4 resource=3"
+      ],
+      "expected_result": "REJECT",
+      "runtime_rc": 0
+    },
+    {
+      "mode": "overtake",
+      "events": 98,
+      "errors": [
+        "14:frontier overtake batch=1 resource=1"
+      ],
+      "expected_result": "REJECT",
+      "runtime_rc": 0
+    },
+    {
+      "mode": "missing_invalidation",
+      "events": 98,
+      "errors": [
+        "14:read before required invalidation batch=1 resource=1"
+      ],
+      "expected_result": "REJECT",
+      "runtime_rc": 0
+    },
+    {
+      "mode": "late_inv",
+      "events": 99,
+      "errors": [
+        "30:read before required invalidation batch=4 resource=1"
+      ],
+      "expected_result": "REJECT",
+      "runtime_rc": 0
+    }
+  ],
+  "compile_command": [
+    "clang++-19",
+    "-std=c++23",
+    "-O1",
+    "-g",
+    "-pthread",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-I{ROOT}/renderer/base133/layers/01",
+    "/tmp/me1-build/t2492/frontier.cpp",
+    "-o",
+    "/tmp/me1-build/t2492/frontier"
+  ],
+  "source_sha256": {
+    "scripts/t2004/worker_bank.py": "4745e2137f848a0d72ef0ee57ab14e1f10899e1573a99220c6bdda92f90ef044",
+    "scripts/t2484/frontier.py": "474465fe768fc8673ad21a50e2202e8b718cb1009c0904a8a9b537da27852c3d",
+    "scripts/t2484/frontier_check.py": "aac128e0cde504e4d5cdfceff49fa96e6929c3090f7455227ebdde7debefeda5",
+    "renderer/base133/layers/09/liverpool.cpp": "ac43c5ada6d8404ffecb915668b5af99324c8b47b79c32f868305c25fb4f9aa0",
+    "renderer/base133/base/video_core/amdgpu/liverpool.h": "0883dcc3d30b24b76299c4c93812bd46e14ff3a1d8a8035ebdb7e87179797026",
+    "renderer/base133/layers/01/t2004_owned_submit.h": "f8b94c5f505ed38301fc6171c4754c53ce058d7378f4171cedc064341ecf9fef",
+    "renderer/base133/layers/01/t8_invalidation_queue.h": "e131e4d84ddbf02cc3797813931dc992d86526c3b51fbbff0c451b897af5dbc7",
+    "renderer/base133/layers/01/backend.cpp": "77919d34adcd56f39a6e22a8ca94aaa58318836d74964b5cabc4b1900411f9e0"
+  },
+  "generated_sha256": "b65b83c141baaa76c5f82fb83f1cc31adce4fadc74f4c93dd6fe7f9734d48cb8",
+  "actual_methods": [
+    "Queue",
+    "Task",
+    "SubmitOwnedGfx",
+    "Process",
+    "ProcessCommands",
+    "SendCommand",
+    "IsSubmitComplete",
+    "WaitSubmitTicket",
+    "~Liverpool",
+    "run_on_gpu",
+    "apply_invalidations",
+    "lift_vc_invalidate_memory overflow",
+    "InvalidationQueue",
+    "IndirectBuffer/IndirectBufferConst recursive case bodies"
+  ],
+  "limits": [
+    "Host directed correctness fixture; no performance measurement, renderer or device run",
+    "Test packet decoder, memory/range adapter, invoke/active facade without API locking, Leaf/rasterizer and events are stubs. Real recursive case bodies execute through two nested levels for both graphics/CE; full PM4 parser not compiled.",
+    "Same-range boundary requirement explicitly annotated per invalidation; independent range allowed before ticket. No claim that every invalidation requires a global CP drain.",
+    "Conservative CP ticket for command memory only; GPU resources retain their independent scheduler timeline.",
+    "Negative paths intentionally write borrowed memory before CP gates reopen; no concurrent unsynchronized host read/write."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "task": "T2422",
+  "status": "OBJECT_COVERAGE_FINAL_BINDING_PENDING",
+  "recipe_commit": "76779509a046699e74554bdacc7fdab70cf8c37b",
+  "recipes_blob_sha256": {
+    "audit.py": "4c4388c8273680e43e41f040c5f86f1bc8b522d1f6d4710a1c57d11c02d5f4c6",
+    "elf.py": "ca84b431fe0dcf0e7fc8ef17b4ba2283837d53e0bdcee4306ff02dc7194aa21e",
+    "verify.py": "033807da2d290f0c18a13b3808082c7893524f53f0a5be1ce08365f953cf49c3"
+  },
+  "evidence": "out/t2422-f4-object-isa",
+  "verification_sha256": "3dcbbe2633a1f24e55b2f73440f92ab0c6e62d072e286f7fd2ab665aa32e6d88",
+  "total_inputs": 537,
+  "audited_objects": 464,
+  "preserved_inputs": 73,
+  "decoded_words": 26203924,
+  "relocations": 1083044,
+  "gaps": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2354-f41/dispatch/switch-dispatch_gen.o",
+      "sha256": "63c8e9f53fc45aabd8a6ffaefb19fe98c5f209c140258319a86f3b501f517290",
+      "reason": "Unclassified relocation kinds",
+      "types": [
+        549,
+        551
+      ]
+    }
+  ],
+  "pending": [
+    "Final selected ELF/archive-member inventory, executable LOAD/map binding and resolved relocation ranges/veneers",
+    "ELF/NRO check_nro identity and libgcc guard validation",
+    "Source-to-object provenance is separate; inherited gaps remain"
+  ],
+  "limits": [
+    "Existing policy decoder and raw-word sweep, not exhaustive architectural/semantic proof",
+    "No final ELF/NRO approval, weak-memory proof or performance claim"
+  ],
+  "space_free_bytes": {
+    "C": 278143070208,
+    "V": 212798799872
+  },
+  "utc": "2026-12-03T10:26:21.045895+00:00"
+}

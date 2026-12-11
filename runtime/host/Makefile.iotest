@@ -1,12 +1,14 @@
 # Host unit test for lift_hle_io.c (no guest). Native and aarch64/qemu-user variants.
 SRC := ../switch/source
+IO_SRC := $(SRC)/lift_hle_io.c $(SRC)/overlay.c
+IO_HEADERS := $(SRC)/lift_hle_io.h $(SRC)/overlay.h $(SRC)/overlay_font8x8.h
 CFLAGS := -O2 -g -Wall -Wextra -Wno-unused-parameter -I$(SRC)
 build-iotest:
 	mkdir -p $@
-build-iotest/test_io_hle_native: test_io_hle.c $(SRC)/lift_hle_io.c $(SRC)/lift_hle_io.h | build-iotest
-	gcc $(CFLAGS) test_io_hle.c $(SRC)/lift_hle_io.c -o $@
-build-iotest/test_io_hle_a64: test_io_hle.c $(SRC)/lift_hle_io.c $(SRC)/lift_hle_io.h | build-iotest
-	aarch64-linux-gnu-gcc $(CFLAGS) test_io_hle.c $(SRC)/lift_hle_io.c -o $@
+build-iotest/test_io_hle_native: test_io_hle.c $(IO_SRC) $(IO_HEADERS) | build-iotest
+	gcc $(CFLAGS) test_io_hle.c $(IO_SRC) -o $@
+build-iotest/test_io_hle_a64: test_io_hle.c $(IO_SRC) $(IO_HEADERS) | build-iotest
+	aarch64-linux-gnu-gcc $(CFLAGS) test_io_hle.c $(IO_SRC) -o $@
 run-native: build-iotest/test_io_hle_native
 	./build-iotest/test_io_hle_native
 # Starts a qemu-user process: do not run while the guest bench is using the single QEMU slot.
@@ -14,4 +16,4 @@ run: build-iotest/test_io_hle_a64
 	qemu-aarch64-static -L /usr/aarch64-linux-gnu ./build-iotest/test_io_hle_a64
 .PHONY: run run-native
 # Native Windows build (clang): make -f Makefile.iotest CLANG_NATIVE=1 is not needed; use
-# scripts-less one-liner:  clang -DME1_IO_NO_MAILBOX -I../switch/source test_io_hle.c ../switch/source/lift_hle_io.c -o build-iotest/test_io_hle.exe
+# scripts-less one-liner:  clang -DME1_IO_NO_MAILBOX -I../switch/source test_io_hle.c ../switch/source/lift_hle_io.c ../switch/source/overlay.c -o build-iotest/test_io_hle.exe

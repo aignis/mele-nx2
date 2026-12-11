@@ -1,0 +1,81 @@
+{
+  "task": "T2420",
+  "status": "PREPARED_NOT_EXECUTED",
+  "identities": {
+    "control": {
+      "elf": "V:\\masseffect\\me1-sw2\\out\\t2328-af-variant\\lift-host-thor-af-t2328",
+      "sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3",
+      "manifest_sha256": "0e114c876fcd6e896ee95561576a0f73381e4cd1c617c73b1c5cad500ac3a731",
+      "save_sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+      "symbols": {
+        "g_threads": 303494896,
+        "vo_flips": 316180944
+      }
+    },
+    "candidate": {
+      "elf": "V:\\masseffect\\me1-sw2\\out\\t2409-fp\\linux.elf",
+      "sha256": "a0ec7dc7551f6e7d2977c6a5a28a64991606a0b918af59b8d767d80ecfdc4fc7",
+      "manifest_sha256": "b06c59575bde401927cfbd922cc0138fdccafb9d49306fe1c08ca1cf5f7c150d",
+      "save_sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+      "symbols": {
+        "g_threads": 303494896,
+        "vo_flips": 316180944
+      }
+    }
+  },
+  "ISA_commit": "6cca999760bc660f69a3b8f7a10ce71017666796",
+  "ISA_receipt_sha256": "6083bbc9f163da2cdc1ec1d81298be990874d8b5bef3d4a1b5b05223b01d6343",
+  "review": {
+    "task": "T2415",
+    "NRO_sha256": "81cbb02c7460071c480cec897844cb2164a841b61dac1989ca70fef1fcf97a22",
+    "status": "BOUND_RECEIPT_SEE_ORIGINAL",
+    "approval": false,
+    "path": ".relevo\\worktrees\\t2429-review\\metadata\\tasks\\T2415\\review.json",
+    "sha256": "d60f999a009209d5d068a9f67047577733e8bc566839a9c727588f793908187f",
+    "receipt": {
+      "task": "T2415",
+      "candidate_task": "T2409",
+      "candidate_commit": "0f1684f9",
+      "artifact": "out/t2409-fp/FP32-ME1.nro",
+      "NRO_sha256": "81cbb02c7460071c480cec897844cb2164a841b61dac1989ca70fef1fcf97a22",
+      "status": "APPROVED_CORRECTION_REVIEW",
+      "approval": true,
+      "review_author": "Investigador (Relevo)",
+      "transcribed_by": "Ejecutor 4; transcription only, not review author",
+      "source_report": ".relevo/trazas/60da2d00-2026-12-03T10-17-26.md, T2415 report at lines 39404-39408",
+      "review_conclusion": "Vale la revisi\u00f3n \u00fanica de correcci\u00f3n de T2409/0f1684f9 para este SHA; sin bloqueos encontrados en el alcance revisado.",
+      "scope": "PF/AF liveness and conservative local witness; exclusive candidate delta; 93 changed and 373 unchanged objects; QEMU/check_nro PASS reused; no repeated ISA.",
+      "limits": [
+        "This is approval of the correction review scope only, not approval of performance or optimization.",
+        "Directed coverage and masked FP exceptions do not establish whole-game equivalence.",
+        "The QEMU banks and excerpts do not establish exhaustive whole-corpus PF/AF equivalence.",
+        "Thor/physical validation remains pending; no performance measurement or optimization acceptance is claimed.",
+        "Review findings are transcribed from the Relevo report; the transcriber did not re-review the candidate."
+      ],
+      "optimization_accepted": false,
+      "physical_validation": "PENDING"
+    }
+  },
+  "protocol": {
+    "reference": "T2398",
+    "native_threads": 1,
+    "stabilization_seconds": 30,
+    "windows": 3,
+    "window_seconds": 60,
+    "map": "MapNOR01",
+    "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+    "save": "same preserved manual/autosave seed; CROSS only",
+    "run_commands": [
+      "python V:\\masseffect\\me1-sw2\\out\\t2420\\control/run.py",
+      "python V:\\masseffect\\me1-sw2\\out\\t2420\\candidate/run.py"
+    ],
+    "analysis_command": "python scripts/t2420/finish.py"
+  },
+  "limits": [
+    "No adb/Thor connection, no SD or FTP",
+    "Run only after E1 T2417 releases Thor and orchestration authorizes device use",
+    "No performance result or optimization acceptance; retired counters unavailable/null",
+    "T2415 receipt pending unless explicitly supplied with --review",
+    "Switch F4 T2418 preparation unchanged"
+  ]
+}

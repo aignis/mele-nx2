@@ -1,0 +1,11 @@
+{
+  "status": "PASS_CONTENT_AND_EFFECTIVE_LINK",
+  "corpus_objects": 466,
+  "guest_entries": 75320,
+  "runtime_source_sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+  "integration_commit": "9c44c63791bacd806f0787e92fa51b43c412551b",
+  "runtime_object_sha256": "fe1da0550254c7c317d883ed63594d071c18dfe4554aa0da356755192e028830",
+  "global_zero_calls": 0,
+  "global_code_words": 43603762,
+  "note": "Committed source integration additionally pinned by publication receipt; no ancestry claim"
+}

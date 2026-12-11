@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-04T00:27:21.218145Z",
+  "finished_utc": "2026-12-04T00:27:21.439730Z",
+  "duration_s": 0.221612,
+  "cwd": "/mnt/v/masseffect/wt-e1-plan-runtime",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O2",
+    "-falign-functions=16",
+    "-pthread",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-DME1_SERVICE_TEST",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-I/mnt/v/masseffect/wt-e1-plan-runtime/runtime/bare",
+    "-I/mnt/v/masseffect/wt-e1-plan-runtime/runtime/switch/source",
+    "-c",
+    "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2819/probe.c",
+    "-o",
+    "/tmp/me1-build/t2819/probe.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t2819/probe.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "d2f2f573831a624bf89e4c14800ac149ea10e5a2",
+      "git_path": "scripts/t2819/probe.c",
+      "git_blob_oid": "8c953d42dc9d868dd643447d9055cbbb3b8ea67c",
+      "git_blob_sha256": "cc303006accfa7d4e7d8261adbfe466bde2df75824e12ce3e91a04f94721833b",
+      "local_path": "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2819/probe.c",
+      "sha256_before": "cc303006accfa7d4e7d8261adbfe466bde2df75824e12ce3e91a04f94721833b",
+      "sha256_after": "cc303006accfa7d4e7d8261adbfe466bde2df75824e12ce3e91a04f94721833b"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t2819/probe.d",
+    "sha256": "d837908c3b21105346d156d5b7c506a5bcef02e096397bdc148e5bd3869d13fb",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "probe.o",
+    "path": "/tmp/me1-build/t2819/probe.o",
+    "sha256": "ee0483f0dde6f0d63408869dcdb507631579a68de18fd3819767433d7099d6a9",
+    "size_bytes": 5112
+  },
+  "receipt_digest_sha256": "a8335610fddd26063d77ade2055bff017c9bac82f0575cf009e235fbc274036f"
+}

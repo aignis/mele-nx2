@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "elf": "/home/icasula/e2-t169-nro16/runtime/switch/build-16-ME1-15-session-fd/16-ME1-15-session-fd-nx2.elf",
+  "elf_sha256": "77194f3b485d0ba98eecc2c843df0eccb6b07d251e122bf564a057cd973e6343",
+  "begin_reuse_marker": true,
+  "reserved_partial_path_symbol": true,
+  "session_object_sha256": "c2d54a6580284bf960e0451c0b78bb73aa1117053092a337bfacdb0fb5422076"
+}

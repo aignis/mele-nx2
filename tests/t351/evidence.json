@@ -1,0 +1,27 @@
+{
+  "pc_before_bytes": 1375731712,
+  "pc_after_bytes": 1107296256,
+  "pc_reduction_bytes": 268435456,
+  "pc_import_bytes": 2143289344,
+  "pc_note": "lavapipe maxMemoryAllocationSize=2147483648; imported partial arena and fallback for addresses beyond it",
+  "png": [
+    {
+      "name": "present-0.png",
+      "sha256": "c076d0ff1306022e53626c7a6229dfdd63b744f3b36ef889db2a6573b376c664"
+    },
+    {
+      "name": "present-1.png",
+      "sha256": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e"
+    },
+    {
+      "name": "present-2.png",
+      "sha256": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e"
+    }
+  ],
+  "pc_run": "/home/icasula/e1-t351-pc-run3",
+  "reference": "/home/icasula/e1-t338-bank/run-8ed619d9a631/on-alias",
+  "physical_probe": "T354 3584 MiB, maxBufferSize 4294967296, atom 64, delta_mib 0, BDA mismatches 0",
+  "scope": "PC replay and Switch library only; no NRO link or console test",
+  "switch_archive_sha256": "2b1556f99c957e854dff2689a816bb707e14f0c299c36a6534764fa452836b38",
+  "diagnostic_object_sha256": "8ff5ac31e9fcefe0a86fcc667cef52b6cc45ffcca01c28ffc80923e7529bd33c"
+}

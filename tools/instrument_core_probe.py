@@ -33,6 +33,11 @@ sites = {
     'code_394.s': [('// 0x17e3920: PUSH RBP', 'fn_entry_17e3920_asm')],
     'code_430.s': [('// 0x1ae30f0: PUSH RBP', 'fn_entry_1ae30f0_asm')],
     'code_407.s': [],
+    'code_368.s': [('// 0x1637540: PUSH RBP', 'wait_1637540_asm'), ('// 0x162fad8: MOV [RIP+0x1117cc9], R14', 'cmd_push_asm')],
+    'code_370.s': [('// 0x165bc10: PUSH RBP', 'cmd_exec_asm')],
+    'code_431.s': [('// 0x1aede7f: MOV RCX, [RBX+0x58]', 'chain_asm')],
+    'code_135.s': [('// 0x6a29b8: MOV RAX, [R15+0x60]', 'spin_yield_asm')],
+    'code_369.s': [('// 0x163fdb0: PUSH RBP', 'wait_163fdb0_asm')],
 }
 if args.source.name == 'code_407.s':
     sites['code_407.s'] = [

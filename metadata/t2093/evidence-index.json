@@ -1,0 +1,16 @@
+{
+  "recipe.json": "b7ee0d6df51274c28946d879994a3f168ac79ea89ec02e0f54cfe0f981832582",
+  "backend.cpp.o.receipt.json": "a246cf52910ebdad27d6c05ced3c3625d24b3293a1522b15575e7e2413b7e995",
+  "backend.cpp.o.dependencies.json": "46697dd55eba24757c7c0174601c1497c2e57eb579d5d4760e4d2bcbb2caaf2c",
+  "src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json": "af045da43edc685d428e2df4e9101455eaeca7792993b4d9e559ff1cae44f6d3",
+  "src__video_core__buffer_cache__buffer_cache.cpp.o.dependencies.json": "d43dd29d08857366ab8cdda792777f1dd0ef4d834f72fd2586e95745273fd889",
+  "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json": "7c0fea62c89943b714a0aef8ebb370b0963b82df10d7ed9c322e4380b8db001f",
+  "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.dependencies.json": "579c03636c2b26ed3e2d22d9e07002d4a42eb347c3a235eb7de5000f60fc082d",
+  "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json": "02e39c067e79867c3b5add0a5901de1e92f1aebd630e2c5c5a8b4dd106e3afc8",
+  "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.dependencies.json": "a1d70ecf146e842d08dc5dc943f30018ffbaf964ddbebdd52d2b5b2063e48f76",
+  "src__video_core__texture_cache__texture_cache.cpp.o.receipt.json": "a503da918c38e63e2b423d2a72d9ab4fa4b2f0f7c19de7b284231249b6d789e7",
+  "src__video_core__texture_cache__texture_cache.cpp.o.dependencies.json": "8217117683b8e664df065c99d047db76eaf56d325bf19eb84caf169b26c3be69",
+  "objects.json": "5a85ec3fac92a5316c638011aaade6aa07363696894b9abd3d3aab8a245e3c5e",
+  "verification.json": "fddc8599947202f3aa28d72aa87dc007ec94e84bf38e57e513b2335b561ef7aa",
+  "compose-recipe.json": "f3a587e225d302e2ccfbc8304b9235355984945175dbb69ea56cf83cefb5c5c3"
+}

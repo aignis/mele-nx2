@@ -1,0 +1,25 @@
+{
+  "nro": "/home/icasula/e2-unified-videocore-official-746208a/src/dist/ME1-integration-videocore.nro",
+  "bytes": 182411320,
+  "sha256": "042c73fdb68cdaa97cd127d5df67c52380bfdc91eafd00583ef5161e398d7837",
+  "elf_sha256": "667bf7e5e645a43e6bb640aa5ef0957660ad9522e35b3cd402b64fdc4013f299",
+  "source_commit": "746208a4230b71a25dda3bc6853c0853db18a6cb",
+  "library_sha256": "c1a5eb18d01b7c2f58b963b1a59083c9b2249d96e76b39b4addd2d84414b630e",
+  "check_nro": "PASS",
+  "strong_symbols": [
+    "0000000009d7459c T lift_vc_init",
+    "0000000009d755d0 T lift_vc_invalidate_memory",
+    "0000000009d75594 T lift_vc_present",
+    "0000000009d74d38 T lift_vc_register_buffers",
+    "0000000009d75714 T lift_vc_shutdown",
+    "0000000009d75444 T lift_vc_submit_gfx"
+  ],
+  "dispatch_functions": 75320,
+  "forbidden_counts": {
+    "axflag": 0,
+    "xaflag": 0,
+    "cntvct_el0": 0,
+    "gcspr_el0": 0,
+    "tpidr2_el0": 0
+  }
+}

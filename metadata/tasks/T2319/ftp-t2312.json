@@ -1,0 +1,14 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "source": "V:\\masseffect\\me1-sw2\\out\\t2301-registry-diagnostic\\F2-hilos-registro-ME1.nro",
+  "remote": "/switch/F2-hilos-registro-ME1.nro",
+  "t_start": "2026-12-02T23:15:05.127218+00:00",
+  "t_end": "2026-12-02T23:15:50.253760+00:00",
+  "elapsed_s": 45.1263027000241,
+  "bytes": 182775864,
+  "remote_size": 182775864,
+  "mbps": 3.8626839941768294,
+  "sha256": "3971ae040e904fdc816ae127cafe7be8f52fa94460a9e5c7054f4bd39de710c7",
+  "verification": true
+}

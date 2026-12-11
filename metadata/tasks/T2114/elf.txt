@@ -1,0 +1,54 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x5900
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          15864 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         11
+  Size of section headers:           64 (bytes)
+  Number of section headers:         26
+  Section header string table index: 24
+
+Elf file type is DYN (Shared object file)
+Entry point 0x5900
+There are 11 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000000040 0x0000000000000040 0x000268 0x000268 R   0x8
+  INTERP         0x0002a8 0x00000000000002a8 0x00000000000002a8 0x000015 0x000015 R   0x1
+      [Requesting program interpreter: /system/bin/linker64]
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x001900 0x001900 R   0x4000
+  LOAD           0x001900 0x0000000000005900 0x0000000000005900 0x0015d0 0x0015d0 R E 0x4000
+  LOAD           0x002ed0 0x000000000000aed0 0x000000000000aed0 0x000300 0x001130 RW  0x4000
+  LOAD           0x0031d0 0x000000000000f1d0 0x000000000000f1d0 0x000018 0x000024 RW  0x4000
+  DYNAMIC        0x002f70 0x000000000000af70 0x000000000000af70 0x000170 0x000170 RW  0x8
+  GNU_RELRO      0x002ed0 0x000000000000aed0 0x000000000000aed0 0x000300 0x001130 R   0x1
+  GNU_EH_FRAME   0x001708 0x0000000000001708 0x0000000000001708 0x00005c 0x00005c R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x0
+  NOTE           0x0002c0 0x00000000000002c0 0x00000000000002c0 0x000098 0x000098 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .interp 
+   02     .interp .note.android.ident .dynsym .gnu.version .gnu.version_r .gnu.hash .dynstr .rela.dyn .rela.plt .rodata .eh_frame_hdr .eh_frame 
+   03     .text .plt 
+   04     .data.rel.ro .dynamic .got .got.plt .relro_padding 
+   05     .data .bss 
+   06     .dynamic 
+   07     .data.rel.ro .dynamic .got .got.plt .relro_padding 
+   08     .eh_frame_hdr 
+   09     
+   10     .note.android.ident 
+   None   .comment .symtab .shstrtab .strtab 

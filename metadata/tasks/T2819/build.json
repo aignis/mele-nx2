@@ -1,0 +1,49 @@
+{
+  "commit": "d2f2f573831a624bf89e4c14800ac149ea10e5a2",
+  "original_bridge_sha256": "2ed4847b524d63ddb0bc8bfa0d70b365b691f0c359d363d21c660b1ed4f26e70",
+  "transform_sha256": "5e37a42407ed6718bfd7925ef1481063d2e79d9ec67d1816de0be4c59b48b2a4",
+  "transformed_sha256": "f57dc50d0f46ac5abcc1d8d6c859f4c3f4d0f662ef5a365967b0a34cf0ffbdb0",
+  "status": "PARTIAL_DIAGNOSTIC",
+  "qemu": [
+    "off",
+    "on",
+    "off-extra",
+    "on-extra"
+  ],
+  "limits": [
+    "Inherited objects retained by hash; no full source-object provenance."
+  ],
+  "integration_T2827": {
+    "source_commit": "444d9e57de635d50fd322dd54c655eaafefb3b0d",
+    "base_commit": "3facb67ba940bf585389695a1163aba793f4137e",
+    "method": "path-limited delta; no source ancestry merged",
+    "included_paths": [
+      "metadata/tasks/T2819/bridge-generated-identity.json",
+      "metadata/tasks/T2819/bridge-generated.receipt.json",
+      "metadata/tasks/T2819/build.json",
+      "metadata/tasks/T2819/disk.json",
+      "metadata/tasks/T2819/handlers.csv",
+      "metadata/tasks/T2819/identity.json",
+      "metadata/tasks/T2819/probe.receipt.json",
+      "metadata/tasks/T2819/result.json",
+      "metadata/tasks/T2819/validation.json",
+      "scripts/t2819/build.py",
+      "scripts/t2819/capture.py",
+      "scripts/t2819/chain.py",
+      "scripts/t2819/close.py",
+      "scripts/t2819/compose.py",
+      "scripts/t2819/evaluate.py",
+      "scripts/t2819/prepare.py",
+      "scripts/t2819/probe.c",
+      "scripts/t2819/receipt.py",
+      "scripts/t2819/transform.py",
+      "scripts/t2819/validate.py"
+    ],
+    "excluded_inherited_paths": [
+      "scripts/t2786",
+      "scripts/t2812",
+      "scripts/t1958/replay_objects.py"
+    ],
+    "scope": "Tools/tests and existing receipts only; runtime/renderer unchanged; no banks, build, link or FTP repeated."
+  }
+}

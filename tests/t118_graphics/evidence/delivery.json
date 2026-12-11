@@ -1,0 +1,97 @@
+{
+  "status": "READY_FOR_SINGLE_GRAPHICS_REVIEW",
+  "tasks": [
+    "T118",
+    "T119"
+  ],
+  "branch": "e2/t118-graphics",
+  "production_source_commit": "577be7452d483ee99799722396f9be3a3aa32a9c",
+  "integration_history_base": "9e4b00f9",
+  "validated_runtime_base": "5a78fcad",
+  "graphics_commits": [
+    "d994055fca79883c2bd40ea58f359ecc34263976",
+    "1d4116419a832a7438b9d7a2ad49b3423328fe69"
+  ],
+  "build_id": "b51e38c4ca3d4787a4348a334ec35af6",
+  "nro": {
+    "path": "/home/icasula/e2-t118-graphics/dist/12-ME1-09-t106-graphics.nro",
+    "bytes": 179621944,
+    "sha256": "3ccae3b08a2850a8164bbcf47d81492d74b592d41b9da36c38f4dad98066e595"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t118-graphics/runtime/switch/build-12-ME1-09-t106-graphics/12-ME1-09-t106-graphics-nx2.elf",
+    "bytes": 362419784,
+    "sha256": "a21536f1701deed7a310b9e13f205495e54322888dcb54033cef552b9c51c46c"
+  },
+  "library": {
+    "path": "/home/icasula/e2-t118-graphics/out/t118/libshadps4_videocore_sw2.a",
+    "sha256": "c33ba5dfef7201777709a18488306ed0819c37ddc5cc4a9f6a3154885ead8168",
+    "bytes": 155133326,
+    "members": 185,
+    "changed_members": [
+      "backend.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o",
+      "src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o",
+      "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "src__video_core__cache_storage.cpp.o"
+    ]
+  },
+  "gates": {
+    "check_nro": "PASS",
+    "isa": "PASS: 0 prohibited, 0 MRS TPIDR_EL0;25 inherited observations match09",
+    "qemu": {
+      "status": "PASS to IME",
+      "ime_seconds": 502.224068,
+      "flips": 3162,
+      "failures": {
+        "UNMAPPED": 0,
+        "BAD_FREE": 0,
+        "STACK_CHK": 0
+      },
+      "extra_failures": {
+        "HOST_CRASH": 0,
+        "HOST_BLOCK_FAULT": 0,
+        "VC_MOCK_VIOLATION": 0,
+        "Segmentation fault": 0,
+        "Assertion": 0,
+        "Aborted": 0
+      },
+      "contaminated_pids": [],
+      "log_sha256": "740d789b18f216b6c0fb16bfa0c44f1d1b5acee87fc2576e74df841c16534b24",
+      "cpu_binary_sha256": "e06d844d2a2e4e307fe7263889fc1f5176f19431b85140f2f98aaa6e95ed6800",
+      "scope": "Accepted09 CPU/runtime binary with VC mock,466-object corpus;53 candidate runtime executable-section dictionaries equal09. QEMU does not run Switch renderer,NVK,Horizon."
+    },
+    "provenance": "PASS: four graphical objects +two cache-ID consumers selected in final map and ELF; member payload hashes verified",
+    "runtime_code": "53/53 object executable sections byte-identical09",
+    "guest_inputs": "466/466 sealed09 payloads match"
+  },
+  "visual": {
+    "menu_before": "/home/icasula/e2-t118-graphics/tests/t118_graphics/evidence/visual/menu1686-before09.png",
+    "menu_after": "/home/icasula/e2-t118-graphics/tests/t118_graphics/evidence/visual/menu1686.png",
+    "reported_changed_pixels": 1507089,
+    "reported_max_channel_delta": 174,
+    "background": "E3 reports additional city lights/detail; text and planet present. Numeric comparison supplied by E3.",
+    "stateful_frames": "2,3,4 zero green pixels in supplied E3 replay; fullPNGs included",
+    "console_validation": "pending"
+  },
+  "review_reuse": "Same graphical component review intended for combined candidate after multicore passes, preserving exact graphics changes and cache closure.",
+  "evidence": "/home/icasula/e2-t118-graphics/tests/t118_graphics/evidence",
+  "preserved": [
+    {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/dist/09-ME1-videocore-2c0-profile-oom.nro",
+      "sha256": "badab208e0747bad5cc281d291350dd6b053b22b03bcf73488933ba0e108f7d3",
+      "bytes": 179621944,
+      "preserved": true
+    },
+    {
+      "path": "/home/icasula/e1-t100-six-core-nro/dist/11-ME1-09-six-core-t100.nro",
+      "sha256": "52169a0fb98de9b5089e877fbd541d630086c01d8e0028baac339cb6e6911794",
+      "bytes": 181997624,
+      "preserved": true
+    }
+  ],
+  "cache_identity": "1c7896dad0b65d697d19e4425eb9b9d0d0e517f1dbcdc98a417da93fc88223d5",
+  "reservation": "released to E1",
+  "ftp": "pending single review; no FTP performed by E2"
+}

@@ -1,0 +1,8 @@
+{
+  "owner": "E2 T333",
+  "exclusive": true,
+  "pid": 97915,
+  "lock": "/home/icasula/qemu-bank.lock",
+  "sequential": true,
+  "initial_qemu_pids": []
+}

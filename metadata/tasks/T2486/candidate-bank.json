@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "commit": "1c0a009c",
+  "commands": [
+    {
+      "sanitizer": "plain",
+      "phase": "compile",
+      "returncode": 0,
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DT2217_TRACE=1",
+        "-I/tmp/me1-build/t2486-bank-snapshot/renderer/base133/layers/01",
+        "/tmp/me1-build/t2486-candidate/bank.cpp",
+        "-o",
+        "/tmp/me1-build/t2486-candidate/plain"
+      ]
+    },
+    {
+      "sanitizer": "plain",
+      "phase": "run",
+      "returncode": 0,
+      "command": [
+        "/tmp/me1-build/t2486-candidate/plain"
+      ]
+    },
+    {
+      "sanitizer": "asan-ubsan",
+      "phase": "compile",
+      "returncode": 0,
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DT2217_TRACE=1",
+        "-I/tmp/me1-build/t2486-bank-snapshot/renderer/base133/layers/01",
+        "-fsanitize=address,undefined",
+        "/tmp/me1-build/t2486-candidate/bank.cpp",
+        "-o",
+        "/tmp/me1-build/t2486-candidate/asan-ubsan"
+      ]
+    },
+    {
+      "sanitizer": "asan-ubsan",
+      "phase": "run",
+      "returncode": 0,
+      "command": [
+        "/tmp/me1-build/t2486-candidate/asan-ubsan"
+      ]
+    },
+    {
+      "sanitizer": "tsan",
+      "phase": "compile",
+      "returncode": 0,
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DT2217_TRACE=1",
+        "-I/tmp/me1-build/t2486-bank-snapshot/renderer/base133/layers/01",
+        "-fsanitize=thread",
+        "/tmp/me1-build/t2486-candidate/bank.cpp",
+        "-o",
+        "/tmp/me1-build/t2486-candidate/tsan"
+      ]
+    },
+    {
+      "sanitizer": "tsan",
+      "phase": "run",
+      "returncode": 0,
+      "command": [
+        "/tmp/me1-build/t2486-candidate/tsan"
+      ]
+    }
+  ],
+  "generated_sha256": "a7288174e393ba6808ea5928a510ffb59658943d9dc9d5b65620c45a10c4fc61",
+  "backend_sha256": "4725e87bf0f35f2e050f06c987bcc2904b34962e0487f12fdf871e105e2d62c8",
+  "limits": [
+    "Actual FIFO/capture/submit functions, present prerequisite path; controlled PM4 and Vulkan tail excluded",
+    "No physical CPU/memory/performance claim; indirect lifetime bank separately required"
+  ]
+}

@@ -1,3 +1,5 @@
+
+Estado operativo actual: [docs/estado-actual.md](docs/estado-actual.md).
 # Progreso del Proyecto Mass Effect 1 (PS4 → Switch 2)
 
 ## Directriz del proyecto
@@ -1174,7 +1176,7 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 
 ### Pendiente de subir (NRO en `dist/`, sin commitear, no subidos; FTP no disponible, #69)
 - `dist/runtime-lift-c42-toc.nro` (119.173.176 B): debe pasar Core y cargar los paquetes. Esperar migas en `sdmc:/runtime-lift-c42-toc.log` y traza armada desde 225.000 bloques en `sdmc:/runtime-lift-c42-toc.armed.txt`. Antes comprobar que `OrbisTOC.bin` y `OrbisTOC.txt` estan en `sdmc:/me1/ME1/BioGame/`.
-- `dist/runtime-lift-c42-toc-gfx.nro` (132.812.856 B): mismo arranque que `c42-toc` sin armlate (migas `nolog` cada 10.000 bloques) mas el sink de render. Probar solo despues de `c42-toc`. Esperar en `sdmc:/runtime-lift-c42-toc-gfx.log`: `LIFT_GFX_SINK_ON` tras `LIFT_PATCH_IMPORTS`; mientras el juego no llegue a dibujar, lineas `GFX_JOB ... FAIL capture contains no recognized draw` (inofensivas, hasta 40). Si llega a un flip con draws: `GFX_JOB ... OK hash=...` y la imagen en pantalla ~4 s con el overlay de texto arriba a la izquierda; `GFX_JOB ... FAIL` con otro error (shader sin traducir, formato de imagen no soportado) es informacion util igualmente. Si no se ve nada y el log no avanza, mirar `sdmc:/runtime-lift-c42-toc-gfx.partial` (`GFX_INSTALLED`, `GFX_JOB_OK/FAIL`, `REPLAY_*`).
+- `dist/runtime-lift-c42-toc-gfx.nro` (132.821.048 B): mismo arranque que `c42-toc` sin armlate (migas `nolog` cada 10.000 bloques) mas el sink de render. Probar solo despues de `c42-toc`. Esperar en `sdmc:/runtime-lift-c42-toc-gfx.log`: `LIFT_GFX_SINK_ON` tras `LIFT_PATCH_IMPORTS`; mientras el juego no llegue a dibujar, lineas `GFX_JOB ... FAIL capture contains no recognized draw` (inofensivas, hasta 40). Si llega a un flip con draws: `GFX_JOB ... OK hash=...` y la imagen en pantalla ~4 s con el overlay de texto arriba a la izquierda; `GFX_JOB ... FAIL` con otro error (shader sin traducir, formato de imagen no soportado) es informacion util igualmente. Si no se ve nada y el log no avanza, mirar `sdmc:/runtime-lift-c42-toc-gfx.partial` (`GFX_INSTALLED`, `GFX_JOB_OK/FAIL`, `REPLAY_*`).
 
 ### Veredicto host despues del arreglo TOC (#68, 2026-11-21)
 - Reproducir en WSL desde este worktree: `make -C runtime/host -f Makefile ROOT=$PWD ARTIFACT_ROOT=/mnt/v/masseffect/me1-sw2 BUILD=runtime/host/build-e2-toc-plain IMAGE=/mnt/v/masseffect/me1-sw2/out/lift/guest_image.bin all`; ejecutar `timeout --signal=INT --kill-after=5s 600s qemu-aarch64-static -L /usr/aarch64-linux-gnu -E ME1_GUEST_IMAGE=<imagen> -E ME1_ENTRY=0x80 -E ME1_STOP_AT_PLACEHOLDER=1 runtime/host/build-e2-toc-plain/lift-host`.
@@ -1194,7 +1196,8 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 
 
 ### Plan de pruebas para la consola (2026-11-21; nada subido a la SD)
-Pendientes en `dist/` (verificados el 21-nov: existen, `check_nro.py` RESULT: PASS, tamano igual al anotado): `runtime-lift-c42-toc.nro` 119.173.176 B y `runtime-lift-c42-toc-gfx.nro` 132.812.856 B. No hay otro NRO sin probar: el resto de `dist/runtime-lift-*` ya se corrio (noflagm2, fios, fios64, nolog, armlate, coreprobe, ...). Antes de empezar, en la SD: `sdmc:/me1/guest_image.bin` y `sdmc:/me1/ME1/BioGame/OrbisTOC.bin` (458.840 B) y `OrbisTOC.txt` (38 B); sin ellos el TOC vuelve a llegar vacio y reaparece el assert de Core. Cerrar siempre con `+` (LIFT_EXIT limpio) y bajar los ficheros de la SD antes de la siguiente prueba.
+**Orden acordado (21-nov): 1) `runtime-lift-c42-toc-yield.nro`, 2) `runtime-lift-c42-toc-yield-gfx.nro`.** `c42-toc` y `c42-toc-gfx` (sin cuota de cesion) quedan solo como referencia: el main se queda girando en la espera de carga asincrona (#74). Las entradas 1 y 2 de abajo describen esas dos; la 2b (yield) y la 2c (yield-gfx) son las que se corren primero.
+Pendientes en `dist/` (verificados el 21-nov: existen, `check_nro.py` RESULT: PASS, tamano igual al anotado): `runtime-lift-c42-toc.nro` 119.173.176 B y `runtime-lift-c42-toc-gfx.nro` 132.821.048 B. No hay otro NRO sin probar: el resto de `dist/runtime-lift-*` ya se corrio (noflagm2, fios, fios64, nolog, armlate, coreprobe, ...). Antes de empezar, en la SD: `sdmc:/me1/guest_image.bin` y `sdmc:/me1/ME1/BioGame/OrbisTOC.bin` (458.840 B) y `OrbisTOC.txt` (38 B); sin ellos el TOC vuelve a llegar vacio y reaparece el assert de Core. Cerrar siempre con `+` (LIFT_EXIT limpio) y bajar los ficheros de la SD antes de la siguiente prueba.
 
 1. `runtime-lift-c42-toc.nro` (la prueba principal). Duracion maxima 15 min (los hilos de fsync van lentos tras armarse; si el ultimo `LIFT_CRUMB` no avanza 3 min, darlo por colgado y cerrar).
    - Deja en la SD: `sdmc:/runtime-lift-c42-toc.log` (migas cada 10.000 bloques, con fsync), `sdmc:/runtime-lift-c42-toc.partial` (marcas tempranas) y `sdmc:/runtime-lift-c42-toc.armed.txt` (traza completa con fsync desde los 225.000 bloques del hilo principal; puede crecer a varios MB).
@@ -1205,6 +1208,9 @@ Pendientes en `dist/` (verificados el 21-nov: existen, `check_nro.py` RESULT: PA
    - Exito: `LIFT_GFX_SINK_ON` tras `LIFT_PATCH_IMPORTS`; `LIFT_PHASE GNM_FIRST_SUBMIT`; una linea `GFX_JOB flip=N spans=N OK hash=...`; en el `.partial` `REPLAY_VK_DEVICE_OK`, `REPLAY_SUBMIT_DONE`, `REPLAY_FIRST_PRESENT_OK` y `GFX_JOB_OK`; en pantalla la imagen ~4 s con el overlay de texto arriba a la izquierda. Una sola `REPLAY_VK_DEVICE_OK` aunque haya varios jobs (contexto compartido).
    - No es fallo: hasta 40 lineas `GFX_JOB ... FAIL capture contains no recognized draw` mientras el juego no dibuje, y no ver imagen si no llega ningun flip con draws. Fallo del renderer (informacion util, enviar el `.log`): `GFX_JOB ... FAIL` con otro texto (shader sin traducir, formato no soportado), `GFX_JOB flip=N thread create failed`, `LIFT_CRASH` con pc dentro de `me1_replay`/libgcn, o pantalla negra/congelada con el `.partial` parado tras `REPLAY_PRESENT_BEGIN` (swapchain: `REPLAY_SWAPCHAIN_OK` y `REPLAY_FIRST_PRESENT_OK` no aparecen).
    - Si el arranque no llega ni a `LIFT_GFX_SINK_ON` pero la prueba 1 si llego: es regresion de la variante GFX, no del juego; mandar `.log` y `.partial`.
+Nota 21-nov (heap): `toc-yield` y `toc-yield-gfx` se reconstruyeron con `HEAP=1` (allocator con reutilizacion, ver «Heap del guest»); sin el, el banco muere hacia los 150-250 s por heap agotado. Busca `LIFT_HEAP_INIT base=0x10001000 end=0x40000000` en el `.log` (confirma que el allocator nuevo atiende).
+2b. `runtime-lift-c42-toc-yield.nro` (119.185.464 B, `check_nro.py` PASS, 0 `axflag`/`cntvct_el0`; **va antes que la 1 si solo hay tiempo para una prueba**: es `c42-toc` sin armlate con la cuota de cesion de 4096 despachos, ver «Cuota de cesion» abajo). Duracion maxima 15 min. Deja `sdmc:/runtime-lift-c42-toc-yield.log` y `.partial`; cada miga `LIFT_CRUMB` lleva `qy=` (cesiones por cuota acumuladas) y `slot=`. Exito: `blocks=` pasa de 230.000 y el `.log` muestra `LIFT_PHASE GNM_FIRST_SUBMIT` y lineas `[vo] SubmitFlip n=...` creciendo; en QEMU eso pasa en ~9 s de ejecucion. Fallo: `LIFT_CRASH`, `LIFT_GUEST_TERMINATE`, `Assertion failed` (p. ej. `Bad name index ... Engine.xxx` = Oodle no actuo), o `qy=0` con `blocks=` creciendo en el main (la cuota no se aplica).
+2c. `runtime-lift-c42-toc-yield-gfx.nro` (132.821.048 B, `check_nro.py` PASS, 0 `axflag`/`cntvct_el0`, libgcc parcheado): 2b + renderer por flip. Solo despues de que 2b pase de la espera de carga. Duracion maxima 10 min; deja `sdmc:/runtime-lift-c42-toc-yield-gfx.log` y `.partial`. Segun el banco, el 100 % de los flips del bucle de carga llevan 1 draw y 7-18 dispatches desde el primer flip, asi que se espera `GFX_JOB flip=1 ... OK hash=...` casi de inmediato tras `GNM_FIRST_SUBMIT`, `REPLAY_VK_DEVICE_OK` una sola vez y, como maximo, 6 presentaciones de ~4 s (despues el sink calla). Un `GFX_JOB ... FAIL` aqui ya no es "flip sin draw": es un fallo real del renderer (shader/formato), util igual. Aviso: durante cada presentacion el guest esta parado (el sink espera al hilo de render).
 3. En caso de duda (la 1 falla de forma rara, o no se sabe si la SD esta bien): `runtime-lift-c42-toc.nro` es el NRO de referencia; para aislar la SD y el binario sin el juego, `probe.nro`/`replay.nro` ya probados (`replay.nro` repite la captura de un frame, `REPLAY_FIRST_PRESENT_OK` en `sdmc:/replay.partial`; ojo: el `replay.nro` de `dist/` es del 20-nov 13:39, anterior al arreglo de compilacion de `GuestImage`, y no incluye el contexto compartido; sirve igual para esa comprobacion).
 
 ### Sonda de espera en 0x742a70 (QEMU, 180 s, 2026-11-21)
@@ -1213,6 +1219,292 @@ Pendientes en `dist/` (verificados el 21-nov: existen, `check_nro.py` RESULT: PA
 - Veredicto: gira en `_fn_0x73ffe0`, bucle de `0x742a70`; `test edx,edx; jle` solo sale si el valor se hace no positivo. La ubicación inicial del contador de salidas quedó tras un salto incondicional, por lo que `exits=0` de esta corrida no es evidencia; se corrigió para futuras corridas y se recompiló, sin repetir QEMU. El valor observado permaneció positivo y constante, así que no se ve progreso del main ni bloqueo causado por workers.
 - Al timeout: 18 workers (slots 0-17), 4.047 bloques acumulados; `HOST_LOOP_FINAL` línea 39487. Build: `out/e2-loop-probe-build/lift-host`.
 
+
+### Cuota de cesion en el despacho: el guest sale de la espera de carga (QEMU, 2026-11-21)
+- Causa del bucle de `_fn_0x73ffe0` (#73): el planificador es cooperativo y el main no llama a ningun HLE bloqueante en esa espera, asi que los 18 workers (RUNNABLE) no corrian nunca. `runtime/switch/source/lift_threads.c` tiene ahora `lift_quota_tick()`, llamado desde `me1_diag_block` (banco, `lift_dispatch.c`) y `lift_diag_block` (NRO, `lift_nro_io.c`): cada `lift_yield_quota` despachos indirectos el fibra en curso hace `me1_yield()` si hay otra RUNNABLE. No cede dentro de un HLE (`host_shim_hit` incrementa un contador de profundidad por fibra con `lift_hle_enter/leave`: un callback guest llamado desde un HLE podria estar bajo locks del runtime). Tras reanudar no queda estado previo: el marco SAVE del despacho (x8-x15, v0-v31, NZCV, RIP) esta en la pila de la propia fibra y `shim_args/shim_ret` solo se leen entre el trampolin y su HLE, nunca a traves de un despacho. `runtime/bare` intacto; el mismo fichero sirve a banco y NRO.
+- Flag: apagado por defecto (`lift_yield_quota=0`, sin coste salvo un decremento). NRO: `-DLIFT_YIELD_QUOTA=4096`. Banco: `ME1_YIELD_QUOTA=4096` (entorno de QEMU, `-E`). `Makefile.core-probe` ajustado (el `sed` de `LOOP_PROBE` busca ahora la nueva firma `uint64_t me1_diag_block(...)`, que devuelve su argumento).
+- Banco con Oodle real: `runtime/host/Makefile` acepta `OODLE=1` (enlaza `lift_hle_oodle.c` y `runtime/bare/ooz/ooz_glue.cpp`, este ultimo con el g++ de devkitA64 porque WSL no tiene g++ aarch64; `main.c` solo define el stub `HOST_HLE_UNIMPL me1_oodle_decompress_guest` si no se usa). Sin `OODLE=1` el banco no descomprime los paquetes y falla con `Bad name index 1676962816/26662, Archive Engine.xxx` (`UnLinker.cpp(5776)`) + SIGSEGV: es artefacto del banco, igual con cuota 512, 4096 o 65536 (descartada una carrera). El NRO ya llevaba Oodle real.
+- Resultado QEMU 180 s, `OODLE=1 LOOP_PROBE=1 ME1_YIELD_QUOTA=4096` (`out/e1-yield-oodle.log`, banco `out/e1-yield-build`, script `out/scan/yield_bench.sh`): el guest sale de la espera. Los workers pasan de 4.105 bloques (muestra 9) a 12.390 (20), 21.035 (60), 37.628 (100) y 85.063 (158); el main sube de 176.156 a 74,5 M bloques. El valor `[R12+0x78]` de la sonda **no baja** en ninguna espera (constante mientras dura, p. ej. 0x20264 con R12=0x185984b0 durante ~29.000 lecturas), pero el bucle termina y aparecen otros R12/valores (7 objetos distintos en 158 muestras): la condicion de salida no es ese contador tal como lo lee la sonda.
+- Lo nuevo que ocurre (muestra = segundo de ejecucion tras armar el muestreo): muestra 7 abre `GlobalShaderCache-Orbis.bin`, `Startup_INT`, `SFXGame`, `SFXWorldResources`, `Core.xxx`, `Engine.xxx` y la pelicula `GLO_Relay_LOAD.bik`; primer `[oodle] ok` (muestra 7); primer `[gnm] captured submit` y primer `[vo] SubmitFlip` en la muestra 9; muestra 28 `RefShaderCache-Orbis.xxx`. Al final: 0x300 (768) submits GNM, 799 flips VideoOut, 41 ficheros distintos abiertos (Engine, SFXGame, PlotManager*, IpDrv, GFxUI, BIOC_Materials, `Textures*_Init.tfc`, `Lighting*_Init.tfc`, `CharTextures*_Init.tfc`, Coalesced_INT, SKU.ini...). Sin `Assertion`, `appErrorf`, `HOST_HLE_UNRESOLVED`, `HOST_INDIRECT_UNMAPPED`, placeholder ni fallo de bloque. El final (`SIGTRAP`, rc=133 a los 180 s) coincide con el `SIGINT` del `timeout` mientras una fibra worker estaba dentro de `Leviathan_ProcessLz`; el manejador de parada corre sobre la pila de 256 KiB de esa fibra. No se ha investigado mas: no es del guest (sin fallo hasta la muestra 158).
+- NRO: `dist/runtime-lift-c42-toc-yield.nro` (119.185.464 B, no subido): HEAD con la cuota + parche `runtime/switch/runtime-lift-armlate-7e73de2.patch` aplicado con `git apply --ignore-whitespace --3way` (da las migas `nolog`; se compila sin `-DLIFT_ARMLATE`) + migas con `qy=`; `NORING=1 DEFINES="-DLIFT_NOLOG -DLIFT_YIELD_QUOTA=4096" LIFT_OBJ_DIR=lift-elf-noflagm2`, `TARGET=`/`BUILD=` pasados como argumentos de make (si van en el entorno no pisan el `:=` del Makefile). `check_nro.py` PASS; 0 `axflag`, 0 `xaflag`, 0 `cntvct_el0`. Esperar en la consola lo mismo que en el banco: pasar el Startup, abrir Engine/SFXGame, `GNM_FIRST_SUBMIT` y flips. Riesgos no medidos en consola: la cuota hace mas cambios de contexto (cada 4096 despachos con >1 fibra RUNNABLE), y las fibras worker tienen 256 KiB de pila de host para el Oodle (en QEMU 158 s sin desbordar).
+
+### Pila de las fibras worker, flips con draws y SIGTRAP del banco (QEMU 180 s, 2026-11-21)
+- Sondas opt-in (apagadas por defecto): `-DLIFT_STACK_PROBE` (pinta la pila de host de cada fibra con 0xA5 al crearla y `lift_stack_report()` imprime `LIFT_STACK slot=N used=B of=262144` cada 16.384 cesiones), `-DHOST_STACK_SIZE=N` (por defecto 256 KiB), `ME1_RENDER_STATS=1` + `RENDER_STATS=1` en el make del banco (enlaza `lift_render_job.c`; `lift_render_enable_stats` imprime `RENDER_FLIP id= buf= spans= pkts= draws= dispatches=` por flip, contando cabeceras PM4 tipo 3 y siguiendo INDIRECT_BUFFER hasta profundidad 4). `EXTRA_CFLAGS` en `runtime/host/Makefile`. Corrida: `BUILDNAME=e1-stack256 OODLE=1 RENDER_STATS=1 EXTRA_CFLAGS=-DLIFT_STACK_PROBE bash out/scan/yield_bench.sh 4096 180 out/e1-stack256.log`.
+- **Pila:** maximo de uso de todas las fibras worker 20.864 B (slot 4, la que ejecuta Oodle/Leviathan) de 262.144; el resto entre 3.504 y 13.600 B. Es un 8 %: el SIGTRAP de la corrida anterior no es un desbordamiento de la pila de 256 KiB y no hace falta subirla (no se ha probado con 1 MiB porque la medida lo descarta). La fibra main usa la pila del hilo runtime (32 MiB), no medida.
+- **Final de las corridas:** las dos terminan cerca de los 180 s, la primera con SIGTRAP (rc=133) y esta con SIGSEGV en el main (rc=139): `host_pc` dentro de codigo lifteado (`L_tso_done_2307`), puntero invalido `0xffffffff067e1b4f` derivado de `x19=0xffffffffc19f86d4` (un valor de 32 bits con signo, parece un entero/flotante calculado, no un puntero) tras 878 flips del bucle de carga. No es la pila ni Oodle (hay 100+ llamadas Oodle correctas). Causa sin determinar: o un fallo del guest con nuestro tiempo/HLE tras ~880 frames identicos (el hash de pantalla `0x5e509dc5`, `changed=0`, no cambia en todo el bucle), o un efecto del `SIGINT` del `timeout` (coinciden con el limite de 180 s, y no aparece `HOST_FLAG_FINAL`); una corrida de 120 s distinguiria entre ambas. Riesgo en consola: si es del guest, el proceso muere tras ~15 s de bucle de carga a ritmo de QEMU.
+- **Flips con draws** (`out/e1-stack256.log`, 878 flips, segundos desde que arranca el muestreo; todos los flips llevan 1 stream PM4):
+
+| segundos | flips | con DRAW_INDEX | con DISPATCH |
+|---|---|---|---|
+| 8-10 | 2 | 2 | 2 |
+| 11-30 | 51 | 51 | 51 |
+| 31-60 | 110 | 110 | 110 |
+| 61-100 | 145 | 145 | 145 |
+| 101-150 | 166 | 166 | 166 |
+| 151-175 | 378 | 378 | 378 |
+| 176 | 26 | 26 | 26 |
+
+  El primer flip es el segundo 8 (coincide con el primer submit GNM, #76). Todos llevan exactamente 1 draw y 7-18 dispatches (9: 504 flips, 18: 348, 7: 13, 16: 12, 14: 1): es el bucle de la pantalla de carga con la pelicula `GLO_Relay_LOAD.bik` (composicion de un draw + computos). El ritmo sube de ~2 flips/s a ~15 flips/s al final y el hash del frame no cambia: el renderer recibe siempre el mismo tipo de frame.
+- NRO: `dist/runtime-lift-c42-toc-yield-gfx.nro` (132.821.048 B, no subido): `Makefile.runtime-lift-gfx` con `NORING=1 DEFINES="-DLIFT_NOLOG -DLIFT_YIELD_QUOTA=4096" LIFT_OBJ_DIR=lift-elf-noflagm2 GFX_TARGET=runtime-lift-c42-toc-yield-gfx GCNLIB_DIR=<build-gcnlib>`, mismo worktree que el `yield` (parche armlate/nolog + migas con `qy=`). `check_nro.py` PASS; 0 `axflag`, 0 `xaflag`, 0 `cntvct_el0`, 0 `gcspr_el0`/`tpidr2_el0`; `libgcc: patched 5 guarded SME/GCS instructions`; contiene `LIFT_YIELD_QUOTA`, `qy=%llu`, `LIFT_GFX_SINK_ON` y `GFX_JOB`.
+
+### Diagnostico del SIGSEGV tras los flips de carga (QEMU, 2026-11-21)
+- `ME1_HLE_HISTORY` (compilacion opt-in con `EXTRA_CFLAGS=-DME1_HLE_HISTORY`) conserva los ultimos 128 HLE por hilo y los vuelca solo al SIGSEGV; incluye nombre, site, tres argumentos y retorno.
+- Corridas secuenciales en `OODLE=1`, cuota 4096 y `LIFT_STACK_PROBE`: `out/e2-sigsegv120-oodle.log` llega a 120 s sin crash (`run_rc=124`, linea 10071); `out/e2-sigsegv240-oodle.log` termina antes del timeout con SIGSEGV (`run_rc=139`, linea 14130), tras flip 825 (13990). El SIGINT no causa el fallo.
+- El fault cae en `_fn_0x6d3600`, guest `0x6d3a8d: MOV ECX,[RDX+4*RAX]` (cuerpo ensamblado `out/lift/code_138.s`, cerca de 75080); `0x6d3a77: CDQE` sign-extiende el hash/index calculado por el guest. En el crash nuevo `RAX=0x9e267454`, sign-extendido a `x19=0xffffffff9e267454`; la corrida E1 anterior daba `0xc19f86d4`. No es un retorno HLE extendido a 32 bits: esos bits se calculan dentro del guest.
+- En la traza armada, las dos ultimas asignaciones son `malloc(0x40) -> 0x3fffffc0` y `malloc(0x40) -> 0` (`e2-sigsegv240-oodle.log`, lineas 14125-14127), inmediatamente antes del fault (14128). `HEAP_END=0x40000000` y heap `[0x10000000,0x40000000)` (runtime/bare/libc_shims.c:22-23); el heap guest de 768 MiB esta agotado. Hipotesis: la asignacion fallida deja al guest seguir con estado incompleto y su lookup usa un hash negativo como indice; no se ve que HLE devuelva `0xffffffff9e267454`.
+- Build y corrida confirman el fault en el mismo host-PC relativo que el log previo (`L_tso_done_2307` / carga de tabla); se registran datos distintos porque el hash procede del estado guest. QEMU no queda activo.
+
+### Heap del guest: `malloc(0x40)` devolvia 0 por fragmentacion, no por demanda (QEMU, 2026-11-21)
+- **Allocator de bare** (`runtime/bare/libc_shims.c:1659-1745`, el mismo codigo en banco y NRO): bump pointer sobre `[0x10000000+0x1000, 0x40000000)` (768 MiB) con cabecera de 16 B `{size, next}`. `free` empuja el bloque a una lista simple; `malloc`/`calloc` hacen first-fit lineal sobre esa lista y **solo reutilizan un bloque entero cuyo `size >= need`: no parte (split) ni fusiona (coalesce) bloques**. Un `malloc(64)` consume un bloque libre de 16 KiB entero, y los huecos contiguos nunca se unen, asi que la reutilizacion es mala, el heap crece con el churn y el escaneo de la lista es O(n). `realloc` crece moviendo y deja el bloque viejo en la lista. `malloc_usable_size` y `sceLibcMspace*` (todos enrutados a `malloc/free/...`) usan la misma cabecera.
+- **Medicion con el allocator de bare** (`ME1_HEAP_ALLOC=0 ME1_HEAP_STATS=1`, QEMU 120 s, `out/e1-heap-base.log`; tabla en bytes vivos segun la tabla sombra de `lift_heap_observe`, independiente del allocator):
+
+| segundo (linea `HEAP_STAT`) | bytes vivos | bloques vivos | pedido acumulado | malloc / free | heap_top (bump) |
+|---|---|---|---|---|---|
+| 1 | 8 | 1 | 8 | 1 / 0 | 0x10001020 |
+| 12 | 143 MB | 20.267 | 152 MB | 63.178 / 42.924 | 0x18e4ee10 |
+| 31 | 157 MB | 62.960 | 313 MB | 201.076 / 138.190 | 0x1dea0690 |
+| 51 | 246 MB | 169.141 | 406 MB | 320.926 / 151.859 | 0x238afa80 |
+| 71 | 341 MB | 282.365 | 508 MB | 434.187 / 151.896 | 0x29c021b0 |
+| 91 | 402 MB | 601.335 | 578 MB | 753.351 / 152.090 | 0x2e469ee0 |
+| 111 | 410 MB | 780.963 | 630 MB | 1.001.841 / 220.996 | 0x30d63310 |
+| 118 | 415 MB | 806.560 | 788 MB | 1.064.694 / 258.310 | 0x369faf80 (647 MB bumpeados) |
+
+  Los bytes vivos se estabilizan en ~415 MB (de 91 s a 118 s solo +13 MB), pero el bump sube +94 MB entre las lineas 111 y 118 con 158 MB de peticiones: churn que no encaja en los huecos. Con 647 MB bumpeados para 415 MB vivos (+13 MB de cabeceras) se desperdician ~220 MB y creciendo; a los ~150-250 s el bump llega a 768 MiB y `malloc(0x40)` devuelve 0 (E2: SIGSEGV tras el flip 825). **Veredicto: el guest no pide mas de 768 MiB; pico vivo medido 487 MB. Es fragmentacion/no-coalescencia de nuestro allocator, no fuga del guest** (los frees del guest siguen: `unknown_free=0`).
+- **Allocator nuevo** `runtime/switch/source/lift_heap_core.{h,c}` (independiente de plataforma) + `lift_heap.c` (despacho): bloques de 16 B alineados con cabecera `{size|flags, prev_size}`, boundary tags, split al asignar, coalesce con vecinos al liberar (un bloque libre contiguo al top baja el top), listas segregadas (64 exactas hasta 1008 B y 2 sublistas por potencia de 2 por encima, best-fit sobre los primeros 64), `realloc` crece sobre el top o absorbiendo el vecino libre, `memalign` recorta cabeza y cola. `host_shim_hit` lo llama antes de `hle_dispatch` (llamada debil: sin enlazarlo todo queda como estaba); atiende `malloc free calloc realloc memalign aligned_alloc malloc_usable_size` y `sceLibcMspace{Malloc,Free,Calloc,Realloc,Memalign,Reallocalign,PosixMemalign,MallocUsableSize}` (`Reallocalign` en bare pasaba el puntero como alineacion; aqui hace realloc alineado de verdad). `lift_videoout.c` pide su `malloc(128)` al mismo allocator para que bare no reparta la misma region. Un free/realloc de un puntero que no es un bloque vivo se ignora y se cuenta (`bad_free`, primeras 24 en el log como `LIFT_HEAP_BAD_FREE/REALLOC`). `me1_heap_top()` (capturas del gnm_driver) devuelve el top del allocator nuevo por una regla de `host_libc_patch.sed`. Apagado por defecto en el NRO: `HEAP=1` en `Makefile.runtime-lift`; banco: `HEAP=1` (y `ME1_HEAP_ALLOC=0` para volver al de bare en el mismo binario), estadisticas con `ME1_HEAP_STATS=1` (linea `HEAP_STAT` por segundo).
+- **Test de host** `runtime/host/test_heap.c` (clang en Windows y `aarch64-linux-gnu-gcc` + qemu: `HEAP_TEST PASS` en ambos): invariantes (`lift_heap_check`: bloques contiguos, flags, `prev_size`, listas, contadores) tras 600.000 operaciones aleatorias malloc/calloc/memalign/realloc/free contra un modelo sombra (sin solapes, contenido intacto, alineacion), vuelta a heap vacio por coalescencia, doble free y punteros ajenos rechazados, OOM con recuperacion, y churn de 2 M operaciones con vivo 12 MB: huella 13,4 MB (el de bare crecia con el churn).
+- **Resultado QEMU** (`OODLE=1 HEAP=1`, cuota 4096, 240 s, `out/e1-heap-new.log` y `out/e1-heap-final.log`): `rc=124` (sin SIGSEGV) en las dos, 1.099-1.143 flips, `fail=0`. Vivo 398-487 MB (pico 487 MB), top maximo 0x2e5e5e30 (505 MB sobre la base de 768) frente a 647 MB a los 118 s con el de bare; al final el vivo se estabiliza en 398.121.182 B / 991.455 bloques y las llamadas dejan de crecer (1.483.259 mallocs). En una de las corridas se contaron 281 frees/reallocs invalidos del guest (0 en la otra y en una de 70 s): dependen del timing, el allocator los ignora; podrian ser dobles frees reales del guest bajo la cesion por cuota.
+- **NRO**: el heap guest esta en `guest + [0x10001000, 0x40000000)` = 805.302.272 B (~768 MiB) dentro de la arena de 3,5 GiB (`LIFT_GUEST_SIZE` 0xe0000000, un solo bloque del heap de ~9,3 GB de libounce): offset 256 MiB..1 GiB; a partir de 1 GiB (0x40000000..0xE0000000, 2,5 GiB) esta la arena de memoria directa (GPU), y las pilas guest/TLS estan por debajo de 256 MiB (0x02FEF000, 0x06000000+). El tamano efectivo del heap es el mismo que en QEMU (768 MiB menos los primeros 16 MiB); el uso vivo del guest (~0,4-0,5 GB) cabe con holgura. No se ha cambiado el reparto.
+- NRO reconstruidos con `HEAP=1` (no subidos): `dist/runtime-lift-c42-toc-yield.nro` 119.185.464 B y `dist/runtime-lift-c42-toc-yield-gfx.nro` 132.821.048 B (`check_nro.py` PASS, 0 `axflag`/`cntvct_el0`, libgcc parcheado en el gfx, cadena `LIFT_HEAP_INIT` presente). Riesgo en consola sin medir: es codigo nuevo en el camino de todos los malloc del guest; si algo raro aparece en el `.log`, la variante sin heap es la de `c42-toc` (el `HEAP=0` por defecto).
+
+### `__stack_chk_fail` tras la carga prolongada (QEMU, 2026-11-21)
+- La corrida unica `out/e1-stackheap-fix.log` con `OODLE=1 HEAP=1`, cuota 4096 y renderer de estadisticas reprodujo un fallo real despues de 1.557 flips / 135.515.810 bloques de main (`run_rc=139`), no el agotamiento de heap anterior: justo antes seguian `fail=0`, `bad_free=0`, 543.976.672 B vivos en el allocator y 54.663.520 B libres.
+- El ultimo shim es `__stack_chk_fail`; el salto posterior intenta `rip=0x1627d05`. El llamador de la comprobacion es `_fn_0x1627d10` (`out/lift/code_367.s:46971-47015`): guarda al entrar `[RBP-0x30]` y al salir compara contra `**(uint64_t**)0x259ab00`, el objeto importado `__stack_chk_guard`, antes de llamar al stub `0x1cf63c0`. No usa `FS:0x28` ni `tpidr_el0`.
+- La fibra guarda y restaura `x27` (FS guest), `x26` (RSP guest) y el SP host en `runtime/bare/threads.S:18-71`; `lift_threads.c` da a cada fibra un TCB separado. Por tanto la cuota no sustituye el guard por TLS de otra fibra. Se anadio la sonda no invasiva `LIFT_STACK_CHK` en `lift_dispatch.c`: al proximo fallo registra RBP/RSP/x27, el canario local, puntero/valor del guard global, retorno y slot.
+- Arreglo independiente confirmado: `lift_heap_free()` borraba accidentalmente toda la cabecera con `&= ~0ull` antes de coalescer; ahora solo limpia `F_INUSE`. El test AArch64/QEMU de `test_heap.c` vuelve a pasar. Es corrupcion real de los metadatos del heap, aunque esta corrida demuestra que queda otro overwrite de canario que la sonda debe distinguir (local contra guard).
+- NRO de diagnostico sin subir: `dist/runtime-lift-c42-toc-yield-heapfix.nro` (118.878.264 B), `HEAP=1`, `-DLIFT_YIELD_QUOTA=4096`, `NORING=1`, corpus `lift-elf-noflagm2`. `check_nro.py` PASS; recuento: 0 `axflag`, 0 `xaflag`, 0 `cntvct_el0` (47 `cntpct_el0`). Si falla, enviar `.log` buscando `LIFT_STACK_CHK`: discrimina `local != guard` (overwrite del marco) de `guard` cambiado (corrupcion del objeto importado).
+- Verificacion posterior al arreglo (`out/e1-stackheap-900.log`, una instancia QEMU, `OODLE=1 HEAP=1`, cuota 4096): vuelve a caer antes del limite de 900 s, en la muestra 362 y tras 1.585 flips / 135.515.810 bloques de main (`run_rc=139`). La sonda resuelve la duda: `LIFT_STACK_CHK ... rbp=0x2fafb30 rsp=0x2faf9a8 x27=0x2fef000 local=0x0 guardp=0x3000080 guard=0x5a5a5a5a ret=0x1627d05 slot=-1`. El guard global y FS de main siguen correctos; **solo el canario local fue puesto a cero**, luego queda un overwrite del marco guest de `_fn_0x1627d10`, independiente de TLS y de la cabecera del heap. Justo antes: `fail=0`, `bad_free=0`; no es el agotamiento/metadata del allocator.
+
+### Traza de frees invalidos con el heap nuevo (QEMU, 2026-11-21)
+- La corrida previa `out/e1-heap-new.log` llega a `bad_free=281` (primer incremento a 1 en linea 1367; final 14882), pero no contiene ningun registro por evento con puntero ni `gret`. `e1-heap-final.log` y `e1-heap-bad.log` terminan en 0.
+- Flag opt-in de compilacion `ME1_HEAP_BAD_TRACE`: registra los primeros 24 casos invalidos, con API, puntero, size, header, top y retorno guest `gret`. Cubre `free`, `realloc` y el `lift_heap_free` interno de `sceLibcMspaceReallocalign`, unico camino que incrementa `n_bad_free` sin los logs previos.
+- Dos corridas secuenciales de 240 s con `OODLE=1 HEAP=1 ME1_HEAP_STATS=1`: cuota 4096 (`out/e2-heap-quota4096.log`) y cuota 0 (`out/e2-heap-quota0.log`). Ambas terminan por timeout, `bad_free=0`, cero lineas `LIFT_HEAP_INVALID`; por tanto no hay gret que mapear ni funciones guest observadas. Con cuota 0 el final muestra main 560.509.294 bloques y workers 4.045 (linea 48870); con cuota 4096: main 109.520.798, workers 109.454 (linea 17005).
+- Hipotesis del 281 historico: el unico incremento silencioso en el codigo es `sceLibcMspaceReallocalign` intentando liberar un puntero que no pertenece a `lift_heap_core` (p. ej. otro heap o puntero previo); los logs existentes no permiten distinguir puntero ajeno de doble free ni recuperar la funcion guest. La cuota 4096 por si sola no lo reproduce (un run viejo = 281, otro = 0); estas dos corridas nuevas tambien dan 0, asi que no hay evidencia de carrera provocada por cesion.
+
+### Canario de `_fn_0x1627d10`: historial HLE (QEMU, 2026-11-21)
+- `out/e1-stack-hist.log` (una instancia QEMU; `OODLE=1 HEAP=1`, cuota 4096, `ME1_HLE_HISTORY=1`) reproduce el fallo: `local=0`, guard `0x5a5a5a5a`, tras 68.050.646 HLE. El historial de los 128 HLE se vuelca dentro de `__stack_chk_fail`, por lo que cubre la terminacion guest y no solo SIGSEGV del host.
+- No hay HLE que escriba en `RBP-0x50..-0x30` inmediatamente antes: los ultimos escritores son `memcpy`/`memset` sobre heap/estado global (ningun destino cercano a `0x2fafb00`), y el ultimo HLE antes del fallo es `scePadReadState`. Las operaciones wide usan explicitamente `uint16_t` (UTF-16 PS4), no `wchar_t` host; `wcsncpy` rellena exactamente `n` unidades, `wcscpy` reserva terminador, y `wpf_format` limita a `cap-1` unidades mas terminador. La sospecha de 4-byte `wchar_t` queda descartada para este marco.
+- El frame reserva 0x28 tras cinco saves, con canario `[RBP-0x30]`; su unico objeto por direccion es 16 B `[RBP-0x50..-0x41]`, cero-inicializado y pasado a `_fn_0x62e7d0` con longitud 0x10. Esta funcion solo pide/construye una tabla y escribe el puntero de retorno en ese objeto. El overwrite es codigo guest posterior/indirecto, no una copia HLE directa; proximo diagnostico: sonda de transicion del canario entre retornos de llamada de este frame.
+
+### Causa del canario: `scePadReadState` de bare (2026-11-21)
+- Confirmada por direcciones: el ultimo `scePadReadState` recibio `out=0x2fafa88`; el shim de `runtime/bare/libc_shims.c` limpia **128 B**, alcanzando `0x2fafb00`, que es exactamente el canario de `_fn_0x1627d10` (`RBP-0x30`). `OrbisPadData` mide 120 B, por lo que son 8 B de overwrite y explica que el valor quede cero.
+- Arreglo sin editar bare: `IO_HLE` pasa a ser predeterminado en el banco y en `Makefile.runtime-lift`; inserta `lift_hle_io` antes del bloque bare, que rellena 120 B. `make -f Makefile.iotest run` da 244 checks/0 fallos bajo QEMU; el test verifica expresamente el byte 119 escrito y 120 sin tocar.
+
+### Corrida 900 s con el pad fix y NRO `padfix` (QEMU, 2026-11-21)
+- `out/e1-padfix-900.log` (una instancia, `IO_HLE=1 OODLE=1 HEAP=1`, cuota 4096): llega a la muestra 899 (~900 s, termina por timeout) con 1.587 flips (ultimo `RENDER_FLIP id=1587`, 106 draws, 28 dispatches), 0 `LIFT_STACK_CHK`, sin SIGSEGV. Antes caia a los 362 s / 1.585 flips: el `__stack_chk_fail` queda resuelto por el pad de 120 B. Los workers siguen RUNNABLE.
+- NRO sin subir (desde `origin/master` 4442db5 con R8/RG8 y varias imagenes por draw): `dist/runtime-lift-c42-toc-yield-padfix.nro` (118.882.360 B) y `dist/runtime-lift-c42-toc-yield-padfix-gfx.nro` (132.538.424 B). `HEAP=1 NORING=1 -DLIFT_NOLOG -DLIFT_YIELD_QUOTA=4096`, `IO_HLE=1` por defecto, corpus `lift-elf-noflagm2`. `check_nro.py` PASS ambos; 0 `axflag`/`cntvct_el0`. Script: `out/scan/build_padfix.sh`.
+
+### Cuelgue de la consola con `padfix`: sondeo de slot 15 y `+` sin respuesta (2026-11-21)
+- Log `/tmp/pf.log`: el final es la fibra slot 15 en `sceKernelUsleep(0)` repetido desde `guest_ret=0x163763b`. Ese retorno es `_fn_0x1637540` (`code_368.s`): espera con plazo sobre un vector de palabras u64 (`obj+0x18`, paso 0x10; se hace AND de todas y se espera al bit 63) con una fase de giro por tiempo (VCVTSS2SD/VUCOMISD contra un umbral) y luego `usleep(0)` + comprobacion de un flag global (`_fn_0x13f580`). Es decir, espera a que otro hilo marque el trabajo como completo; no es evento de GPU ni FIOS. No he identificado que fibra deberia marcarlo (en el momento: el resto de fibras en `WaitSema`/`CondTimedwait` con timeout, `LIFT_THREAD_SAMPLE` con deltas ~0 salvo 4, 9, 15, 19). No se reproduce en QEMU en 150 s (llega a flip 370), solo aparece tras ~2.000 flips en consola.
+- Causa de `usleep(0)` sin ceder: en `bare` `me1_sleep_ns(0)` tiene plazo de 0 ticks y no llama nunca a `me1_yield`; solo cedia la cuota. Y el hilo guest y el hilo principal del host (`padUpdate`, `+`) tenian ambos prioridad 0x2C con nucleo por defecto: el main duerme 50 ms y no recupera CPU frente a un hilo que gira.
+- Arreglo (sin tocar `bare`): hilo guest a prioridad 0x2E (`runtime_lift.c`); en `lift_dispatch.c`, tras `sceKernelUsleep` con argumento <= 1000 us se llama `me1_yield()` y `lift_usleep_pause()` (`svcSleepThread(100000)`, definida debil en `lift_nro_io.c`, solo NRO). Verificacion QEMU 150 s (`out/e1-padfix2-150.log`): sin regresion (370 flips, sin assert); el pause no se enlaza en el banco, asi que la prueba real es la consola.
+- Migas: `LIFT_CRUMB` solo existia en el parche `runtime-lift-nolog-260ecd7.patch`, que ya no aplica; `padfix` se construyo sin el. Ahora `-DLIFT_NOLOG` esta en `lift_nro_io.c` (crumb cada 10.000 dispatches / 50.000 HLE, `LIFT_GUEST_TERMINATE`, sin sampler).
+- NRO sin subir: `dist/runtime-lift-c42-toc-yield-padfix2.nro` (118.882.360 B) y `-padfix2-gfx.nro` (132.538.424 B), `check_nro.py` PASS, cadena `LIFT_CRUMB` presente. Script `out/scan/build_padfix.sh`.
+
+### Parada tras la pelicula de carga (consola padfix2 + QEMU 1700 s, 2026-11-21)
+- `frame_hash=0x5e509dc5` es el hash FNV de la memoria guest del framebuffer (`gnm_driver.c` SubmitFlip); en las rutas sin GPU nadie la escribe, asi que es constante por construccion (2148/2148 flips en consola, 1693/1693 en QEMU): NO dice si la pelicula avanza. Hay que mirar el DCB / hilos.
+- La pelicula (`GLO_Relay_LOAD.bik`, 0xf3982c B, leida entera una vez) la mueven los hilos slot 16 (`0x5eba90`) y 17 (`0x60b6d0`). Los flips alternan dos formas de DCB (245 pkts/9 dispatches y 400/18) hasta que 16 y 17 terminan (`LIFT_THREAD done`): la pelicula acaba (no queda parada en el frame 1). En QEMU: flip 1692 con 0 draws y flip 1693 con 3399 pkts/106 draws/28 dispatches (primer frame real), y despues cero flips en los 1.300 s restantes. Consola: ultimo flip 0x864 coincide con el fin de 16/17 y con la ultima miga del main.
+- Tras eso el main queda congelado (QEMU: blocks_main 136.17 M -> 136.22 M en 1.200 s; ultimo bloque `0x163fdb0` = espera temporizada de evento; en consola el main desaparece de las migas) y los workers giran (18.901 `usleep` posteriores; slot 15, worker `0x16446c0`, en `_fn_0x1637540` con `usleep(0)`). Sin ficheros nuevos ni `sceGnm*` posteriores. Es reproducible en QEMU (`out/e1-padfix2-1700.log`).
+- Siguiente: sonda en `_fn_0x163fdb0` (rdi=evento, esi=timeout, retorno de pila) y en `_fn_0x1637540` (obj y palabras u64 `+0x18`, retorno) para ver que senal espera cada uno; sospecha: finalizacion de tarea/evento que debia disparar el fin del hilo 16/17 (Bink) o la carga posterior.
+
+### Replay del logo Bink y renderer (2026-11-21)
+- `44cceae`: el compute produce CbCr como bytes con signo (0 neutro), pero el T# declara RG8 UNORM; al copiar el plano se suma 128 a cada componente. El fondo deja de ser verde. `ba53a2f` usa UVs reales en el quad de un solo draw; `1112148` corrige V. En `flip_001`, recortando el 5 % por lado y reduciendo, la correlacion de luminancia con `gnm/yplane-small.png` es identidad 0,994341; flip X 0,243405; flip Y 0,242232; ambos 0,401825. `test-gnm-render.ps1` ALL PASS, hash `b44e7e0b` intacto.
+- `50bbcc5`: `GFX_JOB_FAIL` escribia solo la etiqueta en `.partial`, mientras la causa quedaba en el anillo RAM que podia no volcarse con `LIFT_NOLOG`; ahora el marcador incluye `call.error` y se vacia el log. Esto explica la ausencia del motivo, no la causa concreta del fallo del job en consola.
+- Reproduccion en PC: compilar con `powershell -File scripts/build-me1-replay.ps1 -GcnLib 'V:\masseffect\me1-sw2\out\shadps4_shader-build\gcn_recompiler.lib'`; desde `V:\masseffect\me1-sw2\out\jobdump\run-20261121-1022\replay-diag\flip_001`, ejecutar `V:\masseffect\me1-sw2\out\render-diag-wt\out\me1-replay\me1_replay.exe --headless ..\..\flip_001.me1cap`. Salida `out/frame20-compute.ppm`; PNG comprobado: `V:\masseffect\me1-sw2\out\jobdump\run-20261121-1022\replay-diag\flip_001\out\frame20-compute-orientation-verified.png`.
+- Pendiente cosmetico: motas de croma en bloques sueltos; no esta demostrado que sean DC mal decodificado ni bloques INTER. Los 18 dispatches capturados se ejecutan y la segunda ronda usa `0x5ae599c0`; `0x598f40c0` esta a ceros en la instantanea, insuficiente para establecer sus valores durante cada dispatch. Estimacion 1-2 jornadas para instrumentar entradas/salidas y comparar con un decodificador Bink de referencia.
+
+### Sondas de espera del main tras la pelicula (QEMU, 2026-11-21)
+- Sondas `WAIT_PROBE=1` en `runtime/host/core_probe.{c,S}` + `tools/instrument_core_probe.py` + `Makefile.core-probe` (`WAIT_PROBE`, imprime `WAIT_EVT` en `_fn_0x163fdb0` y `WAIT_TASK` en `_fn_0x1637540`, solo en cambios de objeto/timeout). El filtro del corpus tiene que ir ANTES de `include Makefile` (los prerrequisitos se expanden al incluir). Scripts auxiliares: `out/scan/findref.py` (referencias RIP-relativas a una direccion), `yield_bench.sh` con `WAIT_PROBE=1 PROBE_FILE_FLAG=2`.
+- Configuraciones: `e1-waitprobe.log` = `PROBE_FILE_FLAG=0`, sonda no enlazada (invalida); `e1-waitprobe2..5.log` = `PROBE_FILE_FLAG=2` (igual que el NRO, decision #59). Las cuatro reproducen el paron (flip ~1.614-1.663).
+- `_fn_0x163fdb0` es `FEvent::Wait(ms)` (vtable `0x23da208`: +0x18 Trigger, +0x20 Reset, +0x30 Wait; estado en `obj+0xc`, mutex `+0x18`, condvar `+0x20`, etiqueta `'SY'+n` en `+0x10`).
+- Espera final del main: `_fn_0x162e2a0` (bucle principal, `code_368.s`), retorno `0x162fc43`: `Wait(100 ms)` sobre `events[idx]`, con `events` = `0x2777ff8`/`0x2778000` (dos eventos, indice `idx` en `0x2778008`, que alterna 0/1 en `0x162fc02`), en bucle mientras `[0x2614164]!=0` (vale 1; es el flag global de "sigue en marcha" que se consulta en cientos de sitios). Las sondas dan `g2778008` fijo en 1 y el evento `events[1]` sin dispararse; cada Wait devuelve timeout (`0x8002003c`).
+- Quien deberia dispararlo: en `0x162fab0` el main crea un comando (vtable `0x23daf48`, `Execute`=`0x165bc10` llama a `Trigger` sobre `[cmd+8]`=`events[idx]`) y lo encola (lista libre global `0x27477a8/0x27477b0`, codigo `code_154.s`/`code_160.s`): es el "fence de frame" que ejecuta el hilo de render. Esa cola nunca se vacia tras la pelicula: el hilo que debe ejecutar los comandos no corre o no se despierta. No identificado aun cual de los slots es el hilo de render (candidatos: los que esperan con timeout infinito: slots 4-7 (`0x163f4da`), 8 (`0x1c5d956`), 9 (`0x6dc742`)).
+- Siguiente: sonda en `Execute` `0x165bc10` y en el empuje a la cola (`0x162fad8`) para ver si el comando llega a la cola y que fibra la consume; mirar tambien `[RDI]` de la llamada `[RAX+8]` en `0x162fae9..0x162fb07` (despertador del hilo de render).
+
+### Fix: resultado de oclusion (PIXEL_PIPE_STAT_DUMP) y segundo parón (QEMU, 2026-11-21)
+- La espera del render thread (slot 15, `_fn_0x1637540`, llamada desde `0x123166a`/`0x1469141`) es `GetRenderQueryResult(wait=1)` de una consulta de oclusion: suma `end - begin` de 8 (Neo: 16) entradas de 16 B por RB y espera al bit 63 de cada palabra. Los objetos viven en `0x49b81000+0x200*k`, palabras en `obj+0x10`.
+- Las consultas se emiten en el DCB con `EVENT_WRITE` `ctl=0x138` (PIXEL_PIPE_STAT_CONTROL) y `ctl=0x139` (PIXEL_PIPE_STAT_DUMP, direccion `obj+0x10` para begin y `obj+0x18` para end); aparecen por primera vez en el primer frame real (106 draws) y `gnm_driver.c` no los ejecutaba (no hay ZPASS_DONE 0x15). Ahora `process()` escribe en cada RB `bit63 | contador creciente` (8 RBs, `sceKernelIsNeoMode()==0`), de modo que end > begin (visible). Tambien registra la primera aparicion de cada opcode PM4 y tipo de EVENT_WRITE (`[gnm] first PM4 op=`).
+- Resultado QEMU (`out/e1-zpass2.log`, `PROBE_FILE_FLAG=2`, `WAIT_PROBE=1`, 600 s): el guest pasa del parón (flip 1.693 -> 2.060; frames de 85-106 draws con 28 dispatches, 377 + 18 flips de UI), las consultas se resuelven (3.000 `WAIT_TASK` con palabras validas). Aparece un segundo parón hacia la muestra 440 (main fijo en 142.825.511 bloques, ultimo flip 2.060): el mismo recuento (~142,85 M) en el que la consola `padfix2` se quedo.
+
+### Segundo paron: espera de productor en ring buffer, cesion en `_fn_0x6a2870` (QEMU, 2026-11-21)
+- Los `host_pc` del muestreador son direcciones del codigo arm64, no del guest: `addr2line`/`nm` sobre `lift-host` los sitúan en `_fn_0x6a2870` (`code_135`, `0x6a29a0-0x6a29c2`). Mi primera lectura (lista circular en `_fn_0x1aedc20`) era un error de mapeo; la sonda `CHAIN` no vio ningun ciclo.
+- Causa: el productor (slot 24) espera espacio en un ring buffer girando sobre la posicion del consumidor `[R15+0x60]` con saltos directos; el evento de despertar `[R15+0x70]` es NULL y no hay HLE ni dispatch indirecto, asi que ni el contador de bloques ni la cuota de cesion avanzan y ninguna otra fibra (el consumidor, el hilo de render) vuelve a correr: `blocks_main` fijo en ~142,7 M desde el flip ~2.060.
+- Arreglo: una cesion (`me1_yield`) por iteracion en `0x6a29b8`. Banco: `spin_yield_probe` en `core_probe.c` (`WAIT_PROBE=1`). NRO: `tools/instrument_spin_yield.py` inserta `bl lift_spin_yield_asm` en `code_135.s` (corpus `lift-elf-noflagm2` -> `out/lift-elf-noflagm2-spin/code_135.o`, regla en `Makefile.runtime-lift` con `SPIN_YIELD=1` por defecto, el `.rsp` apunta al objeto parcheado), `lift_spin_yield.S` (guarda registros y SIMD) y `lift_spin_yield_c` en `lift_threads.c`.
+- Resultado QEMU (`out/e1-spin.log`, 700 s, `OODLE=1 HEAP=1`, cuota 4096, `PROBE_FILE_FLAG=2`): 4.947 flips (antes se paraba en ~2.060), `blocks_main` sigue creciendo (~10 M por minuto), solo 5 llamadas a la cesion registradas en las primeras iteraciones, frames de UI de 85 draws (3.229 y 5.106 pkts), sin assert ni fallo; heap `bad_free=0`.
+- NRO sin subir: `dist/runtime-lift-c42-toc-yield-padfix3.nro` (118.882.360 B) y `-padfix3-gfx.nro` (132.542.520 B); incluyen el fix de oclusion (`eacd2aa`), la cesion en `usleep` de `padfix2` y esta cesion. `check_nro.py` PASS, `LIFT_CRUMB` presente, objeto parcheado sin `axflag`/`xaflag`/`cntvct_el0`. Script `out/scan/build_padfix3.sh`.
+
+### Capturas `.me1cap` tras la pelicula (QEMU, 2026-11-21)
+- `out/jobdump/run-20261121-padfix3/` (`qemu.log` incluido; corrida de 950 s, 7.690 flips, `OODLE=1 HEAP=1`, cuota 4096, `PROBE_FILE_FLAG=2`, `WAIT_PROBE=1` para el spin-yield del banco): `flip_1700.me1cap`, `flip_2500.me1cap`, `flip_4000.me1cap`, `flip_4800.me1cap` (1.093.332.424 B cada una; 6 rangos: `0..heap_top` y la ventana GPU `0x4f000000..0x5b000000`, el mismo formato que `run-20261121-1022`). Numero de flip = `RENDER_FLIP id`.
+- Mecanismo: `ME1_JOBDUMP` (`JOBDUMP=1` al compilar) + `ME1_JOBDUMP_DIR`; la seleccion se pasa ahora con `ME1_JOBDUMP_FLIPS` (separador `+` o `:` dentro de `qemu -E`, porque la coma parte las variables; por defecto sigue 1/2/3/50/300). Script `out/scan/yield_dump.sh` (`JDIR=... JFLIPS=1700+2500+4000+4800 yield_dump.sh 4096 950 LOG`).
+
+### Captura con las texturas de UI (QEMU, 2026-11-21)
+- `lift_render_job.c` (`jobdump_write`) añade el rango `0x6c000000..0x70000000` (64 MB) a la cabecera `ME1FRAME` (la tabla de rangos mantiene el formato; ahora 6 rangos: `0..0x35185d10`, `0x40d51000`, `0x4b800500`, `0x4bcf4600`, `0x4f000000..0x5b000000`, `0x6c000000..0x70000000`).
+- `out/jobdump/run-20261121-tex/flip_2500.me1cap` (1.160.460.568 B, ~1,08 GiB; flip 2.500, mismo entorno que `run-20261121-padfix3`, 520 s). Verificado leyendo la cabecera: las bases `0x6ee3c000`, `0x6c86c400` y `0x6cc70400` caen dentro del rango `0x6c000000..0x70000000`, con datos no nulos.
+
+### Captura con buffers hasta 0x7a000000 (QEMU, 2026-11-21)
+- `jobdump_write` captura ahora `0x6c000000..0x7a000000` (224 MB) como un rango mas de la cabecera. `out/jobdump/run-20261121-tex2/flip_2500.me1cap` (1.328.131.304 B, ~1,24 GiB; 520 s, mismo entorno que `padfix3`): leyendo la cabecera, `0x772d9c00`, `0x773ba600`, `0x6ee3c000`, `0x6c86c400` y `0x6cc70400` caen dentro de rangos (6 rangos: `0..0x351759e0`, `0x40d51000`, `0x4b800500`, `0x4bcf4600`, `0x4f000000..0x5b000000`, `0x6c000000..0x7a000000`).
+
+### Pad inyectado: la UI responde (QEMU, 2026-11-21)
+- Gancho solo de banco `ME1_PAD_SCRIPT="ini-fin:0xmascara+..."` (segundos desde la primera lectura del pad, `lift_hle_io.c`; ignorado en la consola; imprime `PAD_SCRIPT first_read` y cada cambio de mascara). Script `out/scan/yield_pad.sh` (`PADSCRIPT=... yield_pad.sh 4096 SEG LOG`). Config: `WAIT_PROBE=1 PROBE_FILE_FLAG=2 OODLE=1 HEAP=1 RENDER_STATS=1`, cuota 4096.
+- El juego lee el pad por primera vez justo tras la pelicula (muestra ~360 s, `scePadReadState` por HLE `IO_HLE`). Corridas `out/padtest/pad1.log`/`pad2.log` no llegaron a pulsar (el reloj del script arranca en esa primera lectura); `pad3.log` (OPTIONS a t=20 s, CROSS a 60 y 100 s, OPTIONS a 140 s).
+- Resultado `pad3`: tras OPTIONS (muestra ~380) los flips dejan el frame fijo de 85 draws (3.229 pkts) y cambian de forma continuamente (draws 81 -> 37 -> 85); tras CROSS (muestra 420) el juego cambia de pantalla (31/48 draws -> 105-181 draws -> picos de 743 draws) y empieza a cargar ficheros de creacion de personaje (`BIOG_2DA_CharacterCreation_X_INT/LOC...`, varios `ShaderCache ... OBJECT DOES NOT EXIST` por `GUI_SF_LoadScreenToolTips`, `PlotManagerAutoDLC_UNC`, `snd_gui_computer`). Es decir: el pad llega a la UI y la navegacion del menu avanza (titulo -> menu -> nueva partida/creacion de personaje).
+- Nuevo fallo, `pad3.log` rc=139 en la muestra 461: `HOST_BLOCK_FAULT signal=11 addr=0` en `_fn_0x43b060` (guest, `code_088`), con `x16=0x74c08548038b480c` (bytes de codigo x86 leidos como puntero: el objeto `RBX=RDI=0x32e582f0` tiene una vtable que apunta a codigo; objeto corrupto/liberado). Sin analizar mas.
+
+### Mando real en el NRO y `padfix4` (2026-11-21)
+- Veredicto: hasta `padfix3` el NRO NO entregaba el mando al guest. `runtime_lift.c` solo llamaba a `padUpdate` en el bucle ocioso para detectar `+` (cerrar); nadie instalaba el sampler (`me1_io_set_pad_sampler`) ni el buzon del pad, asi que `scePadReadState` devolvia siempre un estado neutro (`sample_pad` en `lift_hle_io.c`). `me1_pad_sample_from_hid` existia pero no se usaba.
+- Arreglo (`runtime_lift.c`): el hilo principal del host muestrea libnx cada ~8 ms (antes 50 ms) en una instantanea (botones mantenidos + sticks) y `nro_pad_sampler` se la entrega al guest desde `scePadReadState`/`scePadRead`. `+` sigue cerrando el NRO (y tambien llega como OPTIONS al guest). El gancho `ME1_PAD_SCRIPT` esta compilado pero inerte en la consola (depende de `getenv`, que alli devuelve NULL).
+- Mapeo Switch -> juego (Orbis): A = Cross (aceptar), B = Circle (atras), X = Triangle, Y = Square, L/R = L1/R1, ZL/ZR = L2/R2 (con analogico a fondo), stick pulsado = L3/R3, `+` = OPTIONS (START), `-` = Touch pad, cruceta = cruceta, stick izquierdo/derecho = sticks (eje Y invertido). A/B estan intercambiados respecto a la posicion fisica (semantica Nintendo); la biblioteca (`me1_pad_buttons_from_hid`, test) sigue siendo posicional y el intercambio solo se hace en el NRO.
+- Navegacion verificada en QEMU con el script de pad (OPTIONS a los 20 s desde la primera lectura, CROSS a los 60 y 100 s): `out/padtest/pad4.log`, 4.734 flips y 700 s sin fallo; la UI pasa por titulo -> menu -> pantalla de 140 draws (creacion de personaje). Pulsaciones: `ME1_PAD_SCRIPT='20-20.5:0x8+60-60.5:0x4000+100-100.5:0x4000'` (0x8 = OPTIONS, 0x4000 = CROSS; segundos tras la primera lectura del pad, que ocurre justo despues de la pelicula, ~360 s de arranque en QEMU).
+- Crash tras cargar `BIOG_2DA_CharacterCreation_X*`: `_fn_0x43b060` llama al import `localeconv`, sin implementacion (devolvia un registro sobrante, bytes de codigo como puntero). Ahora `lift_hle_io.c` devuelve una `struct lconv` de la locale C en el scratch del guest (`0x0C003800`). Con el fix `pad4.log` no cae.
+- NRO sin subir: `dist/runtime-lift-c42-toc-yield-padfix4.nro` (118.898.744 B) y `dist/runtime-lift-c42-toc-yield-padfix4-gfx.nro` (132.567.096 B; renderer de `origin/master` 3213494). `HEAP=1 NORING=1 -DLIFT_NOLOG -DLIFT_YIELD_QUOTA=4096`, corpus `lift-elf-noflagm2`, `check_nro.py` PASS, `LIFT_CRUMB` y `LIFT_PAD_SAMPLER` presentes. Script `out/scan/build_padfix4.sh`.
+  - Pendiente de subir `padfix4`: que prueba: tras la pelicula, pulsar A en la pantalla de titulo/`+` para pasar al menu principal y mover la cruceta/stick; el log (`.log` y migas) debe llevar `LIFT_PAD_SAMPLER` y los flips cambiar de forma (draws) al pulsar. Que esperar: menu navegable; si se llega a creacion de personaje ya no debe caer en `_fn_0x43b060`; `+` cierra. Si `padfix4-gfx` falla con `GFX_JOB_FAIL` es el renderer (E2), no el pad.
+
+### Capturas de hitos de UI (QEMU, 2026-11-21): `out/jobdump/run-20261121-menu/`
+- Config: `WAIT_PROBE=1 PROBE_FILE_FLAG=2 OODLE=1 HEAP=1 RENDER_STATS=1`, cuota 4096, `ME1_PAD_SCRIPT='20-20.5:0x8+60-60.5:0x4000+100-100.5:0x4000'` y `ME1_JOBDUMP_PADEDGE=100` (se captura el flip 100 flips despues de cada evento del pad; si los eventos van muy seguidos, solo el ultimo cuenta). Script `out/scan/yield_menu.sh`. Ventanas: `0..heap_top`, `0x4f000000..0x5b000000`, `0x6a000000..0x7a000000` (6 rangos, ~1,36 GB cada una).
+- `out/jobdump/run-20261121-menu/flip_1694.me1cap`: tras la primera lectura del pad (justo tras la pelicula): pantalla inicial, 3.229 pkts / 85 draws / 28 dispatches (el frame fijo de antes).
+- `.../flip_1804.me1cap`: ~100 flips despues de pulsar OPTIONS (START) a t=20 s: 2.814 pkts / 83 draws / 52 dispatches.
+- `.../flip_2106.me1cap`: tras el primer CROSS (t=60 s): 3.663 pkts / 176 draws / 24 dispatches.
+- `.../flip_2316.me1cap`: tras el segundo CROSS (t=100 s): 4.085 pkts / 140 draws / 52 dispatches (la pantalla estable de 140 draws).
+- Imagenes (PNG): NO generadas. `out/render-diag-wt/out/me1-replay/me1_replay.exe --headless` (E2, 17:13) sale con rc=1 en las cuatro: `PS[0]: GCN compilation failed at 0x0: shader size not given and OrbShdr footer not found` (el primer draw con PS a 0x0: lo que E2 trata como «draws sin PS»); dejo los logs en `.../replay/flip_<n>/replay.log`. Falta que el renderer salte esos draws o resuelva ese PS.
+
+### Capturas del menú v2 (21-nov, E1)
+Ventana fija ampliada a `0x6a000000–0x86000000` (`lift_render_job.c`, paso intermedio; la captura selectiva por descriptores del DCB sigue pendiente). QEMU, `OODLE=1 HEAP=1`, cuota 4096, `PROBE_FILE_FLAG=2`, mismo script de pad. Los flips cambian respecto a la v1 (el tiempo no es determinista): 1686 pantalla inicial, 1792 tras OPTIONS, 2066 tras el primer CROSS, 2268 tras el segundo CROSS. Ficheros de ~1,56 GB en `V:\masseffect\me1-sw2\out\jobdump\run-20261121-menu2\flip_{1686,1792,2066,2268}.me1cap`. Cabecera verificada con `out/scan/hdr.py`: `0x7f408000` y `0x7c370000` caen dentro de `0x6a000000–0x86000000` en las cuatro. Falta reproducirlas en el replay (E2).
+
+### Replay de UI en PC: en pausa (21-nov, E2)
+Pruebas en `flip_2268` y `flip_1686` (`out/jobdump/run-20261121-menu2/e2-<n>/`), 200 draws, sin `--no-compute` (el compute ya estaba activo por defecto; solo se omitían 2 buffers `CS_BUFFER_SKIP type=4`). PNG: `.../e2-2268/out/flip2268-compute200.png` (franja cian con degradado sobre negro) y `.../e2-1686/out/flip1686-compute200.png` (franja cian sobre blanco con viñeta). Casi no cambia respecto a la corrida sin compute. Los draws sin PS (28-30) son solo profundidad/stencil: no escriben color, así que activarlos no cambia el PNG; se siguen omitiendo. No aparece UI reconocible.
+Falta (lista corta):
+- Una sola franja rotada cubre la imagen: probable VS/matriz o constantes de UI mal resueltas (buffers de constantes del VS), o draws posteriores sin textura/atlas resuelto.
+- Los 2 buffers `CS_BUFFER_SKIP type=4` de los dispatches finales (buf3).
+- Texturas macrotileadas (modos 13/14) y BC validadas solo con test sintético, sin datos reales.
+- Blend/depth/scissor por draw no emulados.
+Siguiente foco del equipo: lo que dé la consola con `padfix4`.
+
+### Franja rotada de `flip_2268`: no son constantes mal resueltas (21-nov, E2)
+Primer draw con PS (draw 8, VS `0x5506ac00`): `flatbuf=ok`, buffer[0] (288 B, `0x4fcc3680`) y buffer[1] (96 B, `0x4fcc37c0`) se leen de la captura con valores plausibles: buffer[1] contiene una proyección 3D (escalas 3,732 y 6,635; 3,732*16/9 = 6,635, es decir FOV vertical y aspecto 16:9) y una posición de cámara; buffer[0] lleva matrices de mundo/vista y vectores. Los vértices (`0x55063400`) son un quad de ±450 × ±800 unidades, no coordenadas de pantalla. Es un plano 3D (escena del fondo de creación de personaje) proyectado en perspectiva: la franja ligeramente rotada es ese plano, no un error de matriz. Los V# del VS llegan al shader.
+Lo que sí falla y explica la imagen: (1) el único `resolved PS image` es `0x7f408000` (8.294.400 B, formato 10) con `nonzero=0`: es el framebuffer/color target del juego, que sin GPU nadie escribe, así que la textura muestreada está a cero y el color cian sale de constantes del PS; (2) 3 draws usan vértices en `0x5bacb800-0x5bacb81c` e índices `0x5bac6c00`, fuera de la captura (se sustituyen por ceros); (3) el replay no dibuja el resultado de un pase sobre el siguiente (los render targets intermedios no se reproducen entre draws), por lo que cualquier UI que lea un target previo sale vacía.
+Falta para obtener UI: ejecutar los pases en orden con sus render targets reales (un target por RT del draw, no una sola imagen final) y capturar la memoria `0x5bac...`. Reproducción de UI en PC sigue en pausa.
+
+### Corrida larga con pad (21-nov, E1, `out/padtest/long1.log`)
+QEMU 1.400 s, `OODLE=1 HEAP=1`, cuota 4096, `PROBE_FILE_FLAG=2`; pad: la secuencia de `pad4` más CROSS cada 60 s (t=200..620 desde la primera lectura). Resultado: llega a 5.030 flips (225 draws, 25 dispatches en el último) y a ~194 M bloques del main. Tras `BIOG_2DA_CharacterCreation_X*` pide `BIOG_HMM_HIR_PRO_R`, `BIOG_HMM_HED_PROMorph` y por último `BIOA_PRO00` (mapa del Prólogo; consulta `.sfm/_INT.xxx/.xxx` del paquete). Cae en la muestra 746 (~pad t=380 s): `HOST_INDIRECT_UNMAPPED rip=0x205194 from=0x1000001 last_shim=scePthreadExit` y SIGSEGV addr=0 (`host_pc=0xa040b8`, rc=139). El puntero indirecto parece corrupto (x16=0xffe4089d8b490843); no analizado. Ficheros ausentes: `RefShaderCache-Orbis.xxx.uncompressed_size` (HOST_FIOS_OPEN_MISS, 3 veces).
+
+### scePthreadExit y semáforos (21-nov, E1; `out/padtest/long1..3.log`, mismo script de pad, QEMU `OODLE=1 HEAP=1`, cuota 4096)
+- long1: crash `HOST_INDIRECT_UNMAPPED rip=0x205194` tras `scePthreadExit`: el stub devolvía 0 y el guest seguía tras un exit. Arreglo en código compartido (banco+NRO): `me1_thread_exit` (`lift_threads.c`), enganchado en `lift_dispatch.c` para `scePthreadExit`/`pthread_exit`. long2: sin ese crash, 3 `LIFT_THREAD exit` (slots 25-27).
+- long2 se colgó hacia la muestra ~764: el slot 29 giraba en `sceKernelWaitSema` devolviendo -1 sin ceder (manejador inválido); `sceKernelDeleteSema` no existía (nunca se reciclaban manejadores). Arreglo: `me1_sema_delete` + `SEMA_MAX` 512. long3: sin cuelgue, el main sigue (240 M bloques), 6.317 flips, último con 2.494 draws / 62 dispatches (frames de juego: mapa `BIOA_NOR10_05`, película `Mass_Effect_Logo_Movie`).
+- long3 cae después (~muestra 987): SIGSEGV en `_fn_0x136820` (guest `0x136851`, `MOV R12,[RDX]`), RDX=`0xf8bff8a8f89b1e75` (argumento 3 basura), x19=`0x5a5a5a5a`; último HLE `scePthreadMutexLock` en el main. Sin analizar quién llama con ese argumento.
+
+### Pendiente de subir: padfix5 y padfix5-gfx (21-nov, E1; en `dist/`, `check_nro.py` PASS, sin subir)
+Incluyen los arreglos de `scePthreadExit` y `sceKernelDeleteSema` (ver arriba). `padfix5-gfx` añade el diagnóstico `ME1_VK_ALLOC_FAIL rc= size= usage= props= type= req_bits= prior_allocs= prior_bytes=` por stderr en `make_buffer` (`me1_replay.cpp`) cuando falla `vkAllocateMemory`; esperar esa línea (va al log/stderr del NRO) en el primer `GFX_JOB_FAIL`. Aún sin redirigir stderr a `sdmc:/me1-stderr.txt` ni cambios de allocator (pasos 2-3 pendientes de ver la línea). `padfix5` (sin gfx): comprobar que pasa de la carga del Prólogo sin colgarse.
+### Auditoría de imports del guest (21-nov, E2)
+- Tabla: `out/imports_audit.md` (copia versionada `docs/imports_audit.md`), 697 imports: 309 implementados, 116 stub fijo, 35 fuera de `libc_shims` (switch/gnm), 237 sin handler. Generada por `tools/audit_imports.py` a partir de un arnés nativo (`tools/hle_probe_harness.c`, uno por nombre) que detecta qué nombres caen al final de `hle_dispatch`, más los sitios de llamada estáticos de `out/lift`. La separación implementado/stub es heurística (columna «dónde» da el fichero:línea).
+- Cambios en `runtime/bare/libc_shims.c`: `unimpl_import()` escribe `UNIMPL_IMPORT <nombre> ret=0x..` una vez por nombre y devuelve 0 (pthread/libc/cleanup `Terminate|Destroy|Close|Delete...`/`sceGnm*`/`sceVideoOut*`) o `0x8002004E` (ENOSYS) para el resto de `sce*`. Nuevos: `__error` (antes NULL), stdio mínimo (fopen→NULL/ENOENT, fwrite→nmemb, fread→0, fseek/ftell/fgetc→-1, feof→1…), `atexit`, no-ops de pthread attr/affinity/sched/cancel, `scePthreadEqual`, `sceKernelDeleteSema/CancelSema`, `sceKernelIsProspero`→0 (antes habría sido ENOSYS = «es PS5»), `sceRandomGetRandomNumber` (xorshift; con ENOSYS el guest se quedaba girando en un worker). Pendientes sin implementar: `sscanf/swscanf`, `scePthreadExit`, `abort`.
+- Contrato nativo `tools/check_hle_libc.py`: 14/14 PASS (3 casos nuevos; arreglado el fixture que no enlazaba por `me1_memcpy_note` y el `-Werror` de `fios_path_length`).
+- QEMU (una instancia, tras E1), bench `out/e2-imports-build` vs baseline `out/e2-imports-base-build` (origin/master 805739c), 150 s, mismo script (`out/scan/e2_imports_run.sh`): sin assert/SIGSEGV/`__stack_chk` en ninguna; mi build abre 57 ficheros, el baseline 38 en esos 150 s (diferencia de tiempo). Primera corrida (sin `sceRandomGetRandomNumber` ni excepción gnm/videoout) se atascó en un worker: corregido. `UNIMPL_IMPORT` en el camino conocido: `sceGameLiveStreamingInitialize`, `sceSharePlayInitialize`, `sceCommonDialogInitialize`, `scePlayGoInitialize/Open`, `sceCoredumpRegisterCoredumpHandler` (ENOSYS), Json/NP-Toolkit (constructores, 0), `sscanf`, `sceGnmMapComputeQueue`, `sceVideoOutSetBufferAttribute` (0), `__cxa_decrement_exception_refcount`, `_init_env`. Logs: `out/padtest/e2-imports2.log`, `e2-imports-base.log`.
+- No se ha repetido la corrida larga (~360 s hasta el pad) con los cambios: solo 150 s.
+- Panel de progreso: `python tools/progress/render.py` (categorías imports, x86, GCN; SVG en `docs/progress/`, bloque en README).
+
+
+### Pendiente de subir: padfix6 y padfix6-gfx (21-nov, E1; en `dist/`, sin subir)
+`padfix6-gfx` integra el tap de canal GPU de Jorsall1/LostOdysseyRecomp (GPL-3.0; `runtime/switch/source/ouncevk_channel_tap.{c,h}`, `-Wl,--wrap=nvIoctl`, solo en la variante gfx). Ante un `GFX_JOB_FAIL` escribe `GFX_GPU_CHANNEL_ERROR info32=N (nombre) …` en el log y en `.partial`; el tap además imprime `[gpu channel] error notification …` por stderr la primera vez. Qué esperar en la consola: la línea con el tipo de error (8 idle timeout, 13 GR exception, 31 MMU fault, 32 PBDMA) en el primer job (`flip=1`, `present submit failed -4`). `padfix6` (sin gfx) = `padfix5` más nada nuevo. `check_nro.py`: `padfix6` PASS; `padfix6-gfx` marcaba FAIL `sysregs` en 0x4c (build-id del header NRO leído como instrucción, falso positivo); relinkado con un marcador en `ouncevk_channel_tap.c` y ahora PASS. `test-gnm-render.ps1`: ALL PASS (hash intacto) tras tocar `me1_replay.cpp`. Pasos pendientes: reducir lo que envía el primer job y el ring de staging, a la vista del `info32`.
+
+### Crash `_fn_0x136820` en QEMU (21-nov, E1; `out/padtest/long3..6.log`)
+Determinista en QEMU con el script de pad (~6.160-6.342 flips, frame de 2.484 draws): SIGSEGV en `0x136851` (`MOV R12,[RDX]`), RDX basura. Cadena (pila, `HOST_FAULT_CODEPTRS` de long5): `_fn_0x136820` <- `_fn_0x132130` (ret `0x132192`) <- `_fn_0x135020` (call `0x1351f0`, ret `0x1351f5`) <- `0x13901d` <- `0x137333`/`0x136471`; base del hilo `0x11c979` (fn `0x11c970`, slot 29). En `0x1351e8` RDX = `índice*0x60 + [RBX+8*página+0x45a0]` (tabla paginada de elementos de 96 B): la entrada de página es basura. Hipótesis «malloc sucio» REFUTADA: `ME1_HEAP_ZERO=1` (long6, ceros en cada malloc) cae igual. La consola (`padfix5`, 27 min con mando real) no lo reproduce. Sin explicar; posible diferencia de temporización/orden entre hilos en QEMU o corrupción de esa tabla. Dos intentos agotados.
+Pendiente (aparcado por orden del orquestador): crash QEMU `_fn_0x136820`; el Investigador mira en estático quién escribe la tabla paginada `RBX+8*página+0x45a0` (elementos de 0x60 B).
+### Huecos de HLE y shaders (21-nov, E2)
+- `libc_shims.c`: `sceMsgDialog*` (Open→RUNNING, UpdateStatus/GetStatus→3, GetResult result=OK buttonId=1) y `sceCommonDialog*` (0); `sceSaveDataMount/Mount2` con flag de creación (4/0x20) devuelve 0 con mountPoint `/savedata0` y los montajes siguientes también (sin persistencia: `sceKernelOpen` sigue fallando); `sceKernelMapNamedDirectMemory` (ruta de MapDirectMemory v1; `sceKernelMapDirectMemory` ya escribía `*addr`); `scePthreadAttrGetstack/Getstackaddr` (pila del slot, 1 MB); `sceAppContentAppParamGetInt` (0). Contrato nativo 17/17 PASS.
+- QEMU 240 s (`out/padtest/e2-imports3.log`, bench `e2-imports-build`): sin assert/SIGSEGV/`__stack_chk`/UNMAPPED, 58 aperturas; `sceCommonDialogInitialize` ya no sale como UNIMPL. Los diálogos (MsgDialog/SaveData) no se llegaron a ejercitar en 240 s: sin verificar en la ruta larga.
+- Panel: categorías 4 (etapas: PS/VS/CS sí, GS/ES/HS/LS no) y 5 (PM4/texturas/vértices, parseados del código).
+- Traductor GCN: `S_OR/XOR/ANDN2/NAND/NOR/XNOR_SAVEEXEC_B64`, `S_ORN2/NOR/XNOR_B32`, `S_CMOV_B32` (shadPS4 upstream no los tiene; añadidos a `scalar_alu.cpp`, compilado y enlazado en `out/shadps4_shader-build-e2/gcn_recompiler.lib`; `test-gnm-render.ps1` ALL PASS, hash b44e7e0b). Sin shader de prueba que los use. Pendiente: IMAGE_SAMPLE_C_L/_CL/_B y GATHER4 variantes, V_*_F64, DS_*.
+
+### Auditoría de shaders del juego (21-nov, E2)
+- `tools/shader_audit/`: `extract.py` saca 62.483 shaders únicos de `GlobalShaderCache-Orbis.bin` y `RefShaderCache-Orbis.xxx` (footer `OrbShdr`; el código empieza en la palabra `0xBEEB03FF` que apunta al footer; tipos 0=PS 60.586, 1=VS 1.883, 4=CS 14), `shader_audit.cpp` los compila uno a uno con `third_party/shadps4_shader` y `summarize.py` escribe `out/shader_audit.md` (copia `docs/shader_audit.md`) y `out/progress/gcn_shaders.json`.
+- Resultado: 62.283/62.483 compilan (99,68 %), igual con la librería sin y con mis opcodes nuevos: ningún shader del juego dispara `LogMissingOpcode` ni un error de decodificación, así que no había opcodes frecuentes que implementar. Fallan 200 PS por un formato de exportación `ZERO` (estado de render target sintético). 1.561 de 1.562 módulos SPIR-V muestreados pasan `spirv-val` (el otro es un CS con `LocalSize 0`).
+- Límite: el estado de ejecución es sintético (registros a cero, memoria a ceros, fetch shader de 8 atributos, 28 combinaciones de entradas de PS); con registros a cero el primer intento daba 23 OK, que era un artefacto del arnés, no del traductor. Mide que el flujo de instrucciones se traduce, no el resultado en pantalla.
+
+
+### Pendiente de subir: padfix7-gfx (21-nov, E1; `dist/`, `check_nro.py` PASS, sin subir)
+Hipótesis para el `-4` del primer job en consola (`padfix6-gfx`: los 18 compute y el readback terminan bien; muere el siguiente envío, «present submit», con `nvkmd_nvgpu_native_ctx.c:738`): el overlay de texto del bucle de presentación (`switch_present_loop`, `me1_replay.cpp`) usaba `vkCmdClearAttachments` con un rect por tramo de glifo; una pantalla de log son miles de rects (capacidad 12.800) y OunceVK/nvgpu cae por encima de ~2.730 (issue #2 del repo: PBDMA). `padfix7-gfx` rasteriza el texto en CPU a un buffer de staging (1280x320 RGBA) y lo copia con `vkCmdCopyBufferToImage`, sin clear-rects ni render pass; imprime `GFX_OVERLAY rects=N staging=WxH` en el primer frame (N confirma la hipótesis si es > 2.730). Qué esperar: el primer job (`flip=1`) con `GFX_JOB … OK` y `REPLAY_FIRST_PRESENT_OK`, sin `-4`/`-3`. Si sigue el `-4`: pasar a las hipótesis del draw/layouts (ver orden del orquestador). `test-gnm-render.ps1` ALL PASS. El tap de canal no capturó nada en `padfix6`: libouncevk referencia `nvIoctl`/`nvIoctl2`/`nvIoctl3` y el tap solo envuelve `nvIoctl`; el health check del fallo puede ir por `nvIoctl2/3`.
+### Trasplante de formatos de shadPS4 al replay (21-nov, E2)
+- Copiado sin cambios de shadPS4 (GPL-2.0-or-later) a `renderer/replay/shadps4/`: `liverpool_to_vk.{h,cpp}` (tabla GNM→Vulkan de 67 pares dfmt/nfmt, `ComponentMapping`/`RemapSwizzle`, mapas de sampler/blend/depth), `number_utils.{h,cpp}` y `half.hpp` (ROCm/half, dependencia). Puente en `renderer/replay/shadps4_formats.{h,cpp}` (API C con tipos Vulkan C); `scripts/build-me1-replay.ps1` compila los tres como C++23 y los enlaza.
+- Sustituye (con respaldo a mano donde shadPS4 no mapea) en `me1_replay.cpp`: `gcn_vertex_format` (antes 6 pares, ahora la tabla completa: p. ej. RGBA16 float, RG8, R8 uint, R32 float), `gcn_image_vk_format` (shadPS4 primero, solo para formatos que el camino de subida/detile soporta y números float/norm/sRGB; BC4/BC5 sRGB y 10_11_11 con cualquier número siguen por la tabla a mano) y `gcn_component_mapping` (`RemapSwizzle` + `ComponentMapping` de shadPS4). Las tablas a mano quedan como `*_hand`.
+- Panel: vértice 12/14 (antes 5/14). `test-gnm-render.ps1` ALL PASS, hash b44e7e0b intacto; `--test-vertex-formats` (con 4 casos nuevos) e `--test-image-formats` PASS.
+- No incorporado: `texture_cache/tile_manager.cpp` depende de `Vulkan::Instance/Scheduler/Runtime/StreamBuffer` y de shaders GLSL `detile_*.comp` (des-tileado en GPU); no es aislable sin el runtime Vulkan de shadPS4. Opción: reutilizar solo los `.comp` (macro/micro tiling, 1-16 bpp, MSAA) con un dispatch propio. Pendiente de acordar con E1 (toca el camino de subida de `me1_replay.cpp`).
+
+### Des-tileado en GPU con tiling.comp de shadPS4 (21-nov, E2)
+- Copiados `amdgpu/tiling.cpp` y `host_shaders/tiling.comp` (GPL-2.0-or-later) a `renderer/replay/shadps4/`; `tools/gen_tiling_spv.py` compila las 12 variantes (8/16/32/64/96/128 bpp × micro/macro) a `tiling_spv.h`; `shadps4_tiling.{h,cpp}` calcula las constantes de especialización igual que `TileManager::GetTilingPipeline`. (No existen `detile_*.comp`: shadPS4 usa un único `tiling.comp` con `IS_TILER`.)
+- `gpu_tiling_run`/`detile_image` en `me1_replay.cpp`: dispatch propio sobre el dispositivo del replay (activa `scalarBlockLayout`); el des-tileado de las texturas del PS se hace tras crear el dispositivo; respaldo a las rutinas de CPU si la GPU no lo soporta o `ME1_CPU_DETILE=1`.
+- `--test-gpu-detile`: por modo 0 (6 formatos), 8 (3, paso directo), 13 (9, incluye BC1/3/4/5/7) y 14 (6): lineal aleatorio → tiler GPU → detiler GPU = original y = CPU. PASS. `test-gnm-render.ps1` ALL PASS, hash b44e7e0b intacto.
+- Falta para encadenar los pases de `flip_2268` (140 draws, 22 dispatches, 10 color targets: 0x56420000, 0x7cb68000, 0x7d9b0000, …): registro de render targets por dirección/formato/tamaño (CB_COLOR*_BASE/INFO/PITCH/VIEW, DB_*), un framebuffer/render pass por target con load/clear, y resolver los T# de los PS contra ese registro (si la base coincide con un target de un pase anterior se muestrea esa imagen, con barrera y transición de layout) en vez de leer la memoria capturada; además viewport/scissor y blend/depth por draw y el orden real compute↔draw. Hoy el replay usa un único 1920×1080 y una textura primaria.
+
+### Registro de render targets y encadenado de pases (21-nov, E2)
+- `renderer/replay/shadps4_rt.{h,cpp}`: decodifica por draw, con el `AmdGpu::Regs` vendido de shadPS4, CB_COLOR*/DB_*/viewport 0/scissor (genérico ∩ ventana ∩ viewport 0)/blend/depth/máscara de color; `RtRegistry` = caché de targets por (base, formato, tamaño) con primer/último draw que los escribe. `--inventory-images --max-draws 400` imprime `RT_DRAW`/`RT_TEX`/`RT_ENTRY`: flip_2268 = 15 targets, 186 lecturas de textura, 21 alimentadas por pases anteriores; flip_1686 = 16 targets, 121 lecturas, 26 alimentadas.
+- `renderer/replay/me1_rt_chain.inc` (`--rt-chain [--rt-dump prefijo]`): un VkImage por entrada del registro, un pase de dynamic rendering por draw (carga/limpieza según haya sido escrito antes, barreras y layouts entre pases), T# del PS resueltos contra el registro (misma base escrita antes ⇒ se muestrea esa imagen; si no, memoria capturada con des-tileado GPU), VS real con fetch shader, viewport/scissor/blend/depth/topología por draw, volcado PPM de cada target. El hash b44e7e0b y `test-gnm-render.ps1` ALL PASS no cambian (el modo es opcional).
+- Resultado (PNG en `out/progress/rt_chain/`): `flip1686_rt13_56420000.png` es reconocible: pantalla de título «PRESS ANY BUTTON» sobre el planeta (`flip1686_rt0_7cb68000.png`), 57/57 draws; `flip2268_rt13_56420000.png`: pantalla de nombre del personaje («Confirm your first name. First Name: John / Last Name: Shepard»), 104/110 draws.
+- Fallos concretos: (1) 6 draws de flip_2268 sin índice (`index buffer unreadable`, direcciones fuera de la captura); (2) las texturas BC de 0xa8…/0xa9…/0x89…/0x5be… (pool de texturas) no están en el `.me1cap`: se ligan texturas blancas (cuadros blancos del botón y del panel); en el camino vivo (guest en memoria) sí estarían; (3) cubemaps (`type=11`) sin vista cube: textura blanca; (4) los 26/20 dispatches de compute no se ejecutan en su posición (el orden `seq` ya se guarda, falta lanzarlos entre draws); (5) draws sin PS (prepass de profundidad) se saltan en el replay, así que la profundidad de esos pases falta; (6) sin RectList/QuadList expandido (en estas capturas solo hay prim 2/4/6).
+
+### Pendiente de subir: padfix8 y padfix8-gfx (21-nov, E1; `dist/`, `check_nro.py` PASS, sin subir)
+Sobre `padfix7-gfx` (el overlay ya no hunde el contexto: `GFX_OVERLAY rects=9178`): (1) overlay apagado por defecto en `-gfx`: solo una fila de estado (última línea del log) arriba a la izquierda; el botón `-` muestra/oculta el log completo (`replay_overlay_visible` en `lift_gfx.c`, enganchado en `replay_plus_pressed`); el log a la SD sigue igual. (2) Frame a medias (Y con 2,79 M bytes no nulos frente a 4,70 M): el job corre síncrono dentro de `SubmitFlip` y las fibras de Bink (slots 16/17) solo avanzan cuando la principal cede; `gfx_sink` cede ahora `LIFT_GFX_SETTLE` turnos (64) antes del job y escribe `GFX_SETTLE flip=N yields=64` (3 primeros). Hipótesis, sin medir: si tras esto el plano Y sigue en ~2,79 M, no era el decodificador. Qué esperar: frame de película completo y estable, sin texto encima salvo la fila de estado. Además el Makefile gfx compila ahora las unidades shadPS4 de E2 (`shadps4_formats`, `liverpool_to_vk`, `number_utils`, `shadps4_tiling`, `amdgpu_tiling`; necesitan Vulkan-Hpp: `VULKAN_HPP_INC`, por defecto el SDK de Windows en `/mnt/c/VulkanSDK/1.4.363.0/Include`, con el cargador dinámico desactivado). `test-gnm-render.ps1` ALL PASS.
+
+### Pendiente de subir: padfix9-gfx (21-nov, E1; `dist/`, `check_nro.py` PASS, sin subir)
+Causa acotada de la franja inferior negra en los frames de película posteriores al primero (`padfix7-gfx`, Y `nonzero=2785996` vs `4699766` del primero): no es la carrera con el decodificador. Los bloques INTER del Bink leen el plano del frame anterior: los descriptores CS son `image[0]`=plano previo (sampled) y `image[1]`=plano actual (storage), p. ej. Y `0x56e3ae00`→`0x583a0700` (2880x1632 fmt=1) y CbCr `0x572b6600`→`0x5881bf00` (1440x816 fmt=3), tile=13; el bitstream y los tipos de bloque (`0x598f40c0`/`0x5ae599c0`) van por buffers y sí se siembran desde guest. Cada job creaba las imágenes de compute vacías (`make_image`, sin sembrar) y `ComputePassResources` las destruía al acabar, así que el job N+1 no tenía el plano que escribió el job N; la memoria guest no lo contiene porque el compute del guest está HLE'd y no se ejecuta. Arreglo en `me1_replay.cpp`: `ComputeImageCache` — caché persistente de imágenes de compute entre jobs (clave `base,w,h,fmt`) que conserva `JobRenderer`; la storage image del job N se reutiliza como sampled image del N+1 y el log marca `cs image[...] ... cached=1`. El Makefile gfx enlaza ahora `shadps4_rt.o` (requerido por `me1_rt_chain.inc` tras el merge de E2). Comprobado: `test-gnm-render.ps1` ALL PASS con hash b44e7e0b intacto, y `--job-test` imprime `cached=1` en el segundo flip; NRO `check_nro.py` PASS, 0 `axflag`, 0 `cntvct_el0`. Qué esperar en consola: frames de película sucesivos completos (el nonzero del plano Y ya no cae de ~4,7 M a ~2,79 M) y `cached=1` desde el segundo flip; si el plano Y sigue en ~2,79 M con `cached=1`, no era la referencia INTER y pasamos a las hipótesis 2/3.
+
+### Chroma de la película en PC con planos persistentes, flips consecutivos (22-nov, E1)
+QEMU 150 s (`OODLE=1 HEAP=1`, cuota 4096): capturas de los flips 1-8 en `V:\masseffect\me1-sw2\out\jobdump\run-20261122-movie\flip_00{1..8}.me1cap` (~1,08 GB cada una; todas son frames de película: 18 dispatches el 1, 9 los demás). Replay en PC en UN solo proceso (parche scratch `out/scan/jobseq.patch`: modo `--job-seq a b c…` con un único `JobRenderer`, así `ComputeImageCache` persiste como en la consola; no commiteado, `me1_replay.cpp` es de E2); salida `seq.log`/`seq2.log` y `ppm/jobseq_{0..7}.ppm` en esa carpeta. Plano Y `nonzero`: 4.699.916 → 4.700.091 (completo en todos los flips). CbCr `nonzero`: 574.872, 609.615, 640.874, 663.295, 688.470, 711.247, 729.314, 747.442. Métrica sobre los PPM (`out/scan/chroma.py`, luminancia casi constante 70,0→72,0): colourfulness 11,9→18,9 y ruido de alta frecuencia de croma 5,1→8,0, crecientes de forma monótona. Sin persistencia (flip 8 solo): Y 699.643 (máx 107), CbCr 86.129, imagen oscura (lum 46, colourfulness 0,28): confirma que sin referencia salen la franja negra y el croma vacío.
+Veredicto: el Y completo lo arregla la persistencia (causa de la franja negra, confirmada en PC); el ruido de croma NO es estado entre jobs de la consola, porque con planos persistentes sale también en PC y crece frame a frame (error acumulado por las referencias INTER del compute de Bink: DC/croma con signo), en línea con los «25 bloques con DC mal decodificado» de E2. Reserva: no he podido distinguir un desvanecimiento real de color en la película de una deriva; para eso hay que comparar con un frame de referencia correcto o mirar flips espaciados (p. ej. 100/200) y ver si satura.
+### Pendiente de subir: runtime-lift-c42-toc-yield-sinkfix-gfx (22-nov, E2; `dist/`, `check_nro.py` PASS, sin subir)
+- Qué cambia respecto a `padfix9-gfx` (decisión #112): (1) el sink ya no tiene tope de 6 flips ni de 40 fallos: un flip solo se renderiza si el job anterior terminó y el guest ha corrido `LIFT_GFX_MIN_GAP_MS` (4000 ms) desde entonces; los flips intermedios se descartan y se cuentan (`GFX_SKIP flips_dropped=N`, una línea cada 1024); (2) política de fallos explícita: se registran los 20 primeros y luego 1 de cada 50, tras 20 fallos seguidos solo se reintenta cada 30 s, y `VkResult=-4` (device lost) detiene el render (`GFX_STOP device lost ...`) sin parar el guest; `+` se comprueba en cada flip, también en los descartados; (3) se presenta cada flip renderizado 2 veces (una por imagen del swapchain, `LIFT_GFX_PRESENT_FRAMES`) en vez de 240; (4) `live_flush` (`gnm_driver.c`) solo actúa si la línea de comandos trae `ME1_LIVE_DIR=` (`run-runtime.ps1` ya lo pasa), así que en la consola desaparecen las 133 líneas `[live] frame open failed` y el ring PM4 deja de crecer.
+- Construido en `out/wt-imports` con `out/scan/e2_sinkfix_build.sh` (mismos flags que `padfix9`: `HEAP=1 NORING=1 LIFT_NOLOG LIFT_YIELD_QUOTA=4096`, corpus `lift-elf-noflagm2`). `check_nro.py` PASS (sysregs sin MRS/MSR; sin `cntvct`), 133.181.496 B. `test-gnm-render.ps1` ALL PASS con hash `b44e7e0b` (el sink gfx solo compila en el NRO).
+- Qué probar en la consola: copiar a `/switch/` y arrancar; mando real, A de vez en cuando; cerrar con `+`.
+- Qué esperar: el log ya no tiene `[live] frame open failed`; aparecen `GFX_JOB ... OK` espaciados (≥ ~14 s: ~10 s de job + 4 s de guest) durante toda la sesión, no solo 6; `GFX_SKIP` con contadores crecientes; el guest avanza mucho más que los ~133 flips de `padfix9` (objetivo: pasar de la película de carga y abrir `EntryMenu.xxx`/`BIOG_UIWorld.xxx`). La imagen se actualiza cada ~14 s (no es fluida: es el coste del job síncrono) y el chroma de la película seguirá con ruido (los frames descartados rompen además las referencias INTER de Bink, esperado). Si aparece `GFX_STOP device lost`, el render para pero el guest sigue.
+
+### Push constants, buffers y viewport por draw en el replay (22-nov, E2, commit 0a85c4b)
+- `me1_replay.cpp`: `read_stage_buffers` / `make_draw_push` / `apply_draw_push` (adaptado de `MakeUserData` y `UpdateViewportScissorState` de shadPS4, GPL-2.0, shadPS4 Emulator Project). Por draw: cabecera del push (`xoffset/yoffset/xscale/yscale`) desde viewport 0 y `buf_sizes[buffer_slot]` para todos los V#/flatbuf de VS y PS (antes solo `buf_sizes[0]`); se enlazan los buffers de ambas etapas aunque el draw no tenga `geometry_indices`; viewport y scissor dinámicos por draw desde los registros (antes fijo 0,0,1920,1080). `clip_disable` ya llegaba al recompilador desde `gcn_runtime_info_from_regs`.
+- Colisión de slots: VS y PS numeran sus buffers desde 0 pero comparten un solo bloque push; se toma el tamaño mayor por slot y se rellena con ceros el buffer menor (log `PUSH_SLOT_SHARED`); un V# nulo no cuenta. Los slots que no caben en el bloque recortado por `fit_push_block` se avisan (`PUSH_SLOT_CLIPPED`). El ejecutor `--rt-chain` tenía el mismo bug (el PS pisaba el tamaño del VS) y usa ahora las mismas funciones; su salida de `flip_2268` es idéntica byte a byte a la anterior.
+- El fixture de dos draws (`frame.me1cap`) conserva su SSBO compartido heredado porque el hash `b44e7e0b` depende de él (el draw 1 lee el buffer del draw 0): `test-gnm-render.ps1` ALL PASS, hash intacto.
+- Camino heredado (no `--rt-chain`) con `flip_2268 --no-compute --max-draws 60`: ya no sale la franja cian rotada sino geometría real (silueta de personaje boca abajo sobre un plano; el último draw gana porque todo va a un único target). Con compute, esa corrida no termina de cerrar el proceso (se queda colgado tras escribir el PPM; ya pasaba antes). La UI reconocible sigue saliendo solo con `--rt-chain`.
+
+### Pool de subida sin `vkAllocateMemory` por buffer (22-nov, E2)
+- `make_uploaded_buffer` (me1_replay.cpp) subasigna ahora desde chunks de 32 MiB persistentes y mapeados (patrón del ring de LostOdysseyRecomp): cada V#/flatbuf es un `VkBuffer` enlazado a un offset alineado del chunk (`memory` nulo, sin cambios en los sitios de uso); `upload_pool_reset` rebobina al inicio de cada job (`render_vulkan_frame` y `render_rt_chain`). Un job hace 1-2 `vkAllocateMemory` de subida en lugar de uno por buffer; los chunks se conservan entre jobs.
+- Relleno por colisión de slots: ya no sube un buffer pequeño al tamaño del grande; por encima de 4 MiB de diferencia el tamaño del slot se recorta al buffer real más pequeño (`PUSH_SLOT_TRUNCATED`).
+- Comprobado en PC: `test-gnm-render.ps1` ALL PASS (hash `b44e7e0b`), salida `--rt-chain` de `flip_2268` idéntica byte a byte. No probado en consola ni construido NRO. Siguen con `vkAllocateMemory` propio las imágenes, el readback y los buffers de compute grandes (`make_buffer`).
+
+### Correcciones de viewport, clip_disable, fixture y slots (22-nov, E2)
+- Viewport con `yscale < 0`: ya no se sustituye por pantalla completa; la altura negativa voltea Y (Vulkan 1.1, como shadPS4). Con `flip_2268 --no-compute --max-draws 60` la silueta del personaje sale derecha (antes boca abajo: era la causa de la inversión de #115).
+- `clip_disable` (`RtDraw::clip_disable` = `Regs::IsClipDisabled()`, incluye RectList): el viewport Vulkan es pantalla completa `(0,0,min(maxViewportDimensions,16384))`, porque el VS convierte pantalla→NDC con `xoffset/xscale` del push. En camino heredado y en `--rt-chain`.
+- El fixture de dos draws se identifica por huella (`draws_fingerprint`: direcciones de código y user data de VS/PS, vértices, índices; `0xeaee99d877017cf3`) y no por su forma; en él se conserva el SSBO heredado y el viewport completo (el hash `b44e7e0b` lo exige).
+- Slots que no caben en el push (`check_push_slots`): error explícito (VS/PS rechazado, el draw se salta en la cadena) en vez de un array recortado por debajo del índice del shader.
+- Comprobado: `test-gnm-render.ps1` ALL PASS; `--rt-chain` de `flip_2268` idéntico byte a byte a la salida anterior (UI intacta).
+
+### NRO combinado `runtime-lift-c42-toc-yield-combo-gfx` (22-nov, E2) — Pendiente de subir
+- `dist/runtime-lift-c42-toc-yield-combo-gfx.nro` (133.189.688 B, sin subir a la SD ni commitear): sink con separación temporal + presentación 120 frames (~2 s) + pool de subida + arreglos de push/viewport/clip_disable/slots + **`render_rt_chain` en el job vivo**.
+- Job vivo: en la consola `JobRenderer::render` ejecuta la cadena de render targets (`opt.rt_chain`); `ME1_LIVE_CHAIN=0` fuerza el camino simple; en PC solo con `ME1_LIVE_CHAIN=1` (el test fijado usa el camino simple). Si falta dynamic rendering se vuelve al camino simple. En consola se presenta el último color target escrito (copia RGBA8 en `TRANSFER_SRC`) con `switch_present_loop`.
+- La línea `device:` imprime ahora `api=<major.minor.patch>` y `dynRendering=<0|1>` para confirmarlo en el log de consola.
+- Adjuntos sin usar: la cadena deja huecos con `imageView` nulo y formato `UNDEFINED` en el pipeline (coherentes), válido en dynamic rendering core 1.3, así que no hace falta `dynamicRenderingUnusedAttachments`. No se usa `vkCmdClearAttachments` en la cadena (la ruta de clear-rects del overlay ya se había quitado: el texto se rasteriza en CPU), por lo que el tope de ~2.730 rects ya no aplica.
+- Comprobado: `check_nro.py` PASS; escaneo de palabras `axflag`/`cntvct_el0` = 0; `test-gnm-render.ps1` ALL PASS (hash `b44e7e0b`); en PC `ME1_LIVE_CHAIN=1 --job-test` ejecuta la cadena por el job (`CHAIN_SUMMARY drawn=2/2`). Sin probar en consola. Riesgos: memoria (imágenes de la cadena + chunks de subida contra la arena de 64 MiB), device lost al primer job, las texturas de pool no están en el `.me1cap` pero sí en memoria viva.
+
+### NRO combinado v2 `runtime-lift-c42-toc-yield-combo2-gfx` (22-nov, E2) — Pendiente de subir (sustituye a `combo`)
+- `dist/runtime-lift-c42-toc-yield-combo2-gfx.nro` (133.185.592 B, sin subir ni commitear). Arregla los bloqueantes de la revisión de E1 (#118):
+  1. Cadena en consola: no hay imagen RGBA8 de volcado ni buffer host por target; solo se prepara el target que se presenta y se presenta directo desde la imagen de la cadena (`CHAIN_PRESENT` en el log). En PC se sigue volcando todo (hash y PPM).
+  2. Pool de subida en consola: tope total 24 MiB (un chunk; `ME1_UPLOAD_CAP_MB` lo cambia); lo que no cabe lanza «upload pool exhausted» y la cadena salta ese draw. En PC sin tope.
+  3. Presentación: el target cuyo base es la dirección del buffer del flip (`LiftRenderJob::buffer_addr`, nuevo, lo rellena `lift_videoout.c` por `lift_render_set_flip_addr`), si no hay coincidencia el último escrito; si no se dibujó ningún draw la cadena falla («render chain drew nothing») en vez de presentar negro.
+  4. Fallback: cualquier fallo de la cadena en el job vivo cae al camino simple, salvo device lost (`VkResult=-4`), que se relanza.
+  5. Escala X negativa: Vulkan no admite ancho negativo, así que se usa el área sin voltear (limitación; la Y sí se voltea).
+- Comprobado: `check_nro.py` PASS, 0 `axflag`/`cntvct_el0`, `test-gnm-render.ps1` ALL PASS (hash `b44e7e0b`), PC con `ME1_LIVE_CHAIN=1 --job-test` ejecuta la cadena (2/2 draws). Sin probar en consola. Con tope de 24 MiB y sin reutilización dentro del job, un frame con muchos draws puede saltar los últimos (se verá en `CHAIN_FAIL ... upload pool exhausted`).
+
+### NRO combinado v3 `runtime-lift-c42-toc-yield-combo3-gfx` (22-nov, E2) — Pendiente de subir (sustituye a `combo2`)
+- `dist/runtime-lift-c42-toc-yield-combo3-gfx.nro` (133.189.688 B, sin subir ni commitear). Añade el enrutado del job vivo por tipo (log `LIVE_ROUTE dispatches=N draws=M -> simple|chain`).
+- **Hallazgo que cambia el criterio de la tarea:** «job con compute → simple» NO sirve: `flip_2268` (menú) también tiene compute (20-22 dispatches) con 110-140 draws, así que habría ido al camino simple y sin UI. Criterio aplicado: película = dispatches > 0 **y** ≤ 2 draws (`flip_001`: 18 dispatches, 1 draw; el fixture b44e7e0b: 9 dispatches, 2 draws) → camino simple; el resto → cadena.
+- **Segundo hallazgo:** el job vivo usaba `max_draws = 2` (por defecto), así que la cadena solo habría recibido los 2 primeros draws del frame. `JobRenderer::render` pide ahora 600 draws; si el job se enruta al camino simple se recorta a 2 como antes (y sin saltar draws sin PS), así que su comportamiento no cambia.
+- Comprobado en PC por la interfaz de job (`ME1_LIVE_CHAIN=1 --job-test`): `flip_001` de `run-20261122-movie` → simple, planos Y 4.699.916 y CbCr 574.872 bytes no nulos; `flip_2268` → cadena, 110/110 draws, hash `ec7ba21d…` (el mismo de `--rt-chain`, UI de la pantalla de nombre); `frame.me1cap` → simple con hash `b44e7e0b`. `test-gnm-render.ps1` ALL PASS; `check_nro.py` PASS; 0 `axflag`/`cntvct_el0`.
+- Banco de PC: `GuestImage::load` compromete ahora toda la imagen (antes dejaba páginas sin capturar como NOACCESS y el job vivo, que trata todo el guest como direccionable, se caía con SIGSEGV al leer una textura fuera de los rangos capturados; en la consola esa memoria existe). Nuevas trazas opcionales `ME1_CHAIN_TRACE=1` y `ME1_NO_SHADER_CACHE=1`.
 ## Análisis de velocidad: consola vs QEMU (E1, 22-nov, solo datos existentes, sin cambios de código)
 
 Datos: consola = migas `LIFT_CRUMB` de `out/console/run17/runtime-lift-c42-toc-yield-padfix9-gfx.log` (los logs `padfix4/5` no están en local; este cubre 2.017 migas = 20 M bloques, 203 s de reloj, `tick` a 19,2 MHz; es el NRO gfx con jobs de render). QEMU = `HOST_SAMPLE` (1 por segundo, solo bloques; no hay HLE ni ticks) de `out/padtest/long1.log`, `out/e1-spin.log`, `out/e1-padfix2-1700.log`. Scripts: `out/scan/crumbs.py`, `out/scan/qsamp.py`.
@@ -1228,3 +1520,790 @@ Datos: consola = migas `LIFT_CRUMB` de `out/console/run17/runtime-lift-c42-toc-y
 - La cifra de ~2,6 M bloques/s de QEMU (#73) es del bucle de espera (`e2-loop-probe-180`); en la carga real QEMU hace 0,3-0,6 M/s y en régimen ~0,2 M/s. La consola está a 2-4× de QEMU en régimen estable, no 20×.
 - Conclusión: en régimen estable (2 bloques por HLE, ~14 µs por HLE, memcpy como shim dominante) el coste lo llevan las llamadas HLE y la copia, no el I/O. La mayor diferencia está en el arranque (33 k vs ~330 k bloques/s, 28 µs/HLE): 10× más lento que QEMU, con 65 aperturas de fichero y mucha traza `[fios]`; el motivo no se puede separar con estos datos (candidatos: escritura de log a la SD con fsync, coste de memcpy por tamaño, o el registro de FIOS).
 - Mide para saber: (1) ticks acumulados dentro de cada shim (al menos memcpy, malloc y los de FIOS/log) en la miga, con `cntvct` solo en la consola; (2) contador HLE periódico en `HOST_SAMPLE` de QEMU para comparar HLE/s; (3) un log del NRO sin las trazas `[fios]` en el arranque para ver si el escribir a la SD es lo que frena esa fase.
+
+### Franja roja / pantalla negra del frame presentado por la cadena (22-nov, E2)
+- Causa más probable (por código y por los registros de PC; sin el log/foto de `combo4` en disco, no confirmada en consola): la presentación elegía por `buffer_addr`, y si ningún target de la cadena tenía esa base caía al «último escrito», con empate por `>=` a favor del de mayor id. En `flip_2268` ese es `color#14 0x81718000 1920x1152 dfmt=2` (un solo canal, R8): al hacer blit a RGBA solo se ve el canal rojo, con 1152 filas comprimidas en 1080. El target correcto (`0x56420000`, slot 1 de los buffers de VideoOut `0x55c20000/0x56420000`, 1920x1088) sí se elige cuando el job lo renderiza. Frames posteriores a la película (pocos draws, buffer del flip no renderizado por la cadena) darían negro más ese target equivocado.
+- Arreglo (`me1_rt_chain.inc`): con flip buffer conocido solo vale la coincidencia exacta de base; si ningún pase renderizó en él se presenta **negro limpio** 1920x1080 (imagen limpiada con `vkCmdClearColorImage`, log `CHAIN_PRESENT none … black`) en vez de un target ajeno. Sin flip buffer (CLI de PC) se ignoran los targets de 1-5 canales. El target de 1920x1088 se muestra recortado a 1920x1080 (antes se escalaba 1088→1080).
+- Lo que se comprobó de las preguntas: el target final se limpia antes del primer draw (`loadOp CLEAR` si no está escrito; clear = 0, negro) y sus filas 1040-1087 son negras en `flip_2268` (no hay franja inferior en PC); la copia/blit usa ahora el tamaño de pantalla correcto.
+- PC: `--present-base 0x56420000 --rt-dump prefijo` escribe `prefijo presented.ppm` (el frame tal cual se presentaría: 1920x1080, la pantalla de nombre; PNG en `out/progress/present/f2268_presented.png`); con `--present-base 0x55c20000` (sin pase) sale negro limpio.
+- Pendiente: falta el log de `combo4` para confirmar en qué frames el buffer del flip no se renderiza (`CHAIN_PRESENT none` lo dirá).
+
+### Cadena de pases: draws sin PS y causa de las texturas/compute sin resolver (22-nov, E2)
+- Capturas usadas: `flip_2066` (176 draws, 64 dispatches), `flip_2268` (140 draws, 20), `flip_1686` (85, 26). **`flip_2316` y `run-20261122-char/` no existen todavía**; cuando E1 deje la escena 3D conviene repetir esto con ella.
+- (2) Draws sin pixel shader: ahora la cadena los ejecuta (`DrawPipeline::ps == nullptr`: pipeline solo con VS, sin adjuntos de color, estado de profundidad real de los registros; antes `DRAW_SKIP`). Cambia el número de draws que se procesan (p. ej. `flip_2268` 110 → 140, 124 dibujados) pero **la imagen presentada de `flip_2268` es idéntica byte a byte**: el menú no usa la profundidad de esos pases. El efecto sobre la escena 3D (el color tapado/negro por falta de profundidad) no se puede medir sin esa captura.
+- (1) Compute: medido en vez de implementado. Diagnóstico nuevo en el log de la cadena: `CHAIN_CS_INFO`, `CHAIN_CS` y `CHAIN_CS_DEP` (qué imágenes/buffers escribe cada dispatch y qué draws los leen; `ME1_CS_ANYORDER=1` ignora el orden `seq`). Resultado: `flip_2066`: 64 dispatches de un solo shader, 192 buffers guest (64 escritos), **ningún draw lee un buffer escrito por compute** (ni en cualquier orden) y 0 imágenes de almacenamiento; `flip_2268`/`flip_1686`: 3 imágenes de almacenamiento cada uno (los planos de la película) y solo 1 textura leída por un draw, ninguna es render target. Conclusión: en estos frames ejecutar el compute no cambiaría ningún píxel; el skinning/postproceso de la escena 3D hay que medirlo con su captura.
+- (3) Texturas sin resolver (`CHAIN_CAUSES`, y `[cause=…]` en cada `CHAIN_FAIL`): `flip_2066`: 131 de 131 texturas dummy están **fuera de la captura (pool de texturas)**; `flip_2268`: 38 fuera de la captura + 1 escrita por compute; `flip_1686`: 10 + 1. Ninguna por formato no soportado. Es la causa de los cuadros blancos (p. ej. el cuadro grande de `flip_2066`, pantalla «CLASSIFIED / SECRET»; PNG en `out/progress/psless/f2066_presented.png`). En la consola esas texturas están en memoria viva.
+- (4) Cubemaps: 12 T# `type=11` dummy en `flip_2268`, 0 en las otras; siguen sin vista cube (necesita 6 caras detiladas; sin implementar).
+- `test-gnm-render.ps1` ALL PASS (hash `b44e7e0b`).
+
+### Persistencia de render targets entre jobs y `host VS fallback` (22-nov, E2)
+- **`ChainImageCache`** (`me1_rt_chain.inc`, solo job vivo; la CLI de PC sigue renderizando cada captura desde cero): los color targets de la cadena se conservan entre jobs, clave = base guest + ancho + alto + formato, con su layout y estado «escrito»; se destruyen tras 12 jobs sin usarse o si un job falla (los layouts guardados serían falsos). Un target persistido se carga (`LOAD`) en vez de limpiarse: el contenido del frame anterior sobrevive donde el juego no lo limpia, como en la GPU. Los de profundidad no persisten.
+- **Limpieza explícita:** `CB_COLOR_INFO.FAST_CLEAR` se emula limpiando a `CLEAR_WORD0` (RGBA8; otros formatos a 0) en el primer bind del target dentro del job, y `LOAD` en los siguientes (shadPS4 hace lo mismo al ligar el target). Sin caché (CLI) no cambia nada.
+- **Presentación:** si el buffer del flip (`0x55c20000`/`0x56420000`) no lo renderiza ningún pase de este job pero un job anterior lo dejó en la caché, se presenta ese contenido persistido (`CHAIN_PRESENT persisted target …`) en vez de negro; si tampoco está, negro como antes. Esto cubre el caso «el flip es 0x55c20000 y la cadena de este job pinta en otros targets (0x7cb68000…)» cuando la imagen final del flip la deja un job previo.
+- **`host VS fallback` (273 líneas):** no era un fallback usado: `replay_capture` construía el VS de apoyo del camino simple en **cada** job y lo registraba, así que el número es el de jobs. Ahora solo se construye si el job va al camino simple (película); los jobs de la cadena no lo crean ni lo registran. Un fallo real de traducción de VS en la cadena hace que el job caiga al camino simple completo (commit `bb2f296`), no a ese VS.
+- Comprobado: `test-gnm-render.ps1` ALL PASS (`b44e7e0b`); `ME1_LIVE_CHAIN=1 --job-test` con `flip_2268` (2 rondas, la segunda reutiliza la caché) sin fallo y mismo hash en ambas; las ramas `__SWITCH__` compilan (NRO de comprobación `e2persist`, no copiado a `dist/`). Sin probar en consola: la memoria de los targets persistidos (~12 imágenes de 8-9 MB) se queda reservada entre jobs.
+
+### Log de `combo4-gfx` (`/tmp/c4l.txt`) y arreglo del pool de subida en la cadena (22-nov, E2)
+- Números del log (171 `CHAIN_SUMMARY`, 269 `GFX_JOB … OK`, sin `FAIL`): **8.175 `CHAIN_FAIL`, 8.045 de ellos «upload pool exhausted (… cap 100663296)»** (tope de 96 MiB), 130 `dummy … type=11 dfmt=35` (un cubemap `0x5be45800` de 128x128 por job) y ninguno más. Efecto: `draws=110 drawn=26 skipped=84` (48 jobs), `draws=57 drawn=29 skipped=28` (91 jobs), `draws=75 drawn=75` solo 3 jobs: la cadena dibujaba menos de un tercio del frame. Causa: cada textura guest se copiaba **otra vez por draw** al pool como buffer de staging (las mismas texturas se vuelven a subir en cada draw que las muestrea), y con ~38 texturas de varios MB el pool se agotaba. `tex_dummy` solo 0 (106 jobs) o 2 (65): **las texturas del pool SÍ se resuelven de la memoria viva** (`tex_from_guest=30/38/42`); no hacía falta arreglar eso.
+- Presentación en ese log (regla anterior a `de48371`): `CHAIN_PRESENT` eligió `0x7cb68000` (66 jobs), `0x80550000` (92), `0x81718000` (13, el target R8 1920x1152 → franja roja) y `0x7e580000` (1); ninguno es el buffer del flip. Confirma la causa de la franja roja.
+- Arreglo (`me1_rt_chain.inc`): las texturas ya no usan el pool: un **único buffer de staging** reutilizado, con copia enviada y esperada al momento (una subida por textura), y una **caché de texturas por job** (base, tamaño, formato, pitch, tiling, swizzle). Medido en PC con tope de 96 MiB: `flip_2268` 115 muestras guest → 32 subidas + 83 reutilizadas, pool usado 25,8 MB (antes superaba el tope en la consola); `flip_2066`: 1,1 MB.
+- Log para leer tras la prueba: cada job imprime ahora como máximo 12 líneas `CHAIN_FAIL`, `CHAIN_FAIL_TOTAL <n> x <causa>` con el total por causa, `CHAIN_CAUSES` (dummies por causa) y `CHAIN_POOL used=… reserved=… cap=… tex_reused=… tex_uploaded=… tex_dummy=…`. `ME1_UPLOAD_CAP_MB` también limita el pool en PC para reproducirlo.
+- Pendiente (cubemap `type=11`): sigue como dummy 2D.
+- `test-gnm-render.ps1` ALL PASS (`b44e7e0b`); `ME1_LIVE_CHAIN=1 --job-test` sin cambios (hash `ec7ba21d…` en las dos rondas).
+## perf1: coste por HLE (E1, 22-nov)
+Causa encontrada leyendo `lift_nro_io.c`/`lift_dispatch.c`: en los NRO con `-DLIFT_NOLOG` + `NORING=1` (todos los de consola) cada cruce HLE y cada bloque indirecto llamaba a `lift_trace`, que hacía `trace_count_name` (mutex + recorrido con `strcmp` por la tabla de nombres), 7 `strcmp` de `trace_is_noisy` y un `snprintf` con `armGetSystemTick` de ~100 B que `trace_record` descartaba al no haber anillo; `lift_trace_hle` repetía el `snprintf`. Además `host_shim_hit_inner` hacía ~15 `strcmp`/`strstr` por llamada. QEMU no lo ve: el host define `lift_trace` vacío.
+Cambios (`perf1`): (1) `lift_trace`/`lift_trace_hle` salen al principio cuando `LIFT_NOLOG && !LIFT_TRACE_RING` (solo queda la miga y el aviso de `abort/exit/__stack_chk_fail`); (2) `host_shim_hit_inner` calcula una vez por sitio de llamada (caché existente) las marcas de nombre (stack_chk, pthread_exit, DeleteSema, Usleep, trazas de espera/sync, memcpy/memset/memmove) y las usa en vez de `strcmp`/`strstr`; `memcpy`/`memset`/`memmove` van directos a la rutina nativa con la misma comprobación de rango que bare, sin recorrer las cadenas heap/videoout/equeue/libm/libc; (3) `lift_perf.c`: `appletSetCpuBoostMode(FastLoad)` al arrancar el guest (llamada literal de LostOdysseyRecomp `SetLoadingBoost`), `Normal` al abrir `EntryMenu`; rc en el log como `LIFT_PERF ...`; si falla, hilo prio 0x3B con `apmSetPerformanceConfiguration(modo, 0x92220008)`.
+Medida QEMU (`out/scan/perf_run.sh`, `ME1_HLE_LIMIT=2000000`, `OODLE=1 HEAP=1`, cuota 4096, una corrida cada una): antes 14,23 s (7,1 µs/HLE emulados), después 11,33 s (5,7 µs/HLE): -20 %, solo el despacho; las trazas no cuentan en QEMU. Ticks por HLE y bloques/s reales solo se miden en consola: comparar `LIFT_CRUMB` de `perf1` con la tabla de arriba (73.000 HLE/s, 262 ticks/HLE, 148.000 bloques/s).
+No hecho: (3) del encargo (`fflush`/`fsync` fuera de la ruta caliente): en los NRO NOLOG solo se llama en cada miga (cada 10.000 bloques/50.000 HLE), no por llamada; (4) `-O3 -fno-plt` sin probar. Avisos: `FastLoad` baja la GPU al mínimo mientras dura, así que `perf1-gfx` puede dibujar más lento durante la carga.
+Pendiente de subir: `dist/runtime-lift-c42-toc-yield-perf1.nro` y `...-perf1-gfx.nro` (`check_nro.py` PASS, 0 `axflag`/`cntvct_el0`).
+
+### Cubemaps type=11 en la cadena (E2, 22-nov)
+- `me1_rt_chain.inc`: T# `type=11` (cuadrado) se sube como imagen de 6 capas con vista CUBE: 6 caras detiladas, stride de cara = suma de niveles (re-padeados) alineada a 256 (BC1 128x128 tile 13: 13312 B). Solo nivel 0. Contadores `cube_ok`/`cube_fail` en `CHAIN_SUMMARY`.
+- Comprobado en PC: `test-gnm-render.ps1` ALL PASS (`b44e7e0b`). En `flip_2268` la captura NO contiene la memoria del cubemap (`0x5be45800`, pool de texturas): `cube_fail=12`, causa «unreadable»; con datos sintéticos (prueba temporal, retirada) `cube_ok=2 cube_fail=0`, así que la ruta Vulkan funciona. El stride 13312 es por cálculo, sin verificar con datos reales: validar en consola (`CHAIN_FAIL_TOTAL … cubemap`).
+
+### Película: descartar flips rompe la referencia INTER de Bink (E2, 22-nov, PC, sin log de consola)
+- `me1_replay --job-seq a.me1cap b.me1cap …` (host): pasa varias capturas por UN `JobRenderer` (caché de planos compute compartida) e imprime el hash de cada una (`JOB_SEQ`).
+- `run-20261122-movie` con `ME1_LIVE_CHAIN=1`: el hash del flip_008 es distinto según qué flips anteriores se hayan ejecutado: 1..8 → `67ac45ab…`, solo 1 y 8 → `f82d4834…`, 1,4,8 → `d40f0f1f…`, solo 8 → `7912e5c2…`. Es decir, el frame depende de TODOS los dispatches previos (referencia INTER, `0d4f6af`).
+- Consecuencia: el sink de consola (`gfx_sink`, un job cada ≥4 s, resto descartados) ejecuta el compute con una referencia de hace N frames; el error se acumula. Lo correcto: ejecutar el compute de TODOS los flips de la película (sin draw ni present). Pendiente: modo compute-only en `render_vulkan_frame` y llamarlo desde `gfx_sink` para los flips descartados (coste en consola sin medir).
+
+### MOVIE_CS: compute de los flips de película descartados (E2, 22-nov)
+- `gfx_sink`: los flips que descarta (hueco < `LIFT_GFX_MIN_GAP_MS`) ahora pasan por `JobRenderer::compute_only` (hilo de pila grande reutilizado). Solo corre si el job es de película (dispatches>0 y ≤2 draws); si no, sale tras el parseo. Sin draw, sin present; los planos quedan en la `ComputeImageCache`. `LIFT_GFX_MOVIE_COMPUTE=0` lo desactiva. Log: `MOVIE_CS flip= ms= runs= avg_ms= max_ms= probed_other=` (20 primeros y cada 50).
+- PC: `--job-seq 1 ~2 … ~7 8` (prefijo `~` = descartado) da el mismo hash en el flip 8 (`67ac45ab…`) que la secuencia completa; ~160 ms por flip de compute en PC. `test-gnm-render.ps1` ALL PASS. Rama `__SWITCH__` compila (`dist/…combo6-gfx.nro`, `check_nro.py` PASS, 0 `axflag`/`cntvct_el0`; sin subir ni probar).
+
+## combo5 en consola: análisis y arreglo del parpadeo (E1, 22-nov)
+Datos (`out/console/run19/combo5.log`, script `out/scan/c5.py`): 1.628 s de reloj, 402 M bloques, 215 M HLE, 152 `GFX_JOB` presentados (flips 1-14.950). Boost de CPU `LIFT_PERF appletSetCpuBoostMode(FastLoad) rc=0x0` y `Normal rc=0x0` al abrir `EntryMenu`.
+- Rendimiento del guest (ventanas de 120 s): 592 k bloques/s y 55 ticks/HLE al principio, 170-220 k bloques/s y 150-217 ticks/HLE después (antes de perf1: 148 k y 262). Mediana de 10.000 bloques = 25 ms.
+- Jobs síncronos: 152 jobs, intervalo entre presentaciones 10,6 s de media; cada job bloquea al guest ~3,9 s (exceso medio sobre la mediana del intervalo, máx. 4,7 s) = 36,6 % del tiempo total. De esos ~3,9 s, ~2 s son el bucle de presentación (`LIFT_GFX_PRESENT_FRAMES`=120 a 60 Hz) y ~1,9 s el render.
+- Descartes: el sink solo renderiza 1 flip de cada ~100 (152 de ~15.000) por el hueco de 4.000 ms; no hay `GFX_SKIP` de fallos (failed=0).
+- Parpadeo: de los 152 jobs, 71 acaban en `hash=persisted` (imagen anterior), 58 en `hash=black` (la cadena no pintó el buffer del flip y presentaba negro explícito) y ~23 con imagen nueva. Las 58 presentaciones negras salen en rachas (B×26, B×13, B×18): ahí está el «~3 min de parpadeos en negro». Además el swapchain se creaba y destruía en cada job, así que entre jobs la pantalla quedaba vacía.
+- Tiempo tras «press any button»: de 361 s a 820 s se abren `Textures0-7_Init.tfc`/`CharTextures0-3` (t=256 s) y los `BIOG_2DA_UNC_*` (t=821 s); entre 256 y 821 s no hay ficheros nuevos: ~9 min de ejecución del guest sin I/O (CPU, ~190 k bloques/s), más los jobs. A 932 s abre `BIOG_2DA_CharacterCreation_X`/`BIOG_HMM_*` (creación de personaje).
+Arreglo (`combo6-gfx`): (1) swapchain, cola de comandos, semáforos, fence y buffer de overlay persistentes entre jobs (`switch_present_loop` estático por device) → la última imagen se queda en pantalla; (2) si la cadena no pintó el buffer del flip, no se presenta nada (antes negro): `hash=kept`; (3) `LIFT_GFX_PRESENT_FRAMES` 120 → 3: el guest deja de estar bloqueado 2 s por job. Resultado esperado: jobs de ~1,9 s en vez de ~3,9 s (guest bloqueado ~15 % en vez de ~37 %) y sin pantallas negras intercaladas. Riesgo: el swapchain persistente ocupa memoria del driver durante los jobs (la arena de 64 MiB); si aparecen `-3`, volver a destruirlo.
+Pendiente de subir: `dist/runtime-lift-c42-toc-yield-combo6-gfx.nro`.
+### Parpadeo: el buffer del flip no lo renderiza el job (E2, 22-nov, log `out/console/run19/combo5.log`)
+- Números: 152 jobs OK (23 película simple, 129 cadena) y 0 de cadena renderizaron el buffer del flip: 71 presentaron una imagen persistida vieja y 58 negro (`CHAIN_PRESENT none`). Además 894 draws `no render target` (7 por job, sin color ni depth). 1.024 «FAIL» del grep son solo esos.
+- Causa: el juego renderiza el frame N+1 en el OTRO buffer de VideoOut (`0x55c20000`/`0x56420000`) mientras se hace flip del N, y el sink descarta casi todos los flips: el buffer flipado lo escribió un job que nunca se ejecutó.
+- Arreglo (`me1_rt_chain.inc`): `ChainImageCache::flip_bases` (buffers de flip vistos); si el job no renderizó el buffer del flip, se presenta lo que el job renderizó en otro buffer de flip (`CHAIN_PRESENT other flip buffer`); si no, la imagen persistida más reciente de cualquier buffer de flip; negro solo si no hay nada. PC: `test-gnm-render.ps1` ALL PASS; Switch compila (`dist/…combo7-gfx.nro`, `check_nro.py` PASS, 0 `axflag`/`cntvct_el0`). No probado en consola.
+
+## Confirmación en el selector de Shepard
+
+- Consola, `out/console/run20/combo7.log` y decisión #132. A abre Custom, B vuelve atrás y A sobre John/Jane no mostró avance. El log no registra las lecturas de pad. Cerca de los flips 6803 y 7773 abre `BIOG_2DA_CharacterCreation_X.xxx`. Abre PROMorph masculino y femenino varias veces, pero no `BIOA_PRO00` antes de salir (flip 10645). Las aperturas de modelos acreditan actividad del creador, pero por sí solas no identifican una confirmación.
+- En combo7, línea 417469, y combo5, línea 187135, aparece `sceImeKeyboardOpen → 0x8002004e` (ENOSYS) justo antes de la primera carga de CharacterCreation. El import `0x1cf58b0` se llama desde `_fn_0x15f9c50` en `0x15fa0fe`. Ese retorno toma el salto de error `0x15fa114 → 0x15fa701` en el ensamblado levantado (`code_364.s`). El aviso de import se imprime una vez por nombre, así que queda por atribuir el fallo a un flanco concreto.
+- Referencia QEMU ya disponible. `out/jobdump/run-20261121-menu2/qemu.log` registra Cross a 100,06 s y liberación a 100,75 s. La captura guest del flip 2268 generó «Confirm your first name. First Name: John / Last Name: Shepard» al reproducir el RT. `out/padtest/long1.log` registra Cross a 380,11 s seguido de búsquedas de `BIOA_PRO00` y un fallo; `long6.log` confirma que la carga del prólogo puede comenzar en QEMU. Esas pruebas no etiquetan la opción seleccionada y no equivalen a la secuencia de combo7.
+- La huella PM4 del flip 2268 (`out/wt-imports/out/progress/rt_chain/chain-2268.log`) coincide en paquetes, registros, memoria e histograma completo de opcodes con 9 flips de combo7 (6804–6807 y 8976–8980, 3540 paquetes, 140 draws, 22 dispatches). Ninguno tiene `GFX_JOB`, con trabajos vecinos 6758/6824 y 8962/9028. Dentro de cada ráfaga pasan 145 y 267 ms, respectivamente, entre el primer y el último flip. Es evidencia de que el patrón del panel de nombre se emitió sin presentarse. La huella no codifica el texto ni permite asignar una de las dos ráfagas a Custom, John o Jane.
+- La compilación de diagnóstico usa `-DLIFT_SHEPARD_TRACE`. `SHEPARD_HID` marca flancos físicos, `SHEPARD_READ` registra el estado entregado al guest con reloj común, máscara, flip, fibra y retorno guest, `SHEPARD_PATH` registra hasta 64 destinos indirectos de esa fibra tras Cross/Circle y `SHEPARD_IME` registra cada llamada con retorno y último flanco. El muestreador usa A → Cross (0x4000), B → Circle (0x2000).
+- Próxima prueba. Desde el selector, hacer A y soltar en cada opción, dejar varios frames visibles entre intentos y volver con B antes de probar otra opción si avanzó. Anotar orden y opción resaltada, incluido A dentro de Custom. Si HID cambia sin aparecer en READ, el guest se perdió el flanco. Con READ equivalente, cotejar PATH e IME y los PM4/aperturas posteriores con los flips de presentación para distinguir una divergencia del guest de una pantalla vieja. Si ambos entregan el mismo estado y no se ve divergencia, el límite de 64 destinos no prueba que la UI siguiera igual.
+- NRO de diagnóstico sobre `2dc4ec1`: `dist/runtime-lift-c42-toc-yield-shepard-gfx.nro` (133.226.552 B). `check_nro.py` PASS, escaneo con 0 `axflag`/`cntvct_el0`. En el ELF, `lift_diag_block` llama a la ruta instrumentada y el NRO contiene los cuatro marcadores. Build en `out/shepard-nro-build.log`.
+- Validación de la sonda en QEMU (`out/shepard-smoke2.log`). Dos Cross separados por estado neutro y un Circle con liberación aparecen en `scePadReadState`, caller guest `0x1627a93`, slot -1. Los Cross llegan en los flips 1376 y 1450, y las liberaciones en 1381 y 1478. Se registran 64 destinos por flanco. El guest pasa de PM4 de película a fotogramas con decenas de draws sin renderer activo. Es una prueba de la sonda durante el arranque. La comparación etiquetada Custom/John/Jane queda para consola.
+
+## Prueba conjunta de mando y cadencia
+
+- `shepard-gap0-gfx` parte de la revisión de E2 `cdfdd11` (base de combo7) y añade la sonda de `9417060` con `-DLIFT_SHEPARD_TRACE`. La marca `SHEPARD_TRACE active` se escribe al arrancar. Ambos umbrales de admisión son 0 en C++ y `GFX_TIMING config` debe declarar `movie_gap_ms=0 ui_gap_ms=0 backoff_ms=30000 presents=3`.
+- Una sola vuelta en consola. Pasar las películas hasta el selector, hacer A y soltar en Custom, John y Jane, y anotar el orden. Volver con B entre las opciones que abran otra pantalla. Comparar `SHEPARD_READ/PATH/IME` con los flips y medir del `worker_end` anterior a `admit` para película y UI por separado mediante `movie=1/0`. Medir además `admit → acquire → worker_end`. La gracia de 30 s tras fallos repetidos queda registrada aparte.
+- Validado en `out/shepard-gap0-build.log`. El NRO de `dist/` pesa 133.226.552 B, `check_nro.py` da PASS y el escaneo da 0 `axflag`/`cntvct_el0`. El ELF pasa los dos ceros al `printf` de arranque y el NRO conserva las marcas de sonda y cadencia. Pendiente medir la cadencia real en consola.
+
+## Confirmación mínima del nombre por IME
+
+- El HLE compartido atiende `sceImeKeyboardOpen/Close` y `sceImeDialogInit/GetStatus/GetResult/Term/Abort`. Usa los offsets y estados de Orbis comprobados en ME1 y shadPS4. El nombre UTF-16 original se conserva en su búfer. El overlay de presentación muestra el nombre con el juego de caracteres de su fuente y los controles A/ZR para aceptar y B para cancelar. [Contrato de shadPS4](https://github.com/shadps4-emu/shadPS4/blob/main/src/core/libraries/ime/ime_common.h)
+- Banco AArch64 bajo QEMU, `make -C runtime/host -f Makefile.iotest run`, 317 comprobaciones sin fallos en `out/shepard-ime-iotest.log`. Verificó el panel con Jane, Running → Finished, rechazo del Cross que abrió el panel hasta soltarlo, aceptación con ZR con resultado 0 y nombre intacto, cancelación con B con resultado 1, Abort con resultado 2, y reapertura del diálogo y del teclado. ZR y B no se entregan a la pantalla siguiente mientras sigan pulsados.
+- `dist/runtime-lift-c42-toc-yield-shepard-ime-gfx.nro`, 133.226.552 B. `check_nro.py` PASS y 0 `axflag`/`cntvct_el0` en `out/shepard-ime-build.log`. El binario contiene la sonda y el panel. El objeto C++ pasa dos ceros al registro de umbrales de película y UI.
+- Pendiente en consola. Comprobar que ME1 sale de la rama ENOSYS, que el panel compuesto aparece en los flips en vivo, que al cancelar vuelve al selector y que al aceptar el nombre progresa a la siguiente pantalla sin una segunda acción involuntaria.
+### Película: geometría y UV del draw (flip_001)
+
+El replay de composición Y/CbCr usa los atributos del fetch del VS guest para las cuatro posiciones y UV, en lugar del quad sintético con márgenes. Conserva el viewport y scissor del draw. En `run-20261122-movie/flip_001.me1cap`, el fetch apunta a 0x51400000 y 0x51400010, stride 24: posiciones X/Y ±1; U 0..1, V 0 arriba y 0.992647 abajo (1620/1632 y 810/816 filas). Viewport (960,960,-540,540), scissor 1920x1080: cobertura hasta las cuatro esquinas sin márgenes de 96/54. Replay PC completado, hash 36defbd1a2c2d49317f5c5703f120dd8b546631fa32f7def7dfd00c526e701fb; test-gnm-render.ps1 ALL PASS y b44e7e0b intacto. El croma queda pendiente.
+
+## Teclado nativo Switch 2 para Shepard
+
+- `SwkbdInline` de libounce se lanza en modo AppletDisplay. Se precarga el nombre UTF-16 convertido a UTF-8 y se valida la longitud en unidades UTF-16 al convertir el resultado. Solo un OK válido escribe al búfer guest. Cancelar conserva el original. Si falla el lanzamiento, la actualización o la conversión, se abre el panel interno dentro del mismo diálogo. [Ejemplo de Switchbrew](https://github.com/switchbrew/switch-examples/blob/master/applet/libapplets/software-keyboard/source/main.c)
+- `IME_NAME` registra el backend, si el applet llegó a mostrarse, el resultado y el primer flip del guest tras cerrar. El mando se neutraliza mientras el applet posee el diálogo y se filtran los botones mantenidos durante la recuperación de foco hasta soltarlos.
+- Banco AArch64 bajo QEMU, 383 comprobaciones y 0 fallos en `out/shepard-swkbd-iotest.log`. Con el backend simulado se verificaron precarga de Jane, escritura de Léa al aceptar con límite exacto de 4 unidades, cancelación sin cambios, fallback en la misma apertura y liberación del mando. Pendiente en consola editar y aceptar un nombre, cancelar otra edición y comprobar que el applet y el mando se recuperan en ambos casos.
+- `dist/runtime-lift-c42-toc-yield-shepard-swkbd-gfx.nro` (133.247.032 B), `check_nro.py` PASS y 0 `axflag`/`cntvct_el0` en `out/shepard-swkbd-build.log`. El ELF llama a libounce y pasa 0 ms al registro C++ de ambos intervalos. Se conserva la sonda.
+## Diagnóstico de rendimiento en el NRO combinado
+
+- Base `1267e7e`, sin depender del cambio de readback `0714ea6` ni de la caché de pipelines. Un solo binario inicia con diagnóstico apagado. Pulsar simultáneamente los dos sticks (**L3 + R3**) en el selector alterna el modo, consume la combinación y deja intactos los controles + y −. El atajo queda inactivo mientras IME está abierto.
+- La línea FPS indica `DIAG ON/OFF` y sigue contando fotogramas recién presentados. OFF evita formatear el detalle del renderer y suprime las escrituras rutinarias a `.log` y `.partial`, incluido el flush periódico. Los fallos conservan aviso en stderr/overlay. ON abre el log al primer uso y conserva las trazas y la política de flush.
+- PC, `flip_2268.me1cap --rt-chain --max-draws 600 --present-base 0x56420000`. Mismos píxeles antes del overlay (SHA-256 `5101cadef2ad25e9ed5aac02b474a63839d07531911220ce21c683e046b338f5`), mismo target color#13 y 124 de 140 draws ejecutados. Las dos salidas de la prueba ocupan 176.739 y 230 bytes como UTF-8 con LF, 2.280 y 2 líneas. Ahorro de 176.509 bytes y 2.278 líneas. `out/combined-diag-ab/`.
+- Banco AArch64 con E/S simulada, `out/combined-diag-ab/io-test.log`. Cero `open/fopen/write/fsync` rutinarios al arrancar en OFF y tras volver a OFF. ON vuelve a escribir usando el mismo fd. Un aviso de error en OFF llega al canal de error.
+- A/B en consola tras una sola intro. Mantener la misma opción seleccionada, esperar a que se estabilice FPS y anotar 10 s de OFF. Pulsar ambos sticks a la vez y soltar. Anotar 10 s de ON, con `GFX_TIMING` y `CHAIN_SUMMARY` en el log. Volver a OFF y repetir la lectura para controlar la variación durante la prueba.
+- `dist/runtime-lift-c42-toc-yield-shepard-combined-diag-gfx.nro` (133.259.320 B), `check_nro.py` PASS y 0 `axflag`/`cntvct_el0` en `out/combined-diag-nro.log`. El banco de IME pasó 383 comprobaciones. Pendiente validar el atajo y la cadencia en consola.
+
+## Run23. Menú sin respuesta tras probar el teclado
+
+- `out/console/run23/snapshot.{log,partial}`, descargados a las 10:04:54. El log es compatible con `e05dea9` por `GFX_DIAG`, los dos gaps a cero y el quad del guest. Los flips avanzan de 236 a 4629 sin reinicio y el log y la parcial terminan con `LIFT_EXIT` y cierre de traza. HID da horas locales 09:56:33–10:02:49. Corresponden a una ejecución ya cerrada antes de la segunda prueba en curso. La foto del flip 387 cae en el hueco sin diagnóstico entre 298 y 964.
+- El último acquire y `GFX_JOB OK` registrados son del flip 298 (líneas 6103/6108). Después de reactivar DIAG ya se ven flips 964–1063 y 3796–4089 sin acquire. En 4090 (líneas 9690–9695) se admite UI con `skipped=3143`, sale `std::bad_alloc` tras el encabezado DCB y antes del resumen PM4, y el fallback acaba el worker sin acquire. El tramo visible sitúa el fallo hacia el parseo PM4, antes de crear pipelines, sin identificar todavía la reserva que falló.
+- Tras 4090 el guest aún registra 539 flips, hasta 4629, y ~5,8 M HLE. En 4605–4609 acepta Down y sus liberaciones con `connected=1` en `scePadReadState`. El primer subsistema sin progreso visible es la presentación, no el guest ni el pad. Admitir 4090 excluye que el sink ya estuviese en stop permanente; 3143 descartes con ambos gaps a cero apuntan al backoff de 30 s. La última ventana tras 4090 duró ~20,2 s y no alcanzó otro reintento. El log no muestra qué fallo inició el backoff.
+- No hay `IME_NAME`, `SHEPARD_IME`, A/B ni estado de foco en los tramos guardados. Hay un hueco DIAG OFF de 241,6 s y otro de 75,3 s. No se puede ordenar Cancel → Close → Term respecto al primer fallo de render, ni atribuir `bad_alloc` al applet. En `23fa9f1` la respuesta Cancel pasa por `swkbdInlineClose` antes de Finished/1, arma la supresión de 120 ms y deja el texto intacto. Term pone None y la supresión de botones mantenidos dura hasta soltar. El banco cubre el ciclo con backend simulado y no mide el foco de kaiHEN.
+- Sonda mínima para la siguiente prueba. Guardar en RAM, incluso en DIAG OFF, una secuencia por ID de diálogo con Cancel, entrada/salida de `swkbdInlineClose` y su rc, Term, primer pad físico y primer pad entregado con foco, y primer SubmitFlip con resultado del sink. Registrar el comienzo del backoff y su causa junto a esa secuencia. Volcar al reactivar DIAG o al salir con +. Así se conserva la distinción aun si falta Term, pad o flip.
+
+### Sonda de incidentes con DIAG OFF
+
+- Búfer fijo de 24 eventos IME por orden de llegada. Cada diálogo registra la decisión, entrada y salida de `swkbdInlineClose` con el Result nativo, estado final, Term y primera lectura de mando y flip tras cierre y Term. `after=1` indica cierre, `after=2` Term y `after=3` ambos si suceden antes de la primera lectura o flip. El mando registra botones antes y después del filtro y el último estado de foco conocido por libounce. El resultado del sink se correlaciona por ID de diálogo y flip.
+- La primera activación del backoff conserva el flip, fase del renderer y hasta 191 bytes de causa en una ranura independiente. Las fases distinguen copia de DCB, procesado PM4 y resumen, además de las fases posteriores. La ruta de avisos emite el primer backoff en stderr y lo añade a `.partial` de inmediato. Al activar DIAG o salir con +, añade también una instantánea de la traza reciente.
+- Banco AArch64/QEMU en `out/incident-test/checks.log`, reproducible con `out/scan/incident_test.sh`. El sink con render simulado conservó `std::bad_alloc` en el flip 20, fase `replay.process_dcb`, tras 70 descartes, otro fallo al reintentar y la rotación del búfer. Aceptación y cancelación dieron decisiones y resultados distintos. DIAG OFF mantuvo cero escrituras rutinarias. El banco de HLE pasó 383 comprobaciones.
+- Compilación y enlace del ELF Switch 2 completados con devkitA64 (`out/incident-test/build.log`). Pendiente validar la captura del incidente y el estado de foco en hardware. La prueba de consola en curso siguió con su binario.
+
+### Primera reserva fallida durante el parseo PM4
+
+- Dos registros fijos conservan la primera reserva fallida en la racha, uno para el intento principal (incluido el clasificador) y otro para el fallback. Capturan flip, DCB, offset en dwords, opcode, operación, bytes realmente pedidos al allocator y tamaño/capacidad previos del vector. Cubren las dos copias del DCB en memoria, el cuerpo del paquete, los nodos insertados en las estadísticas y los crecimientos de draws y dispatches. Antes de leer un encabezado de paquete se registra el opcode `0xffffffff`.
+- El aviso se formatea en pila y se emite por debug string y overlay al capturar cada registro, antes de entrar en el fallback o el backoff. El volcado ordinario a `.partial` conserva ambos. Un render principal limpio rearma la captura. La pareja anterior sigue disponible hasta el primer fallo de una racha nueva.
+- QEMU AArch64 (`out/pm4-alloc-test/run.log`), con parser y fallback de producción y reservas inducidas. El intento principal del flip 19 pidió 8 B para el cuerpo en offset 1, opcode `0x2d`. El fallback pidió 426.032 B al ampliar draws desde tamaño/capacidad 1/1 en offset 4. Cinco flips fallidos posteriores conservaron la pareja. También se verificaron el crecimiento de dispatches, la inserción de un nodo de opcodes y el rearme. El aviso pasó con `new`, `malloc`, `calloc`, `realloc` y apertura de archivos vetados durante su emisión.
+- En PC, `--job-test` conservó el hash esperado `b44e7e0b…` en ambos renders. La regresión de la sonda anterior y las 383 comprobaciones HLE también pasaron. Registros en `out/pm4-alloc-test/`.
+- `dist/runtime-lift-c42-toc-yield-shepard-pm4alloc-gfx.nro`, 133.271.608 B. `check_nro.py` PASS y escaneo de instrucciones con cero coincidencias en `out/shepard-pm4alloc-build.log`. La copia en `dist` coincide por SHA-256 con el NRO comprobado. La prueba en consola continúa con su binario.
+
+### Atajo de salida durante IME
+
+- El hilo principal decide la salida con `+` y el renderer consulta esa misma decisión. El IME bloquea el atajo desde Init hasta Term. Después se rearma al observar `+` suelto en un mando conectado. El teclado nativo conserva el botón y el panel interno lo admite para aceptar, junto con A y ZR.
+- QEMU AArch64, `out/shepard-imeplus-test.log`: 402 comprobaciones HLE y regresión de incidentes PASS. Con `+` mantenido, el cierre nativo toleró la desconexión y el regreso del mando sin pedir la salida. El panel interno confirmó y entregó la cruceta con `+` aún pulsado. Soltar y volver a pulsar activó la salida vista por el hilo principal y el renderer.
+- Switch 2, `dist/runtime-lift-c42-toc-yield-shepard-imeplus-gfx.nro` (133.271.608 B). `check_nro.py` PASS, cero coincidencias en el escaneo de instrucciones y copia en `dist` verificada por SHA-256. Registro en `out/shepard-imeplus-build.log`. Sigue vigente la pausa de pruebas en consola.
+
+### Pico de las listas PM4 del selector
+
+- En el parser de PC, `flip_2268` contiene 3.540 paquetes, 140 snapshots de draw y 20 de dispatch directo. Medición A/B sobre `d2a8198` con `out/scan/measure_pm4_snapshots.py`. Suma bytes pedidos al allocator por las listas durante el parseo, incluyendo el bloque antiguo y el nuevo mientras coexisten en cada crecimiento. Excluye metadatos del heap, otras reservas CPU y memoria GPU.
+- Pico conjunto de 54.107.432 a 34.085.352 B, 20.022.080 B menos (37,0 %). Pico de draws de 50.058.760 a 29.823.368 B. Pico de dispatches de 10.015.136 a 4.262.136 B. La coexistencia máxima de buffers de la lista de draws baja de 50.058.760 a 1.880 B y la de dispatches de 10.015.136 a 376 B.
+- Cada snapshot mantiene su copia completa de los registros en una reserva propia de dirección estable. Al crecer solo se mueve el índice de punteros. Aumenta el número de reservas frente al vector contiguo. La sonda separa reserva del snapshot y crecimiento del índice. Fallos inducidos AArch64 verificaron ambos sitios y el registro independiente del fallback.
+- Misma secuencia y mismo SHA-256 de todos los registros y campos de snapshots bajo `flip_2268` (`161b9c8f…`). Las 13 PPM coinciden, incluida la salida presentada (`5101cade…`). Pasó el banco PC de VideoOut, cola de jobs y renderer con `b44e7e0b…`. Resultados en `out/pm4-snapshot-ab/`.
+- Switch 2 compila y enlaza `dist/runtime-lift-c42-toc-yield-shepard-pm4snap-gfx.nro`. `check_nro.py` PASS y cero coincidencias en el escaneo. El pico medido corresponde al parser en PC. La reserva que falló en el flip 896 sigue pendiente de corroborar en hardware con la sonda.
+
+### Tiempo del selector en PC y sonda de worker en Switch
+
+- A/B de `d2a8198` frente a `1efdb60` con `flip_2268`, DIAG OFF y ruta de render-target chain. Cada binario conservó su dispositivo y cachés. Cuatro trabajos de calentamiento por binario y 60 muestras por binario, alternando el orden A/B y B/A sin renders simultáneos del banco. La medida PM4 suma solo `process_dcb`. El fotograma mide `JobRenderer::render` hasta terminar GPU y limpieza, en modo headless, sin readback, volcado ni hash. En un render adicional fuera de reloj ambos obtuvieron `ec7ba21d…`. CSV, salidas y scripts locales en `out/pm4-time-ab/` y `out/scan/pm4_time_*`.
+- PM4 antes mediana 23,419 ms, p95 37,800 ms. Después mediana 8,603 ms, p95 10,775 ms. Fotograma antes mediana 608,652 ms, p95 643,805 ms. Después mediana 575,468 ms, p95 597,781 ms. La mediana del fotograma baja 33,184 ms (5,5 %). El candidato mejora PM4 en los 60 pares y el fotograma en 54.
+- Switch registra tiempo de pared y ticks de CPU del propio worker al entrar, justo antes y después del primer acquire y al terminar. Guarda Result del acquire y rc de la consulta de CPU. Las reservas PM4 de al menos 128 KiB guardan memoria libre de proceso (límite menos uso mediante libounce) antes de reservar. El primer fallo por camino conserva su muestra aunque rote el búfer. La memoria libre de proceso no mide el mayor bloque contiguo.
+- Ambas sondas conservan muestras en RAM con DIAG OFF y las vuelcan al activar DIAG o salir con `+`. La causa del fallo del flip 896, el efecto en consola y la cadencia del selector siguen pendientes de hardware.
+- El banco AArch64 verificó las cuatro marcas, la ausencia de E/S antes del volcado y la recuperación de la memoria libre previa a un fallo de reserva inducido. Pasaron también las 402 comprobaciones HLE y la regresión de incidentes. Logs en `out/pm4-time-ab/`.
+- NRO Switch 2 en `dist/runtime-lift-c42-toc-yield-shepard-perfmarks-gfx.nro` (133.275.704 B). Incluye el arreglo IME de `d2a8198`. `check_nro.py` PASS, cero coincidencias en el escaneo y copia verificada por SHA-256. Registro en `out/shepard-perfmarks-build.log`.
+
+### Candidato combinado de escena, estabilidad y película
+
+- Worktree `out/wt-combined-candidate`, rama `e1/combined-candidate`. Base `de0f002` con ambos intervalos de admisión a cero, tres presents, quad de película orientado (`fa8156e`), FPS (`9d86197`), teclado nativo y panel interno (`1267e7e`), DIAG OFF por defecto (`e05dea9`), sonda IME/backoff (`13d3f91`), primera reserva PM4 fallida por camino (`5622098`), control IME de `+` (`d2a8198`), snapshots PM4 de dirección estable (`1efdb60`) y marcas del worker y memoria libre (`de0f002`).
+- `c27e2ff` integra `497ab6a`, copia de superficies en orden PM4 con descriptores efectivos. `ef2c896` integra `7d8ba2f`, recorte de la copia al área muestreada cuando es seguro. Los mensajes de copia y las consultas de memoria Vulkan que los alimentan se condicionan a DIAG ON. `21728d8` integra `0714ea6`, presentación directa de película sin construir el readback final en el camino normal. Conserva las marcas del primer acquire y condiciona las trazas adicionales de película a DIAG ON.
+- Tras terminar el banco de E2 en PC, `out/scratch/e2-moviebench-{old,direct}.log` contenía 24 hashes coincidentes por variante. En las 16 muestras calientes por variante, la mediana de render pasa de 1.092,540 a 593,103 ms y p95 de 1.201,552 a 604,104 ms. La verificación de píxeles se cronometra aparte. Las comprobaciones del candidato se ejecutaron tras liberar E2 la GPU.
+- `flip_1686` coincide con `crop-final-1686` en 12 targets y la salida presentada (`58746af3…`). Comparación independiente por regiones. Texto «PRESS ANY BUTTON» `81db0084…`, fondo planetario `cf52d25a…`, zona del logo `fb3751db…`. Tanto la referencia corregida como el candidato tienen el interior de esa zona blanco uniforme. Queda pendiente validar el logo real junto al fondo en hardware.
+- `flip_2268` coincide con `crop-final-2268` en 12 targets y la salida presentada (`ac6a907c…`). Zona de la silueta de Shepard `4e5825ba…` idéntica. La iluminación del personaje sigue pendiente.
+- En PC, `flip_001` entrega el mismo hash `36defbd1…` con readback normal y verificación de la presentación directa integrada. El banco de renderer conserva `b44e7e0b…`. QEMU AArch64 pasó las 402 comprobaciones HLE. Logs, regiones y hashes en `out/combined-candidate-check/`.
+- La copia recortada registra 8.847.360 B de pico y cero retenidos en ambos replays. Con DIAG OFF, `flip_1686` conserva el mismo hash de presentación y se omiten las trazas de copia.
+- NRO local `dist/runtime-lift-c42-toc-yield-shepard-candidate-gfx.nro` (133.296.184 B, SHA-256 `bc7c59ad83793e19d3e515da7eabb78109c4d5c7b7198dba34d926456af2b599`). `check_nro.py` PASS, cero coincidencias en el escaneo de instrucciones y copia en `dist` cotejada por SHA-256. Registro en `out/combined-candidate-check/switch-build.log`.
+
+### Run24 y compactación de registros PM4
+
+- `out/console/run24/closed.partial` conserva la primera reserva fallida de ambos caminos en 926 (DCB `0x40d51000`, offset 11.868 dwords, opcode `0x27`). Cada camino pedía 213.016 B para los registros completos del draw, con 67 snapshots ya vivos (14.272.072 B solo en draws) y capacidad 128 en el índice de punteros. El worker terminó con fallo antes de acquire. IME había aceptado y cerrado, con presentación en 883. El backoff aparece en 939.
+- Las 98 muestras de `process_free` guardadas tienen el mismo valor, 4.030.464 B, y ambos rc a cero. Son las dos reservas fallidas de 926 y las últimas 96 reservas del fallback de 3178 (81 draws y 15 dispatches), a 60,86 s de la primera. El fallback de 3178 llega a pedir un draw con 137 ya vivos. El registro circular apenas conserva este tramo final. La cifra constante no permite inferir la evolución del heap ni un umbral fijo de snapshots.
+- `process_free` en `6ad1053` es `max(0, InfoType_TotalMemorySize - InfoType_UsedMemorySize)` de `svcGetInfo` con `CUR_PROCESS_HANDLE`. El SDK define ambos como límite y uso de memoria del proceso. El valor no incluye la contabilidad interna de espacio reutilizable de `malloc` dentro de su arena ni mide el mayor bloque contiguo. El NRO reserva el arena guest en el heap entregado por libounce. Run24 carece de muestras de `mallinfo` y del historial de uso interno de ese heap.
+- Inspección de vida de los objetos en `6ad1053`. El `JobRenderer` conserva shader handles y SPIR-V en `ShaderCache`, imágenes INTER de Bink en `ComputeImageCache`, targets de color de `ChainImageCache` hasta 12 jobs de cadena sin uso y el contexto/dispositivo Vulkan. El swapchain, sus sincronizadores y el overlay son persistentes. `g_upload_pool` retiene los chunks mapeados y reinicia cursores al arrancar cada job (en el replay PC de 2268 se reservaron 33.554.432 B). Los snapshots PM4, buffers locales y copias de escena salen de ámbito por job. La copia registró cero bytes retenidos. El stack de 32 MiB del worker se libera tras recogerlo. Que una reserva se libere en C++ no implica que el kernel reduzca el uso contabilizado del proceso. Los bytes persistentes por caché y la fragmentación real de Switch quedan por medir.
+- Corrección independiente sobre `6ad1053`. Cada snapshot guarda solo las páginas de 64 registros que recibieron escrituras. Los consumidores reconstruyen el mapa completo y mantienen los valores por defecto. En PC, `flip_2268` reduce el pico de las listas de 34.085.352 a 677.072 B (−98,0 %) y la mayor reserva de estas listas de 213.088 a 4.160 B. Son 140 draws, 20 dispatches y 3.540 paquetes en ambos casos. Coinciden el orden y el hash de todos los campos y registros (`161b9c8f…`). Medición de tamaños solicitados al allocator, sin metadatos ni otros recursos. Logs en `out/pm4-sparse-check/`.
+- Tras parsear, el replay reutiliza su registro denso como espacio de reconstrucción, sin duplicarlo en la pila de las fases siguientes. En PC coinciden los 12 targets y la imagen presentada tanto en `flip_1686` como en `flip_2268`. Se conservan 78/85 y 124/140 draws ejecutados, respectivamente. Pasaron el banco del renderer (`b44e7e0b…`) y la comparación de película (`36defbd1…`). Compilan los objetos Switch. No hay medición de heap del candidato en consola.
+
+### Volcados de framebuffer por semihosting
+
+- Excluidos del driver Switch `vram_0xb520000.bin` y `me1_fb.raw`. Los dos volcados se conservan en el driver con semihosting. El observador sigue contando y señalizando flips, y VideoOut sigue entregando los jobs al renderer.
+- Banco AArch64/QEMU con el driver generado, logger de plataforma, VideoOut y el sink de jobs. Antes se reprodujo el aviso de apertura de VRAM. Con el cambio hubo cero aperturas de ambos volcados y dos jobs entregados con sus dos eventos de puerto y dos del observador. El aviso de fallo de apertura de la captura completa siguió visible. En la variante con semihosting simulado se verificaron dos escrituras de framebuffer con su secuencia y el volcado único de VRAM. Logs en `out/switch-flip-dumps-check/`.
+- Pasaron los bancos VideoOut (46), submit+flip (32) y cola de render (9). El objeto GNM generado por devkitA64 excluye las dos rutas y el aviso espurio. Revisión en `e1/switch-flip-dumps`, descendiente del candidato, lista para la siguiente compilación ordinaria.
+
+### Candidato con PM4 compacto y planos de película en GPU
+
+- Rama `e1/perf-compact-gpu` sobre `6ad1053`. Incluye `6b7b70e` (`8d3cd6d`), páginas de registros PM4; `1627338` (`9153dcb`), eliminación de los opens de volcados de framebuffer en Switch; y `f5f88fa` (`0df86cd`), conversión de película en GPU con el respaldo anterior. La comprobación de compatibilidad lee los dispatches del estado compacto. Conserva el filtrado lineal, la presentación directa, IME, FPS, DIAG OFF por defecto y las sondas del worker y del allocator.
+- `LIFT_PERF MOVIE_ROUTE_SUMMARY` conserva contadores acumulados de conversiones GPU y respaldo. `MOVIE_ROUTE` conserva la ruta y el flip de las últimas 32 conversiones completadas. Se vuelca en la parcial con `+` o al reactivar DIAG. QEMU verificó 30 GPU y 10 respaldos, rotación del búfer y cero aperturas de archivos antes del volcado. Pasaron 402 comprobaciones HLE.
+- Pico de listas PM4, `flip_2268`, mismo instrumento que en la revisión aislada. Base 34.085.352 B, integrado 677.072 B. Mayor reserva de 213.088 a 4.160 B. Se conservan 140 draws, 20 dispatches y el hash de orden y registros `161b9c8f…`. Logs en `out/perf-compact-gpu-check/`.
+- En PC coinciden los 12 targets y la imagen presentada de cada captura de menú con las referencias corregidas (`58746af3…` para `flip_1686`, `ac6a907c…` para `flip_2268`). El banco de jobs conserva `b44e7e0b…`. El turno de replay comenzó con la GPU libre.
+- En el binario integrado, la conversión GPU se activó en los ocho flips de película. Los ocho hashes coinciden con el respaldo CPU forzado, en el mismo orden y con la misma verificación del target de presentación. `flip_001` conserva además la referencia `36defbd1…` de `6ad1053`. Pendiente medir en consola la cadencia de la nave y la presentación y respuesta del menú después de confirmar el nombre.
+- NRO local `dist/runtime-lift-c42-toc-yield-shepard-compact-gpu-gfx.nro` (133.304.376 B). `check_nro.py` PASS y cero coincidencias en el escaneo de instrucciones. SHA-256 verificado entre la salida comprobada y la copia en `dist`: `545ffac3c18905a420d2536fc109b0ed87a415a5ccc479c9b5a0a502951be245`.
+### MOVIE_CS: coste por flip descartado ~120 -> ~30 ms en PC (E2, 22-nov)
+- Medido con `--job-seq ~1 ~2 ~3 …` (flips descartados): el coste estable era 118-181 ms; el desglose (sonda temporal) daba 80-95 ms en `translate_cs`, 11-13 ms en grabar el compute y 13-19 ms de GPU.
+- Causa de `translate_cs`: la clave de caché incluía los 16 dwords de user_data, así que cada flip recompilaba sus 7 shaders de compute. Comprobado que el SPIR-V y el info (flatbuf/buffers/images) son idénticos para el mismo código con user_data distinto (el SRT se aplana por dispatch en `gcn_shader_build_flatbuf`). Ahora la clave usa el hash del código (`gcn_find_binary_info`) + el runtime del registro.
+- Camino compute-only: `render_vulkan_frame(compute_only)` bifurca antes del setup de draw, así que no lee ni detila la textura del PS (hasta 256 MiB), ni sube geometría, ni crea render pass/pipelines de draw, ni hace el readback del compute (33 MB que se tiraban). `replay_capture` tampoco traduce los shaders de draw para estos flips.
+- Consola: un worker persistente de pila grande (semáforos) ejecuta todos los jobs y flips descartados, en vez de crear/cerrar un hilo de 32 MiB por flip; si no se puede crear, cae al hilo de un solo uso.
+- Resultado PC: `MOVIE_CS ms=27..34` por flip (antes ~120 en el mismo banco, ~160 en consola). Equivalencia: `--job-seq 1 2 ~3 4` y `1 2 3 4` dan el mismo hash en el flip 4 (`668900bf…`). `test-gnm-render.ps1` ALL PASS (`b44e7e0b`).
+
+## Estado de integraci?n para GitHub (22-nov)
+
+- La rama de integraci?n parte de `038e1e6` y reconcilia `origin/master` (`1bf1f27`): incluye el candidato compacto y pel?cula GPU, el cacheado de shaders compute por c?digo, la ejecuci?n compute-only de flips descartados y el worker persistente. La reconciliaci?n de estos caminos es nueva y necesita sus propias comprobaciones; las del candidato original no validan autom?ticamente la fusi?n.
+- `db0b73f` queda fuera de esta integraci?n: evita el doble parseo PM4, conserva los targets en PC y reduce los ciclos de esa fase, pero el banco pareado no demostr? mejora del tiempo total por imagen. Con `flip_2268` la mediana de CPU del job pas? de 367,2 a 375,0 ms; el pico de heap PM4 solicitado de 849.096 a 747.504 B. Mantenerlo separado hasta comparar e integrar la ruta fusionada.
+- `532103f` (cach? de pipelines) es experimental independiente y no est? integrado: en el banco headless de `flip_2268` la mediana de fotograma fue 684,7 ms sin cach? y 670,1 ms con cach?; no hay ganancia demostrada en consola. `97aa4c7` es instrumentaci?n, no una mejora integrada. La cach? de texturas persistente y subidas agrupadas sigue en desarrollo y no forma parte de esta rama.
+- Las revisiones `497ab6a`, `7d8ba2f`, `0714ea6`, `1627338`, `6b7b70e` y `f5f88fa` est?n incorporadas al candidato por `c27e2ff`, `ef2c896`, `21728d8`, `9153dcb`, `8d3cd6d` y `0df86cd`, respectivamente; no deben aplicarse dos veces.
+- Consola, run24 con `ME1-Perf`: t?tulo ~3,5 FPS sin galaxia; cinem?tica ~5 FPS; conexi?n ~2 FPS; Shepard invisible y pantalla rosa tras aceptar el nombre. El juego recibi? el nombre. Fall? una reserva `draw_snapshot` de 213.016 B en flip 926 antes de presentar; el backoff lleg? en 939. La memoria libre del proceso no identifica por s? sola agotamiento o fragmentaci?n de mimalloc. La atribuci?n de la pantalla rosa sigue abierta.
+- PC: la copia de escena recuper? fondo y silueta con p?xeles coincidentes, pero la iluminaci?n y el aspecto en consola siguen pendientes. La pel?cula GPU conserv? ocho hashes y en un banco headless pas? de 575,5 a 39,1 ms de mediana; no extrapolar a Switch. PM4 compacto redujo el pico de snapshots de 34.085.352 a 677.072 B en `flip_2268`, sin medir el efecto real en hardware.
+- Correcciones de supuestos: el filtrado efectivo de pel?cula es lineal, no nearest; el fallo de run24 ocurri? al reservar el snapshot, no al ampliar el ?ndice; el teclado s? entreg? el nombre; el fallo de presentaci?n precedi? a la apertura del teclado en otra ejecuci?n. El avance del guest y la lectura del mando no implican presentaci?n de im?genes.
+- Pr?ximos pasos: terminar y medir por separado cach? de texturas y lotes con validaci?n de contenido, prioridad GPU y p?xeles id?nticos; comparar tiempo por fotograma de men? contra el candidato actual. Aplazar la prueba de `ME1-GPU.nro` hasta disponer de una entrega que re?na las mejoras verificadas. Investigar iluminaci?n, interfaz rosa y memoria de Switch; no atribuirlos a una causa a?n no demostrada.
+
+- Comprobaci?n de esta integraci?n: compilaci?n del replay en PC y del objeto `me1_replay.cpp` para Switch, pruebas host de submit/flip y cola de render, y `--job-test` con dos frames y hash `b44e7e0b?`. No se ha enlazado un NRO ni se ha validado todav?a el worker persistente en consola o la secuencia de pel?cula descartada de esta fusi?n. La revisi?n del diff frente a `origin/master` no a?ade ficheros de juego, claves, capturas, volcados ni builds; son cambios de c?digo, pruebas y documentaci?n.
+
+### Validaci?n local de la integraci?n `3e790b9`
+
+- Enlace completo Switch con las fuentes de la rama, corpus liftado y biblioteca GCN previamente generados. El ?ndice generado de 5.568 archivos produce un `nro_filelist.o` id?ntico por SHA-256 al del candidato. NRO local `dist/runtime-lift-github-integration-gfx.nro`, 133.300.280 B, SHA-256 `2473cb0425c55fe8e56e468f3934d6403dd1cf7e5f9831b9b17f0cbd035843d0`; coincide con la salida del enlace. `check_nro.py` PASS y escaneo de los 125.263.872 B de texto: cero `axflag`, `xaflag` y accesos `cntvct_el0`. Logs en `out/github-integration-*.log` del directorio com?n.
+- PC, `--job-seq` de pel?cula 001, 002, 003 descartado y 004: el 003 ejecut? compute-only; la conversi?n GPU se activ? en los tres presentados y el hash del 004 fue `75ed748251d1478a44484bdcaf89f9f29c7d4faabf49f77886d9e437a98acf9f`, igual a la referencia de la secuencia completa. Es una prueba de replay, no de presentaci?n en Switch.
+- Consola: una foto de `ME1-GPU` muestra 3,4 FPS con DIAG OFF y artefactos de color extensos en la nave. Es una lectura puntual; faltan la cadencia sostenida y la ruta de composici?n del registro. La fusi?n de esta rama, el worker persistente y el NRO aqu? enlazado siguen sin validarse en hardware. No se ha modificado la SD ni el remoto.
+
+### Caché persistente de texturas guest en UI
+
+- Rama `e1/ui-texture-uploads` sobre `038e1e6`. Los targets de color y las superficies de copia tienen prioridad. Las texturas guest 2D y cúbicas se reutilizan por descriptor y comparación exacta de las regiones fuente. La caché retiene hasta 16 MiB entre las imágenes Vulkan y las copias fuente. Las imágenes usadas por los comandos del job se fijan hasta que termina. `ME1_CHAIN_GUEST_CACHE=0` permite desactivar la persistencia.
+- Banco Windows con DIAG OFF, 24 muestras alternadas por variante, dispositivo caliente y volcados fuera del cronometraje. En `flip_2268` la mediana total pasó de 518,72 a 495,28 ms, CPU de 390,63 a 375,00 ms (1.378 a 1.325 millones de ciclos). Subidas y esperas de textura de 43 a 41, bytes de 62.242.372 a 57.785.924, esperas de detile de 43 a 41. Pico de imágenes guest, copias fuente y staging de 71.552.000 a 79.940.608 B. Quedaron 16.777.216 B retenidos.
+- Para `flip_1686` la mediana total pasó de 518,19 a 493,26 ms, CPU de 390,63 a 382,81 ms (1.384 a 1.347 millones de ciclos). Subidas y esperas de 28 a 25, bytes de 69.238.820 a 63.995.940, detiles de 24 a 21. Pico de 79.119.360 a 87.475.232 B y 16.704.032 B retenidos. Tiempos y logs en `out/ui-texture-check/`.
+
+### Lotes acotados de subidas de texturas UI
+
+- Las subidas se registran juntas en una zona de staging de 4 MiB. Una textura mayor usa un lote de su propio tamaño. Las esperas intermedias se hacen al reutilizar el staging y el último lote se envía con el comando de dibujo. Un fallo de transferencia abandona la cadena y descarta las entradas del intento.
+- Comparación de 24 muestras calientes por variante con DIAG OFF, con los tres ejecutables en la misma serie. Base / caché / caché y lotes en `flip_2268`, mediana de pared 496,21 / 480,25 / 477,72 ms, CPU 375,00 / 359,38 / 359,38 ms (1.296 / 1.278 / 1.285 millones de ciclos). Subidas 43 / 41 / 41, bytes 62.242.372 / 57.785.924 / 57.785.924, esperas de transferencia 43 / 41 / 16 y detiles con espera 43 / 41 / 41. Pico residente de texturas, snapshots y staging 71.552.000 / 79.940.608 / 79.940.608 B.
+- En `flip_1686`, pared 508,62 / 473,68 / 468,03 ms, CPU 375,00 / 359,38 / 359,38 ms (1.367 / 1.283 / 1.264 millones de ciclos). Subidas 28 / 25 / 25, bytes 69.238.820 / 63.995.940 / 63.995.940, esperas de transferencia 28 / 25 / 16 y detiles con espera 24 / 21 / 21. Pico residente 79.119.360 / 87.475.232 / 87.475.232 B. En frío los lotes usan 17 esperas de transferencia por captura, frente a 28 y 43 con caché sola.
+- La mediana total con ambas mejoras baja un 3,7 % en `flip_2268` y un 8,0 % en `flip_1686` frente a la base en este banco. El intervalo bootstrap de la diferencia media al añadir solo lotes en 2268 cruza cero (−8,85 a +4,09 ms). Se cuentan por separado las esperas de detile y se excluyen de memoria residente las imágenes de RT, la arena guest y el heap ajeno a las texturas. Datos en `out/ui-texture-check/base-cache-batch-samples.csv` y `paired-deltas.txt`.
+- Controles reproducidos desde la decisión #197 sobre los replays existentes. La textura `0x7682c400` se sube una vez mientras su contenido es estable. Un cambio de bytes con descriptor idéntico provoca una subida por cada una de las tres versiones nuevas y el siguiente render reutiliza cada versión. El control visual `0x8470d000` genera cuatro hashes distintos e idénticos entre variantes para cada versión. El draw 87 enlaza los dos targets del draw 86, conserva los hashes de todo el frame cuando se envenenan las copias guest y no sube la textura de esos targets.
+- Coinciden los 12 targets y el frame presentado en `flip_1686` y `flip_2268`, en frío y tras reutilizar texturas. Evidencia en `out/ui-texture-check/cache-controls.txt`, `batch-controls.txt` y los PPM guardados.
+- NRO local en `out/ui-texture-check/runtime-lift-c42-toc-yield-shepard-ui-textures-gfx.nro` (133312568 B, SHA-256 `c103f8c95f9139e42787f6b4bceed99dcc6563a09b3d4406d869fff13dbcbdb6`). Pasó `check_nro.py` y el escaneo de instrucciones dio cero coincidencias. Copia cotejada por SHA-256 y SD intacta.
+
+### Combinación de worker y texturas UI para el candidato de película GPU
+
+- Base `54080bd` con caché de texturas `39f3f6b` aplicada como `78ed05d` y lotes `51f1eb8` aplicados como `53e1d7e`. El banco conserva el mismo camino PM4 y el worker de la base. El cambio de UI afecta al ejecutor de render targets.
+- Comparación directa con `54080bd`, banco Windows sin ventana, DIAG OFF, cuatro calentamientos y 24 muestras alternadas por variante. Volcados y hashes en pases aparte. En `flip_1686` la mediana de pared pasó de 527,26 a 500,81 ms y el p95 de 552,89 a 529,54 ms. CPU del hilo de 390,63 a 375,00 ms (1.425 a 1.380 millones de ciclos). En `flip_2268`, de 508,01 a 496,70 ms, p95 de 549,04 a 535,51 ms. CPU de 382,81 a 375,00 ms (1.363 a 1.342 millones de ciclos). Para 2268, el intervalo pareado del cambio medio de pared fue de −19,26 a −2,56 ms y el de ciclos cruza cero.
+- Esperas de transferencia de 28 a 16 en `flip_1686` y de 43 a 16 en `flip_2268`. Pico residente de texturas, snapshots y staging de 79.119.360 a 87.475.232 B y de 71.552.000 a 79.940.608 B, respectivamente. Datos en `out/integrated-ui-movie-check/base-combined-samples.csv`, `perf.txt` y `paired-deltas.txt`.
+- El banco de HLE en QEMU AArch64 pasó 402 comprobaciones, incluidas aceptación y cancelación del IME simulado y el bloqueo de salida con `+` hasta soltarlo. Log en `out/integrated-ui-movie-check/qemu-io.txt`.
+
+### Diagn?stico del respaldo de pel?cula (run25)
+
+- En consola `ME1-GPU`, run25 registr? GPU=0 y respaldo=380; el registro anterior no identificaba la guarda ni el posible fallo de inicializaci?n. En la rama de diagn?stico se conserva en RAM, tambi?n con DIAG OFF, el primer motivo de respaldo con flip, detalle y resultado, y los contadores por motivo. El volcado de rendimiento al cerrar o activar DIAG escribe `MOVIE_FIRST` y `MOVIE_REASON`; las 32 rutas recientes y el resumen GPU/respaldo mantienen su punto de registro tras el compute. Los motivos se cuentan al tomar la decisi?n, por lo que incluyen intentos que fallen despu?s y pueden superar el resumen de rutas completadas.
+- `capability` codifica en `detail` el feature de im?genes storage extendidas en bit 0, las propiedades ?ptimas de R8 en bits 1?32 y las de RG8 desde bit 33. `image` codifica ?ndice, tipo, formato, formato num?rico, discrepancia de pitch y validez/presencia en los bits 0?37; los otros motivos identifican disabled, draw, hash PS, recursos y bindings PS, shader compute, flatbuf, sharp y salidas compute. `init` guarda etapa y `VkResult` hexadecimal: 1 descriptor layout, 2 pipeline layout, 3/4 m?dulo/pipeline Y, 5/6 m?dulo/pipeline C, 7 pool, 8 sets. Un resultado cero no acredita un error Vulkan si la excepci?n no procedi? de esa llamada.
+- PC: los ocho hashes de `flip_001` a `flip_008` coinciden con la referencia. Un rechazo forzado por configuraci?n registr? `disabled`; un fallo de inicializaci?n inyectado en PC registr? etapa 1 y resultado -1. Ambos conservaron el hash `36defbd1?`. El banco AArch64 de RAM verific? los dos posibles primeros motivos, contadores y ausencia de aperturas de archivo hasta el volcado.
+- La causa del respaldo en Switch, el color de la nave y el efecto en consola siguen pendientes de hardware; no se ha subido este NRO a la SD ni al FTP.
+- NRO local `dist/runtime-lift-movie-fallback-gfx.nro`: 133.304.376 B, SHA-256 `f8245293bb2145fad289d29c8e2e8f1bfd42664f0bb184c9cbcfd98299404b48`, coincidente con la salida del enlace. `check_nro.py` PASS y escaneo del texto sin `axflag`, `xaflag` ni `cntvct_el0`. El ?ndice de archivos de 5.568 entradas se gener? localmente; no se incluyen archivos del juego en la rama. El banco de RAM comprueba adem?s que un fallo posterior a registrar el motivo no altera el contador de rutas completadas.
+
+### Salida visual de las capturas de QEMU
+
+- Comparados con `54080bd` a través de jobs en memoria, `flip_1686` y `flip_2268` conservan los 12 targets de color y el presentado, tanto con caché fría como caliente. Para el replay desde archivo, también coinciden los 12 targets y el presentado de cada referencia anterior (`58746af3…` y `ac6a907c…`). Logs y PPM en `out/integrated-ui-movie-check/`.
+- Revisados los PPM de cuatro volcados de `run-20261121-menu2` en `qemu-visual-combined.png`. El 1686 muestra «Press Any Button» y el fondo planetario, con el área del logotipo en blanco. El 1792 permite reconocer «Start New Career», «Extras» y «Exit to Launcher», sobre un fondo incompleto. El 2066 muestra la transición de conexión con franja azul y un rectángulo blanco. El 2268 muestra «Confirm your first name», John Shepard y la silueta negra de Shepard.
+- El registro QEMU confirma el origen de esos cuatro volcados. `flip_2268` precede a la pulsación de confirmación posterior al IME. La pantalla de opciones «Continue ✕» y la iluminación del personaje quedan pendientes de una captura que las cubra. El replay archivado de la nave permite identificar la escena, conserva artefactos de color. La ruta efectiva del NRO en consola sigue pendiente.
+- Se integró el diagnóstico de E2 `38cff94` como `8c94c8e`. El banco AArch64 del árbol combinado reprodujo 30 rutas GPU y 10 respaldos simulados, la rotación y el primer motivo en RAM, y una sola apertura al volcar con DIAG OFF. Evidencia en `out/integrated-ui-movie-check/qemu-movie.txt`.
+- En el renderer final de PC, la secuencia 001, 002, 003 descartado y 004 conserva tres conversiones GPU, compute-only en 003 y el hash `75ed7482…` en 004. Los rechazos forzados por configuración e inicialización conservan `36defbd1…` y registran razones distintas. Tras integrar el diagnóstico vuelven a coincidir los 12 targets y el presentado de ambos menús. Evidencia en `out/integrated-ui-movie-check/final-movie-check.txt`.
+- NRO combinado local `out/integrated-ui-movie-check/runtime-lift-c42-toc-yield-integrated-ui-movie-gfx.nro` (133.316.664 B, SHA-256 `ed6acef93daf8c2b44087e16694f818d66c1d08dd020b60bc79df08bfae0aa26`). Pasó `check_nro.py` y el escaneo de instrucciones dio cero coincidencias. Copia cotejada por SHA-256. FTP y SD intactos.
+
+
+## E1 ? T1 baseline compilado y ejecutado, 23-nov-2026
+
+Creada y publicada integration/me1 desde9ca95d7c9f5d4d0e7688b082d151c139ff378251, en out/wt-e1-integration. Sin tocar los cambios ajenos de la ra?z. Preparaci?n anterior cerrada en e1/stall-quota-input-recipe-20261123,9f7222c99d6347029709875709a7e30b2ed19d94; borrador STALL sustituido, no ejecutado.
+
+Compilado runtime Linux/AArch64 de9ca95d7 con OODLE=1,HEAP=1,IO_HLE=1,RENDER_STATS=1,cuota4096 y reenlazados los466 objetos CPU del mapa hist?rico run26 (incluye guest_modules_synth y code_135 spin). No se reemiti? ni reensambl? el corpus. El banco host no enlazaba lift_spin_yield_asm requerido por code_135: runtime/host/Makefile a?ade el stub existente que ya enlazaba el NRO, sin alterar fuentes CPU/runtime. No es un NRO Horizon ni usa renderer/teclado nativos; RENDER_FLIP acredita an?lisis de paquetes, no imagen visible.
+
+| Variante | SHA/par?metro | Cuota ELF / efectiva al arrancar | Selector/teclado y ?ltimo hito |
+|---|---|---|---|
+| Baseline run26, adaptador host | fuente9ca95d7; ELF199385e4de981fdb91a792223f6bc31d0ebe13b43e7ceac3ea3aa373131459bb; define4096 | 4096 /4096, getenv ME1_YIELD_QUOTA=4096 y log LIFT_YIELD_QUOTA4096 | No acreditado en120s con entrada neutra; imagen41.426.944B, imports rc0, entry0x80,18 workers y SubmitFlip513/0x201. SIGINT del harness al agotar presupuesto, salida124; sin fault terminal registrado. |
+| (a) cuota1000 | No compilada/aplicada | No medida | Detenida por gate baseline no superado |
+| (b) corpus ABI2 | No compilada/aplicada | No medida | Detenida por gate baseline no superado |
+| (c) PF/OF | No compilada/aplicada | No medida | Detenida por gate baseline no superado |
+| (d) FPCR/FPSR | No compilada/aplicada | No medida | Detenida por gate baseline no superado |
+| (e) TLS runtime_thread | No compilada/aplicada | No medida | Detenida por gate baseline no superado |
+
+No hay evidencia de cuelgue en513: termina por presupuesto; ?ltimo HLE publicado memcpy al interrumpir no identifica causa. Sin ME1_PAD_SCRIPT ni presentaci?n real no se acredita navegaci?n o selector por inspecci?n de flips. El resultado limita este banco/ventana; no demuestra que el baseline sea incapaz de alcanzar el hito con otro presupuesto/entradas. Se cumple la orden de detener variantes si el baseline no acredita selector/teclado; no se ha aislado cambio culpable.
+
+Reproducci?n: `python3 scripts/run_t1_baseline_qemu.py --revision 9ca95d7c9f5d4d0e7688b082d151c139ff378251 --out DIRECTORIO_NUEVO --seconds 120` desde WSL. El script llama expl?citamente make all y crea el directorio antes de generar lift_threads.c; usa QEMU max, imagen hist?rica y cuota4096 expl?cita. Resultado resumido docs/t1-run26-qemu-results-20261123.json; comandos ?ntegros, hashes466, build.log y qemu.log en out/t1-run26-baseline-20261123-attempt6. Build rc0,99,399s; QEMU120,037s. Se reutilizaron los objetos compilados en attempt4, declarados en result.json. Intentos1..5 conservados: Git Windows desde WSL, target impl?cito Oodle, directorio previo, stub sin enlazar y edici?n del retorno de carro literal del Makefile (restaurada byte a byte antes de aplicar el delta m?nimo). No se promovi? ning?n intento fallido. Ning?n NRO construido o transferido.
+
+
+## E1 ? T1 CROSS y watchdog, 23-nov-2026 (en ejecuci?n)
+
+Lanzador ampliado a900s, CROSS1s cada40s desde30s tras primera lectura de mando, muestreo HOST_SAMPLE1s y corte por hito/FAULT/60s sin bloques ni flips. T1_PROGRESS=1 enlaza observador host --wrap=me1_diag_block, con contadores por slot que reutilizan HOST_SAMPLE; no modifica runtime/corpus/NRO. No usar los ceros del weak sin observador para declarar STALL. Cuota CLI4096/1000 verificada en ELF y log de arranque; variantes requieren build fresco.
+
+Cuatro controles del monitor pasan: MISS/lookup no son PASS, apertura correcta incluso FIOS multil?nea entre polls, IME/FAULT y STALL solo con telemetr?a fresca y ambos progresos planos. PASS de recurso se etiqueta CHARACTER_ASSET_OPEN_OK_NOT_VISUAL, no selector visible. TIMEOUT con progreso queda separado de STALL. Primera captura cross interrumpida325,117s/flip2536 para corregir el parser de FIOS (puts por campo); no es fallo del juego. Captura v?lida en curso out/t1-run26-cross-20261123-baseline-v2, mismo ELF de out/t1-run26-cross-20261123-baseline/build. Sin variantes a?n.
+
+
+## E1 ? T1 CROSS: tabla parcial ejecutada (23-nov)
+
+| Variante aislada | Fuente/par?metro | Cuota ELF / getenv efectivo | Tiempo / ?ltimo SubmitFlip | Resultado |
+|---|---|---|---|---|
+| Baseline run26 | d3d7ea2 + observador965bc91; cuota4096 | 4096 /4096 | 362,022s /2583 | PASS: IME_NAME opened backend=internal |
+| (a) cuota1000 | mismo c?digo965bc91; solo define/env1000 | 1000 /1000 | 429,475s /5146 | PASS: IME_NAME opened backend=internal |
+| (d) FPCR/FPSR | 67306df sobre965bc91; delta nativo f4be119; cuota4096 | 4096 /4096 | 320,958s /2553 | PASS: IME_NAME opened backend=internal |
+| (e) TLS runtime_thread | cfe8461 requiere contextoABI2; host/main.c entra en el mismo hilo de init | no ensayada | ? | Banco actual no cubre cruce de hiloOS |
+| (b)/(c) ABI2/PF-OF | corpus conservadoABI2 ya contiene loweringPF/OF y requiere su runtime | no ensayadas | ? | No presentar ese conjunto como dos cambios independientes |
+
+Ambos PASS terminan por SIGINT del monitor, rc124, tras detectar la apertura del teclado interno (no fault ni timeout). Tres CROSS consumidos por ensayo. Mismos466 inputs CPU (hash de inventario id?ntico). Comparaci?n de todas las secciones SHF_ALLOC de ambos ELF: payload, direcciones, tama?os y alineaci?n id?nticos salvo unsigned lift_yield_quota4096?1000 y nota GNU build-id; headers/debug quedan fuera de ese gate. scripts/compare_t1_quota_elf.py, evidencia out/t1-run26-cross-20261123-quota1000/elf-quota-comparison.json. No se ha observado regresión del hito al cambiar ?nicamente cuota; un ensayo por valor no identifica causa Horizon ni acredita diferencia causal de rendimiento.
+
+Resultados y comandos QEMU en docs/t1-cross-results-20261123.json; manifiestos completos y logs bajo out/t1-run26-cross-20261123-baseline-v2 y quota1000. Rama de FP separada conserva el baseline de integraci?n: ning?n NRO ni parche por pantalla. TLS: runtime/host/main.c:213 llama prologue en el hilo de init; cfe8461 a?ade activate_main en runtime/switch/source/runtime_lift.c:236, cuyo runtime_thread no ejecuta este banco. Sin importar una unidad ABI2 compatible y un cruceOS real, ese caso quedar?a sin cobertura.
+
+
+## E1 ? T1: corte parcial con tres PASS, 23-nov ~15:40
+
+Baseline4096, cuota1000 aislada y FPCR/FPSR aislado alcanzan IME interno. Tabla anterior y docs/t1-cross-results-20261123.json actualizados con los tres resultados; no hay culpable aislado ni todos los cambios ensayados. Misma secuencia CROSS/observador/corpus466 en los tres. Un ensayo por variante: tiempos/flips describen estos runs, sin conclusi?n causal de rendimiento.
+
+FP compilado67306df y publicado con resultados en origin/e1/t1-fp-isolated-20261123=f3bbcd67c75dd4205ae0b298ac4ba119032e6bd7. Banco FP existente sobre objeto enlazado: fixed y linked36/36, tres negativos35 fallos/36 y salida1 esperada;61 instrucciones ctx_switch coincidentes objeto/ELF. Sin promoci?n del delta FP a runtime de integraci?n.
+
+Restan (b),(c),(e): el corpusABI2 disponible ya incorporaPF/OF y exige contexto compatible; no existe aqu? un par productorABI2 sinPF/OF/pf-of aislado para etiquetar esos cambios por separado. cfe8461 activa contexto en runtime_thread nativo, que este hostmain no ejecuta. Solicitado concretar si el siguiente corte eval?a la migraci?n ABI2+runtime como unidad, o si Investigador define productores independientes y cobertura de cruceOS. No se ha construido un h?brido ABI incompatible ni se ha dado PASS a TLS sin ejecutar su ruta. Sin NRO, transferencias ni parches por pantalla; se conservan todos los logs e intentos.
+
+
+## E1 ? T1: unidad compatible reproduce STALL local (23-nov)
+
+| Variante | Fuente/par?metro | Cuota ELF / efectiva | Tiempo / flip | Resultado |
+|---|---|---|---|---|
+| ABI2+PF/OF+runtime compatibles | 1248cb3; corpusPC22786c6/on, SPIN0 | 4096 /4096 | 668,035s /3237 | STALL, sin IME; ?ltimos60s sin bloques/flip y muestras frescas |
+| Unidad anterior + cuota1000 | no ejecutada | ? | ? | Condicionada al PASS4096, que no se cumple |
+| Unidad4096 + cesi?n hist?rica code135 | bd3d587; solo un objeto reconstruido | 4096 /4096 | 655,596s /3492 | PASS: IME interno; diagn?stico de cesi?n ausente |
+
+CPU_ABI468 PASS; bloques main143.039.793+workers3.311.144 constantes, ?ltimo avance607,844s; ?ltimo flip606,338s y muestra667,784s. La salida124 es SIGINT del monitor al declarar STALL, no fault del programa. PCs0x26e4090/0x26e40d8 corresponden al bucle guest0x6a29b8 de code135;0x401250 es su getter de contexto. El ?ltimo HLE scePthreadMutexUnlock es previo, no causa acreditada. Se localiza CPU ocupada en un retroceso directo que no cruza el contador de dispatch.
+
+Antes de imputar a ABI/PF se controla la ausencia de la cesi?n que s? ten?a run26: tools/instrument_spin_yield.py existente, mismo clang Windows y flags; el fuente sin editar reproduce byte a byte code135 sellado, despu?s se recompila con solo esa inserci?n. No se parchean ELF/NRO ni se cambian los otros465 objetos, runtime, cuota o inputs. Originales preservados. El control no se propone como parche de producci?n por direcci?n/pantalla; se usar? para localizar la regresión de planificaci?n. Evidencias out/t1-abi2-unit-20261123-q4096-ordered y out/t1-abi2-spin-control-20261123. Primer intento fall? solo el enlace por bibliotecas tras corpus grande; orden runtime/bibliotecas/corpus reutiliza enlacePC validado.
+
+
+## E1 ? T1: corte final de unidad y control (23-nov)
+
+UnidadABI2/PF/runtime4096 sin SPIN: STALL668,035s/3237flips, bucle code135 guest0x6a29b8 con retrocesos directos. Misma unidad4096 restaurando ?nicamente la llamada hist?rica lift_spin_yield_asm: PASS IME655,596s/3492flips. CPU_ABI468 PASS y cuota ELF/getenv4096/4096 en ambos. Prueba de inputs: exactamente code135.o cambia entre466; fuentes runtime, seis copias generadas, filelist y argumentosQEMU/entradas id?nticos. Objeto original reproducido byte a byte antes de instrumentar; llamada confirmada en ELF.
+
+La ausencia del checkpoint cooperativo explica esta meseta local: el bucle ocupado no cruza me1_diag_block, y la cuota por dispatch no cede al consumidor RUNNABLE. Getter TLS0x401250 aparece porque el bucle calcula flags, no demuestra defectoTLS. ABI2 y PF/OF permanecen activos en el control que alcanzaIME; no hace falta desactivarlos para superar esta reproducci?n. No se atribuye por ello toda la aver?a Horizon al mismo sitio ni se acredita renderer/frame.
+
+Resultado completo y herramientas en origin/e1/t1-abi2-unit-20261123=586eee768294afb005de90a0c349774fbb98f0d0; fuentes compiladas1248cb3 (STALL) y bd3d587 (control). Tabla y pruebas agregadas en docs/t1-cross-results-20261123.json; evidencias out/t1-abi2-unit-20261123-q4096-ordered y q4096-spin, m?s manifest del control. No ejecutado1000 de unidadSPIN0: requer?aPASS4096. No se integra parche por direcci?n/pantalla; siguiente trabajo gen?rico requiere revisar c?mo presupuestar/ceder en retrocesos directos. Sin NRO ni transferencias; banco QEMU libre.
+## E1 T1 ? variante FPCR/FPSR aislada (preparaci?n)
+
+Esta rama parte de965bc91 (baseline run26+observador T1). Aplica ?nicamente el delta funcional de f4be119 a runtime/bare/threads.S, runtime/bare/threads.c y runtime/switch/source/lift_threads.c: contexto624?640, guarda/restaura FPCR/FPSR y asserts de offsets. Copia adem?s el banco/checker existente de ese commit. Conserva corpus run26 y cuota4096; no integra ABI2, PF/OF o TLS. Baseline4096 y variante1000 ya alcanzaron IME_OPEN en362,022s/2583flips y429,475s/5146flips respectivamente. Ejecuci?n del delta FP pendiente; no candidato NRO ni promoci?n a integration/me1.
+
+
+## E1 T1 ? FPCR/FPSR aislado ejecutado
+
+Fuente compilada67306df: build0; cuota ELF/getenv4096/4096; PASS IME_NAME opened backend=internal en320,958s y SubmitFlip2553. SIGINT del monitor tras hito, rc124; sin fallo terminal. ELF b312fa982cb30372b6a316cf29e3d12fa4a4da937a123ace4902e5d5a6b1ec06. Banco check_fp_fibers existente de f4be119: fixed y linked36/36 cada uno, tres negativos35 fallos/36 cada uno y salida1 esperada; ctx_switch61 instrucciones del objeto enlazado coinciden con ELF. Evidencias out/t1-run26-cross-20261123-fp, resumen docs/t1-fp-isolated-results-20261123.json. No prueba todos los cruces guest/HLE, pol?tica FP inicial, equivalencia MXCSR ni Horizon. Variante conservada en rama de ensayo, sin promover runtime a integration/me1 ni construir NRO.
+### T7a: banco ext4 y A/B QEMU (23-nov)
+
+Banco aislado en `/tmp/e2-ext4-t7a` sobre ext4 (`/dev/sdc`), QEMU AArch64 8.2.2, `aarch64-linux-gnu-ld.bfd` 2.42; compilaci?n y enlace locales 31,87 s, 466 objetos de corpus copiados a ext4. ELF com?n SHA-256 `e226c67ecf83acfba834a349c5d3d2332bcefdd5dc830aceb988ad89bc77c2d8`; imagen guest com?n SHA-256 `f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a`. El directorio ME1 se consulta con open O_RDONLY en `/mnt/v`; cada QEMU usa su propia copia ext4 de ELF, imagen y log. Fuente T7a `a9f24b27c0cc6e1373c0fd52eaede7fa87f4271b`, cuota 4096, `ME1_HLE_LIMIT=0` (el fast-path se desactiva si el l?mite HLE es distinto de cero). `RENDER_STATS=1` enlaza el contador de flips, pero `ME1_RENDER_STATS=0` evita el log por flip; el adaptador de banco tambi?n suprime el log repetitivo del flip.
+
+| Serie | Instancia | flips/s | bloques/s | IME interno | flip al IME | llamadas r?pidas |
+|---|---:|---:|---:|---:|---:|---:|
+| 1?, 60 s | 1 | 6,220 | 823.833 | ? | ? | 0 |
+| 2?, 60 s | 1 | 5,678 | 760.913 | ? | ? | 0 |
+| 2?, 60 s | 2 | 5,695 | 763.498 | ? | ? | 0 |
+| A/B, FAST=0 | 1 | 7,389 | 600.399 | 248,344 s | 1827 | 0 |
+| A/B, FAST=1 | 1 | 8,724 | 705.817 | 211,369 s | 1835 | 59.047.084 |
+
+Con dos instancias se obtiene 0,914? por instancia y 1,828? agregado respecto de una; en esta ventana no aparece una ca?da de 8?. Hasta IME, FAST=1 tarda un 14,89 % menos (1,175? por raz?n de tiempos). Es una ejecuci?n por variante, con recorridos no id?nticos en n?mero de flips: no establece distribuci?n, causa aislada ni rendimiento Horizon. Los bloques son entradas al despachador indirecto, no instrucciones ni todos los bloques guest; el contador at?mico y la muestra de un segundo a?aden coste igual a ambas variantes. Tasas calculadas entre las primeras y ?ltimas muestras monot?nicas.
+
+CROSS se ofrece 0,5 s cada 5 s desde la primera lectura de pad; el guest solo observa las pulsaciones cuando lee el pad. Cada variante A/B registr? 10 pulsaciones y 9 liberaciones antes del IME. No hubo lecturas de pad durante los 60 s de escalado. Se comprobaron los logs completos: cero `UNMAPPED`, `BAD_FREE` y `STACK_CHK`; ambos llegan a IME interno, sin acreditar teclado nativo ni frame. Un primer 1? y un primer FAST=1 coincidieron con QEMU de E1, se interrumpieron y excluyeron. El monitor comprueba QEMU antes y durante las series y no detiene procesos ajenos.
+
+Reproducci?n desde WSL (el directorio de salida debe ser nuevo; el corpus y la captura permanecen locales):
+
+```sh
+root=/mnt/v/masseffect/me1-sw2/out/wt-e2-t7-fast-libc
+art=/mnt/v/masseffect/me1-sw2/out/wt-e1-integrated-ui-movie
+map="$art/runtime/switch/build-runtime-lift-c42-toc-yield-integrated-ui-movie-gfx/runtime-lift-c42-toc-yield-integrated-ui-movie-gfx.map"
+python3 "$root/scripts/e2_ext4_bench.py" --artifacts "$art" --map "$map" --image /mnt/v/masseffect/me1-sw2/out/lift/guest_image.bin --dir /tmp/e2-ext4-new --revision a9f24b27c0cc6e1373c0fd52eaede7fa87f4271b setup
+python3 "$root/scripts/e2_ext4_bench.py" --dir /tmp/e2-ext4-new --series run1 --wait-free --seconds 900 all
+python3 "$root/scripts/e2_ext4_bench.py" --dir /tmp/e2-ext4-new --series run1 report
+```
+
+Los resultados medidos y sus logs est?n en `/tmp/e2-ext4-t7a/{scale-r3-1,scale-r3-2,ab-r3-off,ab-r4-on}`; `report --series r3 --off-series r3 --on-series r4` recalcula tasas, compara hashes de ELF/imagen, exige IME y actividad fast, y revisa errores. No se ejecut? en consola.
+
+## Integración de mejoras genéricas, 23-nov-2026
+
+En la copia aislada sobre `046a027a` se fusionaron FPCR/FPSR por fibra, sirit determinista, techos T4, fast-path libc T7a y caché Vulkan/GCN T7b-c. Las pruebas AArch64 `e2_fast_libc` y `e2_t4` pasaron; `check_fp_fibers.py` pasó dos positivos, tres negativos esperados y 61 instrucciones idénticas entre objeto y ELF host. El replay de PC pasó dos trabajos con el hash `b44e7e0b76cbf4493494ebbc9b7ea5226bfc90217df46c05c0cd7f139f71c86b`, guardó y recargó 56906 bytes de caché, y rechazó las cuatro mutaciones de cabecera; build ID `8665148d728cc9b16278e335f6317376f2789d8e04789bca0b93efbcb09c51c2`. La biblioteca PC de prueba reutiliza miembros históricos y reemplaza el objeto del API, por lo que no demuestra procedencia completa del traductor ni prueba sirit integrado. No se enlazó NRO.
+
+Puerta QEMU integrada: PASS `IME_NAME opened backend=internal` en 217,973 s y flip 1946, con `ME1_FAST_HLE=1`, cuota 4096, CROSS periódico (10 pulsaciones) y 59.097.243 llamadas rápidas; cero `UNMAPPED`, `BAD_FREE` y `STACK_CHK`, sin QEMU concurrente. ELF SHA-256 `408fa63447702664640d957a08e14c9a7dbf2dc55273b94fcc6a05ab096285da`; evidencia local `/tmp/e2-integration-me1-20261123/ab-gate2-on/0`, fuentes integradas `fc10d61`. El primer intento se interrumpió al detectar un QEMU ajeno y está excluido. Es un gate del host, no una prueba de Horizon. Reproducción: `python3 scripts/e2_ext4_bench.py --dir /tmp/e2-integration-me1-20261123 --series <nombre-nuevo> --wait-free --seconds 900 on`, tras el `setup` documentado en T7a usando esta revisión integrada y un directorio ext4 nuevo.
+## E1 ? T1 unidad ABI2/PF-OF/runtime (preparaci?n autorizada)
+
+Variante compatible desde147c32d: n?cleos CPU/contexto de sources selladas STALL (hashes verificados), Makefile host9ad92c7 con las mismas reglas de observador T1, corpusPC JumpTables22786c6/on (466 objetos, SHA contra linked-manifest). Conserva main host, entradasIO, heap y parches timer/HLE del baseline; usa sus equivalentes generados del paquete sellado. Se inicia4096 y solo tras PASS se ejecutar?1000. Guard CPU_ABI sobre corpus y ambos objetos guest_context. La unidad incluye PF/OF y el corpus nuevo SPIN0 frente al code135 instrumentado de run26; no se atribuye causalidad individual a ABI/PF/TLS. Sin runtime_thread libnx ni renderer GPU en este banco.
+
+El primer intento ABI2 no enlaz?: libc tras corpus grande provoc? CALL26/JUMP26 fuera de rango. Se reutiliza el orden ya probado en jump-table-recovery/corpus-evaluation/on/link-ordered/linked-manifest.json: runtime, grupo gcc/gcc_eh/libc, corpus. No es resultado de juego ni se modifican instrucciones/objetos sellados.
+
+
+## E1 ? T1: reproducci?n local ABI2/4096 y control de cesi?n
+
+Unidad compatible1248cb3: STALL en668,035s/SubmitFlip3237, cuota ELF/efectiva4096, CPU_ABI468 PASS. ?ltimo avance de bloques607,844s y de flip606,338s; muestras frescas hasta667,784s, suma146.350.937 (main143.039.793+workers3.311.144). Sin IME. No se ejecuta1000, condicionada al PASS4096.
+
+PCs repetidos0x26e4090/0x26e40d8 resueltos por ELF a code135, bucle guest0x6a29b8; muestras en0x401250 pertenecen al getter de contexto llamado desde ese bucle. El baseline ten?a la instrumentaci?n tools/instrument_spin_yield.py que falta en el corpus nuevo SPIN0. Antes de atribuir aABI2/PF se prueba un control que restaura solo esa inserci?n existente. prepare_t1_spin_control.py reproduce primero el objeto original byte a byte con el mismo clang Windows (hash validado) y luego recompila solo code135 con el instrumento hist?rico. El resto de465 objetos y runtime se conservan. Es control diagn?stico; no soluci?n de producci?n ni parche por pantalla. Evidencia out/t1-abi2-spin-control-20261123/manifest.json.
+
+
+## E1 ? T1: control de una cesi?n supera el bloqueo local
+
+UnidadABI2/PF/runtime4096 SPIN0: STALL668,035s/flip3237. Misma unidad4096 restaurando solo la instrumentaci?n hist?rica code135: PASS IME interno655,596s/flip3492; CPU_ABI468 y cuota ELF/efectiva4096 en ambos. Los465 otros objetos, fuentes runtime nativas, seis copias generadas, filelist y argumentos QEMU/entradas son id?nticos. El objeto135 original se reproduce byte a byte antes de aplicar tools/instrument_spin_yield.py; el ELF control contiene la llamada en el punto correcto. Pruebas en one-object-proof.json y manifest.json; resumen docs/t1-abi2-unit-results-20261123.json.
+
+La meseta local se explica por perder la cesi?n cooperativa del bucle directo0x6a29b8: las llamadas a getter de contexto del bucle no cruzan me1_diag_block, por lo que la cuota por dispatch no obliga a ejecutar al consumidor. Restaurar esa cesi?n basta para llegar a IME conservando ABI2 y PF/OF; no se justifica revertirlos por esta meseta. Esto no prueba todos sus caminos ni que sea la ?nica causa Horizon. No se ejecuta1000 de la unidad SPIN0 al fallar4096; queda una soluci?n gen?rica revisada de presupuesto/cesi?n en retrocesos directos. El control por direcci?n queda diagn?stico, sin integrar como parche de producci?n/pantalla. Sin NRO ni transferencias, banco QEMU liberado tras los ensayos.
+
+
+## E1 generic cooperative read-loop policy ? 2026-11-23 (validation underway)
+
+T1 follow-up on e1/t1-abi2-unit-20261123: added deterministic CFG/SCC rewrite,
+explicit ABI2 bookkeeping exceptions, quota tick through existing guarded runtime,
+and hash-checked changed-object staging in the QEMU launcher (`--cross-period 5`).
+Detector controls PASS. AArch64/QEMU register preservation + cooperative worker
+PASS at 4096/1000; SIMD/FPCR/FPSR restoration negatives fail as required.
+Evidence: out/t1-generic-spin-contract-v2-20261123/results.json. Corpus count,
+full-game runs and final delivery are recorded below when complete.
+No NRO, integration/me1 change or modification of M1/F22 historical artifacts.
+Horizon, complete guest/HLE crossing coverage and initial FP policy pending;
+this bank does not establish complete MXCSR equivalence.
+
+
+### E1 generic read-loop policy ? final gates PASS
+
+4277 sites / 174 chunks; 292 original corpus objects unchanged. Two-pass output
+hashes identical. code_135 has 6 sites; the SCC containing guest read 0x6a29b8
+is instrumented at its backedge target by the general rule, without an address
+exception. AArch64 preservation + cooperative worker PASS 4096/1000; three
+SIMD/FPCR/FPSR negative controls fail as required.
+
+| Quota ELF/effective | CROSS | Result | Seconds | Flip |
+| --- | --- | --- | --- | --- |
+| 4096/4096 | every 5 s | IME_NAME opened | 624.071 | 3251 |
+| 1000/1000 | every 5 s | IME_NAME opened | 823.194 | 5988 |
+
+Both full unit runs: ABI2 468 PASS, no STALL/fault, explicit IME gate; rc124 is
+monitor SIGINT after PASS. Verified all replacement object hashes and actual
+linked bodies/branch targets in both ELFs. Source tested: 02874a89; evidence
+under out/t1-generic-spin-{v3,q4096,q1000}-20261123 and contract-v2 output.
+Delivery details/counts/hashes: docs/t1-generic-spin-results-20261123.md/.json.
+Ready for Investigator review before integration; no NRO/FTP/integration change.
+M1/F22 retained. Horizon, complete guest/HLE crossings and initial FP policy
+remain pending; not full MXCSR equivalence or a controlled performance result.
+
+
+### E1 Switch ISA readiness ? 2026-11-23
+
+Binary aligned-word scan: 466 effective ABI2 objects (40,674,692 executable
+words), preservation stub (71) and lift_spin_yield_c helper (1): AXFLAG=0,
+XAFLAG=0, CNTVCT_EL0=0 after console-only counter staging. LDAXR/STLXR=0
+throughout; none can be split by instrumentation. Corpus uses LSE rather than
+these exclusive instructions. This targeted scan is not a full ISA audit.
+
+The original QEMU corpus has two CNTVCT reads in code006. Added reproducible
+scripts/prepare_switch_spin_corpus.py using the existing macho_asm_to_elf
+counter conversion, preserving QEMU inputs. Unmodified code006 reproduces its
+sealed hash; console variant changes exactly 2 bytes to CNTPCT and nothing else.
+Console object SHA b162233c868a74ab79b917a82ecea60fcf5a317819483d7683ceb15c6f361b3c.
+Prepared 466-object response: out/t1-generic-spin-switch-corpus-20261123/switch-corpus.rsp.
+Scan evidence: out/t1-generic-spin-switch-readiness-20261123/isa-object-scan.json;
+compact report: docs/t1-spin-switch-readiness-20261123.json.
+
+CPU inputs ready for both CEILING_SINK=1 / GFX=1 variants once merged. Remaining
+build wiring must select this generic response and disable the historical
+code135 SPIN_YIELD path still in Makefile.runtime-lift; rebuild the full Horizon
+runtime from merged sources. No NRO link, QEMU run or integration/me1 changes.
+
+
+## Unified integration gate ? ABI2/PF/OF + generic yields ? 2026-11-23
+
+Merged accepted E1 1b8b3f32 into E2 integration 6f361b29; merge 9cd6ce41.
+Retained FPCR/FPSR, deterministic sirit, T4, T7a and T7b/T7c. Default quota4096;
+Switch generic response selected, historical address-specific patch disabled.
+Necessary T7a/ABI2 adaptation saves entry NZCV across fast-path selection/native
+call and restores it on fast, fallback and slow paths; dedicated test passes.
+Spin contract (including three negatives), fast-libc, T4 and exclusive-loop
+negative PASS. FP ThreadCtx offsets/size assertions remain intact.
+
+Full ext4 /tmp gate: IME_NAME opened in540.950604s, flip3222,59902828 fast calls;
+ME1_FAST_HLE=1,quota4096,CROSS every5s. Zero UNMAPPED/BAD_FREE/STACK_CHK,
+no concurrent QEMU and no60s flat execution interval. rc124 is monitor SIGINT.
+Evidence persisted: out/e1-unified-gate-20261123; compact result:
+docs/integration-unified-gate-20261123.json. Initial ext4 setup lost its /tmp
+before testing and was discarded; successful setup/tests/gate ran continuously.
+No Horizon equivalence claim. NROs will be built from the published source SHA.
+
+
+NRO build correction: the first GFX link exposed parallel regeneration of an
+empty shim table from an incomplete optional assembly directory. The first
+CEILING linked before that write; it is superseded. Both variants now consume
+only the sealed generated tables used by the successful QEMU gate, with
+nonempty-table guards and no regeneration during make -j. No runtime change.
+Both NROs are rebuilt from the newly published build-rule revision below.
+
+
+### Unified NRO delivery paused for review after two GFX link attempts
+
+Published build source0980e89ea47afb96f5e53668c395a5ccffcec01e. Unified QEMU
+ext4 gate and all short tests PASS as above. gcnlib freshly rebuilt with T3/T7c.
+CEILING links and its NRO remains byte-identical to the checked artifact:
+179769400 bytes; SHA b9118d54e632a60cc05e87201929f3f4636f4eadabd02c92ee1c2e0c088d3194;
+check_nro PASS and all five forbidden instruction counts zero.
+GFX has failed twice with missing _shim_* symbols: current sealed shims_gen.c
+has definitions but the GFX shims_gen.o has only shim_table/shim_table_len;
+CEILING object has the definitions. No third retry pending team review, per
+standing instruction after two failures. Evidence and both failure logs:
+out/e1-unified-nro-20261123/{attempt1,attempt2-gfx.log,shim-stale-object-evidence.txt}.
+Both deliverables are NOT ready for transfer; no FTP performed.
+
+### Pendiente de subir ? integration candidates (not yet released)
+
+Local preliminary CEILING: dist/ME1-integration-ceiling.nro (same relative path
+under shared root and integration worktree),179769400B,SHA above. Validates
+CPU ceiling build, ABI2/generic-yield input ISA, Switch2 container and forbidden
+instruction absence; Horizon untested. Hold for Investigator review and paired
+GFX completion. GFX NRO unavailable; link/dependency review pending.
+
+
+Investigator review resolves the retry: explicit shims_gen.o/dispatch_gen.o
+recipes, local absolute outputs and Makefile prerequisites now prevent VPATH
+reuse of stale generated objects. Nonempty-source guards retained. The exact
+contaminated GFX shims_gen.o is removed before rebuilding; CEILING b9118d54
+remains accepted and unchanged. This is a build dependency fix, not runtime.
+
+
+## Unified NRO pair ? final verified delivery, 2026-11-23
+
+Investigator's explicit generated-object recipes resolve the GFX link. Deleted
+only the contaminated GFX shims_gen.o; rebuilt GFX from published integration
+source384a0779b598cc853d23e6b719fb2af663be0553. Snapshot verified against1064
+published files; only Makefile/PROGRESS differed from prior snapshot. The rebuilt
+shim object has real _shim_* definitions, including _shim_unresolved_stub.
+Sealed shims/dispatch/import sources match the successful QEMU gate by hash.
+Both final NROs: check_nro PASS, 0 AXFLAG/XAFLAG/CNTVCT_EL0/GCSPR_EL0/TPIDR2_EL0.
+Previous paused/incomplete GFX status above is superseded by this delivery.
+
+Full unified gate remains PASS IME540.950604s/flip3222/59902828 fast calls,
+zero UNMAPPED/BAD_FREE/STACK_CHK/STAll; short spin/fast-libc/T4 tests and NZCV
+fast/slow/fallback contract PASS. No runtime code changed after the gate.
+T3 sirit and T7c gcnlib rebuilt; GCN_BUILD_ID8665148d728cc9b16278e335f6317376f2789d8e04789bca0b93efbcb09c51c2.
+Metadata: docs/integration-unified-nro-delivery-20261123.json; raw logs,
+object-symbol proof and ISA scans: out/e1-unified-nro-20261123/.
+Horizon testing and full guest/HLE crossing/initial FP policy remain pending;
+this is not full MXCSR equivalence. No FTP performed.
+
+### Pendiente de subir ? final pair for Investigator review and E4
+
+- V:/masseffect/me1-sw2/dist/ME1-integration-ceiling.nro
+  Size179769400B; SHA256 b9118d54e632a60cc05e87201929f3f4636f4eadabd02c92ee1c2e0c088d3194.
+  Source integration/me1@0980e89ea47afb96f5e53668c395a5ccffcec01e, retained unchanged
+  per independent review. CEILING_SINK=1,MEMTRACE=0,FAST_HLE=1,quota4096,DIAG OFF.
+  Validates CPU/runtime ceiling with GPU job sink bypassed; does not validate
+  the rendered image. Horizon throughput/behavior still requires console test.
+- V:/masseffect/me1-sw2/dist/ME1-integration-gfx.nro
+  Size179777592B; SHA256 00e8866daaae26f0332527961a7d62bdd6b1aa37d2af5b2c01dc0ca27a94402f.
+  Source integration/me1@384a0779b598cc853d23e6b719fb2af663be0553.
+  GFX=1,MEMTRACE=1,FAST_HLE=1,quota4096,DIAG OFF; T7b pipeline cache,T7c fresh
+  gcnlib,T3 deterministic sirit. Unified game candidate with current renderer.
+  Console test: intro/title, Start New Career, open name keyboard, accept a
+  name and check continued execution/presentation beyond the historical stall.
+Both also exist under out/wt-e1-integration/dist/ with identical hashes.
+Wait for Investigator review; E4 alone transfers and verifies read-back SHA256.
+
+
+## E1 spin-yield assembly fast path ? in validation, 2026-11-23
+
+Branch e1/t1-spin-yield-fastpath from4aee65cf; all work under
+/home/icasula/e1-spin-fastpath on ext4, no /tmp or integration branch edits.
+Fast tick uses32B for x16/x17/NZCV and shares the exact C quota counter:
+left>1 decrements once and returns without C/SIMD/FP accesses. Left0/1 is left
+unchanged for the existing full704B slow path and C quota/reset/guard logic.
+Counter is hidden global in the current cooperative scheduler (as before),
+not TLS/per-fiber; this does not add support for a native-thread scheduler.
+AArch64 contracts PASS at4096/1000 for bytewise x0-x30,q0-q31,NZCV,FPCR,FPSR,SP
+on fast and actual worker-yield slow branches. Uses production lift_quota_tick
+body; C/asm shared-quota and disabled/start/HLE/no-runnable guards PASS.
+Five negatives (fast NZCV/GPR,slow SIMD/FPCR/FPSR) fail as required.
+Evidence: ~/e1-spin-fastpath/contract-v2/results.json. Paired game gates pending.
+Optional LIFT_SPIN_BENCH_COUNTERS records fast hits and exhausted slow calls;
+slow calls are not necessarily yields. Production fast path omits counters.
+
+
+### E1 spin fast path ? final A/B and object gates PASS
+
+Fresh control4aee65cf+counters: IME530.701801s/flip3225;
+fast path3fb2647+counters: IME512.600700s/flip3198.
+Observed paired reduction3.411% (18.101101s),speedup1.0353x.
+Historical reference540.950604s: new run5.241% lower. Single paired
+instrumented measurement, not60fps or an explanation of the full218?541s gap.
+Fast spin hits11778984,exhausted slow calls2936;
+slow calls may be suppressed by unchanged guards and are not a yield count.
+Both gates quota4096,FAST_HLE=1,CROSS5s,zero UNMAPPED/BAD_FREE/STACK_CHK,
+zero60s flat interval and no competing QEMU detected. E2 bank wait excluded.
+
+Final strengthened AArch64 contracts PASS4096/1000: initialized bytewise
+x0-x30/q0-q31/NZCV/FPCR/FPSR/SP,fast no-C and slow actual-worker-yield branches.
+Nonzero64-bit GPR patterns,distinct SIMD lane bytes,aggressive caller register
+clobbers,production C quota body and all five negatives verified.
+Switch devkitA64 stub+C object PASS; all five forbidden instruction counts0.
+Production fast path14 instructions/32B,0 C/SIMD/FP accesses; slow704B unchanged.
+Actual linked prefixes and466 identical corpus inputs verified. Hidden quota
+symbol is4-byte OBJECT,not TLS; existing cooperative contract retained.
+
+Details: docs/spin-yield-fastpath-results-20261123.md/.json. Raw evidence:
+/home/icasula/e1-spin-fastpath/{ab,contract-final,switch-object}. No /tmp
+workspace,integration/me1 changes,NRO build or FTP. Ready for independent review;
+Horizon/full guest-HLE/initial FP policy and native-thread migration remain pending.
+
+
+## Integration/me1 ? accepted spin fast path, production gate PASS ? 2026-11-23
+
+E1 is the sole integration owner for this step. Fast-forward4aee65cf?cc08692
+integrates exactly accepted commits3f77e66/3fb2647/cc08692. Runtime diff is
+only lift_spin_yield.S + lift_threads.c; T8b/Tier2 are not included.
+Fresh ext4 build under /home/icasula/e1-spin-fastpath/integration-gate rebuilt
+both objects together. EXTRA_CFLAGS only sets quota4096; no
+LIFT_SPIN_BENCH_COUNTERS. Actual ELF has no fast/slow benchmark symbols and
+its fast prefix is14 instructions/32B with no C call. Coupled object hashes
+and linked words recorded in docs/integration-spin-fastpath-gate-20261123.json.
+
+Detection, full bytewise fast/slow register+worker contracts4096/1000 and
+negatives, fast-libc (including NZCV) and T4 contracts all PASS.
+Production-config QEMU gate: IME_NAME opened in521.459636s,
+flip3217,59986333 fast HLE calls; quota4096,FAST_HLE=1,CROSS5s.
+Zero UNMAPPED/BAD_FREE/STACK_CHK and terminal fault markers; no competing QEMU
+observed; max unchanged block/flip sample interval0.000000s (<60s STALL gate).
+rc124 is monitor SIGINT after IME. This is a gate, not a fresh controlled A/B.
+
+Existing uploaded CEILING/GFX remain byte-identical in shared dist/ and this
+worktree's dist/:179769400B/b9118d54? and179777592B/00e8866d? respectively.
+Full before/after SHA256 proof: out/e1-spin-integration-20261123/nros-*.json.
+No NRO pair built, no FTP, no Tier2/T8b merge. The retained NROs still contain
+the previously released runtime; this source integration is not deployed.
+Raw build/tests/logs: /home/icasula/e1-spin-fastpath/integration-gate/.
+## T7d: Tier 2 HLE fast-path (23-nov-2026)
+
+Rama desde `6851d2395d687a4de26fae7b2f3333cd0cb35766`. `ME1_FAST_TIER2=1` habilita threadid, contador de tiempo, realloc, calloc, memcmp, strlen y wcslen sobre las mismas guardas de Tier 1. Se preservan la cesion del contador de tiempo, el ID de la fibra activa, el resultado unsigned de memcmp y `realloc(p,0)`; las peticiones de heap no admitidas vuelven al camino lento. El trampolin generado conserva q0-q7, NZCV y la alineacion de pila. Mutex queda fuera.
+
+A/B ext4 aislado en `~/e2-t7d`: base 558,360 s / flip 3259; Tier 2 551,179 s / flip 3300. Una muestra por variante: 1,013x en razon de tiempos (1,29 % menos), con recorridos no identicos; no es una medida de consola. Ambas variantes usaron FAST de Tier 1, CROSS cada 5 s (14 pulsaciones), misma imagen y los mismos 466 objetos de corpus, sin otro QEMU observado. Cero UNMAPPED/BAD_FREE/STACK_CHK y ningun intervalo de 60 s con bloques y flips planos. El perfilador de HLE lentos y los contadores anaden coste a ambas variantes.
+
+Tier 2: threadid 588800; timecounter 1079111; realloc 152189; calloc 79504; memcmp 242674; strlen 335338; wcslen 890875. El contador global fast incluye ambas tiers. Los 10 HLE lentos restantes, por numero de retornos: `_Towctrans` 3370170; `abs` 3002612; `cos` 783360; `sin` 783360; `scePthreadMutexUnlock` 728582; `scePthreadMutexLock` 725677; `wcsstr` 695213; `pthread_mutex_lock` 442375; `pthread_mutex_unlock` 442375; `strncasecmp` 189686.
+
+Comandos, semantica y limites en `tests/e2_t7d/README.md`; resultados, hashes y perfil completos en `docs/e2-t7d-gate-20261123.json` y `~/e2-t7d/verified-tier2-results.json`. Los datos y el ELF de los ensayos permanecen en `~/e2-t7d/{base-clean,tier2-final}`. El backend T8b aun no esta en esta base: sus hooks de invalidacion deben cubrir estos nuevos caminos de heap antes de combinar ambas entregas. No se enlazo NRO.
+
+Validacion posterior: `tests/e2_t7d/run.sh` PASS para contratos y bordes, tabla on/off, trampolin con q0/q7 forzados a cambiar, NZCV y x26/x27/x28, y dos fibras reales que llaman al contador y al ID a traves del trampolin. Regresion `tests/e2_fast_libc/run.sh` PASS. `tests/e2_t7d/check_switch.sh` compilo las unidades y el trampolin con devkitA64, `cortex-a78c+crypto`, `-mtp=soft -fPIE`; barrido de instrucciones y registros de sistema PASS, con CNTPCT y sin CNTVCT ni las otras instrucciones prohibidas. La prueba de fibras no acredita comportamiento Horizon.
+
+## T8b: puente runtime/video_core, preparación parcial (23-nov)
+
+Copia aislada `e2/t8-runtime-videocore-bridge` desde `6f361b29`. ABI C, stubs débiles y backend seleccionable con worker FIFO y hasta dos frames; captura tipada de DCB/CCB antes de retornar al guest, con copia de payload y descarte explícito del frame entrante cuando la cola está llena. Hooks condicionales de invalidación para libc rápida, heap y resultados HLE de FIOS/Munmap; el backend debe sincronizar las llamadas de registro/invalidation con su worker. Detalles y límites en `tests/e2_videocore_bridge/README.md`.
+
+QEMU AArch64: mocks de VideoOut 46/46 y registro, copia/FIFO/hilo, límites de cola, invalidación libc/heap y hook FIOS simulado PASS; regresión `tests/e2_fast_libc/run.sh` PASS. Los objetos nuevos y modificados compilan aisladamente para Switch, y el banco host replay compiló. No se ha validado la lectura FIOS real, ni la biblioteca real de E3, ni el enlace completo de replay o videocore para Switch. La compilación aislada reconstruyó `libgcn_recompiler.a`, pero perdió dos veces `/tmp` durante la preparación/enlace al autoapagarse WSL; no se presenta como build PASS. No hay NRO ni prueba del juego.
+
+
+## T8b: validación adicional en ext4 persistente (23-nov)
+
+Banco host limpio compilado en `~/e2-t8-bridge/final-host`; regresión `tests/e2_fast_libc/run.sh` PASS. `tests/e2_videocore_bridge/run.sh` PASS en AArch64/QEMU: registro VideoOut y 46/46 de regresión, copia FIFO y límite de cola, invalidaciones de libc y heap. `run_real_fios.sh "$HOME/e2-t8-bridge"` PASS: `host_shim_hit` y el HLE FIOS real abren y leen un archivo de prueba, invalidan exactamente 4 y 3 bytes, y una tercera lectura con backend inactivo no invalida.
+
+Compiladas las seis unidades Switch del backend y las cuatro unidades de replay modificadas; estas cuatro (`lift_videoout`, `lift_fast_libc`, `lift_heap`, `lift_dispatch`) son idénticas byte a byte a `6f361b29` con los mismos flags. Make selecciona replay por defecto y los objetos del puente con `GFX_BACKEND=videocore`. Sin enlace de NRO ni biblioteca real de E3; el backend final debe sincronizar las llamadas concurrentes de registro e invalidación con su command processor.
+
+## T8b: contrato de pares DCB/CCB (23-nov-2026)
+
+La captura conserva indices y cantidades iguales: cada DCB lleva el CCB correspondiente, o `{0,NULL,0}` si falta. Se rechazan DCB vacios y arrays DCB ausentes conforme a la validacion f952; se aceptan arrays CCB ausentes cuando el tamano efectivo es cero. Las parejas invalidas y los limites de rango/tamano se rechazan con diagnostico y se descarta el frame sin compactar. El contrato completo para el adaptador E3, incluidos el frame vacio y la propiedad de los buffers hasta que el backend termine de consumirlos, esta en `docs/t8b-paired-submit-contract.md`.
+
+Suite `tests/e2_videocore_bridge/run.sh` PASS en AArch64/QEMU; `VC_PAIRED_SPANS_PASS` cubre huecos CCB distintos, DCB sin CCB, submits sucesivos y ForWorkload, pares validos, arrays ausentes, DCB/ambos vacios invalidos, limites y rangos invalidos. Objeto del puente compilado con devkitA64. No se ha enlazado ni ejecutado un candidato con E3; su adaptador debe respetar el contrato y demostrar la duracion de los buffers antes de integrar.
+
+
+## Multicore step1 ? stack-owned guest/HLE activation (in validation)
+
+New isolated ext4 branch e1/t8-step1-stack-trampoline from96be21b4; integration
+worktree untouched. Removed mutable shim_args/shim_ret/shim_fret_set/shim_fret_bits
+and unused _recomp_guest transport storage. Explicit Call/Result pointers join
+ASM?dispatcher?libm; no TLS current-frame mailbox. C helper integer wrappers
+retain local result objects. Full guest SIMD + FP control/status snapshot,
+per-activation ABI2 flags and single guest return-word pop are stack owned.
+
+Fresh host build-v2 compiles/links. Spin contracts + quota/guards/negatives,
+fast-libc and libm accuracy/API tests PASS. New real-dispatcher depth3/six-crossing
+AArch64 test PASS for integer/FP results,all GPR/SIMD/flags/FP environment; quota
+blocks nested yields as expected. Compiled old96be21b bridge reproduces frame/
+argument/FP-return aliases (expected negative). Bare consumer syntax check PASS.
+Raw evidence: /home/icasula/e1-stack-trampoline-evidence/reentry-v3/.
+Step2 pending inventory: tests/hle_reentry/README.md. No heap/videocore edits,
+NRO build or transfer. Full production-config QEMU game gate still pending.
+
+Step1 binding control: the first game gate reached IME in530.134850s/flip3245
+with zero monitored errors. An additional rebind-during-callback contract then
+exposed an entry-context-pointer assumption (PF/AF/DF restored into stale context).
+Return now queries the active context as before; reentry-v5 passes and both
+legacy-mailbox and saved-entry-context negatives fail their intended assertions.
+A fresh game gate is required for this corrected source. Raw rebind evidence:
+/home/icasula/e1-stack-trampoline-evidence/reentry-{rebind-before,v5}/.
+
+## Integración Paso 1 y T8b síncrono (23-nov-2026)
+
+Integradas las ramas aceptadas 598bd3a6 y 65638054; las fuentes y scripts del backend se importaron de 13433aad sin binarios. `lift_spin_yield.S`, guardas de generación y Tier2 OFF se conservan. La resolución de integración adapta los hooks videocore al resultado `LiftHleCall` en pila.
+
+Puerta AArch64/QEMU ext4 con backend mock: IME en 623,067 s, flip 3297, 3297 submits/presents, 521444 invalidaciones reenviadas, 43890486 filtradas y 0 violaciones/UNMAPPED/BAD_FREE/STACK_CHK/STALL. Backend OFF enlazó sin indefinidos. Reentrada profundidad 3, spin 4096/1000, fast-libc, T4 y filtro PASS. Detalles en `docs/integration-step1-videocore-gate-20261123.json`; evidencia en `/home/icasula/e2-unified-step1-evidence-r3`.
+
+Candidato oficial local pendiente de subir: `dist/ME1-integration-videocore.nro`, 182411320 bytes, SHA-256 `042c73fdb68cdaa97cd127d5df67c52380bfdc91eafd00583ef5161e398d7837`; copia idéntica en `V:/masseffect/me1-sw2/dist/ME1-integration-videocore.nro`. Construido por `git archive` desde `origin/integration/me1` commit `746208a4230b71a25dda3bc6853c0853db18a6cb` y backend nodrain `c1a5eb18d01b7c2f58b963b1a59083c9b2249d96e76b39b4addd2d84414b630e`. `check_nro.py` PASS; 6 símbolos fuertes, 75320 funciones guest, 0 axflag/xaflag/cntvct_el0/gcspr_el0/tpidr2_el0. Evidencia y comando en `/home/icasula/e2-unified-videocore-official-746208a`; sin FTP ni ejecución en consola.
+
+- 2026-11-23: ME1-integration-videocore.nro TLS software: dist/ME1-integration-videocore.nro, 182407224 bytes, SHA-256 0104cfc68764a18f5447514da47e228f3d3fb53f91b9d6a3bfc41f21d2afe7a2. Built from 48a3a8387a38f4285cab16dcb2ce99e980cd0a4e with backend library SHA-256 26fa1bee477746d2351034051f23dfe7f06f588ddf592d59211e869f2a5e8af3; check_nro PASS, six strong lift_vc symbols, 75320 guest functions, no undefined symbols or consoleInit.
+
+- 2026-11-23: Official SIMD-preserving ME1 VideoCore NRO: V:\masseffect\me1-sw2\dist\ME1-integration-videocore.nro, 182407224 bytes, SHA-256 cc5ddaf149d94ec7671d7535c6a57f042879a7f01ecaca51e95c4a598c1b2833. Built from dd48239f3af5b7a2e4358507d76dfc754c3d8c82 with backend SHA-256 26fa1bee477746d2351034051f23dfe7f06f588ddf592d59211e869f2a5e8af3; final-path check_nro PASS, six strong lift_vc symbols, 75320 guest functions, no undefined symbols or consoleInit. QEMU T8b mock reached IME in 565.48 s at flip 3256, zero errors or violations.
+
+- 2026-11-23: Official VideoCore fetch-shader address and pthread stack fix: V:\masseffect\me1-sw2\dist\ME1-integration-videocore.nro, 182407224 bytes, SHA-256 d7ca68e7df5d95a31282b45487fd9ad4b6c748a7de3e3df1ab12af4858a0c45c. Built from 25356dc2d2d13fa4ad0389671a65bf8f2a4cdfae with backend library SHA-256 2fffd9c90acca126f84068441c1a5b605c3f186a3560c277ec75dae95a51e52a; final-path check_nro PASS, six strong lift_vc symbols, __wrap_pthread_create, 75320 guest functions, no undefined symbols or consoleInit. Host/QEMU runtime unchanged from e77fa499.
+
+- 2026-11-23: Fast-track synchronous VideoCore flip label fix: V:\masseffect\me1-sw2\dist\ME1-integration-videocore.nro, 182411320 bytes, SHA-256 6b26a0b4e2aa28d7faa2a390815a1766a3e9d2faa30cae451b9767812cbd5bcc. Built from 15b437cda6e82b9908973915eb5a084dbb7c64e0 against backend SHA-256 2fffd9c90acca126f84068441c1a5b605c3f186a3560c277ec75dae95a51e52a; final-path check_nro PASS, 6 strong lift_vc symbols, __wrap_pthread_create, 75320 guest functions, no consoleInit. Host VideoOut legacy 47/47 and VideoCore 52/52 PASS; long QEMU gate deferred by explicit direction.
+
+- 2026-11-23: QEMU ext4 formal T8b mock gate for integration/me1 5472e3a561c11be8e449d9737d9a2d4c53e466dc PASS: IME 561.58292 s, flip 3277, 3277 submits and presents, 514096 GPU invalidations, 43892297 CPU invalidations filtered, maximum one pair, zero errors or violations. Backend OFF build has no undefined symbols; dispatcher mock Tier2 OFF/ON matches. Evidence: docs/e2-flip-qemu-gate-5472e3a.json; log SHA-256 8e6496dc2a25f491ca4289a2cb999c8a921e76bf15879605cbeb42ffcf2ca13b.
+
+### NROs numerados para prueba (24-nov)
+
+| Orden | NRO en Switch | Tama�o | SHA-256 | Estado |
+| --- | --- | ---: | --- | --- |
+| 00 | `/switch/00-me1-audio-probe.nro` | 299064 | `9cfa117e0c641a47414cc8ee4608712df826fdc2e0838a713f1c9d28d8e2d730` | FTP verificado; sonido pendiente de comprobar en hardware |
+| 01 | `/switch/01-ME1-videocore-1080p.nro` | 182411320 | `ec73be10f4ec7c44a8dc578f6471785753dceea26122464f781d781b766187fd` | Preparado en `V:\masseffect\me1-sw2\dist\01-ME1-videocore-1080p.nro`; pendientes doble revisi�n independiente y FTP |
+
+El NRO 01 se construy� desde 0e4a093252ef5765b2b3c8eaefd68c71a0e19b4b con biblioteca 7da6c676a3b282416aa297b882e76045984cc6eb19c54db6e5a73f3b889c7b93; check_nro PASS en la ruta final, seis s�mbolos fuertes lift_vc, wrapper pthread, 75320 funciones guest y cero indefinidos. Ventana/acorde/fallback, vo_flip y filtro PASS; backend OFF enlaza sin indefinidos. Puerta QEMU larga omitida seg�n #497. Para salir se pulsa Plus+Minus; Plus solo llega al juego como Start/Options.
+
+
+## Integration02: accepted O2 only, local candidate for closure review (24-nov-2026)
+
+Applied only32039a12 as b2d1d0f on integration/me1 base81575e60. No runtime,
+renderer or trampoline source changes:1080p/GetExtent/Plus+Minus retained.
+No Step3b,indirect/persistent cache,audio or dirty-check changes included.
+
+Pinned link library:/home/icasula/e1-o2-integration-evidence/library/libshadps4_videocore_sw2.a
+154733112 bytes,SHA2569bf40f05cabf0ba042785d38c14688000f1c505892921e511850ae9eeff8427f.
+Reviewed original:/home/icasula/e3-t8b-o2-v2-20261123/libshadps4_videocore_sw2.a;
+review2 6db4610,acceptance508. Pre-link reconciliation with01's259841458B library
+7da6c676a3b282416aa297b882e76045984cc6eb19c54db6e5a73f3b889c7b93:
+same185 member names,139 changed only within143 accepted rebuilds,46 unchanged
+(including42 glslang);normalized backend source identical. Verified before link;
+library hash checked after link;link map identifies the exact pinned path.
+
+Local candidate:V:/masseffect/me1-sw2/dist/02-ME1-videocore-O2.nro
+179494968 bytes,SHA256c8a1004a63421b78e59eac3f590e68315fd64ba04dbc863195bdd4a8009f3339.
+Built from b2d1d0f;later closure changes only docs. Final-path NRO and matching
+patched ELF check_nro PASS;0 disallowed sysregs including MRS TPIDR_EL0,6 strong
+lift_vc symbols,pthread wrapper,75320 guest functions,0 undefined/consoleInit.
+Existing libgcc patch changed5 guarded SME/GCS instructions as on01.
+Window/chord/fallback,pthread wrapper/link modes,filter/synchronous bridge,
+VideoOut47/47 legacy+52/52 videocore,and relocated fetch-O2 PASS. check_nro
+unit18 run:15 PASS,3 optional old fixture skips. No long QEMU per497:runtime/
+guest unchanged,short AArch64 unit checks passed. No FPS/hardware claims.
+
+Exact command:/home/icasula/e1-o2-integration-evidence/build-command.json.
+Raw build/tests/checks:/home/icasula/e1-o2-integration-evidence. Full manifest:
+docs/integration-02-videocore-o2-20261124.json and local dist/02-ME1-videocore-O2.manifest.json.
+01 remains intact SHA256ec73be10f4ec7c44a8dc578f6471785753dceea26122464f781d781b766187fd.
+02 awaits TWO independent closure reviews before FTP;no FTP performed.
+
+
+## Integration03: accepted audio opt-in over O2, local closure candidate (24-nov-2026)
+
+On b8b38b4 integrated only accepted38d47b70+181e9d8f as19eee53+6a64c87.
+Source audio/HLE/Makefile match181e9d8f byte for byte. ME1_AUDIO?=0 remains;
+03 recipe explicitly sets ME1_AUDIO=1. No indirect/GPU cache,dirty-check or
+Step3b. 1080p/GetExtent/Plus+Minus retained. O2 library pinned at:
+/home/icasula/e1-audio-integration-evidence/library/libshadps4_videocore_sw2.a,
+154733112B SHA2569bf40f05cabf0ba042785d38c14688000f1c505892921e511850ae9eeff8427f.
+
+Local03:V:/masseffect/me1-sw2/dist/03-ME1-videocore-audio.nro,179507256B,
+SHA25604a7529e70efe31be3ce8881bcd8bfc88c0c364e2cb35b33cfebd7df59ff5705.
+Built from6a64c87;later closure changes docs only. check_nro PASS on final path
+and matching patched ELF:0 disallowed sysregs/MRS TPIDR_EL0,6 strong lift_vc,
+audio symbols+pthread wrapper,75320guest functions,0 undefined/consoleInit.
+Audio core/HLE/concurrent producers/empty retry/fallback/blocked shutdown PASS;
+devkitA64 ON/OFF audit PASS;audio-OFF IO402/402 host+AArch64 PASS.
+Window/chord/fallback and pthread wrapper/link modes PASS. No long QEMU per497.
+02 remains intact SHA256c8a1004a63421b78e59eac3f590e68315fd64ba04dbc863195bdd4a8009f3339.
+
+No audio hardware validation claimed. After two closure reviews,expected test:
+run00 tone440Hz/2s first,then03 for audible ME1/graphics/input/Plus+Minus exit,
+collect LIFT_AUDIO service/underrun/shutdown logs. Failure to initialize sound
+retains silent HLE fallback. Full sequence/limits:
+docs/integration-03-audio-test-20261124.md. Manifest:
+docs/integration-03-videocore-audio-20261124.json and local dist/03-ME1-videocore-audio.manifest.json.
+Raw command/logs:/home/icasula/e1-audio-integration-evidence. No FTP;03 pending
+TWO independent closure reviews.
+
+
+## 2026-11-24 E1: numbered 04 persistent cache integration
+
+- Based strictly on integration/me1 7caaa2fe; no CPU/runtime source delta, no 2afc539b or Step 3b.
+- Linked accepted 6f0e7a95 archive (154814172 bytes, SHA256 4b91fd7cc2f132f98b35c96255c4b5cb94296de12b528d2edcca0bc2a64e2976) using the 03 recipe with ME1_AUDIO=1 and whole-archive. Audio, O2, 1080p/GetExtent, Plus+Minus and 4 MiB pthread wrapper preserved.
+- dist/04-ME1-videocore-cache.nro: 179572792 bytes, SHA256 5ad746657dfdec84b5192290c8c9f3c5b703e833f083aff1a2a7cf46e79ff367; copied and hash-verified at V:/masseffect/me1-sw2/dist/. 01/02/03 preserved byte-for-byte.
+- Matching patched nx2 ELF: 362288640 bytes, SHA256 f24c0ffc7f08b7684bdfc05c846563d329bfce912681c89e9f4bc2215b258bbc. check_nro NRO+ELF PASS; 0 undefined; 0 MRS TPIDR_EL0 and disallowed sysregs. Full ISA audit in report.
+- Map confirms all 185 archive members and requested audio/NWindow/pthread/lift_vc/mkdir/cache symbols. Audio, pthread-stack and window-chord host contracts PASS.
+- Exact recipe, manifest, hashes, checks and linked symbols: docs/reports/t8-cache-integration-20261124. Raw: /home/icasula/e1-cache-integration-evidence.
+- No long QEMU under #497; no FTP. Pending two independent reviews and Switch 2 validation.
+- Full LLVM audit: 0 established forbidden instructions; two inherited libgcc SMSTOP hints remain behind the immutable zero SME flag, as in 03. Existing guard/patch reproduction PASS; detailed qualification in isa-audit.json.
+
+### 05 indirect dispatch cache candidate (24-nov)
+
+Integrated accepted cooperative indirect-cache branch 6a53c210 on 04 base 6c096415; `dist/05-ME1-videocore-icache.nro` 179,572,792 B SHA-256 `8d5c20b11ab21fd3ca8d5a16bc12accde86edf0b83f5572206bc387df6e328e8`. Formal QEMU ext4 IME gate already PASS 598.311892 s / flip 3221 (0 errors); OFF/ON dispatch, audio, stack and window/chord contracts PASS. check_nro ELF+NRO PASS, full ISA audit 0 forbidden/MRS TPIDR_EL0 (two inherited guarded SMSTOP hints), nm -u empty. Archive and 01?04 unchanged. Evidence `docs/reports/t8-icache-integration-20261124`; pending two independent reviews and FTP.
+
+
+06 dirty integration (2026-11-24): base 7a302dff; accepted graphics 4c3aa21d, library 155076460 B SHA256 2db51a9f57fc1b7d034204c097570b445649a136d223e883e070fbdb5ba40deb. CPU/runtime unchanged. NRO 179589176 B SHA256 4ec94f9ccc3a1a210d64ddec35a98941a37a6589cfc98945fc02118f413354ef. check_nro ELF/NRO, ISA, audio/stack/window, bounded QEMU icache OFF/ON, accepted PC dirty/Bink/cache tests PASS. 05 preserved. Details docs/reports/t8-dirty-integration-20261124; local only, two closing reviews pending before FTP.
+
+
+2026-11-24 E1: B5 + 2C-0 + lightweight frame profiling on b7c80611, branch e1/b5-2c0-frame-profile. Implemented; host queue/held-lock bypass and ASan/UBSan PASS; 10 devkitA64 O2 objects and ISA audit PASS. Pending independent review; no NRO/integration/deployment/console validation. Evidence and limits: docs/reports/b5-2c0-frame-20261124/README.md.
+
+
+2026-11-24 E1: all four independent B5/2C-0 review-1 findings confirmed and corrected over c88b77cc. Actual runtime guest activation; exact-range overflow backpressure; sticky fault under queue lock; bounded memory profile/error snapshots, no success-flip profiling I/O. Four before-fail/after-PASS regressions plus concurrency/real overflow ASan+UBSan PASS; 11 devkitA64 O2 objects + ISA PASS (0 MRS TPIDR_EL0). No new audio delta, no NRO. Implemented/component PASS; rereview/integration/console pending. See docs/reports/b5-review1-fixes-20261124/README.md.
+
+
+2026-11-24 E1: final B5/2C-0 closure over c0a15465. Independent apply/drain error capture; drain-before-reset, fatal ownership abandonment on drain failure with optional outside-API persistence. Inherited CP allocation retained/documented; apply/overflow bad_alloc fault/lock/teardown tests PASS. Shared lift_2c0.c fixed role registry + getter + outside-mutex fatal hook (no binder I/O); link lift_2c0.o once. New + previous host ASan/UBSan regressions and 12 devkitA64 O2 objects/ISA PASS (0 MRS TPIDR_EL0). No NRO; independent acceptance/integration/console pending. Evidence: docs/reports/b5-finalclose-20261124/README.md.

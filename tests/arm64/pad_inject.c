@@ -1,3 +1,4 @@
+#include "../../runtime/bare/hle_call.h"
 /* ARM64 runtime test for the virtual-pad mailbox (P-D41).
  *
  * The program runs under QEMU with a gdbstub. tools/send_pad_input.py writes a button
@@ -54,7 +55,7 @@ int me1_sema_wait(int id, int tries) { (void)id; (void)tries; return 0; }
 int me1_gnm_dispatch(const char *n, const uint64_t *a, uint64_t *r) {
     (void)n; (void)a; (void)r; return 0;
 }
-int me1_math_dispatch(const char *n, const uint64_t *a, uint64_t *r, uint64_t g) {
+int me1_math_dispatch_frame(const char *n, const uint64_t *a, uint64_t *r, uint64_t g,LiftHleResult *out) { (void)out;
     (void)n; (void)a; (void)r; (void)g; return 0;
 }
 void me1_heapwatch_memcpy(uint64_t dst, uint64_t n, uint64_t ra) {

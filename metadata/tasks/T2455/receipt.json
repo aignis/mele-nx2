@@ -1,0 +1,108 @@
+{
+  "task": "T2455",
+  "status": "READY_FOR_AUTHORIZED_F4_TRANSFER",
+  "upload_authorized": true,
+  "connect_performed": false,
+  "canonical_nro": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\F4-ME1.nro",
+  "remote": "/switch/F4-ME1.nro",
+  "bytes": 122675256,
+  "sha256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3",
+  "review": "metadata/tasks/T2446/review.json",
+  "isa": {
+    "path": "metadata\\tasks\\T2440\\receipt.json",
+    "sha256": "3c2f44c35074bbbb9ac2450c6c3bd74be24415e2c95c34911073b2c6ab86c3bb",
+    "status": "PASS_ISA_ONLY_INCREMENTAL_FINAL_BINDING"
+  },
+  "blocking_gates": {},
+  "prepared_command_argv": [
+    "python",
+    "tools/sw2_ftp",
+    "--host",
+    "192.168.1.36",
+    "--port",
+    "5000",
+    "put",
+    "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\F4-ME1.nro",
+    "/switch/F4-ME1.nro",
+    "--receipt",
+    "V:\\masseffect\\me1-sw2\\out\\t2455-local-delivery\\ftp-receipt.json"
+  ],
+  "command_must_not_run": "Superseded by T2468 explicit orchestration authorization; E4 owns transfer using tools/sw2_ftp",
+  "fallback_port": 1337,
+  "remote_verification": "tools/sw2_ftp put verifies SIZE; no redownload",
+  "limits": "Review permits experimental candidate only; no performance acceptance; no closure of 4.2/4.3; exclusion/reentry/audio coverage limited",
+  "packaging": "Manifest references canonical NRO; no duplicate binary",
+  "final_thor2": {
+    "task": "T2459",
+    "source_commit": "431320804d56e5a59d811cf4e03bc75244488a7d",
+    "receipt": "metadata\\tasks\\T2452\\result.json",
+    "receipt_sha256": "2ac69b9ddf4e9a842d08e290b59b9ef85796f9e4a5078a19750ec6c2f5f5128a",
+    "table": "metadata/tasks/T2452/table.csv",
+    "control_submitflip_s": 23.51881537444164,
+    "candidate_submitflip_s": 26.993206972414463,
+    "delta_percent": 14.77281717917014,
+    "status": "PASS_PAIRED_CPU_THOR_ONLY",
+    "artifacts": {
+      "control": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2328-af-variant\\lift-host-thor-af-t2328",
+        "bytes": 284940808,
+        "sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3"
+      },
+      "candidate": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-thor\\thor.elf",
+        "bytes": 168340712,
+        "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2"
+      },
+      "nro": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\F4-ME1.nro",
+        "bytes": 122675256,
+        "sha256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3"
+      },
+      "switch.elf": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\switch.elf",
+        "bytes": 231162000,
+        "sha256": "789a9c1d99b95db930f1ebfee9a026cf6bf9e8bedf545907efcb091367d80d5f"
+      },
+      "switch-nx2.elf": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\switch-nx2.elf",
+        "bytes": 231162000,
+        "sha256": "94e877a6571f10aa45bb667b49e891744d24797d6f03f4cb731a81d26e20cd91"
+      }
+    },
+    "limits": [
+      "Stationary CPU measurement only; active stress T2450 is a separate gate; no Switch performance claim",
+      "Thor CPU bank is not physical Switch performance or rendered FPS",
+      "Historical rows are context; primary paired comparison uses fresh identical protocol",
+      "HLE/fast-HLE/lookup counters retired TLS unavailable/null, not zero",
+      "30s stabilization + 3x60s; same save/Normandy transform; boundary reads sequential"
+    ]
+  },
+  "updated_by": "T2468",
+  "authorization": {
+    "task": "T2468",
+    "source": "Orquestador message 2026-12-03, urgent stop T2466",
+    "statement": "Auditor verific? que las puertas F4 ya est?n satisfechas y la finalizaci?n audio coincide con F3-AF. Pasa a la entrega autorizada siguiente.",
+    "audit_repeated": false,
+    "scope": "Transfer existing F4/T2438 exact artifact; physical validation still pending",
+    "audio_limit": "No assertion of continued playback activity during stress: terminal behavior accepted as matching F3-AF per Auditor relayed by orchestration"
+  },
+  "evidence": {
+    "metadata\\tasks\\T2458\\audio-totals-repeat.jsonl": "994867114df27c4ae85f20298d482735ba8f7f2c533034c805f9b8674a6f391f",
+    "metadata\\tasks\\T2458\\repeat-result.json": "59e38fa0078c1c76c44f8cf68d811fed2d90bdf49139cd43c8119afc02c95277",
+    "metadata\\tasks\\T2458\\result.json": "ddfa938cc11e5cc771ec671cf2934e8558e564fcd798c7fdef1913477d56d0ed",
+    "metadata\\tasks\\T2458\\t2461-result.json": "8c7dae3e2cc99fc87312199a48337a1482b6a7f17e2acd87dda388847d0862b7",
+    "metadata\\tasks\\T2464\\active-result.json": "d9ab56b23a51ad601d8aa6db26a929c70efc0f5f04d3bc41a5c4a90aa1b8207b",
+    "metadata\\tasks\\T2464\\active-snapshots.jsonl": "a4da6b08be63be454b2dc0e2a99089150de0956b97a0f5d407711f76f2398b09",
+    "metadata\\tasks\\T2464\\movement-boundary.json": "474775fea8323a4d466b524fb9a428cc430aeab7abd04e5eec3a704050cb171c",
+    "metadata\\tasks\\T2464\\result.json": "c7ce9f72339bc7b9692133b4b36459e7890780ead4e224accdaae8508ddb5283"
+  },
+  "pending_after_transfer": [
+    "Switch2 physical comparison and 10-minute first-scene test with telemetry",
+    "No physical performance or optimization acceptance inferred from Thor or transport"
+  ],
+  "diagnostic_T2466": {
+    "status": "PARKED_NOT_INTEGRATED",
+    "branch": "e2/t2466-audio-terminal",
+    "commit": "2d67906560401f4f319654f46b681c65bb41ca1e"
+  }
+}

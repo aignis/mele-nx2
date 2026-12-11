@@ -1,0 +1,196 @@
+{
+  "case": "publish-relaxed",
+  "ME1_NATIVE_THREADS": "1",
+  "tso": false,
+  "timeout_seconds": 60,
+  "preparer_commit": "1a8a17a6776c6c6d004d6193f3a34ef39762c1a3",
+  "preparer_sha256": "a743ea9564b85b4e999e26f2736b121d7c9b53eadaf252ae2c62eda03257d994",
+  "generation": {
+    "command": [
+      "C:\\Users\\halco\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "V:\\masseffect\\me1-sw2\\out\\t2374\\publish-relaxed-prepare-effective.py",
+      "publish-relaxed"
+    ],
+    "returncode": 0,
+    "seconds": 1.8130000000001019,
+    "log": "V:\\masseffect\\me1-sw2\\out\\t2374\\publish-relaxed-generation.log",
+    "sha256": "cd6a99dc43a144a71416a0cfe5fec4f1eb72418e09cfd4b1644802023ab527d5"
+  },
+  "project_commit": "3242f8811dfac8d714030c231a738535f70bbc16",
+  "sources": {
+    "tests/minilift/mini_publish.c": "85316ce677348ad26102f1b57b3398402962f10df3ec790c0f7aff5a8d656708",
+    "tests/minilift/native_linux.c": "3e03bdbf05f4a757bdbf50fb3d24c89bfe5edcb69ca066ff995b77cc3046c624",
+    "tests/minilift/guest_sync_stubs.c": "04be45720e98c9049c87aefb83ecef173c1417eb57b5eba600fed1c7cdebebbf",
+    "tests/minilift/mini_adapter.c": "e5794cf665a7a50b611dfea0cbba9bf28ed1d1b923fd08eb241b19b83f5f738c",
+    "tests/minilift/mini_native_support.c": "8d293dba51ab9496d434e27fc0cd26cccfff5972dabb5a0c77f4c4dd4934e0d4",
+    "tests/minilift/mini_sync_support.c": "199604e77641fa4f9fe7e73f8748b1d9e886be9cf7a052acd721ae262d1405bf",
+    "tests/minilift/Makefile": "a021297f2f257052bf742d7e6ebbd1e4179e87b75f7c280966b2e03425d3b748",
+    "scripts/t2374/run.py": "c26806aa163653e83a5f9576b096a0a2f2ba0f5edd38254a184a4580d2922120",
+    "runtime/switch/source/lift_threads.c": "992bf10794ce4854bdad6f5935a0a4075ebfc2fdb1e88260c71df5c44aeca995",
+    "runtime/switch/source/lift_sync.c": "c8d214051fb073d64053e991e1bc28d620e1b68b56a89a2006f5ca85148dfb1e",
+    "runtime/bare/guest_context.c": "bb941159e422ca681d59af03d9dab4a0c0a073dca36253cdf1d79b783b342024"
+  },
+  "generator_executable": {
+    "path": "C:/src/PS4Recomp/ps4-recomp.exe",
+    "sha256": "84dabe39d26910436cf5eb95e8e3e26ad73a04c5414eae6d34841ca6456540e0",
+    "limit": "Existing executable used by pinned preparer; source-to-binary origin not accredited here"
+  },
+  "artifacts": {
+    "publish-relaxed\\guest.elf": "6660de3b014e4816d65ad205765af949dc5f4d781889e40d8c5b992447a01588",
+    "publish-relaxed\\config.mk": "04f9c49d5a8dd1e26f44df74717b61250a0db5c72b0d23a87f32ce96df30267d",
+    "publish-relaxed\\code_000.s": "cbc2e3f7f5c04749e760076030ab39314799e58f48dd5ca95214788e47328cad",
+    "publish-relaxed\\dispatch_gen.c": "9b8f853a90efcffada6e89624c9f9151f44bf29f6d8692ff366e3a805f9be6d8",
+    "publish-relaxed\\lift\\guest_image.bin": "078bc3bdcec9350db8d47cfda40afa844ee80ca6c08fbf0e3b35009b1bdb0f43"
+  },
+  "build": {
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu",
+      "--",
+      "make",
+      "-B",
+      "-C",
+      "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/tests/minilift",
+      "CASE=publish-relaxed",
+      "OUT=/mnt/v/masseffect/me1-sw2/out/t2374/publish-relaxed",
+      "host"
+    ],
+    "returncode": 0,
+    "seconds": 8.719000000000051,
+    "log": "V:\\masseffect\\me1-sw2\\out\\t2374\\publish-relaxed-build.log",
+    "sha256": "bf90fdccd182dc830c008db2854a73e5ac1f1df6ac3284a9fa9b613541572b81"
+  },
+  "binary_sha256": "27959fdbf0ef2f107f7b73218593f0d060d2e184b4a3f119fef7a4793f3c7936",
+  "map_sha256": "fd4caf46bd1421995abef5a62c2de96a2d3ba17785d256f520abaf7347203f09",
+  "execution": {
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu",
+      "--",
+      "env",
+      "ME1_NATIVE_THREADS=1",
+      "timeout",
+      "60s",
+      "qemu-aarch64-static",
+      "/mnt/v/masseffect/me1-sw2/out/t2374/publish-relaxed/mini-publish-relaxed-host",
+      "/mnt/v/masseffect/me1-sw2/out/t2374/publish-relaxed/lift/guest_image.bin"
+    ],
+    "returncode": 0,
+    "seconds": 0.1710000000002765,
+    "log": "V:\\masseffect\\me1-sw2\\out\\t2374\\publish-relaxed-run.log",
+    "sha256": "b2d460081dae49da5b48e3619f06d0c243a806f44a652c8126483bb0c1a913fc"
+  },
+  "main_tid": "510",
+  "mark_tids": [
+    "510",
+    "512"
+  ],
+  "status": "PASS_NATIVE_PUBLISH",
+  "limits": [
+    "Synthetic publication only, no whole-game/stress/performance claim",
+    "Profiler disabled via explicit adapter; terminal diagnostic forwarded to stderr",
+    "Relaxed variant uses guest relaxed atomics and explicit -tso=false; not accreditation of the full T2354 corpus"
+  ],
+  "compiled_direct_inputs": {
+    "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed\\tests\\minilift\\mini_adapter.c": {
+      "sha256": "e5794cf665a7a50b611dfea0cbba9bf28ed1d1b923fd08eb241b19b83f5f738c",
+      "raw_git_blob_sha256": "0b137a32d9d5ab00b4e82740b5012d1dbee5a533fe6b0c2b215f23e1b3d16fca",
+      "exact_blob": false,
+      "exact_LF_to_CRLF": true
+    },
+    "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed\\runtime\\switch\\source\\lift_guest_arena.c": {
+      "sha256": "ac40ff1998aaf02f1f9e05b2834f83a88dfe3733a044f19dee9718cbb8d6231e",
+      "raw_git_blob_sha256": "6246c8d33472d50ff5f0a77b8e7ceba435eb2302f949d324f8ccd7c779f81c67",
+      "exact_blob": false,
+      "exact_LF_to_CRLF": true
+    },
+    "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed\\runtime\\switch\\source\\lift_threads.c": {
+      "sha256": "992bf10794ce4854bdad6f5935a0a4075ebfc2fdb1e88260c71df5c44aeca995",
+      "raw_git_blob_sha256": "552ad56a764149f2d693fe5b4f2770cbe845d3d8f1bcdcec5a0534f8843564b1",
+      "exact_blob": false,
+      "exact_LF_to_CRLF": true
+    },
+    "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed\\runtime\\bare\\threads.S": {
+      "sha256": "243100251020fc5d686bd7a1401995900e00a5e2aff0b303ebb01cb136b238fb",
+      "raw_git_blob_sha256": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da",
+      "exact_blob": false,
+      "exact_LF_to_CRLF": true
+    },
+    "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed\\runtime\\bare\\trampoline.S": {
+      "sha256": "6c0edcde734892aaf408392000401b8b253a8538b29ef97ebe7d8f3e22b590a0",
+      "raw_git_blob_sha256": "c11edbbda6158d591751ef62acc8ad47e06b0d3f0cc8d00c9e36ccd89bd430a7",
+      "exact_blob": false,
+      "exact_LF_to_CRLF": true
+    },
+    "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed\\runtime\\bare\\dispatch_guest.S": {
+      "sha256": "474a5cc89506fb82fee2df3a151b836e240c89c3162e4b1d4096e8188558f585",
+      "raw_git_blob_sha256": "7d4b2f8ece852dc34f64fe0c7494b651023ffd7cb90ea6090e64cf3e974edaf3",
+      "exact_blob": false,
+      "exact_LF_to_CRLF": true
+    },
+    "V:\\masseffect\\me1-sw2\\out\\t2374\\publish-relaxed\\dispatch_gen.c": {
+      "sha256": "9b8f853a90efcffada6e89624c9f9151f44bf29f6d8692ff366e3a805f9be6d8"
+    },
+    "V:\\masseffect\\me1-sw2\\out\\t2374\\publish-relaxed\\code_000.s": {
+      "sha256": "cbc2e3f7f5c04749e760076030ab39314799e58f48dd5ca95214788e47328cad"
+    },
+    "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed\\tests\\minilift\\mini_sync_support.c": {
+      "sha256": "199604e77641fa4f9fe7e73f8748b1d9e886be9cf7a052acd721ae262d1405bf",
+      "raw_git_blob_sha256": "9622a11308cfc69fa79fbffa6b976bccb16cf74a07a96beffe32638c341d1511",
+      "exact_blob": false,
+      "exact_LF_to_CRLF": true
+    },
+    "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed\\runtime\\bare\\guest_call.S": {
+      "sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+      "raw_git_blob_sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+      "exact_blob": true,
+      "exact_LF_to_CRLF": false
+    },
+    "V:\\masseffect\\me1-sw2\\out\\t2374\\publish-relaxed\\sw_libc_shims.c": {
+      "sha256": "5aac3968d6cee563fd623d986bd291d269fb073a221ae9e8c7472d74c5a3de52"
+    },
+    "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed\\tests\\minilift\\mini_native_support.c": {
+      "sha256": "8d293dba51ab9496d434e27fc0cd26cccfff5972dabb5a0c77f4c4dd4934e0d4",
+      "raw_git_blob_sha256": "2346374f1bb991112abd6202161346af2c29a45b3fec87f1d05e14cd661cedf3",
+      "exact_blob": false,
+      "exact_LF_to_CRLF": true
+    },
+    "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed\\runtime\\switch\\source\\lift_sync.c": {
+      "sha256": "c8d214051fb073d64053e991e1bc28d620e1b68b56a89a2006f5ca85148dfb1e",
+      "raw_git_blob_sha256": "580fbf246a8ae0b411e4c908cbdd51518781b599b9fb88dd3de1c141c33d7ce0",
+      "exact_blob": false,
+      "exact_LF_to_CRLF": true
+    },
+    "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed\\runtime\\switch\\source\\lift_2c0.c": {
+      "sha256": "f18379a7add52382fe6b2cd4e4fb6bb69a4e906a21c1a644500273e9fe398aeb",
+      "raw_git_blob_sha256": "b832641ab51e2e8bdd8e3f033d5de82d37136ae316ae4a9dadbcde2c69fb48f1",
+      "exact_blob": false,
+      "exact_LF_to_CRLF": true
+    },
+    "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed\\runtime\\bare\\guest_context.c": {
+      "sha256": "bb941159e422ca681d59af03d9dab4a0c0a073dca36253cdf1d79b783b342024",
+      "raw_git_blob_sha256": "c4e3ef320962f435fc2cfbeada3fdf5f78c0d874c32a2baabf49342867713c8c",
+      "exact_blob": false,
+      "exact_LF_to_CRLF": true
+    },
+    "V:\\masseffect\\me1-sw2\\out\\wt-e2-fixed\\runtime\\bare\\guest_context.S": {
+      "sha256": "5f918b82b88366322130495be0a0101a3d766eeceea4eafe5651b41206baa3b2",
+      "raw_git_blob_sha256": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+      "exact_blob": false,
+      "exact_LF_to_CRLF": true
+    }
+  },
+  "static_ordering_counts": {
+    "dmb": 0,
+    "ldar": 0,
+    "ldarb": 0,
+    "ldapr": 0,
+    "stlr": 0,
+    "stlrb": 0,
+    "ldaxr": 0,
+    "stlxr": 0
+  },
+  "prepare_mini_unchanged": true
+}

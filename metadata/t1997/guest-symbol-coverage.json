@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "baseline": "F0",
+  "guest_symbols": 75320,
+  "exact_guest_symbol_name_set": true
+}

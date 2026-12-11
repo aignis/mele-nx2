@@ -1,0 +1,108 @@
+{
+  "task": "T2328",
+  "status": "PASS_AF_THOR2_MEASURED",
+  "failure": null,
+  "readings": [
+    {
+      "status": "PASS_TYPED_RESTORATION",
+      "pid": 7475,
+      "monotonic": 262270,
+      "world": "0x2f29f8d0",
+      "base_package": "BIOA_PRO00",
+      "source": "0x2ea51c40",
+      "map_field": 1088,
+      "logical_map": "MapNOR01",
+      "controller": "0x14c58080",
+      "pawn": "0x34a1b370",
+      "controller_pawn_offset": 1000,
+      "pawn_controller_offset": 1056,
+      "location_offset": 272,
+      "rotation_offset": 284,
+      "source_transform_offset": 1280,
+      "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+      "property_metadata_checked": true
+    }
+  ],
+  "stable_seconds": 215,
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2328-af-variant/lift-host-thor-af-t2328",
+    "sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3",
+    "bytes": 284940808
+  },
+  "reader_sha256": "b12b3f923ab2e13c7d997a23d50fe2050a0476cd6764ca7a416105257fb21554",
+  "remote": "/data/local/tmp/me1-t1943-f9b8a95db37d41a79ff549c16c23b8af",
+  "pid": "7475",
+  "scope": "Same preserved F3 ELF/corpus/runtime; console save working copy; CROSS only. Read-only typed reader, no guest-state writes. Stability of logical map/reciprocal pawn-controller/24-byte restored transform; not graphics or performance.",
+  "measurement_summary": {
+    "submitflip_s": {
+      "n": 3,
+      "mean": 24.297912784248354,
+      "sd": 0.06591802435069737,
+      "min": 24.222810347794514,
+      "max": 24.346183329101596,
+      "cv_percent": 0.2712908920861307
+    },
+    "cpu_ms_frame": {
+      "main": {
+        "n": 3,
+        "mean": 27.736780883514154,
+        "sd": 0.23225838706614876,
+        "min": 27.53332989092141,
+        "max": 27.98983294248985,
+        "cv_percent": 0.8373660521080716
+      },
+      "draw-submit": {
+        "n": 3,
+        "mean": 32.25085274882845,
+        "sd": 0.1845154352106016,
+        "min": 32.09133958265583,
+        "max": 32.45293107239513,
+        "cv_percent": 0.5721257563253249
+      },
+      "other": {
+        "n": 3,
+        "mean": 41.821272309503975,
+        "sd": 0.23758597173315732,
+        "min": 41.600481742219216,
+        "max": 42.07268439360979,
+        "cv_percent": 0.5680983829828758
+      }
+    },
+    "calls_frame": {
+      "lift_hle_calls": {
+        "n": 3,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "cv_percent": null
+      },
+      "lift_fast_hle_calls": {
+        "n": 3,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "cv_percent": null
+      },
+      "recomp_lookup_calls": {
+        "n": 3,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "cv_percent": null
+      }
+    }
+  },
+  "evidence_sha256": {
+    "snapshots.jsonl": "95aecb968963121df6fa2e427ad903a6c34eff782f333f909e9e39748518285c",
+    "results.json": "9899f66f20785d825824ebfbe0469ae4a0ebe7ec2f9e69df194bff996f711b62",
+    "comparison.json": "bff0a634a65ebb7087e2b2c054c092d84224a03f327374664e58406658d54286",
+    "top20.json": "4c27b4e4acfe37d821f84d7d5b5df8e3969f41c60567415f0551b14592efa2f5",
+    "startup-proof.json": "710ca540625033a170f5a79bc857d5f917eaf2509f6c4f1d9d6b6806b3e077ff",
+    "device/startup.log.gz": "1045133e05e12671d6e836d1e79bac05ca774d1aa62024a5c9da71f6195b19d4",
+    "perf-raw.txt": "ef19c142151f4c5475746994a45cb7a3a9749225c5774eb2d9f67e086a3f69bf",
+    "cpu.perf": "962a09c3b716b34e02dde826d5ab57172f94c3b7bca9db079d4da6df35d3bce0"
+  }
+}

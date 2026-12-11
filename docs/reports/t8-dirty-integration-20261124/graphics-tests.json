@@ -1,0 +1,38 @@
+[
+  {
+    "name": "dirty-regressions",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-e",
+      "/home/icasula/e1-dirty-integration-evidence/dirty-regressions/xvfb.log",
+      "-s",
+      "-screen 0 1280x720x24 -extension GLX",
+      "/home/icasula/e2-cache-dirty-build13/native/dirty-scanner-regressions"
+    ],
+    "exit": 0,
+    "timeout": 120
+  },
+  {
+    "name": "bink-four-frames",
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-e",
+      "/home/icasula/e1-dirty-integration-evidence/bink-four-frames/xvfb.log",
+      "-s",
+      "-screen 0 1280x720x24 -extension GLX",
+      "/home/icasula/e2-cache-dirty-build13/native/bink-multiframe-replay",
+      "/home/icasula/e2-cache-dirty-build13/bink-caps/flip_001.me1cap",
+      "0x55c20000",
+      "/home/icasula/e2-cache-dirty-build13/bink-caps/flip_002.me1cap",
+      "0x56420000",
+      "/home/icasula/e2-cache-dirty-build13/bink-caps/flip_003.me1cap",
+      "0x55c20000",
+      "/home/icasula/e2-cache-dirty-build13/bink-caps/flip_004.me1cap",
+      "0x56420000"
+    ],
+    "exit": 0,
+    "timeout": 240
+  }
+]

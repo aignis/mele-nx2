@@ -1,0 +1,23 @@
+{
+  "task": "T2702",
+  "status": "LINK_CHECK_NRO_PASS_QEMU_REVIEW_ISA_PENDING",
+  "artifacts": {
+    "switch.elf": {
+      "sha256": "a3b086a40718c00be2d849132b05c335832dbb0faefe892fb720e1c3a1dc4167",
+      "bytes": 231181976
+    },
+    "switch-nx2.elf": {
+      "sha256": "7a5f745293c3eb4f31723d93bd6c11da15ae3df02d0f8d1b2c317bacf904a7a8",
+      "bytes": 231181976
+    },
+    "switch.map": {
+      "sha256": "7cf007d29702ee841f31a95706bdf8037c7ce3f577fe4a41042613d6cd14d4a6",
+      "bytes": 27279851
+    },
+    "F4-V1-T2592-T2698-ME1.nro": {
+      "sha256": "3d5b13b3212af09a4d4888afeb845526c15dc03955a9333a2f7782ddd3d653e0",
+      "bytes": 122683448
+    }
+  },
+  "identity_sha256": "43f06e8b2a83a1d00eb803866dc92160c08af2e374e58092f7d7fdb3cac795f0"
+}

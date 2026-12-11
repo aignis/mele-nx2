@@ -1,0 +1,285 @@
+{
+  "task": "T2492",
+  "base": "c3ac4d21a425770abde54bfd9bf180e45cd675c5",
+  "utc": "2026-12-03T12:00:02.750092+00:00",
+  "status": "PASS_EXECUTABLE_CONTRACT_NO_PRODUCTION_CHANGE",
+  "evidence": {
+    "backend": {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "raw_sha256": "77919d34adcd56f39a6e22a8ca94aaa58318836d74964b5cabc4b1900411f9e0",
+      "blob_sha256": "1685b6c3f0c3ea1ddcad1d6bc70434e77abc74fa7f921ae1914b9987ffd061d5",
+      "equal_after_CRLF_to_LF": true
+    },
+    "worker": {
+      "path": "renderer/base133/layers/09/liverpool.cpp",
+      "raw_sha256": "ac43c5ada6d8404ffecb915668b5af99324c8b47b79c32f868305c25fb4f9aa0",
+      "blob_sha256": "c087942cf9810f5d11c968ba683914e1be68815dc61aa5730b83e0908c082a1c",
+      "equal_after_CRLF_to_LF": true
+    },
+    "tickets": {
+      "path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+      "raw_sha256": "0883dcc3d30b24b76299c4c93812bd46e14ff3a1d8a8035ebdb7e87179797026",
+      "blob_sha256": "201dd5aa52364e98bde104e1509e8fb51decbb2155d0111f2b68e480db94ac6f",
+      "equal_after_CRLF_to_LF": true
+    },
+    "queue": {
+      "path": "renderer/base133/layers/01/t2004_owned_submit.h",
+      "raw_sha256": "f8b94c5f505ed38301fc6171c4754c53ce058d7378f4171cedc064341ecf9fef",
+      "blob_sha256": "7ef1d9e0bcdfb3ae41f1d8b1f85cb03b63bfa83f22617cffa55b8d74789a2782",
+      "equal_after_CRLF_to_LF": true
+    },
+    "invalidations": {
+      "path": "renderer/base133/layers/01/t8_invalidation_queue.h",
+      "raw_sha256": "e131e4d84ddbf02cc3797813931dc992d86526c3b51fbbff0c451b897af5dbc7",
+      "blob_sha256": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8",
+      "equal_after_CRLF_to_LF": true
+    }
+  },
+  "contracts": [
+    {
+      "case": "borrowed graphics and CE indirect graph",
+      "order": "capture top-level -> nested borrowed reads -> nested coroutine destruction -> FIFO marker OnSubmit/Flush -> cp_submit_completed -> WaitSubmitTicket success -> command memory reusable. A narrower guest label is sufficient only if its own protocol proves the last read; neither publication nor source top-level reuse proves that. Ticket is not GPU completion.",
+      "evidence": [
+        {
+          "path": "renderer/base133/layers/09/liverpool.cpp",
+          "needle": "ProcessCeUpdate({indirect_buffer->Address<const u32>()",
+          "lines": [
+            266,
+            1705
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/09/liverpool.cpp",
+          "needle": "{indirect_buffer->Address<const u32>(), indirect_buffer->ib_size}, {}",
+          "lines": [
+            935,
+            2347
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/09/liverpool.cpp",
+          "needle": "task.destroy(); // Nested",
+          "lines": [
+            182,
+            1621
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/09/liverpool.cpp",
+          "needle": "cp_submit_completed = completed_ticket",
+          "lines": [
+            199,
+            1638
+          ]
+        }
+      ],
+      "runtime": "Two nested indirect levels in graphics and CE, 3 batches in flight, independent tickets, reuse in batch4; early writes rejected for both."
+    },
+    {
+      "case": "external invalidation accepted before submit/present",
+      "order": "guest write (after previous users of that range permit reuse) -> Push accepted -> Take/apply on CP -> first dependent cache use. Same-range previous-reader frontier must not be overtaken; independent range notifications may run before unrelated batches. Take before publication does not turn priority callbacks into FIFO submit tasks.",
+      "evidence": [
+        {
+          "path": "renderer/base133/layers/01/backend.cpp",
+          "needle": "apply_invalidations(c);",
+          "lines": [
+            546,
+            562,
+            623
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/01/backend.cpp",
+          "needle": "c.rasterizer->InvalidateMemory(r.begin",
+          "lines": [
+            403
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/09/liverpool.cpp",
+          "needle": "// Process incoming commands with high priority",
+          "lines": [
+            123,
+            1568
+          ]
+        },
+        {
+          "path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+          "needle": "command_queue.emplace(std::move(func))",
+          "lines": [
+            165
+          ]
+        }
+      ],
+      "runtime": "Real InvalidationQueue/Take/apply_invalidations/run_on_gpu/SendCommand/ProcessCommands; missing and late invalidations rejected; independent range accepted while N suspended; tagged boundary overtaking rejected."
+    },
+    {
+      "case": "external overflow",
+      "order": "Push Full -> API serialization -> Current(session) -> Take/drain accepted 64 ranges -> apply unqueued incoming range directly; callback completion precedes return. Never lose 65th range or apply an old-session overflow.",
+      "evidence": [
+        {
+          "path": "renderer/base133/layers/01/backend.cpp",
+          "needle": "if(!invalidations.Current(result.session))return;",
+          "lines": [
+            621
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/01/backend.cpp",
+          "needle": "c.rasterizer->InvalidateMemory(address,size);",
+          "lines": [
+            628
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/01/t8_invalidation_queue.h",
+          "needle": "State::Full,session",
+          "lines": [
+            26
+          ]
+        }
+      ],
+      "runtime": "Real overflow function with active/invoke facade; exactly 65 distinct ranges observed; closed/reopened queue rejects old session. Concurrent API-mutex/overflow races not tested."
+    },
+    {
+      "case": "CP inline EOS / graphics WRITE_DATA",
+      "order": "CP reaches packet -> writes guest bytes -> inline InvalidateMemory -> later CP packet use. These are internal CP notifications, not the external API queue; do not defer beyond a dependent read.",
+      "evidence": [
+        {
+          "path": "renderer/base133/layers/09/liverpool.cpp",
+          "needle": "if(rasterizer)rasterizer->InvalidateMemory(T8::GuestOffset(address),num_bytes);",
+          "lines": [
+            770
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/09/liverpool.cpp",
+          "needle": "if(rasterizer)rasterizer->InvalidateMemory(write_data->Address<VAddr>(),data_size);",
+          "lines": [
+            872
+          ]
+        }
+      ],
+      "runtime": "Source ordering only; event checker enforces write/invalidate/dependent-read contract. Full EOS/WRITE_DATA packet execution not exercised."
+    },
+    {
+      "case": "deferred EOP / RELEASE_MEM notifications",
+      "order": "scheduler deferred completion callback -> guest fence write -> release fence -> SendCommand<false> -> CP invalidation; GPU event/interrupt and CP ticket are distinct. These callbacks intentionally use the priority command channel so globally delaying every invalidation behind all PM4 could stall guest waits. Preserve the existing callback/fence and dependent-read contract.",
+      "evidence": [
+        {
+          "path": "renderer/base133/layers/09/liverpool.cpp",
+          "needle": "scheduler.DeferPriorityOperation([this, packet",
+          "lines": [
+            800,
+            1269
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/09/liverpool.cpp",
+          "needle": "std::atomic_thread_fence(std::memory_order_release);",
+          "lines": [
+            806,
+            812,
+            821,
+            1285,
+            1291
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/09/liverpool.cpp",
+          "needle": "SendCommand<false>([gpu_rasterizer, offset, size]",
+          "lines": [
+            808,
+            1287
+          ]
+        }
+      ],
+      "runtime": "Real command dispatch tested, scheduler/GPU callback execution not exercised; no new global-frontier requirement inferred."
+    },
+    {
+      "case": "shutdown invalidations and lifetime",
+      "order": "API lock -> apply_invalidations(close=true) -> CP drain -> device idle -> resource destruction. Failed drain abandons resources; partial publication retains entire owner until joined CP teardown.",
+      "evidence": [
+        {
+          "path": "renderer/base133/layers/01/backend.cpp",
+          "needle": "apply_invalidations(*context,true);",
+          "lines": [
+            659
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/01/backend.cpp",
+          "needle": "context->drain();",
+          "lines": [
+            660
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/01/backend.cpp",
+          "needle": "shutdown.resources_abandoned=1",
+          "lines": [
+            666
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/01/t2004_owned_submit.h",
+          "needle": "if(published)faulted=true",
+          "lines": [
+            100
+          ]
+        },
+        {
+          "path": "renderer/base133/layers/09/liverpool.cpp",
+          "needle": "process_thread.join();",
+          "lines": [
+            115,
+            1560
+          ]
+        }
+      ],
+      "runtime": "Closed/session behavior exercised; existing T2004 teardown/error banks reused as reference, not repeated; device teardown not executed."
+    }
+  ],
+  "handoff": "E1/T2486: run frontier.py ROOT OUT in WSL; frontier_check.py accepts JSONL actual observations and exits 1 on contract violation. Annotation batch on invalidate is the last required previous-reader frontier, 0 for independent notification. No alternative production design supplied.",
+  "bank": "out/t2492/frontier-bank.json",
+  "tests": [
+    "good accepted: nested borrowed graph, 3 in flight, same-range reuse after ticket, independent invalidation before ticket",
+    "early_d rejected",
+    "early_c rejected",
+    "overtake rejected through real ProcessCommands",
+    "missing_invalidation rejected",
+    "late_inv rejected",
+    "overflow: 65 ranges retained; closed/reopened session checks"
+  ],
+  "limits": [
+    "Directed host fixture with ASan/UBSan, no measurements or runtime device claim",
+    "Production recursive case bodies with stub packet decoder; full PM4 parser not compiled",
+    "invocation facade omits production API lock; concurrency serialization not revalidated",
+    "Static-only categories explicitly marked above; not a claim of full packet/GPU coverage"
+  ],
+  "disk_free_bytes": {
+    "C": 279057661952,
+    "V": 205497040896
+  },
+  "files_sha256": {
+    "scripts/t2484/frontier.py": "474465fe768fc8673ad21a50e2202e8b718cb1009c0904a8a9b537da27852c3d",
+    "scripts/t2484/frontier_check.py": "aac128e0cde504e4d5cdfceff49fa96e6929c3090f7455227ebdde7debefeda5",
+    "scripts/t2484/frontier_contract.py": "e82f8330bbb7e2c7d9d06428f83fd9cd25d3363e04c9b6ab4ba8797134f300e9"
+  },
+  "output_sha256": {
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "good.jsonl": "ef1eddee87cb492473469a37eb0445b217ce7f100d21ab65ba1487468553af52",
+    "good.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "early_d.jsonl": "36e2f60a57c4daf1751ae69b2980e882ad7f821a809fc02211d7df2bbfe92a0a",
+    "early_d.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "early_c.jsonl": "78ff16724dc6f8a60cc4e178c6fda586a8659474087643f3f323918a045d98cf",
+    "early_c.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "overtake.jsonl": "47f91ac1d2a2ad28f5c05bcfd6afcc6628b3ee1e1327be2996768d1a94bcc6e4",
+    "overtake.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontier-bank.json": "2dd215974cdd670fb66102316bd95d0c009cbca18c38738a766ee2dda86f7be3",
+    "missing_invalidation.jsonl": "0a6682860b19a80bf69c01826b973ecbf312407fad1fb359ffc05539fa64b18f",
+    "missing_invalidation.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "late_inv.jsonl": "ec5a471ee05388746d23fdda5e5c28b2dd12981605ab20a0d00044a1a2955b6e",
+    "late_inv.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

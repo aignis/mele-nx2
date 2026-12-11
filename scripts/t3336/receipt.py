@@ -1,0 +1,13 @@
+﻿"""Receipt for exact binary, native reader evidence and inherited lifecycle tests."""
+import json,hashlib,subprocess
+from pathlib import Path
+R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3336'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def load(p):return json.loads(Path(p).read_text())
+d=load(O/'delivery.json');d.update(repository_commit=subprocess.check_output(['git','--git-dir='+str(R/'.git'),'rev-parse','e2/t3336-joint-candidate'],text=True).strip(),complete=False,global_pass=False,bank=str(O/'bank-result.json'),bank_sha256=sha(O/'bank-result.json'),selection=str(O/'link-selection.json'),selection_sha256=sha(O/'link-selection.json'),dependency_gate=str(O/'dependency-gate.json'),dependency_gate_sha256=sha(O/'dependency-gate.json'))
+d['evidence']=[dict(path=str(p),sha256=sha(p))for p in [O/'joint-result.json',R/'out/t3330/lifecycle/results.json',R/'out/t3330/lifecycle/artifacts.json']]
+d['real_coverage']=['Receipt-selected native event, ticket, main/CP clock and frame ledger original writers through joint reader','Renderer hook executes on the same original native endpoints; hashes, identity and cut endpoints checked','13 selected __SWITCH__ guest and auxiliary lifecycle cases reused; no registry event/sample injection','Same handle reuses new tid/generation; Wait failure preserves state for retry; alias not counted twice; query/overflow remain unknown/rejected']
+d['failures_preserved']=['Foreign renderer witnesses rejected despite same identity/times: original CPU endpoints differ','Natural CPU/wall and ledger rejections preserved; no reader weakening','Inherited lift_threads.o uses header lacking only new unused function declaration; byte-exact compatibility check; source-to-object not reaccredited']
+d['pending']=['image_run interval telemetry has no same-session producer in the combined bank','physical scene_ready, camera/save identity and effective scene context remain unaccredited: unclassified_pass_fixture only','Real Vulkan outcome/image production and scanout not executed by endpoint replay','OFF/global phase runtime closure, HUD visibility and complete device-session wiring still require end-to-end accreditation','Review and ISA for this exact binary']
+d['Horizon_only']=['svc CPU counter and system-tick semantics on device','actual threadWaitForExit/threadClose, handle lifetime, affinity and registry OS coverage','GPU image/presentation and physical game behavior'];d['bank_limits']='SDK/clock/presentation inputs controlled; guest entry/context glue is fixture; ARM64 QEMU banks do not execute the NRO.'
+(O/'delivery.json').write_text(json.dumps(d,indent=2));print('Joint receipt complete=False; pending',len(d['pending']))

@@ -1,0 +1,8 @@
+{
+  "identical_observed_opcode_sequence_to_08": true,
+  "count": 25,
+  "sme_guard_address": "0xa8a9018",
+  "sme_guard_value": 0,
+  "segment_flags": 4,
+  "caveat": "Five unwinder cntd opcodes match 08; their reachability is unproven and no SME guard is claimed for them."
+}

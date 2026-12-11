@@ -1,0 +1,37 @@
+[
+  {
+    "file": "buffer_cache/buffer.cpp",
+    "phase_records": 0,
+    "failure_records": 2,
+    "input_sha256": "66cb56a113ddf69ae12bc35d51efb59d8e50766b257ab18674f0d84e08c29921",
+    "output_sha256": "f9f9cd59adbf4a245f02839d90b9a9f789a42467b267668723aa90eb81f874fe"
+  },
+  {
+    "file": "renderer_vulkan/vk_instance.cpp",
+    "phase_records": 4,
+    "failure_records": 4,
+    "input_sha256": "633d490caebd6353559a7218dc8e96f5bb523c864a29343c28638f0308027afe",
+    "output_sha256": "eebf4fb9a30202e9abdde5ebea51fac77a5af53c4e6b2090047746dab88a738f"
+  },
+  {
+    "file": "renderer_vulkan/vk_graphics_pipeline.cpp",
+    "phase_records": 3,
+    "failure_records": 3,
+    "input_sha256": "ecea1a8fc33ed5624843610d58415d2515b829aaa0cff4f817d1be7e704b1035",
+    "output_sha256": "06780a345aaab51c5a39e0eeba32d03b0b88f7c427baa38571a0247827efa30b"
+  },
+  {
+    "file": "renderer_vulkan/vk_compute_pipeline.cpp",
+    "phase_records": 3,
+    "failure_records": 3,
+    "input_sha256": "69d9fb60865b960cf579b70665003b94f46320f75fee12749574a0e626c1f83e",
+    "output_sha256": "2ef58b3602a43d3743b0ee12b7f98c9dd565c2984f3427b6c1abd2cfc01275a0"
+  },
+  {
+    "file": "renderer_vulkan/vk_pipeline_cache.cpp",
+    "phase_records": 3,
+    "failure_records": 2,
+    "input_sha256": "583e0cfe5f539a04f8e1bbe6e20a7efec8859506396ab841eebee554c57b064b",
+    "output_sha256": "7e22fad817bfdff257fa901d2eceb8534d5a503fe8dd524b5130ca7e17caca8c"
+  }
+]

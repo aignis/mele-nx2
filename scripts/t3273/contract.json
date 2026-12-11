@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "entry": "lift_vc_presentation_snapshot",
+  "initialize": {
+    "size": "sizeof(LiftVcPresentationSnapshot)",
+    "version": 1
+  },
+  "return": "0 before any accepted terminal attempt; otherwise 1, including a failed last attempt. Always inspect state.",
+  "fields": {
+    "profile.frames": "Unchanged historical count: successful old lift_vc_present profile publications; never infer guest FPS.",
+    "generation": "Latest accepted flip generation; newer generation changes identity but preserves cumulative counters.",
+    "last_sequence": "Latest terminal attempt, including failed attempts. Resets identity in a newer generation.",
+    "completed": "images + blanks, cumulative since Snapshots::Reset",
+    "images": "Successful host swapchain Present, counted after success, including repeated buffer contents.",
+    "blanks": "Successful accepted index -1 flip: no swapchain image Present.",
+    "failed": "Accepted terminal attempts with no successful image/blank presentation. Duplicates/old generations are rejected without increment.",
+    "host_sequence": "PresentSlots sequence in the current renderer Context, increases only for successful host image Present.",
+    "state": "0 unpublished; 1 latest success; 2 latest failure; 8 sticky gap within current generation."
+  },
+  "snapshot": "Profile, outcomes, generation and sequence are copied under the existing Snapshots mutex. Never combine independent getter samples to derive an interval.",
+  "interval": "Take two snapshots; require compatible generation/state and monotonic counters. Compute elapsed CPU/wall deltas divided by delta(images) only when nonzero, without calling it a guest frame or physical scanout. Log blanks and failures separately.",
+  "flip_entry": "lift_vc_present_flip validates a copied LiftVcFlip and serializes admission through terminal publication. Nonincreasing sequence or old generation returns -EALREADY before presenting; callback receives failure. Legacy lift_vc_present receives internal identities.",
+  "tickets": "Callback emits zero CP ticket/wait: no fabricated association. Existing joint collector remains separate.",
+  "build": "Snapshot layout extended: rebuild backend.cpp.o, texture_cache.cpp.o and t8_diag_switches.cpp.o at least; selected archive nm exposes snapshots in these three members. Changed-backend archive alone must not replace the full renderer archive.",
+  "limits": "Fake OS/GPU timing bank and complete Switch compilation; no scanout, guest-frame count, physical timing or NRO execution established."
+}

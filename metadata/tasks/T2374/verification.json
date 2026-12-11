@@ -1,0 +1,25 @@
+{
+  "task": "T2374",
+  "base": "ac742736239a7059a5a2dbec2e7dd988868c119e",
+  "selective_source": "1a8a17a6776c6c6d004d6193f3a34ef39762c1a3",
+  "selected": [
+    "tests/minilift/Makefile",
+    "tests/minilift/mini_publish.c"
+  ],
+  "prepare_mini_edited": false,
+  "native_runtime": "integration/me1 base runtime; lift_threads + lift_sync + guest_context linked; ME1_NATIVE_THREADS=1; pthreads under QEMU user",
+  "status": "PASS_BOTH_SYNTHETIC_PUBLICATION_VARIANTS",
+  "iterations_per_variant": 200000,
+  "Thor": false,
+  "SD": false,
+  "NRO": false,
+  "limitations": [
+    "QEMU synthetic correctness only; no weak-memory hardware coverage or performance acceptance",
+    "Generator executable hashed, source-to-binary origin not accredited",
+    "Direct compiled inputs verified raw blob or explicit checkout LF->CRLF; no global header/toolchain provenance PASS"
+  ],
+  "free_bytes": {
+    "C": 254210641920,
+    "V": 228437786624
+  }
+}

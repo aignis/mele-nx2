@@ -1,0 +1,10 @@
+{
+  "integration_ref": "b7c806118ef2da52b6038164e6ba0418f4a13e47",
+  "integration_recipe_sha256": "ad908ec4165e1b30100e794408ca64855e9baa361ed3bd2951e85a393f29853e",
+  "upstream_commit": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa",
+  "upstream_buffer_sha256": "ffefc98b0a543fa88d28b87cfd8fb1867ca8d2b9ff5a8365a213276a5b0c0aa2",
+  "upstream_instance_sha256": "d2da4cc1d10419fcd02f776e64dc5e21706df75fbd63521855b5e9fec7e2dfaa",
+  "integration_generated_instance_sha256": "a370e202cd60d530450cc2f2cbf4b236d8c473f55fa3d5c8075760602a3bd363",
+  "buffer_equals_upstream_git": true,
+  "instance_equals_upstream_git": true
+}

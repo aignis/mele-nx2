@@ -1,0 +1,49 @@
+
+/home/icasula/e2-t290-nro29/runtime/switch/build-29-ME1-27-control-memory-1hz/29-ME1-27-control-memory-1hz-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a0baae0 <t196_lifetime>:
+ a0baae0:	39400001 	ldrb	w1, [x0]
+ a0baae4:	71018c3f 	cmp	w1, #0x63
+ a0baae8:	540000c0 	b.eq	a0bab00 <t196_lifetime+0x20>  // b.none
+ a0baaec:	7101c83f 	cmp	w1, #0x72
+ a0baaf0:	54000340 	b.eq	a0bab58 <t196_lifetime+0x78>  // b.none
+ a0baaf4:	7101903f 	cmp	w1, #0x64
+ a0baaf8:	54000200 	b.eq	a0bab38 <t196_lifetime+0x58>  // b.none
+ a0baafc:	d65f03c0 	ret
+ a0bab00:	90012e81 	adrp	x1, c68a000 <_ZL6run_id>
+ a0bab04:	91020021 	add	x1, x1, #0x80
+ a0bab08:	f8e30023 	ldaddal	x3, x3, [x1]
+ a0bab0c:	39400000 	ldrb	w0, [x0]
+ a0bab10:	71018c1f 	cmp	w0, #0x63
+ a0bab14:	54ffff41 	b.ne	a0baafc <t196_lifetime+0x1c>  // b.any
+ a0bab18:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+ a0bab1c:	9414100f 	bl	a5beb58 <__aarch64_read_tp>
+ a0bab20:	91408800 	add	x0, x0, #0x22, lsl #12
+ a0bab24:	91198000 	add	x0, x0, #0x660
+ a0bab28:	910003fd 	mov	x29, sp
+ a0bab2c:	a8c17bfd 	ldp	x29, x30, [sp], #16
+ a0bab30:	f900001f 	str	xzr, [x0]
+ a0bab34:	d65f03c0 	ret
+ a0bab38:	90012e81 	adrp	x1, c68a000 <_ZL6run_id>
+ a0bab3c:	cb0303e2 	neg	x2, x3
+ a0bab40:	9101e021 	add	x1, x1, #0x78
+ a0bab44:	f8e20022 	ldaddal	x2, x2, [x1]
+ a0bab48:	90012e81 	adrp	x1, c68a000 <_ZL6run_id>
+ a0bab4c:	9101c021 	add	x1, x1, #0x70
+ a0bab50:	f8e30023 	ldaddal	x3, x3, [x1]
+ a0bab54:	17ffffee 	b	a0bab0c <t196_lifetime+0x2c>
+ a0bab58:	90012e81 	adrp	x1, c68a000 <_ZL6run_id>
+ a0bab5c:	cb0303e2 	neg	x2, x3
+ a0bab60:	91020021 	add	x1, x1, #0x80
+ a0bab64:	f8e20022 	ldaddal	x2, x2, [x1]
+ a0bab68:	90012e81 	adrp	x1, c68a000 <_ZL6run_id>
+ a0bab6c:	9101e021 	add	x1, x1, #0x78
+ a0bab70:	f8e30023 	ldaddal	x3, x3, [x1]
+ a0bab74:	17ffffe6 	b	a0bab0c <t196_lifetime+0x2c>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

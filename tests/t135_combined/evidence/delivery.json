@@ -1,0 +1,71 @@
+{
+  "status": "STATIC_GATES_PASS_BANK_PENDING",
+  "task": "T135",
+  "branch": "e2/t135-combined",
+  "base": "f5e12abc7eff12d49e448d872f2f0caa66a77944",
+  "production_source_commit": "788eb22ddec796487a0dc3cf61743d3f832596ff",
+  "multicore_source": "73bc715738aebc775218934ef487614b53fcb663",
+  "multicore_prior_validation": "f5382bcce45285c837d20de9eb6da70a001bc75f",
+  "graphics_sources": [
+    "d994055fca79883c2bd40ea58f359ecc34263976",
+    "1d4116419a832a7438b9d7a2ad49b3423328fe69"
+  ],
+  "build_id": "e694f80d95eb48859913e83665d162f9",
+  "nro": {
+    "path": "/home/icasula/e2-t135-combined/dist/13-ME1-09-multicore-graphics.nro",
+    "bytes": 181997624,
+    "sha256": "bcccd49c8213209b66ed5cd8c507f7f97d41c60673b47658b6a127ea7821cda5"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/13-ME1-09-multicore-graphics-nx2.elf",
+    "bytes": 406289112,
+    "sha256": "ff271af3e758c67513712e10478ad1cbd5e08dcf13afb94b56dbdc22e43830bc"
+  },
+  "library": {
+    "path": "/home/icasula/e2-t135-combined/out/t135/libshadps4_videocore_sw2.a",
+    "bytes": 155132870,
+    "sha256": "4204da3cb71a5db1b458c015aa4bc337082d9787f62c624d353b5667ba5208a9",
+    "members": 185,
+    "reviewed12_inherited_members": 184,
+    "recompiled_member": "platform.o"
+  },
+  "gates": {
+    "abi": "FINAL_ABI_PASS: actual auxiliary raw link and postlinked ELF byte-identical to candidate",
+    "check_nro": "PASS",
+    "isa": "PASS:0 prohibited,0 MRS TPIDR_EL0;25 inherited observations match09",
+    "linked_components": "B1 repaired466 inputs;B2/B3,B4,B6 exact ELF/provider/order witnesses PASS",
+    "negative_registry": "unknown object and ambiguous archive member rejected"
+  },
+  "qemu": {
+    "status": "QUEUED_FOR_CONFIRMED_E3_HANDOVER",
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "host_binary_sha256": "9bf6cf1638801172d42c6df5b5aea3654ef4362b56997681541bdf69e29415d7",
+    "service": "e2-t135-qemu.service",
+    "monitor": "/home/icasula/e2-t135-combined/out/t135/qemu-run/queue-state.json",
+    "log": "/home/icasula/e2-t135-combined/out/t135/qemu-run/runner.log",
+    "scope": "Fresh exact-runtime AArch64 host bank with VC mock; does not run Switch renderer,NVK,Horizon or measure console menu FPS"
+  },
+  "graphics_review": {
+    "reuse": "Reviewed12 graphics members bit-identical; combined still requires its single review after five-seed gate",
+    "menu_png": "/home/icasula/e2-t135-combined/tests/t118_graphics/evidence/visual/menu1686.png",
+    "background": "E3 observed city lights/detail vs09; full before/after PNGs inherited from f5e12abc"
+  },
+  "configuration": {
+    "audio": true,
+    "hud": true,
+    "resolution": "1080p",
+    "optimization": "O2",
+    "profile": "guest preferences0-3,CP/graphics4,services5;full authorized migration mask",
+    "writer_pause": false,
+    "asc_imports": false,
+    "gc": false
+  },
+  "review": "pending combined single review",
+  "ftp": "not performed;09,11,12 preserved"
+}

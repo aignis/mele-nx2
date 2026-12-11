@@ -1,0 +1,18 @@
+BOOT schema=1 operation=reserve.emergency result=3 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/emergency.log
+BOOT schema=1 operation=reserve.fatal.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/t8-fatal.log
+BOOT schema=1 operation=reserve.fatal result=4 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/t8-fatal.log
+BOOT schema=1 operation=reserve.partial.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/session.partial
+BOOT schema=1 operation=reserve.partial result=5 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/session.partial
+BOOT schema=1 operation=reserve.start.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/session.partial
+BOOT schema=1 operation=start.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/session.partial
+BOOT schema=1 operation=start.run.format result=32 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000022 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/session.partial
+BOOT schema=1 operation=start.identity result=1 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000022 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/session.partial
+BOOT schema=1 operation=start.atexit.enter result=0 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000022 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/session.partial
+BOOT schema=1 operation=start.atexit result=0 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000022 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/session.partial
+BOOT schema=1 operation=begin.reuse result=5 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000022 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/session.partial
+BOOT schema=1 operation=begin.format result=86 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000022 path=unknown
+BOOT schema=1 operation=begin.write result=86 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000022 path=unknown
+BOOT schema=1 operation=begin.fsync result=0 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000022 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/session.partial
+BOOT schema=1 operation=start.RUN_BEGIN result=1 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000022 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/session.partial
+RUN_BEGIN build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000022
+BOOT schema=1 operation=reserve.complete result=1 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000022 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022/session.partial

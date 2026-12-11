@@ -1,0 +1,23 @@
+{
+  "first_build_id": "33973a54cc674b87b7c5ed3fb844d8c4",
+  "second_build_id": "04a43211d79844aab3393be988a62e8e",
+  "recipe_recompiled_object": true,
+  "isa_prohibited_counts": {
+    "lift_nro_io.o": 0,
+    "lift_session.o": 0
+  },
+  "test_manifest": {
+    "build_id": "04a43211d79844aab3393be988a62e8e",
+    "nro": {
+      "path": "/home/icasula/e2-session-test-20261124/recipe-fixture.nro",
+      "bytes": 30,
+      "sha256": "e0de47d988750f77e5e8e7a95f277f10080c2845edf2b8a15704e7beb75185c5"
+    },
+    "elf": {
+      "path": "/home/icasula/e2-integration-08-force-general/runtime/switch/build-me1-session-probe/lift_nro_io.o",
+      "bytes": 182904,
+      "sha256": "66a9ac2bc1e8aad06594a09abdf46a692324841195bc51ad147836cf4649d1d2"
+    }
+  },
+  "fixture_note": "NRO fixture is not a Switch NRO; ELF is a devkitA64 relocatable object"
+}

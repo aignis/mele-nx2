@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/dist/09-ME1-videocore-2c0-profile-oom.nro",
+    "sha256": "badab208e0747bad5cc281d291350dd6b053b22b03bcf73488933ba0e108f7d3",
+    "bytes": 179621944,
+    "preserved": true
+  },
+  {
+    "path": "/home/icasula/e1-t100-six-core-nro/dist/11-ME1-09-six-core-t100.nro",
+    "sha256": "52169a0fb98de9b5089e877fbd541d630086c01d8e0028baac339cb6e6911794",
+    "bytes": 181997624,
+    "preserved": true
+  }
+]

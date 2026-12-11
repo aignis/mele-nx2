@@ -1,0 +1,22 @@
+{
+  "commands": [
+    {
+      "command": [
+        "gcc",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/runtime/switch/source",
+        "-I/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/runtime/switch/profiler",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/scripts/t2102/session.c",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/runtime/switch/source/lift_session.c",
+        "-Wl,--gc-sections",
+        "-Wl,-Map=/mnt/v/masseffect/me1-sw2/out/t2102-linux/session.map",
+        "-o",
+        "/tmp/me1-build/t2102/session"
+      ],
+      "rc": 1
+    }
+  ],
+  "status": "FAIL"
+}

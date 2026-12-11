@@ -1,0 +1,57 @@
+{
+  "task": "T2610",
+  "status": "PASS_FRESH_AUDIO_QEMU_NATIVE",
+  "sources": {
+    "bank.c": "a9d796191cb2539bfe8623b4fbaf7d656c1496ca6c2483eaf8af40d70fbf8ede",
+    "arm.S": "3cb8ca4f9bf70b235b2be304765e5a3cda2eca904dbed6720f1e405c89fbf939",
+    "native.S": "4482dc1edc84797c092a63032ba19ba2be2e90b02c4b6ee6144667e738e1abf1"
+  },
+  "prior_bank_sha256": "4e76769cba44cad63cac7d963256d886269e7657b41e4a3b5184d2fdce597f1c",
+  "results": [
+    {
+      "mode": "native",
+      "compile": [
+        "gcc",
+        "-static",
+        "-O2",
+        "-pthread",
+        "/mnt/v/masseffect/me1-sw2/out/t2610-v1/qemu/bank/bank.c",
+        "/mnt/v/masseffect/me1-sw2/out/t2610-v1/qemu/bank/native.S",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2610-v1/qemu/bank/native"
+      ],
+      "command": [
+        "/mnt/v/masseffect/me1-sw2/out/t2610-v1/qemu/bank/native"
+      ],
+      "stdout": "PASS sites=11 states=1408 stop_control_sample_cycles=12000\n",
+      "binary_sha256": "e140e516024cea70425d362eb19259d66cc254646c31c15ae9a5660992c526c6"
+    },
+    {
+      "mode": "arm",
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "-pthread",
+        "/mnt/v/masseffect/me1-sw2/out/t2610-v1/qemu/bank/bank.c",
+        "/mnt/v/masseffect/me1-sw2/out/t2610-v1/qemu/bank/arm.S",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2610-v1/qemu/bank/arm",
+        "-march=armv8.4-a+rcpc+lse",
+        "-mno-outline-atomics"
+      ],
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/t2610-v1/qemu/bank/arm"
+      ],
+      "stdout": "PASS sites=11 states=1408 stop_control_sample_cycles=12000\n",
+      "binary_sha256": "90ea259356b2f0d034df831943fcf50d6b9cdb320f2454c19201b9e2aa912be5"
+    }
+  ],
+  "limits": [
+    "Directed 11-site audio bank only; unchanged corpus gates inherited by selected hash",
+    "Functional equivalence, not physical weak-memory proof or whole-game execution"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PASS_LINKED_TLS_CONTRACT",
+  "symbols": {
+    "lift_thread_switches": {
+      "type": "OBJECT",
+      "binding": "GLOBAL",
+      "index": "20",
+      "value": "000000001326a070"
+    },
+    "recomp_lookup_calls": {
+      "type": "TLS",
+      "binding": "GLOBAL",
+      "index": "13",
+      "value": "000000000003a520"
+    },
+    "lift_hle_calls": {
+      "type": "TLS",
+      "binding": "GLOBAL",
+      "index": "13",
+      "value": "000000000003a3e0"
+    },
+    "lift_last_shim": {
+      "type": "TLS",
+      "binding": "GLOBAL",
+      "index": "13",
+      "value": "000000000003a3d8"
+    }
+  },
+  "unresolved_strong": [],
+  "relocations": "Static libc IRELATIVE retained; link succeeded",
+  "executed": false
+}

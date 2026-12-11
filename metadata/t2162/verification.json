@@ -1,0 +1,89 @@
+{
+  "task": "T2162",
+  "status": "PASS_TARGETED_EQUIVALENCE_AND_SWITCH",
+  "ready": true,
+  "branch": "entrega/t2162-mapped-ranges",
+  "base_commit": "729a4a71373aa24d4d194d273e5cb4d903f736be",
+  "source_commit": "be7021de38c89b1b61f670c0bdb1f9ef62f6cd2c",
+  "remote": "1ecc30cb7adaedb02a6cee05e21fdb0a0f74c3c0",
+  "upstream": "676ea577a6b4c783d1543991050b37ef86a75609",
+  "adaptation": "Authorized size==0 return without callbacks preserves previous contract; remainder of method identical to upstream.",
+  "delta": [
+    "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h"
+  ],
+  "bank": {
+    "status": "PASS",
+    "queries": 19200,
+    "literal_methods": true,
+    "boost_icl": true,
+    "sanitizers": [
+      "ASan",
+      "UBSan"
+    ],
+    "cases": [
+      "empty set",
+      "gaps",
+      "boundaries",
+      "clipped intervals",
+      "merged intervals",
+      "high addresses",
+      "callback order",
+      "lock lifetime",
+      "unchanged set"
+    ],
+    "zero_size_excluded": false
+  },
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2162-mapped-ranges/backend.cpp.o",
+      "sha256": "de6a1d5422afbade34d04efdbf2ec150f7cbfca51433d1671ca8b685fc2fb2ca",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2162-mapped-ranges/backend.cpp.o.receipt.json",
+      "receipt_sha256": "8c97ec5a78b96835fbdce44af58cffa4815ff7297569137558f91fd1eb76472c",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2162-mapped-ranges/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2162-mapped-ranges/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "ad843223f16c92ac8d6d61bdef89c9d66d0b45647627f7e10b7528f744b869f2",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2162-mapped-ranges/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "cda8114cb78ac20ab755ec484ad9fdbc2c63a12aff05fb12ef10d2d631c1e785",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2162-mapped-ranges/source/renderer/base133/layers/09/liverpool.cpp",
+      "source_sha256": "a356fbb97fb16f5926adb4f29df77f124b0f02658d4019421e38a54b042c5dbb"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2162-mapped-ranges/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "454557eb70ce544de00a489b4285b8739ff4f631c6215e203987612d1ed42a9e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2162-mapped-ranges/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "2f0fe7f5a1bfeac2fa4a4f2887da32291eb0059e914d5578274bacfb785ea547",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2162-mapped-ranges/source/renderer/base133/layers/01/vk_rasterizer.cpp",
+      "source_sha256": "6e23a6e518f19d516ccfaa25b604db266d56422018d09f506e6602917e90b1f5"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2162-mapped-ranges/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2162-mapped-ranges/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+      "receipt_sha256": "4429c41ff51f89f877b01538df307cba298b124eff6dec5c1196be0cd5ec736b",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2162-mapped-ranges/source/renderer/base133/layers/01/vk_shader_hle.cpp",
+      "source_sha256": "d219eaafded9fb6ae4195494d98c7729da905e340a11406d0b5d5541a1e66719"
+    }
+  ],
+  "supersedes": "metadata/t2162/partial.json",
+  "limits": [
+    "Targeted CPU equivalence and four Switch consumers only; no global F2 PASS.",
+    "No local callers found; no measured CPU or physical performance benefit.",
+    "No complete Linux renderer build, graphics readback, NRO or Switch2 comparison.",
+    "#5219 remains partial and #5277 pending; neither changed or declared complete.",
+    "Rebuild overlapping consumers from integrated sources before linking."
+  ],
+  "disk": {
+    "utc": "2026-12-02T18:59:45.467083+00:00",
+    "C_free": 229477195776,
+    "V_free": 286049435648,
+    "wsl_df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  209G  748G  22% /\n"
+  },
+  "recipe_adaptation": "Liverpool forced t8_guest_memory.h normalized to frozen layer02; external and frozen SHA256 identical a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b."
+}

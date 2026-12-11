@@ -1,0 +1,89 @@
+{
+  "task": "T2309",
+  "source_commit": "596c36df1a63d9e7dd5cef71c04ec51bb1a653d8",
+  "artifacts": {
+    "result.json": "0ba4629f3928fdc8716296b40cd0f9a9da2d77d9095e2a44481f7ceed97d360c",
+    "startup-proof.json": "8e52b6cc050062285950ec519b27163fac0abf4206a6747fc131e302487599bd",
+    "qemu64.json": "a0cc64ae9c078b0a7aba96283edb32c5b39884db50e3c8345d5878ec6317d8d4",
+    "save-inventory.json": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234"
+  },
+  "result": {
+    "task": "T2305",
+    "status": "PASS_F3_TYPED_RESTORATION_STABLE",
+    "failure": null,
+    "readings": [
+      {
+        "status": "PASS_TYPED_RESTORATION",
+        "pid": 5380,
+        "monotonic": 258292,
+        "world": "0x2aaf4e60",
+        "base_package": "BIOA_PRO00",
+        "source": "0x14ed7c40",
+        "map_field": 1088,
+        "logical_map": "MapNOR01",
+        "controller": "0x342aaff0",
+        "pawn": "0x2e697650",
+        "controller_pawn_offset": 1000,
+        "pawn_controller_offset": 1056,
+        "location_offset": 272,
+        "rotation_offset": 284,
+        "source_transform_offset": 1280,
+        "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+        "property_metadata_checked": true
+      },
+      {
+        "status": "PASS_TYPED_RESTORATION",
+        "pid": 5380,
+        "monotonic": 258324,
+        "world": "0x2aaf4e60",
+        "base_package": "BIOA_PRO00",
+        "source": "0x14ed7c40",
+        "map_field": 1088,
+        "logical_map": "MapNOR01",
+        "controller": "0x342aaff0",
+        "pawn": "0x2e697650",
+        "controller_pawn_offset": 1000,
+        "pawn_controller_offset": 1056,
+        "location_offset": 272,
+        "rotation_offset": 284,
+        "source_transform_offset": 1280,
+        "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+        "property_metadata_checked": true
+      },
+      {
+        "status": "PASS_TYPED_RESTORATION",
+        "pid": 5380,
+        "monotonic": 258356,
+        "world": "0x2aaf4e60",
+        "base_package": "BIOA_PRO00",
+        "source": "0x14ed7c40",
+        "map_field": 1088,
+        "logical_map": "MapNOR01",
+        "controller": "0x342aaff0",
+        "pawn": "0x2e697650",
+        "controller_pawn_offset": 1000,
+        "pawn_controller_offset": 1056,
+        "location_offset": 272,
+        "rotation_offset": 284,
+        "source_transform_offset": 1280,
+        "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+        "property_metadata_checked": true
+      }
+    ],
+    "stable_seconds": 64,
+    "binary": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2273-jump-metadata/lift-host-thor-f3-t2273",
+      "sha256": "7d26caaae3b0a36f91a644b5f702deae7396467ca70a1c5e69a31c1a9079743c",
+      "bytes": 291500432
+    },
+    "reader_sha256": "b12b3f923ab2e13c7d997a23d50fe2050a0476cd6764ca7a416105257fb21554",
+    "remote": "/data/local/tmp/me1-t1943-01c802eca5b8412ea66be25ad682813c",
+    "pid": "5380",
+    "scope": "Same preserved F3 ELF/corpus/runtime; console save working copy; CROSS only. Read-only typed reader, no guest-state writes. Stability of logical map/reciprocal pawn-controller/24-byte restored transform; not graphics or performance.",
+    "processes_remaining": [],
+    "collected_originals_unchanged": true,
+    "source_commit": "596c36df",
+    "startup_proof_sha256": "8e52b6cc050062285950ec519b27163fac0abf4206a6747fc131e302487599bd",
+    "startup_log_sha256": "131b917af6747e5401ada95c3f148fc11fb1e27bff709d5b26105d9909fef7fd"
+  }
+}

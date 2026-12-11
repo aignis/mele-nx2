@@ -1,0 +1,69 @@
+{
+  "task": "T2567",
+  "composition_task": "T2566",
+  "status": "DELIVERED_SIZE_PASS",
+  "source_commit": "c930bb34f6e98708fb47ff80181d580572265ad9",
+  "candidate": {
+    "local": "V:\\masseffect\\me1-sw2\\out\\t2567-final-owners\\F4-22-owners-ME1.nro",
+    "remote": "/switch/F4-22-owners-ME1.nro",
+    "sha256": "49cdbc7fb10a5e8cdf01dd3575d76399827ccb908e1bf34ed82681d6a9b3cd20",
+    "bytes": 122699832
+  },
+  "final_elf_sha256": "eb903d0936f00928ecdc83404c9fbad73844ffc0724c41d4c250930e8433547b",
+  "review": {
+    "task": "T2577",
+    "status": "PASS",
+    "form": "Exact-hash favorable verdict relayed by orchestrator"
+  },
+  "isa": {
+    "status": "PASS_INCREMENTAL_ISA_ONLY",
+    "path": "out/t2567-final-owners-isa/receipt.json",
+    "sha256": "1ae4a47d96dd4eaca7b60d46bfd0cbd58cd66bb73a305c46613c811cba357e46",
+    "members": 2,
+    "raw_words": 81606,
+    "forbidden": 0,
+    "observed_sme_sve": 0,
+    "new_veneers": 0
+  },
+  "preserve": [
+    "F4-ME1.nro",
+    "133-savedata-names-ME1.nro"
+  ],
+  "upload_argv": [
+    "python",
+    "tools/sw2_ftp",
+    "put",
+    "V:\\masseffect\\me1-sw2\\out\\t2567-final-owners\\F4-22-owners-ME1.nro",
+    "/switch/F4-22-owners-ME1.nro",
+    "--receipt",
+    "metadata/tasks/T2567/ftp.json",
+    "--archive-obsolete-me1",
+    "--keep-nro",
+    "F4-ME1.nro"
+  ],
+  "measurement": {
+    "period_seconds": 10,
+    "events": "successful GFX Post; live_indirect wait decision; present API snapshots under api_mutex",
+    "sink": "CP-owned existing T633 SPSC queue -> t8-telemetry.log",
+    "activation": "QEMU real submit/present path and real queue passed",
+    "extract": "python scripts/t2567/extract.py <t8-telemetry.log> <windows.json> --seconds 60",
+    "percentage": "100 * delta(cumulative_live_wait) / delta(cumulative_total); null for no submits",
+    "threshold": ">50%: next implementation copies live indirects preserving GPU coherence; no additional diagnostic variant",
+    "comparison": "FPS and counter percentage share timestamp endpoints and actual elapsed seconds; keep same F4 camera/settings/clocks",
+    "limits": [
+      "Present API requests/s, not rendered FPS; retain physical FPS comparison",
+      "Shared sink: 256 batches/8MiB per run; recorder loss or missing window endpoints invalidate missing intervals",
+      "No physical percentage yet; no per-submit logs; no new renderer layouts; Liverpool inherited by hash"
+    ],
+    "percentage_meaning": "Share of queued submits selecting live_indirect wait; not measured blocked duration",
+    "physical_fps": "Overlay FPS required; Present API/s is auxiliary and cannot substitute"
+  },
+  "ftp_opened": true,
+  "sd_profiles_changed": false,
+  "space_free": {
+    "C": 276440432640,
+    "V": 196074799104
+  },
+  "ftp_receipt": "metadata/tasks/T2567/ftp.json",
+  "ftp_receipt_sha256": "4b70c46c79fa4dc9e404aa9e449ff7acd9056423eaeff8a148cc0827f3006c8d"
+}

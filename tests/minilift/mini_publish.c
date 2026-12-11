@@ -21,6 +21,10 @@ static volatile unsigned worker_progress;
 #define WAIT_LIMIT 50000000u
 static void *consumer(void *unused) {
     (void)unused;
+<<<<<<< HEAD
+=======
+    mini_mark("WORKER native begin");
+>>>>>>> integration/me1
     worker_progress=1;
     for (unsigned i=1;i<=ITERATIONS;i++) {
         unsigned spins=0;

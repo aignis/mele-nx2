@@ -1,0 +1,39 @@
+{
+  "task": "T2756",
+  "integration": "fe3a60dc2a66955ff63d8307f400b44ffececc4c",
+  "eligible": [
+    {
+      "candidate": "t2715",
+      "status": "ELIGIBLE_DIAGNOSTIC_DELIVERY",
+      "nro": "/mnt/v/masseffect/me1-sw2/out/t2753/t2715/T2745-t2715.nro",
+      "sha256": "dbb813ab6d29c188c7fce5ed1c71a89c0f2ce8762e84802090138025d9af3346",
+      "bytes": 9560120
+    },
+    {
+      "candidate": "t2731",
+      "status": "ELIGIBLE_DIAGNOSTIC_DELIVERY",
+      "nro": "/mnt/v/masseffect/me1-sw2/out/t2753/t2731/T2745-t2731.nro",
+      "sha256": "0bbd2b8400ed60781344885775686ba6d05c4da8a64d28b69b49536fac678f69",
+      "bytes": 9576504
+    }
+  ],
+  "calibration": {
+    "receipt": "out/t2745/calibration/verification.json",
+    "isa": "out/t2745/isa/calibration/receipt.json",
+    "status": "INDEPENDENT; not awaited for probe delivery"
+  },
+  "cp": {
+    "status": "BLOCKED_SOURCE_OBJECT_ARCHIVE_COHERENCE",
+    "evidence": "out/t2745/isa/t2736/blocked-archive-mismatch.json",
+    "promote": false
+  },
+  "r0": {
+    "status": "SMOKE_FAILED",
+    "rc": -6,
+    "revision": "5082522023725c724f4d724afa27830c0558408b",
+    "evidence": "out/t2745/r0-legacy-smoke.json",
+    "reason": "libc++abi: terminating due to uncaught exception of type std::__1::__fs::filesystem::filesystem_error: filesystem error: in create_directory: No such file or directory [\"/home/icasula/.local/share/shadPS4\"]\n",
+    "owners_reproduced": false
+  },
+  "old_probe_hashes_promote": false
+}

@@ -1,0 +1,140 @@
+{
+  "binary_sha256": "de05426a3dbbe5ce1dd7b62e846bb3a5925f13298400de9ead7beb3f372db798",
+  "futex": {
+    "0x1326a0a0": [
+      {
+        "symbol": "sema_changed",
+        "base": "0x1326a090",
+        "bytes": 48,
+        "offset": 16
+      }
+    ],
+    "0x1326a0a4": [
+      {
+        "symbol": "sema_changed",
+        "base": "0x1326a090",
+        "bytes": 48,
+        "offset": 20
+      }
+    ],
+    "0x1326a0b8": [
+      {
+        "symbol": "sema_changed",
+        "base": "0x1326a090",
+        "bytes": 48,
+        "offset": 40
+      }
+    ],
+    "0x1326a0bc": [
+      {
+        "symbol": "sema_changed",
+        "base": "0x1326a090",
+        "bytes": 48,
+        "offset": 44
+      }
+    ],
+    "0x14289810": [
+      {
+        "symbol": "evf_changed",
+        "base": "0x14289800",
+        "bytes": 48,
+        "offset": 16
+      }
+    ],
+    "0x144aaa18": [
+      {
+        "symbol": "sync_changed",
+        "base": "0x144a85f0",
+        "bytes": 393216,
+        "offset": 9256
+      }
+    ],
+    "0x144c19cc": [
+      {
+        "symbol": "sync_changed",
+        "base": "0x144a85f0",
+        "bytes": 393216,
+        "offset": 103388
+      }
+    ],
+    "0x144d21f8": [
+      {
+        "symbol": "sync_changed",
+        "base": "0x144a85f0",
+        "bytes": 393216,
+        "offset": 171016
+      }
+    ],
+    "0x144d21fc": [
+      {
+        "symbol": "sync_changed",
+        "base": "0x144a85f0",
+        "bytes": 393216,
+        "offset": 171020
+      }
+    ],
+    "0x144d2258": [
+      {
+        "symbol": "sync_changed",
+        "base": "0x144a85f0",
+        "bytes": 393216,
+        "offset": 171112
+      }
+    ],
+    "0x144d225c": [
+      {
+        "symbol": "sync_changed",
+        "base": "0x144a85f0",
+        "bytes": 393216,
+        "offset": 171116
+      }
+    ],
+    "0x14531298": [
+      {
+        "symbol": "mutex",
+        "base": "0x14531298",
+        "bytes": 48,
+        "offset": 0
+      }
+    ],
+    "0xa430088": [
+      {
+        "symbol": "g_heap_lock",
+        "base": "0xa430088",
+        "bytes": 56,
+        "offset": 0
+      }
+    ],
+    "0xa430180": [
+      {
+        "symbol": "sema_lock",
+        "base": "0xa430180",
+        "bytes": 56,
+        "offset": 0
+      }
+    ],
+    "0xa4303c8": [
+      {
+        "symbol": "sync_lock",
+        "base": "0xa4303c8",
+        "bytes": 56,
+        "offset": 0
+      }
+    ]
+  },
+  "pc": {
+    "0x49cad0": [
+      "__lll_lock_wait",
+      "??:?"
+    ],
+    "0x49cef8": [
+      "___pthread_cond_broadcast",
+      "??:?"
+    ],
+    "0x4d63f4": [
+      "__futex_abstimed_wait_cancelable64",
+      "??:?"
+    ]
+  },
+  "ownership_or_dependency_proven": false
+}

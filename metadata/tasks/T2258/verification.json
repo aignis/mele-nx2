@@ -1,0 +1,38 @@
+{
+  "task": "T2258",
+  "status": "PASS_PREPARATION_ONLY",
+  "expected_members": 466,
+  "generator_commit": "25eaa5c77257eac50b494e61e1f8aad1529aca94",
+  "runtime_minimum_OFF_rebuild": [
+    "lift_dispatch.o",
+    "lift_nro_io.o",
+    "lift_pm4_queue.o",
+    "lift_hle_io.o",
+    "runtime_lift.o",
+    "lift_heap.o",
+    "lift_2c0.o",
+    "lift_overlay.o",
+    "lift_equeue.o",
+    "lift_videoout.o",
+    "lift_render_job.o",
+    "lift_videocore_bridge.o",
+    "sw_libc_shims.o",
+    "lift_sync.o",
+    "lift_threads.o",
+    "lift_trace_capture.o",
+    "lift_trace_capture_switch.o"
+  ],
+  "configuration": {
+    "profiler": false,
+    "runtime_trace": false,
+    "renderer_trace": false,
+    "LIFT_RUNTIME_TRACE": 0,
+    "T2217_TRACE": 0,
+    "interval": 0
+  },
+  "compiled": false,
+  "linked": false,
+  "tests_repeated": false,
+  "Thor_used": false,
+  "recipe_sha256": "405bf8417f1d0957ecd6562a4ddd9a309749d8c1714e07dfa3e44f2b8624d5d8"
+}

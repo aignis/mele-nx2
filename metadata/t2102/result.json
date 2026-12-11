@@ -1,0 +1,36 @@
+{
+  "task": "T2102",
+  "status": "IMPEDIMENT_REAL_MEMORY_SIGSEGV_AND_SESSION_LINK",
+  "base_commit": "32c8648e0f1815c80e21df58c5adf1b38947a9c7",
+  "mapping": {
+    "overlay_generator": "scripts/t2102/mapping.py",
+    "bank": "scripts/t2102/mapping.cpp",
+    "algorithm": "Existing Linux MemoryManager VMA map, shared lock, IsMapped predicate; rejects empty, below ManagedMinimum=0x400000, overflow, holes/free/reserved; handles adjacent mappings without declaring arena valid.",
+    "compile": "PASS",
+    "link": "PASS inherited Linux inventory, memory object/header provenance not globally accredited",
+    "run_signal": "SIGSEGV after T2102_MEMORY_READY; contract assertions have no PASS",
+    "scope": "No shared upstream files modified; private overlay, no layout additions"
+  },
+  "session": {
+    "source": "runtime/switch/source/lift_session.c",
+    "source_sha256": "07d5ca7180b05ab5095c8491a756cfe4d123c0785355a8d0e5a1b8dce15e9c53",
+    "unreserved": "PASS routes/truncation/invalid arguments, real linked lift_session_path",
+    "reserve_link": "FAIL undefined pf_switch_stop from lift_session_end; runtime/switch/profiler/capture.h declares it but integrated runtime has no definition; no substitute injected"
+  },
+  "queue": "PASS existing T2004 bridge/backend capture/ownership/FIFO plus production CP worker tickets/drain/cancellation; ASan/UBSan",
+  "t27": "NOT_ADAPTED pending real memory and session closure; old capacity2/GPU gate cannot validate capacity4/CP ticket queue",
+  "replay": "NOT_RUN",
+  "readback": "NOT_RUN",
+  "present_shutdown": "NOT_RUN",
+  "bank_2_4": "Preserved metadata/t2098/reused-t2093-bank.json; not repeated",
+  "next": [
+    "Diagnose real-memory bank SIGSEGV with matching MemoryManager object/header inventory before claiming mapping contracts.",
+    "Provide existing missing pf_switch_stop implementation and close reserved session link before replay.",
+    "Then adapt T27 to CP tickets/MaxBatches=4 and run cumulative Vulkan replay."
+  ],
+  "thor": false,
+  "nro": false,
+  "ftp": false,
+  "new_backend": false,
+  "dependency_install": false
+}

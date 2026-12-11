@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-b5-2c0-evidence-20261124-r5/touched.a",
+  "bytes": 2879252,
+  "sha256": "eb30650d45e7dcd27e0978967ecc131955dcbd86318e66dc7a877b0b0ae64e1f",
+  "member_count": 10,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

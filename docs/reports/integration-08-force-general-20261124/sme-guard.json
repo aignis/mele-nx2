@@ -1,0 +1,6 @@
+{
+  "symbol": "__aarch64_have_sme",
+  "address": "0xa8a35d8",
+  "value": 0,
+  "segment_flags": 4
+}

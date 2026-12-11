@@ -7,6 +7,9 @@
 #include <string.h>
 #include <time.h>
 #include "lift_pm4_queue.h"
+#include "lift_sync.h"
+static LiftMutex g_pm4_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_PM4);
+#include "label_access.h"
 extern void lift_render_note_pm4(uint64_t addr, uint32_t dwords) __attribute__((weak));   /* lift_render_job.c */
 #ifdef LIFT_PM4_TEST
 extern uint8_t *guest;
@@ -49,8 +52,8 @@ static int wait_ready(uint64_t packet, uint32_t n, uint64_t *poll) {
     if (!(control & 0x10)) return 1; /* register waits are not modelled */
     uint64_t addr = ((uint64_t)(high & 0xffffu) << 32) | (low & ~3u);
     *poll = addr;
-    if (!valid(addr, 4)) { printf("[pm4] invalid WAIT_REG_MEM address=0x%llx\n", (unsigned long long)addr); return 1; }
-    uint32_t value = __atomic_load_n((uint32_t *)(void *)(guest + addr), __ATOMIC_ACQUIRE);
+    if (!valid(addr, 4)) { fprintf(stderr, "[pm4] invalid WAIT_REG_MEM address=0x%llx\n", (unsigned long long)addr); return 1; }
+    uint32_t value = label_load32_acquire(guest + addr);
     /* POLL_ADDRESS_LO[1:0] selects byte swap (AMD PM4 WAIT_REG_MEM). */
     switch (low & 3u) {
     case 1: value = ((value & 0x00ff00ffu) << 8) | ((value & 0xff00ff00u) >> 8); break;
@@ -62,7 +65,8 @@ static int wait_ready(uint64_t packet, uint32_t n, uint64_t *poll) {
 }
 /* Called by Submit, a released flip label, and the cooperative scheduler. */
 void lift_pm4_resume(void) {
-    if (pumping) return;
+    lift_mutex_lock(&g_pm4_lock);
+    if (pumping) { lift_mutex_unlock(&g_pm4_lock); return; }
     pumping = 1;
     while (head) {
         Job *job = head;
@@ -73,7 +77,12 @@ void lift_pm4_resume(void) {
         if (!valid(p, 4)) { job->depth = 0; continue; }
         uint32_t header = word(p), type = header >> 30;
         if (type == 2) { f->pc++; continue; }
-        if (type != 3) { lift_pm4_execute_packet(p, 1); job->depth = 0; continue; }
+        if (type != 3) {
+            job->depth=0;
+            lift_mutex_unlock(&g_pm4_lock); lift_sync_assert_unlocked();
+            lift_pm4_execute_packet(p,1);
+            lift_mutex_lock(&g_pm4_lock); continue;
+        }
         uint32_t n = ((header >> 16) & 0x3fff) + 1, op = (header >> 8) & 0xff;
         if (n + 1 > f->count - f->pc || !valid(p, 4ull * (n + 1))) { job->depth = 0; continue; }
         if (op == PM4_WAIT) {
@@ -84,11 +93,13 @@ void lift_pm4_resume(void) {
                 if (!job->waiting) { job->started = now; job->waiting = 1; }
                 uint64_t limit = (flip ? 2000ull : 50ull) * NS_MS;
                 if (now - job->started < limit) {
-                    if (flip && me1_has_runnable_other()) break;
+                    if (flip && (lift_wait_concurrent() || me1_has_runnable_other())) break;
+                    lift_mutex_unlock(&g_pm4_lock); lift_sync_assert_unlocked();
                     me1_yield();
+                    lift_mutex_lock(&g_pm4_lock);
                     continue;
                 }
-                printf("[pm4] WAIT_REG_MEM timeout addr=0x%llx pc=0x%llx\n", (unsigned long long)addr, (unsigned long long)p);
+                fprintf(stderr, "[pm4] WAIT_REG_MEM timeout addr=0x%llx pc=0x%llx\n", (unsigned long long)addr, (unsigned long long)p);
             }
             job->waiting = 0;
             f->pc += n + 1;
@@ -99,16 +110,19 @@ void lift_pm4_resume(void) {
             if (job->depth < FRAME_MAX && valid(child, 4ull * words))
                 job->frames[job->depth++] = (Frame){child, words, 0};
         } else {
-            lift_pm4_execute_packet(p, n + 1);
             f->pc += n + 1;
+            lift_mutex_unlock(&g_pm4_lock); lift_sync_assert_unlocked();
+            lift_pm4_execute_packet(p,n+1);
+            lift_mutex_lock(&g_pm4_lock);
         }
     }
     pumping = 0;
+    lift_mutex_unlock(&g_pm4_lock);
 }
 int lift_pm4_batch_prepare(LiftPm4Batch *batch, uint64_t addr, uint32_t dwords) {
     if (!valid(addr, 4ull * dwords)) return -1;
     Job *j = calloc(1, sizeof *j);
-    if (!j) { printf("[pm4] cannot allocate queued submit\n"); return -1; }
+    if (!j) { fprintf(stderr, "[pm4] cannot allocate queued submit\n"); return -1; }
     j->depth = 1; j->frames[0] = (Frame){addr, dwords, 0};
     if (batch->tail) ((Job *)batch->tail)->next = j; else batch->head = j;
     batch->tail = j;
@@ -127,8 +141,10 @@ void lift_pm4_batch_commit_next(LiftPm4Batch *batch) {
     j->next = NULL;
     if (lift_render_note_pm4) lift_render_note_pm4(j->frames[0].addr, j->frames[0].count);   /* render job ring */
     lift_pm4_resume();
+    lift_mutex_lock(&g_pm4_lock);
     if (tail) tail->next = j; else head = j;
     tail = j;
+    lift_mutex_unlock(&g_pm4_lock);
     lift_pm4_resume();
 }
 int lift_pm4_enqueue(uint64_t addr, uint32_t dwords) {

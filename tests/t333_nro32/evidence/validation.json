@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "build": "c03d386dcad9416eaba5e50f66e1475c",
+  "nro_sha256": "5ee1c5df9288aad219542d216351ea1262a649dce9f67c5369ab7a48446cd0ca",
+  "elf_sha256": "82704393153de47caddf75ae3c173da31e6b5317849dc5edddb0bc09428b3107",
+  "library_sha256": "c0bda9833fc1f4ea5add47dcc2a66073550f6d2393ba46adec361b65d3ffb39f",
+  "isa_prohibited": 0,
+  "isa_observed_sme_sve": 25,
+  "changed_members": [
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__buffer_cache__buffer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+    "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+    "src__video_core__texture_cache__texture_cache.cpp.o"
+  ],
+  "coverage": "check_nro; run paths; ISA 0/25; vk_master_semaphore.cpp.o linked without ASSERT(!T249::recovering); 0 event=destroy; T32::Drain; M1 r.target; thresholds 1894/2150/2458 MiB; 1Hz preventive_drains/freed/waits/tex_image_bytes + VMA 0-2 + TextureCache + peaks; T276 absent; range/lifetime no writes"
+}

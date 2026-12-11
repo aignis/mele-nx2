@@ -1,0 +1,8 @@
+{
+  "Remote": "/me1/multicore-litmus.log",
+  "RemoteListing": "-rw-r--r-- 1 owner group 7081 Jan  1 00:00 multicore-litmus.log",
+  "RemoteSIZE": 7081,
+  "DownloadedBytes": 7081,
+  "SHA256": "d1b087d5d734fba19dfeda1285902733e405150835d7bcb7fd78a5bc4ccdb9b0",
+  "FTP_VERIFY": true
+}

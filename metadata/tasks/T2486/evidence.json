@@ -1,0 +1,60 @@
+{
+  "stage": "wait-path preparation; production unchanged",
+  "base": "caccffbe68a4249a0aebb2086961e86dd377da50",
+  "code": "594fe638b6699b7a7ce79ae0b38690ddd5e8c1b2",
+  "canonical": "out/t2486",
+  "files": {
+    "plain-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "plain-run.log": {
+      "bytes": 596,
+      "sha256": "821800f88a852746519216c30e47d2f08f8e154b2f76748d679b69156b8e9837"
+    },
+    "asan-ubsan-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "asan-ubsan-run.log": {
+      "bytes": 595,
+      "sha256": "79d3eaf09b2560671b1bce0bf8e7f21c3e0d6c369e9b00840e39941e32f1003d"
+    },
+    "tsan-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tsan-run.log": {
+      "bytes": 596,
+      "sha256": "4c6eeb8e9dfd2c104930d3248b614f5012b4aae52c195e485d90d678f79279a4"
+    },
+    "bank.json": {
+      "bytes": 2992,
+      "sha256": "8087ef993582c8370c50be9d0356b62f737b043306cf220830f7e857f3f4f9d2"
+    },
+    "bank.cpp": {
+      "bytes": 19837,
+      "sha256": "a27d4abd79a5206c8b8a6e1373cd7d5c87f31e2b385fe30f56618a3878534452"
+    }
+  },
+  "prior_evidence_commit": "c1a0a871a078c18e1fcfc58b33bd6fffba9040f4",
+  "prior_evidence_paths": [
+    "metadata/t2004/bank.json",
+    "metadata/t2004/worker-bank.json",
+    "metadata/t2040/bank.json"
+  ],
+  "findings": [
+    "Submission below bounds admits second owned batch while CP is busy",
+    "Present caller retains api_mutex during pending-ticket and CP-command idle waits",
+    "Invalidation caller retains api_mutex during SendCommand<true>; second API caller waits for api_mutex",
+    "Shutdown caller retains api_mutex while waiting pending ticket",
+    "submit_mutex is available to observer during each blocked API scenario"
+  ],
+  "limits": [
+    "Controlled PM4 body and adapted command container",
+    "Present prefix only: excludes output_buffer and telemetry tail",
+    "Shutdown prefix and first drain stages only: excludes Vulkan finish, persistence, abandonment and cache writer activity",
+    "No physical profile attribution, candidate, Switch object or THOR-2 measure",
+    "Await T2482 and T2484 before production modification"
+  ]
+}

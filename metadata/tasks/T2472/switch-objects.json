@@ -1,0 +1,28 @@
+{
+  "task": "T2472",
+  "objects": [
+    {
+      "label": "baseline",
+      "commit": "756caf45aedc76f2968a12c144303143a52cffb8",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2472/baseline-lift_threads.o",
+      "sha256": "9dd81b7bedb98fecc53e6e3c53a366368095479b069244ea223992b398c5814a",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2472/baseline.o.receipt.json",
+      "receipt_sha256": "11e06de372cd4fcce35bcaf8969566b67f3d87faa7464eaf2d2b4a8859d7bda0",
+      "headers": 19
+    },
+    {
+      "label": "candidate",
+      "commit": "8915d169e3c0c77e798979df79713625822e80a1",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2472/candidate-lift_threads.o",
+      "sha256": "e47f19a5af9f0f4b8a78eedd7a86409eb5019247d3f78f5c8c67de6636f2a759",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2472/candidate.o.receipt.json",
+      "receipt_sha256": "769ae45d56b764e5eadf651e81a9dead3ae6f206fe7eac789d2b2bd33da9281d",
+      "headers": 19
+    }
+  ],
+  "modified_objects": [
+    "lift_threads.o"
+  ],
+  "unchanged_headers": true,
+  "scope": "Only lift_threads.c changed; no NRO or link. Baseline compiled with identical flags and toolchain."
+}

@@ -1,0 +1,66 @@
+{
+  "task": "T2413",
+  "status": "PASS_ISA_ONLY_INCREMENTAL_FINAL_BINDING",
+  "NRO": "out/t2409-fp/FP32-ME1.nro",
+  "NRO_sha256": "81cbb02c7460071c480cec897844cb2164a841b61dac1989ca70fef1fcf97a22",
+  "artifacts": {
+    "linux.elf": "a0ec7dc7551f6e7d2977c6a5a28a64991606a0b918af59b8d767d80ecfdc4fc7",
+    "linux.map": "ba4d2d5af047f98e8bd7023af19e2ce4e2e78e4ebfa287207426782985a75715",
+    "switch-nx2.elf": "13e6965f1c05dbe38ccfb138249a84dddbbd7c1a15b3c24453c32426e55f65d0",
+    "FP32-ME1.nro": "81cbb02c7460071c480cec897844cb2164a841b61dac1989ca70fef1fcf97a22",
+    "switch.elf": "49b5575290670ee8acd7d81c3184b7bcca9f88680caeef12fe74e3cd4b5f4c7a",
+    "switch.map": "8fed9cb368aa7e7ab794b64ea0a387c4524a3799b433bd9e7e46f9e457fea83c"
+  },
+  "proof_sha256": {
+    "input-delta.json": "ef4bd19ea6ddc134cebfec2d8e670823323df8f7d0c0746610b4717633b00095",
+    "changed-input-binding.json": "08b260822ae33e4b9d8595e30769b9eba0aae97a73cf94bb02f9413e0d7d030c",
+    "nro-elf-binding.json": "c45d6f6812d99c369fe5bb55157e6abdffc39cff309294135cedf2c2936f1d93",
+    "segment-coverage.json": "85d2f773c20d28f0942c7f2127726dbb26e9bcb138327cf394460dc72f96d8bf",
+    "libgcc-final.json": "d04571b6fcd01919b74b48e70eba1859cf4a8d0788284027392c86abd2cf60b3",
+    "__arm_za_disable.dis": "fa4b68a4136b86aca10ea6f57c04fdb212eb6f7a15694f12eeb35298717f3259",
+    "__arm_tpidr2_save.dis": "2d157fe20e3499f7d0f54239b8ab5f56b974e92a2932d89c7e2fb6449fe38d60",
+    "guards.json": "aaf0199de958c75f5c6e8b9e6bf0206b52e79f5a7f9f328bc34664ca06aa7a43",
+    "binding-summary.json": "cc395294ccbadfd9fee55cdd75d0dafbb69ba3a38ae8c61e6bb871df292eda37",
+    "resolved-relocations.json": "3447bbadae3421059c916bc3ab2397e6bb6c91caa8bc978b7f2abda3d71dfa63"
+  },
+  "reference_ISA_sha256": "0230cebd11cd8ce102e591b25164f2d0c4cdf1a8b1643174e23f7db642be0a86",
+  "object_ISA_sha256": "df19a26d5994e7f03b401b74facbddf7d2fc56961a28ce9f84b732329c6310b7",
+  "ordered_LOAD_count": 556,
+  "unique_inputs": 553,
+  "reused_object_audits": 93,
+  "unchanged_inputs": 460,
+  "additional_changed_inputs": 0,
+  "resolved_executable_relocations": 187781,
+  "resolved_veneers": 7700,
+  "guards": {
+    "readonly_zero": true,
+    "address": "0x9682bc8",
+    "proofs": [
+      {
+        "symbol": "__arm_za_disable",
+        "entry": "0x8d56150",
+        "guard_address": "0x9682bc8",
+        "branch_to_ret": "0x8d5617c"
+      },
+      {
+        "symbol": "__arm_tpidr2_save",
+        "entry": "0x8d56180",
+        "guard_address": "0x9682bc8",
+        "branch_to_ret": "0x8d56204"
+      }
+    ]
+  },
+  "scripts": {
+    "bind.py": "1518d33166cac6dfea423a3dd4cd0d47d351f00c66546db3e2d8337fd70d4afe",
+    "guards.py": "9ec6fe9942ca75668b4d84a02cd2170e05cd5d9994b17d8159ac76c8e8428cd8",
+    "publish.py": "293e755cf850310990a274af006f2c7631057c8adce5c9427751786b9a038510",
+    "relocations.py": "52176842a800fce6f9c7cf9f274490c8b2a80327fbefe2a5f3fd22c92d4b4660"
+  },
+  "utc": "2026-12-03T10:17:13.545987+00:00",
+  "limits": [
+    "Inherited ISA policy and audits by exact hash; no repeated object scans",
+    "Resolved executable relocations checked for all 93 changed objects; unchanged inputs inherited from T2334",
+    "ISA and binding only; no semantic equivalence, source provenance, performance or Thor approval",
+    "Candidate artifacts untouched; no compiler or link invoked"
+  ]
+}

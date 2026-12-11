@@ -1,0 +1,12 @@
+{
+  "recipe.json": "dc30eefc192164904c6ec7907533d0ed13fbe3575d885ad94cbc44e3c13c1407",
+  "src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json": "2f892b998b0919fe2cf281a298598b6ad865868cc276613488b29f017cd49afd",
+  "src__video_core__renderer_vulkan__vk_scheduler.cpp.o.dependencies.json": "e002ccd8f68defcbee0377fbd15666437858decd4faf8b95c79524db22694d35",
+  "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json": "81f1ea88f00545044138e184e4788ce60d3988cfdb1f41ec6ad6b08a715a5379",
+  "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.dependencies.json": "dd05c0155f80d23a521e3382b17a176bf3fe033e5328a8076db809d8289d16df",
+  "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o.receipt.json": "93b2b0f5baafd37de1b4d40f12fd61865159d5993f24783b0ca82edf4aecef3b",
+  "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o.dependencies.json": "b651d857be19276229e7d585ae5c8b829360c8aea0719a0406843ce77bf5b237",
+  "objects.json": "623f51f0168ae7995843fd1d2a5c85c84f4e405d3798742810be4a61433577a7",
+  "verification.json": "f0f59ba097218ba59956b830f39d58cbaadfe6058382d38b84129c90eab34ad5",
+  "cleanup.json": "d962f20a698a87233b86ddc050a746d628cb4a8dc164d301db1acca5d3552fe8"
+}

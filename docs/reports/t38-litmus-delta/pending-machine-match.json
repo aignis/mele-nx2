@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "nro_sha256": "4d0e32daacd59d131dd95a129097bd36cc50dcc50e8ac917d94140daed3269e2",
+  "functions": {
+    "b2_publish-disassembly": {
+      "words": 27,
+      "sha256": "14598c9f949b92bb763f8d9557873adf338c0f06f60fca849d26a122f1d3125c"
+    },
+    "b2_read-disassembly": {
+      "words": 43,
+      "sha256": "d811bae2aeea9d4c932c38cba229f8306939fc6bdd5d4540a37bc426dca5a313"
+    },
+    "process_locked-disassembly": {
+      "words": 242,
+      "sha256": "1776649fcbd722d7c964826168de3a151b7d9bdf3d47d6b0c208994021019864"
+    },
+    "t38_store_q-disassembly": {
+      "words": 16,
+      "sha256": "523ff8b69af6dc01d0ebdba4da51fee2d4f22e4428bed2de573914422ecf5f2e"
+    },
+    "t38_b3_write-disassembly": {
+      "words": 54,
+      "sha256": "8abbe95796ad4cbbf6bedf226c488c0cd301a341282552aeb0bcc035bae26528"
+    },
+    "t38_store_byte-disassembly": {
+      "words": 16,
+      "sha256": "11ea6eb915006d60f92cfbfd2692c697758488de6e5d8ada0710922e535770b7"
+    },
+    "t38_b3_whole-disassembly": {
+      "words": 7,
+      "sha256": "27d248d44004960c033a90a22be3d2bc5529c8cd9f1cb9547144cf0f71a64f7b"
+    },
+    "t38_load_q-disassembly": {
+      "words": 17,
+      "sha256": "a4bbc2f52194631a2152d50c6ee7b6583734a772ad8f7f3a135b76d65ff8ffe7"
+    },
+    "t38_b3_flag-disassembly": {
+      "words": 8,
+      "sha256": "c078f318d911554743929f0b465875a042dd28041540a84a557e0a4a3b92ee60"
+    }
+  },
+  "tested_text_identical": true
+}

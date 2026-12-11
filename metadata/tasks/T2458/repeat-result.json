@@ -1,0 +1,478 @@
+{
+  "task": "T2458",
+  "status": "AUDIO_ACTIVE_GATE_NOT_MET",
+  "same_elf": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2457-combined-stress/thor-audio-active-stress.elf",
+    "sha256": "7dcd9c6a096dcbebb98b2ce6669204ad8941caff03d10ea7040b4e6216bf161d",
+    "bytes": 169005208
+  },
+  "audio_totals_before": {
+    "label": "before-arm",
+    "host_monotonic": 12801.4969921,
+    "lost": 42414,
+    "hits": [
+      0,
+      2,
+      0,
+      2,
+      19615,
+      22904,
+      2,
+      42519,
+      2,
+      0,
+      22904
+    ],
+    "count": 107950
+  },
+  "audio_totals_after": {
+    "label": "after-active",
+    "host_monotonic": 12829.2583034,
+    "lost": 42414,
+    "hits": [
+      0,
+      2,
+      0,
+      2,
+      19615,
+      22904,
+      2,
+      42519,
+      2,
+      0,
+      22904
+    ],
+    "count": 107950
+  },
+  "site_deltas": [
+    {
+      "pc": "0x5eb741",
+      "role": "publish",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "pc": "0x5eb7c7",
+      "role": "publish",
+      "before": 2,
+      "after": 2,
+      "delta": 0
+    },
+    {
+      "pc": "0x5eb8f2",
+      "role": "publish",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "pc": "0x5eba9e",
+      "role": "observe",
+      "before": 2,
+      "after": 2,
+      "delta": 0
+    },
+    {
+      "pc": "0x5ebb05",
+      "role": "observe",
+      "before": 19615,
+      "after": 19615,
+      "delta": 0
+    },
+    {
+      "pc": "0x5ebb56",
+      "role": "observe",
+      "before": 22904,
+      "after": 22904,
+      "delta": 0
+    },
+    {
+      "pc": "0x5eb948",
+      "role": "publish",
+      "before": 2,
+      "after": 2,
+      "delta": 0
+    },
+    {
+      "pc": "0x5ebae6",
+      "role": "observe",
+      "before": 42519,
+      "after": 42519,
+      "delta": 0
+    },
+    {
+      "pc": "0x5eb890",
+      "role": "publish",
+      "before": 2,
+      "after": 2,
+      "delta": 0
+    },
+    {
+      "pc": "0x5eb8de",
+      "role": "publish",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "pc": "0x5ebb1a",
+      "role": "observe",
+      "before": 22904,
+      "after": 22904,
+      "delta": 0
+    }
+  ],
+  "count_delta": 0,
+  "lost_delta": 0,
+  "retained_capacity": 65536,
+  "loss_total": 42414,
+  "frames": 684,
+  "ring_callbacks": 7033569,
+  "ring_enabled_all": true,
+  "abort_lines": [],
+  "phases": {
+    "left": {
+      "samples": 8,
+      "consumed_reads": 188,
+      "distance_between_samples": 0.20786104710788203,
+      "frames": 151,
+      "delta_hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "neutral-after-left": {
+      "samples": 8,
+      "consumed_reads": 182,
+      "distance_between_samples": 0.0,
+      "frames": 153,
+      "delta_hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "right": {
+      "samples": 8,
+      "consumed_reads": 192,
+      "distance_between_samples": 225.63715545848197,
+      "frames": 160,
+      "delta_hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "neutral-after-right": {
+      "samples": 3,
+      "consumed_reads": 91,
+      "distance_between_samples": 0.0,
+      "frames": 47,
+      "delta_hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "attempt": {
+    "task": "T2453",
+    "status": "FAIL_TYPED_CHECK",
+    "failure": "CalledProcessError(1, ['C:\\\\Users\\\\halco\\\\miniconda3\\\\python.exe', 'V:\\\\masseffect\\\\wt-e1-plan-runtime\\\\scripts\\\\t2458\\\\monitor.py'])",
+    "readings": [
+      {
+        "status": "PASS_TYPED_RESTORATION",
+        "pid": 27449,
+        "monotonic": 284389,
+        "world": "0x33e71040",
+        "base_package": "BIOA_PRO00",
+        "source": "0x2c76c8f0",
+        "map_field": 1088,
+        "logical_map": "MapNOR01",
+        "controller": "0x2ab530f0",
+        "pawn": "0x2e47e4a0",
+        "controller_pawn_offset": 1000,
+        "pawn_controller_offset": 1056,
+        "location_offset": 272,
+        "rotation_offset": 284,
+        "source_transform_offset": 1280,
+        "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+        "property_metadata_checked": true
+      }
+    ],
+    "stable_seconds": 0,
+    "binary": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2457-combined-stress/thor-audio-active-stress.elf",
+      "sha256": "7dcd9c6a096dcbebb98b2ce6669204ad8941caff03d10ea7040b4e6216bf161d",
+      "bytes": 169005208
+    },
+    "reader_sha256": "b12b3f923ab2e13c7d997a23d50fe2050a0476cd6764ca7a416105257fb21554",
+    "remote": "/data/local/tmp/me1-t1943-768ab1176f5f4cd2896d93eae79a2f69",
+    "pid": "27449",
+    "scope": "F4 stress ELF; corrected T2434 ring witness; initial saved-transform equality then active movement with reciprocal pawn/controller. See active-result.json. No performance, audio or clean-exit claim."
+  },
+  "thor_release": {
+    "status": "RELEASED",
+    "pid": "27449",
+    "utc": "2026-12-03T11:10:38.205573+00:00"
+  },
+  "limits": [
+    "All eleven independent total counters unchanged across active arm/window; no inference from old retained records. Active audio consumption not accredited; this does not prove all audio paths stopped.",
+    "Automatic active validator rejected left sample endpoints: 0.207861 units versus 1.0 minimum; preserved threshold and failure. Right displacement and frame/input progress observed. Previous complete route remains separately approved.",
+    "42,414 records lost before arm; same lost total afterward. No new audio records in observed window; no fresh quiescent trace because validator stopped before that step. Previous quiescent trace remains preserved.",
+    "Stop/restart, errors, close and unreached indirect calls remain limits under816; no further investigation or execution.",
+    "No ARM bank or THOR-2 repeated; same diagnostic ELF; no SD."
+  ],
+  "evidence": {
+    "game3\\thor-manifest.json": {
+      "bytes": 434819,
+      "sha256": "6b46364f9963b73c8d3feca548abe2fdd769ef4595fabc6b5e29291dc909c28d"
+    },
+    "game3\\symbols.json": {
+      "bytes": 193,
+      "sha256": "b3b70a1342112c6fa1fc198c4d9b484f7f03b4fa863aaf85f5a2245ecbdd1e4b"
+    },
+    "game3\\save-inventory.json": {
+      "bytes": 7324,
+      "sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234"
+    },
+    "game3\\heap-test.json": {
+      "bytes": 6255,
+      "sha256": "bcde40df9483306af7867ec1f8464850316fc6007bc7f11d445924537c0076fa"
+    },
+    "game3\\task-test.json": {
+      "bytes": 4959,
+      "sha256": "989989dea5087f515ee3288ffa553942187cb7869eb89b22d26926fa248045a3"
+    },
+    "game3\\launch.py": {
+      "bytes": 5870,
+      "sha256": "0767eba5aa50cf6a2bc908e72b267454ae394da24ae5a7206c17ceba264cab6f"
+    },
+    "game3\\run.py": {
+      "bytes": 4938,
+      "sha256": "a074c07f124bf777758233c5f836cbfa0b785ae2f08200f98f8bd2feb4599a09"
+    },
+    "game3\\collect.py": {
+      "bytes": 5921,
+      "sha256": "91374d87ed7cf55069a1d84e37378443c2a5e6c1e53ff3dea894f1c63dc487fe"
+    },
+    "game3\\semantic-adb.jsonl": {
+      "bytes": 14513,
+      "sha256": "00447b024ac23ca30a5a7b306de8791a65d97ed223ca3257da07b2d9172c42e5"
+    },
+    "game3\\monitor.started": {
+      "bytes": 32,
+      "sha256": "4d0aaf20bae7e1f9c77ad20dc07d2ca9324871238f536f3c05a3b9efd0d8c6f3"
+    },
+    "game3\\launch.stdout": {
+      "bytes": 53,
+      "sha256": "725730927b324f54cf9d7c966c1b0b3a83cd138a9c3dd24438a92db94be46a5a"
+    },
+    "game3\\launch.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game3\\adb.jsonl": {
+      "bytes": 15215,
+      "sha256": "da32b70ed737dd45321d5faaf1aca8e32e3cfb53a961876288a4aafe7ff38ce1"
+    },
+    "game3\\seed-proof.json": {
+      "bytes": 3118,
+      "sha256": "296162c6f740ae1a91d2b3cca214be84c1787c69623c77984200a4c7c806de83"
+    },
+    "game3\\run.sh": {
+      "bytes": 3818,
+      "sha256": "702b54243910460c84f04d0fa45475efd6a45f3b4541720ec0998ea86b45a76c"
+    },
+    "game3\\launch-manifest.json": {
+      "bytes": 434819,
+      "sha256": "6b46364f9963b73c8d3feca548abe2fdd769ef4595fabc6b5e29291dc909c28d"
+    },
+    "game3\\game-attempt.launched": {
+      "bytes": 60,
+      "sha256": "d7ede2c7a750574805deefa17af25c1c2296df7af404a207dcd62c81d8bca70d"
+    },
+    "game3\\readings.jsonl": {
+      "bytes": 930,
+      "sha256": "7873d24d6ff02a381429e92584479b26ce9435dd81b9d1e15b272aef78d025f6"
+    },
+    "game3\\audio-totals.jsonl": {
+      "bytes": 4514,
+      "sha256": "994867114df27c4ae85f20298d482735ba8f7f2c533034c805f9b8674a6f391f"
+    },
+    "game3\\active-snapshots.jsonl": {
+      "bytes": 23826,
+      "sha256": "433395b9c7a77c1dd770ad95599797f6d7510e760bb447cff94ea562fef93e53"
+    },
+    "game3\\collect.stdout": {
+      "bytes": 78,
+      "sha256": "4407fb7f98f553727157927f61fc860523adb6b47b77fc5ccb1e9059100b5039"
+    },
+    "game3\\collect.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game3\\startup-proof.json": {
+      "bytes": 436590,
+      "sha256": "934a4e2d9335ce59809d77896f89be44c768157b4a7eb37009c921e63c88658b"
+    },
+    "game3\\result.json": {
+      "bytes": 1520,
+      "sha256": "384c357a50c29d84c57f05ce16ce426378db9c8c83f32e71a70c9d9942d59c56"
+    },
+    "game3\\device\\runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game3\\device\\runner.pid": {
+      "bytes": 6,
+      "sha256": "67e3bd874f558e348360e6e1f0a78375be641aa302d03f2d1e3589e2fdd5980c"
+    },
+    "game3\\device\\guest.pid": {
+      "bytes": 6,
+      "sha256": "5494efb0b7a5286feadcce1530c27918e27831e868b25048102a984d534f8d8e"
+    },
+    "game3\\device\\returncode": {
+      "bytes": 4,
+      "sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff"
+    },
+    "game3\\device\\stop-reason": {
+      "bytes": 20,
+      "sha256": "b4547359b395bf7d2239f1daf42ac6a51b620f3ffdb6183f658a4c41327b239c"
+    },
+    "game3\\device\\runner.complete": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game3\\device\\start-utc": {
+      "bytes": 29,
+      "sha256": "503fca0f8061cc9478770a7b3ca31565e67e45bc05d5fc6ccb46f957d65fdefa"
+    },
+    "game3\\device\\end-utc": {
+      "bytes": 29,
+      "sha256": "013f9402a246fb46b7de84426f2dd0a1b32a59177b6f18054b42304f03ee1c3a"
+    },
+    "game3\\device\\startup.log.gz": {
+      "bytes": 3963034,
+      "sha256": "5f94db8e1294d5f7d51f225219ab15134711433f8f9773858027d32e145f4c84"
+    },
+    "game3\\device\\application-witness.jsonl": {
+      "bytes": 187263,
+      "sha256": "ec28dc693a4cfaea3082b8363082eeb3cc764849f63790fa2203a13f61f2a279"
+    },
+    "game3\\device\\trap-guard.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game3\\device\\t1984-state.jsonl": {
+      "bytes": 692527,
+      "sha256": "310d2d1a126ed41218a0079a905005da373b352971e596df2167f0e98a921b88"
+    },
+    "game3\\device\\active-pad.jsonl": {
+      "bytes": 10131,
+      "sha256": "6d20f696a5a4e29de96ab918428a82dfe8cd2c1a998ab7af4bdcf55b6cc91823"
+    },
+    "game3\\device\\world-witness.jsonl": {
+      "bytes": 651,
+      "sha256": "d2874ac56782306691f2f365407959df787d830f332f37689c79e1ba4cad89df"
+    },
+    "game3\\device\\savedata-after\\268435457\\M1.John00@01\\John00_01.ps4sav": {
+      "bytes": 1054,
+      "sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+    },
+    "game3\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\Launcher_Profile": {
+      "bytes": 122,
+      "sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b"
+    },
+    "game3\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\John00_AutoSave.ps4sav": {
+      "bytes": 1051,
+      "sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81"
+    },
+    "game3\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\TrilogyGamerProfile": {
+      "bytes": 129,
+      "sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6"
+    },
+    "game3\\device\\savedata-after\\268435457\\M1.GamerProfile\\GamerProfile.ps4sav": {
+      "bytes": 2629,
+      "sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e"
+    },
+    "game3\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162"
+    },
+    "game3\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game3\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6"
+    },
+    "game3\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game3\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6"
+    },
+    "game3\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game3\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d"
+    },
+    "game3\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game3\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd"
+    },
+    "game3\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    }
+  },
+  "disk_free_bytes": {
+    "C": 273076932608,
+    "V": 207190491136
+  }
+}

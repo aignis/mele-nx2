@@ -1,0 +1,80 @@
+{
+  "task": "T2821",
+  "status": "PASS_TARGETED",
+  "accepted_commit": "1322890a6d28708e1c55879b2825b3227c39711c",
+  "reference_commit": "729a4a71373aa24d4d194d273e5cb4d903f736be",
+  "guarded_candidate_commit": "be7021de38c89b1b61f670c0bdb1f9ef62f6cd2c",
+  "upstream": "676ea577a6b4c783d1543991050b37ef86a75609",
+  "requirement": "Ordered clipped mapped intervals equal original set intersection, including zero-size queries; callbacks hold lock and set remains unchanged.",
+  "bank": {
+    "status": "PASS",
+    "queries": 19200,
+    "literal_methods": true,
+    "boost_icl": true,
+    "sanitizers": [
+      "ASan",
+      "UBSan"
+    ],
+    "cases": [
+      "empty set",
+      "gaps",
+      "boundaries",
+      "clipped intervals",
+      "merged intervals",
+      "high addresses",
+      "callback order",
+      "lock lifetime",
+      "unchanged set"
+    ],
+    "zero_size_excluded": false
+  },
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu",
+    "--",
+    "python3",
+    "/mnt/v/masseffect/me1-sw2/out/t2821/reused_bank.py",
+    "/mnt/v/masseffect/me1-sw2/out/t2821/source",
+    "/mnt/v/masseffect/me1-sw2/out/t2821/bank"
+  ],
+  "header_sha256": "dab7433555d725b6cc8268739a03f006692441cff2f9c07031ef59f2dd3221f5",
+  "reference_header_sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08",
+  "bank_script_sha256": "7b4381f5d7b54a57bb4b440c09666ea87004ea797c9f8e55a5412862387d7bea",
+  "adapted_script_sha256": "fcba5b23bdfaad222f1babab5d5b0d5338a410cc90c3b0f0765e6d9f652ca258",
+  "adaptation": "Only reference Git loader replaced by frozen reference.h; fixtures and assertions unchanged.",
+  "accepted_method_equals_guarded_T2162": true,
+  "limits": [
+    "Extracted literal method with real Boost ICL; lock harness is a counter, not a concurrency test.",
+    "Existing seeded fixture domain only; no address-overflow guarantee.",
+    "No renderer integration, Vulkan, GPU, physical performance or complete 2.3 acceptance."
+  ],
+  "script_commit": "1c74c3f4e56348568a2e021578b3d16c90528ff5",
+  "branch": "entrega/2821-mapped-range-test",
+  "artifacts": {
+    "bank\\bank.cpp": "49555e83b51db5c538e83f9c62be302f24d722b50e0f331b35c86430312729d8",
+    "bank\\bank.json": "a521136676e349c57bfbd630b0dbb3097da139a5c5403e83e2f88f0feef9c388",
+    "bank\\run.log": "72020fae9ede38108377a51b100a92110b76a6c7c6f4b0a2d77b62143cd11b6b",
+    "launcher.log": "b5db6445df9f44d7b2fe33832084136cc036a21027c974a1c76070527a78aa9f"
+  },
+  "disk": {
+    "utc": "2026-12-04T00:31:23.744407+00:00",
+    "C_free": 255294697472,
+    "V_free": 167576076288
+  },
+  "integration_T2827": {
+    "source_commit": "c2bde7f50459421366fb43fc484ff366d13af348",
+    "base_commit": "3facb67ba940bf585389695a1163aba793f4137e",
+    "method": "path-limited delta; no source ancestry merged",
+    "included_paths": [
+      "metadata/tasks/T2821/receipt.json",
+      "scripts/t2821/test.py"
+    ],
+    "excluded_inherited_paths": [
+      "scripts/t2786",
+      "scripts/t2812",
+      "scripts/t1958/replay_objects.py"
+    ],
+    "scope": "Tools/tests and existing receipts only; runtime/renderer unchanged; no banks, build, link or FTP repeated."
+  }
+}

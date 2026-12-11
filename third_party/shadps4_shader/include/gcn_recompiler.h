@@ -56,6 +56,8 @@
 extern "C" {
 #endif
 
+const char *gcn_recompiler_build_id(void);
+
 #if defined(__GNUC__) || defined(__clang__)
 #define GCN_API __attribute__((visibility("default")))
 #else

@@ -1,0 +1,304 @@
+{
+  "task": "T2297",
+  "status": "PASS_INPUT_RECEPTION_THOR_COLLECTED_NORMANDY_NOT_PROVEN",
+  "source_delivery": "013c9cc9ee2e62457134c40fdc5221ad0af16a0b",
+  "manifest_path": "out/t2273-jump-metadata/delivery-manifest.json",
+  "manifest_sha256": "b3e96643427a8819a98bf4aa2d94249d563c6cdbf7381aa29d5b940f65c87c0b",
+  "generation_id": "34befb9ba05929b64178421fce2d036a985d1007511636225c39593c45b40ab3",
+  "generator": {
+    "commit": "42b08eee31bc14a1cd2df8155d0d7e81ca4c4423",
+    "remote_commit": "42b08eee31bc14a1cd2df8155d0d7e81ca4c4423",
+    "configuration": {
+      "PF_liveness": true,
+      "CF_OF_AF_conservative": true,
+      "saved_CFG_boundaries": true,
+      "context_helper": "_recomp_guest_context_v2",
+      "profiler": false
+    },
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\t2273-jump-metadata\\relift.exe",
+      "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_image.bin",
+      "V:\\masseffect\\me1-sw2\\out\\t2213-f3-corpus\\inputs",
+      "V:\\masseffect\\me1-sw2\\out\\t2273-jump-metadata\\emitted"
+    ],
+    "toolchain": {
+      "version": "go1.27.4",
+      "target": "windows/amd64",
+      "binary_sha256": "c94a052cd1191ba47d0b2043bb105b91a47231ae4910d6e482230690271e9054",
+      "vcs_modified": true,
+      "source_manifest_sha256": "067601d0e39ec67e2b15e0da2a3424f612c521c909d6de7ca10812ba7418e14e",
+      "source_manifest_scope": "Tracked Go sources and module files matched committed blobs at generation; see manifest; vcs.modified metadata remains explicit."
+    }
+  },
+  "transformations": [
+    {
+      "path": "tools/macho_asm_to_elf.py",
+      "commit": "313b2dcba34e3821af7ff26d60de3c92c2d5a004",
+      "sha256": "57fd5e89f6be6fd4aa4902756f886d7dc326ccc0b720e134c7744b827e8e104e",
+      "configuration": {
+        "convert_all_466": true
+      }
+    },
+    {
+      "path": "tools/rewrite_flagm2.py",
+      "commit": "313b2dcba34e3821af7ff26d60de3c92c2d5a004",
+      "sha256": "36e65f5de97c2a72247116f02aeecb24ffd5e558f9f26b4c5137d2377509d886",
+      "configuration": {
+        "entry_stats": true
+      }
+    },
+    {
+      "path": "scripts/t2273/tag_abi.py",
+      "commit": "313b2dcba34e3821af7ff26d60de3c92c2d5a004",
+      "sha256": "60947fc2b8694cf7e82429e45e533275c75369dc4b6986f8e9507b0441bf2dab",
+      "configuration": {
+        "numbered_only": true,
+        "preserved_by_source_object_hash": 196
+      }
+    },
+    {
+      "path": "scripts/t2256/preserve_note.py",
+      "commit": "16b402a153e82c3f5fe7ada44cf6508d82293b73",
+      "sha256": "9c30cc794f6b527d5cc0d01768ee44736762492eef50580670dd620b9f4af829",
+      "configuration": {
+        "synthetic_only": true,
+        "code_bytes_unchanged": true
+      }
+    },
+    {
+      "path": "tools/gen_dispatch_table.py",
+      "commit": "30adc4f25a39417047c45479f884ff15ecf10a5c",
+      "sha256": "8a4bcad3842b24d15da2dc5c3c91217dc5cb4b4beca8b48f12a4a34df6cf1101",
+      "configuration": {
+        "dispatch_all_466": true,
+        "entries": 75320
+      }
+    }
+  ],
+  "profiler": false,
+  "parity": true,
+  "targets": {
+    "switch": {
+      "objects": 466,
+      "support": 1,
+      "new_compile_receipts": 270,
+      "preserved_equivalent": 196
+    },
+    "thor": {
+      "objects": 466,
+      "support": 1,
+      "new_compile_receipts": 270,
+      "preserved_equivalent": 196
+    }
+  },
+  "CPU_ABI": "ME1CPU2:NZCV_OF:PF_AF_DF_HOST:X87_F64:MMX_SEPARATE:MXCSR_RC_FTZ:CTX832",
+  "preserved_source_equivalence": "196 prior objects retained only after exact new-source/object hash equivalence; T2249/T2256 origins remain explicit and prior failed corpus evidence is preserved.",
+  "fresh_Thor_ELF": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2273-jump-metadata/lift-host-thor-f3-t2273",
+    "sha256": "7d26caaae3b0a36f91a644b5f702deae7396467ca70a1c5e69a31c1a9079743c",
+    "bytes": 291500432
+  },
+  "gates": {
+    "source_inventory": "PASS466",
+    "unique_ABI2": "PASS466_each_target",
+    "fresh_Thor_link": "PASS_466_plus_dispatch",
+    "probe_rebase": "PASS_exact_guest_source_and_ELF_words",
+    "fresh_QEMU64": "PASS64_NATIVE_EQUIVALENCE",
+    "whole_harness_QEMU": "NOT_RUN",
+    "Thor_Normandy": "NOT_RUN_GATE_OPEN",
+    "Switch_composition": "E2_PENDING",
+    "console": "NOT_READY"
+  },
+  "pending": [
+    "Normandy not demonstrated: BIOA_PRO00 witness, MapNOR01 false and watchdog timeout; no new run launched",
+    "F3 trace-OFF runtime/context closure and generated support ABI matching; overlay source drift sinceT2262",
+    "Whole-harness emulator and new NRO/check_nro/global_gate/review/ISA/physical gates remain open"
+  ],
+  "diagnostic_changed": false,
+  "compiled": false,
+  "linked": false,
+  "Thor_launched": false,
+  "OFF_runtime_source_drift_since_T2262": [
+    "runtime/switch/source/lift_overlay.c"
+  ],
+  "OFF_runtime_policy": "Do not silently reuse objects against changed declared sources; finalize the source/configuration/CPU closure before F3 link.",
+  "additional_identity_checks": {
+    "generation_manifest_sha256": "34befb9ba05929b64178421fce2d036a985d1007511636225c39593c45b40ab3",
+    "generator_sources_sha256": "067601d0e39ec67e2b15e0da2a3424f612c521c909d6de7ca10812ba7418e14e",
+    "saved_dispatch_metadata": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2273-jump-metadata/inventory.json",
+      "sha256": "b3009c2b8cb2bf20801ada41478865594c417a03d323010fcb824fae871b4333",
+      "sites": 8300,
+      "fixture_blocks": 817
+    },
+    "prior_failure_preserved": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2256-f3-complete/qemu-failure.json",
+      "sha256": "a40612ab2fd7af572aae16f02b7510d6171b841fefc98f82c4e62abc5e9c95d7"
+    },
+    "existing_QEMU64_receipt_sha256": "a0cc64ae9c078b0a7aba96283edb32c5b39884db50e3c8345d5878ec6317d8d4"
+  },
+  "Thor_result": {
+    "proof": "out/t2273-jump-metadata/startup-proof.json",
+    "proof_sha256": "ece0c88e8d81dd144060cae4a38ed59364758fa06c1ebef08cf633a4894c2a12",
+    "returncode": "124",
+    "stop_reason": "watchdog_timeout",
+    "start_utc": "Wed Dec  2 22:46:56 UTC 2026",
+    "end_utc": "Wed Dec  2 23:01:57 UTC 2026",
+    "binary_sha256": "7d26caaae3b0a36f91a644b5f702deae7396467ca70a1c5e69a31c1a9079743c",
+    "log_gzip_bytes": 53286888,
+    "log_gzip_sha256": "1ffdaff75ed178ccfdf1e6132ed1a3543ff0b5499f07be4800c6926975acf44b",
+    "fatal_lines": 0,
+    "last_world": {
+      "eax": 1,
+      "guest_pc": "0xcb0f20",
+      "W": "0x34232aa0",
+      "valid": true,
+      "root_matches_MapNOR01": false,
+      "error": "ok",
+      "nodes": [
+        {
+          "object": "0x34232aa0",
+          "outer": "0x2ec1f380",
+          "id": 900614,
+          "number": 0,
+          "entry": "0x2586016",
+          "name": "TheWorld"
+        },
+        {
+          "object": "0x2ec1f380",
+          "outer": "0x0",
+          "id": 537295878,
+          "number": 0,
+          "entry": "0x10068c66",
+          "name": "BIOA_PRO00"
+        }
+      ]
+    },
+    "Normandy_PASS": false,
+    "originals_unchanged": true,
+    "relaunched": false
+  },
+  "T2291": "Still waiting for E1 registry-based diagnostic fix; independent from this F3 receipt",
+  "imported_blobs": [
+    {
+      "path": "scripts/t2249/build.py",
+      "sha256": "bdde943a3f6158e630bf5e3efa5969a8bb8a4bb9f3245731ce444713aba89278"
+    },
+    {
+      "path": "scripts/t2249/compose_thor.py",
+      "sha256": "d9d0b51148e674615520d6049ce643953aab619931b90ebceb7a4d64656fe9b9"
+    },
+    {
+      "path": "scripts/t2249/context_qemu.S",
+      "sha256": "75a10cbc62eefc05ef2fdcc4efd553a5f2d4f709d9fa651ef9c6971b45bd7d75"
+    },
+    {
+      "path": "scripts/t2249/context_qemu.c",
+      "sha256": "dd37aa985c38a02243716a45ed5c10f495738b2e556836a1fd9c827de7c3766a"
+    },
+    {
+      "path": "scripts/t2249/context_qemu.py",
+      "sha256": "d1615745c71844ad42cf1c533001c05351dba7a8e1031b011c1faa9b4d6a7122"
+    },
+    {
+      "path": "scripts/t2249/generate.py",
+      "sha256": "58b67355868de19e37f083c517675f9596e272c6f14c750e7fd133c593b3d7e8"
+    },
+    {
+      "path": "scripts/t2249/probes.py",
+      "sha256": "a93b77c1422f6bf2d165e46e8884d4b54d8c9f2ff6fba284632fd5a8edda2336"
+    },
+    {
+      "path": "scripts/t2249/summarize.py",
+      "sha256": "016ca4589869d7e4001db24e19a85f5eeef2eb2cfef94cd8a5d13831a332330b"
+    },
+    {
+      "path": "scripts/t2249/tag_abi.py",
+      "sha256": "3901a7a7070e464ec8217daaa085fd0881f6c219875d483fa634e31c38b1bbaa"
+    },
+    {
+      "path": "scripts/t2249/thor_objects.py",
+      "sha256": "1a7b6b6c1082ece635a028a874f5fb75b2c6bbdc9f53c2a63b190d3f9af5c2a8"
+    },
+    {
+      "path": "scripts/t2256/collect.py",
+      "sha256": "ffb84af43b6bf149ff8abae25fd68f1debf95c7d3fd8af726e2fff0ddb92f419"
+    },
+    {
+      "path": "scripts/t2256/compose_thor.py",
+      "sha256": "023161485b65899fb74b9a2cab2cdcadeb31206c939e85682f3c3f8c94901635"
+    },
+    {
+      "path": "scripts/t2256/finish_switch.py",
+      "sha256": "df8a99d680215f9de7b8bd71a88d0fdf885f3cb97e81d39e6a855033d1046a98"
+    },
+    {
+      "path": "scripts/t2256/package.py",
+      "sha256": "62460a8cb34c079a160cfc454d9a682aaae8d5793d3a1bed0cd9c6a22a0dcedb"
+    },
+    {
+      "path": "scripts/t2256/preserve_note.py",
+      "sha256": "9c30cc794f6b527d5cc0d01768ee44736762492eef50580670dd620b9f4af829"
+    },
+    {
+      "path": "scripts/t2256/qemu64.py",
+      "sha256": "6588270c152769328196e7158bbbdf885ae213ff9d21c5eeb6ba1b12e6af4ff9"
+    },
+    {
+      "path": "scripts/t2256/receipt.json",
+      "sha256": "e4476da30f335ac78598dfed61b8736767bbd7cc0435434fe37726d7fd4ddc38"
+    },
+    {
+      "path": "scripts/t2256/test_note.py",
+      "sha256": "4814a196f3edc806d7c986d258844d5478dd1a64688c62ece11a476c62f9226e"
+    },
+    {
+      "path": "scripts/t2256/thor_objects.py",
+      "sha256": "f2d39c2075766942de8d961248aae680935ff303d0bb88d95a2859b98dafe901"
+    },
+    {
+      "path": "scripts/t2273/build.py",
+      "sha256": "345aecdc9774d82562429403928961f32ed31651195892303bbe115a5ecbda75"
+    },
+    {
+      "path": "scripts/t2273/collect.py",
+      "sha256": "242b9e13dec50abc10552f5b2c4972a39a6ada4876929fc6c6813b42c5830219"
+    },
+    {
+      "path": "scripts/t2273/compile.py",
+      "sha256": "d0f167c2a985cb635fc89b9f8784463ff3d7c90107b23ee3e8d451e721c30900"
+    },
+    {
+      "path": "scripts/t2273/compose_thor.py",
+      "sha256": "44ba5e77c3fde22d2f01d127d52765ae557af002364777da55cda7acfa63f4c8"
+    },
+    {
+      "path": "scripts/t2273/generate.py",
+      "sha256": "548934b5a9b40107f762e7160cf16cebde9266fd2f5717ec776c8197ec27bdab"
+    },
+    {
+      "path": "scripts/t2273/inventory.py",
+      "sha256": "82725a796587414def825b7eaa088ef37ab9f318e17e8b3020f90d05d948c74b"
+    },
+    {
+      "path": "scripts/t2273/launch.py",
+      "sha256": "3a6f8b715cd347a16c2b7baec47d87550f6c1490e94d3a22d6547dc87f031012"
+    },
+    {
+      "path": "scripts/t2273/package.py",
+      "sha256": "774d48a09153efc41c4e1a3a003ddb26618433036f10623a1814e13a46976485"
+    },
+    {
+      "path": "scripts/t2273/qemu64.py",
+      "sha256": "1eae17b0f582da8869906c7011f54ffac79d2208ce4fb75a7641b1a5ddd9b63a"
+    },
+    {
+      "path": "scripts/t2273/tag_abi.py",
+      "sha256": "60947fc2b8694cf7e82429e45e533275c75369dc4b6986f8e9507b0441bf2dab"
+    },
+    {
+      "path": "scripts/t2273/thor_objects.py",
+      "sha256": "ccb9c5b988846fa2852ace2e3b6c411e9053778c3265e7d63f56e99bf932b25c"
+    }
+  ]
+}

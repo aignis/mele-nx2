@@ -1,0 +1,85 @@
+{
+  "task": "T2440",
+  "status": "PASS_ISA_ONLY_INCREMENTAL_FINAL_BINDING",
+  "NRO": "out/t2438-f4-switch/F4-ME1.nro",
+  "NRO_sha256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3",
+  "recipe_commit": "531b52970ff229b3c9e8795ae3b9def1cbf61469",
+  "recipes_blob_sha256": {
+    "scripts/t2437/bind.py": "9446da1131ff79db621270f8eb8cce2eff88c5eb8f7771570e3118425259250c",
+    "scripts/t2437/common.py": "7d2de80fc24b1373913e0447729cda3c0624218748b75bd4ba4b823ebdaa3c07",
+    "scripts/t2437/config.template.json": "6d0fb138e06812d0ec58cbcfda9ba0a73fb0f076d472b95267a4be6b1ce1d6e2",
+    "scripts/t2437/data_relocations.py": "1474da4dba625f8b7e9ee10644da9d9e2d9a3cf3d46cae4354eafae8daff8de0",
+    "scripts/t2437/guards.py": "299abcf20b2e86b5d5a86aef4c4cc3c163d63533cda03d14463d160f138a5dee",
+    "scripts/t2437/offline.py": "e8cbe60f8b7c3abd772835800568c92e0068490a27af8f2f9c2b957fd1d2272e",
+    "scripts/t2437/relocations.py": "e8d0cbb79629da11b1cdbb8d9d49d0b1c8c96308a5e99d08f66e6a4ad9c0c33e",
+    "scripts/t2440/bytes.py": "fdb0d5060b9dd5446e67f735e486b2bb5fdf04308bae5ae0c9487d0c4c644296",
+    "scripts/t2440/config.json": "bd85bb4b1738808db4c599860dc164f599d6c6237d67a9d7e503198f0f050b7a",
+    "scripts/t2440/publish.py": "ef56d029f07a17a74e613815718bc50b41497dcd3d2208da943f5892d4ae1d76",
+    "scripts/t2440/tls.py": "15de711f0cda3d8b72c605287252323956352ac90c78ecac4866a0c7fb41d6e1"
+  },
+  "evidence": "out/t2440-f4-final-isa",
+  "receipt_sha256": "bbda1d7426a43842b7b245535a183a6286edfd1fdfc94a4b9b2418157c8d4320",
+  "inputs": 553,
+  "changed_inputs": 464,
+  "relocations": 1083044,
+  "executable_relocations": 1007723,
+  "data_relocations": 75321,
+  "relocation_types": {
+    "283": 971984,
+    "282": 35255,
+    "275": 241,
+    "277": 241,
+    "549": 1,
+    "551": 1,
+    "257": 75320,
+    "261": 1
+  },
+  "resolved_veneers": 0,
+  "exact_unrelocated_executable_bytes": 100785064,
+  "relocated_executable_bytes": 4030892,
+  "dispatch_tls": {
+    "task": "T2431",
+    "status": "PASS_DISPATCH_TLS_FINAL_RESOLUTION_ONLY",
+    "elf_sha256": "94e877a6571f10aa45bb667b49e891744d24797d6f03f4cb731a81d26e20cd91",
+    "map_sha256": "2c13243dd2586517357c5d07c09667abae47a095eb749f07b749884f2fc8b36f",
+    "dispatch_sha256": "63c8e9f53fc45aabd8a6ffaefb19fe98c5f209c140258319a86f3b501f517290",
+    "lookup": "0x64bf840",
+    "tls_symbol": {
+      "info": 22,
+      "index": 23,
+      "value": 257616,
+      "size": 8
+    },
+    "tls_alignment": 16,
+    "tcb_bias": 16,
+    "expected_tprel": 257632,
+    "resolved_tprel": 257632,
+    "instructions": [
+      "0x9140f800",
+      "0x91398000"
+    ],
+    "helper": "0x6cbb638",
+    "helper_bytes": "60d03bd500fc40f9c0035fd6",
+    "selected_archive": "/opt/devkitpro/libounce/lib/libounce.a",
+    "selected_archive_sha256": "d61f7706841512fef961010114b56d226a0ac2d2a6c12287d2d65ddee929bd71",
+    "selected_member_sha256": "dba20e143b50f9d4f1e46e038e2fcab81f2e82ecb7d2bef98d6a410e36e91cda",
+    "global_approval": false,
+    "limits": [
+      "Only dispatch TLS pair and helper resolution",
+      "Map/member and exact bytes checked; no game execution or runtime TLS allocation proof",
+      "Remaining final ISA/NRO/provenance gates not replaced"
+    ]
+  },
+  "T2431_commit": "dcfad71e177f64a55b2804869c522dcfbef0d42a",
+  "T2431_receipt_sha256": "263fabd519ee5805c6f498b94588daf9bc3b77794f7bd14be751f4715fead720",
+  "limits": [
+    "ISA binding only; inherited source-to-object provenance gaps unchanged",
+    "No game execution, physical weak-memory proof or performance acceptance",
+    "Single-review and Thor gates remain separate"
+  ],
+  "space_free_bytes": {
+    "C": 277893402624,
+    "V": 207898542080
+  },
+  "utc": "2026-12-03T10:43:14.164581+00:00"
+}

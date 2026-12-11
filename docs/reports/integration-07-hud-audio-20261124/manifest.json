@@ -1,0 +1,39 @@
+{
+  "base_library": {
+    "path": "/home/icasula/e2-cache-plus-dirty/dist/libshadps4_videocore_sw2.a",
+    "bytes": 155076460,
+    "sha256": "2db51a9f57fc1b7d034204c097570b445649a136d223e883e070fbdb5ba40deb"
+  },
+  "linked_library": {
+    "path": "/home/icasula/e2-integration-07-hud-audio/build-07-aux/libshadps4_videocore_sw2.a",
+    "bytes": 155086402,
+    "sha256": "b95588b3ffcdd8a85c671568493d4c92bf4fc21a6451d14e4163d304068b5d70"
+  },
+  "backend_object": {
+    "path": "/home/icasula/e2-integration-07-hud-audio/build-07-aux/backend.cpp.o",
+    "bytes": 311144,
+    "sha256": "12c46026ba4f39a031b4e54f4f729cee8d49b826a1ecb463628d1ec905afc628"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-integration-07-hud-audio/runtime/switch/build-07-ME1-videocore-hud-audio/07-ME1-videocore-hud-audio-nx2.elf",
+    "bytes": 362320792,
+    "sha256": "2fc3d76857d4d939ecfd8e66a5d7b704aa86372dcb8b7e732be009dbd9fc2ca4"
+  },
+  "map": {
+    "path": "/home/icasula/e2-integration-07-hud-audio/runtime/switch/build-07-ME1-videocore-hud-audio/07-ME1-videocore-hud-audio.map",
+    "bytes": 26984123,
+    "sha256": "cafec4fe196be625a446d6a88ca519efdc9d7dfaecb15eda8513709c9f56c064"
+  },
+  "nro": {
+    "path": "/home/icasula/e2-integration-07-hud-audio/dist/07-ME1-videocore-hud-audio.nro",
+    "bytes": 179593272,
+    "sha256": "f80ff3c75184a51f2ebd2c9d738c322b778f46efa3cc4b15b3289f8fc2e170a0",
+    "destination": "/mnt/v/masseffect/me1-sw2/dist/07-ME1-videocore-hud-audio.nro"
+  },
+  "commits": {
+    "base": "1227c8e790a847cee439e9d31a9dfeacd9105892",
+    "hud": "5cee2930360ff22775dd69d9f8d023ed661d0846",
+    "audio": "50cb9f168b5cb320cf14501e4be9443cbbbe356c",
+    "merge": "89c3fc5e20622cc24c996f6d268563ba9ac47b16"
+  }
+}

@@ -1,0 +1,1 @@
+test2: /home/icasula/e1-b5-review-regressions-20261124-r3/before/test2.cpp:6: auto main()::(anonymous class)::operator()() const: Assertion `b.ranges[i].end-b.ranges[i].begin==4' failed.

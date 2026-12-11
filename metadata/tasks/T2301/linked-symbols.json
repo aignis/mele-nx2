@@ -1,0 +1,14 @@
+{
+  "threadCreate": "T",
+  "threadClose": "T",
+  "__wrap_threadCreate": "T",
+  "__wrap_threadClose": "T",
+  "t2217_trace_arm": "T",
+  "t2217_trace_stop": "T",
+  "t2217_trace_status": "T",
+  "t2217_trace_read": "T",
+  "lift_trace_capture_init": "T",
+  "lift_trace_capture_step": "T",
+  "lift_trace_capture_action": "T",
+  "lift_heap_dispatch": "T"
+}

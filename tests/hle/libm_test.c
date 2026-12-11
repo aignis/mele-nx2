@@ -2,22 +2,22 @@
  *   clang -std=c11 -O1 tests/hle/libm_test.c runtime/bare/libm_shims.c -o out/libm_test.exe */
 #include <math.h>
 #include <stdint.h>
+#include "../../runtime/bare/hle_call.h"
 #include <stdio.h>
 #include <string.h>
 
 uint8_t guest[1 << 20];
-uint64_t shim_fret_bits, shim_fret_set;
-int me1_math_dispatch(const char *name, const uint64_t *a, uint64_t *ret, uint64_t gsize);
 
 static int fails, checks;
 static double call1(const char *n, double x, double y) {
     uint64_t a[40] = {0}, ret;
+    LiftHleResult result={0};
     memcpy(&a[22], &x, 8);
     memcpy(&a[24], &y, 8);
-    shim_fret_set = 0;
-    me1_math_dispatch(n, a, &ret, sizeof guest);
+    result.fp_set = 0;
+    me1_math_dispatch_frame(n, a, &ret, sizeof guest, &result);
     double r;
-    memcpy(&r, &shim_fret_bits, 8);
+    memcpy(&r, &result.fp_bits, 8);
     return r;
 }
 static void cmp(const char *n, double x, double y, double got, double want) {
@@ -29,6 +29,7 @@ static void cmp(const char *n, double x, double y, double got, double want) {
     }
 }
 int main(void) {
+    LiftHleResult result={0};
     const double xs[] = {0, 1e-9, 0.1, 0.5, 0.7853981, 1, 1.5707963, 2, 3, 3.14159265, 10, 100, -0.3, -2.5, 1000.25, 12345.678};
     for (unsigned i = 0; i < sizeof xs / sizeof xs[0]; i++) {
         double x = xs[i];
@@ -51,10 +52,11 @@ int main(void) {
     /* float variant: result in the low 32 bits */
     {
         uint64_t a[40] = {0}, ret;
+    LiftHleResult result={0};
         float f = 0.5f, out;
         memcpy(&a[22], &f, 4);
-        me1_math_dispatch("sinf", a, &ret, sizeof guest);
-        memcpy(&out, &shim_fret_bits, 4);
+        me1_math_dispatch_frame("sinf", a, &ret, sizeof guest, &result);
+        memcpy(&out, &result.fp_bits, 4);
         checks++;
         if (fabsf(out - sinf(0.5f)) > 1e-7f) { printf("FAIL sinf got %g\n", out); fails++; }
     }
@@ -63,9 +65,10 @@ int main(void) {
         const char *s = "  -12.5e2xyz";
         memcpy(guest + 100, s, strlen(s) + 1);
         uint64_t a[40] = {0}, ret;
+    LiftHleResult result={0};
         a[5] = 100; a[4] = 200;
-        me1_math_dispatch("strtod", a, &ret, sizeof guest);
-        double r; memcpy(&r, &shim_fret_bits, 8);
+        me1_math_dispatch_frame("strtod", a, &ret, sizeof guest, &result);
+        double r; memcpy(&r, &result.fp_bits, 8);
         uint64_t end; memcpy(&end, guest + 200, 8);
         checks++;
         if (r != -1250.0 || end != 100 + 9) { printf("FAIL strtod got %g end %llu\n", r, (unsigned long long)end); fails++; }

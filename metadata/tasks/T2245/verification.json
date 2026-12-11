@@ -1,0 +1,501 @@
+{
+  "task": "T2245",
+  "status": "BLOCKED_FUNCTIONAL_CONTROLLER_AND_ABI2_EXPORT_ABSENT",
+  "integration_start": "a89c8adc08f134cf26a97b8b61d22ecefbb2cc88",
+  "E1_final_increment": "2ad29dce90a50146527085e41209c3dc1370f737",
+  "E1_source_tree": "79a44e09418c483892ce116a40cbee6a051caa92",
+  "integration_source_tree": "79a44e09418c483892ce116a40cbee6a051caa92",
+  "all_E1_runtime_sources_incorporated": true,
+  "runtime_files_checked": 109,
+  "runtime_API_consumers": [],
+  "potential_sync_consumer_paths": [
+    "runtime/switch/source/lift_equeue.c",
+    "runtime/switch/source/lift_heap.c",
+    "runtime/switch/source/lift_heap_core.h",
+    "runtime/switch/source/lift_hle_io.c",
+    "runtime/switch/source/lift_hle_route.h",
+    "runtime/switch/source/lift_nro_io.c",
+    "runtime/switch/source/lift_pm4_queue.c",
+    "runtime/switch/source/lift_render_job.c",
+    "runtime/switch/source/lift_sync.c",
+    "runtime/switch/source/lift_sync.h",
+    "runtime/switch/source/lift_threads.c",
+    "runtime/switch/source/lift_videocore_bridge.c",
+    "runtime/switch/source/lift_videoout.c",
+    "runtime/switch/source/sw_libc_shims125.c"
+  ],
+  "scope": "Source readiness only; candidate cannot capture with these sources. No uniform rebuild or new compile provenance claimed.",
+  "missing_functionality": [
+    {
+      "owner": "E1",
+      "component": "Explicit capture controller",
+      "required": "Validated activation/run identity and bounded duration; single-controller Arm/Stop, visible functional self-check/status and stable-scene arm, immediate and final thread CPU snapshots."
+    },
+    {
+      "owner": "E1",
+      "component": "ABI2 observer and persistence",
+      "required": "Dedicated consumer outside game/render locks; Read at consumed cursor, private copies before SD IO; Stop and seal/inflight polling, final drain, persisted event count/losses/IO state and completeness envelope."
+    },
+    {
+      "owner": "E1",
+      "component": "Integration with existing run/SD infrastructure",
+      "required": "Connect existing lift_nro_io run identity/path reservation to ABI2 events and capture envelope; existing old .trace writer is not evidence of ABI2 export."
+    }
+  ],
+  "existing_functionality": [
+    "Hooks, lifecycle and shared sink present in integration; no additional delivery needed for those sources.",
+    "Renderer exports ABI2 controls; existing SD run reservation/log infrastructure exists but no runtime control/reader calls are present."
+  ],
+  "pending_after_code": [
+    "Rebuild every actual LiftMutex/LiftCond consumer with LIFT_RUNTIME_TRACE=1; archive membership alone is not uniform layout or provenance.",
+    "Generate compile_with_receipt receipts, including new wrapper whose targeted receipt omitted source hash.",
+    "Retain T2234 renderer archive and F2 corpus hashes, add both thread wrap flags and verify final linked map.",
+    "Only complete candidate then QEMU/check_nro, followed by T2229 review and ISA parallel."
+  ],
+  "reused_evidence": [
+    "metadata/tasks/T2234/receipt.json",
+    "metadata/tasks/T2244/verification.json"
+  ],
+  "compiled": false,
+  "linked": false,
+  "tests_repeated": false,
+  "capture_accepted": false,
+  "source_manifest": [
+    {
+      "path": "runtime/switch/source/crash_report.c",
+      "sha256": "d63ca3db79609843d2c6f0da0dbebaa6fb785fb8ee0b4a307a4c13b28cfb4b71"
+    },
+    {
+      "path": "runtime/switch/source/io_probe.c",
+      "sha256": "944cc6b66fb654bdee84b4661fdb75a5b62c3223865ebc6cf60e26253997be60"
+    },
+    {
+      "path": "runtime/switch/source/jit.c",
+      "sha256": "bc6bd4563467e4bb13e12d96614db8bd33f94677802f384cb502ef1eb146c80b"
+    },
+    {
+      "path": "runtime/switch/source/lift_2c0.c",
+      "sha256": "b832641ab51e2e8bdd8e3f033d5de82d37136ae316ae4a9dadbcde2c69fb48f1"
+    },
+    {
+      "path": "runtime/switch/source/lift_2c0.h",
+      "sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890"
+    },
+    {
+      "path": "runtime/switch/source/lift_abnormal_exit.h",
+      "sha256": "bec76224361d180f8fbfb572e05d016b362be613d1a1989157dfe3e23a418012"
+    },
+    {
+      "path": "runtime/switch/source/lift_abort_context.h",
+      "sha256": "bd9ccb545635a0bc2123ee4119f292101270b099bab9f7c13350add292d815b6"
+    },
+    {
+      "path": "runtime/switch/source/lift_affinity_policy.h",
+      "sha256": "b88c601f75cde0028847cab7694ae5ab8be4b3af55cc0d1974d2c74d8c3fbb97"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio3d.cpp",
+      "sha256": "d80960c8c5126b5e22b7d8aac1a5d577cff9c759bfdd3d5c09636c273994c042"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio3d.h",
+      "sha256": "dea691c3a45ef0596e6ec3543e72a4ac7c56f7cd99da9d73554d9865f7328f8f"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio3d_error.h",
+      "sha256": "7f21d2bb477ee83544a35d66706146b46a37c7491c6dd25e430281d3bdf275b7"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio3d_types.h",
+      "sha256": "2dedf8864eb8fb2e41de81228f6bf107aa44df906e741be6ffa2ec10a9b5289e"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio3d_upstream.h",
+      "sha256": "99b796b2c48a91f1e4fabcb367ac278b68864ba48e497cd2d48892d729822695"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_cadence.h",
+      "sha256": "54dbc704bea901742a2fd8ace151f0445c7bd1ca9cacdc96561a6dd0132690d6"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_core.c",
+      "sha256": "7b36eb824c380ba48283d84ec13797ac9f4f57e69526b74f2dac85a12c579e82"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_core.h",
+      "sha256": "d86efc35fcecd642229fd7af70b8586a73971060141a61058bcbd90421f115c7"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_diag.c",
+      "sha256": "2dd215a289918bf3a413268201dd213584f51c17bc56b5a1878aeb43155fa132"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_diag.h",
+      "sha256": "6b8ea3158ea02cafe4c7b7b1ee02ef626d7df479a3204a6d0458bd91d15d42bd"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_session.c",
+      "sha256": "655396a358476d982c3229d8c9033a1cd5d6b1e5e5bd3fcd4975966e978436a1"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_sw2.c",
+      "sha256": "a39b5add4ce1510b83f31264f14851265638c7151ecf17798db7c66d8cc7c29a"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_sw2.h",
+      "sha256": "d0f2b9b092c2d93883a7031219d0d16507231bb0f8e17bf627d890ab245b7b6b"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_timing.h",
+      "sha256": "acb211d63c0ba0b0d865521261e5c0fb1337c55401889df5ec2ab87d7945c987"
+    },
+    {
+      "path": "runtime/switch/source/lift_ceiling.c",
+      "sha256": "9160ece65ea338c790f233747834b33177e9ad245ec564fbd5d21c92a9a7ab26"
+    },
+    {
+      "path": "runtime/switch/source/lift_ceiling.h",
+      "sha256": "cd2a697a7942d3920309e759efd6de628dd820911f0c4cfa58221ce42dcdf4e7"
+    },
+    {
+      "path": "runtime/switch/source/lift_cpu_fault.c",
+      "sha256": "613e93bfe2d7adc44c82467e8f885437c352234221d0770d0f7b6116a42166d8"
+    },
+    {
+      "path": "runtime/switch/source/lift_cpu_fault.h",
+      "sha256": "9f04a97adae53a4ee350343a6486673147660e3aac84ad052a66156a4333a5be"
+    },
+    {
+      "path": "runtime/switch/source/lift_diag.h",
+      "sha256": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc"
+    },
+    {
+      "path": "runtime/switch/source/lift_dispatch.c",
+      "sha256": "0fe46dd2551e66697ae22c0b76fc98d7d8d9063af16e6f98088a73a74c0a2fd1"
+    },
+    {
+      "path": "runtime/switch/source/lift_equeue.c",
+      "sha256": "156e20b106b302fb907c6fa9fc456c242e09ab5b56538b0554965e5964747319"
+    },
+    {
+      "path": "runtime/switch/source/lift_exit_chord.h",
+      "sha256": "a3367bc106d43e548edf4a4b054fe011203f17d9a12184aee5e2f6538c391b78"
+    },
+    {
+      "path": "runtime/switch/source/lift_fast_libc.c",
+      "sha256": "be9f5d35c71be1856593273cd7c9f12475531bb4b1ab98244d663e2bb80c9c66"
+    },
+    {
+      "path": "runtime/switch/source/lift_fixed720.h",
+      "sha256": "93e8a18fca2cb37e1e5e0713f3a936c75f3afc1cb288f30dc2a78b1d28e1fdc6"
+    },
+    {
+      "path": "runtime/switch/source/lift_fixed720_decode.h",
+      "sha256": "3f066c42ecc7f8ba6c037c4cc527784a65059ff146f08ee4c0306ccdbdf8c9ea"
+    },
+    {
+      "path": "runtime/switch/source/lift_fs_guard.c",
+      "sha256": "21a963280534688a05f31f785448c215f922e358e00fc73cfd1a313e50a5fc53"
+    },
+    {
+      "path": "runtime/switch/source/lift_gfx.c",
+      "sha256": "bd8757ca7563d74c5e841a16e376f0e30d238c3037233487272b940769068317"
+    },
+    {
+      "path": "runtime/switch/source/lift_guest_arena.c",
+      "sha256": "6246c8d33472d50ff5f0a77b8e7ceba435eb2302f949d324f8ccd7c779f81c67"
+    },
+    {
+      "path": "runtime/switch/source/lift_guest_arena.h",
+      "sha256": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac"
+    },
+    {
+      "path": "runtime/switch/source/lift_heap.c",
+      "sha256": "ab01c97ad9f03e4a43d51f1eea3c3a412cf3626481777374d9aaa8529b63ef01"
+    },
+    {
+      "path": "runtime/switch/source/lift_heap_core.c",
+      "sha256": "aae75017d716715d91bf63952c02ed8401b7d05a6190bd4197391f13691e00dd"
+    },
+    {
+      "path": "runtime/switch/source/lift_heap_core.h",
+      "sha256": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c"
+    },
+    {
+      "path": "runtime/switch/source/lift_hle_io.c",
+      "sha256": "a7d2924c1694b1bab9329beb45b79ddf39f9befbeb0876cccc741a74c46fe2f2"
+    },
+    {
+      "path": "runtime/switch/source/lift_hle_io.h",
+      "sha256": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f"
+    },
+    {
+      "path": "runtime/switch/source/lift_hle_observer.h",
+      "sha256": "0e164bbc40d99f41e0092f3a6d1e5e3f6d63eeac7d6902cea9f6b04ac3e2e56e"
+    },
+    {
+      "path": "runtime/switch/source/lift_hle_observer_impl.h",
+      "sha256": "181cafbcdf8135234b28f740658afd5fed7200a8deeca3f3bcffa661b9fe884a"
+    },
+    {
+      "path": "runtime/switch/source/lift_hle_oodle.c",
+      "sha256": "c84036c13b85ff35779d6fa981bf85b654d1fb2f8733d5dd3432aed021c986c3"
+    },
+    {
+      "path": "runtime/switch/source/lift_hle_platform.c",
+      "sha256": "908c158d9a6dac4a59d9221b29a766b6d769a630e02d57b82783cbe0c462e7a9"
+    },
+    {
+      "path": "runtime/switch/source/lift_hle_route.h",
+      "sha256": "f699ecd93061efca61e7387c9ab44348f2083f825ad9352c4acae8c9d428d50c"
+    },
+    {
+      "path": "runtime/switch/source/lift_job_memory.c",
+      "sha256": "dfc0c41a1316a6f23cd895358b9a9c0cf95c54b51057b322905b46f2119853c9"
+    },
+    {
+      "path": "runtime/switch/source/lift_job_memory.h",
+      "sha256": "d52358ae573c042c43c2a8a88bc15d68a478b13f5a0056af52ec9e6c590f0e6b"
+    },
+    {
+      "path": "runtime/switch/source/lift_log_paths.c",
+      "sha256": "c7cc724942e137201caff355323db70020e8638e3a79232c696ba71072828921"
+    },
+    {
+      "path": "runtime/switch/source/lift_nro_io.c",
+      "sha256": "e7bc3379869d9b3cae87e29470f8f81fb4919ec7aa4285d13ed29d9807008b1f"
+    },
+    {
+      "path": "runtime/switch/source/lift_overlay.c",
+      "sha256": "5750f3b5ed8adb0d0bad38cfdbf27f04da0ac9086b651ebc7045a63f58721580"
+    },
+    {
+      "path": "runtime/switch/source/lift_overlay.h",
+      "sha256": "05a0d4f3fafad3d1d831ade5dbbe4170ba086b0e24e54928597f0a4cc1cb0c3b"
+    },
+    {
+      "path": "runtime/switch/source/lift_perf.c",
+      "sha256": "dcd5086ea80fc6256b8ddcd69926938586d60afbc8cc8ad49b7869e5c9ee198a"
+    },
+    {
+      "path": "runtime/switch/source/lift_placeholders.c",
+      "sha256": "1e0412c73158d569f1f75bd0eed0ef9fa871c94c6380550963664c05d768e28c"
+    },
+    {
+      "path": "runtime/switch/source/lift_pm4_queue.c",
+      "sha256": "624c6fa28f0d4686953d71afe54d54401a0f80dfaaa6eb1c7c5e217c83605084"
+    },
+    {
+      "path": "runtime/switch/source/lift_pm4_queue.h",
+      "sha256": "1aa68bc7e8c09612570cb48c22ee67a120369fe11f95b7338097186c4c160160"
+    },
+    {
+      "path": "runtime/switch/source/lift_probe.c",
+      "sha256": "891d682ba7bcf5bb851d99b0b9a8297b4e841dcb95035760bf34e83ab6b95795"
+    },
+    {
+      "path": "runtime/switch/source/lift_profile_integration.c",
+      "sha256": "6e4e9f3514e32a13883d91dddd7b654fb95de245ea13d8dfee7d1da330a1f469"
+    },
+    {
+      "path": "runtime/switch/source/lift_render_job.c",
+      "sha256": "67b2cc45e5154f8619b18710794c4ca46372e062ba793a2f2077d3cdb18e858f"
+    },
+    {
+      "path": "runtime/switch/source/lift_render_job.h",
+      "sha256": "6cb3087ed61cd308dd613044a8c89e6683203198470d850a326e6c5155f70883"
+    },
+    {
+      "path": "runtime/switch/source/lift_rumble.c",
+      "sha256": "0210e026d22fc0e37af77999a4f284fd559cf297903fb0829a269aaf559265cf"
+    },
+    {
+      "path": "runtime/switch/source/lift_rumble.h",
+      "sha256": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329"
+    },
+    {
+      "path": "runtime/switch/source/lift_rumble_hid.c",
+      "sha256": "f0bf84c49a75c58511b8f1605926a341614c721a6e23f75bbff168d8a94fedcb"
+    },
+    {
+      "path": "runtime/switch/source/lift_runtime_trace.h",
+      "sha256": "7cba6ffdc56f444d28003c0d1232f4bad6832d5521fc9c5eb588da5c259a7820"
+    },
+    {
+      "path": "runtime/switch/source/lift_runtime_trace_sink.cpp",
+      "sha256": "6e99ad2d6e9def1768392f641e92e62035bc794c5ec3624afad455e36da99a17"
+    },
+    {
+      "path": "runtime/switch/source/lift_runtime_trace_thread_wrap.c",
+      "sha256": "0ce39955feaaae55a68b2868b370f82b8dcc2bc8e9ccba7c0ff1cc962d3de899"
+    },
+    {
+      "path": "runtime/switch/source/lift_service_owner.h",
+      "sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+    },
+    {
+      "path": "runtime/switch/source/lift_session.c",
+      "sha256": "0ad9174d7871e66a172aabf5bea44a8db19c081a061c806bf5441884246b85b8"
+    },
+    {
+      "path": "runtime/switch/source/lift_session.h",
+      "sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+    },
+    {
+      "path": "runtime/switch/source/lift_sync.c",
+      "sha256": "a798ce25c31c224c53c052cb448c0eadce220dfc8e9b4213fa32abbb058ca77b"
+    },
+    {
+      "path": "runtime/switch/source/lift_sync.h",
+      "sha256": "d635b61f50a6b8818b1f26429fc9f68c3983b911e1c24ae270081971a88df423"
+    },
+    {
+      "path": "runtime/switch/source/lift_t633_queue.h",
+      "sha256": "400817fcad4acf1571c6c3d8ab3ccae2781b2c5c7793a0dffba0b458517c1a0e"
+    },
+    {
+      "path": "runtime/switch/source/lift_terminal_exit.c",
+      "sha256": "6ea38781232299a1b3e4d0ad8afc035863c8e92a5781bd6b6bc8fc36bc76dbc0"
+    },
+    {
+      "path": "runtime/switch/source/lift_terminal_record.c",
+      "sha256": "2f8aaac946a115e8ade83fce63568fe00c7aa12da4e365117734349e8de89190"
+    },
+    {
+      "path": "runtime/switch/source/lift_terminal_runtime.h",
+      "sha256": "5e8afe1e8dde9a6a9a5506abbb090877068b309275eb1c5b95e346ad5fc8926b"
+    },
+    {
+      "path": "runtime/switch/source/lift_thread_cpu_fmt.h",
+      "sha256": "7dca8da127898539a7a9fcd98666b72f2c93469b795677b268c8ac2f4a767136"
+    },
+    {
+      "path": "runtime/switch/source/lift_thread_state.h",
+      "sha256": "0e4cada7173da416ac96958dfbbbe04a2cb52ce6a5d2c4afb4acf29749b90a2c"
+    },
+    {
+      "path": "runtime/switch/source/lift_threads.c",
+      "sha256": "a34d4846c3474d42cf6e0ae73d96078b6c6734cdce3e77b3a36b42f7b78f8975"
+    },
+    {
+      "path": "runtime/switch/source/lift_trace_ring.h",
+      "sha256": "d764fe3468d53c794aacc9c9e2630809eae17fc4ca72820d788fbd671309df30"
+    },
+    {
+      "path": "runtime/switch/source/lift_trace_stats.h",
+      "sha256": "515d1dcc4cea923cf331c0d255cafcb058844ce28634bc4834f92111add659df"
+    },
+    {
+      "path": "runtime/switch/source/lift_vc_mock.c",
+      "sha256": "c939686f398a09df1358c9735e71239910e6899e967ca365a28e099120d5c540"
+    },
+    {
+      "path": "runtime/switch/source/lift_vc_profile.h",
+      "sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7"
+    },
+    {
+      "path": "runtime/switch/source/lift_vc_pthread_stack.c",
+      "sha256": "af0d28487cc1b23c2e98c5f2a0f9681741ad25c827669bff401d2c8a0ae17c73"
+    },
+    {
+      "path": "runtime/switch/source/lift_videocore_abi.h",
+      "sha256": "9ee55aaa8d6cafc2cf35535cf3be53395ac77a243fc36a6a7d7d61ef462baf59"
+    },
+    {
+      "path": "runtime/switch/source/lift_videocore_bridge.c",
+      "sha256": "9d213a2e388418f3218858dd9d6dd941f80d462ed291049a016ca98b9171c873"
+    },
+    {
+      "path": "runtime/switch/source/lift_videocore_bridge.h",
+      "sha256": "3f75860eca372d91ccfc35af076029a69f7f0922642afa924dd9199a7916ab76"
+    },
+    {
+      "path": "runtime/switch/source/lift_videocore_invalidate.h",
+      "sha256": "ce6b5f946faed45573137bec35f2f7aa90d291155c2a59e6a5b1ab22ff92f13c"
+    },
+    {
+      "path": "runtime/switch/source/lift_videocore_stubs.c",
+      "sha256": "95a2710161001d7fb1530ce40318e1c54a420aba0bb36e32db65702876e6664f"
+    },
+    {
+      "path": "runtime/switch/source/lift_videoout.c",
+      "sha256": "9d699e570f330aa92abe53ba3f763773e5cdb46aa1c667c54c0f554bee4394d3"
+    },
+    {
+      "path": "runtime/switch/source/lift_wait_graph.h",
+      "sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+    },
+    {
+      "path": "runtime/switch/source/lift_wait_profile.h",
+      "sha256": "d4c7111cb3a8c58e6b3dca65b7dfe28eacdba8d1ece551e9f0750295e25f2faa"
+    },
+    {
+      "path": "runtime/switch/source/main.c",
+      "sha256": "29ea13d3e26faabdec5232245cf9d052782a718dc2384ee77fb98bc02b0c24c8"
+    },
+    {
+      "path": "runtime/switch/source/ouncevk_channel_tap.c",
+      "sha256": "8cdb7d21b9fd877776d3ebcc7e4224c55d412918b767d2416dc735be47fc0d50"
+    },
+    {
+      "path": "runtime/switch/source/ouncevk_channel_tap.h",
+      "sha256": "5188d6e9cc149a27a9cf696b60b72cb94b95604f141906f1d578a48bcc8e8fca"
+    },
+    {
+      "path": "runtime/switch/source/overlay.c",
+      "sha256": "90136c41f4bf5d8f8633ee723d0cb8477e94e7f347b0596029f0d39612c89f39"
+    },
+    {
+      "path": "runtime/switch/source/overlay.h",
+      "sha256": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19"
+    },
+    {
+      "path": "runtime/switch/source/overlay_font8x8.h",
+      "sha256": "49d8df366296b203ca3211bc0672cf2a762135bf12710735b6292756b19dffd5"
+    },
+    {
+      "path": "runtime/switch/source/pad.c",
+      "sha256": "ebd636bece8ee85582189aef0f80950fec5143dfa1bd93046f921f8c8b9171d9"
+    },
+    {
+      "path": "runtime/switch/source/partial-mode.h",
+      "sha256": "16786ce949500b745f1c886d4b239c5b9ba69ff5407d94081680960a20b1de24"
+    },
+    {
+      "path": "runtime/switch/source/present.c",
+      "sha256": "341c818fd33af060d2077201ef04ad58b213c28b4dc9d77f47149501fb575247"
+    },
+    {
+      "path": "runtime/switch/source/replay_nro.c",
+      "sha256": "0f31f97578333842939ef2b7c5168fd742e3f7e38774c9fb8c604754160e0445"
+    },
+    {
+      "path": "runtime/switch/source/runtime.c",
+      "sha256": "75250ffb6193f2a6b10778dc1ea108c66753adc58bb8c99d8cd988edc9510d34"
+    },
+    {
+      "path": "runtime/switch/source/runtime_lift.c",
+      "sha256": "25ed6e988177b280cfa9d2612541fb6c77c2aaf4e9290415129d8e4584fb8191"
+    },
+    {
+      "path": "runtime/switch/source/runtime_lift_min.c",
+      "sha256": "7a6bf2ffd6dee246f76879a7f5bc118ae236e6dca14e27889c8c3b4404a3f8b8"
+    },
+    {
+      "path": "runtime/switch/source/runtime_lift_min3.c",
+      "sha256": "7f76a61a4be2c7804b53ab9793b56745f067d0e7817f5967232c1d38265954d5"
+    },
+    {
+      "path": "runtime/switch/source/sw_libc_shims125.c",
+      "sha256": "b8cd6f8e5b9e351434db97997fef3eec702fe92ffbef2d92c6503e21b2c297f7"
+    },
+    {
+      "path": "runtime/switch/source/terminal_record.h",
+      "sha256": "8904dfadbf8d3220947203fcb29786b50d9e9a01e20eea407dec18a5b1ca5b46"
+    },
+    {
+      "path": "runtime/switch/source/vkdiag.c",
+      "sha256": "bc8e682ffc1f5716e50a5fb7cdc9983a8ca41272927f485924d5c1b5cf28c6ae"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "path": "out/night-20261201/TARDE.md",
+  "sha256": "4709e5cc2f108f016bb9b925cad9e21fda314772003574653bebd091e000f305",
+  "order": [
+    "F2",
+    "F2a only on failure or bad graphics"
+  ],
+  "same_save_camera": true,
+  "divergence_point_required": true
+}

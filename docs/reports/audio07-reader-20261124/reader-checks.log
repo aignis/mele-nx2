@@ -1,0 +1,13 @@
+COMMAND ["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-I/home/icasula/e1-console-crash/runtime/switch/source", "-c", "/home/icasula/e1-console-crash/runtime/switch/source/lift_audio_diag.c", "-o", "/tmp/e1-audio-reader-check-mc6phbcv/diag.o"]
+COMMAND ["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-I/home/icasula/e1-console-crash/runtime/switch/source", "-c", "/home/icasula/e1-console-crash/runtime/switch/source/lift_audio_core.c", "-o", "/tmp/e1-audio-reader-check-mc6phbcv/core.o"]
+COMMAND ["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-pthread", "-I/home/icasula/e1-console-crash/runtime/switch/source", "/home/icasula/e1-console-crash/tests/e1_audio_diag/reader.c", "/tmp/e1-audio-reader-check-mc6phbcv/diag.o", "/tmp/e1-audio-reader-check-mc6phbcv/core.o", "-o", "/tmp/e1-audio-reader-check-mc6phbcv/reader"]
+COMMAND ["/tmp/e1-audio-reader-check-mc6phbcv/reader"]
+AUDIO_DIAG_READER_BATCH_CADENCE_REENTRANCY_CONCURRENCY_PASS
+COMMAND ["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-pthread", "-I/home/icasula/e1-console-crash/runtime/switch/source", "/home/icasula/e1-console-crash/tests/e1_audio_diag/snapshot.c", "/tmp/e1-audio-reader-check-mc6phbcv/diag.o", "/tmp/e1-audio-reader-check-mc6phbcv/core.o", "-o", "/tmp/e1-audio-reader-check-mc6phbcv/snapshot"]
+COMMAND ["/tmp/e1-audio-reader-check-mc6phbcv/snapshot"]
+AUDIO_DIAG_SNAPSHOT_ATOMICS_PACING_BOUNDS_PASS
+COMMAND ["c++", "-std=c++17", "-O2", "-Wall", "-Wextra", "-Werror", "-I/home/icasula/e1-console-crash/runtime/switch/source", "/home/icasula/e1-console-crash/tests/e1_audio_diag/api_cpp.cpp", "/tmp/e1-audio-reader-check-mc6phbcv/diag.o", "/tmp/e1-audio-reader-check-mc6phbcv/core.o", "-o", "/tmp/e1-audio-reader-check-mc6phbcv/cpp-reader"]
+COMMAND ["/tmp/e1-audio-reader-check-mc6phbcv/cpp-reader"]
+AUDIO_DIAG_C_CPP_READER_SINK_ABI_PASS
+COMMAND ["bash", "/home/icasula/e1-console-crash/tests/e2_audio/audit_switch.sh"]
+DEVKITA64_AUDIO_ISA_PASS

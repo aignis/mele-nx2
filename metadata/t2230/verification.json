@@ -1,0 +1,288 @@
+{
+  "tasks": [
+    "T2230",
+    "T2232"
+  ],
+  "status": "PASS_TARGETED_SWITCH_OBJECTS_AND_SANITIZERS",
+  "source_commit": "fcffee020cdeef9d2a29374c87bf18247bc1aa45",
+  "dependency_T2217_import": "7d0c72ea cherry-picks a6d26d85 onto integration/me1",
+  "fix_u128_commit": "fcffee02",
+  "objects": [
+    {
+      "unit": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2230-trace/backend.cpp.o",
+      "sha256": "4b3b54af5ed3e3495ae4b8234be694045dbc5b3d124fb0fc238c06f4667392d4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2230-trace/backend.cpp.o.receipt.json",
+      "receipt_sha256": "30821df6710fa83ba5e8ffc4cb07778ee4703702c90725cb10faa1f73c7e7984"
+    },
+    {
+      "unit": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2230-trace/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "1649cc774647b1f507da7ba2da757ab0bec3e42a2b6b747f746db35fdd3ea352",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2230-trace/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "receipt_sha256": "c370af6975cc9df6bd4503eeeeffed0c65aaff18fff7bf805cb098fc69865186"
+    },
+    {
+      "unit": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2230-trace/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "665cdd35397dca29381159aa774fb8f970e702d42145dac9e87d6dd9954f4122",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2230-trace/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "07e0cc48146ddc18eec599d1886edd814efc652797d4105ed110e76800f3c06f"
+    },
+    {
+      "unit": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2230-trace/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "30ba3595c1aea61270d34fef2cd1bd08c16d914b6a50c211022d7e864b5eec06",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2230-trace/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json",
+      "receipt_sha256": "d555c058a6c350e36017e2de6d93758998db0331b56e29ec2c55eb7db0e677b5"
+    },
+    {
+      "unit": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2230-trace/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "c90d2223a13da4a0bf04c256bed0aeeb52d14d2f4e2b274e3b8b72d4b6c45323",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2230-trace/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "2384b513e09e68ead6e1d15ce9620551c85394af0eb715b76475b7c0b569ea5e"
+    },
+    {
+      "unit": "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2230-trace/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "sha256": "e8706028826d3e55b32e7672004d299f81ae0e4b188bdeb128b2cf10f4bde3cd",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2230-trace/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o.receipt.json",
+      "receipt_sha256": "374c0c9879fab7cc081bd40dc35b587b53ffb8df6ac25ca10b32a78ab15da166"
+    }
+  ],
+  "project_blob_checks": [
+    {
+      "unit": "backend.cpp.o",
+      "validated_project_inputs": 130,
+      "sha256": "4b3b54af5ed3e3495ae4b8234be694045dbc5b3d124fb0fc238c06f4667392d4"
+    },
+    {
+      "unit": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "validated_project_inputs": 35,
+      "sha256": "1649cc774647b1f507da7ba2da757ab0bec3e42a2b6b747f746db35fdd3ea352"
+    },
+    {
+      "unit": "src__video_core__amdgpu__liverpool.cpp.o",
+      "validated_project_inputs": 23,
+      "sha256": "665cdd35397dca29381159aa774fb8f970e702d42145dac9e87d6dd9954f4122"
+    },
+    {
+      "unit": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "validated_project_inputs": 51,
+      "sha256": "30ba3595c1aea61270d34fef2cd1bd08c16d914b6a50c211022d7e864b5eec06"
+    },
+    {
+      "unit": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "validated_project_inputs": 111,
+      "sha256": "c90d2223a13da4a0bf04c256bed0aeeb52d14d2f4e2b274e3b8b72d4b6c45323"
+    },
+    {
+      "unit": "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "validated_project_inputs": 80,
+      "sha256": "e8706028826d3e55b32e7672004d299f81ae0e4b188bdeb128b2cf10f4bde3cd"
+    }
+  ],
+  "tests": [
+    {
+      "mode": "absent",
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fsanitize=address,undefined",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2230/test.cpp",
+        "-o",
+        "/tmp/me1-build/t2230/test-absent"
+      ],
+      "result": "PASS OFF"
+    },
+    {
+      "mode": "0",
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fsanitize=address,undefined",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2230/test.cpp",
+        "-o",
+        "/tmp/me1-build/t2230/test-0",
+        "-DT2217_TRACE=0"
+      ],
+      "result": "PASS OFF"
+    },
+    {
+      "mode": "1",
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fsanitize=address,undefined",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/renderer/base133/layers/01",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2230/test.cpp",
+        "-o",
+        "/tmp/me1-build/t2230/test-1",
+        "-DT2217_TRACE=1"
+      ],
+      "result": "PASS cycles=4 copied=65527 attempts=2376337 lost=2310810 stop_during_emission=1 seal_inflight=1 storage_bytes=1179696"
+    }
+  ],
+  "runtime_edited": false,
+  "link": false,
+  "nro": false,
+  "physical_capacity_measured": false,
+  "ABI": 2,
+  "ABI1_incompatible": true,
+  "limitations": [
+    "No ISA/QEMU/NRO claim; E2 handles diagnostic composition after runtime ABI2 integration.",
+    "Other 181 renderer archive members are inherited, not recompiled by this task.",
+    "Single controller serializes Arm/Stop; one capture per process; no reset or rearm.",
+    "Project dependencies in receipts have Git blob identity; external dependencies are not global provenance PASS.",
+    "Loss from full ring or one-shot reservation contention marks capture incomplete."
+  ],
+  "artifacts": {
+    "test-absent.log": {
+      "path": "out/t2230-trace/test-absent.log",
+      "sha256": "a0792f0e680b1f646550db01c3ececa11fbac74d27c9956a5afaec9a893db649",
+      "bytes": 9
+    },
+    "test-0.log": {
+      "path": "out/t2230-trace/test-0.log",
+      "sha256": "a0792f0e680b1f646550db01c3ececa11fbac74d27c9956a5afaec9a893db649",
+      "bytes": 9
+    },
+    "test-1.log": {
+      "path": "out/t2230-trace/test-1.log",
+      "sha256": "29c0a121460dcf6f34ab749a94ce5f0cb6f17f0c269dfc0d1a14f747a66915c8",
+      "bytes": 118
+    },
+    "tests.json": {
+      "path": "out/t2230-trace/tests.json",
+      "sha256": "ab39581937aaa445f64ad9cca523a7681fac462888206966c944b1a34c9d6927",
+      "bytes": 1558
+    },
+    "dependency-scan.json": {
+      "path": "out/t2230-trace/dependency-scan.json",
+      "sha256": "ddc92f285cd5404261d967a5c72281153247663dd009cd73f0c4e8bf7ffe720c",
+      "bytes": 737975
+    },
+    "header-order-0.log": {
+      "path": "out/t2230-trace/header-order-0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "header-order-1.log": {
+      "path": "out/t2230-trace/header-order-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "backend.cpp.o.receipt.json": {
+      "path": "out/t2230-trace/backend.cpp.o.receipt.json",
+      "sha256": "30821df6710fa83ba5e8ffc4cb07778ee4703702c90725cb10faa1f73c7e7984",
+      "bytes": 236922
+    },
+    "backend.cpp.o.log": {
+      "path": "out/t2230-trace/backend.cpp.o.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "backend.cpp.o": {
+      "path": "out/t2230-trace/backend.cpp.o",
+      "sha256": "4b3b54af5ed3e3495ae4b8234be694045dbc5b3d124fb0fc238c06f4667392d4",
+      "bytes": 1490656
+    },
+    "contract.json": {
+      "path": "out/t2230-trace/contract.json",
+      "sha256": "b9e5b214023d0c16dcf83a487dd0c15028e71145817d27924e51e46be12e9e36",
+      "bytes": 9108
+    },
+    "src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json": {
+      "path": "out/t2230-trace/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "sha256": "c370af6975cc9df6bd4503eeeeffed0c65aaff18fff7bf805cb098fc69865186",
+      "bytes": 167264
+    },
+    "src__video_core__buffer_cache__buffer_cache.cpp.o.log": {
+      "path": "out/t2230-trace/src__video_core__buffer_cache__buffer_cache.cpp.o.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src__video_core__buffer_cache__buffer_cache.cpp.o": {
+      "path": "out/t2230-trace/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "1649cc774647b1f507da7ba2da757ab0bec3e42a2b6b747f746db35fdd3ea352",
+      "bytes": 1626560
+    },
+    "src__video_core__amdgpu__liverpool.cpp.o.receipt.json": {
+      "path": "out/t2230-trace/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "sha256": "07e0cc48146ddc18eec599d1886edd814efc652797d4105ed110e76800f3c06f",
+      "bytes": 160648
+    },
+    "src__video_core__amdgpu__liverpool.cpp.o.log": {
+      "path": "out/t2230-trace/src__video_core__amdgpu__liverpool.cpp.o.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src__video_core__amdgpu__liverpool.cpp.o": {
+      "path": "out/t2230-trace/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "665cdd35397dca29381159aa774fb8f970e702d42145dac9e87d6dd9954f4122",
+      "bytes": 536736
+    },
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json": {
+      "path": "out/t2230-trace/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json",
+      "sha256": "d555c058a6c350e36017e2de6d93758998db0331b56e29ec2c55eb7db0e677b5",
+      "bytes": 103114
+    },
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o.log": {
+      "path": "out/t2230-trace/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o": {
+      "path": "out/t2230-trace/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "30ba3595c1aea61270d34fef2cd1bd08c16d914b6a50c211022d7e864b5eec06",
+      "bytes": 1454184
+    },
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json": {
+      "path": "out/t2230-trace/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "sha256": "2384b513e09e68ead6e1d15ce9620551c85394af0eb715b76475b7c0b569ea5e",
+      "bytes": 223149
+    },
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.log": {
+      "path": "out/t2230-trace/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o": {
+      "path": "out/t2230-trace/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "c90d2223a13da4a0bf04c256bed0aeeb52d14d2f4e2b274e3b8b72d4b6c45323",
+      "bytes": 420960
+    },
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o.receipt.json": {
+      "path": "out/t2230-trace/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o.receipt.json",
+      "sha256": "374c0c9879fab7cc081bd40dc35b587b53ffb8df6ac25ca10b32a78ab15da166",
+      "bytes": 124408
+    },
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o.log": {
+      "path": "out/t2230-trace/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o": {
+      "path": "out/t2230-trace/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "sha256": "e8706028826d3e55b32e7672004d299f81ae0e4b188bdeb128b2cf10f4bde3cd",
+      "bytes": 562448
+    },
+    "objects.json": {
+      "path": "out/t2230-trace/objects.json",
+      "sha256": "cb11cd74a7a7638faed61b0134c29799e29954e2c6b30ac8f4e89033cdb057ca",
+      "bytes": 2974
+    }
+  }
+}

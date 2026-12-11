@@ -1,0 +1,7 @@
+"""Compare final E3 writer receipt to selected T3211 writer before link."""
+import json,hashlib,subprocess
+from pathlib import Path
+R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t3215';G=['git','--git-dir='+str(R/'.git')];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+manifest=R/'out/t3213/objects.json';d=json.loads(manifest.read_text());selected=json.loads((R/'out/t3214/writer-selection.json').read_text());obj=next(r for r in d['objects']if r['member']=='t3161_joint.o');assert sha(obj['path'])==obj['sha256'] and sha(obj['receipt'])==obj['receipt_sha256'];rec=json.loads(Path(obj['receipt']).read_text());src=rec['sources'][0];body=subprocess.check_output(G+['show',src['commit']+':'+src['git_path']]);assert hashlib.sha256(body).hexdigest()==src['git_blob_sha256']==src['sha256_before']==src['sha256_after'];calls=[s for s in ['lift_frame_begin(','lift_frame_cut(','lift_frame_end(']if s.encode()not in body]
+r=dict(status='LINK_BLOCKED_WRITER_RECONCILIATION',manifest=str(manifest),manifest_sha256=sha(manifest),selected_T3211=selected,final_E3_writer=obj,source_commit=src['commit'],missing_E1_hooks=calls,post_DONE_fields=b'done3_cut_count' in body,reason='T3211 lacks new T3213 DONE/cut contract; T3213 writer lacks E1 collector hooks. Combine own changes before selecting/linking.',NRO_linked=False)
+assert len(calls)==3 and r['post_DONE_fields'];(O/'revision-check.json').write_text(json.dumps(r,indent=2));print('PASS revision check detects missing E1 hooks in final E3 writer; no replacement/link claimed')

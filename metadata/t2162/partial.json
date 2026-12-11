@@ -1,0 +1,43 @@
+{
+  "task": "T2162",
+  "status": "BLOCKED_EQUIVALENCE_ZERO_SIZE",
+  "ready": false,
+  "integrable": false,
+  "upstream": "676ea577a6b4c783d1543991050b37ef86a75609",
+  "upstream_patch_sha256": "5451779c9e57370b54e941f131f8fab16dc64caca6e5b9329c4e6dc825dbed1e",
+  "exact_upstream_method": true,
+  "source_commit": "47b93acb49e6363b780cd61f0ff4c07b454668fe",
+  "base_commit": "729a4a71373aa24d4d194d273e5cb4d903f736be",
+  "positive_domain": {
+    "status": "PASS_NONEMPTY_ONLY",
+    "queries": 19200,
+    "literal_methods": true,
+    "boost_icl": true,
+    "sanitizers": [
+      "ASan",
+      "UBSan"
+    ],
+    "cases": [
+      "empty set",
+      "gaps",
+      "boundaries",
+      "clipped intervals",
+      "merged intervals",
+      "high addresses",
+      "callback order",
+      "lock lifetime",
+      "unchanged set"
+    ],
+    "zero_size_excluded": true
+  },
+  "negative_log_sha256": "68a5ee8303bef090258b0f4e0fb881b1b475946f99cc5d2e49e1b1f4602f2454",
+  "negative": "Size zero: original intersection has no callbacks; candidate equal_range asserts in Boost ICL non_empty::exclusive_less.",
+  "consumer_count": 4,
+  "switch_compilation": "Not run: blocked by equivalence bank gate.",
+  "limits": [
+    "Exact #5796 delta only.",
+    "No local callers found to establish a nonzero-size precondition.",
+    "No GPU/readback/Switch2 validation or performance attribution.",
+    "#5219 and #5277 remain partial/pending; no expansion."
+  ]
+}

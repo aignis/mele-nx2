@@ -1,0 +1,10 @@
+{
+  "task": "T2471",
+  "steps": [
+    "En hbmenu, abre F4-ME1.nro; conserva F3-AF-ME1.nro como control y133 como referencia.",
+    "Restaura el mismo guardado y vista usados en F3-AF.",
+    "Mant?n la primera escena diez minutos y conserva la telemetr?a del run.",
+    "Anota cuelgue, imagen incorrecta o audio an?malo; compara con F3-AF en condiciones iguales.",
+    "Al terminar avisa para recoger y verificar el run; no borres ficheros de la SD."
+  ]
+}

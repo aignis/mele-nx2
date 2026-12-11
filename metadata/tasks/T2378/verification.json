@@ -1,0 +1,58 @@
+{
+  "task": "T2378",
+  "status": "PASS_NATIVE_SYNTHETIC_STRESS",
+  "package_sha256": "26ca3ec5892cb82f17025caa516343007d118c77269461b8ebbbefcc4ffca26d",
+  "checks": [
+    "paired guest/config/dispatcher/shims/image exact SHA256 match",
+    "T2374 direct runtime inputs match before/after build and raw Git or explicit LF->CRLF",
+    "Python syntax and shell syntax PASS",
+    "analyzer fabricated positive, nonzero exit and collapsed-TID negative cases PASS"
+  ],
+  "native_executed": true,
+  "QEMU_repeated": false,
+  "Thor_accessed": true,
+  "SD": false,
+  "game": false,
+  "free_bytes": {
+    "C": 254112428032,
+    "V": 226017148928
+  },
+  "result_sha256": "69632b541e9394c46b69e70dbf3d04f620f78cab7fd5933f5ec8c226a6d5a8a0",
+  "collection": {
+    "verified_files": 407,
+    "manifest_sha256": "9710b18ad115d99a96f37a64f74d7fcb9acfd550a6c79f28437d5480b62bf984",
+    "native_binaries_match_package": true,
+    "utc": "2026-12-03T09:31:45.207135+00:00"
+  },
+  "verified_iterations": {
+    "control": 20000000,
+    "relaxed": 20000000
+  },
+  "T2373": {
+    "source_commit": "e50078ff559fec6d90b92a3c8596e7d0aa9619a1",
+    "mode": "six files selectively restored; no source ancestry merged",
+    "selected": [
+      "metadata/tasks/T2373/launched.json",
+      "metadata/tasks/T2373/raw.json",
+      "metadata/tasks/T2373/receipt.json",
+      "metadata/tasks/T2373/result.json",
+      "scripts/t2373/identity.py",
+      "scripts/t2373/verify.py"
+    ],
+    "index_blobs_equal_source": true,
+    "original_artifact_hashes": {
+      "raw.json": "8adac3d0b1422586515824a13c53e57d24abfb812832857d06c9cf256ce0b8f5",
+      "result.json": "8a0d0b36ec8f1ac4fdcedb31070ba9df5b764d826314a8467765a140adb7955b",
+      "launched.json": "5e9195d157e63326a120eefffffb124a98582b085efb2e1c5d830237b3ead322",
+      "arena-log.txt": "77a0dc90c3da45a152f9f8e66c9f65a2daa977e5bfb8d65eada2641552198dd0",
+      "witness.jsonl": "4bb641ebdd24b440d1306932c36920e8306c088d1cfc7657bdd18d56a8bdc7df",
+      "startup.log.gz": "d797bf78198054de708b53534339238f33e449f5e7bc5944f072eed890745bdd",
+      "adb.jsonl": "0eff95510dc9298d7ea235413bb40331bd28bcaa46058c453cebb316df3269f6",
+      "run.sh": "ebcbbc235eaca32ecfa2ad5d770f537f10c80058c48924c01fb4e38434c3e53c"
+    },
+    "offline_verification": "PASS_DYNAMIC_RENDER_IDENTITY; slot15 confirmed, no ownership/memory-order claim"
+  },
+  "T2371_included": false,
+  "closes_4_3": false,
+  "utc": "2026-12-03T09:32:10.266448+00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "task": "T2336",
+  "ISA_receipt": "1ca13833",
+  "NRO_sha256_verified": "13f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d",
+  "ISA_result_sha256_verified": "0230cebd11cd8ce102e591b25164f2d0c4cdf1a8b1643174e23f7db642be0a86",
+  "review": "T2333 not yet published",
+  "compiled": false,
+  "NRO_changed": false
+}

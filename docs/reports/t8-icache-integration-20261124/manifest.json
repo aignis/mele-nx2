@@ -1,0 +1,58 @@
+{
+  "base": "6c096415bd7db4aa142b64d90590eeaecb09fd98",
+  "source_commit": "68f244c",
+  "accepted_indirect_commit": "6a53c2109640a64e6373d816bc37988570ce08ed",
+  "accepted_library_commit": "6f0e7a95",
+  "artifacts": {
+    "library": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/wt-e2-t8b-cache-rename-sw2/dist/libshadps4_videocore_sw2.a",
+      "bytes": 154814172,
+      "sha256": "4b91fd7cc2f132f98b35c96255c4b5cb94296de12b528d2edcca0bc2a64e2976"
+    },
+    "elf": {
+      "path": "/home/icasula/e2-icache-integration/runtime/switch/build-05-ME1-videocore-icache/05-ME1-videocore-icache-nx2.elf",
+      "bytes": 362288944,
+      "sha256": "1561bc8d82b1d656e54645831047d1420b16695f4383633fe762fc57e9944cc4"
+    },
+    "map": {
+      "path": "/home/icasula/e2-icache-integration/runtime/switch/build-05-ME1-videocore-icache/05-ME1-videocore-icache.map",
+      "bytes": 27235271,
+      "sha256": "53160392b3c547877052fb1abdcf293c3259c452bf88316855414de1867b5548"
+    },
+    "nro": {
+      "path": "/mnt/v/masseffect/me1-sw2/dist/05-ME1-videocore-icache.nro",
+      "bytes": 179572792,
+      "sha256": "8d5c20b11ab21fd3ca8d5a16bc12accde86edf0b83f5572206bc387df6e328e8"
+    },
+    "01-ME1-videocore-1080p": {
+      "path": "/mnt/v/masseffect/me1-sw2/dist/01-ME1-videocore-1080p.nro",
+      "bytes": 182411320,
+      "sha256": "ec73be10f4ec7c44a8dc578f6471785753dceea26122464f781d781b766187fd"
+    },
+    "02-ME1-videocore-O2": {
+      "path": "/mnt/v/masseffect/me1-sw2/dist/02-ME1-videocore-O2.nro",
+      "bytes": 179494968,
+      "sha256": "c8a1004a63421b78e59eac3f590e68315fd64ba04dbc863195bdd4a8009f3339"
+    },
+    "03-ME1-videocore-audio": {
+      "path": "/mnt/v/masseffect/me1-sw2/dist/03-ME1-videocore-audio.nro",
+      "bytes": 179507256,
+      "sha256": "04a7529e70efe31be3ce8881bcd8bfc88c0c364e2cb35b33cfebd7df59ff5705"
+    },
+    "04-ME1-videocore-cache": {
+      "path": "/mnt/v/masseffect/me1-sw2/dist/04-ME1-videocore-cache.nro",
+      "bytes": 179572792,
+      "sha256": "5ad746657dfdec84b5192290c8c9f3c5b703e833f083aff1a2a7cf46e79ff367"
+    }
+  },
+  "formal_qemu": "PASS 598.311892 s flip 3221, report docs/reports/e2-indirect-formal-7caaa2fe",
+  "undefined": 0,
+  "tests": {
+    "indirect_off_on": "PASS",
+    "audio": "PASS",
+    "stack": "PASS",
+    "window_chord": "PASS"
+  },
+  "qemu_long": "not repeated; unchanged guest CPU between formal gate and 04",
+  "ftp": "not performed; two independent reviews pending"
+}

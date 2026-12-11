@@ -1,0 +1,20 @@
+AUDIO_CORE_PASS grain_ms=5.401
+AUDIO_HLE_PASS
+AUDIO_CONFIG_PASS
+LIFT_AUDIO initialize rc=0x0
+LIFT_AUDIO start rc=0x0
+LIFT_AUDIO thread_create rc=0x0
+LIFT_AUDIO thread_start rc=0x0
+LIFT_AUDIO underruns=4
+LIFT_AUDIO stop rc=0x0
+LIFT_AUDIO shutdown underruns=12
+AUDIO_CONCURRENT_ZERO_RETRY_PASS
+LIFT_AUDIO initialize rc=0x2a
+AUDIO_FALLBACK_PASS
+LIFT_AUDIO initialize rc=0x0
+LIFT_AUDIO start rc=0x0
+LIFT_AUDIO thread_create rc=0x0
+LIFT_AUDIO thread_start rc=0x0
+LIFT_AUDIO stop rc=0x0
+LIFT_AUDIO shutdown underruns=0
+AUDIO_BLOCKED_SHUTDOWN_PASS

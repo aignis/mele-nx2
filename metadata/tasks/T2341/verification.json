@@ -1,0 +1,10 @@
+{
+  "task": "T2341",
+  "status": "PASS_METADATA_ERRATUM_VERIFIED",
+  "original_receipts_verified": 4,
+  "checked": 514,
+  "LF_CRLF": 513,
+  "Go_module_subset": 143,
+  "global_provenance_exact": false,
+  "compiled": false
+}

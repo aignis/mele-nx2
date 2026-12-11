@@ -1,0 +1,25 @@
+{
+  "task": "T2039",
+  "status": "BLOCKED_TLS_CONSUMERS",
+  "utc": "2026-12-02T14:46:44.892911+00:00",
+  "adapter_branch": "e2/t2039-thor-f1",
+  "adapter_commit": "67a98c2bf0ee30dc7306013f5b7f1731e0fac614",
+  "attempt1": "lift_threads.o has non-TLS lift_last_shim; adapted declaration preserving source",
+  "attempt2": "T1984 main.o has non-TLS lift_last_shim; no valid linked binary",
+  "device_used": false,
+  "tests_repeated": false,
+  "NRO_unchanged": "f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264",
+  "FTP_delta": "dc16a9d66ef0199b3cac9f0bd169ae84eb8291db",
+  "FTP_integrated_paths": [
+    "metadata/tasks/T2035/t2034-archive.json",
+    "metadata/tasks/T2035/t2034-sd-final.json",
+    "metadata/tasks/T2035/t2034-sd-inventory.json",
+    "tools/sw2_ftp"
+  ],
+  "next": "Need complete TLS-consumer inventory and adapted T1984 observer before another link; also select T1999 generated dispatcher to represent1.4 counters",
+  "limits": "Linux test objects retained from T2030; host heap1GiB,4GiB arena,POSIX IO and native TLS differ from Switch; explicit ME1_FAST_HLE=1 and ME1_FAST_TIER2=1 required in handoff. No F1 measurement package PASS.",
+  "disk_free_bytes": {
+    "C": 249965510656,
+    "V": 291944792064
+  }
+}

@@ -1,0 +1,35 @@
+
+/tmp/me1-build/t2103/minimal:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000003630f80 <Vulkan::Rasterizer::UnmapMemory(unsigned long, unsigned long)>:
+ 3630f80:	41 57                	push   %r15
+ 3630f82:	41 56                	push   %r14
+ 3630f84:	41 55                	push   %r13
+ 3630f86:	41 54                	push   %r12
+ 3630f88:	53                   	push   %rbx
+ 3630f89:	48 83 ec 20          	sub    $0x20,%rsp
+ 3630f8d:	49 89 d7             	mov    %rdx,%r15
+ 3630f90:	49 89 f4             	mov    %rsi,%r12
+ 3630f93:	48 89 fb             	mov    %rdi,%rbx
+ 3630f96:	48 83 c7 18          	add    $0x18,%rdi
+ 3630f9a:	e8 51 7f f6 ff       	call   3598ef0 <VideoCore::BufferCache::InvalidateMemory(unsigned long, unsigned long)>
+ 3630f9f:	48 8d bb 10 08 00 00 	lea    0x810(%rbx),%rdi
+ 3630fa6:	4c 89 e6             	mov    %r12,%rsi
+ 3630fa9:	4c 89 fa             	mov    %r15,%rdx
+ 3630fac:	e8 1f cc 03 00       	call   366dbd0 <VideoCore::TextureCache::UnmapMemory(unsigned long, unsigned long)>
+ 3630fb1:	48 8d 7b 10          	lea    0x10(%rbx),%rdi
+ 3630fb5:	4c 89 e6             	mov    %r12,%rsi
+ 3630fb8:	4c 89 fa             	mov    %r15,%rdx
+ 3630fbb:	e8 e0 42 05 00       	call   36852a0 <VideoCore::PageManager::OnGpuUnmap(unsigned long, unsigned long)>
+ 3630fc0:	4c 8d b3 88 34 00 00 	lea    0x3488(%rbx),%r14
+ 3630fc7:	4c 89 74 24 18       	mov    %r14,0x18(%rsp)
+ 3630fcc:	4c 89 34 24          	mov    %r14,(%rsp)
+ 3630fd0:	c6 44 24 08 01       	movb   $0x1,0x8(%rsp)
+ 3630fd5:	4c 89 f7             	mov    %r14,%rdi
+ 3630fd8:	e8 73 6e 59 ff       	call   2bc7e50 <_ZNSt3__15mutex4lockEv$plt>
+ 3630fdd:	4c                   	rex.WR
+ 3630fde:	8d                   	.byte 0x8d
+ 3630fdf:	ab                   	stos   %eax,%es:(%rdi)

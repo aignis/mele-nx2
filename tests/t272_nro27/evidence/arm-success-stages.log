@@ -1,0 +1,13 @@
+T272 build=9190467cffd745519c5326728de2c95c run=00000000000000010000000000000002 seq=1 stage=begin reason=diagnostic_only scheduler=0x0 result=0 tick=0 caller_pc=0x0 anchor_pc=0x401294
+T272 build=9190467cffd745519c5326728de2c95c run=00000000000000010000000000000002 seq=2 stage=m1_enter reason=allocation_minus2 scheduler=0x4000007ffec0 result=-2 tick=0 caller_pc=0x0 anchor_pc=0x401294
+T272 build=9190467cffd745519c5326728de2c95c run=00000000000000010000000000000002 seq=3 stage=before_flush reason=submit_pending scheduler=0x4000007ffec0 result=0 tick=1 caller_pc=0x0 anchor_pc=0x401294
+T272 build=9190467cffd745519c5326728de2c95c run=00000000000000010000000000000002 seq=4 stage=refresh_result reason=Scheduler::SubmitExecution scheduler=0x0 result=0 tick=0 caller_pc=0x40097c anchor_pc=0x401294
+T272 build=9190467cffd745519c5326728de2c95c run=00000000000000010000000000000002 seq=5 stage=after_flush reason=submit_pending scheduler=0x4000007ffec0 result=0 tick=1 caller_pc=0x0 anchor_pc=0x401294
+T272 build=9190467cffd745519c5326728de2c95c run=00000000000000010000000000000002 seq=6 stage=before_wait reason=bounded_timeline scheduler=0x4000007ffec0 result=0 tick=1 caller_pc=0x0 anchor_pc=0x401294
+T272 build=9190467cffd745519c5326728de2c95c run=00000000000000010000000000000002 seq=7 stage=after_wait reason=bounded_timeline scheduler=0x4000007ffec0 result=0 tick=1 caller_pc=0x0 anchor_pc=0x401294
+T272 build=9190467cffd745519c5326728de2c95c run=00000000000000010000000000000002 seq=8 stage=before_pop reason=completed_retirements scheduler=0x4000007ffec0 result=0 tick=1 caller_pc=0x0 anchor_pc=0x401294
+T272 build=9190467cffd745519c5326728de2c95c run=00000000000000010000000000000002 seq=9 stage=refresh_result reason=Scheduler::PopPendingOperations scheduler=0x0 result=0 tick=1 caller_pc=0x400a68 anchor_pc=0x401294
+T272 build=9190467cffd745519c5326728de2c95c run=00000000000000010000000000000002 seq=10 stage=after_pop reason=completed_retirements scheduler=0x4000007ffec0 result=0 tick=1 caller_pc=0x0 anchor_pc=0x401294
+T272 build=9190467cffd745519c5326728de2c95c run=00000000000000010000000000000002 seq=11 stage=before_retry reason=single_retry scheduler=0x4000007ffec0 result=0 tick=1 caller_pc=0x0 anchor_pc=0x401294
+T272 build=9190467cffd745519c5326728de2c95c run=00000000000000010000000000000002 seq=12 stage=after_retry reason=single_retry scheduler=0x4000007ffec0 result=0 tick=1 caller_pc=0x0 anchor_pc=0x401294
+T272 build=9190467cffd745519c5326728de2c95c run=00000000000000010000000000000002 seq=13 stage=m1_exit reason=oom_record_returned scheduler=0x4000007ffec0 result=0 tick=1 caller_pc=0x0 anchor_pc=0x401294

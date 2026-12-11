@@ -255,3 +255,86 @@ void init_entry_probe(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rd
            (unsigned)read64(g, rdi + 0x208));
     fflush(stdout);
 }
+
+/* WAIT_PROBE: _fn_0x163fdb0 (timed event wait: rdi=event object, esi=timeout) and _fn_0x1637540
+ * (completion wait over u64 words at obj+0x10..). Rate limited: first calls and every 2000th. */
+static void dump_stack(const uint8_t *g, uint64_t rsp, int n) {
+    printf(" stack:");
+    for (int i = 0; i < n; i++) printf(" %" PRIx64, read64(g, rsp + 8ull * i));
+}
+void wait_probe_163fdb0(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi, uint64_t rsi) {
+    static unsigned n_main, n_other;
+    int slot = me1_current_slot();
+    unsigned *c = slot < 0 ? &n_main : &n_other;
+    unsigned k = ++*c;
+    static uint64_t last_obj[2], last_esi[2]; static unsigned printed[2];
+    int mi = slot < 0;
+    if (last_obj[mi] == rdi && last_esi[mi] == (rsi & 0xffffffffull)) return;   /* same wait repeated */
+    last_obj[mi] = rdi; last_esi[mi] = rsi & 0xffffffffull;
+    if (++printed[mi] > (mi ? 3000u : 300u)) return;
+    printf("WAIT_EVT n=%u slot=%d obj=0x%" PRIx64 " esi=0x%" PRIx64 " vt=0x%" PRIx64 " w0=0x%" PRIx64 " w8=0x%" PRIx64 " w10=0x%" PRIx64,
+           k, slot, rdi, rsi & 0xffffffffull, read64(g, rdi), read64(g, rdi + 8), read64(g, rdi + 16), read64(g, rdi + 24));
+    dump_stack(g, rsp, 8);
+    printf(" g2614164=%x g26865c8=%x g2778008=%x", (unsigned)read64(g, 0x2614164) & 0xffffffffu,
+           (unsigned)read64(g, 0x26865c8) & 0xffffffffu, (unsigned)read64(g, 0x2778008) & 0xffffffffu);
+    printf("\n"); fflush(stdout);
+}
+void wait_probe_1637540(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi, uint64_t rsi) {
+    static unsigned n;
+    unsigned k = ++n;
+    static uint64_t last_obj; static unsigned printed;
+    if (last_obj == rdi) return;
+    last_obj = rdi;
+    if (++printed > 3000) return;
+    printf("WAIT_TASK n=%u slot=%d obj=0x%" PRIx64 " out=0x%" PRIx64 " f138=0x%" PRIx64 " f140=0x%" PRIx64 " words:",
+           k, me1_current_slot(), rdi, rsi, read64(g, rdi + 0x138), read64(g, rdi + 0x140));
+    for (int i = 0; i < 8; i++) printf(" %" PRIx64, read64(g, rdi + 0x10 + 8ull * i));
+    dump_stack(g, rsp, 8);
+    printf("\n"); fflush(stdout);
+}
+
+/* Render-command ring probes: push at 0x162fad8 (r15 = new command) and Execute 0x165bc10 (rdi = command). */
+static unsigned cmd_push_n, cmd_exec_n;
+void cmd_push_probe(const uint8_t *g, uint64_t r15, uint64_t site, uint64_t rdi) {
+    unsigned k = ++cmd_push_n;
+    if (k > 40 && (k % 500)) return;
+    printf("CMD_PUSH n=%u slot=%d cmd=0x%" PRIx64 " vt=0x%" PRIx64 " ev=0x%" PRIx64 " g7a8=0x%" PRIx64 " g7b0=0x%" PRIx64 " g7b8=0x%" PRIx64 "\n",
+           k, me1_current_slot(), r15, read64(g, r15), read64(g, r15 + 8), read64(g, 0x27477a8), read64(g, 0x27477b0), read64(g, 0x27477b8));
+    fflush(stdout);
+}
+void cmd_exec_probe(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi) {
+    unsigned k = ++cmd_exec_n;
+    if (k > 30000) return;
+    printf("CMD_EXEC n=%u slot=%d cmd=0x%" PRIx64 " ev=0x%" PRIx64 " gret=0x%" PRIx64 " g7a8=0x%" PRIx64 "\n",
+           k, me1_current_slot(), rdi, read64(g, rdi + 8), read64(g, rsp), read64(g, 0x27477a8));
+    fflush(stdout);
+}
+
+/* Chain walk at 0x1aede7f in _fn_0x1aedc20: rdx = [rbx+0x58]; while (rdx != rax && (rdx = [rdx+0x68])) ; */
+void chain_probe(const uint8_t *g, uint64_t rbx, uint64_t site, uint64_t rdi) {
+    static unsigned n, printed;
+    uint64_t rax = read64(g, 0x277c228);
+    uint64_t p = read64(g, rbx + 0x58), nodes[16]; int k = 0, found = 0, cyc = 0;
+    for (int i = 0; i < 4096 && p; i++) {
+        if (p == rax) { found = 1; break; }
+        if (i < 16) nodes[k++] = p;
+        p = read64(g, p + 0x68);
+        if (i == 4095) cyc = 1;
+    }
+    n++;
+    if (!cyc && printed > 40) return;
+    printed++;
+    printf("CHAIN n=%u slot=%d rbx=0x%" PRIx64 " rax=0x%" PRIx64 " found=%d cyc=%d nodes:", n, me1_current_slot(), rbx, rax, found, cyc);
+    for (int i = 0; i < k && i < 10; i++) printf(" %" PRIx64, nodes[i]);
+    printf("\n"); fflush(stdout);
+}
+
+/* Producer ring-buffer wait in _fn_0x6a2870 (0x6a29b8): the guest spins on the consumer position with direct
+ * branches only (no dispatch, no HLE when the wake event [R15+0x70] is NULL), so the cooperative scheduler never
+ * ran the consumer (render thread). Yield once per iteration. */
+void spin_yield_probe(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi) {
+    extern void me1_yield(void);
+    static unsigned n;
+    if (++n <= 5 || (n % 100000) == 0) { printf("SPIN_YIELD n=%u slot=%d\n", n, me1_current_slot()); fflush(stdout); }
+    me1_yield();
+}

@@ -1,0 +1,31 @@
+{
+  "task": "T2282",
+  "status": "PASS_ISA_ONLY",
+  "candidate": "out/t2271-bindings/F2-bindings5219-ME1.nro",
+  "sha256": "b32aaa39612f6e1286f363a0d05f18dd31e71a91c81075ef496e88c60b0e100b",
+  "result_path": "out/t2271-bindings/isa-t2282.json",
+  "result_sha256": "4104778f578d52f7d0ccbe8bebce29cf9b41b01f8e6679e4565ac9d3bbb34d63",
+  "recipe": [
+    "wsl -d Ubuntu -- python3 scripts/t2176/materialize_auditor.py /mnt/v/masseffect/me1-sw2",
+    "wsl -d Ubuntu -- python3 scripts/t2282/run.py"
+  ],
+  "recipe_note": "Use absolute Linux script paths from the checkout when invoked through WSL; preserve referenced F2 baseline receipts/artifacts and input paths. No compiler invocation.",
+  "auditor_sha256": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c",
+  "effective_delta": "Four rebuilt/selected renderer consumers; backend, Liverpool and rasterizer differ by bytes, shader HLE is identical to F2.183 other members inherited;184 total equal members. All direct runtime/corpus/support inputs preserved by hash.",
+  "ordered_LOAD_count": 554,
+  "unique_inputs": 551,
+  "unchanged_direct_inputs": 550,
+  "full_decoded_words": 43528762,
+  "object_decoded_words": 134548,
+  "guards": "PASS ELF/NRO binding, executable segments, libgcc, read-only zero SME guard and two branch-to-return proofs; usual20 guarded SME/SVE observations; no prohibited instructions.",
+  "limits": [
+    "ISA-only; no functional, performance, physical or global provenance PASS.",
+    "Unchanged inputs inherited by exact whole-file/member hashes; no source-to-object claim.",
+    "Selected T2041 architecture masks are not exhaustive extension/control-flow proof.",
+    "Map provider/address/size binds changed sections or records discard; final ELF resolves relocations.",
+    "No build or repeated functional review. Existing E2 QEMU/check_nro gates reused; F3 background work is separate.",
+    "First 0x10..0x80 NRO metadata excluded by verified entry branch; assets not executed."
+  ],
+  "functional_review": "Not repeated; Investigator owns parallel unique review",
+  "compiled": false
+}

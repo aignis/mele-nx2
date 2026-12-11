@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "prohibited": 0,
+  "mrs_tpidr_el0": 0,
+  "inherited_sme_sve": 25,
+  "equal_normalized_function_and_instruction": true,
+  "scope": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}

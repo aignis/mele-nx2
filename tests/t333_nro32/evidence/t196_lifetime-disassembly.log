@@ -1,0 +1,49 @@
+
+/home/icasula/e2-t333-nro32/runtime/switch/build-32-ME1-31-drain-m1-tex/32-ME1-31-drain-m1-tex-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a0bbde0 <t196_lifetime>:
+ a0bbde0:	39400001 	ldrb	w1, [x0]
+ a0bbde4:	71018c3f 	cmp	w1, #0x63
+ a0bbde8:	540000c0 	b.eq	a0bbe00 <t196_lifetime+0x20>  // b.none
+ a0bbdec:	7101c83f 	cmp	w1, #0x72
+ a0bbdf0:	54000340 	b.eq	a0bbe58 <t196_lifetime+0x78>  // b.none
+ a0bbdf4:	7101903f 	cmp	w1, #0x64
+ a0bbdf8:	54000200 	b.eq	a0bbe38 <t196_lifetime+0x58>  // b.none
+ a0bbdfc:	d65f03c0 	ret
+ a0bbe00:	b0012e81 	adrp	x1, c68c000 <_ZL5stats+0xbf0>
+ a0bbe04:	9104a021 	add	x1, x1, #0x128
+ a0bbe08:	f8e30023 	ldaddal	x3, x3, [x1]
+ a0bbe0c:	39400000 	ldrb	w0, [x0]
+ a0bbe10:	71018c1f 	cmp	w0, #0x63
+ a0bbe14:	54ffff41 	b.ne	a0bbdfc <t196_lifetime+0x1c>  // b.any
+ a0bbe18:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+ a0bbe1c:	9414104f 	bl	a5bff58 <__aarch64_read_tp>
+ a0bbe20:	91408800 	add	x0, x0, #0x22, lsl #12
+ a0bbe24:	9119a000 	add	x0, x0, #0x668
+ a0bbe28:	910003fd 	mov	x29, sp
+ a0bbe2c:	a8c17bfd 	ldp	x29, x30, [sp], #16
+ a0bbe30:	f900001f 	str	xzr, [x0]
+ a0bbe34:	d65f03c0 	ret
+ a0bbe38:	b0012e81 	adrp	x1, c68c000 <_ZL5stats+0xbf0>
+ a0bbe3c:	cb0303e2 	neg	x2, x3
+ a0bbe40:	91048021 	add	x1, x1, #0x120
+ a0bbe44:	f8e20022 	ldaddal	x2, x2, [x1]
+ a0bbe48:	b0012e81 	adrp	x1, c68c000 <_ZL5stats+0xbf0>
+ a0bbe4c:	91046021 	add	x1, x1, #0x118
+ a0bbe50:	f8e30023 	ldaddal	x3, x3, [x1]
+ a0bbe54:	17ffffee 	b	a0bbe0c <t196_lifetime+0x2c>
+ a0bbe58:	b0012e81 	adrp	x1, c68c000 <_ZL5stats+0xbf0>
+ a0bbe5c:	cb0303e2 	neg	x2, x3
+ a0bbe60:	9104a021 	add	x1, x1, #0x128
+ a0bbe64:	f8e20022 	ldaddal	x2, x2, [x1]
+ a0bbe68:	b0012e81 	adrp	x1, c68c000 <_ZL5stats+0xbf0>
+ a0bbe6c:	91048021 	add	x1, x1, #0x120
+ a0bbe70:	f8e30023 	ldaddal	x3, x3, [x1]
+ a0bbe74:	17ffffe6 	b	a0bbe0c <t196_lifetime+0x2c>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

@@ -1,0 +1,5 @@
+ec73be10f4ec7c44a8dc578f6471785753dceea26122464f781d781b766187fd  /mnt/v/masseffect/me1-sw2/dist/01-ME1-videocore-1080p.nro
+c8a1004a63421b78e59eac3f590e68315fd64ba04dbc863195bdd4a8009f3339  /mnt/v/masseffect/me1-sw2/dist/02-ME1-videocore-O2.nro
+04a7529e70efe31be3ce8881bcd8bfc88c0c364e2cb35b33cfebd7df59ff5705  /mnt/v/masseffect/me1-sw2/dist/03-ME1-videocore-audio.nro
+5ad746657dfdec84b5192290c8c9f3c5b703e833f083aff1a2a7cf46e79ff367  /mnt/v/masseffect/me1-sw2/dist/04-ME1-videocore-cache.nro
+4b91fd7cc2f132f98b35c96255c4b5cb94296de12b528d2edcca0bc2a64e2976  /mnt/v/masseffect/me1-sw2/out/wt-e2-t8b-cache-rename-sw2/dist/libshadps4_videocore_sw2.a

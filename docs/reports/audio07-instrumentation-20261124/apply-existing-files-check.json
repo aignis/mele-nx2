@@ -1,0 +1,6 @@
+{
+  "target": "bbceac06162b74d53a2adcdde35a024abaef86ed",
+  "exit_code": 0,
+  "stderr": "<stdin>:66: trailing whitespace.\n        \nwarning: 1 line adds whitespace errors.\n",
+  "scope": "tracked modified runtime/tests files only before staging new files; target not changed"
+}

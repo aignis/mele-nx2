@@ -1,0 +1,162 @@
+﻿"""Prepare source-based incremental Ninja graph; no corpus generation or task objects."""
+import argparse, hashlib, io, json, shlex, subprocess, sys, tarfile
+from pathlib import Path
+
+def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p): return json.loads(Path(p).read_text())
+def save(p, x): Path(p).write_text(json.dumps(x, indent=2)+'\n')
+def esc(s): return str(s).replace('$', '$$').replace(' ', '$ ').replace(':', '$:')
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--repo', type=Path, default=Path('/mnt/v/masseffect/me1-sw2'))
+    ap.add_argument('--commit', default='integration/me1')
+    ap.add_argument('--build', type=Path, required=True)
+    ap.add_argument('--evidence', type=Path, required=True)
+    ap.add_argument('--prepare', action='store_true')
+    ap.add_argument('--overlap-diagnostic', action='store_true')
+    ap.add_argument('--variant', choices=['control', 'async'], default='control')
+    a = ap.parse_args()
+    cfgpath = Path(__file__).with_name('config.json'); cfg = read(cfgpath)
+    b = a.build.resolve(); e = a.evidence.resolve(); root = a.repo.resolve()
+    assert any(b.is_relative_to(p) for p in [Path('/tmp/me1-build'), Path('/home/icasula/me1-build')]), 'isolated WSL build root required'
+    b.mkdir(parents=True, exist_ok=True); e.mkdir(parents=True, exist_ok=True)
+    git = ['git', '--git-dir='+str(root/'.git')]
+    commit = subprocess.check_output(git+['rev-parse', a.commit], text=True).strip()
+    s = b/'source'; pin = b/'source-commit.json'
+    if pin.exists():
+        previous = read(pin)['commit']
+        if previous != commit:
+            changes = subprocess.check_output(git+['diff', '--name-status', '--no-renames', previous, commit, '--', 'runtime', 'renderer', 'scripts', 'third_party', 'build/noncorpus'], text=True)
+            updated = []
+            for line in changes.splitlines():
+                status, name = line.split('\t')
+                target = s/name
+                assert target.resolve().is_relative_to(s.resolve()), name
+                if status == 'D':
+                    target.unlink(missing_ok=True)
+                else:
+                    updated.append(name)
+            if updated:
+                with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(git+['archive', commit, '--', *updated]))) as archive:
+                    archive.extractall(s, filter='data')
+            save(pin, dict(commit=commit, previous=previous))
+    else:
+        assert not s.exists(), 'unidentified snapshot'
+        with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(git+['archive', commit, 'runtime', 'renderer', 'scripts', 'third_party', 'build/noncorpus']))) as archive:
+            archive.extractall(s, filter='data')
+        save(pin, dict(commit=commit))
+    # Configuration belongs to the declared source commit, not the live checkout.
+    cfgpath = s/'build/noncorpus/config.json'; cfg = read(cfgpath)
+    for path, digest in cfg.get('pins', {}).items():
+        assert sha(s/path) == digest, ('selected input pin mismatch', path)
+    for pin_name in ('external-pins.json', 'renderer-header-pins.json', 'selected-header-pins.json', 'fallback-pins.json'):
+        external_pins = s/'build/noncorpus'/pin_name
+        if external_pins.exists():
+            for item in read(external_pins)['files']:
+                assert sha(s/item['path']) == item['sha256'], ('external import pin mismatch', item['path'])
+    overlay = b/'header-overlay'; aliases = []
+    for alias, original in cfg.get('renderer_header_aliases', {}).items():
+        dest = overlay/alias; dest.parent.mkdir(parents=True, exist_ok=True)
+        payload = (s/original).read_bytes()
+        if not dest.exists() or dest.read_bytes() != payload: dest.write_bytes(payload)
+        aliases.append((original, dest))
+    problems = list(cfg['unresolved']); seen = set(); units = []
+    content_cache = {}
+    def content(path):
+        path = Path(path); info = path.stat(); key = (str(path), info.st_size, info.st_mtime_ns)
+        if key not in content_cache: content_cache[key] = sha(path)
+        return content_cache[key]
+    for row in cfg['sources']:
+        source = row['source']
+        if row['status'] != 'tracked':
+            problems.append(dict(source=source, reason=row['reason'])); continue
+        path = Path(source)
+        assert not path.is_absolute() and '..' not in path.parts
+        assert source not in seen, ('duplicate source', source)
+        seen.add(source)
+        if not (s/path).is_file():
+            problems.append(dict(source=source, reason='missing in pinned integration commit')); continue
+        async_unit = a.variant == 'async' and row.get('name') == 'lift_async_present_off.o'
+        unit_name = 'lift_async_present_on.o' if async_unit else row.get('name', path.name)
+        object_key = source + ('#async' if async_unit else '')
+        obj = b/'objects'/(hashlib.sha256(object_key.encode()).hexdigest()[:16]+'.o')
+        obj.parent.mkdir(exist_ok=True); dep = obj.with_suffix('.d'); receipt = obj.with_suffix('.receipt.json')
+        profile = cfg['profiles'][row['profile']]
+        language = 'cxx' if path.suffix in ['.cpp', '.cc', '.cxx'] else 'c'
+        compiler = cfg['toolchain']+('g++' if language == 'cxx' else 'gcc')
+        flags = cfg['common']+profile['flags']+(profile[language] if path.suffix not in ['.s', '.S'] else [])
+        flags += row.get('flags', [])
+        flags += ['-I'+str(s/p) for p in cfg['includes']]+['-I'+p for p in cfg['sdk_includes']]
+        if source.endswith('nro_filelist.S'):
+            flags += ['-Wa,-I'+str(s/'runtime/switch/frozen_aux')]
+        template = row.get('flags_template', profile.get('flags_template'))
+        if template is not None:
+            flags = [x.replace('{source}', str(s)).replace('{overlay}', str(overlay)) for x in template]
+            if 'reference_source_sha256' in row:
+                assert sha(s/path) == row['reference_source_sha256'], ('external source differs from selected inventory', source)
+        flags += [x.replace('{source}', str(s)) for x in row.get('extra_flags_template', [])]
+        if a.overlap_diagnostic and path.name in ['lift_async_present.c','lift_videoout.c','lift_videocore_bridge.c','backend.cpp']:
+            flags += ['-DLIFT_DIAG_OVERLAP=1']
+        assert not any(x.startswith('-flto') for x in flags), 'LTO prohibited in phase 1'
+        if async_unit:
+            flags = [f for f in flags if not f.startswith('-DLIFT_EXPERIMENT_ASYNC_PRESENT=')]
+            flags.append('-DLIFT_EXPERIMENT_ASYNC_PRESENT=1')
+        command = [compiler, *flags, '-MMD', '-MP', '-MF', str(dep), '-c', str(s/path), '-o', str(obj)]
+        wrapper = s/'scripts/t1987/compile_with_receipt.py'
+        invoke = [sys.executable, str(wrapper), '--object', str(obj), '--output-receipt', str(receipt), '--source-repo', str(root), '--source-commit', commit, '--source', source+'='+str(s/path), '--depfile', str(dep), '--depfile-repo-root', str(s), '--', *command]
+        dependencies = []
+        if row['profile'] == 'renderer':
+            split = invoke.index('--')
+            for original, dest in aliases:
+                invoke[split:split] = ['--header', original+'='+str(dest)]
+                split += 2; dependencies.append(str(dest))
+        if row.get('transform'):
+            generated = b/'generated'/path.name
+            generated.parent.mkdir(exist_ok=True)
+            script = s/'build/noncorpus/transform.py'
+            spec = dict(name=row['transform'], script=dict(git_path='build/noncorpus/transform.py', local_path=str(script)), inputs=[dict(git_path=source, local_path=str(s/path))], outputs=[str(generated)], command=[sys.executable, str(script), row['transform'], str(s/path), str(generated)])
+            for name in row.get('transform_inputs', []):
+                spec['inputs'].append(dict(git_path=name, local_path=str(s/name)))
+            specpath = b/'generated'/(path.name+'.transform.json')
+            save(specpath, spec)
+            command[command.index(str(s/path))] = str(generated)
+            split = invoke.index('--'); invoke = invoke[:split]+['--generated-source', str(generated), '--transform-spec', str(specpath)]+['--', *command]
+            dependencies = [str(script), str(specpath)]
+            dependencies += [str(s/name) for name in row.get('transform_inputs', [])]
+        if source.endswith('nro_filelist.S'):
+            filelist = 'runtime/switch/frozen_aux/filelist.txt'
+            split = invoke.index('--'); invoke[split:split] = ['--header', filelist+'='+str(s/filelist)]
+            dependencies.append(str(s/filelist))
+        compiled_commit = commit; reused = False
+        if not row.get('transform') and receipt.exists() and obj.exists():
+            previous_receipt = read(receipt)
+            body = {k:v for k,v in previous_receipt.items() if k != 'receipt_digest_sha256'}
+            valid = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest() == previous_receipt.get('receipt_digest_sha256')
+            valid = valid and previous_receipt.get('compile_returncode') == 0 and previous_receipt.get('command') == list(map(str, command)) and content(obj) == previous_receipt['object']['sha256']
+            valid = valid and content(previous_receipt['toolchain']['compiler_realpath']) == previous_receipt['toolchain']['compiler_sha256']
+            for record in previous_receipt['sources']+previous_receipt['headers']:
+                if record['origin'] != 'git': valid = False; break
+                expected_file = s/record['git_path']
+                if not expected_file.exists() or not Path(record['local_path']).exists(): valid = False; break
+                valid = valid and record['git_blob_sha256'] == record['sha256_before'] == record['sha256_after'] == content(expected_file) == content(record['local_path'])
+            if valid:
+                compiled_commit = previous_receipt['sources'][0]['commit']
+                invoke[invoke.index('--source-commit')+1] = compiled_commit
+                reused = True
+        units.append(dict(variable_object=path.name in ['lift_async_present.c','lift_videoout.c','lift_videocore_bridge.c','backend.cpp'], name=unit_name, source=source, source_sha256=sha(s/path), object=str(obj), depfile=str(dep), receipt=str(receipt), command=command, invoke=invoke, dependencies=dependencies, compiled_source_commit=compiled_commit, reused_source_equivalent=reused, source_equivalent_to_commit=commit))
+    variant = dict(cfg['variant'], overlap_diagnostic=a.overlap_diagnostic, name=a.variant, async_present='ON' if a.variant == 'async' else 'OFF')
+    manifest = dict(source_commit=commit, config_sha256=sha(cfgpath), reference_sha256=cfg['reference_nro_sha256'], variant=variant, link_role_map={'lift_async_present_off.o': 'lift_async_present_on.o'} if a.variant == 'async' else {}, units=units, blockers=problems, complete=False, required_symbols=cfg['required_symbols'], corpus_regenerated=False, historical_objects_selected=False)
+    save(e/'configured-inputs.json', manifest)
+    graph = ['ninja_required_version = 1.10', 'rule compile', '  command = $cmd', '  depfile = $dep', '  deps = gcc', '  description = COMPILE $in', 'rule incomplete', '  command = python3 -c '+shlex.quote('raise SystemExit("source/link contract incomplete; see configured-inputs.json")')]
+    outputs = []
+    for u in units:
+        outputs.append(esc(u['object']))
+        graph += ['build '+esc(u['object'])+' | '+esc(u['receipt'])+': compile '+esc(s/u['source'])+' | '+esc(s/'scripts/t1987/compile_with_receipt.py')+' '+ ' '.join(esc(p) for p in u['dependencies']), '  dep = '+esc(u['depfile']), '  cmd = '+shlex.join(u['invoke']).replace('$', '$$')]
+    graph += ['build compiled: phony '+' '.join(outputs), 'build control: incomplete', 'default control']
+    content = '\n'.join(graph)+'\n'; ninja = b/'build.ninja'
+    if not ninja.exists() or ninja.read_text() != content: ninja.write_text(content)
+    print(json.dumps(dict(commit=commit, tracked_compile_units=len(units), blockers=len(problems), graph=str(ninja), complete=False)))
+    if not a.prepare: raise SystemExit('Refusing build: source/configuration/link contracts remain incomplete')
+
+if __name__ == '__main__': main()

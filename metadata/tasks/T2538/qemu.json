@@ -1,0 +1,61 @@
+{
+  "status": "PASS_QEMU_ARM64_CONTROLLED_CP",
+  "source_commit": "065e446bc5892a5e3f67570deb2943b7cbbd4549",
+  "commands": [
+    {
+      "command": [
+        "clang++-19",
+        "--target=aarch64-linux-gnu",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-nostdinc++",
+        "-isystem",
+        "/tmp/me1-build/t2538-cross/extracted/usr/aarch64-linux-gnu/include/c++/13",
+        "-isystem",
+        "/tmp/me1-build/t2538-cross/extracted/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+        "-isystem",
+        "/usr/aarch64-linux-gnu/include",
+        "-I/tmp/me1-build/t2538-bank/source/renderer/base133/layers/01",
+        "-c",
+        "/tmp/me1-build/t2538-bank/bank.cpp",
+        "-o",
+        "/tmp/me1-build/t2538-bank/bank-arm64.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "/tmp/me1-build/t2538-bank/bank-arm64.o",
+        "/usr/aarch64-linux-gnu/lib/libstdc++.so.6",
+        "-lm",
+        "-o",
+        "/tmp/me1-build/t2538-bank/bank-arm64"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "qemu-aarch64-static",
+        "-L",
+        "/usr/aarch64-linux-gnu",
+        "/tmp/me1-build/t2538-bank/bank-arm64"
+      ],
+      "returncode": 0
+    }
+  ],
+  "bank_sha256": "9d8e84fe3e5bf0d6d6f556100b5ed86660f76d4d1c684130ae31c81eb8b0fd82",
+  "elf_sha256": "ee7669066a76d7b377d343fd68e95ffe65549743d29e61140e8f29f70ecc0013",
+  "headers_package": [
+    {
+      "name": "libstdc++-13-dev-arm64-cross_13.3.0-6ubuntu2~24.04.1cross1_all.deb",
+      "sha256": "6682425bf6b14a00036684fb338a59a9c5ff89187d0feca5898cc8b0eaa1abfd"
+    }
+  ],
+  "limits": [
+    "Same complete controlled PM4 bank as host; no Vulkan/console equivalence claim"
+  ]
+}

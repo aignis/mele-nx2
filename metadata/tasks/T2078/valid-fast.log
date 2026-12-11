@@ -1,0 +1,5 @@
+START
+PATCHED
+CALL 1
+CALL 1
+PASS valid A,NUL and empty final byte; guard intact

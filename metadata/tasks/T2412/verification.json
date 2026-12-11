@@ -1,0 +1,40 @@
+{
+  "task": "T2412",
+  "status": "PASS_SINGLE_OBJECT_DELTA_AND_DIRECTED_BANK",
+  "commit": "ff659606e293108de323a6c8d8b31014552a9a47",
+  "remote_hash": "ff659606e293108de323a6c8d8b31014552a9a47",
+  "source": "581b10ac35658b2ac4a16eea70a15ec816c605b5a2e0dfbced80dcdd508fff9f",
+  "object": "34425dda46f86704d9a6401cf19fd2a32c60b7c1e52f942d2a7ab5531e616a6d",
+  "sites": 1,
+  "instruction_count_delta": {
+    "add": 2,
+    "eor": 1,
+    "b": 1,
+    "tbz": 1,
+    "dmb": 1,
+    "ldapr": 1
+  },
+  "compile_receipt_sha256": "c91527ecf98388bb0fea270f17a41533c05731baa3a7e7225ac0162a762c448f",
+  "replacement_recipe_sha256": "005f043686b76a29fba49ae004550e123eedfbe5b3296c6c59fdae570e40c883",
+  "bank_sha256": "29ac248e4a8ec6eeac168da87447275c2abba1a7f14f7da547c45f21ba4c1060",
+  "space_free": {
+    "/mnt/c": 278646165504,
+    "/mnt/v": 215361519616,
+    "/": 807218405376
+  },
+  "artifacts": "out/t2412-io-acquire",
+  "pcs": [
+    "0x6dc1e0"
+  ],
+  "bank_summary": [
+    "PASS reader=0x6dc1e0 states=128 completion_handshakes=50000",
+    "PASS reader=0x6dc1e0 states=128 completion_handshakes=50000"
+  ],
+  "limits": [
+    "No changes to measured F4 or E1 ring witnesses",
+    "No Thor or SD run",
+    "F3 crossing behavior restored exactly, not a new global TSO policy",
+    "Inherited source-to-object gaps unchanged; final composition ISA/ELF/NRO binding pending"
+  ],
+  "atomic_preservation": "LDADDAL/SWPAL opcode counts asserted equal; reverse substitution recovers complete F4 source byte for byte."
+}

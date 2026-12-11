@@ -1,0 +1,141 @@
+{
+  "variant": "T290-control29",
+  "seed": 101,
+  "status": "PASS",
+  "injected_hang_control_pass": false,
+  "first_flips_seconds": 22.07311281999955,
+  "stop": "FIRST_FLIPS",
+  "seconds": 22.160870724999768,
+  "returncode": -9,
+  "termination": "controlled_SIGKILL_after_capture",
+  "flips": 9,
+  "guest_blocks": 606615,
+  "crashes": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0,
+    "HOST_BLOCK_FAULT": 0,
+    "HOST_CRASH": 0,
+    "WAIT_REG_MEM timeout": 0,
+    "VC_MOCK_VIOLATION": 0,
+    "Assertion": 0,
+    "assertion failed": 0,
+    "Segmentation fault": 0,
+    "Aborted": 0,
+    "qemu: uncaught target signal": 0
+  },
+  "guest_thread_cpu_roles": {
+    "27457": {
+      "role": "guest",
+      "slot": -1,
+      "reported_cpu": 1
+    },
+    "27473": {
+      "role": "guest",
+      "slot": 0,
+      "reported_cpu": 2
+    },
+    "27474": {
+      "role": "guest",
+      "slot": 1,
+      "reported_cpu": 4
+    },
+    "27475": {
+      "role": "guest",
+      "slot": 0,
+      "reported_cpu": 0
+    },
+    "27476": {
+      "role": "guest",
+      "slot": 1,
+      "reported_cpu": 3
+    },
+    "27477": {
+      "role": "guest",
+      "slot": 2,
+      "reported_cpu": 2
+    },
+    "27478": {
+      "role": "guest",
+      "slot": 3,
+      "reported_cpu": 2
+    },
+    "27479": {
+      "role": "guest",
+      "slot": 4,
+      "reported_cpu": 0
+    },
+    "27480": {
+      "role": "guest",
+      "slot": 5,
+      "reported_cpu": 0
+    },
+    "27481": {
+      "role": "guest",
+      "slot": 6,
+      "reported_cpu": 5
+    },
+    "27482": {
+      "role": "guest",
+      "slot": 7,
+      "reported_cpu": 4
+    },
+    "34080": {
+      "role": "guest",
+      "slot": 8,
+      "reported_cpu": 1
+    },
+    "34091": {
+      "role": "guest",
+      "slot": 9,
+      "reported_cpu": 5
+    },
+    "34092": {
+      "role": "guest",
+      "slot": 10,
+      "reported_cpu": 0
+    },
+    "34093": {
+      "role": "guest",
+      "slot": 11,
+      "reported_cpu": 5
+    },
+    "34094": {
+      "role": "guest",
+      "slot": 12,
+      "reported_cpu": 0
+    },
+    "34095": {
+      "role": "guest",
+      "slot": 13,
+      "reported_cpu": 4
+    },
+    "34096": {
+      "role": "guest",
+      "slot": 14,
+      "reported_cpu": 4
+    },
+    "34097": {
+      "role": "guest",
+      "slot": 15,
+      "reported_cpu": 3
+    },
+    "34098": {
+      "role": "guest",
+      "slot": 16,
+      "reported_cpu": 5
+    },
+    "34099": {
+      "role": "guest",
+      "slot": 17,
+      "reported_cpu": 4
+    }
+  },
+  "stacks_saved_before_termination": false,
+  "conflicting_pids": [],
+  "binary_sha256": "8fdf7be5e6e03f8b1b5af2e8c66a1be531fb3bcc9e7acfa45a7fd661f1333a63",
+  "log_sha256": "0f02b41f8105d16e1714d4910777356eb2ad379939ec5da0dcc51d0c39eab423",
+  "stacks_sha256": "ecb2371467b145d1d0768463fe61dcc6355b44d5660aa0173e6ca19b78e663d0",
+  "cpu_samples_sha256": "7a2ac3a515aa4c6b68114db79559aef36df61cb20ce09e1b799f3393fd48d692",
+  "perturbations": 4370
+}

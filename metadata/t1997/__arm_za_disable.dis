@@ -1,0 +1,18 @@
+
+/mnt/v/masseffect/me1-sw2/out/t1992-f1a/F1a-quota-no-profiler-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000009e69b10 <__libgcc_arm_za_disable>:
+ 9e69b10: d000494e     	adrp	x14, 0xa793000 <filelist_end+0xd6f>
+ 9e69b14: 394fa1ce     	ldrb	w14, [x14, #0x3e8]
+ 9e69b18: 3400012e     	cbz	w14, 0x9e69b3c <__libgcc_arm_za_disable+0x2c>
+ 9e69b1c: d503201f     	nop
+ 9e69b20: b40000ee     	cbz	x14, 0x9e69b3c <__libgcc_arm_za_disable+0x2c>
+ 9e69b24: a9bf7bfd     	stp	x29, x30, [sp, #-0x10]!
+ 9e69b28: 910003fd     	mov	x29, sp
+ 9e69b2c: 94000005     	bl	0x9e69b40 <__libgcc_arm_tpidr2_save>
+ 9e69b30: d503201f     	nop
+ 9e69b34: d503447f     	smstop	za
+ 9e69b38: a8c17bfd     	ldp	x29, x30, [sp], #0x10
+ 9e69b3c: d65f03c0     	ret

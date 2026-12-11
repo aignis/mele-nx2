@@ -1,0 +1,36 @@
+{
+  "task": "T2527",
+  "candidate_commit": "8ee49a7bb3e8a4772537f0f4120d39b396cde709",
+  "status": "ISA_PASS_REVIEW_REQUIRED_BEFORE_ANY_FTP",
+  "artifact_root": "V:\\masseffect\\me1-sw2\\out\\t2520-fixed720",
+  "isa_root": "V:\\masseffect\\me1-sw2\\out\\t2527-fixed720-isa",
+  "isa_receipt_sha256": "bc5df1bdaea58fc430182af1882054f2a4dab5894cabeb5978396f49c9c65aca",
+  "integration": {
+    "destination": "integration/me1",
+    "owner": "E2",
+    "candidate_branch": "entrega/t2520-f4-fixed720",
+    "isa_branch": "entrega/t2527-fixed720-isa",
+    "instructions": "Record both delivery branches and receipts in integration; retain exact artifacts by SHA256; do not relink. Candidate descends from exact F4. If integrating selectively preserve runtime parser diff plus scripts/t2510, scripts/t2520 and metadata/tasks/T2510,T2520; avoid importing unrelated integration changes into candidate."
+  },
+  "prerequisites": [
+    "Single delta review PASS before FTP; this package has performed no FTP",
+    "Exit game before CFG install; restart NRO to apply boot resolution",
+    "Same saved scene and camera for Original/fixed720; clocks 998/1007/3200 MHz; record actual clocks and settings"
+  ],
+  "commands": {
+    "apply_fixed720": "python tools/sw2_ftp install V:/masseffect/me1-sw2/out/t2527-fixed720-isa/install-fixed720.json --output V:/masseffect/me1-sw2/out/t2527-fixed720-apply-01",
+    "restore_Original": "python tools/sw2_ftp install V:/masseffect/me1-sw2/out/t2527-fixed720-isa/install-Original.json --output V:/masseffect/me1-sw2/out/t2527-original-restore-01",
+    "inspect_runs": "python tools/sw2_ftp ls-batch /me1/runs --receipt V:/masseffect/me1-sw2/out/t2527-runs-index.json",
+    "collect_finished_run": "python tools/sw2_ftp get /me1/runs V:/masseffect/me1-sw2/out/t2527-collection --build <BUILD> --session <RUN> --archive --finished",
+    "extract": "python scripts/t2527/extract.py V:/masseffect/me1-sw2/out/t2527-collection V:/masseffect/me1-sw2/out/t2527-extracted"
+  },
+  "configuration": "Canonical supplied profiles differ only resolution=1/0; hud=1 apm=0 fps=60 refresh_ms=1000. install saves current CFG backup and verifies readback; use fresh output directories for each execution. Original restore is canonical, not byte restoration of pre-existing unrelated settings.",
+  "observations": [
+    "overlay.log must show CONFIG_LOAD ok=1 resolution=1 and RESOLUTION BOOT profile=fixed720",
+    "RESOLUTION CONFIG and T672 CONFIG records go through session log, not a dedicated on-SD resolution.log; extract.py creates local resolution.log without altering originals",
+    "Inspect T672 delivery records; configuration transform alone does not establish guest consumption or dimensions",
+    "T633 selected_boot=fixed720 plus attachment/view_extent and viewport/scissor effective_extent are draw observations, not semantic scene labels. Compare same passes/view to Original; require measured effective 1280x720 before claiming fixed720",
+    "t8-telemetry.log contains T633; retain lost_batches/truncation/error records. Missing measurements are unresolved, never evidence of 720p"
+  ],
+  "network": "192.168.1.36:5000, fallback1337; one connection per batch; tools/sw2_ftp enforces spacing/retries. Archive only ended, verified runs; do not open concurrent connections."
+}

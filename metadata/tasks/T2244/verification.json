@@ -1,0 +1,138 @@
+{
+  "task": "T2244",
+  "status": "PASS_INCREMENTAL_COHERENCE_AND_RELOCATABLE_WRAP_RESOLUTION_ONLY",
+  "E1_commit": "2ad29dce90a50146527085e41209c3dc1370f737",
+  "archive": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2221-runtime-trace/libt2221-lifecycle-check.a",
+    "sha256": "3ffe4df610dba552fcc5ec9871feba3c1c125f050ed7dde2eb2df8cb5122d5ed"
+  },
+  "members": {
+    "lift_sync.o": "07ef38d64aeb96488850b1505753a619eb43bd33d8bd883f6879d54afe8a16f5",
+    "lift_threads.o": "fb862052f700eca55924ce8fea387206b533c407b097beeea57d4bc71dedda87",
+    "lift_2c0.o": "4e1a513e3f9380829fcf5cd015a70802b1f3a45a22909640e5da136359692540",
+    "lift_dispatch.o": "c7de9bb94884325f66dbb76b72929d2e48e9b29f3f6092800c43dc0135841ac0",
+    "lift_runtime_trace_sink.o": "0c4fd633d51e4475b37f3f0d6deaff168e1777233d8c8761d2fe2ae17dc9ccc2",
+    "lift_runtime_trace_thread_wrap.o": "72d6099e8bca8169faf2a861ae484efb4251ee29d514ba99136168f5ea6f7e43"
+  },
+  "compiled_C_sources": [
+    {
+      "member": "lift_sync.o",
+      "sha256": "07ef38d64aeb96488850b1505753a619eb43bd33d8bd883f6879d54afe8a16f5",
+      "source_blob_sha256": "a798ce25c31c224c53c052cb448c0eadce220dfc8e9b4213fa32abbb058ca77b",
+      "compiled_source_sha256": "6e69e419bf71d68879cacac965052772c0f0abae5219a946ee200ecc1b0b42f6",
+      "provenance_gap": null
+    },
+    {
+      "member": "lift_threads.o",
+      "sha256": "fb862052f700eca55924ce8fea387206b533c407b097beeea57d4bc71dedda87",
+      "source_blob_sha256": "a34d4846c3474d42cf6e0ae73d96078b6c6734cdce3e77b3a36b42f7b78f8975",
+      "compiled_source_sha256": "ba7309b1819c3fb3163e78908c7b30f65518cc1dbefb5132101aac5b21c9adf8",
+      "provenance_gap": null
+    },
+    {
+      "member": "lift_2c0.o",
+      "sha256": "4e1a513e3f9380829fcf5cd015a70802b1f3a45a22909640e5da136359692540",
+      "source_blob_sha256": "b832641ab51e2e8bdd8e3f033d5de82d37136ae316ae4a9dadbcde2c69fb48f1",
+      "compiled_source_sha256": "f18379a7add52382fe6b2cd4e4fb6bb69a4e906a21c1a644500273e9fe398aeb",
+      "provenance_gap": null
+    },
+    {
+      "member": "lift_dispatch.o",
+      "sha256": "c7de9bb94884325f66dbb76b72929d2e48e9b29f3f6092800c43dc0135841ac0",
+      "source_blob_sha256": "0fe46dd2551e66697ae22c0b76fc98d7d8d9063af16e6f98088a73a74c0a2fd1",
+      "compiled_source_sha256": "e4a584e9c97babeeeac681e563da989a5c80c735311207912330ea71ad1a01c8",
+      "provenance_gap": null
+    },
+    {
+      "member": "lift_runtime_trace_thread_wrap.o",
+      "sha256": "72d6099e8bca8169faf2a861ae484efb4251ee29d514ba99136168f5ea6f7e43",
+      "source_blob_sha256": "0ce39955feaaae55a68b2868b370f82b8dcc2bc8e9ccba7c0ff1cc962d3de899",
+      "compiled_source_sha256": null,
+      "provenance_gap": "E1 targeted wrapper receipt lacks source hash; generated receipt required"
+    }
+  ],
+  "sink": "sixth archive member matches shared sink; final generated provenance still required",
+  "wrap_link_command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ld",
+    "-r",
+    "--wrap=threadCreate",
+    "--wrap=threadClose",
+    "--whole-archive",
+    "/mnt/v/masseffect/me1-sw2/out/t2221-runtime-trace/libt2221-lifecycle-check.a",
+    "--no-whole-archive",
+    "/opt/devkitpro/libounce/lib/libnx.a",
+    "-Map=/mnt/v/masseffect/me1-sw2/out/t2244-runtime-lifecycle/wrap-resolution.map",
+    "-o",
+    "/tmp/me1-build/t2244/wrap-resolution.o"
+  ],
+  "libnx": {
+    "path": "/opt/devkitpro/libounce/lib/libnx.a",
+    "sha256": "371e42ce7ddf34169b86adc52180fe08c7c1727e2f462008c51963296e36a1d4"
+  },
+  "resolved_symbols": {
+    "threadCreate": "T",
+    "threadClose": "T",
+    "__wrap_threadCreate": "T",
+    "__wrap_threadClose": "T"
+  },
+  "renderer": {
+    "path": "out/t2234-trace-switch/libvideocore-thread-trace.a",
+    "sha256": "7b1f2207481ab24e235835be6609b8590e422c962b72a95d292e78a90b600f76",
+    "members": 187
+  },
+  "final_NRO": false,
+  "limits": [
+    "E1 six-object archive is targeted compile evidence, not full runtime header closure or generated provenance.",
+    "Relocatable link is not final NRO interception proof; final map and selected input hashes remain mandatory.",
+    "No capture, QEMU/check_nro, ISA, FTP or optimization acceptance.",
+    "Corpus and other F2 inputs not mutated; final link must verify frozen hashes.",
+    "New runtime kinds143..147 need analyzer whitelist update from authoritative lifecycle receipt."
+  ],
+  "imports": [
+    {
+      "path": "runtime/switch/source/lift_runtime_trace.h",
+      "sha256": "7cba6ffdc56f444d28003c0d1232f4bad6832d5521fc9c5eb588da5c259a7820"
+    },
+    {
+      "path": "runtime/switch/source/lift_runtime_trace_thread_wrap.c",
+      "sha256": "0ce39955feaaae55a68b2868b370f82b8dcc2bc8e9ccba7c0ff1cc962d3de899"
+    },
+    {
+      "path": "runtime/switch/source/lift_sync.c",
+      "sha256": "a798ce25c31c224c53c052cb448c0eadce220dfc8e9b4213fa32abbb058ca77b"
+    },
+    {
+      "path": "scripts/t2221/collect_lifecycle.py",
+      "sha256": "baa51338e07c0de7ce00188c01a02841fb169a473adb715d232f2504c13da748"
+    },
+    {
+      "path": "scripts/t2221/compile.py",
+      "sha256": "916de1dfe4b923277527faeae2086160138d4d6ebb3199cafeeb80f63c908577"
+    },
+    {
+      "path": "scripts/t2221/fake-libnx/switch.h",
+      "sha256": "7edcd2343c5aa1a62c7a6b15dbc3521805f1de41089da46d412165cb2d9533ae"
+    },
+    {
+      "path": "scripts/t2221/lifecycle-receipt.json",
+      "sha256": "0f995c848fe2a57024cd010040ab9045cdc08191634e0b1b384f834eb7cb6569"
+    },
+    {
+      "path": "scripts/t2221/qemu.py",
+      "sha256": "6efb5f2f461aa1077aeebdf834ad64e1015429e92b80ea69dd60f48ec7a056d1"
+    },
+    {
+      "path": "scripts/t2221/test.c",
+      "sha256": "ffb9d470085510bb01de308d84b3ef0517ad988c8d36b5cffcccce60c9cacdf2"
+    },
+    {
+      "path": "scripts/t2221/test.py",
+      "sha256": "44357cb0b95242d4194692dcd1178ed7a74b3b5378a424da682dd4fb51b2da36"
+    },
+    {
+      "path": "scripts/t2221/test_wrap.c",
+      "sha256": "07cd61637a85c06b6e40699a1f4dbd18c36567f6ad6241ca8b3b16378f1638e3"
+    }
+  ],
+  "integration_start": "b5169fc13c5ebcc598c57b541e1f44906d9f95df"
+}

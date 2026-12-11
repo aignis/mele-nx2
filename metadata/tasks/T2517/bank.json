@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "commit": "c4f87883",
+  "commands": [
+    {
+      "sanitizer": "plain",
+      "phase": "compile",
+      "returncode": 0,
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-I/tmp/me1-build/t2517-bank-source/renderer/base133/layers/01",
+        "/tmp/me1-build/t2517-candidate/bank.cpp",
+        "-o",
+        "/tmp/me1-build/t2517-candidate/plain"
+      ]
+    },
+    {
+      "sanitizer": "plain",
+      "phase": "run",
+      "returncode": 0,
+      "command": [
+        "/tmp/me1-build/t2517-candidate/plain"
+      ]
+    },
+    {
+      "sanitizer": "asan-ubsan",
+      "phase": "compile",
+      "returncode": 0,
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-I/tmp/me1-build/t2517-bank-source/renderer/base133/layers/01",
+        "-fsanitize=address,undefined",
+        "/tmp/me1-build/t2517-candidate/bank.cpp",
+        "-o",
+        "/tmp/me1-build/t2517-candidate/asan-ubsan"
+      ]
+    },
+    {
+      "sanitizer": "asan-ubsan",
+      "phase": "run",
+      "returncode": 0,
+      "command": [
+        "/tmp/me1-build/t2517-candidate/asan-ubsan"
+      ]
+    },
+    {
+      "sanitizer": "tsan",
+      "phase": "compile",
+      "returncode": 0,
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-I/tmp/me1-build/t2517-bank-source/renderer/base133/layers/01",
+        "-fsanitize=thread",
+        "/tmp/me1-build/t2517-candidate/bank.cpp",
+        "-o",
+        "/tmp/me1-build/t2517-candidate/tsan"
+      ]
+    },
+    {
+      "sanitizer": "tsan",
+      "phase": "run",
+      "returncode": 0,
+      "command": [
+        "/tmp/me1-build/t2517-candidate/tsan"
+      ]
+    }
+  ],
+  "generated_sha256": "b0feec0dd03c2c43ee04ff7111a0a9cce4da3b722403228cd157af41b31cd9b1",
+  "backend_sha256": "044883da559238faea514f00a3125cdcc2e5b18e21f1fb539a84abf37b291840",
+  "limits": [
+    "Actual FIFO/capture/submit functions, present prerequisite path; controlled PM4 and Vulkan tail excluded",
+    "No physical CPU/memory/performance claim; indirect lifetime bank separately required"
+  ]
+}

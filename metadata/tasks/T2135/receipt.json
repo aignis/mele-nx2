@@ -1,0 +1,155 @@
+{
+  "task": "T2135",
+  "base": "bf8967f9b8b563cbe0ed8460d8f798e6d90c1e9f",
+  "status": "LINK_CHECK_NRO_DIRECTED_ISA_PASS",
+  "commands": [
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+        "-specs=/opt/devkitpro/libounce/switch.specs",
+        "-g",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-Wl,--gc-sections",
+        "-Wl,-Map=/mnt/v/masseffect/me1-sw2/out/t2135-sparse/sparse-probe.map",
+        "/mnt/v/masseffect/me1-sw2/out/t2126-sparse-object/main.o",
+        "-L/opt/devkitpro/portlibs/switch2/lib",
+        "-L/opt/devkitpro/portlibs/switch/lib",
+        "-L/opt/devkitpro/libounce/lib",
+        "-lvulkan",
+        "-lkaihen",
+        "-lnx",
+        "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2135-sparse/sparse-probe.elf"
+      ],
+      "rc": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/opt/devkitpro/tools/bin/nacptool",
+        "--create",
+        "ME1 Sparse Query",
+        "ME1",
+        "2128",
+        "/mnt/v/masseffect/me1-sw2/out/t2135-sparse/sparse-probe.nacp"
+      ],
+      "rc": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/opt/devkitpro/tools/bin/elf2nro",
+        "/mnt/v/masseffect/me1-sw2/out/t2135-sparse/sparse-probe.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2135-sparse/sparse-probe.nro",
+        "--nacp=/mnt/v/masseffect/me1-sw2/out/t2135-sparse/sparse-probe.nacp"
+      ],
+      "rc": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/scripts/check_nro.py",
+        "/mnt/v/masseffect/me1-sw2/out/t2135-sparse/sparse-probe.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2135-sparse/sparse-probe.nro"
+      ],
+      "rc": 0,
+      "output_sha256": "25321ccead314747fbedee719fedb131acf87f32ba3bfe253e14a66afba19123"
+    },
+    {
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/scripts/e2_audit_09_isa.py",
+        "/mnt/v/masseffect/me1-sw2/out/t2135-sparse/sparse-probe.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2135-sparse/isa.json"
+      ],
+      "rc": 0,
+      "output_sha256": "7ae8ce3e97d55eb021f5c7542411718d2f3b6d6981d1a5bc1d0756a19c43e643"
+    }
+  ],
+  "archive": {
+    "path": "out/t1417-unwinder-nosve/libgcc.a",
+    "sha256": "8c0b9ef883abc9db134c03b50573abf2d509edc93b325978717736dcc087f8d0",
+    "member_sha256": "ac30395e6ac9503da227c79b3d65428a069ed659915116f520fdd57af6cbad2b"
+  },
+  "map_witness": [
+    "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                              /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o) (_Unwind_Find_FDE)",
+    "                              /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o) (__libgcc_arm_za_disable)",
+    " .text          0x0000000000000000        0x0 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    " .data          0x0000000000000000        0x0 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    " .bss           0x0000000000000000        0x0 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000000000      0x188 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000000000      0x140 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000000000      0x154 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000000000       0x58 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000000000       0x28 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000000000       0xf0 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000000000        0x4 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000000000      0x1a4 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000000000      0x120 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000000000      0x12c /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000000000      0x130 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    " .comment       0x0000000000000000       0x19 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x000000000049eee0      0x298 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x000000000049f180      0x18c /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x000000000049f320      0x7d8 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x000000000049fb00      0x318 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x000000000049fe20      0x110 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x000000000049ff40      0x868 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000004a07c0      0x898 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000004a1060      0x43c /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000004a14a0      0x36c /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000004a1820       0x50 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000004a1880        0x8 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000004a18a0       0x14 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000004a18c0        0x8 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000004a18e0        0x8 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000004a1900        0x8 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000004a1920        0x8 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000004a1940        0x8 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000004a1960       0x1c /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000004a1980       0xc8 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000861930       0x56 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x0000000000861988       0x60 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000008619e8       0x60 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    " .eh_frame      0x00000000008b0020      0x318 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000009aca90        0x4 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000009acaa0       0x62 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x000000000000a490      0x210 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    " .debug_info    0x00000000001c806e     0x6961 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    " .debug_abbrev  0x00000000000106d9      0x7df /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    " .debug_line    0x00000000000c8d9e     0x4211 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    " .debug_str     0x000000000004b5b2        0x0 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x000000000018eaf4     0x6177 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x000000000003c48c      0x8ec /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)",
+    "                0x00000000000033cb        0x0 /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)"
+  ],
+  "object_sha256": "6223d97104a79e7491c65fc859a9d96f4b9d5aabbb30a82c7289b1f11ac220df",
+  "artifacts": {
+    "sparse-probe.map": {
+      "sha256": "1dbd1030e8a21ce5dd78e234f38d14dc943a1474cd8a306d78052f48e0220b76",
+      "bytes": 8069524
+    },
+    "sparse-probe.elf": {
+      "sha256": "b4b037014242e61e3ea18c25ca5de8813322d4436806d16d8faf2387a6350f9e",
+      "bytes": 16053808
+    },
+    "sparse-probe.nro": {
+      "sha256": "e092744fcf222dc94d2b70a30a922d92c6f7a04f0f0dec4a10fe370442fd886f",
+      "bytes": 9564216
+    }
+  },
+  "isa": {
+    "elf": "/mnt/v/masseffect/me1-sw2/out/t2135-sparse/sparse-probe.elf",
+    "prohibited": [],
+    "observed_sme_sve": [],
+    "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+  },
+  "qemu": "BLOCKED T2133 GSV bootstrap missing; no execution of this revised candidate claimed",
+  "limits": "Directed opcode scan only; no physical validation or global source/object provenance PASS. Inherited T2126 inputs retained; only explicit archive added after -lnx. No FTP."
+}

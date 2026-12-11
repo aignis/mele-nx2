@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "markers": [
+    "T171_CACHE_READ",
+    "T171_CACHE",
+    "T171_PRECOMPILE",
+    "T171_GPU_TIMING"
+  ],
+  "changed": [
+    "backend.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+    "src__video_core__cache_storage.cpp.o"
+  ],
+  "inherited": 181,
+  "scratch_member_unchanged": true
+}

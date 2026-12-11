@@ -1,0 +1,18 @@
+{
+  "task": "T2389",
+  "candidate_unchanged": true,
+  "all_46_equal_F3_AF": true,
+  "application_receipts": 37,
+  "checked_source_header_records": 130,
+  "main_components": 3,
+  "accredited": 34,
+  "gaps": 12,
+  "no_compile": true,
+  "no_device": true,
+  "no_repeated_gates": true,
+  "utc": "2026-12-03T09:42:43.211790+00:00",
+  "space_free": {
+    "C": 253736218624,
+    "V": 222955044864
+  }
+}

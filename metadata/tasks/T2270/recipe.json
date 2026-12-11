@@ -1,0 +1,178 @@
+{
+  "task": "T2270",
+  "status": "PREPARED_AWAIT_FINAL_E3_BINDINGS_DELIVERY",
+  "integration_start": "c7d811955b67e734fd5d3077517cbd5ea7972ddf",
+  "scope": "Only final bindings delta for upstream#5219 over exact F2; no diagnostic instrumentation, F3 or independent optimization.",
+  "base_commit": "c9856893f1301d2aaed188e560e06a13599a8154",
+  "source_snapshot_commit": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "reference_inventory": {
+    "path": "metadata/tasks/T2190/recipe.json",
+    "sha256": "219ae8e7bd69bb3a622c68d77b0c827eee253de0f567191251b4619a1fbd77d5",
+    "switch_inputs": 535
+  },
+  "reference_artifacts": {
+    "out/t2181-f2/F2-sinBucket-ME1.elf": {
+      "bytes": 408070848,
+      "sha256": "b9ea3b50c246a5c941a472ee7448b335197c6e53e2caf30d457a3f75a2d79727"
+    },
+    "out/t2181-f2/F2-sinBucket-ME1-nx2.elf": {
+      "bytes": 408070848,
+      "sha256": "5c5ff2aaa07d9238b13e85679b441d4c1014505b50007ce95ef99b7a277f71d8"
+    },
+    "out/t2181-f2/F2-sinBucket-ME1.nro": {
+      "bytes": 182751288,
+      "sha256": "893c8909a89c535f132f70d523ab2690138ecd4b341553aa86bc4415c8b40594"
+    },
+    "out/t2181-f2/F2-sinBucket-ME1.map": {
+      "bytes": 27940554,
+      "sha256": "efca18ebbc2401e388aab4265a299bb5dc124169b6acc43ad6d4ddfca6ce632c"
+    },
+    "out/t2181-f2/libvideocore-f2.a": {
+      "bytes": 163357376,
+      "sha256": "c39c5846ddac01e902a4a15c75c0e75d1e44a327c702003aa2bdfd1dbb838579"
+    },
+    "out/t2181-f2/link-command.json": {
+      "bytes": 10695,
+      "sha256": "101fa91b44a5a77888d5ce06cec9c5f804ff98bff0f7dbbbbbef52efc30960c5"
+    },
+    "out/t2181-f2/link-index.json": {
+      "bytes": 72374,
+      "sha256": "2fa1765eec5b527c03a948a5659156fbb78f408b61dd5d2a40174ede5e377402"
+    },
+    "out/t2181-f2/configuration.json": {
+      "bytes": 488,
+      "sha256": "c638b92c3e21ac95fd85a4027f201b6761a5cb46f34b3687c87da23d89d59b79"
+    },
+    "out/t2181-f2/CUSA19500-submit-draw-interval.cfg": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "out/t2181-f2/objects.json": {
+      "bytes": 4177,
+      "sha256": "d5871562fe7363395b4ef86a4e0d30b679f7579fa1fb20abcda58eaf1dcf9cc0"
+    },
+    "out/t2181-f2/recipe.json": {
+      "bytes": 66198,
+      "sha256": "cfbd270ae11e7298c0714b96218f3ab8921ff7b010e619f71a2a650117486d37"
+    },
+    "out/t2181-f2/qemu.json": {
+      "bytes": 873,
+      "sha256": "c8f855cb4795935f991d60ab9807e501fc7a0a24c6abc10abdce2d86ea898c92"
+    },
+    "out/t2181-f2/check_nro.log": {
+      "bytes": 1326,
+      "sha256": "46539985648bf713583d4af40cb8050f5a03465a663dcac9b2b4aea7048fd20d"
+    },
+    "out/t2181-f2/startup-dossier.json": {
+      "bytes": 11767,
+      "sha256": "2196c424ece6b7be65e902dc35a3fad17b3941facb9352e67296dc5338f646a3"
+    },
+    "out/t2181-f2/accumulated-delta.json": {
+      "bytes": 56841,
+      "sha256": "6caec36fb66ae93ce82eece98446de3d7b7aaf1aacadb26f89c78cb447fc8db2"
+    },
+    "out/t2181-f2/receipt.json": {
+      "bytes": 147374,
+      "sha256": "6a1260a75a707cb02582d7280755f5fb0f544894bddfce7567b51e078088d5e4"
+    },
+    "out/t2181-f2/backend.cpp.o": {
+      "bytes": 1476976,
+      "sha256": "d6ac50747396f082091d43dbff7a8088ec630b8a3a4228312d8e537e491eaf0d"
+    },
+    "out/t2181-f2/backend.cpp.o.receipt.json": {
+      "bytes": 235116,
+      "sha256": "c0189b29fc70d83e547497cf5a1b722ca0556eded2cf9d0c5e3a48721fa07728"
+    },
+    "out/t2181-f2/src__video_core__buffer_cache__buffer_cache.cpp.o": {
+      "bytes": 1621600,
+      "sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b"
+    },
+    "out/t2181-f2/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json": {
+      "bytes": 166037,
+      "sha256": "73bed6003d02e3a9fd0783161b5ca13389e46f45dec9a8943952879d876e86c2"
+    },
+    "out/t2181-f2/src__video_core__amdgpu__liverpool.cpp.o": {
+      "bytes": 525184,
+      "sha256": "86b0089f961bfcf0b5977a9dd4991895093b906a5be2d7b3eed88e6fc6a9649c"
+    },
+    "out/t2181-f2/src__video_core__amdgpu__liverpool.cpp.o.receipt.json": {
+      "bytes": 149189,
+      "sha256": "c84377bcd570cf0ded073376be37d963ec38b0aead08722bcddff02ceb074f0f"
+    },
+    "out/t2181-f2/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o": {
+      "bytes": 420016,
+      "sha256": "d011141ee546e145ca7ceae0af6d201665357634f5c5a69d4b34e231f44d1779"
+    },
+    "out/t2181-f2/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json": {
+      "bytes": 221430,
+      "sha256": "9cc2d80242847a816616a54fcb974c6df83a3af905a7c2dba109dc78c5026afb"
+    },
+    "out/t2181-f2/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o": {
+      "bytes": 215952,
+      "sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4"
+    },
+    "out/t2181-f2/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json": {
+      "bytes": 205037,
+      "sha256": "9c6fe75aa568c7f2fb08fb37239c660893546916f9157c9ffe34c4146b76e201"
+    },
+    "out/t2181-f2/src__video_core__texture_cache__texture_cache.cpp.o": {
+      "bytes": 683088,
+      "sha256": "6b3c45c42473eb0781a9c0dd147c8189b40c7546daffda0ca0fb5dc8b37dbc79"
+    },
+    "out/t2181-f2/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json": {
+      "bytes": 190303,
+      "sha256": "4c450a822dd43e382c489fc20b21080aaa805cb77b106a373fbfe2b6c6aab641"
+    }
+  },
+  "configuration": {
+    "interval": 0,
+    "asset": "out/t2181-f2/CUSA19500-submit-draw-interval.cfg",
+    "destination": "/switch/CUSA19500-submit-draw-interval.cfg",
+    "LIFT_RUNTIME_TRACE": 0,
+    "T2217_TRACE": 0,
+    "profiler": "Exact inherited F2 OFF archive only"
+  },
+  "receive_contract": {
+    "schema": 1,
+    "task": "E3 final#5219 bindings delivery",
+    "required": [
+      "final=true",
+      "scope=5219-bindings",
+      "base_commit equal frozen F2",
+      "published source_commit and remote_commit matching",
+      "explicit changed_source_paths and old/new source hashes",
+      "reviewed bindings-only patch or isolated snapshot against frozen F2; no inherited diagnostic lines",
+      "consumer_closure with dependency discovery for every member affected by changed source/headers",
+      "objects mapping member/path/sha256/receipt/receipt_sha256 for entire closure",
+      "equivalence receipt, exact final tested source hashes and bank commands/results",
+      "compile_with_receipt sources/headers/blob identity and compiler/configuration/provenance for every selected object"
+    ],
+    "objects": "No object may come from diagnostic/F3 output trees. Missing closure entries or final receipt prevent composition."
+  },
+  "source_policy": [
+    "Start from exact original F2 renderer snapshot, not integration renderer with T2217 hooks, even when those hooks default OFF.",
+    "Import only approved bindings source delta and evidence into integration; construct and record clean F2+bindings compile snapshot. Never restore whole E3 files if they contain unrelated inherited changes.",
+    "Compile only complete E3 affected closure with T2217_TRACE=0 and original F2 flags/toolchain/header precedence; retain member order and every unaffected archive member by hash. Reject duplicate or ambiguous member names.",
+    "No runtime/corpus source or object change. If E3 needs such a change, report the exact dependency and keep composition pending.",
+    "Do not duplicate2.4 detector work already present in F2. #5219 bindings delivery does not itself assert completion of other coupled prerequisites or all2.3."
+  ],
+  "composition": [
+    "Clone out/t2181-f2/link-command.json with exact env/wrappers/NACP, changing only output/map paths and renderer archive. No threadCreate/threadClose diagnostic wrap flags.",
+    "Use original F2 corpus.rsp byte/hash/order unchanged; preserve all runtime objects, support objects, libraries and original profiler OFF archive by hash. Do not select any T2248 diagnostic, T2234 trace, T2262 OFF-runtime or F3 corpus object.",
+    "Fresh /tmp/me1-build/t2270 objects and /mnt/v/masseffect/build/t2270 final link; preserve artifacts out/t2270-renderer-bindings; never overwrite F2/F2a/diagnostic/F3.",
+    "Verify all535 reference input hashes before link and all untouched input/member hashes after link. Record every replacement and selected compile receipt.",
+    "Run clean link, same patch_replay_libgcc.py, elf2nro/NACP, structural check_nro and QEMU64 bank from T2181 with fresh outputs. Reuse E3 equivalent banks only when exact source hashes match.",
+    "Record raw/patched ELF, NRO/map and cfg0 hashes. Strong resolved lift_heap_dispatch, LOAD/PT_LOAD/constructors, wrappers and binding symbol/providers validated; count changes require explanation.",
+    "Once technical gates pass, hand exact artifact hashes to one final review and ISA audit in parallel. Physical graphics/correction and comparable CPU/memory evidence remain separate.",
+    "Decision811: Auditor consulted parallel/post-upload, never blocks FTP; findings go into next NRO. Single review, ISA,QEMU/check_nro remain blocking."
+  ],
+  "F3_preservation": {
+    "objects_manifest": "metadata/tasks/T2262/objects.json",
+    "objects_manifest_blob": "1f9625d6616cf1cd9f02f6039d76f41b0ce1eed3",
+    "policy": "No F3 link while SIGTRAP/T2269 and final corpus/ABI contract remain pending. No Thor reservation."
+  },
+  "pending": [
+    "Final E3 bindings source/object/closure/equivalence delivery not received.",
+    "Fresh coherent bindings archive and subsequent NRO gates; this preparation runs no bank or compilation."
+  ]
+}

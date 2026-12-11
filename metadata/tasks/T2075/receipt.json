@@ -1,0 +1,91 @@
+{
+  "task": "T2075",
+  "status": "PASS_DIRECTED_FIXTURE_EXPECTATION_CORRECTED",
+  "source_commit": "39ccac4f34c337bef9a440d9fecbedd8eda54912",
+  "utc": "2026-12-02T15:27:33.753592+00:00",
+  "cause": "Unterminated input:42 at arena_end-1, following page PROT_NONE; no accessible NUL from input through arena end. strlen=1 expectation invalid.",
+  "fault": {
+    "pc": "0x412b64",
+    "opcode": "0x38736820",
+    "instruction": "ldrb w0,[x1,x19]",
+    "function": "hle_dispatch_body+0x7a4",
+    "source": "a54fdeec:runtime/switch/source/sw_libc_shims125.c:1412",
+    "native_address": "0x4000e0a7b000",
+    "guest_base": "0x400000a7b000",
+    "guest_relative": "0xe0000000",
+    "index_x19": 1,
+    "signal": 11
+  },
+  "comparison": {
+    "T2029": "Read-only report in .relevo/trazas/617005c5-2026-12-02T14-43-59.md:12869; rejects unterminated strlen=1, requests same positive/direct-sentinel cases",
+    "T2031": "893c19e3f26e87dc7eee08191608787ce6547182 already corrected scripts/t2020/bank.c; T2051 had copied the older fixture. This task carries correction to exact Switch object bank."
+  },
+  "cases": {
+    "defaults": "PASS seven routes ABI/result/heap/veto",
+    "master_zero": "PASS seven real-provider results",
+    "tier2_zero": "PASS all seven tier2 table entries absent, real-provider results",
+    "valid_fast": "PASS A,NUL ->1; final empty ->0; next page protected",
+    "valid_fallback": "PASS same after forced master0",
+    "invalid_direct": "PASS UINT64_MAX sentinel",
+    "invalid_integrated": "EXPECTED_DIAGNOSTIC_SIGSEGV recorded, not valid-input failure",
+    "invalid_fallback": "EXPECTED_DIAGNOSTIC_SIGSEGV same PC/address"
+  },
+  "control": {
+    "bank": "out/t2051/bank",
+    "bank_sha256": "b70205b84abbce3a1ba1c7746f0f75003c1be45dce2f231fbf6867131b9778d0",
+    "raw_fault": "out/t2051/edge.log",
+    "raw_fault_sha256": "26096420fb089482afc709d806ada3e74150c4839f1c49d6d36fbe231f7df73d",
+    "preserved": true
+  },
+  "inputs": {
+    "/mnt/v/masseffect/me1-sw2/out/t2033-f1/objects/fea1d058/lift_dispatch.o": "736d8013e2de8579d12550383a8eb64f17484103a330dd9f98cbf27ac7132144",
+    "/mnt/v/masseffect/me1-sw2/out/t2033-f1/objects/fea1d058/lift_fast_libc.o": "e6fd690549113a694d4ab2c5170b15c5cbf09564e796f34b55e19d5e8a741ae7",
+    "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/lift_heap.o": "71fdb36c9c6151e6ef1525d7d21b406007c08e8040ea0fd5d5a80685403b747d",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_heap_core.o": "dba5b26bd0bed79bf349a37aea73603f5bd9e8a0a6a8cd189964f47143ccb570",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_sync.o": "86828059c19f008eb0c399feeb5880619451cbc74335cae9dea1270312d521f5",
+    "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/lift_equeue.o": "007b3f9df0f45e6c7a067f9681be729ac5f562815493ca8e0c3e58aba1c5221b",
+    "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/lift_videoout.o": "1d8aba271e4c4e6b6f50e36246c023a632d2812e6c3d9aef9f40cc40dece9391",
+    "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/sw_trampoline.o": "4d2840500ae5c729a285bf7e648e6f7ed7e37a6cc792aa041bc498d49461b46e",
+    "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/sw_libc_shims.o": "508655be1142ddf0fea20dd7ba8ee54c77769275d028c927e32ae3dd6260965d",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_libm_shims.o": "ea717051c3d278887349df1d1d400f4a696592d75739db9b212ced81be49a8ae",
+    "/tmp/me1-build/t2052/libc_a-memcmp.o": "0ca642f9100a21e11d7f7663641a84f94563291a11630af3b37a904653b4babb",
+    "/tmp/me1-build/t2052/libc_a-strnlen.o": "dcc4e4554cd7efc2d92fa851dd5009d53346a433eba8ffbf5264c8f2e52d3179",
+    "/tmp/me1-build/t2052/libc_a-memcpy.o": "03f66b059ffcf758e98557de517657fb58ffd6028e4ae950f14cb6bd5b12df14",
+    "/tmp/me1-build/t2052/libc_a-memset.o": "1181b14977e67c2646f41dfb42a945c0f264e8affcc29eec622eea11518ce684",
+    "/tmp/me1-build/t2052/libc_a-strcmp.o": "774dbe780194c553574dcc6ccafd89fd8833d792b967bb3890d782da6ee65cff",
+    "/tmp/me1-build/t2052/libc_a-strlen.o": "95cf95a18803edb1c04dfac07fde8a672d4aaf8086ab1cfa68af96cdbc9156a4"
+  },
+  "recompiled_switch_objects": 0,
+  "production_changed": false,
+  "Thor_scope": "No Thor binary, environment, saves, measurement or profile changed. Invalid synthetic call was not a Thor measurement witness; does not disprove valid-string behavior or recorded stationary results. Does not establish support for arbitrary invalid game pointers.",
+  "reproduce": [
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/t2075-edge-diagnosis/run_bank.py",
+    "qemu-aarch64-static -cpu max -L /usr/aarch64-linux-gnu out/t2075-edge-diagnosis/bank --edge-invalid-integrated (fixture catches SIGSEGV and exits139; original raw SIGSEGV control preserved)",
+    "Positive controls: --edge-valid-fast and --edge-valid-fallback; direct invalid contract: --edge-invalid-direct"
+  ],
+  "evidence": {
+    "bank": "6c416e504c394b0d240a6f0fbd087e0f930de04cdaddd39edb6067bf6c4f6e4e",
+    "bank.map": "ea8664f66f2b229d1b471337cf94316c013f9d850091c01bdff0ab4fc26d2e2b",
+    "fault-disassembly.txt": "c01c95329e83f9a8ceb9617896950423018bc71d84a20f2107223763eb25bbd5",
+    "fault-source.txt": "1c68264355c3f2900b2475ca1377d318321d68ef44586d6a2d89cd96aead401b",
+    "input-hashes.json": "0d61c2932aef2a40862b9dbe9bdf48be5acb09f0ac99fd336bde26ff54c8c7d7",
+    "suite.log": "94c68092564436d93e005d2c343c2b49a899a37e5882e6c2ef260ed9fb0bdc76",
+    "defaults.log": "b448bc1ca6d9c48b0495b5cca8533344b173e7fe25df66abdb75121ea00c5d98",
+    "master-zero.log": "f70aacd2bd7590e4e3457fa5669f9b342240ebc6cb5b8b455f6eafe304b712ff",
+    "tier2-zero.log": "f70aacd2bd7590e4e3457fa5669f9b342240ebc6cb5b8b455f6eafe304b712ff",
+    "valid-fast.log": "d3f14764b427845c75a8f2ba7f9119ef896eb9f21924edbeee208cebcb4036e5",
+    "valid-fallback.log": "d3f14764b427845c75a8f2ba7f9119ef896eb9f21924edbeee208cebcb4036e5",
+    "invalid-direct.log": "c104789cacddc6af9cda59cbdf9a147ce70fb72a29ed5c8e279d612da1b2f728",
+    "invalid-integrated.log": "f67e732209b7f30659198275d3ec37765230eb39567d5e83dbeaa37ec6ee87cb",
+    "invalid-fallback.log": "f67e732209b7f30659198275d3ec37765230eb39567d5e83dbeaa37ec6ee87cb"
+  },
+  "limits": [
+    "Directed bank only, not global F1 provenance PASS.",
+    "Same16 inputs reused; production/native object code unchanged.",
+    "No claim that strlen accepts unterminated input."
+  ],
+  "free_bytes": {
+    "C": 248884563968,
+    "V": 290860826624
+  }
+}

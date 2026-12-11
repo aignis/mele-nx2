@@ -1,0 +1,340 @@
+{
+  "task": "T2099",
+  "status": "IMPEDIMENT_LINUX_PORTABILITY_AND_T27_CONTRACT",
+  "source_commit": "76d7206e063db2ff92281e498fdbdd98695cc086",
+  "dependencies": [
+    {
+      "depfile": "/mnt/v/masseffect/me1-sw2/out/t2099-linux-f2/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.d",
+      "sha256": "60c1299bc166ac0638c98ce7891e730be1a7c7f8e6a1691aa7ea20115cad29ea",
+      "selected_headers": [
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/commands116.h",
+          "sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8",
+          "git_path": "renderer/base133/layers/01/commands116.h",
+          "git_blob_sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/base/core/memory.h",
+          "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0",
+          "git_path": "renderer/base133/base/core/memory.h",
+          "git_blob_sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+        },
+        {
+          "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/memory.h",
+          "sha256": "6fb01c2c1c19c99df35ba2ca657b26de869228aa2e9544f11cb1b07bc7f46169"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/include/video_core/amdgpu/liverpool.h",
+          "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+          "git_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+          "git_blob_sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08",
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "git_blob_sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+          "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+          "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+          "git_blob_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/include/video_core/texture_cache/texture_cache.h",
+          "sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406",
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "git_blob_sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406"
+        }
+      ]
+    },
+    {
+      "depfile": "/mnt/v/masseffect/me1-sw2/out/t2099-linux-f2/backend.cpp.o.d",
+      "sha256": "1507d7b6bacf85159207340503f6af21969f472f401143d12603fad7123fe6da",
+      "selected_headers": [
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/base/core/memory.h",
+          "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0",
+          "git_path": "renderer/base133/base/core/memory.h",
+          "git_blob_sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+        },
+        {
+          "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/memory.h",
+          "sha256": "6fb01c2c1c19c99df35ba2ca657b26de869228aa2e9544f11cb1b07bc7f46169"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/include/video_core/amdgpu/liverpool.h",
+          "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+          "git_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+          "git_blob_sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08",
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "git_blob_sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+          "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+          "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+          "git_blob_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/include/video_core/texture_cache/texture_cache.h",
+          "sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406",
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "git_blob_sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/commands116.h",
+          "sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8",
+          "git_path": "renderer/base133/layers/01/commands116.h",
+          "git_blob_sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8"
+        }
+      ]
+    },
+    {
+      "depfile": "/mnt/v/masseffect/me1-sw2/out/t2099-linux-f2/src__video_core__amdgpu__liverpool.cpp.o.d",
+      "sha256": "08671ce1365adee1c912fb6cdd8e76cdf0101c12c2f9c3fb9596db85dc3a069a",
+      "selected_headers": [
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/base/core/memory.h",
+          "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0",
+          "git_path": "renderer/base133/base/core/memory.h",
+          "git_blob_sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+        },
+        {
+          "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/memory.h",
+          "sha256": "6fb01c2c1c19c99df35ba2ca657b26de869228aa2e9544f11cb1b07bc7f46169"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/include/video_core/amdgpu/liverpool.h",
+          "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+          "git_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+          "git_blob_sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08",
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "git_blob_sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+          "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+          "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+          "git_blob_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/include/video_core/texture_cache/texture_cache.h",
+          "sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406",
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "git_blob_sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406"
+        }
+      ]
+    },
+    {
+      "depfile": "/mnt/v/masseffect/me1-sw2/out/t2099-linux-f2/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.d",
+      "sha256": "5fd4bb1db439acc109f92d547cc7a94f654caac0186c9de6286599bc3ad37716",
+      "selected_headers": [
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/base/core/memory.h",
+          "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0",
+          "git_path": "renderer/base133/base/core/memory.h",
+          "git_blob_sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+        },
+        {
+          "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/memory.h",
+          "sha256": "6fb01c2c1c19c99df35ba2ca657b26de869228aa2e9544f11cb1b07bc7f46169"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08",
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "git_blob_sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+          "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+          "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+          "git_blob_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/include/video_core/texture_cache/texture_cache.h",
+          "sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406",
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "git_blob_sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406"
+        }
+      ]
+    },
+    {
+      "depfile": "/mnt/v/masseffect/me1-sw2/out/t2099-linux-f2/src__video_core__texture_cache__texture_cache.cpp.o.d",
+      "sha256": "2cc9cb0e5ca54f5fbb53eb7120a7c85cb8add045a461b4620b7eb43120cd7117",
+      "selected_headers": [
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/base/core/memory.h",
+          "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0",
+          "git_path": "renderer/base133/base/core/memory.h",
+          "git_blob_sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+        },
+        {
+          "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/memory.h",
+          "sha256": "6fb01c2c1c19c99df35ba2ca657b26de869228aa2e9544f11cb1b07bc7f46169"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+          "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+          "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+          "git_blob_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/include/video_core/texture_cache/texture_cache.h",
+          "sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406",
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "git_blob_sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406"
+        }
+      ]
+    },
+    {
+      "depfile": "/mnt/v/masseffect/me1-sw2/out/t2099-linux-f2/t27-effective.d",
+      "sha256": "0df5740ae22f28102ff52dd817aed96f239ca72ffe2283619ff668eeb3a03194",
+      "selected_headers": [
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/base/core/memory.h",
+          "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0",
+          "git_path": "renderer/base133/base/core/memory.h",
+          "git_blob_sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+        },
+        {
+          "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/memory.h",
+          "sha256": "6fb01c2c1c19c99df35ba2ca657b26de869228aa2e9544f11cb1b07bc7f46169"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/include/video_core/amdgpu/liverpool.h",
+          "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+          "git_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+          "git_blob_sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08",
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "git_blob_sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+          "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+          "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+          "git_blob_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/include/video_core/texture_cache/texture_cache.h",
+          "sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406",
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "git_blob_sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/commands116.h",
+          "sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8",
+          "git_path": "renderer/base133/layers/01/commands116.h",
+          "git_blob_sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8"
+        }
+      ]
+    },
+    {
+      "depfile": "/mnt/v/masseffect/me1-sw2/out/t2099-linux-f2/src__video_core__buffer_cache__buffer_cache.cpp.o.d",
+      "sha256": "38de145f49336b3f30ebff1ce566eca8511b4aaa500a069ff24f8def60267dcd",
+      "selected_headers": [
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/base/core/memory.h",
+          "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0",
+          "git_path": "renderer/base133/base/core/memory.h",
+          "git_blob_sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+        },
+        {
+          "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/memory.h",
+          "sha256": "6fb01c2c1c19c99df35ba2ca657b26de869228aa2e9544f11cb1b07bc7f46169"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/include/video_core/amdgpu/liverpool.h",
+          "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+          "git_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+          "git_blob_sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+          "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+          "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+          "git_blob_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "path": "/tmp/me1-build/t2099/include/video_core/texture_cache/texture_cache.h",
+          "sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406",
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "git_blob_sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406"
+        }
+      ]
+    }
+  ],
+  "bank_2_4": {
+    "path": "metadata/t2098/reused-t2093-bank.json",
+    "sha256": "e03162c182248cad4c6c53eb388181e41920d55be2b77668807492c3d007d792",
+    "repeated": false
+  },
+  "blockers": [
+    {
+      "path": "renderer/base133/layers/09/liverpool.cpp",
+      "line": 1465,
+      "reason": "Unconditional Candidate115::CheckDestination requires Core::Memory::ManagedMinimum and T8::guest_size/mapped, absent from the existing Linux MemoryManager and guest-memory header. Replacing with the Switch memory shim would violate the requested Linux MemoryManager contract."
+    },
+    {
+      "path": "tests/t27_submit/backend_probe.inc",
+      "line": 21,
+      "reason": "Old T27 probe expects T8::AsyncSubmitEnabled and Context::in_flight (capacity 2); effective F2 backend has pending T2004::Queue with CP tickets and MaxBatches=4. Direct reuse cannot establish 2.2 ordering/drain; probe contract needs adaptation."
+    },
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "line": 477,
+      "reason": "Linux compilation needs lift_session_path declaration and implementation. Existing runtime header fixes declaration in test probe; no Linux implementation was linked."
+    },
+    {
+      "path": "renderer/base133/layers/01/buffer_cache.cpp",
+      "line": 1211,
+      "reason": "Historical flags miss existing diagnostics include. Adding it resolves t32_pc_bank.inc lookup; remaining Blackbox116::Command uses require the existing commands116.h wrapper to be explicitly included in Linux TUs (currently include guarded by __SWITCH__)."
+    }
+  ],
+  "historical_inputs_missing": [
+    "/home/icasula/e3-t27-submit-20261124f/native/videoout.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/memory.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/liverpool.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/buffer.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/fault_manager.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/pipeline_cache.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/pipeline_serialization.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/presenter.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/rasterizer.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/shader_hle.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/image.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/texture.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/cache_storage.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/page_manager.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/main.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/backend.o",
+    "/home/icasula/e3-t27-submit-20261124f/native/readback.o"
+  ],
+  "submit": "NOT_RUN",
+  "present": "NOT_RUN",
+  "readback": "NOT_RUN",
+  "immutable_capture": "NOT_RUN",
+  "order_and_drain": "NOT_RUN",
+  "link_map": null,
+  "executed_f2_routes": [],
+  "scope": "Syntax/dependency evidence only. No replay execution, Normandy, THOR-2 or GPU equivalence claim.",
+  "thor_occupied": false,
+  "dependencies_installed": false,
+  "nro": false,
+  "ftp": false,
+  "production_modified": false
+}

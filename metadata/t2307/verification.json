@@ -1,0 +1,59 @@
+{
+  "task": "T2307",
+  "supersedes_wait": "T2294",
+  "status": "PASS_ISA_ONLY_INCREMENTAL",
+  "candidate": "out/t2301-registry-diagnostic/F2-hilos-registro-ME1.nro",
+  "sha256": "3971ae040e904fdc816ae127cafe7be8f52fa94460a9e5c7054f4bd39de710c7",
+  "baseline": "1f653dabe56586065005bc3a778d85a79a83cdb6",
+  "report": "out/t2301-registry-diagnostic/isa-t2307.json",
+  "report_sha256": "c45c2a16399e7b99d8f29602fdcec93295c6d9b7f692fbf0aa64ef3fcd59d359",
+  "recipe": "wsl -d Ubuntu -- python3 <Linux checkout path>/scripts/t2307/run.py",
+  "dependencies": "Existing scripts/t2041 ELF/archive/binding helpers and existing F2 auditor restored by scripts/t2176/materialize_auditor.py if missing. All reference inputs/artifacts from retained1f653dab package must be present.",
+  "ordered_LOAD_count": 558,
+  "unique_inputs": 555,
+  "unchanged_direct_inputs": 552,
+  "changed_objects": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2290-native-registry/lift_sync-1.o",
+      "sha256": "099a87ce9f94bd3e87d42322ca1fdb2a1c4cac1c68ba4753eeec2f5ab16e019e",
+      "decoded_words": 733
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2283-diag-menu/lift_overlay.o",
+      "sha256": "53189b6d2cc938be67faa972ee21915b7fb7bba6b058548fa3d592af4de3e317",
+      "decoded_words": 2666
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2290-native-registry/lift_trace_capture-1.o",
+      "sha256": "3e520cfcda56748b71da539dcc024e85362fcd24b2856a0a1caab859c916122f",
+      "decoded_words": 839
+    }
+  ],
+  "decoded_words": 4238,
+  "guards": {
+    "readonly_zero": true,
+    "address": "0xa797008",
+    "proofs": [
+      {
+        "symbol": "__arm_za_disable",
+        "entry": "0x9e68850",
+        "guard_address": "0xa797008",
+        "branch_to_ret": "0x9e6887c"
+      },
+      {
+        "symbol": "__arm_tpidr2_save",
+        "entry": "0x9e68880",
+        "guard_address": "0xa797008",
+        "branch_to_ret": "0x9e68904"
+      }
+    ]
+  },
+  "scope": "Only lift_sync.o, lift_trace_capture.o and lift_overlay.o changed; renderer archive, corpus and remaining runtime/support inherited by exact whole-file hashes; no additions/removals. All executable changed input sections bound to executable target LOAD ranges or accounted discarded.",
+  "limits": [
+    "Only changed input objects disassembled; baseline full ISA inherited by whole-input hash and map binding; no fresh full-ELF sweep",
+    "Retained renderer/corpus/runtime/support equality does not newly accredit their source-to-object provenance",
+    "Target relocations bound by map sections and final executable LOAD ranges; not complete control-flow proof",
+    "ISA only; no functional review, CPU/memory gain or physical correctness claim; no compiler invoked"
+  ],
+  "verification": "Five script syntax PASS; git diff --check PASS; no compile or functional review performed"
+}

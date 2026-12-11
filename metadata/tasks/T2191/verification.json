@@ -1,0 +1,45 @@
+{
+  "task": "T2191",
+  "source_commit": "bb2f53099c61e7840c99c045dda4fdcd94458ef4",
+  "link": "PASS",
+  "check_nro": "PASS",
+  "global_gate": {
+    "elf": "/mnt/v/masseffect/build/t2191-f2a/F2a-21-22-ME1-nx2.elf",
+    "sha256": "c17037eb3f67b3a89b2299de47bf1c1932285552754e46d8a43318584e3720cc",
+    "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+    "code_words_scanned": 43600562,
+    "pf_bridge_calls": 0,
+    "corpus_calls": 0,
+    "pass_zero_calls": true,
+    "hits": []
+  },
+  "qemu": "PASS",
+  "artifacts": {
+    "F2a-21-22-ME1.elf": {
+      "bytes": 408065664,
+      "sha256": "d35a4e4994ccd20074626a7f1bbd18b1e0fd836236a590aeef72b65181af65ae"
+    },
+    "F2a-21-22-ME1-nx2.elf": {
+      "bytes": 408065664,
+      "sha256": "c17037eb3f67b3a89b2299de47bf1c1932285552754e46d8a43318584e3720cc"
+    },
+    "F2a-21-22-ME1.nro": {
+      "bytes": 182747192,
+      "sha256": "e7e25bf65d8bde75c65201dfa8d41f21ee886b8f2a321b7c22031207f7b133cd"
+    },
+    "F2a-21-22-ME1.map": {
+      "bytes": 28079593,
+      "sha256": "95d7fa9ddcfba3709547b431bd043954f4f90daf3a0a3c81f96e89f9ed3b5e56"
+    }
+  },
+  "configuration": {
+    "feature_5572": "ABSENT_F2A",
+    "scope": "Only 2.1/2.2 over physical F1; no cfg asset required"
+  },
+  "FTP": false,
+  "review": "PENDING",
+  "ISA": "PENDING",
+  "candidate_only": true,
+  "scope": "F2a only 2.1/2.2 over physical F1; no 2.3; graphics/performance pending Switch2",
+  "known_provenance_gap": "Inherited objects retained by hash; no global source-to-object PASS"
+}

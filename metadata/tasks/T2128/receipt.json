@@ -1,0 +1,91 @@
+{
+  "task": "T2128",
+  "commands": [
+    {
+      "name": "link",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+        "-specs=/opt/devkitpro/libounce/switch.specs",
+        "-g",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-Wl,--gc-sections",
+        "-Wl,-Map=/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.map",
+        "/mnt/v/masseffect/me1-sw2/out/t2126-sparse-object/main.o",
+        "-L/opt/devkitpro/portlibs/switch2/lib",
+        "-L/opt/devkitpro/portlibs/switch/lib",
+        "-L/opt/devkitpro/libounce/lib",
+        "-lvulkan",
+        "-lkaihen",
+        "-lnx",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.elf"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "nacp",
+      "command": [
+        "/opt/devkitpro/tools/bin/nacptool",
+        "--create",
+        "ME1 Sparse Query",
+        "ME1",
+        "2128",
+        "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.nacp"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "nro",
+      "command": [
+        "/opt/devkitpro/tools/bin/elf2nro",
+        "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.nro",
+        "--nacp=/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.nacp"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "check-nro",
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/scripts/check_nro.py",
+        "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.nro"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "isa",
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/scripts/e2_audit_09_isa.py",
+        "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.elf",
+        "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/isa.json"
+      ],
+      "rc": 0
+    }
+  ],
+  "object": {
+    "path": "out/t2126-sparse-object/main.o",
+    "sha256": "6223d97104a79e7491c65fc859a9d96f4b9d5aabbb30a82c7289b1f11ac220df",
+    "bytes": 356504
+  },
+  "artifacts": {
+    "sparse-probe.map": {
+      "bytes": 8071079,
+      "sha256": "206caf2fa9a1968db70251b45863ae3668f1c48b49f45a9b53edbf46b6187f3c"
+    },
+    "sparse-probe.elf": {
+      "bytes": 16054760,
+      "sha256": "67b40ac8291fba7156e418bfcdb96b0521c14bbfb4cc93c6b858e491200bc064"
+    },
+    "sparse-probe.nro": {
+      "bytes": 9564216,
+      "sha256": "d9dca854dd1d3694543f03117d495b3f6c9e0b7ace8fc5065fc77f9c3d6fffb5"
+    }
+  },
+  "qemu": "MISSING: T2125 is native host simulation/syntax, not QEMU; no reusable QEMU result supplied",
+  "limits": "No global PASS; QEMU gate missing; ISA script is a directed prohibited-opcode scan; no FTP; physical query untested"
+}

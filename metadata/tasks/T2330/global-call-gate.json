@@ -1,0 +1,10 @@
+{
+  "elf": "/mnt/v/masseffect/build/t2330-af/F3-AF-ME1-nx2.elf",
+  "sha256": "4c91fd58be909d44bc205568e318e36d401f450d196cf203d1951c67d01965d0",
+  "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+  "code_words_scanned": 39130130,
+  "pf_bridge_calls": 0,
+  "corpus_calls": 0,
+  "pass_zero_calls": true,
+  "hits": []
+}

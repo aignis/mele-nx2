@@ -1,0 +1,23 @@
+{
+  "task": "T2390",
+  "base_commit": "fb5fa530cc38fae0fdb1eabd09d7a569198d1a22",
+  "sealed_input_commit": "e63ec934921671d213009270f8001b4fb9b52288",
+  "build_commit": "7a498530741f0e4083790c4beee0f83d6f5a655c",
+  "artifacts": "out/t2390-ring-objects",
+  "replacement_recipe": "out/t2390-ring-objects/replacement-recipe.json",
+  "candidate_corpus": "out/t2390-ring-objects/candidate-corpus.json",
+  "response_file": "out/t2390-ring-objects/corpus.rsp",
+  "commands": [
+    "python scripts/t2380/prepare.py <root>/out/t2390-ring-objects/qemu",
+    "wsl -d Ubuntu -- python3 <checkout>/scripts/t2390/candidate.py",
+    "wsl -d Ubuntu -- python3 <checkout>/scripts/t2380/test.py <checkout> <root>/out/t2390-ring-objects/qemu",
+    "python scripts/t2357/test.py",
+    "wsl -d Ubuntu -- python3 <checkout>/scripts/t2390/audit.py"
+  ],
+  "integration": "Replace exactly 60 objects by name using replacement-recipe.json; verify old and new SHA256; preserve other 406 rows. No runtime or dispatch changes.",
+  "limits": [
+    "producer exclusion unresolved",
+    "No Thor or SD",
+    "QEMU does not demonstrate weak-memory correctness"
+  ]
+}

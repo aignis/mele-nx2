@@ -1,0 +1,31 @@
+﻿"""Compile menu-only diagnostic closure. Final link waits for E1 SVC/runtime fix."""
+from pathlib import Path
+import subprocess,json,hashlib,tarfile,io,shutil,sys,datetime
+R=Path('/mnt/v/masseffect/me1-sw2');W=R/'out/wt-e2-fixed';O=R/'out/t2283-diag-menu';B=Path('/tmp/me1-build/t2283');S=O/'source'
+for p in [O,B,B/'objects']:p.mkdir(parents=True,exist_ok=True)
+for p in ['/mnt/c','/mnt/v','/tmp']:assert shutil.disk_usage(p).free>40*1024**3
+G=['git','--git-dir='+str(R/'.git')];head=subprocess.check_output(G+['rev-parse','e2/t2283-diag-menu'],text=True).strip();base='1f653dabe56586065005bc3a778d85a79a83cdb6'
+read=lambda p:json.loads(Path(p).read_text());sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def dump(n,r):(O/n).write_text(json.dumps(r,indent=2)+'\n')
+assert set(subprocess.check_output(G+['diff','--name-only',base,head,'--','runtime/switch/source'],text=True).splitlines())=={'runtime/switch/source/lift_overlay.c'}
+assert subprocess.check_output(G+['show',head+':runtime/switch/source/lift_overlay.c'])==subprocess.check_output(G+['show','9be953ea:runtime/switch/source/lift_overlay.c'])
+assert not S.exists()
+with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(G+['archive',head,'runtime','scripts/t1987']))) as t:t.extractall(S,filter='data')
+old=read(R/'out/t2248-diagnostic/recipe.json');u=next(x for x in old['units'] if x['unit']=='lift_overlay.o');cmd=[x.replace('/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/source',str(S)) for x in u['command']];cmd[cmd.index('-o')+1]=str(B/'objects/lift_overlay.o');cmd[cmd.index('-MF')+1]=str(B/'objects/lift_overlay.o.d')
+assert '-DLIFT_RUNTIME_TRACE=1' in cmd and '-DT2217_TRACE=1' in cmd
+probe=cmd[:];probe[probe.index('-c')]='-M';probe[probe.index('-o')+1]=str(B/'menu.deps');p=subprocess.run(probe,cwd=B,capture_output=True);assert p.returncode==0,p.stderr.decode()[-1500:]
+dep=Path(cmd[cmd.index('-MF')+1]);deps=dep.read_text().replace('\\\n',' ').split(':',1)[1].split();before={p:sha(p) for p in deps if Path(p).is_file()};src=Path(cmd[cmd.index('-c')+1]);headers=[(Path(p).resolve().relative_to(S.resolve()).as_posix(),p) for p in before if Path(p).is_relative_to(S) and p!=str(src)]
+for gp,p in headers:
+ assert subprocess.check_output(G+['show',base+':'+gp])==subprocess.check_output(G+['show',head+':'+gp]),gp
+sys.path.insert(0,str(S/'scripts/t1987'));from compile_with_receipt import compile_with_receipt
+rec=O/'lift_overlay.o.receipt.json';obj=B/'objects/lift_overlay.o';started=datetime.datetime.now(datetime.timezone.utc).isoformat();receipt,rc,stdout,stderr=compile_with_receipt(object_path=str(obj),object_name='lift_overlay.o',receipt_path=str(rec),command=cmd,source_repo=str(R),source_commit=head,sources=[('runtime/switch/source/lift_overlay.c',str(src))],headers=headers,depfile=str(dep),depfile_repo_root=str(S));(O/'compile.log').write_text(stdout+stderr);assert rc==0,stderr[-2000:];assert all(sha(p)==h for p,h in before.items());assert all(x['git_blob_sha256']==x['sha256_before']==x['sha256_after'] for x in receipt['sources']+receipt['headers']);target=O/'lift_overlay.o';shutil.copy2(obj,target);print('MENU_COMPILE_PASS',flush=True)
+# Preserve exact diagnostic inputs, not current bindings/F3 inputs.
+index=json.loads(subprocess.check_output(G+['show',base+':metadata/tasks/T2248/link-index.json']));v=json.loads(subprocess.check_output(G+['show',base+':metadata/tasks/T2248/verification.json']))
+for p,h in index['inputs'].items():assert sha(p)==h,p
+rows=index['inputs'];old_overlay=next(p for p in rows if Path(p).name=='lift_overlay.o')
+recipe=dict(task='T2283',status='PREPARED_MENU_COMPILED_WAIT_E1_SVC_FIX',base_commit=base,reference_NRO=dict(path='out/t2248-diagnostic/F2-hilos-ABI2-ME1.nro',**v['artifacts']['F2-hilos-ABI2-ME1.nro']),base_link='metadata/tasks/T2248/link-command.json',base_inputs='metadata/tasks/T2248/link-index.json',base_inputs_blob_sha256=hashlib.sha256(subprocess.check_output(G+['show',base+':metadata/tasks/T2248/link-index.json'])).hexdigest(),source_commit=head,menu_delivery='9be953eaac21c5353352266368835fc94d84ff04',closure=['lift_overlay.o'],configuration=dict(LIFT_RUNTIME_TRACE=1,T2217_TRACE=1,profiler='Original old-profiler OFF archive',interval=0),menu_object=dict(path=str(target),sha256=sha(target),receipt=str(rec),receipt_sha256=sha(rec),replaces=old_overlay,previous_sha256=rows[old_overlay]),SVC_reservation='Only final E1/T2280 SVC/runtime semantic fix and its proven consumer closure; no guessed object names or alternative SVC implementation. E1 may require rebuilding already selected menu if shared ABI headers change.',composition=['Clone exact diagnostic T2248 link command and all input hashes; replace menu and only final accredited E1 fix closure.','Retain diagnostic runtime trace wrappers, ABI2 renderer and corpus. Do not select bindings T2271 archive or F3/T2262 OFF objects.','Fresh clean diagnostic link under new filename after E1 final receipt; never overwrite approved bindings or prior diagnostic.','Revalidate ABI and native thread/SVC argument contracts, map providers, all retained hashes, QEMU/check_nro/global_gate; one review and ISA parallel before FTP. Auditor parallel/post-upload under811.','Capture remains explicit bounded60s OFF/ON/OFF and cfg0; visibility improvement is not a fix or explanation for the SVC crash.'],pending=['Final E1/T2280 fix/source/object receipts','Fresh link and all candidate gates; no candidate ready yet'])
+dump('recipe.json',recipe)
+dump('verification.json',dict(task='T2283',status='PASS_MENU_CLOSURE_ONLY_NO_NRO',source_commit=head,base_commit=base,closure=['lift_overlay.o'],menu_object=recipe['menu_object'],configuration=recipe['configuration'],unchanged_reference_inputs_verified=len(rows),compile_started=started,compile_ended=datetime.datetime.now(datetime.timezone.utc).isoformat(),all_project_headers_identical_to_diagnostic_base=True,reused_banks='T2278 OFF/ON navigation/viewport ASan/UBSan; exact production menu blob preserved; no bank repeated',bindings_NRO_changed=False,F3_changed=False,link=False,FTP=False,pending=recipe['pending']))
+M=W/'metadata/tasks/T2283';M.mkdir(parents=True,exist_ok=True)
+for n in ['recipe.json','verification.json']:shutil.copy2(O/n,M/n)
+print('PASS_MENU_ONLY_PRESERVED_INPUTS',len(rows),flush=True)

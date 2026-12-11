@@ -1,0 +1,86 @@
+{
+  "status": "VERIFIED_PENDING_INVESTIGATOR_AND_E4_NO_FTP",
+  "branch": "integration/me1",
+  "artifacts": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\dist\\ME1-integration-ceiling.nro",
+      "worktree_path": "V:\\masseffect\\me1-sw2\\out\\wt-e1-integration\\dist\\ME1-integration-ceiling.nro",
+      "bytes": 179769400,
+      "sha256": "b9118d54e632a60cc05e87201929f3f4636f4eadabd02c92ee1c2e0c088d3194",
+      "text_bytes": 171732992,
+      "check_nro": "PASS",
+      "forbidden_counts": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      },
+      "source_sha": "0980e89ea47afb96f5e53668c395a5ccffcec01e"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\dist\\ME1-integration-gfx.nro",
+      "worktree_path": "V:\\masseffect\\me1-sw2\\out\\wt-e1-integration\\dist\\ME1-integration-gfx.nro",
+      "bytes": 179777592,
+      "sha256": "00e8866daaae26f0332527961a7d62bdd6b1aa37d2af5b2c01dc0ca27a94402f",
+      "text_bytes": 171737088,
+      "check_nro": "PASS",
+      "forbidden_counts": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      },
+      "source_sha": "384a0779b598cc853d23e6b719fb2af663be0553"
+    }
+  ],
+  "gfx_build": {
+    "source_sha": "384a0779b598cc853d23e6b719fb2af663be0553",
+    "source_files_verified": 1064,
+    "updated_files": [
+      "PROGRESS.md",
+      "runtime/switch/Makefile.runtime-lift"
+    ],
+    "deleted_stale_object": "/var/tmp/e1-unified-nro-20261123/src/runtime/switch/build-ME1-integration-gfx/shims_gen.o",
+    "command": [
+      "make",
+      "-f",
+      "Makefile.runtime-lift-gfx",
+      "-j4",
+      "GFX_TARGET=ME1-integration-gfx",
+      "CEILING_SINK=0",
+      "MEMTRACE=1",
+      "HEAP=1",
+      "NORING=1",
+      "DEFINES=-DLIFT_NOLOG -DME1_FAST_HLE=1",
+      "SWITCH_CORPUS_RSP=/mnt/v/masseffect/me1-sw2/out/t1-generic-spin-switch-corpus-20261123/switch-corpus.rsp",
+      "DUMP_ME1=/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1"
+    ],
+    "rc": 0
+  },
+  "inputs": {
+    "sealed_generated_hashes": {
+      "out/lift-gen/shims_gen.c": "362bf047c934635a910494981a071f3c6533e1fce2bf4d17af054c9d5b1e62f0",
+      "out/lift-gen/dispatch_gen.c": "a5487af87b7b565df5729a7880f7bff267db773e7a9e91a05007fab314048d73",
+      "out/pd3-gen/imports_gen.c": "e1bf84ec7d64d2df8ada1ecc5afc0a1eb0f49cf2a13fde27da25bc58f8b52759",
+      "out/codex-imports/final/import_map.c": "cc73ec6345a358d3653d8382df5287bbd01c0b90655b5847220387cca7986a99"
+    },
+    "gcnlib_sha256": "72d424db5210e00473be419dde64aec9fbbc858a8cef4292af9b2795ae98befb",
+    "gcn_build_id": "/* Generated; do not edit. */\n#define GCN_BUILD_ID \"8665148d728cc9b16278e335f6317376f2789d8e04789bca0b93efbcb09c51c2\"\n",
+    "shims_object_sha256": "03b557d0c0c6b94a10133b5575e73dd31b2bb76b6be53dc319f772c2fec0d81c"
+  },
+  "gate": "docs/integration-unified-gate-20261123.json",
+  "checks": {
+    "ceiling": "12cf31eea9c9275da4aaee084ae13d0239b9af1c479685110c13f39380a8101a",
+    "gfx": "39fcc885fdba23b7f41cab2d5aa3ffc36b524d4d4a81917db9c6761d6eb05eb1"
+  },
+  "fix": "Explicit local generated-object recipes, Makefile dependency, nonempty table guards; removed the contaminated GFX shim object before rebuilding",
+  "limits": [
+    "Horizon execution pending",
+    "Host gate runtime source 9cd6ce41; later changes are build dependencies/tests/documentation",
+    "CEILING retained byte-identical as independently accepted; source0980e89. GFX source384a077. Both published from integration/me1.",
+    "No complete MXCSR equivalence or full guest/HLE crossing/initial FP policy claim",
+    "No FTP performed"
+  ]
+}

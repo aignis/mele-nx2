@@ -1,0 +1,102 @@
+{
+  "task": "T2133",
+  "utc": "2026-12-02T17:26:14.169936+00:00",
+  "candidate_commit": "91123cc3343c319a64375f309a7e73de57d1fe6b",
+  "candidate": {
+    "path": "out/t2128-sparse/sparse-probe.nro",
+    "sha256": "d9dca854dd1d3694543f03117d495b3f6c9e0b7ace8fc5065fc77f9c3d6fffb5",
+    "elf_sha256": "67b40ac8291fba7156e418bfcdb96b0521c14bbfb4cc93c6b858e491200bc064"
+  },
+  "command": [
+    "qemu-aarch64-static",
+    "-L",
+    "/usr/aarch64-linux-gnu",
+    "/mnt/v/masseffect/me1-sw2/out/t2130-qemu/loader/src/hosrun",
+    "--sdmc",
+    "/mnt/v/masseffect/me1-sw2/out/t2133-framebuffer/sdmc",
+    "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.nro"
+  ],
+  "environment": {
+    "HOS_LOG_LEVEL": "trace"
+  },
+  "returncode": 139,
+  "output_path": "out/t2133-framebuffer/qemu-trace.log",
+  "output_sha256": "c6b5e575c6c013814cf1416f32ab8bb75490c2929605c4d3a3ac694a0bb24403",
+  "loader_sha256": "741d9e606a1b86702b0e9feeb037cdbca414be6ddb343f1f5cbf54757c5d8b68",
+  "candidate_changed": false,
+  "bank_changed": false,
+  "status": "SECOND_FAILURE_STOP_INVESTIGATION_REQUIRED",
+  "scope": "Diagnostic execution of exact NRO with retained hosrun, not host simulation; no Vulkan/physical capability claim",
+  "limits": [
+    "Stop after this second null framebuffer failure; no further execution attempts.",
+    "libounce framebuffer uses cpuwin/vi2; retained bank implements Switch1 VI Binder/nvmap. No vi2/gsv adapter found.",
+    "No sparse query omitted or stubbed; no candidate changes, 14-case repetition, or FTP."
+  ],
+  "first_blocker": {
+    "call": "gsvInitialize -> svcGetInfo(id=31,handle=0xffff8001,sub=0)",
+    "result": "0xf001 (unknown info id)",
+    "flow": "cpuwinOpen fails; cpuwinGetDefault returns NULL; framebufferCreate fails; ConsoleSwRenderer_init returns false; consoleInit still returns console pointer; draw uses NULL framebuffer",
+    "next_prerequisites": "GetInfo32 and appletGetGraphicsSupervisor/GSV root occur after31; not reached or validated"
+  },
+  "observed": [
+    "Watchdog CreateThread/StartThread succeed through Linux thread adaptation",
+    "Simulated SM/applet/hid/time/fsp services initialize",
+    "STARTING flushed to simulated SD file",
+    "No sparse_probe_run stage marker; no Vulkan query result"
+  ],
+  "correction": "NOT_IMPLEMENTED: retained Switch1 VI Binder/nvmap support does not supply libounce GSV/VI2; stop after second reproduced framebuffer failure",
+  "request": "Investigate authoritative GSV GetInfo31/32 and GraphicsSupervisor/VI2 contracts or an existing compatible hosrun bank. Do not invent success values or bypass console/query.",
+  "static_evidence": [
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+        "-d",
+        "--start-address=0x48b9e0",
+        "--stop-address=0x48bbc0",
+        "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.elf"
+      ],
+      "path": "out/t2133-framebuffer/gsv-init.txt",
+      "sha256": "21c726f7f7faee42d02a89d4554b34a67a1140212288cd963d2df24c3a75e35d"
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+        "-d",
+        "--start-address=0x49c780",
+        "--stop-address=0x49ca40",
+        "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.elf"
+      ],
+      "path": "out/t2133-framebuffer/cpuwin-open.txt",
+      "sha256": "adae7d9c4c32d783dea406716f2d38a172c12d411268578c21dc72cb2b0f8933"
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+        "-d",
+        "--start-address=0x49d040",
+        "--stop-address=0x49d080",
+        "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.elf"
+      ],
+      "path": "out/t2133-framebuffer/cpuwin-default.txt",
+      "sha256": "4c3e0362b50ebe6d830b98c63f147e6380b01bcc2c43e5aeadc6f979031ebdca"
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+        "-d",
+        "--start-address=0x49d3e0",
+        "--stop-address=0x49db60",
+        "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.elf"
+      ],
+      "path": "out/t2133-framebuffer/framebuffer.txt",
+      "sha256": "60239a0e6aa6a8d8cf69bf6817df05bcfbc3b324a91507a6c23ba330766c8a22"
+    }
+  ],
+  "probe_logs": [
+    {
+      "path": "out/t2133-framebuffer/sdmc/me1/probes/t2125-1481027092932.log",
+      "sha256": "d81da87de7e4e6d6f2ec7a745f1d1021097da99fce2d41c15c828d6d4fc4430f",
+      "text": "status=STARTING deadline_seconds=45 watchdog=active_before_services run=sdmc:/me1/probes/t2125-1481027092932.log\n"
+    }
+  ]
+}

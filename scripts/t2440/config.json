@@ -1,0 +1,17 @@
+{
+  "root": "/mnt/v/masseffect/me1-sw2",
+  "output": "/mnt/v/masseffect/me1-sw2/out/t2440-f4-final-isa",
+  "elf": "/mnt/v/masseffect/me1-sw2/out/t2438-f4-switch/switch-nx2.elf",
+  "raw_elf": "/mnt/v/masseffect/me1-sw2/out/t2438-f4-switch/switch.elf",
+  "nro": "/mnt/v/masseffect/me1-sw2/out/t2438-f4-switch/F4-ME1.nro",
+  "map": "/mnt/v/masseffect/me1-sw2/out/t2438-f4-switch/switch.map",
+  "verification": "/mnt/v/masseffect/me1-sw2/out/t2438-f4-switch/verification.json",
+  "check_nro_log": "/mnt/v/masseffect/me1-sw2/out/t2438-f4-switch/check_nro.log",
+  "link_index": "/mnt/v/masseffect/me1-sw2/out/t2438-f4-switch/identity.json",
+  "prepared_inventory": "/mnt/v/masseffect/me1-sw2/out/t2418-switch-prepared/identity.json",
+  "replacements": [
+    "/mnt/v/masseffect/me1-sw2/out/t2416-io-counter-acquire/replacement-recipe.json",
+    "/mnt/v/masseffect/me1-sw2/out/t2423-audio-order/replacement-recipe.json"
+  ],
+  "dispatch_T2431": "dcfad71e177f64a55b2804869c522dcfbef0d42a"
+}

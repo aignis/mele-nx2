@@ -1,0 +1,23 @@
+[
+  {
+    "file": "code_018.s",
+    "guest_pc": "0x110912",
+    "source_sha256": "da65658a8aa027e4e5792df09db5392eda7989c1b22861747898663fbfcc345b",
+    "symbol": "t38_store_q",
+    "block": "    // 0x110912: Prefix(0xc5) Prefix(0xf8) VMOVUPS [RDI+RBP+0x14], X0\n    mov x16, x24\n    add x16, x16, x25\n    add x16, x16, #20\n    dmb ish\n    str q0, [x28, x16]\n"
+  },
+  {
+    "file": "code_022.s",
+    "guest_pc": "0x14a041",
+    "source_sha256": "ad9227996207df4b243507a2984c6f6ef438b74c035c4929cab76730291ae318",
+    "symbol": "t38_load_q",
+    "block": "    // 0x14a041: Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RSI+RBP]\n    mov x16, x23\n    add x16, x16, x25\n    ldr q2, [x28, x16]\n    dmb ishld\n    movi v18.16b, #0\n"
+  },
+  {
+    "file": "code_012.s",
+    "guest_pc": "0xb92d5",
+    "source_sha256": "e9cc837d7b97500b3e3c75e8e9b4ad217286b69ba01b272b9f392a6a57cc9af6",
+    "symbol": "t38_store_byte",
+    "block": "    // 0xb92d5: MOV [RSP+RBP-0x20], BL\n    mov x16, x26\n    add x16, x16, x25\n    sub x16, x16, #32\n    dmb ish\n    strb w20, [x28, x16]\n"
+  }
+]

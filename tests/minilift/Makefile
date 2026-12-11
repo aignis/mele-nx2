@@ -4,7 +4,7 @@ CASE ?= fcmp
 ifeq ($(filter $(CASE),fcmp atomic atomic-unaligned refcount rendezvous publish publish-relaxed),)
 $(error unknown mini CASE)
 endif
-OUT := $(ROOT)/out/minilift/$(CASE)
+OUT ?= $(ROOT)/out/minilift/$(CASE)
 include $(OUT)/config.mk
 SRC := $(ROOT)/runtime/switch/source
 BARE := $(ROOT)/runtime/bare
@@ -16,10 +16,14 @@ ifneq ($(filter $(CASE),rendezvous publish publish-relaxed),)
 HOST_FLAGS += -DMINI_SYNC -fshort-wchar
 HOST_SOURCES += $(ROOT)/tests/minilift/mini_sync_support.c $(BARE)/guest_call.S $(OUT)/sw_libc_shims.c
 endif
+ifneq ($(filter $(CASE),publish publish-relaxed),)
+HOST_FLAGS += -DMINI_NATIVE -DME1_HOST_BENCH -pthread -I$(BARE) -I$(ROOT)/runtime/host/include -I$(ROOT)/runtime/switch/profiler
+HOST_SOURCES += $(ROOT)/tests/minilift/mini_native_support.c $(SRC)/lift_sync.c $(SRC)/lift_2c0.c $(BARE)/guest_context.c $(BARE)/guest_context.S
+endif
 .PHONY: host run-host
 host: $(HOST_BIN)
-$(HOST_BIN): $(HOST_SOURCES)
-	$(HOST_CC) $(HOST_FLAGS) -Wl,--gc-sections $(HOST_SOURCES) -o $@
+$(HOST_BIN): $(HOST_SOURCES) Makefile
+	$(HOST_CC) $(HOST_FLAGS) -Wl,-Map,$(HOST_BIN).map -Wl,--gc-sections $(HOST_SOURCES) -o $@
 run-host: $(HOST_BIN)
 	qemu-aarch64-static $(HOST_BIN) $(OUT)/lift/guest_image.bin
 

@@ -15,6 +15,18 @@ uint8_t *guest;
 uint64_t lift_videoout_test_tsc(void) { return 0xabc; }
 static uint64_t heap = 0x100000;
 static unsigned gnm_calls, flip_signals, yields;
+static uint64_t render_labels;
+static int render_label_bad;
+void lift_render_flip(int32_t index, int64_t arg) {
+    (void)arg;
+    if (index >= 0 && render_labels) {
+        uint64_t v; memcpy(&v, guest + render_labels + 8u * (unsigned)index, sizeof v);
+        if (v != 1) render_label_bad = 1;
+    }
+}
+#ifdef LIFT_VIDEOCORE
+extern int lift_vc_active;
+#endif
 
 uint64_t hle_dispatch(const char *name, const uint64_t *a) {
     if (strcmp(name, "malloc") == 0) { uint64_t p = heap; heap += (a[5] + 15) & ~15ull; return p; }
@@ -65,10 +77,18 @@ int main(void) {
     s64(ADDRS, FB0); s64(ADDRS + 8, FB1);
     CHECK(call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 2, ATTR) == 0, "RegisterBuffers -> group 0");
     CHECK(gnm_calls == 1, "RegisterBuffers forwarded to the gnm observer");
+#ifdef LIFT_VIDEOCORE
+    extern unsigned vc_register_calls;
+    CHECK(vc_register_calls==1, "backend registration attempted even on error");
+    s32(ATTR+12,1280); s32(ATTR+16,720);
+    CHECK(call("sceVideoOutSubmitChangeBufferAttribute",h,0,ATTR,0,0)==0, "change attribute");
+    CHECK(vc_register_calls==3, "changed attributes forwarded to both slots");
+#endif
     CHECK(call("sceVideoOutRegisterBuffers", h, 1, ADDRS, 1, ATTR) == 0x80290010u, "slot occupied");
 
     CHECK(call("sceVideoOutGetBufferLabelAddress", h, OUT, 0, 0, 0) == 16, "GetBufferLabelAddress = 16");
     uint64_t labels = g64(OUT);
+    render_labels = labels;
     CHECK(labels >= 0x100000 && labels < 0x200000, "labels in guest heap");
     CHECK(g64(labels) == 0 && g64(labels + 8) == 0, "labels cleared by RegisterBuffers");
 
@@ -81,7 +101,11 @@ int main(void) {
 
     /* Each submit locks its own label and completes the previous flip. */
     CHECK(call("sceVideoOutSubmitFlip", h, 0, 1, 111, 0) == 0, "SubmitFlip buf 0");
+    #ifdef LIFT_VIDEOCORE
+    CHECK(g64(labels) == 0, "synchronous videocore completes label after present");
+#else
     CHECK(g64(labels) == 1, "label of the buffer on screen stays locked");
+#endif
     CHECK(call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0) == 0, "no pending flip (synchronous)");
     CHECK(call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0) == 0, "GetFlipStatus ok");
     CHECK(g64(STATUS) == 1 && (int64_t)g64(STATUS + 24) == 111 && (int32_t)g32(STATUS + 56) == 0,
@@ -89,16 +113,36 @@ int main(void) {
     /* frame 2 shows buffer 1: the previous lock (buffer 0) must be released */
     CHECK(call("sceVideoOutSubmitFlip", h, 1, 1, 222, 0) == 0, "SubmitFlip buf 1");
     CHECK(g64(labels) == 0, "labels[0] released one flip later");
+    #ifdef LIFT_VIDEOCORE
+    CHECK(g64(labels + 8) == 0, "videocore releases label 1 immediately");
+#else
     CHECK(g64(labels + 8) == 1, "labels[1] locked while on screen");
+#endif
     /* Evaluate the generated WAIT_REG_MEM against guest memory before and after completion. */
     uint64_t wait_addr = ((uint64_t)g32(CMD + 12) << 32) | g32(CMD + 8);
+    #ifdef LIFT_VIDEOCORE
+    CHECK((g32(wait_addr) & g32(CMD + 20)) == (g32(CMD + 16) & g32(CMD + 20)), "videocore wait condition already satisfied");
+#else
     CHECK((g32(wait_addr) & g32(CMD + 20)) != (g32(CMD + 16) & g32(CMD + 20)), "wait condition is pending while buffer 1 is displayed");
+#endif
     CHECK(call("sceVideoOutSubmitEopFlip", h, 0, 1, 333, 0) == 0, "SubmitEopFlip buf 0");
     unsigned polls = 0;
     while ((g32(wait_addr) & g32(CMD + 20)) != (g32(CMD + 16) & g32(CMD + 20)) && polls < 1000) polls++;
     CHECK(polls == 0, "WaitFlipDone(1) condition true after the next flip");
+    CHECK(!render_label_bad, "label remains locked throughout render sink");
     CHECK(flip_signals == 3 && gnm_calls == 3, "every flip triggers flip events; SubmitFlip forwards to gnm");
-    CHECK(call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0) == 0 && g64(STATUS) == 3 &&
+#ifdef LIFT_VIDEOCORE
+    lift_vc_active = 0;
+    CHECK(call("sceVideoOutSubmitFlip", h, 1, 1, 444, 0) == 0 && g64(labels + 8) == 1, "inactive backend keeps current label locked");
+    CHECK(call("sceVideoOutSubmitFlip", h, 0, 1, 555, 0) == 0 && g64(labels + 8) == 0 && g64(labels) == 1, "inactive backend clears previous label on next flip");
+    lift_vc_active = 1;
+#endif
+    CHECK(call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0) == 0 && g64(STATUS) ==
+#ifdef LIFT_VIDEOCORE
+          5 &&
+#else
+          3 &&
+#endif
           (int32_t)g32(STATUS + 56) == 0, "flip count 3, current 0");
     CHECK(call("sceVideoOutSubmitFlip", h, 5, 1, 0, 0) == 0x8029000Au, "unregistered slot rejected");
     CHECK(call("sceVideoOutSubmitFlip", h, -1, 1, 0, 0) == 0, "blank flip (index -1)");

@@ -1,0 +1,117 @@
+﻿"""Build and seal control and async NROs from one immutable integration commit."""
+import argparse,hashlib,json,shutil,subprocess,time
+from pathlib import Path
+
+
+def load(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
+def save(p,x):Path(p).write_text(json.dumps(x,indent=2)+'\n')
+def sha(p):
+ with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+
+
+def parse_variants(raw):
+ items=[x.strip() for x in raw.split(',') if x.strip()]
+ assert items and all(x in ('control','async') for x in items) and len(set(items))==len(items) and 'control' in items,'invalid --variants (allowed: control or control,async)'
+ return items
+
+
+def main():
+ ap=argparse.ArgumentParser(description=__doc__)
+ ap.add_argument('--repo',type=Path,default=Path('/mnt/v/masseffect/me1-sw2'))
+ ap.add_argument('--commit',default='integration/me1')
+ ap.add_argument('--build',type=Path,default=Path('/home/icasula/me1-build/t3622-r1'))
+ ap.add_argument('--output',type=Path,required=True)
+ ap.add_argument('--overlap-diagnostic',action='store_true')
+ ap.add_argument('--variants',default='control,async',help='Comma-separated variants (default: control,async; minimal single-control: control)')
+ ap.add_argument('--task',default='T3682')
+ a=ap.parse_args();selected=parse_variants(a.variants);has_async='async' in selected;W=Path(__file__).resolve().parents[1];R=a.repo.resolve();B=a.build.resolve();O=a.output.resolve();HERE=W/'build/noncorpus';git=['git','--git-dir='+str(R/'.git')]
+ C=subprocess.check_output(git+['rev-parse',a.commit],text=True).strip()
+ assert subprocess.check_output(git+['rev-parse','integration/me1'],text=True).strip()==C,'integration commit required'
+ assert not O.exists(),'output must be fresh; preserve prior attempts'
+ assert min(shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v'])>40*1024**3
+ O.mkdir(parents=True);start=time.monotonic();manifests={};builds={};commands=[]
+ def run(cmd,log):
+  commands.append(list(map(str,cmd)));save(O/'commands.json',commands)
+  with Path(log).open('w') as f:p=subprocess.run(list(map(str,cmd)),stdout=f,stderr=subprocess.STDOUT)
+  assert p.returncode==0,(str(log),p.returncode)
+ # Receipt validation includes generated inputs and transformation scripts. Reuse never
+ # relies solely on timestamps or a manually copied historical selection.
+ cache={}
+ def digest(p):
+  p=Path(p);s=p.stat();key=(str(p),s.st_size,s.st_mtime_ns)
+  if key not in cache:cache[key]=sha(p)
+  return cache[key]
+ def valid(u):
+  try:
+   r=load(u['receipt']);body={k:v for k,v in r.items() if k!='receipt_digest_sha256'}
+   if hashlib.sha256(json.dumps(body,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest()!=r['receipt_digest_sha256']:return False
+   if r['compile_returncode'] or r['command']!=u['command'] or digest(u['object'])!=r['object']['sha256']:return False
+   if digest(r['toolchain']['compiler_realpath'])!=r['toolchain']['compiler_sha256']:return False
+   records=r['sources']+r['headers']+[t['script'] for t in r.get('transformations',[]) if t.get('script')]
+   for x in records:
+    if digest(x['local_path'])!=x['sha256_after'] or x['sha256_before']!=x['sha256_after']:return False
+    if x['origin']=='git' and (x['git_blob_sha256']!=x['sha256_after'] or digest(B/'source'/x['git_path'])!=x['sha256_after']):return False
+   return True
+  except (OSError,KeyError,ValueError):return False
+ for variant in selected:
+  E=O/variant;E.mkdir()
+  run(['python3',HERE/'configure.py','--repo',R,'--commit',C,'--build',B,'--evidence',E,'--variant',variant,'--prepare']+(['--overlap-diagnostic'] if a.overlap_diagnostic else []),E/'configure.log')
+  m=load(E/'configured-inputs.json');assert m['source_commit']==C
+  stale=[u for u in m['units'] if not valid(u)];t=time.monotonic()
+  if stale:run(['ninja','-d','keepdepfile','-C',B,'-j3',*[u['object'] for u in stale]],E/'compile.log')
+  assert all(valid(u) for u in m['units']),'invalid generated compile receipt'
+  builds[variant]=dict(compiled=[u['name'] for u in stale],reused=len(m['units'])-len(stale),seconds=time.monotonic()-t)
+  save(E/'build-result.json',builds[variant]);manifests[variant]=m
+  print(variant,'compiled',len(stale),'reused',builds[variant]['reused'],flush=True)
+ control={u['name']:u for u in manifests['control']['units']};differences=[]
+ if has_async:
+  # Qualification: the coherent six sources behind T3619/60af5f78 must still be
+  # present in this commit. No historical task objects enter either link.
+  historic=load(R/'out/t3620/delivery.json');qualification=[]
+  for row in historic['objects']:
+   name='lift_async_present_off.o' if row['object']=='lift_async_present_on.o' else row['object'];u=next(u for u in manifests['control']['units'] if u['name']==name)
+   rec=load(R/'out/t3620'/(row['object']+'.receipt.json'))
+   expected=rec['sources'][0]['git_blob_sha256']
+   if u['name'] in ['lift_videoout.o','lift_videocore_bridge.o','lift_async_present_off.o','backend.cpp.o']:
+    expected=hashlib.sha256(subprocess.check_output(git+['show','7ab13b03ec176fe8d5d1515da812019de22978b9:'+u['source']])).hexdigest()
+   assert u['source_sha256']==expected,('unqualified async source',u['source'])
+   qualification.append(dict(role=row['object'],source=u['source'],sha256=u['source_sha256'],reference_receipt=str(R/'out/t3620'/(row['object']+'.receipt.json'))))
+  save(O/'async-source-qualification.json',dict(reference_nro='60af5f78e93a05b709ae733bb102b13519fcaa948e8502048f4c1f481a145e9d',same_commit=C,units=qualification))
+  on={u['name']:u for u in manifests['async']['units']}
+  for name,u in control.items():
+   other=manifests['async']['link_role_map'].get(name,name);v=on[other]
+   if digest(u['object'])!=digest(v['object']) or u['command']!=v['command']:
+    assert name=='lift_async_present_off.o' and other=='lift_async_present_on.o'
+    assert u['source']==v['source'] and u['source_sha256']==v['source_sha256']
+    def normalized(x):
+     return [t for t in x['command'] if t not in [x['object'],x['depfile']] and not t.startswith('-DLIFT_EXPERIMENT_ASYNC_PRESENT=')]
+    assert normalized(u)==normalized(v),'unexpected variant compiler option difference'
+    differences.append(dict(control=name,async_role=other,control_sha256=digest(u['object']),async_sha256=digest(v['object']),source=u['source'],define=dict(control=0,async_value=1)))
+  assert len(on)==len(control) and len(differences)==1,'async selection must change exactly one role'
+ shared=O/'shared';shared.mkdir()
+ run(['python3',HERE/'archive.py','--build',B,'--evidence',shared,'--manifest',O/'control/configured-inputs.json'],shared/'archive.log')
+ archive=load(shared/'archive-receipt.json')
+ for variant,m in manifests.items():
+  units={u['name']:u for u in m['units']}
+  for member in archive['members']:assert digest(units[member['member']]['object'])==member['sha256']
+  save(O/variant/'archive-receipt.json',archive)
+ if has_async:
+  diff=dict(status='PASS_ASYNC_ONLY_SELECTION_DELTA',source_commit=C,changed=differences,identical_units=len(control)-1,shared_archive_sha256=archive['sha256'],shared_archive_members=len(archive['members']),providers_sha256=digest(HERE/'providers.json'),corpus_sha256=digest(HERE/'corpus.json'),link_options_sha256=digest(HERE/'link.json'),inherited_limits='Experimental async admission risks and SDK/generated/Rust provenance limits retained; review/ISA/graphics pending')
+  save(O/'selection-diff.json',diff)
+ # Selected manifests (and bounded delta when async is selected) exist before clean link.
+ for variant in selected:
+  E=O/variant;outputs=Path('/mnt/v/masseffect/build')/a.task.lower()/O.name/variant
+  run(['python3',HERE/'compose.py','--repo',R,'--worktree',W,'--evidence',E,'--outputs',outputs,'--commit',C,'--task',a.task],E/'compose.log')
+  print('PASS link/check_nro',variant,load(E/'delivery.json')['sha256'],flush=True)
+  run(['python3',HERE/'seal.py','--repo',R,'--worktree',W,'--evidence',E],O/(variant+'-seal.log'))
+ assert subprocess.check_output(git+['rev-parse','integration/me1'],text=True).strip()==C,'integration changed during batch'
+ deliveries={v:load(O/v/'delivery.json') for v in selected}
+ batch_status='PASS_TWO_VARIANTS_LINK_CHECK_NRO_AND_SEALED_RECEIPTS' if has_async else 'PASS_CONTROL_ONLY_LINK_CHECK_NRO_AND_SEALED_RECEIPTS'
+ batch_doc=dict(status=batch_status,selected_variants=selected,source_commit=C,overlap_diagnostic=a.overlap_diagnostic,seconds=time.monotonic()-start,variants=deliveries,builds=builds,review_inputs={v:dict(path=str(O/v/'review-isa-inputs.json'),sha256=sha(O/v/'review-isa-inputs.json')) for v in deliveries},FTP=False,review='PENDING',ISA='PENDING')
+ if has_async:
+  batch_doc.update(selection_diff_sha256=sha(O/'selection-diff.json'),qualification_sha256=sha(O/'async-source-qualification.json'))
+ save(O/'batch.json',batch_doc)
+ print('PASS one execution,',('two variants, one commit, async-only delta' if has_async else 'control-only variant, one commit'),C,flush=True)
+
+
+if __name__=='__main__':main()

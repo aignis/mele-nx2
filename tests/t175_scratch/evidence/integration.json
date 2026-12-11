@@ -1,0 +1,14 @@
+{
+  "base": "83d4c0bb8ac8f9fe32bec712d18d2b588a9f8009",
+  "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/tile_manager.cpp",
+  "overlay_script": "scripts/t175_scratch_failure.py",
+  "usage": "--source TILE_MANAGER_CPP --output NEW_DIRECTORY",
+  "include": "NEW_DIRECTORY/include before other includes",
+  "source_output": "NEW_DIRECTORY/src/video_core/texture_cache/tile_manager.cpp",
+  "archive_member": "src__video_core__texture_cache__tile_manager.cpp.o",
+  "runtime_rebuild": "lift_session.o",
+  "new_required_symbol": "lift_session_buffer_failure",
+  "preserve": "Other16 archive members and linker wrappers unchanged",
+  "tests": "python3 -B tests/t175_scratch/run.py NEW_DIRECTORY [--wait-bank]",
+  "scope": "Native and AArch64 Linux fixture, no Horizon claim; no seeds"
+}

@@ -1,0 +1,31 @@
+{
+  "tool": "llvm-objdump-19 -d",
+  "objdump_rc": 0,
+  "lines": 50896602,
+  "MRS_TPIDR_EL0": 0,
+  "forbidden": 0,
+  "extra_guarded_sme_hints": [
+    "a38b214: d503447f     \tsmstop\tza",
+    "a38b328: d503467f     \tsmstop"
+  ],
+  "forbidden_set": [
+    "axflag",
+    "xaflag",
+    "cntvct_el0",
+    "gcspr_el0",
+    "tpidr2_el0",
+    "MRS TPIDR_EL0"
+  ],
+  "note": "The broader SME keyword filter found two SMSTOP hints in libgcc; both functions are guarded by the immutable zero __aarch64_have_sme flag, validated by patch_replay_libgcc.py. These are present in 03 too. No new code or patches introduced.",
+  "existing_libgcc_guard_and_patch_reproduction": "PASS; patched original exactly equals checked nx2 ELF",
+  "smstop_encodings": {
+    "0xd503447f": {
+      "03_count": 1,
+      "04_count": 1
+    },
+    "0xd503467f": {
+      "03_count": 1,
+      "04_count": 1
+    }
+  }
+}

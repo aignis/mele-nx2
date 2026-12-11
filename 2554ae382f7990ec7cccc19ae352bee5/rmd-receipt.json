@@ -1,0 +1,17 @@
+{
+  "host": "192.168.1.36",
+  "results": [
+    {
+      "remote": "/me1/runs/862e4d850ed80f8cae69ebeaf7f42070",
+      "removed": false,
+      "error": "not empty (1)"
+    },
+    {
+      "remote": "/me1/runs/2554ae382f7990ec7cccc19ae352bee5",
+      "removed": false,
+      "error": "not empty (1)"
+    }
+  ],
+  "complete": false,
+  "port": 5000
+}

@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-03T09:35:31.710027+00:00",
+  "windows_free": {
+    "C": 254051082240,
+    "V": 222407163904
+  },
+  "vhdx_bytes": 233358491648,
+  "base": "2eb5df455b7f4e086a3a24eeda6a9637735d3591",
+  "recipe": [
+    "python3 scripts/t2385/prepare.py --output /mnt/v/masseffect/me1-sw2/out/<new-output>",
+    "sh <new-output>/run-thor.sh",
+    "python3 scripts/t2385/verify.py <new-output>"
+  ],
+  "device_access": false,
+  "delta_schema": {
+    "integration_base": "2eb5df455b7f4e086a3a24eeda6a9637735d3591",
+    "base_commit": "78bccea1a44dcc4dace7dab085b6bc7b8483690f",
+    "targets": {
+      "thor": [
+        {
+          "previous": "AF runtime object path",
+          "path": "new object path",
+          "sha256": "object hash",
+          "receipt": "compiler receipt path",
+          "receipt_sha256": "receipt hash"
+        }
+      ]
+    }
+  },
+  "recipe_preparation_test": "PASS out/t2385-recipe-test (no link or execution)",
+  "effective_recipe_sha256": {
+    "scripts\\t2385\\prepare.py": "e1e5cac54a48175ab41c959c8af67941b972568c7167709949daf89fc3b32978",
+    "scripts\\t2385\\verify.py": "5c50f8a13ed0fa560b707f60f64eefbec83779e92f3e45413107fb1cbd61fc28"
+  },
+  "output": "out/t2385-f4-thor",
+  "identity_scope": "513 effective Thor inputs, 467 compiler receipts rechecked by T2354 preparation; inherited runtime source-to-object not re-established"
+}

@@ -1,0 +1,20 @@
+{
+  "task": "T3265",
+  "status": "REFERENCE_VERIFIED_WAITING_T3264",
+  "chain": [
+    {
+      "task": "t3219",
+      "verdict_sha256": "6ce9763ad072fa7028f066dfbfaff9f5703c478963c4690552922f2b335089bf",
+      "delta_sha256": "4b9e51f9c630c66c5f17f5c47e1579a3068e4a4bc6e789022ec0c6915305288d",
+      "nro_sha256": "47722327a62f933d04f7b3149614aadc62c4a0c50491a1191263503436fb313a"
+    },
+    {
+      "task": "t3233",
+      "verdict_sha256": "acda88f4fff17bbad9d4284ec8e667981ad576d3b803c6642523458af9880c61",
+      "delta_sha256": "69990f9268877a8192462796918c5aa8d6b4b8c9f9664454d8f2cdd4e7379f35",
+      "nro_sha256": "6aa0dcba25e0b43d13c5fc94bda47e8355467a3472d1f1ed43674b5450fcb0e3"
+    }
+  ],
+  "parent_nro_sha256": "6aa0dcba25e0b43d13c5fc94bda47e8355467a3472d1f1ed43674b5450fcb0e3",
+  "auditor_sha256": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c"
+}

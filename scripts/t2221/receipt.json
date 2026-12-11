@@ -1,0 +1,74 @@
+{
+  "task": "T2231",
+  "runtime_task": "T2221",
+  "status": "SHARED_SINK_ADAPTED_RUNTIME_CANDIDATE",
+  "source_commit": "a38f6d54",
+  "renderer_contract_commit": "fcffee02",
+  "renderer_contract_sha256": "eb0ddd3b5a0333d068efa6764f7b11de2a384cc98b2286839529f6a71c0ca6b5",
+  "storage_stop_owner": "E3/T2230; no runtime ring or Stop implementation",
+  "runtime_macro": "LIFT_RUNTIME_TRACE=1; absent/0 removes hooks and generation layout fields",
+  "renderer_macro": "T2217_TRACE=1 uniformly across renderer closure",
+  "event_bytes": 64,
+  "event_mapping": {
+    "serial": "shared reservation serial",
+    "ns": "shared monotonic clock",
+    "tid": "actual emitting native TID",
+    "kind": "128..142 runtime namespace",
+    "batch": "wait_id OR slot+1 OR sampled native TID, selected by kind",
+    "frame": "object generation OR guest slot generation OR native registry generation",
+    "object": "synchronization object OR native handle OR guest call site",
+    "value": "parent wait_id / timeout_ns / signed result / predicate / guest entry / native role / raw CPU ticks"
+  },
+  "kind_codes": {
+    "WAIT_BEGIN": 128,
+    "WAIT_END": 129,
+    "TIMEOUT": 130,
+    "SIGNAL": 131,
+    "PREDICATE": 132,
+    "PARENT": 133,
+    "SLOT": 134,
+    "ENTRY": 135,
+    "NATIVE": 136,
+    "CPU": 137,
+    "CPU_RESULT": 138,
+    "GNM": 139,
+    "SLOT_STATE": 140,
+    "RETIRE": 141,
+    "UNTRACKED_NATIVE": 142
+  },
+  "coverage": [
+    "Mutex lock and condition waits/signals; timeout and exact returned result retained.",
+    "Semaphore pending span carries real semaphore generation and observable resolved predicate.",
+    "All 48 guest slots emitted without top4 filtering at <=1Hz; entry/state/generation/handle/TID.",
+    "Native registry 256 lifetime entries; CPU result for each registered handle; reused handle TID mismatch rejected.",
+    "Kernel thread inventory result and unregistered TIDs explicitly emitted; never counted as zero CPU.",
+    "GNM and SubmitFlip HLE witness before effective dispatch with caller native TID, guest slot/generation and site."
+  ],
+  "controller_contract": [
+    "Use E3 ABI v2 status count11; consume only current zero-based Consumed index; successful Read releases cell.",
+    "Drain concurrently outside game/render locks; runtime does not duplicate storage, reset, Stop or export.",
+    "After trace_stop, poll Sealed/inflight outside locks; then drain through Consumed==Reserved and seal final export.",
+    "Call lift_threads_trace_snapshot immediately after arm and from the existing 1Hz sampler; function internally rate-limits.",
+    "Compile sink CPP once into runtime archive with include path of exact E3 trace header.",
+    "Rebuild ALL LiftMutex/LiftCond consumers coherently with runtime macro: ON adds generation members; never mix ON/OFF layouts."
+  ],
+  "checks": {
+    "host_OFF_ON": "PASS:4x1000 concurrent locks, timeout result, condition generation reuse",
+    "shared_sink": "PASS:64-byte fields/TID/context restoration and no events after Stop",
+    "switch": "PASS:4 runtime C objects + shared sink C++",
+    "archive": {
+      "path": "out\\t2221-runtime-trace\\libt2221-runtime-check.a",
+      "sha256": "22eb3bca3fa532c99fac9793171f1c8e8f16c1a095e9ca8bc34bb43160c561b4"
+    },
+    "receipt_sha256": "f63c1f1c2c20ffe7dd4158333479fa3aa0b0f157ab3c065d2a08f5c96bcdc4d7"
+  },
+  "limits": [
+    "T2221 not globally closed: final composition/controller/export and physical capture remain E2.",
+    "Only registered natives have CPU handles; unregistered kernel TIDs/query errors explicitly prevent complete-CPU claims.",
+    "Native retirement/final CPU before handle close not yet covered for every service thread.",
+    "Generic condvar predicate unknown; only semaphore resolution predicate explicitly recorded.",
+    "Static synchronization generation0 means process-static lifetime; dynamic initialized objects get unique generation.",
+    "Signal is an attempted signal, never proof of causal wakeup; wrapper elapsed is not blocked CPU.",
+    "No NRO, emulator execution, FTP or optimization claim; F3/F2/F2a untouched."
+  ]
+}

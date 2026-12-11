@@ -1,0 +1,421 @@
+{
+  "task": "T2328",
+  "status": "PASS_AF_THOR2_CPU_BANK_ONLY",
+  "primary_reference": "F3",
+  "rows": [
+    {
+      "phase": "F0",
+      "source": "V:\\masseffect\\me1-sw2\\out\\t2021-f0\\results.json",
+      "source_sha256": "972bf86fc10070cc70289103cdab1002810c125ec48f08647acc8746c429d014",
+      "submitflip_s": {
+        "n": 3,
+        "mean": 16.174254959099734,
+        "sd": 0.14153669595091709,
+        "min": 16.02651902163677,
+        "max": 16.308647351720722,
+        "cv_percent": 0.875073975950204
+      },
+      "cpu_ms_frame": {
+        "main": {
+          "n": 3,
+          "mean": 50.11438182866084,
+          "sd": 0.10190024049927945,
+          "min": 50.00741278282828,
+          "max": 50.210314866734485,
+          "cv_percent": 0.20333532367549198
+        },
+        "draw-submit": {
+          "n": 3,
+          "mean": 50.625888808346794,
+          "sd": 0.350965353835312,
+          "min": 50.38787288787879,
+          "max": 51.028953093621396,
+          "cv_percent": 0.6932527252290881
+        },
+        "other": {
+          "n": 3,
+          "mean": 67.84547529443115,
+          "sd": 4.949864703457514,
+          "min": 63.47453831515151,
+          "max": 73.22035486213991,
+          "cv_percent": 7.2957919182914255
+        }
+      },
+      "calls_frame": {
+        "lift_hle_calls": {
+          "n": 3,
+          "mean": 102925.61370340304,
+          "sd": 806.2336364386216,
+          "min": 102172.49696969696,
+          "max": 103776.11728395062,
+          "cv_percent": 0.7833168124330213
+        },
+        "lift_fast_hle_calls": {
+          "n": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "cv_percent": null
+        },
+        "recomp_lookup_calls": {
+          "n": 3,
+          "mean": 72872.5676916167,
+          "sd": 218.46116720229773,
+          "min": 72663.39797979798,
+          "max": 73099.26440329218,
+          "cv_percent": 0.2997851923192623
+        }
+      },
+      "delta_F0_percent": 0.0,
+      "previous_phase": null,
+      "delta_previous_percent": null
+    },
+    {
+      "phase": "F1a",
+      "source": "V:\\masseffect\\me1-sw2\\out\\t2021-f1a\\results.json",
+      "source_sha256": "43428af4bd76910b766a906f162af728b6ee3afed646fc4301bf8b4b13dff128",
+      "submitflip_s": {
+        "n": 3,
+        "mean": 17.665945578406188,
+        "sd": 0.03284295920342537,
+        "min": 17.64035057809875,
+        "max": 17.70297801075879,
+        "cv_percent": 0.18591113086848104
+      },
+      "cpu_ms_frame": {
+        "main": {
+          "n": 3,
+          "mean": 45.83558945464873,
+          "sd": 0.22469149770938152,
+          "min": 45.57655014845938,
+          "max": 45.9777679990689,
+          "cv_percent": 0.49021186458548505
+        },
+        "draw-submit": {
+          "n": 3,
+          "mean": 46.88827449691141,
+          "sd": 0.12798838815858,
+          "min": 46.742548810055865,
+          "max": 46.98244568720822,
+          "cv_percent": 0.2729645940948643
+        },
+        "other": {
+          "n": 3,
+          "mean": 61.134768315909994,
+          "sd": 0.4316577568559041,
+          "min": 60.687453694599625,
+          "max": 61.54884789738806,
+          "cv_percent": 0.7060757221248313
+        }
+      },
+      "calls_frame": {
+        "lift_hle_calls": {
+          "n": 3,
+          "mean": 101163.81584380558,
+          "sd": 81.36661815525383,
+          "min": 101070.03165735568,
+          "max": 101215.59888059701,
+          "cv_percent": 0.08043055461735633
+        },
+        "lift_fast_hle_calls": {
+          "n": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "cv_percent": null
+        },
+        "recomp_lookup_calls": {
+          "n": 3,
+          "mean": 1485.6975056923832,
+          "sd": 2.0211607371752436,
+          "min": 1483.9944134078212,
+          "max": 1487.9309701492537,
+          "cv_percent": 0.13604120148490909
+        }
+      },
+      "delta_F0_percent": 9.222623379429407,
+      "previous_phase": "F0",
+      "delta_previous_percent": 9.222623379429407
+    },
+    {
+      "phase": "F1",
+      "source": "V:\\masseffect\\me1-sw2\\out\\t2049-f1\\results.json",
+      "source_sha256": "b1cac2b6deb616632998d48adfae084ae4a8ebeefa5a1e4a54b699c9a0660f07",
+      "submitflip_s": {
+        "n": 3,
+        "mean": 19.995158949447717,
+        "sd": 0.15612288675312627,
+        "min": 19.88427742298958,
+        "max": 20.173698539177547,
+        "cv_percent": 0.7808034292092413
+      },
+      "cpu_ms_frame": {
+        "main": {
+          "n": 3,
+          "mean": 34.12773564098033,
+          "sd": 0.28550348459650166,
+          "min": 33.80005438336052,
+          "max": 34.32289694619205,
+          "cv_percent": 0.8365731837586997
+        },
+        "draw-submit": {
+          "n": 3,
+          "mean": 38.313653146443656,
+          "sd": 0.14172462869003125,
+          "min": 38.15574125448614,
+          "max": 38.42980783112583,
+          "cv_percent": 0.36990633116692606
+        },
+        "other": {
+          "n": 3,
+          "mean": 59.16359919605008,
+          "sd": 6.979243729550197,
+          "min": 51.11983094942904,
+          "max": 63.61348721239669,
+          "cv_percent": 11.796516480383684
+        }
+      },
+      "calls_frame": {
+        "lift_hle_calls": {
+          "n": 3,
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "cv_percent": null
+        },
+        "lift_fast_hle_calls": {
+          "n": 3,
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "cv_percent": null
+        },
+        "recomp_lookup_calls": {
+          "n": 3,
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "cv_percent": null
+        }
+      },
+      "delta_F0_percent": 23.623369360814483,
+      "previous_phase": "F1a",
+      "delta_previous_percent": 13.184764782071001
+    },
+    {
+      "phase": "F2",
+      "status": "RENDERER_THOR2_NOT_APPLICABLE_NO_COMPARABLE_CPU_REFERENCE"
+    },
+    {
+      "phase": "F3",
+      "source": "V:\\masseffect\\me1-sw2\\out\\t2310-f3-thor2\\results.json",
+      "source_sha256": "36dce549fea2f180101adb389054b406a1efb1e447f7f0815d0fb00a91d297cc",
+      "submitflip_s": {
+        "n": 3,
+        "mean": 21.94784100597811,
+        "sd": 0.09639320815092327,
+        "min": 21.836536362692826,
+        "max": 22.00382175566324,
+        "cv_percent": 0.43919221086332766
+      },
+      "cpu_ms_frame": {
+        "main": {
+          "n": 3,
+          "mean": 29.021304761144428,
+          "sd": 0.18227537207092145,
+          "min": 28.824597249438202,
+          "max": 29.184496217391306,
+          "cv_percent": 0.6280743528628779
+        },
+        "draw-submit": {
+          "n": 3,
+          "mean": 34.3279280960622,
+          "sd": 0.1701080632659541,
+          "min": 34.20870330716981,
+          "max": 34.52272865742129,
+          "cv_percent": 0.4955383930831159
+        },
+        "other": {
+          "n": 3,
+          "mean": 55.89459783473235,
+          "sd": 0.37041363619048456,
+          "min": 55.55865385093633,
+          "max": 56.29183493886792,
+          "cv_percent": 0.6627002439228807
+        }
+      },
+      "calls_frame": {
+        "lift_hle_calls": {
+          "n": 3,
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "cv_percent": null
+        },
+        "lift_fast_hle_calls": {
+          "n": 3,
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "cv_percent": null
+        },
+        "recomp_lookup_calls": {
+          "n": 3,
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "cv_percent": null
+        }
+      },
+      "delta_F0_percent": 35.69614836342196,
+      "previous_phase": "F1",
+      "delta_previous_percent": 9.765774112960113
+    },
+    {
+      "phase": "AF",
+      "source": "V:\\masseffect\\me1-sw2\\out\\t2328-af-variant\\results.json",
+      "source_sha256": "9899f66f20785d825824ebfbe0469ae4a0ebe7ec2f9e69df194bff996f711b62",
+      "submitflip_s": {
+        "n": 3,
+        "mean": 24.297912784248354,
+        "sd": 0.06591802435069737,
+        "min": 24.222810347794514,
+        "max": 24.346183329101596,
+        "cv_percent": 0.2712908920861307
+      },
+      "cpu_ms_frame": {
+        "main": {
+          "n": 3,
+          "mean": 27.736780883514154,
+          "sd": 0.23225838706614876,
+          "min": 27.53332989092141,
+          "max": 27.98983294248985,
+          "cv_percent": 0.8373660521080716
+        },
+        "draw-submit": {
+          "n": 3,
+          "mean": 32.25085274882845,
+          "sd": 0.1845154352106016,
+          "min": 32.09133958265583,
+          "max": 32.45293107239513,
+          "cv_percent": 0.5721257563253249
+        },
+        "other": {
+          "n": 3,
+          "mean": 41.821272309503975,
+          "sd": 0.23758597173315732,
+          "min": 41.600481742219216,
+          "max": 42.07268439360979,
+          "cv_percent": 0.5680983829828758
+        }
+      },
+      "calls_frame": {
+        "lift_hle_calls": {
+          "n": 3,
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "cv_percent": null
+        },
+        "lift_fast_hle_calls": {
+          "n": 3,
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "cv_percent": null
+        },
+        "recomp_lookup_calls": {
+          "n": 3,
+          "mean": null,
+          "sd": null,
+          "min": null,
+          "max": null,
+          "cv_percent": null
+        }
+      },
+      "delta_F0_percent": 50.22585488908842,
+      "previous_phase": "F3",
+      "delta_previous_percent": 10.707530538562482
+    }
+  ],
+  "AF_delta_F3_percent": 10.707530538562482,
+  "cpu_ms_frame_delta_F3_percent": {
+    "main": -4.426141030537256,
+    "draw-submit": -6.050686605440703,
+    "other": -25.17832862281254
+  },
+  "environment_differences": {
+    "ME1_T1943_RUN_ROOT": [
+      "/data/local/tmp/me1-t1943-f9b8a95db37d41a79ff549c16c23b8af",
+      "/data/local/tmp/me1-t1943-a5413198cf92433aac5b27bed71918bf"
+    ],
+    "ME1_T1948_RET_PC": [
+      "0x417dc00",
+      "0x44eb134"
+    ],
+    "ME1_T1957_SITES": [
+      "0x41634f8:0xd2951010:0xcab1ce,0x417a514:0xd28d3510:0xcb0364,0x417a57c:0xd2951010:0xcb0384,0x417a7d0:0xaa1903f0:0xcb0411,0x417a810:0xaa0f03f0:0xcb0428,0x417ac78:0xaa0f03f0:0xcb0500,0x417c818:0xd29bd210:0xcb0af2,0x24776f0:0xaa1303f7:0x6dd580,0x247d2fc:0xaa1a03f9:0x6de8e1,0x247d400:0xaa1403f0:0x6de904,0x247d9e4:0xaa1403f0:0x6de9e3,0x2739a70:0xaa1a03f9:0x769ae1,0x273a1c4:0xaa1403f0:0x769cf8,0x24772f8:0xaa1303f7:0x6dd4d4",
+      "0x44cf3a4:0xd2951010:0xcab1ce,0x44e763c:0xd28d3510:0xcb0364,0x44e76a4:0xd2951010:0xcb0384,0x44e78f8:0xaa1903f0:0xcb0411,0x44e7938:0xaa0f03f0:0xcb0428,0x44e7e2c:0xaa0f03f0:0xcb0500,0x44e9d14:0xd29bd210:0xcb0af2,0x26fdf18:0xaa1303f7:0x6dd580,0x27045f8:0xaa1a03f9:0x6de8e1,0x27046fc:0xaa1403f0:0x6de904,0x2704d18:0xaa1403f0:0x6de9e3,0x29e9d3c:0xaa1a03f9:0x769ae1,0x29ea51c:0xaa1403f0:0x769cf8,0x26fdacc:0xaa1303f7:0x6dd4d4"
+    ]
+  },
+  "runtime_inputs_identical": 46,
+  "limits": [
+    "ThorCPUbank only; no physicalSwitch or renderer gain claim.",
+    "HistoricalF0/F1a/F1 contain other changes; primary comparison only againstF3.",
+    "HLE/fast-HLE/lookup per frame unavailable/null; not zero.",
+    "AF candidate also conservatively restores PF on mixed local/external exits; no isolated pureAF attribution.",
+    "Context-helper weights are on-CPU sample-period shares, not call counts, blocked time or an exact cost per call."
+  ],
+  "context_helper_sampled_weight": {
+    "F3": {
+      "draw-submit": {
+        "helper_period_ns": 8989898900,
+        "total_thread_period_ns": 125484847230,
+        "helper_samples": 890,
+        "sampled_cpu_share_percent": 7.164131047251066
+      },
+      "main": {
+        "helper_period_ns": 6767676700,
+        "total_thread_period_ns": 93777776840,
+        "helper_samples": 670,
+        "sampled_cpu_share_percent": 7.216716932356743
+      },
+      "other": {
+        "helper_period_ns": 22959595730,
+        "total_thread_period_ns": 158070705490,
+        "helper_samples": 2273,
+        "sampled_cpu_share_percent": 14.524889769314333
+      }
+    },
+    "AF": {
+      "draw-submit": {
+        "helper_period_ns": 5020201970,
+        "total_thread_period_ns": 128181816900,
+        "helper_samples": 497,
+        "sampled_cpu_share_percent": 3.9164696611505123
+      },
+      "main": {
+        "helper_period_ns": 4151515110,
+        "total_thread_period_ns": 96909089940,
+        "helper_samples": 411,
+        "sampled_cpu_share_percent": 4.283927454659162
+      },
+      "other": {
+        "helper_period_ns": 5010100960,
+        "total_thread_period_ns": 118686867500,
+        "helper_samples": 496,
+        "sampled_cpu_share_percent": 4.221276595744681
+      }
+    }
+  }
+}

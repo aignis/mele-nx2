@@ -1,0 +1,10 @@
+{
+  "path": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/libt2169-consumers.a",
+  "sha256": "9f1e0e5aa37b00d96b41069622297d9ef56639825534c1d665fea25e8ac81584",
+  "members": [
+    "backend.cpp.o",
+    "src__video_core__amdgpu__liverpool.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o"
+  ]
+}

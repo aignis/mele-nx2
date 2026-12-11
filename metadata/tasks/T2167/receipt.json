@@ -1,0 +1,2268 @@
+{
+  "task": "T2167",
+  "status": "COINCIDENT_SWITCH_SIRIT_CONTRACT",
+  "integration_commit": "7469d170da4fe19623de139693b428ce8779c41e",
+  "archive": {
+    "path": "out/t2161-f2/libvideocore-f2.a",
+    "sha256": "bda1e956e860b8bccbad1d0513cdacd854ebad4fb29aae3e036839977507e90b",
+    "members": 187
+  },
+  "effective_provider": "20 Sirit producer objects embedded in F2 archive; external libsirit.a in preserved Linux link is not the Switch provider being assessed.",
+  "counts": {
+    "producers": 20,
+    "consumers": 19,
+    "module_header_users": 38
+  },
+  "members": [
+    {
+      "member": "externals__sirit__src__instructions__barrier.cpp.o",
+      "sha256": "d52fac90a1dedc3f6df41e48e0c9532e888beb6653efec5d57b0c0fdcecedace",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__barrier.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__flow.cpp.o",
+      "sha256": "ddc11cbcfe9c479a230ae16645c36f3ae4ae07934a2f66343f1ec9c9d8dd0999",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__flow.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__type.cpp.o",
+      "sha256": "2112da8007931a7065d0966d19cba5e72d2308f53c721bd9f5e4a218f4294883",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__type.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__misc.cpp.o",
+      "sha256": "ad0fc45061195a5af77aa59afdf6592eaf8c504c9236d22d738f5e6d47fb5514",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__misc.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__group.cpp.o",
+      "sha256": "296214a5c71c445550c6f8a52dbf3937b36299fe0eb28ba535ce5d2c1b8e2b5f",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__group.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__function.cpp.o",
+      "sha256": "e10cfc39158eadae6c1ab493783d7ae52c247997c15eaca44adbacf65ba39131",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__function.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__annotation.cpp.o",
+      "sha256": "4a67f6a1900bb4e989843d139728cbc18a44baea45cea3acf2266b172c52ba67",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__annotation.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__memory.cpp.o",
+      "sha256": "2134f0bb4990aaa19582c59edcd9acd385d99ff4b54c43e2a50eb2728cbe574f",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__memory.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__constant.cpp.o",
+      "sha256": "3dbc733a236c8675f6ca30ee3ff6c90f31eb93469daad361cac9aa5697f412ab",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__constant.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__atomic.cpp.o",
+      "sha256": "dbeeeb06963552a9353f0dbfe6a7cd59720279540da049f49d993e73e8934676",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__atomic.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__derivatives.cpp.o",
+      "sha256": "317144e04ae37114181bd12978dd92497b531ddce011d1b4515133513485da42",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__derivatives.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__bit.cpp.o",
+      "sha256": "2ad21cc3833e4d94e94e9ad0396dc9bb85313e4a2a6a9ee64eeab9589903e1f6",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__bit.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__debug.cpp.o",
+      "sha256": "7cf4f134f1f30628f6db925b723e860484520b8aa74ee422ddd1a44c8589e9a1",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__debug.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__extension.cpp.o",
+      "sha256": "48c0fbaaced5cd60704e75786be3ba28c1a086c671351aafb46c881afccfc4cb",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__extension.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__logical.cpp.o",
+      "sha256": "eecd76efd5782e860f3d702a291214dc28d25995b241763fd80f2a5f081d0406",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__logical.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__arithmetic.cpp.o",
+      "sha256": "0e4d4b34d2354a5e17804630c5867dfa119992e472e31c4ed93149bd4193e693",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__arithmetic.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__conversion.cpp.o",
+      "sha256": "67c9a33289e931f892e7ae2896b2079411a2035961dde677f890b6c6ea71c152",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__conversion.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__instructions__image.cpp.o",
+      "sha256": "0a2add703891b59cc55a2aaa37f5b13433ec4045dbb374351e547fc661932fa7",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__image.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__stream.cpp.o",
+      "sha256": "1fa48ff2c66f53f1cf9981024562943653c742c463ac260ad31a65ee19dd6f6e",
+      "role": "producer",
+      "has_module_header": false,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__stream.cpp.o",
+        "header_inputs": []
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "externals__sirit__src__sirit.cpp.o",
+      "sha256": "537b05fa3f9bb11ab8bb18ecc5dcc9c639e9d86c1732c3bc3a9411cb8cc036ca",
+      "role": "producer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/externals__sirit__src__sirit.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o",
+      "sha256": "fb23195283b6eb59c77edb59677f5a22b1faaafc9035ffe8948ad05a3351bbd6",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o",
+      "sha256": "033d4ac3e581f07dcf09411d743a5e15386573c4c9214601a0b25ac061c96a9c",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o",
+      "sha256": "c0a6541c9bf02dc9bc3b18dbe338e7bc7a3126f8948b5401134f585a57ddb1a0",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o",
+      "sha256": "ae299b071e175f741677519309a7988284e641be56166bcbe14cb8f525464987",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o",
+      "sha256": "68ebe5d258a1b24ffa9a7c637afd19c6844cc824d364e7387d12c7029e5881c8",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o",
+      "sha256": "2dca50b19b7171d9f04aa1b72b8fdbbc342ac300cbbca2a042d40b271dd5b5b4",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "generated_receipt",
+        "path": "out/t2095-fetch-parser/src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o.receipt.json",
+        "sha256": "8efb7bacec465ed55b5a514d42113462203410a40b68f515d93cfc5d5fbf9a31",
+        "header_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2"
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o",
+      "sha256": "0dcc850e5155837dda334e8cbaa7b2ffc7f6c065c0cc2e6ed81cd4667c1627f9",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o",
+      "sha256": "99d4382b5403cdb53ad67ce998ad23e4cbce13aa4a0e6da25070cb10680fffad",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o",
+      "sha256": "81f85cc48d7319b356b6fbb7011f9962af6f35def7493150c7a2cabb1e275789",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o",
+      "sha256": "e5ac40bbc185e4da2e96727ad770bf3b507045a60c31bf63bfe6bbef4a07ec60",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o",
+      "sha256": "6e9a89c3396a9cdee77433125e6cb7d4c684080606501fd248ba7212e009c6d6",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv.cpp.o",
+      "sha256": "3f2f509ba8a8bfeb096cf05b1a7718e715eea0b1fdace9bdd637ee9f33fe9ff4",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o",
+      "sha256": "c1763565da15f49ac8e64d2c0ae83a245703523ec29eee989c609725549a20ae",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o",
+      "sha256": "67ffcba3e13b8377c2a23386d945923db5a850024b7edd82b398d6a005fd18d4",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o",
+      "sha256": "72155c8aa54f98bafea4e913c3e064e37b206b522caa2824fa059800dbe63c8c",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o",
+      "sha256": "ad9ccd334b8bf234883c3a5738049569c69498d8eaba6e04e9b53a73538d657d",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o",
+      "sha256": "66f561630e336acdc83a39fa8f4f3f6ac1ee9d753fd1059e77305794d2a63367",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o",
+      "sha256": "6c6390daa6c1d345e4ec7d95ace7e9835748c74ecaf4194c2c47dbf83fc3a80e",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o",
+      "sha256": "adaf4bbf9fc17d1f64ed7027416bfd120574f9d5ff7cc18bfb770c00c1d0b50a",
+      "role": "consumer",
+      "has_module_header": true,
+      "evidence": {
+        "kind": "T1958_exact_correspondence",
+        "path": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o",
+        "header_inputs": [
+          {
+            "path": "/tmp/me1-build/t1958/final-src/renderer/base133/base/sirit/sirit.h",
+            "sha256_before": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "scope": "candidate_git_blob",
+            "git_path": "renderer/base133/base/sirit/sirit.h",
+            "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14",
+            "blob_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "sha256_after": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+            "unchanged": true
+          }
+        ]
+      },
+      "producer_comment": "String dump of section '.comment':\n  [     1]  GCC: (devkitA64) 15.2.0",
+      "abi_flags": [
+        "-std=gnu++23",
+        "-mcpu=cortex-a78c+crypto"
+      ]
+    }
+  ],
+  "header": {
+    "git_path": "renderer/base133/base/sirit/sirit.h",
+    "sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2"
+  },
+  "layout": {
+    "inferred_module_extent_bytes": 248,
+    "not_a_new_sizeof_measurement": true,
+    "producer_tail": "Constructor initializes code pointer at216 and vector triple at224/232/240; final store ends248.",
+    "consumer_boundary": "EmitContext calls ModuleC2 with this, then stores its first own members at248.",
+    "source_header": "renderer/base133/base/sirit/sirit.h",
+    "header_sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+    "offsets": {
+      "version": 0,
+      "bound": 4,
+      "extensions": 8,
+      "capabilities": 56,
+      "optionals": [
+        104,
+        112,
+        120,
+        128,
+        136
+      ],
+      "addressing_model": 144,
+      "memory_model": 148,
+      "ext_inst_imports": 152,
+      "entry_points": 160,
+      "execution_modes": 168,
+      "debug": 176,
+      "debug_name": 184,
+      "annotations": 192,
+      "declarations": 200,
+      "global_variables": 208,
+      "code": 216,
+      "deferred_phi_nodes": 224
+    },
+    "scope": "Offsets inferred from AArch64 constructor and source field order; no DWARF type DIE and no compilation performed."
+  },
+  "standard_library_inputs": [
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/atomic_word.h",
+      "sha256": "abcef81a1b25b23e2914e7e467a7109fd67adc090ba7b624d9c331ea7324a78c"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/basic_file.h",
+      "sha256": "d316816cbe48e54e4863990bf40b54df18cb61fd6f624f2ba53979f132984674"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/c++allocator.h",
+      "sha256": "4fabd9d2fdf98a5964e3aac41d5df9b11ec898f4f49388c2cf34d6a55a8021c7"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/c++config.h",
+      "sha256": "826528fa51fa54b58a4e8a2cfeda28bbfe56ef3ea58c3a5f1df78387d2c6490d"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/c++io.h",
+      "sha256": "81a79fe24bb4530c3d909a89ac6b8933a23cd08c82a5ba02783a015deffc7a05"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/c++locale.h",
+      "sha256": "ac6085b748582ea40c8cb71646a0af4c0b3e0a470e1d3bd13a86130f6280afff"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/cpu_defines.h",
+      "sha256": "c4145a07cbd3ab98d68021876b67afa841d8aa3bf153c30a2a554140ef3ab4eb"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/ctype_base.h",
+      "sha256": "2ee1ad00a5592a80b96d14c29914336bffb727d4e86294462a91e720a355847f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/ctype_inline.h",
+      "sha256": "d79d03312661d892e848cf3cb110b4765032e67128f5b1b13e7df86fa43c5041"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/error_constants.h",
+      "sha256": "bec7fdf8bbb2eaa6b81c5ce7f04107b7706069cd9262efe45abea9191372857d"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/gthr-default.h",
+      "sha256": "5b4242f4c32526185948c0615bfc5a4dcadce139523d0e595553af043e9c7723"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/gthr.h",
+      "sha256": "6b73172204bec20c42efbf85c7741b20d5110752599b0d6faa4265d02024b99f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/messages_members.h",
+      "sha256": "36f2fb8a37eeadeeff3d05d06bc143f27a90d33fe8224bb7d87134af92a1e3da"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/os_defines.h",
+      "sha256": "dec18b8a95f687387f1c32e0bfa3e6b08d6c6aa384bd34ef1318735876902ce1"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/aarch64-none-elf/pic/bits/time_members.h",
+      "sha256": "cd628c18742fc6bdc1218741c379e102d4edf9070b46741024f3ac5787074adc"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/algorithm",
+      "sha256": "19ac04637f60d60191d5e6d9972341ae3db83c0973cce66b2d44f90cfe487674"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/array",
+      "sha256": "01c907cd814896810911d1c2703790d34ab9c93552dec257019cd587b7275df0"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/atomic",
+      "sha256": "b8297e4f8415e1c77edb9e1d82b6b837b11c898a00cb3348c5982c90d772d6ac"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/backward/auto_ptr.h",
+      "sha256": "a7a8c4e8a18b8fc7c871ec9763aeca319aecec46a96a4a634ee7a7b0afdd29f5"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/backward/binders.h",
+      "sha256": "0e9a2f4c30540b0576503138bfd31191156e03bb2cead12b2bc796679f3b0c4c"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bit",
+      "sha256": "9aa15a89513b5c540322170dbd657f65e9b0b0b290d801f5ad4c08c9a35f70e1"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/algorithmfwd.h",
+      "sha256": "6edc41965c70883276225c15e0b6c6f190592184b91cf73b4339ff7d9a4890f0"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/align.h",
+      "sha256": "e0d166636d5cde002818520c202f7f719e7a9e3cb6762a32f4f7ceb1d67b8b2a"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/alloc_traits.h",
+      "sha256": "aacc9ad8e66d9c5118bf336c01729e3a2a7e512dace395b09f4717ac384ec6e0"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/allocated_ptr.h",
+      "sha256": "d56c1873a940c8ac9a46b86cb603113744fb2326b71e150f2c17c7dfc18e0d96"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/allocator.h",
+      "sha256": "d4e5bc6d36bc57723a4634201b725fba98d51c106ed0180f6e6bd2f2be3e6bf6"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/atomic_base.h",
+      "sha256": "3942989fdd66643b08eecb2b547c1e375c63a1e3347b60593958693784cf356b"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/atomic_lockfree_defines.h",
+      "sha256": "64b276fae9b151d1e063b65ef233e2d65fd49e4ba829f07012445ef88c16084d"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/atomic_timed_wait.h",
+      "sha256": "fa20d646e099e4b00f6099c36532fb236064d9f03924d0bd6a7e6744f4e28be6"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/atomic_wait.h",
+      "sha256": "5e87d488b55958181f5d02628dcdbf91580a242346b01ac88671be8b3a33e5e3"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/basic_ios.h",
+      "sha256": "f85d4bc430ff99f76f8bae89f850729bd25c099c89e8f779a280b6dec5f4d501"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/basic_ios.tcc",
+      "sha256": "8b90ecd76248a1948b786b4a4052150dcf73eb4326e4e3d3cec998083e0f051f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/basic_string.h",
+      "sha256": "b8c1131f63b35898d11692800ebc32f3e35738661cba10dc4674856523c4da46"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/basic_string.tcc",
+      "sha256": "fb82ea022a52219d5dd00f6dd779e1f87644d86646f90e8e1321d4ebcad5d387"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/char_traits.h",
+      "sha256": "fede2bfa2b754354b254d19c1dfa51d7d8e1da9289ff6b198fbd88089f229c2c"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/charconv.h",
+      "sha256": "ea0fcf14e54ffb9c3509df844f8645f5a5ddbc67f1352916c25b53543a44c793"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/chrono.h",
+      "sha256": "e1705c04a03021a6c8b41cbe99d0d51fe3ef7eac9e77c83796e920cd318aa2a9"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/chrono_io.h",
+      "sha256": "b2f87e2d41bc3301f710579e6d827a2bd8f9074ffd8ecf286d5e3bb35b1dffae"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/codecvt.h",
+      "sha256": "ac183df0317e23103b7a9ca621995baf50ebf33bd7205524288a73200d03b255"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/concept_check.h",
+      "sha256": "bba7c664ba77959c6024e0302f56e9997054d3d19471a4afae05c41dabcb2f24"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/cpp_type_traits.h",
+      "sha256": "852fc230c376bf85c5a3a5b798ceb6adf96cc80ce0cfd0b497c8e64582119b34"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/cxxabi_forced.h",
+      "sha256": "90e1b435f83d1279caad5416fb061b0e4ec7932521215382665949d1ccde6858"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/cxxabi_init_exception.h",
+      "sha256": "14bae741e2dfa28050813941d936f8b6428ca83d3186b7d5b99948a0b7e605aa"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/elements_of.h",
+      "sha256": "705c2c9c45975d5c83fbec383558233ec7a2fe39cbb227ac3f8a0fccce481d91"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/enable_special_members.h",
+      "sha256": "c9a80e9e203dcd0de053b43a1172d174e634d0361301bff97f09033836aa6a35"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/erase_if.h",
+      "sha256": "6c887e2ff172b15cafa044179627e93e9ccd05a84db769fcabf709caa5b3473f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/exception.h",
+      "sha256": "77c4297fb1d14b8618e7680918359f4b0349a37954ed3a73c781840b32dc6973"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/exception_defines.h",
+      "sha256": "9fa6e776e83a9b716e172fa6a43c5f6be691b9d4b5d14cd666ab90fece8f086f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/exception_ptr.h",
+      "sha256": "ce7a37e7fcf46d9c9a6e5a8e7ab903a481fa6f4d1cc01cd6122e6601603541c2"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/formatfwd.h",
+      "sha256": "a383acaaef19f8059f2889d9158f59e107fb7e7649a6eac371f91c2c519b43b6"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/fs_dir.h",
+      "sha256": "e6445d5becafa00a155bafc43d6fbed0a7294104386f89c082c71fde7238fcdb"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/fs_fwd.h",
+      "sha256": "cf3a6e1f8a4eefe9f2b24ba3c67a9933b75e36fddfdff9fa94ca2acdee81a3cd"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/fs_ops.h",
+      "sha256": "dbf532bc36658777a29068196cc60aed5a47be549423b7eef9f231268fea0e6a"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/fs_path.h",
+      "sha256": "966faa3f35481b97f45494f66c5570551950750336088a9debeed6a5b516bf0a"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/fstream.tcc",
+      "sha256": "d9b75abeea0d830226f54aab325f0d9a5180a1782348febe5e438b4a5dc6f606"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/functexcept.h",
+      "sha256": "2c4691c792b523769f63376161f31a95a8adaa2a760d103118d9d8e1ef9c1d37"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/functional_hash.h",
+      "sha256": "11959f3edebba5a21f98833d55f68f94354dc37bf291cae838e729f3c8a781d5"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/hash_bytes.h",
+      "sha256": "e51f4e7cdc2f499d1369910b5869fe72af590423579fba0233ff90e7a72a7446"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/hashtable.h",
+      "sha256": "31aa8f84f3aa819b57e7c37e1e502ed767b6007355638349009a832851aa60c6"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/hashtable_policy.h",
+      "sha256": "952d24a022e37fdc0535f09d943c6c0c0f2f2b9072734707d13cd83b628546b8"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/invoke.h",
+      "sha256": "ad472939aebb37fcf68ba83c6caa6ea45ed5474b91a3204c904b394b19b8e945"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/ios_base.h",
+      "sha256": "0168c00c68d1ccc9c5bf4e4a1e0f7a2d14d5fdd0f6f79fe3c2d061b56604a871"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/istream.tcc",
+      "sha256": "a45bbc349691e8e352f218516584b0fa8926fe0034867d971a649591b5cbe083"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/iterator_concepts.h",
+      "sha256": "240c08f2d713d42887630445ff5afdf13b0031d768b11d2ef32f7b4af6754e18"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/locale_classes.h",
+      "sha256": "dd6fa1dac66d786100d719f15028ab09d40cb3b9185273056b1c057c768e56e6"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/locale_classes.tcc",
+      "sha256": "fc42f5513b85a38a8f4e55140deaece199ccc90c44747d12cf74212d74db64b3"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/locale_conv.h",
+      "sha256": "4d7e174c0b798ee969f99abf941dc2c74521e16a4cfe33ccf8ae59254f20923b"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/locale_facets.h",
+      "sha256": "0e498bb9170a87116543ad1688937713caf372db3d4ef7e80e973ba8a6a9ba15"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/locale_facets.tcc",
+      "sha256": "4057762b8a0da42d71f19bf55294c756b023585eb505bf1429120d1830aae8d8"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/locale_facets_nonio.h",
+      "sha256": "65669d8dc4249afe52835cbca7e4c4dda8aab378e126f5379128d8f43c3715c5"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/locale_facets_nonio.tcc",
+      "sha256": "3372f52458ffe7e8be53d41381ed4d35ae2e050d2d7bde10faf9131cf24d1c89"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/localefwd.h",
+      "sha256": "44467e5f5b8a95b94e6392790106d3c83f31b584a06973484fbd924a8f3e5020"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/max_size_type.h",
+      "sha256": "637ff5081164d105a6fbcd402f77700a36de1288d98bd91452c79d53c1952973"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/memory_resource.h",
+      "sha256": "3a6441bb7624e0f410db31c8778ef2b352f2b9578195371ddc3eae8c8c957478"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/memoryfwd.h",
+      "sha256": "26fec04ffa838255b38ca152868ab4b00c6d07fc307893ad2fd15029cc7e2176"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/mofunc_impl.h",
+      "sha256": "28303f3279f70511ba038163252c9d31f84dcb9a18efb53eb4345651594ac763"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/monostate.h",
+      "sha256": "3a01ba8c3934fbfce2dfda7dec39d27ac96b0bba97da46de8931e2452cabf74b"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/move.h",
+      "sha256": "c75af1d3f0c48e44547409ce43274adbd8790b1fb63926bdfb8fabfb7960f6bc"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/move_only_function.h",
+      "sha256": "e8fa99206dbf38318459605537b8be4dfaf4a51cea9da83980642634b888dacb"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/nested_exception.h",
+      "sha256": "3a5e959100e86bc3d48be06cd4e695764e337f23dd8442495a1bebbf16495862"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/new_allocator.h",
+      "sha256": "e81b789ed8cab7674db3799f447b80553ef102481d787884641df5099bba94f2"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/node_handle.h",
+      "sha256": "5bb1f1836bac9fdeea3c2e60b8efa5526e89d6cc5fde229c897778c347b99829"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/ostream.h",
+      "sha256": "f7c9201a25d7482eeca550789095bc576ad4f251e71442dbcfc9651763e69f10"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/ostream.tcc",
+      "sha256": "ea9140b0ae96a6907cbf6ff303472e220e91415a6730a6b687fe49b1129aff74"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/ostream_insert.h",
+      "sha256": "7df2693547af9f9aa5cfa565405127042c05870449055af0cd329d6af642f6de"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/out_ptr.h",
+      "sha256": "8387dd966bffb791ec11df060ec2b304ed1a81cd3338c43b0f5bbf3b229e832c"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/parse_numbers.h",
+      "sha256": "45de8acb85250d49bc0903aab8bc181922b1a8bdfb1b352598377566a31539a9"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/postypes.h",
+      "sha256": "b4d420ba1c3fbb0909539e30d4565aea9f06a2842fee8fd9b22904644e60a88c"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/predefined_ops.h",
+      "sha256": "18f5aacab724424cc61615cd66c66dab04439e8876c8a40e80045d4ec7fff5b0"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/ptr_traits.h",
+      "sha256": "5986ab64a5018aa9a9eb840132ba3ac2154418c23e5010911f90dc9ab67aec9e"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/quoted_string.h",
+      "sha256": "f9b2a7048b67b3ef7529084666cf3dd9a7b65522ad85e3ad7061a265f550755b"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/range_access.h",
+      "sha256": "d823b0c0f6614d541c77d906f151e194997d0e6c495262b189b8451006f8e4e5"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/ranges_algo.h",
+      "sha256": "1e8ea5a5a5ab8bcf34b33f629e1f3ad7450173b4385eed51ef4fa280edc6d5f1"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/ranges_algobase.h",
+      "sha256": "193a590550811280821b91f37c9f36857a8c23864b0639a3e9d872031c15e178"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/ranges_base.h",
+      "sha256": "31c476925b646b6fb81fdad396d4f43498d5bb7fcc435ad9cb98091154c6fdab"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/ranges_cmp.h",
+      "sha256": "b4f380830518a39fa541e208e3c5c6be5dc36f1f6211da5738d09b433bcb3b4a"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/ranges_uninitialized.h",
+      "sha256": "136bf4dc512f45cc7286e6f59665a8c04990a9534b2b4fa44edb1110a52b4a7c"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/ranges_util.h",
+      "sha256": "b1d51e8ac0d352f64179f06a8fbea4cf00bbdf702b73f2c0806e5d27d271b16f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/refwrap.h",
+      "sha256": "ce2d28458ba5aa8f4df04e8013986e97944430d8641e09bae3d563f8d7d4a2a6"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/requires_hosted.h",
+      "sha256": "e3a41079a079eb22fe7e9b45271ab5e8e2a051b3fff4cd4e971ecdc2ab874fe2"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/semaphore_base.h",
+      "sha256": "0ee430b60fb74ac86a3014913b7550f89119f8aa92946da9c4247a744951d7c7"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/shared_ptr.h",
+      "sha256": "72cc45d6cc2f237d344866959a2184e15c29dc63c789945747ee3d83aa7da34e"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/shared_ptr_atomic.h",
+      "sha256": "85ca9b2c64cdc73c56991e2af0deb102f2a92bffa505a7bd31cd2c5e05a4eed7"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/shared_ptr_base.h",
+      "sha256": "a78944127d78c48425125f4bc16f1e3fb5b66d3adf381d4168f0298425172e96"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/specfun.h",
+      "sha256": "061597eeb26be87586b737872022b7b7f49c0dd7c2e0afdc36bf16b1d75b9918"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/sstream.tcc",
+      "sha256": "5a83c383c90828cba33b176e9ea2fa37b0ece4090f43a27c7b44b29491dce24e"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/std_abs.h",
+      "sha256": "ec41e58af9665890f03cca859e6652a654050dfb7d808d21afa44eecb4f0b233"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/std_function.h",
+      "sha256": "fd80de316ac3193ffc06ecf1d20cbf2749fdd5e9cee2d3b760c08e726586b215"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/std_mutex.h",
+      "sha256": "20821dd1f5fcfd160df488d479b575d595158a436ee0aded3f0aa1eaeff4f415"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/std_thread.h",
+      "sha256": "aa5a0a80afd2258d6d8fc193fca386bc4bb5d977f0b127028f811667364afa8c"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_algo.h",
+      "sha256": "e65d697268d714022119deeb6e01678aa1e93e9c5ffc203416a45b94ef55298a"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_algobase.h",
+      "sha256": "80669c0984b59281832f970495e929a697ea32056fa5db3a3a707cbb2d6d1aa6"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_bvector.h",
+      "sha256": "30ad511d5eff8dfd4256c37ad400a9d5680ef78dd752f89a7760090038317efa"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_construct.h",
+      "sha256": "7f3ab2cc2e00cb1b3a5040f500d8cfd79c7c6c88e5bef64c8a7c3bc94ee0b5e0"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_function.h",
+      "sha256": "22c89dc4448acdcc922c773ad0e1cfd20b7c7e868fc34c4a39bcb013a21b738a"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_heap.h",
+      "sha256": "4cd107c49adb58a1a31735b16bbc65ed8bd2d81967f2cecc651caa1beaaff5ef"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_iterator.h",
+      "sha256": "7069cf3e004e51255233ad488752efb3326eb194247147e64020bae21048e67f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_iterator_base_funcs.h",
+      "sha256": "8ad31a56f36d0a41d038a2d96d34daaa32d79db7433d91f14a4f773af0249fdf"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_iterator_base_types.h",
+      "sha256": "7eae0799798c890eaba2752462879235ff29675158ddd4c1c97832f3dcc5fda8"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_map.h",
+      "sha256": "e48a728217880153e2bd1786312e24acc6985a23480469786fbee0d9ba9fd325"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_multimap.h",
+      "sha256": "292034ac12407d7eed4d909e91d3004c44f41f8cb818eac506d2da32fbdec9fe"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_multiset.h",
+      "sha256": "f95cc3bf661fb271b3e0f982d93f7bcd9e268647b46acffc09c02e68a0ead65e"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_pair.h",
+      "sha256": "a31de699d79b43e15d013a557085a8d1ee6bd76937b8f153ed1148ec065452ee"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_raw_storage_iter.h",
+      "sha256": "8bc903a4641f19013f0fb2c26c49134ecedf0495142f1291f72dca960f3cdb7c"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_relops.h",
+      "sha256": "919d99ef74b4858059b33ae7708487d179601ab50386b786eb1cfde7e94306c4"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_set.h",
+      "sha256": "a606d3551ec14b8d5da881f166171ff4a5d94966a0fcaf97d0a99a491a8d91b8"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_tempbuf.h",
+      "sha256": "fd894aaf6d65981d84289ea85d48755fe6c6e491bc353111096c7769e3924758"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_tree.h",
+      "sha256": "a5c668740a2df101a2c4ab205c1368e38100585b6f601652eb401e6edecaaf9f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_uninitialized.h",
+      "sha256": "fd3c45def3508f75dc1599a5221dc7a86dc45f9d8e41d800b55c03535978442f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_vector.h",
+      "sha256": "463f0dc30617595d996443e2c74193319bf47019ae3b589fe58a0daccf440704"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stream_iterator.h",
+      "sha256": "12248685735bdd464f2f97b24a836d94d13dc8661719954ad0b247138a0122c2"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/streambuf.tcc",
+      "sha256": "044d85eaf2b28beb3552cac16085fea0a8d986d02bd5d80080e1e6a3951437cf"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/streambuf_iterator.h",
+      "sha256": "2e55cec0cd24fc9bc9b728936aec8840383de698c65916d22dd7b8b3ad5af21e"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/string_view.tcc",
+      "sha256": "1866d0985d21e8e7e88bd6a3f8ae0ff63582ee04e5719ec7e93e29027216c647"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stringfwd.h",
+      "sha256": "7b23ace02b5f070513dc1683a73b29b9eea352b98b3df6841eacc35d6a4a6a23"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/this_thread_sleep.h",
+      "sha256": "3394dfd763d75f6be18080406edf68153e499ab0e328d470923b2247ceec8155"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/unicode-data.h",
+      "sha256": "cbe2705e2d45ef8869f9f63966a1030d104795260978ff312faab98552fcf2fd"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/unicode.h",
+      "sha256": "016029dd0280a54fe70dbe8296c72737c8556a7d7f8f8e2fb248f119fea49343"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/uniform_int_dist.h",
+      "sha256": "16df3c15f0f02065a2fd5125f9bca9b24b8d192e5b2f31fde2067447030dde3f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/unique_lock.h",
+      "sha256": "55b145bcddd53c65dae3118503720bb841411fed62372369d299aa87373f664f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/unique_ptr.h",
+      "sha256": "685fc777446bdf61deff2ff22151899a2f5b1c55209634d9e60d8ad932274245"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/unordered_map.h",
+      "sha256": "523a694af033f3cc471fe23e66ee2c2425164a3a1cb58805bd35b4f895b2ec54"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/uses_allocator.h",
+      "sha256": "bbcd2d272c31ad990e0b37df246cb6fe3ecc8b6df39f1f355c8ad22fdb1add45"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/uses_allocator_args.h",
+      "sha256": "2826e5a72882b60d6a13ec002c105319ed75f9838d05487437d60b2dd133b779"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/utility.h",
+      "sha256": "5c3a2d1f53c3fe77bb32c2d074afa6655f7742da7a28d06f60bb0dbac125ac11"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/vector.tcc",
+      "sha256": "b874b8427f1ff5f64828ba53a6c3614b037fea7ca10e672fffac37ecb9edde99"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/version.h",
+      "sha256": "cdc1960699c2f09ddac009b875a573001d6660744281eb73a239a448cc187551"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/cassert",
+      "sha256": "80a06af2df4e7623232ee4ae7e41d3651e5b54e643baa03a4349d16b9446f1d8"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/cctype",
+      "sha256": "9da7fa23600919647ebe93fdf763a2f38d0025f95e2d8e8db378f39c420df21d"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/cerrno",
+      "sha256": "47b99ec44b4bc79e76c8697d7d91201dd727585fb6f0a0366d9d88b35e97bbb2"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/charconv",
+      "sha256": "997a0981aa9009a0f44cf889197b6a969809e916fd1500a102411015e3ef0129"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/chrono",
+      "sha256": "16dcc960cba0672cc86f4d5e0bf8c421a99e65ea13e7e210d33ad633d3e0b26c"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/climits",
+      "sha256": "dff81b18694c6331fb12c034f0ec242a7117b2ab9f853b9301b41438322d71f6"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/clocale",
+      "sha256": "3652456511dbf30741e49b0b97ecd8d1f5053575897ee2e3c7dba5ccee4bbdea"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/cmath",
+      "sha256": "1f8467f0ebaa8d3bd081da97a4c7ed04ee953f694d777e63200319ce2391d478"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/codecvt",
+      "sha256": "a21fbeec6053fe847addebad72d1405c5658a9aad12bebc820252594ccbed4ca"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/compare",
+      "sha256": "4609098bf19bfacaa6f67989bc366f7459f49e1131f67528ae665d29b8eb7c31"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/concepts",
+      "sha256": "e88ae6c00ad77dd65a0ee2182a6e9e80def9e5a4e66d9a093fb59ae2b7b0b26f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/condition_variable",
+      "sha256": "4120956cf72d61171dd966ec925d3c37aeba18ff7df9fdfaf5aa675e6e7edbef"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/cstddef",
+      "sha256": "3d128b473bc0d915e130385abc910358201d2694f24fc9630885fa2e03d94c69"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/cstdint",
+      "sha256": "29263eed8b2d09b5a8c3b803da92c4ebf91d6a219a2c3fc44cac061cc2780677"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/cstdio",
+      "sha256": "f79b5a3f15ba1af99fe963e915458f2e81aa1db43cf2ad0b3d3353471ddc6b43"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/cstdlib",
+      "sha256": "25917ebada7bf3e269f89593a544826030f2efc7973fcc0a8c42ba645863f496"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/cstring",
+      "sha256": "7f4e5a03f972192696bb686474a9cf0a4c8bb79a26d7fcc2e7782672148e2803"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/ctime",
+      "sha256": "91b91f24cc52690ae6dcded83cd1111e3ac6520f7b28563d6cc9541c6171a250"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/cwchar",
+      "sha256": "6721f87b681623bafc39228626ad22d35344107e9b210ec0cd9f7713a537cf56"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/cwctype",
+      "sha256": "a1293fdad5c4b8d72d24f06e3a7572012f4a13f41fe0ca328e350dae13ff90bb"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/debug/assertions.h",
+      "sha256": "cfec10c6546c15e493c60fafcc5a2163fb37c978aed84ccc9c46a9b5bc34015e"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/debug/debug.h",
+      "sha256": "1b697cff3be5922f780dc68aab074e6a9dbbe78e1980a29926e42afbbb3cb3d5"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/exception",
+      "sha256": "2cdb0f2b1cd740475088fa3cc9859007412b3566b71946dee085a00c28445d8d"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/ext/aligned_buffer.h",
+      "sha256": "68ec0a36cbe09df4e956dec6643559ac0913a5b62b70ee7cab902d85d1628195"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/ext/alloc_traits.h",
+      "sha256": "3d1b9fbe5c0a8d22dd6d901aa9f8ffbd87312152913b6a96a38e30c8b24a3794"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/ext/atomicity.h",
+      "sha256": "2e3616d9f7e7516ef65ad10271fb59019e0327e7017bebd811d02fdbcd144aaa"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/ext/concurrence.h",
+      "sha256": "98c623329005f3a50eb41781095c131efabeedb24218ee28828a45d7b8a41782"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/ext/numeric_traits.h",
+      "sha256": "b21a9e049805180ede7b1e8467d5da47b7388fc9e4bdbb9ff98489d1c6945007"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/ext/string_conversions.h",
+      "sha256": "616f0331c1445daba2fb90ca960a003879835dc570d7df1a62cf1875097c7f29"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/ext/type_traits.h",
+      "sha256": "0a42d589ff085acb064fc03ddf131e0e4b00fc0745738daeb07a38118c98f0a0"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/filesystem",
+      "sha256": "a67767632aa46ea19c344a0bfa4a00227856fdf696452fff1476711648d536eb"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/format",
+      "sha256": "6332ca9011f5ea39a82c6346ba50e45cda2d1a973452e39c2149e7696aaec7db"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/fstream",
+      "sha256": "c93dc7d245920583ba3a6fda4cf28ee2d9194910d0eca8bfb7f309c6db39b433"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/functional",
+      "sha256": "6b4f95b476095690c75a66a00234f93447c253d15da66cf48c206a147f829ae9"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/initializer_list",
+      "sha256": "0daf0c7b4d21a0962bfa22661cd39bc5f3cb629ff7c86d42aa0ea9b83a4f063b"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/iomanip",
+      "sha256": "ce69c05b79ae07b6c4fc656feabbececf600d7c44d4a7e8dd4749971e8bc7232"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/ios",
+      "sha256": "4b7f7c3c0bd59fb26f100758979c4a9371e336c51a5a9f73ac351640ad3fd3bc"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/iosfwd",
+      "sha256": "d74bbdf3fb07e416bd269181b9a7aa3e005f355faea80c41442eb5c3b79ef17f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/iostream",
+      "sha256": "41935238f58e4e8b85a32b23c60deda473f05d4d37fd5984281a333f9e74d6c0"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/istream",
+      "sha256": "0579f692f69b9fafa4361c8dbd4db46358a7091fc6e7195ac8cb7fa8254ec8b4"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/iterator",
+      "sha256": "bfac5fe298ffb645f5b75947a6184d91af2f35157fcdf3b341d0dc5540d27d22"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/limits",
+      "sha256": "b9490961d7b143ba565c867cfc536aa995b33b7d71393101e9449df8eab0edaa"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/locale",
+      "sha256": "e38b80a3e80afe4fe38de62e6cc63db1a20b96fa19aaeec40defde9b954e9b6d"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/map",
+      "sha256": "571892b609236943a74b7c63df5c67dcfb93bb61705fe3de14c65efa606dff4b"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/memory",
+      "sha256": "4665e3af0ca8492655d10a5e20557e356a0968a00c5b8288b58782661454c329"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/mutex",
+      "sha256": "228eff5013019cb21e3d19f1bd0f673c13a134c3cc32e9a1649903e8b537da6f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/new",
+      "sha256": "cc066fae2bf521a4d5751470a4710bda4a46506c8af0c3a03dd9c988380ec206"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/numbers",
+      "sha256": "ccbb22ceea1b90bbdf784d8ccb6a7c01eb85681f9263d3019486544944705403"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/optional",
+      "sha256": "92ef82c491c1349505c4867683106c648e1e315c25d05fa50782f26ed1f75db1"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/ostream",
+      "sha256": "80c29f8fbace184dc56ed889130f6823c8d9fec57e34f8687da67c2578317b1d"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/pstl/execution_defs.h",
+      "sha256": "b8d0da1e1738e8a8e2f77993e031529e973536b54875d03ed1dd6f1186bd1bc9"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/pstl/glue_algorithm_defs.h",
+      "sha256": "c6caf38d2baf9808e57d680924032ff2f6a4872ed415605db04c5b71ceb99d8e"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/pstl/glue_memory_defs.h",
+      "sha256": "31264720b1b859db15c2f829218ff9052cf61f2ca536ee59092d8ef05fe7e4f5"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/pstl/pstl_config.h",
+      "sha256": "66d40c2f29f0702ceb8415009cffc1437f74395b60b3ab195e154d411a4ec68a"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/ranges",
+      "sha256": "43dc012beee162af73e90c02b465436b3e88fe9be191237a65f10f2cb57be08f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/ratio",
+      "sha256": "e743a38aace4c343e424cfa28591650649e342833fdac70d17686aa2f8336662"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/semaphore",
+      "sha256": "6074bbf631203df80fc789393351957b8f397903027fd0315f2725ae8890e231"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/set",
+      "sha256": "f7bb7e0ce2daddaeaf90fe09feb5574371ff260933cd195324c6632b864acfc8"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/span",
+      "sha256": "36b595d9e170543f13f961dd7be08881aabf50205807d5cffd7f20b54e56a349"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/sstream",
+      "sha256": "1a724a88455e1f85ec32bad80224ed50da04740eac4760c4cac7b9179101bf6d"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/stdexcept",
+      "sha256": "d8e116c58c0151dfd98a450100891aadb27fe09a1be108fdff4c381925915155"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/stdlib.h",
+      "sha256": "3d30979b7940f45eb733e2552167edc5d4a22b06e6a5f687254a8f6609730de0"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/stop_token",
+      "sha256": "88689e5932addabc6f28e8334bee6a711f048a75c62e4b60db06b8cb3ff29e18"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/streambuf",
+      "sha256": "69ef3393825daac31c4203df83b2e139a4361c9b7c93793d870557a33752cea1"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/string",
+      "sha256": "4d388dc94de6b3eb6959b75a3f3dfc55b4240a077623b6b5dfe4ec1781f35c05"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/string_view",
+      "sha256": "071eaec8f3781cdf6dcca474030c934f496f0395c09901f46f6b85a4432b15cc"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/system_error",
+      "sha256": "272eadb7a5a227e4bbebebd5d14a15b6f6c43f63f8cf5620f98ba606019f0023"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/thread",
+      "sha256": "0503b276ce12a5b61a0b1b9fdaf112b20710a1ac28e7b79b5112db0acc43c55b"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/tr1/bessel_function.tcc",
+      "sha256": "5ef78b4de0738e2fe5aa6c52f2340f0c4fa4a94ea9455ee41db23ad111b253a2"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/tr1/beta_function.tcc",
+      "sha256": "a19a28736075c9b3834d0461a32640adeda4c3f70db19d28f79d9cbd36b91e03"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/tr1/ell_integral.tcc",
+      "sha256": "c85502bd300647b043e9b806518d290b4eee7112ddcabcdf8133bd2a1eec0113"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/tr1/exp_integral.tcc",
+      "sha256": "7ad460fc36dd316943461e3e100d2d2d48c23a7157cf16a17df3e6078af2c826"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/tr1/gamma.tcc",
+      "sha256": "305a0cab26b4d50bf72afe159729c413dc67f1793fa827603001398f50ec9e19"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/tr1/hypergeometric.tcc",
+      "sha256": "beaf2cb426717b591a7c80f75d5912ab69f6b084b4c1a453f0bc29e4d963450d"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/tr1/legendre_function.tcc",
+      "sha256": "11e84ca32a22791402361ce6a01ecabdd24c388686f6cb3fe931d5eef6c9ae9f"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/tr1/modified_bessel_func.tcc",
+      "sha256": "0f0ede68d9f8fbfbb018d709a3d95967d47cd9a1e20424d5406e29c464c5504c"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/tr1/poly_hermite.tcc",
+      "sha256": "3b54a9ded1d191a770b29de01fbfce13a753862abeef807277d443936d01d1aa"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/tr1/poly_laguerre.tcc",
+      "sha256": "4068b3fcbfd0d3db5de65a968cb34ab997d7eca388e14a5dfe04c7e9d2a7c187"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/tr1/riemann_zeta.tcc",
+      "sha256": "23859a4350c1b425fb64cbf4deef6cf4e5ac9348a0d08b7eb7203b93539376d1"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/tr1/special_function_util.h",
+      "sha256": "9842679d6949bb0484989a4208f5193534e2fbb7070b562511dbc866028d3497"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/tuple",
+      "sha256": "66b1e0d7ab7b64cf539aeb29b20abcca73baa31ba7a4d76cad244803e47a1841"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/type_traits",
+      "sha256": "e8ee126a2cef2e27147e92ea7bf8ceeefed5c4ec6340b4e60369e7ff94254403"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/typeinfo",
+      "sha256": "b3fa76d84f83e2bebfc7881b0327631d72de8cdf9bce569c0012a8f72e1e0e07"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/unordered_map",
+      "sha256": "47249f9fe0f8c71281ebfc76871f58d4d4901e95a20ea29ed358c56763eef028"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/utility",
+      "sha256": "643fa4d9600213f9e795b50245e98f7cc8724c8fa0bf910338213ba943056cbe"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/variant",
+      "sha256": "eb5924b0cb7a0c644160e275e7f05bfe5c1f170b3e65d5920b3b9d9335db093a"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/vector",
+      "sha256": "7e76ff0301475adbdaa5623a523e6e95fd3ba1cf41986254dfe9f1e45266678c"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/version",
+      "sha256": "412069e0886596c038ebe96de6335da88f2283bdabaa06a88bcd663fc2b67f85"
+    }
+  ],
+  "rebuild_required": [],
+  "limits": [
+    "Specific static Switch F2 candidate contract only; no F2 NRO has been linked here, so no final link-map or functional/graphics PASS is claimed.",
+    "Linux T2165 mismatch is not transferred to Switch.",
+    "No compile, source edit, library replacement, test, NRO or FTP.",
+    "No Module DWARF DIE; layout boundary is independently corroborated by producer and consumer AArch64 disassembly."
+  ],
+  "inputs": {
+    "out/wt-e2-fixed/metadata/tasks/T2161/receipt.json": "6675b2a18ced5cb6e82711d1fd66cf8cd0f5395e3f103b260c66ba4d06037627",
+    "out/t1958-rebuild/final-unit-results.json": "0c1b82144289fa54abfd7ef1e8ed377d6f9ecf7a13bf011511b6527816058e51",
+    "out/t1958-rebuild/final-inputs.json": "08879538fd7e2b83e7fcaff0786497bfe6d8bb74d321254d0907a6b9964ad5c1",
+    "out/t1958-rebuild/replay-plan.json": "56b1fc2372a9edf74fda827033761faebbcb3b0ec266dfd60c9df74634d34ebb",
+    "out/t1958-rebuild/external-source-identities.json": "65027852d9d85bbf39039c86b3432d7f62ac057d7ca240eb507cd7fa500c108b"
+  },
+  "commands": [
+    [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-dr",
+      "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/renderer/externals__sirit__src__sirit.cpp.o"
+    ],
+    [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-dr",
+      "/mnt/v/masseffect/me1-sw2/out/t2095-fetch-parser/src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o"
+    ]
+  ],
+  "utc": "2026-12-02T19:03:13.814174+00:00",
+  "sirit_external_source_identities": [
+    {
+      "member": "externals__sirit__src__instructions__barrier.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/barrier.cpp",
+      "sha256": "ddb10716f9a8651d969c16bc709bcd735cc0d04590fbce7ea3ead1a93eb24c71",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/barrier.cpp",
+      "blob_sha256": "ddb10716f9a8651d969c16bc709bcd735cc0d04590fbce7ea3ead1a93eb24c71",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__flow.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/flow.cpp",
+      "sha256": "ae0f5b6eee208c0bf179e6cfdc131295a08b3d99c3796f0c6c4f5f7fc45d7bf7",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/flow.cpp",
+      "blob_sha256": "ae0f5b6eee208c0bf179e6cfdc131295a08b3d99c3796f0c6c4f5f7fc45d7bf7",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__type.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/type.cpp",
+      "sha256": "67a37d429884575e81b2c7b2b3d6771e59ec5b8464f812e84cff35c6bb0d1a19",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/type.cpp",
+      "blob_sha256": "67a37d429884575e81b2c7b2b3d6771e59ec5b8464f812e84cff35c6bb0d1a19",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__misc.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/misc.cpp",
+      "sha256": "b3f70a65f29ae45e66a1a8e9109f9586a694b11ff8232c6699d177ee22eb8e47",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/misc.cpp",
+      "blob_sha256": "b3f70a65f29ae45e66a1a8e9109f9586a694b11ff8232c6699d177ee22eb8e47",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__group.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/group.cpp",
+      "sha256": "bab8caa625a92b36b65a940d348b102463f950289723f2f57dac662ecf264753",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/group.cpp",
+      "blob_sha256": "bab8caa625a92b36b65a940d348b102463f950289723f2f57dac662ecf264753",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__function.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/function.cpp",
+      "sha256": "203dd0419d38322d0b255a64d94d265b02ee0c2a7f5d9bdeee7814931dc7f5ec",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/function.cpp",
+      "blob_sha256": "203dd0419d38322d0b255a64d94d265b02ee0c2a7f5d9bdeee7814931dc7f5ec",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__annotation.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/annotation.cpp",
+      "sha256": "325f9196420afbc889345b433f16d8826997a35ff9627ef362033f88f5548da3",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/annotation.cpp",
+      "blob_sha256": "325f9196420afbc889345b433f16d8826997a35ff9627ef362033f88f5548da3",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__memory.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/memory.cpp",
+      "sha256": "ca17bdf556c2a1615b7282e43d93e0626458cdd9034e827067f4fb741228bb3c",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/memory.cpp",
+      "blob_sha256": "ca17bdf556c2a1615b7282e43d93e0626458cdd9034e827067f4fb741228bb3c",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__constant.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/constant.cpp",
+      "sha256": "3a7ac38195153f576b6ae2f38849108b829890adcbb5bb8aee7bfb8c14052f86",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/constant.cpp",
+      "blob_sha256": "3a7ac38195153f576b6ae2f38849108b829890adcbb5bb8aee7bfb8c14052f86",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__atomic.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/atomic.cpp",
+      "sha256": "961fc5beda6efbe1246c4ff41d95bc3be90ef4495e5d06e3fb135627b5490fdd",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/atomic.cpp",
+      "blob_sha256": "961fc5beda6efbe1246c4ff41d95bc3be90ef4495e5d06e3fb135627b5490fdd",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__derivatives.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/derivatives.cpp",
+      "sha256": "d044f5484f2a0784c67778226d9653c9b955a565d0d4211b2b01e735b888182b",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/derivatives.cpp",
+      "blob_sha256": "d044f5484f2a0784c67778226d9653c9b955a565d0d4211b2b01e735b888182b",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__bit.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/bit.cpp",
+      "sha256": "768d9c67c4e20ddeb7c76a3494d0535ef2e9a590815f2eb74852c7367778b1b4",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/bit.cpp",
+      "blob_sha256": "768d9c67c4e20ddeb7c76a3494d0535ef2e9a590815f2eb74852c7367778b1b4",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__debug.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/debug.cpp",
+      "sha256": "9ed389f4d5f6e38371edc46b4a3e178018c62b565e7f5ae6b4a90d4af9e9859b",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/debug.cpp",
+      "blob_sha256": "9ed389f4d5f6e38371edc46b4a3e178018c62b565e7f5ae6b4a90d4af9e9859b",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__extension.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/extension.cpp",
+      "sha256": "b5de7c9c78609681cd2ac879160d0589632c07260259daca21a4dfb39ead65e9",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/extension.cpp",
+      "blob_sha256": "b5de7c9c78609681cd2ac879160d0589632c07260259daca21a4dfb39ead65e9",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__logical.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/logical.cpp",
+      "sha256": "480bad7a0f14e7638e4b1044aac450901f1ea18e7e30d7f37bcbba16245797e3",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/logical.cpp",
+      "blob_sha256": "480bad7a0f14e7638e4b1044aac450901f1ea18e7e30d7f37bcbba16245797e3",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__arithmetic.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/arithmetic.cpp",
+      "sha256": "cb06457bb7e0b6ad63cb4ef0b68a467e6cdfe1fe1b69edaf2e235b1d3c588bc3",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/arithmetic.cpp",
+      "blob_sha256": "cb06457bb7e0b6ad63cb4ef0b68a467e6cdfe1fe1b69edaf2e235b1d3c588bc3",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__conversion.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/conversion.cpp",
+      "sha256": "9e9b4444a6908fbd4764b420b019ada974e6b1a0a55a5e187ca13b1644ffb9a0",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/conversion.cpp",
+      "blob_sha256": "9e9b4444a6908fbd4764b420b019ada974e6b1a0a55a5e187ca13b1644ffb9a0",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__instructions__image.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/image.cpp",
+      "sha256": "d24d5fd8f72f598ca58ba885838b84a0b5c8a5f1864e9384cf07437c0d510a87",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/instructions/image.cpp",
+      "blob_sha256": "d24d5fd8f72f598ca58ba885838b84a0b5c8a5f1864e9384cf07437c0d510a87",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__stream.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/stream.cpp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/stream.cpp",
+      "blob_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_equals_declared_blob": true
+    },
+    {
+      "member": "externals__sirit__src__sirit.cpp.o",
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/sirit.cpp",
+      "sha256": "456b4cfd2a147fe4a7b761f4bf18b3565e1366364277c156e2c37662d28a99cc",
+      "repository_root": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit",
+      "commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+      "git_path": "src/sirit.cpp",
+      "blob_sha256": "456b4cfd2a147fe4a7b761f4bf18b3565e1366364277c156e2c37662d28a99cc",
+      "source_equals_declared_blob": true
+    }
+  ],
+  "audit_script": {
+    "path": "out/t2167-sirit-abi/audit.py",
+    "sha256": "566dc2aa56ede797da485bc75eb3a165d7f0afa32f56312aa12a4862378d8922"
+  },
+  "disk_free": {
+    "/mnt/c": 229463175168,
+    "/mnt/v": 286029512704,
+    "/": 802263732224
+  }
+}

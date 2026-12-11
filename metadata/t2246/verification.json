@@ -1,0 +1,21 @@
+{
+  "task": "T2246",
+  "base": "a89c8adc",
+  "contract": "scripts/t2221/lifecycle-receipt.json",
+  "contract_sha256": "666758637a876f0f3f2453e12b94d5702141df282bbc5b1da13510806e51039f",
+  "validation": "12 tests PASS; git diff --check PASS",
+  "semantics": {
+    "143": "NATIVE_RETIRED observation; may repeat in snapshots; never inferred from failed close",
+    "144": "CLOSE_RESULT signed exact result; success and failed attempts retained",
+    "145": "CPU_FINAL raw ticks before close; not elapsed ns or proof close succeeded",
+    "146": "NATIVE_ENTRY sampled native TID/generation/handle, entry address",
+    "147": "CPU_FREQUENCY explicit Hz, not CPU utilization"
+  },
+  "identity": "Native lifetime key sampled_tid/registry_generation/handle; handle reuse never merges lifetimes. NATIVE snapshot of retired entry does not resurrect it.",
+  "limits": [
+    "Transport COMPLETE does not establish lifecycle coverage",
+    "No automatic CPU total or causal inference",
+    "No production or link changes",
+    "Only explicit base and lifecycle contract codes accepted; 148 and unknown codes fail closed"
+  ]
+}

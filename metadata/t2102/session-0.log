@@ -1,0 +1,3 @@
+/usr/bin/ld: /tmp/cc7FrJkt.o: in function `lift_session_end':
+lift_session.c:(.text.lift_session_end+0x6): undefined reference to `pf_switch_stop'
+collect2: error: ld returned 1 exit status

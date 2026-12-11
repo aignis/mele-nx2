@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e3-t8b-dirty-scanner-v10-20261124/libshadps4_videocore_sw2.a",
+  "bytes": 154997710,
+  "sha256": "3700891d6227f98fa48b4e38c647e3928c6c8f8e0cbe3bc27a4153ff9abbee8a",
+  "member_count": 185,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

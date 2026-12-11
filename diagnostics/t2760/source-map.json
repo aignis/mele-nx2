@@ -1,0 +1,37 @@
+{
+  "task": "T2775",
+  "purpose": "Exact CP source delta retained outside active performance source paths; source provenance mapping only",
+  "compiled_composition_commit": "8695ec5b4657763fba753ffc1f8d7387ccea3da3",
+  "sources": [
+    {
+      "original_path": "renderer/base133/layers/01/backend.cpp",
+      "integration_path": "diagnostics/t2760/source/renderer/base133/layers/01/backend.cpp",
+      "sha256": "5563b8ac2238a00317c60816acf27cec038e5217670d094807bd41b663f35550"
+    },
+    {
+      "original_path": "renderer/base133/layers/01/t2004_owned_submit.h",
+      "integration_path": "diagnostics/t2760/source/renderer/base133/layers/01/t2004_owned_submit.h",
+      "sha256": "6362120083ee35a68ece3e03688f7489904ce35a29ae93a3a60d1b377f31bb12"
+    },
+    {
+      "original_path": "renderer/base133/layers/01/t2736_hooks.h",
+      "integration_path": "diagnostics/t2760/source/renderer/base133/layers/01/t2736_hooks.h",
+      "sha256": "16716ae515fed55cf40ab1fd81e0f89316d9096aa3e97e1e31e3376db2b752a5"
+    },
+    {
+      "original_path": "renderer/base133/layers/09/liverpool.cpp",
+      "integration_path": "diagnostics/t2760/source/renderer/base133/layers/09/liverpool.cpp",
+      "sha256": "93244304f8253c3c273d3a35c0aeda4d48f0b77e0f034fefa9af8a17f31b4663"
+    },
+    {
+      "original_path": "runtime/switch/source/lift_overlay.c",
+      "integration_path": "diagnostics/t2760/source/runtime/switch/source/lift_overlay.c",
+      "sha256": "c4faeeea2d380781ddff10c4ecc8b347d1514842c5fa9e2e2391372f670c6d2b"
+    },
+    {
+      "original_path": "runtime/switch/source/t2736/capture.cpp",
+      "integration_path": "diagnostics/t2760/source/runtime/switch/source/t2736/capture.cpp",
+      "sha256": "b25f2dbf325380406d57b0701f3cb694be1357e4ee6a5a73943b2d02bcd66049"
+    }
+  ]
+}

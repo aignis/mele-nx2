@@ -1,0 +1,905 @@
+{
+  "task": "T2309",
+  "source_commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
+  "objects": [
+    {
+      "member": "lift_audio3d.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_audio3d.o",
+      "sha256": "e3977c48330d4579f8b23c1530f48dc70c9a09063e13fa082364f0871da4e5db",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_audio3d.o.receipt.json",
+      "receipt_sha256": "37f77f5aee7dd01e1f533428742a6e0bc3e5e86915af6bd39534e6c5876680d1",
+      "project_headers": [
+        "runtime/switch/source/lift_audio3d.cpp",
+        "runtime/switch/source/lift_audio3d.h",
+        "runtime/switch/source/lift_hle_io.h",
+        "runtime/switch/source/lift_audio_cadence.h",
+        "runtime/switch/source/lift_audio_timing.h",
+        "runtime/switch/source/lift_audio3d_upstream.inc",
+        "runtime/switch/source/lift_audio3d_upstream.h",
+        "runtime/switch/source/lift_audio3d_types.h",
+        "runtime/switch/source/lift_audio3d_error.h"
+      ],
+      "started": "2026-12-02T23:13:25.469776+00:00",
+      "ended": "2026-12-02T23:13:37.503760+00:00"
+    },
+    {
+      "member": "lift_guest_arena.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_guest_arena.o",
+      "sha256": "f6f3e2eb20cf22034f3476b4e06ae77768c34d00279075430da4a89113345f23",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_guest_arena.o.receipt.json",
+      "receipt_sha256": "d444a5f27342e3ae288e6dbc73a26785eb2dca95f77338b8e48c87df0d366d6b",
+      "project_headers": [
+        "runtime/switch/source/lift_guest_arena.c",
+        "runtime/switch/source/lift_guest_arena.h"
+      ],
+      "started": "2026-12-02T23:13:38.100977+00:00",
+      "ended": "2026-12-02T23:13:40.468608+00:00"
+    },
+    {
+      "member": "lift_cpu_fault.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_cpu_fault.o",
+      "sha256": "94b56583404ed9617aeaf14993cd5ff3abf7c0a4139eec17b0636db69dc9bbc6",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_cpu_fault.o.receipt.json",
+      "receipt_sha256": "2f8be51125be2ee001e5f99d11e9f22384161e196e127fb751cdea87838d092f",
+      "project_headers": [
+        "runtime/switch/source/lift_cpu_fault.c",
+        "runtime/switch/source/lift_cpu_fault.h"
+      ],
+      "started": "2026-12-02T23:13:40.805412+00:00",
+      "ended": "2026-12-02T23:13:42.355381+00:00"
+    },
+    {
+      "member": "bare_guest_call.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/bare_guest_call.o",
+      "sha256": "5181b5f000e50cc170a0ee1d44242cd9e6957370fcc36ba9b6ba79a0f6d84eba",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/bare_guest_call.o.receipt.json",
+      "receipt_sha256": "6bbf917a5fe66c7e2af702f7975926ef177900e9d069b7cb594c3a73f2aad91f",
+      "project_headers": [
+        "runtime/bare/guest_call.S"
+      ],
+      "started": "2026-12-02T23:13:42.409176+00:00",
+      "ended": "2026-12-02T23:13:43.139764+00:00"
+    },
+    {
+      "member": "lift_savedata.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_savedata.o",
+      "sha256": "c71cfb5af275e206d2a47842c34e2128494a799c1def480e0d113fade5204372",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_savedata.o.receipt.json",
+      "receipt_sha256": "85d5665a2ace46d10b65210c72e108716cc5402e55310c855831a3c3754849e9",
+      "project_headers": [
+        "runtime/switch/savedata/lift_savedata.c",
+        "runtime/switch/savedata/lift_savedata.h",
+        "runtime/switch/savedata/lift_savedata_psf.h"
+      ],
+      "started": "2026-12-02T23:13:43.603236+00:00",
+      "ended": "2026-12-02T23:13:46.055940+00:00"
+    },
+    {
+      "member": "lift_hle_platform.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_hle_platform.o",
+      "sha256": "9ff6e3c9a40cca881b5fb9209be5c6c3225d6382bb5861432babac5e3c8992c5",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_hle_platform.o.receipt.json",
+      "receipt_sha256": "f1babda5eab3a294a23d252a7f2f2ff41722b0926ce2a3762f9f26aa838c7ac2",
+      "project_headers": [
+        "runtime/switch/source/lift_hle_platform.c",
+        "runtime/switch/source/lift_diag.h"
+      ],
+      "started": "2026-12-02T23:13:46.236078+00:00",
+      "ended": "2026-12-02T23:13:47.406004+00:00"
+    },
+    {
+      "member": "lift_heap_core.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_heap_core.o",
+      "sha256": "4bca6279108088260334c67945cfe02014c59a06e11825d2acb8ae6868cd9fe0",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_heap_core.o.receipt.json",
+      "receipt_sha256": "9575d59c10320006c57c8b0acc9588193f9388d48dce331ab79e96b75d0a9387",
+      "project_headers": [
+        "runtime/switch/source/lift_heap_core.c",
+        "runtime/switch/source/lift_heap_core.h"
+      ],
+      "started": "2026-12-02T23:13:47.570485+00:00",
+      "ended": "2026-12-02T23:13:49.283389+00:00"
+    },
+    {
+      "member": "lift_dispatch.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_dispatch.o",
+      "sha256": "cc19bcacfd232f2679a255bd81d2bf8873cb4ad052acdfc0094337bdcc61de94",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_dispatch.o.receipt.json",
+      "receipt_sha256": "b5720ddb0d5cd512cc7c9f731f3624e443224f261d15aeb08f6c94f78f18f378",
+      "project_headers": [
+        "runtime/switch/source/lift_dispatch.c",
+        "runtime/switch/source/lift_hle_route.h",
+        "runtime/bare/hle_call.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/partial-mode.h",
+        "runtime/switch/source/lift_terminal_runtime.h",
+        "runtime/switch/source/terminal_record.h",
+        "runtime/switch/source/lift_videocore_invalidate.h",
+        "runtime/switch/source/lift_videocore_abi.h",
+        "runtime/switch/source/lift_videocore_bridge.h",
+        "runtime/switch/source/lift_diag.h",
+        "runtime/switch/source/lift_audio_diag.h",
+        "runtime/switch/source/lift_audio_timing.h",
+        "runtime/switch/source/lift_hle_observer_impl.h",
+        "runtime/switch/source/lift_hle_observer.h",
+        "runtime/switch/source/lift_guest_arena.h"
+      ],
+      "started": "2026-12-02T23:13:50.165967+00:00",
+      "ended": "2026-12-02T23:13:58.878962+00:00"
+    },
+    {
+      "member": "lift_audio_sw2.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_audio_sw2.o",
+      "sha256": "1e04c3eb9d2e7679d09ad4bed7169b757d9588e6a39cb9b305606167a3195cb3",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_audio_sw2.o.receipt.json",
+      "receipt_sha256": "4658900d989c42df2121d23a846f1cd3b40f9364b5ceba4d9e0ae4299b7e4105",
+      "project_headers": [
+        "runtime/switch/source/lift_audio_sw2.c",
+        "runtime/switch/source/partial-mode.h",
+        "runtime/switch/source/lift_2c0.h",
+        "runtime/switch/source/lift_audio_sw2.h",
+        "runtime/switch/source/lift_audio_core.h",
+        "runtime/switch/source/lift_audio_diag.h",
+        "runtime/switch/source/lift_audio_cadence.h",
+        "runtime/switch/source/lift_audio_timing.h"
+      ],
+      "started": "2026-12-02T23:13:59.424070+00:00",
+      "ended": "2026-12-02T23:14:04.203906+00:00"
+    },
+    {
+      "member": "crash_report.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/crash_report.o",
+      "sha256": "15e8f343d611dc4cb70dbc6408b71f8f79d8240676d928f0337bd27435730d62",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/crash_report.o.receipt.json",
+      "receipt_sha256": "75b42e1c8e521cfe7add28f40172f8f2d87e3c786cb79b66a2a380c1ece297fe",
+      "project_headers": [
+        "runtime/switch/source/crash_report.c",
+        "runtime/switch/source/lift_terminal_runtime.h",
+        "runtime/switch/source/terminal_record.h",
+        "runtime/switch/source/lift_session.h",
+        "runtime/switch/source/lift_abort_context.h"
+      ],
+      "started": "2026-12-02T23:14:18.467292+00:00",
+      "ended": "2026-12-02T23:14:21.407442+00:00"
+    },
+    {
+      "member": "lift_profile_integration.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_profile_integration.o",
+      "sha256": "14c58435734e36d8ad1b873983a71444c33bcf417bf9129d22d10ea7d42c0dab",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_profile_integration.o.receipt.json",
+      "receipt_sha256": "b6c03469aa4814aca89f22d9b6d5c6c04e303914ab207cd6013680baa1bde540",
+      "project_headers": [
+        "runtime/switch/source/lift_profile_integration.c",
+        "runtime/switch/source/lift_session.h",
+        "runtime/switch/source/lift_wait_profile.h",
+        "runtime/switch/source/lift_2c0.h",
+        "runtime/switch/source/lift_vc_profile.h"
+      ],
+      "started": "2026-12-02T23:14:21.955157+00:00",
+      "ended": "2026-12-02T23:14:24.949601+00:00"
+    },
+    {
+      "member": "psf.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/psf.o",
+      "sha256": "ed37eec0797a4b72dbf56473a8b7c682290819a79597e65ee81676fa3a16ce7a",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/psf.o.receipt.json",
+      "receipt_sha256": "275da8eeb3174f5340caf564df18df7d1e9ffcc521611c2f7fdf55e12acd80fb",
+      "project_headers": [
+        "runtime/switch/savedata/psf_upstream/psf.cpp",
+        "runtime/switch/savedata/psf_upstream/port_assert.h",
+        "runtime/switch/savedata/psf_upstream/psf.h",
+        "runtime/switch/savedata/psf_upstream/common/endian.h",
+        "runtime/switch/savedata/psf_upstream/common/types.h"
+      ],
+      "started": "2026-12-02T23:14:26.426253+00:00",
+      "ended": "2026-12-02T23:14:32.602348+00:00"
+    },
+    {
+      "member": "lift_log_paths.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_log_paths.o",
+      "sha256": "37613ec90dab284f2d8170ae01955b23412dabdbe5a4e2570fd5539fa988ef21",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_log_paths.o.receipt.json",
+      "receipt_sha256": "4d4ad023019a275346438d3da681e05f8baf3e2e65c16c690fd6ad00aa18dcd6",
+      "project_headers": [
+        "runtime/switch/source/lift_log_paths.c",
+        "runtime/switch/source/lift_terminal_runtime.h",
+        "runtime/switch/source/terminal_record.h",
+        "runtime/switch/source/lift_session.h",
+        "runtime/switch/source/lift_abort_context.h",
+        "runtime/switch/source/lift_abnormal_exit.h"
+      ],
+      "started": "2026-12-02T23:14:33.144693+00:00",
+      "ended": "2026-12-02T23:14:37.289694+00:00"
+    },
+    {
+      "member": "ouncevk_channel_tap.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/ouncevk_channel_tap.o",
+      "sha256": "2bc4c4d696979cc7b9c4c734232812d4189ef1def888f10c50509336c632b15b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/ouncevk_channel_tap.o.receipt.json",
+      "receipt_sha256": "ccbdad49969b3b177c91136776981f7efe001dda83645731eefbff369c0131be",
+      "project_headers": [
+        "runtime/switch/source/ouncevk_channel_tap.c",
+        "runtime/switch/source/ouncevk_channel_tap.h",
+        "runtime/switch/source/lift_session.h"
+      ],
+      "started": "2026-12-02T23:14:37.509420+00:00",
+      "ended": "2026-12-02T23:14:39.504925+00:00"
+    },
+    {
+      "member": "lift_spin_yield.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_spin_yield.o",
+      "sha256": "5dc299619d2494881ed90b708dab3cb96d124fb406e327b917616a9801880bcd",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_spin_yield.o.receipt.json",
+      "receipt_sha256": "1288cf9efc327eb98294560f0863bbe6a22bc572d1cea915c18533c17b804789",
+      "project_headers": [
+        "runtime/switch/source/lift_spin_yield.S"
+      ],
+      "started": "2026-12-02T23:14:39.548543+00:00",
+      "ended": "2026-12-02T23:14:40.261776+00:00"
+    },
+    {
+      "member": "lift_nro_io.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_nro_io.o",
+      "sha256": "0b851be61e499be1fd79612ad226b0a13b3d0fbd58e97c372d6b3b1e3ba40b8c",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_nro_io.o.receipt.json",
+      "receipt_sha256": "ec9f9569e640be1f0c7fb80aba0cecce63a32cc46b19fbfa0ea890ae247826a6",
+      "project_headers": [
+        "runtime/switch/source/lift_nro_io.c",
+        "runtime/switch/source/partial-mode.h",
+        "runtime/switch/source/lift_terminal_runtime.h",
+        "runtime/switch/source/terminal_record.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/lift_trace_ring.h",
+        "runtime/switch/source/lift_trace_stats.h",
+        "runtime/switch/source/lift_diag.h",
+        "runtime/switch/source/lift_session.h"
+      ],
+      "started": "2026-12-02T23:14:41.239679+00:00",
+      "ended": "2026-12-02T23:14:47.775764+00:00"
+    },
+    {
+      "member": "lift_pm4_queue.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_pm4_queue.o",
+      "sha256": "5dc7ec665bb3988c6bdee9be2e7888bc2615e75d87fd6af8e15d674bfedc530f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_pm4_queue.o.receipt.json",
+      "receipt_sha256": "08ba9fbd2ba4767c5b8011961876c2de436b16e043bce04dc811ea5cbcb3e7a9",
+      "project_headers": [
+        "runtime/switch/source/lift_pm4_queue.c",
+        "runtime/switch/source/lift_pm4_queue.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/bare/label_access.h",
+        "runtime/switch/source/lift_guest_arena.h"
+      ],
+      "started": "2026-12-02T23:14:48.355987+00:00",
+      "ended": "2026-12-02T23:14:52.559817+00:00"
+    },
+    {
+      "member": "lift_hle_io.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_hle_io.o",
+      "sha256": "e45ae5da700a0557c12811132a2268da6cc68fbad46cd5fefea6e3860095d159",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_hle_io.o.receipt.json",
+      "receipt_sha256": "6a27b96e04054cfb991feceb3e8fc154e7066572f5aa51f61d41982ea84cb159",
+      "project_headers": [
+        "runtime/switch/source/lift_hle_io.c",
+        "runtime/switch/source/lift_hle_io.h",
+        "runtime/switch/source/lift_audio_timing.h",
+        "runtime/switch/source/lift_audio_cadence.h",
+        "runtime/switch/source/lift_rumble.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/overlay.h",
+        "runtime/switch/source/lift_diag.h",
+        "runtime/switch/source/lift_audio_sw2.h",
+        "runtime/switch/source/lift_audio_diag.h",
+        "runtime/switch/source/lift_audio_core.h",
+        "runtime/switch/source/lift_audio3d.h"
+      ],
+      "started": "2026-12-02T23:14:53.381563+00:00",
+      "ended": "2026-12-02T23:15:01.495855+00:00"
+    },
+    {
+      "member": "sw_trampoline.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/sw_trampoline.o",
+      "sha256": "814984dd71d6ab92a1912e9cc78ac048edc6ed026e6b6cab7c1a6d6abc0a7701",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/sw_trampoline.o.receipt.json",
+      "receipt_sha256": "6b41462a7775ea47c0e1efbdfc82497db0d55e962ee5298ae13b0a5ca01773a4",
+      "project_headers": [
+        "runtime/switch/source/sw_trampoline.S",
+        "runtime/bare/guest_context_asm.h",
+        "runtime/bare/hle_call.h"
+      ],
+      "started": "2026-12-02T23:15:01.612986+00:00",
+      "ended": "2026-12-02T23:15:03.217785+00:00"
+    },
+    {
+      "member": "guest_context_asm.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/guest_context_asm.o",
+      "sha256": "c9f92b1e81ce92c404f4085feb115d22376b898f9f408918c95fce2f64ae601f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/guest_context_asm.o.receipt.json",
+      "receipt_sha256": "d0cf283c3ef39832cc26cd8ae67e3e1c7a8ef5e508c6a9ef8cddbfcb069aa906",
+      "project_headers": [
+        "runtime/bare/guest_context.S",
+        "runtime/bare/guest_context_abi.h"
+      ],
+      "started": "2026-12-02T23:15:03.302779+00:00",
+      "ended": "2026-12-02T23:15:04.442417+00:00"
+    },
+    {
+      "member": "lift_audio_core.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_audio_core.o",
+      "sha256": "9ea21cc5df1db78d48f730f0dee05351856aa9f360fc603ce2be2c8fb9f98fa9",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_audio_core.o.receipt.json",
+      "receipt_sha256": "e57bf104322ad300688ff8ff9aa1eb93de5cc31a690f3607fc338f8d6d870596",
+      "project_headers": [
+        "runtime/switch/source/lift_audio_core.c",
+        "runtime/switch/source/lift_audio_core.h"
+      ],
+      "started": "2026-12-02T23:15:04.641463+00:00",
+      "ended": "2026-12-02T23:15:05.907686+00:00"
+    },
+    {
+      "member": "lift_vc_pthread_stack.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_vc_pthread_stack.o",
+      "sha256": "b98c976eb3976c34b926f09c366fdc18275c5b74981aa2f4080e39da69425396",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_vc_pthread_stack.o.receipt.json",
+      "receipt_sha256": "695abc19d0cd50035a79f480fc3def87c34097f1739f49d197f232fd561aaae7",
+      "project_headers": [
+        "runtime/switch/source/lift_vc_pthread_stack.c"
+      ],
+      "started": "2026-12-02T23:15:06.130888+00:00",
+      "ended": "2026-12-02T23:15:06.985275+00:00"
+    },
+    {
+      "member": "ooz_glue.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/ooz_glue.o",
+      "sha256": "0702a2377d4be336859adf733e8d6e2cc0b72f0d789554aebaa0d87d7619927e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/ooz_glue.o.receipt.json",
+      "receipt_sha256": "0f873953b257cf1d820b3ba0cefdef15be8997990db7d16bc6fd5a7b6ba27785",
+      "project_headers": [
+        "runtime/bare/ooz/ooz_glue.cpp",
+        "runtime/bare/ooz/kraken.cpp",
+        "runtime/bare/ooz/stdafx.h"
+      ],
+      "started": "2026-12-02T23:15:07.135464+00:00",
+      "ended": "2026-12-02T23:15:11.666763+00:00"
+    },
+    {
+      "member": "lift_audio_session.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_audio_session.o",
+      "sha256": "03a79308c3f0237f2a7606027ad4a6743fd0604f27798723ae97c609b1cd5f85",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_audio_session.o.receipt.json",
+      "receipt_sha256": "8b2e74c9c525a0ed3a71760dafd7eb4de6a3e89b0ddad80399b1f7e097fb43b6",
+      "project_headers": [
+        "runtime/switch/source/lift_audio_session.c",
+        "runtime/switch/source/lift_audio_diag.h",
+        "runtime/switch/source/lift_session.h"
+      ],
+      "started": "2026-12-02T23:15:11.898493+00:00",
+      "ended": "2026-12-02T23:15:13.625744+00:00"
+    },
+    {
+      "member": "lift_fast_libc.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_fast_libc.o",
+      "sha256": "8f1bee92944e9b6635968258df54c959bd7e3b3e760482dd486941ef21dde661",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_fast_libc.o.receipt.json",
+      "receipt_sha256": "c121fdfdbdb04206ca656094c24c07ce18e3f1b7f3c71dc0cb601cc9c4df6fc7",
+      "project_headers": [
+        "runtime/switch/source/lift_fast_libc.c",
+        "runtime/switch/source/lift_videocore_invalidate.h",
+        "runtime/switch/source/lift_videocore_abi.h"
+      ],
+      "started": "2026-12-02T23:15:13.843330+00:00",
+      "ended": "2026-12-02T23:15:15.547748+00:00"
+    },
+    {
+      "member": "lift_terminal_record.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_terminal_record.o",
+      "sha256": "c3b8bb0d526f106d1ad436b95bf45279da4a04c00951ac42f18d7353b6188fbd",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_terminal_record.o.receipt.json",
+      "receipt_sha256": "e75745a53ca47be2c36393a788d36a8906038690e5079936e8dbe0d749bdead2",
+      "project_headers": [
+        "runtime/switch/source/lift_terminal_record.c",
+        "runtime/switch/source/partial-mode.h",
+        "runtime/switch/source/lift_terminal_runtime.h",
+        "runtime/switch/source/terminal_record.h"
+      ],
+      "started": "2026-12-02T23:15:15.972531+00:00",
+      "ended": "2026-12-02T23:15:18.561968+00:00"
+    },
+    {
+      "member": "runtime_lift.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/runtime_lift.o",
+      "sha256": "ca95949cfd521fd3b4c1ff2fba1eee5e10dbfcae9c58e08993ab3155cbc936fd",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/runtime_lift.o.receipt.json",
+      "receipt_sha256": "0b4a9235abbd7aee695323200edcb764d160c4f4086bcc38c06189a326443c1e",
+      "project_headers": [
+        "runtime/switch/source/runtime_lift.c",
+        "runtime/switch/source/lift_trace_capture.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/partial-mode.h",
+        "runtime/switch/source/lift_terminal_runtime.h",
+        "runtime/switch/source/terminal_record.h",
+        "runtime/switch/source/lift_session.h",
+        "runtime/switch/profiler/capture.h",
+        "runtime/switch/profiler/profiler.h",
+        "runtime/switch/source/lift_overlay.h",
+        "runtime/switch/source/lift_guest_arena.h",
+        "runtime/switch/source/lift_hle_io.h",
+        "runtime/switch/source/lift_rumble.h",
+        "runtime/switch/source/lift_exit_chord.h",
+        "runtime/switch/source/lift_diag.h"
+      ],
+      "started": "2026-12-02T23:15:19.431382+00:00",
+      "ended": "2026-12-02T23:15:26.504424+00:00"
+    },
+    {
+      "member": "lift_perf.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_perf.o",
+      "sha256": "0f1fd76ea727e66eba14396a06c06f82ead735f3e658e7c21310b7b9d2d199d8",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_perf.o.receipt.json",
+      "receipt_sha256": "daac88e3516ca138a3367bd353d5b1bfeff23a6c20589cbd915202f13930ed4b",
+      "project_headers": [
+        "runtime/switch/source/lift_perf.c",
+        "runtime/switch/source/lift_diag.h",
+        "runtime/switch/source/lift_overlay.h"
+      ],
+      "started": "2026-12-02T23:15:26.904823+00:00",
+      "ended": "2026-12-02T23:15:28.790986+00:00"
+    },
+    {
+      "member": "lift_heap.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_heap.o",
+      "sha256": "66501d5d10b1df235306ae00d17597642be98fcd02d3fd27d3691f1e45409202",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_heap.o.receipt.json",
+      "receipt_sha256": "215998a4dda3ab3a2576fd917b0ba72d90bd80569aebacce4d7a8aa73f638707",
+      "project_headers": [
+        "runtime/switch/source/lift_heap.c",
+        "runtime/switch/source/lift_hle_route.h",
+        "runtime/bare/hle_call.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/lift_guest_arena.h",
+        "runtime/switch/source/lift_heap_core.h",
+        "runtime/switch/source/lift_videocore_invalidate.h",
+        "runtime/switch/source/lift_videocore_abi.h"
+      ],
+      "started": "2026-12-02T23:15:29.435509+00:00",
+      "ended": "2026-12-02T23:15:34.977736+00:00"
+    },
+    {
+      "member": "lift_savedata_psf.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_savedata_psf.o",
+      "sha256": "e548ffd560ee24b56046733e04b615ff94f3bb0ffcf47c2a2656673a15ccd75f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_savedata_psf.o.receipt.json",
+      "receipt_sha256": "bb55f7da1274d0043470356f28e3e2c6acd2d2441e1b4d44a9211e4216dd8d47",
+      "project_headers": [
+        "runtime/switch/savedata/lift_savedata_psf.cpp",
+        "runtime/switch/savedata/lift_savedata_psf.h",
+        "runtime/switch/savedata/psf_upstream/psf.h",
+        "runtime/switch/savedata/psf_upstream/common/endian.h",
+        "runtime/switch/savedata/psf_upstream/common/types.h"
+      ],
+      "started": "2026-12-02T23:15:36.482074+00:00",
+      "ended": "2026-12-02T23:15:43.372491+00:00"
+    },
+    {
+      "member": "bare_oodle_hle.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/bare_oodle_hle.o",
+      "sha256": "6daa7e322253e460ebeeda2375abbeb399e9e80ade567c10ffdab867b23c62c6",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/bare_oodle_hle.o.receipt.json",
+      "receipt_sha256": "f1ce200ea9a7bcc73f104bd9e5c1abebdf5875d179f6f2daf9485f4160d1310d",
+      "project_headers": [
+        "runtime/bare/oodle_hle.S"
+      ],
+      "started": "2026-12-02T23:15:43.428686+00:00",
+      "ended": "2026-12-02T23:15:44.122497+00:00"
+    },
+    {
+      "member": "bare_bink_yield.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/bare_bink_yield.o",
+      "sha256": "b047f7ec9bb6c9e87b2d14a1036a44311ffa383829399a461de8c66dff8b3cef",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/bare_bink_yield.o.receipt.json",
+      "receipt_sha256": "a123f3d5356eb73c1b0ffc765314fd45571d1d9eaedb8f6e902283d7a74ef67f",
+      "project_headers": [
+        "runtime/bare/bink_yield.S"
+      ],
+      "started": "2026-12-02T23:15:44.184654+00:00",
+      "ended": "2026-12-02T23:15:44.918367+00:00"
+    },
+    {
+      "member": "lift_2c0.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_2c0.o",
+      "sha256": "11c112a8207e2ee83e8ebacbeee98dadf7ce50022589269d6a73f382321340f4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_2c0.o.receipt.json",
+      "receipt_sha256": "a6fc052072e8ebcf72258afdbe327d22441cc2788bb69192f41d4e4ce9c741c5",
+      "project_headers": [
+        "runtime/switch/source/lift_2c0.c",
+        "runtime/switch/source/lift_2c0.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/lift_affinity_policy.h"
+      ],
+      "started": "2026-12-02T23:15:45.337178+00:00",
+      "ended": "2026-12-02T23:15:47.835117+00:00"
+    },
+    {
+      "member": "lift_videocore_stubs.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_videocore_stubs.o",
+      "sha256": "e279d79576de9d94ee43dfc6e6bcd41ad3c2040b77b356d27f81064080714fd6",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_videocore_stubs.o.receipt.json",
+      "receipt_sha256": "aaaa585a97db8d5011a01168e887b02fc077622beb07942c6825116490aad6e9",
+      "project_headers": [
+        "runtime/switch/source/lift_videocore_stubs.c",
+        "runtime/switch/source/lift_videocore_abi.h"
+      ],
+      "started": "2026-12-02T23:15:48.033392+00:00",
+      "ended": "2026-12-02T23:15:49.291115+00:00"
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_overlay.o",
+      "sha256": "148af8a6011fd0ce15492a424741959ad323462ff37cc5d104d3f6bacf012538",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_overlay.o.receipt.json",
+      "receipt_sha256": "123de50bf7fdb21f0dfe9b34d8e551e5b2def67aae3395650b1a8a8faa1d4530",
+      "project_headers": [
+        "runtime/switch/source/lift_overlay.c",
+        "runtime/switch/source/lift_trace_capture.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/lift_overlay.h",
+        "runtime/switch/source/lift_session.h"
+      ],
+      "started": "2026-12-02T23:15:49.865944+00:00",
+      "ended": "2026-12-02T23:15:53.075109+00:00"
+    },
+    {
+      "member": "lift_audio_diag.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_audio_diag.o",
+      "sha256": "8456cf51a2d051ed416a6fc87113e129e25a1cd0d3de3b3dad81d8267bbb5700",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_audio_diag.o.receipt.json",
+      "receipt_sha256": "895cff283a647fed3e7679978bc083c3c04b73d0dca15236f1014d5569276c16",
+      "project_headers": [
+        "runtime/switch/source/lift_audio_diag.c",
+        "runtime/switch/source/lift_audio_diag.h",
+        "runtime/switch/source/lift_audio_core.h",
+        "runtime/switch/source/lift_audio_cadence.h",
+        "runtime/switch/source/lift_audio_imports.inc",
+        "runtime/switch/source/lift_audio_cadence.inc",
+        "runtime/switch/source/lift_audio_timing.h",
+        "runtime/switch/source/lift_audio_timing.inc"
+      ],
+      "started": "2026-12-02T23:15:53.550761+00:00",
+      "ended": "2026-12-02T23:15:57.880292+00:00"
+    },
+    {
+      "member": "lift_rumble_hid.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_rumble_hid.o",
+      "sha256": "603ab4ae46a7d4e566d66ebee128f486892b49ddf1eebc0328996b993e7f7f4c",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_rumble_hid.o.receipt.json",
+      "receipt_sha256": "2251fba227aa6709724b99cc1ca0e598f474b7a1e1538e7d50e587a2a3576e36",
+      "project_headers": [
+        "runtime/switch/source/lift_rumble_hid.c",
+        "runtime/switch/source/lift_rumble.h"
+      ],
+      "started": "2026-12-02T23:15:58.156930+00:00",
+      "ended": "2026-12-02T23:15:59.660159+00:00"
+    },
+    {
+      "member": "lift_terminal_exit.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_terminal_exit.o",
+      "sha256": "0c0c23d2936ad739e5aab17fbfa4a0e43df2940d058d05dde896de6d406d3bbe",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_terminal_exit.o.receipt.json",
+      "receipt_sha256": "59eaabdc9f7ae06a9e6e5112de5ef0e640334e0431c25212c23d56d7f65bb9c2",
+      "project_headers": [
+        "runtime/switch/source/lift_terminal_exit.c",
+        "runtime/switch/source/partial-mode.h",
+        "runtime/switch/source/lift_terminal_runtime.h",
+        "runtime/switch/source/terminal_record.h"
+      ],
+      "started": "2026-12-02T23:16:00.029291+00:00",
+      "ended": "2026-12-02T23:16:02.612579+00:00"
+    },
+    {
+      "member": "lift_fixed720_probe.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_fixed720_probe.o",
+      "sha256": "ce2e8385d010b6cec890cbf0591e5c449a30ec083cf9f2389638c061d9972744",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_fixed720_probe.o.receipt.json",
+      "receipt_sha256": "3ece6f42853b20da3ef0a4ae07b6fdc386b95bdcf8cf45c31db22fc2a117d834",
+      "project_headers": [
+        "runtime/switch/source/lift_fixed720_probe.S"
+      ],
+      "started": "2026-12-02T23:16:02.659623+00:00",
+      "ended": "2026-12-02T23:16:03.356023+00:00"
+    },
+    {
+      "member": "lift_equeue.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_equeue.o",
+      "sha256": "2e1b0a500fcc3872ea5abc01f1ec557598cb6cb0df4665a0bf4809e2abd69d1f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_equeue.o.receipt.json",
+      "receipt_sha256": "af47ff88fe820b0d1c509569d94b0e1a6b1345fb0251dadec5f392e0a497907a",
+      "project_headers": [
+        "runtime/switch/source/lift_equeue.c",
+        "runtime/switch/source/lift_hle_route.h",
+        "runtime/bare/hle_call.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/lift_diag.h",
+        "runtime/switch/source/lift_wait_profile.h",
+        "runtime/switch/source/lift_guest_arena.h"
+      ],
+      "started": "2026-12-02T23:16:04.051418+00:00",
+      "ended": "2026-12-02T23:16:09.206966+00:00"
+    },
+    {
+      "member": "lift_dispatch_support.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_dispatch_support.o",
+      "sha256": "62dbc7d96d8914d644517f5496fd884933e0c8e10d72585cbb4d33547f1386fa",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_dispatch_support.o.receipt.json",
+      "receipt_sha256": "3de73ed7c75423281fd422df6f3a55f3471f602e11298674dd055b1988146797",
+      "project_headers": [
+        "runtime/switch/source/lift_dispatch_support.S"
+      ],
+      "started": "2026-12-02T23:16:09.243836+00:00",
+      "ended": "2026-12-02T23:16:09.807645+00:00"
+    },
+    {
+      "member": "lift_videoout.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_videoout.o",
+      "sha256": "6e023d5a183ab398d0535015094f71f9ce9d63bc7886fb47389fea4d54232a5e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_videoout.o.receipt.json",
+      "receipt_sha256": "33bf2d3b199d023b2ec64aac0c551591cf82e6b5687a0e0c5744a98cb4101a52",
+      "project_headers": [
+        "runtime/switch/source/lift_videoout.c",
+        "runtime/switch/source/lift_hle_route.h",
+        "runtime/bare/hle_call.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/lift_diag.h",
+        "runtime/switch/source/lift_wait_profile.h",
+        "runtime/switch/source/lift_videocore_abi.h",
+        "runtime/switch/source/lift_guest_arena.h"
+      ],
+      "started": "2026-12-02T23:16:10.386445+00:00",
+      "ended": "2026-12-02T23:16:16.839642+00:00"
+    },
+    {
+      "member": "lift_render_job.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_render_job.o",
+      "sha256": "7c31606a4ee643366e21d3a6fc8c9f56452be1d5486b6266f570f14a170eee7a",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_render_job.o.receipt.json",
+      "receipt_sha256": "ee675d79dfb5074ce6faf9acff3435d71482342440bceb5aa0d4cbe9bef9befa",
+      "project_headers": [
+        "runtime/switch/source/lift_render_job.c",
+        "runtime/switch/source/lift_render_job.h",
+        "runtime/switch/source/lift_diag.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h"
+      ],
+      "started": "2026-12-02T23:16:17.417285+00:00",
+      "ended": "2026-12-02T23:16:21.283707+00:00"
+    },
+    {
+      "member": "lift_session.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_session.o",
+      "sha256": "e876adeb343bd9df3ee3fcd85b9249d0a42f99d290fe7164495e2e3189211f80",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_session.o.receipt.json",
+      "receipt_sha256": "30d491e398fccc18716fe38baf8e7c2d86c92b3d27379fcd06b2b4c58c3b622e",
+      "project_headers": [
+        "runtime/switch/source/lift_session.c",
+        "runtime/switch/profiler/capture.h",
+        "runtime/switch/profiler/profiler.h",
+        "runtime/switch/source/lift_session.h",
+        "runtime/switch/source/lift_t633_queue.h",
+        "runtime/switch/source/lift_fixed720_decode.h",
+        "runtime/switch/source/lift_fixed720.h",
+        "runtime/switch/source/lift_guest_arena.h"
+      ],
+      "started": "2026-12-02T23:16:22.211635+00:00",
+      "ended": "2026-12-02T23:16:27.959362+00:00"
+    },
+    {
+      "member": "guest_context.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/guest_context.o",
+      "sha256": "5670ac16b63a1a2eb0a9e865cddcc00fb6bcbf26d3292d63c12e729f9297cc17",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/guest_context.o.receipt.json",
+      "receipt_sha256": "dbfd13606f95692608edc6bf4f436107d7f5c67b5d9ad2cd3a8a4d8d38592f18",
+      "project_headers": [
+        "runtime/bare/guest_context.c",
+        "runtime/switch/profiler/profiler.h",
+        "runtime/bare/guest_context.h",
+        "runtime/bare/guest_context_abi.h"
+      ],
+      "started": "2026-12-02T23:16:28.184300+00:00",
+      "ended": "2026-12-02T23:16:30.413548+00:00"
+    },
+    {
+      "member": "lift_videocore_bridge.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_videocore_bridge.o",
+      "sha256": "c833edee63030290bb7fd39e35a2c4d2c91c89044db0288ffb9e4811b9ab93ba",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_videocore_bridge.o.receipt.json",
+      "receipt_sha256": "5467a584aa5da021be9569d6cb7fd7671de468199eea632701c6ec0e8ebc41d0",
+      "project_headers": [
+        "runtime/switch/source/lift_videocore_bridge.c",
+        "runtime/switch/source/lift_videocore_bridge.h",
+        "runtime/switch/source/lift_videocore_abi.h",
+        "runtime/switch/source/lift_render_job.h",
+        "runtime/switch/source/lift_vc_profile.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h"
+      ],
+      "started": "2026-12-02T23:16:31.254997+00:00",
+      "ended": "2026-12-02T23:16:36.594598+00:00"
+    },
+    {
+      "member": "sw_libc_shims.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/sw_libc_shims.o",
+      "sha256": "3db64e4f3307c9db3b3901d0469915bf6b1cf10388e078d5309efa6bd5b8a35f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/sw_libc_shims.o.receipt.json",
+      "receipt_sha256": "379abf1809a34e30c7b304758e0ff6db81de36e9ba9b3895de536ae997d827b1",
+      "project_headers": [
+        "runtime/switch/source/sw_libc_shims125.c",
+        "runtime/bare/hle_call.h",
+        "runtime/switch/savedata/lift_savedata.h",
+        "runtime/bare/hle_service_locks.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/lift_hle_route.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_wait_profile.h",
+        "runtime/bare/lift_resolution_config.h",
+        "runtime/bare/lift_resolution_log.h"
+      ],
+      "started": "2026-12-02T23:16:37.673757+00:00",
+      "ended": "2026-12-02T23:16:49.407436+00:00"
+    },
+    {
+      "member": "lift_rumble.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_rumble.o",
+      "sha256": "829f5fd530ecb999b4b8e736b3b8e0a50f7a7689bb7ba6e01d8af513dfd105cd",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_rumble.o.receipt.json",
+      "receipt_sha256": "52cc64ccb5dc9d7565b9f62628cae095a8577f6c8575ec245f9823f39ce2df0a",
+      "project_headers": [
+        "runtime/switch/source/lift_rumble.c",
+        "runtime/switch/source/lift_rumble.h"
+      ],
+      "started": "2026-12-02T23:16:49.563773+00:00",
+      "ended": "2026-12-02T23:16:50.966943+00:00"
+    },
+    {
+      "member": "lift_hle_oodle.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_hle_oodle.o",
+      "sha256": "35ee5806e5a25690cc21b5f0eed7b99df60da86e86c54946e194b0cd8c78e033",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_hle_oodle.o.receipt.json",
+      "receipt_sha256": "f3cff22e30641e90467449aaffb6f8ebba1da1307d758c06c9ae6bdc246a93a1",
+      "project_headers": [
+        "runtime/switch/source/lift_hle_oodle.c"
+      ],
+      "started": "2026-12-02T23:16:51.162551+00:00",
+      "ended": "2026-12-02T23:16:52.148529+00:00"
+    },
+    {
+      "member": "lift_placeholders.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_placeholders.o",
+      "sha256": "4b6ed494a6d8a4f2bafee38367ea0d92f1693c128572cc0792f07e0924765449",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_placeholders.o.receipt.json",
+      "receipt_sha256": "b13819cf878bf156a68aa01dda60a9ba1145742325817260bee280c54afa04ef",
+      "project_headers": [
+        "runtime/switch/source/lift_placeholders.c"
+      ],
+      "started": "2026-12-02T23:16:52.250579+00:00",
+      "ended": "2026-12-02T23:16:53.132648+00:00"
+    },
+    {
+      "member": "lift_sync.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_sync.o",
+      "sha256": "5aef33e120c607e52c345e0322ff319fa19dcb952da77e3477d99d1210e38b23",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_sync.o.receipt.json",
+      "receipt_sha256": "af8797059aeb33f976996c9dd72702e401fb2f6649c675654c0b9d9f54d607d8",
+      "project_headers": [
+        "runtime/switch/source/lift_sync.c",
+        "runtime/switch/source/partial-mode.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h"
+      ],
+      "started": "2026-12-02T23:16:53.733760+00:00",
+      "ended": "2026-12-02T23:16:57.551811+00:00"
+    },
+    {
+      "member": "lift_threads.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_threads.o",
+      "sha256": "045ae5d26de0607a3e6fa25c38e3b1e7f77751531fcec146b9585292872ac55f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_threads.o.receipt.json",
+      "receipt_sha256": "713aaeb67d892ea740d212edafea2e860492fbd9953910388bb161aac3708109",
+      "project_headers": [
+        "runtime/switch/source/lift_threads.c",
+        "runtime/switch/source/partial-mode.h",
+        "runtime/switch/source/lift_terminal_runtime.h",
+        "runtime/switch/source/terminal_record.h",
+        "runtime/switch/profiler/profiler.h",
+        "runtime/switch/source/lift_2c0.h",
+        "runtime/switch/source/lift_affinity_policy.h",
+        "runtime/switch/source/lift_thread_cpu_fmt.h",
+        "runtime/bare/guest_context.h",
+        "runtime/bare/guest_context_abi.h",
+        "runtime/switch/source/lift_thread_state.h",
+        "runtime/switch/source/lift_sync.h",
+        "runtime/switch/source/lift_service_owner.h",
+        "runtime/switch/source/lift_wait_graph.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/lift_diag.h",
+        "runtime/switch/source/lift_wait_profile.h",
+        "runtime/switch/source/lift_audio_timing.h",
+        "runtime/switch/source/lift_hle_observer.h",
+        "runtime/switch/source/lift_guest_arena.h"
+      ],
+      "started": "2026-12-02T23:16:58.876084+00:00",
+      "ended": "2026-12-02T23:17:10.621748+00:00"
+    },
+    {
+      "member": "lift_fs_guard.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_fs_guard.o",
+      "sha256": "8b133ab900c3f186dbdf827a3ef1be05f702c7de3c68130166c4e46e37552935",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_fs_guard.o.receipt.json",
+      "receipt_sha256": "a35c9b2f3177f46eabe236f459c1fc5218f27cdd67e89641428db775e3716b7c",
+      "project_headers": [
+        "runtime/switch/source/lift_fs_guard.c"
+      ],
+      "started": "2026-12-02T23:17:10.969892+00:00",
+      "ended": "2026-12-02T23:17:12.204159+00:00"
+    },
+    {
+      "member": "lift_trace_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_trace_capture.o",
+      "sha256": "420262680c3f03bf7b2c40479d1b693aa52621eef954d47c390565039ab673fa",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_trace_capture.o.receipt.json",
+      "receipt_sha256": "aff5cfd0e2758a4802c97fb90b732ffb5fa37b02b837a7164aff2c8d97f669f7",
+      "project_headers": [
+        "runtime/switch/source/lift_trace_capture.c",
+        "runtime/switch/source/lift_trace_capture.h",
+        "runtime/switch/source/lift_runtime_trace.h",
+        "runtime/switch/source/lift_session.h"
+      ],
+      "started": "2026-12-02T23:17:12.973903+00:00",
+      "ended": "2026-12-02T23:17:16.182380+00:00"
+    },
+    {
+      "member": "lift_trace_capture_switch.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_trace_capture_switch.o",
+      "sha256": "82f6300ec1a3e832f49f7146829c2d2604aeaa5857f5701c0d891a9fae4099d9",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_trace_capture_switch.o.receipt.json",
+      "receipt_sha256": "db274bae1c9ca82732e7d725aee7fccfc8420817e6f87b58e5b84cb8c6751ec0",
+      "project_headers": [
+        "runtime/switch/source/lift_trace_capture_switch.c",
+        "runtime/switch/source/lift_trace_capture.h",
+        "runtime/switch/source/lift_runtime_trace.h"
+      ],
+      "started": "2026-12-02T23:17:16.462303+00:00",
+      "ended": "2026-12-02T23:17:18.679096+00:00"
+    }
+  ],
+  "complete_subset": true,
+  "full_runtime_complete": false
+}

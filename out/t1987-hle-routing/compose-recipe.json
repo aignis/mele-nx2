@@ -1,0 +1,54 @@
+{
+  "task": "T1987",
+  "milestone": 100,
+  "source_commit": "a54fdeecf8341797a349c53066b53dc381d2dbbd",
+  "recipe_commit": "62854652aa1ad6acc2775c084ab8aad922b03dd1",
+  "base_integration": "4626c2106b6a83c9a83fff48d82fbe3fdd224ed4",
+  "integrated_after": "9c44c63791bacd806f0787e92fa51b43c412551b",
+  "objects": [
+    {
+      "object": "lift_dispatch.o",
+      "sha256": "ffd5e577fa5f2c0d74a1707df4c9530db9bc209ac5e8c1411359d9ea42b4c8dc",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/lift_dispatch.o.receipt.json"
+    },
+    {
+      "object": "lift_heap.o",
+      "sha256": "71fdb36c9c6151e6ef1525d7d21b406007c08e8040ea0fd5d5a80685403b747d",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/lift_heap.o.receipt.json"
+    },
+    {
+      "object": "lift_equeue.o",
+      "sha256": "007b3f9df0f45e6c7a067f9681be729ac5f562815493ca8e0c3e58aba1c5221b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/lift_equeue.o.receipt.json"
+    },
+    {
+      "object": "lift_videoout.o",
+      "sha256": "1d8aba271e4c4e6b6f50e36246c023a632d2812e6c3d9aef9f40cc40dece9391",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/lift_videoout.o.receipt.json"
+    },
+    {
+      "object": "sw_libc_shims.o",
+      "sha256": "508655be1142ddf0fea20dd7ba8ee54c77769275d028c927e32ae3dd6260965d",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/sw_libc_shims.o.receipt.json"
+    }
+  ],
+  "required_replacement": "All five objects together. New operation namespace and provider interfaces are internal; do not mix H01 indexed objects.",
+  "objects_root": "out/t1987-hle-routing/objects/a54fdeec",
+  "receipt": "out/t1987-hle-routing/receipt.json",
+  "reproduce": [
+    "python3 /mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/recipe/build.py a54fdeecf8341797a349c53066b53dc381d2dbbd",
+    "python3 /mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/recipe/run_validation.py"
+  ],
+  "requirements": [
+    "WSL Ubuntu; devkitA64 and aarch64-linux-gnu-gcc; qemu-aarch64-static; native gcc/g++ with ASan/UBSan.",
+    "Retained F0 command inventory and generated includes in /tmp/me1-build/t1958/final-src.",
+    "H01 external fixtures and PSF fixture parser retained; see dependency manifest and validation inputs."
+  ],
+  "startup_risk": "No NRO or physical boot tested. Replace all five objects as one set; cache adds 98304 bytes of OS TLS per native thread. Guest ABI, guest_call.S and 1.4 unchanged.",
+  "limits": [
+    "Bounded contracts, not complete game equivalence or performance gain.",
+    "Bare provider retains family/prefix and unknown-name fallbacks and original savedata/GNM/libm/IO order.",
+    "Corpus and other inherited objects are not rebuilt or accredited by this package.",
+    "Frozen generated imports and test fixtures outside Git remain retained by hash; no PASS global source-to-object."
+  ]
+}

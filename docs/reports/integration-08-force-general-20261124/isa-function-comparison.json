@@ -1,0 +1,46 @@
+{
+  "07": {
+    "__libgcc_arm_tpidr2_save": {
+      "address": "0xa38f030",
+      "size": 160,
+      "sha256": "68431eec6edcc19e329fb50a3cff22c0ec4a721d67c2cbd7a2504352f74bc5a0"
+    },
+    "execute_stack_op": {
+      "address": "0xa38a7c0",
+      "size": 2040,
+      "sha256": "ffe44a2c4d05086ed5610ae130a7d0ea3da42564505736c237786c52b1e5580d"
+    },
+    "uw_update_context": {
+      "address": "0xa38b300",
+      "size": 248,
+      "sha256": "514737d822f69a6cb3a774f95a67fbdfb7b3684355615b49dbc1ca680785dbb6"
+    },
+    "uw_update_context_1": {
+      "address": "0xa38afc0",
+      "size": 820,
+      "sha256": "4446dda764ca699f2d76f9f48f7223e8796b3875c8570d0291c3dbcea762cc5b"
+    }
+  },
+  "08": {
+    "__libgcc_arm_tpidr2_save": {
+      "address": "0xa38f050",
+      "size": 160,
+      "sha256": "5516c40a0c54d688e226dd1bcacdeaf7a0c33514e4fc25d735c3d6245232aa20"
+    },
+    "execute_stack_op": {
+      "address": "0xa38a7e0",
+      "size": 2040,
+      "sha256": "ea9c2d240e93d01111d2047cdf8907dd9afb317de78a0ec8857a0fb53d177e42"
+    },
+    "uw_update_context": {
+      "address": "0xa38b320",
+      "size": 248,
+      "sha256": "0387a42addbeddf78805c2e9efbfc1d8fadbf8273a7f69676b3190b627749329"
+    },
+    "uw_update_context_1": {
+      "address": "0xa38afe0",
+      "size": 820,
+      "sha256": "f77d2398df7355f552ddf63e73fcc892e0396eb67a0a3fa8717d34372f082445"
+    }
+  }
+}

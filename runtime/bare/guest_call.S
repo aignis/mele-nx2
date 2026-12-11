@@ -21,6 +21,10 @@ call_guest_cb:
     stp  d10, d11, [sp, #112]
     stp  d12, d13, [sp, #128]
     stp  d14, d15, [sp, #144]
+    mrs x17,fpcr
+    str x17,[sp,#160]
+    mrs x17,fpsr
+    str x17,[sp,#168]
     mov  x29, sp
     mov  x16, x0
     mov  x28, x1
@@ -31,8 +35,24 @@ call_guest_cb:
     mov  x22, x6                  // RDX
     sub  x26, x26, #8             // guest CALL: push a return address
     str  xzr, [x28, x26]
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+    ldr x17, [x4, #0x330]
+    msr nzcv, x17
     blr  x16
+    mrs x17, nzcv
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+    str x17, [x4, #0x330]
     mov  x0, x19                  // RAX
+    ldr x17,[sp,#160]
+    msr fpcr,x17
+    ldr x17,[sp,#168]
+    msr fpsr,x17
     ldp  d14, d15, [sp, #144]
     ldp  d12, d13, [sp, #128]
     ldp  d10, d11, [sp, #112]

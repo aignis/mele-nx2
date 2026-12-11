@@ -1,0 +1,615 @@
+{
+  "task": "T2472",
+  "status": "PASS_HOST_EQUIVALENCE_AND_SWITCH_OBJECTS",
+  "utc": "2026-12-03T11:40:44.046892+00:00",
+  "implementation_commit": "8915d169e3c0c77e798979df79713625822e80a1",
+  "base_commit": "756caf45aedc76f2968a12c144303143a52cffb8",
+  "delta": "Stable LiftCond[512]/ready[512], initialized under unchanged global sema_lock, retained across delete/reuse; broadcast within ID. No HLE/shim, result, priority, count, timeout or scheduling delta.",
+  "source_delta_exact": true,
+  "oracle_cases": 4320,
+  "semantic_digest": "76de27cc6e0f53b8",
+  "sanitizers": [
+    "plain",
+    "ASan+UBSan",
+    "TSan"
+  ],
+  "mutants_killed": 6,
+  "isolated_eligible_sleepers": [
+    8,
+    1
+  ],
+  "performance": {
+    "rows": [
+      {
+        "mode": "baseline",
+        "iteration": 0,
+        "grants": 4000,
+        "cpu_ns": 1599811000,
+        "wall_ns": 1030911376,
+        "wait_returns": 27607,
+        "eligible_sleepers": 31946
+      },
+      {
+        "mode": "candidate",
+        "iteration": 0,
+        "grants": 4000,
+        "cpu_ns": 231713200,
+        "wall_ns": 259867082,
+        "wait_returns": 4000,
+        "eligible_sleepers": 4000
+      },
+      {
+        "mode": "candidate",
+        "iteration": 1,
+        "grants": 4000,
+        "cpu_ns": 240493800,
+        "wall_ns": 272872968,
+        "wait_returns": 4000,
+        "eligible_sleepers": 4000
+      },
+      {
+        "mode": "baseline",
+        "iteration": 1,
+        "grants": 4000,
+        "cpu_ns": 1666048500,
+        "wall_ns": 1064748247,
+        "wait_returns": 27381,
+        "eligible_sleepers": 31941
+      },
+      {
+        "mode": "baseline",
+        "iteration": 2,
+        "grants": 4000,
+        "cpu_ns": 1597925800,
+        "wall_ns": 1035290560,
+        "wait_returns": 27427,
+        "eligible_sleepers": 31941
+      },
+      {
+        "mode": "candidate",
+        "iteration": 2,
+        "grants": 4000,
+        "cpu_ns": 208006700,
+        "wall_ns": 235742773,
+        "wait_returns": 4000,
+        "eligible_sleepers": 4000
+      },
+      {
+        "mode": "candidate",
+        "iteration": 3,
+        "grants": 4000,
+        "cpu_ns": 220621800,
+        "wall_ns": 249435406,
+        "wait_returns": 4000,
+        "eligible_sleepers": 4000
+      },
+      {
+        "mode": "baseline",
+        "iteration": 3,
+        "grants": 4000,
+        "cpu_ns": 1501274400,
+        "wall_ns": 960189052,
+        "wait_returns": 27595,
+        "eligible_sleepers": 31948
+      },
+      {
+        "mode": "baseline",
+        "iteration": 4,
+        "grants": 4000,
+        "cpu_ns": 1502258200,
+        "wall_ns": 964522252,
+        "wait_returns": 27781,
+        "eligible_sleepers": 31927
+      },
+      {
+        "mode": "candidate",
+        "iteration": 4,
+        "grants": 4000,
+        "cpu_ns": 219110800,
+        "wall_ns": 240892853,
+        "wait_returns": 4000,
+        "eligible_sleepers": 4000
+      },
+      {
+        "mode": "candidate",
+        "iteration": 5,
+        "grants": 4000,
+        "cpu_ns": 219383400,
+        "wall_ns": 242987227,
+        "wait_returns": 4000,
+        "eligible_sleepers": 4000
+      },
+      {
+        "mode": "baseline",
+        "iteration": 5,
+        "grants": 4000,
+        "cpu_ns": 1481284300,
+        "wall_ns": 944347746,
+        "wait_returns": 27460,
+        "eligible_sleepers": 31931
+      },
+      {
+        "mode": "baseline",
+        "iteration": 6,
+        "grants": 4000,
+        "cpu_ns": 1524183500,
+        "wall_ns": 969352019,
+        "wait_returns": 27629,
+        "eligible_sleepers": 31955
+      },
+      {
+        "mode": "candidate",
+        "iteration": 6,
+        "grants": 4000,
+        "cpu_ns": 221550000,
+        "wall_ns": 245862650,
+        "wait_returns": 4000,
+        "eligible_sleepers": 4000
+      }
+    ],
+    "median": {
+      "baseline": {
+        "cpu_ns": 1524183500,
+        "wall_ns": 969352019,
+        "wait_returns": 27595,
+        "eligible_sleepers": 31941
+      },
+      "candidate": {
+        "cpu_ns": 220621800,
+        "wall_ns": 245862650,
+        "wait_returns": 4000,
+        "eligible_sleepers": 4000
+      }
+    },
+    "cpu_delta_percent": -85.52524679607147,
+    "scope": "Host pthread provider, 8 independent IDs, 4000 round-robin grants; 7 alternating pairs. Process CPU includes workers and main. No console or libnx speedup claim."
+  },
+  "objects": {
+    "task": "T2472",
+    "objects": [
+      {
+        "label": "baseline",
+        "commit": "756caf45aedc76f2968a12c144303143a52cffb8",
+        "object": "/mnt/v/masseffect/me1-sw2/out/t2472/baseline-lift_threads.o",
+        "sha256": "9dd81b7bedb98fecc53e6e3c53a366368095479b069244ea223992b398c5814a",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2472/baseline.o.receipt.json",
+        "receipt_sha256": "11e06de372cd4fcce35bcaf8969566b67f3d87faa7464eaf2d2b4a8859d7bda0",
+        "headers": 19
+      },
+      {
+        "label": "candidate",
+        "commit": "8915d169e3c0c77e798979df79713625822e80a1",
+        "object": "/mnt/v/masseffect/me1-sw2/out/t2472/candidate-lift_threads.o",
+        "sha256": "e47f19a5af9f0f4b8a78eedd7a86409eb5019247d3f78f5c8c67de6636f2a759",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2472/candidate.o.receipt.json",
+        "receipt_sha256": "769ae45d56b764e5eadf651e81a9dead3ae6f206fe7eac789d2b2bd33da9281d",
+        "headers": 19
+      }
+    ],
+    "modified_objects": [
+      "lift_threads.o"
+    ],
+    "unchanged_headers": true,
+    "scope": "Only lift_threads.c changed; no NRO or link. Baseline compiled with identical flags and toolchain."
+  },
+  "symbols": {
+    "data": {
+      "baseline": {
+        "sema_changed": 4,
+        "sema_cond_ready": 4,
+        "undefined": [
+          "                 U __aarch64_read_tp",
+          "                 U __getreent",
+          "                 U abort",
+          "                 U call_guest_thread",
+          "                 U clock_gettime",
+          "                 U condvarWaitTimeout",
+          "                 U ctx_switch",
+          "                 U fprintf",
+          "                 U fwrite",
+          "                 U getenv",
+          "                 U guest",
+          "                 U lift_2c0_bind",
+          "                 U lift_2c0_role_handle",
+          "                 U lift_diag_enabled",
+          "                 U lift_guest_context_activate",
+          "                 U lift_guest_context_reset",
+          "                 U lift_service_owner_enter",
+          "                 U lift_service_owner_leave",
+          "                 U lift_service_owner_pause",
+          "                 U lift_service_owner_restore",
+          "                 U lift_sync_depth",
+          "                 U lift_sync_stack",
+          "                 U lift_terminal_values",
+          "                 U memset",
+          "                 U mutexLock",
+          "                 U mutexUnlock",
+          "                 U pf_event",
+          "                 U printf",
+          "                 U recomp_lookup_guest",
+          "                 U snprintf",
+          "                 U strcmp",
+          "                 U strncmp",
+          "                 U strtoul",
+          "                 U svcGetCurrentProcessorNumber",
+          "                 U svcGetInfo",
+          "                 U svcGetThreadCoreMask",
+          "                 U svcGetThreadId",
+          "                 U svcSetThreadCoreMask",
+          "                 U svcSetThreadPriority",
+          "                 U svcSignalProcessWideKey",
+          "                 U svcSleepThread",
+          "                 U threadClose",
+          "                 U threadCreate",
+          "                 U threadExit",
+          "                 U threadGetSelf",
+          "                 U threadStart",
+          "                 U threadWaitForExit",
+          "                 w lift_pm4_resume"
+        ],
+        "exports": [
+          "B lift_native_sleeps",
+          "B lift_native_yields",
+          "B lift_preemptive_mode",
+          "B lift_quota_skipped_hle",
+          "B lift_quota_yields",
+          "B lift_thread_switches",
+          "D lift_native_spin_left",
+          "D lift_quota_left",
+          "D lift_yield_quota",
+          "T lift_audio_thread_sample",
+          "T lift_hle_enter",
+          "T lift_hle_leave",
+          "T lift_quota_tick",
+          "T lift_spin_yield_c",
+          "T lift_threads_sample_cpu",
+          "T me1_current_slot",
+          "T me1_has_runnable_other",
+          "T me1_key_create",
+          "T me1_key_get",
+          "T me1_key_set",
+          "T me1_native_main_start",
+          "T me1_native_threads_enabled",
+          "T me1_sema_cancel",
+          "T me1_sema_create",
+          "T me1_sema_create_ex",
+          "T me1_sema_delete",
+          "T me1_sema_poll",
+          "T me1_sema_signal",
+          "T me1_sema_signal_n",
+          "T me1_sema_wait",
+          "T me1_sema_wait_full",
+          "T me1_sema_wait_ns",
+          "T me1_switch_to",
+          "T me1_terminal_generation",
+          "T me1_thread_apply_attr",
+          "T me1_thread_count",
+          "T me1_thread_create",
+          "T me1_thread_detach",
+          "T me1_thread_exit",
+          "T me1_thread_join",
+          "T me1_thread_join_ns",
+          "T me1_thread_join_value",
+          "T me1_thread_launch",
+          "T me1_thread_metadata",
+          "T me1_threads_activate_main",
+          "T me1_threads_bind_current",
+          "T me1_threads_complete_current",
+          "T me1_threads_current_guest_fn",
+          "T me1_threads_init",
+          "T me1_time_yield",
+          "T me1_yield",
+          "W lift_wait_begin",
+          "W lift_wait_end",
+          "W lift_wait_finish_sample",
+          "W lift_wait_snapshot",
+          "W me1_wait_concurrent"
+        ]
+      },
+      "candidate": {
+        "sema_changed": 2048,
+        "sema_cond_ready": 2048,
+        "undefined": [
+          "                 U __aarch64_read_tp",
+          "                 U __getreent",
+          "                 U abort",
+          "                 U call_guest_thread",
+          "                 U clock_gettime",
+          "                 U condvarWaitTimeout",
+          "                 U ctx_switch",
+          "                 U fprintf",
+          "                 U fwrite",
+          "                 U getenv",
+          "                 U guest",
+          "                 U lift_2c0_bind",
+          "                 U lift_2c0_role_handle",
+          "                 U lift_diag_enabled",
+          "                 U lift_guest_context_activate",
+          "                 U lift_guest_context_reset",
+          "                 U lift_service_owner_enter",
+          "                 U lift_service_owner_leave",
+          "                 U lift_service_owner_pause",
+          "                 U lift_service_owner_restore",
+          "                 U lift_sync_depth",
+          "                 U lift_sync_stack",
+          "                 U lift_terminal_values",
+          "                 U memset",
+          "                 U mutexLock",
+          "                 U mutexUnlock",
+          "                 U pf_event",
+          "                 U printf",
+          "                 U recomp_lookup_guest",
+          "                 U snprintf",
+          "                 U strcmp",
+          "                 U strncmp",
+          "                 U strtoul",
+          "                 U svcGetCurrentProcessorNumber",
+          "                 U svcGetInfo",
+          "                 U svcGetThreadCoreMask",
+          "                 U svcGetThreadId",
+          "                 U svcSetThreadCoreMask",
+          "                 U svcSetThreadPriority",
+          "                 U svcSignalProcessWideKey",
+          "                 U svcSleepThread",
+          "                 U threadClose",
+          "                 U threadCreate",
+          "                 U threadExit",
+          "                 U threadGetSelf",
+          "                 U threadStart",
+          "                 U threadWaitForExit",
+          "                 w lift_pm4_resume"
+        ],
+        "exports": [
+          "B lift_native_sleeps",
+          "B lift_native_yields",
+          "B lift_preemptive_mode",
+          "B lift_quota_skipped_hle",
+          "B lift_quota_yields",
+          "B lift_thread_switches",
+          "D lift_native_spin_left",
+          "D lift_quota_left",
+          "D lift_yield_quota",
+          "T lift_audio_thread_sample",
+          "T lift_hle_enter",
+          "T lift_hle_leave",
+          "T lift_quota_tick",
+          "T lift_spin_yield_c",
+          "T lift_threads_sample_cpu",
+          "T me1_current_slot",
+          "T me1_has_runnable_other",
+          "T me1_key_create",
+          "T me1_key_get",
+          "T me1_key_set",
+          "T me1_native_main_start",
+          "T me1_native_threads_enabled",
+          "T me1_sema_cancel",
+          "T me1_sema_create",
+          "T me1_sema_create_ex",
+          "T me1_sema_delete",
+          "T me1_sema_poll",
+          "T me1_sema_signal",
+          "T me1_sema_signal_n",
+          "T me1_sema_wait",
+          "T me1_sema_wait_full",
+          "T me1_sema_wait_ns",
+          "T me1_switch_to",
+          "T me1_terminal_generation",
+          "T me1_thread_apply_attr",
+          "T me1_thread_count",
+          "T me1_thread_create",
+          "T me1_thread_detach",
+          "T me1_thread_exit",
+          "T me1_thread_join",
+          "T me1_thread_join_ns",
+          "T me1_thread_join_value",
+          "T me1_thread_launch",
+          "T me1_thread_metadata",
+          "T me1_threads_activate_main",
+          "T me1_threads_bind_current",
+          "T me1_threads_complete_current",
+          "T me1_threads_current_guest_fn",
+          "T me1_threads_init",
+          "T me1_time_yield",
+          "T me1_yield",
+          "W lift_wait_begin",
+          "W lift_wait_end",
+          "W lift_wait_finish_sample",
+          "W lift_wait_snapshot",
+          "W me1_wait_concurrent"
+        ]
+      }
+    },
+    "added_static_bytes": 4088,
+    "externally_visible_ABI_unchanged": true
+  },
+  "reproduction": [
+    "python3 scripts/t2472/generate.py",
+    "python3 scripts/t2472/run.py",
+    "python3 scripts/t2472/mutants.py",
+    "python3 scripts/t2472/perf.py",
+    "python3 scripts/t2472/build.py",
+    "python3 scripts/t2472/symbols.py",
+    "python scripts/t2472/finish.py"
+  ],
+  "origin": "T1876 bank.c/provider.h/generator from a0282da4; extraction rebound to actual baseline/current production bodies, trace no-ops and WG disabled in host adapter.",
+  "coverage": [
+    "FIFO/priority/token conservation 4320 oracle cases",
+    "cancel/delete/reuse incl old terminal waiter delayed across new waiter completion",
+    "spurious wake predicate loop, native timeout races and scripted timeout writeback",
+    "80 rounds x 8 native waiters/objects; full 511-ID capacity",
+    "8 unrelated IDs: notification scope 8 to 1"
+  ],
+  "limits": [
+    "Host CPU gain applies only to this pthread provider/workload; no physical Switch speedup accepted",
+    "Host adapter does not certify libnx scheduling, rank/service ownership or trace/WG integration",
+    "Switch compile only: no QEMU, NRO, link, FTP or Thor; final integration gates belong to E2",
+    "Static storage grows 4088 bytes on trace-OFF Switch (512 conditions and readiness flags replacing one)",
+    "Current-source object receipts complete for this changed translation unit only; no global inherited provenance claim"
+  ],
+  "files": {
+    "baseline.o.receipt.json": {
+      "sha256": "11e06de372cd4fcce35bcaf8969566b67f3d87faa7464eaf2d2b4a8859d7bda0",
+      "bytes": 30351
+    },
+    "baseline.compile.log": {
+      "sha256": "9389f9b46ceec66e449f96b1b64d2cf89b743ec6f5527106baf79b9a943aedf7",
+      "bytes": 1111
+    },
+    "baseline-lift_threads.o": {
+      "sha256": "9dd81b7bedb98fecc53e6e3c53a366368095479b069244ea223992b398c5814a",
+      "bytes": 382096
+    },
+    "candidate.o.receipt.json": {
+      "sha256": "769ae45d56b764e5eadf651e81a9dead3ae6f206fe7eac789d2b2bd33da9281d",
+      "bytes": 30402
+    },
+    "candidate.compile.log": {
+      "sha256": "3ec6cdd5063e501ab3d5ad4d11deab627d84607ba17c170c2edd26951333eb30",
+      "bytes": 1116
+    },
+    "candidate-lift_threads.o": {
+      "sha256": "e47f19a5af9f0f4b8a78eedd7a86409eb5019247d3f78f5c8c67de6636f2a759",
+      "bytes": 379792
+    },
+    "switch-objects.json": {
+      "sha256": "086cf5a559f53153b85f5fe27373a5378a9fe531063144502f448e7f4edef368",
+      "bytes": 1145
+    },
+    "switch-symbols.json": {
+      "sha256": "5d2237821121f63907cf5dc6b6ef82ba2b78875e6acc28f0ec24e9e4f33e767e",
+      "bytes": 8273
+    },
+    "bank\\baseline-plain.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank\\runs.json": {
+      "sha256": "6dcb48a34683a2f0ddf823867adcdc64ef68f7fba8b283bee80ea547fc131b06",
+      "bytes": 4326
+    },
+    "bank\\baseline.inc": {
+      "sha256": "4568a6f9045acfd20e2bfb63f8e0a3ffe60a7fbb087a704474291c6c7e1482a5",
+      "bytes": 8050
+    },
+    "bank\\candidate.inc": {
+      "sha256": "2063e7ec5ff0f5ad6646b4afd2db554ab5a3d082aabd705eb24582b41a17fa2a",
+      "bytes": 8247
+    },
+    "bank\\bank.c": {
+      "sha256": "fa08b94b62e6fede9ecc754e7401f1b8ccc5c37e9d7c91f583733c481de971b9",
+      "bytes": 10798
+    },
+    "bank\\provider.h": {
+      "sha256": "0762893b593d69fed57eea407e44d770a8f72407a67c4cccb4b996eec711a984",
+      "bytes": 3904
+    },
+    "bank\\generation.json": {
+      "sha256": "c3b1c93df62fa4d69b34027d4c84c17ed0c22afd0b52b169cdb998013b106b23",
+      "bytes": 797
+    },
+    "bank\\baseline-plain.run.log": {
+      "sha256": "baad4906a7d2781a1946db8938c90102dea3972c48377cb551f7faa43d3d876e",
+      "bytes": 187
+    },
+    "bank\\candidate-plain.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank\\candidate-plain.run.log": {
+      "sha256": "a4f4ef4a024f2709a4a218414cba7c839f9dadd91cc0661c14e4d19f6ef9a923",
+      "bytes": 187
+    },
+    "bank\\baseline-asan-ubsan.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank\\baseline-asan-ubsan.run.log": {
+      "sha256": "dadcf255ba62b1c6f64e6e49a7739ee41d94a73b6e0e05f459ff66260db1b93e",
+      "bytes": 188
+    },
+    "bank\\candidate-asan-ubsan.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank\\candidate-asan-ubsan.run.log": {
+      "sha256": "44d33f57fa58520b42923f33d9af1700fc5d38b242f0e3bf3982cdb6917d18d4",
+      "bytes": 188
+    },
+    "bank\\baseline-tsan.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank\\baseline-tsan.run.log": {
+      "sha256": "e1d7c6cd81dc4a4dd3705c1fea7bd726e9a3c6f1180158b964adb2862e73790f",
+      "bytes": 188
+    },
+    "bank\\candidate-tsan.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank\\candidate-tsan.run.log": {
+      "sha256": "31b5576cea324ec6ca853ff8ff44f2c0522da93f5560c588c1bc4c20995d76df",
+      "bytes": 187
+    },
+    "bank\\build-environment.json": {
+      "sha256": "134883f0dc768bab77712a4baca336a6ed27992db9d8d5fdd8ac54644eb7e735",
+      "bytes": 1264
+    },
+    "bank\\mutant-wake-one.inc": {
+      "sha256": "2063e7ec5ff0f5ad6646b4afd2db554ab5a3d082aabd705eb24582b41a17fa2a",
+      "bytes": 8247
+    },
+    "bank\\mutant-wake-one.log": {
+      "sha256": "7e35fcfd112feb57cce9954432648e048034244561885d9065407f6dacc8ced9",
+      "bytes": 60
+    },
+    "bank\\mutants.json": {
+      "sha256": "edb78f20dc0b721d715cb5ea6b8d7334880b9b5936c4928c386b61f1f303f61c",
+      "bytes": 831
+    },
+    "bank\\mutant-priority-reversed.inc": {
+      "sha256": "a0b9c77573c65059ad7aab8b483616edcb8679515586bc9b65766580bd4e3d44",
+      "bytes": 8247
+    },
+    "bank\\mutant-priority-reversed.log": {
+      "sha256": "bbd677a6afbd020c6b78295721572e33425cc851404dc007c0c543ffb45566e2",
+      "bytes": 59
+    },
+    "bank\\mutant-stop-at-large-head.inc": {
+      "sha256": "17e24799d2a4d59563b59786c7f6bd85389f95c79ee8c87aae8f373794489033",
+      "bytes": 8233
+    },
+    "bank\\mutant-stop-at-large-head.log": {
+      "sha256": "511e905e4a3bc3ce918b8511789fe8c68a25da6d2d8a41b7b9bcf7046e087f25",
+      "bytes": 58
+    },
+    "bank\\mutant-reinitialize-on-reuse.inc": {
+      "sha256": "4902436b0db0bef4eec020a252e47f1416b972a91ee9fea65384ba4d63d35bd8",
+      "bytes": 8268
+    },
+    "bank\\mutant-reinitialize-on-reuse.log": {
+      "sha256": "7441a17df8901fe7b4034d5a85e2369b47398154db57eaf7c85792ba7e694004",
+      "bytes": 183
+    },
+    "bank\\mutant-missing-predicate-loop.inc": {
+      "sha256": "b07f20f17997faca85bb1729fe4177686e966c39ca871d126dcbd4da6576d55b",
+      "bytes": 8247
+    },
+    "bank\\mutant-missing-predicate-loop.log": {
+      "sha256": "8f4bb562f6296458720e5b43a52a17e4cd3a677ca5c0a120e25ac536d3fe618d",
+      "bytes": 60
+    },
+    "bank\\mutant-timeout-writeback-wrong.inc": {
+      "sha256": "6e572e3435bdf6011f9875e397e770f8fda8f0711e1f405403fc134cbd09e214",
+      "bytes": 8233
+    },
+    "bank\\mutant-timeout-writeback-wrong.log": {
+      "sha256": "c4101c44a0aefa7fa4676578bfbe8f248827d405232f6902337cffc808ee4449",
+      "bytes": 60
+    },
+    "bank\\performance.json": {
+      "sha256": "ac10328b8412ba8f9d1200e23e3acc746de3e9900fd581e6386b8da4adb4673e",
+      "bytes": 3342
+    }
+  }
+}

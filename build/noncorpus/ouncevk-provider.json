@@ -1,0 +1,57 @@
+{
+  "status": "PASS_OUNCEVK_BINDING_ONLY",
+  "provider": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t3678/ouncevk-r3/driver/lib/libouncevk.a",
+    "sha256": "90754ee94033f2b60c91781c0694fb09154ddc0e8e8fe796f4f0c7393f3fd7a8",
+    "bytes": 23118190,
+    "source_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+    "recipe": "build/ouncevk/rebuild.py",
+    "scope": "T3678 source reconstruction with effective T2602 cache identities; SDK/Rust/generated provenance limits retained"
+  },
+  "cache_identity": {
+    "config": {
+      "mesa_source_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+      "MESA_GIT_SHA1": " (git-a904c24b81)",
+      "NVK_HORIZON_BUILD_STAMP": "1796050505624815729",
+      "reference_library": "/mnt/v/masseffect/me1-sw2/out/t2602/driver/lib/libouncevk.a",
+      "reference_sha256": "64c0ef32",
+      "evidence": "Both strings decoded from the effective T2602 archive; regenerate.py copies historical generated build headers; source commit remains 68c926c2"
+    },
+    "reference_library_sha256": "64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568",
+    "generated": {
+      "src/git_sha1.h": {
+        "content": "#define MESA_GIT_SHA1 \" (git-a904c24b81)\"\n",
+        "sha256": "e362fa622353022a457a301a9649bf850a83febd80e1ed595a119afcb6e46aef"
+      },
+      "src/nouveau/vulkan/nvk_horizon_build_stamp.h": {
+        "content": "#define NVK_HORIZON_BUILD_STAMP \"1796050505624815729\"\n",
+        "sha256": "f6396dc41508a49a12724722db44833c7e7a967a02072b8d655f5c5a93e4225c"
+      }
+    },
+    "source_blobs_modified": false,
+    "build_graph_pinned": true
+  },
+  "build_result": {
+    "commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+    "library_sha256": "90754ee94033f2b60c91781c0694fb09154ddc0e8e8fe796f4f0c7393f3fd7a8",
+    "library_bytes": 23118190,
+    "seconds": 259.5879292488098,
+    "exports_identical": true,
+    "git_sha1": "#define MESA_GIT_SHA1 \" (git-a904c24b81)\"\n",
+    "old_git_sha1": "#define MESA_GIT_SHA1 \" (git-a904c24b81)\"",
+    "limits": [
+      "SDK pinned by bytes; SDK source commit unavailable",
+      "Host generators rebuilt from the declared driver commit; system LLVM and SDK retained by hash"
+    ]
+  },
+  "artifacts": {
+    "result.json": "47f8a7e9b1ed632d77868f10ecf5fddc6af24ae05f7d9353f929a0effcd057f0",
+    "cache-identity.json": "9e7d8afb2caa68a9e764f3f349f9c35f4863683f4318e0fefec5c96d17266a97",
+    "compile-receipts.json": "e5c8cc3c7afe7b7886e2c53e2f2c9fcf4ff976900ab6eaa054dcb73a41027e32",
+    "sources.json": "6110fdd6ecebf2c504a87ad77e798e234394f57873870dbbca375b2095aeec55",
+    "inputs.json": "1a0cf15064d3415e6bd41867fac936cea530b07b5f579ef2f32397d998dc0e0c",
+    "commands.json": "a9f9b60000d5e803e5851ca684f5dd3c213d7c8c8d1fc3c910ae699d04371632",
+    "exports.json": "56d56798190ca97055bec949195c2db3896c98b7dd2d89388673086e69c16dee",
+    "cache-contract.json": "9ca1aac50041eb60f7b72beed006346c1893ad6164a5a3e60e8152c617e24b15"
+  }
+}

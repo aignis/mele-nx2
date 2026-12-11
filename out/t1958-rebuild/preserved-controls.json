@@ -1,0 +1,78 @@
+{
+  "task": "T1958",
+  "runtime_guard_compile": [
+    {
+      "object": "lift_nro_io.o",
+      "source_commit": "dee06e78c1f1456bbf099e025a3da482cc36c7a0",
+      "define": "ME1_DISABLE_SD_LOGS=1",
+      "compile_rc": 0,
+      "sha256": "ff0b9daabc0a3a3ee1c33606ce5b5c0abe589be2ef08c85b3cbfd630667aa44f"
+    },
+    {
+      "object": "lift_session.o",
+      "source_commit": "dee06e78c1f1456bbf099e025a3da482cc36c7a0",
+      "define": "ME1_DISABLE_SD_LOGS=1",
+      "compile_rc": 0,
+      "sha256": "916f18035b2ff644247e66eeffa33807111c63c41b8dc2adb42a0dfdd0a48c73"
+    }
+  ],
+  "canonical_renderer_control_paths_unchanged": true,
+  "note": "This checks compilation of preserved remote T386 branches; no runtime/physical behavior equivalence claim for the macro ON variant.",
+  "canonical_renderer_and_test_control_paths": [
+    {
+      "path": "renderer/switch_videocore/abi/backend.cpp",
+      "integration_blob": "313c07abf1fdf3c68a3b5e2021deb4c4281b5e22",
+      "candidate_blob": "313c07abf1fdf3c68a3b5e2021deb4c4281b5e22",
+      "unchanged": true
+    },
+    {
+      "path": "renderer/switch_videocore/diagnostics/m2_buffer_allocation.h",
+      "integration_blob": "9e95919af1fcab8cdcec5bf64ef6cf2b0b038b06",
+      "candidate_blob": "9e95919af1fcab8cdcec5bf64ef6cf2b0b038b06",
+      "unchanged": true
+    },
+    {
+      "path": "renderer/switch_videocore/diagnostics/t196_buffer_diag.cpp",
+      "integration_blob": "0a485e5e9ab90fc0d0549aaa04d23508251973a2",
+      "candidate_blob": "0a485e5e9ab90fc0d0549aaa04d23508251973a2",
+      "unchanged": true
+    },
+    {
+      "path": "renderer/switch_videocore/diagnostics/t272_stage_impl.h",
+      "integration_blob": "f0251766b99c00ea6cadda2b51ec832877da23dd",
+      "candidate_blob": "f0251766b99c00ea6cadda2b51ec832877da23dd",
+      "unchanged": true
+    },
+    {
+      "path": "renderer/switch_videocore/diagnostics/t8_oom_diag.cpp",
+      "integration_blob": "c631c9451ad8b42c6dcff2321edd0f5cd96c5baf",
+      "candidate_blob": "c631c9451ad8b42c6dcff2321edd0f5cd96c5baf",
+      "unchanged": true
+    },
+    {
+      "path": "renderer/switch_videocore/include/t383_periodic_cache.h",
+      "integration_blob": "9180b8613524eb26172b1361aaf19d773c86b73d",
+      "candidate_blob": "9180b8613524eb26172b1361aaf19d773c86b73d",
+      "unchanged": true
+    },
+    {
+      "path": "renderer/switch_videocore/platform.cpp",
+      "integration_blob": "9e44de28472b55bbecdf51af0083f8b4a39bb7f6",
+      "candidate_blob": "9e44de28472b55bbecdf51af0083f8b4a39bb7f6",
+      "unchanged": true
+    },
+    {
+      "path": "renderer/switch_videocore/tests/t383_periodic_test.cpp",
+      "integration_blob": "a706dbee0ce7349b6c5c6fd710182062e9e5d169",
+      "candidate_blob": "a706dbee0ce7349b6c5c6fd710182062e9e5d169",
+      "unchanged": true
+    },
+    {
+      "path": "tests/t386/test_no_logs.py",
+      "integration_blob": "11c3340ef98827ec9fd1dbc6fee7aa03d74ab8a6",
+      "candidate_blob": "11c3340ef98827ec9fd1dbc6fee7aa03d74ab8a6",
+      "unchanged": true
+    }
+  ],
+  "three_remote_commits_ancestors": true
+}

@@ -1,0 +1,91 @@
+{
+  "task": "T2475",
+  "status": "PAIRED_LAUNCHERS_BOUND_NOT_EXECUTED",
+  "device_access": false,
+  "tests_E1_repeated": false,
+  "identities": {
+    "control": {
+      "elf": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-thor\\thor.elf",
+      "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2",
+      "symbols": {
+        "g_threads": 261289712,
+        "vo_flips": 273975760
+      },
+      "probe_proof_sha256": "b73f9aab90b3e54b7db5672676d41b1676d8e92129d8637ffb4f4aa39e90aafa"
+    },
+    "candidate": {
+      "elf": "V:\\masseffect\\me1-sw2\\out\\t2495-compose22\\thor\\thor.elf",
+      "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2",
+      "symbols": {
+        "g_threads": 261289712,
+        "vo_flips": 273975760
+      },
+      "probe_proof_sha256": "b73f9aab90b3e54b7db5672676d41b1676d8e92129d8637ffb4f4aa39e90aafa"
+    }
+  },
+  "protocol": {
+    "reference": "T2398",
+    "native_threads": 1,
+    "stabilization_seconds": 30,
+    "windows": 3,
+    "window_seconds": 60,
+    "map": "MapNOR01",
+    "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+    "save": "same preserved manual/autosave seed; CROSS only",
+    "run_commands": [
+      "python V:\\masseffect\\me1-sw2\\out\\t2495-thor2\\control/run.py",
+      "python V:\\masseffect\\me1-sw2\\out\\t2495-thor2\\candidate/run.py"
+    ],
+    "analysis_command": "python V:\\masseffect\\me1-sw2\\.relevo\\worktrees\\t2432-collector/scripts/t2475/finish.py --output t2495-thor2"
+  },
+  "save_inventory_sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+  "offline_validation": "PASS_ELF_PROBES_SYMBOLS_SAVE_AST_NO_DEVICE",
+  "limits": [
+    "Wait until E1 releases Thor before running",
+    "SubmitFlip requests and CPU Thor only; no physical FPS claim",
+    "Candidate link and E1 evidence pending; no full F5 acceptance"
+  ],
+  "configuration": {
+    "feature": 5572,
+    "game": "CUSA19500",
+    "interval": 0,
+    "frozen_at_construction": true,
+    "asset": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/CUSA19500-submit-draw-interval.cfg",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "destination": "/switch/CUSA19500-submit-draw-interval.cfg",
+    "installation_required": true,
+    "console_state": "NOT_INSPECTED_NO_FTP",
+    "evidence": "metadata/t2169/verification.json; metadata/tasks/T2175/receipt.json"
+  },
+  "commands": {
+    "prepare": "python scripts/t2475/prepare.py",
+    "offline": "python scripts/t2475/test.py",
+    "bind_candidate": "python scripts/t2475/prepare.py --candidate-elf V:/masseffect/me1-sw2/out/t2473-f5-preparation/thor/thor.elf --candidate-identity V:/masseffect/me1-sw2/out/t2473-f5-preparation/thor/identity.json"
+  },
+  "generated_files": {
+    "control\\thor-manifest.json": "d6369791efd2c2a739c13fbddb2ec78bdfd2ee2334663b34a69addf0c57e1da8",
+    "control\\symbols.json": "9ce263a0d85bedd2b46af5f4755182275ad553f00980844b6c91ea7232c7a01e",
+    "control\\probe-proof.json": "b73f9aab90b3e54b7db5672676d41b1676d8e92129d8637ffb4f4aa39e90aafa",
+    "control\\save-inventory.json": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+    "control\\heap-test.json": "e7cfae77b096176179f4608307c68713cfe43d76b9fda308cce7b02898d7e16b",
+    "control\\task-test.json": "c329ad353a218d177a05bc56b9da5928d78aba8c8944cd7ff5af1ae0af841dc3",
+    "control\\launch.py": "07dd40cb8a50154e0ee6b6a274128468c4a44e322f0046d7badf11b930ca2468",
+    "control\\run.py": "060ae3d050f233fb37a5d00f793113019a30ca909b49157d9293e70455de3417",
+    "control\\collect.py": "40c7454c6c6a9475b0400da26f4cec39c85b1ff635a1488f4ddadfe6f03b7570",
+    "control\\measure.py": "9aeccf573b122466aac2dc6861d326111283c10b3958ebc6746144b45932da77",
+    "control\\analyze.py": "2b4cb3cabf92881aeb012fc1217f4e64c83b6f661d3a4a5e64128887570e51f4",
+    "control\\tops.py": "c08a101d7cda42dd5a8f40d155ae9b8d5a1bcf3a6f384c5231eacaf928952abb",
+    "candidate\\thor-manifest.json": "733d19189be988506ecbfb7cce472acdd3c80c79f5da25480cfdb20fdd002b28",
+    "candidate\\symbols.json": "9ce263a0d85bedd2b46af5f4755182275ad553f00980844b6c91ea7232c7a01e",
+    "candidate\\probe-proof.json": "b73f9aab90b3e54b7db5672676d41b1676d8e92129d8637ffb4f4aa39e90aafa",
+    "candidate\\save-inventory.json": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+    "candidate\\heap-test.json": "e7cfae77b096176179f4608307c68713cfe43d76b9fda308cce7b02898d7e16b",
+    "candidate\\task-test.json": "c329ad353a218d177a05bc56b9da5928d78aba8c8944cd7ff5af1ae0af841dc3",
+    "candidate\\launch.py": "aea81f668ba9229f7f0c8322be60a707f2722cfb3271719985d9d3825ff0fa84",
+    "candidate\\run.py": "e7305097fb9261346da8ba5e8fc3872158b590dc9b4b2585ff6eb684f852e707",
+    "candidate\\collect.py": "1854e18ba97e30486404b3ece4f9dc24ee894ae4ba7495f1426ab208b47a24cc",
+    "candidate\\measure.py": "9aeccf573b122466aac2dc6861d326111283c10b3958ebc6746144b45932da77",
+    "candidate\\analyze.py": "2b4cb3cabf92881aeb012fc1217f4e64c83b6f661d3a4a5e64128887570e51f4",
+    "candidate\\tops.py": "c08a101d7cda42dd5a8f40d155ae9b8d5a1bcf3a6f384c5231eacaf928952abb"
+  }
+}

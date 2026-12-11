@@ -1,0 +1,53 @@
+{
+  "task": "T2539",
+  "status": "DELIVERED_SIZE_PASS",
+  "candidate": {
+    "local": "V:\\masseffect\\me1-sw2\\out\\t2533-fixed720\\F4-fixed720-ME1.nro",
+    "remote": "/switch/F4-fixed720-ME1.nro",
+    "sha256": "7effa570e0e82180179ea493a25b2bf25aa7449b02ceab5faae27f67c9fa966d",
+    "bytes": 122675256
+  },
+  "final_elf_sha256": "c8bd7cc35e3016f5bdd32d75067750f058cda4cd448bb76f4ea7ea857efb5ad1",
+  "prerequisite": "metadata/tasks/T2533/receipt.json",
+  "review": {
+    "task": "T2540",
+    "status": "PASS",
+    "form": "Exact-hash favorable verdict relayed by orchestrator in T2542"
+  },
+  "preserve": [
+    "F4-ME1.nro",
+    "133-savedata-names-ME1.nro",
+    "F4-22-ticket-ME1.nro"
+  ],
+  "ftp_opened": true,
+  "upload_argv": [
+    "python",
+    "tools/sw2_ftp",
+    "put",
+    "V:\\masseffect\\me1-sw2\\out\\t2533-fixed720\\F4-fixed720-ME1.nro",
+    "/switch/F4-fixed720-ME1.nro",
+    "--receipt",
+    "metadata/tasks/T2539/ftp.json",
+    "--archive-obsolete-me1",
+    "--keep-nro",
+    "F4-ME1.nro",
+    "--keep-nro",
+    "F4-22-ticket-ME1.nro"
+  ],
+  "instructions": [
+    "Cerrar el juego antes de instalar CFG; conservar mismo guardado, camara, ajustes y relojes 998/1007/3200 MHz; registrar relojes efectivos.",
+    "Aplicar fixed720, solo al iniciar prueba: python tools/sw2_ftp install V:/masseffect/me1-sw2/out/t2533-fixed720/install-fixed720.json --output V:/masseffect/me1-sw2/out/t2539-fixed720-apply-01 ; usar carpeta nueva por ejecucion. install conserva backup y verifica lectura.",
+    "Reiniciar F4-fixed720-ME1.nro. Comprobar overlay.log CONFIG_LOAD ok=1 resolution=1 y RESOLUTION BOOT profile=fixed720; comprobar T672 delivery. No inferir consumo guest de transformar configuracion.",
+    "Recoger RESOLUTION CONFIG/T672 del log de sesion y T633 de t8-telemetry.log: selected_boot, attachment/view_extent y viewport/scissor effective_extent. Comparar mismos pases y vista con Original; exigir effective_extent 1280x720 observado antes de afirmar 720p. Conservar lost_batches/truncation/errors; faltantes=no medido.",
+    "Inspeccionar runs: python tools/sw2_ftp ls-batch /me1/runs --receipt V:/masseffect/me1-sw2/out/t2539-runs-index.json ; recoger solo terminado: python tools/sw2_ftp get /me1/runs V:/masseffect/me1-sw2/out/t2539-collection --build <BUILD> --session <RUN> --archive --finished .",
+    "Extraer sin alterar originales: python scripts/t2527/extract.py V:/masseffect/me1-sw2/out/t2539-collection V:/masseffect/me1-sw2/out/t2539-extracted . resolution.log extraido es local, no un fichero dedicado en SD.",
+    "Restaurar: cerrar juego; python tools/sw2_ftp install V:/masseffect/me1-sw2/out/t2533-fixed720/install-Original.json --output V:/masseffect/me1-sw2/out/t2539-original-restore-01 ; reiniciar y comprobar CONFIG_LOAD resolution=0 y BOOT Original. Restaura perfil canonico hud=1/apm=0/fps=60/refresh_ms=1000, no otros ajustes anteriores."
+  ],
+  "limits": [
+    "No physical dimension or performance acceptance yet",
+    "Package preparation does not install profiles or open FTP"
+  ],
+  "ftp_receipt": "metadata/tasks/T2539/ftp.json",
+  "delivery_order": "T2542",
+  "sd_profiles_changed": false
+}

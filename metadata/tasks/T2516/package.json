@@ -1,0 +1,60 @@
+{
+  "task": "T2516",
+  "status": "DELIVERED_SIZE_PASS",
+  "candidate": {
+    "local": "V:\\masseffect\\me1-sw2\\out\\t2513-coherent22\\switch\\F4-22-coherent-ME1.nro",
+    "remote": "/switch/F4-22-coherent-ME1.nro",
+    "bytes": 122691640,
+    "sha256": "8fd6be388ab42a81783dd69473a04c711b88e38c9a0d6dce030f0ec6becad100"
+  },
+  "diagnostic_slot": 1,
+  "diagnostic_limit": 2,
+  "review": {
+    "task": "T2514",
+    "status": "PASS",
+    "form": "Text verdict relayed by orchestrator; no additional commit",
+    "findings": "Final hashes,128 F4 headers,186 preserved members and actual Rasterizer173968 verified; no port blockers"
+  },
+  "isa": {
+    "status": "PASS_INCREMENTAL_ISA_ONLY",
+    "commit": "f26daf973f96313fb23d0da33950e92d85471aae",
+    "receipt": "metadata/tasks/T2515/receipt.json",
+    "exact_candidate_hashes_verified": true
+  },
+  "prerequisite_receipt": "metadata/tasks/T2513/verification.json",
+  "preserve": [
+    "/switch/F4-ME1.nro",
+    "/switch/133-savedata-names-ME1.nro"
+  ],
+  "archive_failed": "/switch/F4-22-ME1.nro -> /switch/old/F4-22-ME1.nro (collision-safe rename)",
+  "upload_argv": [
+    "python",
+    "tools/sw2_ftp",
+    "put",
+    "V:\\masseffect\\me1-sw2\\out\\t2513-coherent22\\switch\\F4-22-coherent-ME1.nro",
+    "/switch/F4-22-coherent-ME1.nro",
+    "--receipt",
+    "metadata/tasks/T2516/ftp.json",
+    "--archive-obsolete-me1",
+    "--keep-nro",
+    "F4-ME1.nro"
+  ],
+  "instructions": [
+    "Abrir F4-22-coherent-ME1.nro; comprobar primero imagen, ausencia de corrupcion y que supera el punto de cierre anterior. Si falla, detener prueba y conservar logs; volver a F4.",
+    "Mantener la misma configuracion de F4: Original1920x1080, relojes998/1007/3200 MHz; no cambiar overlay ni activar trazas.",
+    "Si imagen y estabilidad pasan, cargar el mismo guardado y fijar la misma vista para F4 y candidata.",
+    "Estabilizar30s y medir3 ventanas de60s por NRO; registrar FPS/SubmitFlip por segundo, dispersion y condiciones.",
+    "Conservar los runs separados por build; no atribuir solape fisico sin evidencia ni aceptar rendimiento si falla correccion."
+  ],
+  "disk_free_bytes": {
+    "C": 277978189824,
+    "V": 203420598272
+  },
+  "ftp_receipt": "metadata/tasks/T2516/ftp.json",
+  "transfer_history": [
+    "First attempt: TimeoutError: timed out; no success receipt",
+    "Read-only check: SIZE returned 550 File unavailable",
+    "Second attempt: upload and SIZE PASS; failed F4-22 archived by rename"
+  ],
+  "timeout_inspection": "out/t2516-after-timeout/receipt.json"
+}

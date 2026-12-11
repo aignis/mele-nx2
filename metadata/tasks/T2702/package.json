@@ -1,0 +1,32 @@
+{
+  "task": "T2702",
+  "status": "LINK_QEMU_CHECK_NRO_INCREMENTAL_ISA_PASS_REVIEW_PENDING",
+  "artifacts": {
+    "switch.elf": {
+      "sha256": "a3b086a40718c00be2d849132b05c335832dbb0faefe892fb720e1c3a1dc4167",
+      "bytes": 231181976
+    },
+    "switch-nx2.elf": {
+      "sha256": "7a5f745293c3eb4f31723d93bd6c11da15ae3df02d0f8d1b2c317bacf904a7a8",
+      "bytes": 231181976
+    },
+    "switch.map": {
+      "sha256": "7cf007d29702ee841f31a95706bdf8037c7ce3f577fe4a41042613d6cd14d4a6",
+      "bytes": 27279851
+    },
+    "F4-V1-T2592-T2698-ME1.nro": {
+      "sha256": "3d5b13b3212af09a4d4888afeb845526c15dc03955a9333a2f7782ddd3d653e0",
+      "bytes": 122683448
+    }
+  },
+  "identity_sha256": "43f06e8b2a83a1d00eb803866dc92160c08af2e374e58092f7d7fdb3cac795f0",
+  "receipts": {
+    "lift_overlay.o.receipt.json": "66eface4948440d3617bca5e926758f79c704d1b8bfd6076b25e85b5589376e5",
+    "qemu\\receipt.json": "77f9d95e87b5c8ff85a2af528236c8fae087173120d1cf42c7dfd4ce5bc98f67",
+    "isa\\receipt.json": "d29978a8bbe59c6bb19021557377345355150db8ad479d01463b5025e475fdf6"
+  },
+  "limits": [
+    "T2698 whole candidate physical validation pending; QEMU covers viewport helper only; T2698 differential512 cases reused",
+    "No FTP until unique review PASS; inherited source-object coverage remains partial"
+  ]
+}

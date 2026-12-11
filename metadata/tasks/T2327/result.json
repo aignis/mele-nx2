@@ -1,0 +1,139 @@
+{
+  "task": "T2326",
+  "status": "PASS_DIRECTED_BANK",
+  "commands": [
+    {
+      "command": [
+        "gcc",
+        "-O2",
+        "-DCASES=144",
+        "-no-pie",
+        "/tmp/me1-build/t2326-bank/test.c",
+        "/tmp/me1-build/t2326-bank/native.S",
+        "-o",
+        "/tmp/me1-build/t2326-bank/native"
+      ],
+      "inputs_before_after_sha256": {
+        "/tmp/me1-build/t2326-bank/test.c": "2de93517484d8ac5bbcc64361ec86d427ffc5f68d28b397244bf38b99d5443f8",
+        "/tmp/me1-build/t2326-bank/native.S": "71769b782ff967408cc04d9d629631fbbba3f897dbeeade3f7f857f2362c18fe"
+      }
+    },
+    {
+      "command": [
+        "/tmp/me1-build/t2326-bank/native",
+        "/mnt/v/masseffect/me1-sw2/out/t2326-af/native.bin"
+      ],
+      "inputs_before_after_sha256": {
+        "/tmp/me1-build/t2326-bank/native": "e7aa11add6d7cf028fcbeb901e7fd9ca085bfb09e17236aebebf5019cdccc715"
+      }
+    },
+    {
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "-march=armv8.4-a+rcpc+flagm",
+        "-DCASES=144",
+        "/tmp/me1-build/t2326-bank/test-arm.c",
+        "/tmp/me1-build/t2326-bank/off.S",
+        "-o",
+        "/tmp/me1-build/t2326-bank/off"
+      ],
+      "inputs_before_after_sha256": {
+        "/tmp/me1-build/t2326-bank/test-arm.c": "edefb1549f7f9905ea19f7ef3334eae7cb35f1e3c64c8dd1ded12786cd2a606f",
+        "/tmp/me1-build/t2326-bank/off.S": "81e10baa8d3690f8132a97a9b14fc5eca03089c3efb2220862bcde9f2e77810d"
+      }
+    },
+    {
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t2326-bank/off",
+        "/mnt/v/masseffect/me1-sw2/out/t2326-af/off.bin",
+        "/mnt/v/masseffect/me1-sw2/out/t2326-af/off-nzcv.bin"
+      ],
+      "inputs_before_after_sha256": {}
+    },
+    {
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "-march=armv8.4-a+rcpc+flagm",
+        "-DCASES=144",
+        "/tmp/me1-build/t2326-bank/test-arm.c",
+        "/tmp/me1-build/t2326-bank/on.S",
+        "-o",
+        "/tmp/me1-build/t2326-bank/on"
+      ],
+      "inputs_before_after_sha256": {
+        "/tmp/me1-build/t2326-bank/test-arm.c": "edefb1549f7f9905ea19f7ef3334eae7cb35f1e3c64c8dd1ded12786cd2a606f",
+        "/tmp/me1-build/t2326-bank/on.S": "7f80721cb671eb8fee963fda95a7deeb33d2fc732a66b5968d8185f275e6d3a6"
+      }
+    },
+    {
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t2326-bank/on",
+        "/mnt/v/masseffect/me1-sw2/out/t2326-af/on.bin",
+        "/mnt/v/masseffect/me1-sw2/out/t2326-af/on-nzcv.bin"
+      ],
+      "inputs_before_after_sha256": {}
+    },
+    {
+      "command": [
+        "gcc",
+        "--version"
+      ],
+      "inputs_before_after_sha256": {}
+    },
+    {
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "--version"
+      ],
+      "inputs_before_after_sha256": {}
+    },
+    {
+      "command": [
+        "qemu-aarch64-static",
+        "--version"
+      ],
+      "inputs_before_after_sha256": {}
+    }
+  ],
+  "toolchains": {
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "aarch64-linux-gnu-gcc": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "qemu-aarch64-static": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)"
+  },
+  "binaries": {
+    "native": "e7aa11add6d7cf028fcbeb901e7fd9ca085bfb09e17236aebebf5019cdccc715",
+    "off": "10ca3b46cbba9ef06ad5e16a737d509337c2027d7536bea94aae07530caada73",
+    "on": "a00cab552c80cf80c11df1948334e28624aed96968215a97881eacbe7248979f"
+  },
+  "generated_sources": {
+    "off.S": "81e10baa8d3690f8132a97a9b14fc5eca03089c3efb2220862bcde9f2e77810d",
+    "native.S": "71769b782ff967408cc04d9d629631fbbba3f897dbeeade3f7f857f2362c18fe",
+    "on.S": "7f80721cb671eb8fee963fda95a7deeb33d2fc732a66b5968d8185f275e6d3a6",
+    "test.c": "2de93517484d8ac5bbcc64361ec86d427ffc5f68d28b397244bf38b99d5443f8",
+    "test-arm.c": "edefb1549f7f9905ea19f7ef3334eae7cb35f1e3c64c8dd1ded12786cd2a606f"
+  },
+  "cases": 144,
+  "states_per_mode": 18432,
+  "outputs": {
+    "native.bin": "86d80f737bcb0d063898b6533c3af240b3f5a0c247882ec20a6b9ebdd33b433d",
+    "off.bin": "86d80f737bcb0d063898b6533c3af240b3f5a0c247882ec20a6b9ebdd33b433d",
+    "on.bin": "86d80f737bcb0d063898b6533c3af240b3f5a0c247882ec20a6b9ebdd33b433d",
+    "off-nzcv.bin": "af1b8980fc8bc05281c67ead69bbc25c987fe017aa3fc3e07401987b5aa5af92",
+    "on-nzcv.bin": "af1b8980fc8bc05281c67ead69bbc25c987fe017aa3fc3e07401987b5aa5af92"
+  },
+  "inputs": {
+    "cases.json": "578944a9abcfc162f5cf28eab2c8877005e27ddace3911fe58220ae84e2e9e8c",
+    "bank.py": "43d57a63e0f46dc656ea0f08172f3bd9f5a5dfc5bbf026c6e34dd421222a05c3"
+  },
+  "scope": "16 GPRs, 64 memory bytes, defined arithmetic flags via PUSHFQ; raw NZCV on/off; LAHF/PUSHFQ/SAHF/SETP/CMOVP/CMOVNP/JP/JNP/LOOP. Helper model output-only-x16 ABI; not runtime TLS, corpus, whole-game or physical performance."
+}

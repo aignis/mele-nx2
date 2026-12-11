@@ -128,3 +128,25 @@ here. Upstream components keep their licenses: shadPS4 (GPL-2.0-or-later), PS4Re
 kaiHEN (GPL-2.0-only with exemption), libnx/libkaihen (ISC), ounce-devkit (MIT).
 
 > Este repositorio es GPL-3.0 (ver `LICENSE`) para poder reutilizar código de shadPS4 y OpenBLOPS-NX; regla de atribución en `docs/reuse-policy.md`.
+
+<!-- PROGRESS:BEGIN -->
+## Progreso
+
+Generado por `python tools/progress/render.py` (datos de `tools/progress/collect_*.py`). Peso: imports = raíz cuadrada de los sitios de llamada, x86 = apariciones del mnemónico, GCN = 1 por opcode. Colores: verde implementado, azul sin verificar, amarillo parcial, naranja stub, gris ausente.
+
+| Categoría | Implementado (por peso) | Elementos | Mapa |
+|---|---|---|---|
+| Imports del sistema | 77.9% | 344/697 | [docs/progress/imports.svg](docs/progress/imports.svg) |
+| Instrucciones x86-64 liftadas | 100.0% | 329/330 | [docs/progress/x86.svg](docs/progress/x86.svg) |
+| Opcodes GCN (shaders) | 67.1% | 540/933 | [docs/progress/gcn.svg](docs/progress/gcn.svg) |
+| Etapas de shader | 42.9% | 3/7 | [docs/progress/stages.svg](docs/progress/stages.svg) |
+| PM4, texturas y vértices (replay) | 37.5% | 33/88 | [docs/progress/gfx.svg](docs/progress/gfx.svg) |
+
+Shaders del juego traducidos (compilar-solo, `docs/shader_audit.md`): 62283/62483 (99.68%). En la categoría GCN los elementos de shaders pesan raíz cuadrada del recuento.
+
+![Imports del sistema](docs/progress/imports.svg)
+![Instrucciones x86-64 liftadas](docs/progress/x86.svg)
+![Opcodes GCN (shaders)](docs/progress/gcn.svg)
+![Etapas de shader](docs/progress/stages.svg)
+![PM4, texturas y vértices (replay)](docs/progress/gfx.svg)
+<!-- PROGRESS:END -->

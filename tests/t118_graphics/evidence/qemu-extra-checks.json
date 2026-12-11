@@ -1,0 +1,8 @@
+{
+  "HOST_CRASH": 0,
+  "HOST_BLOCK_FAULT": 0,
+  "VC_MOCK_VIOLATION": 0,
+  "Segmentation fault": 0,
+  "Assertion": 0,
+  "Aborted": 0
+}

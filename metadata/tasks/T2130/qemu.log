@@ -1,0 +1,41 @@
+[s2pc hosrun] I: sparse-probe.nro: ME1 Sparse Query by ME1
+[s2pc hosrun] I: sparse-probe.nro at 0x8000000 (0x9ae000 bytes)
+[s2pc hosrun] I: homebrew ABI: argv "sdmc:/switch/sparse-probe.nro", entries at 0x89af000
+[s2pc hosrun] I: 1 module, 324 patches (31 svc, 41 counter), 0 relocations (0 unresolved, 0 relr applied, 9613 relr left to the module)
+[s2pc thread] I: main thread 0x100: entry 0x8000000 stack [0x30ff800000, 0x3100000000) tls 0x3800000000
+[s2pc svc  ] W: svcGetInfo: unknown id 31 (sub 0)
+[s2pc trap ] E: fatal SIGSEGV (code 1) in game context
+[s2pc trap ] E:   pc  0x000000000849d338  = sparse-probe.nro+0x49d338
+[s2pc trap ] E:   lr  0x00f000f00fff0fff
+[s2pc trap ] E:   sp  0x00000030fffff240  fault addr (nil)
+[s2pc trap ] E:   x0  000000000000000000  x1  000000000000000000
+[s2pc trap ] E:   x2  0x00000000ffffffc0  x3  000000000000000000
+[s2pc trap ] E:   x4  000000000000000000  x5  0x0000000000008000
+[s2pc trap ] E:   x6  000000000000000000  x7  0x000000000000c618
+[s2pc trap ] E:   x8  000000000000000000  x9  000000000000000000
+[s2pc trap ] E:   x10 000000000000000000  x11 0x0000000000f000f0
+[s2pc trap ] E:   x12 0x00f000f000f000f0  x13 000000000000000000
+[s2pc trap ] E:   x14 000000000000000000  x15 0x000000000000003f
+[s2pc trap ] E:   x16 0x0000000001e001e0  x17 0x01e001e001e001e0
+[s2pc trap ] E:   x18 0x00f000f000f000f0  x19 000000000000000000
+[s2pc trap ] E:   x20 0x0000000000008000  x21 0x0000000000000010
+[s2pc trap ] E:   x22 0x0000000000000046  x23 0x00000000089a9000
+[s2pc trap ] E:   x24 0x0000000008917000  x25 0x000000000885f738
+[s2pc trap ] E:   x26 0x00000000089a96f0  x27 0x0000000008917d68
+[s2pc trap ] E:   x28 0x0000003100000000  x29 0x00000030fffff240
+[s2pc trap ] E:   thread handle 0x100 tid 199615
+[s2pc mem  ] I: memory map (14 regions):
+[s2pc mem  ] I:   0x000008000000 - 0x0000084c3000  Code       r-x attr 0
+[s2pc mem  ] I:   0x0000084c3000 - 0x0000088b4000  Code       r-- attr 0
+[s2pc mem  ] I:   0x0000088b4000 - 0x000008915000  CodeData   r-- attr 0
+[s2pc mem  ] I:   0x000008915000 - 0x0000089ae000  CodeData   rw- attr 0
+[s2pc mem  ] I:   0x0000089ae000 - 0x0000089af000  Code       r-x attr 0
+[s2pc mem  ] I:   0x0000089af000 - 0x0000089b0000  CodeData   rw- attr 0
+[s2pc mem  ] I:   0x001000000000 - 0x0010007a0000  Normal     rw- attr 0
+[s2pc mem  ] I:   0x0010007a0000 - 0x0010007a5000  Normal     --- attr 0x1
+[s2pc mem  ] I:   0x0010007a5000 - 0x0010cc000000  Normal     rw- attr 0
+[s2pc mem  ] I:   0x001238cb0000 - 0x001238cf0000  Shared     r-- attr 0
+[s2pc mem  ] I:   0x003014da3000 - 0x003014da8000  Stack      rw- attr 0
+[s2pc mem  ] I:   0x0030ff800000 - 0x003100000000  Stack      rw- attr 0
+[s2pc mem  ] I:   0x00314f0ff000 - 0x00314f100000  Shared     r-- attr 0
+[s2pc mem  ] I:   0x003800000000 - 0x003804000000  ThreadLoc  rw- attr 0

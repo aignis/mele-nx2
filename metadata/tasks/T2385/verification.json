@@ -1,0 +1,106 @@
+{
+  "task": "T2385",
+  "integration_base": "2eb5df455b7f4e086a3a24eeda6a9637735d3591",
+  "status": "LINKED_IDENTITY_MAP_PASS_NOT_RUN",
+  "utc": "2026-12-03T09:36:51.417023+00:00",
+  "corpus": 466,
+  "dispatch": 1,
+  "total_inputs": 513,
+  "runtime_inputs": 46,
+  "runtime": {
+    "/mnt/v/masseffect/me1-sw2/out/t1966-thor-1g-continuation/heap_probe.o": "0725bb281e4a11959e6c617d22cf978f3a03db0fb4cd25a9a7829565e9bb5212",
+    "/mnt/v/masseffect/me1-sw2/out/t1966-thor-1g-continuation/task_probe.o": "e44ad06caee22407ff98ac702f3bca727c0fe194604c3d91e9fd8fc282e45309",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/bink_yield.o": "8681de5bdaf0e1f62a245a41ed46d956d67f762fc7a0eaf47464adffc69aa68c",
+    "/mnt/v/masseffect/me1-sw2/out/t2000-thor-f1a/dispatch_guest.o": "53128f372e2d92e24b8a95ecb5323a084fd545ecba3349a89f4167946ed50a21",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/guest_call.o": "7150fba56ef8f8e84e94c30882aba58642abbe7b77f4572b4348e0371d5e798e",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/guest_context.o": "ef8b241b55a19f6c013554f3c48ed5f6fbef75e83d4930449f125e5884fc901a",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/guest_context_asm.o": "07ffbe5e052642088860ed2790807bebe8bc57ad05e8fbc0ae4e6b1c3143fe15",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_2c0.o": "e5728d74166bd1a5af40b7b202809b0a62b1993551ffb8a169524f84d71d496e",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_cpu_fault.o": "18f17a68bb00d2dd9814157dc4d43822baec4ec70912b66407b203044e211192",
+    "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_dispatch.o": "6452539442ab45127fabc16a96d0da8b2d61ae4dad96d9d06cb25a00e55f2cff",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_dispatch_support.o": "b65bbc27d6c86e2a9e9314540d700de7bf900674f8d9dbf43c34f524757a26ee",
+    "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_equeue.o": "d2333056750d44fdd93a0f6ffdb2b2853cf73181f2ffce74da5a68fb19c3747b",
+    "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_fast_libc.o": "7e5e2af86954e0f8b008fa7c5ccbbc9b60784b7bc084973aa8bd78c1417f0bc9",
+    "/mnt/v/masseffect/me1-sw2/out/t1966-thor-1g-continuation/lift_guest_arena.o": "83a804e2cfaf328f7239fd667a8bc2e7ed062c1fbc43efdc51cc29e916da232b",
+    "/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/lift_heap.o": "262064b2f10d859be8fc44be6ef6f6e2574046c2906bb0ffffed7df8cfafad5f",
+    "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_heap_core.o": "bee8d4f36f7eef86997854a881caf3938a1e34212bdac3c65b4c1d4c7f31d393",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_hle_io.o": "777aa3a7a104500092d5dae113804740ed921178436728d1406a0b763405b1b9",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_hle_oodle.o": "84e0b457a2d796b6e814afc495a1c967f7d4061cee29346b17117209e72c09e8",
+    "/mnt/v/masseffect/me1-sw2/out/t1937-thor-segv/casefold/lift_hle_platform.o": "b007e780f84da5a342fc9620a0b34750c12b3d5287daad5ba35e5ac6cde14a80",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_placeholders.o": "f3fa041d71197c9ce044634f2727f94aa397f116b12ac3d84fc78395b6babd3e",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_pm4_queue.o": "cbc9d62455bbf2662f4bd3388786e235025ef3f3a4b0198bf2fec7be7b27d590",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_rumble.o": "a48afdcac7c049e0f208e6831d202d3f1edd1b38121ea227186fec919854ef02",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_spin_yield.o": "602d0eabea74b274dd927efda2cea71accf4851d8a62eb2e0e97d2873fc23572",
+    "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_sync.o": "409cb32109f9da640cb05a5697e554f53a6381cc276b4e7dcc33c424171ac2da",
+    "/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/lift_threads.o": "a89edcb7577bb7741879fb51cf924e11f9864d1145db76f73c6ded48bc317388",
+    "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_videoout.o": "79ce409ac8a1105fe2d200a57152e74d1cc7822547bdd387943ee3dfc185ff1b",
+    "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/main-effective.o": "fec3bac16246375c297b1984b69ed3a00a798cf94b1ce215db7aa10c09419b39",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/oodle_hle.o": "a8137f8412c4d9edffa0c257f45fc7753c1a00a0d3a2a272fb8b3f2269c4c053",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/ooz_glue.o": "574f239725c525144908e2d069935a82dfb54ca075aee8e1fffd2dc505f51ad1",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/sw_gnm_driver.o": "10113ebe896e185f97a2941ce2f75590bfabfcdd3beecc0db6c8f54ae1806c18",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/sw_heapwatch.o": "0209f8fda86e6e48f27148882609060e726bd62973b8d82e753d00d36dd88b65",
+    "/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/sw_libc_shims.o": "c1d99e952fc9ceeae314c371669d6bab31b0519549638c0c702e83797a65cd74",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/sw_libm_shims.o": "999e3ff5394ddc7d85448eb02bb8d4dd6ac85a392511103c2227a5fea83fc512",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/sw_threads_asm.o": "095e80610d28978f004cfe6352e94a0eb33bb0db3be7983b1b8b60d1e7f8c2d0",
+    "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/sw_trampoline.o": "a979fded41aba797c86e605e19c0628334d6416551e43236a7500b63c8d42641",
+    "/mnt/v/masseffect/me1-sw2/out/t1943-thor-console-load/platform.o": "ab41710dcebc0e38a4d83a6a72b3a29ed0ecd752d7ae2715317ade5a4b4a8717",
+    "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/imports_gen.o": "525eaeaaf229b09f45577914c12770947c6dabe8eee1b032a1c6182de436d2d7",
+    "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/import_names.o": "cdf85719ef642a888c5c2542c0ad88bb297a6b642cad3fa1428fd6f93ab1f626",
+    "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/import_ids.o": "c96dc3a01b8db773126b813a9962b75aa5cd38e443b6b5bfe809f33f910cb40e",
+    "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/objects_gen.o": "93f5ba23aa9a9d57b99fc92fc105d3411463fa609261cc3d0c5d5a5957bad59a",
+    "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/import_map.o": "d2fae8b1dcfd9d75b43ebf091ab68f007535abfa298b702f6f452a5ce7bef5c5",
+    "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/shims_gen.o": "039375c199c5a58308dee54385f86547967c93f382506e2e4a0ef009fb29e0f6",
+    "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/nro_filelist.o": "3ed4f1f7dfbfb75da1b5869c12a8b2fa99ec316546e4438a366865c5d54b5344",
+    "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/native_off_S.o": "b90bae5ab4714a18884d3cf96ade91d4e457355e0c6f838c6eba8c02a08e5808",
+    "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/diagnostic/diagnostic.o": "ab1d1ebca2b1310511376f7e6fa33470f36331101e6136722fc57d4293a48ea3",
+    "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/aarch64-linux/libthor_savedata.a": "68ace85efdad2774210614b9ba6a3bbff4e79196cba47b97278e173a4ca5d338"
+  },
+  "configuration": {
+    "feature": 5572,
+    "game": "CUSA19500",
+    "interval": 0,
+    "frozen_at_construction": true,
+    "asset": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/CUSA19500-submit-draw-interval.cfg",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "destination": "/switch/CUSA19500-submit-draw-interval.cfg",
+    "installation_required": true,
+    "console_state": "NOT_INSPECTED_NO_FTP",
+    "evidence": "metadata/t2169/verification.json; metadata/tasks/T2175/receipt.json"
+  },
+  "artifacts": {
+    "thor.elf": {
+      "sha256": "06815d59bf527d79a6ab230fb1b297f16474db73b431a061ee45cc09a44028b6",
+      "bytes": 168337816
+    },
+    "thor.map": {
+      "sha256": "b33595ba9033d51b9237069470964e39ffa7d949c62eafd6b4563e51b3981db5",
+      "bytes": 6897488
+    },
+    "identity.json": {
+      "sha256": "a9a679864b14203c16269a793ed27af6e00596c05e7f15962110e2f2e89c91d7",
+      "bytes": 458962
+    },
+    "thor-manifest.json": {
+      "sha256": "363636fb2d4bc74410a23694aabe773a04fb6bec94d8f6b075a659c0f566b8d4",
+      "bytes": 423373
+    },
+    "probe-proof.json": {
+      "sha256": "497d30cdb3cd4249d1e546c88d45bbc440f0436585405317b44407b2069cba2b",
+      "bytes": 2803
+    },
+    "run-thor.sh": {
+      "sha256": "d4272d7eab43db05296b8182b9b8865dbf314a4a52977b129c3ee54d5adc55e8",
+      "bytes": 31075
+    }
+  },
+  "space_free": {
+    "/mnt/c": 254001655808,
+    "/mnt/v": 225606107136,
+    "/": 807236308992
+  },
+  "limitations": [
+    "Inherited runtime conserved by hash, source-to-object provenance not re-established",
+    "No relaxed game execution, no THOR-2, no SD delivery",
+    "4.2 remains pending; delta receipt gate prepared"
+  ]
+}

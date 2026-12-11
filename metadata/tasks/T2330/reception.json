@@ -1,0 +1,20 @@
+{
+  "task": "T2330",
+  "status": "PASS_COMPLETE_RECEPTION",
+  "manifest_sha256": "30c994bcde5c218bd81b15323aacd01bb3de9d555db0041752a4f4d0d2f11b1c",
+  "targets": {
+    "switch": {
+      "objects": 466,
+      "dispatch": 1,
+      "recompiled": 461,
+      "preserved": 5
+    },
+    "thor": {
+      "objects": 466,
+      "dispatch": 1,
+      "recompiled": 461,
+      "preserved": 5
+    }
+  },
+  "tests_repeated": false
+}

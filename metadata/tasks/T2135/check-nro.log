@@ -1,0 +1,22 @@
+== /mnt/v/masseffect/me1-sw2/out/t2135-sparse/sparse-probe.elf ==
+  PASS  elf machine   AArch64 (183)
+  PASS  elf type      ET_DYN (3) - PIE
+  PASS  relr          DT_RELR=0x4c3018 DT_RELRSZ=5984 bytes, section .relr.dyn
+  PASS  cpu           found cortex-a78c (cortex names: cortex-a53, cortex-a57, cortex-a78c)
+  PASS  libounce      symbol '__ounce_platform' present (7 ounce* symbols)
+  SKIP  kaihen        no kaihen symbols and no kaiHEN JIT references - does not use the JIT, -lkaihen not required
+  SKIP  nacp          NACP lives in the NRO (--nacp=); check the built .nro
+
+== /mnt/v/masseffect/me1-sw2/out/t2135-sparse/sparse-probe.nro ==
+  PASS  nro           NRO0 magic + HOMEBREW preamble present (9564216 bytes)
+  PASS  sysregs       no disallowed MRS/MSR in aligned text words (data may be embedded)
+  PASS  elf type      DF_1_PIE set (flags_1=0x8000001) - PIE
+  PASS  relr          DT_RELR=0x4c3018 DT_RELRSZ=5984 bytes
+  SKIP  cpu           CPU attributes are not readable in a stripped NRO; check the matching .elf
+  PASS  libounce      OUN0 present, platform=2 (Switch 2)
+  SKIP  kaihen        no kaihen marker in stripped NRO (kaihen is code-only); verify -lkaihen in the matching .elf
+  PASS  nacp title    'ME1 Sparse Query'
+  PASS  nacp author   'ME1'
+  PASS  nacp version  '2128'
+
+RESULT: PASS

@@ -1,0 +1,33 @@
+/usr/aarch64-linux-gnu/lib/crt1.o
+/usr/aarch64-linux-gnu/lib/crti.o
+/usr/lib/gcc-cross/aarch64-linux-gnu/13/crtbeginT.o
+/mnt/v/masseffect/me1-sw2/out/t1966-thor-1g-continuation/heap_probe.o
+/mnt/v/masseffect/me1-sw2/out/t1966-thor-1g-continuation/task_probe.o
+/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/bink_yield.o
+/mnt/v/masseffect/me1-sw2/out/t2000-thor-f1a/dispatch_guest.o
+/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/guest_call.o
+/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/guest_context.o
+/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/guest_context_asm.o
+/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_2c0.o
+/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_cpu_fault.o
+/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_dispatch.o
+/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_dispatch_support.o
+/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_equeue.o
+/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_fast_libc.o
+/mnt/v/masseffect/me1-sw2/out/t1966-thor-1g-continuation/lift_guest_arena.o
+/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/lift_heap.o
+/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_heap_core.o
+/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_hle_io.o
+/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_hle_oodle.o
+/mnt/v/masseffect/me1-sw2/out/t1937-thor-segv/casefold/lift_hle_platform.o
+/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_placeholders.o
+/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_pm4_queue.o
+/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_rumble.o
+/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_spin_yield.o
+/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_sync.o
+/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/lift_threads.o
+/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_videoout.o
+/mnt/v/masseffect/me1-sw2/out/t1984-witness-v2/main.o
+/usr/aarch64-linux-gnu/bin/ld: lift_last_shim: TLS definition in /mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_dispatch.o section .tbss.lift_last_shim mismatches non-TLS reference in /mnt/v/masseffect/me1-sw2/out/t1984-witness-v2/main.o
+/usr/aarch64-linux-gnu/bin/ld: /mnt/v/masseffect/me1-sw2/out/t1984-witness-v2/main.o: error adding symbols: bad value
+collect2: error: ld returned 1 exit status

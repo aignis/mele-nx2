@@ -1,0 +1,91 @@
+{
+  "task": "T2463",
+  "source_commit": "2fd2ab28e44014a37d0a14851637a7140b8a4037",
+  "status": "PREPARED_OFFLINE_NOT_EXECUTED",
+  "command": [
+    "python",
+    "V:\\masseffect\\me1-sw2\\out\\t2463-anchored-monitor\\game\\run.py"
+  ],
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2457-combined-stress/thor-audio-active-stress.elf",
+    "sha256": "7dcd9c6a096dcbebb98b2ce6669204ad8941caff03d10ea7040b4e6216bf161d",
+    "bytes": 169005208
+  },
+  "preserved_artifacts": {
+    "control": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2328-af-variant\\lift-host-thor-af-t2328",
+      "bytes": 284940808,
+      "sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3"
+    },
+    "candidate": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-thor\\thor.elf",
+      "bytes": 168340712,
+      "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2"
+    },
+    "nro": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\F4-ME1.nro",
+      "bytes": 122675256,
+      "sha256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3"
+    },
+    "switch.elf": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\switch.elf",
+      "bytes": 231162000,
+      "sha256": "789a9c1d99b95db930f1ebfee9a026cf6bf9e8bedf545907efcb091367d80d5f"
+    },
+    "switch-nx2.elf": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\switch-nx2.elf",
+      "bytes": 231162000,
+      "sha256": "94e877a6571f10aa45bb667b49e891744d24797d6f03f4cb731a81d26e20cd91"
+    }
+  },
+  "sources": {
+    "V:\\masseffect\\me1-sw2\\out\\t2458\\game3\\thor-manifest.json": "6b46364f9963b73c8d3feca548abe2fdd769ef4595fabc6b5e29291dc909c28d",
+    "V:\\masseffect\\me1-sw2\\out\\t2458\\game3\\symbols.json": "b3b70a1342112c6fa1fc198c4d9b484f7f03b4fa863aaf85f5a2245ecbdd1e4b",
+    "V:\\masseffect\\me1-sw2\\out\\t2458\\game3\\save-inventory.json": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+    "V:\\masseffect\\me1-sw2\\out\\t2458\\game3\\heap-test.json": "bcde40df9483306af7867ec1f8464850316fc6007bc7f11d445924537c0076fa",
+    "V:\\masseffect\\me1-sw2\\out\\t2458\\game3\\task-test.json": "989989dea5087f515ee3288ffa553942187cb7869eb89b22d26926fa248045a3",
+    "V:\\masseffect\\me1-sw2\\.relevo\\worktrees\\t2432-collector\\scripts\\t2462\\monitor.py": "33980a67da18848427f540faa23de30ecd92fdc2d56bbabf1cdfefbfcffb5939",
+    "V:\\masseffect\\me1-sw2\\.relevo\\worktrees\\t2432-collector\\scripts\\t2450\\monitor.py": "abcdd3a2e99802f54130e2320ed54152ebc430fa8ff2fd6153ab859b858cae4b",
+    "V:\\masseffect\\me1-sw2\\out\\t2458\\tools\\t2453\\monitor.py": "593bf4c091783e7d8404385df4f6bd054464ad30bc81601f5742f625938de62e",
+    "V:\\masseffect\\wt-e1-plan-runtime\\scripts\\t2458\\monitor.py": "4fc2974d1407422da546c822defa23d1751fbfdff4f95d5bc4cbee5dceba1ce6",
+    "V:\\masseffect\\me1-sw2\\out\\t2458\\game3\\launch.py": "0767eba5aa50cf6a2bc908e72b267454ae394da24ae5a7206c17ceba264cab6f",
+    "V:\\masseffect\\me1-sw2\\out\\t2458\\game3\\run.py": "a074c07f124bf777758233c5f836cbfa0b785ae2f08200f98f8bd2feb4599a09",
+    "V:\\masseffect\\me1-sw2\\out\\t2458\\game3\\collect.py": "91374d87ed7cf55069a1d84e37378443c2a5e6c1e53ff3dea894f1c63dc487fe"
+  },
+  "generated": {
+    "V:\\masseffect\\me1-sw2\\out\\t2463-anchored-monitor\\game\\thor-manifest.json": "6b46364f9963b73c8d3feca548abe2fdd769ef4595fabc6b5e29291dc909c28d",
+    "V:\\masseffect\\me1-sw2\\out\\t2463-anchored-monitor\\game\\symbols.json": "b3b70a1342112c6fa1fc198c4d9b484f7f03b4fa863aaf85f5a2245ecbdd1e4b",
+    "V:\\masseffect\\me1-sw2\\out\\t2463-anchored-monitor\\game\\save-inventory.json": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+    "V:\\masseffect\\me1-sw2\\out\\t2463-anchored-monitor\\game\\heap-test.json": "bcde40df9483306af7867ec1f8464850316fc6007bc7f11d445924537c0076fa",
+    "V:\\masseffect\\me1-sw2\\out\\t2463-anchored-monitor\\game\\task-test.json": "989989dea5087f515ee3288ffa553942187cb7869eb89b22d26926fa248045a3",
+    "V:\\masseffect\\me1-sw2\\out\\t2463-anchored-monitor\\tools\\t2462\\monitor.py": "ab5194d8355b0fde1a8c8250e870f53b6e87cef0fe289724f80b76dffc2d0ab7",
+    "V:\\masseffect\\me1-sw2\\out\\t2463-anchored-monitor\\tools\\t2450\\monitor.py": "b3fa0fc3be843194cfb2e94b9f0f69e4beeef7b3e05629c1044e47f229ff8c1b",
+    "V:\\masseffect\\me1-sw2\\out\\t2463-anchored-monitor\\tools\\t2453\\monitor.py": "fdc92022397165b2acf8681b2a93b2f1b7eb36852d7af4e44e15c07c2ecab123",
+    "V:\\masseffect\\me1-sw2\\out\\t2463-anchored-monitor\\capture.py": "b5881856b4609bbb312b5729230ec756f07a14c044d8ce527d3da35fa6e97621",
+    "V:\\masseffect\\me1-sw2\\out\\t2463-anchored-monitor\\game\\launch.py": "d7544a03f80558e656702f3ce56152ef149aaf1ccf6de0cc606a38d439b555cc",
+    "V:\\masseffect\\me1-sw2\\out\\t2463-anchored-monitor\\game\\run.py": "82f0ef0f0ff08ccada03782f632828868dbd1a9693761a1a641b46c06e33dae3",
+    "V:\\masseffect\\me1-sw2\\out\\t2463-anchored-monitor\\game\\collect.py": "00faf1d78b35206c1417544a08135acd6509ded1414ea696b3d460ff7efbaa60"
+  },
+  "movement_threshold": 1,
+  "pre_arm_boundary": "Fresh typed snapshot and vo_flips immediately before marker; validator requires <=0.5s capture_end-to-arm_request",
+  "audio": "Original per-phase totals unchanged; original quiescent trace capture wrapper retained in separate output",
+  "limits": [
+    "E1 owns Thor; command only when released/authorized",
+    "No retrospective PASS of T2458",
+    "No ELF/NRO changes, no compilation, no Thor or FTP connection",
+    "Concurrent playback/audio acceptance remains pending"
+  ],
+  "offline_checks": [
+    "T2462 test.py: 3 tests PASS, including nine rejection subcases",
+    "Exact Git blobs of six imported files",
+    "Generated launch/run/collect/observer/capture AST PASS",
+    "Runner invokes new capture wrapper; capture invokes new observer",
+    "Audio env, totals lines, quiescent STOP/CONT, pending/lost/hits retained",
+    "Fresh output has no launched/started markers",
+    "F4 preserved artifact hashes PASS"
+  ],
+  "disk_free_bytes": {
+    "C:/": 273021472768,
+    "V:/": 207161655296
+  }
+}

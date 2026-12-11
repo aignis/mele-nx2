@@ -1,0 +1,47 @@
+{
+  "task": "T2437",
+  "status": "PREPARED_OFFLINE_CHECKS_PASS_NOT_FINAL_APPROVAL",
+  "checks": [
+    "All Python sources parse",
+    "T2422 individual ISA receipts and T2423 override verified by SHA",
+    "Certified audio and identical baseline accepted",
+    "Unknown changed hash rejected",
+    "Dispatch549/551 fails closed",
+    "All retained object hashes still match",
+    "One small approved reference relocation/veneer fixture resolves",
+    "Pinned T2422/T2423 receipt identities verified by actual gate",
+    "Final CLI rejects default configuration at dispatch gate before pending artifacts are read",
+    "No final approval receipt generated"
+  ],
+  "certificate_count": 465,
+  "object_receipts": {
+    "/mnt/v/masseffect/me1-sw2/out/t2422-f4-object-isa/verification.json": "3dcbbe2633a1f24e55b2f73440f92ab0c6e62d072e286f7fd2ab665aa32e6d88",
+    "/mnt/v/masseffect/me1-sw2/out/t2423-audio-order/isa.json": "47227be8612e3877ef1c16fa42999426b4f9fb65bca6c171d1f1ac2caeebfbc1"
+  },
+  "offline_reference_member": "/mnt/v/masseffect/me1-sw2/out/t2382-t2388-fp-candidate/objects/code_224.o",
+  "offline_reference_relocations": 688,
+  "offline_reference_veneers": 0,
+  "dispatch_gap": "PENDING_T2431_REVIEW_AND_TLS_RESOLUTION_ADAPTER",
+  "final_artifacts": "NOT_READ_NOT_AVAILABLE_NO_APPROVAL",
+  "utc": "2026-12-03T10:34:46.850822+00:00",
+  "recipe_commit": "7cc9fe7d8ee152133bbb2b71b4d3f3cbb540e91f",
+  "recipes_blob_sha256": {
+    "bind.py": "e189690ca9d770699244fb906955c3c85cdb31ea07da1d3584a4269ad6a32614",
+    "common.py": "94ec35cff9523b4bf5402dcef86a880b73c60e367081ea4ca5e1aadcc162855f",
+    "config.template.json": "6d0fb138e06812d0ec58cbcfda9ba0a73fb0f076d472b95267a4be6b1ce1d6e2",
+    "guards.py": "299abcf20b2e86b5d5a86aef4c4cc3c163d63533cda03d14463d160f138a5dee",
+    "offline.py": "e8cbe60f8b7c3abd772835800568c92e0068490a27af8f2f9c2b957fd1d2272e",
+    "relocations.py": "61e0833113170d291587fdbee525dcdefc5075ce82f0a2638e57a07affc0a7be"
+  },
+  "preparation_evidence_sha256": "27bd818d5325a578096079613dae2f1c690eb238084a4f2996647b9c650406c1",
+  "space_free_bytes": {
+    "C": 278026842112,
+    "V": 208907534336
+  },
+  "entrypoint": "python3 scripts/t2437/bind.py --config <E2-filled-config.json>",
+  "config_template": "scripts/t2437/config.template.json",
+  "pending": [
+    "Receive and review T2431 dispatch receipt and wire its TLS549/551 final-resolution proof",
+    "Fill E2 final artifact paths and run final gate; audit any additionally changed input by hash"
+  ]
+}

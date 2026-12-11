@@ -1,0 +1,166 @@
+{
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "binary_sha256": "b7fd648df8e7151cb1cbec2482779169fc24147be4a7c957d77229e6dbd18b4b",
+  "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "native_threads": true,
+  "variant": "T324-nro31",
+  "status": "PASS",
+  "planned_seeds": [
+    101
+  ],
+  "completed": 1,
+  "first_flip_passes": 1,
+  "results": [
+    {
+      "variant": "T324-nro31",
+      "seed": 101,
+      "status": "PASS",
+      "injected_hang_control_pass": false,
+      "first_flips_seconds": 19.040875822998714,
+      "stop": "FIRST_FLIPS",
+      "seconds": 19.097652814998582,
+      "returncode": -9,
+      "termination": "controlled_SIGKILL_after_capture",
+      "flips": 11,
+      "guest_blocks": 746840,
+      "crashes": {
+        "UNMAPPED": 0,
+        "BAD_FREE": 0,
+        "STACK_CHK": 0,
+        "HOST_BLOCK_FAULT": 0,
+        "HOST_CRASH": 0,
+        "WAIT_REG_MEM timeout": 0,
+        "VC_MOCK_VIOLATION": 0,
+        "Assertion": 0,
+        "assertion failed": 0,
+        "Segmentation fault": 0,
+        "Aborted": 0,
+        "qemu: uncaught target signal": 0
+      },
+      "guest_thread_cpu_roles": {
+        "93484": {
+          "role": "guest",
+          "slot": -1,
+          "reported_cpu": 2
+        },
+        "93500": {
+          "role": "guest",
+          "slot": 0,
+          "reported_cpu": 4
+        },
+        "93501": {
+          "role": "guest",
+          "slot": 1,
+          "reported_cpu": 3
+        },
+        "93502": {
+          "role": "guest",
+          "slot": 0,
+          "reported_cpu": 0
+        },
+        "93503": {
+          "role": "guest",
+          "slot": 1,
+          "reported_cpu": 4
+        },
+        "93504": {
+          "role": "guest",
+          "slot": 2,
+          "reported_cpu": 2
+        },
+        "93505": {
+          "role": "guest",
+          "slot": 3,
+          "reported_cpu": 1
+        },
+        "93506": {
+          "role": "guest",
+          "slot": 4,
+          "reported_cpu": 0
+        },
+        "93507": {
+          "role": "guest",
+          "slot": 5,
+          "reported_cpu": 0
+        },
+        "93508": {
+          "role": "guest",
+          "slot": 6,
+          "reported_cpu": 2
+        },
+        "93509": {
+          "role": "guest",
+          "slot": 7,
+          "reported_cpu": 0
+        },
+        "93510": {
+          "role": "guest",
+          "slot": 8,
+          "reported_cpu": 1
+        },
+        "93511": {
+          "role": "guest",
+          "slot": 9,
+          "reported_cpu": 4
+        },
+        "93512": {
+          "role": "guest",
+          "slot": 10,
+          "reported_cpu": 5
+        },
+        "93513": {
+          "role": "guest",
+          "slot": 11,
+          "reported_cpu": 4
+        },
+        "93514": {
+          "role": "guest",
+          "slot": 12,
+          "reported_cpu": 1
+        },
+        "93515": {
+          "role": "guest",
+          "slot": 13,
+          "reported_cpu": 4
+        },
+        "93516": {
+          "role": "guest",
+          "slot": 14,
+          "reported_cpu": 5
+        },
+        "93517": {
+          "role": "guest",
+          "slot": 15,
+          "reported_cpu": 5
+        },
+        "93518": {
+          "role": "guest",
+          "slot": 16,
+          "reported_cpu": 1
+        },
+        "93519": {
+          "role": "guest",
+          "slot": 17,
+          "reported_cpu": 3
+        }
+      },
+      "stacks_saved_before_termination": false,
+      "conflicting_pids": [],
+      "binary_sha256": "b7fd648df8e7151cb1cbec2482779169fc24147be4a7c957d77229e6dbd18b4b",
+      "log_sha256": "3392b99d5609947f7ac1514d562ad6b3dc07fdac075f328324f5b2a969497054",
+      "stacks_sha256": "ecb2371467b145d1d0768463fe61dcc6355b44d5660aa0173e6ca19b78e663d0",
+      "cpu_samples_sha256": "b89b664b4b5da4e4d7c4037ad1440b3178d84233af7670a9bc50fb567eb6e7cc",
+      "perturbations": 4393
+    }
+  ],
+  "diagnostic_retry": false,
+  "test_fixture": false,
+  "scope": "T324 short first-flip smoke; CPU/runtime + VC mock, not Horizon or GPU"
+}

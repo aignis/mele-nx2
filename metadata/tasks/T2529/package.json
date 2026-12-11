@@ -1,0 +1,71 @@
+{
+  "task": "T2529",
+  "status": "DELIVERED_SIZE_PASS",
+  "candidate": {
+    "local": "V:\\masseffect\\me1-sw2\\out\\t2519-ticket22\\switch\\F4-22-ticket-ME1.nro",
+    "remote": "/switch/F4-22-ticket-ME1.nro",
+    "bytes": 122691640,
+    "sha256": "792f7dfa2980e7381fae74c0a9203c2dfb58e99014b770cf04e3516679221303"
+  },
+  "diagnostic_slot": 2,
+  "diagnostic_limit": 2,
+  "review": {
+    "task": "T2526",
+    "status": "PASS",
+    "form": "Favorable exact-hash verdict relayed by orchestrator"
+  },
+  "isa": {
+    "task": "T2525",
+    "status": "PASS_INCREMENTAL_ISA_ONLY",
+    "recipe": "scripts/t2525/audit.py",
+    "recipe_sha256": "15a316e3ff555e63ec3342056bd8fdb9d8d88c8314622db06da577bbac0d1f0c",
+    "receipt_path": "out/t2525-ticket22-isa/receipt.json",
+    "receipt_sha256": "ebf035a1c7984df49ce19c94963ccbc0c4df38a997fb448ec7d4d47b83d09808",
+    "candidate": {
+      "switch.map": "8a06d4ba0c159c85bb5a5bd78a3887de0e4ffd7c268a25c2a4e26098d7952e01",
+      "switch.elf": "8c9b63c1aa81d6d7c001de60c64006f7c2fbc242014849a99ff787e4a1fdb942",
+      "switch-nx2.elf": "a877ffdee35c81f7952c22c0545e78d3f7393933b4db2c393ca6d1c5e5a87e11",
+      "F4-22-ticket-ME1.nro": "792f7dfa2980e7381fae74c0a9203c2dfb58e99014b770cf04e3516679221303"
+    },
+    "object_sha256": "5052ce5199e2c9ec1e53a36714a62909d67b18de8a755389e777ca2bf385d077",
+    "limits": [
+      "ISA only; no repeated correctness review",
+      "No QEMU/Thor/physical/performance acceptance",
+      "Inherited instructions reuse exact F4 input hashes; known F4 guarded libgcc exclusions preserved",
+      "Final backend instruction scan covers linker relaxation; not relocation target semantic review"
+    ],
+    "commit": "ad842d1a26a1cbacc7b02c6f7bdef6eeb80d69b6"
+  },
+  "prerequisite_receipt": "metadata/tasks/T2519/receipt.json",
+  "preserve": [
+    "/switch/F4-ME1.nro",
+    "/switch/133-savedata-names-ME1.nro"
+  ],
+  "archive_failed": "/switch/F4-22-coherent-ME1.nro -> /switch/old/F4-22-coherent-ME1.nro (collision-safe rename)",
+  "upload_argv": [
+    "python",
+    "tools/sw2_ftp",
+    "put",
+    "V:\\masseffect\\me1-sw2\\out\\t2519-ticket22\\switch\\F4-22-ticket-ME1.nro",
+    "/switch/F4-22-ticket-ME1.nro",
+    "--receipt",
+    "metadata/tasks/T2529/ftp.json",
+    "--archive-obsolete-me1",
+    "--keep-nro",
+    "F4-ME1.nro"
+  ],
+  "disk_free_bytes": {
+    "C": 277504958464,
+    "V": 200368193536
+  },
+  "ftp_opened": true,
+  "instructions": [
+    "Abrir F4-22-ticket-ME1.nro; comprobar primero imagen y que supera el cierre PM4 anterior. Si falla, detener prueba, conservar logs y volver a F4. Diagnostico2/2; sin nuevas variantes.",
+    "Mantener la misma configuracion de F4: Original1920x1080, relojes998/1007/3200 MHz; no cambiar overlay ni activar trazas.",
+    "Si imagen y estabilidad pasan, cargar el mismo guardado y fijar la misma vista para F4 y candidata.",
+    "Estabilizar30s y medir3 ventanas de60s por NRO; registrar FPS/SubmitFlip por segundo, dispersion y condiciones.",
+    "Conservar los runs separados por build; no atribuir solape fisico sin evidencia ni aceptar rendimiento si falla correccion."
+  ],
+  "ftp_closed": true,
+  "ftp_receipt": "metadata/tasks/T2529/ftp.json"
+}
