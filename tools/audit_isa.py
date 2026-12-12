@@ -135,7 +135,7 @@ def check_variant_flags(new, trace_mode, early_mode):
         fails.append(('flags', 'EARLY_FLIP=1 units: ' + repr(early)))
 
     async_unit = 'lift_async_present_on.o' if 'lift_async_present_on.o' in new else 'lift_async_present_off.o'
-    expected_trace = sorted([async_unit, 'lift_videoout.o', 'runtime_lift.o', 'src__video_core__texture_cache__tile_manager.cpp.o'])
+    expected_trace = sorted([async_unit, 'backend.cpp.o', 'lift_videoout.o', 'runtime_lift.o', 'src__video_core__texture_cache__tile_manager.cpp.o'])
     if trace_mode == 'on' and trace != expected_trace:
         fails.append(('flags', 'PRESENT_TRACE=1 units: ' + repr(trace) + ' expected: ' + repr(expected_trace)))
     elif trace_mode == 'off' and trace != []:
