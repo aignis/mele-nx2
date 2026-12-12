@@ -4536,6 +4536,7 @@ u64 Rasterizer::RunInOrder(void (*fn)(void*), const void* arg, u32 arg_bytes) {
 }
 
 #if defined(T8_DRAW_PIPE) && defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+namespace Vulkan {
 static u64 OcclRunInOrder(DrawPipe* draw_pipe, void (*fn)(void*), const void* arg, u32 arg_bytes) {
     if (!draw_pipe || DrawPipe::OnStageB()) {
         if (fn) {
@@ -4572,6 +4573,7 @@ static u64 OcclRunInOrder(DrawPipe* draw_pipe, void (*fn)(void*), const void* ar
     draw_pipe->Commit(payload_bytes);
     return pkt;
 }
+}  // namespace Vulkan
 #endif
 
 void Rasterizer::WaitForPipePacket(u64 pkt, u32 reason) {
