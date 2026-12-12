@@ -187,8 +187,9 @@
       "src__video_core__page_manager.cpp.o",
       "src__video_core__cache_storage.cpp.o",
       "t8_diag_switches.cpp.o",
-      "exit_hooks.cpp.o"
+      "exit_hooks.cpp.o",
+      "src__video_core__renderer_vulkan__t8_occlusion_query.cpp.o"
     ],
-    "scope": "187 source-built compile unit roles; reference archive used only to freeze role order, never as object input"
+    "scope": "188 source-built compile unit roles; reference archive used only to freeze role order, never as object input"
   }
 }

@@ -28,7 +28,7 @@ assert subprocess.check_output([windows_git,'-C',windows_worktree,'rev-parse','H
 assert not subprocess.check_output([windows_git,'-C',windows_worktree,'status','--porcelain'],text=True).strip()
 assert min(shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v'])>40*1024**3
 m=load(O/'configured-inputs.json');assert m['source_commit']==C
-units={u['name']:u for u in m['units']};assert len(units)==270
+units={u['name']:u for u in m['units']};assert len(units)==271
 checked=[];changes=[];baseline=load(R/'out/t3613/RESTORED/link-selection.json')
 old={Path(p).name:(p,h) for p,h in baseline['selected']['switch'].items()}
 for u in units.values():
@@ -47,7 +47,7 @@ for u in units.values():
  checked.append(dict(name=u['name'],object=u['object'],sha256=sha(u['object']),receipt=u['receipt'],receipt_sha256=sha(u['receipt'])))
  if u['name'] in old:changes.append(dict(name=u['name'],reference_object=old[u['name']][0],reference_sha256=old[u['name']][1],new_sha256=sha(u['object']),identical=old[u['name']][1]==sha(u['object'])))
 cfg=W/'build/noncorpus';link=load(cfg/'link.json');corpus=load(cfg/'corpus.json');providers=load(cfg/'providers.json');archive=load(O/'archive-receipt.json')
-assert not providers['pending'] and len(archive['members'])==187
+assert not providers['pending'] and len(archive['members'])==188
 assert sha(archive['archive'])==archive['sha256']
 for p,h in corpus['objects'].items():assert sha(p)==h
 for row in providers['providers'].values():assert sha(row['path'])==row['sha256']
@@ -77,7 +77,7 @@ run(['/opt/devkitpro/tools/bin/elf2nro',B/'switch-nx2.elf',nro,'--nacp='+str(O/'
 run(['python3',W/'scripts/check_nro.py',nro,B/'switch-nx2.elf'],'check_nro.log')
 for name in ['switch.elf','switch-nx2.elf','switch.map']:shutil.copyfile(B/name,O/name)
 ref=load(R/'out/t3613/RESTORED/delivery.json');assert sha(ref['nro'])==link['reference_sha256']
-save('delivery.json',dict(task=a.task,variant=m['variant'],status='PASS_LINK_CHECK_NRO_AND_ABI',source_commit=C,nro=str(nro),sha256=sha(nro),bytes=nro.stat().st_size,elf_sha256=sha(O/'switch.elf'),final_elf_sha256=sha(O/'switch-nx2.elf'),reference_sha256=ref['sha256'],reference_bytes=ref['bytes'],binary_identical=sha(nro)==ref['sha256'],byte_delta=nro.stat().st_size-ref['bytes'],compiled_units=270,frozen_corpus=466,reference_member_comparisons=len(changes),identical_reference_objects=sum(c['identical'] for c in changes),ISA='PENDING',review='PENDING',graphics='NOT_VALIDATED',FTP=False,provenance_limits='SDK boundaries retained; no global source provenance claim'))
+save('delivery.json',dict(task=a.task,variant=m['variant'],status='PASS_LINK_CHECK_NRO_AND_ABI',source_commit=C,nro=str(nro),sha256=sha(nro),bytes=nro.stat().st_size,elf_sha256=sha(O/'switch.elf'),final_elf_sha256=sha(O/'switch-nx2.elf'),reference_sha256=ref['sha256'],reference_bytes=ref['bytes'],binary_identical=sha(nro)==ref['sha256'],byte_delta=nro.stat().st_size-ref['bytes'],compiled_units=271,frozen_corpus=466,reference_member_comparisons=len(changes),identical_reference_objects=sum(c['identical'] for c in changes),ISA='PENDING',review='PENDING',graphics='NOT_VALIDATED',FTP=False,provenance_limits='SDK boundaries retained; no global source provenance claim'))
 print('PASS check_nro',sha(nro),nro.stat().st_size,flush=True)
 
 

@@ -1,4 +1,4 @@
-"""Assemble video_core solely from the 187 freshly compiled source unit roles."""
+"""Assemble video_core solely from the 188 freshly compiled source unit roles."""
 import argparse, hashlib, json, os, shutil, subprocess
 from pathlib import Path
 import object_cache
@@ -13,7 +13,7 @@ def sha(p):
 names = load(Path(__file__).with_name('archives.json'))['videocore']['members']
 manifest = load(a.manifest or a.evidence/'configured-inputs.json')
 units = {u['name']:u for u in manifest['units'] if u['source'].startswith(('renderer/', 'third_party/noncorpus/'))}
-assert len(names) == len(set(names)) == len(units) == 187 and set(names) == set(units)
+assert len(names) == len(set(names)) == len(units) == 188 and set(names) == set(units)
 b = a.build.resolve(); assert b.is_relative_to(Path('/home/icasula/me1-build'))
 stage = b/'archive-inputs'; stage.mkdir(exist_ok=True)
 selected = []
@@ -31,8 +31,8 @@ for name in names:
     selected.append(dict(member=name, source=u['source'], source_object=str(source), sha256=digest, compiled_source_commit=receipt['sources'][0]['commit'], current_snapshot_dependency_bytes_identical=True, compile_receipt=u['receipt'], receipt_sha256=sha(u['receipt'])))
 archive = b/'libvideocore-source.a'
 ar = '/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar'
-if archive.exists():
-    assert subprocess.check_output([ar, 't', str(archive)], text=True).splitlines() == names
+if archive.exists() and subprocess.check_output([ar, 't', str(archive)], text=True).splitlines() != names:
+    archive.unlink()
 subprocess.run([ar, 'rcsD', str(archive), *[str(stage/name) for name in names]], check=True)
 assert subprocess.check_output([ar, 't', str(archive)], text=True).splitlines() == names
 final = a.evidence/'libvideocore-source.a'
@@ -42,4 +42,4 @@ else: shutil.copyfile(archive, final)
 assert sha(final) == digest
 result = dict(status='PASS_SOURCE_ARCHIVE_ONLY', source_commit=manifest['source_commit'], archive=str(final), sha256=digest, members=selected, historical_object_inputs=False, control_complete=False, pending=['OunceVK', 'final link and comparison', 'check_nro and final relocated ISA'])
 (a.evidence/'archive-receipt.json').write_text(json.dumps(result, indent=2)+'\n')
-print('PASS source-only video_core archive, 187 members', digest)
+print('PASS source-only video_core archive, 188 members', digest)
