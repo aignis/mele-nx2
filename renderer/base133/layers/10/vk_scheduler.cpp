@@ -15,6 +15,13 @@ extern "C" void t33_fatal(const char*,int32_t);
 #ifdef T8_OCCLUSION_QUERY
 #include "t8_occlusion_query.h"
 #endif
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+#include <functional>
+namespace Vulkan {
+static std::function<void()> s_end_rendering_callback;
+static std::function<void(u64)> s_submit_callback;
+} // namespace Vulkan
+#endif
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2025 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -258,6 +265,10 @@ Scheduler::Scheduler(const Instance& instance)
 }
 
 Scheduler::~Scheduler() {
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    s_end_rendering_callback = {};
+    s_submit_callback = {};
+#endif
     priority_pending_ops_thread.request_stop();
     priority_pending_ops_cv.notify_all();
     priority_pending_ops_thread.join();
@@ -348,8 +359,8 @@ void Scheduler::EndRendering() {
     T577RenderEnd(*this);
     if (T487::Active()) T487::EndRender(*this);
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    if (end_rendering_callback) {
-        end_rendering_callback();
+    if (s_end_rendering_callback) {
+        s_end_rendering_callback();
     }
 #endif
 }
@@ -525,8 +536,8 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     // The submission boundary refreshed the tick above.
     PopPendingOperationsCached();
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    if (submit_callback) {
-        submit_callback(signal_value);
+    if (s_submit_callback) {
+        s_submit_callback(signal_value);
     }
 #endif
 }
@@ -723,6 +734,16 @@ void DynamicState::Commit(const Instance& instance, const vk::CommandBuffer& cmd
     }
 }
 
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+void Scheduler::SetEndRenderingCallback(std::function<void()> callback) {
+    s_end_rendering_callback = std::move(callback);
+}
+
+void Scheduler::SetSubmitCallback(std::function<void(u64)> callback) {
+    s_submit_callback = std::move(callback);
+}
+#endif
+
 } // namespace Vulkan
 
 #else
@@ -848,6 +869,10 @@ Scheduler::Scheduler(const Instance& instance)
 }
 
 Scheduler::~Scheduler() {
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    s_end_rendering_callback = {};
+    s_submit_callback = {};
+#endif
 #ifdef T8_OCCLUSION_QUERY
     T8::OcclusionQuery::Destroy(this);
 #endif
@@ -931,8 +956,8 @@ void Scheduler::EndRendering() {
 #endif
     current_cmdbuf.endRendering();
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    if (end_rendering_callback) {
-        end_rendering_callback();
+    if (s_end_rendering_callback) {
+        s_end_rendering_callback();
     }
 #endif
 }
@@ -1081,8 +1106,8 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     // Apply pending operations
     PopPendingOperations();
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    if (submit_callback) {
-        submit_callback(signal_value);
+    if (s_submit_callback) {
+        s_submit_callback(signal_value);
     }
 #endif
 }
@@ -1277,6 +1302,16 @@ void DynamicState::Commit(const Instance& instance, const vk::CommandBuffer& cmd
                                                       : vk::ImageAspectFlagBits::eNone);
     }
 }
+
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+void Scheduler::SetEndRenderingCallback(std::function<void()> callback) {
+    s_end_rendering_callback = std::move(callback);
+}
+
+void Scheduler::SetSubmitCallback(std::function<void(u64)> callback) {
+    s_submit_callback = std::move(callback);
+}
+#endif
 
 } // namespace Vulkan
 

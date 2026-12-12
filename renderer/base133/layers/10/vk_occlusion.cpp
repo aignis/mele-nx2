@@ -35,11 +35,19 @@ OcclusionCounter::OcclusionCounter(const Instance& instance_, Scheduler& schedul
         .queryCount = NumQueries,
     });
     if (result != vk::Result::eSuccess) {
+        std::fprintf(stderr, "[T8_OCCL_UPSTREAM] createQueryPoolUnique failed: %d\n",
+                     static_cast<int>(result));
         return;
     }
     pool = std::move(query_pool);
     query_flags = {};
-    device.resetQueryPool(*pool, 0, NumQueries);
+    if (VULKAN_HPP_DEFAULT_DISPATCHER.vkResetQueryPool != nullptr) {
+        device.resetQueryPool(*pool, 0, NumQueries);
+    } else {
+        std::fprintf(stderr,
+                     "[T8_OCCL_UPSTREAM] vkResetQueryPool is null, using cmdbuf.resetQueryPool fallback\n");
+        scheduler.CommandBuffer().resetQueryPool(*pool, 0, NumQueries);
+    }
     results.resize(NumQueries * 2);
     resolver = std::jthread(std::bind_front(&OcclusionCounter::ResolverThread, this));
 }

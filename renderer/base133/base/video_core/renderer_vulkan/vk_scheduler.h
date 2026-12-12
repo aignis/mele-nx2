@@ -380,13 +380,8 @@ public:
     void EndRendering();
 
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    void SetEndRenderingCallback(std::function<void()> callback) {
-        end_rendering_callback = std::move(callback);
-    }
-
-    void SetSubmitCallback(std::function<void(u64)> callback) {
-        submit_callback = std::move(callback);
-    }
+    void SetEndRenderingCallback(std::function<void()> callback);
+    void SetSubmitCallback(std::function<void(u64)> callback);
 #endif
 
     /// Returns the current render state.
@@ -491,10 +486,6 @@ private:
     u64 render_pass_gen{1};
     vk::Pipeline last_graphics_pipeline{VK_NULL_HANDLE};
     tracy::VkCtxScope* profiler_scope{};
-#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    std::function<void()> end_rendering_callback;
-    std::function<void(u64)> submit_callback;
-#endif
 };
 
 } // namespace Vulkan

@@ -23,6 +23,11 @@ extern "C" void t537_work(int);
 namespace {
 std::atomic<u64> g_t8_draws{0};
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+#include <memory>
+#include "video_core/renderer_vulkan/vk_s_occlusion->h"
+namespace Vulkan {
+static std::unique_ptr<OcclusionCounter> s_occlusion;
+} // namespace Vulkan
 constexpr u32 DbCountControl = 0xA001;
 #endif
 } // namespace
@@ -92,9 +97,6 @@ Rasterizer::Rasterizer(const Instance& instance_, Scheduler& scheduler_,
       texture_cache{instance, scheduler, liverpool_, buffer_cache, page_manager},
       liverpool{liverpool_}, memory{Core::Memory::Instance()},
       pipeline_cache{instance, scheduler, liverpool},
-#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-      occlusion{instance, scheduler, 8u},
-#endif
       submit_draw_interval{SubmitDrawConfig::Load(Common::ElfInfo::Instance().GameSerial())} {
     dirty_scanner.Bind(
         this,
@@ -120,8 +122,17 @@ Rasterizer::Rasterizer(const Instance& instance_, Scheduler& scheduler_,
     if (!EmulatorSettings.IsNullGPU()) {
         liverpool->BindRasterizer(this);
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-        scheduler.SetEndRenderingCallback([this] { occlusion.OnEndRendering(); });
-        scheduler.SetSubmitCallback([this](u64 tick) { occlusion.OnSubmit(tick); });
+        s_occlusion = std::make_unique<OcclusionCounter>(instance, scheduler, 8u);
+        scheduler.SetEndRenderingCallback([] {
+            if (s_occlusion) {
+                s_occlusion->OnEndRendering();
+            }
+        });
+        scheduler.SetSubmitCallback([](u64 tick) {
+            if (s_occlusion) {
+                s_occlusion->OnSubmit(tick);
+            }
+        });
 #endif
 #ifdef T8_DRAW_PIPE
         pipe_regs = liverpool->regs;
@@ -136,6 +147,9 @@ Rasterizer::Rasterizer(const Instance& instance_, Scheduler& scheduler_,
 }
 
 Rasterizer::~Rasterizer() {
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    s_s_occlusion->reset();
+#endif
 #ifdef T8_DRAW_PIPE
     draw_pipe.reset();
 #endif
@@ -391,7 +405,7 @@ void Rasterizer::RecordDraw(bool is_indexed, u32 index_offset, const GraphicsPip
     const auto cmdbuf = scheduler.CommandBuffer();
     scheduler.BindGraphicsPipeline(pipeline->Handle());
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    occlusion.BeforeDraw(liverpool->regs.reg_array[DbCountControl]);
+    s_occlusion->BeforeDraw(liverpool->regs.reg_array[DbCountControl]);
 #endif
 
     if (is_indexed) {
@@ -485,7 +499,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     const auto cmdbuf = scheduler.CommandBuffer();
     scheduler.BindGraphicsPipeline(pipeline->Handle());
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    occlusion.BeforeDraw(liverpool->regs.reg_array[DbCountControl]);
+    s_occlusion->BeforeDraw(liverpool->regs.reg_array[DbCountControl]);
 #endif
 
     if (is_indexed) {
@@ -579,7 +593,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     const auto cmdbuf = scheduler.CommandBuffer();
     scheduler.BindGraphicsPipeline(pipeline->Handle());
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    occlusion.BeforeDraw(liverpool->regs.reg_array[DbCountControl]);
+    s_occlusion->BeforeDraw(liverpool->regs.reg_array[DbCountControl]);
 #endif
 
     if (is_indexed) {
@@ -755,7 +769,7 @@ void Rasterizer::Finish() {
 void Rasterizer::OnSubmit() {
     T8_CP_PROF_SCOPE(Rasterizer_OnSubmit);
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    occlusion.OnFrameBoundary();
+    s_occlusion->OnFrameBoundary();
 #endif
     T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonSubmissionEnd);
     const auto& journal_counts115=T1285::counts;
@@ -787,8 +801,12 @@ void Rasterizer::OnSubmit() {
 }
 
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+bool Rasterizer::OcclusionDump(VAddr address, u32 num_dbs, u32 stride) {
+    return s_occlusion ? s_occlusion->Dump(address, num_dbs, stride) : false;
+}
+
 void Rasterizer::OnFence() {
-    occlusion.OnFence();
+    s_occlusion->OnFence();
 }
 #endif
 
@@ -2226,9 +2244,6 @@ Rasterizer::Rasterizer(const Instance& instance_, Scheduler& scheduler_,
       texture_cache{instance, scheduler, liverpool_, buffer_cache, page_manager},
       liverpool{liverpool_}, memory{Core::Memory::Instance()},
       pipeline_cache{instance, scheduler, liverpool},
-#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-      occlusion{instance, scheduler, 8u},
-#endif
       submit_draw_interval{SubmitDrawConfig::Load(Common::ElfInfo::Instance().GameSerial())} {
     dirty_scanner.Bind(
         this,
@@ -2254,8 +2269,17 @@ Rasterizer::Rasterizer(const Instance& instance_, Scheduler& scheduler_,
     if (!EmulatorSettings.IsNullGPU()) {
         liverpool->BindRasterizer(this);
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-        scheduler.SetEndRenderingCallback([this] { occlusion.OnEndRendering(); });
-        scheduler.SetSubmitCallback([this](u64 tick) { occlusion.OnSubmit(tick); });
+        s_occlusion = std::make_unique<OcclusionCounter>(instance, scheduler, 8u);
+        scheduler.SetEndRenderingCallback([] {
+            if (s_occlusion) {
+                s_occlusion->OnEndRendering();
+            }
+        });
+        scheduler.SetSubmitCallback([](u64 tick) {
+            if (s_occlusion) {
+                s_occlusion->OnSubmit(tick);
+            }
+        });
 #endif
 #ifdef T8_DRAW_PIPE
         pipe_regs = liverpool->regs;
@@ -2270,6 +2294,9 @@ Rasterizer::Rasterizer(const Instance& instance_, Scheduler& scheduler_,
 }
 
 Rasterizer::~Rasterizer() {
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    s_s_occlusion->reset();
+#endif
 #ifdef T8_DRAW_PIPE
     draw_pipe.reset();
 #endif
@@ -2521,7 +2548,7 @@ void Rasterizer::RecordDraw(bool is_indexed, u32 index_offset, const GraphicsPip
     const auto cmdbuf = scheduler.CommandBuffer();
     scheduler.BindGraphicsPipeline(pipeline->Handle());
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    occlusion.BeforeDraw(liverpool->regs.reg_array[DbCountControl]);
+    s_occlusion->BeforeDraw(liverpool->regs.reg_array[DbCountControl]);
 #endif
 
     if (is_indexed) {
@@ -2608,7 +2635,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     const auto cmdbuf = scheduler.CommandBuffer();
     scheduler.BindGraphicsPipeline(pipeline->Handle());
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    occlusion.BeforeDraw(liverpool->regs.reg_array[DbCountControl]);
+    s_occlusion->BeforeDraw(liverpool->regs.reg_array[DbCountControl]);
 #endif
 
     if (is_indexed) {
@@ -2696,7 +2723,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     const auto cmdbuf = scheduler.CommandBuffer();
     scheduler.BindGraphicsPipeline(pipeline->Handle());
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    occlusion.BeforeDraw(liverpool->regs.reg_array[DbCountControl]);
+    s_occlusion->BeforeDraw(liverpool->regs.reg_array[DbCountControl]);
 #endif
 
     if (is_indexed) {
@@ -2862,7 +2889,7 @@ void Rasterizer::Finish() {
 void Rasterizer::OnSubmit() {
     T8_CP_PROF_SCOPE(Rasterizer_OnSubmit);
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    occlusion.OnFrameBoundary();
+    s_occlusion->OnFrameBoundary();
 #endif
     T8_DRAIN_DRAW_PIPE(DrawPipe::ReasonSubmissionEnd);
     const auto& journal_counts115=T1285::counts;
@@ -2894,8 +2921,12 @@ void Rasterizer::OnSubmit() {
 }
 
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+bool Rasterizer::OcclusionDump(VAddr address, u32 num_dbs, u32 stride) {
+    return s_occlusion ? s_occlusion->Dump(address, num_dbs, stride) : false;
+}
+
 void Rasterizer::OnFence() {
-    occlusion.OnFence();
+    s_occlusion->OnFence();
 }
 #endif
 

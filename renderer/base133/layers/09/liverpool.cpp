@@ -10,6 +10,13 @@
 #endif
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
 #include <bit>
+namespace {
+struct PipeStatControl {
+    u32 instance_mask{};
+    u32 num_dbs{};
+    u32 stride{};
+} s_pipe_stat_control{};
+} // namespace
 #endif
 #ifdef T8_DRAIN_TEST
 #include <chrono>
@@ -946,11 +953,11 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     const u32 dw2 = dwords[2];
                     const u32 stride_enum = (dw2 >> 9) & 0x3;
                     static constexpr std::array<u32, 4> Strides = {4, 8, 16, 32};
-                    pipe_stat_control.stride = Strides[stride_enum];
-                    pipe_stat_control.instance_mask = (dw2 >> 11) & 0x1fffff;
-                    pipe_stat_control.num_dbs = std::popcount(pipe_stat_control.instance_mask);
-                    if (pipe_stat_control.num_dbs == 0) {
-                        pipe_stat_control.num_dbs = num_counter_pairs;
+                    s_pipe_stat_control.stride = Strides[stride_enum];
+                    s_pipe_stat_control.instance_mask = (dw2 >> 11) & 0x1fffff;
+                    s_pipe_stat_control.num_dbs = std::popcount(s_pipe_stat_control.instance_mask);
+                    if (s_pipe_stat_control.num_dbs == 0) {
+                        s_pipe_stat_control.num_dbs = num_counter_pairs;
                     }
                 } else if ((event->event_type.Value() == EventType::PixelPipeStatDump ||
                             event->event_type.Value() == EventType::ZpassDone ||
@@ -959,8 +966,8 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     const auto* dwords = reinterpret_cast<const u32*>(header);
                     const VAddr addr = (u64(dwords[3]) << 32u) | u64(dwords[2]);
                     const u32 num_dbs =
-                        pipe_stat_control.num_dbs ? pipe_stat_control.num_dbs : num_counter_pairs;
-                    const u32 stride = pipe_stat_control.stride ? pipe_stat_control.stride : 16;
+                        s_pipe_stat_control.num_dbs ? s_pipe_stat_control.num_dbs : num_counter_pairs;
+                    const u32 stride = s_pipe_stat_control.stride ? s_pipe_stat_control.stride : 16;
                     const u32 total_bytes = num_dbs * stride;
                     if (rasterizer) {
                         rasterizer->InvalidateMemory(addr, total_bytes);
@@ -2759,11 +2766,11 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     const u32 dw2 = dwords[2];
                     const u32 stride_enum = (dw2 >> 9) & 0x3;
                     static constexpr std::array<u32, 4> Strides = {4, 8, 16, 32};
-                    pipe_stat_control.stride = Strides[stride_enum];
-                    pipe_stat_control.instance_mask = (dw2 >> 11) & 0x1fffff;
-                    pipe_stat_control.num_dbs = std::popcount(pipe_stat_control.instance_mask);
-                    if (pipe_stat_control.num_dbs == 0) {
-                        pipe_stat_control.num_dbs = num_counter_pairs;
+                    s_pipe_stat_control.stride = Strides[stride_enum];
+                    s_pipe_stat_control.instance_mask = (dw2 >> 11) & 0x1fffff;
+                    s_pipe_stat_control.num_dbs = std::popcount(s_pipe_stat_control.instance_mask);
+                    if (s_pipe_stat_control.num_dbs == 0) {
+                        s_pipe_stat_control.num_dbs = num_counter_pairs;
                     }
                 } else if ((event->event_type.Value() == EventType::PixelPipeStatDump ||
                             event->event_type.Value() == EventType::ZpassDone ||
@@ -2772,8 +2779,8 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     const auto* dwords = reinterpret_cast<const u32*>(header);
                     const VAddr addr = (u64(dwords[3]) << 32u) | u64(dwords[2]);
                     const u32 num_dbs =
-                        pipe_stat_control.num_dbs ? pipe_stat_control.num_dbs : num_counter_pairs;
-                    const u32 stride = pipe_stat_control.stride ? pipe_stat_control.stride : 16;
+                        s_pipe_stat_control.num_dbs ? s_pipe_stat_control.num_dbs : num_counter_pairs;
+                    const u32 stride = s_pipe_stat_control.stride ? s_pipe_stat_control.stride : 16;
                     const u32 total_bytes = num_dbs * stride;
                     if (rasterizer) {
                         rasterizer->InvalidateMemory(addr, total_bytes);

@@ -297,13 +297,6 @@ private:
     VAddr indirect_args_addr{};
     u32 num_counter_pairs{};
     u64 pixel_counter{};
-#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
-    struct PipeStatControl {
-        u32 instance_mask{};
-        u32 num_dbs{};
-        u32 stride{};
-    } pipe_stat_control{};
-#endif
 
     struct ConstantEngine {
         void Reset() {
