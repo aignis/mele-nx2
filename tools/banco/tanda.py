@@ -708,6 +708,8 @@ def _extract_active_run_hang_reason(filename: str, text: str) -> str | None:
             continue
         if "WATCHDOG_DUMP" in line:
             match = re.search(r"reason=([^\s]+)", line)
+            if match and match.group(1) == "boot_no_scene_ready_90s":
+                continue
             return f"WATCHDOG_DUMP reason={match.group(1)}" if match else "WATCHDOG_DUMP"
         if "event=heartbeat_stop" in line or line == "heartbeat_stop" or " heartbeat_stop" in line:
             return "heartbeat_stop"

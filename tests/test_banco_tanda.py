@@ -1378,6 +1378,21 @@ class TestBancoTanda(unittest.TestCase):
                     self.assertEqual(meta_saved["cold_vkpc_status"], "COLD_CACHE_MISMATCH")
                     self.assertEqual(meta_saved["cold_vkpc_checks"][0]["status"], "COLD_CACHE_MISMATCH")
 
+    def test_extract_active_run_hang_reason_ignores_boot_no_scene_ready_90s(self) -> None:
+        self.assertIsNone(
+            tanda._extract_active_run_hang_reason(
+                "me1.log",
+                "WATCHDOG_DUMP reason=boot_no_scene_ready_90s frame=123\n",
+            )
+        )
+        self.assertEqual(
+            tanda._extract_active_run_hang_reason(
+                "me1.log",
+                "WATCHDOG_DUMP reason=no_present_10s frame=456\n",
+            ),
+            "WATCHDOG_DUMP reason=no_present_10s",
+        )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
