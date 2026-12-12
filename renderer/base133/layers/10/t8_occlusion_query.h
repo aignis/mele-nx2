@@ -19,12 +19,15 @@ struct Stats {
     u64 synth = 0;
     u64 zero = 0;
     u64 end_prevalid = 0;
+    u64 timeout = 0;
 };
 
 void Init(const Vulkan::Scheduler* scheduler, const Vulkan::Instance& instance);
 void Destroy(Vulkan::Scheduler* scheduler);
 void OnNewCommandBuffer(Vulkan::Scheduler& scheduler);
 void PollCompleted(Vulkan::Scheduler& scheduler);
+bool HasPending(const Vulkan::Scheduler& scheduler);
+bool HasPendingInCurrentTick(const Vulkan::Scheduler& scheduler);
 void BeginQuery(Vulkan::Scheduler& scheduler);
 void OnBeginRendering(Vulkan::Scheduler& scheduler);
 void EndQuery(Vulkan::Scheduler& scheduler, u64* guest_addr);

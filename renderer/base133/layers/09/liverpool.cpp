@@ -4,7 +4,8 @@
 #include "t2736_hooks.h"
 #include "candidate115.h"
 #include "t8_cp_scope_prof.h"
-#ifdef T8_OCCLUSION_QUERY
+#if defined(T8_OCCLUSION_QUERY) && T8_OCCLUSION_QUERY
+#include <chrono>
 #include "../10/t8_occlusion_query.h"
 #endif
 #ifdef T8_DRAIN_TEST
@@ -161,8 +162,35 @@ void Liverpool::Process(std::stop_token stoken) {
     while (!stoken.stop_requested()) {
         {
             std::unique_lock lk{submit_mutex};
+#if defined(T8_OCCLUSION_QUERY) && T8_OCCLUSION_QUERY
+            while (!stoken.stop_requested() && !(num_commands || num_submits || submit_done)) {
+                if (rasterizer && T8::OcclusionQuery::HasPending(rasterizer->GetScheduler())) {
+                    lk.unlock();
+                    auto& sched = rasterizer->GetScheduler();
+                    if (T8::OcclusionQuery::HasPendingInCurrentTick(sched)) {
+                        rasterizer->Flush();
+                    }
+                    T8::OcclusionQuery::PollCompleted(sched);
+                    lk.lock();
+                    if (stoken.stop_requested() || num_commands || num_submits || submit_done) {
+                        break;
+                    }
+                    if (T8::OcclusionQuery::HasPending(sched)) {
+                        submit_cv.wait_for(lk, std::chrono::milliseconds(5), [this, &stoken] {
+                            return num_commands || num_submits || submit_done ||
+                                   stoken.stop_requested();
+                        });
+                    }
+                } else {
+                    Common::CondvarWait(
+                        submit_cv, lk, stoken,
+                        [this] { return num_commands || num_submits || submit_done; });
+                }
+            }
+#else
             Common::CondvarWait(submit_cv, lk, stoken,
                                 [this] { return num_commands || num_submits || submit_done; });
+#endif
             if (!stoken.stop_requested()) cp_processing = true;
         }
         if (stoken.stop_requested()) {
@@ -178,6 +206,11 @@ void Liverpool::Process(std::stop_token stoken) {
             if (num_commands.load(std::memory_order_relaxed) != 0) [[unlikely]] {
                 ProcessCommands();
             }
+#if defined(T8_OCCLUSION_QUERY) && T8_OCCLUSION_QUERY
+            if (rasterizer) {
+                T8::OcclusionQuery::PollCompleted(rasterizer->GetScheduler());
+            }
+#endif
             if (num_submits.load(std::memory_order_acquire) == 0) {
                 continue;
             }
@@ -1911,8 +1944,35 @@ void Liverpool::Process(std::stop_token stoken) {
     while (!stoken.stop_requested()) {
         {
             std::unique_lock lk{submit_mutex};
+#if defined(T8_OCCLUSION_QUERY) && T8_OCCLUSION_QUERY
+            while (!stoken.stop_requested() && !(num_commands || num_submits || submit_done)) {
+                if (rasterizer && T8::OcclusionQuery::HasPending(rasterizer->GetScheduler())) {
+                    lk.unlock();
+                    auto& sched = rasterizer->GetScheduler();
+                    if (T8::OcclusionQuery::HasPendingInCurrentTick(sched)) {
+                        rasterizer->Flush();
+                    }
+                    T8::OcclusionQuery::PollCompleted(sched);
+                    lk.lock();
+                    if (stoken.stop_requested() || num_commands || num_submits || submit_done) {
+                        break;
+                    }
+                    if (T8::OcclusionQuery::HasPending(sched)) {
+                        submit_cv.wait_for(lk, std::chrono::milliseconds(5), [this, &stoken] {
+                            return num_commands || num_submits || submit_done ||
+                                   stoken.stop_requested();
+                        });
+                    }
+                } else {
+                    Common::CondvarWait(
+                        submit_cv, lk, stoken,
+                        [this] { return num_commands || num_submits || submit_done; });
+                }
+            }
+#else
             Common::CondvarWait(submit_cv, lk, stoken,
                                 [this] { return num_commands || num_submits || submit_done; });
+#endif
             if (!stoken.stop_requested()) cp_processing = true;
         }
         if (stoken.stop_requested()) {
@@ -1928,6 +1988,11 @@ void Liverpool::Process(std::stop_token stoken) {
             if (num_commands.load(std::memory_order_relaxed) != 0) [[unlikely]] {
                 ProcessCommands();
             }
+#if defined(T8_OCCLUSION_QUERY) && T8_OCCLUSION_QUERY
+            if (rasterizer) {
+                T8::OcclusionQuery::PollCompleted(rasterizer->GetScheduler());
+            }
+#endif
             if (num_submits.load(std::memory_order_acquire) == 0) {
                 continue;
             }

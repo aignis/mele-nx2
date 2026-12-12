@@ -798,14 +798,15 @@ extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait
     const auto os = T8::OcclusionQuery::TakeStats();
     on = std::snprintf(
         oline, sizeof(oline),
-        "OCCL_STATS frames=%llu draws=%llu draws/f=%.1f occl_issued=%llu occl_real=%llu occl_synth=%llu occl_zero=%llu occl_end_prevalid=%llu\n",
+        "OCCL_STATS frames=%llu draws=%llu draws/f=%.1f occl_issued=%llu occl_real=%llu occl_synth=%llu occl_zero=%llu occl_end_prevalid=%llu occl_timeout=%llu\n",
         static_cast<unsigned long long>(t8_occl_frames),
         static_cast<unsigned long long>(draws), draws_f,
         static_cast<unsigned long long>(os.issued),
         static_cast<unsigned long long>(os.real),
         static_cast<unsigned long long>(os.synth),
         static_cast<unsigned long long>(os.zero),
-        static_cast<unsigned long long>(os.end_prevalid));
+        static_cast<unsigned long long>(os.end_prevalid),
+        static_cast<unsigned long long>(os.timeout));
 #else
     on = std::snprintf(
         oline, sizeof(oline),

@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <mutex>
 #include <unordered_map>
 
@@ -31,6 +32,7 @@ struct Slot {
     SlotState state = SlotState::NeedsReset;
     u64 tick = 0;
     u64* guest_addr = nullptr;
+    std::chrono::steady_clock::time_point pending_since{};
 };
 
 struct QueryRing {
@@ -51,6 +53,7 @@ std::atomic<u64> g_occl_real{0};
 std::atomic<u64> g_occl_synth{0};
 std::atomic<u64> g_occl_zero{0};
 std::atomic<u64> g_occl_end_prevalid{0};
+std::atomic<u64> g_occl_timeout{0};
 
 void WriteSyntheticVisible(QueryRing& ring, u64* guest_addr) {
     if (!guest_addr) {
@@ -66,29 +69,42 @@ void PollCompletedLocked(QueryRing& ring, Vulkan::Scheduler& scheduler) {
         return;
     }
     auto* sem = scheduler.GetMasterSemaphore();
+    const auto now = std::chrono::steady_clock::now();
     for (u32 i = 0; i < Slots; ++i) {
         auto& slot = ring.slots[i];
-        if (slot.state != SlotState::Pending || !slot.tick || !sem->IsFree(slot.tick)) {
+        if (slot.state != SlotState::Pending || !slot.tick) {
             continue;
         }
-        u64 samples = 0;
-        // Non-blocking poll: unavailable queries retain their slot until a later poll.
-        const VkResult result = VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(
-            ring.device, ring.pool, i, 1, sizeof(samples), &samples, sizeof(u64),
-            VK_QUERY_RESULT_64_BIT);
-        if (result != VK_SUCCESS) {
-            continue;
-        }
-        if (slot.guest_addr) {
-            *slot.guest_addr = samples | OcclusionCounterValidMask;
-            g_occl_real.fetch_add(1, std::memory_order_relaxed);
-            if (samples == 0) {
-                g_occl_zero.fetch_add(1, std::memory_order_relaxed);
+        if (sem->IsFree(slot.tick)) {
+            u64 samples = 0;
+            // Non-blocking poll: unavailable queries retain their slot until a later poll.
+            const VkResult result = VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(
+                ring.device, ring.pool, i, 1, sizeof(samples), &samples, sizeof(u64),
+                VK_QUERY_RESULT_64_BIT);
+            if (result == VK_SUCCESS) {
+                if (slot.guest_addr) {
+                    *slot.guest_addr = samples | OcclusionCounterValidMask;
+                    g_occl_real.fetch_add(1, std::memory_order_relaxed);
+                    if (samples == 0) {
+                        g_occl_zero.fetch_add(1, std::memory_order_relaxed);
+                    }
+                }
+                slot.guest_addr = nullptr;
+                slot.tick = 0;
+                slot.pending_since = {};
+                slot.state = SlotState::NeedsReset;
+                continue;
             }
         }
-        slot.guest_addr = nullptr;
-        slot.tick = 0;
-        slot.state = SlotState::NeedsReset;
+        if (slot.pending_since.time_since_epoch().count() != 0 &&
+            now - slot.pending_since > std::chrono::milliseconds(200)) {
+            WriteSyntheticVisible(ring, slot.guest_addr);
+            g_occl_timeout.fetch_add(1, std::memory_order_relaxed);
+            slot.guest_addr = nullptr;
+            slot.tick = 0;
+            slot.pending_since = {};
+            slot.state = SlotState::NeedsReset;
+        }
     }
 }
 
@@ -203,6 +219,35 @@ void PollCompleted(Vulkan::Scheduler& scheduler) {
     PollCompletedLocked(it->second, scheduler);
 }
 
+bool HasPending(const Vulkan::Scheduler& scheduler) {
+    std::lock_guard lock(g_mutex);
+    auto it = g_rings.find(&scheduler);
+    if (it == g_rings.end() || !it->second.pool) {
+        return false;
+    }
+    for (const auto& slot : it->second.slots) {
+        if (slot.state == SlotState::Pending) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool HasPendingInCurrentTick(const Vulkan::Scheduler& scheduler) {
+    std::lock_guard lock(g_mutex);
+    auto it = g_rings.find(&scheduler);
+    if (it == g_rings.end() || !it->second.pool) {
+        return false;
+    }
+    const u64 current_tick = scheduler.CurrentTick();
+    for (const auto& slot : it->second.slots) {
+        if (slot.state == SlotState::Pending && slot.tick == current_tick) {
+            return true;
+        }
+    }
+    return false;
+}
+
 void StartQueryLocked(QueryRing& ring, Vulkan::Scheduler& scheduler) {
     if (!ring.pool) {
         ring.active_slot = -1;
@@ -287,6 +332,7 @@ void EndQuery(Vulkan::Scheduler& scheduler, u64* guest_addr) {
             auto& slot = ring.slots[idx];
             slot.tick = scheduler.CurrentTick();
             slot.guest_addr = guest_addr;
+            slot.pending_since = std::chrono::steady_clock::now();
             slot.state = guest_addr ? SlotState::Pending : SlotState::NeedsReset;
         } else {
             auto& slot = ring.slots[idx];
@@ -304,6 +350,7 @@ void EndQuery(Vulkan::Scheduler& scheduler, u64* guest_addr) {
         const u32 idx = static_cast<u32>(ring.closed_slot);
         auto& slot = ring.slots[idx];
         slot.guest_addr = guest_addr;
+        slot.pending_since = std::chrono::steady_clock::now();
         slot.state = (ring.pool && guest_addr) ? SlotState::Pending : SlotState::NeedsReset;
         ring.closed_slot = -1;
         return;
@@ -329,6 +376,7 @@ Stats TakeStats() {
     s.synth = g_occl_synth.exchange(0, std::memory_order_relaxed);
     s.zero = g_occl_zero.exchange(0, std::memory_order_relaxed);
     s.end_prevalid = g_occl_end_prevalid.exchange(0, std::memory_order_relaxed);
+    s.timeout = g_occl_timeout.exchange(0, std::memory_order_relaxed);
     return s;
 }
 
