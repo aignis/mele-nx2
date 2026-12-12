@@ -60,6 +60,7 @@ REMOTE_ESTADO = f"{REMOTE_TANDA_DIR}/estado.txt"
 REMOTE_RESUMEN = f"{REMOTE_TANDA_DIR}/resumen.txt"
 REMOTE_GO_FLAG = f"{REMOTE_TANDA_DIR}/go.flag"
 REMOTE_AUTO_FLAG = f"{REMOTE_TANDA_DIR}/auto.flag"
+REMOTE_WALK_FLAG = "/switch/me1-walk.enable"
 REMOTE_SHADER_CACHE_ROOT = "/me1/t8-cache"
 FATAL_HANG_GRACE_S = 15.0
 EARLY_HANG_GRACE_S = 20.0          # margen corto tras WATCHDOG_DUMP/crash_report
@@ -563,6 +564,30 @@ def _set_auto_flag(
         print(f"Aviso: no se pudo retirar {REMOTE_AUTO_FLAG}: {exc}", file=sys.stderr)
 
 
+def _set_walk_flag(
+    enabled: bool,
+    *,
+    host: str,
+    port: int,
+    timeout: float,
+) -> None:
+    """Crea o retira /switch/me1-walk.enable en la consola para activar el paseo en un run."""
+    sw2 = load_sw2_ftp()
+    if enabled:
+        with sw2.ftp_connect(host, port, timeout) as ftp:
+            plugin_ctl._ensure_remote_dir(ftp, "/switch")
+            ftp.storbinary(f"STOR {REMOTE_WALK_FLAG}", io.BytesIO(b"1\n"))
+        print(f"me1-walk.enable creado en {REMOTE_WALK_FLAG}")
+        return
+
+    try:
+        with sw2.ftp_connect(host, port, timeout) as ftp:
+            plugin_ctl._delete_if_exists(ftp, REMOTE_WALK_FLAG)
+        print(f"me1-walk.enable retirado de {REMOTE_WALK_FLAG}")
+    except (ftplib.Error, OSError, EOFError) as exc:
+        print(f"Aviso: no se pudo retirar {REMOTE_WALK_FLAG}: {exc}", file=sys.stderr)
+
+
 def preparar(
     tanda_name: str,
     specs: list[NroSpec],
@@ -577,10 +602,12 @@ def preparar(
     backup_save: bool = True,
     restore_save: bool = False,
     cold_vkpc_runs: list[int] | set[int] | tuple[int, ...] | None = None,
+    walk_runs: list[int] | set[int] | tuple[int, ...] | None = None,
 ) -> dict:
     """Respalda savedata, valida guardia batch.json, verifica/sube NROs, lista.txt, estado/resumen y go.flag."""
     validate_batch_compatibility(specs)
     cold_runs = sorted(set(cold_vkpc_runs or ()))
+    walk_list = sorted(set(walk_runs or ()))
     if cold_runs:
         _verify_cold_vkpc_source(host, port, timeout)
     sw2 = load_sw2_ftp()
@@ -614,7 +641,7 @@ def preparar(
             host, port, timeout,
         )
 
-    defer_per_run = send_go_flag and ((restore_save and save_backup.get("status") == "ok") or bool(cold_runs))
+    defer_per_run = send_go_flag and ((restore_save and save_backup.get("status") == "ok") or bool(cold_runs) or bool(walk_list))
     if not defer_per_run:
         _upload_tanda_run_files(tmp_dir, lista_lines, tanda_name, host, port, timeout, send_go_flag)
 
@@ -626,6 +653,7 @@ def preparar(
         "go_flag": send_go_flag,
         "restore_save": bool(restore_save),
         "cold_vkpc_runs": cold_runs,
+        "walk_runs": walk_list,
         "savedata_backup": save_backup,
         "lista": lista_lines,
         "pre_sessions": pre_sessions,
@@ -1270,8 +1298,8 @@ def esperar(
         time.sleep(max(0.0, sleep_s))
 
 
-def parse_cold_vkpc_runs(raw: str | None) -> list[int]:
-    """Parsea indices 1-based separados por coma para --cold-vkpc-runs (ej. '3,4')."""
+def _parse_run_indices(raw: str | None, flag_name: str) -> list[int]:
+    """Parsea indices 1-based separados por coma (ej. '3,4')."""
     if raw is None or not str(raw).strip():
         return []
     out: list[int] = []
@@ -1279,17 +1307,27 @@ def parse_cold_vkpc_runs(raw: str | None) -> list[int]:
     for part in str(raw).split(","):
         tok = part.strip()
         if not tok:
-            raise ValueError(f"--cold-vkpc-runs invalido (elemento vacio): {raw!r}")
+            raise ValueError(f"{flag_name} invalido (elemento vacio): {raw!r}")
         try:
             idx = int(tok)
         except ValueError as exc:
-            raise ValueError(f"--cold-vkpc-runs invalido (no entero {tok!r}): {raw!r}") from exc
+            raise ValueError(f"{flag_name} invalido (no entero {tok!r}): {raw!r}") from exc
         if idx < 1:
-            raise ValueError(f"--cold-vkpc-runs requiere indices >= 1 (recibido {idx})")
+            raise ValueError(f"{flag_name} requiere indices >= 1 (recibido {idx})")
         if idx not in seen:
             seen.add(idx)
             out.append(idx)
     return out
+
+
+def parse_cold_vkpc_runs(raw: str | None) -> list[int]:
+    """Parsea indices 1-based separados por coma para --cold-vkpc-runs (ej. '3,4')."""
+    return _parse_run_indices(raw, "--cold-vkpc-runs")
+
+
+def parse_walk_runs(raw: str | None) -> list[int]:
+    """Parsea indices 1-based separados por coma para --walk-runs (ej. '3,4')."""
+    return _parse_run_indices(raw, "--walk-runs")
 
 
 def _find_remote_vkpc_files(
@@ -1464,6 +1502,7 @@ def ejecutar_con_restore(
     max_recover_time_s: float = DEFAULT_MAX_RECOVER_TIME_S,
     restore_save: bool = True,
     cold_vkpc_runs: list[int] | set[int] | tuple[int, ...] | None = None,
+    walk_runs: list[int] | set[int] | tuple[int, ...] | None = None,
 ) -> dict:
     """Restaura savedata antes de cada run y lanza cada entrada de lista.txt por separado."""
     do_restore_save = restore_save and meta.get("savedata_backup", {}).get("status") == "ok"
@@ -1482,6 +1521,9 @@ def ejecutar_con_restore(
     if cold_set:
         _verify_cold_vkpc_source(host, port, timeout)
         meta["cold_vkpc_runs"] = sorted(cold_set)
+    walk_set = set(walk_runs or meta.get("walk_runs") or ())
+    if walk_set:
+        meta["walk_runs"] = sorted(walk_set)
     tanda_tag = _sanitize_archive_tag(meta["tanda"])
     vkpc_records: list[dict] = []
     vkpc_stashed = False
@@ -1502,6 +1544,7 @@ def ejecutar_con_restore(
                 active_cold_idx = None
             if do_restore_save and backup_dir is not None:
                 restore_savedata(backup_dir, host, port, timeout)
+            _set_walk_flag(idx in walk_set, host=host, port=port, timeout=timeout)
             _upload_tanda_run_files(
                 tmp_dir,
                 [line],
@@ -2529,6 +2572,7 @@ def verify_cold_vkpc_runs(base_dir: Path, meta: dict | None) -> dict:
 
     return {
         "cold_vkpc_runs": cold_runs,
+        "walk_runs": walk_list,
         "status": overall_status,
         "mismatch": mismatch,
         "checks": checks,
@@ -2683,6 +2727,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--recover-seq", default=plugin_ctl.DEFAULT_RECOVER_SEQ, help=f"Secuencia para --use-plugin-recover (defecto: {plugin_ctl.DEFAULT_RECOVER_SEQ})")
     p.add_argument("--archivar", action="store_true", help="Archiva runs recogidos via sw2_ftp archive-batch + rmd-empty")
     p.add_argument("--cold-vkpc-runs", default=None, help="Indices de run 1-based con cache vkpc.bin en frio (ej. 3,4)")
+    p.add_argument("--walk-runs", default=None, help="Indices de run 1-based con paseo activado via /switch/me1-walk.enable (ej. 3,4)")
     p.add_argument("--out-root", type=Path, default=REPO_ROOT / "out" / "banco", help="Raiz de salida (defecto: out/banco)")
     return p
 
@@ -2728,6 +2773,7 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = args.out_root / args.tanda
     restore_save = not args.no_restore_save
     cold_vkpc_runs = parse_cold_vkpc_runs(args.cold_vkpc_runs)
+    walk_runs = parse_walk_runs(args.walk_runs)
 
     auto_flag_active = bool(args.use_plugin_recover)
 
@@ -2754,8 +2800,9 @@ def main(argv: list[str] | None = None) -> int:
             backup_save=not args.sin_backup_save,
             restore_save=restore_save,
             cold_vkpc_runs=cold_vkpc_runs,
+            walk_runs=walk_runs,
         )
-        if not args.no_go_flag and ((restore_save and meta["savedata_backup"].get("status") == "ok") or bool(cold_vkpc_runs)):
+        if not args.no_go_flag and ((restore_save and meta["savedata_backup"].get("status") == "ok") or bool(cold_vkpc_runs) or bool(walk_runs)):
             wait_res = ejecutar_con_restore(
                 meta=meta,
                 specs=specs,
@@ -2770,8 +2817,11 @@ def main(argv: list[str] | None = None) -> int:
                 recover_seq=args.recover_seq,
                 restore_save=restore_save,
                 cold_vkpc_runs=cold_vkpc_runs,
+                walk_runs=walk_runs,
             )
         else:
+            if not args.no_go_flag:
+                _set_walk_flag(False, host=args.host, port=args.port, timeout=args.timeout)
             wait_res = esperar(
                 meta=meta,
                 specs=specs,
@@ -2818,6 +2868,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         return rc
     finally:
+        _set_walk_flag(False, host=args.host, port=args.port, timeout=args.timeout)
         if auto_flag_active:
             _set_auto_flag(
                 False,
