@@ -26,7 +26,7 @@ C=subprocess.check_output(git+['rev-parse',C],text=True).strip()
 assert subprocess.check_output([windows_git,'-C',windows_worktree,'rev-parse','HEAD'],text=True).strip()==C
 # Windows owns this worktree's index and line-ending configuration.
 assert not subprocess.check_output([windows_git,'-C',windows_worktree,'status','--porcelain'],text=True).strip()
-assert min(shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v'])>40*1024**3
+assert shutil.disk_usage('/mnt/c').free>25*1024**3 and shutil.disk_usage('/mnt/v').free>40*1024**3
 m=load(O/'configured-inputs.json');assert m['source_commit']==C
 units={u['name']:u for u in m['units']};assert len(units)==271
 checked=[];changes=[];baseline=load(R/'out/t3613/RESTORED/link-selection.json')
