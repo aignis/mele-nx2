@@ -164,6 +164,7 @@ class NroVerdict:
     imagen: str
     needs_review: bool
     capturas: str = "SIN_CAPTURAS"
+    cold_cache: str | None = None
 
 
 def read_nro_build_id(nro_path: Path) -> str:
@@ -579,6 +580,9 @@ def preparar(
 ) -> dict:
     """Respalda savedata, valida guardia batch.json, verifica/sube NROs, lista.txt, estado/resumen y go.flag."""
     validate_batch_compatibility(specs)
+    cold_runs = sorted(set(cold_vkpc_runs or ()))
+    if cold_runs:
+        _verify_cold_vkpc_source(host, port, timeout)
     sw2 = load_sw2_ftp()
     lista_lines = build_lista_lines(specs, modo, reps, max_nros=max_nros)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -610,7 +614,6 @@ def preparar(
             host, port, timeout,
         )
 
-    cold_runs = sorted(set(cold_vkpc_runs or ()))
     defer_per_run = send_go_flag and ((restore_save and save_backup.get("status") == "ok") or bool(cold_runs))
     if not defer_per_run:
         _upload_tanda_run_files(tmp_dir, lista_lines, tanda_name, host, port, timeout, send_go_flag)
@@ -1329,31 +1332,61 @@ def _ftp_rename_no_overwrite(sw2, ftp: ftplib.FTP, src: str, dst: str) -> None:
     ftp.rename(posixpath.basename(src), dst)
 
 
+def _cold_vkpc_orig_dir(tanda_tag: str) -> str:
+    return f"{REMOTE_SHADER_CACHE_ROOT}.orig-{tanda_tag}"
+
+
+def _verify_cold_vkpc_source(host: str, port: int, timeout: float) -> list[tuple[str, int]]:
+    """Verifica antes de correr que existe /me1/t8-cache con algun vkpc.bin."""
+    sw2 = load_sw2_ftp()
+    with sw2.ftp_connect(host, port, timeout) as ftp:
+        try:
+            sw2.directory_entries(ftp, REMOTE_SHADER_CACHE_ROOT)
+        except ftplib.error_perm as exc:
+            raise RuntimeError(
+                f"Cold VKPC: no existe la carpeta {REMOTE_SHADER_CACHE_ROOT} en la consola ({exc})"
+            ) from exc
+        found = _find_remote_vkpc_files(sw2, ftp, REMOTE_SHADER_CACHE_ROOT)
+    valid = [(path, int(size)) for path, size in found if size is not None]
+    if not valid:
+        raise RuntimeError(
+            f"Cold VKPC: {REMOTE_SHADER_CACHE_ROOT} no contiene ningun vkpc.bin; abortando."
+        )
+    return valid
+
+
 def _cold_vkpc_stash_orig(
     host: str,
     port: int,
     timeout: float,
     tanda_tag: str,
 ) -> list[dict]:
-    """Localiza vkpc.bin bajo /me1/t8-cache/, guarda tamano y renombra a vkpc.bin.orig-<tanda>."""
+    """Verifica vkpc.bin en /me1/t8-cache, guarda tamanos y aparta la carpeta a /me1/t8-cache.orig-<tanda>."""
     sw2 = load_sw2_ftp()
     records: list[dict] = []
+    orig_dir = _cold_vkpc_orig_dir(tanda_tag)
     with sw2.ftp_connect(host, port, timeout) as ftp:
+        try:
+            sw2.directory_entries(ftp, REMOTE_SHADER_CACHE_ROOT)
+        except ftplib.error_perm as exc:
+            raise RuntimeError(
+                f"Cold VKPC: no existe la carpeta {REMOTE_SHADER_CACHE_ROOT} en la consola ({exc})"
+            ) from exc
         found = _find_remote_vkpc_files(sw2, ftp, REMOTE_SHADER_CACHE_ROOT)
         for remote_path, size in found:
             orig_size = size if size is not None else sw2.ftp_size(ftp, remote_path)
-            orig_path = f"{remote_path}.orig-{tanda_tag}"
-            _ftp_rename_no_overwrite(sw2, ftp, remote_path, orig_path)
-            print(f"Cold VKPC: {remote_path} ({orig_size} B) -> {orig_path}")
             records.append(
                 {
                     "path": remote_path,
-                    "orig_path": orig_path,
                     "orig_size": int(orig_size),
                 }
             )
-    if not records:
-        print(f"Cold VKPC: no se encontro vkpc.bin bajo {REMOTE_SHADER_CACHE_ROOT}; continua en frio.")
+        if not records:
+            raise RuntimeError(
+                f"Cold VKPC: {REMOTE_SHADER_CACHE_ROOT} no contiene ningun vkpc.bin; abortando."
+            )
+        _ftp_rename_no_overwrite(sw2, ftp, REMOTE_SHADER_CACHE_ROOT, orig_dir)
+        print(f"Cold VKPC: {REMOTE_SHADER_CACHE_ROOT} -> {orig_dir} ({len(records)} vkpc.bin)")
     return records
 
 
@@ -1361,27 +1394,27 @@ def _cold_vkpc_stash_generated(
     host: str,
     port: int,
     timeout: float,
-    records: list[dict],
     cold_idx: int,
     tanda_tag: str,
-) -> None:
-    """Aparta cualquier vkpc.bin recien generado a vkpc.bin.cold-<idx>-<tanda> sin pisar el original."""
+) -> str | None:
+    """Aparta la carpeta /me1/t8-cache recien generada a /me1/t8-cache.cold-<idx>-<tanda> sin pisar."""
     sw2 = load_sw2_ftp()
+    parent_dir = posixpath.dirname(REMOTE_SHADER_CACHE_ROOT)
+    cache_name = posixpath.basename(REMOTE_SHADER_CACHE_ROOT)
     with sw2.ftp_connect(host, port, timeout) as ftp:
-        current = _find_remote_vkpc_files(sw2, ftp, REMOTE_SHADER_CACHE_ROOT)
-        if not current:
-            return
-        known_origs = {r["orig_path"] for r in records}
-        for remote_path, _ in current:
-            base_dst = f"{remote_path}.cold-{cold_idx}-{tanda_tag}"
-            dst = base_dst
-            parent_entries = set(sw2.list_entries(ftp, posixpath.dirname(remote_path)))
-            suffix = 1
-            while posixpath.basename(dst) in parent_entries or dst in known_origs:
-                dst = f"{base_dst}-{suffix}"
-                suffix += 1
-            _ftp_rename_no_overwrite(sw2, ftp, remote_path, dst)
-            print(f"Cold VKPC: apartado generado {remote_path} -> {dst}")
+        parent_entries = set(sw2.list_entries(ftp, parent_dir))
+        if cache_name not in parent_entries:
+            return None
+        orig_name = posixpath.basename(_cold_vkpc_orig_dir(tanda_tag))
+        base_dst = f"{REMOTE_SHADER_CACHE_ROOT}.cold-{cold_idx}-{tanda_tag}"
+        dst = base_dst
+        suffix = 1
+        while posixpath.basename(dst) in parent_entries or posixpath.basename(dst) == orig_name:
+            dst = f"{base_dst}-{suffix}"
+            suffix += 1
+        _ftp_rename_no_overwrite(sw2, ftp, REMOTE_SHADER_CACHE_ROOT, dst)
+        print(f"Cold VKPC: apartado generado {REMOTE_SHADER_CACHE_ROOT} -> {dst}")
+        return dst
 
 
 def _cold_vkpc_restore_orig(
@@ -1389,28 +1422,26 @@ def _cold_vkpc_restore_orig(
     port: int,
     timeout: float,
     records: list[dict],
-    last_cold_idx: int | None,
+    active_cold_idx: int | None,
     tanda_tag: str,
 ) -> None:
-    """Aparta el ultimo vkpc.bin generado y restaura vkpc.bin.orig-<tanda> -> vkpc.bin verificando tamano."""
-    if last_cold_idx is not None:
-        _cold_vkpc_stash_generated(host, port, timeout, records, last_cold_idx, tanda_tag)
-    if not records:
-        return
+    """Aparta el ultimo /me1/t8-cache generado y restaura /me1/t8-cache.orig-<tanda> verificando vkpc.bin."""
+    if active_cold_idx is not None:
+        _cold_vkpc_stash_generated(host, port, timeout, active_cold_idx, tanda_tag)
+    orig_dir = _cold_vkpc_orig_dir(tanda_tag)
     sw2 = load_sw2_ftp()
     with sw2.ftp_connect(host, port, timeout) as ftp:
+        _ftp_rename_no_overwrite(sw2, ftp, orig_dir, REMOTE_SHADER_CACHE_ROOT)
         for rec in records:
-            orig_path = rec["orig_path"]
             remote_path = rec["path"]
             expected_size = int(rec["orig_size"])
-            _ftp_rename_no_overwrite(sw2, ftp, orig_path, remote_path)
             restored_size = sw2.ftp_size(ftp, remote_path)
             if restored_size != expected_size:
                 raise RuntimeError(
                     f"Cold VKPC: tamano restaurado no coincide en {remote_path}: "
                     f"esperado={expected_size}, actual={restored_size}"
                 )
-            print(f"Cold VKPC: restaurado {orig_path} -> {remote_path} ({restored_size} B OK)")
+            print(f"Cold VKPC: restaurado {orig_dir} -> {REMOTE_SHADER_CACHE_ROOT} ({remote_path}: {restored_size} B OK)")
 
 
 def ejecutar_con_restore(
@@ -1446,10 +1477,14 @@ def ejecutar_con_restore(
     }
     remaining_recover_total = max_recover_total
     cold_set = set(cold_vkpc_runs or meta.get("cold_vkpc_runs") or ())
+    if cold_set:
+        _verify_cold_vkpc_source(host, port, timeout)
+        meta["cold_vkpc_runs"] = sorted(cold_set)
     tanda_tag = _sanitize_archive_tag(meta["tanda"])
     vkpc_records: list[dict] = []
     vkpc_stashed = False
-    last_cold_idx: int | None = None
+    active_cold_idx: int | None = None
+    run_sessions: list[dict] = []
 
     try:
         for idx, line in enumerate(lista, 1):
@@ -1458,9 +1493,11 @@ def ejecutar_con_restore(
                 if not vkpc_stashed:
                     vkpc_records = _cold_vkpc_stash_orig(host, port, timeout, tanda_tag)
                     vkpc_stashed = True
-                elif last_cold_idx is not None:
-                    _cold_vkpc_stash_generated(host, port, timeout, vkpc_records, last_cold_idx, tanda_tag)
-                last_cold_idx = idx
+                active_cold_idx = idx
+            elif vkpc_stashed:
+                _cold_vkpc_restore_orig(host, port, timeout, vkpc_records, active_cold_idx, tanda_tag)
+                vkpc_stashed = False
+                active_cold_idx = None
             if do_restore_save and backup_dir is not None:
                 restore_savedata(backup_dir, host, port, timeout)
             _upload_tanda_run_files(
@@ -1494,8 +1531,17 @@ def ejecutar_con_restore(
                 max_recover_total=max(0, remaining_recover_total),
                 max_recover_time_s=max_recover_time_s,
             )
+            new_sids: list[str] = []
             for bid, sids in wait_res.get("seen_sessions", {}).items():
-                live_pre_sessions.setdefault(bid, set()).update(sids)
+                prev_sids = live_pre_sessions.setdefault(bid, set())
+                for sid in sids:
+                    if sid not in prev_sids:
+                        new_sids.append(sid)
+                prev_sids.update(sids)
+            run_sessions.append({"run_index": idx, "remote": line, "sessions": sorted(new_sids)})
+            if active_cold_idx == idx:
+                _cold_vkpc_stash_generated(host, port, timeout, idx, tanda_tag)
+                active_cold_idx = None
             hung_builds.update(wait_res.get("hung_builds", []))
             recovered_builds.update(wait_res.get("recovered_builds", []))
             run_recs = wait_res.get("recoveries", [])
@@ -1504,22 +1550,26 @@ def ejecutar_con_restore(
                 recoveries.append({**rec, "run_index": idx})
             last_progress = wait_res.get("progress", last_progress)
             if not wait_res.get("finished"):
+                meta["run_sessions"] = run_sessions
                 return {
                     "finished": False,
                     "hung_builds": sorted(hung_builds),
                     "recovered_builds": sorted(recovered_builds),
                     "recoveries": recoveries,
+                    "run_sessions": run_sessions,
                     "progress": last_progress,
                 }
     finally:
         if vkpc_stashed:
-            _cold_vkpc_restore_orig(host, port, timeout, vkpc_records, last_cold_idx, tanda_tag)
+            _cold_vkpc_restore_orig(host, port, timeout, vkpc_records, active_cold_idx, tanda_tag)
 
+    meta["run_sessions"] = run_sessions
     return {
         "finished": True,
         "hung_builds": sorted(hung_builds),
         "recovered_builds": sorted(recovered_builds),
         "recoveries": recoveries,
+        "run_sessions": run_sessions,
         "progress": last_progress,
     }
 
@@ -1729,6 +1779,16 @@ def recoger(
                 ["rmd-empty", *archived_builds, "--receipt", str(out_dir / "rmd-receipt.json")],
                 host, port, timeout,
             )
+    if meta.get("cold_vkpc_runs"):
+        cold_info = verify_cold_vkpc_runs(out_dir, meta)
+        for chk in cold_info["checks"]:
+            if chk["status"] == "COLD_CACHE_MISMATCH":
+                print(
+                    f"COLD_CACHE_MISMATCH run #{chk['run_index']} "
+                    f"({chk['name']}/{chk['run_id']}): {'; '.join(chk['reasons'])}"
+                )
+            else:
+                print(f"Cold VKPC {chk['status']} run #{chk['run_index']} ({chk['name']}/{chk['run_id']})")
     return collected_dirs
 
 
@@ -2281,6 +2341,200 @@ def _judge_images(
     return "IMAGEN_OK", False, "OK"
 
 
+_RE_COLD_WARMUP_PRELOAD = re.compile(r"\bWarmUp:\s*Preloaded\s+(\d+)\s+pipelines\b")
+_COLD_VKPC_BLOB_MARKER = "Loaded VkPipelineCache blob"
+
+
+def _run_sort_key(run_dir: Path) -> tuple[int, int, str]:
+    """Ordena runs cronologicamente usando scene-mark/telemetria y nombre como desempate."""
+    ts = 0
+    sm = run_dir / "scene-mark.json"
+    if sm.is_file():
+        try:
+            data = json.loads(sm.read_text(encoding="utf-8", errors="replace"))
+            marker_ts = (data.get("marker") or {}).get("timestamp_ns")
+            if isinstance(marker_ts, (int, float)):
+                ts = int(marker_ts)
+        except ValueError:
+            pass
+    if ts == 0:
+        telem = run_dir / "t8-telemetry.log"
+        if telem.is_file():
+            for line in telem.read_text(errors="replace").splitlines():
+                tick = analyze_run._num(line, "tick")
+                if tick is not None:
+                    ts = int(tick)
+                    break
+    return (0 if ts > 0 else 1, ts, run_dir.name)
+
+
+def check_cold_vkpc_log(run_dir: Path) -> dict:
+    """Comprueba en t8-upstream.log que no haya Loaded VkPipelineCache blob ni WarmUp > 0."""
+    log_path = run_dir / "t8-upstream.log"
+    if not log_path.is_file():
+        arranca, _ = _check_startup_telemetry(run_dir)
+        if arranca:
+            return {
+                "ok": False,
+                "status": "COLD_CACHE_MISMATCH",
+                "reasons": ["falta t8-upstream.log"],
+                "loaded_vkpc_blob": False,
+                "preloaded_pipelines": None,
+            }
+        return {
+            "ok": False,
+            "status": "CUELGUE",
+            "reasons": ["sin t8-upstream.log (sin arranque)"],
+            "loaded_vkpc_blob": False,
+            "preloaded_pipelines": None,
+        }
+
+    loaded_blob = False
+    preloaded_vals: list[int] = []
+    for line in log_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if _COLD_VKPC_BLOB_MARKER in line:
+            loaded_blob = True
+        if "WarmUp:" in line:
+            m = _RE_COLD_WARMUP_PRELOAD.search(line)
+            if m:
+                preloaded_vals.append(int(m.group(1)))
+
+    preloaded_max = max(preloaded_vals) if preloaded_vals else None
+    reasons: list[str] = []
+    if loaded_blob:
+        reasons.append(f"aparece {_COLD_VKPC_BLOB_MARKER!r} en t8-upstream.log")
+    if preloaded_max is not None and preloaded_max > 0:
+        reasons.append(f"WarmUp: Preloaded {preloaded_max} pipelines (> 0) en t8-upstream.log")
+    mismatch = bool(reasons)
+    return {
+        "ok": not mismatch,
+        "status": "COLD_CACHE_MISMATCH" if mismatch else "OK",
+        "reasons": reasons,
+        "loaded_vkpc_blob": loaded_blob,
+        "preloaded_pipelines": preloaded_max,
+    }
+
+
+def _resolve_lista_build(line: str, groups: list[dict], meta: dict | None) -> tuple[str, str]:
+    nros = (meta or {}).get("nros") or []
+    base = posixpath.basename(line.strip())
+    for row in nros:
+        if row.get("remote") == line or row.get("name") in (line, base):
+            return str(row["build_id"]), str(row.get("name") or row["build_id"])
+    for g in groups:
+        if g["name"] in (line, base) or g["build_id"] == line:
+            return str(g["build_id"]), str(g["name"])
+    if len(groups) == 1:
+        return str(groups[0]["build_id"]), str(groups[0]["name"])
+    return "", base
+
+
+def verify_cold_vkpc_runs(base_dir: Path, meta: dict | None) -> dict:
+    """Verifica t8-upstream.log de cada run marcado en cold_vkpc_runs y actualiza tanda-meta.json."""
+    cold_runs = sorted({int(x) for x in ((meta or {}).get("cold_vkpc_runs") or ())})
+    if not cold_runs:
+        return {
+            "cold_vkpc_runs": [],
+            "status": None,
+            "mismatch": False,
+            "checks": [],
+            "by_build": {},
+            "by_run_dir": {},
+        }
+
+    groups = discover_run_groups(base_dir, meta=meta) if base_dir.is_dir() else []
+    dirs_by_bid = {g["build_id"]: sorted(g["run_dirs"], key=_run_sort_key) for g in groups}
+    name_by_bid = {g["build_id"]: g["name"] for g in groups}
+    run_sessions_map = {
+        int(r["run_index"]): r
+        for r in ((meta or {}).get("run_sessions") or [])
+        if isinstance(r, dict) and isinstance(r.get("run_index"), int)
+    }
+
+    checks: list[dict] = []
+    by_build: dict[str, list[dict]] = {}
+    by_run_dir: dict[str, dict] = {}
+    lista = list((meta or {}).get("lista") or [])
+
+    if lista:
+        occ_by_bid: dict[str, int] = {}
+        mapped_targets: list[tuple[int, str, str, Path | None]] = []
+        for idx, line in enumerate(lista, 1):
+            bid, nro_name = _resolve_lista_build(str(line), groups, meta)
+            occ = occ_by_bid.get(bid, 0)
+            occ_by_bid[bid] = occ + 1
+            if idx not in cold_runs:
+                continue
+            target_dir: Path | None = None
+            rs = run_sessions_map.get(idx)
+            if rs and bid and rs.get("sessions"):
+                for sid in rs["sessions"]:
+                    cand = base_dir / bid / str(sid)
+                    if cand.is_dir():
+                        target_dir = cand
+                        break
+            if target_dir is None:
+                bid_dirs = dirs_by_bid.get(bid, [])
+                if occ < len(bid_dirs):
+                    target_dir = bid_dirs[occ]
+            mapped_targets.append((idx, bid, nro_name, target_dir))
+    elif len(groups) == 1:
+        bid = groups[0]["build_id"]
+        bid_dirs = dirs_by_bid.get(bid, [])
+        mapped_targets = [
+            (idx, bid, name_by_bid.get(bid, bid), bid_dirs[idx - 1] if 1 <= idx <= len(bid_dirs) else None)
+            for idx in cold_runs
+        ]
+    else:
+        mapped_targets = [(idx, "", "", None) for idx in cold_runs]
+
+    for idx, bid, nro_name, target_dir in mapped_targets:
+        if target_dir is None or not target_dir.is_dir():
+            rec = {
+                "run_index": idx,
+                "build_id": bid,
+                "name": nro_name or bid,
+                "run_id": None,
+                "ok": False,
+                "status": "MISSING_RUN_DIR",
+                "reasons": ["directorio de run no encontrado"],
+                "loaded_vkpc_blob": False,
+                "preloaded_pipelines": None,
+            }
+        else:
+            res = check_cold_vkpc_log(target_dir)
+            rec = {
+                "run_index": idx,
+                "build_id": bid,
+                "name": nro_name or bid,
+                "run_id": target_dir.name,
+                "run_dir": str(target_dir),
+                **res,
+            }
+            by_run_dir[str(target_dir)] = rec
+        checks.append(rec)
+        if bid:
+            by_build.setdefault(bid, []).append(rec)
+
+    mismatch = any(c["status"] == "COLD_CACHE_MISMATCH" for c in checks)
+    overall_status = "COLD_CACHE_MISMATCH" if mismatch else "OK"
+    if isinstance(meta, dict):
+        meta["cold_vkpc_runs"] = cold_runs
+        meta["cold_vkpc_status"] = overall_status
+        meta["cold_vkpc_checks"] = checks
+        if base_dir.is_dir():
+            (base_dir / "tanda-meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+
+    return {
+        "cold_vkpc_runs": cold_runs,
+        "status": overall_status,
+        "mismatch": mismatch,
+        "checks": checks,
+        "by_build": by_build,
+        "by_run_dir": by_run_dir,
+    }
+
+
 def judge_directory(
     base_dir: Path,
     meta: dict | None = None,
@@ -2291,6 +2545,7 @@ def judge_directory(
     """Juzga todos los runs en base_dir, escribe veredicto.txt y devuelve codigo de salida."""
     hung_set = set(hung_builds if hung_builds is not None else (meta or {}).get("hung_builds", ()))
     groups = discover_run_groups(base_dir, meta=meta, control_hint=control_hint)
+    cold_info = verify_cold_vkpc_runs(base_dir, meta)
 
     analyzed: list[tuple[dict, list[RunMetrics]]] = []
     for g in groups:
@@ -2324,9 +2579,22 @@ def judge_directory(
         delta_pct = (100.0 * delta_ms / ctrl_ms) if (delta_ms is not None and ctrl_ms) else None
 
         img_lbl, img_bad, cap_lbl = _judge_images(ctrl_ppms, _pick_representative_ppms(runs), g["is_control"])
+        g_cold_checks = cold_info["by_build"].get(g["build_id"], [])
+        g_cold_mismatches = [c for c in g_cold_checks if c["status"] == "COLD_CACHE_MISMATCH"]
+        if g_cold_mismatches:
+            cold_lbl = "COLD_CACHE_MISMATCH (" + "; ".join(
+                f"run#{c['run_index']}: {', '.join(c['reasons'])}" for c in g_cold_mismatches
+            ) + ")"
+        elif g_cold_checks:
+            cold_lbl = "OK (" + ",".join(f"run#{c['run_index']}" for c in g_cold_checks) + ")"
+        else:
+            cold_lbl = None
 
         if not arranca:
             estado = "CUELGUE"
+            needs_review = True
+        elif g_cold_mismatches:
+            estado = "COLD_CACHE_MISMATCH"
             needs_review = True
         elif g["is_control"]:
             estado = "CONTROL"
@@ -2359,6 +2627,7 @@ def judge_directory(
                 imagen=img_lbl,
                 needs_review=needs_review,
                 capturas=cap_lbl,
+                cold_cache=cold_lbl,
             )
         )
 
@@ -2377,10 +2646,11 @@ def format_verdict_line(v: NroVerdict) -> str:
     else:
         delta_s = "n/a"
     low1_s = f"{v.low1_ms:.2f}ms" if v.low1_ms is not None else "n/a"
+    cold_s = f" | cold_cache={v.cold_cache}" if v.cold_cache else ""
     return (
         f"{v.name} | estado={v.estado} | arranca={v.arranca} | "
         f"ms_pub={ms_s} | fps={fps_s} | delta={delta_s} | "
-        f"low1={low1_s} | imagen={v.imagen} | capturas={v.capturas}"
+        f"low1={low1_s} | imagen={v.imagen} | capturas={v.capturas}{cold_s}"
     )
 
 

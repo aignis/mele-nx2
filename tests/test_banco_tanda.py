@@ -2,7 +2,10 @@
 """Tests unitarios en host para tools/banco/tanda.py (datos sinteticos + PPM P6)."""
 from __future__ import annotations
 
+import contextlib
+import ftplib
 import hashlib
+import io
 import json
 import sys
 import tempfile
@@ -13,6 +16,7 @@ from unittest import mock
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "tools" / "banco"))
 
+import informe  # noqa: E402
 import tanda  # noqa: E402
 
 
@@ -983,13 +987,14 @@ class TestBancoTanda(unittest.TestCase):
         sw2 = tanda.load_sw2_ftp()
         vkpc_dir = "/me1/t8-cache/CUSA19500"
         vkpc_path = f"{vkpc_dir}/vkpc.bin"
+        extra_blob = f"{vkpc_dir}/shader.bin"
         orig_size = 123456
 
         for force_error_on_run3 in (False, True):
             with tempfile.TemporaryDirectory() as tmp:
                 out_dir = Path(tmp) / "tanda_cold"
                 out_dir.mkdir(parents=True, exist_ok=True)
-                files: dict[str, int] = {vkpc_path: orig_size}
+                files: dict[str, int] = {vkpc_path: orig_size, extra_blob: 777}
                 dirs = {"/me1", "/me1/t8-cache", vkpc_dir}
                 renames: list[tuple[str, str]] = []
 
@@ -1018,6 +1023,22 @@ class TestBancoTanda(unittest.TestCase):
                     def rename(self, src: str, dst: str) -> None:
                         full_src = src if src.startswith("/") else f"{self.cur.rstrip('/')}/{src}"
                         full_dst = dst if dst.startswith("/") else f"{self.cur.rstrip('/')}/{dst}"
+                        if full_src in dirs:
+                            if full_dst in dirs or full_dst in files:
+                                raise ftplib.error_perm(f"550 exists {full_dst}")
+                            src_prefix = full_src.rstrip("/") + "/"
+                            moved_dirs = {
+                                (full_dst if d == full_src else full_dst + d[len(full_src):])
+                                for d in dirs
+                                if d == full_src or d.startswith(src_prefix)
+                            }
+                            dirs.difference_update({d for d in dirs if d == full_src or d.startswith(src_prefix)})
+                            dirs.update(moved_dirs)
+                            for fpath in list(files):
+                                if fpath.startswith(src_prefix):
+                                    files[full_dst + fpath[len(full_src):]] = files.pop(fpath)
+                            renames.append((full_src, full_dst))
+                            return
                         if full_src not in files:
                             raise ftplib.error_perm(f"550 missing {full_src}")
                         if full_dst in files:
@@ -1057,7 +1078,8 @@ class TestBancoTanda(unittest.TestCase):
                     run_counter["n"] += 1
                     idx = run_counter["n"]
                     if idx in (2, 3):
-                        # Simula que el NRO genero un nuevo vkpc.bin en ejecucion fria
+                        # Simula que el NRO genero una nueva carpeta /me1/t8-cache en ejecucion fria
+                        dirs.update({"/me1/t8-cache", vkpc_dir})
                         files[vkpc_path] = 1000 + idx
                     if force_error_on_run3 and idx == 3:
                         raise RuntimeError("boom en run 3")
@@ -1123,19 +1145,238 @@ class TestBancoTanda(unittest.TestCase):
                         )
                         self.assertTrue(res["finished"])
 
+                self.assertEqual(meta["cold_vkpc_runs"], [2, 3])
                 self.assertEqual(files.get(vkpc_path), orig_size)
-                self.assertNotIn(f"{vkpc_path}.orig-tanda_cold", files)
-                self.assertEqual(files.get(f"{vkpc_path}.cold-2-tanda_cold"), 1002)
-                self.assertEqual(files.get(f"{vkpc_path}.cold-3-tanda_cold"), 1003)
+                self.assertEqual(files.get(extra_blob), 777)
+                self.assertNotIn("/me1/t8-cache.orig-tanda_cold", dirs)
+                self.assertEqual(
+                    files.get("/me1/t8-cache.cold-2-tanda_cold/CUSA19500/vkpc.bin"),
+                    1002,
+                )
+                self.assertEqual(
+                    files.get("/me1/t8-cache.cold-3-tanda_cold/CUSA19500/vkpc.bin"),
+                    1003,
+                )
                 self.assertEqual(
                     renames,
                     [
-                        (vkpc_path, f"{vkpc_path}.orig-tanda_cold"),
-                        (vkpc_path, f"{vkpc_path}.cold-2-tanda_cold"),
-                        (vkpc_path, f"{vkpc_path}.cold-3-tanda_cold"),
-                        (f"{vkpc_path}.orig-tanda_cold", vkpc_path),
+                        ("/me1/t8-cache", "/me1/t8-cache.orig-tanda_cold"),
+                        ("/me1/t8-cache", "/me1/t8-cache.cold-2-tanda_cold"),
+                        ("/me1/t8-cache", "/me1/t8-cache.cold-3-tanda_cold"),
+                        ("/me1/t8-cache.orig-tanda_cold", "/me1/t8-cache"),
                     ],
                 )
+
+    def test_cold_vkpc_aborts_without_vkpc_bin(self) -> None:
+        sw2 = tanda.load_sw2_ftp()
+
+        for scenario in ("missing_dir", "no_vkpc_bin"):
+            with tempfile.TemporaryDirectory() as tmp:
+                out_dir = Path(tmp) / "tanda_abort"
+                out_dir.mkdir(parents=True, exist_ok=True)
+                nro = Path(tmp) / "a.nro"
+                make_fake_nro(nro, "1" * 32)
+                specs = tanda.inspect_nros([nro], "humo")
+                dirs = {"/me1"} if scenario == "missing_dir" else {"/me1", "/me1/t8-cache", "/me1/t8-cache/CUSA19500"}
+                files = {} if scenario == "missing_dir" else {"/me1/t8-cache/CUSA19500/other.bin": 100}
+
+                class FakeFTP:
+                    def __enter__(self):
+                        return self
+
+                    def __exit__(self, *args):
+                        return False
+
+                def fake_dir_entries(ftp, remote: str) -> list[dict]:
+                    if remote not in dirs:
+                        raise ftplib.error_perm(f"550 missing {remote}")
+                    prefix = remote.rstrip("/") + "/"
+                    out = []
+                    for d in sorted(dirs):
+                        if d.startswith(prefix):
+                            rest = d[len(prefix):]
+                            if rest and "/" not in rest:
+                                out.append({"name": rest, "directory": True, "bytes": 0})
+                    for fp, fsz in sorted(files.items()):
+                        if fp.startswith(prefix):
+                            rest = fp[len(prefix):]
+                            if "/" not in rest:
+                                out.append({"name": rest, "directory": False, "bytes": fsz})
+                    return out
+
+                meta = {
+                    "tanda": "tanda_abort",
+                    "lista": [specs[0].remote_path, specs[0].remote_path],
+                    "pre_sessions": {},
+                    "savedata_backup": {"status": "skipped"},
+                    "cold_vkpc_runs": [2],
+                }
+                with (
+                    mock.patch.object(sw2, "ftp_connect", side_effect=lambda *a, **kw: FakeFTP()),
+                    mock.patch.object(sw2, "directory_entries", side_effect=fake_dir_entries),
+                    mock.patch.object(tanda, "_upload_tanda_run_files") as mock_upload,
+                    mock.patch.object(tanda, "esperar") as mock_esperar,
+                ):
+                    with self.assertRaises(RuntimeError) as ctx:
+                        tanda.ejecutar_con_restore(
+                            meta=meta,
+                            specs=specs,
+                            out_dir=out_dir,
+                            host="127.0.0.1",
+                            port=5000,
+                            timeout=5.0,
+                            restore_save=False,
+                            cold_vkpc_runs=[2],
+                        )
+                    expected_tok = "t8-cache" if scenario == "missing_dir" else "vkpc.bin"
+                    self.assertIn(expected_tok, str(ctx.exception))
+                    mock_upload.assert_not_called()
+                    mock_esperar.assert_not_called()
+
+                    with self.assertRaises(RuntimeError) as ctx_prep:
+                        tanda.preparar(
+                            tanda_name="tanda_abort",
+                            specs=specs,
+                            modo="humo",
+                            reps=1,
+                            out_dir=out_dir,
+                            host="127.0.0.1",
+                            port=5000,
+                            timeout=5.0,
+                            backup_save=False,
+                            cold_vkpc_runs=[2],
+                        )
+                    self.assertIn(expected_tok, str(ctx_prep.exception))
+
+    def test_cold_vkpc_valid_run_judge_and_informe(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "tanda_cold_ok"
+            ctrl_bid = "11111111111111111111111111111111"
+            cand_bid = "22222222222222222222222222222222"
+
+            ctrl_run = base / ctrl_bid / "run_01"
+            cand_run = base / cand_bid / "run_01"
+            write_synthetic_run(ctrl_run, ctrl_bid, "run_01", 100.0, frames=200)
+            write_synthetic_run(cand_run, cand_bid, "run_01", 80.0, frames=200)
+            (ctrl_run / "t8-upstream.log").write_text(
+                "[t8] [info] Loaded VkPipelineCache blob (4096 bytes)\n"
+                "[t8] [info] WarmUp: Preloaded 120 pipelines\n",
+                encoding="utf-8",
+            )
+            (cand_run / "t8-upstream.log").write_text(
+                "[t8] [info] VkPipelineCache missing; starting cold\n"
+                "[t8] [info] WarmUp: Preloaded 0 pipelines\n",
+                encoding="utf-8",
+            )
+
+            meta = {
+                "tanda": "tanda_cold_ok",
+                "cold_vkpc_runs": [2],
+                "lista": ["/switch/ctrl.nro", "/switch/cand.nro"],
+                "nros": [
+                    {"name": "ctrl.nro", "remote": "/switch/ctrl.nro", "build_id": ctrl_bid, "is_control": True},
+                    {"name": "cand.nro", "remote": "/switch/cand.nro", "build_id": cand_bid, "is_control": False},
+                ],
+            }
+            (base / "tanda-meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+
+            verdicts, verdict_path, rc = tanda.judge_directory(base, meta=meta)
+            self.assertEqual(rc, 0)
+            verdict_txt = verdict_path.read_text(encoding="utf-8")
+            self.assertNotIn("COLD_CACHE_MISMATCH", verdict_txt)
+            self.assertIn("cold_cache=OK (run#2)", verdict_txt)
+            self.assertEqual(verdicts[1].estado, "MEJORA")
+
+            report, txt_path, json_path = informe.generate_report(base, meta=meta)
+            inf_txt = txt_path.read_text(encoding="utf-8")
+            inf_json = json.loads(json_path.read_text(encoding="utf-8"))
+            self.assertNotIn("COLD_CACHE_MISMATCH", inf_txt)
+            self.assertEqual(report["cold_vkpc_status"], "OK")
+            self.assertEqual(inf_json["cold_vkpc_status"], "OK")
+            meta_saved = json.loads((base / "tanda-meta.json").read_text(encoding="utf-8"))
+            self.assertEqual(meta_saved["cold_vkpc_runs"], [2])
+            self.assertEqual(meta_saved["cold_vkpc_status"], "OK")
+
+    def test_cold_vkpc_mismatch_detected_in_tanda_and_informe(self) -> None:
+        cases = (
+            ("blob_loaded", "[t8] [info] Loaded VkPipelineCache blob (65536 bytes)\n[t8] [info] WarmUp: Preloaded 0 pipelines\n"),
+            ("warmup_gt_zero", "[t8] [info] WarmUp: Preloaded 17 pipelines\n"),
+        )
+        for label, log_body in cases:
+            with self.subTest(case=label):
+                with tempfile.TemporaryDirectory() as tmp:
+                    base = Path(tmp) / f"tanda_mismatch_{label}"
+                    ctrl_bid = "11111111111111111111111111111111"
+                    cand_bid = "22222222222222222222222222222222"
+
+                    ctrl_run = base / ctrl_bid / "run_01"
+                    cand_run = base / cand_bid / "run_01"
+                    write_synthetic_run(ctrl_run, ctrl_bid, "run_01", 100.0, frames=200)
+                    write_synthetic_run(cand_run, cand_bid, "run_01", 80.0, frames=200)
+                    (ctrl_run / "t8-upstream.log").write_text(
+                        "[t8] [info] WarmUp: Preloaded 100 pipelines\n",
+                        encoding="utf-8",
+                    )
+                    (cand_run / "t8-upstream.log").write_text(log_body, encoding="utf-8")
+
+                    meta = {
+                        "tanda": f"tanda_mismatch_{label}",
+                        "cold_vkpc_runs": [2],
+                        "lista": ["/switch/ctrl.nro", "/switch/cand.nro"],
+                        "nros": [
+                            {"name": "ctrl.nro", "remote": "/switch/ctrl.nro", "build_id": ctrl_bid, "is_control": True},
+                            {"name": "cand.nro", "remote": "/switch/cand.nro", "build_id": cand_bid, "is_control": False},
+                        ],
+                    }
+                    (base / "tanda-meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+
+                    stdout_buf = io.StringIO()
+                    with contextlib.redirect_stdout(stdout_buf):
+                        sw2 = tanda.load_sw2_ftp()
+                        specs = [
+                            tanda.NroSpec(
+                                local_path=base / "ctrl.nro",
+                                remote_name="ctrl.nro",
+                                remote_path="/switch/ctrl.nro",
+                                build_id=ctrl_bid,
+                                sha256="a" * 64,
+                                size=100,
+                                is_control=True,
+                            ),
+                            tanda.NroSpec(
+                                local_path=base / "cand.nro",
+                                remote_name="cand.nro",
+                                remote_path="/switch/cand.nro",
+                                build_id=cand_bid,
+                                sha256="b" * 64,
+                                size=100,
+                                is_control=False,
+                            ),
+                        ]
+                        with (
+                            mock.patch.object(sw2, "ftp_connect", return_value=contextlib.nullcontext(object())),
+                            mock.patch.object(tanda, "list_remote_sessions", return_value=[]),
+                        ):
+                            tanda.recoger(meta, specs, base, "127.0.0.1", 5000, 5.0, archivar=False)
+                        rc = tanda.main(["--solo-juzgar", str(base)])
+                    self.assertEqual(rc, 1)
+                    cli_out = stdout_buf.getvalue()
+                    self.assertIn("COLD_CACHE_MISMATCH", cli_out)
+
+                    verdict_txt = (base / "veredicto.txt").read_text(encoding="utf-8")
+                    self.assertIn("estado=COLD_CACHE_MISMATCH", verdict_txt)
+                    self.assertIn("cold_cache=COLD_CACHE_MISMATCH", verdict_txt)
+
+                    inf_txt = (base / "informe.txt").read_text(encoding="utf-8")
+                    inf_json = json.loads((base / "informe.json").read_text(encoding="utf-8"))
+                    self.assertIn("COLD_CACHE_MISMATCH", inf_txt)
+                    self.assertEqual(inf_json["cold_vkpc_status"], "COLD_CACHE_MISMATCH")
+                    cand_entry = next(e for e in inf_json["nros"] if e["name"] == "cand.nro")
+                    self.assertEqual(cand_entry["estado"], "COLD_CACHE_MISMATCH")
+
+                    meta_saved = json.loads((base / "tanda-meta.json").read_text(encoding="utf-8"))
+                    self.assertEqual(meta_saved["cold_vkpc_status"], "COLD_CACHE_MISMATCH")
+                    self.assertEqual(meta_saved["cold_vkpc_checks"][0]["status"], "COLD_CACHE_MISMATCH")
 
 
 if __name__ == "__main__":

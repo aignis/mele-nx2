@@ -262,25 +262,7 @@ def extract_shader_pipeline_compilations(run_dir: Path) -> dict | None:
 
 def _run_sort_key(run_dir: Path) -> tuple[int, int, str]:
     """Ordena runs cronologicamente usando scene-mark/telemetria y nombre como desempate."""
-    ts = 0
-    sm = run_dir / "scene-mark.json"
-    if sm.is_file():
-        try:
-            data = json.loads(sm.read_text(encoding="utf-8", errors="replace"))
-            marker_ts = (data.get("marker") or {}).get("timestamp_ns")
-            if isinstance(marker_ts, (int, float)):
-                ts = int(marker_ts)
-        except ValueError:
-            pass
-    if ts == 0:
-        telem = run_dir / "t8-telemetry.log"
-        if telem.is_file():
-            for line in telem.read_text(errors="replace").splitlines():
-                tick = analyze_run._num(line, "tick")
-                if tick is not None:
-                    ts = int(tick)
-                    break
-    return (0 if ts > 0 else 1, ts, run_dir.name)
+    return tanda._run_sort_key(run_dir)
 
 
 def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
@@ -489,6 +471,9 @@ def _format_report_text(report: dict) -> str:
             for r in recoveries
         )
         lines.append(f"  recuperaciones completadas: {rec_desc}")
+    if report.get("cold_vkpc_runs"):
+        cold_runs_s = ",".join(str(x) for x in report["cold_vkpc_runs"])
+        lines.append(f"  cold_vkpc (runs={cold_runs_s}): {report.get('cold_vkpc_status') or 'OK'}")
     lines.append("")
     lines.append("== Candidatas vs Control ==")
 
@@ -513,6 +498,11 @@ def _format_report_text(report: dict) -> str:
             f"compilaciones=[{_fmt_comp(entry['compilations'])}]{motivo_s}"
         )
         for run in entry["runs"]:
+            cold_run = run.get("cold_vkpc")
+            cold_run_s = ""
+            if isinstance(cold_run, dict):
+                cold_reasons = ", ".join(cold_run.get("reasons") or [])
+                cold_run_s = f" | cold_vkpc={cold_run['status']}" + (f" ({cold_reasons})" if cold_reasons else "")
             lines.append(
                 f"    run {run['run_id']}: arranca={'SI' if run['arranca'] else 'NO'} ({run['reason']}) | "
                 f"ms/pub={_fmt_num(run['ms_pub'], 3)} | fps={_fmt_num(run['fps'], 2)} | "
@@ -521,7 +511,7 @@ def _format_report_text(report: dict) -> str:
                 f">50ms_total={_fmt_num(run.get('total_frames_over_50'), 0)} | "
                 f">100ms_total={_fmt_num(run.get('total_frames_over_100'), 0)} | "
                 f"scene_ready={_fmt_num(run.get('scene_ready_ms'), 0, 'ms')} | "
-                f"compilaciones=[{_fmt_comp(run['compilations'])}]"
+                f"compilaciones=[{_fmt_comp(run['compilations'])}]{cold_run_s}"
             )
 
     return "\n".join(lines) + "\n"
@@ -542,6 +532,7 @@ def generate_report(
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
 
     groups = tanda.discover_run_groups(base_dir, meta=meta, control_hint=control_hint)
+    cold_info = tanda.verify_cold_vkpc_runs(base_dir, meta)
     hung_set = set(hung_builds if hung_builds is not None else (meta or {}).get("hung_builds", ()))
     hung_names = _read_hung_names_from_veredicto(base_dir)
 
@@ -552,7 +543,13 @@ def generate_report(
         if not run_dirs:
             runs = [summarize_run(base_dir / g["build_id"], forced_hang=True)]
         else:
-            runs = [summarize_run(rd, forced_hang=False) for rd in run_dirs]
+            runs = []
+            for rd in run_dirs:
+                rec = summarize_run(rd, forced_hang=False)
+                cold_chk = cold_info["by_run_dir"].get(str(rd))
+                if cold_chk is not None:
+                    rec["cold_vkpc"] = cold_chk
+                runs.append(rec)
         analyzed_groups.append((g, runs, is_hung_group))
 
     ctrl_group, ctrl_runs, ctrl_hung = next(
@@ -617,13 +614,22 @@ def generate_report(
             cand_comp=comp_agg,
             ctrl_comp=ctrl_comp,
         )
-        motivo = "; ".join(no_comparable_reasons) if no_comparable_reasons else None
+        g_cold_checks = cold_info["by_build"].get(g["build_id"], [])
+        g_cold_mismatches = [c for c in g_cold_checks if c["status"] == "COLD_CACHE_MISMATCH"]
+        all_reasons = list(no_comparable_reasons)
+        for chk in g_cold_mismatches:
+            all_reasons.append(
+                f"COLD_CACHE_MISMATCH run #{chk['run_index']}: {', '.join(chk['reasons'])}"
+            )
+        motivo = "; ".join(all_reasons) if all_reasons else None
 
         delta_ms = _delta_val(ms_pub, ctrl_ms, 3)
         delta_pct = round(100.0 * float(delta_ms) / float(ctrl_ms), 2) if (delta_ms is not None and ctrl_ms) else None
 
         if not arranca_all:
             estado = "CUELGUE"
+        elif g_cold_mismatches:
+            estado = "COLD_CACHE_MISMATCH"
         elif g["is_control"]:
             estado = "CONTROL"
         elif no_comparable_reasons:
@@ -645,6 +651,7 @@ def generate_report(
                 "estado": estado,
                 "motivo": motivo,
                 "no_comparable_reasons": no_comparable_reasons,
+                **({"cold_vkpc_status": "COLD_CACHE_MISMATCH" if g_cold_mismatches else "OK", "cold_vkpc_checks": g_cold_checks} if g_cold_checks else {}),
                 "arranca": "ARRANCA" if arranca_all else "CUELGUE",
                 "ms_pub": ms_pub,
                 "fps": fps,
@@ -675,6 +682,11 @@ def generate_report(
         "dir": str(base_dir),
         "recoveries": list((meta or {}).get("recoveries") or []),
         "recovered_builds": list((meta or {}).get("recovered_builds") or []),
+        **({
+            "cold_vkpc_runs": cold_info["cold_vkpc_runs"],
+            "cold_vkpc_status": cold_info["status"],
+            "cold_vkpc_checks": cold_info["checks"],
+        } if cold_info["cold_vkpc_runs"] else {}),
         "control": {
             "name": ctrl_group["name"],
             "build_id": ctrl_group["build_id"],
