@@ -12,6 +12,9 @@ extern "C" void t33_fatal(const char*,int32_t);
 #include "t8_cp_scope_prof.h"
 #include "t487_gpu_passes.h"
 #include <unordered_map>
+#ifdef T8_OCCLUSION_QUERY
+#include "t8_occlusion_query.h"
+#endif
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2025 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -246,6 +249,9 @@ Scheduler::Scheduler(const Instance& instance)
     profiler_scope = reinterpret_cast<tracy::VkCtxScope*>(std::malloc(sizeof(tracy::VkCtxScope)));
 #endif
     InitTimestamps(this, instance);
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::Init(this, instance);
+#endif
     AllocateWorkerCommandBuffers();
     priority_pending_ops_thread =
         std::jthread(std::bind_front(&Scheduler::PriorityPendingOpsThread, this));
@@ -256,6 +262,9 @@ Scheduler::~Scheduler() {
     priority_pending_ops_cv.notify_all();
     priority_pending_ops_thread.join();
     T487::Cancel(*this);
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::Destroy(this);
+#endif
     DestroyTimestamps(this);
 #if TRACY_GPU_ENABLED
     std::free(profiler_scope);
@@ -329,6 +338,9 @@ void Scheduler::EndRendering() {
     is_rendering = false;
     ++render_pass_gen;
     last_graphics_pipeline = VK_NULL_HANDLE;
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::EnsureClosed(*this);
+#endif
     current_cmdbuf.endRendering();
     T577RenderEnd(*this);
     if (T487::Active()) T487::EndRender(*this);
@@ -398,6 +410,9 @@ void Scheduler::AllocateWorkerCommandBuffers() {
     current_cmdbuf = command_pool.Commit();
     Check(current_cmdbuf.begin(begin_info));
     BeginTimestamp(this);
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::OnNewCommandBuffer(*this);
+#endif
 
     // Invalidate dynamic state so it gets applied to the new command buffer.
     dynamic_state.Invalidate();
@@ -430,6 +445,9 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 #endif
 
     EndRendering();
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::EnsureClosed(*this);
+#endif
     EndTimestamp(this, signal_value);
     T514::Checkpoint(current_cmdbuf);
     Check(current_cmdbuf.end());
@@ -808,12 +826,18 @@ Scheduler::Scheduler(const Instance& instance)
     profiler_scope = reinterpret_cast<tracy::VkCtxScope*>(std::malloc(sizeof(tracy::VkCtxScope)));
 #endif
     InitTimestamps(this, instance);
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::Init(this, instance);
+#endif
     AllocateWorkerCommandBuffers();
     priority_pending_ops_thread =
         std::jthread(std::bind_front(&Scheduler::PriorityPendingOpsThread, this));
 }
 
 Scheduler::~Scheduler() {
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::Destroy(this);
+#endif
     DestroyTimestamps(this);
 #if TRACY_GPU_ENABLED
     std::free(profiler_scope);
@@ -886,6 +910,9 @@ void Scheduler::EndRendering() {
     is_rendering = false;
     ++render_pass_gen;
     last_graphics_pipeline = VK_NULL_HANDLE;
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::EnsureClosed(*this);
+#endif
     current_cmdbuf.endRendering();
 }
 
@@ -945,6 +972,9 @@ void Scheduler::AllocateWorkerCommandBuffers() {
     current_cmdbuf = command_pool.Commit();
     Check(current_cmdbuf.begin(begin_info));
     BeginTimestamp(this);
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::OnNewCommandBuffer(*this);
+#endif
 
     // Invalidate dynamic state so it gets applied to the new command buffer.
     dynamic_state.Invalidate();
@@ -976,6 +1006,9 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 #endif
 
     EndRendering();
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::EnsureClosed(*this);
+#endif
     EndTimestamp(this, signal_value);
     T514::Checkpoint(current_cmdbuf);
     Check(current_cmdbuf.end());

@@ -1,0 +1,266 @@
+// SPDX-FileCopyrightText: Copyright 2025 shadPS4 Emulator Project
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Attribution: adapted from shadPS4 PR #5582 (occlusion query pool ring, no #5585 predication).
+
+#include <algorithm>
+#include <array>
+#include <mutex>
+#include <unordered_map>
+
+#include "t8_occlusion_query.h"
+#include "video_core/renderer_vulkan/vk_instance.h"
+#include "video_core/renderer_vulkan/vk_scheduler.h"
+
+namespace T8::OcclusionQuery {
+namespace {
+
+constexpr u32 Slots = 4096;
+constexpr u64 OcclusionCounterValidMask = 0x8000000000000000ULL;
+constexpr u64 OcclusionCounterStep = 0x2FFFFFFULL;
+
+enum class SlotState : u8 {
+    NeedsReset,
+    Ready,
+    Active,
+    ClosedPendingAddr,
+    Pending,
+};
+
+struct Slot {
+    SlotState state = SlotState::NeedsReset;
+    u64 tick = 0;
+    u64* guest_addr = nullptr;
+};
+
+struct QueryRing {
+    VkQueryPool pool = VK_NULL_HANDLE;
+    VkDevice device = VK_NULL_HANDLE;
+    std::array<Slot, Slots> slots{};
+    u32 next_alloc = 0;
+    s32 active_slot = -1;
+    s32 closed_slot = -1;
+    u64 synthetic_counter = OcclusionCounterStep;
+};
+
+std::mutex g_mutex;
+std::unordered_map<const Vulkan::Scheduler*, QueryRing> g_rings;
+
+void WriteSyntheticVisible(QueryRing& ring, u64* guest_addr) {
+    if (!guest_addr) {
+        return;
+    }
+    *guest_addr = ring.synthetic_counter | OcclusionCounterValidMask;
+    ring.synthetic_counter += OcclusionCounterStep;
+}
+
+void PollCompletedLocked(QueryRing& ring, Vulkan::Scheduler& scheduler) {
+    if (!ring.pool) {
+        return;
+    }
+    auto* sem = scheduler.GetMasterSemaphore();
+    for (u32 i = 0; i < Slots; ++i) {
+        auto& slot = ring.slots[i];
+        if (slot.state != SlotState::Pending || !slot.tick || !sem->IsFree(slot.tick)) {
+            continue;
+        }
+        u64 samples = 0;
+        // Non-blocking poll: unavailable queries retain their slot until a later poll.
+        const VkResult result = VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(
+            ring.device, ring.pool, i, 1, sizeof(samples), &samples, sizeof(u64),
+            VK_QUERY_RESULT_64_BIT);
+        if (result != VK_SUCCESS) {
+            continue;
+        }
+        if (slot.guest_addr) {
+            *slot.guest_addr = samples | OcclusionCounterValidMask;
+        }
+        slot.guest_addr = nullptr;
+        slot.tick = 0;
+        slot.state = SlotState::NeedsReset;
+    }
+}
+
+void ResetNeedsResetLocked(QueryRing& ring, VkCommandBuffer cmd) {
+    if (!ring.pool) {
+        return;
+    }
+    u32 i = 0;
+    while (i < Slots) {
+        if (ring.slots[i].state != SlotState::NeedsReset) {
+            ++i;
+            continue;
+        }
+        const u32 start = i;
+        while (i < Slots && ring.slots[i].state == SlotState::NeedsReset) {
+            ring.slots[i].state = SlotState::Ready;
+            ++i;
+        }
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdResetQueryPool(cmd, ring.pool, start, i - start);
+    }
+}
+
+void CloseActiveLocked(QueryRing& ring, Vulkan::Scheduler& scheduler, bool keep_for_addr) {
+    if (ring.active_slot < 0) {
+        return;
+    }
+    const u32 idx = static_cast<u32>(ring.active_slot);
+    if (ring.pool) {
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdEndQuery(
+            static_cast<VkCommandBuffer>(scheduler.CommandBuffer()), ring.pool, idx);
+    }
+    auto& slot = ring.slots[idx];
+    if (keep_for_addr && ring.pool) {
+        slot.state = SlotState::ClosedPendingAddr;
+        slot.tick = scheduler.CurrentTick();
+        ring.closed_slot = ring.active_slot;
+    } else {
+        slot.state = SlotState::NeedsReset;
+        slot.tick = 0;
+        slot.guest_addr = nullptr;
+    }
+    ring.active_slot = -1;
+}
+
+} // namespace
+
+void Init(const Vulkan::Scheduler* scheduler, const Vulkan::Instance& instance) {
+    std::lock_guard lock(g_mutex);
+    auto& ring = g_rings[scheduler];
+    ring.device = static_cast<VkDevice>(instance.GetDevice());
+    VkQueryPoolCreateInfo ci{VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO};
+    ci.queryType = VK_QUERY_TYPE_OCCLUSION;
+    ci.queryCount = Slots;
+    if (VULKAN_HPP_DEFAULT_DISPATCHER.vkCreateQueryPool(ring.device, &ci, nullptr, &ring.pool) !=
+        VK_SUCCESS) {
+        ring.pool = VK_NULL_HANDLE;
+    }
+}
+
+void Destroy(Vulkan::Scheduler* scheduler) {
+    u64 last = 0;
+    {
+        std::lock_guard lock(g_mutex);
+        auto it = g_rings.find(scheduler);
+        if (it == g_rings.end()) {
+            return;
+        }
+        for (const auto& slot : it->second.slots) {
+            if (slot.state == SlotState::Pending || slot.state == SlotState::ClosedPendingAddr) {
+                last = std::max(last, slot.tick);
+            }
+        }
+    }
+    if (last) {
+        scheduler->GetMasterSemaphore()->Wait(last);
+    }
+    {
+        std::lock_guard lock(g_mutex);
+        auto it = g_rings.find(scheduler);
+        if (it == g_rings.end()) {
+            return;
+        }
+        PollCompletedLocked(it->second, *scheduler);
+        if (it->second.pool) {
+            VULKAN_HPP_DEFAULT_DISPATCHER.vkDestroyQueryPool(it->second.device, it->second.pool,
+                                                             nullptr);
+        }
+        g_rings.erase(it);
+    }
+}
+
+void OnNewCommandBuffer(Vulkan::Scheduler& scheduler) {
+    std::lock_guard lock(g_mutex);
+    auto it = g_rings.find(&scheduler);
+    if (it == g_rings.end()) {
+        return;
+    }
+    auto& ring = it->second;
+    PollCompletedLocked(ring, scheduler);
+    ResetNeedsResetLocked(ring, static_cast<VkCommandBuffer>(scheduler.CommandBuffer()));
+}
+
+void PollCompleted(Vulkan::Scheduler& scheduler) {
+    std::lock_guard lock(g_mutex);
+    auto it = g_rings.find(&scheduler);
+    if (it == g_rings.end()) {
+        return;
+    }
+    PollCompletedLocked(it->second, scheduler);
+}
+
+void BeginQuery(Vulkan::Scheduler& scheduler) {
+    std::lock_guard lock(g_mutex);
+    auto it = g_rings.find(&scheduler);
+    if (it == g_rings.end() || !it->second.pool) {
+        return;
+    }
+    auto& ring = it->second;
+    if (ring.active_slot >= 0) {
+        CloseActiveLocked(ring, scheduler, false);
+    }
+    if (ring.closed_slot >= 0) {
+        auto& closed = ring.slots[static_cast<u32>(ring.closed_slot)];
+        closed.state = SlotState::NeedsReset;
+        closed.tick = 0;
+        closed.guest_addr = nullptr;
+        ring.closed_slot = -1;
+    }
+    for (u32 offset = 0; offset < Slots; ++offset) {
+        const u32 idx = (ring.next_alloc + offset) % Slots;
+        if (ring.slots[idx].state != SlotState::Ready) {
+            continue;
+        }
+        auto& slot = ring.slots[idx];
+        slot.state = SlotState::Active;
+        slot.tick = 0;
+        slot.guest_addr = nullptr;
+        ring.active_slot = static_cast<s32>(idx);
+        ring.next_alloc = (idx + 1) % Slots;
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdBeginQuery(
+            static_cast<VkCommandBuffer>(scheduler.CommandBuffer()), ring.pool, idx, 0);
+        return;
+    }
+    ring.active_slot = -1;
+}
+
+void EndQuery(Vulkan::Scheduler& scheduler, u64* guest_addr) {
+    std::lock_guard lock(g_mutex);
+    auto it = g_rings.find(&scheduler);
+    if (it == g_rings.end()) {
+        return;
+    }
+    auto& ring = it->second;
+    if (ring.active_slot >= 0) {
+        const u32 idx = static_cast<u32>(ring.active_slot);
+        if (ring.pool) {
+            VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdEndQuery(
+                static_cast<VkCommandBuffer>(scheduler.CommandBuffer()), ring.pool, idx);
+        }
+        auto& slot = ring.slots[idx];
+        slot.tick = scheduler.CurrentTick();
+        slot.guest_addr = guest_addr;
+        slot.state = (ring.pool && guest_addr) ? SlotState::Pending : SlotState::NeedsReset;
+        ring.active_slot = -1;
+        return;
+    }
+    if (ring.closed_slot >= 0) {
+        const u32 idx = static_cast<u32>(ring.closed_slot);
+        auto& slot = ring.slots[idx];
+        slot.guest_addr = guest_addr;
+        slot.state = (ring.pool && guest_addr) ? SlotState::Pending : SlotState::NeedsReset;
+        ring.closed_slot = -1;
+        return;
+    }
+    WriteSyntheticVisible(ring, guest_addr);
+}
+
+void EnsureClosed(Vulkan::Scheduler& scheduler) {
+    std::lock_guard lock(g_mutex);
+    auto it = g_rings.find(&scheduler);
+    if (it == g_rings.end()) {
+        return;
+    }
+    CloseActiveLocked(it->second, scheduler, true);
+}
+
+} // namespace T8::OcclusionQuery
