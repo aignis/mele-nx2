@@ -304,6 +304,9 @@ OcclusionCounter::Stats OcclusionCounter::TakeStats() {
     s.lat_f3p = stat_lat_f3p.exchange(0, std::memory_order_relaxed);
     s.ns_end_to_publish_sum = stat_ns_sum.exchange(0, std::memory_order_relaxed);
     s.ns_end_to_publish_max = stat_ns_max.exchange(0, std::memory_order_relaxed);
+    s.pool_ready = static_cast<bool>(pool);
+    s.host_query_reset = instance.IsHostQueryResetSupported();
+    s.has_reset_fn = VULKAN_HPP_DEFAULT_DISPATCHER.vkResetQueryPool != nullptr;
     return s;
 }
 

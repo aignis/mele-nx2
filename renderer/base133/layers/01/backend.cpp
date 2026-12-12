@@ -816,7 +816,7 @@ extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait
     const double ms_max = static_cast<double>(os.ns_end_to_publish_max) / 1e6;
     on = std::snprintf(
         oline, sizeof(oline),
-        "OCCL_STATS frames=%llu draws=%llu draws/f=%.1f occl_issued=%llu occl_published=%llu occl_lost=%llu reissued_unpublished=%llu lat_f0=%llu lat_f1=%llu lat_f2=%llu lat_f3p=%llu ms_end_to_publish_avg=%.3f ms_end_to_publish_max=%.3f\n",
+        "OCCL_STATS frames=%llu draws=%llu draws/f=%.1f occl_issued=%llu occl_published=%llu occl_lost=%llu reissued_unpublished=%llu lat_f0=%llu lat_f1=%llu lat_f2=%llu lat_f3p=%llu ms_end_to_publish_avg=%.3f ms_end_to_publish_max=%.3f pool_ready=%d host_query_reset=%d has_reset_fn=%d\n",
         static_cast<unsigned long long>(t8_occl_frames),
         static_cast<unsigned long long>(draws), draws_f,
         static_cast<unsigned long long>(os.issued),
@@ -827,7 +827,10 @@ extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait
         static_cast<unsigned long long>(os.lat_f1),
         static_cast<unsigned long long>(os.lat_f2),
         static_cast<unsigned long long>(os.lat_f3p),
-        ms_avg, ms_max);
+        ms_avg, ms_max,
+        os.pool_ready ? 1 : 0,
+        os.host_query_reset ? 1 : 0,
+        os.has_reset_fn ? 1 : 0);
 #else
     on = std::snprintf(
         oline, sizeof(oline),

@@ -33,6 +33,9 @@ public:
         u64 lat_f3p = 0;
         u64 ns_end_to_publish_sum = 0;
         u64 ns_end_to_publish_max = 0;
+        bool pool_ready = false;
+        bool host_query_reset = false;
+        bool has_reset_fn = false;
     };
 
     explicit OcclusionCounter(const Instance& instance, Scheduler& scheduler, u32 num_dbs = 8);

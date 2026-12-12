@@ -948,7 +948,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
 #endif
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
                 } else if (event->event_type.Value() == EventType::PixelPipeStatControl &&
-                           header->type3.count.Value() >= 2) {
+                           header->type3.count.Value() >= 1) {
                     const auto* dwords = reinterpret_cast<const u32*>(header);
                     const u32 dw2 = dwords[2];
                     const u32 stride_enum = (dw2 >> 9) & 0x3;
@@ -962,17 +962,18 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 } else if ((event->event_type.Value() == EventType::PixelPipeStatDump ||
                             event->event_type.Value() == EventType::ZpassDone ||
                             event->event_index.Value() == EventIndex::ZpassDone) &&
-                           header->type3.count.Value() >= 3) {
-                    const auto* dwords = reinterpret_cast<const u32*>(header);
-                    const VAddr addr = (u64(dwords[3]) << 32u) | u64(dwords[2]);
+                           header->type3.count.Value() >= 2) {
+                    const VAddr addr = reinterpret_cast<VAddr>(event->Address<u64*>());
                     const u32 num_dbs =
                         s_pipe_stat_control.num_dbs ? s_pipe_stat_control.num_dbs : num_counter_pairs;
                     const u32 stride = s_pipe_stat_control.stride ? s_pipe_stat_control.stride : 16;
                     const u32 total_bytes = num_dbs * stride;
+                    bool dumped = false;
                     if (rasterizer) {
                         rasterizer->InvalidateMemory(addr, total_bytes);
-                        rasterizer->OcclusionDump(addr, num_dbs, stride);
-                    } else if (addr != 0) {
+                        dumped = rasterizer->OcclusionDump(addr, num_dbs, stride);
+                    }
+                    if (!dumped && addr != 0) {
                         static constexpr u64 OcclusionCounterValidMask = 0x8000000000000000ULL;
                         u8* ptr = reinterpret_cast<u8*>(addr);
                         for (u32 i = 0; i < num_dbs; ++i) {
@@ -2761,7 +2762,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
 #endif
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
                 } else if (event->event_type.Value() == EventType::PixelPipeStatControl &&
-                           header->type3.count.Value() >= 2) {
+                           header->type3.count.Value() >= 1) {
                     const auto* dwords = reinterpret_cast<const u32*>(header);
                     const u32 dw2 = dwords[2];
                     const u32 stride_enum = (dw2 >> 9) & 0x3;
@@ -2775,17 +2776,18 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 } else if ((event->event_type.Value() == EventType::PixelPipeStatDump ||
                             event->event_type.Value() == EventType::ZpassDone ||
                             event->event_index.Value() == EventIndex::ZpassDone) &&
-                           header->type3.count.Value() >= 3) {
-                    const auto* dwords = reinterpret_cast<const u32*>(header);
-                    const VAddr addr = (u64(dwords[3]) << 32u) | u64(dwords[2]);
+                           header->type3.count.Value() >= 2) {
+                    const VAddr addr = reinterpret_cast<VAddr>(event->Address<u64*>());
                     const u32 num_dbs =
                         s_pipe_stat_control.num_dbs ? s_pipe_stat_control.num_dbs : num_counter_pairs;
                     const u32 stride = s_pipe_stat_control.stride ? s_pipe_stat_control.stride : 16;
                     const u32 total_bytes = num_dbs * stride;
+                    bool dumped = false;
                     if (rasterizer) {
                         rasterizer->InvalidateMemory(addr, total_bytes);
-                        rasterizer->OcclusionDump(addr, num_dbs, stride);
-                    } else if (addr != 0) {
+                        dumped = rasterizer->OcclusionDump(addr, num_dbs, stride);
+                    }
+                    if (!dumped && addr != 0) {
                         static constexpr u64 OcclusionCounterValidMask = 0x8000000000000000ULL;
                         u8* ptr = reinterpret_cast<u8*>(addr);
                         for (u32 i = 0; i < num_dbs; ++i) {
