@@ -111,17 +111,18 @@ void ResetNeedsResetLocked(QueryRing& ring, VkCommandBuffer cmd) {
     }
 }
 
-void CloseActiveLocked(QueryRing& ring, Vulkan::Scheduler& scheduler, bool keep_for_addr) {
+void CloseActiveLocked(QueryRing& ring, Vulkan::Scheduler& scheduler, bool keep_for_addr,
+                       bool in_render_pass) {
     if (ring.active_slot < 0) {
         return;
     }
     const u32 idx = static_cast<u32>(ring.active_slot);
-    if (ring.pool) {
+    if (ring.pool && in_render_pass) {
         VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdEndQuery(
             static_cast<VkCommandBuffer>(scheduler.CommandBuffer()), ring.pool, idx);
     }
     auto& slot = ring.slots[idx];
-    if (keep_for_addr && ring.pool) {
+    if (keep_for_addr && ring.pool && in_render_pass) {
         slot.state = SlotState::ClosedPendingAddr;
         slot.tick = scheduler.CurrentTick();
         ring.closed_slot = ring.active_slot;
@@ -188,7 +189,9 @@ void OnNewCommandBuffer(Vulkan::Scheduler& scheduler) {
     }
     auto& ring = it->second;
     PollCompletedLocked(ring, scheduler);
-    ResetNeedsResetLocked(ring, static_cast<VkCommandBuffer>(scheduler.CommandBuffer()));
+    if (!scheduler.IsRendering()) {
+        ResetNeedsResetLocked(ring, static_cast<VkCommandBuffer>(scheduler.CommandBuffer()));
+    }
 }
 
 void PollCompleted(Vulkan::Scheduler& scheduler) {
@@ -232,7 +235,7 @@ void BeginQuery(Vulkan::Scheduler& scheduler) {
     }
     auto& ring = it->second;
     if (ring.active_slot >= 0) {
-        CloseActiveLocked(ring, scheduler, false);
+        CloseActiveLocked(ring, scheduler, false, scheduler.IsRendering());
     }
     if (ring.closed_slot >= 0) {
         auto& closed = ring.slots[static_cast<u32>(ring.closed_slot)];
@@ -278,14 +281,22 @@ void EndQuery(Vulkan::Scheduler& scheduler, u64* guest_addr) {
     }
     if (ring.active_slot >= 0) {
         const u32 idx = static_cast<u32>(ring.active_slot);
-        if (ring.pool) {
+        if (ring.pool && scheduler.IsRendering()) {
             VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdEndQuery(
                 static_cast<VkCommandBuffer>(scheduler.CommandBuffer()), ring.pool, idx);
+            auto& slot = ring.slots[idx];
+            slot.tick = scheduler.CurrentTick();
+            slot.guest_addr = guest_addr;
+            slot.state = guest_addr ? SlotState::Pending : SlotState::NeedsReset;
+        } else {
+            auto& slot = ring.slots[idx];
+            slot.tick = 0;
+            slot.guest_addr = nullptr;
+            slot.state = SlotState::NeedsReset;
+            if (ring.pool) {
+                WriteSyntheticVisible(ring, guest_addr);
+            }
         }
-        auto& slot = ring.slots[idx];
-        slot.tick = scheduler.CurrentTick();
-        slot.guest_addr = guest_addr;
-        slot.state = (ring.pool && guest_addr) ? SlotState::Pending : SlotState::NeedsReset;
         ring.active_slot = -1;
         return;
     }
@@ -306,7 +317,9 @@ void EnsureClosed(Vulkan::Scheduler& scheduler) {
     if (it == g_rings.end()) {
         return;
     }
-    CloseActiveLocked(it->second, scheduler, true);
+    // Called from Scheduler::EndRendering() right before endRendering() (is_rendering already
+    // cleared), and from SubmitExecution() after EndRendering() (active_slot already -1).
+    CloseActiveLocked(it->second, scheduler, true, true);
 }
 
 Stats TakeStats() {

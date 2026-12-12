@@ -910,17 +910,50 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
 #ifdef T8_OCCLUSION_QUERY
                         static bool occlusion_query_open = false;
                         u64* const base_results = results;
-                        for (s32 i = 0; i < num_counter_pairs; ++i, results += 2) {
-                            *results = OcclusionCounterValidMask;
-                        }
-                        if (rasterizer) {
-                            auto& sched = rasterizer->GetScheduler();
-                            if (!occlusion_query_open) {
-                                occlusion_query_open = true;
-                                T8::OcclusionQuery::BeginQuery(sched);
-                            } else {
-                                occlusion_query_open = false;
-                                T8::OcclusionQuery::EndQuery(sched, base_results);
+                        if (!occlusion_query_open) {
+                            occlusion_query_open = true;
+                            for (s32 i = 0; i < num_counter_pairs; ++i, results += 2) {
+                                *results = OcclusionCounterValidMask;
+                            }
+                            if (rasterizer) {
+#ifdef T8_DRAW_PIPE
+                                auto* sched_ptr = &rasterizer->GetScheduler();
+                                rasterizer->RunInOrder(
+                                    [](void* raw) {
+                                        auto* sched = *static_cast<Vulkan::Scheduler**>(raw);
+                                        T8::OcclusionQuery::BeginQuery(*sched);
+                                    },
+                                    &sched_ptr, sizeof(sched_ptr));
+#else
+                                T8::OcclusionQuery::BeginQuery(rasterizer->GetScheduler());
+#endif
+                            }
+                        } else {
+                            occlusion_query_open = false;
+                            if (num_counter_pairs > 0) {
+                                *base_results = 0;
+                                for (s32 i = 1; i < num_counter_pairs; ++i) {
+                                    base_results[i * 2] = OcclusionCounterValidMask;
+                                }
+                            }
+                            if (rasterizer) {
+#ifdef T8_DRAW_PIPE
+                                struct OcclEndArgs {
+                                    Vulkan::Scheduler* sched;
+                                    u64* base_results;
+                                };
+                                static_assert(std::is_trivially_copyable_v<OcclEndArgs>);
+                                const OcclEndArgs args{&rasterizer->GetScheduler(), base_results};
+                                rasterizer->RunInOrder(
+                                    [](void* raw) {
+                                        const auto* a = static_cast<const OcclEndArgs*>(raw);
+                                        T8::OcclusionQuery::EndQuery(*a->sched, a->base_results);
+                                    },
+                                    &args, sizeof(args));
+#else
+                                T8::OcclusionQuery::EndQuery(rasterizer->GetScheduler(),
+                                                             base_results);
+#endif
                             }
                         }
 #elif defined(T8_OCCL_HIDDEN)
@@ -2612,17 +2645,50 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
 #ifdef T8_OCCLUSION_QUERY
                         static bool occlusion_query_open = false;
                         u64* const base_results = results;
-                        for (s32 i = 0; i < num_counter_pairs; ++i, results += 2) {
-                            *results = OcclusionCounterValidMask;
-                        }
-                        if (rasterizer) {
-                            auto& sched = rasterizer->GetScheduler();
-                            if (!occlusion_query_open) {
-                                occlusion_query_open = true;
-                                T8::OcclusionQuery::BeginQuery(sched);
-                            } else {
-                                occlusion_query_open = false;
-                                T8::OcclusionQuery::EndQuery(sched, base_results);
+                        if (!occlusion_query_open) {
+                            occlusion_query_open = true;
+                            for (s32 i = 0; i < num_counter_pairs; ++i, results += 2) {
+                                *results = OcclusionCounterValidMask;
+                            }
+                            if (rasterizer) {
+#ifdef T8_DRAW_PIPE
+                                auto* sched_ptr = &rasterizer->GetScheduler();
+                                rasterizer->RunInOrder(
+                                    [](void* raw) {
+                                        auto* sched = *static_cast<Vulkan::Scheduler**>(raw);
+                                        T8::OcclusionQuery::BeginQuery(*sched);
+                                    },
+                                    &sched_ptr, sizeof(sched_ptr));
+#else
+                                T8::OcclusionQuery::BeginQuery(rasterizer->GetScheduler());
+#endif
+                            }
+                        } else {
+                            occlusion_query_open = false;
+                            if (num_counter_pairs > 0) {
+                                *base_results = 0;
+                                for (s32 i = 1; i < num_counter_pairs; ++i) {
+                                    base_results[i * 2] = OcclusionCounterValidMask;
+                                }
+                            }
+                            if (rasterizer) {
+#ifdef T8_DRAW_PIPE
+                                struct OcclEndArgs {
+                                    Vulkan::Scheduler* sched;
+                                    u64* base_results;
+                                };
+                                static_assert(std::is_trivially_copyable_v<OcclEndArgs>);
+                                const OcclEndArgs args{&rasterizer->GetScheduler(), base_results};
+                                rasterizer->RunInOrder(
+                                    [](void* raw) {
+                                        const auto* a = static_cast<const OcclEndArgs*>(raw);
+                                        T8::OcclusionQuery::EndQuery(*a->sched, a->base_results);
+                                    },
+                                    &args, sizeof(args));
+#else
+                                T8::OcclusionQuery::EndQuery(rasterizer->GetScheduler(),
+                                                             base_results);
+#endif
                             }
                         }
 #elif defined(T8_OCCL_HIDDEN)

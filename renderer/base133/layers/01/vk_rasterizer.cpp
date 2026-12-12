@@ -4255,7 +4255,8 @@ struct alignas(8) DrawPacketHeader {
     u8 is_indexed;
     u8 num_stages;
     u8 reg_reset;
-#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE))
+#if defined(T8_DRAW_PIPE) &&                                                                       \
+    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
     u8 kind;
     u8 _pad[2];
 #else
@@ -4266,7 +4267,8 @@ struct alignas(8) DrawPacketHeader {
     AmdGpu::CbDbExtent last_db_extent;
 };
 
-#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE))
+#if defined(T8_DRAW_PIPE) &&                                                                       \
+    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
 struct alignas(8) DrawCallbackHeader {
     void (*fn)(void*);
     u32 arg_bytes;
@@ -4299,7 +4301,8 @@ void Rasterizer::DrainDrawPipe(u32 reason) {
     draw_pipe->Drain(reason);
 }
 
-#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE))
+#if defined(T8_DRAW_PIPE) &&                                                                       \
+    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
 u64 Rasterizer::RunInOrder(void (*fn)(void*), const void* arg, u32 arg_bytes) {
     if (!draw_pipe || DrawPipe::OnStageB()) {
         if (fn) {
@@ -4400,7 +4403,8 @@ bool Rasterizer::PostDraw(bool is_indexed, u32 index_offset, const GraphicsPipel
         .is_indexed = static_cast<u8>(is_indexed ? 1 : 0),
         .num_stages = static_cast<u8>(num_stages),
         .reg_reset = static_cast<u8>(dirty.reset ? 1 : 0),
-#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE))
+#if defined(T8_DRAW_PIPE) &&                                                                       \
+    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
         .kind = 0,
 #endif
         ._pad = {},
@@ -4462,7 +4466,8 @@ void Rasterizer::RunDrawPacket(void* user, const u8* payload, u32 bytes) {
 void Rasterizer::ExecDrawPacket(const u8* payload, u32 bytes) {
     ASSERT(bytes >= sizeof(DrawPacketHeader));
     const auto* hdr = reinterpret_cast<const DrawPacketHeader*>(payload);
-#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE))
+#if defined(T8_DRAW_PIPE) &&                                                                       \
+    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
     if (hdr->kind == 1) {
         ASSERT(bytes >= sizeof(DrawPacketHeader) + sizeof(DrawCallbackHeader));
         const auto* cb =
