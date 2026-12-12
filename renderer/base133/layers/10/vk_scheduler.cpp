@@ -355,14 +355,14 @@ void Scheduler::EndRendering() {
 #ifdef T8_OCCLUSION_QUERY
     T8::OcclusionQuery::EnsureClosed(*this);
 #endif
-    current_cmdbuf.endRendering();
-    T577RenderEnd(*this);
-    if (T487::Active()) T487::EndRender(*this);
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
     if (s_end_rendering_callback) {
         s_end_rendering_callback();
     }
 #endif
+    current_cmdbuf.endRendering();
+    T577RenderEnd(*this);
+    if (T487::Active()) T487::EndRender(*this);
 }
 
 void Scheduler::Flush(SubmitInfo& info) {
@@ -466,6 +466,11 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     EndRendering();
 #ifdef T8_OCCLUSION_QUERY
     T8::OcclusionQuery::EnsureClosed(*this);
+#endif
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    if (s_end_rendering_callback) {
+        s_end_rendering_callback();
+    }
 #endif
     EndTimestamp(this, signal_value);
     T514::Checkpoint(current_cmdbuf);
@@ -954,12 +959,12 @@ void Scheduler::EndRendering() {
 #ifdef T8_OCCLUSION_QUERY
     T8::OcclusionQuery::EnsureClosed(*this);
 #endif
-    current_cmdbuf.endRendering();
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
     if (s_end_rendering_callback) {
         s_end_rendering_callback();
     }
 #endif
+    current_cmdbuf.endRendering();
 }
 
 void Scheduler::Flush(SubmitInfo& info) {
@@ -1054,6 +1059,11 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     EndRendering();
 #ifdef T8_OCCLUSION_QUERY
     T8::OcclusionQuery::EnsureClosed(*this);
+#endif
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    if (s_end_rendering_callback) {
+        s_end_rendering_callback();
+    }
 #endif
     EndTimestamp(this, signal_value);
     T514::Checkpoint(current_cmdbuf);

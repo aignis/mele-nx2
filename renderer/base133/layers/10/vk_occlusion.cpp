@@ -108,6 +108,12 @@ bool OcclusionCounter::Dump(VAddr address, u32 dbs, u32 stride) {
 void OcclusionCounter::OnSubmit(u64 tick) {
     {
         std::scoped_lock lk{mutex};
+        static u64 s_last_submit_tick = 0;
+        if (tick < s_last_submit_tick) {
+            tick = s_last_submit_tick;
+        } else {
+            s_last_submit_tick = tick;
+        }
         if (pending_records.empty()) {
             return;
         }
