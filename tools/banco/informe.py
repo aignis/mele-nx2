@@ -97,6 +97,117 @@ def _extract_slow_stats(run_dir: Path, win: dict) -> dict:
     }
 
 
+def _extract_walk_segments(run_dir: Path) -> list[dict] | None:
+    """Extrae desglose por tramo WALK_SEG desde me1.log/runtime.log, render-progress.jsonl y slow-frames.jsonl."""
+    log_text = ""
+    for name in ("me1.log", "runtime.log"):
+        p = run_dir / name
+        if p.is_file():
+            log_text = p.read_text(errors="replace")
+            break
+    if not log_text:
+        return None
+
+    segs: list[dict] = []
+    for m in re.finditer(r"WALK_SEG\s+idx=(\d+)\s+name=(\S+)\s+elapsed_ms=(\d+)", log_text):
+        segs.append({
+            "idx": int(m.group(1)),
+            "name": m.group(2),
+            "start_ms": int(m.group(3)),
+            "end_ms": None,
+        })
+    if not segs:
+        return None
+    for i in range(len(segs) - 1):
+        segs[i]["end_ms"] = segs[i + 1]["start_ms"]
+
+    prog_pts: list[tuple[float, int]] = []
+    prog_path = run_dir / "render-progress.jsonl"
+    if prog_path.is_file():
+        for line in prog_path.read_text(errors="replace").splitlines():
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            t = rec.get("elapsed_ms", rec.get("ts_ms"))
+            f = rec.get("frame", rec.get("frames", rec.get("pub_count")))
+            if isinstance(t, (int, float)) and isinstance(f, (int, float)):
+                prog_pts.append((float(t), int(f)))
+
+    slow_recs: list[dict] = []
+    slow_path = run_dir / "slow-frames.jsonl"
+    if slow_path.is_file():
+        for line in slow_path.read_text(errors="replace").splitlines():
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(rec.get("total_ms"), (int, float)):
+                val = float(rec["total_ms"])
+            elif isinstance(rec.get("total_ns"), (int, float)):
+                val = float(rec["total_ns"]) / 1e6
+            else:
+                continue
+            t = rec.get("elapsed_ms", rec.get("ts_ms"))
+            slow_recs.append({
+                "t_ms": float(t) if isinstance(t, (int, float)) else None,
+                "frame": rec.get("frame") if isinstance(rec.get("frame"), int) else None,
+                "total_ms": val,
+                "img_creates": rec.get("img_creates"),
+                "pipes": rec.get("pipes"),
+                "ticket_wait": rec.get("ticket_wait", rec.get("ticket_wait_ms")),
+            })
+
+    out: list[dict] = []
+    for seg in segs:
+        s_ms = seg["start_ms"]
+        e_ms = seg["end_ms"]
+        in_prog = [p for p in prog_pts if p[0] >= s_ms and (e_ms is None or p[0] < e_ms)]
+        ms_pub = None
+        total_frames = None
+        f_lo, f_hi = None, None
+        if len(in_prog) >= 2:
+            dt = in_prog[-1][0] - in_prog[0][0]
+            df = in_prog[-1][1] - in_prog[0][1]
+            if df > 0 and dt > 0:
+                ms_pub = round(dt / df, 3)
+                total_frames = df
+                f_lo, f_hi = in_prog[0][1], in_prog[-1][1]
+
+        seg_slow: list[dict] = []
+        for r in slow_recs:
+            if r["t_ms"] is not None:
+                if r["t_ms"] >= s_ms and (e_ms is None or r["t_ms"] < e_ms):
+                    seg_slow.append(r)
+            elif f_lo is not None and f_hi is not None and r["frame"] is not None:
+                if f_lo <= r["frame"] <= f_hi:
+                    seg_slow.append(r)
+
+        vals = [r["total_ms"] for r in seg_slow]
+        over_50 = [v for v in vals if v > 50.0]
+        over_100 = [v for v in vals if v > 100.0]
+        worst_rec = max(seg_slow, key=lambda r: r["total_ms"]) if seg_slow else None
+        low1_ms = None
+        if total_frames and total_frames > 0:
+            k = max(1, math.ceil(total_frames * 0.01))
+            if len(over_50) >= k:
+                low1_ms = round(sum(sorted(over_50, reverse=True)[:k]) / k, 2)
+
+        out.append({
+            "idx": seg["idx"],
+            "name": seg["name"],
+            "ms_pub": ms_pub,
+            "low1_ms": low1_ms,
+            "worst_frame_ms": round(worst_rec["total_ms"], 2) if worst_rec else None,
+            "frames_over_50": len(over_50),
+            "frames_over_100": len(over_100),
+            "peak_img_creates": worst_rec["img_creates"] if worst_rec else None,
+            "peak_pipes": worst_rec["pipes"] if worst_rec else None,
+            "peak_ticket_wait": worst_rec["ticket_wait"] if worst_rec else None,
+        })
+    return out
+
+
 _BASE_OPTION_KEYS = (
     "draw_pipe",
     "fixed_cores",
@@ -316,6 +427,7 @@ def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
 
     win, ms_pub, fps, frames = _resolve_frame_window(run_dir)
     slow = _extract_slow_stats(run_dir, win)
+    walk_segments = _extract_walk_segments(run_dir)
     sr_ms = win.get("scene_ready_ms")
     if isinstance(sr_ms, (int, float)) and sr_ms >= 1_000_000_000:
         sr_ms = None
@@ -333,6 +445,7 @@ def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
         "scene_ready_source": win.get("scene_ready_source"),
         "compilations": compilations,
         "draw_pipe_telemetry": draw_pipe_rt,
+        "walk_segments": walk_segments,
     }
 
 
@@ -513,6 +626,16 @@ def _format_report_text(report: dict) -> str:
                 f"scene_ready={_fmt_num(run.get('scene_ready_ms'), 0, 'ms')} | "
                 f"compilaciones=[{_fmt_comp(run['compilations'])}]{cold_run_s}"
             )
+            if run.get("walk_segments"):
+                for seg in run["walk_segments"]:
+                    lines.append(
+                        f"      WALK_SEG[{seg['idx']}] {seg['name']}: ms/pub={_fmt_num(seg['ms_pub'], 3)} | "
+                        f"1%low={_fmt_num(seg['low1_ms'], 2, 'ms')} | peor={_fmt_num(seg['worst_frame_ms'], 2, 'ms')} | "
+                        f">50ms={seg['frames_over_50']} | >100ms={seg['frames_over_100']} | "
+                        f"pico(img_creates={_fmt_num(seg['peak_img_creates'], 0)}, "
+                        f"pipes={_fmt_num(seg['peak_pipes'], 0)}, "
+                        f"ticket_wait={_fmt_num(seg['peak_ticket_wait'], 2)})"
+                    )
 
     return "\n".join(lines) + "\n"
 
