@@ -364,8 +364,8 @@ static void tanda_stall_watchdog_thread(void *arg) {
         uint64_t admitted = lift_async_present_admitted ? lift_async_present_admitted() : 0;
         uint64_t now_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
         if (!dumped_boot_90s &&
-            (lift_tanda_is_scene_ready ? !lift_tanda_is_scene_ready()
-                                       : !__atomic_load_n(&g_tanda_tramo_ms, __ATOMIC_ACQUIRE)) &&
+            !__atomic_load_n(&g_tanda_tramo_ms, __ATOMIC_ACQUIRE) &&
+            (!lift_tanda_is_scene_ready || !lift_tanda_is_scene_ready()) &&
             now_ms >= boot_ms && (now_ms - boot_ms) >= 90000ull) {
             dumped_boot_90s = 1;
             lift_pc_sampler_dump_all_threads("boot_no_scene_ready_90s");

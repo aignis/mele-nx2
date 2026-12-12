@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <mutex>
 #include <unordered_map>
 
@@ -45,6 +46,11 @@ struct QueryRing {
 
 std::mutex g_mutex;
 std::unordered_map<const Vulkan::Scheduler*, QueryRing> g_rings;
+std::atomic<u64> g_occl_issued{0};
+std::atomic<u64> g_occl_real{0};
+std::atomic<u64> g_occl_synth{0};
+std::atomic<u64> g_occl_zero{0};
+std::atomic<u64> g_occl_end_prevalid{0};
 
 void WriteSyntheticVisible(QueryRing& ring, u64* guest_addr) {
     if (!guest_addr) {
@@ -52,6 +58,7 @@ void WriteSyntheticVisible(QueryRing& ring, u64* guest_addr) {
     }
     *guest_addr = ring.synthetic_counter | OcclusionCounterValidMask;
     ring.synthetic_counter += OcclusionCounterStep;
+    g_occl_synth.fetch_add(1, std::memory_order_relaxed);
 }
 
 void PollCompletedLocked(QueryRing& ring, Vulkan::Scheduler& scheduler) {
@@ -74,6 +81,10 @@ void PollCompletedLocked(QueryRing& ring, Vulkan::Scheduler& scheduler) {
         }
         if (slot.guest_addr) {
             *slot.guest_addr = samples | OcclusionCounterValidMask;
+            g_occl_real.fetch_add(1, std::memory_order_relaxed);
+            if (samples == 0) {
+                g_occl_zero.fetch_add(1, std::memory_order_relaxed);
+            }
         }
         slot.guest_addr = nullptr;
         slot.tick = 0;
@@ -207,6 +218,7 @@ void StartQueryLocked(QueryRing& ring, Vulkan::Scheduler& scheduler) {
         ring.next_alloc = (idx + 1) % Slots;
         VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdBeginQuery(
             static_cast<VkCommandBuffer>(scheduler.CommandBuffer()), ring.pool, idx, 0);
+        g_occl_issued.fetch_add(1, std::memory_order_relaxed);
         return;
     }
     ring.active_slot = -1;
@@ -252,6 +264,10 @@ void OnBeginRendering(Vulkan::Scheduler& scheduler) {
 }
 
 void EndQuery(Vulkan::Scheduler& scheduler, u64* guest_addr) {
+    if (guest_addr && (*guest_addr & OcclusionCounterValidMask) != 0) {
+        g_occl_end_prevalid.fetch_add(1, std::memory_order_relaxed);
+        *guest_addr = 0;
+    }
     std::lock_guard lock(g_mutex);
     auto it = g_rings.find(&scheduler);
     if (it == g_rings.end()) {
@@ -296,6 +312,16 @@ void EnsureClosed(Vulkan::Scheduler& scheduler) {
         return;
     }
     CloseActiveLocked(it->second, scheduler, true);
+}
+
+Stats TakeStats() {
+    Stats s;
+    s.issued = g_occl_issued.exchange(0, std::memory_order_relaxed);
+    s.real = g_occl_real.exchange(0, std::memory_order_relaxed);
+    s.synth = g_occl_synth.exchange(0, std::memory_order_relaxed);
+    s.zero = g_occl_zero.exchange(0, std::memory_order_relaxed);
+    s.end_prevalid = g_occl_end_prevalid.exchange(0, std::memory_order_relaxed);
+    return s;
 }
 
 } // namespace T8::OcclusionQuery

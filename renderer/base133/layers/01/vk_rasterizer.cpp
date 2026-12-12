@@ -15,9 +15,18 @@ extern "C" void t537_work(int);
 #include "t487_gpu_passes.h"
 #include "t8_frame_profile.h"
 #include "t8_cp_scope_prof.h"
+#include <atomic>
 #ifdef T8_OCCLUSION_QUERY
 #include "../10/t8_occlusion_query.h"
 #endif
+
+namespace {
+std::atomic<u64> g_t8_draws{0};
+} // namespace
+
+extern "C" u64 t8_take_draw_count(void) {
+    return g_t8_draws.exchange(0, std::memory_order_relaxed);
+}
 #ifdef T8_DRAW_PIPE
 #include <cstring>
 #define T8_REGS() (Regs())
@@ -394,6 +403,7 @@ void Rasterizer::RecordDraw(bool is_indexed, u32 index_offset, const GraphicsPip
 
 void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     T8_CP_PROF_SCOPE(Rasterizer_Draw);
+    g_t8_draws.fetch_add(1, std::memory_order_relaxed);
 #ifdef T8_DRAW_PIPE
     if (draw_pipe) {
         T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
@@ -2497,6 +2507,7 @@ void Rasterizer::RecordDraw(bool is_indexed, u32 index_offset, const GraphicsPip
 
 void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     T8_CP_PROF_SCOPE(Rasterizer_Draw);
+    g_t8_draws.fetch_add(1, std::memory_order_relaxed);
 #ifdef T8_DRAW_PIPE
     if (draw_pipe) {
         if (!FilterDraw()) {

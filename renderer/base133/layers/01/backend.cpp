@@ -784,6 +784,36 @@ extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait
    c.rasterizer->DrainDrawPipe(Vulkan::DrawPipe::ReasonSubmissionEnd);
 #endif
    auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
+   static uint64_t t8_occl_frames = 0;
+   if (++t8_occl_frames >= 60) {
+    const uint64_t draws = t8_take_draw_count ? t8_take_draw_count() : 0;
+    const double draws_f = static_cast<double>(draws) / static_cast<double>(t8_occl_frames);
+    char oline[256];
+    int on = 0;
+#ifdef T8_OCCLUSION_QUERY
+    const auto os = T8::OcclusionQuery::TakeStats();
+    on = std::snprintf(
+        oline, sizeof(oline),
+        "OCCL_STATS frames=%llu draws=%llu draws/f=%.1f occl_issued=%llu occl_real=%llu occl_synth=%llu occl_zero=%llu occl_end_prevalid=%llu\n",
+        static_cast<unsigned long long>(t8_occl_frames),
+        static_cast<unsigned long long>(draws), draws_f,
+        static_cast<unsigned long long>(os.issued),
+        static_cast<unsigned long long>(os.real),
+        static_cast<unsigned long long>(os.synth),
+        static_cast<unsigned long long>(os.zero),
+        static_cast<unsigned long long>(os.end_prevalid));
+#else
+    on = std::snprintf(
+        oline, sizeof(oline),
+        "DRAW_STATS frames=%llu draws=%llu draws/f=%.1f\n",
+        static_cast<unsigned long long>(t8_occl_frames),
+        static_cast<unsigned long long>(draws), draws_f);
+#endif
+    t8_occl_frames = 0;
+    if (on > 0 && static_cast<size_t>(on) < sizeof(oline) && lift_session_append_profile) {
+     (void)lift_session_append_profile(oline, static_cast<unsigned long>(on), 1);
+    }
+   }
    PublishHudPass();
    T633::Flush();
 #ifdef __SWITCH__
@@ -904,6 +934,12 @@ struct DrawPipeBaseline {
 };
 static DrawPipeBaseline g_draw_pipe_baseline{};
 #endif
+
+#ifdef T8_OCCLUSION_QUERY
+#include "t8_occlusion_query.h"
+#endif
+
+extern "C" uint64_t t8_take_draw_count(void) __attribute__((weak));
 
 extern "C" void lift_vc_present_mark(){
  T3059::Mark();
