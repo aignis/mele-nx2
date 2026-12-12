@@ -691,10 +691,23 @@ extern "C" uint64_t lift_vc_presentation_generation(void){
 #ifndef T8B_SUBMIT_TEST
 static std::mutex presentation_mutex;
 static uint64_t presentation_sequence=0,presentation_host_sequence=0;
+#if defined(LIFT_PRESENT_TRACE) && LIFT_PRESENT_TRACE
+static std::atomic<uint32_t> g_vc_present_phase{0};
+static std::atomic<uint64_t> g_vc_present_ticket{0};
+extern "C" void lift_vc_present_trace_state(uint32_t* phase,uint64_t* ticket,uint64_t* cp_gen){
+ if(phase)*phase=g_vc_present_phase.load(std::memory_order_relaxed);
+ if(ticket)*ticket=g_vc_present_ticket.load(std::memory_order_relaxed);
+ if(cp_gen)*cp_gen=T2004::Queue<AmdGpu::Liverpool>::Generation();
+}
+#endif
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  return lift_vc_present_at(index,flip_arg,UINT64_MAX);
 }
 extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait_generation){
+#if defined(LIFT_PRESENT_TRACE) && LIFT_PRESENT_TRACE
+ g_vc_present_ticket.store(0,std::memory_order_relaxed);
+ g_vc_present_phase.store(1,std::memory_order_relaxed);
+#endif
  std::lock_guard serial(presentation_mutex);
  const uint64_t sequence=++presentation_sequence;
  bool image_presented=false;
@@ -728,10 +741,18 @@ extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait
     lock.reset();
     for(uint64_t ticket:tickets){
      lift_joint_wait(ticket);
+#if defined(LIFT_PRESENT_TRACE) && LIFT_PRESENT_TRACE
+     g_vc_present_ticket.store(ticket,std::memory_order_relaxed);
+     g_vc_present_phase.store(2,std::memory_order_relaxed);
+#endif
      if(!measurement.WaitTicket(ticket,[&]{return gpu->WaitSubmitTicket(ticket);})){
       throw std::runtime_error("CP ticket did not complete; retain command owners");
      }
     }
+#if defined(LIFT_PRESENT_TRACE) && LIFT_PRESENT_TRACE
+    g_vc_present_phase.store(3,std::memory_order_relaxed);
+    g_vc_present_ticket.store(0,std::memory_order_relaxed);
+#endif
     lock.emplace(api_mutex);
    }
    auto& c=active();
@@ -745,7 +766,13 @@ extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait
    apply_invalidations(c);
    require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
    if(lift_async_present_complete_flip)lift_async_present_complete_flip();
+#if defined(LIFT_PRESENT_TRACE) && LIFT_PRESENT_TRACE
+   g_vc_present_phase.store(4,std::memory_order_relaxed);
+#endif
    measurement.WaitGpu([&]{c.gpu->WaitGpuIdle();});
+#if defined(LIFT_PRESENT_TRACE) && LIFT_PRESENT_TRACE
+   g_vc_present_phase.store(5,std::memory_order_relaxed);
+#endif
    c.pending.Retire(*c.gpu);
    measurement.stage=4;
    output_buffer(c,index,"present",true,&image_presented,&presentation_host_sequence);
@@ -814,7 +841,11 @@ extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait
  }
  auto identity=T3059::End(measurement,present_result);
  T8::Profile::snapshots.PublishOutcome(delta,identity.generation,identity.id,identity.state,1,sequence,false,image_presented,presentation_host_sequence);
- lift_joint_present_end(identity.generation,identity.id,identity.state);return present_result;
+ lift_joint_present_end(identity.generation,identity.id,identity.state);
+#if defined(LIFT_PRESENT_TRACE) && LIFT_PRESENT_TRACE
+ g_vc_present_phase.store(0,std::memory_order_relaxed);
+#endif
+ return present_result;
 }
 extern "C" int lift_vc_presentation_snapshot(LiftVcPresentationSnapshot* out){
  if(!out || out->size!=sizeof(*out) || out->version!=1)return 0;

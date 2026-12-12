@@ -230,6 +230,7 @@ static u64 g_wd_tid;
 static int g_tanda_main_exited;
 
 extern uint64_t lift_render_flips(void) __attribute__((weak));
+extern uint64_t lift_async_present_admitted(void) __attribute__((weak));
 extern unsigned lift_overlay_shader_count(void) __attribute__((weak));
 extern void lift_savedata_activity(uint64_t *search_seq, uint64_t *mount_seq, uint64_t *read_seq) __attribute__((weak));
 extern void lift_capture_state_snapshot(const char *tag) __attribute__((weak));
@@ -347,7 +348,9 @@ static void tanda_stall_watchdog_thread(void *arg) {
     (void)arg;
     __atomic_store_n(&g_stall_wd_tid, tanda_cur_tid(), __ATOMIC_RELEASE);
     uint64_t last_flips = lift_render_flips ? lift_render_flips() : 0;
+    uint64_t last_admitted = lift_async_present_admitted ? lift_async_present_admitted() : 0;
     uint64_t last_progress_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
+    int armed = (last_flips > 0 || last_admitted > 0 || !lift_async_present_admitted);
 #if defined(LIFT_PRESENT_TRACE) && LIFT_PRESENT_TRACE
     int dumped_10s = 0;
 #endif
@@ -355,21 +358,24 @@ static void tanda_stall_watchdog_thread(void *arg) {
         svcSleepThread(100000000ll);
         if (__atomic_load_n(&g_stall_watchdog_cancel, __ATOMIC_ACQUIRE)) return;
         uint64_t flips = lift_render_flips ? lift_render_flips() : 0;
+        uint64_t admitted = lift_async_present_admitted ? lift_async_present_admitted() : 0;
         uint64_t now_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
-        if (flips != last_flips) {
+        if (flips != last_flips || (!armed && admitted > 0)) {
             last_flips = flips;
+            last_admitted = admitted;
             last_progress_ms = now_ms;
+            armed = 1;
 #if defined(LIFT_PRESENT_TRACE) && LIFT_PRESENT_TRACE
             dumped_10s = 0;
 #endif
         } else {
 #if defined(LIFT_PRESENT_TRACE) && LIFT_PRESENT_TRACE
-            if (!dumped_10s && lift_render_flips && now_ms >= last_progress_ms && (now_ms - last_progress_ms) >= 10000ull) {
+            if (!dumped_10s && armed && now_ms >= last_progress_ms && (now_ms - last_progress_ms) >= 10000ull) {
                 dumped_10s = 1;
                 lift_pc_sampler_dump_all_threads("no_present_10s");
             }
 #endif
-            if (lift_render_flips && now_ms >= last_progress_ms && (now_ms - last_progress_ms) >= 60000ull) {
+            if (now_ms >= last_progress_ms && (now_ms - last_progress_ms) >= 60000ull) {
                 if (lift_tanda_fatal_exit) lift_tanda_fatal_exit("CUELGUE", "no_present_60s");
                 svcExitProcess();
                 return;

@@ -32,7 +32,7 @@ def compute_base_commit(git,source_commit):
   return source_commit
 
 
-ALLOWED_VARIANTS=('control','async','async-mw','no-shader-import','diag-main-cpu','diag-f2','cp-prof','fixed-cores','bb-futex','region-mgr-lockfree','slot-vector-chunked','texcache-opt','fast-guest-ctx','draw-pipe-eos','draw-pipe-eos-coherence','memcpy-coalesce','diag-memcpy-hist','eos-coherence-memcpy','inval-diag','inval-q4096','inval-q16384','tiler-pcache','late-pipelines','earlyflip-trace3')
+ALLOWED_VARIANTS=('control','async','async-mw','no-shader-import','diag-main-cpu','diag-f2','cp-prof','fixed-cores','bb-futex','region-mgr-lockfree','slot-vector-chunked','texcache-opt','fast-guest-ctx','draw-pipe-eos','draw-pipe-eos-coherence','memcpy-coalesce','diag-memcpy-hist','eos-coherence-memcpy','inval-diag','inval-q4096','inval-q16384','tiler-pcache','late-pipelines','earlyflip-trace3','earlyflip-trace4')
 
 
 def parse_variants(raw):
@@ -48,7 +48,7 @@ def main():
  ap.add_argument('--build',type=Path,default=Path('/home/icasula/me1-build/t3622-r1'))
  ap.add_argument('--output',type=Path,required=True)
  ap.add_argument('--overlap-diagnostic',action='store_true')
- ap.add_argument('--present-trace',action='store_true',help='Add -DLIFT_PRESENT_TRACE=1 only to lift_videoout.c, lift_async_present.c, tile_manager.cpp and runtime_lift.c')
+ ap.add_argument('--present-trace',action='store_true',help='Add -DLIFT_PRESENT_TRACE=1 only to lift_videoout.c, lift_async_present.c, tile_manager.cpp, runtime_lift.c and backend.cpp')
  ap.add_argument('--early-flip',action='store_true',help='Add -DLIFT_EXPERIMENT_ASYNC_EARLY_FLIP=1 only to lift_videoout.c')
  ap.add_argument('--draw-pipe',dest='draw_pipe',action='store_true',default=True,help='Add -DT8_DRAW_PIPE=1 only to the 6 TUs that include vk_rasterizer.h (default: ON)')
  ap.add_argument('--no-draw-pipe',dest='draw_pipe',action='store_false',help='Disable -DT8_DRAW_PIPE=1')

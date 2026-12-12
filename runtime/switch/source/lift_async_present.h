@@ -23,6 +23,7 @@ void lift_async_present_close(void);
 void lift_async_present_handoff(void);
 void lift_async_present_result(int);
 int lift_async_present_slot(void);
+uint64_t lift_async_present_admitted(void);
 int lift_vc_is_cp_thread(void);
 #ifdef __cplusplus
 }

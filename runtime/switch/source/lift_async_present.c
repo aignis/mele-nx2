@@ -42,6 +42,8 @@ static pthread_mutex_t mutex=PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t cv=PTHREAD_COND_INITIALIZER;
 static pthread_t worker;
 static int created,active,stopping,failed,joining,joined;
+static uint64_t present_admitted;
+uint64_t lift_async_present_admitted(void){return __atomic_load_n(&present_admitted,__ATOMIC_RELAXED);}
 static LiftAsyncSlot queue[LIFT_ASYNC_QUEUE_CAP];
 static unsigned q_head,q_tail,q_count;
 static _Thread_local int servicing,servicing_cp_done,result;
@@ -56,13 +58,14 @@ int lift_async_present_slot(void){return __atomic_load_n(&request_slot,__ATOMIC_
  * thread of its own so a run whose CP or driver stopped still proves whether the
  * process is alive. It only reads atomics and never takes the queue/VO locks or
  * calls into the GPU, so a hard block elsewhere cannot silence it. */
-static uint64_t trace_admitted,trace_completed,trace_wait_gen=UINT64_MAX;
+static uint64_t trace_completed,trace_wait_gen=UINT64_MAX;
 static unsigned trace_queued,trace_active;
 static pthread_t watchdog;
 static int watchdog_created,watchdog_stop;
 extern void lift_terminal_values(const char*,uint64_t,uint64_t,uint64_t,uint64_t) __attribute__((weak));
 extern void lift_videoout_present_trace(uint64_t*,uint64_t*,uint64_t*,uint64_t*) __attribute__((weak));
 extern uint64_t lift_vc_presentation_generation(void) __attribute__((weak));
+extern void lift_vc_present_trace_state(uint32_t*,uint64_t*,uint64_t*) __attribute__((weak));
 extern int lift_session_path(char*,size_t,const char*) __attribute__((weak));
 uint64_t lift_async_present_wait_generation(void){return __atomic_load_n(&trace_wait_gen,__ATOMIC_RELAXED);}
 static void watchdog_sleep(void){
@@ -80,11 +83,11 @@ static int watchdog_open_raw(void){
  }
  return open("/me1/present-watchdog.log",O_WRONLY|O_CREAT|O_APPEND,0644);
 }
-static void watchdog_write_raw(int *fd_p,uint64_t admitted,uint64_t completed,unsigned queued,unsigned active_now,uint64_t flips,uint64_t pending,uint64_t inflight,uint64_t mask,uint64_t wait_gen,uint64_t vc_gen){
+static void watchdog_write_raw(int *fd_p,uint64_t admitted,uint64_t completed,unsigned queued,unsigned active_now,uint64_t flips,uint64_t pending,uint64_t inflight,uint64_t mask,uint64_t wait_gen,uint64_t vc_gen,uint32_t vc_phase,uint64_t vc_ticket,uint64_t vc_cp_gen){
  if(*fd_p<0)*fd_p=watchdog_open_raw();
  if(*fd_p<0)return;
- char line[256];
- int n=snprintf(line,sizeof line,"present_watchdog admitted=%llu completed=%llu queued=%u active=%u flips=%llu pending=%llu inflight=%llu mask=0x%llx wait_gen=%llu vc_gen=%llu\n",(unsigned long long)admitted,(unsigned long long)completed,queued,active_now,(unsigned long long)flips,(unsigned long long)pending,(unsigned long long)inflight,(unsigned long long)mask,(unsigned long long)wait_gen,(unsigned long long)vc_gen);
+ char line[320];
+ int n=snprintf(line,sizeof line,"present_watchdog admitted=%llu completed=%llu queued=%u active=%u flips=%llu pending=%llu inflight=%llu mask=0x%llx wait_gen=%llu vc_gen=%llu vc_phase=%u vc_ticket=%llu vc_cp_gen=%llu\n",(unsigned long long)admitted,(unsigned long long)completed,queued,active_now,(unsigned long long)flips,(unsigned long long)pending,(unsigned long long)inflight,(unsigned long long)mask,(unsigned long long)wait_gen,(unsigned long long)vc_gen,vc_phase,(unsigned long long)vc_ticket,(unsigned long long)vc_cp_gen);
  if(n<=0)return;
  size_t len=(size_t)n;
  if(len>=sizeof line)len=sizeof line-1u;
@@ -102,20 +105,21 @@ static void *watchdog_run(void *unused){
  while(!__atomic_load_n(&watchdog_stop,__ATOMIC_ACQUIRE)){
   uint64_t flips=0,pending=0,inflight=0,mask=0;
   if(lift_videoout_present_trace)lift_videoout_present_trace(&flips,&pending,&inflight,&mask);
-  const uint64_t admitted=__atomic_load_n(&trace_admitted,__ATOMIC_RELAXED);
+  const uint64_t admitted=__atomic_load_n(&present_admitted,__ATOMIC_RELAXED);
   const uint64_t completed=__atomic_load_n(&trace_completed,__ATOMIC_RELAXED);
   const unsigned queued=__atomic_load_n(&trace_queued,__ATOMIC_RELAXED);
   const unsigned active_now=__atomic_load_n(&trace_active,__ATOMIC_RELAXED);
   const uint64_t wait_gen=__atomic_load_n(&trace_wait_gen,__ATOMIC_RELAXED);
   const uint64_t vc_gen=lift_vc_presentation_generation?lift_vc_presentation_generation():UINT64_MAX;
-  watchdog_write_raw(&raw_fd,admitted,completed,queued,active_now,flips,pending,inflight,mask,wait_gen,vc_gen);
+  uint32_t vc_phase=0;uint64_t vc_ticket=0,vc_cp_gen=vc_gen;
+  if(lift_vc_present_trace_state)lift_vc_present_trace_state(&vc_phase,&vc_ticket,&vc_cp_gen);
+  watchdog_write_raw(&raw_fd,admitted,completed,queued,active_now,flips,pending,inflight,mask,wait_gen,vc_gen,vc_phase,vc_ticket,vc_cp_gen);
   if(lift_terminal_values){
    lift_terminal_values("present_watchdog",admitted,completed,queued,active_now);
    lift_terminal_values("present_watchdog_vo",flips,pending,inflight,mask);
   }
   watchdog_sleep();
  }
- if(raw_fd>=0)close(raw_fd);
  return NULL;
 }
 static void watchdog_start(void){
@@ -213,8 +217,8 @@ static int submit_ex_impl(const LiftAsyncPresent *value,uint64_t wait_generation
  queue[q_tail].wait_generation=wait_generation;
  q_tail=(q_tail+1u)%LIFT_ASYNC_QUEUE_CAP;
  q_count++;
+ __atomic_add_fetch(&present_admitted,1,__ATOMIC_RELAXED);
 #if LIFT_PRESENT_TRACE
- __atomic_add_fetch(&trace_admitted,1,__ATOMIC_RELAXED);
  __atomic_store_n(&trace_queued,q_count,__ATOMIC_RELAXED);
  watchdog_start();
 #endif
