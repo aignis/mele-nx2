@@ -9,6 +9,9 @@ extern "C" uint64_t t8_take_draw_count(void) __attribute__((weak));
 #include "candidate115.h"
 #include "t1285_snapshot.h"
 #include "t8_diag_switches.h"
+#if defined(T8_OCCLUSION_QUERY)
+#include "../10/t8_occlusion_query.h"
+#endif
 #ifndef T8B_SUBMIT_TEST
 #include "t633_resolution_measure.h"
 #include "t8_hud_measurements.h"
@@ -935,11 +938,6 @@ struct DrawPipeBaseline {
 };
 static DrawPipeBaseline g_draw_pipe_baseline{};
 #endif
-
-#ifdef T8_OCCLUSION_QUERY
-#include "../10/t8_occlusion_query.h"
-#endif
-
 
 
 extern "C" void lift_vc_present_mark(){
