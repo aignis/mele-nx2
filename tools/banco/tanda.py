@@ -1820,10 +1820,13 @@ def recoger(
             )
         archived_builds = [bid for bid in seen_builds if remote_by_build.get(bid)]
         if archived_builds:
-            run_sw2_ftp(
-                ["rmd-empty", *archived_builds, "--receipt", str(out_dir / "rmd-receipt.json")],
-                host, port, timeout,
-            )
+            try:
+                run_sw2_ftp(
+                    ["rmd-empty", *archived_builds, "--receipt", str(out_dir / "rmd-receipt.json")],
+                    host, port, timeout,
+                )
+            except Exception as exc:
+                print(f"AVISO: sw2_ftp rmd-empty fallo ({exc}); se continua con el veredicto", file=sys.stderr)
     if meta.get("cold_vkpc_runs"):
         cold_info = verify_cold_vkpc_runs(out_dir, meta)
         for chk in cold_info["checks"]:

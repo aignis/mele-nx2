@@ -97,14 +97,16 @@ def _extract_slow_stats(run_dir: Path, win: dict) -> dict:
     }
 
 
-def _extract_walk_segments(run_dir: Path) -> list[dict] | None:
-    """Extrae desglose por tramo WALK_SEG desde me1.log/runtime.log, render-progress.jsonl y slow-frames.jsonl."""
+def _extract_walk_segments(run_dir: Path, win: dict | None = None) -> list[dict] | None:
+    """Extrae desglose por tramo WALK_SEG desde emergency.log/me1.log/runtime.log, fps.jsonl y slow-frames.jsonl."""
     log_text = ""
-    for name in ("me1.log", "runtime.log"):
+    for name in ("emergency.log", "me1.log", "runtime.log"):
         p = run_dir / name
         if p.is_file():
-            log_text = p.read_text(errors="replace")
-            break
+            txt = p.read_text(errors="replace")
+            if "WALK_SEG " in txt:
+                log_text = txt
+                break
     if not log_text:
         return None
 
@@ -121,9 +123,29 @@ def _extract_walk_segments(run_dir: Path) -> list[dict] | None:
     for i in range(len(segs) - 1):
         segs[i]["end_ms"] = segs[i + 1]["start_ms"]
 
+    fps_recs: list[dict] = []
+    fps_path = run_dir / "fps.jsonl"
+    if fps_path.is_file():
+        for line in fps_path.read_text(errors="replace").splitlines():
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            t_s = rec.get("t_s")
+            frames_v = rec.get("frames")
+            ms_pub_v = rec.get("ms_pub")
+            if isinstance(t_s, (int, float)) and isinstance(frames_v, (int, float)) and isinstance(ms_pub_v, (int, float)):
+                fps_recs.append({"t_s": float(t_s), "frames": int(frames_v), "ms_pub": float(ms_pub_v)})
+
+    bench_start_s: float | None = None
+    if fps_recs:
+        dur_ms = win.get("window_duration_ms") if isinstance(win, dict) else None
+        dur_s = float(dur_ms) / 1000.0 if isinstance(dur_ms, (int, float)) and dur_ms > 0 else 60.0
+        bench_start_s = fps_recs[-1]["t_s"] - dur_s
+
     prog_pts: list[tuple[float, int]] = []
     prog_path = run_dir / "render-progress.jsonl"
-    if prog_path.is_file():
+    if not fps_recs and prog_path.is_file():
         for line in prog_path.read_text(errors="replace").splitlines():
             try:
                 rec = json.loads(line)
@@ -148,36 +170,53 @@ def _extract_walk_segments(run_dir: Path) -> list[dict] | None:
                 val = float(rec["total_ns"]) / 1e6
             else:
                 continue
-            t = rec.get("elapsed_ms", rec.get("ts_ms"))
+            t = rec.get("t_ms", rec.get("elapsed_ms", rec.get("ts_ms")))
+            tw = rec.get("ticket_wait", rec.get("ticket_wait_ms"))
+            if tw is None and isinstance(rec.get("ticket_wait_ns"), (int, float)):
+                tw = round(float(rec["ticket_wait_ns"]) / 1e6, 2)
             slow_recs.append({
                 "t_ms": float(t) if isinstance(t, (int, float)) else None,
                 "frame": rec.get("frame") if isinstance(rec.get("frame"), int) else None,
                 "total_ms": val,
                 "img_creates": rec.get("img_creates"),
-                "pipes": rec.get("pipes"),
-                "ticket_wait": rec.get("ticket_wait", rec.get("ticket_wait_ms")),
+                "pipes": rec.get("pipes", rec.get("pipe_compiles")),
+                "ticket_wait": tw,
             })
 
     out: list[dict] = []
     for seg in segs:
         s_ms = seg["start_ms"]
         e_ms = seg["end_ms"]
-        in_prog = [p for p in prog_pts if p[0] >= s_ms and (e_ms is None or p[0] < e_ms)]
         ms_pub = None
         total_frames = None
         f_lo, f_hi = None, None
-        if len(in_prog) >= 2:
-            dt = in_prog[-1][0] - in_prog[0][0]
-            df = in_prog[-1][1] - in_prog[0][1]
-            if df > 0 and dt > 0:
-                ms_pub = round(dt / df, 3)
-                total_frames = df
-                f_lo, f_hi = in_prog[0][1], in_prog[-1][1]
+        if fps_recs and bench_start_s is not None:
+            t0_s = bench_start_s + s_ms / 1000.0
+            t1_s = (bench_start_s + e_ms / 1000.0) if e_ms is not None else None
+            in_fps = [r for r in fps_recs if r["t_s"] >= t0_s and (t1_s is None or r["t_s"] < t1_s)]
+            f_sum = sum(r["frames"] for r in in_fps)
+            if f_sum > 0:
+                ms_pub = round(sum(r["ms_pub"] * r["frames"] for r in in_fps) / f_sum, 3)
+                total_frames = f_sum
+        else:
+            in_prog = [p for p in prog_pts if p[0] >= s_ms and (e_ms is None or p[0] < e_ms)]
+            if len(in_prog) >= 2:
+                dt = in_prog[-1][0] - in_prog[0][0]
+                df = in_prog[-1][1] - in_prog[0][1]
+                if df > 0 and dt > 0:
+                    ms_pub = round(dt / df, 3)
+                    total_frames = df
+                    f_lo, f_hi = in_prog[0][1], in_prog[-1][1]
 
         seg_slow: list[dict] = []
         for r in slow_recs:
             if r["t_ms"] is not None:
-                if r["t_ms"] >= s_ms and (e_ms is None or r["t_ms"] < e_ms):
+                if bench_start_s is not None and r["t_ms"] > 1e11:
+                    t0_ms = bench_start_s * 1000.0 + s_ms
+                    t1_ms = (bench_start_s * 1000.0 + e_ms) if e_ms is not None else None
+                    if r["t_ms"] >= t0_ms and (t1_ms is None or r["t_ms"] < t1_ms):
+                        seg_slow.append(r)
+                elif r["t_ms"] >= s_ms and (e_ms is None or r["t_ms"] < e_ms):
                     seg_slow.append(r)
             elif f_lo is not None and f_hi is not None and r["frame"] is not None:
                 if f_lo <= r["frame"] <= f_hi:
@@ -427,7 +466,7 @@ def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
 
     win, ms_pub, fps, frames = _resolve_frame_window(run_dir)
     slow = _extract_slow_stats(run_dir, win)
-    walk_segments = _extract_walk_segments(run_dir)
+    walk_segments = _extract_walk_segments(run_dir, win)
     sr_ms = win.get("scene_ready_ms")
     if isinstance(sr_ms, (int, float)) and sr_ms >= 1_000_000_000:
         sr_ms = None
