@@ -348,6 +348,9 @@ static void tanda_stall_watchdog_thread(void *arg) {
     __atomic_store_n(&g_stall_wd_tid, tanda_cur_tid(), __ATOMIC_RELEASE);
     uint64_t last_flips = lift_render_flips ? lift_render_flips() : 0;
     uint64_t last_progress_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
+#if defined(LIFT_PRESENT_TRACE) && LIFT_PRESENT_TRACE
+    int dumped_10s = 0;
+#endif
     while (!__atomic_load_n(&g_stall_watchdog_cancel, __ATOMIC_ACQUIRE)) {
         svcSleepThread(100000000ll);
         if (__atomic_load_n(&g_stall_watchdog_cancel, __ATOMIC_ACQUIRE)) return;
@@ -356,10 +359,21 @@ static void tanda_stall_watchdog_thread(void *arg) {
         if (flips != last_flips) {
             last_flips = flips;
             last_progress_ms = now_ms;
-        } else if (lift_render_flips && now_ms >= last_progress_ms && (now_ms - last_progress_ms) >= 60000ull) {
-            if (lift_tanda_fatal_exit) lift_tanda_fatal_exit("CUELGUE", "no_present_60s");
-            svcExitProcess();
-            return;
+#if defined(LIFT_PRESENT_TRACE) && LIFT_PRESENT_TRACE
+            dumped_10s = 0;
+#endif
+        } else {
+#if defined(LIFT_PRESENT_TRACE) && LIFT_PRESENT_TRACE
+            if (!dumped_10s && lift_render_flips && now_ms >= last_progress_ms && (now_ms - last_progress_ms) >= 10000ull) {
+                dumped_10s = 1;
+                lift_pc_sampler_dump_all_threads("no_present_10s");
+            }
+#endif
+            if (lift_render_flips && now_ms >= last_progress_ms && (now_ms - last_progress_ms) >= 60000ull) {
+                if (lift_tanda_fatal_exit) lift_tanda_fatal_exit("CUELGUE", "no_present_60s");
+                svcExitProcess();
+                return;
+            }
         }
     }
 }

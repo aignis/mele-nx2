@@ -29,6 +29,7 @@ EXPECTED_DIFFERS = {
     'backend.cpp.o': 'CpProf + present_at/generation + present trace paths',
     'lift_async_present_on.o': 'watermark + watchdog + present trace',
     'lift_videoout.o': 'early flip flag + admission watermark + watchdog + present trace',
+    'runtime_lift.o': 'PC sampler + no_present_10s watchdog dump under PRESENT_TRACE',
     'lift_render_job.o': 'job tail field + lift_render_flip_at_gen',
     'lift_videocore_bridge.o': 'lift_vc_present_at call',
     'lift_videocore_stubs.o': 'weak lift_vc_present_at/generation stubs',
@@ -134,7 +135,7 @@ def check_variant_flags(new, trace_mode, early_mode):
         fails.append(('flags', 'EARLY_FLIP=1 units: ' + repr(early)))
 
     async_unit = 'lift_async_present_on.o' if 'lift_async_present_on.o' in new else 'lift_async_present_off.o'
-    expected_trace = sorted([async_unit, 'lift_videoout.o', 'src__video_core__texture_cache__tile_manager.cpp.o'])
+    expected_trace = sorted([async_unit, 'lift_videoout.o', 'runtime_lift.o', 'src__video_core__texture_cache__tile_manager.cpp.o'])
     if trace_mode == 'on' and trace != expected_trace:
         fails.append(('flags', 'PRESENT_TRACE=1 units: ' + repr(trace) + ' expected: ' + repr(expected_trace)))
     elif trace_mode == 'off' and trace != []:
@@ -142,7 +143,7 @@ def check_variant_flags(new, trace_mode, early_mode):
     elif trace_mode is None and trace not in ([], expected_trace):
         fails.append(('flags', 'PRESENT_TRACE=1 units: ' + repr(trace)))
 
-    expected_async = ['lift_async_present_on.o'] if 'lift_async_present_on.o' in new else []
+    expected_async = [async_unit]
     if async_on != expected_async:
         fails.append(('flags', 'ASYNC_PRESENT=1 units: ' + repr(async_on)))
 

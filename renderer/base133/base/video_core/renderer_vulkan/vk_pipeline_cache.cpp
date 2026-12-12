@@ -16,6 +16,16 @@ extern "C" void t33_compute(uint64_t);
 #include "t3985_slow_frames.h"
 #include "t8_shared_pcache.h"
 #include <mutex>
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+#include <condition_variable>
+#include <deque>
+#include <functional>
+#include <future>
+#include <memory>
+#include <thread>
+#include <vector>
+#include "common/thread.h"
+#endif
 
 namespace Vulkan {
 namespace {
@@ -37,6 +47,119 @@ void UnregisterSharedPipelineCache(vk::Device device, vk::PipelineCache cache) n
         g_shared_pcache_handle = VK_NULL_HANDLE;
     }
 }
+
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+class PipeBuildPool {
+public:
+    static constexpr size_t kWorkerCount = 2;
+
+    PipeBuildPool() {
+        workers_.reserve(kWorkerCount);
+        for (size_t i = 0; i < kWorkerCount; ++i) {
+            workers_.emplace_back([this] { WorkerLoop(); });
+        }
+    }
+
+    ~PipeBuildPool() {
+        Shutdown();
+    }
+
+    void Shutdown() {
+        {
+            std::scoped_lock lock{mutex_};
+            if (stopping_) {
+                return;
+            }
+            stopping_ = true;
+        }
+        cv_.notify_all();
+        for (auto& t : workers_) {
+            if (t.joinable()) {
+                t.join();
+            }
+        }
+        workers_.clear();
+    }
+
+    template <typename Fn>
+    auto WaitBuild(Fn&& fn) -> decltype(fn()) {
+        using Result = decltype(fn());
+        auto task = std::make_shared<std::packaged_task<Result()>>(std::forward<Fn>(fn));
+        auto future = task->get_future();
+        {
+            std::scoped_lock lock{mutex_};
+            if (stopping_) {
+                (*task)();
+                return future.get();
+            }
+            queue_.emplace_back([task] { (*task)(); });
+        }
+        cv_.notify_one();
+        return future.get();
+    }
+
+private:
+    void WorkerLoop() {
+        Common::SetCurrentThreadName("me1:PipeBuild");
+        for (;;) {
+            std::function<void()> job;
+            {
+                std::unique_lock lock{mutex_};
+                cv_.wait(lock, [this] { return stopping_ || !queue_.empty(); });
+                if (stopping_ && queue_.empty()) {
+                    return;
+                }
+                job = std::move(queue_.front());
+                queue_.pop_front();
+            }
+            job();
+        }
+    }
+
+    std::mutex mutex_;
+    std::condition_variable cv_;
+    std::deque<std::function<void()>> queue_;
+    std::vector<std::thread> workers_;
+    bool stopping_{false};
+};
+
+std::mutex g_pipe_build_pool_mutex;
+std::shared_ptr<PipeBuildPool> g_pipe_build_pool;
+size_t g_pipe_build_refs = 0;
+
+void AcquirePipeBuildPool() {
+    std::scoped_lock lock{g_pipe_build_pool_mutex};
+    if (g_pipe_build_refs++ == 0) {
+        g_pipe_build_pool = std::make_shared<PipeBuildPool>();
+    }
+}
+
+void ReleasePipeBuildPool() {
+    std::shared_ptr<PipeBuildPool> old;
+    {
+        std::scoped_lock lock{g_pipe_build_pool_mutex};
+        if (g_pipe_build_refs > 0 && --g_pipe_build_refs == 0) {
+            old = std::move(g_pipe_build_pool);
+        }
+    }
+    if (old) {
+        old->Shutdown();
+    }
+}
+
+template <typename Fn>
+auto RunPipeBuildWait(Fn&& fn) -> decltype(fn()) {
+    std::shared_ptr<PipeBuildPool> pool;
+    {
+        std::scoped_lock lock{g_pipe_build_pool_mutex};
+        pool = g_pipe_build_pool;
+    }
+    if (!pool) {
+        return fn();
+    }
+    return pool->WaitBuild(std::forward<Fn>(fn));
+}
+#endif
 } // namespace
 
 vk::PipelineCache GetSharedPipelineCache(vk::Device device) noexcept {
@@ -423,11 +546,17 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
                vk::to_string(cache_result));
     pipeline_cache = std::move(cache);
     RegisterSharedPipelineCache(instance.GetDevice(), *pipeline_cache);
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+    AcquirePipeBuildPool();
+#endif
 
     WarmUp();
 }
 
 PipelineCache::~PipelineCache() {
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+    ReleasePipeBuildPool();
+#endif
     UnregisterSharedPipelineCache(instance.GetDevice(), *pipeline_cache);
 }
 
@@ -459,9 +588,17 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
         std::unique_ptr<GraphicsPipeline> pipeline;
         {
             T3985::CauseScope cause_pipe{T3985::Causes::Instance().pipe_compile};
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+            pipeline = RunPipeBuildWait([&] {
+                return std::make_unique<GraphicsPipeline>(
+                    instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
+                    runtime_infos, fetch_shader, modules, sdata, false);
+            });
+#else
             pipeline = std::make_unique<GraphicsPipeline>(
                 instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
                 runtime_infos, fetch_shader, modules, sdata, false);
+#endif
         }
         it = graphics_pipelines.emplace(graphics_key, std::move(pipeline)).first;
 
@@ -505,9 +642,17 @@ const ComputePipeline* PipelineCache::GetComputePipeline() {
         ComputePipeline::SerializationSupport sdata{};
         {
             T3985::CauseScope cause_pipe{T3985::Causes::Instance().pipe_compile};
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+            it.value() = RunPipeBuildWait([&] {
+                return std::make_unique<ComputePipeline>(instance, scheduler, desc_heap, profile,
+                                                         *pipeline_cache, compute_key, *infos[0],
+                                                         modules[0], sdata, false);
+            });
+#else
             it.value() = std::make_unique<ComputePipeline>(instance, scheduler, desc_heap, profile,
                                                            *pipeline_cache, compute_key, *infos[0],
                                                            modules[0], sdata, false);
+#endif
         }
         RegisterPipelineData(compute_key, sdata);
         ++num_new_pipelines;
@@ -1236,9 +1381,15 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
                vk::to_string(cache_result));
     pipeline_cache = std::move(cache);
     RegisterSharedPipelineCache(instance.GetDevice(), *pipeline_cache);
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+    AcquirePipeBuildPool();
+#endif
 }
 
 PipelineCache::~PipelineCache() {
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+    ReleasePipeBuildPool();
+#endif
     UnregisterSharedPipelineCache(instance.GetDevice(), *pipeline_cache);
 }
 
@@ -1270,9 +1421,17 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
         std::unique_ptr<GraphicsPipeline> pipeline;
         {
             T3985::CauseScope cause_pipe{T3985::Causes::Instance().pipe_compile};
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+            pipeline = RunPipeBuildWait([&] {
+                return std::make_unique<GraphicsPipeline>(
+                    instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
+                    runtime_infos, fetch_shader, modules, sdata, false);
+            });
+#else
             pipeline = std::make_unique<GraphicsPipeline>(
                 instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
                 runtime_infos, fetch_shader, modules, sdata, false);
+#endif
         }
         it = graphics_pipelines.emplace(graphics_key, std::move(pipeline)).first;
 
@@ -1316,9 +1475,17 @@ const ComputePipeline* PipelineCache::GetComputePipeline() {
         ComputePipeline::SerializationSupport sdata{};
         {
             T3985::CauseScope cause_pipe{T3985::Causes::Instance().pipe_compile};
+#if defined(T8_LATE_PIPELINES) && T8_LATE_PIPELINES
+            it.value() = RunPipeBuildWait([&] {
+                return std::make_unique<ComputePipeline>(instance, scheduler, desc_heap, profile,
+                                                         *pipeline_cache, compute_key, *infos[0],
+                                                         modules[0], sdata, false);
+            });
+#else
             it.value() = std::make_unique<ComputePipeline>(instance, scheduler, desc_heap, profile,
                                                            *pipeline_cache, compute_key, *infos[0],
                                                            modules[0], sdata, false);
+#endif
         }
         RegisterPipelineData(compute_key, sdata);
         ++num_new_pipelines;

@@ -68,7 +68,7 @@ extern void lift_pm4_resume(void) __attribute__((weak));
 extern void lift_render_flip(int32_t buffer_index, int64_t flip_arg) __attribute__((weak));   /* lift_render_job.c */
 extern void lift_render_set_flip_addr(uint64_t addr) __attribute__((weak));
 extern void lift_render_flip_at(int32_t index,int64_t arg,uint64_t addr) __attribute__((weak));
-#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP || LIFT_PRESENT_TRACE
 /* T4098: lock-free publication watermark of the renderer queue. Weak: without the
  * backend (or on host tests) UINT64_MAX keeps the pre-T4098 "wait what is pending". */
 extern uint64_t lift_vc_presentation_generation(void) __attribute__((weak));
@@ -83,6 +83,7 @@ extern uint64_t lift_vc_presentation_generation(void) __attribute__((weak));
 #if LIFT_PRESENT_TRACE
 extern void lift_terminal_values(const char*,uint64_t,uint64_t,uint64_t,uint64_t) __attribute__((weak));
 extern int me1_current_slot(void) __attribute__((weak));
+extern uint64_t lift_async_present_wait_generation(void) __attribute__((weak));
 #define PRESENT_TRACE(name,a,b,c,d) do{ if(lift_terminal_values)lift_terminal_values((name),(uint64_t)(a),(uint64_t)(b),(uint64_t)(c),(uint64_t)(d)); }while(0)
 static inline uint32_t present_slot_value(void){int s=me1_current_slot?me1_current_slot():-1;return s<0?UINT32_MAX:(uint32_t)s;}
 #define PRESENT_SLOT() present_slot_value()
@@ -376,12 +377,17 @@ static void async_cp_done(const LiftAsyncPresent *p,int rc) {
  }
 }
 static void async_finish(const LiftAsyncPresent *p,int rc) {
+#if LIFT_PRESENT_TRACE
+ const uint64_t wait_gen=lift_async_present_wait_generation?lift_async_present_wait_generation():UINT64_MAX;
+ const uint64_t vc_gen=lift_vc_presentation_generation?lift_vc_presentation_generation():UINT64_MAX;
+#endif
  lift_mutex_lock(&g_vo_lock);
  if(vo.async_inflight>0)vo.async_inflight--;
  if(p->index>=0 && p->index<VO_BUFFERS)vo.async_inflight_mask&=~(1u<<(unsigned)p->index);
  if(rc)async_failed=rc;
  lift_cond_broadcast(lift_cond_ensure(&g_vo_async_cv,&g_vo_async_cv_init));
  lift_mutex_unlock(&g_vo_lock);
+ PRESENT_TRACE("present_async_finish",p->slot,(uint32_t)(int32_t)rc,wait_gen,vc_gen);
 }
 /* Synchronous flip (driver.cpp SubmitFlip + Flip): status, then release the previous label. */
 static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
@@ -433,8 +439,20 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
          * before this flip and nothing later (PS4 SubmitFlip semantics). */
         const uint64_t wait_generation = early && lift_vc_presentation_generation
                                        ? lift_vc_presentation_generation() : UINT64_MAX;
+#if LIFT_PRESENT_TRACE
+        {
+            const uint64_t vc_gen=lift_vc_presentation_generation?lift_vc_presentation_generation():UINT64_MAX;
+            PRESENT_TRACE("present_vo_admit",p.slot,(uint64_t)(int64_t)index,wait_generation,vc_gen);
+        }
+#endif
         int rc=lift_async_present_submit_ex_gen(&p,wait_generation,async_cp_done,async_finish);
 #else
+#if LIFT_PRESENT_TRACE
+        {
+            const uint64_t vc_gen=lift_vc_presentation_generation?lift_vc_presentation_generation():UINT64_MAX;
+            PRESENT_TRACE("present_vo_admit",p.slot,(uint64_t)(int64_t)index,UINT64_MAX,vc_gen);
+        }
+#endif
         int rc=lift_async_present_submit_ex(&p,async_cp_done,async_finish);
 #endif
         lift_mutex_lock(&g_vo_lock);
