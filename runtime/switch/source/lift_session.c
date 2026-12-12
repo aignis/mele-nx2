@@ -359,14 +359,14 @@ int lift_session_start(const char *path,const char *build,uint64_t a,uint64_t b)
     lift_session_boot_trace("start.run.format",run_length,run_length<0?errno:0,path);
     lift_session_boot_trace("start.identity",1,0,session_path);
     lift_session_boot_trace("start.atexit.enter",0,0,session_path);
-    errno=0; /* atexit does not promise an errno value on failure. */
-    int rc=atexit(lift_session_end);
-    lift_session_boot_trace("start.atexit",rc,rc?errno:0,session_path);
-    if(rc) return 0;
     {
         extern void lift_crash_install_atexit(void) __attribute__((weak));
         if (lift_crash_install_atexit) lift_crash_install_atexit();
     }
+    errno=0; /* atexit does not promise an errno value on failure. */
+    int rc=atexit(lift_session_end);
+    lift_session_boot_trace("start.atexit",rc,rc?errno:0,session_path);
+    if(rc) return 0;
     boot_observing=1;
     int ok=session_path_line(session_path,"RUN_BEGIN");
     boot_observing=0;

@@ -14,7 +14,9 @@
 #include "lift_abort_context.h"
 #include "lift_cpu_fault.h"
 #include <stdalign.h>
+#include <errno.h>
 #include <fcntl.h>
+#include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -275,12 +277,32 @@ void lift_tanda_fatal_exit(const char *kind, const char *motivo) {
     lift_tanda_fatal_exit_ex(kind, motivo, 0);
 }
 
+static void resolve_crash_report_path(char *path, size_t cap) {
+    if (!lift_session_path(path, cap, "crash_report.log")) {
+        static const char fallback[] = "/me1/crash_report.log";
+        size_t n = sizeof(fallback);
+        if (n > cap) n = cap;
+        memcpy(path, fallback, n);
+        if (cap) path[cap - 1] = '\0';
+    }
+}
+
+static void write_all_fsync(int fd, const char *s, size_t n) {
+    if (fd < 0 || !s || !n) return;
+    size_t off = 0;
+    while (off < n) {
+        ssize_t w = write(fd, s + off, n - off);
+        if (w < 0 && errno == EINTR) continue;
+        if (w <= 0) break;
+        off += (size_t)w;
+    }
+    fsync(fd);
+}
+
 static void open_crash_report_fd(void) {
     if (g_crash_fd >= 0) return;
     char path[512];
-    if (!lift_session_path(path, sizeof path, "crash_report.log")) {
-        memcpy(path, "/me1/crash_report.log", sizeof("/me1/crash_report.log"));
-    }
+    resolve_crash_report_path(path, sizeof path);
     g_crash_fd = open(path, O_WRONLY | O_CREAT | O_APPEND, 0666);
 }
 
@@ -293,11 +315,64 @@ static void close_crash_report_fd(void) {
 }
 
 static void out_raw(const char *s, size_t n) {
-    if (g_fd >= 0) { ssize_t w = write(g_fd, s, n); (void)w; }
-    if (g_crash_fd >= 0) { ssize_t w = write(g_crash_fd, s, n); (void)w; }
+    write_all_fsync(g_fd, s, n);
+    write_all_fsync(g_crash_fd, s, n);
     svcOutputDebugString(s, n);
-    if (g_fd >= 0) fsync(g_fd);
-    if (g_crash_fd >= 0) fsync(g_crash_fd);
+}
+
+static size_t raw_put_s(char *buf, size_t pos, size_t cap, const char *s) {
+    if (!s) s = "unknown";
+    while (*s && pos + 1 < cap) {
+        char c = *s++;
+        buf[pos++] = (c == '\n' || c == '\r') ? ' ' : c;
+    }
+    return pos;
+}
+
+static size_t raw_put_hex(char *buf, size_t pos, size_t cap, uint64_t v) {
+    static const char d[] = "0123456789abcdef";
+    char t[16];
+    int n = 0;
+    do { t[n++] = d[v & 15]; v >>= 4; } while (v);
+    pos = raw_put_s(buf, pos, cap, "0x");
+    while (n && pos + 1 < cap) buf[pos++] = t[--n];
+    return pos;
+}
+
+/* Stack-only raw writer (no malloc, no locks, no g_in_handler/g_line):
+ * safe before std::abort() or from SIGABRT without suppressing LIFT_ABORT. */
+void lift_crash_write_raw_event(const char *tag, const char *detail, uint64_t pc) {
+    char buf[384];
+    size_t pos = 0;
+    u64 tid = 0;
+    (void)svcGetThreadId(&tid, CUR_THREAD_HANDLE);
+    pos = raw_put_s(buf, pos, sizeof buf, "LIFT_RAW_FATAL tag=");
+    pos = raw_put_s(buf, pos, sizeof buf, tag);
+    pos = raw_put_s(buf, pos, sizeof buf, " detail=");
+    pos = raw_put_s(buf, pos, sizeof buf, detail);
+    pos = raw_put_s(buf, pos, sizeof buf, " pc=");
+    pos = raw_put_hex(buf, pos, sizeof buf, pc);
+    pos = raw_put_s(buf, pos, sizeof buf, " tid=");
+    pos = raw_put_hex(buf, pos, sizeof buf, tid);
+    pos = raw_put_s(buf, pos, sizeof buf, " core=");
+    pos = raw_put_hex(buf, pos, sizeof buf, (u64)svcGetCurrentProcessorNumber());
+    pos = raw_put_s(buf, pos, sizeof buf, " build=");
+    pos = raw_put_s(buf, pos, sizeof buf, lift_session_build());
+    pos = raw_put_s(buf, pos, sizeof buf, " run=");
+    pos = raw_put_s(buf, pos, sizeof buf, lift_session_run());
+    if (pos < sizeof buf) buf[pos++] = '\n';
+
+    int em_fd = lift_session_emergency_fd();
+    write_all_fsync(em_fd, buf, pos);
+    svcOutputDebugString(buf, pos);
+
+    char path[512];
+    resolve_crash_report_path(path, sizeof path);
+    int cr_fd = open(path, O_WRONLY | O_CREAT | O_APPEND, 0666);
+    if (cr_fd >= 0) {
+        write_all_fsync(cr_fd, buf, pos);
+        close(cr_fd);
+    }
 }
 
 /* tiny formatter: appends to g_line */
@@ -466,8 +541,24 @@ static void lift_crash_on_exit(int status, void *arg) {
     close_crash_report_fd();
 }
 
+static void lift_crash_on_sigabrt(int sig) {
+    (void)sig;
+    if (__atomic_exchange_n(&g_in_handler, 1, __ATOMIC_ACQ_REL)) return;
+    uint64_t caller = (uint64_t)(uintptr_t)__builtin_extract_return_addr(__builtin_return_address(0));
+    lift_crash_write_raw_event("sigabrt", "SIGABRT", caller);
+    (void)lift_session_failure("sigabrt", "SIGABRT", INT64_MIN, 0, -1, 0);
+    lift_tanda_note_crash_reason("sigabrt");
+    lift_tanda_fatal_exit_ex("CRASH", "sigabrt", 0);
+    _exit(1);
+}
+
+__attribute__((constructor)) static void lift_crash_init_signals(void) {
+    (void)signal(SIGABRT, lift_crash_on_sigabrt);
+}
+
 void lift_crash_install_atexit(void) {
     static int installed;
     if (__atomic_exchange_n(&installed, 1, __ATOMIC_ACQ_REL)) return;
     (void)on_exit(lift_crash_on_exit, NULL);
+    (void)signal(SIGABRT, lift_crash_on_sigabrt);
 }

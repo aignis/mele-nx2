@@ -7,8 +7,12 @@
 #define XXH_STATIC_LINKING_ONLY
 #define XXH_IMPLEMENTATION
 #include <xxhash.h>
-#include <cstdlib>
+#include <atomic>
 #include <cerrno>
+#include <cstdint>
+#include <cstdlib>
+#include <cxxabi.h>
+#include <exception>
 #include <unistd.h>
 #include "t8_guest_memory.h"
 #include "common/logging/log.h"
@@ -32,8 +36,54 @@ void Setup(std::string_view){
 void Flush(){for(auto& [name,logger]:ALL_LOGGERS)if(logger)logger->flush();}
 }
 extern "C" void t33_fatal(const char*,int32_t) __attribute__((weak));
-void assert_fail_impl(){if(t33_fatal)t33_fatal("upstream_assert",INT32_MIN);(void)lift_session_failure("assert","upstream_assert",INT64_MIN,0,-1,0);std::abort();}
-[[noreturn]]void unreachable_impl(){assert_fail_impl();std::abort();}
+extern "C" void lift_crash_write_raw_event(const char *tag, const char *detail, uint64_t pc) __attribute__((weak));
+extern "C" void lift_tanda_note_crash_reason(const char *reason) __attribute__((weak));
+
+static void t8_raw_fatal_report(const char *tag, const char *op, uint64_t caller_pc) {
+    if (lift_crash_write_raw_event) {
+        lift_crash_write_raw_event(tag, op, caller_pc);
+    }
+    if (lift_tanda_note_crash_reason) {
+        lift_tanda_note_crash_reason(tag);
+    }
+    if (t33_fatal) {
+        t33_fatal(op, INT32_MIN);
+    }
+    (void)lift_session_failure(tag, op, INT64_MIN, 0, -1, 0);
+}
+
+void assert_fail_impl() {
+    uint64_t caller = (uint64_t)(uintptr_t)__builtin_extract_return_addr(__builtin_return_address(0));
+    t8_raw_fatal_report("assert", "upstream_assert", caller);
+    std::abort();
+}
+
+[[noreturn]] void unreachable_impl() {
+    uint64_t caller = (uint64_t)(uintptr_t)__builtin_extract_return_addr(__builtin_return_address(0));
+    t8_raw_fatal_report("unreachable", "upstream_unreachable", caller);
+    std::abort();
+}
+
+namespace {
+[[noreturn]] void t8_terminate_handler() noexcept {
+    static std::atomic<int> in_terminate{0};
+    if (in_terminate.exchange(1, std::memory_order_acq_rel) == 0) {
+        uint64_t caller = (uint64_t)(uintptr_t)__builtin_extract_return_addr(__builtin_return_address(0));
+        const char *detail = "std_terminate";
+        if (std::type_info *ti = abi::__cxa_current_exception_type()) {
+            if (const char *name = ti->name(); name && *name) {
+                detail = name;
+            }
+        }
+        t8_raw_fatal_report("terminate", detail, caller);
+    }
+    std::abort();
+}
+
+__attribute__((constructor)) void t8_install_terminate_handler() {
+    std::set_terminate(&t8_terminate_handler);
+}
+} // namespace
 namespace Common {
 thread_local std::string t8_thread_name="T8Main";
 void SetCurrentThreadName(const char* name){t8_thread_name=name; lift_2c0_bind(name,0);}
