@@ -813,7 +813,7 @@ void Rasterizer::OnSubmit() {
 
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
 bool Rasterizer::OcclusionDump(VAddr address, u32 num_dbs, u32 stride) {
-#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
+#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY) || (defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM))
     if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
         struct OcclusionDumpArgs {
             Rasterizer* self;
@@ -836,7 +836,7 @@ bool Rasterizer::OcclusionDump(VAddr address, u32 num_dbs, u32 stride) {
 }
 
 void Rasterizer::OnFence() {
-#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
+#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY) || (defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM))
     if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
         struct OnFenceArgs {
             Rasterizer* self;
@@ -2981,7 +2981,7 @@ void Rasterizer::OnSubmit() {
 
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
 bool Rasterizer::OcclusionDump(VAddr address, u32 num_dbs, u32 stride) {
-#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
+#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY) || (defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM))
     if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
         struct OcclusionDumpArgs {
             Rasterizer* self;
@@ -3004,7 +3004,7 @@ bool Rasterizer::OcclusionDump(VAddr address, u32 num_dbs, u32 stride) {
 }
 
 void Rasterizer::OnFence() {
-#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
+#if defined(T8_DRAW_PIPE) && (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY) || (defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM))
     if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
         struct OnFenceArgs {
             Rasterizer* self;
@@ -4439,7 +4439,8 @@ struct alignas(8) DrawPacketHeader {
     u8 num_stages;
     u8 reg_reset;
 #if defined(T8_DRAW_PIPE) &&                                                                       \
-    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
+    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY) || \
+     (defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM))
     u8 kind;
     u8 _pad[2];
 #else
@@ -4451,7 +4452,8 @@ struct alignas(8) DrawPacketHeader {
 };
 
 #if defined(T8_DRAW_PIPE) &&                                                                       \
-    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
+    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY) || \
+     (defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM))
 struct alignas(8) DrawCallbackHeader {
     void (*fn)(void*);
     u32 arg_bytes;
@@ -4485,7 +4487,8 @@ void Rasterizer::DrainDrawPipe(u32 reason) {
 }
 
 #if defined(T8_DRAW_PIPE) &&                                                                       \
-    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
+    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY) || \
+     (defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM))
 u64 Rasterizer::RunInOrder(void (*fn)(void*), const void* arg, u32 arg_bytes) {
     if (!draw_pipe || DrawPipe::OnStageB()) {
         if (fn) {
@@ -4587,7 +4590,8 @@ bool Rasterizer::PostDraw(bool is_indexed, u32 index_offset, const GraphicsPipel
         .num_stages = static_cast<u8>(num_stages),
         .reg_reset = static_cast<u8>(dirty.reset ? 1 : 0),
 #if defined(T8_DRAW_PIPE) &&                                                                       \
-    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
+    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY) || \
+     (defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM))
         .kind = 0,
 #endif
         ._pad = {},
@@ -4650,7 +4654,8 @@ void Rasterizer::ExecDrawPacket(const u8* payload, u32 bytes) {
     ASSERT(bytes >= sizeof(DrawPacketHeader));
     const auto* hdr = reinterpret_cast<const DrawPacketHeader*>(payload);
 #if defined(T8_DRAW_PIPE) &&                                                                       \
-    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY))
+    (defined(T8_DRAW_PIPE_EOS) || defined(T8_DRAW_PIPE_COHERENCE) || defined(T8_OCCLUSION_QUERY) || \
+     (defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM))
     if (hdr->kind == 1) {
         ASSERT(bytes >= sizeof(DrawPacketHeader) + sizeof(DrawCallbackHeader));
         const auto* cb =
