@@ -354,6 +354,10 @@ static void tanda_poll_world_pkg(uint64_t *last_poll_ms, char *pkg, size_t cap, 
     }
 }
 
+int lift_tanda_is_scene_ready(void) {
+    return (int)__atomic_load_n(&g_scene_ready, __ATOMIC_ACQUIRE);
+}
+
 static void tanda_scene_ready(const char *source) {
     if (__atomic_exchange_n(&g_scene_ready, 1u, __ATOMIC_ACQ_REL)) return;
     uint64_t flips = lift_render_flips ? lift_render_flips() : 0;
@@ -423,7 +427,8 @@ static void tanda_stall_watchdog_thread(void *arg) {
                 lift_pc_sampler_dump_all_threads("no_present_10s");
             }
 #endif
-            if (now_ms >= last_progress_ms && (now_ms - last_progress_ms) >= 60000ull) {
+            uint64_t limit_ms = (flips == 0) ? 180000ull : 60000ull;
+            if (now_ms >= last_progress_ms && (now_ms - last_progress_ms) >= limit_ms) {
                 if (lift_tanda_fatal_exit) lift_tanda_fatal_exit("CUELGUE", "no_present_60s");
                 svcExitProcess();
                 return;

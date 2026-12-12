@@ -375,7 +375,8 @@ static void tanda_stall_watchdog_thread(void *arg) {
                 lift_pc_sampler_dump_all_threads("no_present_10s");
             }
 #endif
-            if (now_ms >= last_progress_ms && (now_ms - last_progress_ms) >= 60000ull) {
+            uint64_t limit_ms = (flips == 0) ? 180000ull : 60000ull;
+            if (now_ms >= last_progress_ms && (now_ms - last_progress_ms) >= limit_ms) {
                 if (lift_tanda_fatal_exit) lift_tanda_fatal_exit("CUELGUE", "no_present_60s");
                 svcExitProcess();
                 return;

@@ -2,6 +2,9 @@
 #ifndef LIFT_EXPERIMENT_ASYNC_EARLY_FLIP
 #define LIFT_EXPERIMENT_ASYNC_EARLY_FLIP 0
 #endif
+#ifndef LIFT_EXPERIMENT_EARLY_FLIP_DEFERRED
+#define LIFT_EXPERIMENT_EARLY_FLIP_DEFERRED 0
+#endif
 #include "lift_overlap.h"
 #include "lift_main_waits.h"
 #include <pthread.h>
@@ -72,6 +75,10 @@ extern void lift_render_flip_at(int32_t index,int64_t arg,uint64_t addr) __attri
 /* T4098: lock-free publication watermark of the renderer queue. Weak: without the
  * backend (or on host tests) UINT64_MAX keeps the pre-T4098 "wait what is pending". */
 extern uint64_t lift_vc_presentation_generation(void) __attribute__((weak));
+#endif
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP && LIFT_EXPERIMENT_EARLY_FLIP_DEFERRED
+extern int lift_tanda_is_scene_ready(void) __attribute__((weak));
+static int g_early_flip_latched;
 #endif
 
 /* T4052: present/async checkpoints. OFF by default: the macro expands to nothing,
@@ -398,9 +405,16 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     if(lift_async_present_enabled()) {
         if(lift_vc_is_cp_thread())return VO_E_INVALID_VALUE;
         if(async_failed)return VO_E_INVALID_VALUE;
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP && LIFT_EXPERIMENT_EARLY_FLIP_DEFERRED
+        const int deferred_ready = !g_early_flip_latched &&
+            ((lift_tanda_is_scene_ready && lift_tanda_is_scene_ready()) || vo.flip_count >= 100ull);
+#else
+        const int deferred_ready = 0;
+#endif
         int32_t cap=vo.buf_count>1?(vo.buf_count>VO_BUFFERS?VO_BUFFERS:vo.buf_count):1;
         int waited=0;LiftMainWaitsScope mw={0};
-        while(vo.async_inflight>=cap || (index>=0 && (vo.async_inflight_mask & (1u<<(unsigned)index)))) {
+        while(vo.async_inflight>=cap || (index>=0 && (vo.async_inflight_mask & (1u<<(unsigned)index))) ||
+              (deferred_ready && vo.async_inflight>0)) {
             if(!waited){waited=1;lift_overlap_dependency(OV_DRAIN_BEGIN);lift_main_waits_enter(&mw,LIFT_MW_VO);}
             lift_cond_wait_ns(lift_cond_ensure(&g_vo_async_cv,&g_vo_async_cv_init),&g_vo_lock,UINT64_MAX);
             if(!port_ok((uint64_t)(uint32_t)handle)){if(waited){lift_main_waits_leave(&mw);lift_overlap_event(OV_DRAIN_END,0);}return VO_E_INVALID_HANDLE;}
@@ -409,11 +423,19 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
             cap=vo.buf_count>1?(vo.buf_count>VO_BUFFERS?VO_BUFFERS:vo.buf_count):1;
         }
         if(waited){lift_main_waits_leave(&mw);lift_overlap_event(OV_DRAIN_END,0);}
+#if LIFT_EXPERIMENT_ASYNC_EARLY_FLIP && LIFT_EXPERIMENT_EARLY_FLIP_DEFERRED
+        if (deferred_ready) {
+            g_early_flip_latched = 1;
+        }
+        const int early_allowed = g_early_flip_latched;
+#else
+        const int early_allowed = 1;
+#endif
 #ifdef LIFT_VIDEOOUT_TEST
-        const int early=LIFT_EXPERIMENT_ASYNC_EARLY_FLIP &&
+        const int early=LIFT_EXPERIMENT_ASYNC_EARLY_FLIP && early_allowed &&
                         (lift_videoout_test_early_override >= 0 ? lift_videoout_test_early_override : cap>=2);
 #else
-        const int early=LIFT_EXPERIMENT_ASYNC_EARLY_FLIP && cap>=2;
+        const int early=LIFT_EXPERIMENT_ASYNC_EARLY_FLIP && early_allowed && cap>=2;
 #endif
         LiftAsyncPresent p={handle,index,arg,index>=0?vo.slot_addr[index]:0,vo_tsc(),
 #if LIFT_PRESENT_TRACE
