@@ -241,12 +241,7 @@ void BeginQuery(Vulkan::Scheduler& scheduler) {
         closed.guest_addr = nullptr;
         ring.closed_slot = -1;
     }
-    if (!scheduler.IsRendering()) {
-        ring.pending_begin = true;
-        return;
-    }
-    ring.pending_begin = false;
-    StartQueryLocked(ring, scheduler);
+    ring.pending_begin = true;
 }
 
 void OnBeginRendering(Vulkan::Scheduler& scheduler) {
