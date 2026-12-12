@@ -821,6 +821,10 @@ void Rasterizer::OnFence() {
         s_occlusion->OnFence();
     }
 }
+
+OcclusionCounter::Stats Rasterizer::TakeOcclusionStats() {
+    return s_occlusion ? s_occlusion->TakeStats() : OcclusionCounter::Stats{};
+}
 #endif
 
 bool Rasterizer::BindResources(const Pipeline* pipeline) {
@@ -2950,6 +2954,10 @@ void Rasterizer::OnFence() {
     if (s_occlusion) {
         s_occlusion->OnFence();
     }
+}
+
+OcclusionCounter::Stats Rasterizer::TakeOcclusionStats() {
+    return s_occlusion ? s_occlusion->TakeStats() : OcclusionCounter::Stats{};
 }
 #endif
 

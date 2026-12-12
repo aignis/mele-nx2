@@ -11,6 +11,9 @@
 #include "video_core/renderer_vulkan/vk_pipeline_cache.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/texture_cache/texture_cache.h"
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+#include "video_core/renderer_vulkan/vk_occlusion.h"
+#endif
 #ifdef T8_DRAW_PIPE
 #include <array>
 #include <memory>
@@ -93,6 +96,7 @@ public:
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
     bool OcclusionDump(VAddr address, u32 num_dbs = 8, u32 stride = 16);
     void OnFence();
+    OcclusionCounter::Stats TakeOcclusionStats();
 #endif
 
     PipelineCache& GetPipelineCache() {
