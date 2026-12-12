@@ -4,6 +4,9 @@
 #pragma once
 
 #include <condition_variable>
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+#include <functional>
+#endif
 #include <mutex>
 #include <thread>
 #include <queue>
@@ -376,6 +379,16 @@ public:
     /// Ends current rendering scope.
     void EndRendering();
 
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    void SetEndRenderingCallback(std::function<void()> callback) {
+        end_rendering_callback = std::move(callback);
+    }
+
+    void SetSubmitCallback(std::function<void(u64)> callback) {
+        submit_callback = std::move(callback);
+    }
+#endif
+
     /// Returns the current render state.
     const RenderState& GetRenderState() const {
         return render_state;
@@ -478,6 +491,10 @@ private:
     u64 render_pass_gen{1};
     vk::Pipeline last_graphics_pipeline{VK_NULL_HANDLE};
     tracy::VkCtxScope* profiler_scope{};
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    std::function<void()> end_rendering_callback;
+    std::function<void(u64)> submit_callback;
+#endif
 };
 
 } // namespace Vulkan

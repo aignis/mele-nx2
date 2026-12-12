@@ -432,6 +432,9 @@ bool Instance::CreateDevice() {
                 .wideLines = features.wideLines,
                 .multiViewport = features.multiViewport,
                 .samplerAnisotropy = features.samplerAnisotropy,
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+                .occlusionQueryPrecise = features.occlusionQueryPrecise,
+#endif
                 .vertexPipelineStoresAndAtomics = features.vertexPipelineStoresAndAtomics,
                 .fragmentStoresAndAtomics = features.fragmentStoresAndAtomics,
                 .shaderImageGatherExtended = features.shaderImageGatherExtended,
@@ -1333,6 +1336,9 @@ bool Instance::CreateDevice() {
                 .wideLines = features.wideLines,
                 .multiViewport = features.multiViewport,
                 .samplerAnisotropy = features.samplerAnisotropy,
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+                .occlusionQueryPrecise = features.occlusionQueryPrecise,
+#endif
                 .vertexPipelineStoresAndAtomics = features.vertexPipelineStoresAndAtomics,
                 .fragmentStoresAndAtomics = features.fragmentStoresAndAtomics,
                 .shaderImageGatherExtended = features.shaderImageGatherExtended,

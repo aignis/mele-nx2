@@ -792,7 +792,7 @@ extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait
    if (++t8_occl_frames >= 60) {
     const uint64_t draws = t8_take_draw_count ? t8_take_draw_count() : 0;
     const double draws_f = static_cast<double>(draws) / static_cast<double>(t8_occl_frames);
-    char oline[256];
+    char oline[512];
     int on = 0;
 #ifdef T8_OCCLUSION_QUERY
     const auto os = T8::OcclusionQuery::TakeStats();
@@ -807,6 +807,27 @@ extern "C" int lift_vc_present_at(uint32_t index,uint64_t flip_arg,uint64_t wait
         static_cast<unsigned long long>(os.zero),
         static_cast<unsigned long long>(os.end_prevalid),
         static_cast<unsigned long long>(os.timeout));
+#elif defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    const auto os = c.rasterizer->TakeOcclusionStats();
+    const double ms_avg = os.published
+                              ? (static_cast<double>(os.ns_end_to_publish_sum) /
+                                 static_cast<double>(os.published) / 1e6)
+                              : 0.0;
+    const double ms_max = static_cast<double>(os.ns_end_to_publish_max) / 1e6;
+    on = std::snprintf(
+        oline, sizeof(oline),
+        "OCCL_STATS frames=%llu draws=%llu draws/f=%.1f occl_issued=%llu occl_published=%llu occl_lost=%llu reissued_unpublished=%llu lat_f0=%llu lat_f1=%llu lat_f2=%llu lat_f3p=%llu ms_end_to_publish_avg=%.3f ms_end_to_publish_max=%.3f\n",
+        static_cast<unsigned long long>(t8_occl_frames),
+        static_cast<unsigned long long>(draws), draws_f,
+        static_cast<unsigned long long>(os.issued),
+        static_cast<unsigned long long>(os.published),
+        static_cast<unsigned long long>(os.lost),
+        static_cast<unsigned long long>(os.reissued_unpublished),
+        static_cast<unsigned long long>(os.lat_f0),
+        static_cast<unsigned long long>(os.lat_f1),
+        static_cast<unsigned long long>(os.lat_f2),
+        static_cast<unsigned long long>(os.lat_f3p),
+        ms_avg, ms_max);
 #else
     on = std::snprintf(
         oline, sizeof(oline),

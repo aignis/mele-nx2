@@ -11,6 +11,9 @@
 #include "video_core/renderer_vulkan/vk_pipeline_cache.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/texture_cache/texture_cache.h"
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+#include "video_core/renderer_vulkan/vk_occlusion.h"
+#endif
 #ifdef T8_DRAW_PIPE
 #include <array>
 #include <memory>
@@ -90,6 +93,15 @@ public:
     u64 Flush();
     void Finish();
     void OnSubmit();
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    bool OcclusionDump(VAddr address, u32 num_dbs = 8, u32 stride = 16) {
+        return occlusion.Dump(address, num_dbs, stride);
+    }
+    void OnFence();
+    OcclusionCounter::Stats TakeOcclusionStats() {
+        return occlusion.TakeStats();
+    }
+#endif
 
     PipelineCache& GetPipelineCache() {
         return pipeline_cache;
@@ -181,6 +193,9 @@ private:
     boost::icl::interval_set<VAddr> mapped_ranges;
     Common::SharedFirstMutex mapped_ranges_mutex;
     PipelineCache pipeline_cache;
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    OcclusionCounter occlusion;
+#endif
     const u32 submit_draw_interval;
     u64 last_submit_tick{};
     u32 draws_since_submit{};

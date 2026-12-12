@@ -7389,6 +7389,13 @@
       "name": "src__video_core__renderer_vulkan__t8_occlusion_query.cpp.o"
     },
     {
+      "source": "renderer/base133/layers/10/vk_occlusion.cpp",
+      "profile": "renderer",
+      "status": "tracked",
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__vk_occlusion.cpp.o"
+    },
+    {
       "source": "renderer/base133/base/video_core/renderer_vulkan/liverpool_to_vk.cpp",
       "profile": "renderer",
       "status": "tracked",
@@ -8152,7 +8159,8 @@
   "renderer_header_aliases": {
     "video_core/amdgpu/liverpool.h": "renderer/base133/base/video_core/amdgpu/liverpool.h",
     "video_core/renderer_vulkan/vk_rasterizer.h": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
-    "video_core/texture_cache/texture_cache.h": "renderer/base133/base/video_core/texture_cache/texture_cache.h"
+    "video_core/texture_cache/texture_cache.h": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+    "video_core/renderer_vulkan/vk_occlusion.h": "renderer/base133/layers/10/vk_occlusion.h"
   },
   "renderer_configuration_reference": {
     "receipt": "out/t3602/objects/backend.cpp.o.receipt.json",

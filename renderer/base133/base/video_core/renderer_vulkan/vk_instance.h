@@ -114,6 +114,13 @@ public:
         return vk12_features.shaderInt8;
     }
 
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    /// Returns true if hostQueryReset is supported
+    [[nodiscard]] bool IsHostQueryResetSupported() const noexcept {
+        return vk12_features.hostQueryReset;
+    }
+#endif
+
     /// Returns true if VK_KHR_maintenance8 is supported
     bool IsMaintenance8Supported() const {
         return maintenance_8;

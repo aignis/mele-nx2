@@ -347,6 +347,11 @@ void Scheduler::EndRendering() {
     current_cmdbuf.endRendering();
     T577RenderEnd(*this);
     if (T487::Active()) T487::EndRender(*this);
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    if (end_rendering_callback) {
+        end_rendering_callback();
+    }
+#endif
 }
 
 void Scheduler::Flush(SubmitInfo& info) {
@@ -519,6 +524,11 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 
     // The submission boundary refreshed the tick above.
     PopPendingOperationsCached();
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    if (submit_callback) {
+        submit_callback(signal_value);
+    }
+#endif
 }
 
 void Scheduler::PriorityPendingOpsThread(std::stop_token stoken) {
@@ -920,6 +930,11 @@ void Scheduler::EndRendering() {
     T8::OcclusionQuery::EnsureClosed(*this);
 #endif
     current_cmdbuf.endRendering();
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    if (end_rendering_callback) {
+        end_rendering_callback();
+    }
+#endif
 }
 
 void Scheduler::Flush(SubmitInfo& info) {
@@ -1065,6 +1080,11 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 
     // Apply pending operations
     PopPendingOperations();
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+    if (submit_callback) {
+        submit_callback(signal_value);
+    }
+#endif
 }
 
 void Scheduler::PriorityPendingOpsThread(std::stop_token stoken) {

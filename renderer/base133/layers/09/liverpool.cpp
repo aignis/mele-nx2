@@ -8,6 +8,9 @@
 #include <chrono>
 #include "../10/t8_occlusion_query.h"
 #endif
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+#include <bit>
+#endif
 #ifdef T8_DRAIN_TEST
 #include <chrono>
 #include <cstdlib>
@@ -936,6 +939,42 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
 #ifdef T8_DRAW_PIPE
                     pipe_dirty.MarkField(regs, regs.cp_strmout_cntl);
 #endif
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+                } else if (event->event_type.Value() == EventType::PixelPipeStatControl &&
+                           header->type3.count.Value() >= 2) {
+                    const auto* dwords = reinterpret_cast<const u32*>(header);
+                    const u32 dw2 = dwords[2];
+                    const u32 stride_enum = (dw2 >> 9) & 0x3;
+                    static constexpr std::array<u32, 4> Strides = {4, 8, 16, 32};
+                    pipe_stat_control.stride = Strides[stride_enum];
+                    pipe_stat_control.instance_mask = (dw2 >> 11) & 0x1fffff;
+                    pipe_stat_control.num_dbs = std::popcount(pipe_stat_control.instance_mask);
+                    if (pipe_stat_control.num_dbs == 0) {
+                        pipe_stat_control.num_dbs = num_counter_pairs;
+                    }
+                } else if ((event->event_type.Value() == EventType::PixelPipeStatDump ||
+                            event->event_type.Value() == EventType::ZpassDone ||
+                            event->event_index.Value() == EventIndex::ZpassDone) &&
+                           header->type3.count.Value() >= 3) {
+                    const auto* dwords = reinterpret_cast<const u32*>(header);
+                    const VAddr addr = (u64(dwords[3]) << 32u) | u64(dwords[2]);
+                    const u32 num_dbs =
+                        pipe_stat_control.num_dbs ? pipe_stat_control.num_dbs : num_counter_pairs;
+                    const u32 stride = pipe_stat_control.stride ? pipe_stat_control.stride : 16;
+                    const u32 total_bytes = num_dbs * stride;
+                    if (rasterizer) {
+                        rasterizer->InvalidateMemory(addr, total_bytes);
+                        rasterizer->OcclusionDump(addr, num_dbs, stride);
+                    } else if (addr != 0) {
+                        static constexpr u64 OcclusionCounterValidMask = 0x8000000000000000ULL;
+                        u8* ptr = reinterpret_cast<u8*>(addr);
+                        for (u32 i = 0; i < num_dbs; ++i) {
+                            *reinterpret_cast<u64*>(ptr + i * stride) =
+                                pixel_counter | OcclusionCounterValidMask;
+                        }
+                        pixel_counter += 0x2FFFFFFULL;
+                    }
+#endif
                 } else if (event->event_index.Value() == EventIndex::ZpassDone) {
                     if (event->event_type.Value() == EventType::PixelPipeStatDump) {
                         static constexpr u64 OcclusionCounterValidMask = 0x8000000000000000ULL;
@@ -1006,6 +1045,11 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             }
             case PM4ItOpcode::EventWriteEos: {
                 const auto* event_eos = reinterpret_cast<const PM4CmdEventWriteEos*>(header);
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+                if (rasterizer) {
+                    rasterizer->OnFence();
+                }
+#endif
 #if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
                 if (rasterizer && event_eos->command == PM4CmdEventWriteEos::Command::SignalFence) {
                     struct EosPipeArgs {
@@ -1060,6 +1104,11 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             }
             case PM4ItOpcode::EventWriteEop: {
                 const auto* event_eop = reinterpret_cast<const PM4CmdEventWriteEop*>(header);
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+                if (rasterizer) {
+                    rasterizer->OnFence();
+                }
+#endif
                 Candidate115::CheckDestination("EOP",(uint64_t(event_eop->address_lo)|(uint64_t(event_eop->address_hi)<<32)),
                     event_eop->data_sel.Value()==DataSelect::None ? 0 : event_eop->data_sel.Value()==DataSelect::Data32Low ? 4 : 8);
                 if (rasterizer) {
@@ -2703,6 +2752,42 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
 #ifdef T8_DRAW_PIPE
                     pipe_dirty.MarkField(regs, regs.cp_strmout_cntl);
 #endif
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+                } else if (event->event_type.Value() == EventType::PixelPipeStatControl &&
+                           header->type3.count.Value() >= 2) {
+                    const auto* dwords = reinterpret_cast<const u32*>(header);
+                    const u32 dw2 = dwords[2];
+                    const u32 stride_enum = (dw2 >> 9) & 0x3;
+                    static constexpr std::array<u32, 4> Strides = {4, 8, 16, 32};
+                    pipe_stat_control.stride = Strides[stride_enum];
+                    pipe_stat_control.instance_mask = (dw2 >> 11) & 0x1fffff;
+                    pipe_stat_control.num_dbs = std::popcount(pipe_stat_control.instance_mask);
+                    if (pipe_stat_control.num_dbs == 0) {
+                        pipe_stat_control.num_dbs = num_counter_pairs;
+                    }
+                } else if ((event->event_type.Value() == EventType::PixelPipeStatDump ||
+                            event->event_type.Value() == EventType::ZpassDone ||
+                            event->event_index.Value() == EventIndex::ZpassDone) &&
+                           header->type3.count.Value() >= 3) {
+                    const auto* dwords = reinterpret_cast<const u32*>(header);
+                    const VAddr addr = (u64(dwords[3]) << 32u) | u64(dwords[2]);
+                    const u32 num_dbs =
+                        pipe_stat_control.num_dbs ? pipe_stat_control.num_dbs : num_counter_pairs;
+                    const u32 stride = pipe_stat_control.stride ? pipe_stat_control.stride : 16;
+                    const u32 total_bytes = num_dbs * stride;
+                    if (rasterizer) {
+                        rasterizer->InvalidateMemory(addr, total_bytes);
+                        rasterizer->OcclusionDump(addr, num_dbs, stride);
+                    } else if (addr != 0) {
+                        static constexpr u64 OcclusionCounterValidMask = 0x8000000000000000ULL;
+                        u8* ptr = reinterpret_cast<u8*>(addr);
+                        for (u32 i = 0; i < num_dbs; ++i) {
+                            *reinterpret_cast<u64*>(ptr + i * stride) =
+                                pixel_counter | OcclusionCounterValidMask;
+                        }
+                        pixel_counter += 0x2FFFFFFULL;
+                    }
+#endif
                 } else if (event->event_index.Value() == EventIndex::ZpassDone) {
                     if (event->event_type.Value() == EventType::PixelPipeStatDump) {
                         static constexpr u64 OcclusionCounterValidMask = 0x8000000000000000ULL;
@@ -2773,6 +2858,11 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             }
             case PM4ItOpcode::EventWriteEos: {
                 const auto* event_eos = reinterpret_cast<const PM4CmdEventWriteEos*>(header);
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+                if (rasterizer) {
+                    rasterizer->OnFence();
+                }
+#endif
 #if defined(T8_DRAW_PIPE) && defined(T8_DRAW_PIPE_EOS)
                 if (rasterizer && event_eos->command == PM4CmdEventWriteEos::Command::SignalFence) {
                     struct EosPipeArgs {
@@ -2823,6 +2913,11 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             }
             case PM4ItOpcode::EventWriteEop: {
                 const auto* event_eop = reinterpret_cast<const PM4CmdEventWriteEop*>(header);
+#if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+                if (rasterizer) {
+                    rasterizer->OnFence();
+                }
+#endif
                 Candidate115::CheckDestination("EOP",(uint64_t(event_eop->address_lo)|(uint64_t(event_eop->address_hi)<<32)),
                     event_eop->data_sel.Value()==DataSelect::None ? 0 : event_eop->data_sel.Value()==DataSelect::Data32Low ? 4 : 8);
                 if (rasterizer) {

@@ -32,7 +32,7 @@ def compute_base_commit(git,source_commit):
   return source_commit
 
 
-ALLOWED_VARIANTS=('control','async','async-mw','no-shader-import','diag-main-cpu','diag-f2','cp-prof','fixed-cores','bb-futex','region-mgr-lockfree','slot-vector-chunked','texcache-opt','fast-guest-ctx','draw-pipe-coherence','draw-pipe-eos','draw-pipe-eos-coherence','memcpy-coalesce','diag-memcpy-hist','eos-coherence-memcpy','inval-diag','inval-q4096','inval-q16384','tiler-pcache','late-pipelines','earlyflip-trace3','earlyflip-trace4','earlyflip-deferred','earlyflip-deferred-notrace','occl-hidden','occl-query')
+ALLOWED_VARIANTS=('control','async','async-mw','no-shader-import','diag-main-cpu','diag-f2','cp-prof','fixed-cores','bb-futex','region-mgr-lockfree','slot-vector-chunked','texcache-opt','fast-guest-ctx','draw-pipe-coherence','draw-pipe-eos','draw-pipe-eos-coherence','memcpy-coalesce','diag-memcpy-hist','eos-coherence-memcpy','inval-diag','inval-q4096','inval-q16384','tiler-pcache','late-pipelines','earlyflip-trace3','earlyflip-trace4','earlyflip-deferred','earlyflip-deferred-notrace','occl-hidden','occl-query','base-limpia','occl-upstream')
 
 
 def parse_variants(raw):
@@ -90,8 +90,8 @@ def main():
   if a.overlap_diagnostic:cfg_cmd.append('--overlap-diagnostic')
   if a.present_trace:cfg_cmd.append('--present-trace')
   if a.early_flip:cfg_cmd.append('--early-flip')
-  if a.draw_pipe:cfg_cmd.append('--draw-pipe')
-  cfg_cmd.append('--fixed-cores' if (a.fixed_cores or variant=='fixed-cores') else '--no-fixed-cores')
+  if a.draw_pipe and variant not in ('base-limpia','occl-upstream'):cfg_cmd.append('--draw-pipe')
+  cfg_cmd.append('--fixed-cores' if ((a.fixed_cores or variant=='fixed-cores') and variant not in ('base-limpia','occl-upstream')) else '--no-fixed-cores')
   if a.no_object_cache:cfg_cmd.append('--no-object-cache')
   elif a.object_cache_dir:cfg_cmd+=['--object-cache-dir',cache_dir]
   run(cfg_cmd,E/'configure.log')

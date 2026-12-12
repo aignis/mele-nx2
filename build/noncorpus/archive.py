@@ -1,4 +1,4 @@
-"""Assemble video_core solely from the 188 freshly compiled source unit roles."""
+"""Assemble video_core solely from the 189 freshly compiled source unit roles."""
 import argparse, hashlib, json, os, shutil, subprocess
 from pathlib import Path
 import object_cache
@@ -13,7 +13,7 @@ def sha(p):
 names = load(Path(__file__).with_name('archives.json'))['videocore']['members']
 manifest = load(a.manifest or a.evidence/'configured-inputs.json')
 units = {u['name']:u for u in manifest['units'] if u['source'].startswith(('renderer/', 'third_party/noncorpus/'))}
-assert len(names) == len(set(names)) == len(units) == 188 and set(names) == set(units)
+assert len(names) == len(set(names)) == len(units) == 189 and set(names) == set(units)
 b = a.build.resolve(); assert b.is_relative_to(Path('/home/icasula/me1-build'))
 stage = b/'archive-inputs'; stage.mkdir(exist_ok=True)
 selected = []
@@ -42,4 +42,4 @@ else: shutil.copyfile(archive, final)
 assert sha(final) == digest
 result = dict(status='PASS_SOURCE_ARCHIVE_ONLY', source_commit=manifest['source_commit'], archive=str(final), sha256=digest, members=selected, historical_object_inputs=False, control_complete=False, pending=['OunceVK', 'final link and comparison', 'check_nro and final relocated ISA'])
 (a.evidence/'archive-receipt.json').write_text(json.dumps(result, indent=2)+'\n')
-print('PASS source-only video_core archive, 188 members', digest)
+print('PASS source-only video_core archive, 189 members', digest)
