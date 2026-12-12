@@ -903,12 +903,18 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 } else if (event->event_index.Value() == EventIndex::ZpassDone) {
                     if (event->event_type.Value() == EventType::PixelPipeStatDump) {
                         static constexpr u64 OcclusionCounterValidMask = 0x8000000000000000ULL;
-                        static constexpr u64 OcclusionCounterStep = 0x2FFFFFFULL;
                         u64* results = event->Address<u64*>();
+#ifdef T8_OCCL_HIDDEN
+                        for (s32 i = 0; i < num_counter_pairs; ++i, results += 2) {
+                            *results = OcclusionCounterValidMask;
+                        }
+#else
+                        static constexpr u64 OcclusionCounterStep = 0x2FFFFFFULL;
                         for (s32 i = 0; i < num_counter_pairs; ++i, results += 2) {
                             *results = pixel_counter | OcclusionCounterValidMask;
                         }
                         pixel_counter += OcclusionCounterStep;
+#endif
                     }
                 }
                 break;
@@ -2583,12 +2589,18 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 } else if (event->event_index.Value() == EventIndex::ZpassDone) {
                     if (event->event_type.Value() == EventType::PixelPipeStatDump) {
                         static constexpr u64 OcclusionCounterValidMask = 0x8000000000000000ULL;
-                        static constexpr u64 OcclusionCounterStep = 0x2FFFFFFULL;
                         u64* results = event->Address<u64*>();
+#ifdef T8_OCCL_HIDDEN
+                        for (s32 i = 0; i < num_counter_pairs; ++i, results += 2) {
+                            *results = OcclusionCounterValidMask;
+                        }
+#else
+                        static constexpr u64 OcclusionCounterStep = 0x2FFFFFFULL;
                         for (s32 i = 0; i < num_counter_pairs; ++i, results += 2) {
                             *results = pixel_counter | OcclusionCounterValidMask;
                         }
                         pixel_counter += OcclusionCounterStep;
+#endif
                     }
                 }
                 break;
