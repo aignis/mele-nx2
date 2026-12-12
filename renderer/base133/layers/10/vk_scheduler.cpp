@@ -328,6 +328,9 @@ void Scheduler::BeginRendering(const RenderState& new_state) {
     if (T487::Active()) T487::BeginRender(*this);
     Blackbox116::Rendering(rendering_info);
     current_cmdbuf.beginRendering(rendering_info);
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::OnBeginRendering(*this);
+#endif
 }
 
 void Scheduler::EndRendering() {
@@ -900,6 +903,9 @@ void Scheduler::BeginRendering(const RenderState& new_state) {
 
     Blackbox116::Rendering(rendering_info);
     current_cmdbuf.beginRendering(rendering_info);
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::OnBeginRendering(*this);
+#endif
 }
 
 void Scheduler::EndRendering() {

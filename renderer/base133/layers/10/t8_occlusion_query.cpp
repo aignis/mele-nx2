@@ -39,6 +39,7 @@ struct QueryRing {
     u32 next_alloc = 0;
     s32 active_slot = -1;
     s32 closed_slot = -1;
+    bool pending_begin = false;
     u64 synthetic_counter = OcclusionCounterStep;
 };
 
@@ -188,22 +189,10 @@ void PollCompleted(Vulkan::Scheduler& scheduler) {
     PollCompletedLocked(it->second, scheduler);
 }
 
-void BeginQuery(Vulkan::Scheduler& scheduler) {
-    std::lock_guard lock(g_mutex);
-    auto it = g_rings.find(&scheduler);
-    if (it == g_rings.end() || !it->second.pool) {
+void StartQueryLocked(QueryRing& ring, Vulkan::Scheduler& scheduler) {
+    if (!ring.pool) {
+        ring.active_slot = -1;
         return;
-    }
-    auto& ring = it->second;
-    if (ring.active_slot >= 0) {
-        CloseActiveLocked(ring, scheduler, false);
-    }
-    if (ring.closed_slot >= 0) {
-        auto& closed = ring.slots[static_cast<u32>(ring.closed_slot)];
-        closed.state = SlotState::NeedsReset;
-        closed.tick = 0;
-        closed.guest_addr = nullptr;
-        ring.closed_slot = -1;
     }
     for (u32 offset = 0; offset < Slots; ++offset) {
         const u32 idx = (ring.next_alloc + offset) % Slots;
@@ -223,6 +212,45 @@ void BeginQuery(Vulkan::Scheduler& scheduler) {
     ring.active_slot = -1;
 }
 
+void BeginQuery(Vulkan::Scheduler& scheduler) {
+    std::lock_guard lock(g_mutex);
+    auto it = g_rings.find(&scheduler);
+    if (it == g_rings.end() || !it->second.pool) {
+        return;
+    }
+    auto& ring = it->second;
+    if (ring.active_slot >= 0) {
+        CloseActiveLocked(ring, scheduler, false);
+    }
+    if (ring.closed_slot >= 0) {
+        auto& closed = ring.slots[static_cast<u32>(ring.closed_slot)];
+        closed.state = SlotState::NeedsReset;
+        closed.tick = 0;
+        closed.guest_addr = nullptr;
+        ring.closed_slot = -1;
+    }
+    if (!scheduler.IsRendering()) {
+        ring.pending_begin = true;
+        return;
+    }
+    ring.pending_begin = false;
+    StartQueryLocked(ring, scheduler);
+}
+
+void OnBeginRendering(Vulkan::Scheduler& scheduler) {
+    std::lock_guard lock(g_mutex);
+    auto it = g_rings.find(&scheduler);
+    if (it == g_rings.end() || !it->second.pool) {
+        return;
+    }
+    auto& ring = it->second;
+    if (!ring.pending_begin || !scheduler.IsRendering() || ring.active_slot >= 0) {
+        return;
+    }
+    ring.pending_begin = false;
+    StartQueryLocked(ring, scheduler);
+}
+
 void EndQuery(Vulkan::Scheduler& scheduler, u64* guest_addr) {
     std::lock_guard lock(g_mutex);
     auto it = g_rings.find(&scheduler);
@@ -230,6 +258,13 @@ void EndQuery(Vulkan::Scheduler& scheduler, u64* guest_addr) {
         return;
     }
     auto& ring = it->second;
+    if (ring.pending_begin) {
+        ring.pending_begin = false;
+        if (guest_addr) {
+            *guest_addr = OcclusionCounterValidMask;
+        }
+        return;
+    }
     if (ring.active_slot >= 0) {
         const u32 idx = static_cast<u32>(ring.active_slot);
         if (ring.pool) {

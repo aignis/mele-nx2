@@ -396,6 +396,10 @@ public:
         return current_cmdbuf;
     }
 
+    [[nodiscard]] bool IsRendering() const noexcept {
+        return is_rendering;
+    }
+
     [[nodiscard]] u64 GetRenderPassGen() const noexcept {
         return render_pass_gen;
     }

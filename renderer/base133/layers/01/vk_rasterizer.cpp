@@ -15,6 +15,9 @@ extern "C" void t537_work(int);
 #include "t487_gpu_passes.h"
 #include "t8_frame_profile.h"
 #include "t8_cp_scope_prof.h"
+#ifdef T8_OCCLUSION_QUERY
+#include "../10/t8_occlusion_query.h"
+#endif
 #ifdef T8_DRAW_PIPE
 #include <cstring>
 #define T8_REGS() (Regs())
@@ -351,6 +354,9 @@ void Rasterizer::RecordDraw(bool is_indexed, u32 index_offset, const GraphicsPip
     pipeline->BindResources(set_writes, buffer_barriers, push_data);
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::OnBeginRendering(scheduler);
+#endif
     if (rs_cache.valid) {
         rs_cache.rp_gen = scheduler.GetRenderPassGen();
     }
@@ -438,6 +444,9 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     pipeline->BindResources(set_writes, buffer_barriers, push_data);
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::OnBeginRendering(scheduler);
+#endif
     if (rs_cache.valid) {
         rs_cache.rp_gen = scheduler.GetRenderPassGen();
     }
@@ -527,6 +536,9 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     pipeline->BindResources(set_writes, buffer_barriers, push_data);
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::OnBeginRendering(scheduler);
+#endif
     if (rs_cache.valid) {
         rs_cache.rp_gen = scheduler.GetRenderPassGen();
     }
@@ -2450,6 +2462,9 @@ void Rasterizer::RecordDraw(bool is_indexed, u32 index_offset, const GraphicsPip
     pipeline->BindResources(set_writes, buffer_barriers, push_data);
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::OnBeginRendering(scheduler);
+#endif
     if (rs_cache.valid) {
         rs_cache.rp_gen = scheduler.GetRenderPassGen();
     }
@@ -2530,6 +2545,9 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     pipeline->BindResources(set_writes, buffer_barriers, push_data);
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::OnBeginRendering(scheduler);
+#endif
     if (rs_cache.valid) {
         rs_cache.rp_gen = scheduler.GetRenderPassGen();
     }
@@ -2613,6 +2631,9 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     pipeline->BindResources(set_writes, buffer_barriers, push_data);
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
+#ifdef T8_OCCLUSION_QUERY
+    T8::OcclusionQuery::OnBeginRendering(scheduler);
+#endif
     if (rs_cache.valid) {
         rs_cache.rp_gen = scheduler.GetRenderPassGen();
     }

@@ -4,6 +4,9 @@
 #include "t2736_hooks.h"
 #include "candidate115.h"
 #include "t8_cp_scope_prof.h"
+#ifdef T8_OCCLUSION_QUERY
+#include "../10/t8_occlusion_query.h"
+#endif
 #ifdef T8_DRAIN_TEST
 #include <chrono>
 #include <cstdlib>
@@ -904,7 +907,23 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     if (event->event_type.Value() == EventType::PixelPipeStatDump) {
                         static constexpr u64 OcclusionCounterValidMask = 0x8000000000000000ULL;
                         u64* results = event->Address<u64*>();
-#ifdef T8_OCCL_HIDDEN
+#ifdef T8_OCCLUSION_QUERY
+                        static bool occlusion_query_open = false;
+                        u64* const base_results = results;
+                        for (s32 i = 0; i < num_counter_pairs; ++i, results += 2) {
+                            *results = OcclusionCounterValidMask;
+                        }
+                        if (rasterizer) {
+                            auto& sched = rasterizer->GetScheduler();
+                            if (!occlusion_query_open) {
+                                occlusion_query_open = true;
+                                T8::OcclusionQuery::BeginQuery(sched);
+                            } else {
+                                occlusion_query_open = false;
+                                T8::OcclusionQuery::EndQuery(sched, base_results);
+                            }
+                        }
+#elif defined(T8_OCCL_HIDDEN)
                         for (s32 i = 0; i < num_counter_pairs; ++i, results += 2) {
                             *results = OcclusionCounterValidMask;
                         }
@@ -2590,7 +2609,23 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     if (event->event_type.Value() == EventType::PixelPipeStatDump) {
                         static constexpr u64 OcclusionCounterValidMask = 0x8000000000000000ULL;
                         u64* results = event->Address<u64*>();
-#ifdef T8_OCCL_HIDDEN
+#ifdef T8_OCCLUSION_QUERY
+                        static bool occlusion_query_open = false;
+                        u64* const base_results = results;
+                        for (s32 i = 0; i < num_counter_pairs; ++i, results += 2) {
+                            *results = OcclusionCounterValidMask;
+                        }
+                        if (rasterizer) {
+                            auto& sched = rasterizer->GetScheduler();
+                            if (!occlusion_query_open) {
+                                occlusion_query_open = true;
+                                T8::OcclusionQuery::BeginQuery(sched);
+                            } else {
+                                occlusion_query_open = false;
+                                T8::OcclusionQuery::EndQuery(sched, base_results);
+                            }
+                        }
+#elif defined(T8_OCCL_HIDDEN)
                         for (s32 i = 0; i < num_counter_pairs; ++i, results += 2) {
                             *results = OcclusionCounterValidMask;
                         }

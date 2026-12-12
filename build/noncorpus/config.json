@@ -7382,6 +7382,13 @@
       "name": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o"
     },
     {
+      "source": "renderer/base133/layers/10/t8_occlusion_query.cpp",
+      "profile": "renderer",
+      "status": "tracked",
+      "reason": null,
+      "name": "src__video_core__renderer_vulkan__t8_occlusion_query.cpp.o"
+    },
+    {
       "source": "renderer/base133/base/video_core/renderer_vulkan/liverpool_to_vk.cpp",
       "profile": "renderer",
       "status": "tracked",

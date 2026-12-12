@@ -18,6 +18,7 @@ void Destroy(Vulkan::Scheduler* scheduler);
 void OnNewCommandBuffer(Vulkan::Scheduler& scheduler);
 void PollCompleted(Vulkan::Scheduler& scheduler);
 void BeginQuery(Vulkan::Scheduler& scheduler);
+void OnBeginRendering(Vulkan::Scheduler& scheduler);
 void EndQuery(Vulkan::Scheduler& scheduler, u64* guest_addr);
 void EnsureClosed(Vulkan::Scheduler& scheduler);
 

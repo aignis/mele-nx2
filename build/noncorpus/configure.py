@@ -79,7 +79,7 @@ def main():
                     help='Enable T8::CpProf; the -DT8_CP_PROF_DEFAULT=1 flag is local '
                          'to backend.cpp.o, the only unit that reads it (default: off; '
                          'the --variant cp-prof batch enables it explicitly)')
-    ap.add_argument('--variant', choices=['control', 'async', 'async-mw', 'no-shader-import', 'diag-main-cpu', 'diag-f2', 'cp-prof', 'fixed-cores', 'bb-futex', 'region-mgr-lockfree', 'slot-vector-chunked', 'texcache-opt', 'fast-guest-ctx', 'draw-pipe-coherence', 'draw-pipe-eos', 'draw-pipe-eos-coherence', 'memcpy-coalesce', 'diag-memcpy-hist', 'eos-coherence-memcpy', 'inval-diag', 'inval-q4096', 'inval-q16384', 'tiler-pcache', 'late-pipelines', 'earlyflip-trace3', 'earlyflip-trace4', 'earlyflip-deferred', 'earlyflip-deferred-notrace', 'occl-hidden'], default='control')
+    ap.add_argument('--variant', choices=['control', 'async', 'async-mw', 'no-shader-import', 'diag-main-cpu', 'diag-f2', 'cp-prof', 'fixed-cores', 'bb-futex', 'region-mgr-lockfree', 'slot-vector-chunked', 'texcache-opt', 'fast-guest-ctx', 'draw-pipe-coherence', 'draw-pipe-eos', 'draw-pipe-eos-coherence', 'memcpy-coalesce', 'diag-memcpy-hist', 'eos-coherence-memcpy', 'inval-diag', 'inval-q4096', 'inval-q16384', 'tiler-pcache', 'late-pipelines', 'earlyflip-trace3', 'earlyflip-trace4', 'earlyflip-deferred', 'earlyflip-deferred-notrace', 'occl-hidden', 'occl-query'], default='control')
     ap.add_argument('--object-cache-dir', type=Path)
     ap.add_argument('--no-object-cache', action='store_true')
     a = ap.parse_args()
@@ -252,8 +252,14 @@ def main():
         tiler_pcache_unit = a.variant == 'tiler-pcache' and row.get('name') in ('src__video_core__texture_cache__tile_manager.cpp.o', 'src__video_core__texture_cache__blit_helper.cpp.o')
         late_pipelines_unit = a.variant == 'late-pipelines' and row.get('name') == 'src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o'
         occl_hidden_unit = a.variant == 'occl-hidden' and row.get('name') == 'src__video_core__amdgpu__liverpool.cpp.o'
+        occl_query_unit = a.variant == 'occl-query' and row.get('name') in (
+            'src__video_core__amdgpu__liverpool.cpp.o',
+            'src__video_core__renderer_vulkan__vk_scheduler.cpp.o',
+            'src__video_core__renderer_vulkan__vk_rasterizer.cpp.o',
+            'src__video_core__renderer_vulkan__t8_occlusion_query.cpp.o',
+        )
         unit_name = 'lift_async_present_on.o' if async_unit else row.get('name', path.name)
-        suffix = '#async-mw' if async_mw_unit else ('#diag-f2' if diag_f2_unit else ('#' + a.variant if (earlyflip_trace_variant or earlyflip_deferred_variant) and (present_trace_unit or early_flip_unit or earlyflip_trace3_pc_sampler_unit) else ('#diag-memcpy-hist' if diag_memcpy_hist_unit else ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ('#diag-main-cpu' if diag_main_cpu_unit else ('#cp-prof' if cp_prof_variant and cp_prof_unit else ('#fixed-cores' if fixed_cores_unit else ('#bb-futex' if bb_futex_unit else ('#region-mgr-lockfree' if region_mgr_lockfree_unit else ('#texcache-opt' if texcache_opt_unit else ('#slot-vector-chunked' if slot_vector_chunked_unit else ('#fast-guest-ctx' if fast_guest_ctx_unit else ('#draw-pipe-coherence' if a.variant == 'draw-pipe-coherence' and draw_pipe_coherence_unit else ('#draw-pipe-eos-coherence' if draw_pipe_coherence_unit else ('#draw-pipe-eos' if draw_pipe_eos_unit else ('#memcpy-coalesce' if memcpy_coalesce_unit else ('#inval-diag' if inval_diag_unit else ('#inval-q16384' if inval_q16384_unit else ('#tiler-pcache' if tiler_pcache_unit else ('#late-pipelines' if late_pipelines_unit else ('#occl-hidden' if occl_hidden_unit else ''))))))))))))))))))))))
+        suffix = '#async-mw' if async_mw_unit else ('#diag-f2' if diag_f2_unit else ('#' + a.variant if (earlyflip_trace_variant or earlyflip_deferred_variant) and (present_trace_unit or early_flip_unit or earlyflip_trace3_pc_sampler_unit) else ('#diag-memcpy-hist' if diag_memcpy_hist_unit else ('#async' if async_unit else ('#no-shader-import' if no_shader_import_unit else ('#diag-main-cpu' if diag_main_cpu_unit else ('#cp-prof' if cp_prof_variant and cp_prof_unit else ('#fixed-cores' if fixed_cores_unit else ('#bb-futex' if bb_futex_unit else ('#region-mgr-lockfree' if region_mgr_lockfree_unit else ('#texcache-opt' if texcache_opt_unit else ('#slot-vector-chunked' if slot_vector_chunked_unit else ('#fast-guest-ctx' if fast_guest_ctx_unit else ('#draw-pipe-coherence' if a.variant == 'draw-pipe-coherence' and draw_pipe_coherence_unit else ('#draw-pipe-eos-coherence' if draw_pipe_coherence_unit else ('#draw-pipe-eos' if draw_pipe_eos_unit else ('#memcpy-coalesce' if memcpy_coalesce_unit else ('#inval-diag' if inval_diag_unit else ('#inval-q16384' if inval_q16384_unit else ('#tiler-pcache' if tiler_pcache_unit else ('#late-pipelines' if late_pipelines_unit else ('#occl-hidden' if occl_hidden_unit else ('#occl-query' if occl_query_unit else '')))))))))))))))))))))))
         object_key = source + suffix
         obj = b/'objects'/(hashlib.sha256(object_key.encode()).hexdigest()[:16]+'.o')
         obj.parent.mkdir(exist_ok=True); dep = obj.with_suffix('.d'); receipt = obj.with_suffix('.receipt.json')
@@ -327,6 +333,8 @@ def main():
             flags.append('-DT8_LATE_PIPELINES=1')
         if occl_hidden_unit:
             flags.append('-DT8_OCCL_HIDDEN=1')
+        if occl_query_unit:
+            flags.append('-DT8_OCCLUSION_QUERY=1')
         command = [compiler, *flags, '-MMD', '-MP', '-MF', str(dep), '-c', str(s/path), '-o', str(obj)]
         wrapper = s/'scripts/t1987/compile_with_receipt.py'
         invoke = [sys.executable, str(wrapper), '--object', str(obj), '--output-receipt', str(receipt), '--source-repo', str(root), '--source-commit', commit, '--source', source+'='+str(s/path), '--depfile', str(dep), '--depfile-repo-root', str(s), '--', *command]
