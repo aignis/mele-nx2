@@ -975,6 +975,168 @@ class TestBancoTanda(unittest.TestCase):
             self.assertTrue(alert_bad)
             self.assertIn("REVISAR IMAGEN", lbl_bad)
 
+    def test_cold_vkpc_runs_rename_and_restore_sequence_and_finally(self) -> None:
+        self.assertEqual(tanda.parse_cold_vkpc_runs("3,4"), [3, 4])
+        with self.assertRaises(ValueError):
+            tanda.parse_cold_vkpc_runs("0,2")
+
+        sw2 = tanda.load_sw2_ftp()
+        vkpc_dir = "/me1/shader-cache/CUSA19500"
+        vkpc_path = f"{vkpc_dir}/vkpc.bin"
+        orig_size = 123456
+
+        for force_error_on_run3 in (False, True):
+            with tempfile.TemporaryDirectory() as tmp:
+                out_dir = Path(tmp) / "tanda_cold"
+                out_dir.mkdir(parents=True, exist_ok=True)
+                files: dict[str, int] = {vkpc_path: orig_size}
+                dirs = {"/me1", "/me1/shader-cache", vkpc_dir}
+                renames: list[tuple[str, str]] = []
+
+                class FakeFTP:
+                    def __init__(self) -> None:
+                        self.cur = "/"
+
+                    def __enter__(self):
+                        return self
+
+                    def __exit__(self, *args):
+                        return False
+
+                    def pwd(self) -> str:
+                        return self.cur
+
+                    def voidcmd(self, cmd: str) -> None:
+                        return None
+
+                    def size(self, path: str) -> int:
+                        full = path if path.startswith("/") else f"{self.cur.rstrip('/')}/{path}"
+                        if full not in files:
+                            raise ftplib.error_perm(f"550 missing {full}")
+                        return files[full]
+
+                    def rename(self, src: str, dst: str) -> None:
+                        full_src = src if src.startswith("/") else f"{self.cur.rstrip('/')}/{src}"
+                        full_dst = dst if dst.startswith("/") else f"{self.cur.rstrip('/')}/{dst}"
+                        if full_src not in files:
+                            raise ftplib.error_perm(f"550 missing {full_src}")
+                        if full_dst in files:
+                            raise ftplib.error_perm(f"550 exists {full_dst}")
+                        files[full_dst] = files.pop(full_src)
+                        renames.append((full_src, full_dst))
+
+                def fake_cwd(ftp, remote: str) -> None:
+                    ftp.cur = remote
+
+                def fake_dir_entries(ftp, remote: str) -> list[dict]:
+                    if remote not in dirs:
+                        raise ftplib.error_perm(f"550 not a dir {remote}")
+                    prefix = remote.rstrip("/") + "/"
+                    out = []
+                    seen = set()
+                    for d in sorted(dirs):
+                        if d.startswith(prefix):
+                            rest = d[len(prefix):]
+                            if rest and "/" not in rest and rest not in seen:
+                                seen.add(rest)
+                                out.append({"name": rest, "directory": True, "bytes": 0})
+                    for fpath, fsz in sorted(files.items()):
+                        if fpath.startswith(prefix):
+                            rest = fpath[len(prefix):]
+                            if "/" not in rest and rest not in seen:
+                                seen.add(rest)
+                                out.append({"name": rest, "directory": False, "bytes": fsz})
+                    return out
+
+                def fake_list_entries(ftp, remote: str) -> list[str]:
+                    return [e["name"] for e in fake_dir_entries(ftp, remote)]
+
+                run_counter = {"n": 0}
+
+                def fake_esperar(**kwargs):
+                    run_counter["n"] += 1
+                    idx = run_counter["n"]
+                    if idx in (2, 3):
+                        # Simula que el NRO genero un nuevo vkpc.bin en ejecucion fria
+                        files[vkpc_path] = 1000 + idx
+                    if force_error_on_run3 and idx == 3:
+                        raise RuntimeError("boom en run 3")
+                    return {
+                        "finished": True,
+                        "hung_builds": [],
+                        "recovered_builds": [],
+                        "recoveries": [],
+                        "seen_sessions": {},
+                        "progress": {"completed": 1, "finished": True, "run_lines": [], "estado": "COMPLETED"},
+                    }
+
+                meta = {
+                    "tanda": "tanda_cold",
+                    "lista": ["/switch/a.nro", "/switch/a.nro", "/switch/a.nro"],
+                    "pre_sessions": {},
+                    "savedata_backup": {"status": "skipped"},
+                    "cold_vkpc_runs": [2, 3],
+                }
+                specs = [
+                    tanda.NroSpec(
+                        local_path=out_dir / "a.nro",
+                        remote_name="a.nro",
+                        remote_path="/switch/a.nro",
+                        build_id="1" * 32,
+                        sha256="2" * 64,
+                        size=100,
+                        is_control=True,
+                    )
+                ]
+
+                with (
+                    mock.patch.object(sw2, "ftp_connect", side_effect=lambda *a, **kw: FakeFTP()),
+                    mock.patch.object(sw2, "cwd_components", side_effect=fake_cwd),
+                    mock.patch.object(sw2, "directory_entries", side_effect=fake_dir_entries),
+                    mock.patch.object(sw2, "list_entries", side_effect=fake_list_entries),
+                    mock.patch.object(sw2, "ftp_size", side_effect=lambda ftp, p: ftp.size(p)),
+                    mock.patch.object(tanda, "_upload_tanda_run_files"),
+                    mock.patch.object(tanda, "esperar", side_effect=fake_esperar),
+                ):
+                    if force_error_on_run3:
+                        with self.assertRaises(RuntimeError):
+                            tanda.ejecutar_con_restore(
+                                meta=meta,
+                                specs=specs,
+                                out_dir=out_dir,
+                                host="127.0.0.1",
+                                port=5000,
+                                timeout=5.0,
+                                restore_save=False,
+                                cold_vkpc_runs=[2, 3],
+                            )
+                    else:
+                        res = tanda.ejecutar_con_restore(
+                            meta=meta,
+                            specs=specs,
+                            out_dir=out_dir,
+                            host="127.0.0.1",
+                            port=5000,
+                            timeout=5.0,
+                            restore_save=False,
+                            cold_vkpc_runs=[2, 3],
+                        )
+                        self.assertTrue(res["finished"])
+
+                self.assertEqual(files.get(vkpc_path), orig_size)
+                self.assertNotIn(f"{vkpc_path}.orig-tanda_cold", files)
+                self.assertEqual(files.get(f"{vkpc_path}.cold-2-tanda_cold"), 1002)
+                self.assertEqual(files.get(f"{vkpc_path}.cold-3-tanda_cold"), 1003)
+                self.assertEqual(
+                    renames,
+                    [
+                        (vkpc_path, f"{vkpc_path}.orig-tanda_cold"),
+                        (vkpc_path, f"{vkpc_path}.cold-2-tanda_cold"),
+                        (vkpc_path, f"{vkpc_path}.cold-3-tanda_cold"),
+                        (f"{vkpc_path}.orig-tanda_cold", vkpc_path),
+                    ],
+                )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

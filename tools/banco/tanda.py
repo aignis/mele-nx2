@@ -60,6 +60,7 @@ REMOTE_ESTADO = f"{REMOTE_TANDA_DIR}/estado.txt"
 REMOTE_RESUMEN = f"{REMOTE_TANDA_DIR}/resumen.txt"
 REMOTE_GO_FLAG = f"{REMOTE_TANDA_DIR}/go.flag"
 REMOTE_AUTO_FLAG = f"{REMOTE_TANDA_DIR}/auto.flag"
+REMOTE_SHADER_CACHE_ROOT = "/me1/shader-cache"
 FATAL_HANG_GRACE_S = 15.0
 EARLY_HANG_GRACE_S = 20.0          # margen corto tras WATCHDOG_DUMP/crash_report
 HEARTBEAT_STOP_GRACE_S = 35.0      # margen ampliado tras event=heartbeat_stop
@@ -574,6 +575,7 @@ def preparar(
     send_go_flag: bool = True,
     backup_save: bool = True,
     restore_save: bool = False,
+    cold_vkpc_runs: list[int] | set[int] | tuple[int, ...] | None = None,
 ) -> dict:
     """Respalda savedata, valida guardia batch.json, verifica/sube NROs, lista.txt, estado/resumen y go.flag."""
     validate_batch_compatibility(specs)
@@ -608,7 +610,8 @@ def preparar(
             host, port, timeout,
         )
 
-    defer_per_run = restore_save and send_go_flag and save_backup.get("status") == "ok"
+    cold_runs = sorted(set(cold_vkpc_runs or ()))
+    defer_per_run = send_go_flag and ((restore_save and save_backup.get("status") == "ok") or bool(cold_runs))
     if not defer_per_run:
         _upload_tanda_run_files(tmp_dir, lista_lines, tanda_name, host, port, timeout, send_go_flag)
 
@@ -619,6 +622,7 @@ def preparar(
         "max_nros": max_nros,
         "go_flag": send_go_flag,
         "restore_save": bool(restore_save),
+        "cold_vkpc_runs": cold_runs,
         "savedata_backup": save_backup,
         "lista": lista_lines,
         "pre_sessions": pre_sessions,
@@ -1261,6 +1265,154 @@ def esperar(
         time.sleep(max(0.0, sleep_s))
 
 
+def parse_cold_vkpc_runs(raw: str | None) -> list[int]:
+    """Parsea indices 1-based separados por coma para --cold-vkpc-runs (ej. '3,4')."""
+    if raw is None or not str(raw).strip():
+        return []
+    out: list[int] = []
+    seen: set[int] = set()
+    for part in str(raw).split(","):
+        tok = part.strip()
+        if not tok:
+            raise ValueError(f"--cold-vkpc-runs invalido (elemento vacio): {raw!r}")
+        try:
+            idx = int(tok)
+        except ValueError as exc:
+            raise ValueError(f"--cold-vkpc-runs invalido (no entero {tok!r}): {raw!r}") from exc
+        if idx < 1:
+            raise ValueError(f"--cold-vkpc-runs requiere indices >= 1 (recibido {idx})")
+        if idx not in seen:
+            seen.add(idx)
+            out.append(idx)
+    return out
+
+
+def _find_remote_vkpc_files(
+    sw2,
+    ftp: ftplib.FTP,
+    root: str = REMOTE_SHADER_CACHE_ROOT,
+) -> list[tuple[str, int | None]]:
+    """Localiza recursivamente ficheros llamados exactamente 'vkpc.bin' bajo root."""
+    found: list[tuple[str, int | None]] = []
+
+    def _walk(remote_dir: str) -> None:
+        try:
+            entries = sw2.directory_entries(ftp, remote_dir)
+        except ftplib.error_perm:
+            return
+        for entry in sorted(entries, key=lambda e: e["name"]):
+            name = entry["name"]
+            child = posixpath.join(remote_dir, name)
+            if entry.get("directory"):
+                _walk(child)
+            elif name == "vkpc.bin":
+                size = entry.get("bytes")
+                if size is None:
+                    try:
+                        size = sw2.ftp_size(ftp, child)
+                    except Exception:
+                        size = None
+                found.append((child, int(size) if size is not None else None))
+
+    _walk(root)
+    return found
+
+
+def _ftp_rename_no_overwrite(sw2, ftp: ftplib.FTP, src: str, dst: str) -> None:
+    """Renombra src -> dst con RNFR/RNTO sin pisar un destino existente."""
+    dst_dir = posixpath.dirname(dst)
+    dst_name = posixpath.basename(dst)
+    existing = set(sw2.list_entries(ftp, dst_dir))
+    if dst_name in existing:
+        raise RuntimeError(f"Destino ya existe en FTP (no se sobrescribe): {dst}")
+    sw2.cwd_components(ftp, posixpath.dirname(src))
+    ftp.rename(posixpath.basename(src), dst)
+
+
+def _cold_vkpc_stash_orig(
+    host: str,
+    port: int,
+    timeout: float,
+    tanda_tag: str,
+) -> list[dict]:
+    """Localiza vkpc.bin bajo /me1/shader-cache/, guarda tamano y renombra a vkpc.bin.orig-<tanda>."""
+    sw2 = load_sw2_ftp()
+    records: list[dict] = []
+    with sw2.ftp_connect(host, port, timeout) as ftp:
+        found = _find_remote_vkpc_files(sw2, ftp, REMOTE_SHADER_CACHE_ROOT)
+        for remote_path, size in found:
+            orig_size = size if size is not None else sw2.ftp_size(ftp, remote_path)
+            orig_path = f"{remote_path}.orig-{tanda_tag}"
+            _ftp_rename_no_overwrite(sw2, ftp, remote_path, orig_path)
+            print(f"Cold VKPC: {remote_path} ({orig_size} B) -> {orig_path}")
+            records.append(
+                {
+                    "path": remote_path,
+                    "orig_path": orig_path,
+                    "orig_size": int(orig_size),
+                }
+            )
+    if not records:
+        print(f"Cold VKPC: no se encontro vkpc.bin bajo {REMOTE_SHADER_CACHE_ROOT}; continua en frio.")
+    return records
+
+
+def _cold_vkpc_stash_generated(
+    host: str,
+    port: int,
+    timeout: float,
+    records: list[dict],
+    cold_idx: int,
+    tanda_tag: str,
+) -> None:
+    """Aparta cualquier vkpc.bin recien generado a vkpc.bin.cold-<idx>-<tanda> sin pisar el original."""
+    sw2 = load_sw2_ftp()
+    with sw2.ftp_connect(host, port, timeout) as ftp:
+        current = _find_remote_vkpc_files(sw2, ftp, REMOTE_SHADER_CACHE_ROOT)
+        if not current:
+            return
+        known_origs = {r["orig_path"] for r in records}
+        for remote_path, _ in current:
+            base_dst = f"{remote_path}.cold-{cold_idx}-{tanda_tag}"
+            dst = base_dst
+            parent_entries = set(sw2.list_entries(ftp, posixpath.dirname(remote_path)))
+            suffix = 1
+            while posixpath.basename(dst) in parent_entries or dst in known_origs:
+                dst = f"{base_dst}-{suffix}"
+                suffix += 1
+            _ftp_rename_no_overwrite(sw2, ftp, remote_path, dst)
+            print(f"Cold VKPC: apartado generado {remote_path} -> {dst}")
+
+
+def _cold_vkpc_restore_orig(
+    host: str,
+    port: int,
+    timeout: float,
+    records: list[dict],
+    last_cold_idx: int | None,
+    tanda_tag: str,
+) -> None:
+    """Aparta el ultimo vkpc.bin generado y restaura vkpc.bin.orig-<tanda> -> vkpc.bin verificando tamano."""
+    if last_cold_idx is not None:
+        _cold_vkpc_stash_generated(host, port, timeout, records, last_cold_idx, tanda_tag)
+    if not records:
+        return
+    sw2 = load_sw2_ftp()
+    with sw2.ftp_connect(host, port, timeout) as ftp:
+        for rec in records:
+            orig_path = rec["orig_path"]
+            remote_path = rec["path"]
+            expected_size = int(rec["orig_size"])
+            _ftp_rename_no_overwrite(sw2, ftp, orig_path, remote_path)
+            restored_size = sw2.ftp_size(ftp, remote_path)
+            if restored_size != expected_size:
+                raise RuntimeError(
+                    f"Cold VKPC: tamano restaurado no coincide en {remote_path}: "
+                    f"esperado={expected_size}, actual={restored_size}"
+                )
+            print(f"Cold VKPC: restaurado {orig_path} -> {remote_path} ({restored_size} B OK)")
+
+
 def ejecutar_con_restore(
     meta: dict,
     specs: list[NroSpec],
@@ -1277,9 +1429,12 @@ def ejecutar_con_restore(
     max_recover_per_nro: int = DEFAULT_MAX_RECOVER_PER_NRO,
     max_recover_total: int = DEFAULT_MAX_RECOVER_TOTAL,
     max_recover_time_s: float = DEFAULT_MAX_RECOVER_TIME_S,
+    restore_save: bool = True,
+    cold_vkpc_runs: list[int] | set[int] | tuple[int, ...] | None = None,
 ) -> dict:
     """Restaura savedata antes de cada run y lanza cada entrada de lista.txt por separado."""
-    backup_dir = Path(meta["savedata_backup"]["backup_dir"])
+    do_restore_save = restore_save and meta.get("savedata_backup", {}).get("status") == "ok"
+    backup_dir = Path(meta["savedata_backup"]["backup_dir"]) if do_restore_save else None
     tmp_dir = out_dir / ".tanda-tmp"
     lista: list[str] = meta["lista"]
     hung_builds: set[str] = set()
@@ -1290,58 +1445,75 @@ def ejecutar_con_restore(
         bid: set(sids) for bid, sids in meta.get("pre_sessions", {}).items()
     }
     remaining_recover_total = max_recover_total
+    cold_set = set(cold_vkpc_runs or meta.get("cold_vkpc_runs") or ())
+    tanda_tag = _sanitize_archive_tag(meta["tanda"])
+    vkpc_records: list[dict] = []
+    vkpc_stashed = False
+    last_cold_idx: int | None = None
 
-    for idx, line in enumerate(lista, 1):
-        print(f"=== Run {idx}/{len(lista)}: {line} ===")
-        restore_savedata(backup_dir, host, port, timeout)
-        _upload_tanda_run_files(
-            tmp_dir,
-            [line],
-            meta["tanda"],
-            host,
-            port,
-            timeout,
-            send_go_flag=True,
-            go_extra=f"run={idx}/{len(lista)}",
-        )
-        sub_meta = {
-            **meta,
-            "lista": [line],
-            "pre_sessions": {bid: sorted(sids) for bid, sids in live_pre_sessions.items()},
-        }
-        wait_res = esperar(
-            meta=sub_meta,
-            specs=specs,
-            host=host,
-            port=port,
-            timeout=timeout,
-            poll_interval_s=poll_interval_s,
-            timeout_nro_s=timeout_run_s,
-            kill_cmd=kill_cmd,
-            use_plugin_recover=use_plugin_recover,
-            recover_seq=recover_seq,
-            early_hang_grace_s=early_hang_grace_s,
-            max_recover_per_nro=max_recover_per_nro,
-            max_recover_total=max(0, remaining_recover_total),
-            max_recover_time_s=max_recover_time_s,
-        )
-        for bid, sids in wait_res.get("seen_sessions", {}).items():
-            live_pre_sessions.setdefault(bid, set()).update(sids)
-        hung_builds.update(wait_res.get("hung_builds", []))
-        recovered_builds.update(wait_res.get("recovered_builds", []))
-        run_recs = wait_res.get("recoveries", [])
-        remaining_recover_total = max(0, remaining_recover_total - len(run_recs))
-        for rec in run_recs:
-            recoveries.append({**rec, "run_index": idx})
-        last_progress = wait_res.get("progress", last_progress)
-        if not wait_res.get("finished"):
-            return {
-                "finished": False,
-                "hung_builds": sorted(hung_builds),
-                "recovered_builds": sorted(recovered_builds),
-                "recoveries": recoveries,
-                "progress": last_progress,
+    try:
+        for idx, line in enumerate(lista, 1):
+            print(f"=== Run {idx}/{len(lista)}: {line} ===")
+            if idx in cold_set:
+                if not vkpc_stashed:
+                    vkpc_records = _cold_vkpc_stash_orig(host, port, timeout, tanda_tag)
+                    vkpc_stashed = True
+                elif last_cold_idx is not None:
+                    _cold_vkpc_stash_generated(host, port, timeout, vkpc_records, last_cold_idx, tanda_tag)
+                last_cold_idx = idx
+            if do_restore_save and backup_dir is not None:
+                restore_savedata(backup_dir, host, port, timeout)
+            _upload_tanda_run_files(
+                tmp_dir,
+                [line],
+                meta["tanda"],
+                host,
+                port,
+                timeout,
+                send_go_flag=True,
+                go_extra=f"run={idx}/{len(lista)}",
+            )
+            sub_meta = {
+                **meta,
+                "lista": [line],
+                "pre_sessions": {bid: sorted(sids) for bid, sids in live_pre_sessions.items()},
             }
+            wait_res = esperar(
+                meta=sub_meta,
+                specs=specs,
+                host=host,
+                port=port,
+                timeout=timeout,
+                poll_interval_s=poll_interval_s,
+                timeout_nro_s=timeout_run_s,
+                kill_cmd=kill_cmd,
+                use_plugin_recover=use_plugin_recover,
+                recover_seq=recover_seq,
+                early_hang_grace_s=early_hang_grace_s,
+                max_recover_per_nro=max_recover_per_nro,
+                max_recover_total=max(0, remaining_recover_total),
+                max_recover_time_s=max_recover_time_s,
+            )
+            for bid, sids in wait_res.get("seen_sessions", {}).items():
+                live_pre_sessions.setdefault(bid, set()).update(sids)
+            hung_builds.update(wait_res.get("hung_builds", []))
+            recovered_builds.update(wait_res.get("recovered_builds", []))
+            run_recs = wait_res.get("recoveries", [])
+            remaining_recover_total = max(0, remaining_recover_total - len(run_recs))
+            for rec in run_recs:
+                recoveries.append({**rec, "run_index": idx})
+            last_progress = wait_res.get("progress", last_progress)
+            if not wait_res.get("finished"):
+                return {
+                    "finished": False,
+                    "hung_builds": sorted(hung_builds),
+                    "recovered_builds": sorted(recovered_builds),
+                    "recoveries": recoveries,
+                    "progress": last_progress,
+                }
+    finally:
+        if vkpc_stashed:
+            _cold_vkpc_restore_orig(host, port, timeout, vkpc_records, last_cold_idx, tanda_tag)
 
     return {
         "finished": True,
@@ -1609,6 +1781,78 @@ def _check_startup_telemetry(run_dir: Path) -> tuple[bool, str]:
 
 LOAD_FRAME_MIN_IMG_CREATES = 150
 LOAD_FRAME_SETTLE_FRAMES = 25
+_RE_SCENE_READY = re.compile(r"\bSCENE_READY\s+frame=(\d+)(?:\s+t_ms=(\d+))?(?:\s+source=(\S+))?")
+_RE_TANDA_FSM_MS = re.compile(r"\bTANDA_FSM\s+state=(\S+)\s+t_ms=(\d+)")
+
+
+def _find_scene_ready(run_dir: Path) -> dict | None:
+    """Lee SCENE_READY desde scene-ready.json o logs (t8-telemetry.log / terminal.log)."""
+    sr_path = run_dir / "scene-ready.json"
+    if sr_path.is_file():
+        try:
+            data = json.loads(sr_path.read_text(encoding="utf-8", errors="replace"))
+            frame = data.get("frame")
+            if isinstance(frame, int) and frame >= 0:
+                t_ms = data.get("t_ms")
+                return {
+                    "frame": frame,
+                    "t_ms": int(t_ms) if isinstance(t_ms, (int, float)) else None,
+                    "source": str(data.get("source")) if data.get("source") else None,
+                }
+        except (OSError, ValueError, TypeError):
+            pass
+
+    for name in ("t8-telemetry.log", "terminal.log"):
+        p = run_dir / name
+        if not p.is_file():
+            continue
+        for line in p.read_text(errors="replace").splitlines():
+            m = _RE_SCENE_READY.search(line)
+            if m:
+                return {
+                    "frame": int(m.group(1)),
+                    "t_ms": int(m.group(2)) if m.group(2) is not None else None,
+                    "source": m.group(3),
+                }
+    return None
+
+
+def _find_boot_t_ms(run_dir: Path) -> int | None:
+    """Devuelve t_ms inicial de TANDA_FSM (preferentemente boot_wait_menu) si existe."""
+    first_fsm: int | None = None
+    for name in ("t8-telemetry.log", "terminal.log"):
+        p = run_dir / name
+        if not p.is_file():
+            continue
+        for line in p.read_text(errors="replace").splitlines():
+            m = _RE_TANDA_FSM_MS.search(line)
+            if not m:
+                continue
+            val = int(m.group(2))
+            if m.group(1) == "boot_wait_menu":
+                return val
+            if first_fsm is None:
+                first_fsm = val
+    return first_fsm
+
+
+def _compute_scene_ready_ms(
+    run_dir: Path,
+    scene_ready: dict | None,
+    series: list[dict] | None = None,
+) -> float | None:
+    """Calcula el tiempo transcurrido hasta SCENE_READY en ms."""
+    if not scene_ready or scene_ready.get("t_ms") is None:
+        return None
+    sr_t = int(scene_ready["t_ms"])
+    boot_t = _find_boot_t_ms(run_dir)
+    if boot_t is not None and sr_t >= boot_t:
+        return float(sr_t - boot_t)
+    if series is None:
+        _, series = analyze_run.read_profiles(run_dir)
+    if series and sr_t >= int(series[0]["tick"]):
+        return float(sr_t - int(series[0]["tick"]))
+    return float(sr_t)
 
 
 def _find_last_load_frame(
@@ -1682,12 +1926,29 @@ def _resolve_perf_window(run_dir: Path) -> tuple[dict, float | None, float | Non
             win["frame_start_exact"] = 1.0
             win["frame_end_exact"] = float(series[0]["frames"])
 
+    scene_ready = _find_scene_ready(run_dir)
+    if scene_ready is not None:
+        win["scene_ready_frame"] = scene_ready["frame"]
+        win["scene_ready_source"] = scene_ready.get("source")
+        win["scene_ready_ms"] = _compute_scene_ready_ms(run_dir, scene_ready, series)
+    else:
+        win["scene_ready_frame"] = None
+        win["scene_ready_source"] = None
+        win["scene_ready_ms"] = None
+
     if "frame_start_exact" in win and "frame_end_exact" in win:
         lo = int(math.ceil(win["frame_start_exact"]))
         hi = int(math.floor(win["frame_end_exact"]))
-        load_frame = _find_last_load_frame(run_dir, lo, hi)
-        if load_frame is not None:
-            shifted_start = max(float(win["frame_start_exact"]), float(load_frame + LOAD_FRAME_SETTLE_FRAMES))
+        shifted_start: float | None = None
+        if scene_ready is not None:
+            shifted_start = max(float(win["frame_start_exact"]), float(scene_ready["frame"]))
+            win["window_anchor"] = "scene_ready"
+        else:
+            load_frame = _find_last_load_frame(run_dir, lo, hi)
+            if load_frame is not None:
+                shifted_start = max(float(win["frame_start_exact"]), float(load_frame + LOAD_FRAME_SETTLE_FRAMES))
+                win["window_anchor"] = "load_frame+25"
+        if shifted_start is not None:
             if shifted_start > float(win["frame_start_exact"]) and shifted_start < float(win["frame_end_exact"]):
                 win["frame_start_exact"] = shifted_start
                 win["frame_start"] = int(math.ceil(shifted_start))
@@ -2141,6 +2402,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--use-plugin-recover", action="store_true", help="Ante CUELGUE, verifica ping del plugin kaiHEN y ejecuta kill-app + recover-launcher")
     p.add_argument("--recover-seq", default=plugin_ctl.DEFAULT_RECOVER_SEQ, help=f"Secuencia para --use-plugin-recover (defecto: {plugin_ctl.DEFAULT_RECOVER_SEQ})")
     p.add_argument("--archivar", action="store_true", help="Archiva runs recogidos via sw2_ftp archive-batch + rmd-empty")
+    p.add_argument("--cold-vkpc-runs", default=None, help="Indices de run 1-based con cache vkpc.bin en frio (ej. 3,4)")
     p.add_argument("--out-root", type=Path, default=REPO_ROOT / "out" / "banco", help="Raiz de salida (defecto: out/banco)")
     return p
 
@@ -2185,6 +2447,7 @@ def main(argv: list[str] | None = None) -> int:
     specs = inspect_nros(args.nros, args.modo)
     out_dir = args.out_root / args.tanda
     restore_save = not args.no_restore_save
+    cold_vkpc_runs = parse_cold_vkpc_runs(args.cold_vkpc_runs)
 
     auto_flag_active = bool(args.use_plugin_recover)
 
@@ -2210,8 +2473,9 @@ def main(argv: list[str] | None = None) -> int:
             send_go_flag=not args.no_go_flag,
             backup_save=not args.sin_backup_save,
             restore_save=restore_save,
+            cold_vkpc_runs=cold_vkpc_runs,
         )
-        if restore_save and not args.no_go_flag and meta["savedata_backup"].get("status") == "ok":
+        if not args.no_go_flag and ((restore_save and meta["savedata_backup"].get("status") == "ok") or bool(cold_vkpc_runs)):
             wait_res = ejecutar_con_restore(
                 meta=meta,
                 specs=specs,
@@ -2224,6 +2488,8 @@ def main(argv: list[str] | None = None) -> int:
                 kill_cmd=args.kill_cmd,
                 use_plugin_recover=args.use_plugin_recover,
                 recover_seq=args.recover_seq,
+                restore_save=restore_save,
+                cold_vkpc_runs=cold_vkpc_runs,
             )
         else:
             wait_res = esperar(

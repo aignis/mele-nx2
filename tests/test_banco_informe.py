@@ -286,6 +286,76 @@ class TestBancoInforme(unittest.TestCase):
             self.assertEqual(diff_entry["estado"], "NO_COMPARABLE")
             self.assertIn("fixed_cores", diff_entry["motivo"])
 
+    def test_scene_ready_anchors_window_and_reports_total_slow_frames(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "tanda_scene_ready"
+            ctrl_bid = "11111111111111111111111111111111"
+            cand_bid = "22222222222222222222222222222222"
+
+            r_ctrl = base / ctrl_bid / "run_01"
+            write_synthetic_run(r_ctrl, ctrl_bid, "run_01", 92.0, frames=400, slow_ms_values=[102.0, 104.0])
+
+            r_cand = base / cand_bid / "run_01"
+            r_cand.mkdir(parents=True, exist_ok=True)
+            (r_cand / "scene-mark.json").write_text(
+                json.dumps({"build": cand_bid, "run": "run_01", "duration_ms": 37000, "marker": {"timestamp_ns": 10_000_000_000}}),
+                encoding="utf-8",
+            )
+            (r_cand / "scene-ready.json").write_text(
+                json.dumps({"frame": 135, "t_ms": 52000, "source": "pkg_ready"}),
+                encoding="utf-8",
+            )
+            (r_cand / "off-autobench.jsonl").write_text(
+                json.dumps({"event": "DONE", "elapsed_ms": 37000}) + "\n",
+                encoding="utf-8",
+            )
+            (r_cand / "present-waits.jsonl").write_text(
+                json.dumps({"frame": 1, "present_ns": 1_000_000, "timestamp_ns": 10_100_000_000}) + "\n",
+                encoding="utf-8",
+            )
+            (r_cand / "t8-telemetry.log").write_text(
+                "TANDA_FSM state=boot_wait_menu t_ms=12000 min_wait_ms=30000\n"
+                "PROFILE valid=1 tick=10000 frames=0 F_ns=0\n"
+                "PROFILE valid=1 tick=20000 frames=100 F_ns=10000000000\n"
+                "PROFILE valid=1 tick=24475 frames=135 F_ns=14475000000\n"
+                "PROFILE valid=1 tick=47000 frames=400 F_ns=37000000000\n",
+                encoding="utf-8",
+            )
+            slow_lines = [
+                json.dumps({"frame": 50, "total_ms": 150.0, "img_creates": 10}),
+                json.dumps({"frame": 110, "total_ms": 120.0, "img_creates": 20}),
+                json.dumps({"frame": 200, "total_ms": 96.0, "img_creates": 0}),
+                json.dumps({"frame": 250, "total_ms": 98.0, "img_creates": 0}),
+                json.dumps({"frame": 300, "total_ms": 100.0, "img_creates": 0}),
+            ]
+            (r_cand / "slow-frames.jsonl").write_text("\n".join(slow_lines) + "\n", encoding="utf-8")
+
+            batch_ok = {"draw_pipe": True, "fixed_cores": True, "shader_cache_key": "sc-v1-a", "base_commit": "abc"}
+            meta = {
+                "tanda": "tanda_scene_ready",
+                "nros": [
+                    {"name": "ctrl.nro", "build_id": ctrl_bid, "is_control": True, "batch": batch_ok},
+                    {"name": "cand-sr.nro", "build_id": cand_bid, "is_control": False, "batch": batch_ok},
+                ],
+            }
+            (base / "tanda-meta.json").write_text(json.dumps(meta), encoding="utf-8")
+
+            report, txt_path, _ = informe.generate_report(base)
+            by_name = {e["name"]: e for e in report["nros"]}
+            cand = by_name["cand-sr.nro"]
+            self.assertEqual(cand["estado"], "MEJORA")
+            self.assertAlmostEqual(cand["ms_pub"], 85.0, places=2)
+            self.assertAlmostEqual(cand["scene_ready_ms"], 40000.0, places=1)
+            self.assertEqual(cand["frames_over_50"], 3)
+            self.assertEqual(cand["frames_over_100"], 0)
+            self.assertEqual(cand["total_frames_over_50"], 5)
+            self.assertEqual(cand["total_frames_over_100"], 2)
+
+            txt = txt_path.read_text(encoding="utf-8")
+            self.assertIn(">50ms_total=5", txt)
+            self.assertIn(">100ms_total=2", txt)
+            self.assertIn("scene_ready=40000ms", txt)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

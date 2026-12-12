@@ -34,7 +34,7 @@ def _resolve_frame_window(run_dir: Path) -> tuple[dict, float | None, float | No
 
 
 def _extract_slow_stats(run_dir: Path, win: dict) -> dict:
-    """Extrae 1% low, peor frame y conteos >50 ms / >100 ms desde slow-frames.jsonl."""
+    """Extrae 1% low, peor frame y conteos >50 ms / >100 ms (tramo y todo el run) desde slow-frames.jsonl."""
     slow_path = run_dir / "slow-frames.jsonl"
     if not slow_path.is_file():
         return {
@@ -42,6 +42,8 @@ def _extract_slow_stats(run_dir: Path, win: dict) -> dict:
             "worst_frame_ms": None,
             "frames_over_50": None,
             "frames_over_100": None,
+            "total_frames_over_50": None,
+            "total_frames_over_100": None,
         }
 
     lo: int | None = None
@@ -53,25 +55,29 @@ def _extract_slow_stats(run_dir: Path, win: dict) -> dict:
         total_frames = hi - lo + 1
 
     vals: list[float] = []
+    all_vals: list[float] = []
     for line in slow_path.read_text(errors="replace").splitlines():
         try:
             rec = json.loads(line)
         except ValueError:
             continue
-        frame = rec.get("frame")
-        if lo is not None and hi is not None:
-            if not isinstance(frame, int) or not (lo <= frame <= hi):
-                continue
         if isinstance(rec.get("total_ms"), (int, float)):
             val = float(rec["total_ms"])
         elif isinstance(rec.get("total_ns"), (int, float)):
             val = float(rec["total_ns"]) / 1e6
         else:
             continue
+        all_vals.append(val)
+        frame = rec.get("frame")
+        if lo is not None and hi is not None:
+            if not isinstance(frame, int) or not (lo <= frame <= hi):
+                continue
         vals.append(val)
 
     over_50 = [v for v in vals if v > 50.0]
     over_100 = [v for v in vals if v > 100.0]
+    all_over_50 = [v for v in all_vals if v > 50.0]
+    all_over_100 = [v for v in all_vals if v > 100.0]
     worst_ms = round(max(vals), 2) if vals else None
 
     low1_ms: float | None = None
@@ -86,6 +92,8 @@ def _extract_slow_stats(run_dir: Path, win: dict) -> dict:
         "worst_frame_ms": worst_ms,
         "frames_over_50": len(over_50),
         "frames_over_100": len(over_100),
+        "total_frames_over_50": len(all_over_50),
+        "total_frames_over_100": len(all_over_100),
     }
 
 
@@ -292,6 +300,11 @@ def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
             "worst_frame_ms": None,
             "frames_over_50": None,
             "frames_over_100": None,
+            "total_frames_over_50": None,
+            "total_frames_over_100": None,
+            "scene_ready_ms": None,
+            "scene_ready_frame": None,
+            "scene_ready_source": None,
             "compilations": compilations,
             "draw_pipe_telemetry": draw_pipe_rt,
         }
@@ -310,6 +323,11 @@ def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
             "worst_frame_ms": None,
             "frames_over_50": None,
             "frames_over_100": None,
+            "total_frames_over_50": None,
+            "total_frames_over_100": None,
+            "scene_ready_ms": None,
+            "scene_ready_frame": None,
+            "scene_ready_source": None,
             "compilations": compilations,
             "draw_pipe_telemetry": draw_pipe_rt,
         }
@@ -325,6 +343,9 @@ def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
         "fps": fps,
         "frames": frames,
         **slow,
+        "scene_ready_ms": win.get("scene_ready_ms"),
+        "scene_ready_frame": win.get("scene_ready_frame"),
+        "scene_ready_source": win.get("scene_ready_source"),
         "compilations": compilations,
         "draw_pipe_telemetry": draw_pipe_rt,
     }
@@ -429,6 +450,9 @@ def _format_report_text(report: dict) -> str:
             f"  inicio ({ini['run_id']}): ms/pub={_fmt_num(ini['ms_pub'], 3)} | fps={_fmt_num(ini['fps'], 2)} | "
             f"1%low={_fmt_num(ini['low1_ms'], 2, 'ms')} | peor={_fmt_num(ini['worst_frame_ms'], 2, 'ms')} | "
             f">50ms={_fmt_num(ini['frames_over_50'], 0)} | >100ms={_fmt_num(ini['frames_over_100'], 0)} | "
+            f">50ms_total={_fmt_num(ini.get('total_frames_over_50'), 0)} | "
+            f">100ms_total={_fmt_num(ini.get('total_frames_over_100'), 0)} | "
+            f"scene_ready={_fmt_num(ini.get('scene_ready_ms'), 0, 'ms')} | "
             f"compilaciones=[{_fmt_comp(ini['compilations'])}]"
         )
     else:
@@ -440,6 +464,9 @@ def _format_report_text(report: dict) -> str:
             f"  fin    ({fin['run_id']}): ms/pub={_fmt_num(fin['ms_pub'], 3)} | fps={_fmt_num(fin['fps'], 2)} | "
             f"1%low={_fmt_num(fin['low1_ms'], 2, 'ms')} | peor={_fmt_num(fin['worst_frame_ms'], 2, 'ms')} | "
             f">50ms={_fmt_num(fin['frames_over_50'], 0)} | >100ms={_fmt_num(fin['frames_over_100'], 0)} | "
+            f">50ms_total={_fmt_num(fin.get('total_frames_over_50'), 0)} | "
+            f">100ms_total={_fmt_num(fin.get('total_frames_over_100'), 0)} | "
+            f"scene_ready={_fmt_num(fin.get('scene_ready_ms'), 0, 'ms')} | "
             f"compilaciones=[{_fmt_comp(fin['compilations'])}]"
         )
     else:
@@ -477,6 +504,9 @@ def _format_report_text(report: dict) -> str:
             f"peor={_fmt_num(entry['worst_frame_ms'], 2, 'ms')} (delta={_fmt_delta(entry['delta_worst_frame_ms'], 2, 'ms')}) | "
             f">50ms={_fmt_num(entry['frames_over_50'], 0)} (delta={_fmt_delta(entry['delta_over50'], 0)}) | "
             f">100ms={_fmt_num(entry['frames_over_100'], 0)} (delta={_fmt_delta(entry['delta_over100'], 0)}) | "
+            f">50ms_total={_fmt_num(entry.get('total_frames_over_50'), 0)} (delta={_fmt_delta(entry.get('delta_total_over50'), 0)}) | "
+            f">100ms_total={_fmt_num(entry.get('total_frames_over_100'), 0)} (delta={_fmt_delta(entry.get('delta_total_over100'), 0)}) | "
+            f"scene_ready={_fmt_num(entry.get('scene_ready_ms'), 0, 'ms')} | "
             f"compilaciones=[{_fmt_comp(entry['compilations'])}]{motivo_s}"
         )
         for run in entry["runs"]:
@@ -485,6 +515,9 @@ def _format_report_text(report: dict) -> str:
                 f"ms/pub={_fmt_num(run['ms_pub'], 3)} | fps={_fmt_num(run['fps'], 2)} | "
                 f"1%low={_fmt_num(run['low1_ms'], 2, 'ms')} | peor={_fmt_num(run['worst_frame_ms'], 2, 'ms')} | "
                 f">50ms={_fmt_num(run['frames_over_50'], 0)} | >100ms={_fmt_num(run['frames_over_100'], 0)} | "
+                f">50ms_total={_fmt_num(run.get('total_frames_over_50'), 0)} | "
+                f">100ms_total={_fmt_num(run.get('total_frames_over_100'), 0)} | "
+                f"scene_ready={_fmt_num(run.get('scene_ready_ms'), 0, 'ms')} | "
                 f"compilaciones=[{_fmt_comp(run['compilations'])}]"
             )
 
@@ -548,6 +581,9 @@ def generate_report(
     ctrl_worst = _max_num([r["worst_frame_ms"] for r in ctrl_ok], 2)
     ctrl_over50 = _median_num([r["frames_over_50"] for r in ctrl_ok], None)
     ctrl_over100 = _median_num([r["frames_over_100"] for r in ctrl_ok], None)
+    ctrl_total_over50 = _median_num([r.get("total_frames_over_50") for r in ctrl_ok], None)
+    ctrl_total_over100 = _median_num([r.get("total_frames_over_100") for r in ctrl_ok], None)
+    ctrl_scene_ready_ms = _median_num([r.get("scene_ready_ms") for r in ctrl_ok], 1)
 
     ctrl_opts = _extract_nro_base_options(meta, ctrl_group)
     ctrl_rt_draw_pipe = _aggregate_draw_pipe_telemetry(ctrl_runs)
@@ -563,6 +599,9 @@ def generate_report(
         worst_frame_ms = _max_num([r["worst_frame_ms"] for r in ok_runs], 2)
         frames_over_50 = _median_num([r["frames_over_50"] for r in ok_runs], None)
         frames_over_100 = _median_num([r["frames_over_100"] for r in ok_runs], None)
+        total_frames_over_50 = _median_num([r.get("total_frames_over_50") for r in ok_runs], None)
+        total_frames_over_100 = _median_num([r.get("total_frames_over_100") for r in ok_runs], None)
+        scene_ready_ms = _median_num([r.get("scene_ready_ms") for r in ok_runs], 1)
         comp_agg = _aggregate_compilations(runs)
         cand_opts = _extract_nro_base_options(meta, g)
         cand_rt_draw_pipe = _aggregate_draw_pipe_telemetry(runs)
@@ -610,6 +649,9 @@ def generate_report(
                 "worst_frame_ms": worst_frame_ms,
                 "frames_over_50": frames_over_50,
                 "frames_over_100": frames_over_100,
+                "total_frames_over_50": total_frames_over_50,
+                "total_frames_over_100": total_frames_over_100,
+                "scene_ready_ms": scene_ready_ms,
                 "delta_ms": delta_ms,
                 "delta_pct": delta_pct,
                 "delta_fps": _delta_val(fps, ctrl_fps, 2),
@@ -617,6 +659,8 @@ def generate_report(
                 "delta_worst_frame_ms": _delta_val(worst_frame_ms, ctrl_worst, 2),
                 "delta_over50": _delta_val(frames_over_50, ctrl_over50, None),
                 "delta_over100": _delta_val(frames_over_100, ctrl_over100, None),
+                "delta_total_over50": _delta_val(total_frames_over_50, ctrl_total_over50, None),
+                "delta_total_over100": _delta_val(total_frames_over_100, ctrl_total_over100, None),
                 "compilations": comp_agg,
                 "runs": runs,
             }
@@ -638,6 +682,9 @@ def generate_report(
             "worst_frame_ms": ctrl_worst,
             "frames_over_50": ctrl_over50,
             "frames_over_100": ctrl_over100,
+            "total_frames_over_50": ctrl_total_over50,
+            "total_frames_over_100": ctrl_total_over100,
+            "scene_ready_ms": ctrl_scene_ready_ms,
             "noise_band_ms": noise_band_ms,
             "noise_band_pct": noise_band_pct,
             "stdev_ms": stdev_ms,
