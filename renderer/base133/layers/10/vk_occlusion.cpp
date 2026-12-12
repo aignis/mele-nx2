@@ -26,7 +26,13 @@ constexpr u32 ZpassIncrementDisable = 1;
 
 OcclusionCounter::OcclusionCounter(const Instance& instance_, Scheduler& scheduler_, u32 num_dbs_)
     : instance{instance_}, scheduler{scheduler_}, num_dbs{num_dbs_} {
-    if (!instance.IsHostQueryResetSupported()) {
+    if (!instance.IsHostQueryResetSupported() ||
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkResetQueryPool == nullptr) {
+        std::fprintf(
+            stderr,
+            "[T8_OCCL_UPSTREAM] occlusion disabled (hostQueryReset=%d, vkResetQueryPool=%p)\n",
+            static_cast<int>(instance.IsHostQueryResetSupported()),
+            reinterpret_cast<const void*>(VULKAN_HPP_DEFAULT_DISPATCHER.vkResetQueryPool));
         return;
     }
     const vk::Device device = instance.GetDevice();
@@ -41,13 +47,7 @@ OcclusionCounter::OcclusionCounter(const Instance& instance_, Scheduler& schedul
     }
     pool = std::move(query_pool);
     query_flags = {};
-    if (VULKAN_HPP_DEFAULT_DISPATCHER.vkResetQueryPool != nullptr) {
-        device.resetQueryPool(*pool, 0, NumQueries);
-    } else {
-        std::fprintf(stderr,
-                     "[T8_OCCL_UPSTREAM] vkResetQueryPool is null, using cmdbuf.resetQueryPool fallback\n");
-        scheduler.CommandBuffer().resetQueryPool(*pool, 0, NumQueries);
-    }
+    device.resetQueryPool(*pool, 0, NumQueries);
     results.resize(NumQueries * 2);
     resolver = std::jthread(std::bind_front(&OcclusionCounter::ResolverThread, this));
 }
@@ -223,12 +223,14 @@ bool OcclusionCounter::Resolve(const Record& record, std::stop_token /*stoken*/)
 
     {
         std::scoped_lock lk{mutex};
-        for (u64 query = first; query < record.query_end;) {
-            const u32 slot = static_cast<u32>(query % NumQueries);
-            const u32 count =
-                static_cast<u32>(std::min<u64>(record.query_end - query, NumQueries - slot));
-            device.resetQueryPool(*pool, slot, count);
-            query += count;
+        if (VULKAN_HPP_DEFAULT_DISPATCHER.vkResetQueryPool != nullptr) {
+            for (u64 query = first; query < record.query_end;) {
+                const u32 slot = static_cast<u32>(query % NumQueries);
+                const u32 count =
+                    static_cast<u32>(std::min<u64>(record.query_end - query, NumQueries - slot));
+                device.resetQueryPool(*pool, slot, count);
+                query += count;
+            }
         }
         query_read.store(record.query_end, std::memory_order_release);
         DumpSlot& slot = SlotFor(record.address);
