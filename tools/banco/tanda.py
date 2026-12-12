@@ -588,6 +588,19 @@ def _set_walk_flag(
         print(f"Aviso: no se pudo retirar {REMOTE_WALK_FLAG}: {exc}", file=sys.stderr)
 
 
+def write_variants(out_dir: Path, specs: list[NroSpec]) -> None:
+    variants = {}
+    for spec in specs:
+        manifest = spec.local_path.parent / "configured-inputs.json"
+        try:
+            configured = json.loads(manifest.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            variants[spec.remote_name] = None
+        else:
+            variants[spec.remote_name] = configured.get("variant")
+    (out_dir / "variantes.json").write_text(json.dumps(variants, indent=2) + "\n", encoding="utf-8")
+
+
 def preparar(
     tanda_name: str,
     specs: list[NroSpec],
@@ -613,6 +626,7 @@ def preparar(
     sw2 = load_sw2_ftp()
     lista_lines = build_lista_lines(specs, modo, reps, max_nros=max_nros)
     out_dir.mkdir(parents=True, exist_ok=True)
+    write_variants(out_dir, specs)
     tmp_dir = out_dir / ".tanda-tmp"
     tmp_dir.mkdir(parents=True, exist_ok=True)
 

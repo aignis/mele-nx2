@@ -90,7 +90,7 @@ def main():
   if a.overlap_diagnostic:cfg_cmd.append('--overlap-diagnostic')
   if a.present_trace:cfg_cmd.append('--present-trace')
   if a.early_flip:cfg_cmd.append('--early-flip')
-  if a.draw_pipe and variant not in ('base-limpia','occl-upstream','occl-async','occl-noasync'):cfg_cmd.append('--draw-pipe')
+  if a.draw_pipe and variant not in ('base-limpia','occl-upstream','occl-async','occl-noasync','ctrl-occl-nodrawpipe'):cfg_cmd.append('--draw-pipe')
   cfg_cmd.append('--fixed-cores' if ((a.fixed_cores or variant=='fixed-cores') and variant not in ('base-limpia','occl-upstream','occl-async')) else '--no-fixed-cores')
   if a.no_object_cache:cfg_cmd.append('--no-object-cache')
   elif a.object_cache_dir:cfg_cmd+=['--object-cache-dir',cache_dir]

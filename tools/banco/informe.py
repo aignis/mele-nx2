@@ -572,6 +572,22 @@ def _fmt_comp(comp: dict | None) -> str:
     return " ".join(parts)
 
 
+def _variant_flags(variant: dict | None) -> dict | None:
+    if variant is None:
+        return None
+    return {key: value for key, value in variant.items() if key != "name"}
+
+
+def _variant_changes(flags: dict | None, control: dict | None) -> dict | None:
+    if flags is None or control is None:
+        return None
+    return {
+        key: {"control": control.get(key), "nro": flags.get(key)}
+        for key in sorted(control.keys() | flags.keys())
+        if control.get(key) != flags.get(key)
+    }
+
+
 def _format_report_text(report: dict) -> str:
     ctrl = report["control"]
     lines: list[str] = [
@@ -627,6 +643,20 @@ def _format_report_text(report: dict) -> str:
         cold_runs_s = ",".join(str(x) for x in report["cold_vkpc_runs"])
         lines.append(f"  cold_vkpc (runs={cold_runs_s}): {report.get('cold_vkpc_status') or 'OK'}")
     lines.append("")
+    if any("variant_flags" in nro for nro in report["nros"]):
+        lines.append("== Flags por NRO ==")
+        for nro in report["nros"]:
+            flags = nro["variant_flags"]
+            changes = nro["variant_changes_vs_control"]
+            flags_text = ", ".join(f"{key}={value}" for key, value in flags.items()) if flags is not None else "n/d"
+            if changes is None:
+                changes_text = "n/d"
+            else:
+                changes_text = ", ".join(
+                    f"{key} {values['control']} -> {values['nro']}" for key, values in changes.items()
+                ) or "sin cambios"
+            lines.append(f"  {nro['name']}: {flags_text or 'sin flags'} | vs control: {changes_text}")
+        lines.append("")
     lines.append("== Candidatas vs Control ==")
 
     for entry in report["nros"]:
@@ -693,6 +723,8 @@ def generate_report(
         if meta_path.is_file():
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
 
+    variants_path = base_dir / "variantes.json"
+    variants = json.loads(variants_path.read_text(encoding="utf-8")) if variants_path.is_file() else None
     groups = tanda.discover_run_groups(base_dir, meta=meta, control_hint=control_hint)
     cold_info = tanda.verify_cold_vkpc_runs(base_dir, meta)
     hung_set = set(hung_builds if hung_builds is not None else (meta or {}).get("hung_builds", ()))
@@ -837,6 +869,13 @@ def generate_report(
                 "runs": runs,
             }
         )
+
+    if variants is not None:
+        control_flags = _variant_flags(variants.get(ctrl_group["name"]))
+        for nro in nro_entries:
+            flags = _variant_flags(variants.get(nro["name"]))
+            nro["variant_flags"] = flags
+            nro["variant_changes_vs_control"] = _variant_changes(flags, control_flags)
 
     report = {
         "schema": 1,
