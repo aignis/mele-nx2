@@ -1,6 +1,7 @@
 #include "lift_overlap.h"
 extern "C" void lift_async_present_handoff(void);
 extern "C" void lift_async_present_complete_flip(void) __attribute__((weak));
+extern "C" uint64_t t8_take_draw_count(void) __attribute__((weak));
 #include "t2736_hooks.h"
 #include "t2004_owned_submit.h"
 #include "t3059_present.h"
@@ -939,7 +940,7 @@ static DrawPipeBaseline g_draw_pipe_baseline{};
 #include "t8_occlusion_query.h"
 #endif
 
-extern "C" uint64_t t8_take_draw_count(void) __attribute__((weak));
+
 
 extern "C" void lift_vc_present_mark(){
  T3059::Mark();
