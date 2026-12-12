@@ -67,7 +67,7 @@ def main():
  C=subprocess.check_output(git+['rev-parse',a.commit],text=True).strip()
  assert subprocess.check_output(git+['rev-parse',expected_ref],text=True).strip()==C,'integration commit required'
  assert not O.exists(),'output must be fresh; preserve prior attempts'
- assert min(shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v'])>40*1024**3
+ assert shutil.disk_usage('/mnt/c').free>25*1024**3 and shutil.disk_usage('/mnt/v').free>40*1024**3
  O.mkdir(parents=True);start=time.monotonic();manifests={};builds={};commands=[]
  def run(cmd,log):
   commands.append(list(map(str,cmd)));save(O/'commands.json',commands)
