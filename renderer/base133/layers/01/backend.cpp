@@ -937,7 +937,7 @@ static DrawPipeBaseline g_draw_pipe_baseline{};
 #endif
 
 #ifdef T8_OCCLUSION_QUERY
-#include "t8_occlusion_query.h"
+#include "../10/t8_occlusion_query.h"
 #endif
 
 
