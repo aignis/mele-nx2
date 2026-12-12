@@ -812,6 +812,45 @@ void Rasterizer::OnSubmit() {
 }
 
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+#if defined(T8_DRAW_PIPE)
+static u64 OcclRunInOrder(DrawPipe* draw_pipe, void (*fn)(void*), const void* arg, u32 arg_bytes) {
+    if (!draw_pipe || DrawPipe::OnStageB()) {
+        if (fn) {
+            fn(const_cast<void*>(arg));
+        }
+        return 0;
+    }
+    ASSERT(arg_bytes == 0 || arg != nullptr);
+    constexpr size_t base_off = sizeof(DrawPacketHeader) + sizeof(DrawCallbackHeader);
+    constexpr size_t align = 16;
+    const size_t max_payload = base_off + (align - 1) + size_t{arg_bytes};
+    ASSERT(max_payload <= (4u << 20) - 64u);
+
+    const u64 pkt = draw_pipe->NextPacket();
+    u8* base = draw_pipe->Begin(static_cast<u32>(max_payload));
+    auto* hdr = reinterpret_cast<DrawPacketHeader*>(base);
+    *hdr = {};
+    hdr->kind = 1;
+
+    const uintptr_t raw_addr = reinterpret_cast<uintptr_t>(base + base_off);
+    const size_t arg_pad = (align - (raw_addr & (align - 1))) & (align - 1);
+    const size_t arg_off = base_off + arg_pad;
+    const u32 payload_bytes = static_cast<u32>(arg_off + arg_bytes);
+
+    auto* cb = reinterpret_cast<DrawCallbackHeader*>(base + sizeof(DrawPacketHeader));
+    cb->fn = fn;
+    cb->arg_bytes = arg_bytes;
+    cb->arg_offset = static_cast<u32>(arg_off);
+
+    if (arg_bytes > 0) {
+        std::memcpy(base + arg_off, arg, arg_bytes);
+    }
+
+    draw_pipe->Commit(payload_bytes);
+    return pkt;
+}
+#endif
+
 bool Rasterizer::OcclusionDump(VAddr address, u32 num_dbs, u32 stride) {
 #if defined(T8_DRAW_PIPE)
     if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
@@ -822,7 +861,8 @@ bool Rasterizer::OcclusionDump(VAddr address, u32 num_dbs, u32 stride) {
             u32 stride;
         };
         const OcclusionDumpArgs args{this, address, num_dbs, stride};
-        if (RunInOrder(
+        if (OcclRunInOrder(
+                draw_pipe.get(),
                 [](void* raw) {
                     const auto* a = static_cast<const OcclusionDumpArgs*>(raw);
                     a->self->OcclusionDump(a->address, a->num_dbs, a->stride);
@@ -842,7 +882,8 @@ void Rasterizer::OnFence() {
             Rasterizer* self;
         };
         const OnFenceArgs args{this};
-        if (RunInOrder(
+        if (OcclRunInOrder(
+                draw_pipe.get(),
                 [](void* raw) {
                     static_cast<const OnFenceArgs*>(raw)->self->OnFence();
                 },
@@ -2980,6 +3021,45 @@ void Rasterizer::OnSubmit() {
 }
 
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
+#if defined(T8_DRAW_PIPE)
+static u64 OcclRunInOrder(DrawPipe* draw_pipe, void (*fn)(void*), const void* arg, u32 arg_bytes) {
+    if (!draw_pipe || DrawPipe::OnStageB()) {
+        if (fn) {
+            fn(const_cast<void*>(arg));
+        }
+        return 0;
+    }
+    ASSERT(arg_bytes == 0 || arg != nullptr);
+    constexpr size_t base_off = sizeof(DrawPacketHeader) + sizeof(DrawCallbackHeader);
+    constexpr size_t align = 16;
+    const size_t max_payload = base_off + (align - 1) + size_t{arg_bytes};
+    ASSERT(max_payload <= (4u << 20) - 64u);
+
+    const u64 pkt = draw_pipe->NextPacket();
+    u8* base = draw_pipe->Begin(static_cast<u32>(max_payload));
+    auto* hdr = reinterpret_cast<DrawPacketHeader*>(base);
+    *hdr = {};
+    hdr->kind = 1;
+
+    const uintptr_t raw_addr = reinterpret_cast<uintptr_t>(base + base_off);
+    const size_t arg_pad = (align - (raw_addr & (align - 1))) & (align - 1);
+    const size_t arg_off = base_off + arg_pad;
+    const u32 payload_bytes = static_cast<u32>(arg_off + arg_bytes);
+
+    auto* cb = reinterpret_cast<DrawCallbackHeader*>(base + sizeof(DrawPacketHeader));
+    cb->fn = fn;
+    cb->arg_bytes = arg_bytes;
+    cb->arg_offset = static_cast<u32>(arg_off);
+
+    if (arg_bytes > 0) {
+        std::memcpy(base + arg_off, arg, arg_bytes);
+    }
+
+    draw_pipe->Commit(payload_bytes);
+    return pkt;
+}
+#endif
+
 bool Rasterizer::OcclusionDump(VAddr address, u32 num_dbs, u32 stride) {
 #if defined(T8_DRAW_PIPE)
     if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
@@ -2990,7 +3070,8 @@ bool Rasterizer::OcclusionDump(VAddr address, u32 num_dbs, u32 stride) {
             u32 stride;
         };
         const OcclusionDumpArgs args{this, address, num_dbs, stride};
-        if (RunInOrder(
+        if (OcclRunInOrder(
+                draw_pipe.get(),
                 [](void* raw) {
                     const auto* a = static_cast<const OcclusionDumpArgs*>(raw);
                     a->self->OcclusionDump(a->address, a->num_dbs, a->stride);
@@ -3010,7 +3091,8 @@ void Rasterizer::OnFence() {
             Rasterizer* self;
         };
         const OnFenceArgs args{this};
-        if (RunInOrder(
+        if (OcclRunInOrder(
+                draw_pipe.get(),
                 [](void* raw) {
                     static_cast<const OnFenceArgs*>(raw)->self->OnFence();
                 },
