@@ -639,6 +639,9 @@ def _format_report_text(report: dict) -> str:
             for r in recoveries
         )
         lines.append(f"  recuperaciones completadas: {rec_desc}")
+    if report.get("recover_failure"):
+        lines.append(report["recover_failure"])
+        lines.extend(tanda.format_invalid_run(run) for run in report["invalid_runs"])
     if report.get("cold_vkpc_runs"):
         cold_runs_s = ",".join(str(x) for x in report["cold_vkpc_runs"])
         lines.append(f"  cold_vkpc (runs={cold_runs_s}): {report.get('cold_vkpc_status') or 'OK'}")
@@ -734,7 +737,9 @@ def generate_report(
     for g in groups:
         is_hung_group = (g["build_id"] in hung_set) or (g["name"] in hung_names)
         run_dirs = sorted(g["run_dirs"], key=_run_sort_key)
-        if not run_dirs:
+        if g.get("invalid_reason"):
+            runs = []
+        elif not run_dirs:
             runs = [summarize_run(base_dir / g["build_id"], forced_hang=True)]
         else:
             runs = []
@@ -820,7 +825,10 @@ def generate_report(
         delta_ms = _delta_val(ms_pub, ctrl_ms, 3)
         delta_pct = round(100.0 * float(delta_ms) / float(ctrl_ms), 2) if (delta_ms is not None and ctrl_ms) else None
 
-        if not arranca_all:
+        if g.get("invalid_reason"):
+            estado = "NO_VALIDO"
+            motivo = g["invalid_reason"]
+        elif not arranca_all:
             estado = "CUELGUE"
         elif g_cold_mismatches:
             estado = "COLD_CACHE_MISMATCH"
@@ -846,7 +854,7 @@ def generate_report(
                 "motivo": motivo,
                 "no_comparable_reasons": no_comparable_reasons,
                 **({"cold_vkpc_status": "COLD_CACHE_MISMATCH" if g_cold_mismatches else "OK", "cold_vkpc_checks": g_cold_checks} if g_cold_checks else {}),
-                "arranca": "ARRANCA" if arranca_all else "CUELGUE",
+                "arranca": "NO_VALIDO" if g.get("invalid_reason") else ("ARRANCA" if arranca_all else "CUELGUE"),
                 "ms_pub": ms_pub,
                 "fps": fps,
                 "low1_ms": low1_ms,
@@ -882,6 +890,8 @@ def generate_report(
         "tanda": (meta or {}).get("tanda") or base_dir.name,
         "dir": str(base_dir),
         "recoveries": list((meta or {}).get("recoveries") or []),
+        "recover_failure": (meta or {}).get("recover_failure"),
+        "invalid_runs": list((meta or {}).get("invalid_runs") or []),
         "recovered_builds": list((meta or {}).get("recovered_builds") or []),
         **({
             "cold_vkpc_runs": cold_info["cold_vkpc_runs"],

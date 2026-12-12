@@ -360,7 +360,7 @@ def build_lista_lines(
             raise ValueError("--reps debe ser >= 1")
         cands = [s.remote_path for s in specs[1:]]
         if cands:
-            lines = [ctrl] + (cands * reps) + [ctrl]
+            lines = [ctrl] + [cand for cand in cands for _ in range(reps)] + [ctrl]
         else:
             lines = [ctrl] * reps
     validate_tanda_lista(lines, ctrl, modo, max_nros=max_nros)
@@ -613,6 +613,7 @@ def preparar(
     max_nros: int | None = DEFAULT_MAX_TANDA_NROS,
     send_go_flag: bool = True,
     backup_save: bool = True,
+    use_plugin_recover: bool = False,
     restore_save: bool = False,
     cold_vkpc_runs: list[int] | set[int] | tuple[int, ...] | None = None,
     walk_runs: list[int] | set[int] | tuple[int, ...] | None = None,
@@ -655,7 +656,10 @@ def preparar(
             host, port, timeout,
         )
 
-    defer_per_run = send_go_flag and ((restore_save and save_backup.get("status") == "ok") or bool(cold_runs) or bool(walk_list))
+    # El launcher procesa su lista autonomamente. Con recover, solo recibe un run por go.flag.
+    defer_per_run = send_go_flag and (
+        use_plugin_recover or (restore_save and save_backup.get("status") == "ok") or bool(cold_runs or walk_list)
+    )
     if not defer_per_run:
         _upload_tanda_run_files(tmp_dir, lista_lines, tanda_name, host, port, timeout, send_go_flag)
 
@@ -665,6 +669,7 @@ def preparar(
         "reps": 1 if modo == "humo" else reps,
         "max_nros": max_nros,
         "go_flag": send_go_flag,
+        "defer_per_run": defer_per_run,
         "restore_save": bool(restore_save),
         "cold_vkpc_runs": cold_runs,
         "walk_runs": walk_list,
@@ -713,12 +718,12 @@ def parse_tanda_progress(resumen_text: str, estado_text: str, expected_count: in
         if raw_ln.upper().startswith("STATUS="):
             val = raw_ln.split("=", 1)[1].strip()
             up = val.upper()
-            if up.startswith("CUELGUE") or up.startswith("CRASH"):
+            if up.startswith(("CUELGUE", "CRASH", "DEVICE_LOST", "VK_ERROR_DEVICE_LOST")):
                 fatal_reason = val
     if fatal_reason is None:
         for ln in entries:
             up = ln.upper()
-            if up.startswith("CUELGUE") or up.startswith("CRASH"):
+            if up.startswith(("CUELGUE", "CRASH", "DEVICE_LOST", "VK_ERROR_DEVICE_LOST")):
                 fatal_reason = ln
     completed = len(run_lines)
     finished = done_marker or estado_done
@@ -748,6 +753,8 @@ def _extract_active_run_hang_reason(filename: str, text: str) -> str | None:
         line = raw_line.strip()
         if not line:
             continue
+        if re.search(r"\b(?:VK_ERROR_)?DEVICE_LOST\b", line, re.IGNORECASE):
+            return "DEVICE_LOST"
         if "WATCHDOG_DUMP" in line:
             match = re.search(r"reason=([^\s]+)", line)
             if match and match.group(1) == "boot_no_scene_ready_90s":
@@ -944,6 +951,10 @@ def _run_plugin_recover(
                 host, port, timeout, st_up, grace_s=ro_grace_s, poll_s=poll_interval_s
             )
             if st_ro["app"] == 1 and st_ro["ro"] == 1:
+                current = plugin_ctl.parse_status(plugin_ctl.status(host=host, port=port, timeout=timeout))
+                if not (current["app"] == 1 and current["ro"] == 1 and current["pid"] == st_ro["pid"] > 0):
+                    print("Plugin recover: el lanzador no sigue activo tras arrancar.", file=sys.stderr)
+                    return False
                 print(
                     f"Plugin recover OK (pid={st_ro['pid']} tid=0x{st_ro['tid']:016x} ro=1).",
                     file=sys.stderr,
@@ -990,6 +1001,7 @@ def esperar(
     sw2 = load_sw2_ftp()
     lista: list[str] = meta["lista"]
     expected = len(lista)
+    gated_run = use_plugin_recover and meta.get("defer_per_run")
     by_remote = {s.remote_path: s for s in specs}
 
     last_sig: tuple[str, str] | None = None
@@ -1067,7 +1079,7 @@ def esperar(
 
                 active_remote = lista[idx] if lista else ""
                 active_spec = by_remote.get(active_remote)
-                if not prog["finished"] and active_spec is not None:
+                if (not prog["finished"] or gated_run) and active_spec is not None:
                     bid = active_spec.build_id
                     found_run_dir, found_early_reason = _inspect_active_run_hang(
                         sw2,
@@ -1092,6 +1104,13 @@ def esperar(
             print(f"Progreso tanda: {prog['completed']}/{expected} (estado={prog['estado'] or 'N/A'})")
 
         fatal_reason = prog.get("fatal_reason")
+        if gated_run and prog["finished"]:
+            if found_early_reason and found_early_reason != "heartbeat_stop":
+                fatal_reason = fatal_reason or found_early_reason
+            for line in prog["run_lines"]:
+                rc = re.search(r"last_rc=(0x[0-9a-f]+)$", line, re.IGNORECASE)
+                if rc and int(rc[1], 16):
+                    fatal_reason = fatal_reason or f"CRASH last_rc={rc[1]}"
         if fatal_reason:
             if fatal_seen_at is None:
                 fatal_seen_at = now
@@ -1132,7 +1151,7 @@ def esperar(
 
         _promote_recovered(prog)
 
-        if prog["finished"]:
+        if prog["finished"] and not (gated_run and fatal_reason):
             return {
                 "finished": True,
                 "hung_builds": _unresolved_hung(),
@@ -1158,6 +1177,7 @@ def esperar(
         total_wait_timed_out = (now - wait_started_at) >= max_total_wait_s
         if (
             now - last_change >= timeout_nro_s
+            or (gated_run and prog["finished"] and fatal_reason)
             or fatal_timed_out
             or early_hang_timed_out
             or total_wait_timed_out
@@ -1194,6 +1214,7 @@ def esperar(
                 )
                 return {
                     "finished": False,
+                    **({"recover_failure": "Recover fallido: limite total de espera agotado"} if gated_run else {}),
                     "hung_builds": _unresolved_hung(),
                     "recovered_builds": sorted(recovered_builds),
                     "recoveries": recoveries,
@@ -1219,6 +1240,7 @@ def esperar(
                     )
                     return {
                         "finished": False,
+                        **({"recover_failure": "Recover fallido: limite de recuperacion agotado"} if gated_run else {}),
                         "hung_builds": _unresolved_hung(),
                         "recovered_builds": sorted(recovered_builds),
                         "recoveries": recoveries,
@@ -1248,7 +1270,7 @@ def esperar(
                 recover_attempts_by_idx[idx] = recover_attempts_by_idx.get(idx, 0) + 1
                 total_recover_attempts += 1
                 if _run_plugin_recover(host=host, port=port, timeout=timeout, recover_seq=recover_seq):
-                    if meta.get("restore_save") or (expected <= 1 and hang_reason):
+                    if gated_run or meta.get("restore_save") or (expected <= 1 and hang_reason):
                         ev = pending_hangs.pop(idx)
                         ev["recovered"] = True
                         recoveries.append(ev)
@@ -1280,6 +1302,7 @@ def esperar(
                 else:
                     return {
                         "finished": False,
+                        "recover_failure": "Recover fallido: el lanzador o el plugin no responde listo tras recuperar",
                         "hung_builds": _unresolved_hung(),
                         "recovered_builds": sorted(recovered_builds),
                         "recoveries": recoveries,
@@ -1572,6 +1595,7 @@ def ejecutar_con_restore(
             sub_meta = {
                 **meta,
                 "lista": [line],
+                "defer_per_run": True,
                 "pre_sessions": {bid: sorted(sids) for bid, sids in live_pre_sessions.items()},
             }
             wait_res = esperar(
@@ -1598,9 +1622,6 @@ def ejecutar_con_restore(
                         new_sids.append(sid)
                 prev_sids.update(sids)
             run_sessions.append({"run_index": idx, "remote": line, "sessions": sorted(new_sids)})
-            if active_cold_idx == idx:
-                _cold_vkpc_stash_generated(host, port, timeout, idx, tanda_tag)
-                active_cold_idx = None
             hung_builds.update(wait_res.get("hung_builds", []))
             recovered_builds.update(wait_res.get("recovered_builds", []))
             run_recs = wait_res.get("recoveries", [])
@@ -1610,6 +1631,12 @@ def ejecutar_con_restore(
             last_progress = wait_res.get("progress", last_progress)
             if not wait_res.get("finished"):
                 meta["run_sessions"] = run_sessions
+                if reason := wait_res.get("recover_failure"):
+                    meta["recover_failure"] = reason
+                    meta["invalid_runs"] = [
+                        {"run_index": run_idx, "remote": remote, "estado": "NO_VALIDO", "motivo": reason}
+                        for run_idx, remote in enumerate(lista[idx:], idx + 1)
+                    ]
                 return {
                     "finished": False,
                     "hung_builds": sorted(hung_builds),
@@ -1618,9 +1645,17 @@ def ejecutar_con_restore(
                     "run_sessions": run_sessions,
                     "progress": last_progress,
                 }
+            if active_cold_idx == idx:
+                _cold_vkpc_stash_generated(host, port, timeout, idx, tanda_tag)
+                active_cold_idx = None
     finally:
         if vkpc_stashed:
-            _cold_vkpc_restore_orig(host, port, timeout, vkpc_records, active_cold_idx, tanda_tag)
+            try:
+                _cold_vkpc_restore_orig(host, port, timeout, vkpc_records, active_cold_idx, tanda_tag)
+            except (ftplib.Error, OSError, EOFError, RuntimeError) as exc:
+                if not meta.get("recover_failure"):
+                    raise
+                print(f"AVISO: restauracion de cache incompleta tras fallo de recover: {exc}", file=sys.stderr)
 
     meta["run_sessions"] = run_sessions
     return {
@@ -2249,6 +2284,10 @@ def discover_run_groups(base_dir: Path, meta: dict | None = None, control_hint: 
     """Descubre grupos (uno por NRO) y sus repeticiones en base_dir."""
     if meta and meta.get("nros"):
         groups = []
+        invalid_runs = meta.get("invalid_runs", [])
+        skipped_indices = {run["run_index"] for run in invalid_runs}
+        attempted = {remote for idx, remote in enumerate(meta.get("lista", []), 1) if idx not in skipped_indices}
+        skipped = {run["remote"]: run["motivo"] for run in invalid_runs}
         for entry in meta["nros"]:
             bid = entry["build_id"]
             bdir = base_dir / bid
@@ -2258,6 +2297,7 @@ def discover_run_groups(base_dir: Path, meta: dict | None = None, control_hint: 
                 "build_id": bid,
                 "is_control": bool(entry.get("is_control")),
                 "run_dirs": reps,
+                "invalid_reason": skipped.get(entry.get("remote")) if entry.get("remote") not in attempted else None,
             })
         return groups
 
@@ -2612,8 +2652,9 @@ def judge_directory(
 
     analyzed: list[tuple[dict, list[RunMetrics]]] = []
     for g in groups:
-        forced_hang = g["build_id"] in hung_set and not g["run_dirs"]
-        if not g["run_dirs"]:
+        if g.get("invalid_reason"):
+            runs = []
+        elif not g["run_dirs"]:
             runs = [analyze_single_run(base_dir / g["build_id"], forced_hang=True)]
         else:
             runs = [analyze_single_run(rd, forced_hang=(g["build_id"] in hung_set)) for rd in g["run_dirs"]]
@@ -2653,7 +2694,11 @@ def judge_directory(
         else:
             cold_lbl = None
 
-        if not arranca:
+        if g.get("invalid_reason"):
+            estado = "NO_VALIDO"
+            arranca_lbl = "NO_VALIDO"
+            needs_review = True
+        elif not arranca:
             estado = "CUELGUE"
             needs_review = True
         elif g_cold_mismatches:
@@ -2696,9 +2741,16 @@ def judge_directory(
 
     verdict_path = base_dir / "veredicto.txt"
     lines = [format_verdict_line(v) for v in verdicts]
+    lines.extend(format_invalid_run(run) for run in (meta or {}).get("invalid_runs", []))
+    if (meta or {}).get("recover_failure"):
+        lines.append(meta["recover_failure"])
     verdict_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    exit_code = 1 if any(v.needs_review for v in verdicts) else 0
+    exit_code = 1 if (meta or {}).get("recover_failure") or any(v.needs_review for v in verdicts) else 0
     return verdicts, verdict_path, exit_code
+
+
+def format_invalid_run(run: dict) -> str:
+    return f"Run #{run['run_index']} {run['remote']} | estado={run['estado']} | motivo={run['motivo']}"
 
 
 def format_verdict_line(v: NroVerdict) -> str:
@@ -2723,7 +2775,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="tanda.py",
         description="Suite de tandas en consola Switch 2 (FTP + veredicto determinista)",
     )
-    p.add_argument("nros", nargs="*", type=Path, help="NROs locales (control primero)")
+    p.add_argument("nros", nargs="*", type=Path, help="NROs locales (control primero, candidatas de menor a mayor riesgo)")
     p.add_argument("--tanda", help="Nombre de la tanda (salida en out/banco/<tanda>/)")
     p.add_argument("--modo", choices=("humo", "tanda"), default="tanda", help="humo (control x1) o tanda (control + candidatos xN)")
     p.add_argument("--reps", type=int, default=DEFAULT_REPS_TANDA, help=f"Repeticiones en --modo tanda (defecto: {DEFAULT_REPS_TANDA})")
@@ -2815,11 +2867,12 @@ def main(argv: list[str] | None = None) -> int:
             max_nros=args.max_nros,
             send_go_flag=not args.no_go_flag,
             backup_save=not args.sin_backup_save,
+            use_plugin_recover=args.use_plugin_recover,
             restore_save=restore_save,
             cold_vkpc_runs=cold_vkpc_runs,
             walk_runs=walk_runs,
         )
-        if not args.no_go_flag and ((restore_save and meta["savedata_backup"].get("status") == "ok") or bool(cold_vkpc_runs) or bool(walk_runs)):
+        if meta["defer_per_run"]:
             wait_res = ejecutar_con_restore(
                 meta=meta,
                 specs=specs,
@@ -2851,20 +2904,25 @@ def main(argv: list[str] | None = None) -> int:
                 use_plugin_recover=args.use_plugin_recover,
                 recover_seq=args.recover_seq,
             )
-        recoger(
-            meta=meta,
-            specs=specs,
-            out_dir=out_dir,
-            host=args.host,
-            port=args.port,
-            timeout=args.timeout,
-            archivar=args.archivar,
-        )
         hung_set = set(wait_res.get("hung_builds", []))
         meta["hung_builds"] = sorted(hung_set)
         meta["recovered_builds"] = list(wait_res.get("recovered_builds", []))
         meta["recoveries"] = list(wait_res.get("recoveries", []))
         (out_dir / "tanda-meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        try:
+            recoger(
+                meta=meta,
+                specs=specs,
+                out_dir=out_dir,
+                host=args.host,
+                port=args.port,
+                timeout=args.timeout,
+                archivar=args.archivar,
+            )
+        except (ftplib.Error, OSError, EOFError, RuntimeError) as exc:
+            if not meta.get("recover_failure"):
+                raise
+            print(f"AVISO: recogida incompleta tras fallo de recover: {exc}", file=sys.stderr)
         verdicts, verdict_path, rc = judge_directory(
             out_dir,
             meta=meta,
