@@ -7,7 +7,8 @@
     "diagnostic": "OFF",
     "duration_s": 100,
     "automatic_exit": true,
-    "async_present": "ON"
+    "async_present": "ON",
+    "draw_pipe_coherence": "OFF"
   },
   "toolchain": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-",
   "common": [
