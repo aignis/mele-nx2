@@ -32,7 +32,7 @@ def compute_base_commit(git,source_commit):
   return source_commit
 
 
-ALLOWED_VARIANTS=('control','async','async-mw','no-shader-import','diag-main-cpu','diag-f2','cp-prof','fixed-cores','bb-futex','region-mgr-lockfree','slot-vector-chunked','texcache-opt','fast-guest-ctx','draw-pipe-coherence','draw-pipe-eos','draw-pipe-eos-coherence','memcpy-coalesce','diag-memcpy-hist','eos-coherence-memcpy','inval-diag','inval-q4096','inval-q16384','tiler-pcache','late-pipelines','earlyflip-trace3','earlyflip-trace4','earlyflip-deferred','earlyflip-deferred-notrace','occl-hidden','occl-query','base-limpia','occl-upstream','ctrl-occl-upstream','occl-async','occl-noasync')
+ALLOWED_VARIANTS=('control','async','async-mw','no-shader-import','diag-main-cpu','diag-f2','cp-prof','fixed-cores','bb-futex','region-mgr-lockfree','slot-vector-chunked','texcache-opt','fast-guest-ctx','draw-pipe-coherence','draw-pipe-eos','draw-pipe-eos-coherence','memcpy-coalesce','diag-memcpy-hist','eos-coherence-memcpy','inval-diag','inval-q4096','inval-q16384','tiler-pcache','late-pipelines','earlyflip-trace3','earlyflip-trace4','earlyflip-deferred','earlyflip-deferred-notrace','occl-hidden','occl-query','base-limpia','occl-upstream','ctrl-occl-upstream','ctrl-occl-nodrawpipe','occl-async','occl-noasync')
 
 
 def parse_variants(raw):

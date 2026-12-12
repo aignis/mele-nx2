@@ -813,10 +813,44 @@ void Rasterizer::OnSubmit() {
 
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
 bool Rasterizer::OcclusionDump(VAddr address, u32 num_dbs, u32 stride) {
+#if defined(T8_DRAW_PIPE)
+    if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
+        struct OcclusionDumpArgs {
+            Rasterizer* self;
+            VAddr address;
+            u32 num_dbs;
+            u32 stride;
+        };
+        const OcclusionDumpArgs args{this, address, num_dbs, stride};
+        if (RunInOrder(
+                [](void* raw) {
+                    const auto* a = static_cast<const OcclusionDumpArgs*>(raw);
+                    a->self->OcclusionDump(a->address, a->num_dbs, a->stride);
+                },
+                &args, sizeof(args)) != 0) {
+            return true;
+        }
+    }
+#endif
     return s_occlusion ? s_occlusion->Dump(address, num_dbs, stride) : false;
 }
 
 void Rasterizer::OnFence() {
+#if defined(T8_DRAW_PIPE)
+    if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
+        struct OnFenceArgs {
+            Rasterizer* self;
+        };
+        const OnFenceArgs args{this};
+        if (RunInOrder(
+                [](void* raw) {
+                    static_cast<const OnFenceArgs*>(raw)->self->OnFence();
+                },
+                &args, sizeof(args)) != 0) {
+            return;
+        }
+    }
+#endif
     if (s_occlusion) {
         s_occlusion->OnFence();
     }
@@ -2947,10 +2981,44 @@ void Rasterizer::OnSubmit() {
 
 #if defined(T8_OCCL_UPSTREAM) && T8_OCCL_UPSTREAM
 bool Rasterizer::OcclusionDump(VAddr address, u32 num_dbs, u32 stride) {
+#if defined(T8_DRAW_PIPE)
+    if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
+        struct OcclusionDumpArgs {
+            Rasterizer* self;
+            VAddr address;
+            u32 num_dbs;
+            u32 stride;
+        };
+        const OcclusionDumpArgs args{this, address, num_dbs, stride};
+        if (RunInOrder(
+                [](void* raw) {
+                    const auto* a = static_cast<const OcclusionDumpArgs*>(raw);
+                    a->self->OcclusionDump(a->address, a->num_dbs, a->stride);
+                },
+                &args, sizeof(args)) != 0) {
+            return true;
+        }
+    }
+#endif
     return s_occlusion ? s_occlusion->Dump(address, num_dbs, stride) : false;
 }
 
 void Rasterizer::OnFence() {
+#if defined(T8_DRAW_PIPE)
+    if (draw_pipe && !DrawPipe::OnStageB() && liverpool && liverpool->IsOnGpuThread()) {
+        struct OnFenceArgs {
+            Rasterizer* self;
+        };
+        const OnFenceArgs args{this};
+        if (RunInOrder(
+                [](void* raw) {
+                    static_cast<const OnFenceArgs*>(raw)->self->OnFence();
+                },
+                &args, sizeof(args)) != 0) {
+            return;
+        }
+    }
+#endif
     if (s_occlusion) {
         s_occlusion->OnFence();
     }
