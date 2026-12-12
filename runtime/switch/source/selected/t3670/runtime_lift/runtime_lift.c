@@ -23,15 +23,14 @@
 #include <switch.h>
 #include "lift_capture_context.h"
 #include "lift_capture_exit.h"
-extern int lift_off_bench_active(void) __attribute__((weak));
-extern void lift_off_bench_finish(uint64_t now_ms) __attribute__((weak));
-extern void lift_capture_sequence_abort(uint64_t now_ms, const char *reason) __attribute__((weak));
-extern void lift_capture_sequence_poll(uint64_t now_ms) __attribute__((weak));
+#include "lift_off_bench.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef LIFT_SHEPARD_TRACE
 #include <time.h>
+#endif
 #include <unistd.h>
 #include <setjmp.h>
 #include "lift_thread_state.h"
@@ -216,7 +215,6 @@ static char g_tanda_return_path[512];
 static volatile int g_watchdog_cancel;
 static volatile int g_stall_watchdog_cancel;
 static unsigned g_bench_started;
-static unsigned g_scene_ready;
 static uint64_t g_tanda_tramo_ms;
 enum { TANDA_TEST_NONE = 0, TANDA_TEST_ABORT = 1, TANDA_TEST_SEGV = 2, TANDA_TEST_HANG = 3 };
 static int g_tanda_test_mode;
@@ -234,7 +232,6 @@ static int g_tanda_main_exited;
 
 extern uint64_t lift_render_flips(void) __attribute__((weak));
 extern uint64_t lift_async_present_admitted(void) __attribute__((weak));
-extern uint64_t lift_vc_img_creates(void) __attribute__((weak));
 extern unsigned lift_overlay_shader_count(void) __attribute__((weak));
 extern void lift_savedata_activity(uint64_t *search_seq, uint64_t *mount_seq, uint64_t *read_seq) __attribute__((weak));
 extern void lift_capture_state_snapshot(const char *tag) __attribute__((weak));
@@ -365,7 +362,7 @@ static int tanda_walk_sample(int walk_enabled, uint64_t elapsed_ms,
 
 static void tanda_start_bench_mark(uint64_t now_ns, const char *source) {
     if (__atomic_exchange_n(&g_bench_started, 1u, __ATOMIC_ACQ_REL)) return;
-    if (lift_off_bench_active && lift_off_bench_active()) return;
+    if (lift_off_bench_active()) return;
     uint64_t now_ms = now_ns / 1000000ull;
     if (!lift_capture_mark_prepare(1u, now_ns)) {
         tanda_log_line("TANDA_MARK_PREPARE_FAILED");
@@ -379,55 +376,6 @@ static void tanda_start_bench_mark(uint64_t now_ns, const char *source) {
     char msg[160];
     snprintf(msg, sizeof msg, "TANDA_BENCH_MARK source=%s t_ms=%llu", source ? source : "-", (unsigned long long)now_ms);
     tanda_log_line(msg);
-}
-
-static uint64_t tanda_monotonic_ms(void) {
-    struct timespec ts = {0, 0};
-    if (clock_gettime(CLOCK_MONOTONIC, &ts) == 0) {
-        return (uint64_t)ts.tv_sec * 1000ull + (uint64_t)ts.tv_nsec / 1000000ull;
-    }
-    return armTicksToNs(armGetSystemTick()) / 1000000ull;
-}
-
-static void tanda_poll_world_pkg(uint64_t *last_poll_ms, char *pkg, size_t cap, uint64_t now_ms) {
-    if (!last_poll_ms || !pkg || cap == 0) return;
-    if (*last_poll_ms && (now_ms - *last_poll_ms) < 500ull) return;
-    *last_poll_ms = now_ms;
-    if (lift_scene_loaded_world_package) {
-        char pkg_buf[96];
-        pkg_buf[0] = '\0';
-        if (lift_scene_loaded_world_package(pkg_buf, sizeof pkg_buf)) {
-            snprintf(pkg, cap, "%s", pkg_buf);
-        } else {
-            pkg[0] = '\0';
-        }
-    }
-}
-
-int lift_tanda_is_scene_ready(void) {
-    return (int)__atomic_load_n(&g_scene_ready, __ATOMIC_ACQUIRE);
-}
-
-static void tanda_scene_ready(const char *source) {
-    if (__atomic_exchange_n(&g_scene_ready, 1u, __ATOMIC_ACQ_REL)) return;
-    uint64_t flips = lift_render_flips ? lift_render_flips() : 0;
-    uint64_t now_ms = tanda_monotonic_ms();
-    const char *src = (source && source[0]) ? source : "unknown";
-    char msg[160];
-    snprintf(msg, sizeof msg, "SCENE_READY frame=%llu t_ms=%llu source=%s",
-             (unsigned long long)flips, (unsigned long long)now_ms, src);
-    tanda_log_line(msg);
-    char path[1024];
-    if (lift_session_path(path, sizeof path, "scene-ready.json")) {
-        FILE *f = fopen(path, "w");
-        if (f) {
-            fprintf(f, "{\"frame\":%llu,\"t_ms\":%llu,\"source\":\"%s\"}\n",
-                    (unsigned long long)flips, (unsigned long long)now_ms, src);
-            fflush(f);
-            (void)fsync(fileno(f));
-            fclose(f);
-        }
-    }
 }
 
 /* Watchdog for orderly relaunch/exit (T4229, adapted from
@@ -448,6 +396,7 @@ static void tanda_watchdog_thread(void *arg) {
 
 static void tanda_stall_watchdog_thread(void *arg) {
     (void)arg;
+    extern int lift_tanda_is_scene_ready(void) __attribute__((weak));
     __atomic_store_n(&g_stall_wd_tid, tanda_cur_tid(), __ATOMIC_RELEASE);
     uint64_t last_flips = lift_render_flips ? lift_render_flips() : 0;
     uint64_t last_admitted = lift_async_present_admitted ? lift_async_present_admitted() : 0;
@@ -466,7 +415,7 @@ static void tanda_stall_watchdog_thread(void *arg) {
         uint64_t now_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
         if (!dumped_boot_90s &&
             !__atomic_load_n(&g_tanda_tramo_ms, __ATOMIC_ACQUIRE) &&
-            !lift_tanda_is_scene_ready() &&
+            (!lift_tanda_is_scene_ready || !lift_tanda_is_scene_ready()) &&
             now_ms >= boot_ms && (now_ms - boot_ms) >= 90000ull) {
             dumped_boot_90s = 1;
             lift_pc_sampler_dump_all_threads("boot_no_scene_ready_90s");
@@ -610,7 +559,7 @@ static int stop_here(int n) {
     { extern void lift_profile_final(void); lift_profile_final(); }
     lift_terminal_record("main_return",NULL,0);
     lift_terminal_stop_heartbeat();
-    { extern void lift_session_end(void); lift_session_end(); }
+    { extern void lift_session_end(void); if(!lift_capture_exit_active())lift_session_end(); }
     lift_trace_tail_flush();
     mark("LIFT_EXIT");
     lift_trace_tail_flush();
@@ -845,7 +794,7 @@ idle:
     int fsm_state = TANDA_FSM_WAIT_MENU, fsm_step = 0, fsm_attempts = 0, fsm_load_retries = 0;
     uint64_t fsm_boot_ms = armTicksToNs(armGetSystemTick()) / 1000000ull;
     uint64_t fsm_hold_until_ms = 0, fsm_verify_deadline_ms = 0;
-    uint64_t fsm_resume_enter_ms = 0, fsm_load_enter_ms = 0, fsm_load_enter_flips = 0, fsm_last_pkg_poll_ms = 0;
+    uint64_t fsm_resume_enter_ms = 0, fsm_load_enter_ms = 0, fsm_load_enter_flips = 0, fsm_last_pkg_poll_ms = 0, fsm_scene_ready_ms = 0;
     uint64_t fsm_mark_ms = 0;
     int walk_last_seg = -1;
     char fsm_last_pkg[96] = {0};
@@ -853,15 +802,6 @@ idle:
     unsigned prev_shaders = 0;
     uint64_t last_shader_change_ms = 0;
     uint64_t base_search = 0, base_mount = 0, base_read = 0;
-    uint64_t sr_prev_flips = 0, sr_last_flip_ms = fsm_boot_ms;
-    uint64_t sr_stable_flips = 0, sr_img_stable_flips = 0, sr_last_img_creates = 0;
-    uint64_t sr_arm_img_creates = 0;
-    int sr_was_armed = 0;
-    uint64_t sr_pkg_ready_since_ms = 0;
-    uint64_t sr_last_pkg_poll_ms = 0;
-    char sr_last_pkg[96] = {0};
-    unsigned sr_prev_shaders = 0;
-    uint64_t sr_last_shader_change_ms = 0;
     if (g_tanda_auto) tanda_note_state("boot_wait_menu", fsm_boot_ms, "min_wait_ms=30000");
     while (appletMainLoop()) {
         if (lift_tanda_stop_requested && lift_tanda_stop_requested() &&
@@ -897,7 +837,12 @@ idle:
         }
         if (lift_exit_chord_update(hid, padGetButtonsDown(&pad),
                                    HidNpadButton_Plus, HidNpadButton_Minus,
-                                   padIsConnected(&pad))) break;
+                                   padIsConnected(&pad))) {
+            if(lift_capture_exit_active()&&!lift_capture_exit_closed()){
+                uint64_t now=armTicksToNs(armGetSystemTick())/1000000ull;
+                lift_off_bench_finish(now);lift_capture_sequence_abort(now,"premature_user_exit");
+            } else break;
+        }
         {
             uint64_t loop_now_ns = armTicksToNs(armGetSystemTick());
             uint64_t loop_now_ms = loop_now_ns / 1000000ull;
@@ -920,90 +865,9 @@ idle:
             }
 
             uint64_t auto_hid = 0;
-            uint64_t flips = 0;
-            unsigned shaders = 0;
-            int need_metrics = (g_tanda_auto && fsm_state < TANDA_FSM_MARKED) ||
-                               !__atomic_load_n(&g_scene_ready, __ATOMIC_ACQUIRE);
-            if (need_metrics) {
-                flips = lift_render_flips ? lift_render_flips() : 0;
-                shaders = lift_overlay_shader_count ? lift_overlay_shader_count() : 0;
-            }
-            if (!__atomic_load_n(&g_scene_ready, __ATOMIC_ACQUIRE)) {
-                if (shaders != sr_prev_shaders) {
-                    sr_prev_shaders = shaders;
-                    sr_last_shader_change_ms = loop_now_ms;
-                }
-                int sr_shaders_done = (shaders == 0 && flips > 0) ||
-                                      (sr_last_shader_change_ms != 0 &&
-                                       (loop_now_ms - sr_last_shader_change_ms) >= 5000ull);
-                int sr_armed = !g_tanda_auto ||
-                               (fsm_state >= TANDA_FSM_WAIT_LOAD && fsm_state != TANDA_FSM_FAILED);
-                if (sr_armed) {
-                    tanda_poll_world_pkg(&sr_last_pkg_poll_ms, sr_last_pkg, sizeof sr_last_pkg, loop_now_ms);
-                    int sr_pkg_ready = (sr_last_pkg[0] != '\0' && !tanda_pkg_is_entrymenu(sr_last_pkg));
-                    if (sr_pkg_ready) {
-                        if (!sr_pkg_ready_since_ms) sr_pkg_ready_since_ms = loop_now_ms ? loop_now_ms : 1ull;
-                    } else {
-                        sr_pkg_ready_since_ms = 0;
-                    }
-                    int sr_not_entrymenu = !tanda_pkg_is_entrymenu(sr_last_pkg);
-                    uint64_t img_creates = lift_vc_img_creates ? lift_vc_img_creates() : 0;
-                    if (!sr_was_armed) {
-                        sr_was_armed = 1;
-                        sr_arm_img_creates = img_creates;
-                        sr_last_img_creates = img_creates;
-                    }
-                    uint64_t sr_img_delta =
-                        (img_creates >= sr_arm_img_creates) ? (img_creates - sr_arm_img_creates) : 0ull;
-                    if (flips > sr_prev_flips) {
-                        uint64_t sr_delta = flips - sr_prev_flips;
-                        uint64_t sr_gap = loop_now_ms - sr_last_flip_ms;
-                        if (sr_prev_flips == 0 || sr_gap >= 2000ull || !sr_pkg_ready) {
-                            sr_stable_flips = 0;
-                        } else {
-                            sr_stable_flips += sr_delta;
-                        }
-                        if (sr_prev_flips == 0 || sr_gap >= 2000ull ||
-                            sr_img_delta < 100ull || img_creates != sr_last_img_creates || !sr_not_entrymenu) {
-                            sr_last_img_creates = img_creates;
-                            sr_img_stable_flips = 0;
-                        } else {
-                            sr_img_stable_flips += sr_delta;
-                        }
-                        sr_last_flip_ms = loop_now_ms;
-                        sr_prev_flips = flips;
-                    } else {
-                        if ((loop_now_ms - sr_last_flip_ms) >= 2000ull || !sr_pkg_ready) {
-                            sr_stable_flips = 0;
-                        }
-                        if ((loop_now_ms - sr_last_flip_ms) >= 2000ull ||
-                            sr_img_delta < 100ull || img_creates != sr_last_img_creates || !sr_not_entrymenu) {
-                            sr_last_img_creates = img_creates;
-                            sr_img_stable_flips = 0;
-                        }
-                    }
-                    if (sr_pkg_ready && sr_shaders_done && sr_stable_flips >= 60ull &&
-                        sr_img_delta >= 100ull && sr_img_stable_flips >= 30ull) {
-                        tanda_scene_ready("pkg_ready");
-                    } else if (sr_not_entrymenu && sr_img_delta >= 100ull && sr_img_stable_flips >= 120ull) {
-                        tanda_scene_ready("img_stable");
-                    } else if (sr_pkg_ready && sr_pkg_ready_since_ms != 0 &&
-                               (loop_now_ms - sr_pkg_ready_since_ms) >= 60000ull &&
-                               sr_stable_flips >= 60ull) {
-                        tanda_scene_ready("pkg_ready_timeout");
-                    }
-                } else {
-                    sr_prev_flips = flips;
-                    sr_last_flip_ms = loop_now_ms;
-                    sr_stable_flips = 0;
-                    sr_img_stable_flips = 0;
-                    sr_pkg_ready_since_ms = 0;
-                    sr_was_armed = 0;
-                    sr_arm_img_creates = lift_vc_img_creates ? lift_vc_img_creates() : 0;
-                    sr_last_img_creates = sr_arm_img_creates;
-                }
-            }
             if (g_tanda_auto && fsm_state < TANDA_FSM_MARKED) {
+                uint64_t flips = lift_render_flips ? lift_render_flips() : 0;
+                unsigned shaders = lift_overlay_shader_count ? lift_overlay_shader_count() : 0;
                 uint64_t sd_search = 0, sd_mount = 0, sd_read = 0;
                 if (lift_savedata_activity) lift_savedata_activity(&sd_search, &sd_mount, &sd_read);
 
@@ -1092,6 +956,7 @@ idle:
                             lift_capture_observe_phase(1u, loop_now_ns);
                             tanda_note_state("normandy_loading", loop_now_ms, load_io ? "signal=savedata_io" : "signal=load_pause");
                             fsm_load_enter_ms = loop_now_ms;
+                            fsm_scene_ready_ms = 0;
                             fsm_load_enter_flips = flips;
                             fsm_last_pkg_poll_ms = 0;
                             fsm_last_pkg[0] = '\0';
@@ -1120,7 +985,27 @@ idle:
                     /* No button injection during Normandy load.
                      * Poll loaded_world_package and require leaving ""/"entrymenu",
                      * plus >=20 s after normandy_loading and >=5 s of consecutive 15..300 ms frames. */
-                    tanda_poll_world_pkg(&fsm_last_pkg_poll_ms, fsm_last_pkg, sizeof fsm_last_pkg, loop_now_ms);
+                    if (!fsm_last_pkg_poll_ms || (loop_now_ms - fsm_last_pkg_poll_ms) >= 500ull) {
+                        fsm_last_pkg_poll_ms = loop_now_ms;
+                        if (lift_scene_loaded_world_package) {
+                            char pkg_buf[96];
+                            pkg_buf[0] = '\0';
+                            if (lift_scene_loaded_world_package(pkg_buf, sizeof pkg_buf)) {
+                                snprintf(fsm_last_pkg, sizeof fsm_last_pkg, "%s", pkg_buf);
+                            } else {
+                                fsm_last_pkg[0] = '\0';
+                            }
+                        }
+                    }
+                    extern int lift_tanda_is_scene_ready(void) __attribute__((weak));
+                    if (lift_tanda_is_scene_ready && lift_tanda_is_scene_ready()) {
+                        if (fsm_scene_ready_ms == 0) {
+                            fsm_scene_ready_ms = loop_now_ms;
+                        }
+                    }
+                    int scene_ready_settled = (fsm_scene_ready_ms != 0 &&
+                                               (loop_now_ms - fsm_scene_ready_ms) >= 2000ull);
+                    int timeout_40s = ((loop_now_ms - fsm_load_enter_ms) >= 40000ull);
                     int pkg_ready = !lift_scene_loaded_world_package ||
                                     (fsm_last_pkg[0] != '\0' && !tanda_pkg_is_entrymenu(fsm_last_pkg));
                     if (!pkg_ready &&
@@ -1140,14 +1025,11 @@ idle:
                             if (lift_capture_state_snapshot) lift_capture_state_snapshot("carga_fallida");
                             fsm_state = TANDA_FSM_FAILED;
                         }
-                    } else if (pkg_ready &&
-                        (loop_now_ms - fsm_load_enter_ms) >= 20000ull &&
-                        flips > fsm_load_enter_flips + 10ull &&
-                        shaders_done &&
-                        (loop_now_ms - normandy_stable_since_ms) >= 5000ull) {
+                    } else if (scene_ready_settled || timeout_40s) {
+                        const char *reason = scene_ready_settled ? "scene_ready" : "timeout_40s";
                         char mark_det[128];
-                        snprintf(mark_det, sizeof mark_det, "start_60s pkg=%s",
-                                 fsm_last_pkg[0] ? fsm_last_pkg : "n/a");
+                        snprintf(mark_det, sizeof mark_det, "start_60s reason=%s pkg=%s",
+                                 reason, fsm_last_pkg[0] ? fsm_last_pkg : "n/a");
                         tanda_note_state("normandy_mark", loop_now_ms, mark_det);
                         tanda_start_bench_mark(loop_now_ns, "tanda_auto");
                         fsm_mark_ms = loop_now_ms;
@@ -1259,11 +1141,11 @@ idle:
     mark("LIFT_TRACE_TAIL_END");
     if(lift_capture_exit_active()&&!lift_capture_exit_closed()){
         uint64_t begin=armTicksToNs(armGetSystemTick())/1000000ull;
-        if(lift_off_bench_finish)lift_off_bench_finish(begin);if(lift_capture_sequence_abort)lift_capture_sequence_abort(begin,"premature_applet_exit");
+        lift_off_bench_finish(begin);lift_capture_sequence_abort(begin,"premature_applet_exit");
         /* Bounded wait: never publish RUN_END while a registered writer lives. */
         while(!lift_capture_exit_closed()){
             uint64_t now=armTicksToNs(armGetSystemTick())/1000000ull;
-            if(lift_capture_sequence_poll)lift_capture_sequence_poll(now);
+            lift_capture_sequence_poll(now);
             if(now<begin||now-begin>=10000)break;
             svcSleepThread(8000000ll);
         }
@@ -1342,14 +1224,7 @@ idle:
     }
     lift_capture_exit_finalize();
 #ifdef LIFT_VIDEOCORE
-    { extern void lift_vc_bridge_stop(void); lift_vc_bridge_stop(); }
+    if(!lift_capture_exit_active()||lift_capture_exit_closed()) { extern void lift_vc_bridge_stop(void); lift_vc_bridge_stop(); }
 #endif
-    { extern void lift_profile_final(void); lift_profile_final(); }
-    { extern void lift_vc_emit_draw_pipe_summary(void) __attribute__((weak)); if(lift_vc_emit_draw_pipe_summary)lift_vc_emit_draw_pipe_summary(); }
-    { extern void lift_session_end(void); lift_session_end(); }
-    lift_log_flush();
-    { extern void lift_overlay_shutdown(void) __attribute__((weak)); if(lift_overlay_shutdown)lift_overlay_shutdown(); }
-    { extern void lift_log_close(void) __attribute__((weak)); if(lift_log_close)lift_log_close(); }
-    { extern void lift_session_close_files(void) __attribute__((weak)); if(lift_session_close_files)lift_session_close_files(); }
     return 0;
 }
