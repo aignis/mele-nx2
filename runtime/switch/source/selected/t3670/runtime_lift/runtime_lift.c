@@ -22,6 +22,8 @@
  * folder copied to  /me1/ME1/  (BIOGame/..., Binaries/...).  See PROGRESS.md. */
 #include <switch.h>
 #include "lift_capture_context.h"
+void lift_capture_sequence_poll(uint64_t now_ms);
+void lift_capture_sequence_abort(uint64_t now_ms, const char *reason);
 #include "lift_capture_exit.h"
 #include "lift_off_bench.h"
 #include <stdint.h>
@@ -419,6 +421,10 @@ static void tanda_stall_watchdog_thread(void *arg) {
             now_ms >= boot_ms && (now_ms - boot_ms) >= 90000ull) {
             dumped_boot_90s = 1;
             lift_pc_sampler_dump_all_threads("boot_no_scene_ready_90s");
+            tanda_log_line("CUELGUE boot_no_scene_ready_90s");
+            if (lift_tanda_fatal_exit) lift_tanda_fatal_exit("CUELGUE", "boot_no_scene_ready_90s");
+            svcExitProcess();
+            return;
         }
         if (flips != last_flips || (!armed && admitted > 0)) {
             last_flips = flips;
