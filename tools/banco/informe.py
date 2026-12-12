@@ -334,6 +334,9 @@ def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
 
     win, ms_pub, fps, frames = _resolve_frame_window(run_dir)
     slow = _extract_slow_stats(run_dir, win)
+    sr_ms = win.get("scene_ready_ms")
+    if isinstance(sr_ms, (int, float)) and sr_ms >= 1_000_000_000:
+        sr_ms = None
     return {
         "run_id": run_dir.name,
         "run_dir": str(run_dir),
@@ -343,7 +346,7 @@ def summarize_run(run_dir: Path, forced_hang: bool = False) -> dict:
         "fps": fps,
         "frames": frames,
         **slow,
-        "scene_ready_ms": win.get("scene_ready_ms"),
+        "scene_ready_ms": sr_ms,
         "scene_ready_frame": win.get("scene_ready_frame"),
         "scene_ready_source": win.get("scene_ready_source"),
         "compilations": compilations,

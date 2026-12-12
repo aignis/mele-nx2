@@ -981,7 +981,7 @@ class TestBancoTanda(unittest.TestCase):
             tanda.parse_cold_vkpc_runs("0,2")
 
         sw2 = tanda.load_sw2_ftp()
-        vkpc_dir = "/me1/shader-cache/CUSA19500"
+        vkpc_dir = "/me1/t8-cache/CUSA19500"
         vkpc_path = f"{vkpc_dir}/vkpc.bin"
         orig_size = 123456
 
@@ -990,7 +990,7 @@ class TestBancoTanda(unittest.TestCase):
                 out_dir = Path(tmp) / "tanda_cold"
                 out_dir.mkdir(parents=True, exist_ok=True)
                 files: dict[str, int] = {vkpc_path: orig_size}
-                dirs = {"/me1", "/me1/shader-cache", vkpc_dir}
+                dirs = {"/me1", "/me1/t8-cache", vkpc_dir}
                 renames: list[tuple[str, str]] = []
 
                 class FakeFTP:

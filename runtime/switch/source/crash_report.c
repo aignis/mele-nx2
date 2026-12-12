@@ -17,6 +17,7 @@
 #include <fcntl.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -33,6 +34,8 @@ static char g_line[512];
 static u64 g_text_base, g_text_end;
 
 static int g_fd = -1;
+static int g_crash_fd = -1;
+static volatile int g_clean_exit;
 
 #define TANDA_ESTADO_PATH "/switch/tanda/estado.txt"
 #define TANDA_RESUMEN_PATH "/switch/tanda/resumen.txt"
@@ -272,10 +275,29 @@ void lift_tanda_fatal_exit(const char *kind, const char *motivo) {
     lift_tanda_fatal_exit_ex(kind, motivo, 0);
 }
 
+static void open_crash_report_fd(void) {
+    if (g_crash_fd >= 0) return;
+    char path[512];
+    if (!lift_session_path(path, sizeof path, "crash_report.log")) {
+        memcpy(path, "/me1/crash_report.log", sizeof("/me1/crash_report.log"));
+    }
+    g_crash_fd = open(path, O_WRONLY | O_CREAT | O_APPEND, 0666);
+}
+
+static void close_crash_report_fd(void) {
+    if (g_crash_fd >= 0) {
+        fsync(g_crash_fd);
+        close(g_crash_fd);
+        g_crash_fd = -1;
+    }
+}
+
 static void out_raw(const char *s, size_t n) {
     if (g_fd >= 0) { ssize_t w = write(g_fd, s, n); (void)w; }
+    if (g_crash_fd >= 0) { ssize_t w = write(g_crash_fd, s, n); (void)w; }
     svcOutputDebugString(s, n);
     if (g_fd >= 0) fsync(g_fd);
+    if (g_crash_fd >= 0) fsync(g_crash_fd);
 }
 
 /* tiny formatter: appends to g_line */
@@ -319,12 +341,23 @@ __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDum
     lift_terminal_fault(ctx->pc.x,ctx->lr.x,ctx->far.x,ctx->esr);
     memcpy(&g_dump, ctx, sizeof g_dump);
     g_fd = lift_session_emergency_fd();
+    open_crash_report_fd();
     (void)lift_session_failure("cpu_exception","__libnx_exception_handler",g_dump.error_desc,0,-1,0);
 
     /* Emit the identifying line before querying memory or scanning the faulting stack.  Those
      * operations are useful diagnostics but must not prevent the basic report from surviving a
      * damaged address space or a too-small exception stack. */
     put_s("LIFT_CRASH desc="); put_hex(g_dump.error_desc); put_s(" "); put_s(desc_name(g_dump.error_desc)); flush_line();
+    {
+        u64 tid = 0;
+        Result trc = svcGetThreadId(&tid, CUR_THREAD_HANDLE);
+        Thread *self = threadGetSelf();
+        put_s("LIFT_CRASH thread_id="); put_hex(tid);
+        put_s(" tid_rc="); put_hex(trc);
+        put_s(" handle="); put_hex(self ? (u64)self->handle : 0);
+        put_s(" core="); put_hex((u64)svcGetCurrentProcessorNumber());
+        flush_line();
+    }
 
     MemoryInfo mi; u32 pi;
     g_text_base = g_text_end = 0;
@@ -348,6 +381,7 @@ __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDum
      * before the report is closed.  The register dump above is sufficient to identify the PC. */
     put_s("LIFT_CRASH stack_scan=skipped"); flush_line();
     if (g_fd >= 0) fsync(g_fd);
+    close_crash_report_fd();
     g_len = 0;
     put_s("cpu_exception desc="); put_hex(g_dump.error_desc);
     put_s(" pc="); put_elf(g_dump.pc.x);
@@ -380,6 +414,7 @@ void lift_crash_report_abort(const LiftAbortContext *ctx) {
  lift_terminal_values("abort_context",ctx->pc,ctx->x[30],ctx->sp,0);
  if (__atomic_exchange_n(&g_in_handler,1,__ATOMIC_ACQ_REL)) return;
  g_fd=lift_session_emergency_fd();
+ open_crash_report_fd();
  put_s("LIFT_ABORT schema=1 build=");put_s(lift_session_build());
  put_s(" run=");put_s(lift_session_run());
  put_s(" scope=abort_entry stack_scan=skipped gpr_valid=");put_hex(ctx->gpr_valid);flush_line();
@@ -401,4 +436,38 @@ void lift_crash_report_abort(const LiftAbortContext *ctx) {
   for(unsigned j=i;j<i+4 && j<31;j++){put_s(" ");put_hex(ctx->x[j]);}flush_line();
  }
  put_s("LIFT_ABORT context_end=1\n");out_raw(g_line,g_len);g_len=0;
+ close_crash_report_fd();
+}
+
+void lift_crash_mark_clean_exit(void) {
+    __atomic_store_n(&g_clean_exit, 1, __ATOMIC_RELEASE);
+}
+
+static void lift_crash_on_exit(int status, void *arg) {
+    (void)arg;
+    int clean = __atomic_load_n(&g_clean_exit, __ATOMIC_ACQUIRE);
+    if (status == 0 && clean) return;
+    if (__atomic_exchange_n(&g_in_handler, 1, __ATOMIC_ACQ_REL)) return;
+    g_fd = lift_session_emergency_fd();
+    open_crash_report_fd();
+    g_len = 0;
+    u64 tid = 0;
+    Result trc = svcGetThreadId(&tid, CUR_THREAD_HANDLE);
+    Thread *self = threadGetSelf();
+    put_s("LIFT_ATEXIT status=");
+    if (status < 0) { put_s("-"); put_hex((u64)(-(int64_t)status)); }
+    else put_hex((u64)status);
+    put_s(" clean="); put_hex((u64)(clean ? 1 : 0));
+    put_s(" thread_id="); put_hex(tid);
+    put_s(" tid_rc="); put_hex(trc);
+    put_s(" handle="); put_hex(self ? (u64)self->handle : 0);
+    put_s(" core="); put_hex((u64)svcGetCurrentProcessorNumber());
+    flush_line();
+    close_crash_report_fd();
+}
+
+void lift_crash_install_atexit(void) {
+    static int installed;
+    if (__atomic_exchange_n(&installed, 1, __ATOMIC_ACQ_REL)) return;
+    (void)on_exit(lift_crash_on_exit, NULL);
 }

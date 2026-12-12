@@ -304,6 +304,8 @@ static int session_path_line(const char *path, const char *kind) {
 #endif
 }
 void lift_session_end(void) {
+    extern void lift_crash_mark_clean_exit(void) __attribute__((weak));
+    if (lift_crash_mark_clean_exit) lift_crash_mark_clean_exit();
     pf_switch_stop();
     if (__atomic_exchange_n(&session_ending, 1, __ATOMIC_ACQ_REL) || !session_active) return;
     extern void lift_sampler_stop(void) __attribute__((weak));
@@ -361,6 +363,10 @@ int lift_session_start(const char *path,const char *build,uint64_t a,uint64_t b)
     int rc=atexit(lift_session_end);
     lift_session_boot_trace("start.atexit",rc,rc?errno:0,session_path);
     if(rc) return 0;
+    {
+        extern void lift_crash_install_atexit(void) __attribute__((weak));
+        if (lift_crash_install_atexit) lift_crash_install_atexit();
+    }
     boot_observing=1;
     int ok=session_path_line(session_path,"RUN_BEGIN");
     boot_observing=0;

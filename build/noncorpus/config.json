@@ -8089,7 +8089,7 @@
     "runtime/switch/source/selected/t3670/t3039/lift_2c0.h": "e3ea017ce3ef174bc29cc35af63e44bead728f4743178b1a333e930865f582d7",
     "runtime/switch/source/selected/t3670/t3039/t3116_segments.h": "d06b37e422d67057423e4dc8de805629ec7fc86e59124be91a483667d5e329ad",
     "runtime/switch/source/selected/t3670/nro_filelist.S": "4f9b664240625e50175d9da50f1fb575abcc53bb30ca0f9503aa719b96903cdb",
-    "runtime/switch/source/selected/t3670/runtime_lift/runtime_lift.c": "550558d45f83d1f809699f15698ac38cdc87e1d92cfa4e143e751d41d9d86924",
+    "runtime/switch/source/selected/t3670/runtime_lift/runtime_lift.c": "fbdf36dccca753cd499875f4e236970f9e6301390217ce64d9188b8ee451d3e1",
     "runtime/switch/source/selected/t3670/runtime_lift/partial-mode.h": "16786ce949500b745f1c886d4b239c5b9ba69ff5407d94081680960a20b1de24",
     "runtime/switch/source/selected/t3670/runtime_lift/lift_terminal_runtime.h": "5e8afe1e8dde9a6a9a5506abbb090877068b309275eb1c5b95e346ad5fc8926b",
     "runtime/switch/source/selected/t3670/runtime_lift/terminal_record.h": "8904dfadbf8d3220947203fcb29786b50d9e9a01e20eea407dec18a5b1ca5b46",

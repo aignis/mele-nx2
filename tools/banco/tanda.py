@@ -60,7 +60,7 @@ REMOTE_ESTADO = f"{REMOTE_TANDA_DIR}/estado.txt"
 REMOTE_RESUMEN = f"{REMOTE_TANDA_DIR}/resumen.txt"
 REMOTE_GO_FLAG = f"{REMOTE_TANDA_DIR}/go.flag"
 REMOTE_AUTO_FLAG = f"{REMOTE_TANDA_DIR}/auto.flag"
-REMOTE_SHADER_CACHE_ROOT = "/me1/shader-cache"
+REMOTE_SHADER_CACHE_ROOT = "/me1/t8-cache"
 FATAL_HANG_GRACE_S = 15.0
 EARLY_HANG_GRACE_S = 20.0          # margen corto tras WATCHDOG_DUMP/crash_report
 HEARTBEAT_STOP_GRACE_S = 35.0      # margen ampliado tras event=heartbeat_stop
@@ -1335,7 +1335,7 @@ def _cold_vkpc_stash_orig(
     timeout: float,
     tanda_tag: str,
 ) -> list[dict]:
-    """Localiza vkpc.bin bajo /me1/shader-cache/, guarda tamano y renombra a vkpc.bin.orig-<tanda>."""
+    """Localiza vkpc.bin bajo /me1/t8-cache/, guarda tamano y renombra a vkpc.bin.orig-<tanda>."""
     sw2 = load_sw2_ftp()
     records: list[dict] = []
     with sw2.ftp_connect(host, port, timeout) as ftp:
@@ -1820,8 +1820,12 @@ def _find_scene_ready(run_dir: Path) -> dict | None:
 def _find_boot_t_ms(run_dir: Path) -> int | None:
     """Devuelve t_ms inicial de TANDA_FSM (preferentemente boot_wait_menu) si existe."""
     first_fsm: int | None = None
-    for name in ("t8-telemetry.log", "terminal.log"):
-        p = run_dir / name
+    candidates = [
+        run_dir / name
+        for name in ("t8-telemetry.log", "terminal.log", "session.log", "me1.log", "runtime-lift.log")
+    ]
+    candidates.extend(sorted(run_dir.glob("*.partial")))
+    for p in candidates:
         if not p.is_file():
             continue
         for line in p.read_text(errors="replace").splitlines():
@@ -1841,7 +1845,7 @@ def _compute_scene_ready_ms(
     scene_ready: dict | None,
     series: list[dict] | None = None,
 ) -> float | None:
-    """Calcula el tiempo transcurrido hasta SCENE_READY en ms."""
+    """Calcula el tiempo transcurrido hasta SCENE_READY en ms relativos al inicio del run."""
     if not scene_ready or scene_ready.get("t_ms") is None:
         return None
     sr_t = int(scene_ready["t_ms"])
@@ -1850,8 +1854,12 @@ def _compute_scene_ready_ms(
         return float(sr_t - boot_t)
     if series is None:
         _, series = analyze_run.read_profiles(run_dir)
-    if series and sr_t >= int(series[0]["tick"]):
-        return float(sr_t - int(series[0]["tick"]))
+    if series:
+        t0 = int(series[0]["tick"])
+        if sr_t >= t0 and (t0 >= 1_000_000 or (sr_t - t0) <= 600_000):
+            return float(sr_t - t0)
+    if sr_t >= 1_000_000_000:
+        return None
     return float(sr_t)
 
 
